@@ -1,12 +1,14 @@
-The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)$ is computed by the following algorithm. The inputs are the :refterm[aether parameter]{#aether-parameter} $q$ and the nucleon counts $(Z, N)$. No external nuclear physics data is used.
+The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)$ is computed by the following algorithm. The inputs are the :refterm[aether deformation parameter]{#aether-parameter} $q$ and the nucleon counts $(Z, N)$. Apart from the observed magic-number set of conjecture (C1), no external nuclear physics data is used.
 
-**Proven facts used by the algorithm**
+**Facts used by the algorithm**
 
-**(P1)** The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for $A \leq 6$ and proven inductively for all $A$. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.
+(P2), (P3) and (P5) are direct computations; (P1), (P4) and (P6) are stated here without proof, and the spectral decomposition behind the algorithm is not formalised in Lean ([spectral decomposition of the $Q$-value](#cor:spectral-decomposition-qvalue)).
+
+**(P1)** The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for $A \leq 6$; the inductive step for all $A$ is the chain argument of the [spectral decomposition proof](#cor:spectral-decomposition-qvalue). Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.
 
 **(P2)** The transfer matrix at each generator $\sigma_i$ is $T(c, d) = \bigl(\begin{smallmatrix} c(q-q^{-1})+d & c \\ c & d \end{smallmatrix}\bigr)$. The crossing coefficient $(c, d)$ is determined by the nucleon pair type (pp, nn, or mix).
 
-**(P3)** The five embeddable torus knots $T_{2,n}$ for $n = 3, 5, 7, 9$ each reduce to $c_n \sigma + d_n$ in $H_2(q)$ via the Chebyshev recurrence. These are exact polynomials in $q$.
+**(P3)** The torus knots $T_{2,n}$ for $n = 3, 5, 7, 9$ each reduce to $c_n \sigma + d_n$ in $H_2(q)$ via the Chebyshev recurrence. These are exact polynomials in $q$.
 
 **(P4)** Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of $S_{n_s}$.
 
@@ -38,7 +40,7 @@ For nucleon count $X$, define:
 - $m_{\leq}(X) = \max\{m \in \mathcal{M} : m \leq X\}$. This is the largest magic number $\leq X$.
 - $m_{<}(X) = \max\{m \in \mathcal{M} : m < X\}$. This is the largest magic number strictly below $X$.
 - $n_{\mathrm{out}}(X) = X - m_{\leq}(X)$. This is the nucleon count in the outermost open shell. It is zero if $X$ is magic.
-- $n_{\mathrm{shell}}(X) = m_{\leq}(X) - m_{<}(X)$. This is the size of the shell containing $X$, even if not fully occupied.
+- For magic $X$, $n_{\mathrm{shell}}(X) = m_{\leq}(X) - m_{<}(X) = X - m_{<}(X)$. This is the size of the shell that closes at $X$; it is used only when $n_{\mathrm{out}}(X) = 0$.
 
 **Special case:** If $X \in \mathcal{M}$ (magic), then $n_{\mathrm{out}}(X) = 0$ and the outermost shell is closed. The relevant shell size for the closure is $n_{\mathrm{shell}}(X)$.
 
@@ -60,7 +62,7 @@ If any of these are zero (magic closure), the corresponding shell is closed. The
 
 **Step 2: Torus knot traces**
 
-For each outer shell occupancy $n_{\mathrm{out}}$, compute the Markov trace of $T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}$ in $H_2(q)$:
+For each outer shell occupancy $n_{\mathrm{out}}$, compute the Markov trace of $T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}$ in $H_2(q)$, with $\mathrm{tr}(\mathbf{1}) = 1$ and the canonical Markov parameter $\mathrm{tr}(\sigma) = z = q^3/(q^2+1)$ of the [corollary](#cor:spectral-decomposition-qvalue):
 
 $$
   \tau(n) = \mathrm{tr}_{\mathrm{Markov}}(\sigma^n, 2)
@@ -72,7 +74,7 @@ The traces are computed from the Chebyshev recurrence. No numerical reduction is
 
 **Step 3: Bare Skein polynomial ratio**
 
-Compute the Level 0 transfer matrix Skein polynomials $P_{\mathrm{par}}(q)$ and $P_{\mathrm{dau}}(q)$. Use the naive ordering $[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]$ with bare crossing coefficients:
+Compute the Level 0 transfer matrix Skein polynomials $P_{\mathrm{par}}(q)$ and $P_{\mathrm{dau}}(q)$ at the same $z = q^3/(q^2+1)$. Use the naive ordering $[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]$ with bare crossing coefficients:
 
 $$
   \text{pp}: (c, d) = (1, 0), \qquad
@@ -104,15 +106,17 @@ $$
   }_{\text{neutron shell change}}
 $$
 
-This captures two effects. First, the shell closure gain. When $n^{\mathrm{dau}}$ hits a magic number, $\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})$. Therefore $\Delta > 0$. The daughter is more bound, and $Q$ decreases. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, $\Delta < 0$. Therefore $Q$ increases.
+This captures two effects. First, the shell closure gain. When $n^{\mathrm{dau}}$ hits a magic number, $\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})$. Therefore $\Delta > 0$: in this reading the daughter is more bound. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, $\Delta < 0$. How either sign moves $Q$ depends on the sign of $R_{\mathrm{bare}} + \Delta_{T_{3,5}}$ in Step 7; in the ${}^{60}$Co example below, $\Delta > 0$ raises $Q$.
 
 **Step 5: Weak vertex**
 
-The $T_{3,5}$ weak vertex contributes:
+The $T_{3,5}$ weak vertex contributes $\log_q$ of its Markov trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_1\sigma_2)^5)$ in $H_3(q)$ ([hadron half-life verification](#ex:hadron-half-life-verification)); at $q_0$, $\mathcal{W}(q_0) \approx 1.1875$, so
 
 $$
-  \Delta_{T_{3,5}} = \log_q \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}, 3) = -3.370
+  \Delta_{T_{3,5}} = \log_q \mathcal{W}(q) \approx +1.647 .
 $$
+
+An earlier value $-3.370$, from a trace of $0.7036$, came from an engine error and is withdrawn.
 
 **Step 6: Inner shell dressing**
 
@@ -137,11 +141,11 @@ $$
       + \Delta_{T_{3,5}}
     \bigr|
      \times 
-    \hbar_q \cdot E_{\times}(q) \cdot \mu_0
+    \hbar_q \cdot \frac{m_e}{3}
   }
 $$
 
-Here $\hbar_q = 1 - q^{-1}$, $E_{\times} = \frac{1}{2}(q - q^{-1})$, and $\mu_0 = m_e / (3 E_{\times})$.
+Here $\hbar_q = 1 - q^{-1}$ and $m_e/3 = E_\times \mu_\times$, with $E_{\times} = \frac{1}{2}(q - q^{-1})$ and the crossing-count unit $\mu_\times = m_e/(3E_\times)$ (not the half-life unit $\mu_0 = E_0$). This is the normalisation of the tabulated bare $Q$-values ([Table A.3](#tbl:master-atlas-decays)).
 
 **Worked example: ${}^{60}\mathrm{Co}$ ($Z = 27, N = 33$)**
 
@@ -150,20 +154,20 @@ Here $\hbar_q = 1 - q^{-1}$, $E_{\times} = \frac{1}{2}(q - q^{-1})$, and $\mu_0 
 - $m_{\leq}(28) = 28$, $m_{\leq}(32) = 28$
 
 **Step 1:**
-- $n_p^{\mathrm{par}} = 27 - 20 = 7$ (open, size-8 shell)
-- $n_n^{\mathrm{par}} = 33 - 28 = 5$ (open, size-22 shell)
+- $n_p^{\mathrm{par}} = 27 - 20 = 7$ (open, in the shell from $20$ to $28$)
+- $n_n^{\mathrm{par}} = 33 - 28 = 5$ (open, in the shell from $28$ to $50$)
 - $n_p^{\mathrm{dau}} = 28 - 28 = 0$ (magic)
   Use $n_{\mathrm{shell}}(28) = 28 - 20 = 8$.
 - $n_n^{\mathrm{dau}} = 32 - 28 = 4$ (open)
 
 **Step 2:**
-- $\tau(7) = \mathrm{tr}(T_{2,7}) \approx 1.299$, $\log_q = +2.51$
-- $\tau(5) = \mathrm{tr}(T_{2,5}) \approx 0.993$, $\log_q = -0.07$
-- $\tau(8) = \mathrm{tr}(T_{2,8}) \approx 1.736$, $\log_q = +5.29$ (for the closed proton shell)
-- $\tau(4) = \mathrm{tr}(T_{2,4}) \approx 1.257$, $\log_q = +2.19$
+- $\tau(7) = \mathrm{tr}(T_{2,7}) \approx 1.443$, $\log_q = +3.52$
+- $\tau(5) = \mathrm{tr}(T_{2,5}) \approx 1.121$, $\log_q = +1.10$
+- $\tau(8) = \mathrm{tr}(T_{2,8}) \approx 1.842$, $\log_q = +5.85$ (for the closed proton shell)
+- $\tau(4) = \mathrm{tr}(T_{2,4}) \approx 1.305$, $\log_q = +2.55$
 
 **Step 3:**
-$R_{\mathrm{bare}} = -32.09$
+$R_{\mathrm{bare}} = +5.068$ (the bare $Q$-value of [Table A.3](#tbl:master-atlas-decays) is $|R_{\mathrm{bare}}|\,\hbar_q m_e/3 \approx 0.0855$ MeV)
 
 **Step 4:**
 
@@ -171,22 +175,22 @@ $$
   \Delta_{\mathrm{shell}}
   = (\log_q \tau(8) - \log_q \tau(7))
   + (\log_q \tau(4) - \log_q \tau(5))
-  = (5.29 - 2.51) + (2.19 - (-0.07))
-  \approx 2.78 + 2.26 = +5.04
+  = (5.85 - 3.52) + (2.55 - 1.10)
+  \approx 2.34 + 1.46 = +3.79
 $$
 
 **Step 5:**
-$\Delta_{T_{3,5}} = -3.37$
+$\Delta_{T_{3,5}} = +1.65$
 
 **Step 7:**
 
 $$
-  Q = |{-32.09 + 5.04 + (-3.37)}|
-  \times 0.0991 \times 0.1045 \times 1.630
-  \approx 30.42 \times 0.01688
-  \approx 0.513 \text{ MeV}
+  Q = |{5.068 + 3.79 + 1.65}|
+  \times 0.0991 \times 0.1703
+  \approx 10.51 \times 0.01688
+  \approx 0.177 \text{ MeV}
 $$
 
-Then $\mathcal{Q}_{\mathrm{exp}} \approx 0.318 \pm 0.0001$ MeV. The error is $+61\%$.
+The measured ground-state $Q$-value is $\mathcal{Q}_{\mathrm{exp}} = 2.8228$ MeV \cite{ame2020}, so the error is $-94\%$. (The value $0.318$ MeV sometimes quoted is the endpoint of the dominant $\beta^-$ branch to an excited level of ${}^{60}$Ni, not the $Q$-value.)
 
-**Coverage.** The algorithm produces a definite answer for any $(Z, N)$ from $q$ alone. The $+61\%$ error for ${}^{60}$Co indicates the shell correction (Step 4) is not yet capturing the full structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from $q$ remains the key open problem.
+**Coverage.** The algorithm produces a definite number from $q$ and the observed magic numbers for any $(Z, N)$. Where the converting neutron leaves a completely filled shell (parent $N$ magic, as for ${}^{14}$C and ${}^{137}$Cs), the fourth case of the [corollary](#cor:spectral-decomposition-qvalue) is degenerate, so the number there is not backed by the corollary. The $-94\%$ error for ${}^{60}$Co shows that the shell correction (Step 4) and the bare term do not capture the structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from $q$ remains the key open problem.

@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:38:34.482229+00:00",
-  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:40:57.949127+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "qou_critical_Z2_over_A_in_canonical_bohr_wheeler_window_49_to_51",
@@ -76,10 +76,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 92,
+  "durationMs": 6,
   "computation": "nuclear-wave16-bohr-wheeler-fissility",
   "scriptFile": "nuclear_wave16_bohr_wheeler_fissility_probe.py",
-  "scriptHash": "155dd533e346",
+  "scriptHash": "6b950f08775b",
   "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 105,
@@ -88,9 +88,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -116,7 +115,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.BohrWheelerFissilityAndFissionBarrierBridge",
-      "elapsed_seconds": "105258703079/250000000"
+      "elapsed_seconds": "63068752953/1000000000"
     },
     "derived_qou_macroscopic_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -786,5 +785,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

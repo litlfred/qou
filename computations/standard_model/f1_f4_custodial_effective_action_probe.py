@@ -51,6 +51,13 @@ sys.path.insert(0, str(REPO_ROOT / "computations" / "substrate"))
 import _path_bridge  # noqa: F401, E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 OUT_DPS = 85
 flint.ctx.dps = WORK_DPS
@@ -256,7 +263,7 @@ def main() -> None:
     z_markov = (q0 ** 3) / (arb(1) + (q0 ** 2))
     z_atlas_diff = abs(z_markov - z_atlas)
 
-    M_Z = arb(COMPARISON_BOUNDARY_EXPERIMENTAL["MZ_exp_LEP_GeV"]["value"])
+    M_Z = arb(_QOU_MZ_STR)
     dr_qou = arb(w_disp["analytical_sirlin_mw_qou_85dps"]["dr_analytical_sirlin_QOU"])
     MW_qou = arb(w_disp["analytical_sirlin_mw_qou_85dps"]["MW_analytical_sirlin_QOU_GeV"])
 
@@ -517,6 +524,11 @@ def main() -> None:
     })
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) for M_W of each F1 candidate and g'^2; the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
     out_path = wb.save({"q0Anchor": "proton", "q0Value": q0.str(50, radius=False)})
     print(f"Wrote {out_path}")
     print(f"  z_Markov vs atlas diff  = {s15(z_atlas_diff)}")

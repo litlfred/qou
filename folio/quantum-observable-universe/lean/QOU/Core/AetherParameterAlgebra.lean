@@ -4,7 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
-# The aether parameter from the braiding eigenvalues
+# The aether deformation parameter from the braiding eigenvalues
 
 Content blocks `thm:aether-parameter-exists` and `thm:aether-parameter-unique`.
 The braiding `T = c_{V,V}` lives in an `R`-algebra `E` (endomorphisms of

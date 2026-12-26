@@ -73,6 +73,21 @@
         "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
         "evidence": "Independent re-review after updating broken link #conj:categorical-dq-squared-curvature -> #prop:categorical-dq-squared-curvature (mathematical statement unchanged). Lean QOU.PreTranscription.T2DqVaryingParameter.dq_square_varying_parameter bundles dq_sq_varying (item 1), dq_sq_const (item 2), comm_d_mul, d_inv, piV_mul (item 3), and dq_sq_forms (item 4) with weaker centrality hypotheses than the narrative; non-vacuous, no sorry or axiom.",
         "notes": "Refreshed hash after link fix to prop:categorical-dq-squared-curvature."
+      },
+      {
+        "field_hash": {
+          "md": "dc2314583780",
+          "ts": "5b90a2e260e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

@@ -94,6 +94,7 @@ def main():
     # D4: readout constant per sector
     res["claims"]["D4"] = len({r["Y"] for r in L}) == 1 and len({r["Y"] for r in q}) == 1
     res["allPassed"] = all(res["claims"].values())
+    res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact integer/Fraction braid-word combinatorics; no q, no q_0 is read'})
     Path(__file__).with_name("braid-word-doublet-words.witness.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("claims", "allPassed", "LL_counts", "LL_shortest", "LL_linked_examples")}))
 

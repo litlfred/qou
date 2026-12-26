@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:local-infinitesimal-field",
   title:
-    "Aether parameter as a local infinitesimal field $\\varepsilon(x)$",
+    "Aether deformation parameter as a local infinitesimal field $\\varepsilon(x)$",
   lean: { ref: "qou:QOU.Observations.LocalInfinitesimalField", validation: "stub" },
   tags: [
     "tier:P",

@@ -38,6 +38,18 @@ theorem sum_iz_mul (a : ℕ) (p : ℤ) (h0 : 0 ≤ p) (h1 : p ≤ a) (f : ℤ �
     simp [iz, this]
   · simp
 
+/-- `sum_iz_mul` with values in any ring: the `iz`-weighted sum picks out the entry at `p`. -/
+theorem sum_iz_mul_cast {R : Type*} [Ring R] (a : ℕ) (p : ℤ) (h0 : 0 ≤ p) (h1 : p ≤ a)
+    (f : Fin (a + 1) → R) :
+    ∑ j : Fin (a + 1), (iz ((j : ℕ) - p) : R) * f j = f ⟨p.toNat, by omega⟩ := by
+  rw [Finset.sum_eq_single ⟨p.toNat, by omega⟩]
+  · simp [iz, Int.toNat_of_nonneg h0]
+  · intro j _ hj
+    have : ((j : ℕ) : ℤ) - p ≠ 0 := by
+      intro h; apply hj; ext; simp; omega
+    simp [iz, this]
+  · simp
+
 /-- Decide a goal built from `if x = 0` by splitting one condition at a time and
 pruning every condition that the hypotheses already decide. -/
 macro "iz_tac" : tactic =>
@@ -93,9 +105,9 @@ theorem evA_rowB_symm {a : ℕ} (h3 : 3 ≤ a) {k l : ℕ} (hk : k ≤ a) (hl : 
   split_ifs <;> iz_tac
 
 /-- **The symplectic property of the `RᵃL` rows, for every `a ≥ 3`.** -/
-theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).IsSymm := by
+theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).Std.Symm := by
   have h2 : 2 ≤ a := by omega
-  refine Matrix.IsSymm.ext fun k l => ?_
+  refine Matrix.Std.Symm.ext fun k l => ?_
   simp only [Matrix.mul_apply, Matrix.transpose_apply, raA_apply h2, raB_apply h2]
   rw [sum_rowA_mul h2 (Nat.lt_succ_iff.1 l.isLt) (rowB a k),
     sum_rowA_mul h2 (Nat.lt_succ_iff.1 k.isLt) (rowB a l)]

@@ -359,6 +359,49 @@ theorem QuadData.inId_of_mk_eq_zero {X : MA G k}
   rw [sub_zero] at this
   exact inId_of_mem_ctxSpan _ this
 
+/-- **The kernel of `MA G k → RingQuot (QRel d)` is the span of the rules in context.** -/
+theorem QuadData.mk_eq_zero_iff (X : MA G k) :
+    RingQuot.mkAlgHom k (QRel d) X = 0 ↔ X ∈ ctxSpan (sysRels d.sys) := by
+  constructor
+  · intro h
+    have key : ∀ x : MA G k, RingQuot.mkAlgHom k (QRel d) x = ⟨Quot.mk _ x⟩ := by
+      intro x; simp [RingQuot.mkAlgHom_def, RingQuot.mkRingHom_def]
+    have h' : RingQuot.mkAlgHom k (QRel d) X = RingQuot.mkAlgHom k (QRel d) 0 := by
+      rw [map_zero]; exact h
+    rw [key, key] at h'
+    have := d.sub_mem_ctxSpan_of_eqvGen (Quot.eqvGen_exact (RingQuot.mk.inj h'))
+    rwa [sub_zero] at this
+  · intro h
+    induction h using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨_, ⟨r, ⟨p, rfl⟩, rfl⟩, a', b', rfl⟩ := hy
+      rw [d.toMA_rule p, map_mul, map_mul, QuadData.relMA, map_sub,
+        RingQuot.mkAlgHom_rel k (QRel.of p), sub_self, mul_zero, zero_mul]
+    | zero => exact map_zero _
+    | add _ _ _ _ h₁ h₂ => rw [map_add, h₁, h₂, add_zero]
+    | smul c _ _ h => rw [map_smul, h, smul_zero]
+
+/-- **A normal-form basis of the module quotient is a basis of the ring model.** The normal words
+of `d.sys` are a basis of `RingQuot (QRel d)`, by their classes. -/
+theorem QuadData.exists_ringQuot_basis [DecidableEq k] (hN : NormalFormBasis ord d.sys) :
+    ∃ B : Module.Basis {m : Monomial G // NormalFormMonomial ord d.sys m} k (RingQuot (QRel d)),
+      ∀ m, B m = RingQuot.mkAlgHom k (QRel d) (ofW m.val) := by
+  obtain ⟨B₀, hB₀⟩ := hN
+  let q := (RingQuot.mkAlgHom k (QRel d)).toLinearMap
+  have hker : ctxSpan (sysRels d.sys) = LinearMap.ker q := by
+    ext X; rw [LinearMap.mem_ker]; exact (d.mk_eq_zero_iff X).symm
+  let e₁ : QuotAlg d.sys ≃ₗ[k] MA G k ⧸ ctxSpan (sysRels d.sys) :=
+    Submodule.Quotient.equiv _ _ freeAlgEquivMA (systemIdeal_map _)
+  let e₂ : (MA G k ⧸ ctxSpan (sysRels d.sys)) ≃ₗ[k] RingQuot (QRel d) :=
+    (Submodule.quotEquivOfEq _ _ hker).trans
+      (LinearMap.quotKerEquivOfSurjective q (RingQuot.mkAlgHom_surjective k _))
+  refine ⟨B₀.map (e₁.trans e₂), fun m => ?_⟩
+  rw [Module.Basis.map_apply, hB₀, LinearEquiv.trans_apply]
+  simp only [e₁, e₂, q, toQuot, Submodule.mkQ_apply, Submodule.Quotient.equiv_apply,
+    Submodule.mapQ_apply, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
+    LinearMap.quotKerEquivOfSurjective_apply_mk, AlgHom.toLinearMap_apply]
+  rw [LinearEquiv.coe_coe, freeAlgEquivMA_mk, toMA_single]
+
 end QOU.GrobnerShirshov.Quadratic
 
 /-! ## Weighted orders with a rank in any well-founded linear order

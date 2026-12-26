@@ -80,10 +80,11 @@ theorem sigma_upper {g h : SL2 k} (hg : g.c = 0) (hh : h.c = 0) :
     rw [← act_mul, ← one_smul k (w0 : k × k), upper_act hh, upper_act hg, mul_one, one_smul]; rfl
   unfold sigma tau
   rw [e1, e2, E_same' w0_ne, E_same' w0_ne, E_same w0_ne, ← Units.val_div_eq_div_val, ← Units.val_div_eq_div_val, s2_coe]
-  have a1 : l / (l * m) = m⁻¹ := Units.ext (by
-    simp only [Units.val_div_eq_div_val, Units.val_mul, Units.val_inv_eq_inv_val]; field_simp)
-  have a2 : l * m / l / (l * m) = l⁻¹ := Units.ext (by
-    simp only [Units.val_div_eq_div_val, Units.val_mul, Units.val_inv_eq_inv_val]; field_simp)
+  have a1 : l / (l * m) = m⁻¹ := by
+    rw [div_eq_mul_inv, mul_inv, ← mul_assoc, mul_inv_cancel, one_mul]
+  have a2 : l * m / l / (l * m) = l⁻¹ := by
+    rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv, mul_comm l m, mul_assoc m l l⁻¹, mul_inv_cancel,
+      mul_one, mul_left_comm, mul_inv_cancel, mul_one]
   rw [a1, a2, sym2_inv_left, sym2_inv_right, neg_neg]
 
 /-- **commuting lifts of commuting upper triangular matrices**: if lifts of `g` and `h` to the central

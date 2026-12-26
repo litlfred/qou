@@ -854,7 +854,12 @@ def main() -> int:
         },
     )
 
-    out_path = wb.save()
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: at measured AME2020 Q_cluster values (row F30 External input); the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Saved witness: {out_path}")
     print(f"Derived median S_alpha^ov = {_fmt_arb(med_sa_ov, 6)} (cf. Blendowski-Walliser 0.0063)")
     print(f"12-ee MED abs dex: Arm A={_fmt_arb(med_A_12ee, 5)} | Arm C={_fmt_arb(med_C_12ee, 5)} | Arm D={_fmt_arb(med_D_12ee, 5)} (RMS={_fmt_arb(rms_D_12ee, 5)}, {_fmt_arb(collapse_12ee_A_to_D, 4)}x collapse) | Arm E={_fmt_arb(med_E_12ee, 5)}")

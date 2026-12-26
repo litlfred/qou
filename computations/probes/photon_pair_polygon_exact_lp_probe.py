@@ -132,12 +132,14 @@ def _run_main() -> int:
     ylam = {tuple(k): v for k, v in y_lambda_su_n(9, mp.mpf(Q_50_DIGIT_STR), 2).items()}
     blocks = [lam for lam in map(tuple, partitions_of(9)) if ylam[lam] > mp.mpf("1e-40")]
     rep = {lam: seminormal_exact(lam) for lam in blocks}
+    hecke_relation_failures = 0
     for lam in blocks:
         s, d = rep[lam]
         for g in range(len(s)):
-            assert s[g] * s[g] == H * s[g] + eye(d)
+            hecke_relation_failures += not (s[g] * s[g] == H * s[g] + eye(d))
         for g in range(len(s) - 1):
-            assert s[g] * s[g + 1] * s[g] == s[g + 1] * s[g] * s[g + 1]
+            hecke_relation_failures += not (s[g] * s[g + 1] * s[g] == s[g + 1] * s[g] * s[g + 1])
+    assert hecke_relation_failures == 0
     print(f"blocks {blocks}; exact relations hold", flush=True)
 
     def rho(word, lam):
@@ -362,7 +364,7 @@ def _run_main() -> int:
     wb.add_data("mirror_threshold_k0_6", thr)
     # Record the checks this probe already asserts (qou-srvu): the exact Hecke
     # relations in every seminormal block, and LP dual feasibility with zero gap.
-    wb.add_assertion("hecke_relations_exact_in_every_seminormal_block", True, True)
+    wb.add_assertion("hecke_relations_exact_in_every_seminormal_block", hecke_relation_failures, 0)
     wb.add_assertion("lp_dual_feasible_and_primal_equals_dual", bool(dual_ok and primal == g_star), True)
     print(f"witness -> {wb.save()}")
     return 0

@@ -52,7 +52,9 @@ is one vertex, not two.
 `q^{−N} s^N → P₊` (`tendsto_normalised_pow`). This is a derived, non-conventional
 selection, but it is relative to the letter `s`: the same limit for `s⁻¹` gives `P₋`.
 
-Base ring (§7c): §§1–2 generic `[Field K] [Ring A] [Algebra K A]`; §3 needs an ORDER
+Base ring (§7c): §1 and §4 over a generic `[CommRing K]` (`q⁻¹ = Ring.inverse q`, unit or
+unit-or-zero hypotheses), with the field statements kept as corollaries; §2 generic
+`[Field K] [Ring A] [Algebra K A]`; §3 needs an ORDER
 (`[LinearOrder K] [IsStrictOrderedRing K]`); §5 is the archimedean limit over `ℝ`.
 
 No `sorry`, no axiom, no `native_decide`, no class.
@@ -72,10 +74,94 @@ open QOU.QuarkState.Helicity QOU.QuarkState.OneSidedWeakVertex
 
 /-! ## 1. The parameter is a label of one root -/
 
+section LabelRing
+
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+variable {q : K} {s : A}
+
+local notation "ri" => Ring.inverse
+
+theorem h_neg_invR (hq : IsUnit q ∨ q = 0) : (-ri q) - ri (-ri q) = q - ri q := by
+  rw [inverse_neg_eq, inverse_inverse_of hq]; ring
+
+theorem bracket_neg_invR (hq : IsUnit q ∨ q = 0) : (-ri q) + ri (-ri q) = -(q + ri q) := by
+  rw [inverse_neg_eq, inverse_inverse_of hq]; ring
+
+/-- **A letter does not know its parameter**: `q` and `−q⁻¹` give the same relation. -/
+theorem isLetter_neg_invR (hq : IsUnit q ∨ q = 0) : IsLetter q s ↔ IsLetter (-ri q) s := by
+  unfold IsLetter; rw [h_neg_invR hq]
+
+theorem flip_neg_invR (hq : IsUnit q ∨ q = 0) : flip (-ri q) s = flip q s := by
+  unfold Helicity.flip; rw [h_neg_invR hq]
+
+/-- Relabelling the root swaps the lines: `P₊(−q⁻¹) = P₋(q)`. -/
+theorem Pp_neg_invR (hq : IsUnit q ∨ q = 0) : Pp (-ri q) s = Pm q s := by
+  unfold Pp Pm
+  rw [bracket_neg_invR hq, inverse_neg_eq (ri q), inverse_inverse_of hq, inverse_neg_eq,
+    neg_smul, ← smul_neg]
+  congr 1
+  rw [neg_smul]
+  abel
+
+/-- `P₋(−q⁻¹) = P₊(q)`. -/
+theorem Pm_neg_invR (hq : IsUnit q ∨ q = 0) : Pm (-ri q) s = Pp q s := by
+  unfold Pp Pm
+  rw [bracket_neg_invR hq, inverse_neg_eq, neg_smul, ← smul_neg]
+  congr 1
+  rw [neg_sub, neg_smul, sub_neg_eq_add]
+
+/-- Relabelling the root sends `J ↦ −J`. -/
+theorem grading_neg_invR (hq : IsUnit q ∨ q = 0) : grading (-ri q) s = -grading q s := by
+  unfold grading; rw [Pp_neg_invR hq, Pm_neg_invR hq, neg_sub]
+
+/-- **Relabelling the root turns the L-only vertex into the R-only vertex.** -/
+theorem oneSidedL_neg_invR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    oneSidedL (-ri q) s = oneSidedR q s := by
+  have hq' : IsUnit (-ri q) := hq.ringInverse.neg
+  have hq2' : IsUnit ((-ri q) + ri (-ri q)) := by rw [bracket_neg_invR (Or.inl hq)]; exact hq2.neg
+  rw [oneSidedL_eqR hq' hq2' ((isLetter_neg_invR (Or.inl hq)).mp hs),
+    grading_neg_invR (Or.inl hq), inverse_neg_eq, inverse_inverse_of (Or.inl hq),
+    oneSidedR_eqR hq hq2 hs, neg_smul, smul_neg, neg_neg]
+
+/-- **The skein weighting under relabelling.** -/
+theorem skein_neg_invR (hq : IsUnit q ∨ q = 0) :
+    (-ri q) • s - ri (-ri q) • flip (-ri q) s = -(ri q • s - q • flip q s) := by
+  rw [flip_neg_invR hq, inverse_neg_eq, inverse_inverse_of hq, neg_smul, neg_smul, neg_sub]
+  abel
+
+/-- `s^N = q^N P₊ + (−q⁻¹)^N P₋`. -/
+theorem pow_eqR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) (N : ℕ) :
+    s ^ N = q ^ N • Pp q s + (-ri q) ^ N • Pm q s := by
+  induction N with
+  | zero => simp [Pp_add_PmR hq2]
+  | succ n ih =>
+    rw [pow_succ', ih, mul_add, mul_smul_comm, mul_smul_comm, eigen_plusR hq hs,
+      eigen_minusR hq hs, smul_smul, smul_smul, pow_succ, pow_succ]
+
+/-- `q^{−N} s^N = P₊ + (−q⁻²)^N P₋`. -/
+theorem normalised_pow_eqR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s)
+    (N : ℕ) : ri (q ^ N) • s ^ N = Pp q s + (-ri (q ^ 2)) ^ N • Pm q s := by
+  rw [pow_eqR hq hq2 hs, smul_add, smul_smul, smul_smul, Ring.inverse_mul_cancel _ (hq.pow N),
+    one_smul, ← Ring.inverse_pow, ← Ring.inverse_pow, ← mul_pow]
+  congr 2
+  ring
+
+end LabelRing
+
+/-! ### Field forms of §1 and §4 (each specialises the ring statement above) -/
+
 section Label
 
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
+
+private theorem unit_or_zero (q : K) : IsUnit q ∨ q = 0 := by
+  rcases eq_or_ne q 0 with h | h
+  · exact Or.inr h
+  · exact Or.inl h.isUnit
+
+private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
+  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
 
 theorem h_neg_inv (q : K) : (-q⁻¹) - (-q⁻¹)⁻¹ = q - q⁻¹ := by
   rw [inv_neg, inv_inv]; ring
@@ -85,45 +171,46 @@ theorem bracket_neg_inv (q : K) : (-q⁻¹) + (-q⁻¹)⁻¹ = -(q + q⁻¹) := 
 
 /-- **A letter does not know its parameter**: `q` and `−q⁻¹` give the same relation. -/
 theorem isLetter_neg_inv : IsLetter q s ↔ IsLetter (-q⁻¹) s := by
-  unfold IsLetter; rw [h_neg_inv]
+  simpa only [Ring.inverse_eq_inv'] using isLetter_neg_invR (s := s) (unit_or_zero q)
 
 theorem flip_neg_inv : flip (-q⁻¹) s = flip q s := by
-  unfold Helicity.flip; rw [h_neg_inv]
+  simpa only [Ring.inverse_eq_inv'] using flip_neg_invR (s := s) (unit_or_zero q)
 
 /-- Relabelling the root swaps the lines: `P₊(−q⁻¹) = P₋(q)`. -/
 theorem Pp_neg_inv : Pp (-q⁻¹) s = Pm q s := by
-  unfold Pp Pm
-  rw [bracket_neg_inv, inv_neg, inv_neg, inv_inv, neg_smul, ← smul_neg]
-  congr 1
-  rw [neg_smul]
-  abel
+  simpa only [Ring.inverse_eq_inv'] using Pp_neg_invR (s := s) (unit_or_zero q)
 
 /-- `P₋(−q⁻¹) = P₊(q)`. -/
 theorem Pm_neg_inv : Pm (-q⁻¹) s = Pp q s := by
-  unfold Pp Pm
-  rw [bracket_neg_inv, inv_neg, neg_smul, ← smul_neg]
-  congr 1
-  rw [neg_sub, neg_smul, sub_neg_eq_add]
+  simpa only [Ring.inverse_eq_inv'] using Pm_neg_invR (s := s) (unit_or_zero q)
 
 /-- Relabelling the root sends `J ↦ −J`. -/
 theorem grading_neg_inv : grading (-q⁻¹) s = -grading q s := by
-  unfold grading; rw [Pp_neg_inv, Pm_neg_inv, neg_sub]
+  simpa only [Ring.inverse_eq_inv'] using grading_neg_invR (s := s) (unit_or_zero q)
 
 /-- **Relabelling the root turns the L-only vertex into the R-only vertex**, with the
 same letter `s`. -/
 theorem oneSidedL_neg_inv (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
     oneSidedL (-q⁻¹) s = oneSidedR q s := by
-  have hq' : (-q⁻¹ : K) ≠ 0 := neg_ne_zero.mpr (inv_ne_zero hq)
-  have hq2' : (-q⁻¹) + (-q⁻¹)⁻¹ ≠ 0 := by rw [bracket_neg_inv]; exact neg_ne_zero.mpr hq2
-  rw [oneSidedL_eq hq' hq2' (isLetter_neg_inv.mp hs), grading_neg_inv, inv_neg, inv_inv,
-    oneSidedR_eq hq hq2 hs, neg_smul, smul_neg, neg_neg]
+  simpa only [Ring.inverse_eq_inv'] using oneSidedL_neg_invR hq.isUnit (isUnit_add_inv hq2) hs
 
 /-- **The skein weighting under relabelling**: `q s − q⁻¹ s⁻¹` becomes minus the mirror
 weighting `q⁻¹ s − q s⁻¹`. "Which crossing carries `q`" is "which root is called `q`". -/
 theorem skein_neg_inv :
     (-q⁻¹) • s - (-q⁻¹)⁻¹ • flip (-q⁻¹) s = -(q⁻¹ • s - q • flip q s) := by
-  rw [flip_neg_inv, inv_neg, inv_inv, neg_smul, neg_smul, neg_sub]
-  abel
+  simpa only [Ring.inverse_eq_inv'] using skein_neg_invR (s := s) (unit_or_zero q)
+
+/-! ### §4 field forms: powers of a letter -/
+
+/-- `s^N = q^N P₊ + (−q⁻¹)^N P₋`. -/
+theorem pow_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (N : ℕ) :
+    s ^ N = q ^ N • Pp q s + (-q⁻¹) ^ N • Pm q s := by
+  simpa only [Ring.inverse_eq_inv'] using pow_eqR hq.isUnit (isUnit_add_inv hq2) hs N
+
+/-- `q^{−N} s^N = P₊ + (−q⁻²)^N P₋`. -/
+theorem normalised_pow_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (N : ℕ) :
+    (q ^ N)⁻¹ • s ^ N = Pp q s + (-(q ^ 2)⁻¹) ^ N • Pm q s := by
+  simpa only [Ring.inverse_eq_inv'] using normalised_pow_eqR hq.isUnit (isUnit_add_inv hq2) hs N
 
 end Label
 
@@ -232,32 +319,5 @@ theorem modLine_eq_signLine_iff (hq : 0 < q) (hne : Pp q s ≠ Pm q s) :
 
 end Ordered
 
-/-! ## 4. Powers of a letter -/
-
-section Powers
-
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
-variable {q : K} {s : A}
-
-/-- `s^N = q^N P₊ + (−q⁻¹)^N P₋`. -/
-theorem pow_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (N : ℕ) :
-    s ^ N = q ^ N • Pp q s + (-q⁻¹) ^ N • Pm q s := by
-  induction N with
-  | zero => simp [Pp_add_Pm hq2]
-  | succ n ih =>
-    rw [pow_succ', ih, mul_add, mul_smul_comm, mul_smul_comm, eigen_plus hq hs,
-      eigen_minus hq hs, smul_smul, smul_smul, pow_succ, pow_succ]
-
-/-- `q^{−N} s^N = P₊ + (−q⁻²)^N P₋`. -/
-theorem normalised_pow_eq (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (N : ℕ) :
-    (q ^ N)⁻¹ • s ^ N = Pp q s + (-(q ^ 2)⁻¹) ^ N • Pm q s := by
-  rw [pow_eq hq hq2 hs, smul_add, smul_smul, smul_smul, inv_mul_cancel₀ (pow_ne_zero _ hq),
-    one_smul]
-  congr 2
-  rw [← inv_pow, ← mul_pow]
-  congr 1
-  field_simp
-
-end Powers
 
 end QOU.QuarkState.WeakChiralityRootLabel

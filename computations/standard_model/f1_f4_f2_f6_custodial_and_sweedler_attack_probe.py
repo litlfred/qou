@@ -53,6 +53,13 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 105
 OUT_DPS = 85
 FLINT_DPS = 110
@@ -299,7 +306,7 @@ def main() -> None:
         s_sw = q0 * q0 - flint.arb(1)
         si_sw = flint.arb(1) / s_sw
         step_dex = si_sw.log() / ln10
-        MZ = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["pdg2024_M_Z_GeV"])
+        MZ = flint.arb(_QOU_MZ_STR)
         M_E871_cons = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["bnl_e871_KL_mue_M4C_conservative_GeV"])
         M_E871_vw = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["valencia_willenbrock_e871_M4C_GeV"])
 
@@ -323,7 +330,7 @@ def main() -> None:
 
         # Independent mpmath cross-check on M(14)
         s_mp = q0_mp * q0_mp - mp.mpf(1)
-        M14_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["pdg2024_M_Z_GeV"]) * (s_mp ** (-14))
+        M14_mp = mp.mpf(_QOU_MZ_STR) * (s_mp ** (-14))
         f2_m14_flint_mp_rel = abs(mp.mpf(M_map[14].mid().str(WORK_DPS, radius=False)) - M14_mp) / M14_mp
 
         # Exact 1-loop 3-scale custodial LR unification from PDG 2024 couplings
@@ -548,6 +555,11 @@ def main() -> None:
     all_ok = all(a.passed for a in wb.assertions)
     print(f"All passed = {all_ok} ({len(wb.assertions)} assertions)")
     if not args.no_write_witness:
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) for the M_k ladder; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save(data)
         print(f"Witness written to {out_path}")
 

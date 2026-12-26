@@ -419,7 +419,8 @@ theorem exists_qFactorial_eq_schurElt_mul (μ : YoungDiagram) :
   have h := congrArg (aeval Q) hP
   simp only [map_mul, map_prod, aeval_qIntPoly hQ1] at h
   rw [h, schurElt_eq]
-  field_simp
+  linear_combination (-((∏ x ∈ μ.cells, (1 - Q ^ hook μ x) / (1 - Q)) * aeval Q P))
+    * mul_inv_cancel₀ (pow_ne_zero (nPart μ) hQ0)
 
 end Schur
 

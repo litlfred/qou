@@ -862,7 +862,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertions: {[a.to_dict() for a in failed]}")
             print(f"Dry-run OK: {len(wb.assertions)}/{len(wb.assertions)} assertions passed.")
         else:
-            out_path = wb.save()
+            out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
             print(f"Wrote certified 85-dps witness: {out_path}")
 
 

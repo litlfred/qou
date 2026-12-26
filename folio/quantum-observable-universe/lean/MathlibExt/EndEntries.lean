@@ -109,7 +109,7 @@ theorem entry_inverse (M : Module.End R (Fin n → R)) (i j : Fin n) :
   · have hd : ¬ IsUnit (LinearMap.det M) := fun h => hM ((LinearMap.isUnit_iff_isUnit_det M).2 h)
     rw [Ring.inverse_non_unit _ hM, Ring.inverse_non_unit _ hd, zero_mul]; rfl
 
-theorem isUnit_of_mul_eq_one {M N : Module.End R (Fin n → R)} (h : M * N = 1) : IsUnit M :=
+theorem IsUnit.of_mul_eq_one (a := {M) N : Module.End R (Fin n → R)} (h : M * N = 1) : IsUnit M :=
   (LinearMap.isUnit_iff_isUnit_det M).2 (isUnit_iff_exists_inv.2 ⟨LinearMap.det N, by rw [← map_mul, h, map_one]⟩)
 
 theorem inverse_eq_of_mul_eq_one {M N : Module.End R (Fin n → R)} (h : M * N = 1) : Ring.inverse M = N := by

@@ -70,5 +70,13 @@
     "P1_np_trace_matches_paper": true,
     "P2_every_A_ge_2_moves_over_10pct": true,
     "P3_no_sign_flip": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-25T15:43:11.548516+00:00",
+  "scriptFile": "gluon_full_twist_impact_probe.py",
+  "scriptHash": "f04de37a3bcf",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "q0AnchorReason": "q = pyhecke.gram._q0_50dps_str(), i.e. q_parameter.Q_50_DIGIT_STR, the proton pin (stem not under ideal_muon, QOU_Q0_ANCHOR unset)"
 }

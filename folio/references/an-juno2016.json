@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "an-juno2016",
+  "type": "article-journal",
+  "title": "Neutrino physics with JUNO",
+  "author": [
+    {
+      "family": "An",
+      "given": "Fengpeng"
+    },
+    {
+      "literal": "JUNO Collaboration"
+    }
+  ],
+  "container-title": "Journal of Physics G: Nuclear and Particle Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "volume": "43",
+  "issue": "3",
+  "page": "030401",
+  "DOI": "10.1088/0954-3899/43/3/030401",
+  "URL": "https://doi.org/10.1088/0954-3899/43/3/030401"
+}

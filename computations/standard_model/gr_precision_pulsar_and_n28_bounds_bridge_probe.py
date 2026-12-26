@@ -440,7 +440,7 @@ def main() -> None:
     print(f"  N28 O(h^2) suppression      : Sun={fmt_arb(delta_sun, 6)}, GW150914={fmt_arb(delta_gw, 6)}, NS={fmt_arb(delta_ns, 6)}, Planck={fmt_arb(delta_planck, 8)}")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

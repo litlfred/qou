@@ -41,7 +41,7 @@ Everything is algebraic and holds over any commutative ring; no empirical value 
 
 References: S. L. Woronowicz (1987), Theorem 1.2 (the monomials `α^k β^m γ^n`,
 `δ^k β^m γ^n` form a basis); A. Klimyk & K. Schmüdgen (1997) §4.1.5, Proposition 4.
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -/
 
 namespace QOU.AlgebraicSubstrate.OqSU2

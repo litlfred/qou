@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.Algebra.RingQuot
 import QOU.BraidsAndKnots.FibreRankGrowth
 
 /-!
@@ -267,6 +269,62 @@ theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (E : KoszulEuler3 n a)
 
 end Koszul
 
+/-! ### Hecke symmetries: the Koszul identity from the braided exterior algebra
+
+For a Hecke symmetry `c` on `τ(W)` (`(c − q)(c + 1) = 0`), the braided
+symmetric and exterior algebras `S_c` and `Λ_c` are Koszul dual, so
+`H_S(t) · P_Λ(−t) = 1` (Gurevich; Hai, *Poincaré series of quantum spaces
+associated to Hecke operators*, Acta Math. Vietnam. 24 (1999)). `c` is *even of
+rank r* when `Λ_c` stops at degree `r` with `Λ_c^r` of rank one: for the colour
+object that is the volume form `Λ³W ≅ 𝟙`. Dung–Hai (*On the Poincaré series of
+quadratic algebras associated to Hecke symmetries*, IMRN 2003, Theorem 3.1)
+prove `P_Λ` is reciprocal, so at rank three `P_Λ(t) = 1 + n t + n t² + t³` with
+`n = rank τ(W)`. The Koszul identity is then `KoszulEuler3`, so `S_c` has the
+colour Hilbert series and, if Noetherian, `n = 3`. By Hai (*On matrix quantum
+groups of type Aₙ*, Theorem 3.2.1) the comodules of an even Hecke symmetry of
+rank `r` form, as a braided category, the representations of `GL_q(r)`. At rank
+two the same identity is `1/(1 − n t + t²)`, the cup algebras of condition 3(b)
+(Gurevich's even rank-two Hecke symmetries exist in every dimension `n ≥ 2`). -/
+
+section Hecke
+
+/-- The Koszul identity `H_S(t) · P_Λ(−t) = 1` for `P_Λ = 1 + n t + m t² + t³`. -/
+def HeckeKoszul3 (n m : ℤ) (a : ℕ → ℤ) : Prop :=
+  a 0 = 1 ∧ a 1 - n * a 0 = 0 ∧ a 2 - n * a 1 + m * a 0 = 0 ∧
+    ∀ k, a (k + 3) - n * a (k + 2) + m * a (k + 1) - a k = 0
+
+/-- **Reciprocity gives the colour Hilbert series.** With `m = n`
+(Dung–Hai reciprocity at rank three) the Koszul identity is `CubicHilbert`. -/
+theorem cubicHilbert_of_heckeKoszul3 {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul3 n n a) :
+    CubicHilbert n a := by
+  obtain ⟨h0, h1, h2, h3⟩ := h
+  refine ⟨h0, ?_, ?_, fun k => ?_⟩
+  · rw [h0] at h1; linarith
+  · rw [h0] at h1 h2
+    have : a 1 = n := by linarith
+    rw [this] at h2; nlinarith
+  · have := h3 k; linarith
+
+/-- **Even Hecke symmetry of rank three, Noetherian, generated in degree one:
+the colour rank is three.** -/
+theorem eq_three_of_hecke {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul3 n n a) (hd : ∀ k, 0 ≤ a k)
+    (hg : GeneratedInDegreeOne a) (hsub : NotTwoPowGrowth a) : n = 3 :=
+  (subexp_iff_eq_three (cubicHilbert_of_heckeKoszul3 h) hd hg).1 hsub
+
+/-- The rank-two Koszul identity for `P_Λ = 1 + n t + t²`. -/
+def HeckeKoszul2 (n : ℤ) (a : ℕ → ℤ) : Prop :=
+  a 0 = 1 ∧ a 1 - n * a 0 = 0 ∧ ∀ k, a (k + 2) - n * a (k + 1) + a k = 0
+
+/-- **At rank two the Hecke identity is the cup recurrence** of condition 3(b). -/
+theorem fibreRanks_of_heckeKoszul2 {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul2 n a) :
+    FibreRanks n a := by
+  obtain ⟨h0, h1, h2⟩ := h
+  refine ⟨h0, ?_, fun k => ?_⟩
+  · rw [h0] at h1; linarith
+  · have := h2 k; linarith
+
+end Hecke
+
 /-! ### Rank `≥ 4` is excluded without Koszulity
 
 In any quadratic algebra `A = T(E)/(R)` with `dim E = n` and `dim R = r`,
@@ -363,6 +421,27 @@ theorem coloured_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h
     (hp : ∀ k, ((6 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 9)
     (k : ℕ) : 2 ^ k ≤ a k :=
   two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
+
+/-- **The sum `V ⊕ W` needs crossing relations.** On the five generators of
+`V ⊕ W` (`dim V = 2`, `dim W = 3`), at most six quadratic relations force
+`2 ^ k ≤ a k` (`4 · 6 ≤ 5²`). So the total coevaluation `η_V + η_W` alone
+(one relation), or `η_V` and `η_W` kept apart (two), or these with the three
+`∂ᵢ w` (four), gives no Noetherian vacuum ring: at least seven relations, so
+some mixing `V`–`W` crossings, are needed (quantum 5-space has ten). -/
+theorem sum_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 5)
+    (hp : ∀ k, ((5 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 6)
+    (k : ℕ) : 2 ^ k ≤ a k :=
+  two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
+
+/-- With at most six relations on `V ⊕ W`, the ranks are not subexponential in
+the weak sense `∃ k, a k < 2 ^ k` used for condition 3(b). -/
+theorem sum_strand_not_subexp {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 5)
+    (hp : ∀ k, ((5 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 6) :
+    ¬ NotTwoPowGrowth (fun k => (a k : ℤ)) := by
+  intro ⟨k, hk⟩
+  have := sum_strand_two_pow_le h0 h1 hp hr k
+  have : ((2 : ℤ) ^ k) ≤ (a k : ℤ) := by exact_mod_cast this
+  linarith
 
 end GolodShafarevich
 
@@ -663,5 +742,94 @@ theorem segre_two_pow_le {a b : ℕ → ℕ} (ha : ∀ k, 2 ^ k ≤ a k) (hb : �
 /- The Segre product is the weight-zero part of the twisted tensor product
 `A ⊗_ψ B` (`deg V = 1`, `deg W = −1`); it is Noetherian when `A ⊗_ψ B` is, by
 `Subring.isNoetherianRing_of_retraction` (MathlibExt). -/
+
+/-! ### Spin one: clause 4 holds, yet `W` is self-dual
+
+`W = Sym² V` (spin one) carries `so(3)`, the antisymmetric `3 × 3` matrices.
+`ε` is invariant under `so(3)` (so `W` has a 3-regular volume form whose colour
+ring is the polynomial ring, Dubois-Violette §6.3), and so is the symmetric
+pairing `δ`. So clause 4 alone does not imply non-self-duality. Condition
+3(b) extended to every fundamental generator does exclude spin one: a self-dual
+`W` of rank three has the cup algebra `T(W)/(η_W)` with fibre ranks
+`c (k+2) = 3 c (k+1) − c k`, which grow exponentially, so it is not Noetherian
+(`cup_subexp_iff_eq_two`). -/
+
+section SpinOne
+
+variable {R : Type*} [CommRing R]
+
+/-- `L` lies in `so(3)`: antisymmetric (hence zero diagonal when `2` is not a
+zero divisor; we assume zero diagonal outright). -/
+def SoThree (L : Fin 3 → Fin 3 → R) : Prop :=
+  (∀ i j, L i j = -L j i) ∧ ∀ i, L i i = 0
+
+/-- `ε` is `so(3)`-invariant. -/
+theorem eps3_soThree_invariant {L : Fin 3 → Fin 3 → R} (hL : SoThree L) (i j k : Fin 3) :
+    ∑ a, (L a i * eps3 a j k + L a j * eps3 i a k + L a k * eps3 i j a) = 0 := by
+  obtain ⟨hA, hD⟩ := hL
+  have e10 := hA 1 0; have e20 := hA 2 0; have e21 := hA 2 1
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [Fin.sum_univ_three, eps3, e10, e20, e21, hD]
+
+/-- The symmetric pairing `δ` is `so(3)`-invariant: `W ≅ W*`. -/
+theorem delta_soThree_invariant {L : Fin 3 → Fin 3 → R} (hL : SoThree L) (i j : Fin 3) :
+    ∑ a, (L a i * (if a = j then 1 else 0) + L a j * (if i = a then 1 else 0)) = 0 := by
+  simp [Finset.sum_add_distrib, hL.1 j i]
+
+end SpinOne
+
+/-! ### The colour ring as a quotient of the free algebra
+
+`R⟨x₁,…,xₙ⟩ / (∂₁ w, …, ∂ₙ w)` with `∂ᵢ w = Σⱼₖ w i j k xⱼ xₖ`. For `w = ε` the
+relations are the commutators, so the colour ring is commutative on generators
+(the polynomial ring, Dubois-Violette §6.3). -/
+
+section ColourRing
+
+variable (R : Type*) [CommRing R] {m : ℕ}
+
+/-- The relations `∂ᵢ w = 0`. -/
+inductive ColourRel (w : Fin m → Fin m → Fin m → R) :
+    FreeAlgebra R (Fin m) → FreeAlgebra R (Fin m) → Prop
+  | partialRel (i : Fin m) :
+      ColourRel w (∑ j, ∑ k, w i j k • (FreeAlgebra.ι R j * FreeAlgebra.ι R k)) 0
+
+/-- The colour ring `R⟨τ(W)⟩ / (∂ᵢ w)`. -/
+abbrev ColourRing (w : Fin m → Fin m → Fin m → R) := RingQuot (ColourRel R w)
+
+variable {R}
+
+/-- The image of the `i`-th generator. -/
+def gen (w : Fin m → Fin m → Fin m → R) (i : Fin m) : ColourRing R w :=
+  RingQuot.mkAlgHom R (ColourRel R w) (FreeAlgebra.ι R i)
+
+/-- The defining relations hold in the colour ring. -/
+theorem partialRel_eq_zero (w : Fin m → Fin m → Fin m → R) (i : Fin m) :
+    ∑ j, ∑ k, w i j k • (gen w j * gen w k) = 0 := by
+  have h := RingQuot.mkAlgHom_rel R (ColourRel.partialRel (w := w) i)
+  simpa [gen, map_sum, map_smul, map_mul] using h
+
+/-- `ε` as an `R`-valued form. -/
+def epsW : Fin 3 → Fin 3 → Fin 3 → R := fun a b c => (eps3 a b c : R)
+
+/-- **For `w = ε` the generators commute** (Dubois-Violette §6.3). -/
+theorem epsW_gen_comm (j k : Fin 3) :
+    gen (epsW (R := R)) j * gen epsW k = gen epsW k * gen epsW j := by
+  have h0 := partialRel_eq_zero (epsW (R := R)) 0
+  have h1 := partialRel_eq_zero (epsW (R := R)) 1
+  have h2 := partialRel_eq_zero (epsW (R := R)) 2
+  have e : ∀ a b c, epsW (R := R) a b c = (eps3 a b c : R) := fun _ _ _ => rfl
+  simp only [Fin.sum_univ_three, e] at h0 h1 h2
+  simp [eps3] at h0 h1 h2
+  set x0 := gen (epsW (R := R)) 0
+  set x1 := gen (epsW (R := R)) 1
+  set x2 := gen (epsW (R := R)) 2
+  have h0' : x1 * x2 = x2 * x1 := by rw [← sub_eq_zero, ← h0]; module
+  have h1' : x0 * x2 = x2 * x0 := by rw [← sub_eq_zero, ← neg_eq_zero, ← h1]; module
+  have h2' : x0 * x1 = x1 * x0 := by rw [← sub_eq_zero, ← h2]; module
+  fin_cases j <;> fin_cases k
+  all_goals first | rfl | exact h0' | exact h0'.symm | exact h1' | exact h1'.symm | exact h2' | exact h2'.symm
+
+end ColourRing
 
 end QOU.BraidsAndKnots.ColourVacuumRingGrowth

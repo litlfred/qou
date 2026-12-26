@@ -731,7 +731,7 @@ theorem exists_w_of_branches {t θ Φ r d : ℚ} (hΦ0 : 0 ≤ Φ) (hd : 0 < d) 
     ∃ w : ℚ, (w ≤ Φ ∨ w ^ 2 ≤ Φ) ∧ θ ≤ t + 2 * w := by
   rcases h with h | h
   · refine ⟨Φ, Or.inl le_rfl, ?_⟩
-    have hrw : 2 * (r * Φ) / r = 2 * Φ := by field_simp
+    have hrw : 2 * (r * Φ) / r = 2 * Φ := by rw [mul_left_comm, mul_div_cancel_left₀ _ hr.ne']
     rw [hrw] at h
     linarith
   · refine ⟨max 0 ((θ - t) / 2), Or.inr ?_,

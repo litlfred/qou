@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:19:56.047063+00:00",
-  "commitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:39:54.329197+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "dynamic_range_exceeds_24_decades_flagship_and_29_decades_with_148Sm",
@@ -83,10 +83,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 45,
+  "durationMs": 5,
   "computation": "nuclear-wave12-alpha-decay-wkb-gamow",
   "scriptFile": "nuclear_wave12_alpha_decay_wkb_gamow_probe.py",
-  "scriptHash": "b6e215598fee",
+  "scriptHash": "2b9d593a05db",
   "scriptCommitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -95,9 +95,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -124,7 +123,7 @@
       "output_dps": 85,
       "quadrature_calls": 0,
       "lean_module": "QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge",
-      "elapsed_seconds": "146854046133/1000000000"
+      "elapsed_seconds": "2313560349/50000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -952,5 +951,8 @@
         "geiger_nuttall_X_Zd_inv_sqrtQ": "42.564485175784"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

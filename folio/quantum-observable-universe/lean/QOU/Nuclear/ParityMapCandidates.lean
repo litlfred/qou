@@ -119,8 +119,17 @@ theorem zD_sub_h (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : zD q - (q - q⁻¹) = 
     linear_combination this
   have h' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
   unfold zD
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  have e3 := mul_inv_cancel₀ hq2'
+  simp only [div_eq_mul_inv, inv_inv] at e3 ⊢
+  · linear_combination (-q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2
+      + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹
+      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*(q⁻¹ ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹
+      + q*q⁻¹^4*(q⁻¹ ^ 2 + 1)⁻¹ - q*q⁻¹^2 + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹) * e
+      + (q^3*q⁻¹^3*(q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ + q^3*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2
+      + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹)) * e2 + (-q^3*q⁻¹^3*(q ^ 2
+      + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q + q⁻¹)) * e3
 
 /-- `h − z_D = −z_D(q⁻¹)`: the eigenline swap moves the Markov parameter off `z_D`. -/
 theorem h_sub_zD (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : (q - q⁻¹) - zD q = -zD q⁻¹ := by
@@ -135,7 +144,12 @@ theorem h_sub_zD_ne (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0
     (q - q⁻¹) - zD q ≠ zD q := by
   intro e
   have hk : (q - q⁻¹) - 2 * zD q = -(q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-    unfold zD; field_simp; ring
+    unfold zD
+    have e := mul_inv_cancel₀ hq
+    have e2 := mul_inv_cancel₀ hq2
+    simp only [div_eq_mul_inv, mul_inv]
+    · linear_combination (2*q^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹*(q ^ 2 + 1)⁻¹ - q - q⁻¹*(q ^ 2 + 1)⁻¹
+        + q⁻¹) * e + (-q*q⁻¹*(q - q⁻¹)) * e2
   have h0 : (q - q⁻¹) - 2 * zD q = 0 := by linear_combination e
   rw [hk, div_eq_zero_iff, neg_eq_zero] at h0
   rcases h0 with h0 | h0
@@ -188,6 +202,7 @@ theorem neg_leftLine (h1 : 1 < |q|) : leftLine q⁻¹ (-s) = leftLine q s := by
     exact not_lt.mpr (inv_le_one_of_one_le₀ h1.le)
   rw [leftLine_of_not_one_lt hn, leftLine_of_one_lt h1]
   unfold Pm Pp
+  simp only [Ring.inverse_eq_inv']
   rw [inv_inv, add_comm q⁻¹ q, sub_neg_eq_add, add_comm (q⁻¹ • (1 : A)) s]
 
 end Lines
@@ -218,10 +233,11 @@ theorem flip_braid (ha : IsLetter q a) (hb : IsLetter q b) (hab : a * b * a = b 
 /-- **`ι` preserves the `H₃` relations** (an algebra automorphism of `H₃(q)`, `q` fixed). -/
 theorem iota_heckeH3Rel (H : HeckeH3Rel (q - q⁻¹) a b) :
     HeckeH3Rel (q - q⁻¹) (swap q a) (swap q b) where
-  quad_a := swap_hecke (s := a) H.quad_a
-  quad_b := swap_hecke (s := b) H.quad_b
+  quad_a := isLetter_iff_inv.mp (swap_hecke (s := a) (isLetter_iff_inv.mpr H.quad_a))
+  quad_b := isLetter_iff_inv.mp (swap_hecke (s := b) (isLetter_iff_inv.mpr H.quad_b))
   braid := by
-    have := flip_braid (q := q) H.quad_a H.quad_b H.braid
+    have := flip_braid (q := q) (isLetter_iff_inv.mpr H.quad_a)
+      (isLetter_iff_inv.mpr H.quad_b) H.braid
     simp only [swap_eq_neg_flip, neg_mul, mul_neg, neg_neg]
     rw [this]
 
@@ -232,19 +248,20 @@ theorem iota_photon (H : HeckeH3Rel (q - q⁻¹) a b) (φ : Colour K) :
       (1 + (q - q⁻¹) * (φ.phi0 + φ.phi1)) • (1 : A) +
         (photon a H.unitB (⟨(q - q⁻¹) * φ.phi01 - φ.phi0, -φ.phi1 - (q - q⁻¹) * φ.phi01,
           φ.phi01⟩ : Colour K) - 1) := by
-  simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv, swap,
+  simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv, swap, Ring.inverse_eq_inv',
     sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_sub, smul_smul]
   module
 
 /-- **Bar maps the photon family into itself, up to the scalar `1 − h(φ₀ + φ₁)`** (the letters
 `σ⁻¹` at `q⁻¹`; the colour weights are free). -/
 theorem bar_photon (H : HeckeH3Rel (q - q⁻¹) a b) (φ : Colour K) :
-    photon (flip q a) (⟨flip q b, b, (inv_letter H.quad_b).2, (inv_letter H.quad_b).1⟩ : Aˣ) φ =
+    photon (flip q a) (⟨flip q b, b, (inv_letter (isLetter_iff_inv.mpr H.quad_b)).2,
+      (inv_letter (isLetter_iff_inv.mpr H.quad_b)).1⟩ : Aˣ) φ =
       (1 - (q - q⁻¹) * (φ.phi0 + φ.phi1)) • (1 : A) +
         (photon a H.unitB (⟨φ.phi0 + (q - q⁻¹) * φ.phi01, φ.phi1 - (q - q⁻¹) * φ.phi01,
           φ.phi01⟩ : Colour K) - 1) := by
   simp only [photon, QOU.Photon.vertex, HeckeH3Rel.unitB_val, HeckeH3Rel.unitB_inv,
-    QOU.QuarkState.Helicity.flip, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
+    QOU.QuarkState.Helicity.flip, Ring.inverse_eq_inv', sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
     mul_one, smul_sub, smul_smul]
   module
 
@@ -277,7 +294,7 @@ theorem iota_not_descend {M : Type*} [AddCommGroup M] [Module K M]
   rintro ⟨φ, ha, hb⟩
   have hE : ∀ x : A, φ x = swap q x → φ (q • (1 : A) - x) = x + q⁻¹ • (1 : A) := by
     intro x hx
-    rw [map_sub, map_smul, map_one, hx]; unfold swap; module
+    rw [map_sub, map_smul, map_one, hx]; unfold swap; rw [Ring.inverse_eq_inv']; module
   have hF := congrArg φ hTL
   rw [map_mul, map_mul, hE a ha, hE b hb] at hF
   have hFv : ∀ x : A, ρ x v = q • v → ρ (x + q⁻¹ • (1 : A)) v = (q + q⁻¹) • v := by

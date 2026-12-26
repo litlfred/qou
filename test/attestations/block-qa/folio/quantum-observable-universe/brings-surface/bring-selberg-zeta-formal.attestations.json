@@ -1,0 +1,80 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-selberg-zeta-formal",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-selberg-zeta-formal"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "94d403e68c59",
+          "ts": "45335a7f28a4",
+          "lean": "5a69b874e1cc",
+          "lean_statement": "57e89731f8c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Compared italic items with BringSelbergZetaFormal.lean and QGammaTower (cPoch q a j = prod_{i<j}(1 - a q^i), qInt q n = sum_{i<n} q^i). (i) = eulerFactor_shift exactly (any comm ring). (ii): definition l_m = (m-1)! y^[m] = logTerm; m*l_m(y)=y^m for m>=1, y in I = logTerm_spec; displayed sum = sum_logTerm_eulerFactor (all m,K,q, x in I) with [K]_{q^m} = qInt (q^m) K. (iii) = systole_q with the unit hypothesis as eps*epsi=1. Statement is not stronger than Lean; Selberg/q-Pochhammer/log-coefficient readings and the K->infinity, convergence and Sarnak continuation are in the untitalicised context paragraph, framed as reading/cited/excluded. Narrative proof follows the Lean: prod_range_succ' split for (i); factorial_mul_dpow_eq_pow and dpow_mul homogeneity then sum_mul for (ii); eps+eps^-1=t then squaring with phi^2=phi+1 for (iii); each step explained.",
+        "notes": "No defects. Optional: context sentence 'so the m-th coefficient of -log E_K(x) is ...' could add 'formally' since Lean defines no log."
+      },
+      {
+        "field_hash": {
+          "md": "05245f8aa80c",
+          "ts": "45335a7f28a4",
+          "lean": "5a69b874e1cc",
+          "lean_statement": "57e89731f8c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Compared (i) with eulerFactor_shift (eulerFactor = cPoch, CommRing), (ii) with logTerm/logTerm_spec (m>=1, y in I)/logTerm_mul/sum_logTerm_eulerFactor (x in I, qInt (q^m) K), (iii) with systole_q (phi^2=phi+1, eps*epsi=1, eps^2=(2+5phi)eps-1 => eps^2+epsi^2=27+45phi). Exact match of hypotheses and formulas. Selberg product, q-Pochhammer reading, -log interpretation, K->infinity, convergence and Sarnak continuation are framed as context/not part of the statement. Narrative unfolds prod_range_succ', dpow homogeneity (dpow_mul) and factorial_mul_dpow_eq_pow, and the t^2-2 computation, matching the Lean."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "94d403e68c59",
+          "ts": "45335a7f28a4",
+          "lean": "5a69b874e1cc",
+          "lean_statement": "57e89731f8c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Sorry-free Lean over arbitrary CommRing / DividedPowers ideal: genuine product reindexing for the Euler-factor shift, divided-power log coefficient identity using Mathlib DividedPowers (factorial_mul_dpow_eq_pow, dpow_mul), and the systole trace-of-square identity by linear_combination. Hypotheses satisfiable (any Q-algebra has divided powers on any ideal; phi, eps exist in R). Content is modest but not vacuous; no True/Nonempty kernels."
+      },
+      {
+        "field_hash": {
+          "md": "05245f8aa80c",
+          "ts": "45335a7f28a4",
+          "lean": "5a69b874e1cc",
+          "lean_statement": "57e89731f8c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Lean proves genuine finite identities over an arbitrary commutative ring / divided-power ideal (product reindexing, divided-power homogeneity summed to a q-integer, unit identity); no sorry, axiom or placeholder."
+      }
+    ]
+  }
+}

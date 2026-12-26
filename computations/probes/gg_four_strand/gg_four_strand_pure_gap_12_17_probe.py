@@ -152,7 +152,8 @@ def _main() -> int:
     shortest = min(lengths) if lengths else None
     print("shortest failing length found in 12..17:", shortest)
     wb = WitnessBuilder("gg-four-strand-pure-gap-12-17", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("H4_relations_at_q0_below_1e-30", computed="1", expected="1", source="a3.check_relations")
+    wb.add_assertion("H4_relations_at_q0_below_1e-30", computed=str(int(rel < mp.mpf("1e-30"))), expected="1",
+                     source="a3.check_relations")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "via h2_one_rule (cf.Q, proton pin)",
              "description": "PROBE (bean qou-a1hh, amendment 6): pure gg words of length 12-17 at q0 on 4 strands. "
                             "Scope (a); nothing wired.",

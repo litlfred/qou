@@ -137,6 +137,7 @@ def main():
     res["A3_minimisers"] = [(r["word"], r["labels"], r["lkV"]) for r in minimisers]
     res["claims"]["A3"] = (len(minimisers) == 12 and all(len(r["word"]) == 3 and r["lkV"] == 0 for r in minimisers))
     res["allPassed"] = all(res["claims"].values())
+    res.update({"q0Anchor": "independent", "q0AnchorReason": 'Laurent polynomials in a symbolic q with z kept symbolic; q is never evaluated, so q_0 is not read'})
     Path(__file__).with_name("braid-word-doublet-least-action.witness.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("claims", "allPassed", "QL_degrees", "A2_offsets", "A3_minAction")}))
 

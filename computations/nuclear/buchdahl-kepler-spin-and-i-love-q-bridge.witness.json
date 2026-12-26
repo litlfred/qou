@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:03:25.953018+00:00",
-  "commitSha": "14806e3a0e72fed535303fa830fb214863bdd162",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:00:28.769550+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_proton_anchor",
@@ -94,10 +94,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 139,
+  "durationMs": 5,
   "computation": "buchdahl-kepler-spin-and-i-love-q-bridge",
   "scriptFile": "buchdahl_kepler_spin_and_i_love_q_probe.py",
-  "scriptHash": "d1d3772165f2",
+  "scriptHash": "c86fe66072fc",
   "scriptCommitSha": "14806e3a0e72fed535303fa830fb214863bdd162",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -106,7 +106,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -119,13 +119,13 @@
     ],
     "reproduce": "python3 -u computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py"
   },
-  "description": "Zero-fit 105/95/85-dps python-flint Arb certification (q0Anchor='proton', fitted_parameters=0, selected='none') of the Buchdahl C < 4/9 compactness ceiling & z_s < 2 surface redshift bound, first-principles Roche / Hartle-Thorne Keplerian millisecond-pulsar spin limit (PSR J1748-2446ad 716.36 Hz), direct Hartle-Thorne 1st-order I_bar_HT (PSR J0737-3039A Double Pulsar) & 2nd-order rotational quadrupole Q_bar_HT ODE, and emergent I-Love-Q universality on QOU's internal RMF + degenerate electron + Wigner-Seitz lattice crust EOS; backs Stage-T2 Lean QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge and QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge.",
+  "description": "105/95/85-dps python-flint Arb certification (q0Anchor='proton', fitted_parameters=0, selected='none') of the Buchdahl C < 4/9 compactness ceiling & z_s < 2 surface redshift bound, first-principles Roche / Hartle-Thorne Keplerian millisecond-pulsar spin limit (PSR J1748-2446ad 716.36 Hz), direct Hartle-Thorne 1st-order I_bar_HT (PSR J0737-3039A Double Pulsar) & 2nd-order rotational quadrupole Q_bar_HT ODE, and emergent I-Love-Q universality on QOU's internal RMF + degenerate electron + Wigner-Seitz lattice crust EOS; backs Stage-T2 Lean QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge and QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge.",
   "parameters": {
     "work_dps": 95,
     "flint_dps": 105,
     "tov_dps": 35,
     "output_dps": 85,
-    "duration_ms": 40257,
+    "duration_ms": 11971,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.CowlingFModeHartleThorneAndRMFCrustBridge"
   },
@@ -713,6 +713,9 @@
       "cleared_redshift_and_hartle_thorne_1st_2nd_order_identities_lt_1e-26": "max redshift resid = 0, max HT I-surface resid = 0, max HT Q-cleared resid = 0"
     }
   },
+  "caveats": [
+    "Measured inputs: uses CODATA alpha in the crust EOS; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

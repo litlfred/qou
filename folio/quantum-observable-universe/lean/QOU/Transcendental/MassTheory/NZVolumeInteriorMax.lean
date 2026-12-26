@@ -435,11 +435,11 @@ theorem glue_adjugate {ι : Type*} [Fintype ι] [DecidableEq ι]
   linarith
 
 
-/-- **Symplectic-Adjugate Column-to-Row Scalar Identity.** If `(A * Bᵀ).IsSymm`, `det B ≠ 0`,
+/-- **Symplectic-Adjugate Column-to-Row Scalar Identity.** If `(A * Bᵀ).Std.Symm`, `det B ≠ 0`,
 and an integer column vector `v` satisfies `B *ᵥ v = d • col_i(A)`, then on every angle
 assignment satisfying `Glue A B α β` we have `(d : ℝ) * β i = ∑_j (v j : ℝ) * α j`. -/
 theorem glue_scalar_of_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A B : Matrix ι ι ℤ} (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0)
+    {A B : Matrix ι ι ℤ} (hS : (A * Bᵀ).Std.Symm) (hd : B.det ≠ 0)
     {v : ι → ℤ} {d : ℤ} {i : ι} (hv : B.mulVec v = d • (fun k => A k i))
     {α β : ι → ℝ} (hg : Glue (toLin' A) (toLin' B) α β) :
     (d : ℝ) * β i = ∑ j, (v j : ℝ) * α j := by
@@ -472,17 +472,6 @@ theorem glue_scalar_of_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι]
           push_cast; ring
 
 
-/-- Real-valued version of `RaLSymplectic.sum_iz_mul`. -/
-theorem sum_iz_mul_real (a : ℕ) (p : ℤ) (h0 : 0 ≤ p) (h1 : p ≤ a)
-    (f : Fin (a + 1) → ℝ) :
-    ∑ j : Fin (a + 1), (iz ((j : ℕ) - p) : ℝ) * f j = f ⟨p.toNat, by omega⟩ := by
-  rw [Finset.sum_eq_single ⟨p.toNat, by omega⟩]
-  · simp [iz, Int.toNat_of_nonneg h0]
-  · intro j _ hj
-    have : ((j : ℕ) : ℤ) - p ≠ 0 := by
-      intro h; apply hj; ext; simp; omega
-    simp [iz, this]
-  · simp
 
 
 

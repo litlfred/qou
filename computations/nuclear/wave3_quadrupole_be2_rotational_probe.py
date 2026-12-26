@@ -965,7 +965,7 @@ def main() -> int:
     for k_chk, v_chk in checks_bool.items():
         wb.add_assertion(k_chk, 1 if v_chk else 0, 1, 0)
 
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Wrote {out_path}")
     print(
         f"Arm A (RMF + R_eq): magic {arm_A['doubly_magic_exact_spherical_count']}/6 exact, "

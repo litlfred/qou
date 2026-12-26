@@ -14,7 +14,7 @@ Archimedean step: T2 `pair42_odd_fail_explicit`
 
 namespace QOU.Mass.PairOddBound
 
-open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6
+open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6 QOU.KernelOperator
 
 /-- The bond roots as functions of `x` over `ℝ`. -/
 noncomputable def muR (x : ℝ) : ℝ := (-(2 + x) - Real.sqrt (x * (x + 4))) / 2
@@ -42,7 +42,7 @@ noncomputable def pairThreshold (x : ℝ) : ℝ :=
 `tr(P·B^{k+1}) < 0` on the `(4,2)` block. -/
 theorem pair42_odd_fail_explicit (q : ℝ) (hq : 1 < q) {k : ℕ} (he : Even k)
     (hk : pairThreshold ((q - q⁻¹) ^ 2) < k) :
-    Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) < 0 := by
+    LinearMap.trace ℝ _ (pairPrefix q q⁻¹ * kop (bondS6D2 q q⁻¹) ^ (k + 1)) < 0 := by
   /- If `μ < −1`, `|ν| ≤ 1` and `b < 0`, then `a + bμᵏ + cνᵏ < 0` for every even `k` above
   `log_{|μ|}((|a| + |c| + 1)/(−b))`. -/
   have neg_of_logb_lt {μ ν : ℝ} (a b c : ℝ) (hμ : μ < -1) (hν : |ν| ≤ 1) (hb : b < 0)
@@ -77,16 +77,16 @@ theorem pair42_odd_fail_explicit (q : ℝ) (hq : 1 < q) {k : ℕ} (he : Even k)
   have hν1' : -1 < nuR x := hν1
   have hν0' : nuR x < 0 := hν0
   have hs : muR x + nuR x = -(2 + x) := by simp only [muR, nuR]; ring
-  have ht := bondRec_of_cubic (bondCubic_S6D2 q hq0)
-    (Matrix.traceLinearMap (Fin 9) ℝ ℝ) (pairPrefix q q⁻¹)
-  set t : ℕ → ℝ := fun k => Matrix.traceLinearMap (Fin 9) ℝ ℝ
-    (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) with htdef
+  have ht := bondRec_of_cubic (bondCubic_S6D2E q hq0)
+    (LinearMap.trace ℝ (Fin 9 → ℝ)) (pairPrefix q q⁻¹)
+  set t : ℕ → ℝ := fun k => LinearMap.trace ℝ (Fin 9 → ℝ)
+    (pairPrefix q q⁻¹ * kop (bondS6D2 q q⁻¹) ^ (k + 1)) with htdef
   have h1 : t 0 = chi42_1 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply, zero_add] using pair42_trace_one q q⁻¹ hqq
+    simpa only [htdef, zero_add] using pair42_trace_one q q⁻¹ hqq
   have h2 : t 1 = chi42_2 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_two q q⁻¹ hqq
+    simpa only [htdef] using pair42_trace_two q q⁻¹ hqq
   have h3 : t 2 = chi42_3 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_three q q⁻¹ hqq
+    simpa only [htdef] using pair42_trace_three q q⁻¹ hqq
   have hcf := closed_form hs hp' ht (isUnit_iff_ne_zero.mpr (by linarith))
     (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith)) k
   simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hcf
@@ -104,8 +104,8 @@ theorem pair42_odd_fail_explicit (q : ℝ) (hq : 1 < q) {k : ℕ} (he : Even k)
   have hb : coefB x < 0 := div_neg_of_neg_of_pos hd hden
   have hνabs : |nuR x| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
   have key := neg_of_logb_lt (coefA x) (coefB x) (coefC x) hμ' hνabs hb he hk
-  have : Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) = t k := by
-    simp only [htdef, Matrix.traceLinearMap_apply]
+  have : LinearMap.trace ℝ _ (pairPrefix q q⁻¹ * kop (bondS6D2 q q⁻¹) ^ (k + 1)) = t k := by
+    simp only [htdef]
   rw [this, hcf]
   exact key
 

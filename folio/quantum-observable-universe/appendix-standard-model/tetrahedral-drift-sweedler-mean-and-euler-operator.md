@@ -10,7 +10,7 @@ every linear drift averages to zero over the tetrahedral bonds, while the second
 
 2. *Sweedler geometric mean.* Let $R$ be in addition linearly and strictly ordered, and let $M_Z, s > 0$ and $M_R = M_Z s^{14}$. Then $(M_Z s^7)^2 = M_Z M_R$, and $M_Z s^7$ is the only positive $x \in R$ with $x^2 = M_Z M_R$.
 
-3. *The Euler derivation.* On the Laurent polynomial ring $R[q, q^{-1}]$ let $\mathcal{E}_q$ be the $R$-linear map with $\mathcal{E}_q(q^n) = n\,q^n$ for $n \in \mathbb{Z}$ (the operator $q\,\partial_q$ \cite{reshetikhin-turaev1990}). Then $\mathcal{E}_q(f g) = \mathcal{E}_q(f)\,g + f\,\mathcal{E}_q(g)$ for all $f, g$. With $Q_{\mathrm{bulk}} := 2 - (q + q^{-1})$ ([discrete quantum pressure](#prop:discrete-quantum-pressure)), $h_q := q - q^{-1}$, $d_q := q + q^{-1}$, $\hbar_q := 1 - q^{-1}$ and $\overline{\hbar_q} := 1 - q$, the following hold in $R[q, q^{-1}]$:
+3. *The Euler derivation.* On the Laurent polynomial ring $R[q, q^{-1}]$ let $\mathcal{E}_q$ be the $R$-linear map with $\mathcal{E}_q(q^n) = n\,q^n$ for $n \in \mathbb{Z}$ (the operator $q\,\partial_q$). Then $\mathcal{E}_q(f g) = \mathcal{E}_q(f)\,g + f\,\mathcal{E}_q(g)$ for all $f, g$. With $Q_{\mathrm{bulk}} := 2 - (q + q^{-1})$ ([discrete quantum pressure](#prop:discrete-quantum-pressure)), $h_q := q - q^{-1}$, $d_q := q + q^{-1}$, $\hbar_q := 1 - q^{-1}$ and $\overline{\hbar_q} := 1 - q$, the following hold in $R[q, q^{-1}]$:
 $$
   \hbar_q\,\overline{\hbar_q} = Q_{\mathrm{bulk}} = -q\,\hbar_q^2,\qquad
   \mathcal{E}_q(-Q_{\mathrm{bulk}}) = h_q,\qquad

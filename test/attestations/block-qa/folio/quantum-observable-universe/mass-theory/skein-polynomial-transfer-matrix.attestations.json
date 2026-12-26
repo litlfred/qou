@@ -126,6 +126,22 @@
         "reviewed_at": "2026-12-11T16:29:57.512Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "skein-polynomial-transfer-matrix.md:11-26 vs .lean SkeinTransfer: chain_readout (row (0,1) times T_j = second row (a_i,b_i), any algebra with sigma^2=h sigma+1), readout_scale, crossingEntries_deg2, skein_transfer_matrix_product (prod of numerators q^3 a_i+(q^2+1) b_i has natDegree <= (A-1)(A+3); sum k_i = C(A,2)). Checked by hand: (a,b)T=(a(ch+d)+bc, ac+bd); one pp crossing gives (1,0), V=z; T_j are polynomials in [[h,1],[1,0]] so commute, first row = chain sigma_i X_i; span sum 2C(A,2)+3(A-1)=(A-1)(A+3). Trace factorisation itself is thm:markov-trace-factorization (uses). Compiled, axioms propext/Classical.choice/Quot.sound. Note: lean.ref bundles bounds+count only; the readout is chain_readout in the same file."
+      },
+      {
+        "field_hash": {
+          "md": "042ed5ee3e68",
+          "ts": "be42f889213a",
+          "lean": "367c78b48d03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -2,4 +2,4 @@
 
 *Conjecture. The generators, acting on the tensor powers $V_0^{\otimes n}$ of the fundamental object as the catalogue describes, satisfy the 25 relations, so $\mathcal{P}$ acts on $\bigoplus_n V_0^{\otimes n}$; and this action is faithful: an element of $\mathcal{P}$ that acts as zero on every tensor power is zero.*
 
-Two of the relations, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), are proved on the tensor powers in [the proposition](#prop:vertex-algebra-relations). Open are the remaining relations on the tensor powers and the faithfulness of the action.
+Two of the relations, observability (QUO-2) and the skein balance of a linear trace (QUO-3a), are proved in the Hecke algebra $H_n(R, q)$ in [the proposition](#prop:vertex-algebra-relations). Open are the remaining relations on the tensor powers and the faithfulness of the action.

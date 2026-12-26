@@ -79,7 +79,7 @@ bean `qou-slfm` (with upstream threads `qou-mumr`, `qou-5uj7`, `qou-jfx8`, `qou-
 -- Ref: [hawking1975] Hawking, Commun. Math. Phys. 43 (1975), 199–220.
 -- Ref: [jacobson1995] Jacobson, Phys. Rev. Lett. 75 (1995), 1260–1263.
 -- Ref: [temperley-lieb1971] Temperley & Lieb, Proc. R. Soc. Lond. A 322 (1971), 251–280.
--- Ref: [woronowicz1987] Woronowicz, Publ. RIMS 23 (1987), 117–181.
+-- Ref: [woronowicz1987-twisted-su2] Woronowicz, Publ. RIMS 23 (1987), 117–181.
 namespace QOU.GravitySpacetime.ReebLengthTimeAndLightConeEntropy
 
 open scoped BigOperators

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:16:05.951041+00:00",
-  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:59.520519+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_4d_calculus_all_five_defects_zero",
@@ -166,10 +166,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 16,
   "computation": "n28-selection-elimination-bridge",
   "scriptFile": "n28_selection_elimination_bridge_probe.py",
-  "scriptHash": "6082f10783d9",
+  "scriptHash": "cad55dfb5ee4",
   "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -180,9 +180,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -252,5 +251,8 @@
         "Classical General Relativity round-S^3 scalar curvature reference: R_GR = -3 (exact geometric limit as q -> 1)"
       ]
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

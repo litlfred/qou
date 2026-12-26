@@ -119,13 +119,28 @@ theorem trace_plus_closed (q : R) (hq : q ≠ 0) :
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
     Matrix.head_fin_const, Matrix.tail_cons]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q*(q^10*q⁻¹^5 + q^9*q⁻¹^4 - 3*q^8*q⁻¹^5 + q^8*q⁻¹^3 - 3*q^7*q⁻¹^4
+      + q^7*q⁻¹^2 + 3*q^6*q⁻¹^5 - 3*q^6*q⁻¹^3 + q^6*q⁻¹ + 3*q^5*q⁻¹^4 - 3*q^5*q⁻¹^2
+      + q^5 - 5*q^4*q⁻¹^5 + 3*q^4*q⁻¹^3 - 3*q^4*q⁻¹ - 5*q^3*q⁻¹^4 + 3*q^3*q⁻¹^2
+      + 3*q^2*q⁻¹^5 - 5*q^2*q⁻¹^3 + 3*q*q⁻¹^4 - 3*q*q⁻¹^2 - 3*q⁻¹^5 - 3*q⁻¹)) * eq0
 
 /-- Ring-valued nucleon weight ratio `(q⁻¹ · T) / (q · T) = q⁻²`: `T` cancels algebraically. -/
 theorem np_ratio_eq_inv_sq (q T : R) (hq : q ≠ 0) (hT : T ≠ 0) :
     (q⁻¹ * T) / (q * T) = (q ^ 2)⁻¹ := by
-  field_simp
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q^2*q⁻¹^4) * (mul_inv_cancel₀ hT) + (-q⁻¹^2*(q*q⁻¹ + 1)*(T*T⁻¹ - 1)) * eq0
 
 end Generic
 

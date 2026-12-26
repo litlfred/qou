@@ -23,12 +23,12 @@ import json
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 
-mp.mp.dps = 85
+WORK_DPS = 85
 ROOT = Path(__file__).resolve().parents[3]
 SM = ROOT / "computations" / "standard_model"
-QUARTER = mp.mpf(1) / 4
-OLD_RHO = mp.mpf("27.1964998258")
+OLD_RHO_STR = "27.1964998258"
 
 
 def W(name: str) -> dict:
@@ -44,6 +44,9 @@ def s(x, d=12):
 
 
 def main() -> None:
+    set_compute_dps(WORK_DPS)
+    quarter = mp.mpf(1) / 4
+    old_rho = mp.mpf(OLD_RHO_STR)
     wv = W("witten-veneziano-u1a-and-topological-susceptibility-bridge")["data"]
     q0 = mp.mpf(wv["upstream_qou_inputs_85dps"]["q0_proton_pin"])
     rho = 2 * qn(q0, 3) * qn(q0, 4) - 1
@@ -51,7 +54,7 @@ def main() -> None:
     out: dict = {
         "q0": s(q0, 40),
         "rho_current_2_q3_q4_minus_1": s(rho, 40),
-        "rho_retired_P7_witnessed": s(OLD_RHO, 15),
+        "rho_retired_P7_witnessed": s(old_rho, 15),
         "retired_P7_half_step_3_q0p1pq0inv_sq": s(half_step_3q3sq, 15),
         "retired_P7_balanced_3_q3_sq": s(3 * qn(q0, 3) ** 2, 15),
     }
@@ -68,29 +71,29 @@ def main() -> None:
     for arm, v in ls.items():
         c2 = mp.mpf(v["chi_QCD_Nf2_fourth_root_MeV_85dps"]) ** 4
         old3 = mp.mpf(v["chi_QCD_Nf3_fourth_root_MeV_85dps"])
-        rep = (c2 * I2 / I3(z, OLD_RHO)) ** QUARTER
+        rep = (c2 * I2 / I3(z, old_rho)) ** quarter
         checks.append(abs(rep / old3 - 1) < mp.mpf(10) ** -30)
-        new3 = (c2 * I2 / I3(z, rho)) ** QUARTER
+        new3 = (c2 * I2 / I3(z, rho)) ** quarter
         scr_old = mp.mpf(v["dynamical_quark_screening_chiYM_over_chi_qcd_nf3_85dps"])
         wv_rows[arm] = {
-            "chi2_14_MeV": s(c2 ** QUARTER),
+            "chi2_14_MeV": s(c2 ** quarter),
             "chi3_14_old_MeV": s(old3),
             "chi3_14_current_rho_MeV": s(new3),
             "pull_vs_Borsanyi2016_75p6pm1p8": s((new3 - mp.mpf("75.6")) / mp.mpf("1.8"), 6),
             "screening_old": s(scr_old),
-            "screening_current_rho": s(scr_old * I3(z, rho) / I3(z, OLD_RHO)),
+            "screening_current_rho": s(scr_old * I3(z, rho) / I3(z, old_rho)),
         }
     out["witten_veneziano_z_half"] = wv_rows
 
     # --- QCD axion (z = 1/2) ---
     ax = W("qcd-axion-mass-theta-potential-and-ksvz-dfsz-bridge")["data"]
     a = ax["qcd_axion_arms"]["qou_stage3F_z_half"]
-    assert mp.mpf(a["rs_ms_over_mhat_85dps"]) == OLD_RHO
+    assert mp.mpf(a["rs_ms_over_mhat_85dps"]) == old_rho
     ax_rows = {}
     for arm, v in a["arms"].items():
         m2 = mp.mpf(v["ma_fa_Nf2_ueV_1e12GeV_85dps"])
         m3_old = mp.mpf(v["ma_fa_Nf3_ueV_1e12GeV_85dps"])
-        checks.append(abs(m2 * mp.sqrt(I2 / I3(z, OLD_RHO)) / m3_old - 1) < mp.mpf(10) ** -30)
+        checks.append(abs(m2 * mp.sqrt(I2 / I3(z, old_rho)) / m3_old - 1) < mp.mpf(10) ** -30)
         m3 = m2 * mp.sqrt(I2 / I3(z, rho))
         row = {
             "ma_fa_old": s(m3_old),
@@ -105,27 +108,27 @@ def main() -> None:
 
     # --- Kaon bag / topological closure (doublet arm, z = 0.4779) ---
     bk = W("qou-kaon-bag-parameter-bk-and-topological-bridge")["data"]
-    assert mp.mpf(bk["qou_inputs_85dps"]["ms_over_mhat_QOU"]) == OLD_RHO
+    assert mp.mpf(bk["qou_inputs_85dps"]["ms_over_mhat_QOU"]) == old_rho
     bk_rows = {}
     for arm, v in bk["partB_topological_susceptibility_qou_85dps"]["unquenched_full_QCD_QOU"]["arms"].items():
         zz = mp.mpf(v["z_mu_over_md"])
         c2 = mp.mpf(v["chi_2f_MeV4_85dps"])
         old3 = mp.mpf(v["chi_3f_14_MeV_85dps"])
         J2 = (1 + zz) ** 2 / zz
-        checks.append(abs((c2 * J2 / I3(zz, OLD_RHO)) ** QUARTER / old3 - 1) < mp.mpf(10) ** -30)
+        checks.append(abs((c2 * J2 / I3(zz, old_rho)) ** quarter / old3 - 1) < mp.mpf(10) ** -30)
         bk_rows[arm] = {
             "z": s(zz, 15),
             "chi3_14_old_MeV": s(old3),
-            "chi3_14_current_rho_MeV": s((c2 * J2 / I3(zz, rho)) ** QUARTER),
+            "chi3_14_current_rho_MeV": s((c2 * J2 / I3(zz, rho)) ** quarter),
         }
     out["kaon_bag_topological"] = bk_rows
 
     # --- Strange sigma term (cloudy bag) ---
     sg = W("qou-proton-gluon-momentum-and-strange-sigma-bridge")
-    assert mp.mpf(sg["upstream_qou_inputs_85dps"]["ms_over_mhat"]) == OLD_RHO
+    assert mp.mpf(sg["upstream_qou_inputs_85dps"]["ms_over_mhat"]) == old_rho
     fK = lambda r: r / (1 + r)
     fE = lambda r: 4 * r / (2 + 4 * r)
-    kK, kE = fK(rho) / fK(OLD_RHO), fE(rho) / fE(OLD_RHO)
+    kK, kE = fK(rho) / fK(old_rho), fE(rho) / fE(old_rho)
     sg_rows = {}
     for arm, v in sg["strange_sigma_term_cbm_arms"].items():
         K = sum(mp.mpf(v[c]) for c in ("channel_Lambda_K_MeV_85dps", "channel_Sigma_K_MeV_85dps", "channel_SigmaStar_K_MeV_85dps"))

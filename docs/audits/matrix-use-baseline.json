@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 27767,
-  "literal": 1866
+  "type": 20467,
+  "literal": 1444
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -137,13 +137,6 @@
    "type": 10,
    "literal": 6
   },
-  "lean/BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
-   "type": 58,
-   "literal": 8
-  },
-  "lean/BraidKnotOctonion/ColourTwistMarkov.lean": {
-   "type": 64
-  },
   "lean/BraidKnotOctonion/CoxeterCarrierEquiv.lean": {
    "type": 2
   },
@@ -203,14 +196,10 @@
    "type": 4
   },
   "lean/BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
-   "type": 6
+   "type": 5
   },
   "lean/BraidKnotOctonion/Hoefsmit.lean": {
    "type": 5
-  },
-  "lean/BraidKnotOctonion/HydrogenCaptureWeightSpace.lean": {
-   "type": 112,
-   "literal": 13
   },
   "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
    "type": 16
@@ -373,9 +362,6 @@
   "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
    "type": 3
   },
-  "lean/BraidKnotOctonion/QuantumGLJantzen.lean": {
-   "type": 26
-  },
   "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
    "type": 20
   },
@@ -401,9 +387,6 @@
   "lean/BraidKnotOctonion/RossoJonesTorusLink.lean": {
    "type": 2
   },
-  "lean/BraidKnotOctonion/SchurWeylTrace.lean": {
-   "type": 122
-  },
   "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
    "type": 8
   },
@@ -412,9 +395,6 @@
   },
   "lean/BraidKnotOctonion/SeminormalRangeTop.lean": {
    "type": 9
-  },
-  "lean/BraidKnotOctonion/SeminormalSimpleSpectrum.lean": {
-   "type": 1
   },
   "lean/BraidKnotOctonion/SkeinFromHecke.lean": {
    "type": 7,
@@ -459,10 +439,6 @@
   "lean/BraidKnotOctonion/TensorMarkovModel.lean": {
    "type": 32
   },
-  "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
-   "type": 94,
-   "literal": 4
-  },
   "lean/BraidKnotOctonion/TensorTemperleyLieb.lean": {
    "type": 13
   },
@@ -470,7 +446,7 @@
    "type": 14
   },
   "lean/BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean": {
-   "type": 17
+   "type": 16
   },
   "lean/BraidKnotOctonion/TorusKnotPages.lean": {
    "type": 4
@@ -619,7 +595,7 @@
    "type": 1
   },
   "lean/HeckeTemperleyLieb/H4YoungChannelCert.lean": {
-   "type": 19,
+   "type": 17,
    "literal": 6
   },
   "lean/HeckeTemperleyLieb/HalfTwistTwoDimBlock.lean": {
@@ -639,7 +615,7 @@
    "type": 7
   },
   "lean/HeckeTemperleyLieb/HeckeEigenSplit.lean": {
-   "type": 15
+   "type": 13
   },
   "lean/HeckeTemperleyLieb/HeckeH2TraceForm.lean": {
    "type": 2
@@ -651,7 +627,7 @@
    "type": 23
   },
   "lean/HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean": {
-   "type": 12
+   "type": 11
   },
   "lean/HeckeTemperleyLieb/HeckeH3Wedderburn.lean": {
    "type": 17
@@ -709,7 +685,7 @@
    "type": 3
   },
   "lean/HeckeTemperleyLieb/HeckeWedderburn3.lean": {
-   "type": 5
+   "type": 4
   },
   "lean/HeckeTemperleyLieb/HeckeWedderburnData3.lean": {
    "type": 20
@@ -760,7 +736,7 @@
    "type": 9
   },
   "lean/HeckeTemperleyLieb/Orbit3Braid.lean": {
-   "type": 13
+   "type": 12
   },
   "lean/HeckeTemperleyLieb/Orbit6Braid.lean": {
    "type": 14
@@ -1061,19 +1037,16 @@
    "type": 13
   },
   "lean/MathlibExt/RankMinor.lean": {
-   "type": 13
+   "type": 11
   },
   "lean/MathlibExt/RegTraceGramBasisChange.lean": {
    "type": 10
-  },
-  "lean/MathlibExt/RegTraceGramNondegenerate.lean": {
-   "type": 3
   },
   "lean/MathlibExt/RegTraceGramProduct.lean": {
    "type": 13
   },
   "lean/MathlibExt/RegTraceMatrix.lean": {
-   "type": 35
+   "type": 28
   },
   "lean/MathlibExt/RepresentationTheory/SymFiveStandard.lean": {
    "type": 27,
@@ -1136,7 +1109,7 @@
    "type": 39
   },
   "lean/MathlibExt/WeightedTraceGram.lean": {
-   "type": 25
+   "type": 24
   },
   "lean/MathlibExt/WronskianHeight.lean": {
    "type": 12
@@ -1156,7 +1129,7 @@
    "type": 1
   },
   "lean/QCalculus/GaroufalidisWheelerSlash.lean": {
-   "type": 23
+   "type": 22
   },
   "lean/QOU/BraidsAndKnots/AdjointTorsionSaddlePrefactors.lean": {
    "type": 10,
@@ -1176,12 +1149,8 @@
    "type": 2
   },
   "lean/QOU/BraidsAndKnots/BurauB3Faithful.lean": {
-   "type": 60,
+   "type": 56,
    "literal": 5
-  },
-  "lean/QOU/BraidsAndKnots/CapturePlacement.lean": {
-   "type": 13,
-   "literal": 3
   },
   "lean/QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
    "type": 2
@@ -1267,10 +1236,6 @@
    "type": 15,
    "literal": 2
   },
-  "lean/QOU/BraidsAndKnots/HydrogenCaptureFactorisation.lean": {
-   "type": 62,
-   "literal": 44
-  },
   "lean/QOU/BraidsAndKnots/IsospinMurphyOctet.lean": {
    "type": 2
   },
@@ -1307,10 +1272,6 @@
   "lean/QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
    "type": 35,
    "literal": 1
-  },
-  "lean/QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "type": 209,
-   "literal": 2
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "type": 24,
@@ -1414,7 +1375,7 @@
    "literal": 7
   },
   "lean/QOU/BringsSurface/BringConeTwoIAction.lean": {
-   "type": 18,
+   "type": 17,
    "literal": 1
   },
   "lean/QOU/BringsSurface/BringGraphRamanujan.lean": {
@@ -1540,10 +1501,6 @@
   "lean/QOU/Confinement/CentralElement.lean": {
    "type": 3
   },
-  "lean/QOU/Confinement/ChargedCurrentW.lean": {
-   "type": 46,
-   "literal": 16
-  },
   "lean/QOU/Confinement/CollisionSDPStructure.lean": {
    "type": 64
   },
@@ -1588,10 +1545,6 @@
   "lean/QOU/Confinement/GramQuotientDetD.lean": {
    "type": 3
   },
-  "lean/QOU/Confinement/IsospinRaisingRoundTrip.lean": {
-   "type": 60,
-   "literal": 11
-  },
   "lean/QOU/Confinement/LeptonStrandPremise.lean": {
    "type": 33,
    "literal": 8
@@ -1604,10 +1557,6 @@
   },
   "lean/QOU/Confinement/NucleonPhotonColourWeights.lean": {
    "type": 10
-  },
-  "lean/QOU/Confinement/NucleonStateWeightedSelection.lean": {
-   "type": 68,
-   "literal": 12
   },
   "lean/QOU/Confinement/OverStrandWeight.lean": {
    "type": 22,
@@ -1655,10 +1604,6 @@
    "type": 2,
    "literal": 4
   },
-  "lean/QOU/Confinement/T35WeakVertexTrace.lean": {
-   "type": 4,
-   "literal": 1
-  },
   "lean/QOU/Confinement/TPlusChargedCurrentElement.lean": {
    "type": 20,
    "literal": 7
@@ -1666,14 +1611,6 @@
   "lean/QOU/Confinement/ThreeStrandLadderCharacter.lean": {
    "type": 8,
    "literal": 5
-  },
-  "lean/QOU/Confinement/YukawaStrandOrder.lean": {
-   "type": 35,
-   "literal": 4
-  },
-  "lean/QOU/Confinement/YukawaTypeStrength.lean": {
-   "type": 19,
-   "literal": 1
   },
   "lean/QOU/Confinement/YukawaVacuumPairing.lean": {
    "type": 26,
@@ -1754,43 +1691,8 @@
   "lean/QOU/Core/GeometricDepletion.lean": {
    "type": 2
   },
-  "lean/QOU/Core/HeckeBlockBondCubicY2111.lean": {
-   "type": 154,
-   "literal": 4
-  },
-  "lean/QOU/Core/HeckeBlockBondCubicY221.lean": {
-   "type": 226,
-   "literal": 4
-  },
-  "lean/QOU/Core/HeckeBlockBondCubicY311.lean": {
-   "type": 359,
-   "literal": 4
-  },
-  "lean/QOU/Core/HeckeBlockHoefsmitOrth42.lean": {
-   "type": 819,
-   "literal": 5
-  },
-  "lean/QOU/Core/HeckeBlockPairTraces.lean": {
-   "type": 23
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke32.lean": {
-   "type": 441,
-   "literal": 10
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke33.lean": {
-   "type": 544,
-   "literal": 12
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke41.lean": {
-   "type": 297,
-   "literal": 10
-  },
-  "lean/QOU/Core/HeckeBlockTLHecke51.lean": {
-   "type": 544,
-   "literal": 12
-  },
   "lean/QOU/Core/HeckeDiracCovarianceObstructions.lean": {
-   "type": 6
+   "type": 5
   },
   "lean/QOU/Core/InterfaceVertexArity.lean": {
    "type": 21,
@@ -1823,7 +1725,7 @@
    "type": 15
   },
   "lean/QOU/Core/MobiusDivisionRing.lean": {
-   "type": 20,
+   "type": 19,
    "literal": 5
   },
   "lean/QOU/Core/NSymSlotDerivation.lean": {
@@ -1918,10 +1820,6 @@
   },
   "lean/QOU/EightfoldWay/FureyIdealTowerTest.lean": {
    "type": 18
-  },
-  "lean/QOU/EightfoldWay/HyperchargeUniqueness.lean": {
-   "type": 135,
-   "literal": 6
   },
   "lean/QOU/EightfoldWay/MesonOctetTracelessSplit.lean": {
    "type": 25
@@ -2062,7 +1960,7 @@
    "type": 1
   },
   "lean/QOU/MassTheory/Backing/WedderburnAsNoncommFourier.lean": {
-   "type": 8
+   "type": 5
   },
   "lean/QOU/MassTheory/Backing/Wigner2Coefficient.lean": {
    "type": 2
@@ -2074,18 +1972,6 @@
   "lean/QOU/MassTheory/BondCubicTL6.lean": {
    "type": 51,
    "literal": 30
-  },
-  "lean/QOU/MassTheory/BondCubicY2111Poly.lean": {
-   "type": 30,
-   "literal": 9
-  },
-  "lean/QOU/MassTheory/BondCubicY221Poly.lean": {
-   "type": 30,
-   "literal": 9
-  },
-  "lean/QOU/MassTheory/BondCubicY311Poly.lean": {
-   "type": 66,
-   "literal": 9
   },
   "lean/QOU/MassTheory/BorromeanNormalForm.lean": {
    "type": 6,
@@ -2130,7 +2016,7 @@
    "type": 12
   },
   "lean/QOU/MassTheory/DeltaNPMatrixIdentity.lean": {
-   "type": 26
+   "type": 22
   },
   "lean/QOU/MassTheory/DiagonalInsertionExpansionCommRing.lean": {
    "type": 13,
@@ -2155,9 +2041,6 @@
   },
   "lean/QOU/MassTheory/FlipSymmetryAtOneBridge.lean": {
    "type": 10
-  },
-  "lean/QOU/MassTheory/FlipSymmetryGenInverse.lean": {
-   "type": 5
   },
   "lean/QOU/MassTheory/FormCTwoLoopChannelShare.lean": {
    "type": 4
@@ -2205,9 +2088,6 @@
    "type": 11,
    "literal": 2
   },
-  "lean/QOU/MassTheory/HeckePairTraces.lean": {
-   "type": 35
-  },
   "lean/QOU/MassTheory/HeckeRep.lean": {
    "type": 20
   },
@@ -2223,7 +2103,7 @@
    "literal": 2
   },
   "lean/QOU/MassTheory/HolonomyConnectionSplit.lean": {
-   "type": 12
+   "type": 8
   },
   "lean/QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "type": 44,
@@ -2255,9 +2135,6 @@
   },
   "lean/QOU/MassTheory/MTower/ContactSpectralFunctional.lean": {
    "type": 6
-  },
-  "lean/QOU/MassTheory/MTower/CumulantH3.lean": {
-   "type": 2
   },
   "lean/QOU/MassTheory/MTower/Cushion.lean": {
    "type": 13
@@ -2321,9 +2198,6 @@
   "lean/QOU/MassTheory/NormalisedLagrangian.lean": {
    "type": 20
   },
-  "lean/QOU/MassTheory/NucleonAetherLink.lean": {
-   "type": 1
-  },
   "lean/QOU/MassTheory/NucleonDiracVanishesAtOne.lean": {
    "type": 14,
    "literal": 3
@@ -2338,22 +2212,8 @@
   "lean/QOU/MassTheory/OwnSectorFromWeightGrading.lean": {
    "type": 4
   },
-  "lean/QOU/MassTheory/PairCharsTL6.lean": {
-   "type": 586,
-   "literal": 10
-  },
-  "lean/QOU/MassTheory/PairOddBound.lean": {
-   "type": 8
-  },
-  "lean/QOU/MassTheory/PairOddWindow.lean": {
-   "type": 8
-  },
   "lean/QOU/MassTheory/PhotonBarClosure.lean": {
    "type": 3
-  },
-  "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
-   "type": 52,
-   "literal": 10
   },
   "lean/QOU/MassTheory/PhotonTraceLemmas.lean": {
    "type": 10
@@ -2387,10 +2247,6 @@
   "lean/QOU/MassTheory/ReebPnMagnitude.lean": {
    "type": 36,
    "literal": 2
-  },
-  "lean/QOU/MassTheory/RossoJonesH4.lean": {
-   "type": 55,
-   "literal": 7
   },
   "lean/QOU/MassTheory/StaticChargeTermNP.lean": {
    "type": 9
@@ -2429,7 +2285,7 @@
    "literal": 4
   },
   "lean/QOU/MassTheory/TripleCollisionResidueConstant.lean": {
-   "type": 55
+   "type": 54
   },
   "lean/QOU/MassTheory/VertexLocalTauModel.lean": {
    "type": 9,
@@ -2443,10 +2299,6 @@
   },
   "lean/QOU/MassTheory/YoungIdempotent.lean": {
    "type": 3
-  },
-  "lean/QOU/MassTheory/YoungTL6.lean": {
-   "type": 832,
-   "literal": 7
   },
   "lean/QOU/MassTheory/beta_decay_transfer_matrix.lean": {
    "type": 13
@@ -2607,9 +2459,6 @@
   "lean/QOU/Nuclear/MarkovLensBernoulliTwist.lean": {
    "type": 5
   },
-  "lean/QOU/Nuclear/NPBoundElectronMarkovRatios.lean": {
-   "type": 1
-  },
   "lean/QOU/Nuclear/NPSplittingSignOrientation.lean": {
    "type": 14,
    "literal": 2
@@ -2644,10 +2493,6 @@
   "lean/QOU/Nuclear/NucleonSpectralVariety.lean": {
    "type": 14
   },
-  "lean/QOU/Nuclear/NucleonSplitFourStrand.lean": {
-   "type": 99,
-   "literal": 114
-  },
   "lean/QOU/Nuclear/NucleonSplitFullTower.lean": {
    "type": 25,
    "literal": 2
@@ -2669,7 +2514,7 @@
    "type": 197
   },
   "lean/QOU/Nuclear/PairReadoutTensorReduction.lean": {
-   "type": 61
+   "type": 43
   },
   "lean/QOU/Nuclear/PairingSeesCommutator.lean": {
    "type": 9,
@@ -2724,10 +2569,6 @@
   "lean/QOU/Nuclear/TensorCouplingCannotUnbindSinglet.lean": {
    "type": 16,
    "literal": 6
-  },
-  "lean/QOU/Nuclear/TermCompletenessClebschGordan.lean": {
-   "type": 199,
-   "literal": 10
   },
   "lean/QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
    "type": 48
@@ -2795,10 +2636,6 @@
    "type": 25,
    "literal": 16
   },
-  "lean/QOU/Observations/CrystalPhotonCollision.lean": {
-   "type": 87,
-   "literal": 2
-  },
   "lean/QOU/Observations/ElectronUnitSplit.lean": {
    "type": 1
   },
@@ -2850,9 +2687,6 @@
   "lean/QOU/Observations/MesonElectronMassCoincidence.lean": {
    "type": 3
   },
-  "lean/QOU/Observations/QCltMarkovJonesRootPath.lean": {
-   "type": 2
-  },
   "lean/QOU/Observations/RingMassLinkingThreeStrand.lean": {
    "type": 4,
    "literal": 5
@@ -2870,13 +2704,6 @@
   },
   "lean/QOU/QuantumGroup/PodlesSpinorModule.lean": {
    "type": 15
-  },
-  "lean/QOU/StandardModel/AntiparticleCPImageMass.lean": {
-   "type": 23
-  },
-  "lean/QOU/StandardModel/AntiparticleDualWeightTrace.lean": {
-   "type": 80,
-   "literal": 13
   },
   "lean/QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
    "type": 100,
@@ -2905,18 +2732,6 @@
   "lean/QOU/StandardModel/ColourObstruction.lean": {
    "type": 10,
    "literal": 2
-  },
-  "lean/QOU/StandardModel/ColourOnSingleFibreThreeStrands.lean": {
-   "type": 197,
-   "literal": 6
-  },
-  "lean/QOU/StandardModel/ColourSingletFramingPhase.lean": {
-   "type": 83,
-   "literal": 16
-  },
-  "lean/QOU/StandardModel/ColourTripletCommutant.lean": {
-   "type": 107,
-   "literal": 5
   },
   "lean/QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
    "type": 5
@@ -2948,10 +2763,6 @@
    "type": 57,
    "literal": 7
   },
-  "lean/QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
-   "type": 95,
-   "literal": 9
-  },
   "lean/QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "type": 8,
    "literal": 2
@@ -2975,7 +2786,7 @@
    "type": 27
   },
   "lean/QOU/StandardModel/PhotonAssertions.lean": {
-   "type": 27,
+   "type": 26,
    "literal": 3
   },
   "lean/QOU/StandardModel/PhotonElectronTrace.lean": {
@@ -3002,9 +2813,6 @@
   "lean/QOU/StandardModel/SpinorMinkowski.lean": {
    "type": 29,
    "literal": 3
-  },
-  "lean/QOU/StandardModel/Su3StructureConstants.lean": {
-   "type": 9
   },
   "lean/QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean": {
    "type": 36
@@ -3254,18 +3062,6 @@
   "lean/QOU/Transcendental/MassTheory/GammaGammaStageLadder/TracePowEqTwoCos.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal/HeckePairAllOddFailWindow.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal/HeckePairOddFailExplicit.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/HeckePairTracesReal/OrthPairOddFailExplicit.lean": {
-   "type": 1
-  },
   "lean/QOU/Transcendental/MassTheory/HyperbolicManifoldVolume/FundamentalDomainVolume.lean": {
    "type": 1
   },
@@ -3353,10 +3149,10 @@
    "type": 3
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {
-   "type": 5
+   "type": 4
   },
   "lean/QOU/Transcendental/MassTheory/KohnoThm128.lean": {
-   "type": 28
+   "type": 5
   },
   "lean/QOU/Transcendental/MassTheory/KohnoTwoPoint.lean": {
    "type": 33
@@ -3383,12 +3179,6 @@
    "type": 4
   },
   "lean/QOU/Transcendental/MassTheory/OrthoschemeRotation/DetRotL.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/PairOddBoundReal.lean": {
-   "type": 8
-  },
-  "lean/QOU/Transcendental/MassTheory/PairOddWindowReal.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/MassTheory/RingMassLinkingThreeStrand/HasDerivAtGenR.lean": {
@@ -3476,7 +3266,7 @@
    "type": 18
   },
   "lean/ToricConicOpt/NuclearChamberGS.lean": {
-   "type": 13
+   "type": 11
   },
   "lean/ToricConicOpt/SDPDuality.lean": {
    "type": 25
@@ -3492,10 +3282,6 @@
   },
   "lean/TwistedFrobeniusHopf/TwistedAmbidextrousAdjunction.lean": {
    "type": 35
-  },
-  "lean/TwistedFrobeniusHopf/frobenius_gram_matrix.lean": {
-   "type": 5,
-   "literal": 1
   },
   "lifting-and-descent/descent-lemma.lean": {
    "type": 2
@@ -3616,7 +3402,7 @@
   "quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean": {
    "type": 12
   },
-  "quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean": {
+  "q-geometry/high-energy-impact-folding-rebound.lean": {
    "type": 6
   },
   "knots-particles-confinement/qem-cartan-line-projection.lean": {
@@ -3628,7 +3414,7 @@
   "quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean": {
    "type": 3
   },
-  "quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
+  "q-geometry/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
    "type": 3
   },
   "quantum-observable-universes/fiber-adjoint-involution.lean": {
@@ -3721,6 +3507,13 @@
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadHolds.lean": {
    "type": 3
+  },
+  "lean/QOU/Core/KohnoThm128Tq.lean": {
+   "type": 10
+  },
+  "lean/QOU/Transcendental/Representations/SU2Group.lean": {
+   "literal": 1,
+   "type": 22
   }
  }
 }

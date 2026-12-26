@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([Definition](#def:quantum-observable-universe)) with aether parameter $q$ ([Definition](#def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#def:q-hodge-star)).
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([Definition](#def:quantum-observable-universe)) with aether deformation parameter $q$ ([Definition](#def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#def:q-hodge-star)).
 
 Let $\varrho \colon S^1 \to \tau(A)$ be a smooth closed curve (a knot embedding) and let $\mathfrak{m}(\varrho)$ denote the categorical mass ([Definition](#def:mass-identity)).
 
@@ -26,7 +26,7 @@ Assume the two kernel reductions of [the Frobenius--Hopf kernel lemma](#lem:mobi
 - **(N) Normalisation.** At $q = 1$ the trace normalisation and the line-element factor $\lVert d\varrho/ds \wedge_q d\varrho/dt \rVert$ together contribute $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$. The wedge factor alone is not $\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$, so this is a separate hypothesis.
 - **(L) Limit under the integral.** As $q \to 1$, $E_{\mathrm{cat}}(\varrho)$ tends to the double integral over $S^1 \times S^1$ of the limiting two-point integrand, that is, the limit $q \to 1$ may be taken under the integral.
 
-Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a topological normalization:
+Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a factor and an additive constant:
 
 $$
   \lim_{q \to 1} E_{\mathrm{cat}}(\varrho)
@@ -34,17 +34,6 @@ $$
   \frac{1}{4} E(\varrho)
   +  \text{const}.
 $$
-
-The additive constant is not determined by the construction. Shifting
-$E_{\mathrm{cat}}$ by any real $a$ shifts $\text{const}$ by $a$ while
-preserving both the Möbius invariance of $E_{\mathrm{cat}}$ and the relation
-itself, so every real value of $\text{const}$ is realised and no single value
-holds across instances. Reading $\text{const}$ as a topological
-normalisation, a quantity determined by the knot type of $\varrho$ alone,
-requires further structure fixing the additive zero of $E_{\mathrm{cat}}$,
-which the definition above does not supply. What is established here is the
-*shape* of the classical limit: the categorical energy is an affine function of
-the classical Möbius energy with slope $1/4$.
 
 Here $E(\varrho)$ is the classical Möbius energy
 

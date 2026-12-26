@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 # QOU.ArchimedeanUniverse.brings_euler_characteristic
 
 Content block
-[`lem:brings-euler-characteristic`](../../../quantum-observable-universe/brings-surface/brings-euler-characteristic.md):
+[`lem:brings-euler-characteristic`](../../../quantum-observable-universe/q-geometry/brings-euler-characteristic.md):
 *Bring's surface `Σ₄` has topological Euler characteristic
 `χ_eu(Σ₄) = 2 − 2g(Σ₄) = 2 − 8 = −6`.  Equivalently, in the Hodge
 decomposition of its Hochschild homology (HKR) one has `dim HH₀(Σ₄) = 2`
@@ -84,7 +84,7 @@ def arithmeticGenus (C : SmoothCompleteIntersectionCurve) : ℕ :=
 
 /-- General adjunction relation: whenever `deg K_C ≥ −2` is even,
     `2g(C) − 2 = deg K_C` and `χ_eu(C) = 2 − 2g(C)`. -/
--- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
+-- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
 theorem adjunction_genus_and_euler (C : SmoothCompleteIntersectionCurve)
     (h_low : -2 ≤ C.canonicalDegree) (h_even : 2 ∣ C.canonicalDegree) :
     2 * (C.arithmeticGenus : ℤ) - 2 = C.canonicalDegree ∧
@@ -97,7 +97,7 @@ end SmoothCompleteIntersectionCurve
 
 /-- **Bring's curve `Σ₄ ⊂ ℙ⁴`** as the smooth complete intersection of the first
     three homogeneous power sums of multidegree `(1, 2, 3)` in `ℙ⁴`. -/
--- Ref: [leitner2026] brings-surface/brings-surface-def.md
+-- Ref: [leitner2026] q-geometry/brings-surface-def.md
 def bringsCompleteIntersection : SmoothCompleteIntersectionCurve where
   ambientDim := 4
   degrees := [1, 2, 3]
@@ -107,7 +107,7 @@ def bringsCompleteIntersection : SmoothCompleteIntersectionCurve where
 /-- **Adjunction invariants of Bring's surface** derived from `(1, 2, 3)` in `ℙ⁴`:
     `deg(Σ₄) = 6`, canonical twist `k = 1`, `deg K_{Σ₄} = 6`, `g(Σ₄) = 4`,
     `χ_eu(Σ₄) = −6`, and `deg T_{Σ₄} = −6`. -/
--- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
+-- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
 theorem brings_adjunction_invariants :
     bringsCompleteIntersection.intersectionDegree = 6 ∧
     bringsCompleteIntersection.canonicalTwist = 1 ∧
@@ -160,7 +160,7 @@ theorem finrank_curveHochschildSpace (K : Type*) [CommRing K] [Nontrivial K] (g 
 /-- **HKR dimension identity**: for every `k : Fin 3` (`n = k − 1 ∈ {−1, 0, 1}`),
     `Module.finrank K (CurveHochschildSpace K g k)` equals the HKR Hodge sum
     `hkrHochschildDim g k` built from `(h^{0,0}, h^{1,0}, h^{0,1}, h^{1,1}) = (1, g, g, 1)`. -/
--- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
+-- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
 theorem hkr_finrank_eq_hodge_sum (K : Type*) [Field K] (g : ℕ) (k : Fin 3) :
     Module.finrank K (CurveHochschildSpace K g k) = hkrHochschildDim g k := by
   rw [finrank_curveHochschildSpace]
@@ -183,7 +183,7 @@ noncomputable def curveHochschildBasis (K : Type*) [Semiring K] (g : ℕ) (k : F
     `curveHochschildBasis K g k`, not `Module.finrank`, which is defined through
     `Cardinal` and reaches Zorn's lemma (bean qou-wb9b).
     `finrank_curveHochschildSpace_eq_card` relates the two. -/
-def hochschildEulerChar (K : Type*) [Field K] (g : ℕ) : ℤ :=
+def hochschildEulerChar (K : Type*) [CommRing K] (g : ℕ) : ℤ :=
   ∑ k : Fin 3,
     hochschildDegreeSign k * (Fintype.card (Fin (hochschildRank g k)) : ℤ)
 
@@ -197,7 +197,7 @@ theorem finrank_curveHochschildSpace_eq_card (K : Type*) [Ring K] [StrongRankCon
 
 /-- **HKR Euler-characteristic formula** for any genus `g`:
     `∑_{n=−1}^1 (−1)^n dim_K HH_n(Σ_g) = −g + 2 − g = 2 − 2g`. -/
--- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
+-- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
 theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
     hochschildEulerChar K g = 2 - 2 * (g : ℤ) := by
   have hcard : ∀ n : ℕ, Fintype.card (Fin n) = n := fun n => by convert Fintype.card_fin n
@@ -212,7 +212,7 @@ theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
     decomposition of its Hochschild homology over a field `K`,
     `dim_K HH_{-1}(Σ₄) = 4`, `dim_K HH_0(Σ₄) = 2`, `dim_K HH_1(Σ₄) = 4`, and
     the alternating Hochschild Euler sum equals `−6`. -/
--- Ref: [leitner2026] brings-surface/brings-euler-characteristic.md
+-- Ref: [leitner2026] q-geometry/brings-euler-characteristic.md
 theorem brings_euler_characteristic (K : Type*) [Field K] :
     let g := bringsCompleteIntersection.arithmeticGenus
     g = 4 ∧
@@ -271,14 +271,14 @@ end BringsEulerCharacteristicContext
 variable {R : Type*} [CommRing R]
 
 /-- Alternating cohomology super-trace equals `2 − 2g` for every `q`. -/
--- Ref: [leitner2026] quantum-observable-universe/brings-surface/brings-euler-characteristic.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/brings-euler-characteristic.md
 theorem categorical_trace_eq_euler [ctx : BringsEulerCharacteristicContext R] (q : R) :
     BringsEulerCharacteristicContext.categoricalTrace (R := R) q = 2 - 2 * (ctx.g : R) := by
   unfold BringsEulerCharacteristicContext.categoricalTrace BringsEulerCharacteristicContext.qdimUnit
   ring
 
 /-- `q`-independence of the alternating cohomology super-trace. -/
--- Ref: [leitner2026] quantum-observable-universe/brings-surface/brings-euler-characteristic.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/brings-euler-characteristic.md
 theorem categorical_trace_q_independent
     [ctx : BringsEulerCharacteristicContext R] (q q' : R) :
     BringsEulerCharacteristicContext.categoricalTrace (R := R) q
@@ -286,7 +286,7 @@ theorem categorical_trace_q_independent
   rw [categorical_trace_eq_euler, categorical_trace_eq_euler]
 
 /-- Alternating cohomology super-trace evaluates to `−6` at `g = 4`. -/
--- Ref: [leitner2026] quantum-observable-universe/brings-surface/brings-euler-characteristic.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/brings-euler-characteristic.md
 theorem categorical_trace_eq_neg_six
     [ctx : BringsEulerCharacteristicContext R] (q : R) :
     BringsEulerCharacteristicContext.categoricalTrace (R := R) q = -6 := by
@@ -294,7 +294,7 @@ theorem categorical_trace_eq_neg_six
   norm_num
 
 /-- Specialisation at `q₀` agrees with `chi_A = −6` in `R`. -/
--- Ref: [leitner2026] quantum-observable-universe/brings-surface/brings-euler-characteristic.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/brings-euler-characteristic.md
 theorem quantum_dimension_recovers_chi [ctx : BringsEulerCharacteristicContext R] :
     BringsEulerCharacteristicContext.categoricalTrace (R := R) ctx.q0
       = ((BringsEulerCharacteristicContext.chi_A (R := R) : ℤ) : R) := by

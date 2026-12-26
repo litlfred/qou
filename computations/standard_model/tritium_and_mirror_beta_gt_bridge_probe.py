@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-5: Zero-Fit Tritium (3H -> 3He) & T = 1/2 Mirror Beta-Decay
+Gap #9 Wave-5: Tritium (3H -> 3He) & T = 1/2 Mirror Beta-Decay
 Gamow-Teller Bridge Probe.
+
+Measured inputs (tier-1 remedy #25, owner ruling 2026-12-25): the published tritium half-life
+(arm `qou_D_only_CloudyBag_gA_AME_f`) uses the phase-space factor f of the measured AME
+Q_beta(3H), not a Pathway A1 Q_beta; the "A1" Q arms also take dB3 = measured Delta m_np -
+measured Q (rows F25/F30, External input). The published value is not zero-fit.
 
 Unifies six merged zero-fit QOU electroweak and nuclear closures at 115/85-dps
 precision (`python-flint` Arb balls + `flint.acb.integral` + `mpmath` scoped
@@ -393,7 +398,7 @@ def main() -> None:
                 Ft_bar_3A_wein,
                 f_rad_exp,
                 fA_over_fV_3H,
-                "Zero-fit Hall-Post D-state only (-4.962%) + Cloudy Bag g_A (0 MEC)",
+                "Published arm: Hall-Post D-state only (-4.962%) + Cloudy Bag g_A (0 MEC) with AME-Q_beta phase space f (measured Q_beta, F25/F30 External input)",
             ),
             "qou_D_plus_Delta1232_MEC_hq_CloudyBag_AME_f": eval_tritium_arm(
                 "qou_D_plus_Delta1232_MEC_hq_CloudyBag_AME_f",
@@ -636,10 +641,10 @@ def main() -> None:
             output_dir=REPO_ROOT / "computations" / "standard_model",
         )
         wb.set_description(
-            "Zero-fit tritium (3H -> 3He) & six-member doubly-magic +- 1 T = 1/2 "
+            "Tritium (3H -> 3He) & six-member doubly-magic +- 1 T = 1/2 "
             "mirror beta-decay Gamow-Teller bridge uniting Pathway A1 Delta m_np, "
             "custodial G_F, Bring-curve |V_ud|, retired-F8 Delta_R^V, Cloudy Bag g_A, "
-            "and Hall-Post D-state + Delta(1232) pion-MEC at 115/85-dps."
+            "and Hall-Post D-state + Delta(1232) pion-MEC at 115/85-dps; published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25)."
         )
         wb.set_output_dps(OUT_DPS)
         wb.add_parameter("q0_proton_80dps", fmt(q0_proton, 80))
@@ -649,6 +654,7 @@ def main() -> None:
         wb.add_parameter("g_A_cloudy_bag_borromean_m3", fmt(g_A_cb, 15))
         wb.add_parameter("fitted_parameters", 0)
         wb.add_parameter("selected", "none")
+        wb.add_parameter("measured_inputs", "published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25)")
 
         wb.add_assertion(
             "stage_t2_symbolic_identities_exact_zero",
@@ -710,7 +716,7 @@ def main() -> None:
             "12.32",
             "0.06",
             "yr",
-            "Zero-fit Hall-Post D-state + Cloudy Bag g_A half-life (12.345 yr, +0.20%) vs 12.32(2) yr",
+            "Hall-Post D-state + Cloudy Bag g_A half-life with AME-Q_beta phase space (12.345 yr, +0.20%) vs 12.32(2) yr",
         )
         wb.add_assertion(
             "tritium_D_plus_MEC_CloudyBag_Thalf_within_3p5pct_12p32yr",

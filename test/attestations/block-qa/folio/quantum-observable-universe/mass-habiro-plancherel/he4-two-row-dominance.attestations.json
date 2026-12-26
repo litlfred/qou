@@ -163,6 +163,22 @@
         "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
         "evidence": "he4_trace_eq_two_row_sum, he4_weight_isUnit in mass-theory/he4-two-row-dominance.lean, from markov_trace_eq_sum_rows_le",
         "notes": "Same statement for every element of H_12(q) over a commutative ring with q and 1-q^m units at z=q^3/(q^2+1). Same route: the parameter is level 2, the first box of row 3 gives the zero factor, all factors are units for at most two rows. The numerical table is outside the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "280823813b2e",
+          "ts": "3a51162a9259",
+          "lean": "15151c0576ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [

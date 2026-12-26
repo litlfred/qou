@@ -1,0 +1,17 @@
+*Repeat the construction of [the Murphy-operator proposition](#prop:murphy-octet-q-deformed-gmo) for three further flavour orders: $u < s < d$, $d < s < u$, and $s < u < d$. In the first two, $u$ and $d$ are not adjacent, and the isospin operators are tables $E_\theta$, $F_\theta$ on the weight blocks that commute with the braiding (`isoEUSD_intertwines_s1`, `isoFUSD_intertwines_s1`, and their analogues for $\sigma_2$ and for $d < s < u$). In each order the octet projector comes from the Hecke sums (`octetProj6USD_hecke` and its analogues). Take $w_u = w_d = a$, $w_s = a + \delta$, and write $\mathrm{GMO} = 2(\tilde m_N + \tilde m_\Xi) - 3\tilde m_\Lambda - \tilde m_{\Sigma^+}$. Over every commutative ring:*
+
+1. *In the orders $u < s < d$ and $d < s < u$, $\tilde m_{\Sigma^0} - \tilde m_\Lambda = -q^4\delta(q^2-1)(q^4+1)(q^4+4q^2+1)$ for the forward operator, and the negative of this for the reversed one (`sigma0_minus_lambdaUSD`, `sigma0_minus_lambdaRevUSD`, `sigma0_minus_lambdaDSU`, `sigma0_minus_lambdaRevDSU`). In the order $s < u < d$ it is $-q^4\delta(q^2-1)(q^2+1)^2(q^4+q^2+1)$ forward and $3q^6\delta(q^2-1)(q^2+1)^2$ reversed (`sigma0_minus_lambdaSUD`, `sigma0_minus_lambdaRevSUD`).*
+2. *The octet combination is*
+   - *$-q^8\delta(q^2-1)^2(q^2+4)$ forward and $q^6\delta(q^2-1)^2(2q^4+4q^2-1)$ reversed in the order $u < s < d$ (`gmoUSD`, `gmoRevUSD`);*
+   - *$-q^4\delta(q^2-1)^2(q^4-4q^2-2)$ forward and $-q^4\delta(q^2-1)^2(4q^2+1)$ reversed in the order $d < s < u$ (`gmoDSU`, `gmoRevDSU`);*
+   - *$-q^4\delta(q^2-1)^2(q^2+1)(3q^4+q^2+1)$ forward and $q^4\delta(q^2-1)^2(q^2+1)(3q^2+2)$ reversed in the order $s < u < d$ (`gmoSUD`, `gmoRevSUD`).*
+
+*Over a strictly ordered commutative ring with $1 < q$ and $0 < \delta$:*
+
+3. *In all three orders the forward operator gives $\tilde m_{\Sigma^0} < \tilde m_\Lambda$ and the reversed operator gives $\tilde m_\Lambda < \tilde m_{\Sigma^0}$ (`lambda_order_of_orientation`, `gmo_lock_fails_SUD`).*
+4. *In the orders $u < s < d$ and $s < u < d$ the equivalence "$0 < \mathrm{GMO}$ if and only if $\tilde m_{\Sigma^0} < \tilde m_\Lambda$" fails in both orientations: forward gives $\mathrm{GMO} < 0$ with $\Lambda$ above $\Sigma^0$, and reversed gives $\mathrm{GMO} > 0$ with $\Sigma^0$ above $\Lambda$ (`gmo_lock_fails_USD`, `gmo_lock_fails_SUD`).*
+5. *In the order $d < s < u$ with the reversed operator, $\mathrm{GMO} < 0$ and $\Sigma^0$ lies above $\Lambda$ (`gmo_lock_DSU_rev`).*
+
+So the statement that survives every flavour order tested is that the orientation alone fixes the order of $\Lambda$ and $\Sigma^0$. The lock between that order and the sign of the octet defect, proved for $u < d < s$ in [the Murphy-operator proposition](#prop:murphy-octet-q-deformed-gmo), depends on the flavour order.
+
+> **Scope.** All premises of [the Murphy-operator proposition](#prop:murphy-octet-q-deformed-gmo) carry over: the orientation $\chi$ and the sign of $\delta$ are premises, the weights are isospin-symmetric, and the Murphy operator and the trace readout are definitions. The isospin tables for the orders $u < s < d$ and $d < s < u$ are defined in the module; the Lean checks that they commute with the braiding, and their description as restrictions of Lusztig's root vectors $E_\theta = E_1E_2 - q^{-1}E_2E_1$, $F_\theta = F_2F_1 - qF_1F_2$ is cited, not formalised. No sign is proved for the forward combination in the order $d < s < u$, whose factor $q^4 - 4q^2 - 2$ changes sign. No measured mass enters.

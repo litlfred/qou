@@ -47,6 +47,13 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 FLINT_DPS = 115
 OUT_DPS = 85
@@ -331,7 +338,7 @@ def main() -> int:
         uEM_exp = arb(bm["inv_alpha_EM_MZ_MSbar"]["value"])
         alpha_s_exp = arb(bm["alpha_s_MZ"]["value"])
         alpha_s_unc = arb(bm["alpha_s_MZ"]["uncertainty"])
-        mZ_exp = arb(bm["M_Z_GeV"]["value"])
+        mZ_exp = arb(_QOU_MZ_STR)  # name kept; two-stage M_Z
         u2_exp = uEM_exp * sW_exp
         u3_exp = arb(1) / alpha_s_exp
 
@@ -678,6 +685,11 @@ def main() -> int:
             },
         )
 
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) for M_R(k=14) and PDG alpha^-1(M_Z) in the post-hoc desert arms; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_str_85})
         print(
             f"t_F = {_arb_str(t_F_a, 14)}, sW_1L(t_F) = {_arb_str(sW_F_a, 8)}, "

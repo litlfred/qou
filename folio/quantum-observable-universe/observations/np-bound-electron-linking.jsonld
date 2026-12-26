@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
     "papers/quantum-observable-universe/blocks/rem-np-split-galois-pairing",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/def-electron-knot"
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
   "tags": [

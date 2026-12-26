@@ -89,6 +89,12 @@ GATES = [
     g("external-formula-strangler", "Task_Precision", "External-formula, published-fit & external-input strangler ratchet (F22-F30)",
       [[PY, "scripts/external-formula-ratchet.py", "--check"]],
       selftest=[PY, "scripts/external-formula-ratchet.py", "--self-test"]),
+    # Value/data-flow companion: follows a measured number (CODATA, PDG, AME2020,
+    # Planck, IAU registries) into model arithmetic, a model function or an arm
+    # choice, so a rename cannot drain it. Warn-only until the baseline is agreed.
+    g("measured-literal", "Task_Precision", "Measured-literal value/data-flow audit (warn)",
+      [[PY, "scripts/measured-literal-audit.py"]], mode="warn",
+      selftest=[PY, "scripts/measured-literal-audit.py", "--selftest"]),
     # ── Möbius cell-term expansion (sec:cell-expansion, PR 13520): identities,
     # catalogue invariants, Lean theorem census, paper labels, producer registry;
     # the rerun gate re-runs every producer and reports any stale output.

@@ -229,7 +229,8 @@ theorem partialFraction_unique [Infinite K] {ι : Type*} [DecidableEq ι] (s : F
       refine (Finset.sum_congr rfl fun j hj => ?_).trans hmul
       rw [show ∏ k ∈ s, (t - p k) = (t - p j) * ∏ k ∈ s.erase j, (t - p k) from
         (Finset.mul_prod_erase s (fun k => t - p k) hj).symm]
-      field_simp [hne j hj]
+      rw [div_eq_mul_inv]
+      linear_combination (-(c j * ∏ k ∈ s.erase j, (t - p k))) * mul_inv_cancel₀ (hne j hj)
     exact ((s.finite_toSet.image p).infinite_compl).mono hsub
   intro j hj
   have hev := congrArg (Polynomial.eval (p j)) hg0
@@ -579,7 +580,7 @@ dilation. `eval_const_of_dilation_invariant` shows such a function is constant. 
 section Dilation
 
 open Polynomial in
-theorem eval_aeval_line {K : Type*} [Field K] {σ : Type*} (x : σ → K) (c : K)
+theorem eval_aeval_line {K : Type*} [CommRing K] {σ : Type*} (x : σ → K) (c : K)
     (R : MvPolynomial σ K) :
     (MvPolynomial.aeval (fun i => C (x i) * X) R).eval c = MvPolynomial.eval (c • x) R := by
   induction R using MvPolynomial.induction_on with

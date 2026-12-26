@@ -222,7 +222,8 @@ theorem exists_constant_dependence_of_bounded_wronskians_vanish {m : ℕ}
     apply mul_left_cancel₀ hlam0
     have hcollect : C lam * (C (-mu / lam) * c jl) = C (lam * (-mu / lam)) * c jl := by
       rw [map_mul]; ring
-    have hval : lam * (-mu / lam) = -mu := by field_simp
+    have hval : lam * (-mu / lam) = -mu := by
+      linear_combination (-mu) * mul_inv_cancel₀ hlam
     rw [hcollect, hval, map_neg]
     linear_combination hsum
   choose t ht using key

@@ -270,7 +270,6 @@ theorem carlitzE_mul_eq_carlitzP (hinj : Function.Injective (algebraMap F[X] K))
   refine Finset.prod_congr rfl fun b hb => ?_
   have hb0 : b ≠ 0 := (Finset.mem_filter.mp hb).2
   have hm : algebraMap F[X] K b ≠ 0 := fun h => hb0 (hinj (h.trans (map_zero _).symm))
-  field_simp
-  ring
+  linear_combination z * inv_mul_cancel₀ hm
 
 end FunctionField

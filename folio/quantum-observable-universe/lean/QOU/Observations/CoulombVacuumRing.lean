@@ -6,7 +6,7 @@ import QOU.Observations.BohrModel
 # The Coulomb scale over the vacuum ring and its quadratic extension
 
 Setting (owner rulings 2026-12-14, 2026-12-17 and 2026-12-22): the vacuum ring is any commutative
-ring `K` with loop value `δ`; the aether parameter `q` is the root `qRoot δ` of `x² − δx + 1` in the
+ring `K` with loop value `δ`; the aether deformation parameter `q` is the root `qRoot δ` of `x² − δx + 1` in the
 canonical quadratic extension `AetherExt K δ`, with bar (deck) involution `q ↦ q⁻¹`; the half
 steps live one level up, in the tower `K ⊂ K[q] ⊂ K[√q]` with `K[√q] = K[q][s]/(s² − q)` (`Top`).
 

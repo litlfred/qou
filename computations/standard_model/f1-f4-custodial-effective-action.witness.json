@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:20:58.643073+00:00",
-  "commitSha": "54ec2fe2641fcb1b83c3f26a8e8263ceae8136c9",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:48:11.605879+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_stage_t2_hecke_markov_and_n64_identities_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3126,
+  "durationMs": 415,
   "computation": "f1-f4-custodial-effective-action",
   "scriptFile": "f1_f4_custodial_effective_action_probe.py",
-  "scriptHash": "95f454fb410e",
-  "scriptCommitSha": "54ec2fe2641fcb1b83c3f26a8e8263ceae8136c9",
+  "scriptHash": "474979c0df75",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,12 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -81,7 +84,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/f1_f4_custodial_effective_action_probe.py"
   },
-  "description": "115/85-dps dual FLINT+mpmath+SymPy zero-fit algebraic and effective-action attack on open electroweak gaps F1 (Hecke H_2(q) symmetrizer, Markov trace lock, 6-candidate prefactor discrimination) and F4 (O(4) equipartition, N64 bulk-gap quadruple lock, gauge-Bogomolnyi & pure-O(4) 1-loop no-go obstructions, and F6 seesaw/instability lock).",
+  "description": "115/85-dps dual FLINT+mpmath+SymPy algebraic and effective-action attack on open electroweak gaps F1 (Hecke H_2(q) symmetrizer, Markov trace lock, 6-candidate prefactor discrimination) and F4 (O(4) equipartition, N64 bulk-gap quadruple lock, gauge-Bogomolnyi & pure-O(4) 1-loop no-go obstructions, and F6 seesaw/instability lock).",
   "parameters": {
     "work_dps": 115,
     "out_dps": 85,
@@ -121,8 +124,8 @@
           "v_weak_GeV_85dps": "199.9012297222888935272185813546787153396912323284011620074545128190284707335592834086",
           "G_F_GeV_m2_85dps": "1.769514275565071705659063045784146060181797202192217606989505523719985152328965520969e-5",
           "G_F_pull_vs_PDG2024_sigma": "1005225.79260845",
-          "M_W_Sirlin_GeV_85dps": "84.96570620400254109006098699681750289813681348644919214029949434793254667353168467320",
-          "M_W_pull_vs_PDG2024_sigma": "345.601970225755"
+          "M_W_Sirlin_GeV_85dps": "84.82066394609732739310806169627868838607742984447051461647444409129728678999380382487",
+          "M_W_pull_vs_PDG2024_sigma": "334.696537300551"
         },
         "k_0_bar_even_geom_mean": {
           "formula": "[2]_q/2",
@@ -131,8 +134,8 @@
           "v_weak_GeV_85dps": "221.8533109098600614143956823915723496718552609723644399148249346921492409100726966723",
           "G_F_GeV_m2_85dps": "1.436657264620849110117127145785819991766419536683668887806994166234615589563843624743e-5",
           "G_F_pull_vs_PDG2024_sigma": "450464.107701415",
-          "M_W_Sirlin_GeV_85dps": "83.08738866007607743702307461398115548506555603351510344326630260959118869968325263819",
-          "M_W_pull_vs_PDG2024_sigma": "204.375087223765"
+          "M_W_Sirlin_GeV_85dps": "82.93576352078928222455356734826992357536333401945090094629303365700076150580862486307",
+          "M_W_pull_vs_PDG2024_sigma": "192.974700811224"
         },
         "bar_even_mu_Phi": {
           "formula": "[2]_q^2/4 = mu_Phi",
@@ -141,8 +144,8 @@
           "v_weak_GeV_85dps": "223.0604400996414645246269232653109081001056210974828857405407087048883632619792949071",
           "G_F_GeV_m2_85dps": "1.421149912644711038290674663113550903266024432426603975774582907631625396543622723838e-5",
           "G_F_pull_vs_PDG2024_sigma": "424618.521074518",
-          "M_W_Sirlin_GeV_85dps": "82.97036842392832049403032803898646491380175998429494301567181093787319925635612414003",
-          "M_W_pull_vs_PDG2024_sigma": "195.576573227693"
+          "M_W_Sirlin_GeV_85dps": "82.81828075149771060814689516585074926722396488377675196595965781806590292582502166438",
+          "M_W_pull_vs_PDG2024_sigma": "184.141409887046"
         },
         "bar_even_mu_V1": {
           "formula": "[3]_q/3 = mu_V1",
@@ -151,8 +154,8 @@
           "v_weak_GeV_85dps": "223.8630124415868561619187371068816991606005116790690699237867473038493118758375800912",
           "G_F_GeV_m2_85dps": "1.410978236138415989890107915736257536806205954281539300480821633117760106506924213573e-5",
           "G_F_pull_vs_PDG2024_sigma": "407665.726897360",
-          "M_W_Sirlin_GeV_85dps": "82.89165535359786926475602952354561655085212298677819243809490297148126158308232785089",
-          "M_W_pull_vs_PDG2024_sigma": "189.658297262998"
+          "M_W_Sirlin_GeV_85dps": "82.73925271002866639692934010531541618170460081937257324453521868128910989773909961008",
+          "M_W_pull_vs_PDG2024_sigma": "178.199451881855"
         },
         "k_plus1_hecke_sym_Splus_markov": {
           "formula": "q [2]_q/2 = (1+q^2)/2 = q^3/(2 z_M)",
@@ -161,8 +164,8 @@
           "v_weak_GeV_85dps": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471552",
           "G_F_GeV_m2_85dps": "1.166378768172102414460262820169375733950501394934108329630035129452782332865893682674e-5",
           "G_F_pull_vs_PDG2024_sigma": "-0.0530464959758996",
-          "M_W_Sirlin_GeV_85dps": "80.34809218166312635050459762962232415493555752763227458885536302248917568438403830494",
-          "M_W_pull_vs_PDG2024_sigma": "-1.58705401029125"
+          "M_W_Sirlin_GeV_85dps": "80.18355431411455509167402318787062977723118372095604085886520884793266645815733552062",
+          "M_W_pull_vs_PDG2024_sigma": "-13.9583222470259"
         },
         "k_plus2_double_twist": {
           "formula": "q^2 [2]_q/2",
@@ -171,16 +174,16 @@
           "v_weak_GeV_85dps": "273.2657444651463750130475391394248199579515774778772300998499000062771220473661404697",
           "G_F_GeV_m2_85dps": "9.469228900239415510900853822854337392937716387447066424351973704109643502736556855616e-6",
           "G_F_pull_vs_PDG2024_sigma": "-365759.849960097",
-          "M_W_Sirlin_GeV_85dps": "75.75419611663213683306942915598202381360992941322939511386728294745483536525227643263",
-          "M_W_pull_vs_PDG2024_sigma": "-346.992773185554"
+          "M_W_Sirlin_GeV_85dps": "75.55186925134319992900408663984843987828966116724427516855299011737143194577449289452",
+          "M_W_pull_vs_PDG2024_sigma": "-362.205319447880"
         }
       }
     },
     "partII_f4_equipartition_n64_and_1loop_audit_85dps": {
       "N64_bulk_gap_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753",
       "h0_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236384",
-      "lambda_Bogomolnyi_W_g2_over_8": "0.05324462172767793253140141440434494294217185779916363586070646737582852044375138683278",
-      "lambda_Bogomolnyi_Z_g2_gp2_over_8": "0.06857979438247242457656528432621312459187254775612203910731612954357968707452867429672",
+      "lambda_Bogomolnyi_W_g2_over_8": "0.05302677495411140004499407620117798577277652758684042881991165708545346292449499365861",
+      "lambda_Bogomolnyi_Z_g2_gp2_over_8": "0.06838280522519125032408632043109017260029442495580973224541108042069604487378668233983",
       "lambda_0_O4_equipartition": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "lambda_Pl_q3sq_over_72": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
       "lambda_BG_1loop": "0.1292660916096008353901301095613680883029488535874951594873035563438741579348530884038",
@@ -190,11 +193,11 @@
       "mH_BG_pull_vs_PDG2024_sigma": "-0.0637448080474447",
       "delta1_BG_h0sq_over_6pi": "0.002318686377252015859268650721609008279561906330179931007078915692766462998901875468472",
       "delta_mH_pure_O4_1L_at_mH": "-0.0005419841689776834039948443152828452010985257630820779061166143404135189936860999035642",
-      "delta_mH_SM_1L_run_mt_to_mH": "0.03262246402809451104785991150258280053590496022074958891347759533491386612032415508607",
+      "delta_mH_SM_1L_run_mt_to_mH": "0.03262086147011549887078866106217230614602387564013605504867584516157634013538697377792",
       "delta_schwinger_alpha_over_pi": "0.002322819464251337181560645186038594224412567514539372350102514190994846895024957428880",
       "ratio_schwinger_over_BG": "1.00178251230519",
-      "F6_3loop_MR_minus_Lambda_inst_cks_dex": "-0.00656748948186689",
-      "F6_3loop_MR_minus_Lambda_inst_upward_dex": "-0.134207213810878"
+      "F6_3loop_MR_minus_Lambda_inst_cks_dex": "-0.000362024021699844",
+      "F6_3loop_MR_minus_Lambda_inst_upward_dex": "-0.127775778845305"
     },
     "honest_scientific_verdict": {
       "F1_status": "narrowed_to_single_binary_framing_selection_conditional",
@@ -256,6 +259,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) for M_W of each F1 candidate and g'^2; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -275,28 +275,44 @@ theorem letterSum_tower {ι κ : Type*} (s : Finset ι) (t : Finset κ)
 
 end Ring
 
-/-! ## Part 4 — the slope splits order by order (field) -/
+/-! ## Part 4 — the slope splits order by order (ring forms) -/
 
-section Field
+section RingSlope
 
-variable {K L : Type*} [Field K] [Field L]
+variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **The p–n slope commutes with a field homomorphism.** `δ` is a second
-difference divided by two, and a ring map between fields carries both. -/
-theorem energySlope_map (τ : K →+* L) (epp epn enn : K) :
+/-- A ring map carries the half `Ring.inverse 2` to the half, whenever `2` is a unit. -/
+theorem map_inverse_two_of_isUnit (τ : R →+* S) (h2 : IsUnit (2 : R)) :
+    τ (Ring.inverse 2) = Ring.inverse 2 := by
+  have hm : (2 : S) * τ (Ring.inverse 2) = 1 := by
+    rw [← map_ofNat τ 2, ← map_mul, Ring.mul_inverse_cancel _ h2, map_one]
+  have hS : IsUnit (2 : S) := IsUnit.of_mul_eq_one (a := _) _ hm
+  calc τ (Ring.inverse 2) = Ring.inverse 2 * (2 * τ (Ring.inverse 2)) := by
+        rw [← mul_assoc, Ring.inverse_mul_cancel _ hS, one_mul]
+    _ = Ring.inverse 2 := by rw [hm, mul_one]
+
+/-- **The p–n slope commutes with a ring homomorphism that carries the half to the half.**
+`δ` is a second difference times `2⁻¹`. -/
+theorem energySlope_map_of_half (τ : R →+* S) (hτ : τ (Ring.inverse 2) = Ring.inverse 2)
+    (epp epn enn : R) :
     τ (energySlope epp epn enn) = energySlope (τ epp) (τ epn) (τ enn) := by
   unfold energySlope
-  rw [map_sub, map_div₀, map_add, map_ofNat]
+  rw [map_sub, map_mul, map_add, hτ]
 
-/-- The slope is additive in the energy triple. -/
-theorem energySlope_add (epp epn enn epp' epn' enn' : K) :
+/-- **The p–n slope commutes with every ring homomorphism when `2` is a unit.** -/
+theorem energySlope_map_ring (τ : R →+* S) (h2 : IsUnit (2 : R)) (epp epn enn : R) :
+    τ (energySlope epp epn enn) = energySlope (τ epp) (τ epn) (τ enn) :=
+  energySlope_map_of_half τ (map_inverse_two_of_isUnit τ h2) epp epn enn
+
+/-- The slope is additive in the energy triple (any commutative ring). -/
+theorem energySlope_add (epp epn enn epp' epn' enn' : R) :
     energySlope (epp + epp') (epn + epn') (enn + enn')
       = energySlope epp epn enn + energySlope epp' epn' enn' := by
   unfold energySlope
   ring
 
-/-- The slope is homogeneous in the energy triple. -/
-theorem energySlope_mul (c epp epn enn : K) :
+/-- The slope is homogeneous in the energy triple (any commutative ring). -/
+theorem energySlope_mul (c epp epn enn : R) :
     energySlope (c * epp) (c * epn) (c * enn) = c * energySlope epp epn enn := by
   unfold energySlope
   ring
@@ -305,8 +321,8 @@ theorem energySlope_mul (c epp epn enn : K) :
 coefficient-weighted sum of the per-order slopes — so "all orders in `q`" is a
 statement about the *value* of `δ`, never about the *form* of the law. Through
 `BondCutSymmetry.bondSum_wellMixed_symmetry` the same holds of the symmetry
-coefficient, whose only ingredient is `δ`. -/
-theorem energySlope_tower {ι : Type*} (s : Finset ι) (c epp epn enn : ι → K) :
+coefficient, whose only ingredient is `δ`. (Any commutative ring.) -/
+theorem energySlope_tower {ι : Type*} (s : Finset ι) (c epp epn enn : ι → R) :
     energySlope (∑ k ∈ s, c k * epp k) (∑ k ∈ s, c k * epn k)
         (∑ k ∈ s, c k * enn k)
       = ∑ k ∈ s, c k * energySlope (epp k) (epn k) (enn k) := by
@@ -319,63 +335,71 @@ theorem energySlope_tower {ι : Type*} (s : Finset ι) (c epp epn enn : ι → K
 /-- **The corpus's offset ratio.** `SymmetrySignAmGm.weight_of_convention`
 derives the p–n interface letter as `σ - h·(1/2 - δ_f/4)` with `δ_f =
 Δm_pn/M_N`, so the offset ratio of `interface_affine` is `u = 1/2 - δ_f/4` and
-the `BondCutSymmetryLogBound` weight is `w = 1 - u = 1/2 + δ_f/4`. -/
-def offsetRatio (df : K) : K := 1 / 2 - df / 4
+the `BondCutSymmetryLogBound` weight is `w = 1 - u = 1/2 + δ_f/4`. The halving and
+quartering are `Ring.inverse 2` and `Ring.inverse 4` (over a field, `offsetRatio_eq_div`). -/
+noncomputable def offsetRatio (df : R) : R := Ring.inverse 2 - df * Ring.inverse 4
 
 /-- The corpus's interface, as an instance of `interface_affine`. -/
-theorem interface_flavour (z h df : K) :
+theorem interface_flavour (z h df : R) :
     letterTrace z (-(h * offsetRatio df))
       = (1 - offsetRatio df) * letterTrace z 0
         + offsetRatio df * letterTrace z (-h) :=
   interface_affine z h (offsetRatio df)
 
-end Field
+end RingSlope
 
-/-! ## Part 5 — where the last door is, and how wide (ordered field) -/
+/-! ## Part 5 — where the last door is, and how wide (ordered rings) -/
 
-section OrderedField
+section OrderedRing
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **The whole of class D's remaining freedom, reduced to one scalar bound.**
-The offset ratio lies in `[0, 1]` — the hypothesis of the `δ ≤ 2 ln q` cap —
-exactly when the rendered flavour split lies in `[-2, 2]`. Everything else about
-the tower has already been absorbed by `interface_affine`, which does not see
-`z`, `h`, or any order of either. -/
-theorem offsetRatio_mem_iff {df : K} :
+private theorem inv_pos_of_unit' {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  exact (pos_iff_pos_of_mul_pos (e ▸ one_pos : 0 < x * Ring.inverse x)).mp hx
+
+/-- **The whole of class D's remaining freedom, reduced to one scalar bound, ring form.** -/
+theorem offsetRatio_mem_iff_ring (h2 : IsUnit (2 : K)) {df : K} :
     (0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1) ↔ (-2 ≤ df ∧ df ≤ 2) := by
+  have h4 : IsUnit (4 : K) := by simpa [show (2 : K) ^ 2 = 4 by norm_num] using h2.pow 2
+  have e2 : 2 * Ring.inverse (2 : K) = 1 := Ring.mul_inverse_cancel _ h2
+  have e4 : 4 * Ring.inverse (4 : K) = 1 := Ring.mul_inverse_cancel _ h4
+  have hf := inv_pos_of_unit' (by norm_num : (0 : K) < 4) h4
   unfold offsetRatio
+  generalize Ring.inverse (2 : K) = t at e2 ⊢
+  generalize Ring.inverse (4 : K) = f at e4 hf ⊢
+  -- `t = 2f`, so the offset ratio is `f (2 - df)`.
+  have ht : t = 2 * f := by linear_combination (2 * f) * e2 - t * e4
+  rw [ht]
   constructor
-  · rintro ⟨h1, h2⟩
-    constructor <;> linarith
-  · rintro ⟨h1, h2⟩
-    constructor <;> linarith
+  · rintro ⟨h1, h2'⟩
+    constructor <;> nlinarith
+  · rintro ⟨h1, h2'⟩
+    constructor <;> nlinarith
 
-/-- The convenient direction: a small positive flavour split keeps the interface
-inside the hull. The corpus's `δ_f ≈ 1.4e-3` satisfies this with three orders of
-magnitude to spare. -/
-theorem offsetRatio_mem_of_small {df : K} (h0 : 0 < df) (h2 : df ≤ 2) :
+/-- The convenient direction, ring form. -/
+theorem offsetRatio_mem_of_small_ring (h2 : IsUnit (2 : K)) {df : K} (h0 : 0 < df)
+    (h2' : df ≤ 2) :
     0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1 :=
-  offsetRatio_mem_iff.mpr ⟨by linarith, h2⟩
+  (offsetRatio_mem_iff_ring h2).mpr ⟨by linarith, h2'⟩
 
-/-- **The price of leaving the hull, as a factor on the flavour split.** If the
-fibre-level tower renders the flavour split as `c · df₀` for a positive leading
-value `df₀`, then leaving the convex hull requires `c > 2/df₀`. With the
-measured `df₀ ≈ 1.4e-3` that is a correction factor above `1.4e3`: not a
-higher-order term but a replacement of the leading one. -/
-theorem flavour_factor_to_leave_hull {c df₀ : K} (hdf : 0 < df₀)
+/-- **The price of leaving the hull, as a factor on the flavour split, ring form**
+(`df₀` a positive unit). -/
+theorem flavour_factor_to_leave_hull_ring (h2 : IsUnit (2 : K)) {c df₀ : K} (hdf : 0 < df₀)
+    (hu : IsUnit df₀)
     (hout : ¬(0 ≤ offsetRatio (c * df₀) ∧ offsetRatio (c * df₀) ≤ 1)) :
-    c < -2 / df₀ ∨ 2 / df₀ < c := by
-  rw [offsetRatio_mem_iff] at hout
+    c < -2 * Ring.inverse df₀ ∨ 2 * Ring.inverse df₀ < c := by
+  rw [offsetRatio_mem_iff_ring h2] at hout
   push_neg at hout
+  have hd := inv_pos_of_unit' hdf hu
+  have e : df₀ * Ring.inverse df₀ = 1 := Ring.mul_inverse_cancel _ hu
+  generalize Ring.inverse df₀ = d at hd e ⊢
   rcases lt_or_ge (c * df₀) (-2) with hlt | hge
   · left
-    rw [lt_div_iff₀ hdf]
-    linarith
+    nlinarith [mul_lt_mul_of_pos_right hlt hd]
   · right
-    have h2 : 2 < c * df₀ := hout hge
-    rw [div_lt_iff₀ hdf]
-    linarith
+    have h2c : 2 < c * df₀ := hout hge
+    nlinarith [mul_lt_mul_of_pos_right h2c hd]
 
 /-! ### Invariant (2) of #7165, transferred through the rendering -/
 
@@ -383,13 +407,77 @@ variable {R : Type*} [CommRing R]
 
 /-- **A fibre-level bond count with non-negative rendered ingredients renders
 non-negative.** `BondCutSymmetry.bondSum_nonneg` applied to the image, which is
-legitimate precisely because `bondSum_map` says the image *is* a bond sum. -/
+legitimate precisely because `bondSum_map` says the image *is* a bond sum.
+(No division: any ordered commutative ring.) -/
 theorem map_bondSum_nonneg (τ : R →+* K) {epp epn enn npp npn nnn : R}
     (hepp : 0 ≤ τ epp) (hepn : 0 ≤ τ epn) (henn : 0 ≤ τ enn)
     (hpp : 0 ≤ τ npp) (hpn : 0 ≤ τ npn) (hnn : 0 ≤ τ nnn) :
     0 ≤ τ (bondSum epp epn enn npp npn nnn) := by
   rw [bondSum_map]
   exact bondSum_nonneg hepp hepn henn hpp hpn hnn
+
+/-- **Class D does not escape invariant (2), ring form** (`A` a positive unit). -/
+theorem map_bondSum_ne_semf_neutronMatter_ring (τ : R →+* K)
+    {epp epn enn npp npn nnn : R} {E0 aV aA A : K}
+    (hepp : 0 ≤ τ epp) (hepn : 0 ≤ τ epn) (henn : 0 ≤ τ enn)
+    (hpp : 0 ≤ τ npp) (hpn : 0 ≤ τ npn) (hnn : 0 ≤ τ nnn)
+    (hE0 : 0 ≤ E0) (hA : 0 < A) (hAu : IsUnit A) (h : aV < aA) :
+    E0 * τ (bondSum epp epn enn npp npn nnn) ≠ aV * A - aA * (A * A * Ring.inverse A) := by
+  rw [bondSum_map]
+  exact bondSum_ne_semf_neutronMatter_ring hepp hepn henn hpp hpn hnn hE0 hA hAu h
+
+end OrderedRing
+
+/-! ## Field forms (corollaries of the ring forms) -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- **The p–n slope commutes with a ring homomorphism out of a field.** `δ` is a second
+difference divided by two, and a ring map out of a field carries both (if `2 = 0` in `K`, both
+halves are `0`). -/
+theorem energySlope_map {L : Type*} [CommRing L] (τ : K →+* L) (epp epn enn : K) :
+    τ (energySlope epp epn enn) = energySlope (τ epp) (τ epn) (τ enn) := by
+  refine energySlope_map_of_half τ ?_ epp epn enn
+  by_cases h2 : (2 : K) = 0
+  · have hL : (2 : L) = 0 := by rw [← map_ofNat τ 2, h2, map_zero]
+    rw [h2, hL, Ring.inverse_zero, Ring.inverse_zero, map_zero]
+  · exact map_inverse_two_of_isUnit τ (Ne.isUnit h2)
+
+/-- Over a field the offset ratio is `1/2 - δ_f/4`. -/
+theorem offsetRatio_eq_div (df : K) : offsetRatio df = 1 / 2 - df / 4 := by
+  rw [offsetRatio, Ring.inverse_eq_inv', one_div, div_eq_mul_inv]
+
+/-- **The whole of class D's remaining freedom, reduced to one scalar bound.**
+The offset ratio lies in `[0, 1]` — the hypothesis of the `δ ≤ 2 ln q` cap —
+exactly when the rendered flavour split lies in `[-2, 2]`. Everything else about
+the tower has already been absorbed by `interface_affine`, which does not see
+`z`, `h`, or any order of either. -/
+theorem offsetRatio_mem_iff [LinearOrder K] [IsStrictOrderedRing K] {df : K} :
+    (0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1) ↔ (-2 ≤ df ∧ df ≤ 2) :=
+  offsetRatio_mem_iff_ring (two_ne_zero : (2 : K) ≠ 0).isUnit
+
+/-- The convenient direction: a small positive flavour split keeps the interface
+inside the hull. The corpus's `δ_f ≈ 1.4e-3` satisfies this with three orders of
+magnitude to spare. -/
+theorem offsetRatio_mem_of_small [LinearOrder K] [IsStrictOrderedRing K] {df : K} (h0 : 0 < df)
+    (h2 : df ≤ 2) :
+    0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1 :=
+  offsetRatio_mem_of_small_ring (two_ne_zero : (2 : K) ≠ 0).isUnit h0 h2
+
+/-- **The price of leaving the hull, as a factor on the flavour split.** If the
+fibre-level tower renders the flavour split as `c · df₀` for a positive leading
+value `df₀`, then leaving the convex hull requires `c > 2/df₀`. With the
+measured `df₀ ≈ 1.4e-3` that is a correction factor above `1.4e3`: not a
+higher-order term but a replacement of the leading one. -/
+theorem flavour_factor_to_leave_hull [LinearOrder K] [IsStrictOrderedRing K] {c df₀ : K}
+    (hdf : 0 < df₀)
+    (hout : ¬(0 ≤ offsetRatio (c * df₀) ∧ offsetRatio (c * df₀) ≤ 1)) :
+    c < -2 / df₀ ∨ 2 / df₀ < c := by
+  have := flavour_factor_to_leave_hull_ring (two_ne_zero : (2 : K) ≠ 0).isUnit hdf
+    (ne_of_gt hdf).isUnit hout
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, neg_mul] using this
 
 /-- **Class D does not escape invariant (2).** A fibre-level pair-additive bond
 count whose rendered energies and counts are non-negative cannot reproduce the
@@ -403,16 +491,18 @@ delivers the shape unchanged. A tower therefore reaches invariant (2) only by
 rendering some energy negative — which is class B, with class B's price
 (`BondCutSymmetryNoSignDefinite.enn_neg_of_semf_neutronMatter`) and class B's
 unchanged `δ ≤ 2 ln q` cap. -/
-theorem map_bondSum_ne_semf_neutronMatter (τ : R →+* K)
+theorem map_bondSum_ne_semf_neutronMatter [LinearOrder K] [IsStrictOrderedRing K]
+    {R : Type*} [CommRing R] (τ : R →+* K)
     {epp epn enn npp npn nnn : R} {E0 aV aA A : K}
     (hepp : 0 ≤ τ epp) (hepn : 0 ≤ τ epn) (henn : 0 ≤ τ enn)
     (hpp : 0 ≤ τ npp) (hpn : 0 ≤ τ npn) (hnn : 0 ≤ τ nnn)
     (hE0 : 0 ≤ E0) (hA : 0 < A) (h : aV < aA) :
     E0 * τ (bondSum epp epn enn npp npn nnn) ≠ aV * A - aA * (A * A / A) := by
-  rw [bondSum_map]
-  exact bondSum_ne_semf_neutronMatter hepp hepn henn hpp hpn hnn hE0 hA h
+  have := map_bondSum_ne_semf_neutronMatter_ring τ hepp hepn henn hpp hpn hnn hE0 hA
+    (ne_of_gt hA).isUnit h
+  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at this
 
-end OrderedField
+end FieldForm
 
 /-! ## Non-vacuity
 

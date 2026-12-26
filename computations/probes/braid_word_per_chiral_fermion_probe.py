@@ -140,6 +140,7 @@ def main() -> None:
 
     res["states"] = states
     res["allPassed"] = all(res["claims"].values())
+    res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact Fraction and integer-permutation arithmetic; no q, no q_0 is read'})
     out = Path(__file__).with_name("braid-word-per-chiral-fermion.witness.json")
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"claims": res["claims"], "halfTwistSectors": res["halfTwistSectors"],

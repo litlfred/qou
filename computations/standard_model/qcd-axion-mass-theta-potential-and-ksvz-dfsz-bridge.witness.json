@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T09:19:53.507996+00:00",
-  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "computedAt": "2026-12-25T18:01:45.393806+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -102,10 +102,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 124,
+  "durationMs": 14,
   "computation": "qcd-axion-mass-theta-potential-and-ksvz-dfsz-bridge",
   "scriptFile": "qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py",
-  "scriptHash": "c19c4fdfaa93",
+  "scriptHash": "54aade225ec3",
   "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -116,7 +116,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -129,7 +129,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py"
   },
-  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for the QCD axion universal product m_a f_a = chi_QCD^(1/2) (zero-fit 1-loop ChPT bracket [5.548, 5.868] ueV*10^12GeV strictly enclosing Grilli di Cortona et al. 2016 5.70 +/- 0.07; geometric midpoint 5.7055 at +0.08 sigma), exact Di Vecchia-Veneziano theta-potential Vafa-Witten global minimum & Dashen cusp (Delta V(pi)^(1/4) = 101.22 MeV, barrier/chi2 = 3.00), exact DFSZ-barrier duality C_DFSZ^LO == b_pi, exact Stage-3F 9:1 LO and 324:49 NLO KSVZ-to-DFSZ haloscope signal-power ratios, Form C alpha KSVZ/DFSZ photon-coupling slopes (3.908 / 1.520 x 10^-10 GeV^-1/eV matching PDG 3.91 / 1.52 to < 0.05%), and ADMX / HAYSTAC / SN 1987A / CAST / IAXO benchmarks.",
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked witness (fitted_parameters=0, selected='none') for the QCD axion universal product m_a f_a = chi_QCD^(1/2) (1-loop ChPT bracket [5.548, 5.868] ueV*10^12GeV strictly enclosing Grilli di Cortona et al. 2016 5.70 +/- 0.07; geometric midpoint 5.7055 at +0.08 sigma), exact Di Vecchia-Veneziano theta-potential Vafa-Witten global minimum & Dashen cusp (Delta V(pi)^(1/4) = 101.22 MeV, barrier/chi2 = 3.00), exact DFSZ-barrier duality C_DFSZ^LO == b_pi, exact Stage-3F 9:1 LO and 324:49 NLO KSVZ-to-DFSZ haloscope signal-power ratios, Form C alpha KSVZ/DFSZ photon-coupling slopes (3.908 / 1.520 x 10^-10 GeV^-1/eV matching PDG 3.91 / 1.52 to < 0.05%), and ADMX / HAYSTAC / SN 1987A / CAST / IAXO benchmarks.",
   "parameters": {
     "flint_dps": 105,
     "out_dps": 85,
@@ -531,6 +531,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_pi0 and the GdC-2016 NLO c_QCD literature values in m_a f_a; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357"
 }

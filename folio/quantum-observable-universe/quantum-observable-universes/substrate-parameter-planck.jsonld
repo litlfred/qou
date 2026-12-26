@@ -12,7 +12,7 @@
   ],
   "label": "def:aether-parameter-planck",
   "kind": "definition",
-  "title": "Aether parameter and quantum Planck constant",
+  "title": "Aether deformation parameter and quantum Planck constant",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
   ],

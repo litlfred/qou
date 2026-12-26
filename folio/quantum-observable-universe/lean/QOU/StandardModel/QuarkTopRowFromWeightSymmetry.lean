@@ -27,8 +27,10 @@ labels move; the names `up_mem_of_down_mem` and `down_mem_of_up_mem` refer to th
 * `flavour_counts_equal`: hence the flavour-resolved quarks are pairs (generation word, weight
   line) in `Fin n × Fin 2`, with exactly `n` of each weight. With the bottom present at
   generation 3, a generation-3 up-type pair exists.
-* `det_square_three_generations`: with all three rows, `det M_u · det M_d` is the perfect square
-  `(m₀ m₁ m₂)²`, and over an ordered ring it is `≥ 0`.
+* `det_square_three_generations_of_generation_weights`: with all three rows,
+  `det M_u · det M_d` is the perfect square `(m₀ m₁ m₂)²` for per-generation dual weights
+  `x k`, `(x k)⁻¹` (premise A′, owner card 2026-12-26), and over an ordered ring it is `≥ 0`.
+  `det_square_three_generations` is the shared-weight case `x k = q`.
 
 So the top row is forced by the representation theory of the fibre, not by data. What stays
 open: its word mass `m₂` equals the bottom's only through the shared generation word, and the
@@ -106,9 +108,16 @@ theorem flavour_counts_equal (n : ℕ) (w : Fin 2) :
     ext ⟨k, w'⟩; simp [eq_comm]]
   simp
 
-/-- **With the top row, the three-generation product is a perfect square.** -/
+/-- **With the top row, the three-generation product is a perfect square**, for any
+per-generation dual weights `x k`, `(x k)⁻¹`. -/
+theorem det_square_three_generations_of_generation_weights (m : Fin 3 → R) (x : Fin 3 → Rˣ) :
+    (massUpGen m x).det * (massDownGen m x).det = (m 0 * m 1 * m 2) ^ 2 := by
+  rw [det_square_of_generation_weights, Fin.prod_univ_three]
+
+/-- The shared-weight case `x k = q` of `det_square_three_generations_of_generation_weights`. -/
 theorem det_square_three_generations (m : Fin 3 → R) (q : Rˣ) :
     (massUp m (q : R)).det * (massDown m ((q⁻¹ : Rˣ) : R)).det = (m 0 * m 1 * m 2) ^ 2 := by
-  rw [det_product_square_of_dual_weights m _ _ (cartan_weights_dual q), Fin.prod_univ_three]
+  rw [massUp_eq_massUpGen_const, massDown_eq_massDownGen_const]
+  exact det_square_three_generations_of_generation_weights m _
 
 end QOU.StandardModel.QuarkWords

@@ -1039,7 +1039,7 @@ def main() -> int:
         wb.add_data(k_top, v_top)
     for a in assertions:
         wb.add_assertion(a["name"], 1 if a["passed"] else 0, 1, 0)
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Wrote {out_path} in {data['certification_summary']['elapsed_seconds_str']}s (allPassed={all(a['passed'] for a in assertions)})")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: computed={a['computed']} expected={a['expected']}")

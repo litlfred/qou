@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:59:49.802313+00:00",
-  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:48:46.646490+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
@@ -58,15 +58,15 @@
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
-      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 11 observables (max_rad=4.10901527e-105)"
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 11 observables (max_rad=4.104953651e-105)"
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 12,
   "computation": "qou-substrate-hadronic-qcd-continuum-bridge",
   "scriptFile": "qou_substrate_hadronic_qcd_continuum_bridge_probe.py",
-  "scriptHash": "80f8bccb0e5e",
-  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "scriptHash": "f8f5044db7f8",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -76,12 +76,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -109,7 +112,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
-      "elapsed_ms": 644
+      "elapsed_ms": 159
     },
     "symbolic_verification": {
       "p1_quark_trace_cancels_pion": 0,
@@ -128,7 +131,7 @@
     "precision_certification": {
       "n_cross_certified_observables": 11,
       "max_flint_vs_mpmath_rel_diff": "4.146559205e-110",
-      "max_flint_rel_radius": "4.10901527e-105"
+      "max_flint_rel_radius": "4.104953651e-105"
     },
     "pillar1_u1a_topological_mass_law_85dps": {
       "f_pi_hbar_q_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
@@ -141,8 +144,8 @@
     "pillar2_dirac_longitudinal_and_color_duality_85dps": {
       "N_c": 3,
       "C_F_nc3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
-      "alpha_s_Q2_10GeV2_nf3": "0.2388884111322872294326803740273251861458615886143210053234992579695398413389733752127",
-      "R_L_n2_Q2_10GeV2_QOU": "0.05069369530542996028304380281059880426145155200929593877706028526090335296312265751097",
+      "alpha_s_Q2_10GeV2_nf3": "0.2387791622424073071392300676876842693833037926652499197818914436465140429715973145218",
+      "R_L_n2_Q2_10GeV2_QOU": "0.05067051197096103791920859475014038158625313820422222452133315346134318786972761777111",
       "R_ee_tree_nf5": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
       "D_DY_tree_nf5": "0.4074074074074074074074074074074074074074074074074074074074074074074074074074074074074",
       "color_duality_ratio_Nc_sq": "9"
@@ -150,10 +153,10 @@
     "pillar3_quarkonium_4to1_and_nonet_912_85dps": {
       "e_c_sq_over_e_b_sq": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "light_nonet_charge_sq_sum": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
-      "alpha_s_m_b_QOU": "0.2161742264409477067230514043510824001083605388272813413402872788212249943825976894368",
-      "alpha_s_m_c_QOU": "0.3456775940300431324497759755701253232596851761677453774731482250285512139701049079255",
-      "nlo_qcd_factor_bottom": "0.6330112351238023653028526608808425974933855394385625418218183495698070049181861672908",
-      "nlo_qcd_factor_charm": "0.4131594900693886548932666785394134462269881030943256733153791449471170441396414988504"
+      "alpha_s_m_b_QOU": "0.2160851376578966897502900186459082687287253282110381528000543750259030218430387105284",
+      "alpha_s_m_c_QOU": "0.3454367921585565420785949189153054988585439086724817570295678094375379220582481343925",
+      "nlo_qcd_factor_bottom": "0.6331624769392328806737709045085454295085093800139036565840044684359573477847486398110",
+      "nlo_qcd_factor_charm": "0.4135682880230192701959195397012356493091116597564639713883646143443996836068920420877"
     },
     "pillar4_borromean_su6_and_pion_cloud_m1_85dps": {
       "mu_p_cbm_nm": "2.811493876960873241320075419421925009556591160732853012754009056168586476340416854310",
@@ -175,6 +178,9 @@
       "PDG2024_Gamma_Delta_Ngamma_MeV": "0.66 +- 0.06"
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_eta, m_eta' in M_0^2 and PDG M_Z in the alpha_s run; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "flint_dps": 115,

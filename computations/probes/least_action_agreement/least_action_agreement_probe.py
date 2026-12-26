@@ -108,6 +108,11 @@ def main():
     res["B3_offsets"] = {k: sorted(v) for k, v in offsets.items()}
     res["calibration_cut_counts"] = {k: v["feasible_cut_crossing"] for k, v in B2.items()}
     res["allPassed"] = all(res["claims"].values()) and ok
+    sys.path.insert(0, str(HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+    from qou_substrate.witness import q0_stamped  # noqa: E402
+    res = q0_stamped(res, "proton")
+    res["q0AnchorReason"] = ("the bond claims read the reading3_every_level flags from h2-ruled-electron.witness.json, "
+                             "which was computed at the proton pin; the Laurent-polynomial degrees themselves keep q symbolic")
     (HERE / "least-action-agreement.witness.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({k: res[k] for k in ("shift_invariance_checked", "claims", "B3_offsets", "calibration_cut_counts")},
                      ensure_ascii=False))

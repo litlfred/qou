@@ -1,4 +1,4 @@
-Let $d$ be the exterior derivative on the forms $\Omega^\bullet(A)$ of an algebra $A$, with $d \circ d = 0$, and let $\pi_V$ be a vertical splitting of the forms, $\pi_H = \mathrm{id} - \pi_V$. Let the parameter of the [aether parameter](#def:aether-parameter) vary: replace the scalar $q$ by a unit $\hat q$ of $A$, act on forms by multiplication by $\hat q^{-1}$, and put
+Let $d$ be the exterior derivative on the forms $\Omega^\bullet(A)$ of an algebra $A$, with $d \circ d = 0$, and let $\pi_V$ be a vertical splitting of the forms, $\pi_H = \mathrm{id} - \pi_V$. Let the parameter of the [aether deformation parameter](#def:aether-parameter) vary: replace the scalar $q$ by a unit $\hat q$ of $A$, act on forms by multiplication by $\hat q^{-1}$, and put
 $$
   T_q = \hat q^{-1}\pi_H + \pi_V, \qquad d_q = T_q \circ d, \qquad \ell = [d, \hat q^{-1}] = d \circ \hat q^{-1} - \hat q^{-1} \circ d .
 $$
