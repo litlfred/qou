@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-flavour-cartan-third-grading",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flavour-cartan-third-grading",
+  "kind": "proof",
+  "title": "Proof that baryon number and isospin do not fix strangeness and charm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-flavour-cartan-third-grading"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover.flavour_cartan_gmn_linearity_and_conjugation",
+  "text": "flavour-cartan-third-grading-proof.md",
+  "provenance": "authored"
+}

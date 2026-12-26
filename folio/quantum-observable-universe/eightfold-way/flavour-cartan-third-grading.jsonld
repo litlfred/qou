@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-cartan-third-grading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-cartan-third-grading",
+  "kind": "proposition",
+  "title": "Baryon number and isospin do not fix strangeness and charm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments",
+    "papers/quantum-observable-universe/blocks/prop-braid-abelian-grading-writhe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-flavour-cartan-third-grading"
+  ],
+  "cites": [
+    "references/gellmann1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "flavour-charges",
+    "gell-mann-nishijima",
+    "hypercharge",
+    "cartan"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover.flavour_cartan_rank_four_and_third_grading_necessity",
+  "text": "flavour-cartan-third-grading.md",
+  "provenance": "authored"
+}

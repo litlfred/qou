@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braid-abelian-grading-writhe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-abelian-grading-writhe",
+  "kind": "proposition",
+  "title": "An additive grading of braid words is a multiple of the writhe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-flavor-charge-assignments"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braid-abelian-grading-writhe"
+  ],
+  "cites": [
+    "references/artin1925"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "writhe",
+    "flavour-charges",
+    "hypercharge"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BraidAbelianGradings.hom_eq_zpow_writhe",
+  "text": "braid-abelian-grading-writhe.md",
+  "provenance": "authored"
+}
