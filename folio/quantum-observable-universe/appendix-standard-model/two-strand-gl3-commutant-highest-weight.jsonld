@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-strand-gl3-commutant-highest-weight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-strand-gl3-commutant-highest-weight",
+  "kind": "proposition",
+  "title": "From highest-weight axioms alone, the commutant of U_q(gl3) on two strands is spanned by the identity and the crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-strand-gl2-commutant-highest-weight"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-strand-gl3-commutant-highest-weight"
+  ],
+  "tags": [
+    "schur-weyl",
+    "commutant",
+    "quantum-group",
+    "gl3"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeCommutantHighestWeight.TwoStrand3.commutant_eq_span",
+  "text": "two-strand-gl3-commutant-highest-weight.md",
+  "provenance": "authored"
+}

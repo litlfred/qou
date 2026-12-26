@@ -107,6 +107,8 @@ export default chapter({
         "em-coupling-projection-interpretation",
         "em-coupling-chern-simons",
         "cs-gram-determinant-ratio",
+        "cs-gram-ratio-is-algebraic",
+        "cs-gram-ratio-is-algebraic-proof",
       ],
     }),
     section({

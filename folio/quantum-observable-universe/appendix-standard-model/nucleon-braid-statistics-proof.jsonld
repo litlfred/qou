@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-braid-statistics",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-braid-statistics",
+  "kind": "proof",
+  "title": "Proof of in the spin-isospin doublet block, only opposite braiding with a fixed state and equal braiding with a sign-changing state have solutions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-braid-statistics"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NucleonBraidStatistics.mirror_sign_eq_zero",
+  "text": "nucleon-braid-statistics-proof.md",
+  "provenance": "authored"
+}

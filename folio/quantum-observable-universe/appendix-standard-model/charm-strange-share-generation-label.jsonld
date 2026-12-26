@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-charm-strange-share-generation-label",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:charm-strange-share-generation-label",
+  "kind": "proposition",
+  "title": "Charm and strange carry the same generation label, so any label rule gives the anti-D meson the kaon's value, and a factorised weight is generation-blind",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quark-mass-array-rank-and-off-diagonal-isospectrality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-charm-strange-share-generation-label"
+  ],
+  "tags": [
+    "quarks",
+    "charm-strange",
+    "meson",
+    "generation-label"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CharmStrangeLabelCollapse.label_rule_antiD_eq_kaon",
+  "text": "charm-strange-share-generation-label.md",
+  "provenance": "authored"
+}

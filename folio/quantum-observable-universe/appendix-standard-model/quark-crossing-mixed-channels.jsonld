@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quark-crossing-mixed-channels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quark-crossing-mixed-channels",
+  "kind": "proposition",
+  "title": "The two mixed eigenvalues of a quark crossing coincide exactly when the colour and weak parameters agree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quark-crossing-mixed-channels"
+  ],
+  "tags": [
+    "quarks",
+    "colour",
+    "weak",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuarkCrossingMixedChannels.mixed_eq_iff_eq",
+  "text": "quark-crossing-mixed-channels.md",
+  "provenance": "authored"
+}

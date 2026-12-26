@@ -1,0 +1,1 @@
+The three images are evaluations (`closurePerm_electron`, `closurePerm_muon`, `closurePerm_tau`, by `decide`), and they give $\pi(e) \ne \pi(\mu)$ (`closurePerm_electron_ne_muon`). For part 2, $\pi(\mu) = \pi(\tau)$, so $f(\pi(\tau)) = f(\pi(\mu)) = \pi(\tau) = \pi(\mu) \ne \pi(e)$ (`no_cyclic_shift`). $\square$

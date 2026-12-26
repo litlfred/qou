@@ -1,0 +1,1 @@
+Part 1 is $2 \cdot 1 + 3 = 5$ for both (`label_values`, `label_charm_eq_label_strange`, `label_rule_antiD_eq_kaon`). Part 2: both sides equal $m_k m_j w_+ w_-$ (`weight_cross_ratio_generation_blind`, `up_down_cross_ratio_generation_blind`). $\square$

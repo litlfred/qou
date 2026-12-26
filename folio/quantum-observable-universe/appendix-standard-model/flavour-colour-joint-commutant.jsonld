@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-colour-joint-commutant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-colour-joint-commutant",
+  "kind": "proposition",
+  "title": "The joint commutant of gl2 on the flavour pair and gl3 on the colour pair lies in the span of the four products of identity and crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-strand-gl2-commutant-highest-weight",
+    "papers/quantum-observable-universe/blocks/prop-two-strand-gl3-commutant-highest-weight"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-flavour-colour-joint-commutant"
+  ],
+  "tags": [
+    "schur-weyl",
+    "commutant",
+    "flavour",
+    "colour"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeCommutantOperatorTensor.flavour_colour_commutant",
+  "text": "flavour-colour-joint-commutant.md",
+  "provenance": "authored"
+}

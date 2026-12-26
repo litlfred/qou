@@ -1,0 +1,1 @@
+$a^e \in R_{de}$ and $b^d \in R_{-de}$ (`pow_mem_piece`), so $a^e b^d$ is a nonzero element of $R_0$, hence a unit; then $a$ and $b$ divide a unit in a commutative ring and are units (`units_of_opposite_degrees`). If $a$ is not a unit, no nonzero $b$ of negative degree can exist (`no_negative_of_nonunit`). $\square$

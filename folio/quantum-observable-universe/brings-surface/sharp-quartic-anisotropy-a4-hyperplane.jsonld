@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sharp-quartic-anisotropy-a4-hyperplane",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sharp-quartic-anisotropy-a4-hyperplane",
+  "kind": "proposition",
+  "title": "On the zero-sum hyperplane in five variables the quartic power sum lies between seven-thirtieths and thirteen-twentieths of the squared norm squared, both sharp",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sharp-quartic-anisotropy-a4-hyperplane"
+  ],
+  "tags": [
+    "bring",
+    "isotropy",
+    "quartic-invariant",
+    "a4-lattice"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N64A4StarIsotropyAndN34BringBridge.w4_universal_sharp_quartic_anisotropy_bounds",
+  "text": "sharp-quartic-anisotropy-a4-hyperplane.md",
+  "provenance": "authored"
+}

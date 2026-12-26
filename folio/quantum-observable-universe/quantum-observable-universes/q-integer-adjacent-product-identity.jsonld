@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-integer-adjacent-product-identity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-integer-adjacent-product-identity",
+  "kind": "proposition",
+  "title": "For balanced quantum integers, the product of two adjacent ones exceeds every other split of the same total by an explicit product",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-integer-adjacent-product-identity"
+  ],
+  "tags": [
+    "q-integers",
+    "vajda-identity",
+    "cassini"
+  ],
+  "leanRef": "qou:QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge.f7_schur_cassini_sum19_global_maximality",
+  "text": "q-integer-adjacent-product-identity.md",
+  "provenance": "authored"
+}

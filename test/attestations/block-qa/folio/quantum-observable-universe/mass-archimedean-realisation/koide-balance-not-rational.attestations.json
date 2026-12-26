@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-balance-not-rational",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-balance-not-rational"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6385a1d3b937",
+          "ts": "9591c639b1f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "254fda31339fb9674747f41c7a4de49904d23395",
+        "evidence": "Independent review agent compared statement and proof with the Lean theorem statements (2026-12-26, bean qou-oz1r clusters F-M and mined bundles); all findings fixed; refs checked with #check."
+      }
+    ]
+  }
+}

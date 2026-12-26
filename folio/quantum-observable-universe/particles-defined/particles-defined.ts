@@ -115,6 +115,8 @@ export default chapter({
         "archimedean-leptons",
         "archimedean-chirality",
         "labelled-mass-trace",
+        "meson-singlet-colour-factor-forced",
+        "meson-singlet-colour-factor-forced-proof",
         "lepton-continuant-recurrence",
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",

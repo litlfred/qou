@@ -1,0 +1,1 @@
+Part 1: $-wu^{-1} = -w^{-1}u$ is equivalent, after multiplying by the unit $wu$, to $w^2 = u^2$ (`mixed_eq_iff_sq`). Part 2: $w^2 - u^2 = (w - u)(w + u)$ with $w + u > 0$ (`mixed_eq_iff_eq`). Part 3: inverses of positive elements are positive, so the signs follow (`pure_pos_mixed_neg`). $\square$

@@ -437,6 +437,8 @@ export default chapter({
         "poincare-sphere-ohtsuki-slope-prior-art",
         "bring-s5-isotropy-and-lattice-greens-pole",
         "bring-s5-isotropy-and-lattice-greens-pole-proof",
+        "sharp-quartic-anisotropy-a4-hyperplane",
+        "sharp-quartic-anisotropy-a4-hyperplane-proof",
       ],
     }),
   ],

@@ -1,0 +1,1 @@
+$F v_+ = v_-$, whose first coordinate is $0$ and second $1$; a multiple $c\,v_+$ has second coordinate $0$, and $1 \ne 0$ in a nontrivial ring (`up_line_not_F_stable`). The same argument with $E v_- = v_+$ (`down_line_not_E_stable'`) gives the second clause (`weight_lines_not_subrep`). $\square$

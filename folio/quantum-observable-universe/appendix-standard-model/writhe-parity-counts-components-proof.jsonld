@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-writhe-parity-counts-components",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:writhe-parity-counts-components",
+  "kind": "proof",
+  "title": "Proof of the parity of a braid word's writhe is the sign of its permutation, so it counts the components of the closure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-writhe-parity-counts-components"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.WrithePerm.sign_wordPerm",
+  "text": "writhe-parity-counts-components-proof.md",
+  "provenance": "authored"
+}
