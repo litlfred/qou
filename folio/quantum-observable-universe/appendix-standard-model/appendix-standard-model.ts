@@ -88,6 +88,11 @@ export default chapter({
       blocks: [
         "intro-sm-bring-hypercharge-orientation",
         "braid-chirality-blind-to-hypercharge-sign",
+        "chirality-needs-gm-orientation",
+        "reeb-chirality-grading-iff-free",
+        "reeb-chirality-grading-iff-free-proof",
+        "chirality-unit-polarization-line",
+        "chirality-unit-polarization-line-proof",
         "hypercharge-glue-witt-class",
         "weyl-fermion-count-mod-sixteen",
         "hypercharge-glue-aligns-orientations",

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-chirality-needs-gm-orientation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chirality-needs-gm-orientation",
+  "kind": "remark",
+  "title": "Selecting the matter half needs an orientation of the multiplicative group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-matter-half-from-parity"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "chirality",
+    "exterior-algebra",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ChiralityNeedsGmOrientation.sum_odd_eq_sum_even_of_symmetric",
+  "text": "chirality-needs-gm-orientation.md",
+  "provenance": "authored"
+}
