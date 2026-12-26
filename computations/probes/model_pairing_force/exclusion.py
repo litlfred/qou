@@ -19,6 +19,7 @@ import _path_bridge  # noqa: E402, F401
 import numpy as np  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402  float64 by construction: shortest round-trip strings
 
 OUT = HERE / "pairing-exclusion.witness.json"
 FORCE = HERE / "model-pairing-force.witness.json"
@@ -71,7 +72,7 @@ def gap(
 
 
 def main() -> int:
-    x = json.loads(FORCE.read_text())["inputs"]
+    x = {k: float(v) for k, v in json.loads(FORCE.read_text())["inputs"].items()}
     v = [x["neighbour_all_cells_MeV"], x["second_neighbour_MeV"]]
     grids: dict[str, dict] = {}
     for n in (48, 64):
@@ -93,7 +94,7 @@ def main() -> int:
             "P7": max(g["A1g"], g["Eg"], g["T2g"]) < x["production_MeV"],
         },
     }
-    atomic_write_json(OUT, q0_stamped(out))
+    atomic_write_json(OUT, q0_stamped(f64_repr_strings(json.loads(json.dumps(out, default=float)))))
     print(json.dumps(out, indent=1))
     return 0
 

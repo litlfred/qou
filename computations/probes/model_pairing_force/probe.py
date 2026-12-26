@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from coulomb_energy import HBAR_C_MEV_FM  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402  float64 by construction: shortest round-trip strings
 from scipy.special import eval_genlaguerre, eval_legendre, gammaln  # noqa: E402
 
 OUT = HERE / "model-pairing-force.witness.json"
@@ -66,7 +67,7 @@ def density(o1: tuple, o2: tuple, r: float, nodes: int = 160) -> float:
 
 
 def main() -> int:
-    w = json.loads(WEIGHTS.read_text())["weights_MeV"]
+    w = {k: float(v) for k, v in json.loads(WEIGHTS.read_text())["weights_MeV"].items()}
     q = float(json.loads(WEIGHTS.read_text())["q0"])
     v = w["b_like"] / (q + 1 / q)
     strength = v * D**3 / np.sqrt(2) * 12 / (4 * np.pi * D**2)
@@ -129,7 +130,7 @@ def main() -> int:
             "P2": all(x["gap_bound_MeV"] > 3 * x["uniform_matter_MeV"] for x in out.values()),
         },
     }
-    atomic_write_json(OUT, q0_stamped(res))
+    atomic_write_json(OUT, q0_stamped(f64_repr_strings(json.loads(json.dumps(res, default=float)))))
     print(json.dumps(res, indent=1))
     return 0
 

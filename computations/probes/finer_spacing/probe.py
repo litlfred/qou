@@ -20,6 +20,7 @@ import _path_bridge  # noqa: E402, F401
 import numpy as np  # noqa: E402
 from exclusion import HOP, SMALL, gap, lattice  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402  float64 by construction: shortest round-trip strings
 
 OUT = HERE / "finer-spacing.witness.json"
 WEIGHTS = REPO / "computations/probes/isospin_symmetric_symmetry_term/isospin-symmetric-symmetry-term.witness.json"
@@ -42,7 +43,7 @@ def main() -> int:
         return float(np.interp(per_site * len(band), np.arange(1, len(band) + 1), running))
 
     src = json.loads(WEIGHTS.read_text())
-    w, q = src["weights_MeV"], float(src["q0"])
+    w, q = {k: float(v) for k, v in src["weights_MeV"].items()}, float(src["q0"])
     two = q + 1 / q
     rho2, b = w["w_tet"], w["b_pair"]
     w_oct = rho2**2 / b
@@ -90,14 +91,14 @@ def main() -> int:
         "spacings": rows,
         "attraction_at_mode_MeV": [near, far],
         "gaps_at_mode_MeV": gaps,
-        "packed_radius_fm_if_bonds_join_nearest_sites": json.loads(FORCE.read_text())["inputs"]["r0_fm"] / MODE,
+        "packed_radius_fm_if_bonds_join_nearest_sites": float(json.loads(FORCE.read_text())["inputs"]["r0_fm"]) / MODE,
         "predictions": {
             "F1": all(r["motion_minus_all_bonds_MeV"] > 0 for r in rows.values()),
             "F2": rows["3/2 (mode)"]["coefficient_total_MeV"] < 23.1,
             "F3": max(gaps.values()) < SMALL,
         },
     }
-    atomic_write_json(OUT, q0_stamped(out))
+    atomic_write_json(OUT, q0_stamped(f64_repr_strings(json.loads(json.dumps(out, default=float)))))
     print(json.dumps(out, indent=1))
     return 0
 

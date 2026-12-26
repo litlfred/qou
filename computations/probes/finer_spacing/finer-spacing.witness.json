@@ -1,70 +1,70 @@
 {
   "status": "diagnostic, nothing wired",
-  "hop_at_d_MeV": 2.306828333605131,
-  "watson": 1.3403153967201842,
-  "all_bonds_MeV": 15.378765178727194,
+  "hop_at_d_MeV": "2.306828333605131",
+  "watson": "1.3403153967201842",
+  "all_bonds_MeV": "15.378765178727194",
   "spacings": {
     "1": {
-      "sites_per_nucleon": 1.0,
-      "motion_MeV": 16.035291316289108,
-      "motion_minus_all_bonds_MeV": 0.6565261375619134,
-      "sharing_MeV": 13.893195760641493,
-      "coefficient_motion_MeV": 4.817887796689301,
-      "coefficient_sharing_MeV": -4.511708632811517,
-      "coefficient_bonds_MeV": 6.163156085636704,
-      "coefficient_total_MeV": 6.469335249514488
+      "sites_per_nucleon": "1.0",
+      "motion_MeV": "16.035291316289108",
+      "motion_minus_all_bonds_MeV": "0.6565261375619134",
+      "sharing_MeV": "13.893195760641493",
+      "coefficient_motion_MeV": "4.817887796689301",
+      "coefficient_sharing_MeV": "-4.511708632811517",
+      "coefficient_bonds_MeV": "6.163156085636704",
+      "coefficient_total_MeV": "6.469335249514488"
     },
     "sqrt 2": {
-      "sites_per_nucleon": 2.8284271247461907,
-      "motion_MeV": 18.36253013285721,
-      "motion_minus_all_bonds_MeV": 2.983764954130015,
-      "sharing_MeV": 8.908089454730591,
-      "coefficient_motion_MeV": 7.812914234258182,
-      "coefficient_sharing_MeV": -2.830626445075923,
-      "coefficient_bonds_MeV": 2.179004730832425,
-      "coefficient_total_MeV": 7.161292520014684
+      "sites_per_nucleon": "2.8284271247461907",
+      "motion_MeV": "18.36253013285721",
+      "motion_minus_all_bonds_MeV": "2.983764954130015",
+      "sharing_MeV": "8.908089454730591",
+      "coefficient_motion_MeV": "7.812914234258182",
+      "coefficient_sharing_MeV": "-2.830626445075923",
+      "coefficient_bonds_MeV": "2.179004730832425",
+      "coefficient_total_MeV": "7.161292520014684"
     },
     "3/2 (mode)": {
-      "sites_per_nucleon": 3.375,
-      "motion_MeV": 18.641077245404954,
-      "motion_minus_all_bonds_MeV": 3.26231206667776,
-      "sharing_MeV": 8.207579664754856,
-      "coefficient_motion_MeV": 8.19081851288894,
-      "coefficient_sharing_MeV": -2.595341937245576,
-      "coefficient_bonds_MeV": 1.8261203216701345,
-      "coefficient_total_MeV": 7.421596897313499
+      "sites_per_nucleon": "3.375",
+      "motion_MeV": "18.641077245404954",
+      "motion_minus_all_bonds_MeV": "3.26231206667776",
+      "sharing_MeV": "8.207579664754856",
+      "coefficient_motion_MeV": "8.19081851288894",
+      "coefficient_sharing_MeV": "-2.595341937245576",
+      "coefficient_bonds_MeV": "1.8261203216701345",
+      "coefficient_total_MeV": "7.421596897313499"
     },
     "2": {
-      "sites_per_nucleon": 8.0,
-      "motion_MeV": 19.649861685603444,
-      "motion_minus_all_bonds_MeV": 4.271096506876249,
-      "sharing_MeV": 5.311302242707873,
-      "coefficient_motion_MeV": 9.616766388727347,
-      "coefficient_sharing_MeV": -1.6310756934173163,
-      "coefficient_bonds_MeV": 0.770394510704588,
-      "coefficient_total_MeV": 8.75608520601462
+      "sites_per_nucleon": "8.0",
+      "motion_MeV": "19.649861685603444",
+      "motion_minus_all_bonds_MeV": "4.271096506876249",
+      "sharing_MeV": "5.311302242707873",
+      "coefficient_motion_MeV": "9.616766388727347",
+      "coefficient_sharing_MeV": "-1.6310756934173163",
+      "coefficient_bonds_MeV": "0.770394510704588",
+      "coefficient_total_MeV": "8.75608520601462"
     },
     "3": {
-      "sites_per_nucleon": 27.0,
-      "motion_MeV": 20.404531212403068,
-      "motion_minus_all_bonds_MeV": 5.025766033675874,
-      "sharing_MeV": 2.5462128885922555,
-      "coefficient_motion_MeV": 10.7161910402481,
-      "coefficient_sharing_MeV": -0.7409145566160013,
-      "coefficient_bonds_MeV": 0.2282650402087668,
-      "coefficient_total_MeV": 10.203541523840865
+      "sites_per_nucleon": "27.0",
+      "motion_MeV": "20.404531212403068",
+      "motion_minus_all_bonds_MeV": "5.025766033675874",
+      "sharing_MeV": "2.5462128885922555",
+      "coefficient_motion_MeV": "10.7161910402481",
+      "coefficient_sharing_MeV": "-0.7409145566160013",
+      "coefficient_bonds_MeV": "0.2282650402087668",
+      "coefficient_total_MeV": "10.203541523840865"
     }
   },
   "attraction_at_mode_MeV": [
-    1.3615010646964774,
-    0.00973689675641592
+    "1.3615010646964774",
+    "0.00973689675641592"
   ],
   "gaps_at_mode_MeV": {
-    "A1g": 0.0,
-    "Eg": 0.0,
-    "T2g": 0.0
+    "A1g": "0.0",
+    "Eg": "0.0",
+    "T2g": "0.0"
   },
-  "packed_radius_fm_if_bonds_join_nearest_sites": 0.7813734356201564,
+  "packed_radius_fm_if_bonds_join_nearest_sites": "0.7813734356201564",
   "predictions": {
     "F1": true,
     "F2": true,
@@ -73,8 +73,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-24T05:01:41.143324+00:00",
+  "computedAt": "2026-12-26T11:34:05.536773+00:00",
   "scriptFile": "probe.py",
-  "scriptHash": "1340506763d2",
-  "commitSha": "e89b8a08957f59101ce4cba4794176684398e32f"
+  "scriptHash": "847d4aefbd1a",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e"
 }

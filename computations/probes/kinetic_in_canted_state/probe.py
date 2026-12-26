@@ -20,6 +20,7 @@ import numpy as np  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from coulomb_energy import HBAR_C_MEV_FM  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402  float64 by construction: shortest round-trip strings
 
 OUT = HERE / "kinetic-in-canted-state.witness.json"
 WEIGHTS = REPO / "computations/probes/isospin_symmetric_symmetry_term/isospin-symmetric-symmetry-term.witness.json"
@@ -79,7 +80,7 @@ def saturated(n: int, x: float) -> float:
 def main() -> int:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 48
     src = json.loads(WEIGHTS.read_text())
-    w, q = src["weights_MeV"], float(src["q0"])
+    w, q = {k: float(v) for k, v in src["weights_MeV"].items()}, float(src["q0"])
     c1 = (w["b_pair"] - w["b_like"]) / (2 * (q + 1 / q)) + w["w_face"] / 4
     c2 = w["w_tet"] / 4
 
@@ -143,7 +144,7 @@ def main() -> int:
         },
     }
     if n == 48:
-        atomic_write_json(OUT, q0_stamped(out))
+        atomic_write_json(OUT, q0_stamped(f64_repr_strings(json.loads(json.dumps(out, default=float)))))
     print(json.dumps({k: v for k, v in out.items() if not k.startswith("solutions")}, indent=1))
     for x, rows in curves.items():
         print("x =", x, "(field, alternating, kinetic, bond, total), from none, full, half, a tenth")
