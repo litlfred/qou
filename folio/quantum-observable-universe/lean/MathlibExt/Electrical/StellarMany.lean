@@ -54,8 +54,8 @@ theorem kron_independent (hind : ∀ u v, u ∉ S → v ∉ S → N.c u v = 0)
     simp only [lap]
     rw [sum_congr rfl fun y _ => key y, sum_sub_distrib, ← sum_mul, sum_ite_eq']
     simp only [mem_univ, if_true]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    rw [mul_left_comm, mul_inv_cancel₀ hdx, mul_one, sub_self]
   change N.kronC hL hS a b = _
   rw [kronC, if_neg hab, hext]
   have hψa : ψ a = 0 := by simp [hψ, a.2, delta, hab']
