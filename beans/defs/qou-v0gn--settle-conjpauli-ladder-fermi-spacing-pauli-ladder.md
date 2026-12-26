@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
-updated_at: 2026-12-23T15:00:00Z
+updated_at: 2026-12-26T21:50:00Z
 parent: qou-dtrs
 ---
 
@@ -33,3 +33,9 @@ FCC Pauli ladder findings (on main, or on branch claude/h1e0-layer-spacing-cojh;
 - With step = corpus hbar*omega(A) (shell-term value) it fixes the light neutron-rich band (median +20.9% -> -0.3%) but overbinds A>150 (mean 0.94% -> 2.92%) (computations/probes/quartet_count_shape/RESULTS-layer-quantum-ladder.md). Along isobars the base (with the quartet term) still overbinds at a ladder-sized slope (heavy 2.43 vs 2.38 MeV per |D|, post hoc), so the heavy miss is a D-independent shortfall, not a double count with the quartet Wigner term (1.588 MeV per |D|).
 - Layer-signature test (preregistered 8901a48283): at matched |N-Z| there is no oscillator-layer fine structure in the residual (p = 0.25 without the shell term); the production shell term carries spin-orbit steps (28, 50, 82, 126) with the opposite sign. So only the smooth a_kin part is left for a ladder; its scale (epsilon of docs/audits/2026-12-23-pauli-ladder-spacing-not-fixed.md) stays free.
 Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-layer-spacing-cojh).
+
+## 2026-12-26 note from thread "Derive the Pauli ladder spacing"
+
+- PR #18423 is merged. PR #20166 (issue #20163): the twisted Dirac operator links no two lattice sites, so it gives no hopping of nucleons (`docs/audits/2026-12-26-dirac-operator-links-no-sites.md`).
+- Owner, 21:40:38Z: the hopping rule (touching sites, equal weight, constant wave free) is **not** adopted; keep looking for a derivation.
+- The bond e = q - sigma, summed over touching nucleons, moves a proton between sites; at q = 1 it is the contact Laplacian (Lean, not in the repo: `/mnt/project-files/first-principles-2026-12-24/nucleon-motion/bond-moves-proton.md`). It is part of the bond, so it is not an extra energy, and it moves no nucleon to an empty site. Bean stays open.
