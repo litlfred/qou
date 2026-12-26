@@ -17,7 +17,7 @@ export default prose({
     {
       kind: "note",
       date: "2026-12-26",
-      body: "Leptoquark scale M_4C marked as a fit that conflicts with a gauge SU(4)_C. Owner card 2026-12-26 23:18Z \"Yes, mark it as a fit with a conflict\". Lean: QOU.StandardModel.QouQk25KR14F19ReconciliationBridge, theorem qou_qk25_gauge_patisalam_geometric_mean_contradiction.",
+      body: "Leptoquark scale M_4C marked as a fit that conflicts with a gauge SU(4)_C. Owner card 2026-12-26 23:18Z \"Yes, mark it as a fit with a conflict\". Lean: QOU.StandardModel.QouQk25KR14F19ReconciliationBridge, theorem qou_qk25_gauge_patisalam_geometric_mean_contradiction. The earlier text said the rate is separated by more than 256 from current bounds; that factor compares exponents 7 and 6 with each other, and the distance to the bound is the k7_safety_factor pair in f1-f4-f2-f6-custodial-and-sweedler-attack.witness.json.",
     },
   ],
 });
