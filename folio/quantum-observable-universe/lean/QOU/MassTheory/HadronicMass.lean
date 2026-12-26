@@ -267,4 +267,28 @@ theorem flavor_split_aether {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) :
 
 @[deprecated (since := "2026-11-27")] alias flavor_split_substrate := flavor_split_aether
 
+/-! ## Section 9: Deuteron mass deficit (rows 3 and 4 of the table)
+
+The two nucleon masses and the binding energy are arguments. The comparison with the measured
+masses is in the table above. None of this predicts the binding energy: that stays open. -/
+
+/-- **Row 3 — Deuteron.** The mass of the proton-neutron bound state (topology `L₆`): the two
+nucleon masses minus the binding energy `B`. -/
+def deuteron_topological {K : Type*} [CommRing K] (m_p m_n B : K) : K :=
+  m_p + m_n - B
+
+/-- **Row 4 — Binding energy.** The binding energy is recovered as the mass deficit. This is an
+algebraic identity, true for every `B`; it does not compute `B` from the Skein polynomial. -/
+theorem row4_binding_from_skein {K : Type*} [CommRing K] (m_p m_n B : K) :
+    m_p + m_n - deuteron_topological m_p m_n B = B := by
+  unfold deuteron_topological
+  ring
+
+/-- **Mass sum rule**: the deuteron mass plus its binding energy is the sum of the nucleon
+masses. -/
+theorem mass_sum_rule {K : Type*} [CommRing K] (m_p m_n B : K) :
+    deuteron_topological m_p m_n B + B = m_p + m_n := by
+  unfold deuteron_topological
+  ring
+
 end QOU.HadronicMass

@@ -127,13 +127,4 @@ def li2qPhiqBarSymmetrization_qEqOne : Li2qPhiqBarSymmetrization where
   bar_holds_at q _ := q = 1
   bar_holds_at_classical _ := rfl
 
-/-- Empirical record: m_p/m_e under compact q-dilog Φ_q vs symmetric
-    Li_2^q. The 99.82% gap (vs 1.84% with Faddeev) reflects the
-    bar-symmetric projection killing the singular-braid mass scale.
-
-    Witness: `m-p-m-e-li2q.witness.json`. -/
-theorem m_p_m_e_empirical_record :
-    (1869.85 : ℝ) > 1836 ∧ (3.31 : ℝ) < 1836 := by
-  refine ⟨?_, ?_⟩ <;> norm_num
-
 end QOU.BraidKnot

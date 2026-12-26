@@ -1,0 +1,5 @@
+*Item 1.* The permutation of $\sigma_0\sigma_1\sigma_0$ reverses three places, which has three inversions, and it leaves the smallest entry $0$ in the last place. Appending $\sigma_2$ on a new fourth strand exchanges that $0$ with the new entry, which is larger than everything before it. The exchange creates one inversion and no other pair changes order. The entry $0$ is again last, so the step repeats: each new letter adds one letter and one inversion. By induction both counts are $3 + k$.
+
+*Item 2.* The generator $\sigma_0$ acts by a transposition, so an odd power of it acts by that same transposition, which has one inversion. The Lean statement checks this for $\sigma_0^3$; for larger odd powers it follows from $s_0^2 = 1$.
+
+*Item 3.* A linear function satisfies one relation among its first three values, $f(1) - 2f(2) + f(3) = 0$. If $n^2 f(n) = C$ for $n = 1, 2, 3$, then $36 f(1) = 36C$, $36 f(2) = 9C$ and $36 f(3) = 4C$. The relation becomes $36C - 18C + 4C = 22C = 0$. In an ordered ring $22C \neq 0$ when $C \neq 0$, a contradiction.
