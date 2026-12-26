@@ -99,8 +99,8 @@ theorem sum_newton_eq_lagrange {x : ℕ → K} (hx : Function.Injective x) (k : 
       lagrangeNum_succ hkN, newtonP_eq hkN]
     have hQ := nodeQ_ne_zero hx N k
     have hd : x k - x (N + 1) ≠ 0 := sub_ne_zero.mpr fun h => by have := hx h; omega
-    field_simp
-    ring
+    simp only [div_eq_mul_inv, mul_inv]
+    linear_combination (-(lagrangeNum x N k z * (nodeQ x N k)⁻¹)) * mul_inv_cancel₀ hd
 
 /-- Evaluated at a node `x_m` with `k ≤ m`, the telescoped sum is `δ_{km}`. -/
 theorem sum_newton_node {x : ℕ → K} (hx : Function.Injective x) {k m : ℕ} (hkm : k ≤ m) :
@@ -214,9 +214,10 @@ theorem node_sub (hA0 : A ≠ 0) (j d : ℕ) :
     node A (j + d) - node A j = -(br A d * br A (2 * j + d + 1)) := by
   have ha : A ^ 2 ≠ 0 := pow_ne_zero 2 hA0
   unfold node lam br
-  rw [inv_pow, inv_pow, inv_pow, inv_pow]
-  field_simp
-  ring
+  have ed : (A ^ 2) ^ d * (A⁻¹ ^ 2) ^ d = 1 := by
+    rw [← mul_pow, ← mul_pow, mul_inv_cancel₀ hA0, one_pow, one_pow]
+  simp only [← inv_pow]
+  linear_combination (-((A⁻¹ ^ 2) ^ (2 * j + 1) + (A ^ 2) ^ (2 * j + 1))) * ed
 
 theorem node_injective (hA0 : A ≠ 0) (hA : ∀ n : ℕ, 0 < n → A ^ n ≠ 1) :
     Function.Injective (node A) := by
@@ -285,8 +286,7 @@ theorem qfact_mul (hb : br A 1 ≠ 0) (n : ℕ) : qfact A n * br A 1 ^ n = brf A
   | zero => simp [qfact, brf]
   | succ n ih =>
     rw [qfact, prod_range_succ, ← qfact, brf_succ, ← ih, qint]
-    field_simp
-    ring
+    linear_combination (qfact A n * br A (n + 1) * br A 1 ^ n) * inv_mul_cancel₀ hb
 
 theorem brf_ne_zero (hA0 : A ≠ 0) (hA : ∀ n : ℕ, 0 < n → A ^ n ≠ 1) (n : ℕ) : brf A n ≠ 0 :=
   prod_ne_zero_iff.mpr fun j _ => br_ne_zero hA0 hA (by omega)
@@ -317,10 +317,11 @@ theorem coeff_eq_dividedDiff (hA0 : A ≠ 0) (hA : ∀ n : ℕ, 0 < n → A ^ n 
   rw [hQ', hf1, hf2, qint]
   have := brf_ne_zero hA0 hA d
   have := brf_ne_zero hA0 hA (2 * k + d + 1)
-  have hs := neg_one_pow_mul_self (K := K) k
-  field_simp
-  rw [sq, hs]
-  ring
+  have eb : br A 1 ^ (2 * k + 2 * d + 1) * (br A 1)⁻¹ ^ (2 * k + 2 * d + 1) = 1 := by
+    rw [← mul_pow, mul_inv_cancel₀ hb1, one_pow]
+  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow]
+  linear_combination ((-1) ^ k * mu A (2 * k) ^ p * br A (2 * k + 1)
+    * (brf A (2 * k + d + 1))⁻¹ * (brf A d)⁻¹) * eb
 
 
 /-! ## §3 — Theorem 3.2 -/
