@@ -46,6 +46,10 @@ open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLNegligible QOU.HeckeTemperleyLieb.TLQuotientModular
 open QOU.HeckeTemperleyLieb.TLGluedMonoidal
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 section Ribbon
 
 variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
