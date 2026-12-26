@@ -121,5 +121,10 @@
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "evaluates at qou_substrate.exact.q0_ball (the proton pin; owner card 2026-12-26)"
+  "q0AnchorReason": "evaluates at qou_substrate.exact.q0_ball (the proton pin; owner card 2026-12-26)",
+  "engine": "python",
+  "computedAt": "2026-12-26T21:47:49.883083+00:00",
+  "scriptFile": "shell_algorithm_qvalue.py",
+  "scriptHash": "6744951a08b6",
+  "commitSha": "249ed1e6652a18f5d0db61e6f6c44e93d5b8ca71"
 }

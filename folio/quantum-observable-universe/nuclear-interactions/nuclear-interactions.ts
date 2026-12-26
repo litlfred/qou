@@ -588,6 +588,24 @@ export default chapter({
     }),
 
     section({
+      title: "Counting Cells and Shells of the FCC Lattice",
+      label: "sec:fcc-cells-and-shells",
+      blocks: [
+        "intro-fcc-cells-and-shells",
+        "fcc-up-tetrahedra-count",
+        "fcc-up-tetrahedra-count-proof",
+        "fcc-octahedral-holes",
+        "fcc-octahedral-holes-proof",
+        "closed-layer-edge-classes",
+        "closed-layer-edge-classes-proof",
+        "closed-shell-mean-index",
+        "closed-shell-mean-index-proof",
+        "uniform-ball-against-separated-charges",
+        "uniform-ball-against-separated-charges-proof",
+      ],
+    }),
+
+    section({
       title: "Pair Production and Anyon Collapse",
       label: "sec:pair-production-anyon",
       blocks: [
