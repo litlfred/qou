@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleBump
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldSum
-import QOU.Transcendental.HyperbolicVolume.Neumann.SeparatedBalls
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.SeparatedBall
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
@@ -29,14 +29,6 @@ theorem exists_good_ball {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 →
     ∃ (q : Fin 3 → ℝ) (r : ℝ), 0 < r ∧ (∃ γ : Γ, γ • p = q) ∧ ball q r ⊆ upperHalfSpace ∧ (∀ γ : Γ, ∀ x ∈ ball q r, γ • x ∈ ball q r → γ = 1) ∧
       (ball q r ∩ Λ = ∅ ∨ ∃ j x₀, ∃ P : PoleChart W Λ (c j) (ρ j) x₀, ball q r ⊆ P.Ψ.target ∧
         ∀ x, ![x, 0, 0] ∈ P.Ψ.source ∩ P.Ψ ⁻¹' ball q r → |x - x₀| < 1 / 4) := by
-  have hsep : ∀ q ∈ upperHalfSpace, ∀ᶠ r in 𝓝[>] (0 : ℝ), ball q r ⊆ upperHalfSpace ∧ ∀ γ : Γ, ∀ x ∈ ball q r, γ • x ∈ ball q r → γ = 1 := fun q hq => by
-    obtain ⟨R, hR, hRe, hs⟩ := exists_separated h hfree (finite_singleton q) (singleton_subset_iff.2 hq)
-    have hqR : q ∈ R := by
-      obtain ⟨γ, hγ⟩ := hRe q rfl
-      rwa [show γ • q = q from hR hγ] at hγ
-    obtain ⟨ε, h0, hε⟩ := Metric.isOpen_iff.1 isOpen_upperHalfSpace q hq
-    filter_upwards [hs, Ioo_mem_nhdsGT h0] with r h1 h2
-    exact ⟨(ball_subset_ball h2.2.le).trans hε, fun γ x hx hx' => (h1 q hqR q hqR γ x hx hx').2⟩
   by_cases hpΛ : p ∈ Λ
   · obtain ⟨j, x, γ, rfl⟩ := (hΛ p).1 hpΛ
     obtain ⟨P⟩ := hP j x
@@ -48,13 +40,13 @@ theorem exists_good_ball {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 →
       filter_upwards [P.Ψ.open_target.mem_nhds h1, h4.eventually_lt_const (show |P.Ψ.symm (c j x) 0 - x| < 1 / 4 by rw [h2]; simp)] with q a b
         using ⟨a, b⟩
     obtain ⟨ε, h0, hε⟩ := Metric.mem_nhds_iff.1 h3
-    obtain ⟨r, ⟨h5, h6⟩, h7⟩ := ((hsep _ (hcU j x)).and (Ioo_mem_nhdsGT h0)).exists
+    obtain ⟨r, ⟨h5, h6⟩, h7⟩ := ((eventually_ball_separated h hfree (hcU j x)).and (Ioo_mem_nhdsGT h0)).exists
     refine ⟨c j x, r, h7.1, ⟨γ⁻¹, inv_smul_smul γ _⟩, h5, h6, .inr ⟨j, x, P, fun q hq => (hε (ball_subset_ball h7.2.le hq)).1, fun y hy => ?_⟩⟩
     have h8 := (hε (ball_subset_ball h7.2.le hy.2)).2
     rw [P.Ψ.left_inv hy.1] at h8
     simpa using h8
   · obtain ⟨ε, h0, hε⟩ := Metric.isOpen_iff.1 hΛo p ⟨hp, hpΛ⟩
-    obtain ⟨r, ⟨h5, h6⟩, h7⟩ := ((hsep p hp).and (Ioo_mem_nhdsGT h0)).exists
+    obtain ⟨r, ⟨h5, h6⟩, h7⟩ := ((eventually_ball_separated h hfree hp).and (Ioo_mem_nhdsGT h0)).exists
     exact ⟨p, r, h7.1, ⟨1, one_smul _ p⟩, h5, h6, .inl (eq_empty_of_forall_notMem fun q hq => (hε (ball_subset_ball h7.2.le hq.1)).2 hq.2)⟩
 
 /-- **The divergence theorem with poles along closed curves.** -/
