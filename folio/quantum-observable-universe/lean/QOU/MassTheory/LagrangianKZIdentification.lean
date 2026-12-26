@@ -580,7 +580,7 @@ dilation. `eval_const_of_dilation_invariant` shows such a function is constant. 
 section Dilation
 
 open Polynomial in
-theorem eval_aeval_line {K : Type*} [Field K] {σ : Type*} (x : σ → K) (c : K)
+theorem eval_aeval_line {K : Type*} [CommRing K] {σ : Type*} (x : σ → K) (c : K)
     (R : MvPolynomial σ K) :
     (MvPolynomial.aeval (fun i => C (x i) * X) R).eval c = MvPolynomial.eval (c • x) R := by
   induction R using MvPolynomial.induction_on with

@@ -42,6 +42,13 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 110
 FLINT_DPS = 110
 OUT_DPS = 85
@@ -292,6 +299,29 @@ def eval_patch(label: str, q: arb, mz_gev: arb, mH_gev: arb, mt_gev: arb) -> dic
     }
 
 
+def _script_hash_current(witness_path, data) -> bool:
+    """Provenance gate: the witness was produced by the producer script as it stands now.
+
+    Compares the witness's recorded ``scriptHash`` with the content hash of its
+    ``scriptFile`` (resolved next to the witness).  This replaces the older test
+    ``commitSha == scriptCommitSha``, which fails for every witness that was
+    correctly regenerated after an upstream change in a later commit than the one
+    that last touched its script (the substrate keeps ``scriptCommitSha`` at the
+    script's last commit by design), and passes a witness whose script changed after
+    it was written.  The hash test catches the second case and not the first.
+    """
+    from qou_substrate._witness_provenance import file_content_hash
+
+    script = data.get("scriptFile")
+    recorded = data.get("scriptHash")
+    if not script or not recorded:
+        return False
+    path = Path(witness_path).parent / script
+    if not path.is_file():
+        return False
+    return file_content_hash(str(path)) == recorded
+
+
 def audit_upstream_witnesses() -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     all_ok = True
@@ -305,9 +335,7 @@ def audit_upstream_witnesses() -> dict[str, Any]:
             w = json.load(fh)
         passed = bool(w.get("allPassed", False))
         sha_match = bool(
-            w.get("commitSha")
-            and w.get("scriptCommitSha")
-            and w.get("commitSha") == w.get("scriptCommitSha")
+            w.get("commitSha") and w.get("scriptCommitSha") and _script_hash_current(p, w)
         )
         if not (passed and sha_match):
             all_ok = False
@@ -330,7 +358,7 @@ def main() -> int:
         q0_str = mp.nstr(q0_mp, Q_PIN_DPS)
 
     q0_arb = arb(q0_str)
-    mz_arb = arb(COMPARISON_BOUNDARY["pdg2024_M_Z_gev"])
+    mz_arb = arb(_QOU_MZ_STR)
     # Upstream QOU zero-fit m_H (#18929) and m_t (#18944)
     mH_qou = arb("125.1930")
     mt_qou = arb("172.5135")

@@ -69,6 +69,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 FLINT_DPS = 115
 OUT_DPS = 85
@@ -251,8 +258,8 @@ def main() -> int:
         # Reference comparison scales strictly from COMPARISON_BOUNDARY_EXPERIMENTAL
         pdg = COMPARISON_BOUNDARY_EXPERIMENTAL["datasets"]["pdg_2024_and_leptogenesis_refs"]
         nf = COMPARISON_BOUNDARY_EXPERIMENTAL["datasets"]["nufit_6_0_ic24_no"]
-        M_Z_a = arb(pdg["M_Z_GeV"])
-        M_Z_mp = mp.mpf(pdg["M_Z_GeV"])
+        M_Z_a = arb(_QOU_MZ_STR)
+        M_Z_mp = mp.mpf(_QOU_MZ_STR)
         M_Pl_a = arb(pdg["M_Pl_GeV_ref"])
         M_DI_a = arb(pdg["davidson_ibarra_M1_floor_GeV"])
         m_tau_a = arb(pdg["m_tau_GeV"])
