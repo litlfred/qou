@@ -10,7 +10,7 @@ tags:
     - hecke-algebra
     - representation-theory
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-26T22:37:38Z
+updated_at: 2026-12-26T23:28:10Z
 parent: qou-dxbw
 ---
 
@@ -121,3 +121,8 @@ Status stays todo: the CLT item is real open mathematics.
 
 ## 2026-12-26 22:38Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' for what the last note leaves open, the q-Plancherel CLT (HasQPlancherelCLT, Féray–Méliot). Check qou-fm21, qou-fmn3 and qou-j7ef (completed) first for overlap.
+
+
+
+## 2026-12-26 23:28Z so(N) thread
+Proved in Lean, with standard axioms only: the law of large numbers and the joint CLT for the q-Plancherel measure (Féray–Méliot Theorems 1 and 2), plus the q > 1 column version. 37 new files, and all gates pass locally. Not pushed yet: the PR decision card is with the owner. Keep this open and claimed until it merges. The paper block for the asymptotic conjecture still cites clause 2; the owner will be asked separately before that text changes.
