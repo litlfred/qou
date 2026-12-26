@@ -101,26 +101,37 @@ theorem single_mem_rangeOf_of_entry_isUnit (q qi : R) (hqi : q * qi = 1)
   rw [hscale]
   exact Subalgebra.smul_mem _ hmem _
 
+/-- `ρ(L_k)` equals the diagonal matrix read off its own diagonal, over a commutative ring. -/
+theorem diagonal_seminormalRepOf_qJM (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) (k : ℕ)
+    (hk : k ≤ n) :
+    Matrix.diagonal (fun T : StandardYoungTableau μ =>
+        seminormalRepOf q qi hqi hq2 n hN (qJM R q qi n k) T T)
+      = seminormalRepOf q qi hqi hq2 n hN (qJM R q qi n k) := by
+  rw [seminormalRepOf_qJM q qi hqi hq2 n hN k hk, jmDiagValR]
+  simp
+
 end RingForm
 
+section FieldForm
+
+variable {K : Type*} [Field K]
+
 /-- `ρ(L_k)` equals the diagonal matrix read off its own diagonal — the form
-`DiagonalSeparation` consumes. -/
-theorem diagonal_seminormalRep_qJM {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+`DiagonalSeparation` consumes.  Field form of `diagonal_seminormalRepOf_qJM`. -/
+theorem diagonal_seminormalRep_qJM (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) :
     Matrix.diagonal (fun T : StandardYoungTableau μ =>
         seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) T T)
-      = seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) := by
-  rw [seminormalRep_qJM q hq0 hq2 n hN k hk, jmDiagVal]
-  ext T U
-  by_cases h : T = U
-  · subst h; simp
-  · simp [Matrix.diagonal_apply_ne _ h]
+      = seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) :=
+  diagonal_seminormalRepOf_qJM q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
 
 /-- **Every diagonal matrix unit lies in the image of the seminormal representation.**
 
 The `q`-Jucys–Murphy images are diagonal *and* separating, which is exactly the hypothesis pair of
 `single_self_mem_of_separating`; the interpolation there does the rest. -/
-theorem single_self_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem single_self_mem_range (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (T : StandardYoungTableau μ) :
     Matrix.single T T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
   single_self_mem_rangeOf q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -129,11 +140,13 @@ theorem single_self_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2
 /-- **A nonzero matrix entry promotes to an off-diagonal matrix unit.**  If some element of the
 image has a nonzero `(T', T)` entry, then `single T' T 1` is itself in the image: sandwich between
 the two diagonal units and divide by the entry. -/
-theorem single_mem_range_of_entry_ne_zero {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem single_mem_range_of_entry_ne_zero (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) {x : Hecke K q q⁻¹ n} {T T' : StandardYoungTableau μ}
     (hx : seminormalRep q hq0 hq2 n hN x T' T ≠ 0) :
     Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
   single_mem_rangeOf_of_entry_isUnit q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN hx.isUnit
+
+end FieldForm
 
 end QOU.SchurWeyl

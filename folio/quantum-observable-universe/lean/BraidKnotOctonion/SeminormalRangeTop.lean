@@ -94,16 +94,20 @@ theorem seminormalRepOf_range_eq_top (q qi : R) (hqi : q * qi = 1)
 
 end RingForm
 
+section FieldForm
+
+variable {K : Type*} [Field K]
+
 /-- **One admissible swap step promotes to an off-diagonal matrix unit.**  Field form of
 `single_mem_rangeOf_of_swapStep`. -/
-theorem single_mem_range_of_swapStep {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem single_mem_range_of_swapStep (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) {T T' : StandardYoungTableau μ} (h : SwapStep T T') :
     Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
   single_mem_rangeOf_of_swapStep q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN h
 
 /-- **Every matrix unit lies in the image.**  Field form of `single_mem_rangeOf`. -/
-theorem single_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem single_mem_range (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (T T' : StandardYoungTableau μ) :
     Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
   single_mem_rangeOf q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -113,10 +117,12 @@ theorem single_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QO
 
 `ρ_λ : H_n(q) →ₐ[K] M_{#SYT λ}(K)` hits *everything* — the irreducibility statement SW-7 consumes.
 Field form of `seminormalRepOf_range_eq_top`. -/
-theorem seminormalRep_range_eq_top {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem seminormalRep_range_eq_top (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) :
     (seminormalRep q hq0 hq2 n hN).range = ⊤ :=
   seminormalRepOf_range_eq_top q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
+
+end FieldForm
 
 end QOU.SchurWeyl

@@ -43,17 +43,73 @@ namespace QOU.SchurWeyl
 open QOU.Mathlib (StandardYoungTableau)
 open TableauCells SeminormalRep
 
-section Block
+section Ring
 
-variable {μ : YoungDiagram}
+variable {R : Type*} [CommRing R] {μ : YoungDiagram}
+
+/-- The per-cell eigenvalue over a commutative ring, as a Laurent polynomial in the Murphy
+eigenvalue `rzpow q (2c)`: `q·q^{2c} + qi·q^{−2c} − (q + qi)`.  At `qi = q⁻¹` over a field it is
+`cellCasimirVal` (`cellCasimirVal_eq_Of`). -/
+noncomputable def cellCasimirValOf (q qi : R) (c : ℕ × ℕ) : R :=
+  q * GenericParameter.rzpow q (2 * cellContent c)
+    + qi * GenericParameter.rzpow q (-(2 * cellContent c)) - (q + qi)
+
+/-- **Ram 4.1 applied to the content Casimir, on every seminormal block, over a commutative
+ring.**  `ρ_μ(C_n)` is the scalar `Σ_{c ∈ μ} cellCasimirValOf q qi c`. -/
+theorem seminormalRepOf_contentCasimir (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    seminormalRepOf q qi hqi hq2 n hN (contentCasimir R q qi n)
+      = (∑ c ∈ μ.cells, cellCasimirValOf q qi c) • 1 := by
+  have hfwd : ∀ k ∈ Finset.range (n + 1),
+      seminormalRepOf q qi hqi hq2 n hN (qJM R q qi n k) = jmDiagValR q (k + 1) := fun k hk =>
+    seminormalRepOf_qJM q qi hqi hq2 n hN k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
+  have hinv : ∀ k ∈ Finset.range (n + 1),
+      seminormalRepOf q qi hqi hq2 n hN (qJMInv R q qi n k) = jmDiagValInvR q (k + 1) :=
+    fun k hk =>
+      seminormalRepOf_qJMInv q qi hqi hq2 n hN k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
+  rw [contentCasimir, map_sub, map_add, map_smul, map_smul, map_sum, map_sum,
+    Finset.sum_congr rfl hfwd, Finset.sum_congr rfl hinv, AlgHom.commutes,
+    Algebra.algebraMap_eq_smul_one]
+  ext T U
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply,
+    Matrix.one_apply, smul_eq_mul, jmDiagValR, jmDiagValInvR]
+  by_cases h : T = U
+  · subst h
+    simp only [Matrix.diagonal_apply_eq, if_pos, mul_one]
+    have hsum := sum_cellOf_range T hN (fun c => cellCasimirValOf q qi c)
+    rw [← hsum]
+    simp only [cellCasimirValOf, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+      Finset.sum_const, Finset.card_range, ← Finset.mul_sum, nsmul_eq_mul]
+    ring
+  · simp only [Matrix.diagonal_apply_ne _ h, if_neg h, Finset.sum_const_zero, mul_zero,
+      sub_zero, add_zero]
+
+/-- **The content Casimir on the ring Wedderburn decomposition of `H_{n+1}(q)`.**  Under
+`heckeWedderburnOf`, `C_n` is the tuple of block scalars `Σ_{c ∈ λ} cellCasimirValOf q qi c`. -/
+theorem heckeWedderburnOf_contentCasimir (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+    (lam : Partition (n + 1)) :
+    heckeWedderburnOf q qi hqi hq2 n hsep (contentCasimir R q qi n) lam
+      = (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellCasimirValOf q qi c) • 1 := by
+  show heckeProductOf q qi hqi hq2 n (contentCasimir R q qi n) lam = _
+  rw [heckeProductOf_apply]
+  exact seminormalRepOf_contentCasimir q qi hqi hq2 n (partitionShape_card_succ lam)
+
+end Ring
+
+section FieldForm
+
+variable {K : Type*} [Field K] {μ : YoungDiagram}
 
 /-- The per-cell eigenvalue, denominators cleared: `(q^c − q^{−c})(q·q^c − q⁻¹·q^{−c})`, which is
 `(q − q⁻¹)² [c]_q [c+1]_q` with symmetric quantum integers. -/
-noncomputable def cellCasimirVal {K : Type*} [Field K] (q : K) (c : ℕ × ℕ) : K :=
+noncomputable def cellCasimirVal (q : K) (c : ℕ × ℕ) : K :=
   (q ^ cellContent c - q ^ (-cellContent c)) * (q * q ^ cellContent c - q⁻¹ * q ^ (-cellContent c))
 
 /-- The same value written as a Laurent polynomial in the Murphy eigenvalue `q^{2c}`. -/
-theorem cellCasimirVal_eq {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (c : ℕ × ℕ) :
+theorem cellCasimirVal_eq (q : K) (hq0 : q ≠ 0) (c : ℕ × ℕ) :
     cellCasimirVal q c
       = q * q ^ (2 * cellContent c) + q⁻¹ * q ^ (-(2 * cellContent c)) - (q + q⁻¹) := by
   have hab : q ^ cellContent c * q ^ (-cellContent c) = 1 := by
@@ -63,44 +119,26 @@ theorem cellCasimirVal_eq {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (c : ℕ
   push_cast
   ring_nf
 
+/-- Over a field, the cleared symmetric value is the ring value at `qi = q⁻¹`. -/
+theorem cellCasimirVal_eq_Of (q : K) (hq0 : q ≠ 0) (c : ℕ × ℕ) :
+    cellCasimirVal q c = cellCasimirValOf q q⁻¹ c := by
+  rw [cellCasimirVal_eq q hq0, cellCasimirValOf, GenericParameter.rzpow_eq_zpow,
+    GenericParameter.rzpow_eq_zpow]
+
 /-- **Ram 4.1 applied to the content Casimir, on every seminormal block.**  `ρ_μ(C_n)` is the
 scalar `Σ_{c ∈ μ} (q − q⁻¹)² [c][c+1]` (cleared form). -/
-theorem seminormalRep_contentCasimir {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+theorem seminormalRep_contentCasimir (q : K) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
     seminormalRep q hq0 hq2 n hN (contentCasimir K q q⁻¹ n)
       = (∑ c ∈ μ.cells, cellCasimirVal q c)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
-  have hfwd : ∀ k ∈ Finset.range (n + 1),
-      seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) = jmDiagVal q (k + 1) := fun k hk =>
-    seminormalRep_qJM q hq0 hq2 n hN k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
-  have hinv : ∀ k ∈ Finset.range (n + 1),
-      seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := fun k hk =>
-    seminormalRep_qJMInv q hq0 hq2 n hN k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))
-  rw [contentCasimir, map_sub, map_add, map_smul, map_smul, map_sum, map_sum,
-    Finset.sum_congr rfl hfwd, Finset.sum_congr rfl hinv, AlgHom.commutes,
-    Algebra.algebraMap_eq_smul_one]
-  ext T U
-  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply,
-    Matrix.one_apply, smul_eq_mul, jmDiagVal, jmDiagValInv]
-  by_cases h : T = U
-  · subst h
-    simp only [Matrix.diagonal_apply_eq, if_pos, mul_one]
-    have hsum := sum_cellOf_range T hN (fun c => cellCasimirVal q c)
-    rw [← hsum, Finset.sum_congr rfl (fun k _ => cellCasimirVal_eq q hq0 (cellOf T (k + 1))),
-      Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
-      ← Finset.mul_sum, ← Finset.mul_sum, nsmul_eq_mul]
-  · simp only [Matrix.diagonal_apply_ne _ h, if_neg h, Finset.sum_const_zero, mul_zero,
-      sub_zero, add_zero]
-
-end Block
-
-section Wedderburn
+  simp only [cellCasimirVal_eq_Of q hq0]
+  exact seminormalRepOf_contentCasimir q q⁻¹ _ _ n hN
 
 /-- **The content Casimir on the Wedderburn decomposition of `H_{n+1}(q)`.**  Under
 `heckeWedderburn : H_{n+1}(q) ≃ ∏_{λ ⊢ n+1} M_{d_λ}(K)`, `C_n` is the tuple of block scalars
 `Σ_{c ∈ λ} (q − q⁻¹)² [c][c+1]`.  Every block is covered, and no weight vector is assumed. -/
-theorem heckeWedderburn_contentCasimir {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0)
+theorem heckeWedderburn_contentCasimir [CharZero K] (q : K) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : Partition (n + 1)) :
     heckeWedderburn q hq0 hq2 n (contentCasimir K q q⁻¹ n) lam
       = (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellCasimirVal q c) • 1 := by
@@ -108,6 +146,6 @@ theorem heckeWedderburn_contentCasimir {K : Type*} [Field K] [CharZero K] (q : K
   rw [heckeProduct_apply]
   exact seminormalRep_contentCasimir q hq0 hq2 n (partitionShape_card_succ lam)
 
-end Wedderburn
+end FieldForm
 
 end QOU.SchurWeyl

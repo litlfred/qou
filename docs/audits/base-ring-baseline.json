@@ -115,7 +115,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeProductSurjective.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/HeckeSchurElements.lean": {
    "field-class": 2
@@ -142,7 +142,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/HookDivisibility.lean": {
    "field-class": 1
@@ -315,19 +315,19 @@
    "field-class": 1
   },
   "BraidKnotOctonion/SeminormalContentCasimir.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/SeminormalNodeForm.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/SeminormalRange.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/SeminormalRangeTop.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/SeminormalSimpleSpectrum.lean": {
-   "field-class": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/SnIsotypicSpechtSplitInstance.lean": {
    "field-class": 1

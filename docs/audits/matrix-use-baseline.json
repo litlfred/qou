@@ -403,9 +403,6 @@
   "lean/BraidKnotOctonion/SeminormalRangeTop.lean": {
    "type": 9
   },
-  "lean/BraidKnotOctonion/SeminormalSimpleSpectrum.lean": {
-   "type": 1
-  },
   "lean/BraidKnotOctonion/SkeinFromHecke.lean": {
    "type": 7,
    "literal": 1
