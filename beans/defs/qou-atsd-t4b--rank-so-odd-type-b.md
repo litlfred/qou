@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-atomicity
 created_at: 2026-12-25T18:30:00Z
-updated_at: 2026-12-25T18:30:00Z
+updated_at: 2026-12-26T12:50:00Z
 parent: qou-atsd
 ---
 
@@ -22,4 +22,7 @@ commutant injection loses at most one dimension: dim V <= 2 rank + 1.
 
 Deliverable: QOU/Confinement/SkewAdjointRankOdd.lean (characteristic 0, field):
 rank_eq_card_odd, rankGroupEqRankLie_odd, so5_groupRank_eq_two.
-Open after it: characteristic p (2 invertible), non-split forms.
+Dec 25: type B done, folded into PR #15656 (ready, with the merge thread).
+Dec 26: characteristic p. Branch claude/t4-infinite-field (0279c5c0975, stacked on #15656) proves
+every T4 rank and instance over any infinite field with 2 != 0 (GenericDiagonal, ring-level).
+Open: finite fields (regular elements need |K| large), char 2, non-split forms.
