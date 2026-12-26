@@ -4599,6 +4599,7 @@ import QOU.Nuclear.WeightSpaceWordIsospin
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 import QOU.Nuclear.WignerContactLaneCoefficient
 import QOU.Nuclear.WignerContentOrdering
+import QOU.Nuclear.WignerRangeFromPairStrength
 import QOU.Nuclear.WindingLatticeNormForm
 import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
