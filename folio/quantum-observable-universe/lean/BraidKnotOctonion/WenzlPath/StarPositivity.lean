@@ -193,14 +193,14 @@ theorem hstar_pathIdem (hqi : q * qi = 1) (hN : Regular q (n + 1)) (T : Tab n) :
     intro S hS
     obtain ⟨k, hk, h3, h4⟩ := Tab.exists_content_ne hS
     have e := congrArg (· * hstar hs hsi n (pathIdem q qi S)) (pathIdem_mul_jm hqi hN T hk)
-    simp only at e
+    (try simp only at e)
     rw [mul_assoc, h1 S k hk, mul_smul_comm, smul_mul_assoc, ← sub_eq_zero, ← sub_smul] at e
     exact ((isUnit_num_sub' hqi hN h3 h4).smul_eq_zero).1 e
   have h5 : ∀ S : Tab n, S ≠ T → pathIdem q qi S * hstar hs hsi n (pathIdem q qi T) = 0 := by
     intro S hS
     obtain ⟨k, hk, h3, h4⟩ := Tab.exists_content_ne hS
     have e := congrArg (· * hstar hs hsi n (pathIdem q qi T)) (pathIdem_mul_jm hqi hN S hk)
-    simp only at e
+    (try simp only at e)
     rw [mul_assoc, h1 T k hk, mul_smul_comm, smul_mul_assoc, eq_comm, ← sub_eq_zero, ← sub_smul] at e
     exact ((isUnit_num_sub' hqi hN h3 h4).smul_eq_zero).1 e
   have e1 : pathIdem q qi T * hstar hs hsi n (pathIdem q qi T) = pathIdem q qi T := by
@@ -328,13 +328,13 @@ theorem tabRep_hstar (h : SeparatedUpTo u (m + 1)) (hc : Couplings u m s) (μ : 
     exact form_gen hs hsi hs1 hs2 h μ i v w
   | mul a b ha hb =>
     intro v w
-    rw [map_mul, hstar_mul]
+    rw [map_mul]; erw [hstar_mul]
     erw [map_mul, map_mul]
     rw [Module.End.mul_apply, Module.End.mul_apply]
     exact (ha _ w).trans (hb v _)
   | add a b ha hb =>
     intro v w
-    rw [map_add, hstar_add]
+    rw [map_add]; erw [hstar_add]
     erw [map_add, map_add]
     have e1 : ∀ a b c : SeminormalGeneral.SYT μ (m + 1) → L, form (a + b) c = form a c + form b c :=
       fun a b c => by simp only [form, Pi.add_apply, add_mul, sum_add_distrib]
@@ -404,7 +404,7 @@ theorem entry_mul (h : SeparatedUpTo u (m + 1)) (μ : YoungDiagram)
       rw [Pi.smul_apply, Pi.single_eq_of_ne hV.symm, smul_zero]
     · exact fun h => absurd (mem_univ W) h
   simp only [entry]
-  rw [map_mul, Module.End.mul_apply]
+  erw [map_mul]; rw [Module.End.mul_apply]
   conv_lhs => rw [e (tabRep (good_wenzlScalars h hc) μ y (Pi.single T 1)), map_sum]
   rw [Finset.sum_apply]
   exact sum_congr rfl fun V _ => by rw [map_smul, Pi.smul_apply, smul_eq_mul, mul_comm]
@@ -425,7 +425,8 @@ theorem trace_mul_hstar (hg : GenericUnits (u : L)) (h : SeparatedUpTo u (m + 1)
     W (partitionShape lam) • (LinearMap.trace L _ ∘ₗ (tabRep G (partitionShape lam)).toLinearMap)
   have hψ : ∀ x, ψ x = ∑ lam : Nat.Partition (m + 1), W (partitionShape lam)
       * LinearMap.trace L _ (tabRep G (partitionShape lam) x) := fun x => by
-    simp only [ψ, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
+    simp only [ψ]
+    erw [LinearMap.sum_apply (M := Hecke L (u : L) ((u⁻¹ : Lˣ) : L) m) (M₂ := L)]
     rfl
   have e : φ = ψ := by
     refine trace_ext hq1 hN hφ (fun x y => ?_) fun T => ?_
@@ -474,7 +475,7 @@ theorem nonneg_iff_weight (hg : GenericUnits (u : L))
     rw [trace_mul_hstar hs hsi hs1 hs2 hc hg h hφ hW]
     refine sum_nonneg fun lam _ => sum_nonneg fun U _ => sum_nonneg fun V _ => ?_
     rw [← mul_assoc, mul_comm (W _)]
-    exact conjugate_nonneg' (hp lam) _
+    exact star_right_conjugate_nonneg (hp lam) _
 
 include hs1 hs2 in
 /-- **The null space**: for nonnegative weights, `tr(x x⋆) = 0` if and only if `π_λ(x) = 0` for every
@@ -489,7 +490,7 @@ theorem null_iff [NoZeroDivisors L] (hg : GenericUnits (u : L)) (h : SeparatedUp
   have hnn : ∀ (lam : Nat.Partition (m + 1)) (z : L), 0 ≤ W (partitionShape lam) * (z * star z) :=
     fun lam z => by
       rw [← mul_assoc, mul_comm (W _)]
-      exact conjugate_nonneg' (hp lam) _
+      exact star_right_conjugate_nonneg (hp lam) _
   rw [trace_mul_hstar hs hsi hs1 hs2 hc hg h hφ hW,
     sum_eq_zero_iff_of_nonneg fun lam _ => sum_nonneg fun U _ => sum_nonneg fun V _ => hnn _ _]
   refine ⟨fun h1 lam hl => ?_, fun h1 lam _ => ?_⟩
