@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-reversal-forces-bar-invariant-factor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reversal-forces-bar-invariant-factor",
+  "kind": "proof",
+  "title": "Proof: A factor that respects decay reversal must be invariant under $q \\mapsto q^{-1}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-reversal-forces-bar-invariant-factor"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NeutronStaticReading.static_factor_bar_invariant",
+  "text": "reversal-forces-bar-invariant-factor-proof.md",
+  "provenance": "authored"
+}
