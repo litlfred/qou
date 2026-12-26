@@ -49,6 +49,8 @@ from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 from derived_sm_reference_state import (  # noqa: E402
+    SOURCES as DERIVED_SOURCES,
+    _HERE as _DERIVED_DIR,
     derived_scales,
     derived_state_at_mt,
     lr_unification_log,
@@ -699,10 +701,10 @@ def run_probe(inputs: str = "derived") -> dict[str, Any]:
                 ],
                 "honest_scientific_verdict": (
                     "With every running input derived in the paper, the two-loop (1,1,1,0) left-right chain has "
-                    "g_2 = g_3 at 10^14.26 GeV, and hbar_q^2 exceeds the running y_tau there by 4.1 percent. The "
-                    "one-loop W_R/Z_R (0.16 percent) and X_mu (0.52 percent) thresholds are too small to close "
-                    "that gap. The Pati-Salam chain at k = 7 gives y_tau(M_t) and y_e within 2.2 percent of the "
-                    "data for y_t(M_R) = g_U (two-loop) and within 0.3 percent for the one-loop g_U of the "
+                    "g_2 = g_3 at 10^15.96 GeV, and hbar_q^2 exceeds the running y_tau there by 6.4 percent. The "
+                    "one-loop W_R/Z_R (0.15 percent) and X_mu (0.52 percent) thresholds are too small to close "
+                    "that gap. The Pati-Salam chain at k = 7 gives y_tau(M_t) and y_e within 2.5 percent of the "
+                    "data for y_t(M_R) = g_U (two-loop) and within 1.0 percent for the one-loop g_U of the "
                     "heavy-quark witness; four boundary values are listed and none is selected. With PDG and "
                     "Buttazzo et al. couplings as inputs the same rows read -2.5 and -1.0 percent, kept only as "
                     "the labelled reference arm. Both boundary identifications remain premises."
@@ -791,6 +793,8 @@ def main() -> int:
             "thresholds, F11/F15/F16/N64 algebraic origin of y_b/y_t = h_0^2/[3]_q = 1 - 3/[3]_q "
             "(tan beta_QOU = 69.64), and zero-PDG-Yukawa Pati-Salam y_e & m_p/m_e closure chains."
         )
+        for _src in DERIVED_SOURCES:
+            wb.add_upstream(_DERIVED_DIR / _src)
         for pk, pv in (
             ("work_dps", WORK_DPS),
             ("out_dps", OUT_DPS),

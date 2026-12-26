@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T12:58:44.940050+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-26T13:13:04.340837+00:00",
+  "commitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 30,
   "computation": "n64-bulk-gap-universality-and-thermal-hub",
   "scriptFile": "n64_bulk_gap_universality_and_thermal_hub_probe.py",
-  "scriptHash": "5f30214c3cbf",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptHash": "f85d91ecf7d5",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -359,7 +359,41 @@
         "nuclear_cell_energy_mp_times_Scell_MeV": "8.29853133197",
         "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-5.595026867"
       }
-    }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "higgs-quartic-plancherel-rg.witness.json",
+        "sha256": "31946feee0c27f70cf08cd7fe74a1f5e8f7f60e27bf58253221be259fdc73527",
+        "size_bytes": 21129,
+        "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T17:28:59.683453+00:00"
+      },
+      {
+        "path": "bring-curve-cp-and-heavy-quark-bridge.witness.json",
+        "sha256": "22cc295af0aa76c0e7fc53e3eb532c1ff2e330510311621fcda43af0fcc87607",
+        "size_bytes": 49890,
+        "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T10:15:00.263113+00:00"
+      },
+      {
+        "path": "strong-coupling-upward-rg-audit.witness.json",
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "size_bytes": 24245,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+      },
+      {
+        "path": "sin2-thetaw-kappa-hat-dgg.witness.json",
+        "sha256": "70ee931ec7e39a0cf1da651631c8d7987012639dca77ef5d7791ce8846172c63",
+        "size_bytes": 10525,
+        "commitSha": "b656707b810ea25c771426ab5467191e90bc13e7",
+        "scriptCommitSha": "unknown",
+        "computedAt": "2026-12-18T16:37:36.054234+00:00"
+      }
+    ]
   },
   "caveats": [
     "Measured inputs: the energies E_bulk and E_cell use the proton mass of the q_0 pin. The Higgs-mass column uses the vev derived in the paper; PDG and AME2020 values are compared only."

@@ -8,18 +8,24 @@ reads no PDG, FLAG or Buttazzo value.
 
 Sources, fixed before any result was looked at:
 
-* M_Z, v, 1/alpha_EM(M_Z), sin^2 theta_W(M_Z), alpha_s(M_Z), y_t(M_t) and the top
-  pole mass: the block `calibration_and_electroweak_scales` of
-  `higgs-quartic-plancherel-rg.witness.json`. The N5 Koide running probe already
-  uses the same block for its pure model arm.
+* M_Z, v, 1/alpha_EM(M_Z), y_t(M_t) and the top pole mass: the block
+  `calibration_and_electroweak_scales` of `higgs-quartic-plancherel-rg.witness.json`.
+* alpha_s(M_Z): the two-loop end of the published arm of
+  `strong-coupling-upward-rg-audit.witness.json` (thresholds at m_tau and [3]_q m_tau,
+  no measured quark mass). Two loops, because the runs that use this module are two-loop.
+* sin^2 theta_W(M_Z), MS-bar: `sin2-thetaw-kappa-hat-dgg.witness.json`, the Standard
+  Model image of the paper's own on-shell ratio M_W/M_Z. The number 0.21056 in the first
+  witness is not used: it is the single-desert value at the rung k = 20, one of four
+  open candidates of which none is selected (owner, 2026-12-10).
 * m_b(m_b): the k = 7 bottom row of `bring-curve-cp-and-heavy-quark-bridge.witness.json`,
   also as in the N5 probe.
 * m_tau: the Koide relation applied to m_mu/m_e = Vol(4_1)/hbar_q^2.
 * lambda(M_t) = [3]_q^2/72, the Plancherel quartic of the first witness.
 
-The values are conditional on the premises of those probes. The derived
-sin^2 theta_W(M_Z) = 0.21056 is about 9 percent below the measured value, so results
-that depend on it move by a comparable amount. That is reported, not tuned away.
+The values are conditional on the premises of those probes; sin^2 theta_W(M_Z) is
+conditional on conj:wz-carrier-fibre-surface-mass. Two small measured inputs remain
+upstream of it: the hadronic vacuum polarisation, and an alpha_s with charm and bottom
+thresholds. That probe's sensitivity table bounds both at below 1e-5.
 """
 from __future__ import annotations
 
@@ -35,6 +41,8 @@ _HERE = Path(__file__).resolve().parent
 SOURCES = (
     "higgs-quartic-plancherel-rg.witness.json",
     "bring-curve-cp-and-heavy-quark-bridge.witness.json",
+    "strong-coupling-upward-rg-audit.witness.json",
+    "sin2-thetaw-kappa-hat-dgg.witness.json",
 )
 
 
@@ -54,6 +62,9 @@ def derived_scales(q0: mp.mpf, vol: mp.mpf) -> dict[str, mp.mpf]:
     """Scales and M_Z couplings, in GeV where dimensional. Call inside mp.workdps."""
     cal = _data(SOURCES[0])["calibration_and_electroweak_scales"]
     heavy = _data(SOURCES[1])["heavy_quark_pole_running_and_f11_f15_bridge"]
+    strong = _data(SOURCES[2])["published_arm"]["flow"]
+    strong = strong["pdg_2loop_anchor_plus_exact_lambertw_cks"]["cks_2loop_matching_at_MZ"]
+    weak = _data(SOURCES[3])["result"]
     q3 = q0 * q0 + 1 + 1 / (q0 * q0)
     r_mu = vol / (1 - 1 / q0) ** 2
     me_gev = mp.mpf(str(M_E_MEV)) / 1000  # CAL-1, the unit of mass
@@ -61,8 +72,8 @@ def derived_scales(q0: mp.mpf, vol: mp.mpf) -> dict[str, mp.mpf]:
         "v_GeV": mp.mpf(cal["v_weak_q0_GeV_85dps"]),
         "M_Z_GeV": mp.mpf(cal["M_Z_q0_GeV_85dps"]),
         "inv_alpha_em_MZ": mp.mpf(cal["inv_alpha_EM_MZ_q0_85dps"]),
-        "sin2_theta_W_MZ": mp.mpf(cal["sin2_theta_W_MSbar_MZ_q0_85dps"]),
-        "alpha_s_MZ": mp.mpf(cal["alpha_s_MZ_pure_q0_2loop_85dps"]),
+        "sin2_theta_W_MZ": mp.mpf(weak["s2hat_Z_MSbar_decoupled"]),
+        "alpha_s_MZ": mp.mpf(strong["alpha_s_MZ"]),
         "m_t_pole_GeV": mp.mpf(cal["m_t_pole_input_GeV_85dps"]),
         "y_t_Mt": mp.mpf(cal["y_t_MSbar_at_Mt_85dps"]),
         "m_b_mb_GeV": mp.mpf(

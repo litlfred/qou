@@ -53,7 +53,11 @@ from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-from derived_sm_reference_state import derived_scales  # noqa: E402
+from derived_sm_reference_state import (  # noqa: E402
+    SOURCES as DERIVED_SOURCES,
+    _HERE as _DERIVED_DIR,
+    derived_scales,
+)
 
 WORK_DPS = 115
 FLINT_DPS = 115
@@ -462,6 +466,8 @@ def main() -> int:
             engine="python-flint",
             output_dir=_HERE.parent,
         )
+        for _src in DERIVED_SOURCES:
+            wb.add_upstream(_DERIVED_DIR / _src)
         wb.add_parameter(
             "lean_module",
             "QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge",

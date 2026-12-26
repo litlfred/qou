@@ -64,7 +64,11 @@ from q_parameter import q_at  # noqa: E402
 from qou_substrate.constants import vol_4_1_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-from derived_sm_reference_state import derived_scales  # noqa: E402
+from derived_sm_reference_state import (  # noqa: E402
+    SOURCES as DERIVED_SOURCES,
+    _HERE as _DERIVED_DIR,
+    derived_scales,
+)
 
 WORK_DPS = 115
 FLINT_DPS = 125
@@ -473,6 +477,8 @@ def main() -> None:
             "§3b-cond isolation of the open finite-spacing continuum-limit premise (fake_retirements = 0)."
         )
 
+        for _src in DERIVED_SOURCES:
+            wb.add_upstream(_DERIVED_DIR / _src)
         wb.add_assertion(
             name="sympy_all_three_stage_t2_polynomial_defects_zero",
             computed=str(sym_total),

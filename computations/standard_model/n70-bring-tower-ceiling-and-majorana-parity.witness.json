@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:04:15.218411+00:00",
-  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
+  "computedAt": "2026-12-26T13:13:05.740813+00:00",
+  "commitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "assertions": [
     {
       "name": "sympy_sweedler_factorization_and_low_rung_polynomials",
@@ -81,8 +81,8 @@
   "durationMs": 13,
   "computation": "n70-bring-tower-ceiling-and-majorana-parity",
   "scriptFile": "n70_bring_tower_ceiling_and_majorana_parity_probe.py",
-  "scriptHash": "f5b16aca9567",
-  "scriptCommitSha": "e8087f8dd56b618004eaf67538e90b0697b94034",
+  "scriptHash": "2bc3df4ba96b",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -348,14 +348,14 @@
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "9.57227716239",
-        "log10_M_U_GeV_1loop_1110": "22.1652475312",
-        "M_U_over_M_R_ratio": "3.91715150136e+12",
-        "alpha_s_MZ_1loop_1110_diag": "-0.348974534572",
-        "u_U_1loop_1110_diag": "48.9682366802",
+        "log10_M_U_GeV_1loop_1110": "18.2082688438",
+        "M_U_over_M_R_ratio": "432505546.652",
+        "alpha_s_MZ_1loop_1110_diag": "0.171376873495",
+        "u_U_1loop_1110_diag": "47.5181314082",
         "naive_mt2_over_MR_typeI_eV_diag": "7968.36476191",
         "naive_mt2_over_MNR_d5_eV_diag": "34338.6360231",
         "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.432700536328",
-        "optionA_E871_quartic_suppression_vs_M7": "1.14857182463e+63"
+        "optionA_E871_quartic_suppression_vs_M7": "1.70703886458e+47"
       },
       {
         "k_R": 13,
@@ -363,14 +363,14 @@
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "10.2066909966",
-        "log10_M_U_GeV_1loop_1110": "21.2280452762",
-        "M_U_over_M_R_ratio": "105039895170.",
-        "alpha_s_MZ_1loop_1110_diag": "-0.736930000277",
-        "u_U_1loop_1110_diag": "48.0726131580",
+        "log10_M_U_GeV_1loop_1110": "17.2710665888",
+        "M_U_over_M_R_ratio": "11597799.3869",
+        "alpha_s_MZ_1loop_1110_diag": "0.136172055086",
+        "u_U_1loop_1110_diag": "46.6225078860",
         "naive_mt2_over_MR_typeI_eV_diag": "1849.07859870",
         "naive_mt2_over_MNR_d5_eV_diag": "7968.36476191",
         "m_D_GeV_for_NuFIT60_0p05013eV_diag": "0.898244053058",
-        "optionA_E871_quartic_suppression_vs_M7": "2.04809047803e+59"
+        "optionA_E871_quartic_suppression_vs_M7": "3.04392809330e+43"
       },
       {
         "k_R": 14,
@@ -378,14 +378,14 @@
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "10.8411048307",
-        "log10_M_U_GeV_1loop_1110": "20.2908430212",
-        "M_U_over_M_R_ratio": "2816684413.04",
-        "alpha_s_MZ_1loop_1110_diag": "6.59732326524",
-        "u_U_1loop_1110_diag": "47.1769896359",
+        "log10_M_U_GeV_1loop_1110": "16.3338643338",
+        "M_U_over_M_R_ratio": "310999.365581",
+        "alpha_s_MZ_1loop_1110_diag": "0.112966162891",
+        "u_U_1loop_1110_diag": "45.7268843639",
         "naive_mt2_over_MR_typeI_eV_diag": "429.083226775",
         "naive_mt2_over_MNR_d5_eV_diag": "1849.07859870",
         "m_D_GeV_for_NuFIT60_0p05013eV_diag": "1.86466692577",
-        "optionA_E871_quartic_suppression_vs_M7": "3.65207862168e+55"
+        "optionA_E871_quartic_suppression_vs_M7": "5.42781914897e+39"
       },
       {
         "k_R": 15,
@@ -393,14 +393,14 @@
         "n70_pole_safe_at_q0": true,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "11.4755186649",
-        "log10_M_U_GeV_1loop_1110": "19.3536407662",
-        "M_U_over_M_R_ratio": "75530455.0694",
-        "alpha_s_MZ_1loop_1110_diag": "0.602360927212",
-        "u_U_1loop_1110_diag": "46.2813661137",
+        "log10_M_U_GeV_1loop_1110": "15.3966620788",
+        "M_U_over_M_R_ratio": "8339.56530589",
+        "alpha_s_MZ_1loop_1110_diag": "0.0965179613526",
+        "u_U_1loop_1110_diag": "44.8312608417",
         "naive_mt2_over_MR_typeI_eV_diag": "99.5698158149",
         "naive_mt2_over_MNR_d5_eV_diag": "429.083226775",
         "m_D_GeV_for_NuFIT60_0p05013eV_diag": "3.87086642235",
-        "optionA_E871_quartic_suppression_vs_M7": "6.51225050944e+51"
+        "optionA_E871_quartic_suppression_vs_M7": "9.67868484763e+35"
       },
       {
         "k_R": 16,
@@ -408,14 +408,14 @@
         "n70_pole_safe_at_q0": false,
         "optionA_M_U_gt_M_R_consistent": true,
         "log10_M_R_GeV": "12.1099324990",
-        "log10_M_U_GeV_1loop_1110": "18.4164385112",
-        "M_U_over_M_R_ratio": "2025377.64493",
-        "alpha_s_MZ_1loop_1110_diag": "0.315587645037",
-        "u_U_1loop_1110_diag": "45.3857425915",
+        "log10_M_U_GeV_1loop_1110": "14.4594598238",
+        "M_U_over_M_R_ratio": "223.628589600",
+        "alpha_s_MZ_1loop_1110_diag": "0.0842508000724",
+        "u_U_1loop_1110_diag": "43.9356373195",
         "naive_mt2_over_MR_typeI_eV_diag": "23.1054201208",
         "naive_mt2_over_MNR_d5_eV_diag": "99.5698158149",
         "m_D_GeV_for_NuFIT60_0p05013eV_diag": "8.03554063870",
-        "optionA_E871_quartic_suppression_vs_M7": "1.16124024401e+48"
+        "optionA_E871_quartic_suppression_vs_M7": "1.72586701599e+32"
       }
     ],
     "sympy_exact_checks": {
@@ -434,7 +434,7 @@
       "flint_dps": 115,
       "out_dps": 85,
       "max_flint_vs_mpmath_rel_diff": "1.93399303814e-109",
-      "elapsed_ms": 573
+      "elapsed_ms": 326
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
@@ -502,7 +502,41 @@
           "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. 2024)"
         }
       }
-    }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "higgs-quartic-plancherel-rg.witness.json",
+        "sha256": "31946feee0c27f70cf08cd7fe74a1f5e8f7f60e27bf58253221be259fdc73527",
+        "size_bytes": 21129,
+        "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T17:28:59.683453+00:00"
+      },
+      {
+        "path": "bring-curve-cp-and-heavy-quark-bridge.witness.json",
+        "sha256": "22cc295af0aa76c0e7fc53e3eb532c1ff2e330510311621fcda43af0fcc87607",
+        "size_bytes": 49890,
+        "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T10:15:00.263113+00:00"
+      },
+      {
+        "path": "strong-coupling-upward-rg-audit.witness.json",
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "size_bytes": 24245,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+      },
+      {
+        "path": "sin2-thetaw-kappa-hat-dgg.witness.json",
+        "sha256": "70ee931ec7e39a0cf1da651631c8d7987012639dca77ef5d7791ce8846172c63",
+        "size_bytes": 10525,
+        "commitSha": "b656707b810ea25c771426ab5467191e90bc13e7",
+        "scriptCommitSha": "unknown",
+        "computedAt": "2026-12-18T16:37:36.054234+00:00"
+      }
+    ]
   },
   "caveats": [
     "Measured inputs: the column m_D_GeV_for_NuFIT60_0p05013eV_diag is solved from the NuFIT 6.0 splitting and is not a prediction. The other Option A columns use the scales and couplings derived in the paper."

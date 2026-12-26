@@ -47,6 +47,8 @@ from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 from derived_sm_reference_state import (  # noqa: E402
+    SOURCES as DERIVED_SOURCES,
+    _HERE as _DERIVED_DIR,
     derived_scales,
     derived_state_at_mt,
     lr_unification_log,
@@ -656,12 +658,12 @@ def run_probe(inputs: str = "derived") -> dict[str, Any]:
                 "boundary_premise_type": "FourFermionGaugeYukawaPremise (§3b-cond, zero global Lean instances)",
                 "honest_scientific_verdict": (
                     "With every running input derived in the paper, the boundary y_t(M_R(14)) = g_U with "
-                    "y_b/y_t = 1 - 3/[3]_q and y_tau(M_4C) = y_b(M_4C) gives m_t within 3.7 percent, m_b within "
-                    "6.4 percent and m_tau and y_e within 2.2 percent (k = 7) of the data. With PDG and "
-                    "Buttazzo et al. couplings as inputs the largest miss is 3.25 percent; that smaller miss is "
-                    "owed to the measured inputs and is kept only as the labelled reference arm. In the derived "
-                    "arm the U(1) coupling misses the common point of g_2 and g_3 by 16.4 in 1/alpha, which "
-                    "traces to the derived sin^2 theta_W(M_Z) = 0.2106. All 16 boundary combinations are listed "
+                    "y_b/y_t = 1 - 3/[3]_q and y_tau(M_4C) = y_b(M_4C) gives m_t within 0.1 percent, m_b within "
+                    "0.9 percent and m_tau and y_e within 2.5 percent (k = 7) of the data. With PDG and "
+                    "Buttazzo et al. couplings as inputs the largest miss is 3.25 percent; that run is "
+                    "kept only as the labelled reference arm. In the derived arm the U(1) coupling misses the "
+                    "common point of g_2 and g_3 by 1.18 in 1/alpha. Both statements depend on the source of "
+                    "sin^2 theta_W(M_Z), which is conditional on conj:wz-carrier-fibre-surface-mass. All 16 boundary combinations are listed "
                     "and none is selected; both boundary identifications remain premises."
                 ),
             },
@@ -750,6 +752,8 @@ def main() -> int:
             "x {M_4C(6), M_4C(7)}. The scales, gauge couplings, quartic and conversion factors are the "
             "paper's own derived values (derived_sm_reference_state.py); no parameter is fitted."
         )
+        for _src in DERIVED_SOURCES:
+            wb.add_upstream(_DERIVED_DIR / _src)
         wb.add_caveat(
             "Measured inputs: none in the main arm beyond m_e (CAL-1) and the q_0 pin. The block "
             "external_input_reference_arm uses PDG 2024 and Buttazzo et al. (2013) couplings as inputs "
