@@ -134,7 +134,16 @@ theorem ratio_err (N j : ℕ) (hN : 0 < N) (hj : j ≤ N) :
         rw [eq_div_iff hk1.ne']; exact b2
       have hJ1 : (j.choose (k + 1) : K) = (j.choose k : K) * ((j - k : ℕ) : K) / ((k : K) + 1) := by
         rw [eq_div_iff hk1.ne']; exact b1
-      rw [hC1, hJ1]; simp only [u]; field_simp
+      rw [hC1, hJ1]; simp only [u]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-(↑(j.choose k) : K)*(↑(j - k) : K)*((↑(N
+          - k) : K))⁻¹*((↑(N.choose k) : K))⁻¹*(k*((k : K) + 1)⁻¹ + ((k : K)
+          + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hNk.ne')
+          + (-(↑(j.choose k) : K)*(↑(j - k) : K)*(↑(N - k) : K)*((↑(N
+          - k) : K))⁻¹^2*((↑(N.choose k) : K))⁻¹*(k*((k : K) + 1)⁻¹ + ((k : K)
+          + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hCN.ne')
+          + ((↑(j.choose k) : K)*(↑(j - k) : K)*(↑(N - k) : K)*(↑(N.choose k) : K)*((↑(N
+          - k) : K))⁻¹^2*((↑(N.choose k) : K))⁻¹^2) * (mul_inv_cancel₀ hk1.ne')
     have hv0 : 0 ≤ v := by positivity
     have hv1 : v ≤ 1 := by
       rw [div_le_one hNK]; exact_mod_cast hj

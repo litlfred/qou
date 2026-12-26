@@ -436,7 +436,7 @@
   },
   "BraidKnotOctonion/WeightSpaceY3IsHeckeIdempotent.lean": {
    "field-class": 1,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -683,7 +683,6 @@
   },
   "MathlibExt/Electrical/LadderContinuedFraction.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (33 errors; first: failed to synthesize HDiv K K ?m.58). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1197,7 +1196,7 @@
   },
   "QOU/Core/HeckeBlockBondCubicY221.lean": {
    "field-class": 1,
-   "field-tactic": 9,
+   "field-tactic": 2,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
@@ -1304,7 +1303,6 @@
   },
   "QOU/Core/QStepIdentities.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11549",
    "reason": "p_down_rate is a ratio bound over a strictly ordered field. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
@@ -1315,13 +1313,13 @@
   },
   "QOU/Core/Suq2NetworkElectrodynamics.lean": {
    "field-class": 6,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (35 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/TarskiSignBernstein.lean": {
    "field-class": 3,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#11549",
    "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
