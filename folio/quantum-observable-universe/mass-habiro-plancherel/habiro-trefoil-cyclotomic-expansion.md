@@ -1,0 +1,18 @@
+Let $A$ be a commutative ring, $u \in A$ a unit and $N \ge 1$. Put $n = N - 1$, $v = u^2$, $q = u^4$ and $T_j = (-1)^{n-j}\, u^{2j(j+1) - n(n+2)}$ for $0 \le j \le n$, and write $(q^{1+N};q)_m$, $(q^{1-N};q)_m$ as in Proposition \ref{prop:habiro-coloured-jones-root-value}.
+
+1. In $A$,
+$$
+  u^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,\bigl(v^{2j+1} - v^{-(2j+1)}\bigr)
+  \;=\;
+  \bigl(v^{N} - v^{-N}\bigr) \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m .
+$$
+2. Let $K$ be a field and $w \in K$ with $w \ne 0$, $w^4 \ne 1$ and $w^{4N} \ne 1$. With $u = w$ as above and $[k]_v = (v^k - v^{-k})/(v - v^{-1})$, the Rosso–Jones sum
+$$
+  J_N(w) \;=\; \frac{w^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v}{[N]_v}
+$$
+satisfies
+$$
+  J_N(w) \;=\; \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m , \qquad q = w^4 .
+$$
+
+$J_N(w)$ is the twist-eigenvalue formula of Rosso and Jones \cite{rosso-jones1993} for the colour-$N$ Jones polynomial of the left-handed trefoil, the closure of $\sigma_1^3 \in B_2$, at $q = w^4$, normalised so that $J_1 = 1$. Part 2 therefore exhibits, in this normalisation, the cyclotomic coefficients $C_m = q^{-m(m+2)}$ of the trefoil, whose existence for every knot is Habiro's theorem \cite{habiro2008}. Replacing $q$ by $q^{-1}$ multiplies $(q^{1+N};q)_m(q^{1-N};q)_m$ by $q^{-m(m+1)}$, so these coefficients are the image of the coefficients $q^m$ of $K_{(1,1)}$ in Proposition \ref{prop:habiro-double-twist-kashaev} and of $K_1$ in Theorem \ref{thm:coloured-jones-twist-knots}: the normalisation here is the mirror of that one, differing by $q \leftrightarrow q^{-1}$. Part 1 has no hypothesis on $u$: it is part 2 with the denominator $(v - v^{-1})[N]_v = v^N - v^{-N}$ multiplied out, and it holds also when $q$ is a root of unity, where both sides are $0$ if $v^{2N} = 1$. Taking $C_m = q^{-m(m+2)}$ in the Habiro ring, Proposition \ref{prop:habiro-coloured-jones-root-value} identifies $\mathrm{ev}_\zeta(J_N(C))$ with the value at $\zeta$ of the single element $\sum_m q^{-m(m+2)}(q;q)_m^2$.
