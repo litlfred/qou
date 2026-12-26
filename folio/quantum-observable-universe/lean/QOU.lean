@@ -2197,6 +2197,7 @@ import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.GenericDiagonal
+import QOU.Confinement.RankGroupLieCharTwo
 import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
