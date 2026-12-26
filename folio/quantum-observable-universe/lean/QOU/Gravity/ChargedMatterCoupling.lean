@@ -2,9 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -17,9 +15,9 @@ does the algebra for the two matter terms the paper offers. The reductions to th
 
 * `state_vanishes`: for the state coupling of the categorical action, `D ψ = 0` forces `f |ψ|² = 0`; with `ρ` a non-zero multiple of `|ψ|²`,
   the state is zero.
-* `uniform_solution_iff`: for uniform fields on the three-sphere with Reeb scale `l`, `R = 2 / l`, `|f| = T / l` and charge density `h a²`, the two
-  equations hold exactly when `κ c T³ = 2 l²` and `h a² l² = 2 T l + 3 c T²`. So the scale `l` is free and `κ / c` moves with it.
-* `charge_relation`, `charge_lower_bound`: with the paper's `h = 1 - 1 / (1 + c |f|)`, that is `h (l + c T) = c T`, the norm `N` over the base satisfies
+* `uniform_solution_iff`: for uniform fields on the three-sphere with Reeb scale `l`, `R l = 2`, `|f| l = T` and charge density `h a²`, the two
+  equations hold exactly when `κ c T³ = 2 l²` and `h a² l² = 2 T l + 3 c T²`. So the scale `l` is free and the coupling moves with it.
+* `charge_relation`, `charge_lower_bound`: with the paper's `h`, that is `h (1 + c |f|) = c |f|` or `h (l + c T) = c T`, the norm `N` over the base satisfies
   `N c l = P (2 l² + 5 c T l + 3 c² T²)`, and so `(N - 5 T P)² ≥ 24 (T P)²` with `N > 5 T P`. Here `P` is the full angle.
 * `one_lt_of_unit_charge_base`, `one_lt_of_unit_charge_total`: a state of norm one, over the base or (for `c = 1`) over the total space, needs `h > 1`.
 
@@ -36,21 +34,22 @@ theorem state_vanishes {K : Type*} [CommRing K] [IsDomain K] [LinearOrder K] {c 
     exact (mul_eq_zero.mp hA.symm).resolve_left hw
   · exact hn
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Uniform charged fields on the three-sphere: the trace equation and the equation of the connection, solved for `κ` and for the amplitude `a²`. -/
-theorem uniform_solution_iff {κ c T l h a : K} (hl : 0 < l) :
-    (2 / l = κ * c * (T / l) ^ 3 ∧ T / l * (2 + 3 * c * (T / l)) = h * a ^ 2) ↔
+/-- Uniform charged fields on the three-sphere, `F = |f|`: the trace equation and the equation of the connection, solved for `κ` and for `a²`. -/
+theorem uniform_solution_iff {κ c R F T l h a : K} (hl : 0 < l) (hR : R * l = 2) (hF : F * l = T) :
+    (R = κ * c * F ^ 3 ∧ F * (2 + 3 * c * F) = h * a ^ 2) ↔
       (κ * c * T ^ 3 = 2 * l ^ 2 ∧ h * a ^ 2 * l ^ 2 = 2 * T * l + 3 * c * T ^ 2) := by
-  have h0 := hl.ne'
-  have e1 : κ * c * (T / l) ^ 3 = κ * c * T ^ 3 / l ^ 3 := by ring
-  have e2 : T / l * (2 + 3 * c * (T / l)) = (2 * T * l + 3 * c * T ^ 2) / l ^ 2 := by field_simp
-  rw [e1, e2, div_eq_div_iff h0 (pow_ne_zero 3 h0), div_eq_iff (pow_ne_zero 2 h0)]
-  refine and_congr ⟨fun h => ?_, fun h => ?_⟩ eq_comm
-  · exact mul_right_cancel₀ h0 (by linear_combination -h)
-  · linear_combination -l * h
+  subst hF
+  refine and_congr ⟨fun e => ?_, fun e => ?_⟩ ⟨fun e => ?_, fun e => ?_⟩
+  · linear_combination -l ^ 3 * e + l ^ 2 * hR
+  · refine mul_right_cancel₀ (pow_pos hl 3).ne' ?_
+    linear_combination l ^ 2 * hR - e
+  · linear_combination -l ^ 2 * e
+  · refine mul_right_cancel₀ (pow_pos hl 2).ne' ?_
+    linear_combination -e
 
-/-- The norm `N = P l a²` over the base when `h = 1 - 1 / (1 + c T / l)`. -/
+/-- The norm `N = P l a²` over the base when `h (1 + c |f|) = c |f|` and `|f| l = T`. -/
 theorem charge_relation {c T l h a P N : K} (hT : 0 < T) (hh : h * (l + c * T) = c * T)
     (hA : h * a ^ 2 * l ^ 2 = 2 * T * l + 3 * c * T ^ 2) (hN : N = P * l * a ^ 2) :
     N * (c * l) = P * (2 * l ^ 2 + 5 * (c * T) * l + 3 * (c * T) ^ 2) := by
