@@ -4,6 +4,8 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.HeckeCrossing
 import HeckeTemperleyLieb.MarkovTraceUnique
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.OrientedSkein.MarkovClosure` — a left partial trace makes the closure a Markov trace
 
@@ -85,7 +87,7 @@ noncomputable def revAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (n 
     (fun i => by
       have := H.gen_quad n i.rev
       unfold IsHeckeQuad at this
-      rw [End.mul_def, this, End.one_def])
+      rw [End.mul_def, this]; rfl)
     (fun i hi => by
       simp only [End.mul_def]
       set j : Fin n := (⟨(i : ℕ) + 1, hi⟩ : Fin n).rev with hj
@@ -100,7 +102,8 @@ noncomputable def revAction (n : ℕ) : Hecke R q qi n →ₐ[R] End (tpow X (n 
 
 @[simp] theorem revAction_σ (n : ℕ) (i : Fin n) :
     H.revAction n (Hecke.σ R q qi n i) = H.gen n i.rev := by
-  simp [revAction]
+  unfold revAction
+  exact Hecke.lift_σ _ _ _ _ _ _ _ _ _
 
 /-- Left whiskering by `X`, as an `R`-algebra map `End Y →ₐ[R] End (X ⊗ Y)`. -/
 def whiskerAlg (X Y : C) : End Y →ₐ[R] End (X ⊗ Y) where
@@ -111,7 +114,7 @@ def whiskerAlg (X Y : C) : End Y →ₐ[R] End (X ⊗ Y) where
   map_add' a b := MonoidalPreadditive.whiskerLeft_add a b
   commutes' r := by
     simp only [Algebra.algebraMap_eq_smul_one, End.one_def]
-    rw [MonoidalLinear.whiskerLeft_smul, whiskerLeft_id]
+    erw [MonoidalLinear.whiskerLeft_smul, whiskerLeft_id]
 
 @[simp] theorem whiskerAlg_apply (X Y : C) (g : End Y) :
     whiskerAlg (R := R) X Y g = X ◁ g := rfl
