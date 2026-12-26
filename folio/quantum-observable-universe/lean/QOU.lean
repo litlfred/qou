@@ -3777,6 +3777,7 @@ import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonPoleFromVacuumRing
 import QOU.MassTheory.MuonUnitRule
+import QOU.MassTheory.MuonVersusTau
 import QOU.MassTheory.MuonVolumeFromAdditivity
 import QOU.MassTheory.MuonVolumeResidue
 import QOU.MassTheory.MuonLevelRatio
