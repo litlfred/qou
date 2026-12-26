@@ -64,7 +64,7 @@ theorem closure_eq_wtrace_two (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
   have hd0 : q + q⁻¹ ≠ 0 := by
     intro h0
     apply hq21
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq0
     rw [← this, h0, mul_zero]
   have hd : (∑ i, wt 2 q q⁻¹ i) * (q + q⁻¹)⁻¹ = 1 := by
     rw [sum_wt_two, mul_inv_cancel₀ hd0]
