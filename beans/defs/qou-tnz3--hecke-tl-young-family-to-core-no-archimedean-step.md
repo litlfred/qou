@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-24T08:12:25Z
+updated_at: 2026-12-26T16:03:47Z
 parent: qou-tnz0
 ---
 
@@ -40,3 +40,8 @@ Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 08:45Z lane 2: batch 2 PR #18837 (A2MomentSkeleton debt 2->0, Core/A2MomentSkeletonWitness over ordered comm rings). Remaining Hecke/TL/Young rows checked and left: jones_variance_pos (6 ℝ call sites with δ⁻¹); qFactReal_pos and isSemisimpleRing_H2A_real (definitions over ℝ upstream); ann_sMat_of_ann, JonesSymmetric/JonesRoot rows (Matrix); others are extra archimedean steps (chain splits, not Core moves).
+
+
+## 2026-12-26, backlog lane 2 (evening)
+
+2026-12-24: PRs #18764 and #18837 merged. Owner card 08:56Z: 'Yes, admit one module' (one new basis-free T3 Core module for the spin-chain matrix moves). Lane 2 starting step 1 of tnz3-plan/matrix-moves-plan.md on 2026-12-26.
