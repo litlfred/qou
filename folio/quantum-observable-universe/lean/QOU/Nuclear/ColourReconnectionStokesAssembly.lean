@@ -720,66 +720,101 @@ section VariationalAndSchurComplementBounds
 
 /-- Multi-channel Rayleigh–Ritz energy of the Schur-complement trial state
 `ψ = (1, -v₀/Δ₀, …, -v_{M-1}/Δ_{M-1})` coupling a factorized ground channel at energy `E₀` to `M`
-hidden-colour channels (`M ∈ {4, 41, 461}` for `6q, 9q, 12q`) at gaps `Δ k > 0`. -/
-def schurTrialRayleigh {K : Type*} [Field K] {M : ℕ} (E₀ : K) (Δ v : Fin M → K) : K :=
-  (E₀ + 2 * (∑ k : Fin M, v k * (-(v k / Δ k))) +
-      ∑ k : Fin M, (E₀ + Δ k) * (-(v k / Δ k)) ^ 2) /
-    (1 + ∑ k : Fin M, (-(v k / Δ k)) ^ 2)
+hidden-colour channels (`M ∈ {4, 41, 461}` for `6q, 9q, 12q`) at gaps `Δ k > 0`. Each division
+is written with `Ring.inverse`, so any commutative ring serves (over a field it is the
+division form). -/
+noncomputable def schurTrialRayleigh {K : Type*} [CommRing K] {M : ℕ} (E₀ : K)
+    (Δ v : Fin M → K) : K :=
+  (E₀ + 2 * (∑ k : Fin M, v k * (-(v k * Ring.inverse (Δ k)))) +
+      ∑ k : Fin M, (E₀ + Δ k) * (-(v k * Ring.inverse (Δ k))) ^ 2) *
+    Ring.inverse (1 + ∑ k : Fin M, (-(v k * Ring.inverse (Δ k))) ^ 2)
+
+/-- **Exact multi-channel Rayleigh–Ritz closed form & strict ground-state lowering, ring form.**
+Over an ordered commutative ring, if every hidden-colour gap is a positive unit, the
+normaliser `1 + Σ (v_k/Δ_k)²` is a unit, and some coupling `v k₀ ≠ 0`, then the trial energy is
+`E₀ - (Σ v_k²/Δ_k)/(1 + Σ (v_k/Δ_k)²)` and lies strictly below `E₀`. -/
+theorem multiChannel_schur_rayleigh_lt_ring
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {M : ℕ}
+    (E₀ : K) (Δ v : Fin M → K) (hΔ : ∀ k, 0 < Δ k) (hΔu : ∀ k, IsUnit (Δ k))
+    (hden : IsUnit (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2)) (hv : ∃ k, v k ≠ 0) :
+    schurTrialRayleigh E₀ Δ v =
+      E₀ - (∑ k : Fin M, v k ^ 2 * Ring.inverse (Δ k)) *
+        Ring.inverse (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2) ∧
+    schurTrialRayleigh E₀ Δ v < E₀ := by
+  have hinv_pos : ∀ k, 0 < Ring.inverse (Δ k) := fun k => by
+    have e : Δ k * Ring.inverse (Δ k) = 1 := Ring.mul_inverse_cancel _ (hΔu k)
+    exact (pos_iff_pos_of_mul_pos (e ▸ one_pos : 0 < Δ k * Ring.inverse (Δ k))).mp (hΔ k)
+  have hsum_sq_nonneg : 0 ≤ ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2 :=
+    Finset.sum_nonneg fun k _ => sq_nonneg _
+  have hden_pos : 0 < 1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2 := by linarith
+  have eD := Ring.mul_inverse_cancel _ hden
+  have hD_pos : 0 < Ring.inverse (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2) :=
+    (pos_iff_pos_of_mul_pos (by rw [eD]; exact one_pos)).mp hden_pos
+  have hterm1 : ∀ k : Fin M, (-(v k * Ring.inverse (Δ k))) ^ 2 = (v k * Ring.inverse (Δ k)) ^ 2 :=
+    fun k => neg_sq _
+  have hnum_id : E₀ + 2 * (∑ k : Fin M, v k * (-(v k * Ring.inverse (Δ k)))) +
+        (∑ k : Fin M, (E₀ + Δ k) * (v k * Ring.inverse (Δ k)) ^ 2) =
+      E₀ * (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2)
+        - ∑ k : Fin M, v k ^ 2 * Ring.inverse (Δ k) := by
+    have hstep : ∀ k : Fin M,
+        2 * (v k * (-(v k * Ring.inverse (Δ k)))) + (E₀ + Δ k) * (v k * Ring.inverse (Δ k)) ^ 2 =
+          E₀ * (v k * Ring.inverse (Δ k)) ^ 2 - v k ^ 2 * Ring.inverse (Δ k) := by
+      intro k
+      have e : Δ k * Ring.inverse (Δ k) = 1 := Ring.mul_inverse_cancel _ (hΔu k)
+      linear_combination (v k ^ 2 * Ring.inverse (Δ k)) * e
+    calc E₀ + 2 * (∑ k : Fin M, v k * (-(v k * Ring.inverse (Δ k)))) +
+            (∑ k : Fin M, (E₀ + Δ k) * (v k * Ring.inverse (Δ k)) ^ 2)
+        = E₀ + ((∑ k : Fin M, 2 * (v k * (-(v k * Ring.inverse (Δ k))))) +
+            ∑ k : Fin M, (E₀ + Δ k) * (v k * Ring.inverse (Δ k)) ^ 2) := by
+            rw [Finset.mul_sum, add_assoc]
+      _ = E₀ + ∑ k : Fin M, (2 * (v k * (-(v k * Ring.inverse (Δ k))))
+            + (E₀ + Δ k) * (v k * Ring.inverse (Δ k)) ^ 2) := by
+            rw [← Finset.sum_add_distrib]
+      _ = E₀ + ∑ k : Fin M, (E₀ * (v k * Ring.inverse (Δ k)) ^ 2
+            - v k ^ 2 * Ring.inverse (Δ k)) := by
+            simp_rw [hstep]
+      _ = E₀ * (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2)
+            - ∑ k : Fin M, v k ^ 2 * Ring.inverse (Δ k) := by
+            rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+            ring
+  have heq : schurTrialRayleigh E₀ Δ v =
+      E₀ - (∑ k : Fin M, v k ^ 2 * Ring.inverse (Δ k)) *
+        Ring.inverse (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2) := by
+    unfold schurTrialRayleigh
+    simp_rw [hterm1]
+    rw [hnum_id]
+    linear_combination E₀ * eD
+  refine ⟨heq, ?_⟩
+  obtain ⟨k₀, hk₀⟩ := hv
+  have hk₀_pos : 0 < v k₀ ^ 2 * Ring.inverse (Δ k₀) :=
+    mul_pos (sq_pos_of_ne_zero hk₀) (hinv_pos k₀)
+  have hnum_pos : 0 < ∑ k : Fin M, v k ^ 2 * Ring.inverse (Δ k) := by
+    refine lt_of_lt_of_le hk₀_pos ?_
+    exact Finset.single_le_sum (fun k _ => mul_nonneg (sq_nonneg _) (hinv_pos k).le)
+      (Finset.mem_univ k₀)
+  have hquot_pos := mul_pos hnum_pos hD_pos
+  linarith [heq]
 
 /-- **Exact multi-channel Rayleigh–Ritz closed form & strict ground-state lowering (§7c).**
 Over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`, if all hidden-colour gaps satisfy
 `0 < Δ k` and at least one inter-nucleon braid coupling `v k₀ ≠ 0`, then:
 1. `schurTrialRayleigh E₀ Δ v = E₀ - (∑ k, v k ^ 2 / Δ k) / (1 + ∑ k, (v k / Δ k) ^ 2)`;
-2. `schurTrialRayleigh E₀ Δ v < E₀` (hidden-colour reconnection strictly lowers the ground state). -/
+2. `schurTrialRayleigh E₀ Δ v < E₀` (hidden-colour reconnection strictly lowers the ground state).
+Corollary of `multiChannel_schur_rayleigh_lt_ring`. -/
 theorem multiChannel_schur_rayleigh_lt
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {M : ℕ}
     (E₀ : K) (Δ v : Fin M → K) (hΔ : ∀ k, 0 < Δ k) (hv : ∃ k, v k ≠ 0) :
     schurTrialRayleigh E₀ Δ v =
       E₀ - (∑ k : Fin M, v k ^ 2 / Δ k) / (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) ∧
     schurTrialRayleigh E₀ Δ v < E₀ := by
-  have hsum_sq_nonneg : 0 ≤ ∑ k : Fin M, (v k / Δ k) ^ 2 :=
-    Finset.sum_nonneg fun k _ => sq_nonneg _
-  have hden_pos : 0 < 1 + ∑ k : Fin M, (v k / Δ k) ^ 2 := by linarith
-  have hden_ne : 1 + ∑ k : Fin M, (v k / Δ k) ^ 2 ≠ 0 := ne_of_gt hden_pos
-  have hterm1 : ∀ k : Fin M, (-(v k / Δ k)) ^ 2 = (v k / Δ k) ^ 2 := fun k => neg_sq _
-  have hnum_id : E₀ + 2 * (∑ k : Fin M, v k * (-(v k / Δ k))) +
-        (∑ k : Fin M, (E₀ + Δ k) * (v k / Δ k) ^ 2) =
-      E₀ * (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) - ∑ k : Fin M, v k ^ 2 / Δ k := by
-    have hstep : ∀ k : Fin M,
-        2 * (v k * (-(v k / Δ k))) + (E₀ + Δ k) * (v k / Δ k) ^ 2 =
-          E₀ * (v k / Δ k) ^ 2 - v k ^ 2 / Δ k := by
-      intro k
-      have hk_ne : Δ k ≠ 0 := ne_of_gt (hΔ k)
-      all_goals try simp only [QStep.stepTwo]
-      all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-      · linear_combination ((v k)^2*(Δ k)⁻¹) * (mul_inv_cancel₀ hk_ne)
-    calc E₀ + 2 * (∑ k : Fin M, v k * (-(v k / Δ k))) +
-            (∑ k : Fin M, (E₀ + Δ k) * (v k / Δ k) ^ 2)
-        = E₀ + ((∑ k : Fin M, 2 * (v k * (-(v k / Δ k)))) +
-            ∑ k : Fin M, (E₀ + Δ k) * (v k / Δ k) ^ 2) := by
-            rw [Finset.mul_sum, add_assoc]
-      _ = E₀ + ∑ k : Fin M, (2 * (v k * (-(v k / Δ k))) + (E₀ + Δ k) * (v k / Δ k) ^ 2) := by
-            rw [← Finset.sum_add_distrib]
-      _ = E₀ + ∑ k : Fin M, (E₀ * (v k / Δ k) ^ 2 - v k ^ 2 / Δ k) := by
-            simp_rw [hstep]
-      _ = E₀ * (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) - ∑ k : Fin M, v k ^ 2 / Δ k := by
-            rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
-            ring
-  have heq : schurTrialRayleigh E₀ Δ v =
-      E₀ - (∑ k : Fin M, v k ^ 2 / Δ k) / (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) := by
-    unfold schurTrialRayleigh
-    simp_rw [hterm1]
-    rw [hnum_id, sub_div, mul_div_cancel_right₀ E₀ hden_ne]
-  refine ⟨heq, ?_⟩
-  obtain ⟨k₀, hk₀⟩ := hv
-  have hk₀_pos : 0 < v k₀ ^ 2 / Δ k₀ := div_pos (sq_pos_of_ne_zero hk₀) (hΔ k₀)
-  have hnum_pos : 0 < ∑ k : Fin M, v k ^ 2 / Δ k := by
-    refine lt_of_lt_of_le hk₀_pos ?_
-    exact Finset.single_le_sum (fun k _ => div_nonneg (sq_nonneg _) (le_of_lt (hΔ k)))
-      (Finset.mem_univ k₀)
-  have hquot_pos : 0 < (∑ k : Fin M, v k ^ 2 / Δ k) / (1 + ∑ k : Fin M, (v k / Δ k) ^ 2) :=
-    div_pos hnum_pos hden_pos
-  linarith [heq]
+  have hden : (1 + ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2) ≠ 0 := by
+    have : 0 ≤ ∑ k : Fin M, (v k * Ring.inverse (Δ k)) ^ 2 :=
+      Finset.sum_nonneg fun k _ => sq_nonneg _
+    linarith
+  have := multiChannel_schur_rayleigh_lt_ring E₀ Δ v hΔ (fun k => (hΔ k).ne'.isUnit)
+    hden.isUnit hv
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
 
 /-- Archimedean `ℝ` specialisation of `multiChannel_schur_rayleigh_lt` (prescribed `§7c` `_real` bridge). -/
 theorem multiChannel_schur_rayleigh_lt_real {M : ℕ}
