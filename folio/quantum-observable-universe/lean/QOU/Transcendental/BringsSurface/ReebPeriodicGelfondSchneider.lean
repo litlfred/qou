@@ -45,24 +45,11 @@ class GelfondSchneider : Prop where
   transcendental_cpow : ∀ a b : ℂ, IsAlgebraic ℚ a → a ≠ 0 → a ≠ 1 →
     IsAlgebraic ℚ b → (∀ r : ℚ, b ≠ (r : ℂ)) → Transcendental ℚ (a ^ b)
 
-/-- A root of `X² − X + 1` is algebraic over `ℚ`. -/
-theorem isAlgebraic_of_cyclotomic6 {z : ℂ} (h : z ^ 2 - z + 1 = 0) : IsAlgebraic ℚ z := by
-  refine ⟨Polynomial.X ^ 2 - Polynomial.X + 1, ?_, ?_⟩
-  · intro h0
-    have := congr_arg (Polynomial.coeff · 2) h0
-    simp [Polynomial.coeff_X, Polynomial.coeff_one] at this
-  · simp [h]
-
-/-- A complex number with non-zero imaginary part is not rational. -/
-theorem ne_ratCast_of_im_ne_zero {z : ℂ} (h : z.im ≠ 0) (r : ℚ) : z ≠ (r : ℂ) := by
-  intro hz
-  apply h
-  rw [hz]
-  simp
-
 /-- **Refutation of the periodic reading for algebraic Weil data** (`qou-rsid`, option A).
 Assume Gelfond–Schneider.  If `q > 1` is algebraic and the eigenvalue `α_0` is algebraic, no
-periodic Reeb spectrum (`Ω ≠ 0`, `R.op ^ Ω = id`) realises `Z`. -/
+periodic Reeb spectrum (`Ω ≠ 0`, `R.op ^ Ω = id`) realises `Z`.  An integer `q ≥ 2` is
+algebraic (`isAlgebraic_nat`), and every Frobenius eigenvalue of a curve over `𝔽_q` is algebraic,
+so this covers every finite-field Weil datum. -/
 theorem not_periodic_hasReebSpectralCoords_of_algebraic [GelfondSchneider]
     (Z : LocalQZetaFunction) (hq : Z.q > 1) [IsWeilZeta Z]
     (hqalg : IsAlgebraic ℚ ((Z.q : ℝ) : ℂ)) (halg : IsAlgebraic ℚ (Z.eigenvalues 0))
@@ -80,25 +67,14 @@ theorem not_periodic_hasReebSpectralCoords_of_algebraic [GelfondSchneider]
     exact_mod_cast (show (Z.q : ℝ) ≠ 0 by linarith)
   have hq1 : ((Z.q : ℝ) : ℂ) ≠ 1 := by
     exact_mod_cast (show (Z.q : ℝ) ≠ 1 by linarith)
-  have htr := GelfondSchneider.transcendental_cpow _ _ hqalg hq0 hq1
-    (isAlgebraic_of_cyclotomic6 hcyc) (ne_ratCast_of_im_ne_zero him0)
+  have hρalg : IsAlgebraic ℚ (R.spec 0) := by
+    refine ⟨Polynomial.X ^ 2 - Polynomial.X + 1, fun h0 => ?_, by simp [hcyc]⟩
+    have := congr_arg (Polynomial.coeff · 2) h0
+    simp [Polynomial.coeff_X, Polynomial.coeff_one] at this
+  have hρirr : ∀ r : ℚ, R.spec 0 ≠ (r : ℂ) := fun r hr => him0 (by rw [hr]; simp)
+  have htr := GelfondSchneider.transcendental_cpow ((Z.q : ℝ) : ℂ) (R.spec 0) hqalg hq0 hq1
+    hρalg hρirr
   rw [← HasReebSpectralCoords.coords (Z := Z) (R := R) 0] at htr
   exact htr halg
-
-/-- **Finite-field form.** For an integer `q ≥ 2` and an algebraic eigenvalue `α_0` (as every
-Frobenius eigenvalue of a curve over `𝔽_q` is), the periodic reading is impossible. -/
-theorem not_periodic_hasReebSpectralCoords_of_natCast [GelfondSchneider]
-    (Z : LocalQZetaFunction) [IsWeilZeta Z] {n : ℕ} (hn : 2 ≤ n) (hqn : Z.q = n)
-    (halg : IsAlgebraic ℚ (Z.eigenvalues 0))
-    {H : Type*} [AddCommGroup H] [Module ℂ H] (R : ReebSpectrum H)
-    {Ω : ℕ} (hΩ : Ω ≠ 0) (hper : R.op ^ Ω = LinearMap.id) :
-    ¬ HasReebSpectralCoords Z R := by
-  have hq : Z.q > 1 := by
-    rw [hqn]
-    exact_mod_cast (show 1 < n by omega)
-  have hqalg : IsAlgebraic ℚ ((Z.q : ℝ) : ℂ) := by
-    rw [hqn]
-    simpa using isAlgebraic_nat (R := ℚ) (A := ℂ) n
-  exact not_periodic_hasReebSpectralCoords_of_algebraic Z hq hqalg halg R hΩ hper
 
 end QOU.Transcendental.BringsSurface.ReebPeriodicGelfondSchneider
