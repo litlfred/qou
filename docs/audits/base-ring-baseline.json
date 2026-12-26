@@ -690,8 +690,7 @@
    "field-class": 1
   },
   "MathlibExt/Polylogarithm.lean": {
-   "field-class": 9,
-   "field-tactic": 2
+   "field-class": 9
   },
   "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": {
    "field-class": 1
@@ -722,8 +721,7 @@
    "field-tactic": 1
   },
   "MathlibExt/RothOperatorFamily.lean": {
-   "field-class": 9,
-   "field-tactic": 1
+   "field-class": 9
   },
   "MathlibExt/RothRationalIndex.lean": {
    "field-tactic": 2
@@ -1040,18 +1038,13 @@
    "field-class": 1
   },
   "QOU/Core/TarskiSign.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Core/TarskiSignKashaev.lean": {
    "field-class": 3
   },
   "QOU/Core/WeakSpectralCompleteness.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/Core/WenzlBridgeConcrete.lean": {
-   "field-tactic": 9
+   "field-class": 1
   },
   "QOU/Core/fai_projector_coadjoint_orbit.lean": {
    "field-class": 2
@@ -1117,11 +1110,7 @@
    "field-class": 1
   },
   "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
-   "field-class": 6,
-   "field-tactic": 5
-  },
-  "QOU/LiftingDescent/MassGap.lean": {
-   "field-tactic": 1
+   "field-class": 6
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
    "field-class": 1
