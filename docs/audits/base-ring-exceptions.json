@@ -1804,7 +1804,6 @@
   "QOU/MathlibExt/BringGenus/Model.lean": {
    "bean": "qou-stm1",
    "field-class": 4,
-   "field-tactic": 4,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2089,7 +2088,7 @@
   "QOU/MathlibExt/Hyperelliptic/BolzaEquation.lean": {
    "bean": "qou-stm1",
    "field-class": 2,
-   "field-tactic": 2,
+   "field-tactic": 1,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },
@@ -2109,7 +2108,6 @@
   "QOU/MathlibExt/Hyperelliptic/Equation.lean": {
    "bean": "qou-stm1",
    "field-class": 3,
-   "field-tactic": 2,
    "pr": "#17900 (owner-carded Strangler-admit)",
    "reason": "Owner-carded admit 2026-12-23 (\"Open PR, admit the files\", PR #17900): function-field / hyperelliptic / Riemann-Hurwitz file, stated over a field by nature (a function field and its places, divisors and genus are field notions); drain bean qou-stm1 (base-ring milestone, under qou-stm0)."
   },

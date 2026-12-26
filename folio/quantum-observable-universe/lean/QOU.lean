@@ -3576,6 +3576,7 @@ import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
 import QOU.MassTheory.FigureEightGluingFromMonodromy
+import QOU.MassTheory.FiveTermPoleExclusion
 import QOU.MassTheory.FiveTwoAPolynomialFromFareyWord
 import QOU.MassTheory.FiveTwoGluingFromFareyWord
 import QOU.MassTheory.FiveTwoOffset.Bounds
