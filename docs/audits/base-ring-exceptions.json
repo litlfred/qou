@@ -810,6 +810,11 @@
    "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: the pairing, the solution space and its description as a dual module are over any commutative ring; only the finiteness and the lower bound for the dimension are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
   },
+  "MathlibExt/LieRankOneRoots.lean": {
+   "field-class": 1,
+   "pr": "Roots of a rank-one Lie algebra (bean qou-atsd-t4b; owner card PENDING)",
+   "reason": "States a property of Mathlib's root system of a Lie algebra with non-degenerate Killing form relative to a splitting Cartan subalgebra (LieAlgebra.IsKilling, Weight, eq_neg_or_eq_of_eq_smul), all stated over a field of characteristic zero."
+  },
   "MathlibExt/LieRegularCartanAbelian.lean": {
    "field-class": 1,
    "pr": "Lie side of maximal tori (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMFNWnLYZBR3MtySia115vP3, Carl 2026-12-26)",
