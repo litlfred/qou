@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-raising-a-box-raises-the-content-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:raising-a-box-raises-the-content-sum",
+  "kind": "proposition",
+  "title": "Moving a box to a higher row increases the sum over the boxes of any increasing function of the content",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-row-content-spin-casimir",
+    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-raising-a-box-raises-the-content-sum"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "young-diagram",
+    "content-sum",
+    "wigner-su4",
+    "ordering"
+  ],
+  "leanRef": "qou:QOU.Nuclear.WignerContentOrdering.energy_lt_boxMove",
+  "text": "raising-a-box-raises-the-content-sum.md",
+  "provenance": "authored"
+}
