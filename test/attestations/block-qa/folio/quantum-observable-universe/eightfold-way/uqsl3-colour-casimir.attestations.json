@@ -37,6 +37,21 @@
         "reviewed_at": "2026-12-26T11:57:23.612993Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "uqsl3-colour-casimir.ts:7 lean.ref names casC_fundamental (UqSl3CasimirFundamental.lean:80), which states only part 3; parts 1 (casX_E1..casX_K2i) and 2 (casC_comm_E1..casC_comm_K2i, UqSl3QuantumCasimir.lean:1764) are proved but not in the referenced declaration. Change needed: add a bundle theorem (e.g. UqSl3Casimir.colour_casimir: for UqSl3Rel r, the 8 twisted-centrality identities, and for TwistCompanion M the 8 centrality identities, and casC_fundamental) and repoint lean.ref. The rewritten proof is explanatory and correct (checked parts 1 E1-group and part 3 diagonal by hand); all cited decls compile with propext/Classical.choice/Quot.sound. r3 exposition fail resolved."
+      },
+      {
+        "field_hash": {
+          "md": "3b7b964f30ab",
+          "ts": "7db19057ce24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:12.923100Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "v3 fail resolved: lean.ref is the bundle folio/quantum-observable-universe/lean/QOU/EightfoldWay/UqSl3CasimirFundamental.lean:92 UqSl3Casimir.colour_casimir: (1) under UqSl3Rel in any R-algebra, XE1 = qi^2 E1X, XF1 = q^2 F1X, X commutes with E2,F2,K1,K2,K1i,K2i; (2) for TwistCompanion M (UqSl3QuantumCasimir.lean:1754, ME1 = q^2 E1M, MF1 = qi^2 F1M, commutes with the rest, as in the md) XM commutes with all 8 generators; (3) q*qi=1 -> casX*fundM = m(q^2+qi^2+qi^4) on the colour triple. The trailing m = q^{-2/3} sentence is a hand-checked rewrite (q^{4/3}+q^{-8/3}+q^{-14/3} = q^{-14/3}(1+q^2+q^6)), not an item. Proof explanatory. Compiled exit 0, axioms propext/Classical.choice/Quot.sound (/tmp/w1/cas.out)."
       }
     ]
   }

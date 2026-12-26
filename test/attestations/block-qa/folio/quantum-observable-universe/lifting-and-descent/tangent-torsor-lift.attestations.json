@@ -37,6 +37,21 @@
         "reviewed_at": "2026-12-26T11:59:29.034647Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "Original fail resolved: part 3 now states naturality in T, P_T(f)|_T' = P_T'((f_i|_{T' cap U_i})_i), which is LinearContraction.naturality (folio/quantum-observable-universe/lean/QOU/LiftingDescent/TangentTorsors.lean:123), and the part-3 proof says where it is used; additivity/map_mul/map_one match :117-122. Compiled exit 0 (/tmp/v1/tt.out, after building TangentHopfAlgebra/TangentGroupSemidirect/TangentGroupFunctorial into /tmp/v1/ov); axioms propext/Classical.choice/Quot.sound for tangent_map_bijective, tangent_rel_iff, exists_tangent_lift, tower_map_bijective, tangentExtension. FAIL on the same criterion this round applied to three sibling blocks: lean.ref names tangent_map_bijective (:163), which states the first sentence of part 4 only; parts 1-3 and the tower clause are tangentExtension (a def), exists_tangent_lift, tangent_rel_iff, tower_map_bijective. Exact change: add a bundle theorem tangent_torsor_lift stating (1) the split-extension facts of tangentExtension (tangentProj after tangentZero = id, tangentIncl injective, exactness: ker tangentProj = range tangentIncl), (2) the exists_tangent_lift statement, (3) forall K : LinearContraction, the tangent_rel_iff statement, (4) the tangent_map_bijective and tower_map_bijective statements; repoint lean.ref to it."
+      },
+      {
+        "field_hash": {
+          "md": "b4708b42a7f3",
+          "ts": "fd16457c6e6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:12.880863Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "v1 fail resolved: lean.ref is the bundle folio/quantum-observable-universe/lean/QOU/LiftingDescent/TangentTorsors.lean:184 tangent_torsor_lift: (1) p o s = id, tangentIncl injective, ker tangentProj = range tangentIncl (split extension of presheaves of groups); (2) exists_tangent_lift on the same family U; (3) LinearContraction (additive P_T, map_mul, map_one, naturality :117-127, as in part 3 of the md) -> tangent_rel_iff; (4) CechH1.map bijective when every cover of Cov has a linear contraction, and the same for tangentProj of every tower level. No hidden hypothesis; proof explains each part. Compiled exit 0, axioms propext/Classical.choice/Quot.sound (/tmp/w1/tt.out)."
       }
     ]
   }
