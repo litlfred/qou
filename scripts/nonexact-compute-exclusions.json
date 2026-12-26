@@ -1,5 +1,5 @@
 {
- "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns.",
+ "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns, or an owner card admits an exploratory probe that runs outside production (the reason row says so).",
  "python": {
   "computations/probes/shell_term_from_levels/levels.py": {
    "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
@@ -12,6 +12,12 @@
   },
   "computations/probes/shell_term_from_levels/pn3.py": {
    "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
+  },
+  "computations/probes/formc_lattice_zero_mode/a2_naive_extension.py": {
+   "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
+  },
+  "computations/probes/formc_lattice_zero_mode/lattice_zero_mode_probe.py": {
+   "*": "Exploratory probe, outside production: integrates Bessel-subordination kernels and lattice symbols that have no closed form (mp.quad over the lattice symbols, mp.dps polylog tails); preregistered in docs/audits/2026-12-19-qou-l4t2-lattice-zero-mode-preregistration.md, already run, and feeds no formal proof or production compute. Owner card tap 2026-12-26 12:19:20Z \"Mark them exploratory, non-exact\", bean qou-l4t2, PR #19580."
   },
   "computations/mpf_context_dps_audit.py": {
    "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
