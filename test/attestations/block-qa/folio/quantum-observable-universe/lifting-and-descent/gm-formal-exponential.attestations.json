@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-exponential",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-exponential"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9152a61dafe",
+          "ts": "7c5247fd52fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:13.356303Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/GmFormalExp.lean:260 gm_formal_exponential bundles part 1 (constant term, additivity, E'=aE for gmExpDP), part 2 (constant term, E'=h'E, uniqueness via eq_gmExp_of_derivative :182, log(exp h)=h, exp(log f)=f) and part 3 for every DP structure on K containing a (over a Q-algebra the DP structure is forced to a^n/n!, so this is the md's part 3), proved through the uniqueness exactly as the narrative proof does. Original fail ('unique' had no Lean; part 3 routed differently) resolved. Compiled exit 0 (/tmp/v1/exp.out); axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

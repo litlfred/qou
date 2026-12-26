@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/integral-shuffle-character-trivial",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/integral-shuffle-character-trivial"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4e2e84dbff3",
+          "ts": "4d90f7736b5b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:28.989506Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Original fail resolved: the Lie-series sentence is now rem:integral-shuffle-lie-denominators, and the part-3 proof uses a prime p > |n| as int_eq_zero_of_factorial_dvd_pow does (folio/quantum-observable-universe/lean/QOU/LiftingDescent/ShuffleDividedPowers.lean:152). Items 1-3 agree with sum_shuffleEval_shufflePow :109, IsShuffleGroupLike.pow_eq :135, IsShuffleGroupLike.eq_zero_of_int :163; compiled exit 0 (/tmp/v1/shuf.out), axioms propext/Classical.choice/Quot.sound. FAIL on the same criterion this round applied to chen-signature-divided-powers, formal-group-law-comultiplication and gm-formal-logarithm: lean.ref names eq_zero_of_int, which states item 3 only; items 1 and 2 are not stated by the ref. Exact change: add a bundle theorem integral_shuffle_character_trivial := (forall a v k S, sum_shuffleEval_shufflePow statement) and (forall S group-like a v k, pow_eq statement) and (forall S : List α -> Z group-like, forall a v, S (a :: v) = 0), proved by the three existing lemmas, and repoint lean.ref to it."
+      }
+    ]
+  }
+}

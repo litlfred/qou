@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-logarithm",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-logarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "04d16dde824d",
+          "ts": "ca8f4a6e01cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:13.309189Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/GmLogUniversal.lean:223 gm_formal_logarithm bundles item 1 (formalLog_mul/one/pow, unit constant term as in md), item 2 (coeff 0 = 0 and k*L_k = (-1)^(k+1), natCast_mul_coeff_logOnePlus :213; k is a unit since [Algebra Q K] = md 'every positive integer is a unit', so equivalent to L_k = (-1)^(k+1)/k), item 3 (logOnePlus_subst_mulLaw). Proof explains the derivative argument and the distribution induction. Original fail (ref named item 3 only) resolved. Compiled exit 0 (/tmp/v1/glu.out); axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

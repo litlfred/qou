@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-divided-powers",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-divided-powers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3dfd742ff453",
+          "ts": "48dfec9e0197"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:28.942003Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Original fail resolved: folio/quantum-observable-universe/lean/QOU/LiftingDescent/ChenDividedPowerSignature.lean:208 chen_signature_divided_powers bundles items 1-3, matches the md definitions (IsShuffleGroupLikeDP :45, chenSigMulDP :51); item 3 now says the DP signature is defined as the DP Chen product of segments (piecewiseLinearSigDP). Compiled exit 0 (/tmp/v1/chen.out), axioms propext/Classical.choice/Quot.sound. NEW FAIL (unproved trailing claim, standing rule case 3): the md's closing sentence 'Over a field of characteristic 0, dividing by |w|! recovers the Chen signatures' is, for paths, exactly the agreement piecewiseLinearSigDP = |w|! * piecewiseLinearSig that the Lean docstring at :191-192 says is NOT proved, and the narrative proof does not prove it. Exact change: either (a) add a Lean lemma over a Q-algebra, piecewiseLinearSigDP xs w = (w.length)! * piecewiseLinearSig xs w (by induction, from chenSigMulDP of |.|!-scaled functions = |.|!-scaling of chenSigMul, i.e. C(n,k) k!(n-k)! = n!), add it to the bundle and a sentence to the proof; or (b) restrict the sentence to segments ('for a segment, P_x(w)/|w|! is the segment signature of [Chen signatures]', true by definition) and move the path statement to a remark."
+      }
+    ]
+  }
+}
