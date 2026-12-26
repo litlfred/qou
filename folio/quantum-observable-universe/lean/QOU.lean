@@ -1387,6 +1387,7 @@ import MathlibExt.QuantumKoszul.RigidComplex
 import MathlibExt.QuantumKoszul.Transfer
 import MathlibExt.QuantumKoszul.TwistedRegular
 import MathlibExt.QuantumKoszul.VanDenBergh
+import MathlibExt.QuantumPlaneIrreducible
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction
@@ -1529,6 +1530,7 @@ import MathlibExt.Sl2SymSquareSpinOne
 import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
+import MathlibExt.SlotLevelSkewExterior
 import MathlibExt.SmallCentredSimplex
 import MathlibExt.SmallChainsRetraction
 import MathlibExt.SmallSingularChains
@@ -3750,6 +3752,7 @@ import QOU.MassTheory.MuonConditional.TorsionChart
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
+import QOU.MassTheory.MuonDressingDichotomy
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.MuonPoleFromVacuumRing
@@ -4756,6 +4759,7 @@ import QOU.PreTranscription.T0ChiralityPullback
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.PreTranscription.T0EventMultisetPresheaf
+import QOU.PreTranscription.T0FiniteOrbitPower
 import QOU.PreTranscription.T0LabelledClosurePurity
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T0TraceGluing
@@ -5151,6 +5155,7 @@ import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
@@ -5404,6 +5409,7 @@ import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
+import QOU.StandardModel.TorusPlaquetteCharge
 import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TriangleThresholdChargeClassification
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
@@ -6696,9 +6702,12 @@ import QOU.Transcendental.Confinement.StabilityIndexAnalytic
 import QOU.Transcendental.Confinement.StabilityIndexBlocks
 import QOU.Transcendental.Confinement.StabilityIndexPhase
 import QOU.Transcendental.Confinement.StrictlyFeasibleOpen
+import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3TraceBound
+import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.TorusChargeMean
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213
