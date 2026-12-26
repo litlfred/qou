@@ -170,6 +170,7 @@ import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.OS.Braiding
 import BraidKnotOctonion.OS.Category
 import BraidKnotOctonion.OS.Datum
+import BraidKnotOctonion.OS.HadjiMortonProduct
 import BraidKnotOctonion.OS.HalfBraiding
 import BraidKnotOctonion.OS.Interpret
 import BraidKnotOctonion.OS.Letters
