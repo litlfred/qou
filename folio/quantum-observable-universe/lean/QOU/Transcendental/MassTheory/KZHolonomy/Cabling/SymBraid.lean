@@ -9,8 +9,9 @@ normalised symmetriser of every block, which cuts out `V^{⊗(m+1)}` with `V = S
 spin-`(k+1)/2` module, and let `P` be the product of the Jones–Wenzl projectors of the blocks for
 Jimbo's Temperley–Lieb generators `q − Ř_i`, which cuts out `V_q^{⊗(m+1)}` for `U_q(𝔰𝔩₂)`.
 
-**`kzSym_conj_cabledJimbo`**: the comparison `U` of `kzBlock_conj_cabledJimbo` satisfies
-`U e U⁻¹ = P` (`kzSymCorner_eq_pBlocks`), and for every `j`
+**`kzSym_conj_cabledJimbo`**: the comparison `U` of `kzBlock_conj_cabledJimbo`, which carries
+`e^{2πiκc(k+1)²} θ(σ_j)` to `Ř(blockCrossing j)` on the whole space, satisfies `U e U⁻¹ = P`
+(`kzSymCorner_eq_pBlocks`), and for every `j`
 
 * Jimbo's cabled crossing `Ř(blockCrossing j)`, the braiding of `(ℂ²)^{⊗(k+1)}` with itself
   carried by every strand of block `j` past every strand of block `j + 1`, commutes with `P`: it
@@ -57,6 +58,12 @@ theorem kzSym_conj_cabledJimbo (c κ : ℂ)
             Module.End ℂ (Tensor ℂ 2 (len m k + 1))) =
         pBlocks (qC κ + (qC κ)⁻¹) (cupTL (n := len m k) (qC κ) (qC κ)⁻¹) k (m + 1) ∧
       ∀ j : Fin m,
+        (U : Module.End ℂ (Tensor ℂ 2 (len m k + 1))) *
+            (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) ^ ((k + 1) ^ 2) •
+              (onTensor (kzBraidRepBlock (blockPermRep ℂ 2 m k) c κ) (σ j) :
+                Module.End ℂ (Tensor ℂ 2 (len m k + 1)))) =
+          onTensor (jimboBraid (d := 2) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k))
+            (blockCrossing k j) * U ∧
         Commute (onTensor (jimboBraid (d := 2) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k))
             (blockCrossing k j) : Module.End ℂ (Tensor ℂ 2 (len m k + 1)))
           (pBlocks (qC κ + (qC κ)⁻¹) (cupTL (n := len m k) (qC κ) (qC κ)⁻¹) k (m + 1)) ∧
@@ -95,7 +102,7 @@ theorem kzSym_conj_cabledJimbo (c κ : ℂ)
     rw [Units.eq_mul_inv_iff_mul_eq, mul_assoc, ← h, Units.inv_mul_cancel_left]
   have hrestr : Uu * (z • (Θ * E)) * Ui = J * (Uu * E * Ui) := by
     rw [← smul_mul_assoc, ← mul_assoc, h, mul_assoc, mul_assoc, mul_assoc]
-  refine ⟨?_, by rw [← hP]; exact hrestr⟩
+  refine ⟨h, ?_, by rw [← hP]; exact hrestr⟩
   rw [← hP]
   show J * (Uu * E * Ui) = (Uu * E * Ui) * J
   calc J * (Uu * E * Ui) = Uu * (z • (Θ * E)) * Ui := hrestr.symm
