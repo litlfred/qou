@@ -81,7 +81,8 @@ theorem qEuler_zpow (q z : R) (hq : q - q⁻¹ ≠ 0) (hz : z ≠ 0) (k : ℤ) :
   have hq0 : q ≠ 0 := ne_zero_of_sub_inv_ne_zero hq
   unfold qDeriv qIntBal
   simp only [mul_zpow]
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination ((q ^ k - q⁻¹ ^ k) * z ^ k * (q - q⁻¹)⁻¹) * mul_inv_cancel₀ hz
 
 /-- **The fibre `q`-Laplacian on a monomial**: `Δ_q(wᵏ)(z) = -[k]_q² zᵏ`.
 The only parameter in the eigenvalue is `q`. -/
