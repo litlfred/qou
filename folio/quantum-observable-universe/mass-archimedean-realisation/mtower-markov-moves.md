@@ -4,7 +4,7 @@
 $$
   R_+ = \frac{1 + hz}{z^2} = [4]_q\,q^{-3}, \qquad R_- = \frac{1 - h\bar z}{\bar z^2} = [4]_q\,q^{3},
 $$
-*independent of $x$. $R_+$ equals the framing-corrected form $[4]_q/q^3$ of the electron (its mass, measured relative to the vacuum loop, is $[4]_q/(q^3[2]^2)$), $R_+R_- = [4]_q^2$, and $R_\pm/[4]_q$ are mutually inverse, so every $g$ with $g(t) = g(1/t)$ gives the two moves the same appended term.*
+*independent of $x$. $R_+$ equals the framing-corrected form $[4]_q/q^3$ of the electron, $R_+R_- = [4]_q^2$, and, since $[4]_q = q^3 + q + q^{-1} + q^{-3} > 0$, the ratios $R_\pm/[4]_q$ are defined and mutually inverse, so every $g$ with $g(t) = g(1/t)$ gives the two moves the same appended term.*
 2. *(Two-slot cumulant.) On $H_3$ with the Markov weights, $\tau\bigl((a + b\,t_0)(c + d\,t_1)\bigr) = \tau(a + b\,t_0)\,\tau(c + d\,t_1)$: the grouped two-slot cumulant vanishes identically.*
 3. *(Ursell regrouping.) Let $V = (V_1, \dots, V_N)$ be a list in a commutative ring, $f$ a slot function and $w$ a weight. For any $g$, $\sum_{i<j} g(V_iV_j) = (N-1)\sum_i g(V_i) + \sum_{i<j} u^g_{ij}$ with $u^g_{ij} = g(V_iV_j) - g(V_i) - g(V_j)$. Write $T_f(V) = \prod_i V_i + \sum_i f(V_i) + w\sum_{i<j} f(V_iV_j)$ for the tower and, with $g = f - f(1)$, $T^{\mathrm{c}}_f(V) = \prod_i V_i + \sum_i g(V_i) + w\sum_{i<j} u^g_{ij}$ for the connected tower. Then $T^{\mathrm{c}}_f(1, V_1, \dots, V_N) = T^{\mathrm{c}}_f(V)$, and for two lists $V, V'$ of equal length the binding $T_f(V) - T_f(V')$ is unchanged when $f$ is replaced by $f - c$ for a constant $c$. In the Möbius (Ursell) expansion of any set function $G$ on a pair $\{i, j\}$, the pair term $G\{i,j\} - G\{i\} - G\{j\} + G\emptyset$ enters with coefficient $1$.*
 
