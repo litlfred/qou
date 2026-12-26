@@ -4088,6 +4088,14 @@ import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLeBase
 import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLePow
 import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayNorm
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayStart
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayU
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousWCoord
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePhiApply
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiApply
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiCompCubePhi
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibration.piRangeEqKer
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.StirlingRobbins
 import QOU.Transcendental.MathlibExt.StirlingUpperBound
