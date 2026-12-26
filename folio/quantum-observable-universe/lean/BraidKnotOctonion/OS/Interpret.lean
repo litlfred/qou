@@ -57,6 +57,7 @@ open CategoryTheory MonoidalCategory
 universe v u
 
 set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
 
 section Interp
 
