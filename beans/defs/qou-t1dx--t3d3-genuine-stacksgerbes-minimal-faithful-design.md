@@ -2,7 +2,7 @@
 # qou-t1dx
 $schema: bean/1.0.0
 title: 'T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T20:38:55Z
@@ -61,3 +61,6 @@ Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twis
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-26 11:3xZ claim (thread "Prove TL normal forms are a basis", coordinator relay)
+Claimed after qou-skn4 (branch claude/banded-gerbe-giraud-2026-12-26 adds Giraud neutrality over FibredGerbe). Measuring main first: remaining are effective descent of objects as a genuine stack and the Čech obstruction comparison.
