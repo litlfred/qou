@@ -401,6 +401,7 @@ import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.GenBraid.Basic
 import BraidKnotOctonion.Topology.PL.GenBraid.BraidedLevel
 import BraidKnotOctonion.Topology.PL.GenBraid.Closure
+import BraidKnotOctonion.Topology.PL.GenBraid.CycleEdges
 import BraidKnotOctonion.Topology.PL.GenBraid.LevelClosure
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedBasic
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedClosure
