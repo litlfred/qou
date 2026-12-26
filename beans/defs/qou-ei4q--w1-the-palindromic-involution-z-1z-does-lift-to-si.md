@@ -88,3 +88,6 @@ New `QOU/MassTheory/BranchStabiliserFiniteOrder.lean`, sorry-free, over any fiel
 
 ## 2026-12-22 — parked (owner card R1, option A)
 Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.
+
+## 2026-12-26 — PR #19587 merged
+BranchStabiliserFiniteOrder.lean (Stab(B) finiteness) is on main. Still prose only: the covering-space step and the order <= 6 bound. Parking (2026-12-22) unchanged.
