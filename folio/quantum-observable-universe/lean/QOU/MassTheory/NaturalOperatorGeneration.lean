@@ -3,7 +3,6 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -42,6 +41,18 @@ namespace QOU.MassTheory.NaturalOperatorGeneration
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
+/-- A number (or an element) read off linearly from the elements of an algebra: additive, and
+  scalars
+of the vacuum ring come out. -/
+structure LinearReading (S : Type*) {A C : Type*} [CommRing S] [Ring A] [Algebra S A] [Ring C]
+    [Algebra S C] (φ : A → C) : Prop where
+  add : ∀ x y, φ (x + y) = φ x + φ y
+  smul : ∀ (c : S) x, φ (c • x) = c • φ x
+
+theorem LinearReading.sub {S A C : Type*} [CommRing S] [Ring A] [Algebra S A] [Ring C] [Algebra S C]
+    {φ : A → C} (h : LinearReading S φ) (x y : A) : φ (x - y) = φ x - φ y := by
+  rw [eq_sub_iff_add_eq, ← h.add, sub_add_cancel]
+
 /-- A crossing `q - e`. -/
 def pos (q : R) (e : A) : A := algebraMap R A q - e
 
@@ -59,27 +70,31 @@ theorem twist_quadratic {q p : R} (hq : q * p = 1) {e : A} (he : e * e = (q + p)
     smul_mul_smul_comm, he, Algebra.algebraMap_eq_smul_one, ← sub_eq_zero]
   have h1 : q ^ 2 * q ^ 2 - (q ^ 2 + p ^ 2) * q ^ 2 + 1 = 0 := by
     linear_combination (-(q * p) - 1) * hq
-  have h2 : 2 * (q ^ 2 * (p - q)) + (p - q) * (p - q) * (q + p) - (q ^ 2 + p ^ 2) * (p - q) = 0 := by
+  have h2 : 2 * (q ^ 2 * (p - q)) + (p - q) * (p - q) * (q + p) - (q ^ 2 + p ^ 2) * (p - q) = 0 :=
+    by
     ring
   have key : (q ^ 2 * q ^ 2 - (q ^ 2 + p ^ 2) * q ^ 2 + 1) • (1 : A) +
-      (2 * (q ^ 2 * (p - q)) + (p - q) * (p - q) * (q + p) - (q ^ 2 + p ^ 2) * (p - q)) • e = 0 := by
+      (2 * (q ^ 2 * (p - q)) + (p - q) * (p - q) * (q + p) - (q ^ 2 + p ^ 2) * (p - q)) • e = 0 :=
+        by
     rw [h1, h2, zero_smul, zero_smul, add_zero]
   rw [← key]
   module
 
-/-- **Every linear reading of a twist ladder obeys one recurrence**, for any rest `y` of the word. -/
+/-- **Every linear reading of a twist ladder obeys one recurrence**, for any rest `y` of the word.
+  -/
 theorem twist_step {q p : R} (hq : q * p = 1) {e : A} (he : e * e = (q + p) • e)
-    (φ : A →ₗ[R] R) (y : A) (g : ℕ) :
+    {φ : A → R} (hφ : LinearReading R φ) (y : A) (g : ℕ) :
     φ (pos q e ^ (2 * (g + 2)) * y) =
       (q ^ 2 + p ^ 2) * φ (pos q e ^ (2 * (g + 1)) * y) - φ (pos q e ^ (2 * g) * y) := by
   have h : pos q e ^ (2 * (g + 2)) * y =
       (q ^ 2 + p ^ 2) • (pos q e ^ (2 * (g + 1)) * y) - pos q e ^ (2 * g) * y := by
     rw [show 2 * (g + 2) = 2 * g + 4 by ring, show 2 * (g + 1) = 2 * g + 2 by ring, pow_add,
       twist_quadratic hq he, pow_add, mul_sub, mul_one, sub_mul, mul_smul_comm, smul_mul_assoc]
-  rw [h, map_sub, map_smul, smul_eq_mul]
+  rw [h, hφ.sub, hφ.smul, smul_eq_mul]
 
 /-- Strands `0, 1, 2` acting through cup-caps, and a linear class function. -/
-structure Reading (q p : R) (e f : A) (φ : A →ₗ[R] R) : Prop where
+structure Reading (q p : R) (e f : A) (φ : A → R) : Prop where
+  lin : LinearReading R φ
   inv : q * p = 1
   ee : e * e = (q + p) • e
   ff : f * f = (q + p) • f
@@ -88,13 +103,13 @@ structure Reading (q p : R) (e f : A) (φ : A →ₗ[R] R) : Prop where
   cyc : ∀ x y, φ (x * y) = φ (y * x)
 
 section
-variable {q p : R} {e f : A} {φ ψ : A →ₗ[R] R}
+variable {q p : R} {e f : A} {φ ψ : A → R}
 
 theorem Reading.val_e (H : Reading q p e f φ) : φ e = (q + p) * φ (e * f) := by
-  conv_lhs => rw [← H.efe, H.cyc, ← mul_assoc, H.ee, smul_mul_assoc, map_smul, smul_eq_mul]
+  conv_lhs => rw [← H.efe, H.cyc, ← mul_assoc, H.ee, smul_mul_assoc, H.lin.smul, smul_eq_mul]
 
 theorem Reading.val_f (H : Reading q p e f φ) : φ f = (q + p) * φ (e * f) := by
-  conv_lhs => rw [← H.fef, H.cyc, ← mul_assoc, H.ff, smul_mul_assoc, map_smul, smul_eq_mul, H.cyc]
+  conv_lhs => rw [← H.fef, H.cyc, ← mul_assoc, H.ff, smul_mul_assoc, H.lin.smul, smul_eq_mul, H.cyc]
 
 /-- The electron word `σ₀σ₁σ₀`. -/
 def electron (q : R) (e f : A) : A := pos q e * pos q f * pos q e
@@ -117,7 +132,7 @@ private theorem word_val (H : Reading q p e f φ) (a b c : R) :
       ← Algebra.smul_def, ← Algebra.commutes c (b • e), ← Algebra.smul_def, smul_mul_assoc]
     module
   rw [this]
-  simp only [map_sub, map_add, map_smul, smul_eq_mul, H.val_e, H.val_f]
+  simp only [H.lin.sub, H.lin.add, H.lin.smul, smul_eq_mul, H.val_e, H.val_f]
   ring
 
 theorem ladder_zero (H : Reading q p e f φ) :
@@ -139,22 +154,26 @@ theorem electron_eq (H : Reading q p e f φ) :
 /-- **The muon differs from the electron only through `φ (e f)`.** -/
 theorem muon_eq (H : Reading q p e f φ) :
     φ (muon q p e f) = φ (electron q e f) - (q - p) * (q ^ 4 + 1 + p ^ 4) * φ (e * f) := by
-  have h2 := twist_step H.inv H.ee φ (pos p f) 0
+  have h2 := twist_step H.inv H.ee H.lin (pos p f) 0
   rw [ladder_one H, ladder_zero H] at h2
   rw [muon, show 4 = 2 * (0 + 2) from rfl, h2, electron_eq H]
-  linear_combination (φ 1*p^2*q + φ 1*p + φ 1*q^3 + φ (e * f)*p^3 - φ (e * f)*p^2*q - φ (e * f)*p*q^2 - 3*φ (e * f)*q^3 - 2*φ (e * f)*q) * H.inv
+  linear_combination (φ 1*p^2*q + φ 1*p + φ 1*q^3 + φ (e * f)*p^3 - φ (e * f)*p^2*q - φ (e *
+    f)*p*q^2 - 3*φ (e * f)*q^3 - 2*φ (e * f)*q) * H.inv
 
 /-- **So does the tau, next to `q²` times the electron.** -/
 theorem tau_eq (H : Reading q p e f φ) :
     φ (tau q p e f) =
       q ^ 2 * φ (electron q e f) - (q - p) * (q ^ 6 + q ^ 2 + p ^ 2 + p ^ 6) * φ (e * f) := by
-  have h2 := twist_step H.inv H.ee φ (pos p f) 0
-  have h3 := twist_step H.inv H.ee φ (pos p f) 1
+  have h2 := twist_step H.inv H.ee H.lin (pos p f) 0
+  have h3 := twist_step H.inv H.ee H.lin (pos p f) 1
   rw [ladder_one H, ladder_zero H] at h2
   rw [show 2 * (1 + 1) = 2 * (0 + 2) from rfl, h2, show 2 * 1 = 2 * (0 + 1) from rfl,
     ladder_one H] at h3
   rw [tau, show 6 = 2 * (1 + 2) from rfl, h3, electron_eq H]
-  linear_combination (φ 1*p^4*q + φ 1*p^3 + 2*φ 1*p^2*q^3 + 2*φ 1*p*q^2 + φ 1*q^5 + φ (e * f)*p^5 - φ (e * f)*p^3*q^2 + φ (e * f)*p^3 - 3*φ (e * f)*p^2*q^3 - 3*φ (e * f)*p^2*q - 2*φ (e * f)*p*q^4 - φ (e * f)*p*q^2 - φ (e * f)*p - 3*φ (e * f)*q^5 - 3*φ (e * f)*q^3 + φ (e * f)*q) * H.inv
+  linear_combination (φ 1*p^4*q + φ 1*p^3 + 2*φ 1*p^2*q^3 + 2*φ 1*p*q^2 + φ 1*q^5 + φ (e * f)*p^5
+    - φ (e * f)*p^3*q^2 + φ (e * f)*p^3 - 3*φ (e * f)*p^2*q^3 - 3*φ (e * f)*p^2*q - 2*φ (e *
+    f)*p*q^4 - φ (e * f)*p*q^2 - φ (e * f)*p - 3*φ (e * f)*q^5 - 3*φ (e * f)*q^3 + φ (e * f)*q) *
+    H.inv
 
 /-- **One relation, the same for every operator that commutes with braids.** -/
 theorem one_relation (H : Reading q p e f φ) :
@@ -193,7 +212,7 @@ theorem ladder_value (H : Reading q p e f φ) {hi lo : R}
     simp only [ladderTrace, ladderTop]
     linear_combination (3*hi*p^2*q^2 + 3*hi*p*q^3 + hi*q^4 + hi*q^2 + lo*p^2 - lo*q^2) * H.inv
   | more g ih0 ih1 =>
-    rw [twist_step H.inv H.ee, ih0, ih1]
+    rw [twist_step H.inv H.ee H.lin, ih0, ih1]
     simp only [ladderTrace, ladderTop]
     have e1 : q ^ (2 * (g + 2)) = q ^ (2 * g) * q ^ 4 := by ring
     have e2 : q ^ (2 * (g + 1)) = q ^ (2 * g) * q ^ 2 := by ring
@@ -203,7 +222,8 @@ theorem ladder_value (H : Reading q p e f φ) {hi lo : R}
     rw [e1, e2, e3, e4, e5]
     generalize q ^ (2 * g) = X
     generalize p ^ (2 * g) = Y
-    linear_combination (X*hi*p^5*q + X*hi*p^4 + X*hi*p^3*q + X*hi*p^2 + X*hi*p*q^3 + X*hi*p*q + X*hi*q^2 + X*hi - X*lo*p*q^3 - X*lo*q^2 + Y*lo*p^3*q + Y*lo*p^2) * H.inv
+    linear_combination (X*hi*p^5*q + X*hi*p^4 + X*hi*p^3*q + X*hi*p^2 + X*hi*p*q^3 + X*hi*p*q +
+      X*hi*q^2 + X*hi - X*lo*p*q^3 - X*lo*q^2 + Y*lo*p^3*q + Y*lo*p^2) * H.inv
 
 /-- The value of the closed strand around total spin `n/2`, minus the loop. -/
 def axis (q p : R) (n : ℕ) : R := q ^ (n + 1) + p ^ (n + 1) - q - p
@@ -218,7 +238,8 @@ theorem axis_leading (hq : q * p = 1) (g : ℕ) :
     simp only [axis]; linear_combination (-p*q^3 + p*q^2 + p - q^2 + q) * hq
   have a3 : axis q p 3 - axis q p 1 =
       (q - 1) ^ 2 * (p ^ 4 * (q + 1) * (q ^ 5 + q ^ 4 + q ^ 3 + q ^ 2 + q + 1)) := by
-    simp only [axis]; linear_combination (-p^3*q^7 + p^3*q^5 + p^3*q - p^2*q^6 + p^2*q^4 + p^2 - p*q^5 + p*q^3 - q^4 + q^2) * hq
+    simp only [axis]; linear_combination (-p^3*q^7 + p^3*q^5 + p^3*q - p^2*q^6 + p^2*q^4 + p^2 -
+      p*q^5 + p*q^3 - q^4 + q^2) * hq
   rw [a3, a1]; ring
 
 theorem axis_leading_at_one (g : ℕ) :
@@ -246,7 +267,9 @@ theorem ratio_gt_half {q p : K} (hq : q * p = 1) (h0 : 0 < q) :
   have key : 2 * ((q ^ 4 + 1 + p ^ 4) * ladderTrace q p 3) -
       (q ^ 6 + q ^ 2 + p ^ 2 + p ^ 6) * ladderTrace q p 2 =
       p^12 + q^10 + q^8 + 2*q^6 + q^4 + q^2 + (q ^ 2 + p ^ 8 - p ^ 6) := by
-    simp only [ladderTrace]; linear_combination (-p^9*q^3 - p^8*q^2 + 2*p^7*q^5 + p^7*q^3 - p^7*q + 2*p^6*q^4 + p^6*q^2 - p^6 + p^5*q^5 + p^4*q^4 + p^3*q^9 + 3*p^3*q^5 + p^2*q^8 + 3*p^2*q^4 + p*q^9 + p*q^7 + p*q^5 + 2*p*q^3 + q^8 + q^6 + q^4 + 2*q^2) * hq
+    simp only [ladderTrace]; linear_combination (-p^9*q^3 - p^8*q^2 + 2*p^7*q^5 + p^7*q^3 - p^7*q
+      + 2*p^6*q^4 + p^6*q^2 - p^6 + p^5*q^5 + p^4*q^4 + p^3*q^9 + 3*p^3*q^5 + p^2*q^8 + 3*p^2*q^4
+      + p*q^9 + p*q^7 + p*q^5 + 2*p*q^3 + q^8 + q^6 + q^4 + 2*q^2) * hq
   have hc : p ^ 6 < q ^ 2 + p ^ 8 := by
     rcases le_total p 1 with h | h
     · have hq1 : 1 ≤ q := by
@@ -276,10 +299,12 @@ theorem strand_changes {q p : K} (hq : q * p = 1) (h1 : 1 < q) :
     rw [hq] at this; exact absurd this (not_le.mpr one_pos)
   have d1 : 0 < q - 1 := sub_pos.mpr h1
   have a2 : axis q p 2 = (q - 1) ^ 2 * (p ^ 3 * (q + 1) * (q ^ 3 + q ^ 2 + q + 1)) := by
-    simp only [axis]; linear_combination (-p^2*q^5 + p^2*q^3 + p^2*q - p*q^4 + p*q^2 + p - q^3 + q) * hq
+    simp only [axis]; linear_combination (-p^2*q^5 + p^2*q^3 + p^2*q - p*q^4 + p*q^2 + p - q^3 +
+      q) * hq
   have a32 : axis q p 3 - axis q p 2 =
       (q - 1) ^ 2 * (p ^ 4 * (q ^ 6 + q ^ 5 + q ^ 4 + q ^ 3 + q ^ 2 + q + 1)) := by
-    simp only [axis]; linear_combination (-p^3*q^7 + p^3*q^6 + p^3 - p^2*q^6 + p^2*q^5 - p*q^5 + p*q^4 - q^4 + q^3) * hq
+    simp only [axis]; linear_combination (-p^3*q^7 + p^3*q^6 + p^3 - p^2*q^6 + p^2*q^5 - p*q^5 +
+      p*q^4 - q^4 + q^3) * hq
   have p2 : 0 < axis q p 2 := by rw [a2]; positivity
   have p32 : 0 < axis q p 3 - axis q p 2 := by rw [a32]; positivity
   have hs : 0 < q ^ 2 * (q ^ 2 + 1 + p ^ 2) := by positivity
@@ -297,12 +322,13 @@ variable {B : Type*} [Ring B] [Algebra R B]
 `n + 1` and `n` strands and `z₀` the one on `n - 1` strands with a free strand added. Naturality for
 the cup is `e z' = e z₀`; closing gives `E (e z₀) = z₀`. If the closed value does not change when a
 strand is added with either crossing, the operator does not see the last strand: `z = z₀`. -/
-theorem stable_is_constant {q p : R} (hq : q * p = 1) (E : B →ₗ[R] B) {e z z' z₀ : B}
+theorem stable_is_constant {q p : R} (hq : q * p = 1) {E : B → B} (hE : LinearReading R E)
+    {e z z' z₀ : B}
     (hreg : ∀ x y : B, (q - p) • x = (q - p) • y → x = y)
     (cup : e * z' = e * z₀) (cl : E (e * z₀) = z₀)
     (hp : E (pos q e * z') = q ^ 2 • z) (hn : E (pos p e * z') = p ^ 2 • z) : z = z₀ := by
   have ex : ∀ c : R, E (pos c e * z') = c • E z' - z₀ := fun c => by
-    rw [pos, sub_mul, cup, map_sub, cl, ← Algebra.smul_def, map_smul]
+    rw [pos, sub_mul, cup, hE.sub, cl, ← Algebra.smul_def, hE.smul]
   rw [ex] at hp hn
   apply hreg
   have h1 : (q * p ^ 2 - p * q ^ 2) • z = (p - q) • z₀ := by

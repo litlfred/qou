@@ -3,7 +3,7 @@
 Follows `2026-12-24-third-lepton-from-the-mass-definition.md`. Bean `qou-kbeq`. Taken as given: N5 and N26 (the lepton
 words), the calibrations, and the frame-coaction operator of the first-principles chain. No term is added. No paper text,
 scored number or label changes. Lean: `QOU/MassTheory/NaturalOperatorGeneration.lean`, no `sorry`; the word results are over a
-commutative ring, the two inequalities over an ordered one.
+commutative ring, the two inequalities over an ordered one. Checked: the file compiles on its own; the full library was not built.
 
 **Result.** An operator that commutes with every braid can tell the electron, muon and tau apart, but only through one number.
 So its values on the three words satisfy one relation that does not depend on the operator. Read linearly, or as a square, that
