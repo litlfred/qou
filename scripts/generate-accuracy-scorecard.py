@@ -146,8 +146,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
-    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
-    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.13 GeV -0.68 sigma 2L H_3, conditional)"),
+    ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
+    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
     ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw +0.80% & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
@@ -1067,7 +1067,7 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 
 1. **Theory-limited spread of the beta-decay table: about `{_g(_m(al['F1_med'])*HUNDRED, 2)}%` median, and `{_ipct(al['F1_below_1pct'])}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{_g(_m(b['2-16']['F1_med'])*HUNDRED, 2)}%` for light nuclei to `{_g(_m(b['>=151']['F1_med'])*HUNDRED, 2)}%` for the heaviest bands, whose $Q$ values are measured least well.
 2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{{5}}$ to $10^{{7}}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
-3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present binding error of about `5%`. Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
+3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present binding error of about `16%` (mass-table binding, Table 3.2b). Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
 4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
 
 *Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
@@ -2020,7 +2020,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     od, od_p = od_w["variants"]["V5_one_density_site_sum"], od_w["variants"]["Vf_production"]
     od_b = od["binding_production_row_signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
+        f"| One density: Coulomb (site sum), shell term and Pauli ladder all read the FCC core folded with the Yukawa range $\\bar\\lambda_\\pi/2$ (all $A \\ge 2$; production strong part; production (ball Coulomb, $c = q_0^2$) on the same set `{_fmt_fixed(_m(od_p['binding_production_row_mean_abs_pct']), 2)}%`; mirror pairs `{_fmt_fixed(_m(od['mirror_median_abs_pct']), 2)}%` against `{_fmt_fixed(_m(od_p['mirror_median_abs_pct']), 2)}%`) | `{int(od_w['sets']['binding'])}` | — | — | "
         f"`{_fmt_fixed(_m(od['binding_production_row_mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(od['binding_production_row_median_abs_pct']), 2)}%` "
         f"(signed `{_fmt_fixed(_m(od_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(od_b['A_151_plus']), 1, signed=True)}%` $A > 150$; "
         f"the production strong part is short by about $0.4\\,E_C$, which the three-coefficient row hides; comparison column, production unchanged) | "
@@ -2060,7 +2060,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     le_l, le_ln = le_w["LE|light 4<=A<=20"], le_w["E|light 4<=A<=20"]
     le_a2 = le_w["LE|all"]
     binding_3d_band_rows.append(
-        f"| Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (domain $A \\ge 4$: the ladder step is untested at $A \\le 3$, where it gives ²H `+23.3` MeV; all $A \\ge 2$ gives `{_fmt_fixed(_m(le_a2['mean_abs_pct']), 2)}%`; corpus Coulomb at its default cell; production on the same set `{_fmt_fixed(_m(le_p['mean_abs_pct']), 2)}%`, edge share alone `{_fmt_fixed(_m(le_e['mean_abs_pct']), 2)}%`) | `{int(le['n'])}` | — | — | "
+        f"| Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (domain $A \\ge 4$: the ladder step is untested at $A \\le 3$, where it gives ²H `+23.3` MeV; all $A \\ge 2$ gives `{_fmt_fixed(_m(le_a2['mean_abs_pct']), 2)}%`; ball Coulomb ($c = q_0^2$) at its default cell; production on that Coulomb `{_fmt_fixed(_m(le_p['mean_abs_pct']), 2)}%`, edge share alone `{_fmt_fixed(_m(le_e['mean_abs_pct']), 2)}%`) | `{int(le['n'])}` | — | — | "
         f"`{_fmt_fixed(_m(le['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(le['weighted_abs_pct']), 2)}%` weighted "
         f"(light $4 \\le A \\le 20$ `{_fmt_fixed(_m(le_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(le_ln['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(le['mean_abs_pct']) / HUNDRED)}` | {_st('binding_pauli_ladder_edge_share')} |"
@@ -2069,7 +2069,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     oc_w = loaded["computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json"]
     oc, oc_p, oc_l, oc_pl = oc_w["L1|all"], oc_w["P|all"], oc_w["L1|light A<=20"], oc_w["P|light A<=20"]
     binding_3d_band_rows.append(
-        f"| One-cell edge share: bond share the Markov parameter on edges in at most one tetrahedron and $1/2$ on the others, no ladder (all $A \\ge 2$; corpus Coulomb at its default cell; shell term fixed per nucleus; production on the same set `{_fmt_fixed(_m(oc_p['mean_abs_pct']), 2)}%`) | `{int(oc['n'])}` | — | — | "
+        f"| One-cell edge share: bond share the Markov parameter on edges in at most one tetrahedron and $1/2$ on the others, no ladder (all $A \\ge 2$; ball Coulomb ($c = q_0^2$) at its default cell; shell term fixed per nucleus; production on that Coulomb `{_fmt_fixed(_m(oc_p['mean_abs_pct']), 2)}%`) | `{int(oc['n'])}` | — | — | "
         f"`{_fmt_fixed(_m(oc['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(oc['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(oc_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(oc_pl['mean_abs_pct']), 1)}%`; with the Pauli ladder added the same share gives `{_fmt_fixed(_m(oc_w['L1E|all']['mean_abs_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
@@ -2095,7 +2095,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     pj_w = loaded["computations/probes/projector_bond_share/projector-bond-share.witness.json"]
     pj, pj_l, pj_p = pj_w["Q|all"], pj_w["Q|light A<=20"], pj_w["P|all"]
     binding_3d_band_rows.append(
-        f"| Projector bond share: bond share $\\mathrm{{tr}}\\,P_0 = 1/[2]_q^2$ on every edge, the trace of the $j = 0$ channel projector of the cup–cap bond $e = [2]_q P_0$ ($\\tfrac14$ at $q = 1$; partition of unity and the port bound $4s \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row; production on the same set `{_fmt_fixed(_m(pj_p['mean_abs_pct']), 2)}%`; under-binds in every band, the flat shortfall is the missing cell binding) | `{int(pj['n'])}` | — | — | "
+        f"| Projector bond share: bond share $\\mathrm{{tr}}\\,P_0 = 1/[2]_q^2$ on every edge, the trace of the $j = 0$ channel projector of the cup–cap bond $e = [2]_q P_0$ ($\\tfrac14$ at $q = 1$; partition of unity and the port bound $4s \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row (ball Coulomb, $c = q_0^2$); production on that Coulomb `{_fmt_fixed(_m(pj_p['mean_abs_pct']), 2)}%`; under-binds in every band, the flat shortfall is the missing cell binding) | `{int(pj['n'])}` | — | — | "
         f"`{_fmt_fixed(_m(pj['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(pj['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(pj_l['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(pj['mean_abs_pct']) / HUNDRED)}` | {_st('binding_projector_bond_share')} |"
@@ -2104,7 +2104,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     te_w = loaded["computations/probes/two_ended_projector_share/two-ended-projector-share.witness.json"]
     te, te_l, te_p = te_w["Q2|all"], te_w["Q2|light A<=20"], te_w["P|all"]
     binding_3d_band_rows.append(
-        f"| Two-ended projector share: bond share $2\\,\\mathrm{{tr}}\\,P_0 = 2/[2]_q^2$ on every edge, the projector occupancy at each of the bond's two ends ($\\tfrac12$ at $q = 1$; the end budget $3$ is the bond budget $6$ and $2u \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row; production on the same set `{_fmt_fixed(_m(te_p['mean_abs_pct']), 2)}%`) | `{int(te['n'])}` | — | — | "
+        f"| Two-ended projector share: bond share $2\\,\\mathrm{{tr}}\\,P_0 = 2/[2]_q^2$ on every edge, the projector occupancy at each of the bond's two ends ($\\tfrac12$ at $q = 1$; the end budget $3$ is the bond budget $6$ and $2u \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row (ball Coulomb, $c = q_0^2$); production on that Coulomb `{_fmt_fixed(_m(te_p['mean_abs_pct']), 2)}%`) | `{int(te['n'])}` | — | — | "
         f"`{_fmt_fixed(_m(te['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(te['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(te_l['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(te['mean_abs_pct']) / HUNDRED)}` | {_st('binding_two_ended_projector_share')} |"
@@ -3976,6 +3976,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     as_mid_pull = _m(sc_dr["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["pull_sigma_vs_pdg"])
     as_4l = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["cks_3loop_matching_at_MZ"]["alpha_s_MZ"])
     as_tau = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["nf4_cks_at_mtau"]["alpha_s_mtau"])
+    # Owner card 2026-12-26 13:11Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM8vdCgyQ5ViywpuwaR9XYrd, "Report the
+    # bracket"): the row reports the 2L-4L bracket, not its midpoint (selection S6 removed).
+    as_exp_b = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ"])
+    as_unc_b = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ_unc"])
+    as_2l_rel = (as_2l - as_exp_b) / as_exp_b
+    as_4l_rel = (as_4l - as_exp_b) / as_exp_b
+    as_2l_pull = (as_2l - as_exp_b) / as_unc_b
+    as_4l_pull = (as_4l - as_exp_b) / as_unc_b
+    as_mz_gev = _m(scur["qou_ir_and_electroweak_scales_proton_pin"]["M_Z_sirlin_derived_mev"]) / 1000
     as_tau_pull = _m(sc_dr["closed_form_4loop_cks_rundec_msbar"]["nf4_cks_at_mtau"]["pull_sigma_vs_pdg"])
     as_exp = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ"])
     as_unc = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ_unc"])
@@ -3999,7 +4008,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
-            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the strong-coupling row below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
         (
             # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
             # "Promote, record t28 negative": the kappa-hat row, Conditional on three named premises.
@@ -4013,10 +4022,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below now publishes the pure-$q_0$-threshold arm), $m_H$, $m_b$ |"
         ),
         (
-            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_mid, 6)}` | "
-            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_mid_rel)}` | "
-            f"`{_fmt_ppq(as_mid_rel)}` | **`{_fmt_fixed(as_mid_pull, 2, signed=True)}σ`** | "
-            f"**[Selected]({gl_rel})** (one arm, fixed structurally and not by its miss: the reflection-dressed anchor, which the module identifies as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, a reading, with the pure-$q_0$ thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$, so no measured quark mass enters; the value shown is the 2L/4L midpoint): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
+            f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_2l, 6)} – {_fmt_fixed(as_4l, 6)}` (2L – 4L) | "
+            f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_2l_rel)}` to `{_fmt_rel_human(as_4l_rel)}` | "
+            f"`{_fmt_ppq(as_2l_rel)}` to `{_fmt_ppq(as_4l_rel)}` | **`{_fmt_fixed(as_2l_pull, 2, signed=True)}σ`** to **`{_fmt_fixed(as_4l_pull, 2, signed=True)}σ`** | "
+            f"**[Selected]({gl_rel})** (Selected; the free choices that remain are (S1) the reflection-dressed anchor, the bare $m_p/[3]_{{q_0}}$ being the other arm, (S2) its reading as $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}}$, and (S4) the thresholds $m_\\tau(q_0)$ and $[3]_{{q_0}} m_\\tau(q_0)$ for charm and bottom; also selected are $n_f = 3$ at the anchor (S3) and $m_\\tau(q_0)$ from the Koide relation (S5), for which no derived τ-word mass exists; no measured quark mass enters; the value shown is the two-loop to four-loop bracket at the derived $M_Z(q_0) = {_fmt_fixed(as_mz_gev, 4)}\\;\\mathrm{{GeV}}$, and no single value is selected): [`prop:exact-two-loop-qcd-upward-compression`](folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md) "
             f"(Type-B gluon-reflection $\\Lambda_{{\\overline{{\\mathrm{{MS}}}}}}^{{(3)}} = 327.34\\;\\mathrm{{MeV}}$, $4.83\\times$ upward Fréchet compression: 2L–4L bracket `{_fmt_fixed(as_2l, 5)}–{_fmt_fixed(as_4l, 5)}`, $\\alpha_s(m_\\tau) = {_fmt_fixed(as_tau, 4)}$, **`{_fmt_fixed(as_tau_pull, 3, signed=True)}σ`** vs `0.325 ± 0.015`) |"
         ),
         (

@@ -1,0 +1,1 @@
+Exchange the names of $A$ and $B$ in the first sum. Since $\kappa_{AB} = \kappa_{BA}$, the sum $\sum_{A,B\in U}\kappa_{AB}\Phi_B$ equals $\sum_{A,B\in U}\kappa_{AB}\Phi_A$, and the difference is $0$. No division by $2$ is used. For the second identity split the sum over $B$ into $B \in U$ and $B \notin U$; the first part is $0$. $\square$
