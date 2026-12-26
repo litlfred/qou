@@ -66,6 +66,13 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 110
 OUT_DPS = 85
 FLINT_DPS = 115
@@ -285,7 +292,7 @@ def main() -> None:
         s2_eff_str = zp_d["zpole_arms_85dps"]["Arm2_QOU_DGG_GambinoSirlin"]["sin2_theta_eff_l"]
         s2_eff_w29 = flint.arb(s2_eff_str)
 
-        M_Z = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
+        M_Z = flint.arb(_QOU_MZ_STR)
         MZ2 = M_Z * M_Z
         me = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_e_GeV"])
         mmu = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_mu_GeV"])
@@ -444,7 +451,7 @@ def main() -> None:
         # 7. Independent 105-dps mpmath cross-check (keeping raw 115-dps flint.arb variables!)
         a0_mp = mp.mpf(alpha0.str(FLINT_DPS, radius=False))
         v_mp = mp.mpf(v_weak.str(FLINT_DPS, radius=False))
-        MZ_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
+        MZ_mp = mp.mpf(_QOU_MZ_STR)
         mt_mp = mp.mpf(m_t_str)
         mH_mp = mp.mpf(m_H_str)
         mb_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["m_b_pole_GeV"])
