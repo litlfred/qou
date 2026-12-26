@@ -20,6 +20,8 @@ one braided category: the two volume forms are the two ends of one hypercharge l
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
@@ -66,5 +68,15 @@ theorem pair_wV_slot0 : pair wV (slot 0) = 15 := by
 /-- The hypercharge line has non-zero self-pairing (its twist is not `1`). -/
 theorem pair_wV_self : pair wV wV = 30 := by
   rw [wV_eq]; simp [pair, Fin.sum_univ_five]
+
+/-- **No twist of a non-trivial `U_q(sl₂)` simple is `1` at generic `q`.**  The squared twist of
+spin `n/2` is `q^{n(n+2)}`; for `n ≥ 1` the exponent is at least `3`, so it is not `1` under the
+genericity hypothesis of a quantum observable universe.  With Fröhlich–Fuchs–Runkel–Schweigert,
+Prop. 2.25(i) (a commutative symmetric Frobenius algebra has trivial twist), every connected such
+algebra in the aether's category is the unit, so condensation produces no new object. -/
+theorem twist_sq_ne_one {R : Type*} [CommRing R] (q : R)
+    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) (n : ℕ) (hn : 1 ≤ n) :
+    q ^ (n * (n + 2)) ≠ 1 :=
+  hgeneric _ (by nlinarith)
 
 end QOU.PreTranscription.T2HyperchargeLineFromLevi
