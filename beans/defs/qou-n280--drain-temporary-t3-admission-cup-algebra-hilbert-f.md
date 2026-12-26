@@ -17,3 +17,6 @@ Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after th
 
 ## Claim 2026-12-26
 Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after the per-theorem algebraic drains #19719/#19737). Plan: move the generic T3/T4 content (finrank counts, change-of-generators matrix) to MathlibExt, leave the QOU files ring-level, drop the three pre-transcription baseline rows.
+
+## Progress 2026-12-26
+PR litlfred/qou#19759 (owner tap): HomogeneousGrading moved to MathlibExt (+ degRank), CupAlgebraHilbertInstance now T2; both baseline rows removed. CupChangeOfGenerators stays T4 on purpose: Zhang over an algebraically closed field (isotropic vector from a quadratic root), the field is the content.
