@@ -26,3 +26,14 @@ Branch: claude/lp-cost-mpf-2026-12-26 (thread "Prove the Wulff stiffness limit")
 - [ ] every producer audited; float64 inputs to the LP removed
 - [ ] witnesses regenerated on clarabel-MPFR
 - [ ] gate added (solver input check or precision-gates rule)
+
+## 2026-12-26 progress
+- Solver (pyhecke lp_dual_solver, single + batch): each entry read by type; float64 only from a float.
+  Gate QOU_LP_REJECT_FLOAT64=1. lp_dual_cache key now exact.
+- Gated run of 58 callers: 33 clean, 14 float64, 9 other failures (missing files/modules: pre-existing).
+- Fixed at source: aK_full, aK_hecke_basis, habiro, pn_alpha (canonical call), qbeta_c3_barodd,
+  b3_selection_signature_cos, h6_block_selection, lp_active_set_pinned (explicit Fraction of float data),
+  uic_gate, binding_k_solver, lp_dual_cache.
+- Remaining (float64 shared core `nucleus_sdp_assembly.cost_gram_from_arrays`, ~67 scripts; and
+  all_nuclides' float `hm` NF path; clarabel_lp_crosscheck is a deliberate float64 cross-check):
+  all_nuclides_sdp_admissibility, deuteron_real_sdp, nucleus_real_sdp, clarabel_lp_crosscheck.
