@@ -34,6 +34,9 @@ PK_M = np.array([p[0] for p in INP["pair_list"]])
 PK_DB = np.array(INP["pk_db"])
 # Only particle numbers whose window lies inside the spectrum are meaningful; the scored domain is M >= 49 (A1).
 OK = PK_M >= 2  # stage 21: windows wider than the spectrum are clipped inside pairing_corrections
+# Stage 24: the tests read only M >= 48, so DN2M_S24_MMIN restricts the table to that domain (the small-M groups, with
+# the widest cutoffs, are most of the cost); entries below it are left NaN.
+OK = OK & (PK_M >= int(os.environ.get("DN2M_S24_MMIN", "2")))
 
 
 def row(args):
@@ -79,7 +82,8 @@ if __name__ == "__main__":
     out["ln_resid_l2_max_M49"] = max(r[3] for r in res)
     out["ln_steps_max_M49"] = max(r[4] for r in res)
     out["ln_nonconverged_M49"] = sum(r[5] for r in res)
-    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW}
+    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW, **({"ref": "quantile"} if dho._LN_REF_Q else {}),
+                     **({"cut": "smooth"} if dho._LN_CUT_S else {})}
     (DST / f"set-{KEY}.json").write_text(json.dumps(out))
     print("done", DST, out["ln_arm"], out["ln_resid_max"], out["ln_resid_l2_max_M49"], out["ln_steps_max_M49"],
           out["ln_nonconverged_M49"], flush=True)
