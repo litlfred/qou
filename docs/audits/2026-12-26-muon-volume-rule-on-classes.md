@@ -29,8 +29,12 @@ Lean: `QOU/MassTheory/LeptonRuleOnClasses.lean`, sorry-free.
 
 which is the braid whose bundle gives the muon its volume. So V does not mark the step from electron to muon.
 
-**Two words of the muon.** The connector of μ = σ₀⁴σ₁⁻¹ has trace 3 (`muon_trace`), a hyperbolic monodromy. The connector of σ₀μσ₀⁻¹, the same class, has trace −2
-(`muon_reframed_trace`). Its bundle is not hyperbolic and has no hyperbolic volume. The tau behaves the same way, with traces 5 and −2 (`tau_traces`).
+**Two words of the muon.** For the word μ = σ₀⁴σ₁⁻¹ the connector is conjugate to V, with a hyperbolic monodromy of trace 3. For σ₀μσ₀⁻¹, the same class, it is
+
+  (σ₀ μ σ₀⁻¹) e⁻¹ = σ₀⁶ e⁻²   (`muon_reframed`),
+
+a power of one generator times the inverse full twist. The full twist maps to −1, so the monodromy is −R⁶, of trace −2 (by hand). It is parabolic, and its bundle has no hyperbolic
+volume. The tau behaves the same way: trace 5 for σ₀⁶σ₁⁻¹, and σ₀⁸e⁻² for its conjugate (`tau_reframed`; `reframed_connector` for every power).
 
 **Everything a class rule can see.** Let f be any quantity that conjugate braids share, and suppose f(x e⁻¹) depends only on the class of x. Then f depends only on the exponent sum
 (`class_rule_expSum`). Conversely every function of the exponent sum works (`expSum_class_rule`).

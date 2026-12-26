@@ -17,8 +17,8 @@ a rule if it may depend on the class only.
 * `class_rule_expSum`: if `f` is a class function and `f (x e⁻¹)` depends only on the class of `x`,
   then `f` depends only on the exponent sum.
 * `class_rule_muon_eq_electron`: such a rule gives the muon and the electron the same value.
-* `muon_reframed_trace`, `muon_trace`: the muon words `μ` and `σ₀ μ σ₀⁻¹` have connectors of trace
-  `3` and `-2`; one monodromy is hyperbolic and the other is not.
+* `reframed_connector`: conjugating `σ₀ⁿσ₁⁻¹` by `σ₀` turns its connector into `σ₀ⁿ⁺² e⁻²`, a power
+  of one generator times the inverse full twist. This holds for the muon and for the tau.
 
 No volume, no `q` and no mass enters.
 -/
@@ -131,25 +131,16 @@ theorem not_onClasses_of_ne (hf : ClassFn f) (h : f V ≠ f 1) : ¬ OnClasses f 
   have := class_rule_muon_eq_electron hf hc
   rwa [show μ * e⁻¹ = σ0 ^ 2 * V * (σ0 ^ 2)⁻¹ from g_conj_V, hf, mul_inv_cancel] at this
 
-/-! ### Two words of the muon -/
+/-! ### Two words of the muon and of the tau -/
 
-/-- The trace of the monodromy of a braid. -/
-def tr (x : B3) : ℤ := Matrix.trace (ρ x).1
+/-- **Conjugating a lepton word by `σ₀` turns its connector into a pure twist:**
+`(σ₀ · σ₀ⁿσ₁⁻¹ · σ₀⁻¹) e⁻¹ = σ₀ⁿ⁺² e⁻²`, a power of one generator times the inverse full twist. -/
+theorem reframed_connector (n : ℕ) :
+    (σ0 * (σ0 ^ n * σ1⁻¹) * σ0⁻¹) * e⁻¹ = σ0 ^ (n + 2) * (e ^ 2)⁻¹ := by
+  rw [sq, mul_inv_rev]; simp only [e]; group
 
-/-- The ruled muon word has a connector of trace `3`, a hyperbolic monodromy. -/
-theorem muon_trace : tr (μ * e⁻¹) = 3 := by
-  simp only [tr, μ, e, map_mul, map_inv, map_pow, ρ_σ0, ρ_σ1]
-  decide
+theorem muon_reframed : (σ0 * μ * σ0⁻¹) * e⁻¹ = σ0 ^ 6 * (e ^ 2)⁻¹ := reframed_connector 4
 
-/-- The conjugate word `σ₀ μ σ₀⁻¹` has a connector of trace `-2`, which is not hyperbolic. -/
-theorem muon_reframed_trace : tr ((σ0 * μ * σ0⁻¹) * e⁻¹) = -2 := by
-  simp only [tr, μ, e, map_mul, map_inv, map_pow, ρ_σ0, ρ_σ1]
-  decide
-
-/-- The same for the tau: trace `5` for the ruled word, trace `-2` for its conjugate by `σ₀`. -/
-theorem tau_traces : tr (tauR * e⁻¹) = 5 ∧ tr ((σ0 * tauR * σ0⁻¹) * e⁻¹) = -2 := by
-  constructor <;>
-  · simp only [tr, tauR, e, map_mul, map_inv, map_pow, ρ_σ0, ρ_σ1]
-    decide
+theorem tau_reframed : (σ0 * tauR * σ0⁻¹) * e⁻¹ = σ0 ^ 8 * (e ^ 2)⁻¹ := reframed_connector 6
 
 end QOU.MassTheory.LeptonRuleOnClasses
