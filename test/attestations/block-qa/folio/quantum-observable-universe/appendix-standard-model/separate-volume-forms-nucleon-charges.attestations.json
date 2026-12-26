@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/separate-volume-forms-nucleon-charges",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/separate-volume-forms-nucleon-charges"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "237cf6ebd9ac",
+          "ts": "75bcf4cee923"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:39:13.930584Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-4 (md:1-6) = folio/quantum-observable-universe/lean/QOU/EightfoldWay/ChargeVersusVolumeForms.lean fibre_charge (form (0,1;-q',0), 1-q' non-zero-divisor, charges diag(t,-t)), colour_charge (sum over 3 colours = 0 => 3c=0), nucleon_charges/neutron_neutral_iff (lean.ref), hypercharge_not_separate. The Leibniz-rule step (a charge acts on a top exterior power by the sum of line charges) is the modelling step, stated in the statement's definition of an additive charge and in the proof; the Lean takes that sum as its hypothesis. Not vacuous for what is claimed. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

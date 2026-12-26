@@ -110,6 +110,22 @@
           "reviewed_at": "2026-12-08T01:16:39.560Z",
           "md": "a18120d1d350"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fe2a0d1f8d8a",
+          "ts": "b8d984caf291",
+          "lean": "182f4a657d46"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:38:38.086229Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Lean agrees and is substantive: a8-partition-function-identity.lean a_8_eq_card_partition_sum proves a_8_poly = sum_{n in Icc 1 5} card(Nat.Partition n) X^(5-n), with p(1..5) obtained by enumerating multisets of positive parts (partsFinset, card_partition_eq, decide +kernel); compiled exit 0, axioms propext/Classical.choice/Quot.sound. FAIL on the narrative proof (a8-partition-function-identity-proof.md:1-15): it is a coefficient table that takes p(1..5)=1,2,3,5,7 as given and does not explain the Lean's substantive step, that the partition counts are obtained by listing partitions as multisets of positive integers summing to n (owner 2026-12-07: proof must explain, not list). The statement (md:1-17) is fine."
       }
     ],
     "proof-statement-integrity": [
