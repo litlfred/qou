@@ -27,3 +27,18 @@ Stabiliser table, exact (probe computations/probes/ckm_coupling_line_stabiliser_
 
 
 2026-12-19 (later): owner card "Yes, remark plus Lean" done in PR 15808 head 2a9ac0fdc5: rem:ckm-coupling-line-stabiliser + QOU/StandardModel/CkmCouplingLineStabiliser.lean (3+2 split acts by +-1, labelled weak strands trivially; sorry-free). Premise still open: which line the labelled strands mark is a choice. Bean stays open.
+
+## 2026-12-26: LinkingChargeBridge caveats (owner card "Keep branch, record caveats")
+
+Branch claude/ckm-linking-charge-ladder-2026-12-18 (d638043) is kept with no PR, by owner tap 2026-12-26
+11:54Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDhZQkHoZ3CtFwrgGXqYYXt). Caveats:
+1. Additivity in linking number is automatic for any group homomorphism from P_2 ≅ Z (Hom(Z, Z/5) =
+   {k ↦ ku}). Reduced Burau at a primitive 5th root gives one (σ² ↦ t²). The missing premise is that this
+   μ_5 is the face-rotation character on H¹(Bring), which also fixes u.
+2. No C_5-invariant carrier for k = 2 or k = 4: Riemann–Hurwitz 2 − 2k = 5χ(Q) − 4r has no solution with
+   χ(Q) ≤ 1. So the charge cannot come from the face rotation acting on the generation's Seifert surface.
+3. Under the null-homology premise (PR 19507), lepton components have class 0 in H¹, so the charge can
+   live only on quark classes.
+4. The branch's route to the three-plus-one lines uses EquivariantGenerationBridge, which main now labels
+   a numerical order test (realisation fails for k = 2, 3).
+Note: /mnt/project-files/ckm-linking-charge-2026-12-26/note.md.
