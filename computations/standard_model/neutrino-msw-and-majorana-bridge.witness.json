@@ -1,12 +1,12 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:42:00.450681+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T15:11:25.850365+00:00",
+  "commitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
   "assertions": [
     {
       "name": "Stage-T2 JUNO mass-ordering discriminant exact algebraic residual",
-      "computed": "1.56267807401873532724814156994870834300065819604679504463005e-102",
+      "computed": "5.02289380934593498044045504626370538821640134443612692916803e-102",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
@@ -14,7 +14,7 @@
     },
     {
       "name": "Stage-T2 NO exact Majorana cancellation edge residual |a1 - a2 - a3|",
-      "computed": "2.79049656074774165580025280347983632678688963579784829398224e-104",
+      "computed": "4.18574484112161248370037920521975449018033445369677244097336e-104",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-82",
@@ -38,10 +38,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "neutrino-msw-and-majorana-bridge",
   "scriptFile": "neutrino_msw_and_majorana_bridge_probe.py",
-  "scriptHash": "48790df87728",
+  "scriptHash": "9b13a1a6a0ab",
   "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 100,
@@ -106,6 +106,7 @@
           "dm21_eV2_85dps": "0.00007515528591139391976533984398200704959998142490936120790749638397089980436914257120647",
           "dm21_pull_sigma_vs_nufit60": "0.134361",
           "dm31_NO_eV2_85dps": "0.002513",
+          "dm31_rel_pct_vs_nufit60": "0.0",
           "NO_minimal_m1_0": {
             "m2_meV_12dps": "8.66921483823",
             "m3_meV_12dps": "50.129831438",
@@ -128,6 +129,7 @@
           "dm21_eV2_85dps": "0.00007636710838318638468312950724231749189254190702797530767988801295580336673626281748659",
           "dm21_pull_sigma_vs_nufit60": "0.772162",
           "dm31_NO_eV2_85dps": "0.002553520235332546050871369320653956502484863882017974992908378989015707845736547406",
+          "dm31_rel_pct_vs_nufit60": "1.61242",
           "NO_minimal_m1_0": {
             "m2_meV_12dps": "8.73882763208",
             "m3_meV_12dps": "50.5323681944",
@@ -139,6 +141,29 @@
             "m1_meV_12dps": "49.7710068911",
             "m2_meV_12dps": "50.5323681944",
             "sum_mnu_meV_85dps": "100.3033750854357193838666176604054468488748680352629817306070123654390882360148261081",
+            "passes_planck18_120meV": true,
+            "passes_desi24_72meV": false
+          }
+        },
+        {
+          "anchor_id": "QOU_seesaw_LR_k14_SM_running_x_F3_markov",
+          "description": "The seesaw scale at exponent 14 (Selected, not derived) with the Standard Model running from M_R to M_Z included, times the F3 Markov norm ratio; this is the published arm, and its Delta m^2_31 is outside the NuFIT 6.0 3 sigma range",
+          "uses_external_dm31": false,
+          "dm21_eV2_85dps": "0.000049321927759513663008037735109267911085824859182347968921617635790164993795343792147",
+          "dm21_pull_sigma_vs_nufit60": "-13.4621",
+          "dm31_NO_eV2_85dps": "0.00164933453811928493644193376144",
+          "dm31_rel_pct_vs_nufit60": "-34.3679",
+          "NO_minimal_m1_0": {
+            "m2_meV_12dps": "7.02295719477",
+            "m3_meV_12dps": "40.6119999276",
+            "sum_mnu_meV_85dps": "47.63495712236466750241348417351715122097593549002262563632495152637225945614825878217",
+            "passes_planck18_120meV": true,
+            "passes_desi24_72meV": true
+          },
+          "IO_minimal_m3_0": {
+            "m1_meV_12dps": "40.0001576292",
+            "m2_meV_12dps": "40.6119999276",
+            "sum_mnu_meV_85dps": "80.61215755678535391225309943601166442031229154162818546687416498466134847164714656557",
             "passes_planck18_120meV": true,
             "passes_desi24_72meV": false
           }
@@ -185,6 +210,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.312899993213",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.25625",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.29814257829",
+              "E_res_3f_MeV_85dps": "1.328124928550272855014806272666405765004667596129023602107634218144843680865153640811",
+              "P_ee_3f_7Be_core_12dps": "0.507396956867",
+              "pull_sigma_7Be_vs_borexino": "-0.452061",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.296994627609",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.25034",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -203,6 +237,14 @@
               "P_ee_IO_4MeV_85dps": "0.235605780619821836366239049153895517406457500993828663406403336320003065090050199024",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0311897428854",
               "stage_t2_discriminant_residual": "2.2323972486e-103"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.5106426865233880553639153968637462696543167089534163229235612711960968782488540206841",
+              "P_ee_IO_4MeV_85dps": "0.4954778079931592448100449211381652709641657135729999881263234205761357804798171224481",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0151648785302",
+              "stage_t2_discriminant_residual": "3.23697601047e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -254,6 +296,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.18703885414156452570184969825491883129813521203954403625280933123216934982157202053",
+                "m_bb_min_meV_85dps": "1.136436293324108289002341846054770432148298513093197360420102234321312560741107225791",
+                "m_bb_max_meV_85dps": "2.970063809190713649872242742159290712088742273205302583127984382302504531589102239384",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.74920623272",
+                "NO_cancellation_window_m1_hi_meV_12dps": "5.03686514204",
+                "NO_cancellation_edge_residual_eV": "4.18574484112e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.72797877099690853606259657240068151048720092311381941368736339651680788477355208194",
+                "m_bb_strict_floor_meV_85dps": "15.52917590431619037347160735838015503859234298265650430004394060444761602417263473725",
+                "m_bb_deg_approx_floor_meV_12dps": "15.9483260877",
+                "m_bb_max_meV_85dps": "39.27603598632133564621250177766149981946333399379023544097179777553459127158876084539",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -294,6 +357,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.312887966929",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.257002",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.30126074844",
+              "E_res_3f_MeV_85dps": "1.330360101971998025299341092733357357849917449333686044494970773105720002547942684991",
+              "P_ee_3f_7Be_core_12dps": "0.508335340613",
+              "pull_sigma_7Be_vs_borexino": "-0.433293",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.296935183453",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.25405",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -312,6 +384,14 @@
               "P_ee_IO_4MeV_85dps": "0.2362920642658870410587869343152939167322739360103372007771615935228918515331367291036",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0303146644535",
               "stage_t2_discriminant_residual": "0.0"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.5122947501077839812968311544776415717813221462333789403137415635436957168800987089021",
+              "P_ee_IO_4MeV_85dps": "0.4975553466503597467548337203867686496316419136854215566786398924580903665278900452096",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0147394034574",
+              "stage_t2_discriminant_residual": "4.01831504748e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -363,6 +443,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.105162497923568714594322938753074772356332480432773666001247964851768616082710752394",
+                "m_bb_min_meV_85dps": "1.163091246093990864791252981735958363367994173585481788716423229515662741878745998564",
+                "m_bb_max_meV_85dps": "2.939727424364320683850158706640076850576470302482358983614555976742130989968198903749",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.78971760382",
+                "NO_cancellation_window_m1_hi_meV_12dps": "4.96713613912",
+                "NO_cancellation_edge_residual_eV": "1.39524828037e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.74194294461274723742360237289358615753096301067590532688609707169857300228298770389",
+                "m_bb_strict_floor_meV_85dps": "15.57837070447765291455575859710913393160189594842898809252760988457933236271383500097",
+                "m_bb_deg_approx_floor_meV_12dps": "15.9981105546",
+                "m_bb_max_meV_85dps": "39.30394198829335624395436455735223720657556373048853668729486556208532569768970217548",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -403,6 +504,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.310598942282",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.400066",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.31632562843",
+              "E_res_3f_MeV_85dps": "1.346793201142531528244642323976720321311285407635257796408631771748312162766921370462",
+              "P_ee_3f_7Be_core_12dps": "0.50899629312",
+              "pull_sigma_7Be_vs_borexino": "-0.420074",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.294419938297",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.41125",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -421,6 +531,14 @@
               "P_ee_IO_4MeV_85dps": "0.2397943382672833312127481880015127140309609151997351007460536943434511262107016311374",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0316914337836",
               "stage_t2_discriminant_residual": "0.0"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.51299170190427155850939223199215027981828970427035852105871133738195125830754128082",
+              "P_ee_IO_4MeV_85dps": "0.497582894414504073475605405694581358551707467974112545705948388863838459937916746659",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0154088074898",
+              "stage_t2_discriminant_residual": "3.3485958729e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -472,6 +590,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.182987053872417331179214906421845538610519044214099563817131950834130265847120035695",
+                "m_bb_min_meV_85dps": "1.115099243124023685645175201882682071680250161568840324823427298612593646370328817313",
+                "m_bb_max_meV_85dps": "2.952573711771153479397886501464642195919955202805489590974460541250715842853710967525",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.70613637423",
+                "NO_cancellation_window_m1_hi_meV_12dps": "4.96793487427",
+                "NO_cancellation_edge_residual_eV": "3.48812070093e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.72530901460949358552040785145765685809444868732246650775235184606016061134952378202",
+                "m_bb_strict_floor_meV_85dps": "15.7501177452301559909586589311645247940313021638666094228852952908958866228116038032",
+                "m_bb_deg_approx_floor_meV_12dps": "16.1709302672",
+                "m_bb_max_meV_85dps": "39.27245017135081303488359184331949742820530876779888429764355256056132237142328773488",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -512,6 +651,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.310661299868",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.396169",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.31608315674",
+              "E_res_3f_MeV_85dps": "1.346462448927017551509509387113330132140467755839487073736948528414144826148761207441",
+              "P_ee_3f_7Be_core_12dps": "0.509030563836",
+              "pull_sigma_7Be_vs_borexino": "-0.419389",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.294485909713",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.40713",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -530,6 +678,14 @@
               "P_ee_IO_4MeV_85dps": "0.2397356745363885320255670516381377962642732672306724802297041792237830786297540255903",
               "P_IO_minus_P_NO_4MeV_12dps": "0.031603487428",
               "stage_t2_discriminant_residual": "0.0"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.5130647695684761888745869069111601433419714264751663595078988776861320030646433524052",
+              "P_ee_IO_4MeV_85dps": "0.4976987227967120348695416738827162249603180389083095765233619345610271360856269523842",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0153660467718",
+              "stage_t2_discriminant_residual": "4.35317463477e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -581,6 +737,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.17628149291212695714753644526900990577612665567007205730336072944818607673938845904",
+                "m_bb_min_meV_85dps": "1.117918717487726955629376221263081877265390281521213323868829779772664886470493311107",
+                "m_bb_max_meV_85dps": "2.950519118627859108818332897023575962421633708489992481346773555137758552276285193176",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.71068807223",
+                "NO_cancellation_window_m1_hi_meV_12dps": "4.9640448223",
+                "NO_cancellation_edge_residual_eV": "2.09287242056e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.72655126345799324191166316477222400979513067820697337506546342470408179896728088333",
+                "m_bb_strict_floor_meV_85dps": "15.74812826582158494421122719473715642037455212470750584805916191266413591097183023792",
+                "m_bb_deg_approx_floor_meV_12dps": "16.1689441847",
+                "m_bb_max_meV_85dps": "39.27488380818891640627070227322600303066983538384459913029853136939692714887562120144",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -621,6 +798,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.312643474395",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.272283",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.30220498537",
+              "E_res_3f_MeV_85dps": "1.331643802603450123493156835491368664710541510197885630847821436113332310860113817682",
+              "P_ee_3f_7Be_core_12dps": "0.508200324521",
+              "pull_sigma_7Be_vs_borexino": "-0.435994",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.296676671271",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.27021",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -639,6 +825,14 @@
               "P_ee_IO_4MeV_85dps": "0.2365177362036247774392253482939620359378168383949204732499005866111348405581041706447",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0306536439513",
               "stage_t2_discriminant_residual": "6.69719174579e-103"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.5120079883824455384807250305816480494660430932460260035004132610746630466235906733357",
+              "P_ee_IO_4MeV_85dps": "0.4971037684683057812126567778427172506200846989654309823696660588012056204570537160476",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0149042199141",
+              "stage_t2_discriminant_residual": "5.02289380935e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -690,6 +884,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.131515586641831395153278403098662743142451404292977962550445718891794204298288650492",
+                "m_bb_min_meV_85dps": "1.1521008207068320426512990143445712765704494878836004319083800118491891302074568106",
+                "m_bb_max_meV_85dps": "2.94773001398083429101610232511567229358440854612935891350342263976839731271229918473",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.7718225611",
+                "NO_cancellation_window_m1_hi_meV_12dps": "4.98237591375",
+                "NO_cancellation_edge_residual_eV": "6.97624140187e-105",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.73710354722774921943842459378381640603075712586434875377741160475942167854615138763",
+                "m_bb_strict_floor_meV_85dps": "15.58616502135787359752636737781829813813503195448693277576559550679269957535245285614",
+                "m_bb_deg_approx_floor_meV_12dps": "16.005891952",
+                "m_bb_max_meV_85dps": "39.29445840033435116337681034402584604527028459806094573159303797203889365469817986708",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -730,6 +945,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.345996457304",
               "pull_sigma_8B_10MeV_vs_sno_sk": "1.81228",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.03362550077",
+              "E_res_3f_MeV_85dps": "1.05749847306284807034135884029011552433338112608978071350716843937738911638469839434",
+              "P_ee_3f_7Be_core_12dps": "0.487709470773",
+              "pull_sigma_7Be_vs_borexino": "-0.845811",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.333967976617",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "1.0605",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -748,6 +972,14 @@
               "P_ee_IO_4MeV_85dps": "0.1809432683509445265315277823425368895103881995531862737051482056225163650479342459979",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0248343395772",
               "stage_t2_discriminant_residual": "4.4647944972e-103"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.478915874994966953345703709385765317072365972861644510239853571551028406160547227163",
+              "P_ee_IO_4MeV_85dps": "0.4668410802635664272324367602140396670853281176355353431938957492771544519579358032509",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0120747947314",
+              "stage_t2_discriminant_residual": "1.45105821159e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -799,6 +1031,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.323036822571887895867442007562020910373587647335339988343544538321974945728905374235",
+                "m_bb_min_meV_85dps": "1.417420607919388500377466367358366626981473562723053609089721829935253672565992361771",
+                "m_bb_max_meV_85dps": "3.251048123785993861247367263462886906921917322835158831797603977916445643413987375364",
+                "NO_cancellation_window_m1_lo_meV_12dps": "2.40042936012",
+                "NO_cancellation_window_m1_hi_meV_12dps": "6.29939601633",
+                "NO_cancellation_edge_residual_eV": "4.18574484112e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.75280666874458959083894826193620738934385961286744739003655072726294121124331848795",
+                "m_bb_strict_floor_meV_85dps": "12.30393172142106660788281579994926449351699947128286023081161043293448599041133298832",
+                "m_bb_deg_approx_floor_meV_12dps": "12.6986024606",
+                "m_bb_max_meV_85dps": "39.3005154305343652405506396917020384164529273528225588472913352298421205104168613713",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         },
@@ -839,6 +1092,15 @@
               "P_ee_3f_8B_10MeV_core_12dps": "0.312900420953",
               "pull_sigma_8B_10MeV_vs_sno_sk": "-0.256224",
               "A_10MeV_gt_cos2t12_octant_flip": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "E_res_2f_MeV_12dps": "1.304245761",
+              "E_res_3f_MeV_85dps": "1.332436225755283525025340091002511393749295717138141085393561320415745392528122931356",
+              "P_ee_3f_7Be_core_12dps": "0.509278573271",
+              "pull_sigma_7Be_vs_borexino": "-0.414429",
+              "P_ee_3f_8B_10MeV_core_12dps": "0.296902225291",
+              "pull_sigma_8B_10MeV_vs_sno_sk": "-1.25611",
+              "A_10MeV_gt_cos2t12_octant_flip": true
             }
           },
           "juno_mass_ordering_by_anchor": {
@@ -857,6 +1119,14 @@
               "P_ee_IO_4MeV_85dps": "0.2369492528741597189387134513748632829678759483835703382248084417061854638211957618127",
               "P_IO_minus_P_NO_4MeV_12dps": "0.0294108400153",
               "stage_t2_discriminant_residual": "1.1161986243e-102"
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "Delta_21_over_pi_12dps": "0.261061615197",
+              "Delta_31_over_pi_12dps": "8.72994949876",
+              "P_ee_NO_4MeV_85dps": "0.5139580310152628343606320475548415722001399666690189999321823076891423654969035400157",
+              "P_ee_IO_4MeV_85dps": "0.499658079331095260151302183116980770864742229609024235046767866429361522433048426338",
+              "P_IO_minus_P_NO_4MeV_12dps": "-0.0142999516842",
+              "stage_t2_discriminant_residual": "2.67887669832e-102"
             }
           },
           "jarlskog_cp_certification": {
@@ -908,6 +1178,27 @@
                 "within_legend1000_discovery_reach": true
               },
               "stage_t2_mbeta_bounds_certified": true
+            },
+            "QOU_seesaw_LR_k14_SM_running_x_F3_markov": {
+              "NO_minimal_m1_0": {
+                "m_beta_meV_85dps": "7.020706299705176847894083989810161059253737831122838907807899448223499340339476326913",
+                "m_bb_min_meV_85dps": "1.190504502299201504202480970267002152860625697777930386338823793097677699893101625121",
+                "m_bb_max_meV_85dps": "2.908967465612343424857115603921360730162753752000706570349659711623760932621260663698",
+                "NO_cancellation_window_m1_lo_meV_12dps": "1.83146920336",
+                "NO_cancellation_window_m1_hi_meV_12dps": "4.89728012929",
+                "NO_cancellation_edge_residual_eV": "3.48812070093e-104",
+                "below_katrin24_450meV": true,
+                "below_kamlandzen24_28meV": true
+              },
+              "IO_minimal_m3_0": {
+                "m_beta_meV_85dps": "39.75620980071724992212850691827215462433126151225830148735879288036667326432914573775",
+                "m_bb_strict_floor_meV_85dps": "15.62622646457567076848072395294482298427607243952142012414966732894738286257007401707",
+                "m_bb_deg_approx_floor_meV_12dps": "16.0465503035",
+                "m_bb_max_meV_85dps": "39.33244460699841821024798093931397338483219478867947603706527352732012313036564087079",
+                "io_strict_positive_floor_certified": true,
+                "within_legend1000_discovery_reach": true
+              },
+              "stage_t2_mbeta_bounds_certified": true
             }
           }
         }
@@ -949,11 +1240,11 @@
     "flint_384bit_vs_mpmath_crosscheck": {
       "flint_prec_bits": 384,
       "max_abs_diff_overall": "4.74806669013e-90",
-      "max_juno_discriminant_residual": "1.56267807402e-102",
-      "max_no_cancellation_residual_eV": "2.79049656075e-104",
+      "max_juno_discriminant_residual": "5.02289380935e-102",
+      "max_no_cancellation_residual_eV": "4.18574484112e-104",
       "max_jarlskog_angle_diff": "7.49352820683e-87"
     },
-    "elapsed_ms": 52
+    "elapsed_ms": 113
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-26T14:42:20.681163+00:00",
-  "commitSha": "434bf85e5ea5bbb098beffff8719be5b2c40d127",
+  "computedAt": "2026-12-26T15:11:52.515445+00:00",
+  "commitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 17,
   "computation": "qou-substrate-weak-coherence-and-decuplet-bridge",
   "scriptFile": "qou_substrate_weak_coherence_and_decuplet_bridge_probe.py",
-  "scriptHash": "922d7408c345",
+  "scriptHash": "2402eb325a1e",
   "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -102,7 +102,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
-      "elapsed_ms": 203
+      "elapsed_ms": 251
     },
     "symbolic_verification": {
       "p1_cevns_weak_charge_and_n2_lock": 0,
@@ -131,7 +131,7 @@
       },
       "coherence_ratio_133Cs_over_40Ar": "12.70450035772586167467871148755861397891395809896327782105316926043311932085756753941",
       "V_CC_solar_core_eV": "7.632466670805976091736388708309698446026885659129566539394372645224334206017574932467e-12",
-      "E_MSW_res_tbm_solar_core_MeV": "1.641131435679051220846751985272435467006504988576326595089683160746917560719293603230"
+      "E_MSW_res_tbm_solar_core_MeV": "1.077020267208611941743416887681291413422743744667088353123329957832552965794650747931"
     },
     "pillar2_neutron_beta_correlations_85dps": {
       "g_A_borromean_QOU": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",

@@ -24,7 +24,7 @@
     "braided-monoidal",
     "yang-baxter"
   ],
-  "leanRef": "qou:QOU.Braiding.braid_action_tensor",
+  "leanRef": "qou:QOU.Braiding.braid_action_tensor_spec",
   "text": "braid-action-tensor.md",
   "leanSource": "braid-action-tensor.lean",
   "provenance": "authored"

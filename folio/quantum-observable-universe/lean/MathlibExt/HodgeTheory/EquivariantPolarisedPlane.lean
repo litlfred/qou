@@ -446,4 +446,23 @@ theorem real_iff (p : ℝˣ × ℍ) : (param p).J * conjR = -(conjR * (param p).
     congr 1
     ext i k; fin_cases i <;> fin_cases k <;> simp [jmat, mul_apply, Fin.sum_univ_two, h]
 
+/-- **Three-parameter classification, bundled** (`thm:equivariant-hodge-moduli-three-parameters`).
+1. `param : ℝˣ × ℍ → PolarisedHodgeDatum` is a bijection: every `S₅`-equivariant polarised
+   weight-1 Hodge datum on `2W` is `Q = l · (eps ⊗ gram)`, `J = sgn l · (jmat τ ⊗ 1)` for exactly
+   one scale `l` and period `τ`.
+2. For every pair `(J, Q)`, commuting with and being invariant under the sign-twisted action on
+   `2(W ⊗ sgn)` are the same conditions as for `2W`; so the data on `2(W ⊗ sgn)` are literally
+   the same set and the classification transfers verbatim.
+3. The Weil operator of `param (l, τ)` anticommutes with `r ⊗ 1`, `r = diag(1, -1)`, exactly
+   when `Re τ = 0`. -/
+theorem three_parameters :
+    Function.Bijective param ∧
+    (∀ J Q,
+      ((∀ σ, J * actSgn σ = actSgn σ * J) ↔ ∀ σ, J * act σ = act σ * J) ∧
+      ((∀ σ, (actSgn σ)ᵀ * Q * actSgn σ = Q) ↔ ∀ σ, (act σ)ᵀ * Q * act σ = Q)) ∧
+    (∀ p : ℝˣ × ℍ, (param p).J * conjR = -(conjR * (param p).J) ↔ p.2.re = 0) :=
+  ⟨⟨param_injective, param_surjective⟩,
+    fun J Q => ⟨forall_congr' (comm_actSgn_iff J), forall_congr' (inv_actSgn_iff Q)⟩,
+    real_iff⟩
+
 end HodgeTheory.EquivariantPolarisedPlane
