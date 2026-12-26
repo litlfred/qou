@@ -1142,7 +1142,8 @@ def _shifted_consumer_rows(root: Path) -> tuple[list[str], list[str]]:
 
 
 def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[str, Any]], ef: dict[str, Any],
-                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any]) -> str:
+                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any],
+                                beta3d: dict[str, mpf] | None = None) -> str:
     """Section 1c: two prediction columns (Derived, Conditional) beside the observational target error."""
     rid_of = {"m_e_MeV": "m_e", "m_mu_MeV": "m_mu", "m_p_MeV": "m_p", "m_n_MeV": "m_n", "delta_m_np_MeV": "delta_m_np",
               "m_pi_pm_MeV": "m_pi", "mk_over_mpi": "mk_over_mpi", "m_k_pm_MeV": "m_k",
@@ -1163,6 +1164,12 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         x = obs[key]
         fl = relfloor(x)
         rid = rid_of.get(key)
+        # The six composite emitters are scored on the binding difference
+        # Q = B(daughter) - B(parent) + m_n - m_p - m_e (owner card 2026-12-26, "Score Q from binding"),
+        # the same production value Table 3.4a shows; the bare skein value is a recorded negative
+        # (PR 19976) and is not scored here.
+        if beta3d and key in beta3d:
+            rid = "beta_3d_sylvester_rows"
         er = es_rows.get(rid, {}) if rid else {}
         st = er.get("status", "Unclassified")
         if st == "Derived":
@@ -1175,7 +1182,10 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         if x.get("is_calibration_pin"):
             cell_d, cell_c = "input", "input"
         else:
-            e = abs(_m(x["rel_ppb"])) / TEN_9
+            if beta3d and key in beta3d:
+                e = abs(beta3d[key] - _m(x["exp"])) / abs(_m(x["exp"]))
+            else:
+                e = abs(_m(x["rel_ppb"])) / TEN_9
             val = f"`{_fmt_rel_human(e, signed=False)}`"
             cell_d, cell_c = "—", "—"
             if st == "Derived":
@@ -4614,7 +4624,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _mn_sc_rel = (_m(_mn_o["pred"]) - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
     _vf = json.loads((REPO_ROOT / "computations/probes/neutron_vertex_factor/result.json").read_text())
     _o = _m(_vf["o"])
-    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
+    _beta3d = {k: _m(_cb_bench[v]["Q_3D_sylvester_wigner_watson_gs_MeV"]) for k, v in _BETA_3D_NUC.items()}
+    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows, _beta3d)
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - h^2 \\alpha_v)$ (custodial loop sign $-1$), $h = q - q^{{-1}}$ | "
