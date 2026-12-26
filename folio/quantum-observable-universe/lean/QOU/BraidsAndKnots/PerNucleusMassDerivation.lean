@@ -26,9 +26,9 @@ For each light nucleus `n`:
   algebra-evaluation port)
 - `M_pred(n) := ρ(n) · m_e · |tr_M(T_w(n))|`
 
-The numerical conversion to MeV uses
-`m_e_MeV_codata := 0.51099895069` from
-`MassFormulaCategorical`.
+The conversion to MeV multiplies by a unit scale `s`, which is an
+argument: neither the CODATA electron mass nor the cat-unit value
+`≈ 0.0007783` of the compute pipeline is stored here.
 
 ## What this module provides
 
@@ -57,34 +57,6 @@ noncomputable section
 
 open QOU.HeckeAlgebra QOU.BraidKnot QOU.BraidKnot.MassFormulaCategorical
 
-/-- **Cat-units electron mass** placeholder.  Real value comes
-    from the proton chain's `m_e_Hecke ≈ 0.0007783` (per
-    `derivation_chain.M_HECKE_PIPELINE_AT_Q0`).
-
-    **`def` form (was previously an `axiom`).**  Discharged
-    2026-06-07 by binding to the witness's approximate value
-    `0.0007783`. The axiom previously committed to no value
-    (only existence) and let downstream proofs use it
-    opaquely; the only theorem that depended on `m_e_cat`
-    semantically was `m_e_cat_pos`, which now follows by
-    `norm_num` from the literal. Other consumers
-    (`nucleusMass`, `nucleusMassMeV`) treat `m_e_cat` as a
-    scalar and do not care about its exact value. A future
-    refactor will rebind this `def` to the Hecke-port output
-    once the categorical pipeline returns a Lean-typed real;
-    every downstream proof continues to type-check unchanged.
-
-    Until then, the literal acts as a *placeholder witness*
-    (same role as the axiom, but with positivity provable). -/
-noncomputable def m_e_cat : ℝ := 0.0007783
-
-/-- **Theorem** (was previously an axiom; discharged 2026-06-07).
-    Positivity of `m_e_cat` follows from the placeholder literal
-    being positive. -/
-theorem m_e_cat_pos : 0 < m_e_cat := by
-  unfold m_e_cat
-  norm_num
-
 /-- **Placeholder T_w element** for nucleus `n` — currently the
     zero element of `HeckeElement n.n₀`. Real values come from
     `braidWordEval n.n₀ <bindingKWord n>` once the algebra
@@ -98,25 +70,24 @@ def placeholder_T_w (n : LightNucleus) : HeckeElement n.n₀ :=
   (0 : HeckeElement n.n₀)
 
 /-- **Categorical mass prediction** for nucleus `n`, using the
-    R5-full witness's `rho_star` and the placeholder T_w. -/
-def nucleusMass (n : LightNucleus) [w : R5FullWitness n] : ℝ :=
-  categoricalMass w.rho_star m_e_cat (placeholder_T_w n)
+    R5-full witness's `rho_star`, the placeholder T_w and a cat-unit
+    electron mass `m_e`. -/
+def nucleusMass (m_e : ℝ) (n : LightNucleus) [w : R5FullWitness n] : ℝ :=
+  categoricalMass w.rho_star m_e (placeholder_T_w n)
 
-/-- **MeV-converted mass prediction**. -/
-def nucleusMassMeV (n : LightNucleus) [w : R5FullWitness n] : ℝ :=
-  categoricalMassMeV w.rho_star m_e_cat (placeholder_T_w n)
+/-- **Converted mass prediction**, for a unit scale `s`. -/
+def nucleusMassMeV (s m_e : ℝ) (n : LightNucleus) [w : R5FullWitness n] : ℝ :=
+  categoricalMassMeV s w.rho_star m_e (placeholder_T_w n)
 
 /-- The categorical mass prediction is non-negative. -/
-theorem nucleusMass_nonneg (n : LightNucleus) [_w : R5FullWitness n] :
-    0 ≤ nucleusMass n := by
-  unfold nucleusMass
-  exact categoricalMass_nonneg (le_of_lt m_e_cat_pos) _
+theorem nucleusMass_nonneg {m_e : ℝ} (h : 0 ≤ m_e) (n : LightNucleus) [_w : R5FullWitness n] :
+    0 ≤ nucleusMass m_e n :=
+  categoricalMass_nonneg h _
 
-/-- The MeV mass prediction is non-negative. -/
-theorem nucleusMassMeV_nonneg (n : LightNucleus) [_w : R5FullWitness n] :
-    0 ≤ nucleusMassMeV n := by
-  unfold nucleusMassMeV
-  exact categoricalMassMeV_nonneg (le_of_lt m_e_cat_pos) _
+/-- The converted mass prediction is non-negative. -/
+theorem nucleusMassMeV_nonneg {s m_e : ℝ} (hs : 0 ≤ s) (h : 0 ≤ m_e) (n : LightNucleus)
+    [_w : R5FullWitness n] : 0 ≤ nucleusMassMeV s m_e n :=
+  categoricalMassMeV_nonneg hs h _
 
 end  -- noncomputable section
 end QOU.BraidKnot.PerNucleusMassDerivation
