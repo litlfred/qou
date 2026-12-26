@@ -9,6 +9,6 @@ $$
   = \frac{q\,(q - 1)(q + 1)}{2}.
 $$
 
-*Vanishing orders.* Put $\varepsilon = q - 1$. The right-hand side is $\tfrac12(1 + \varepsilon)\,\varepsilon\,(2 + \varepsilon) = \varepsilon + \tfrac32 \varepsilon^2 + \tfrac12 \varepsilon^3$, so the normalised gap vanishes to first order in $\varepsilon$ with leading coefficient $1$. The bound itself is $\Delta_q = \tfrac12(q - q^{-1})\varepsilon^2$, and $q - q^{-1} = \varepsilon(2 + \varepsilon)/(1 + \varepsilon)$ vanishes to first order, so $\Delta_q = \dfrac{\varepsilon^3(2+\varepsilon)}{2(1+\varepsilon)} = \varepsilon^3 - \dfrac{\varepsilon^4}{2(1+\varepsilon)}$ vanishes to third order, with the remainder after $\varepsilon^3$ given exactly. Both expressions extend continuously by $0$ to $q = 1$.
+*Vanishing orders.* Put $u = q - 1$. The right-hand side is $\tfrac12(1 + u)\,u\,(2 + u) = u + \tfrac32 u^2 + \tfrac12 u^3$, so the normalised gap vanishes to first order in $u$ with leading coefficient $1$. The bound itself is $\Delta_q = \tfrac12(q - q^{-1})u^2$, and $q - q^{-1} = u(2 + u)/(1 + u)$ vanishes to first order, so $\Delta_q = \dfrac{u^3(2+u)}{2(1+u)} = u^3 - \dfrac{u^4}{2(1+u)}$ vanishes to third order, with the remainder after $u^3$ given exactly. Both expressions extend continuously by $0$ to $q = 1$.
 
-The linear order matches the first-order Reeb coupling $1 - q^{-1}$ of the [categorical Dirac operator](#def:categorical-dirac-operator), which also vanishes to first order in $\varepsilon$. $\square$
+The linear order matches the first-order Reeb coupling $1 - q^{-1}$ of the [categorical Dirac operator](#def:categorical-dirac-operator), which also vanishes to first order in $u$. $\square$
