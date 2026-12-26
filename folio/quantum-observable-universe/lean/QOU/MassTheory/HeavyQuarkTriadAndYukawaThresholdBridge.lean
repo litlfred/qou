@@ -22,6 +22,7 @@ Companion dual-engine 115-dps FLINT + 105-dps mpmath + exact SymPy probe (85-dps
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
 set_option autoImplicit false
@@ -213,26 +214,21 @@ theorem heavy_quark_f11_c10_lift_and_h5_jm_lock
 
 /-- **Theorem 2 (2-Loop QCD Mass Anomalous Dimension Positivity, `b–τ` IR Amplification, & Strict Heavy-Quark Hierarchy):**
 Over ANY strictly ordered commutative ring `R`:
-1. For EVERY active quark threshold `0 ≤ n_f ≤ 6` (covering `n_f ∈ {3, 4, 5, 6}`) and `0 < a_s`:
+1. For EVERY `n_f ≤ 6` (covering `n_f ∈ {3, 4, 5, 6}`) and `0 < a_s`:
    - 1-loop asymptotic freedom: `0 < 33 - 2 * n_f` (`β_0 > 0`);
    - 2-loop mass anomalous dimension positivity: `0 < 606 - 20 * n_f` and `0 < nineGammaM2L a_s n_f`
      (guaranteeing strict monotonic IR amplification `m_b(m_b) > m_b(M_Z) > m_b(M_{4C}) = m_τ(M_{4C})`).
-2. Whenever `m_b = R_b * m_τ` with `2 < R_b` and `0 < m_τ`, we have **`2 * m_τ < m_b`** strictly.
-3. Exact strict heavy-quark hierarchy `0 < m_s < m_c < m_b < m_t` derived directly from positive
-   masses obeying `m_b² * m_c = c10 * m_s² * m_t`, `m_b² < c10 * m_s * m_t`, `c10 * m_s² * m_t < m_b³`,
-   and `m_b < m_t`! -/
+2. For positive masses obeying the `F11` lock `m_b² * m_c = c10 * m_s² * m_t`, the two charm
+   orderings are equivalent to inequalities among `(m_s, m_b, m_t)` alone:
+   `m_s < m_c ↔ m_b² < c10 * m_s * m_t` and `m_c < m_b ↔ c10 * m_s² * m_t < m_b³`. -/
 theorem qcd_mass_anomalous_dimension_and_b_tau_amplification
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a_s nf ms mc mb mt mtau Rb c10 : R}
-    (has : 0 < a_s) (hnf_lo : 0 ≤ nf) (hnf_hi : nf ≤ 6) :
+    {a_s nf ms mc mb mt c10 : R}
+    (has : 0 < a_s) (hnf_hi : nf ≤ 6) :
     (0 < 33 - 2 * nf ∧ 0 < 606 - 20 * nf ∧ 0 < nineGammaM2L a_s nf) ∧
-    (0 < mtau → 2 < Rb → mb = Rb * mtau → 2 * mtau < mb) ∧
-    (0 < ms → 0 < mc → 0 < mb → 0 < mt →
+    (0 < ms → 0 < mb →
       mb ^ 2 * mc = c10 * ms ^ 2 * mt →
-      mb ^ 2 < c10 * ms * mt →
-      c10 * ms ^ 2 * mt < mb ^ 3 →
-      mb < mt →
-      ms < mc ∧ mc < mb ∧ mb < mt) := by
+      (ms < mc ↔ mb ^ 2 < c10 * ms * mt) ∧ (mc < mb ↔ c10 * ms ^ 2 * mt < mb ^ 3)) := by
   have hb0 : 0 < 33 - 2 * nf := by linarith
   have h606 : 0 < 606 - 20 * nf := by linarith
   have has2 : 0 < a_s ^ 2 := by
@@ -243,40 +239,26 @@ theorem qcd_mass_anomalous_dimension_and_b_tau_amplification
     unfold nineGammaM2L
     have t2 : 0 < (606 - 20 * nf) * a_s ^ 2 := mul_pos h606 has2
     linarith
-  have hbt : 0 < mtau → 2 < Rb → mb = Rb * mtau → 2 * mtau < mb := by
-    intro hmt hRb hmb
-    have hp : 0 < (Rb - 2) * mtau := mul_pos (by linarith) hmt
-    have e : mb - 2 * mtau = (Rb - 2) * mtau := by rw [hmb]; ring
+  refine ⟨⟨hb0, h606, hgm⟩, fun hms hmb hlock => ?_⟩
+  have hmb2 : 0 < mb ^ 2 := by
+    have hm := mul_pos hmb hmb
+    have e : mb ^ 2 = mb * mb := by ring
     linarith
-  have hhier :
-      0 < ms → 0 < mc → 0 < mb → 0 < mt →
-        mb ^ 2 * mc = c10 * ms ^ 2 * mt →
-        mb ^ 2 < c10 * ms * mt →
-        c10 * ms ^ 2 * mt < mb ^ 3 →
-        mb < mt →
-        ms < mc ∧ mc < mb ∧ mb < mt := by
-    intro hms hmc hmb hmt hlock hlo hhi hbt_ord
-    have hmb2 : 0 < mb ^ 2 := by
-      have hm := mul_pos hmb hmb
-      have e : mb ^ 2 = mb * mb := by ring
-      linarith
-    have hsc : ms < mc := by
-      have hmul : 0 < mb ^ 2 * (mc - ms) := by
-        have e : mb ^ 2 * (mc - ms) = mb ^ 2 * mc - mb ^ 2 * ms := by ring
-        rw [e, hlock]
-        have e2 : c10 * ms ^ 2 * mt - mb ^ 2 * ms = ms * (c10 * ms * mt - mb ^ 2) := by ring
-        rw [e2]
-        exact mul_pos hms (by linarith)
-      have hdiff := pos_of_mul_pos_left hmb2 hmul
-      linarith
-    have hcb : mc < mb := by
-      have hmul : 0 < mb ^ 2 * (mb - mc) := by
-        have e : mb ^ 2 * (mb - mc) = mb ^ 3 - mb ^ 2 * mc := by ring
-        rw [e, hlock]; linarith
-      have hdiff := pos_of_mul_pos_left hmb2 hmul
-      linarith
-    exact ⟨hsc, hcb, hbt_ord⟩
-  exact ⟨⟨hb0, h606, hgm⟩, hbt, hhier⟩
+  have e1 : mb ^ 2 * (mc - ms) = ms * (c10 * ms * mt - mb ^ 2) := by
+    have e : mb ^ 2 * (mc - ms) = mb ^ 2 * mc - mb ^ 2 * ms := by ring
+    rw [e, hlock]; ring
+  have e2 : mb ^ 2 * (mb - mc) = mb ^ 3 - c10 * ms ^ 2 * mt := by
+    rw [← hlock]; ring
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
+  · have hp : 0 < ms * (c10 * ms * mt - mb ^ 2) := by
+      rw [← e1]; exact mul_pos hmb2 (by linarith)
+    linarith [pos_of_mul_pos_left hms hp]
+  · have hp : 0 < mb ^ 2 * (mc - ms) := by rw [e1]; exact mul_pos hms (by linarith)
+    linarith [pos_of_mul_pos_left hmb2 hp]
+  · have hp : 0 < mb ^ 2 * (mb - mc) := mul_pos hmb2 (by linarith)
+    linarith
+  · have hp : 0 < mb ^ 2 * (mb - mc) := by rw [e2]; linarith
+    linarith [pos_of_mul_pos_left hmb2 hp]
 
 end Pillar1_HeavyQuarkLocksAndQCDRG
 
@@ -386,7 +368,7 @@ end Pillar2_TopYukawaAndFixedPointBand
 
 section Pillar3_PoleConversionAndRenormalonHierarchy
 
-/-- **Theorem 4 (Exact Cleared QCD `MS̄ → Pole` Positivity, `t → b → c` Renormalon Degradation, & CKS Decoupling):**
+/-- **Theorem 4 (Exact Cleared QCD `MS̄ → Pole` Positivity, `t → b → c` Renormalon Degradation):**
 Over ANY strictly ordered commutative ring `R`:
 1. **Unconditional `M_Q^{2L} > M_Q^{1L} > m_Q`:** For EVERY `0 < m_Q`, `0 < a` (`a = α_s / π`),
    and `0 < K_2`, with `3 * M_1L = m_Q * threePoleFactor1L a` and
@@ -394,8 +376,7 @@ Over ANY strictly ordered commutative ring `R`:
 2. **Strict `t → b → c` Renormalon Degradation Chain:** Whenever `0 < a_t < a_b < a_c` and
    `0 < K_t < K_b < K_c` (asymptotic freedom + GBGS `K_2(5) < K_2(4) < K_2(3)`):
    - Total pole-to-`MS̄` shift: `threePoleFactor2L a_t K_t < threePoleFactor2L a_b K_b < threePoleFactor2L a_c K_c`;
-   - 2-loop/1-loop perturbative ratio numerator: `0 < K_t * a_t < K_b * a_b < K_c * a_c`.
-3. **2-Loop CKS (1998) Flavor-Threshold Decoupling Positivity:** `432 < 432 + 89 * a²` for all `a > 0`. -/
+   - 2-loop/1-loop perturbative ratio numerator: `0 < K_t * a_t < K_b * a_b < K_c * a_c`. -/
 theorem qcd_msbar_to_pole_conversion_and_renormalon_hierarchy
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {mQ a K2 M1L M2L at_ ab ac Kt Kb Kc : R} :
@@ -407,8 +388,7 @@ theorem qcd_msbar_to_pole_conversion_and_renormalon_hierarchy
       0 < Kt → Kt < Kb → Kb < Kc →
       threePoleFactor2L at_ Kt < threePoleFactor2L ab Kb ∧
       threePoleFactor2L ab Kb < threePoleFactor2L ac Kc ∧
-      0 < Kt * at_ ∧ Kt * at_ < Kb * ab ∧ Kb * ab < Kc * ac) ∧
-    (0 < a → 432 < 432 + 89 * a ^ 2) := by
+      0 < Kt * at_ ∧ Kt * at_ < Kb * ab ∧ Kb * ab < Kc * ac) := by
   have hpole :
       0 < mQ → 0 < a → 0 < K2 →
         3 * M1L = mQ * threePoleFactor1L a →
@@ -469,14 +449,7 @@ theorem qcd_msbar_to_pole_conversion_and_renormalon_hierarchy
     have hr2 : threePoleFactor2L ab Kb < threePoleFactor2L ac Kc := by
       unfold threePoleFactor2L; linarith
     exact ⟨hr1, hr2, hta_pos, htb_lt, hbc_lt⟩
-  have hcks : 0 < a → 432 < 432 + 89 * a ^ 2 := by
-    intro ha
-    have ha2 : 0 < a ^ 2 := by
-      have hm := mul_pos ha ha
-      have e : a ^ 2 = a * a := by ring
-      linarith
-    linarith
-  exact ⟨hpole, hrenorm, hcks⟩
+  exact ⟨hpole, hrenorm⟩
 
 end Pillar3_PoleConversionAndRenormalonHierarchy
 
@@ -537,85 +510,50 @@ theorem quark_koide_universal_five_times_gap_obstruction
     linarith
   exact ⟨hid, h5, h45⟩
 
-/-- **Theorem 6 (Georgi–Jarlskog Down-Quark Koide Obstruction — Exact `Q_ℓ = 2/3` Forces `Q(d, s, b) > 2/3`!):**
-Over ANY strictly ordered commutative ring `R`, let `(s_e, s_μ, s_τ)` be ANY positive heavy-branch
-charged-lepton Koide triple (`0 < s_e`, `14 * s_e < s_μ`, `2 * (s_e + s_μ) < s_τ`,
-`koideDefect3 s_e s_μ s_τ = 0`), and let `u3 > 0` satisfy `u3^2 = 3`.
-Then the Georgi–Jarlskog down-quark root-mass triple `(S_d, S_s, S_b) = (3 * s_e, s_μ, u3 * s_τ)`
-(representing `m_d : m_s : m_b = 3 m_e : m_μ/3 : m_τ`, invariant at EVERY common QCD scale!)
-unconditionally obeys **`0 < koideDefect3 (3 * s_e) s_μ (u3 * s_τ)`**, i.e., **`Q(d, s, b) > 2/3` STRICTLY**! -/
-theorem georgi_jarlskog_down_quark_koide_obstruction
+/-- **Theorem 6 (Georgi–Jarlskog down-quark Koide sign, sharp):**
+Over ANY strictly ordered commutative ring `R`, let `(s_e, s_μ, s_τ)` be a heavy-branch Koide
+triple: `koideDefect3 s_e s_μ s_τ = 0`, `0 < s_e`, `0 < s_μ`, `2 * (s_e + s_μ) < s_τ`; and let
+`u3 > 0` satisfy `u3^2 = 3`. The Georgi–Jarlskog root-mass triple is `(3 * s_e, s_μ, u3 * s_τ)`
+(`m_d : m_s : m_b = 3 m_e : m_μ/3 : m_τ`). Then:
+1. its defect factors as
+   `(s_μ - u3 * s_e) * ((u3 - 1) * (4 * u3 * s_τ - (3 * s_e + s_μ) - u3 * (s_e + s_μ)))`, where the
+   second factor is positive;
+2. hence `Q(d, s, b) > 2/3` exactly when `u3 * s_e < s_μ` (that is `3 m_e < m_μ`), and
+   `Q(d, s, b) = 2/3` exactly when `s_μ = u3 * s_e`.
+
+The boundary case has a reason: at `s_μ = u3 * s_e` the new triple is `u3 * (s_μ, s_e, s_τ)`, the
+old one with its two light entries exchanged and rescaled, and the Koide defect is symmetric. -/
+theorem georgi_jarlskog_down_quark_koide_sign
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {se sm st u3 : R}
-    (hse : 0 < se) (h14 : 14 * se < sm) (hheavy : 2 * (se + sm) < st)
+    (hse : 0 < se) (hsm : 0 < sm) (hheavy : 2 * (se + sm) < st)
     (hkoide : koideDefect3 se sm st = 0)
     (hu3_pos : 0 < u3) (hu3_sq : u3 ^ 2 = 3) :
-    4 * (3 * se) < sm ∧
-    4 * (3 * se + sm) < u3 * st ∧
-    0 < koideDefect3 (3 * se) sm (u3 * st) := by
-  have hsm : 0 < sm := by linarith
-  have hst : 0 < st := by linarith
-  have h4Sd : 4 * (3 * se) < sm := by linarith
-  -- Step 1: prove `11 * (se + sm) < 3 * st`
-  have hse2 : 0 < se ^ 2 := by
-    have hm := mul_pos hse hse
-    have e : se ^ 2 = se * se := by ring
+    (koideDefect3 (3 * se) sm (u3 * st) =
+        (sm - u3 * se) *
+          ((u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm))) ∧
+      0 < (u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm))) ∧
+    (0 < koideDefect3 (3 * se) sm (u3 * st) ↔ u3 * se < sm) ∧
+    (koideDefect3 (3 * se) sm (u3 * st) = 0 ↔ sm = u3 * se) := by
+  have hu1 : 1 < u3 := lt_of_sq_lt_sq_pos zero_lt_one hu3_pos (by rw [hu3_sq]; norm_num)
+  have hid : koideDefect3 (3 * se) sm (u3 * st) =
+      (sm - u3 * se) * ((u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm))) := by
+    unfold koideDefect3 at hkoide ⊢
+    linear_combination 3 * hkoide +
+      (-se ^ 2 * u3 - 2 * se ^ 2 - se * sm * u3 + se * sm + 4 * se * st * u3 - 4 * se * st +
+        sm ^ 2 - 4 * sm * st + st ^ 2) * hu3_sq
+  have hfac : 0 < (u3 - 1) * (4 * u3 * st - (3 * se + sm) - u3 * (se + sm)) := by
+    have h1 : 0 < u3 * (st - 2 * (se + sm)) := mul_pos hu3_pos (by linarith)
+    have h2 : 0 < (u3 - 1) * (se + sm) := mul_pos (by linarith) (by linarith)
+    exact mul_pos (by linarith) (by linarith)
+  refine ⟨⟨hid, hfac⟩, ⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
+  · rw [hid, mul_comm] at h
+    linarith [pos_of_mul_pos_left hfac h]
+  · rw [hid]; exact mul_pos (by linarith) hfac
+  · rw [hid, mul_comm] at h
+    have h0 : sm - u3 * se = 0 := pos_mul_cancel_left hfac (by rw [h, mul_zero])
     linarith
-  have hsm2 : 0 < sm ^ 2 := by
-    have hm := mul_pos hsm hsm
-    have e : sm ^ 2 = sm * sm := by ring
-    linarith
-  have hsesm : 0 < se * sm := mul_pos hse hsm
-  have h11 : 11 * (se + sm) < 3 * st := by
-    have hsq_eq :
-        (3 * st - 6 * (se + sm)) ^ 2 - (5 * (se + sm)) ^ 2 =
-          9 * koideDefect3 se sm st + 2 * (se ^ 2 + 29 * se * sm + sm ^ 2) := by
-      unfold koideDefect3; ring
-    rw [hkoide] at hsq_eq
-    have hlt := lt_of_sq_lt_sq_pos (show 0 < 5 * (se + sm) by linarith)
-      (show 0 < 3 * st - 6 * (se + sm) by linarith) (by linarith)
-    linarith
-  -- Step 2: prove `12 * (3*se + sm) < 3 * u3 * st`, i.e., `4 * (3*se + sm) < u3 * st`
-  have h4Sb : 4 * (3 * se + sm) < u3 * st := by
-    have hu_pos : 0 < sm - 14 * se := by linarith
-    have hu2 : 0 < (sm - 14 * se) ^ 2 := by
-      have hm := mul_pos hu_pos hu_pos
-      have e : (sm - 14 * se) ^ 2 = (sm - 14 * se) * (sm - 14 * se) := by ring
-      linarith
-    have hseu : 0 < se * (sm - 14 * se) := mul_pos hse hu_pos
-    have hpoly :
-        121 * (se + sm) ^ 2 - 48 * (3 * se + sm) ^ 2 =
-          13353 * se ^ 2 + 1998 * se * (sm - 14 * se) + 73 * (sm - 14 * se) ^ 2 := by ring
-    have h11_sq : (11 * (se + sm)) ^ 2 < (3 * st) ^ 2 := by
-      have hp : 0 < (3 * st + 11 * (se + sm)) * (3 * st - 11 * (se + sm)) :=
-        mul_pos (by linarith) (by linarith)
-      have e : (3 * st) ^ 2 - (11 * (se + sm)) ^ 2 =
-          (3 * st + 11 * (se + sm)) * (3 * st - 11 * (se + sm)) := by ring
-      linarith
-    have hsq_final : (12 * (3 * se + sm)) ^ 2 < (3 * u3 * st) ^ 2 := by
-      have e1 : (3 * u3 * st) ^ 2 = 3 * (3 * st) ^ 2 := by
-        have e : (3 * u3 * st) ^ 2 = u3 ^ 2 * (3 * st) ^ 2 := by ring
-        rw [e, hu3_sq]
-      have e2 : (12 * (3 * se + sm)) ^ 2 = 3 * (48 * (3 * se + sm) ^ 2) := by ring
-      have e3 : (11 * (se + sm)) ^ 2 = 121 * (se + sm) ^ 2 := by ring
-      linarith
-    have hlt := lt_of_sq_lt_sq_pos (show 0 < 12 * (3 * se + sm) by linarith)
-      (show 0 < 3 * u3 * st by exact mul_pos (by linarith) hst) hsq_final
-    linarith
-  -- Step 3: conclude `koideDefect3 (3*se) sm (u3*st) > 0`
-  have hpos : 0 < koideDefect3 (3 * se) sm (u3 * st) := by
-    have ht1 : 0 < (u3 * st) * (u3 * st - 4 * (3 * se + sm)) :=
-      mul_pos (mul_pos hu3_pos hst) (by linarith)
-    have ht2 : 0 < sm * (sm - 4 * (3 * se)) := mul_pos hsm (by linarith)
-    have heq :
-        koideDefect3 (3 * se) sm (u3 * st) =
-          (u3 * st) * (u3 * st - 4 * (3 * se + sm)) + (3 * se) ^ 2 + sm * (sm - 4 * (3 * se)) := by
-      unfold koideDefect3; ring
-    have h9se2 : 0 < (3 * se) ^ 2 := by
-      have e : (3 * se) ^ 2 = 9 * se ^ 2 := by ring
-      linarith
-    linarith
-  exact ⟨h4Sd, h4Sb, hpos⟩
+  · rw [hid, h]; ring
 
 /-- **Theorem 7 (Flavour-Blind Scale Invariance vs `F11` Anti-Koide Charm Sign & Renormalon Crossover):**
 Over ANY strictly ordered commutative ring `R`:
@@ -654,7 +592,6 @@ structure HeavyQuarkTriadThresholdPremise
   mb : R
   mc : R
   ms : R
-  mtau : R
   yt : R
   at_ : R
   ab : R
@@ -668,14 +605,11 @@ structure HeavyQuarkTriadThresholdPremise
   hmc : 0 < mc
   hmb : 0 < mb
   hmt : 0 < mt
-  hmtau : 0 < mtau
   hmt_lt_v : mt < v
   hyt_rel : yt ^ 2 * v ^ 2 = 2 * mt ^ 2
-  hbt_gt2 : 2 * mtau < mb
   h10_lock : mb ^ 2 * mc = c10Norm q qi * ms ^ 2 * mt
   h10_lo : mb ^ 2 < c10Norm q qi * ms * mt
   h10_hi : c10Norm q qi * ms ^ 2 * mt < mb ^ 3
-  hmb_lt_mt : mb < mt
   hat : 0 < at_
   hab : at_ < ab
   hac : ab < ac
@@ -685,24 +619,22 @@ structure HeavyQuarkTriadThresholdPremise
 
 /-- **Theorem 8 (Conditional Heavy-Quark Triad Closure from `HeavyQuarkTriadThresholdPremise`):**
 Given any realization of `HeavyQuarkTriadThresholdPremise R`, every heavy-quark structural law
-fires simultaneously: `9 < c_{10} = [3]_q²`, strict hierarchy `ms < mc < mb < mt`, `2 m_τ < m_b`,
-perturbative top Yukawa `y_t² < 2 < 12`, and strict `t → b → c` renormalon degradation! -/
+fires simultaneously: `9 < c_{10} = [3]_q²`, the charm ordering `ms < mc < mb`, perturbative top Yukawa `y_t² < 2`, and strict `t → b → c` renormalon degradation! -/
 theorem heavy_quark_triad_conditional_closure
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (P : HeavyQuarkTriadThresholdPremise R) :
     9 < c10Norm P.q P.qi ∧
-    P.ms < P.mc ∧ P.mc < P.mb ∧ P.mb < P.mt ∧
-    2 * P.mtau < P.mb ∧
-    P.yt ^ 2 < 2 ∧ P.yt ^ 2 < 12 ∧
+    P.ms < P.mc ∧ P.mc < P.mb ∧
+    P.yt ^ 2 < 2 ∧
     threePoleFactor2L P.at_ P.Kt < threePoleFactor2L P.ab P.Kb ∧
     threePoleFactor2L P.ab P.Kb < threePoleFactor2L P.ac P.Kc := by
   have hc10 := (heavy_quark_f11_c10_lift_and_h5_jm_lock
     (yt := 0) (ytau := 0) (ymu := 0) (yb := 0) (ys := 0) (yc := 0) (yc_cl := 0)
     P.hinv P.hq1).1.2.2
   have hhier := (qcd_mass_anomalous_dimension_and_b_tau_amplification
-    (ms := P.ms) (mc := P.mc) (mb := P.mb) (mt := P.mt) (mtau := P.mtau)
-    (Rb := 0) (c10 := c10Norm P.q P.qi) P.hat (by norm_num) (show (5 : R) ≤ 6 by norm_num)).2.2
-    P.hms P.hmc P.hmb P.hmt P.h10_lock P.h10_lo P.h10_hi P.hmb_lt_mt
+    (ms := P.ms) (mc := P.mc) (mb := P.mb) (mt := P.mt)
+    (c10 := c10Norm P.q P.qi) P.hat (show (5 : R) ≤ 6 by norm_num)).2
+    P.hms P.hmb P.h10_lock
   have hyt := (top_yukawa_jacobian_and_perturbative_ir_band
     (q := P.q) (yt := P.yt) (v := P.v) (mt := P.mt) (dv := 0) (dmt := 0) (dyt := 0)
     (Ev := 0) (Emt := 0) (Eyt := 0) (F := 0) (uIR1 := 0) (uIR2 := 0) (u01 := 0) (u02 := 0)
@@ -710,9 +642,50 @@ theorem heavy_quark_triad_conditional_closure
     P.hmt P.hmt_lt_v P.hyt_rel
   have hren := (qcd_msbar_to_pole_conversion_and_renormalon_hierarchy
     (mQ := 0) (a := P.at_) (K2 := P.Kt) (M1L := 0) (M2L := 0)
-    (at_ := P.at_) (ab := P.ab) (ac := P.ac) (Kt := P.Kt) (Kb := P.Kb) (Kc := P.Kc)).2.1
+    (at_ := P.at_) (ab := P.ab) (ac := P.ac) (Kt := P.Kt) (Kb := P.Kb) (Kc := P.Kc)).2
     P.hat P.hab P.hac P.hKt P.hKb P.hKc
-  exact ⟨hc10, hhier.1, hhier.2.1, hhier.2.2, P.hbt_gt2, hyt.1, hyt.2, hren.1, hren.2.1⟩
+  exact ⟨hc10, hhier.1.mpr P.h10_lo, hhier.2.mpr P.h10_hi, hyt.1, hren.1, hren.2.1⟩
+
+/-- **The premise is inhabited** over every ordered commutative ring with a unit `q > 1` and a
+positive square root `r` of `2`. The witness is algebraic, not a physical parameter point:
+`(m_s, m_c, m_b, m_t) = (1, 2, c, 2c)` with `c = c_{10}`, `y_t = 1` and `v = 2 r c`. -/
+theorem heavyQuarkTriadThresholdPremise_nonempty
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q qi r : R) (hinv : q * qi = 1) (hq1 : 1 < q) (hr0 : 0 < r) (hr : r ^ 2 = 2) :
+    Nonempty (HeavyQuarkTriadThresholdPremise R) := by
+  have hc : 9 < c10Norm q qi := (heavy_quark_f11_c10_lift_and_h5_jm_lock
+    (yt := 0) (ytau := 0) (ymu := 0) (yb := 0) (ys := 0) (yc := 0) (yc_cl := 0)
+    hinv hq1).1.2.2
+  have hr1 : 1 < r := lt_of_sq_lt_sq_pos zero_lt_one hr0 (by rw [hr]; norm_num)
+  have hc0 : 0 < c10Norm q qi := by linarith
+  have hc2 : 0 < c10Norm q qi ^ 2 := by rw [sq]; exact mul_pos hc0 hc0
+  exact ⟨{
+    q := q, qi := qi, v := 2 * r * c10Norm q qi, mt := 2 * c10Norm q qi
+    mb := c10Norm q qi, mc := 2, ms := 1, yt := 1
+    at_ := 1, ab := 2, ac := 3, Kt := 1, Kb := 2, Kc := 3
+    hinv := hinv
+    hq1 := hq1
+    hms := zero_lt_one
+    hmc := by norm_num
+    hmb := hc0
+    hmt := by linarith
+    hmt_lt_v := by
+      have h : 0 < (r - 1) * c10Norm q qi := mul_pos (by linarith) hc0
+      linarith
+    hyt_rel := by
+      have e : (1 : R) ^ 2 * (2 * r * c10Norm q qi) ^ 2 = 4 * r ^ 2 * c10Norm q qi ^ 2 := by ring
+      rw [e, hr]; ring
+    h10_lock := by ring
+    h10_lo := by linarith
+    h10_hi := by
+      have h : 0 < (c10Norm q qi - 2) * c10Norm q qi ^ 2 := mul_pos (by linarith) hc2
+      linarith
+    hat := zero_lt_one
+    hab := by norm_num
+    hac := by norm_num
+    hKt := zero_lt_one
+    hKb := by norm_num
+    hKc := by norm_num }⟩
 
 end Pillar4_QuarkKoideObstructionsAndPremise
 

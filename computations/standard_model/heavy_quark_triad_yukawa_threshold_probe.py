@@ -502,7 +502,7 @@ def main() -> None:
                 computed="1" if struct_ok else "0",
                 expected="1",
                 tolerance="0",
-                source="Theorems 1-7: 9<c_10, ms<mc<mb<mt, mb/mtau>2, yt^2<2<4pi, R2(t)<R2(b)<R2(c), Q_cbt scheme flip, Q_dsb>2/3, Q_uct>4/5",
+                source="Theorems 1-7: 9<c_10, ms<mc<mb<mt, mb/mtau>2 (evaluated), yt^2<2<4pi, R2(t)<R2(b)<R2(c), Q_cbt scheme flip, Q_dsb>2/3, Q_uct>4/5",
             )
             wb.add_assertion(
                 name="dual_engine_mpmath_vs_flint_arb_agreement",
