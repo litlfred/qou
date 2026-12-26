@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1319 | 1302 | **1302 sorry-free (98.7%)** |
-| | Conjectures (open) | 345 | 302 | **226 class-axiomatised (65.5%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1351 | 1334 | **1334 sorry-free (98.7%)** |
+| | Conjectures (open) | 345 | 302 | **225 class-axiomatised (65.2%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -317,6 +317,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BorelStateIntegralSummability` | `BorelStateIntegralSummability.lean` |
 | `MathlibExt.BorelWatsonBoundary` | `BorelWatsonBoundary.lean` |
 | `MathlibExt.BorelWatsonTransport` | `BorelWatsonTransport.lean` |
+| `MathlibExt.BoseFromQSymmetric` | `BoseFromQSymmetric.lean` |
 | `MathlibExt.BostConnesCited` | `BostConnesCited.lean` |
 | `MathlibExt.BostConnesHecke` | `BostConnesHecke.lean` |
 | `MathlibExt.BoundedOrderWronskian` | `BoundedOrderWronskian.lean` |
@@ -511,6 +512,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ExpandHom` | `ExpandHom.lean` |
 | `MathlibExt.ExtensionClass` | `ExtensionClass.lean` |
 | `MathlibExt.ExteriorContactProjection` | `ExteriorContactProjection.lean` |
+| `MathlibExt.ExteriorPairing` | `ExteriorPairing.lean` |
 | `MathlibExt.ExteriorTop` | `ExteriorTop.lean` |
 | `MathlibExt.ExteriorWedgeBasis` | `ExteriorWedgeBasis.lean` |
 | `MathlibExt.FaceCount` | `FaceCount.lean` |
@@ -1336,7 +1338,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AlgebraicComplexity.*` | `2 files` |
 | `MathlibExt.AmenableCollapse.*` | `7 files` |
 | `MathlibExt.AngleStructure.*` | `3 files` |
-| `MathlibExt.BostConnes.*` | `11 files` |
+| `MathlibExt.BostConnes.*` | `12 files` |
 | `MathlibExt.CategoryTheory.*` | `7 files` |
 | `MathlibExt.Cellular.*` | `2 files` |
 | `MathlibExt.Cluster.*` | `22 files` |
@@ -1348,10 +1350,12 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FibredGerbe.*` | `2 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.GarsiaProcesi.*` | `4 files` |
+| `MathlibExt.GrobnerShirshov.*` | `1 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.Hyperbolic.*` | `3 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
 | `MathlibExt.KashaevJones.*` | `18 files` |
+| `MathlibExt.Kesten.*` | `1 files` |
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
 | `MathlibExt.KLR.*` | `19 files` |
 | `MathlibExt.KZHolonomy.*` | `17 files` |

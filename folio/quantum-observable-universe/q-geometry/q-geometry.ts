@@ -96,6 +96,8 @@ export default chapter({
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
+        "dolbeault-reading-square",
+        "dolbeault-reading-square-proof",
         "categorical-lichnerowicz-dolbeault",
       ],
     }),

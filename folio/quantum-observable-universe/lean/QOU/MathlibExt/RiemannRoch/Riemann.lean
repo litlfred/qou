@@ -121,8 +121,8 @@ theorem finiteDimensional_H1_zero :
     rw [hw, smul_smul, smul_smul, ← sub_smul, ← add_smul]
     congr 1
     simp only [ht, hr, ← hNdef]
-    field_simp
-    ring
+    linear_combination (-(((B₁ k F).repr f) i - (algebraMap k[X] (RatFunc k)) (p i))) *
+      mul_inv_cancel₀ hXN
   refine ⟨fun q => (s q.1).coeff q.2, ?_⟩
   change W.mkQ (Ψ _) = W.mkQ f
   rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq, hΨ]

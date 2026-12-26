@@ -58,9 +58,8 @@ Pure ring-first Stage-`T2` formalization over `[CommRing R]` and
    `w_0 = ... = w_4 = c` (`N34` classical multiplicity trace) preserves `tr(T_3 Y) = 0` and
    `8 tr(T_3²) = 3 tr(Q²)` identically for all `q` and all `20` slot permutations, and proves the
    converse average-weight lock `w_{c1} + w_{c2} + w_{c3} = 3 w_e`.
-9. **`proton_pin_f1_f5_pivotal_brackets`**: Constructive proton-pin rational brackets over
-   `1109978 / 1000000 ≤ q ≤ 1109979 / 1000000` for `tr_{H_+}(K_Φ)`, `tr_{H_-}(K_Φ)`, `t_F`, and
-   canonical `SU_q(5)` `(3,4)` `sin²θ_W^{em}` (strictly `< 342/1000 < 375/1000`).
+9. **`f1_f5_pivotal_trace_bounds`**: for every `q > 1`, `1 < tr_{H_-}(K_Φ) < 2 < tr_{H_+}(K_Φ)`,
+   `4 < t_F`, and the canonical `SU_q(5)` `(3,4)` `sin²θ_W^{em}` is strictly below `3/8`.
 10. **`f1_f5_ribbon_electroweak_conditional_capstone`**: Honest `§3b-cond` structure
     `F1F5RibbonElectroweakPremise` (zero global instances, `fake_retirements = 0`).
 -/
@@ -577,87 +576,38 @@ theorem unweighted_n34_trace_uniquely_preserves_38_and_orthogonality {R : Type*}
   intro horth h38
   linear_combination -h38 - 18 * horth
 
-/-- **Theorem 9 (Constructive Proton-Pin Rational Brackets for `F1`, `F5`, and Canonical `SU_q(5)`):**
-Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` on QOU's proton-pin bracket
-`1109978 ≤ 1000000 q ≤ 1109979` with `q * qi = 1`:
-1. `2232 < 1000 tr_{H_+}(K_Φ) < 2233` (`F1` upper-doublet trace `1 + q² ≈ 2.23205`);
-2. `1811 < 1000 tr_{H_-}(K_Φ) < 1812` (lower-doublet trace `1 + qi² ≈ 1.81165`);
-3. `4043 < 1000 t_F < 4044` (`F5` / `N28` total bidoublet trace `[2]_q² ≈ 4.04371`);
-4. Canonical `SU_q(5)` `(3,4)` pivotal `sin²θ_W^{em}` lies strictly in `(341/1000, 342/1000)`
-   (cleared `341 * den < 1000 * num < 342 * den`), strictly below classical `375/1000 = 3/8`! -/
-theorem proton_pin_f1_f5_pivotal_brackets {R : Type*} [CommRing R] [LinearOrder R]
-    [IsStrictOrderedRing R] (q qi : R) (hq_lo : (1109978 : R) ≤ 1000000 * q)
-    (hq_hi : 1000000 * q ≤ 1109979) (hinv : q * qi = 1) :
-    (2232 : R) < 1000 * trHPlus q ∧ 1000 * trHPlus q < 2233 ∧
-    (1811 : R) < 1000 * trHMinus qi ∧ 1000 * trHMinus qi < 1812 ∧
-    (4043 : R) < 1000 * tF q qi ∧ 1000 * tF q qi < 4044 ∧
-    341 * (4 * (q ^ 8 + q ^ 6 + q ^ 4) + 36) < 1000 * (9 * (q ^ 2 + 1)) ∧
-    1000 * (9 * (q ^ 2 + 1)) < 342 * (4 * (q ^ 8 + q ^ 6 + q ^ 4) + 36) := by
-  have hq1 : 1 < q := by linarith
-  have hq_nn : (0 : R) ≤ 1000000 * q := by linarith
-  have hqi_pos : 0 < qi := (q_inv_bounds q qi hq1 hinv).1
-  have hqi_nn : (0 : R) ≤ 1000000 * qi := by linarith
-  have h12 : (1000000 * q) * (1000000 * qi) = 1000000000000 := by
-    linear_combination 1000000000000 * hinv
-  have hqi_lo : (900917 : R) ≤ 1000000 * qi := by
-    have hm := mul_le_mul_of_nonneg_right hq_hi hqi_nn
-    linarith [h12, hm]
-  have hqi_hi : 1000000 * qi ≤ 900920 := by
-    have hm := mul_le_mul_of_nonneg_right hq_lo hqi_nn
-    linarith [h12, hm]
-  have hq2_lo : (1232051 : R) ≤ 1000000 * q ^ 2 := by
-    have hm := mul_le_mul hq_lo hq_lo (by norm_num) hq_nn
-    have heq : (1000000 * q) * (1000000 * q) = 1000000 * (1000000 * q ^ 2) := by ring
-    linarith [hm, heq]
-  have hq2_hi : 1000000 * q ^ 2 ≤ 1232054 := by
-    have hm := mul_le_mul hq_hi hq_hi hq_nn (by norm_num)
-    have heq : (1000000 * q) * (1000000 * q) = 1000000 * (1000000 * q ^ 2) := by ring
-    linarith [hm, heq]
-  have hqi2_lo : (811651 : R) ≤ 1000000 * qi ^ 2 := by
-    have hm := mul_le_mul hqi_lo hqi_lo (by norm_num) hqi_nn
-    have heq : (1000000 * qi) * (1000000 * qi) = 1000000 * (1000000 * qi ^ 2) := by ring
-    linarith [hm, heq]
-  have hqi2_hi : 1000000 * qi ^ 2 ≤ 811657 := by
-    have hm := mul_le_mul hqi_hi hqi_hi hqi_nn (by norm_num)
-    have heq : (1000000 * qi) * (1000000 * qi) = 1000000 * (1000000 * qi ^ 2) := by ring
-    linarith [hm, heq]
-  have hq2_nn : (0 : R) ≤ 1000000 * q ^ 2 := by linarith
-  have hq4_lo : (1517949 : R) ≤ 1000000 * q ^ 4 := by
-    have hm := mul_le_mul hq2_lo hq2_lo (by norm_num) hq2_nn
-    have heq : (1000000 * q ^ 2) * (1000000 * q ^ 2) = 1000000 * (1000000 * q ^ 4) := by ring
-    linarith [hm, heq]
-  have hq4_hi : 1000000 * q ^ 4 ≤ 1517958 := by
-    have hm := mul_le_mul hq2_hi hq2_hi hq2_nn (by norm_num)
-    have heq : (1000000 * q ^ 2) * (1000000 * q ^ 2) = 1000000 * (1000000 * q ^ 4) := by ring
-    linarith [hm, heq]
-  have hq4_nn : (0 : R) ≤ 1000000 * q ^ 4 := by linarith
-  have hq6_lo : (1870190 : R) ≤ 1000000 * q ^ 6 := by
-    have hm := mul_le_mul hq4_lo hq2_lo (by norm_num) hq4_nn
-    have heq : (1000000 * q ^ 4) * (1000000 * q ^ 2) = 1000000 * (1000000 * q ^ 6) := by ring
-    linarith [hm, heq]
-  have hq6_hi : 1000000 * q ^ 6 ≤ 1870210 := by
-    have hm := mul_le_mul hq4_hi hq2_hi hq2_nn (by norm_num)
-    have heq : (1000000 * q ^ 4) * (1000000 * q ^ 2) = 1000000 * (1000000 * q ^ 6) := by ring
-    linarith [hm, heq]
-  have hq8_lo : (2304169 : R) ≤ 1000000 * q ^ 8 := by
-    have hm := mul_le_mul hq4_lo hq4_lo (by norm_num) hq4_nn
-    have heq : (1000000 * q ^ 4) * (1000000 * q ^ 4) = 1000000 * (1000000 * q ^ 8) := by ring
-    linarith [hm, heq]
-  have hq8_hi : 1000000 * q ^ 8 ≤ 2304200 := by
-    have hm := mul_le_mul hq4_hi hq4_hi hq4_nn (by norm_num)
-    have heq : (1000000 * q ^ 4) * (1000000 * q ^ 4) = 1000000 * (1000000 * q ^ 8) := by ring
-    linarith [hm, heq]
+/-- **Theorem 9 (Bounds on the `F1`, `F5` and Canonical `SU_q(5)` Pivotal Traces for `q > 1`):**
+Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and every `q > 1` with `q * qi = 1`:
+1. `1 < tr_{H_-}(K_Φ) < 2 < tr_{H_+}(K_Φ)`: the classical value `2` separates the two doublets;
+2. `4 < t_F`: the bidoublet trace `[2]_q²` exceeds its classical value;
+3. the canonical `SU_q(5)` pivotal `sin²θ_W` is strictly below `3/8`
+   (cleared: `8 * num < 3 * den`, with difference `12 (q² - 1)(q⁶ + 2 q⁴ + 3 q² - 3)`). -/
+theorem f1_f5_pivotal_trace_bounds {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (q qi : R) (hq1 : 1 < q) (hinv : q * qi = 1) :
+    (1 < trHMinus qi ∧ trHMinus qi < 2 ∧ 2 < trHPlus q) ∧
+    4 < tF q qi ∧
+    8 * (9 * (q ^ 2 + 1)) < 3 * (4 * (q ^ 8 + q ^ 6 + q ^ 4) + 36) := by
+  obtain ⟨hqi_pos, hqi_lt, -⟩ := q_inv_bounds q qi hq1 hinv
+  have hq2 : 1 < q ^ 2 := one_lt_pow₀ hq1 (by decide)
+  have hqi2_pos : 0 < qi ^ 2 := pow_pos hqi_pos 2
+  have hqi2_lt : qi ^ 2 < 1 := pow_lt_one₀ hqi_pos.le hqi_lt (by decide)
   have htf_eq : tF q qi = trHPlus q + trHMinus qi :=
     (custodial_bidoublet_n28_f5_f1_exact_unification q qi hinv).2.2.1.symm
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · unfold trHPlus; linarith
-  · unfold trHPlus; linarith
+  have hd : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hinv
+  have hprod : 0 < (q ^ 2 - 1) * (1 - qi ^ 2) :=
+    mul_pos (sub_pos.mpr hq2) (sub_pos.mpr hqi2_lt)
+  have hq4 : 1 < q ^ 4 := one_lt_pow₀ hq1 (by decide)
+  have hq6 : 1 < q ^ 6 := one_lt_pow₀ hq1 (by decide)
+  have hw : 0 < (q ^ 2 - 1) * (q ^ 6 + 2 * q ^ 4 + 3 * q ^ 2 - 3) :=
+    mul_pos (sub_pos.mpr hq2) (by linarith)
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_⟩
   · unfold trHMinus; linarith
   · unfold trHMinus; linarith
-  · rw [htf_eq]; unfold trHPlus trHMinus; linarith
-  · rw [htf_eq]; unfold trHPlus trHMinus; linarith
-  · linarith
-  · linarith
+  · unfold trHPlus; linarith
+  · rw [htf_eq]; unfold trHPlus trHMinus
+    linarith [show (q ^ 2 - 1) * (1 - qi ^ 2) = q ^ 2 + qi ^ 2 - 1 - q ^ 2 * qi ^ 2 by ring]
+  · linarith [show 12 * ((q ^ 2 - 1) * (q ^ 6 + 2 * q ^ 4 + 3 * q ^ 2 - 3)) =
+      3 * (4 * (q ^ 8 + q ^ 6 + q ^ 4) + 36) - 8 * (9 * (q ^ 2 + 1)) by ring]
 
 /-- **Honest `§3b-cond` Remaining Open Atoms of `F1 + F5` (ZERO global instances, `fake_retirements = 0`):**
 Isolates the two irreducible remaining premises after unifying `F1`, `F5`, and `N28` inside the
