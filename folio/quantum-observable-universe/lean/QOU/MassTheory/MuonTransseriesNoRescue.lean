@@ -42,8 +42,7 @@ abbrev Trans (ι R : Type*) [CommRing R] := MvPowerSeries ι R⟦X⟧
 /-- The multiplier of the monomial `∏ E_i^{n_i}` under `θ = t²·d/dt`. -/
 noncomputable def weight (A : ι → R⟦X⟧) (n : ι →₀ ℕ) : R⟦X⟧ := n.sum fun i k => (k : R⟦X⟧) * A i
 
-theorem weight_add (A : ι → R⟦X⟧) (m n : ι →₀ ℕ) : weight A (m + n) = weight A m + weight A n := by
-  classical
+theorem weight_add [DecidableEq ι] (A : ι → R⟦X⟧) (m n : ι →₀ ℕ) : weight A (m + n) = weight A m + weight A n := by
   unfold weight
   exact Finsupp.sum_add_index' (by simp) (by intros; push_cast; ring)
 
@@ -57,9 +56,8 @@ theorem coeff_theta (A : ι → R⟦X⟧) (f : Trans ι R) (n : ι →₀ ℕ) :
   rfl
 
 /-- `θ` is a derivation: the Leibniz rule. -/
-theorem theta_mul (A : ι → R⟦X⟧) (f g : Trans ι R) :
+theorem theta_mul [DecidableEq ι] (A : ι → R⟦X⟧) (f g : Trans ι R) :
     theta A (f * g) = theta A f * g + f * theta A g := by
-  classical
   ext1 n
   have hd : ∀ s : Finset ((ι →₀ ℕ) × (ι →₀ ℕ)), ∀ F : (ι →₀ ℕ) × (ι →₀ ℕ) → R⟦X⟧,
       derivativeFun (∑ p ∈ s, F p) = ∑ p ∈ s, derivativeFun (F p) := by
@@ -73,9 +71,8 @@ theorem theta_mul (A : ι → R⟦X⟧) (f g : Trans ι R) :
   ring
 
 /-- `θ E_i = A_i·E_i`: the symbol `E_i` behaves as an exponential with action `A_i`. -/
-theorem theta_symbol (A : ι → R⟦X⟧) (i : ι) :
+theorem theta_symbol [DecidableEq ι] (A : ι → R⟦X⟧) (i : ι) :
     theta A (MvPowerSeries.X i) = MvPowerSeries.C (A i) * MvPowerSeries.X i := by
-  classical
   ext1 n
   rw [coeff_theta, MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
   split_ifs with h
@@ -112,10 +109,9 @@ theorem collapses_of_transCollapses {A : ι → R⟦X⟧} {V κ : R} {S W : Tran
   linear_combination e
 
 /-- A collapsing power series is a collapsing transseries: the notion is not empty. -/
-theorem transCollapses_of_collapses (A : ι → R⟦X⟧) {V κ : R} {S w : R⟦X⟧}
+theorem transCollapses_of_collapses [DecidableEq ι] (A : ι → R⟦X⟧) {V κ : R} {S w : R⟦X⟧}
     (h : Collapses V κ S w) :
     TransCollapses A V κ (MvPowerSeries.C S) (MvPowerSeries.C w) := by
-  classical
   have hC : ∀ f : R⟦X⟧, theta A (MvPowerSeries.C f) = MvPowerSeries.C (X ^ 2 * derivativeFun f) := by
     intro f
     ext1 n

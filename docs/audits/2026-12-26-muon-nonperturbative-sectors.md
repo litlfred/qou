@@ -87,6 +87,9 @@ hyperfine theory allow the model value at 2.1σ and 0.3σ. This does not remove 
 shift of about 930 Hz, while the uncalculated terms are estimated at 70 to 85 Hz. A better direct moment ratio (MuSEUM) or
 1S–2S frequency (Mu-MASS) would test the relation without that theory.
 
+The Borel sums in the probe were first computed by quadrature. They are now a closed form in the poles of the Padé approximant and
+the exponential integral, in ball arithmetic; every printed digit agrees with the first calculation.
+
 ## Two remarks on the modules merged earlier
 
 - Four modules had bounds on the measured gap (211 and 212 in units of 10⁻⁹) as theorem hypotheses:

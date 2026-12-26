@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 
-from flint import acb, arb, arb_mat, ctx  # noqa: E402
+from flint import acb, acb_poly, arb, arb_mat, ctx  # noqa: E402
 from mpmath import mp, mpc, mpf  # noqa: E402
 import mpmath as mm  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
@@ -38,7 +38,7 @@ def kashaev(n):
 
 def coefficients():
     """phi(hbar) = 1 + b_1 hbar + ...: exact values of Kashaev's invariant, linear solve in 2 pi/N."""
-    ctx.dps, mp.dps = 1500, 80
+    ctx.dps = 1500
     vol = 2 * (acb(0, 1) * arb.pi() / 3).exp().polylog(2).imag
     ns = [2000 + 30 * j for j in range(K)]
     rows, rhs = [], []
@@ -55,7 +55,6 @@ def coefficients():
 
 def main() -> int:
     b = coefficients()
-    mp.dps = 80
     r72 = 72 * mm.sqrt(3)
     print("coefficients minus exact b_1, b_2, b_3 (relative):",
           *[mm.nstr(b[i] / e - 1, 3) for i, e in ((1, 11 / r72), (2, mpf(697) / 2 / r72**2), (3, mpf(724351) / 30 / r72**3))])
@@ -63,20 +62,29 @@ def main() -> int:
     m = (K - 2) // 2
     pa, qa = mm.pade([b[n + 1] / mm.factorial(n) for n in range(2 * m + 1)], m, m)
     pa, qa = pa[::-1], qa[::-1]
-    rot = mm.expj(mpf("0.35"))
+    ctx.dps = 900
+    pb, qb = [acb_poly([arb(mm.nstr(c, 80)).mid() for c in reversed(p)]) for p in (pa, qa)]
+    # Borel transform = lead + sum res/(z - z_i), with certified enclosures of the poles z_i.
+    poles = [(z, pb(z) / qb.derivative()(z)) for z in qb.roots(tol=arb("1e-400"), maxprec=20000)]
+    lead = pb[m] / qb[m]
 
     def phi(h, d=0):
-        """Borel-Pade sum of phi (d=0) or phi' (d=1). h > 0: median, the real part of one lateral sum. h < 0: no singularity on the ray."""
-        if h < 0:
-            g = [mm.quad(lambda u: mm.exp(u / h) * (-u / h**2 if d else 1) * mm.polyval(pa, -u) / mm.polyval(qa, -u),
-                         [0] + [-h * c for c in (3, 8, 16, 30, 50, 80, 130, 200)])]
-            return (0 if d else 1) - g[0]
-
-        def f(u):
-            z = u * rot
-            return mm.exp(-z / h) * (z / h**2 if d else 1) * mm.polyval(pa, z) / mm.polyval(qa, z) * rot
-        cuts = [0] + [h * c for c in (3, 8, 16, 30, 50, 80, 130, 200)]
-        return (0 if d else 1) + mm.re(mm.quad(f, cuts))
+        """Borel-Pade sum of phi (d=0) or phi' (d=1). h > 0: median, the real part of one lateral sum (ray at angle 0.35). h < 0: no singularity on the ray.
+        Closed form in the poles of the Pade approximant and the exponential integral, in ball arithmetic."""
+        old, ctx.dps = ctx.dps, 900
+        x = arb(mm.nstr(h, 90)).mid()
+        total = lead if d else lead * x
+        for z, res in poles:
+            # int_0^oo e^{-u/h} du/(u - z) = F(z/h), F(y) = e^{-y} E_1(-y) = U(1, 1, -y), F' = -F - 1/y
+            y = z / x
+            v = (-y).hypgeom_u(1, 1)
+            if h > 0 and z.imag > 0 and z.real > 0 and z.arg() < arb("0.35"):
+                v -= 2 * acb(0, 1) * arb.pi() * (-y).exp()  # pole between the real axis and the ray
+            total += res * (y / x * (v + 1 / y) if d else v)
+        out = mpf(total.real.str(80, radius=False))
+        assert total.real.rad() < arb("1e-45"), total
+        ctx.dps = old
+        return (0 if d else 1) + out
 
     def phi0(h):
         """Trivial connection, 1 + hbar^2 + (47/12) hbar^4 (arXiv:2111.04763 eq. 29 at i*hbar)."""
@@ -160,4 +168,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with mm.workdps(80):
+        raise SystemExit(main())
