@@ -2,8 +2,9 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringUniqueTheta
-import QOU.MathlibExt.RiemannHurwitz.BringFixedPointTypes
+import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
 import MathlibExt.NormalizerQuotient
+import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.ExistsQuotientSurface
 
 set_option autoImplicit false
 
@@ -40,11 +41,12 @@ The biholomorphic maps are the permutations `π` of the coordinates of `ℙ⁴`.
 | (12345)      |         24 | C₄             | 4, with stabiliser of order 5 |                     0 |
 
 The points with a stabiliser of order 2, 4 and 5 are the midpoints of the edges, the vertices and the centres of the faces of the
-tessellation. The genus is that of the field of the meromorphic functions that `π` leaves invariant: the formula of Riemann and Roch
-holds in this field with the given number.
+tessellation. The quotient is a compact Riemann surface `Y` with a holomorphic projection `q`, whose fibres are the orbits of `π`. The
+meromorphic functions on `Y` are the ones on `X` that `π` leaves invariant, and the genus is that of `Y`: the formula of Riemann and Roch
+holds on `Y` with the given number.
 
-Cited result: s40879-023-00706-0#proposition:4.1 (part; missing: the quotient as a Riemann surface; here it is given by its field of
-functions. For the type of order 6 the genus is 1, and the source has 0) -/
+Cited result: s40879-023-00706-0#proposition:4.1 (the table of the source has the genus 0 for the type (123)(45). This is a misprint: the
+genus is 1, and in Section 4.2 of the source this quotient is an elliptic curve) -/
 theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm (Fin 5) ≃* biholo X.X)
     (Ψ : biholo X.X ≃* (MeroFun X.X ≃ₐ[ℂ] MeroFun X.X)), IsEmbedding F ∧
     (∀ v : Fin 5 → ℂ, v ≠ 0 → ((∀ P ∈ bringEqs, eval v P = 0) ↔ ∃ x, ∃ c : ℂ, c ≠ 0 ∧ v = c • F x x)) ∧
@@ -56,8 +58,11 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
       (fixedBy X.X (Φ π)).Finite ∧ (fixedBy X.X (Φ π)).ncard = r.2.2.1 ∧
       (∀ p : X.X, Φ π • p = p → Nat.card (stabilizer (biholo X.X) p) = r.2.2.2.1) ∧
       IsQuotientGenus ℂ (Subgroup.zpowers (Ψ (Φ π))) 4 r.2.2.2.2 ∧
-      ∃ W : curvePoints ℂ (FixedPoints.intermediateField (Subgroup.zpowers (Ψ (Φ π))) : IntermediateField ℂ (MeroFun X.X)) →₀ ℤ,
-        IsCanonicalDivisor ℂ r.2.2.2.2 W) ∧
+      ∃ (Y : CompactRiemannSurface) (q : X.X → Y.X) (Θ : MeroFun Y.X →ₐ[ℂ] MeroFun X.X), MDifferentiable 𝓘(ℂ) 𝓘(ℂ) q ∧
+        Function.Surjective q ∧ (∀ p p', q p = q p' ↔ p ∈ orbit (Subgroup.zpowers (Φ π)) p') ∧
+        (∀ f, f ∈ Set.range Θ ↔ Ψ (Φ π) f = f) ∧
+        (∀ p f, f ≠ 0 → MeroFun.ordAt p (Θ f) = Nat.card (stabilizer (Subgroup.zpowers (Φ π)) p) * MeroFun.ordAt (q p) f) ∧
+        ∃ W : Y.X →₀ ℤ, IsCanonical r.2.2.2.2 W) ∧
     ∀ π,
       (π.cycleType = {2} → Nonempty (NormalizerQuotient.Quot (Φ π) ≃* Perm (Fin 3))) ∧
       (π.cycleType = {3} → Nonempty (NormalizerQuotient.Quot (Φ π) ≃* Multiplicative (ZMod 2 × ZMod 2))) ∧
@@ -76,6 +81,21 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
       rw [h0, zero_div]; exact isAlgebraic_zero)
   have hord : ∀ (φ : biholo X.X) p f, MeroFun.ordAt (φ • p) (Ψ φ f) = MeroFun.ordAt p f := fun φ p f => by
     rw [← hpt, ← hpt, h, smul_apply, AlgEquiv.symm_apply_apply]
+  have hsurf : ∀ (H : Subgroup (biholo X.X)) [Finite H] {g' : ℕ}, IsQuotientGenus ℂ (H.map Ψ.toMonoidHom) 4 g' →
+      ∃ (Y : CompactRiemannSurface) (q : X.X → Y.X) (Θ : MeroFun Y.X →ₐ[ℂ] MeroFun X.X), MDifferentiable 𝓘(ℂ) 𝓘(ℂ) q ∧
+        Function.Surjective q ∧ (∀ p p', q p = q p' ↔ p ∈ orbit H p') ∧ (∀ f, f ∈ Set.range Θ ↔ ∀ φ ∈ H, Ψ φ f = f) ∧
+        (∀ p f, f ≠ 0 → MeroFun.ordAt p (Θ f) = Nat.card (stabilizer H p) * MeroFun.ordAt (q p) f) ∧
+        ∃ W : Y.X →₀ ℤ, IsCanonical g' W := fun H _ g' hq => by
+    have h2 : (2 : ℂ) ≠ 0 := two_ne_zero
+    have h5 : (5 : ℂ) ≠ 0 := by norm_num
+    haveI : NeZero ((5 : ℕ) : ℂ) := ⟨by exact_mod_cast h5⟩
+    obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ 5 := by
+      obtain ⟨ζ, hr⟩ := IsAlgClosed.exists_root (Polynomial.cyclotomic 5 ℂ) (by rw [Polynomial.degree_cyclotomic]; decide)
+      exact ⟨ζ, Polynomial.isRoot_cyclotomic_iff.1 hr⟩
+    obtain ⟨x, t, hm, -⟩ := hz.exists_model hζ h2 h5
+    obtain ⟨_, _, _, _, _, _, _, rfl, hg, -⟩ := hm.exists_functionField hζ h2 h5
+    exact RiemannSurfaceQuotient.exists_quotient_surface X hpt h H (hg.symm ▸ hq)
+  haveI : Finite (biholo X.X) := Finite.of_equiv _ (φ.trans Ψ.symm).toEquiv
   refine ⟨F, φ.trans Ψ.symm, Ψ, hF, hI, fun π p => ?_, hord, fun π r hr hπ => ?_, fun π => ?_⟩
   · set q := (φ.trans Ψ.symm) π • p
     have hn : ∀ p, IsNormVal (MeroFun.ordAt p) := fun p => by rw [← hpt]; exact (pt p).2.1
@@ -95,11 +115,11 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
         ({3, 2}, 0, 0, 1), ({5}, 4, 5, 0)] : List (Multiset ℕ × ℕ × ℕ × ℕ)) := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
       rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
-    obtain ⟨h4, h5, h6, h7, h8⟩ := h2 π _ hm' hπ
+    obtain ⟨h4, h5, h6, h7⟩ := h2 π _ hm' hπ
     have e : Ψ ((φ.trans Ψ.symm) π) = φ π := by rw [MulEquiv.trans_apply, Ψ.apply_symm_apply]
     have hfix : ∀ p, (φ.trans Ψ.symm) π • p = p ↔ φ π • pt p = pt p := fun p => by
       rw [← e, ← h, pt.injective.eq_iff]
-    refine ⟨?_, ?_, ?_, fun p hp => ?_, e.symm ▸ h7, e.symm ▸ h8⟩
+    refine ⟨?_, ?_, ?_, fun p hp => ?_, e.symm ▸ h7, ?_⟩
     · refine Eq.trans ?_ (PermFive.class_table π _ hm hπ)
       rw [← Set.ncard_image_of_injective {τ | IsConj π τ} (φ.trans Ψ.symm).injective]
       congr 1
@@ -115,6 +135,14 @@ theorem bring_fixed_points : ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm 
       exact Nat.card_congr (Ψ.toEquiv.subtypeEquiv fun ψ => by
         rw [mem_stabilizer_iff, mem_stabilizer_iff]
         exact ⟨fun h9 => (h ψ p).symm.trans (congrArg pt h9), fun h9 => pt.injective ((h ψ p).trans h9)⟩)
+    · obtain ⟨Y, q, Θ, i1, i2, i3, i4, i5, i6⟩ := hsurf (Subgroup.zpowers ((φ.trans Ψ.symm) π)) (g' := r.2.2.2.2) (by
+        rw [MonoidHom.map_zpowers]
+        exact e.symm ▸ h7)
+      refine ⟨Y, q, Θ, i1, i2, i3, fun f => (i4 f).trans ⟨fun h9 => h9 _ (Subgroup.mem_zpowers _), fun h9 ψ hψ => ?_⟩, i5, i6⟩
+      obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.1 hψ
+      have h10 : Ψ ((φ.trans Ψ.symm) π) ∈ stabilizer (MeroFun X.X ≃ₐ[ℂ] MeroFun X.X) f := h9
+      rw [map_zpow]
+      exact Subgroup.zpow_mem _ h10 n
   · obtain ⟨e⟩ := NormalizerQuotient.nonempty_equiv_map (φ.trans Ψ.symm) π
     obtain ⟨a, b, c, d, f, g⟩ := PermFive.normalizer_table π
     exact ⟨fun h => (a h).map e.symm.trans, fun h => (b h).map e.symm.trans, fun h => (c h).map e.symm.trans,
