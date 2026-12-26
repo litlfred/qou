@@ -1,0 +1,12 @@
+[PASS] P1 window torus links: got [(2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 3), (3, 4), (4, 4)], expected [(2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (3, 3), (3, 4), (4, 4)]
+[PASS] P2 genus-3 third carriers: got [(2, 7), (2, 8), (3, 4), (4, 4)], expected [(2, 7), (2, 8), (3, 4), (4, 4)]
+[PASS] P2 doublet carriers and N: got {'T(2,8)': 1, 'T(4,4)': 2}, expected {'T(2,8)': 1, 'T(4,4)': 2}
+[PASS] P3 multiplicity reading solutions: got [(1, 1, 1)], expected [(1, 1, 1)]
+[PASS] P3 set reading admits nH = 2: got True, expected True
+[PASS] P4 count-free maximiser: got ((3, 3), 4414), expected ((3, 3), 4414)
+[PASS] P4 (3,2,1) total: got 2576, expected 2576
+[PASS] P5 states with weak count 1 and 6Y=+3: got 2, expected 2
+[PASS] P5 states with weak count 1 and 6Y=-3: got 2, expected 2
+[PASS] P5 doublet multiplicities by 6Y: got {-3: 1, -1: 3, 1: 3, 3: 1}, expected {-3: 1, -1: 3, 1: 3, 3: 1}
+[PASS] P5 6Y=+3 doublet is colour singlet: got True, expected True
+11 / 11 as preregistered
