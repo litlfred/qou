@@ -111,3 +111,6 @@ What this says about the paper (nothing changed yet):
 2026-12-23, thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): PR #17753 merged (local cohomology at z = 1, two placeholder carriers retired). PR #17804 is with the merge steward: it replaces the UnitParticleState carrier by the proved principal part of 1/log_q z. Weak carriers that remain: DescartesSchurWeyl, DescartesBraidRep, BriggsKleinChart, TorusKnotRep.
 
 2026-12-23: PR #17804 merged (1660e970c0f2): principal part of 1/log_q z proved, UnitParticleState carrier replaced.
+
+## 2026-12-26 complement (thread "Audit Dirac operator usage across compute and Lean", session_0151ZZJyonfKuSN3javurozQ)
+Found after the fact that step 6 (PR #17097, BringSiegelFixedLine) already closed the Siegel-side statement. Branch claude/project-thread-ai9aeg head 01176e7f95 holds a complement, MathlibExt/BringPeriodMatrixLine.lean, not a PR (owner card first): it maps the complex-structure side of #14927 onto that line. Each S₅-invariant complex structure u(f) on the hyperboloid bringQ f = 4 has period matrix τ(f)·C, τ(f) = (i − (2f₀ + f₂ + f₃))/(5(f₀ − f₁)); positive sheet ⇔ f₀ − f₁ > 0 ⇔ Im τ > 0; every τ arises. Different integer symplectic basis (built from the idempotent M₂ of the commutant). lean-direct exit 0, sorry-free, standard axioms.
