@@ -5068,6 +5068,7 @@ import QOU.StandardModel.GaugeSelfCouplingValue
 import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
+import QOU.StandardModel.GmoNonetEpsilonSize
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
