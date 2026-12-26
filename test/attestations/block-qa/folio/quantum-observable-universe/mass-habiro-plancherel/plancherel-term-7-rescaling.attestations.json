@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
         "evidence": "R18 small fix: plancherel-term-7-rescaling.md remark, 'rests on two results on main' -> 'rests on two results' (process wording 'on main' in paper prose, §4d). Otherwise the new Remark matches the Lean: residueIdentity (plancherel-term-7-rescaling.lean) is the identity at one x; alpha=1/W via alpha_forced under rescaling T->cT; one-signed failure via no_alpha_of_one_sign; n=5 via two_deep_n5; n>=5 extension (a((n-1,1))=C(n-1,2)>=6) and x=1 one-signedness are stated as prose steps outside the formal statement; n=4 trivial case correct; x=1 reading log W = W^-1 sum w log w correct. Remark states the claim and refutation with no construction history. Lean recompiled, axioms propext/Classical.choice/Quot.sound. Needs re-review of the one-word change."
+      },
+      {
+        "field_hash": {
+          "md": "f5354cb9e3eb",
+          "ts": "d89478c73419",
+          "lean": "60022effefd3",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R19-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "8536c55c598b996258ec8fae64338894a02c376b",
+        "evidence": "R19 re-review at 1d16c75893: R18 edit 'rests on two results on main' -> 'rests on two results' is accurate (process wording only; both results exist: MolienSymmetrisingTrace.lean:74 ocneanuWeight_zero_eq_molienWeight, prop:molien-weight-probability). Remark still matches plancherel-term-7-rescaling.lean (alpha_forced:81, residueIdentity_iff:102, no_alpha_of_one_sign:139, two_deep_n5:176, plancherel_term_7_rescaling:200); x=1 step flagged as prose outside the formal statement. Recompiled (Mathlib-only), axioms propext/Classical.choice/Quot.sound."
       }
     ]
   }
