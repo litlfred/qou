@@ -89,4 +89,4 @@ the grouping is not the split of $\Phi^{\mathrm{trans}}$ itself.  The $e^-$ grou
 $\mathrm{Li}_2(q^{-2})/\hbar_q^2 \approx 111.9$.
 
 **Witness**: computed from $\mathrm{Li}_2(q^{-2})$ grouping
-at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps).
+at $q_0 = 1.109978582751381\ldots$ (proton pin); the values shown are the same at the muon pin to the digits given.
