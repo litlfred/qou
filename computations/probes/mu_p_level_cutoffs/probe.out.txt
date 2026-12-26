@@ -1,0 +1,15 @@
+cutoff                            N  loss, degree       /gap  loss, square       /gap
+1 block energies of H_3           3     9.486e-01   4.50e+06     9.278e-01   4.40e+06
+2 lepton ladder                   3     9.486e-01   4.50e+06     9.278e-01   4.40e+06
+3 genus ideal u^5                 5     8.875e-01   4.21e+06     8.348e-01   3.96e+06
+4 RT level 4                      5     8.875e-01   4.21e+06     8.348e-01   3.96e+06
+5 torus knots m+n<=9              9     7.397e-01   3.51e+06     6.291e-01   2.98e+06
+6 RT level 9                     10     7.013e-01   3.32e+06     5.804e-01   2.75e+06
+7 steps per Planck time          10     7.013e-01   3.32e+06     5.804e-01   2.75e+06
+7 steps per Planck time          11     6.632e-01   3.14e+06     5.340e-01   2.53e+06
+8 smallest term, 2Vol/log q      38     9.039e-02   4.28e+05     3.758e-02   1.78e+05
+9 matched root, 2pi/log q        60     1.327e-02   6.29e+04     3.817e-03   1.81e+04
+9 matched root, 2pi/log q        61     1.212e-02   5.75e+04     3.439e-03   1.63e+04
+10 Planck length                493     2.278e-21   1.08e-14     9.140e-23   4.33e-16
+
+Proton: same share times 1 + 12/m_p = 1.00654

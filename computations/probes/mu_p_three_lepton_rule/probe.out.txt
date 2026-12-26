@@ -1,0 +1,28 @@
+measured: tau/e 3477.23  tau/mu 16.817037674221588
+A  electron value 0 for every k and n, since Vol = 0; 1 is needed
+A  k fixed by the muon, any n                              tau/e       304.48  tau/mu    1.4726  fails 
+B  k fixed by the muon, any n                              tau/e       304.01  tau/mu    1.4703  fails 
+B' upper bound, r(tau) <= 2 r(mu)                          tau/e       412.54  tau/mu    1.9952  fails 
+B with k = 1, n = 2 on the muon: 207.76832637067386 against 206.7682827
+C  n = 2 for the tau                                       tau/e       304.48  tau/mu    1.4726  fails 
+C  n = 3 for the tau                                       tau/e      3073.00  tau/mu   14.8621  fails 
+C  n = 4 for the tau                                       tau/e     31014.82  tau/mu  149.9980  fails 
+D  needed log tau/log mu in (1.529, 1.530): True
+D  volume ratio 1.4725577624972856
+D  log stretch ratio in (1.627, 1.629): True
+D  log(tr/2) ratio in (2.259, 2.261): True
+E  muon connector has exponent sum 0, so F(mu) = 1
+F  characters of the muon connector over dimensions: [1.0, 1.0, 0.521853104266261] so F(mu) <= 1
+G  word, z = -4.80770                                      tau/e       421.53  tau/mu    2.0387  fails 
+G    with the framing factor                               tau/e       439.86  tau/mu    2.1273  fails 
+G    with the inverse framing factor                       tau/e       403.96  tau/mu    1.9537  fails 
+G  word, z = -0.00106                                      tau/e       224.42  tau/mu    1.0854  fails 
+G    with the framing factor                               tau/e     44469.59  tau/mu  215.0697  fails 
+G    with the inverse framing factor                       tau/e         1.13  tau/mu    0.0055  fails 
+G  connector, z = 14.48435                                 tau/e       218.79  tau/mu    1.0581  fails 
+G    with the framing factor                               tau/e       215.63  tau/mu    1.0429  fails 
+G    with the inverse framing factor                       tau/e       221.99  tau/mu    1.0736  fails 
+G  connector, z = -14.27529                                tau/e       212.78  tau/mu    1.0291  fails 
+G    with the framing factor                               tau/e       215.89  tau/mu    1.0441  fails 
+G    with the inverse framing factor                       tau/e       209.71  tau/mu    1.0142  fails 
+remainder F - Vol/hbar^2, in m_e, at the proton pin: electron 1; muon -4.3670673864819746e-05 ; tau 3172.751695964292 against a leading term of 304.478304035708
