@@ -9,7 +9,7 @@ tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-26T16:22:57Z
+updated_at: 2026-12-26T22:26:51Z
 parent: qou-0uga
 ---
 
@@ -37,3 +37,5 @@ Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and
 Top level of the register worked through: PR 18345 (N20 and the dependency links of N64, N69) and the PR for issue 18371 (N18, N26, N28, N34, N43, N47, N64, N69 narrowed; N70 becomes a definition). After both: 15 active, seven at the top level (N18, N20, N26, N28, N34, N43, N47). Follow-up not started: the massless Green function on the A4* lattice (N64) from LatticeGreen.existsUnique_green, now on main.
 
 - 2026-12-26T16:22Z (thread "Narrow the open N-table derivation gaps"): PR #18345 (N20) merged 2026-12-24. PR #20033 (draft, issue #18371) carries the proofs for the top-level rows and one narrowing sentence per row; no count changes. Open owner card: N70 as a definition or a choice. Draft text for the definition: /mnt/project-files/n-table-gaps-2026-12-23/n70-definition/.
+
+- 2026-12-26T22:26Z (thread "Narrow the open N-table derivation gaps"): owner tapped "Merge it" for PR #20033 (ready, waits for the merge manager), "Add clause, retire N63" and "Make it a definition" (N70). Issue #20191 carries both; count 15 to 13. Patch on top of #20033: /mnt/project-files/n-table-gaps-2026-12-23/n63-n70-pr/.
