@@ -43,7 +43,7 @@ theorem continuous_kzHeckeRep_σ (c : ℂ) (j : Fin m) :
   have hc : Continuous (fun t : ℝ => kzScale c t • ((kzBraidRep permRep (kappa t) c (σ j) :
       (Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) ℂ)ˣ) :
         Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) ℂ)) := by
-    refine Continuous.smul ?_ hk
+    refine Continuous.fun_smul ?_ hk
     exact Complex.continuous_exp.comp
       (((continuous_const.mul continuous_kappa).mul continuous_const).mul continuous_const)
   simpa only [kzHeckeRep_σ] using hc

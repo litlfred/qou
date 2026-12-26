@@ -56,7 +56,9 @@ theorem Φ_mul (A B A' B' : R) (hA : NonResonant A) (hB : NonResonant B) (hA' : 
   have hc' := boundedOn_kz_solution B' A' _ (H0_zero _ _ hB') (H0_gauge _ _ hB')
   have hexp {X Y : R} (h : Commute X Y) (t : ℝ) : tpow (X + Y) t = tpow X t * tpow Y t := by
     simp only [tpow, smul_add]
-    exact NormedSpace.exp_add_of_commute ((h.smul_left _).smul_right _)
+    exact NormedSpace.exp_add_of_commute_of_mem_ball (𝕂 := ℂ) ((h.smul_left _).smul_right _)
+      (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
+      (by rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _)
   have cΦA : Commute B' (Φ A B hA hB) := commute_phiKZ A B B' _ _ _ _ _ _ cAB.symm cBB.symm b0 b1
   have cΦH (j) : Commute (H0 B' A' hB' j) (Φ A B hA hB) :=
     commute_phiKZ A B _ _ _ _ _ _ _ (commute_H0 hB' cAB cAA j).symm (b1' j).symm

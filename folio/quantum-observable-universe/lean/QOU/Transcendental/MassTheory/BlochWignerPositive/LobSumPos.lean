@@ -37,6 +37,7 @@ theorem lob_sum_pos {α β : ℝ} (hβ0 : 0 < β) (hβπ : β < π) (hα0 : 0 < 
       ((hasDerivAt_id x).add_const β)
     have := (h1.add_const (Lob β)).sub h2
     convert this using 1
+    all_goals try (funext w; rfl)
     simp
   have hsx : ∀ x, 0 < x → x < π - β → 0 < Real.sin x ∧ 0 < Real.sin (x + β) := fun x hx0 hx =>
     ⟨Real.sin_pos_of_pos_of_lt_pi hx0 (by linarith),

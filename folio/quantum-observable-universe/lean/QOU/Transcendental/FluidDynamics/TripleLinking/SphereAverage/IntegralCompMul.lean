@@ -35,6 +35,7 @@ theorem integral_comp_mul {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
     have he : ∀ t, HasDerivAt e (a * e t) t := fun t => by
       have := ((hasDerivAt_cos t).smul_const (1 : ℍ[ℝ])).add ((hasDerivAt_sin t).smul_const a)
       convert this using 1
+      all_goals try (funext w; rfl)
       simp only [e, circ, mul_add, mul_smul_comm, mul_one, ha2, smul_neg, neg_smul]; abel
     have hd : ∀ x t, HasDerivAt (fun t => K (f x * (e t * u)) * volPull f x) (fderiv ℝ K (f x * (e t * u)) (f x * a * (e t * u)) * volPull f x) t := fun x t => by
       have h2 : HasDerivAt (fun t => f x * (e t * u)) (f x * a * (e t * u)) t := by
@@ -48,7 +49,7 @@ theorem integral_comp_mul {f : E3 → ℍ[ℝ]} (hf : ContDiff ℝ 2 f) (p : IsP
       exact (((hK.continuous_fderiv one_ne_zero).comp c1).clm_apply c2).mul (cv.comp continuous_snd)
     have z : ∀ t, ∫ x in Icc (0 : E3) 1, fderiv ℝ K (f x * (e t * u)) (f x * a * (e t * u)) * volPull f x = 0 := fun t => by
       have hH : ContDiff ℝ 1 fun y => K (y * (e t * u)) := hK.comp (contDiff_id.mul contDiff_const)
-      rw [← integral_field_zero hf p h1 hH ha]
+      refine Eq.trans ?_ (integral_field_zero hf p h1 hH ha)
       congr 1; ext x
       have h3 : HasFDerivAt (fun y : ℍ[ℝ] => y * (e t * u)) ((ContinuousLinearMap.mul ℝ ℍ[ℝ]).flip (e t * u)) (f x) :=
         ((ContinuousLinearMap.mul ℝ ℍ[ℝ]).flip (e t * u)).hasFDerivAt

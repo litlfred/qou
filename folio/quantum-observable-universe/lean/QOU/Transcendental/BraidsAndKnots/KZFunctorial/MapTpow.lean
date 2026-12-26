@@ -23,7 +23,7 @@ omit [CompleteSpace S] in
 theorem map_tpow (f : R →ₐ[ℂ] S) (hf : Continuous f) (A : R) (t : ℝ) :
     f (tpow A t) = tpow (f A) t := by
   unfold tpow
-  rw [NormedSpace.map_exp ℝ f hf, map_real_smul f hf]
+  rw [NormedSpace.map_exp f hf, map_real_smul f hf]
 
 
 end QOU.KZ.KZFunctorial

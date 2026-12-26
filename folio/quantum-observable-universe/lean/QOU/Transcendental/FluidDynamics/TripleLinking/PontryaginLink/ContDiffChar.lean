@@ -31,7 +31,7 @@ variable (L : Link3)
 lemma contDiff_char : ContDiff ℝ 1 L.char := by
   have c := contDiff_confF (proj_contDiff 0 L.hX) (proj_contDiff 1 L.hY) (proj_contDiff 2 L.hZ)
   refine contDiff_iff_contDiffAt.2 fun x => ?_
-  exact (((contDiffAt_nrm (L.confF_ne x)).comp x c.contDiffAt).inv (nrm_ne (L.confF_ne x))).smul c.contDiffAt
+  exact (((contDiffAt_nrm (L.confF_ne x)).comp x c.contDiffAt).inv (by exact nrm_ne (L.confF_ne x))).smul c.contDiffAt
 
 end Link3
 

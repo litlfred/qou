@@ -33,7 +33,7 @@ theorem integral_curl {B C : S3 → T3} (hB : CDiff 1 B) (hC : CDiff 1 C) :
     have : curl X = fun y => ∑ a, cross (bas a) (D X y (bas a)) - (2 : ℝ) • X y := funext (curl_eq X)
     rw [this]
     exact (continuous_finset_sum _ fun a _ => continuous_crossC continuous_const
-      (h.continuous_D.comp (continuous_id.prodMk continuous_const))).sub (h.continuous.const_smul 2)
+      (h.continuous_D.comp (continuous_id.prodMk continuous_const))).sub (h.continuous.fun_const_smul 2)
   rw [← sub_eq_zero, ← integral_sub (integrable_of_continuous (hC.continuous.inner (cc hB)))
     (integrable_of_continuous ((cc hC).inner hB.continuous)), ← integral_div (hB.crossC hC)]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)

@@ -21,6 +21,6 @@ theorem map_eπ {R S : Type u} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpa
     [NormedRing S] [NormedAlgebra ℂ S] [CompleteSpace S] (f : R →ₐ[ℂ] S) (hf : Continuous f)
     (A : R) : f (eπ A) = eπ (f A) := by
   unfold eπ
-  rw [NormedSpace.map_exp ℂ f hf, map_smul]
+  rw [NormedSpace.map_exp f hf, map_smul]
 
 end QOU.KZ.AssociatorLaws

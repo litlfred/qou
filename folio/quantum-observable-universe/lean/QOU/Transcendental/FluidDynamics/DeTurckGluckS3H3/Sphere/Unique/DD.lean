@@ -53,7 +53,8 @@ lemma D_D {V : S3 → E} (h : CDiff 2 V) (i j : Fin 3) (y : S3) :
       · exact ((((c 2).neg.mul_const (bas j 0)).add ((c 1).mul_const (bas j 1))).add ((c 0).mul_const (bas j 2))).congr_of_eventuallyEq
           (Eventually.of_forall fun s => by simp [frame]) |>.congr_deriv (by simp [frame]; ring)
     have := h2.clm_apply h3
-    simpa only [mul_flow_zero] using this
+    simp only [mul_flow_zero] at this
+    exact this
   have hs := (hat.isSymmSndFDerivAt (by simp)).eq (frame y.v (bas i)) (frame y.v (bas j))
   rw [key i j, key j i, hs, add_sub_add_left_eq_sub, ← map_sub, frame_frame, map_smul, map_smul]
   rfl
