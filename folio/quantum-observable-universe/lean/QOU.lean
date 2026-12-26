@@ -1030,6 +1030,7 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
@@ -2300,6 +2301,7 @@ import QOU.Core.AngledGluingCorner
 import QOU.Core.AngledGluingPenner
 import QOU.Core.AngledGluingPotential
 import QOU.Core.AngledGluingScaling
+import QOU.Core.AngledGluingSpan
 import QOU.Core.AngledGluingSymplectic
 import QOU.Core.AngledGluingTangent
 import QOU.Core.AngledGluingWalk
@@ -7129,6 +7131,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CrossFace
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CuspUnit
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DeckFace
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.DevelopedCover
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryEq
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometryLinear
@@ -7141,9 +7144,12 @@ import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.QuotientVolume
 import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeOfArg
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeTriangle
 import QOU.Transcendental.HyperbolicVolume.Angled.SideRatio
 import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle
+import QOU.Transcendental.HyperbolicVolume.Angled.SpanEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Statement
 import QOU.Transcendental.HyperbolicVolume.Angled.TriangleCloses
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket

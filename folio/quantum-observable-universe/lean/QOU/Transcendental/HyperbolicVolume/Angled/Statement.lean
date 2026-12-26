@@ -21,12 +21,11 @@ Together they give Theorem 1.2 of the source.
   that satisfies the hypotheses of Poincaré's theorem, `PlacedIdealGluing.Conditions`. By
   `gluedTets_isHyperbolic` the glued space is then complete hyperbolic of finite volume.
 * The source asks `H(σ) = 0` for simple closed curves `σ` that span the homology of each cusp
-  torus. Here `exp H(σ) = 1` for every closed normal curve. Given the edge equations, `exp H` is a
-  homomorphism on the fundamental group of the torus, so it is trivial if it is on a basis, and
-  the source's proof uses only this.
+  torus. Here `exp H(σ) = 1` for every closed normal curve. Given the edge equations, the two are
+  equivalent for closed normal curves: `completenessEquations_iff_exists_spans`.
 
 These are statements, not proofs. The two results with the hyperbolic structure itself in place of the
-placement are `isCritical_iff_exists_cover` and `exists_atlas_complete_iff`, in `Angled/Metric`.
+placement are `isCritical_iff_exists_cover` and `futer_gueritaud_proposition_2_5`, in `Angled/Metric`.
 
 -- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, From angled triangulations to hyperbolic
 --   structures, Definition 2.4, Proposition 2.5, Theorem 1.2.
@@ -72,7 +71,8 @@ def VolumeMaximization : Prop :=
 
 /-- **Futer–Guéritaud, Proposition 2.5**, the completeness criterion.
 Cited result: angled-survey#proposition:2.5 (part; missing: the metric that the edge equations
-alone give; the whole proposition is `exists_atlas_complete_iff`) -/
+alone give; the whole proposition is
+`futer_gueritaud_proposition_2_5`) -/
 def GluingEquations : Prop :=
   ∀ (n : ℕ) [NeZero n] (G : Gluing n), G.WellFormed →
     (∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j) →

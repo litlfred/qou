@@ -30,7 +30,8 @@ open QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 of ideal tetrahedra solve the edge equations. Then the glued tetrahedra without their vertices have a
 hyperbolic structure `A`, in whose charts each simplex is an ideal tetrahedron with the angles given by
 `p`; and `A` is complete if and only if the shapes solve the completeness equations.
-Cited result: angled-survey#proposition:2.5 -/
+Cited result: angled-survey#proposition:2.5 (part; missing: shapes that are not given by angles, and the
+completeness equations on spanning curves; both are in `futer_gueritaud_proposition_2_5`) -/
 theorem exists_atlas_complete_iff {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     (hr : NoReversedEdge G) {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p)

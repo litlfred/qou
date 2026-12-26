@@ -25,7 +25,8 @@ faces, have a hyperbolic structure in whose charts each tetrahedron is its ideal
 The structure is complete, that is, its developing map is a bijection to `ℍ³`, exactly when the shapes
 solve the completeness equations.
 Cited result: angled-survey#proposition:2.5 (part; missing: when this structure is complete; the
-whole proposition is `exists_atlas_complete_iff`) -/
+whole proposition is
+`futer_gueritaud_proposition_2_5`) -/
 theorem exists_hyperbolicAtlas {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     (hr : NoReversedEdge G) {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p)
