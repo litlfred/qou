@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/quantum-integers-vanish-only-at-roots-of-unity",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/quantum-integers-vanish-only-at-roots-of-unity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b36f3eb2e196",
+          "ts": "867126112a4d",
+          "lean": "fc9fedebbc16",
+          "lean_statement": "77ba71e5d9ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1-4 match the four Section 3 theorems, edge cases included."
+      }
+    ]
+  }
+}

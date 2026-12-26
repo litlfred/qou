@@ -23,6 +23,7 @@ labelled as one.
 | 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 | 2026-12-25 | table A −1 | N20 retired into the cited exclusion premise (PR 18966). Active mass-tower choices: N18 only (register: 10 active in all) |
 | 2026-12-25 (evening) | table A +1 | N20 reopened in the register (15:55Z), so the morning's −1 is undone. Active mass-tower choices: N18, N20 (register: 16 active in all). Also U-bond and U-mb annotated from PRs 19233 and 19489, and issue 18668 closed as done by PR 18669 (section below) |
+| 2026-12-26 | table B −1 | U-mes ruled: keep the mass identity, record the labelled trace as the separator (owner card 07:43Z) |
 
 ## A. Named choices of the mass tower
 
@@ -50,7 +51,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
-| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **separated, not adopted (2026-12-19).** The labelled trace def:labelled-mass-trace (named conditional N30) separates all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). What stays open is core-definition class: no row uses the labelled mass, and making it the mass identity needs the owner's tap (§5, qou-wp3y follow-on) | this thread |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **ruled (owner card 2026-12-26 07:43Z, "Keep mass identity, record separator"): closed as a recorded limit.** `def:mass-identity` is unchanged. The labelled trace def:labelled-mass-trace stays a named conditional beside it and is the recorded separator of all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). No row uses the labelled mass | this thread |
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
@@ -1076,3 +1077,42 @@ production keeps it is left to the derived-terms work and the owner's card.
 Also checked: issue 18668 (pair term split into its disconnected and connected parts) was done by PR 18669,
 which reached main through PR 18632. The disconnected (M − 1)Σg part carries the A² growth, and the
 heavy-nucleus gap sits in the bond term and its scale. The issue is now closed.
+
+## N18 and N20 share one premise (2026-12-26)
+
+PR 19844 (`computations/probes/n18_braided_fock_levels/`, preregistered) and the note
+`docs/audits/2026-12-26-n18-n20-one-level-premise.md`. The joint factor ∏(1 + xK_m) that N18's slot clause
+uses, and the product of exterior factors that route 2 of reopened N20 needs, both require that
+distinct levels of a slot exchange by a scalar flip. With the slot module's own braiding the braided
+exclusion algebra of the Verma slot M(−1) allows at most two occupied levels (exact to depth 12), and
+that model is positive too, so the premise is not supplied. With a scalar flip the subset basis and the
+joint factor follow over any commutative ring (Lean on branch `claude/n18-skew-exterior-levels-lean`,
+waiting on the owner's card). No count change: N18 and N20 stay open, now with one shared premise named.
+
+## U-mb, many-body coupler: re-measured, and literature (2026-12-26)
+
+Bean qou-nyo9, claimed by this thread. On main, three routes now fail to supply the three- and
+four-nucleon cell terms: the Turaev–Viro sum with the ruled bond label (`octahedral_edge_label`: zero
+cell energy), the exact cup–cap trace (`literal_cells_a4`: under 0.5 MeV), and the tower cell cumulants
+(`computations/probes/tower_cell_cumulants/`, 2026-12-24: wrong-sign three-nucleon cells, a four-nucleon
+cell a tenth of the data's). Piece-local cost fixes 3H/2H = 2 and 4He/2H = 3 by construction
+(`AmeBindingNotPairwise`), and the closed chain web is sub-additive (PR 11613).
+
+**Literature.** In the effective field theory of short-range two-body forces, the three-body system
+cannot be renormalised with two-body input alone. A three-body contact term with its own parameter is
+required at leading order, and it is not fixed by two-body data (P. F. Bedaque, H.-W. Hammer and
+U. van Kolck, "Renormalization of the three-body system with short-range interactions", Phys. Rev. Lett.
+82 (1999) 463, doi:10.1103/PhysRevLett.82.463, arXiv:nucl-th/9809025). The topological reading of
+three-body binding without two-body binding as Brunnian structure is N. A. Baas, "New states of matter
+suggested by new topological structures" (arXiv:1012.2698), and Baas, Fedorov, Jensen, Riisager and
+others, "Higher-order Brunnian structures and possible physical realizations" (arXiv:1205.0746). These
+give context, not a weight.
+
+**Reading.** This matches what the corpus found. A many-body coupler is an independent input in the
+standard theory as well, so the U-mb datum is a premise to name, not a missing derivation from the bond
+weights. No candidate weight is proposed here, and none is fitted. A premise for it would be an owner
+decision.
+
+**U-mb premise, not adopted (2026-12-26).** The exact form, cell locality plus covariance by cell type, is
+in `docs/audits/2026-12-26-many-body-coupler-premise.md`. Carl chose "Don't add it, record it" (owner
+card, 14:15Z). U-mb stays an open unknown and the register count is unchanged.
