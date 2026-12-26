@@ -1,14 +1,14 @@
 ---
 # qou-dr25
 title: 'Four producers fail their own assertions on main after input drift (2 SM f29, heavy-isotope p-shell, phi_k reproduction)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-25T15:49:52Z
-updated_at: 2026-12-25T16:13:28Z
+updated_at: 2026-12-26T12:47:00Z
 parent: qou-5vkl
 related:
     - qou-tz14
@@ -41,3 +41,6 @@ heavy_isotope: owner card tap 17:30Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM4jT4qiYWDCeTH
 
 ## 2026-12-25 19:45Z
 PR #19429 (heavy_isotope retired to fsh-guts, owner tap 17:30Z) merged 17:50Z. Remaining: the two F29 producers (kl_mumu, radiative_pion), left to the N/F-table swarm.
+
+## 2026-12-26 claimed (thread "Diagonalise the ΔN=2 deformed oscillator")
+The F-table swarm is stopped, so the F29 pair is free. Taking kl_mumu and radiative_pion: rename the stale 'witten_veneziano_and_eta_etap_nonet' readers to 'u1a_topological_anomaly_and_eta_etap_nonet', then regenerate the substrate witnesses and the two producers in order. Check that no claim moves beyond the EW restamp's ~1e-15.
