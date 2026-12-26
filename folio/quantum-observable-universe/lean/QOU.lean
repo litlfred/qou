@@ -3290,6 +3290,7 @@ import QOU.Gravity.ContactUnitAndMassUnit
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.Gravity.VacuumCouplingDropsOut
+import QOU.Gravity.WeightEqualsDeformation
 import QOU.Gravity.ChargedMatterCoupling
 import QOU.Gravity.ChargeFromDeformation
 import QOU.GrobnerShirshov.BlockSplayPBW
@@ -5041,6 +5042,7 @@ import QOU.StandardModel.F11YukawaCkmCrossSectorBridge
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
 import QOU.StandardModel.F15F16QuarkYukawaHierarchyAndH5PartitionBridge
 import QOU.StandardModel.F18FcncMesonMixingAndLfvSuppressionBridge
+import QOU.StandardModel.F18HiggsDoubletCount
 import QOU.StandardModel.F18N63HeavyDoubletDecouplingAndPalatiniXiBridge
 import QOU.StandardModel.F18NonCircularFlatEftSelectionBridge
 import QOU.StandardModel.F18SMCompletenessAndNeutralKnotKernelBridge
@@ -5118,6 +5120,7 @@ import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.GeorgiJarlskogTextureExact
 import QOU.StandardModel.GmoNonetEpsilonSize
+import QOU.StandardModel.GmoNonetRungCurvature
 import QOU.StandardModel.GmoNonetSusceptibilityPremise
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
 import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
@@ -5461,6 +5464,7 @@ import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.TwistSeparationContent
 import QOU.StandardModel.TwoPhotonExponent
 import QOU.StandardModel.TwoPhotonIndependence
+import QOU.StandardModel.TwoStageWeinbergThreeStageRG
 import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
