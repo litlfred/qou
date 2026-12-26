@@ -2,7 +2,7 @@
 # qou-l6k7
 $schema: bean/1.0.0
 title: 'Gist §2.1: Formalize discrete congruence Noether ladder via two-sided Groebner idealizers over [CommRing R]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -27,3 +27,6 @@ The DOI given above for Hattori-Takesue, 10.1016/0167-2789(91)90130-2, resolves 
 - `idealizer_mono`: I ≤ I' ⇒ N(I;T) ≤ N(I';T), the emergent-invariant maps across the ladder; `mem_idealizer_bot`: at ⊥ it is the commutant.
 - `dual_commute_iff`: in first-order pairs a + εb (ε² = 0), exact conservation is [t₀,j₀] = 0 plus the first-order Noether condition [t₀,j₁] + [t₁,j₀] = 0.
 lean-direct exit 0; axioms ⊆ {propext, Quot.sound}. Not done: the dual-number pairs are a bare multiplication, not linked to a `DualNumber` ring instance with ideal (ε) inside the idealizer API (would need T3 Module tokens). Stays open until merged.
+
+## 2026-12-26 — PR #19589 opened (issue #19588)
+Idealizer ladder rebased onto main caaea93255 as 3ca38ededa; strangler, nonexact-compute and KG checks clean; handed to the merge steward. The DualNumber link stays open.
