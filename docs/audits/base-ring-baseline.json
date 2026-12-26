@@ -1081,7 +1081,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/BraidedStrands.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/MassTheory/BranchLocusStabiliserFull.lean": {
    "field-class": 1
@@ -1165,7 +1165,7 @@
    "field-class": 2
   },
   "QOU/MassTheory/LagrangianKZIdentification.lean": {
-   "field-class": 6
+   "field-class": 5
   },
   "QOU/MassTheory/LagrangianKZInputs.lean": {
    "field-class": 3
@@ -1236,11 +1236,8 @@
   "QOU/MassTheory/UICFunctionalSelection.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/UrsellPartitionFunctionB3.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/brings_euler_characteristic.lean": {
-   "field-class": 4
+   "field-class": 3
   },
   "QOU/MassTheory/confinement_categorical.lean": {
    "field-class": 2

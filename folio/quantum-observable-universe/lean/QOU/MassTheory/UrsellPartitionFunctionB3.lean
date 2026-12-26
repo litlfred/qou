@@ -233,7 +233,7 @@ end Generic
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The Ursell alternation at `n = 3`, strict.** For bond factors in `(0,1)` the third Ursell
 function is strictly positive: `φᵀ₃ = (1−f₁₂)(1−f₁₃) f₂₃ + (1−f₂₃)((1−f₁₂) + (1−f₁₃))`, a sum of a

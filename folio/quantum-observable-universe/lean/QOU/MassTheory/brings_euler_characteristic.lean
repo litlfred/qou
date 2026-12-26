@@ -175,7 +175,7 @@ noncomputable def curveHochschildBasis (K : Type*) [Semiring K] (g : ℕ) (k : F
     `curveHochschildBasis K g k`, not `Module.finrank`, which is defined through
     `Cardinal` and reaches Zorn's lemma (bean qou-wb9b).
     `finrank_curveHochschildSpace_eq_card` relates the two. -/
-def hochschildEulerChar (K : Type*) [Field K] (g : ℕ) : ℤ :=
+def hochschildEulerChar (K : Type*) [CommRing K] (g : ℕ) : ℤ :=
   ∑ k : Fin 3,
     hochschildDegreeSign k * (Fintype.card (Fin (hochschildRank g k)) : ℤ)
 

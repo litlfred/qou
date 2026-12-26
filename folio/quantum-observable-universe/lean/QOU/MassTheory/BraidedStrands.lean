@@ -214,7 +214,7 @@ end Braided
 
 section Linear
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C] [Linear K C]
   [MonoidalPreadditive C] [MonoidalLinear K C] {V : C}
 
