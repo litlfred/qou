@@ -29,9 +29,9 @@ The source takes a field. Here `R` is any commutative ring.
 
 ## The order in 2.10
 
-The library text of the source reads `λ ≥ μ` in 2.10 (i). Its proof, and its use in Corollary
-2.14, give `μ ≥ λ`, since `C^μ c^λ_{st}` lies in `A^λ` modulo `A^{>μ}`. The statement here has
-`λ ≤ μ`.
+The source prints `λ ≥ μ` in 2.10 (i). That is false: let `A = R[x] / (x²)` over a field, with cells
+`0 < 1`, `c⁰ = 1` and `c¹ = x`. The form on `C⁰` is not zero, and `C⁰ ≅ C¹`, so there is a non-zero
+homomorphism `C⁰ → C¹`. The source's proof gives `λ ≤ μ`, which is also what its Corollary 2.14 uses.
 
 The source takes a finite poset in 2.13. The ascending chain condition is enough.
 

@@ -215,7 +215,8 @@ theorem sub_one_mul_qz (q : Rˣ) (t : ℕ) : ((q : R) - 1) * qz q t + 1 = (q : R
   rw [qz_natCast, mul_comm, geom_sum_mul, sub_add_cancel]
 
 /-- **Beck and Kunze, Theorem 2.** The weighted count of the lattice points of `t P` is
-`Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`. -/
+`Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`.
+Cited result: arxiv-2505.22900v2#theorem:2 -/
 theorem beckKunze [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d → ℤ} (hs : IsVertexList s)
     {ℓ : (Fin d → ℤ) →+ ℤ} (hpos : ∀ i, 0 ≤ ℓ (s i)) {q : Rˣ} {ρ : Fin n → R}
     (hρ : ∀ i, HasValue (wt q ℓ) (ind (· ∈ vertexCone s i)) (ρ i)) (t : ℕ) :
@@ -354,7 +355,9 @@ theorem exists_value {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : 
 every edge. There is a polynomial `L` over `ℚ(q)` with `L([t]) = Σ q^ℓ(x)`, over the lattice points
 `x` of the `t`-fold polytope, for every `t ≥ 0`. It is unique and has degree `m`. A product of
 factors `1 - q^j` with `1 ≤ j ≤ m` clears the denominators of its coefficients, so these have poles
-only at roots of unity of order at most `m`. -/
+only at roots of unity of order at most `m`. The source prints "less than `m`", which fails for the
+segment `[0, 2]`.
+Cited result: arxiv-1301.1844v2#theorem:2.1 (corrected: poles of order at most `m`) -/
 theorem chapoton {s : Fin n → Fin d → ℤ} (hs : IsVertexList s) {ℓ : (Fin d → ℤ) →+ ℤ}
     (hℓ : IsGeneric s ℓ) (hpos : ∀ i, 0 ≤ ℓ (s i)) {m : ℕ}
     (hm : IsGreatest (Set.range fun i => ℓ (s i)) m) :

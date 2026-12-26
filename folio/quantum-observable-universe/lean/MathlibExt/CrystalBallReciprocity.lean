@@ -662,7 +662,8 @@ theorem exists_inDilate_of_wellRounded
 /-- **Conway–Sloane, Theorem 2.4.** Let the lattice `M` of dimension `d + 1` be spanned over `ℚ` by
 its minimal vectors. The number of lattice points in the `r`-fold dilate of the contact polytope is
 a polynomial `g` of degree `d + 1` in `r ≥ 1`, the number in its interior is
-`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`. -/
+`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`.
+Cited result: conway-sloane1997#theorem:2.4 -/
 theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
     (hd : Module.finrank ℤ M = d + 1) (hB : ∀ x y, B x y = B y x) (hpos : ∀ x, x ≠ 0 → 0 < B x x)
     (hround : ∀ u : M, ∃ N : ℤ, N ≠ 0 ∧ N • u ∈ AddSubgroup.closure {v | IsMinimal B v}) :
