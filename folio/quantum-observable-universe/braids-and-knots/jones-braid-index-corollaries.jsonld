@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-braid-index-corollaries",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-braid-index-corollaries",
+  "kind": "proposition",
+  "title": "Jones's Corollaries 9 and 11: braids of minimal strand number, and the extreme value of the trace invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-braid-index-corollaries"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "braid-index",
+    "braid-closure",
+    "temperley-lieb",
+    "markov-trace",
+    "jones-polynomial",
+    "positivity",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_corollary_9",
+  "text": "jones-braid-index-corollaries.md",
+  "provenance": "authored"
+}

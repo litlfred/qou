@@ -1,0 +1,16 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:formal-drinfeld-kohno-vector-representation",
+  title: "The formal Drinfeld--Kohno theorem for the vector representation of $\\mathfrak{gl}(V)$",
+  lean: { ref: "qou:QOU.BraidsAndKnots.HAdicDrinfeld.exists_conj_jimbo_gl_of_nilpotent",
+    validation: "not_checked",
+  },
+  cites: ["kohno1987", "drinfeld1990", "jimbo1986", "drinfeld1991"],
+  proofs: ["prf:formal-drinfeld-kohno-vector-representation"],
+  tags: ["drinfeld-kohno", "h-adic", "r-matrix", "hecke-algebra", "braid-group", "classical"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "New block for a QOU.BraidsAndKnots Lean module with no block (bean qou-bun3, epic qou-qm2d). Module: lean/QOU/BraidsAndKnots/HAdicDrinfeld/ConjugacyAllLevels.lean, no sorry, admit, native_decide or axiom in its import tree. The statement is `exists_conj_jimbo_gl_of_nilpotent` (the lean.ref), built from `exists_braidData` (same file) and `JimboComparison.exists_conj_jimbo_gl` (lean/QOU/BraidsAndKnots/HAdicDrinfeld/JimboComparison.lean). The rigidity step is `QOU.KZ.AssociatorLaws.exists_conj_cross` (lean/QOU/BraidsAndKnots/AssociatorLaws/StrandHecke.lean) and `QOU.Hecke.CoxeterCasimir.exists_conj_of_congr_typeA` (lean/HeckeTemperleyLieb/CoxeterCasimir.lean). The same file proves the $\\mathfrak{so}(N)$ and $\\mathfrak{sp}(N)$ forms, `exists_conjugate_of_nilpotent` and `exists_conjugate_braids_of_nilpotent`; `JimboComparison.exists_conj_jimbo` is the form for any formal associator and any object on which the invariant tensor acts by $\\lambda P + \\mu$. Modules covered: HAdicDrinfeld.{ConjugacyAllLevels, JimboComparison, StrandReverse, BMWRepMaps, BraidCharacters, FormCasimir, FormComparison, HalfUnit, ModuleDeformation, VectorConjugacy, VectorKernel, VectorLevelTen, VectorLoop, VectorSpan, VectorWords, WeightForm, WeightWords, DrinfeldKohnoThree, HeckeRigidity, CasimirData, FourStrand, Hexagon, Pentagon, QuasiBialgebra, SecondHexagon, ModuleAssociator, ModuleBraiding, ModuleCategory, ModuleHexagon, ModuleMonoidal, ModulePentagon, ModuleTwist, ModuleUnit, ExpTrunc}. DrinfeldKohnoThree (three strands, $\\mathfrak{gl}_2$, through the rigidity of $H_3(q)$, with weight preservation) and Sl2HeckeAndMassTrace are other routes to special cases and are not stated here. Existence of the associator is `RationalAssociator.exists_rational_associator`; its block `prop:drinfeld-rational-associator` is on an open PR (#20129) and not on main, so it is not in `uses`." },
+    { kind: "status", date: "2026-12-26", body: "This is the formal (nilpotent parameter) version. It is a different statement from `prop:drinfeld-kohno-theorem` (analytic: monodromy of the KZ connection over $\\mathbb{C}$ for $\\mathfrak{sl}_2$-modules, lean.ref `KZHolonomy.Cabling.drinfeld_kohno`, which does not import HAdicDrinfeld). Owner call 3 of the shard-2 triage asks whether this should be its own block (as written here) or a corollary under that block; that block's notes list formal $\\lambda$ as still cited, which this block covers for the vector representation of $\\mathfrak{gl}(V)$. The Lean also needs the instance `[Algebra ℚ (UniversalEnvelopingAlgebra k (Module.End k V))]` with `IsScalarTower`; it is a typeclass artefact, since $k$ is a $\\mathbb{Q}$-algebra." },
+  ],
+});

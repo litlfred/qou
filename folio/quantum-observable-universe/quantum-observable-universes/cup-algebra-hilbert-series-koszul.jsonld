@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cup-algebra-hilbert-series-koszul",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cup-algebra-hilbert-series-koszul",
+  "kind": "proposition",
+  "title": "The Hilbert series of the cup algebra, and exactness of its Koszul complex",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cup-algebra-hilbert-series-koszul"
+  ],
+  "cites": [
+    "references/zhang1998"
+  ],
+  "tags": [
+    "cup-algebra",
+    "vacuum-algebra",
+    "hilbert-series",
+    "koszul-complex",
+    "rewriting-system",
+    "regular-algebra"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CupChangeOfGenerators.cupHilbert_hilb",
+  "text": "cup-algebra-hilbert-series-koszul.md",
+  "provenance": "authored"
+}

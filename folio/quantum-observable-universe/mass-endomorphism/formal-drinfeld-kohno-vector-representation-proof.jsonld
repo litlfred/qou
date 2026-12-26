@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-formal-drinfeld-kohno-vector-representation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:formal-drinfeld-kohno-vector-representation",
+  "kind": "proof",
+  "title": "Proof: the formal Drinfeld--Kohno theorem for the vector representation of $\\mathfrak{gl}(V)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-formal-drinfeld-kohno-vector-representation"
+  ],
+  "text": "formal-drinfeld-kohno-vector-representation-proof.md",
+  "provenance": "authored"
+}

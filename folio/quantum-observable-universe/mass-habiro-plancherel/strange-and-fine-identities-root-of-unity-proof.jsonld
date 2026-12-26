@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-strange-and-fine-identities-root-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strange-and-fine-identities-root-of-unity",
+  "kind": "proof",
+  "title": "Proof: two finite identities for squared q-Pochhammer sums at a root of unity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strange-and-fine-identities-root-of-unity"
+  ],
+  "text": "strange-and-fine-identities-root-of-unity-proof.md",
+  "provenance": "authored"
+}

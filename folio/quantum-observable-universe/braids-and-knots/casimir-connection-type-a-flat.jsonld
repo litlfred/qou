@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-casimir-connection-type-a-flat",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:casimir-connection-type-a-flat",
+  "kind": "proposition",
+  "title": "The type-A Casimir connection is flat for every number of points",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-colour-tube-casimir-monodromy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-casimir-connection-type-a-flat"
+  ],
+  "cites": [
+    "references/toledano-laredo2000",
+    "references/kohno1987"
+  ],
+  "tags": [
+    "casimir-connection",
+    "flat-connection",
+    "configuration-space",
+    "gl-n",
+    "infinitesimal-braid-relations",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CasimirFlatness.nabla_commute",
+  "text": "casimir-connection-type-a-flat.md",
+  "provenance": "authored"
+}

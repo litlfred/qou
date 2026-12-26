@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strange-and-fine-identities-root-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strange-and-fine-identities-root-of-unity",
+  "kind": "proposition",
+  "title": "Two finite identities for squared q-Pochhammer sums at a root of unity",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strange-and-fine-identities-root-of-unity"
+  ],
+  "cites": [
+    "references/bryson-ono-pitman-rhoades2012",
+    "references/zagier2001strange"
+  ],
+  "tags": [
+    "strange-function",
+    "root-of-unity",
+    "q-pochhammer",
+    "newton-interpolation",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Knot.StrangeFine.fine_root_of_unity",
+  "text": "strange-and-fine-identities-root-of-unity.md",
+  "provenance": "authored"
+}

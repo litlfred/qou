@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-closures-not-exchange-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-closures-not-exchange-form",
+  "kind": "proposition",
+  "title": "Jones's Theorem 7: infinitely many closed braids are not closures of a braid $U s^{-1} V s$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-closures-not-exchange-form"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "braid-closure",
+    "markov-moves",
+    "linking-number",
+    "temperley-lieb",
+    "markov-trace",
+    "jones-polynomial",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_theorem_7",
+  "text": "jones-closures-not-exchange-form.md",
+  "provenance": "authored"
+}

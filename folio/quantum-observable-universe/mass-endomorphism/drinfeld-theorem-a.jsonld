@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-drinfeld-theorem-a",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:drinfeld-theorem-a",
+  "kind": "proposition",
+  "title": "Drinfeld's Theorem A along a tower of nilpotent parameters",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-drinfeld-theorem-a"
+  ],
+  "cites": [
+    "references/drinfeld1991",
+    "references/drinfeld1990"
+  ],
+  "tags": [
+    "drinfeld-associator",
+    "quasi-hopf-algebra",
+    "universal-enveloping-algebra",
+    "twist",
+    "h-adic",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.exists_compatible_isAssociator",
+  "text": "drinfeld-theorem-a.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-artin-pure-braid-generators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:artin-pure-braid-generators",
+  "kind": "proposition",
+  "title": "Artin's generators of the pure braid group, and its commutator subgroup through linking numbers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-artin-pure-braid-generators"
+  ],
+  "cites": [
+    "references/artin1925"
+  ],
+  "tags": [
+    "braid-group",
+    "pure-braid-group",
+    "artin-generators",
+    "linking-number",
+    "abelianisation",
+    "coxeter-presentation",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.PureBraid.ker_braidPerm_eq_closure",
+  "text": "artin-pure-braid-generators.md",
+  "provenance": "authored"
+}

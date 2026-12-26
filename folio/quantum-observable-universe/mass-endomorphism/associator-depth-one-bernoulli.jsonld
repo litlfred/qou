@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-associator-depth-one-bernoulli",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:associator-depth-one-bernoulli",
+  "kind": "proposition",
+  "title": "The hexagon forces the even depth-one coefficients of an associator to be Bernoulli numbers",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-associator-depth-one-bernoulli"
+  ],
+  "cites": [
+    "references/drinfeld1991",
+    "references/enriquez2006"
+  ],
+  "tags": [
+    "drinfeld-associator",
+    "bernoulli-numbers",
+    "hexagon",
+    "depth-one",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HAdicDrinfeld.DepthOneHexagon.depthOne_eq_bernoulli",
+  "text": "associator-depth-one-bernoulli.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-artin-pure-braid-generators",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:artin-pure-braid-generators",
+  "kind": "proof",
+  "title": "Proof that Artin's braids generate the pure braid group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-artin-pure-braid-generators",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "cites": [
+    "references/artin1925"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.PureBraid.ker_braidPerm_eq_closure",
+  "text": "artin-pure-braid-generators-proof.md",
+  "provenance": "authored"
+}

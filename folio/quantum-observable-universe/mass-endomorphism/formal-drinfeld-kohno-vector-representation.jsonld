@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-formal-drinfeld-kohno-vector-representation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-drinfeld-kohno-vector-representation",
+  "kind": "proposition",
+  "title": "The formal Drinfeld--Kohno theorem for the vector representation of $\\mathfrak{gl}(V)$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-formal-drinfeld-kohno-vector-representation"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/drinfeld1990",
+    "references/jimbo1986",
+    "references/drinfeld1991"
+  ],
+  "tags": [
+    "drinfeld-kohno",
+    "h-adic",
+    "r-matrix",
+    "hecke-algebra",
+    "braid-group",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HAdicDrinfeld.exists_conj_jimbo_gl_of_nilpotent",
+  "text": "formal-drinfeld-kohno-vector-representation.md",
+  "provenance": "authored"
+}

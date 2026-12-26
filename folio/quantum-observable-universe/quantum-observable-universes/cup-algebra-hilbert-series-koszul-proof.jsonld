@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cup-algebra-hilbert-series-koszul",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cup-algebra-hilbert-series-koszul",
+  "kind": "proof",
+  "title": "Proof: the Hilbert series of the cup algebra, and exactness of its Koszul complex",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cup-algebra-hilbert-series-koszul"
+  ],
+  "text": "cup-algebra-hilbert-series-koszul-proof.md",
+  "provenance": "authored"
+}

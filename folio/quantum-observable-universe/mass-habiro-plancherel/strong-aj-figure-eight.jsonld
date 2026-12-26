@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strong-aj-figure-eight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strong-aj-figure-eight",
+  "kind": "proposition",
+  "title": "The strong AJ conjecture for the figure-eight knot (Nguyen–Tran)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-strong-aj-figure-eight"
+  ],
+  "cites": [
+    "references/nguyen-tran-2021"
+  ],
+  "tags": [
+    "aj-conjecture",
+    "figure-eight-knot",
+    "coloured-jones",
+    "recurrence-ideal",
+    "a-polynomial",
+    "quantum-torus"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FigureEightJones.strong_AJ_figure_eight",
+  "text": "strong-aj-figure-eight.md",
+  "provenance": "authored"
+}

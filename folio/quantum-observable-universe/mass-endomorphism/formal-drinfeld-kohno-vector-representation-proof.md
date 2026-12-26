@@ -1,0 +1,25 @@
+Both representations come from generators that satisfy the braid relations and one and the same Hecke relation, and the two agree with the flip modulo $c$. The Hecke algebra of the symmetric group is rigid under such deformations, so two representations with these properties are conjugate. The proof writes down the conjugating operator: it is the Casimir element of the Hecke algebra, evaluated on the two representations. The sources argue differently. Kohno \cite{kohno1987} compares the Knizhnik–Zamolodchikov monodromy with Jimbo's representation analytically: he diagonalises simultaneously the residues of the connection along the exceptional divisors and continues analytically in the coupling. Drinfeld \cite{drinfeld1990} compares them through a twist equivalence of quasi-Hopf algebras and the uniqueness of the associator up to twist \cite{drinfeld1991}. The rigidity argument used here works because on the vector representation the braiding satisfies a quadratic relation.
+
+*The associator.* By Drinfeld's Theorem A″ on rational associators \cite{drinfeld1991}, proved in the Lean library, there is $\Phi \in \mathbb{Q}\langle A, B\rangle$ that is an associator modulo degree $N = m + 2$ for the exponential $E$. Since $c^m = 0$, also $c^N = 0$. With $\Phi$, the parameter $c$ and the exponential $E$, the representations of $\mathfrak{gl}(V)$ form the braided monoidal category $\mathcal{C}_\Phi$. Its pentagon and hexagons are those of $\Phi$, read at $c\, t_{ij}$ in the tensor powers of $U(\mathfrak{gl}(V))$. A braided monoidal category gives an action $D$ of $B_{n+1}$ on every tensor power $V^{\otimes(n+1)}$. The generator $\sigma_i$ acts by the braiding of the factors $i$ and $i + 1$, moved into place by associativity constraints.
+
+*The Hecke relation for $D$.* On $V \otimes V$ the element $t$ acts as the flip $P$, and $P^2 = 1$. Since $2$ is invertible, $e_\pm = (1 \pm P)/2$ are complementary idempotents with $P e_\pm = \pm e_\pm$. Hence $E(cP) = E(c)\, e_+ + E(-c)\, e_-$, and $E(-c) = q^{-1}$. The braiding is therefore
+$$
+  \beta = P\, E(cP) = q\, e_+ - q^{-1} e_- ,
+$$
+and $\beta^2 = q^2 e_+ + q^{-2} e_- = (q - q^{-1})\beta + 1$. The operator $D(\sigma_i)$ is conjugate to $\beta$ acting on the factors $i$, $i + 1$, so it satisfies the same relation. The operators $D(\sigma_i)$ satisfy the braid relations because $D$ is a braid group action.
+
+*Agreement modulo $c$.* The associator evaluated at $c\, t_{12}$, $c\, t_{23}$ and the exponential $E(c\, t)$ are both $\equiv 1$ modulo $c$, since every nonconstant term carries a factor $c$. So $D(\sigma_i) \equiv P_i$ modulo $c$, where $P_i$ is the flip of the factors $i$ and $i + 1$. On the Jimbo side, $q - 1$ and $q^{-1} - 1$ are multiples of $c$. At $q = 1$ the formula for $\check R_i$ is $f \mapsto f(s_i\, \cdot)$ in all three cases, which is $P_i$ in coordinates, so $\check R_i \equiv P_i$ modulo $c$. The $\check R_i$ satisfy the braid relations and the Hecke relation $\check R_i^2 = (q - q^{-1})\check R_i + 1$ \cite{jimbo1986}.
+
+*Rigidity.* Let $\mathcal{A} = \mathrm{End}_k(V^{\otimes(n+1)})$ and $I = c\mathcal{A}$, a two-sided ideal. Every element of $1 + I$ is a unit, because $c$ is nilpotent. Put $a_i = D(\sigma_i)$ and $b_i = J(\sigma_i)$. Both families satisfy the braid relations and $g^2 = z g + 1$ with $z = q - q^{-1}$, they agree modulo $I$, and $a_i^2 \equiv P_i^2 = 1$ modulo $I$. By Matsumoto's theorem the braid relations define $a_w$ and $b_w$ for every permutation $w \in S_{n+1}$, as the product along any reduced word. Put
+$$
+  F = \sum_{w \in S_{n+1}} a_w\, b_{w^{-1}} .
+$$
+To see $a_i F = F b_i$, write $s = s_i$ and pair each $w$ with $s w$. If $s w$ is longer than $w$, then $a_s a_w = a_{sw}$ and $a_s a_{sw} = a_s^2 a_w = z\, a_{sw} + a_w$. Also $w^{-1} s$ is longer than $w^{-1}$, so $b_{w^{-1}} b_s = b_{w^{-1}s}$ and $b_{w^{-1}s}\, b_s = z\, b_{w^{-1}s} + b_{w^{-1}}$. So for the pair,
+$$
+  a_s\big(a_w b_{w^{-1}} + a_{sw} b_{w^{-1}s}\big) = a_{sw} b_{w^{-1}} + z\, a_{sw} b_{w^{-1}s} + a_w b_{w^{-1}s} = \big(a_w b_{w^{-1}} + a_{sw} b_{w^{-1}s}\big) b_s .
+$$
+Summing over the pairs gives $a_i F = F b_i$. Modulo $I$, each $b_{w^{-1}}$ may be replaced by $a_{w^{-1}}$, and $a_w a_{w^{-1}} \equiv 1$ because each $a_i^2 \equiv 1$. Hence $F \equiv (n+1)!$ modulo $I$. Since $(n+1)!$ is invertible in the $\mathbb{Q}$-algebra $k$, the operator $U = F/(n+1)!$ satisfies $U \equiv 1$ modulo $I$, so it is a unit, and $a_i U = U b_i$ for every $i$. Nothing here uses a basis of the Hecke algebra or the semisimplicity of the symmetric group algebra; the only division is by $(n+1)!$.
+
+*All braids.* $D$ and $J$ are group homomorphisms on $B_{n+1}$. The set of $x$ with $D(x) U = U J(x)$ is closed under products and inverses, and it contains every $\sigma_i$, so it is all of $B_{n+1}$. $\square$
+
+The Lean proof treats any object on which $t$ acts by $\lambda P + \mu$. There each crossing of $D$ is rescaled by $E(-c\mu)$ and $q = E(c\lambda)$. For $\mathfrak{gl}(V)$, $\lambda = 1$ and $\mu = 0$, so no rescaling is needed.
