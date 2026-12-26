@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "e344c72b65ab00787659bfa7f2308162802946dc",
         "evidence": "Independent reviewer (2026-12-26, bean qou-whlc) checked statement against the lean.ref theorem (hypotheses, normalisations, quantifiers) and the narrative proof against the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "5e82efa58a08",
+          "ts": "9795c652ce68",
+          "lean": "d4e2095fde47",
+          "lean_statement": "212cd18497b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f81e2e9ff075ceb5ba0a74703611c94a327c3e60",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-whlc) checked statement and proof against QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume; fixes applied. Later edit: q^{1/2} notation replaced by 'r, the principal square root of q' (strangler half-power); expansion still in q at q_n as in the Lean."
       }
     ]
   }

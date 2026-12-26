@@ -4,9 +4,9 @@ Number the six edges of a tetrahedron $0, \ldots, 5$ so that $e$ and $e + 3$ are
 $$
   \{6j\}^2_c(r) = \prod_{i=1}^{4} \Delta(x^{(i)})^2 \cdot \Bigl( i^{-\sum_e c_e} \sum_{z} \frac{(-1)^z\, [z+1]!}{\prod_{i} [z - T_i]!\, \prod_{j} [Q_j - z]!} \Bigr)^{2},
 $$
-where $x^{(i)}$ are the vertex triples of $c$ and $z$ runs over the integers with $T_i \le z \le Q_j$ for all $i, j$. Write $q = r^2$ with the principal branch $r = q^{1/2}$. For $n \ge 3$ the *evaluation* $\mathrm{ev}_n$ of a function meromorphic at $q_n = e^{2\pi i/n}$ is the first nonzero coefficient of its Laurent expansion at $q_n$ (for smaller $n$ the value of $G_n$ plays no role in the limit), and the *growth* of $c$ at level $n$ is
+where $x^{(i)}$ are the vertex triples of $c$ and $z$ runs over the integers with $T_i \le z \le Q_j$ for all $i, j$. Let $r$ be the principal square root of $q$, a holomorphic function of $q$ near $q_n = e^{2\pi i/n}$ for $n \ge 3$, with $r^2 = q$. For $n \ge 3$ the *evaluation* $\mathrm{ev}_n$ of a function of $q$ meromorphic at $q_n$ is the first nonzero coefficient of its Laurent expansion at $q_n$ (for smaller $n$ the value of $G_n$ plays no role in the limit), and the *growth* of $c$ at level $n$ is
 $$
-  G_n(c) = \frac{\pi}{n} \log \bigl| \mathrm{ev}_n\bigl(\{6j\}^2_c(q^{1/2})\bigr) \bigr| .
+  G_n(c) = \frac{\pi}{n} \log \bigl| \mathrm{ev}_n\bigl(\{6j\}^2_c(r)\bigr) \bigr| .
 $$
 Since $\mathrm{ev}_n$ is multiplicative, this is $\frac{2\pi}{n} \log |\mathrm{ev}_n(\{6j\}_c)|$ for the symbol itself, which contains square roots; working with the square avoids choosing them.
 
