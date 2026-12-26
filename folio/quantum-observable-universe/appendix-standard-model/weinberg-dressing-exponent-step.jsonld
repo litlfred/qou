@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weinberg-dressing-exponent-step",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weinberg-dressing-exponent-step",
+  "kind": "proposition",
+  "title": "The Weinberg dressing step is a Fibonacci polynomial in h, and no integer affine per-carrier count gives exponent one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weinberg-dressing-exponent-step"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "hecke-algebra",
+    "fibonacci-polynomial"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergExponentStep.hecke_pow_normal_form",
+  "text": "weinberg-dressing-exponent-step.md",
+  "provenance": "authored"
+}

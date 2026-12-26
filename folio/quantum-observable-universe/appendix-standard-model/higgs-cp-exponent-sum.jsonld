@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-cp-exponent-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-cp-exponent-sum",
+  "kind": "proposition",
+  "title": "A braid of nonzero exponent sum is never conjugate to its mirror: the torus-link carriers fail the strict CP test, 4₁ does not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-cp-exponent-sum"
+  ],
+  "tags": [
+    "higgs",
+    "cp-image",
+    "antiparticle",
+    "exponent-sum"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsCPReadings.not_isConj_mirror_of_expSum",
+  "text": "higgs-cp-exponent-sum.md",
+  "provenance": "authored"
+}

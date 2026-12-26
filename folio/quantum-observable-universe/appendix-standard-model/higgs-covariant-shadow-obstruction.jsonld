@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-covariant-shadow-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-covariant-shadow-obstruction",
+  "kind": "proposition",
+  "title": "The corpus covariant derivative acts on the Higgs vacuum by a scalar, so it cannot be the chiral gauge word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum",
+    "papers/quantum-observable-universe/blocks/prop-higgs-gauge-vertex-rho-one"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-higgs-covariant-shadow-obstruction"
+  ],
+  "tags": [
+    "higgs",
+    "covariant-derivative",
+    "temperley-lieb",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsCovariantShadowObstruction.diagonal_ne_electroweak",
+  "text": "higgs-covariant-shadow-obstruction.md",
+  "provenance": "authored"
+}

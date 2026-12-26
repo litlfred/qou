@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weinberg-period-candidates",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weinberg-period-candidates",
+  "kind": "proposition",
+  "title": "The genus, fibre-dressed and quantum-genus Weinberg periods differ only at order h², by an exact one-loop shift",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weinberg-period-candidates"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification-period",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergPeriodFamilyReduction.gqw_shift_genus_to_fibre",
+  "text": "weinberg-period-candidates.md",
+  "provenance": "authored"
+}

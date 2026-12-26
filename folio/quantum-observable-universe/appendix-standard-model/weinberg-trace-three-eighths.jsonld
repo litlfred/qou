@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weinberg-trace-three-eighths",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weinberg-trace-three-eighths",
+  "kind": "proposition",
+  "title": "A weighted trace keeps sin²θ_W = 3/8 exactly when colour is normalised and the states are normalised",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-weinberg-trace-three-eighths"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "weighted-trace",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergQTraceNoGo.colour_normalised_deviation",
+  "text": "weinberg-trace-three-eighths.md",
+  "provenance": "authored"
+}

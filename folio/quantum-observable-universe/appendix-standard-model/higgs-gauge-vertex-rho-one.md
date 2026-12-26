@@ -1,0 +1,8 @@
+*At the classical shadow $q = 1$, model the Higgs bidoublet $X_H = V \otimes V^*$ of [the bidoublet vacuum](#def:higgs-bidoublet-vacuum) by the quaternions $\mathbb{H}[R]$ over a commutative ring, with vacuum $\Phi_0 = \varphi\cdot 1$ and pairing the quaternion norm. Let the covariant word be $D\Phi = L\Phi - \Phi\,(g'Bk)$ with $L = g(W_1 i + W_2 j + W_3 k)$, and write $W_3 = gZ + g'A$, $B = -g'Z + gA$, $N = g^2 + g'^2$.*
+
+1. *Conjugation by a unit quaternion fixes $\Phi_0$ and commutes with the covariant word; with hypercharge off ($g' = 0$), the $W$ mass form is custodially invariant.*
+2. *The kinetic word of the vacuum $(v + h)\cdot 1$ is exactly $m_W^2(W_1^2 + W_2^2) + m_Z^2 Z^2 + h\,(\kappa_{HWW}(W_1^2 + W_2^2) + \kappa_{HZZ}Z^2) + h^2(\kappa_{HHWW}(W_1^2 + W_2^2) + \kappa_{HHZZ}Z^2)$, with no photon term, where $m_W^2 = g^2v^2$, $m_Z^2 = N^2v^2$, $\kappa_{HWW} = 2g^2v$, $\kappa_{HZZ} = 2N^2v$, $\kappa_{HHWW} = g^2$, $\kappa_{HHZZ} = N^2$ (for the unnormalised $Z$, whose kinetic weight is $N$).*
+3. *$\rho = 1$ in ring form: $m_W^2\cdot N\cdot N = m_Z^2 \cdot g^2$. The cubic and quartic words obey the same law, $\kappa_{HWW}\,m_Z^2 = \kappa_{HZZ}\,m_W^2$ and $\kappa_{HHWW}\,m_Z^2 = \kappa_{HHZZ}\,m_W^2$, and the doublet relations $\kappa_{HVV}^2 = 4m_V^2\,\kappa_{HHVV}$ hold.*
+4. *A real hypercharge-zero triplet with vacuum $v_T k$ adds $4g^2v_T^2$ to the $W$ mass only. Over a domain with $2$, $g$ and $N$ nonzero, $\rho = 1$ holds if and only if $v_T = 0$.*
+
+> **Scope.** This is the classical shadow. It assumes the covariant word acts on the bidoublet as $L\Phi - \Phi(g'Bk)$; [the next block](#prop:higgs-covariant-shadow-obstruction) shows the corpus covariant derivative does not supply that word by itself.

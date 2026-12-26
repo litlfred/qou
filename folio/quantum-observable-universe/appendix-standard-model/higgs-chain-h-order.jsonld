@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-chain-h-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-chain-h-order",
+  "kind": "proposition",
+  "title": "Under the chain reading, a degree-k Higgs monomial starts at order h^k with coefficient 4^k",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "tags": [
+    "higgs",
+    "hecke-algebra",
+    "h-order",
+    "named-premise"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Sm36HiggsChainOrder.chain_order",
+  "text": "higgs-chain-h-order.md",
+  "provenance": "authored"
+}
