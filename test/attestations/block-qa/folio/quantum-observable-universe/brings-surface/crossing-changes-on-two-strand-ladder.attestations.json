@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
         "evidence": "Item 1 = torusLinkBraid_unknots_in_g_steps and torusKnotBraid_unknots_in_g_steps; item 2 = torusLinkBraid_exact_minimum_steps. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "1a646286dd7b",
+          "ts": "6fd5f6746eba",
+          "lean": "724533d92cf8",
+          "lean_statement": "d74a949dc733"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bf9f649cba1d9948c6770fa210b3eb3d17021e01",
+        "evidence": "Item 1 = torusLinkBraid_unknots_in_g_steps and torusKnotBraid_unknots_in_g_steps; item 2 = torusLinkBraid_exact_minimum_steps. Statement and proof unchanged since the independent review; only the scope note changed, to cite crossingChanges_reach_unlinkWord and its iff form."
       }
     ]
   }
