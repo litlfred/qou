@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import Rado.Glue
+import Rado.LocTriangulation
 import Rado.Fan
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
@@ -41,7 +41,6 @@ docstring. -/
 structure CellStructure (X : Type) [TopologicalSpace X] where
   /-- The segments. -/
   S : Type
-  [fintypeS : Fintype S]
   /-- The parametrisation of a segment. -/
   π : S → ℝ → X
   cont : ∀ σ, ContinuousOn (π σ) (Icc 0 1)
@@ -53,7 +52,6 @@ structure CellStructure (X : Type) [TopologicalSpace X] where
   nomulti : ∀ σ σ', ({π σ 0, π σ 1} : Set X) = {π σ' 0, π σ' 1} → σ = σ'
   /-- The cells. -/
   F : Type
-  [fintypeF : Fintype F]
   /-- The number of boundary sectors of a cell. -/
   m : F → ℕ
   three_le : ∀ f, 3 ≤ m f
@@ -71,10 +69,10 @@ structure CellStructure (X : Type) [TopologicalSpace X] where
   open_seg : ∀ f z σ s, ‖z‖ < 1 → s ∈ Icc (0 : ℝ) 1 → Φ f z ≠ π σ s
   /-- The closed cells cover. -/
   cover : ∀ x, ∃ f, ∃ z, ‖z‖ ≤ 1 ∧ Φ f z = x
+  /-- The closed cells form a locally finite family. -/
+  locFin : LocallyFinite fun f => Φ f '' closedBall 0 1
 
 namespace CellStructure
-
-attribute [instance] fintypeS fintypeF
 
 open scoped Classical
 
@@ -146,13 +144,13 @@ theorem ι_injective (f : C.F) : Function.Injective (C.ι f) := by
 /-! ### The vertex set and the pushforward of fan coordinates -/
 
 /-- All cone vertices. -/
-noncomputable def verts : Finset X := Finset.univ.biUnion fun f => Finset.univ.image (C.ι f)
+def verts : Set X := ⋃ f, range (C.ι f)
 
 /-- The vertex type of the triangulation. -/
 abbrev V : Type := ↥C.verts
 
 theorem ι_mem (f : C.F) (o : Option (Fin (C.m f))) : C.ι f o ∈ C.verts :=
-  Finset.mem_biUnion.2 ⟨f, Finset.mem_univ _, Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
+  mem_iUnion.2 ⟨f, o, rfl⟩
 
 /-- The cone vertex as a vertex of the triangulation. -/
 noncomputable def ιV (f : C.F) (o : Option (Fin (C.m f))) : C.V := ⟨C.ι f o, C.ι_mem f o⟩
@@ -377,7 +375,8 @@ theorem sum_vertexVec {α : Type*} [Fintype α] [DecidableEq α] (a : α) :
 theorem push_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))}
     {y : Option (Fin (C.m f)) → ℝ} (hy : y ∈ simplex t) :
     C.push f y ∈ simplex (t.image (C.ιV f)) := by
-  rw [mem_simplex_iff] at hy ⊢
+  rw [mem_simplex_iff] at hy
+  rw [mem_simplex_iff']
   obtain ⟨hnn, hout, hsum⟩ := hy
   refine ⟨fun v => Finset.sum_nonneg fun o _ => mul_nonneg (hnn o) (vertexVec_nonneg _ _),
     fun v hv => Finset.sum_eq_zero fun o _ => ?_, ?_⟩
@@ -385,17 +384,17 @@ theorem push_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))}
     · rw [vertexVec_apply, if_neg fun (h : v = C.ιV f o) => hv (by rw [h]; exact Finset.mem_image_of_mem _ ho),
       mul_zero]
     · rw [hout o ho, zero_mul]
-  · unfold push
-    rw [Finset.sum_comm]
-    simp_rw [← Finset.mul_sum, sum_vertexVec, mul_one]
-    exact hsum
+  · rw [Finset.sum_image fun a _ b _ h => C.ιV_injective f h]
+    simp_rw [push_ιV]
+    rw [← hsum, Finset.sum_subset (Finset.subset_univ t) fun o _ ho => hout o ho]
 
 /-- Coordinates on all vertices, read back on the cone vertices of `f`. -/
 noncomputable def pull (f : C.F) (x : C.V → ℝ) : Option (Fin (C.m f)) → ℝ := fun o => x (C.ιV f o)
 
 theorem pull_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V → ℝ}
     (hx : x ∈ simplex (t.image (C.ιV f))) : C.pull f x ∈ simplex t := by
-  rw [mem_simplex_iff] at hx ⊢
+  rw [mem_simplex_iff'] at hx
+  rw [mem_simplex_iff]
   obtain ⟨hnn, hout, hsum⟩ := hx
   refine ⟨fun o => hnn _, fun o ho => hout _ fun h => ?_, ?_⟩
   · obtain ⟨o', ho', he⟩ := Finset.mem_image.1 h
@@ -404,8 +403,7 @@ theorem pull_mem_simplex (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V 
     rw [← Finset.sum_subset (Finset.subset_univ t) fun o _ ho => hout _ fun h => by
       obtain ⟨o', ho', he⟩ := Finset.mem_image.1 h
       exact ho (C.ιV_injective f he ▸ ho'),
-      ← Finset.sum_image fun a _ b _ h => C.ιV_injective f h,
-      Finset.sum_subset (Finset.subset_univ _) fun v _ hv => hout v hv]
+      ← Finset.sum_image fun a _ b _ h => C.ιV_injective f h]
     exact hsum
 
 theorem push_pull (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V → ℝ}
@@ -416,7 +414,7 @@ theorem push_pull (f : C.F) {t : Finset (Option (Fin (C.m f)))} {x : C.V → ℝ
     rw [push_ιV]; rfl
   · push_neg at hv
     rw [C.push_notMem f _ v hv]
-    rw [mem_simplex_iff] at hx
+    rw [mem_simplex_iff'] at hx
     refine (hx.2.1 v fun h => ?_).symm
     obtain ⟨o, -, he⟩ := Finset.mem_image.1 h
     exact hv o he
@@ -487,23 +485,23 @@ theorem push_eq_of_Φ_eq {f g : C.F} {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w
 theorem m_pos (f : C.F) : 0 < C.m f := by have := C.three_le f; omega
 
 /-- The triangles: the fan triangles of every cell, carried to the common vertex set. -/
-noncomputable def K : Finset (Finset C.V) :=
-  Finset.univ.biUnion fun f => (Fan.faces (C.m f) (C.m_pos f)).image fun t => t.image (C.ιV f)
+def K : Set (Finset C.V) :=
+  ⋃ f, (fun t : Finset (Option (Fin (C.m f))) => t.image (C.ιV f)) '' ↑(Fan.faces (C.m f) (C.m_pos f))
 
 theorem mem_K {s : Finset C.V} :
     s ∈ C.K ↔ ∃ f, ∃ t ∈ Fan.faces (C.m f) (C.m_pos f), t.image (C.ιV f) = s := by
   simp [K]
 
 theorem push_mem_realization (f : C.F) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    C.push f (Fan.ψ (C.m f) z) ∈ realization C.K := by
+    C.push f (Fan.ψ (C.m f) z) ∈ realizationS C.K := by
   have h := Fan.ψ_mapsTo (C.three_le f) hz
-  simp only [realization, mem_iUnion] at h ⊢
+  simp only [realization, realizationS, mem_iUnion] at h ⊢
   obtain ⟨t, ht, hzt⟩ := h
   exact ⟨_, C.mem_K.2 ⟨f, t, ht, rfl⟩, C.push_mem_simplex f hzt⟩
 
-theorem exists_of_mem_realization {x : C.V → ℝ} (hx : x ∈ realization C.K) :
+theorem exists_of_mem_realization {x : C.V → ℝ} (hx : x ∈ realizationS C.K) :
     ∃ f z, ‖z‖ ≤ 1 ∧ C.push f (Fan.ψ (C.m f) z) = x := by
-  simp only [realization, mem_iUnion] at hx
+  simp only [realizationS, mem_iUnion] at hx
   obtain ⟨s, hs, hxs⟩ := hx
   obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
   have hp := C.pull_mem_simplex f hxs
@@ -548,14 +546,14 @@ theorem continuousOn_G {s : Finset C.V} (hs : s ∈ C.K) : ContinuousOn C.G (sim
   rw [heq]
   exact (C.Φ_cont f).comp_continuous (continuous_subtype_val.comp hr) fun x => (r x).2
 
-theorem injOn_G : InjOn C.G (realization C.K) := by
+theorem injOn_G : InjOn C.G (realizationS C.K) := by
   intro x hx x' hx' h
   obtain ⟨f, z, hz, rfl⟩ := C.exists_of_mem_realization hx
   obtain ⟨g, w, hw, rfl⟩ := C.exists_of_mem_realization hx'
   rw [C.G_push f hz, C.G_push g hw] at h
   exact C.push_eq_of_Φ_eq hz hw h
 
-theorem surjOn_G : SurjOn C.G (realization C.K) univ := by
+theorem surjOn_G : SurjOn C.G (realizationS C.K) univ := by
   intro y _
   obtain ⟨f, z, hz, rfl⟩ := C.cover y
   exact ⟨_, C.push_mem_realization f hz, C.G_push f hz⟩
@@ -566,16 +564,59 @@ theorem card_K {s : Finset C.V} (hs : s ∈ C.K) : s.card = 3 := by
   exact (Fan.discTriangulation (C.three_le f)).card_face t ht
 
 theorem cov_K (v : C.V) : ∃ s ∈ C.K, v ∈ s := by
-  obtain ⟨f, -, hf⟩ := Finset.mem_biUnion.1 v.2
-  obtain ⟨o, -, ho⟩ := Finset.mem_image.1 hf
+  obtain ⟨f, o, ho⟩ := mem_iUnion.1 v.2
   obtain ⟨t, ht, hot⟩ := (Fan.discTriangulation (C.three_le f)).vertex_mem o
   exact ⟨_, C.mem_K.2 ⟨f, t, ht, rfl⟩,
     Finset.mem_image.2 ⟨o, hot, Subtype.ext ho⟩⟩
 
-/-- **Assembly.** A finite cell structure on a Hausdorff space gives a finite triangulation. -/
-noncomputable def triangulation [T2Space X] : FiniteTriangulation X :=
-  FiniteTriangulation.ofPieces C.K (fun _ => C.card_K) C.cov_K C.G
-    (fun _ => C.continuousOn_G) C.injOn_G C.surjOn_G
+/-- The image of a triangle of cell `f` lies in the closed cell `f`. -/
+theorem G_image_subset (f : C.F) {t : Finset (Option (Fin (C.m f)))}
+    (ht : t ∈ Fan.faces (C.m f) (C.m_pos f)) :
+    C.G '' simplex (t.image (C.ιV f)) ⊆ C.Φ f '' closedBall 0 1 := by
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨z, hz, hzx⟩ := Fan.ψ_surj (C.three_le f)
+    (show C.pull f x ∈ realization (Fan.faces (C.m f) _) from
+      mem_iUnion₂.2 ⟨t, ht, C.pull_mem_simplex f hx⟩)
+  refine ⟨z, mem_closedBall_zero_iff.2 hz, ?_⟩
+  rw [← C.G_push f hz, hzx, C.push_pull f hx]
+
+/-- The triangles coming from a finite set of cells form a finite set. -/
+theorem finite_K_of (A : Set C.F) (hA : A.Finite) :
+    (⋃ f ∈ A, (fun t : Finset (Option (Fin (C.m f))) => t.image (C.ιV f)) ''
+      ↑(Fan.faces (C.m f) (C.m_pos f))).Finite :=
+  hA.biUnion fun f _ => (Finset.finite_toSet _).image _
+
+/-- Each vertex lies in finitely many triangles. -/
+theorem locFin_K (v : C.V) : {s | s ∈ C.K ∧ v ∈ s}.Finite := by
+  obtain ⟨U, hU, hUf⟩ := C.locFin v.1
+  refine (C.finite_K_of _ hUf).subset ?_
+  rintro s ⟨hs, hv⟩
+  obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
+  obtain ⟨o, -, rfl⟩ := Finset.mem_image.1 hv
+  obtain ⟨w, hw, he⟩ := C.ι_eq_Φ f o
+  refine mem_iUnion₂.2 ⟨f, ⟨C.ι f o, ⟨w, mem_closedBall_zero_iff.2 hw, he.symm⟩,
+    mem_of_mem_nhds hU⟩, t, ht, rfl⟩
+
+/-- The images of the triangles form a locally finite family. -/
+theorem locallyFinite_G : LocallyFinite fun s : C.K => C.G '' simplex (s : Finset C.V) := by
+  intro y
+  obtain ⟨U, hU, hUf⟩ := C.locFin y
+  refine ⟨U, hU, ((C.finite_K_of _ hUf).preimage Subtype.val_injective.injOn).subset ?_⟩
+  rintro ⟨s, hs⟩ ⟨x, hxs, hxU⟩
+  obtain ⟨f, t, ht, rfl⟩ := C.mem_K.1 hs
+  exact mem_iUnion₂.2 ⟨f, ⟨x, C.G_image_subset f ht hxs, hxU⟩, t, ht, rfl⟩
+
+/-- **Assembly.** A locally finite cell structure on a Hausdorff space gives a triangulation. -/
+noncomputable def toTriangulation [T2Space X] : Triangulation X :=
+  Triangulation.ofPieces C.K (fun _ => C.card_K) C.cov_K C.locFin_K C.G
+    (fun _ => C.continuousOn_G) C.injOn_G C.surjOn_G C.locallyFinite_G
+
+/-- **Assembly, finite case.** A cell structure with finitely many cells gives a finite
+triangulation. -/
+noncomputable def triangulation [T2Space X] [Finite C.F] : FiniteTriangulation X :=
+  C.toTriangulation.toFinite (by
+    show C.K.Finite
+    simpa [K] using C.finite_K_of univ finite_univ)
 
 end CellStructure
 
