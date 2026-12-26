@@ -1,5 +1,5 @@
 import QOU.MassTheory.SkeinPndQuartic
-import QOU.Transcendental.MassTheory.HadronicMassData.MassSumRule
+import QOU.Transcendental.MassTheory.HadronicMassData.PairSkeinDenomHypothesisFalse
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.MassTheory.HadronicMass
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

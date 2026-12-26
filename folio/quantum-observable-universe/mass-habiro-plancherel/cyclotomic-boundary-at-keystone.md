@@ -39,7 +39,7 @@ form for $S(n)$. This is the mechanism that governs $D(n)$: it is a property
 of *cancellation in the alternating sum*, not of any individual quantum
 dimension.
 
-**Why the individual quantum dimensions do not locate the boundary.** Every
+**Failure of individual quantum dimensions to locate the boundary.** Every
 $\dim_q(\lambda) = [n]_q!/\prod_c [h(c)]_q$ is a **product of cyclotomic
 polynomials for every $n$** (a ratio of cyclotomic products that is a
 polynomial). So cyclotomic-purity of the individual dimensions does not
@@ -96,7 +96,7 @@ said is the dovetail with $S(n)=\sum_{\lambda\vdash n}\dim_q(\lambda)=
 $E_8$ marks carries the Verlinde measure $W_\lambda$. Specific root
 magnitudes are not interpreted.
 
-**What is proved.** *Derived from the definition:* for $2 \le n \le 9$, over a generic field with the hook
+**Proved statements.** *Derived from the definition:* for $2 \le n \le 9$, over a generic field with the hook
 brackets nonzero, the hook-length definition above gives $q^{m_n}D(n) = P_n(q)$ for an explicit
 $P_n \in \mathbb{Z}[q]$. In particular $D(2) = D(3) = 0$, $D(4) = q^{-2}\Phi_1^2\Phi_3$ and
 $D(5) = 2q^{-4}\Phi_1^2\Phi_2^2\Phi_3\Phi_6$, so the forward direction holds for every $n \le 5$.

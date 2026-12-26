@@ -155,6 +155,8 @@ export default chapter({
         "root-of-unity-truncation",
         "root-of-unity-truncation-interpretation",
         "tv-rt-string-net-root-of-unity-only",
+        "quantum-integers-vanish-only-at-roots-of-unity",
+        "quantum-integers-vanish-only-at-roots-of-unity-proof",
         "hyperbolic-overlap-saturation",
         "crow-approach-amplification",
         "q-ns-research-programme",
