@@ -2,12 +2,12 @@
 # qou-g158
 $schema: bean/1.0.0
 title: Read the 232 class-D NARROW witness-copy findings
-status: todo
+status: completed
 type: task
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-26T14:20:00Z
 parent: qou-9nnz
 ---
 
@@ -23,3 +23,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 closed (copied 2026-12-26 from commit 58ef1eac62)
+PR 15870 merged: the three probes read their reference values from witnesses. The one stale copy left (BASELINE_N4_ppQ in qbeta_closed_form_wiring_n4_to_n10.py) is recorded in docs/audits/2026-12-19-witness-copy-class-d-read.md.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T02:59:18Z
-updated_at: 2026-12-22T12:50:00Z
+updated_at: 2026-12-26T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,6 @@ Carries the fix described above; handed to the merge steward.
 
 ## 2026-12-22: closed
 PR #17241 merged.
+
+## 2026-12-26: pointer
+The broken Rust route behind the fallback is filed as **qou-du82**. A parallel 2026-12-19 analysis (branch claude/project-thread-oxpq5p, commit d4df2e2b10) re-ran the exact search on all 16 entries with C(A,Z) ≤ 20000 and found all 16 match the committed cache.
