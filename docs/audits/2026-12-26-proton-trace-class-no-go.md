@@ -110,6 +110,49 @@ From colour 3 on the obstruction of result 2 therefore weakens. This is not a de
 possible, any constant is, and the weights that give 12 would have to be put in by hand. Nothing in the corpus
 selects those weights.
 
+## Result 5: no principle tested fixes the coloured weights
+
+Result 4 leaves one opening: a principle, stated without the proton, that fixes the weights. Seven were
+written down with the weights they force before anything was computed
+([`PREREGISTRATION.md`](../../computations/probes/proton_weight_principles/PREREGISTRATION.md);
+[`principles.py`](../../computations/probes/proton_weight_principles/principles.py),
+[output](../../computations/probes/proton_weight_principles/principles.out.txt);
+[`kirby_surgery.py`](../../computations/probes/proton_weight_principles/kirby_surgery.py),
+[output](../../computations/probes/proton_weight_principles/kirby_surgery.out.txt)). `J` is the dimension of the
+total charge and `m_J` its multiplicity. P1 to P6 are exact at rational values of `q`, for N = 2 to 6.
+The constant is the unnormalised value at `q = 1`.
+
+| Principle | Weights | Constant, N = 2, 3, 4, 5, 6 | Constant in `q`? | Zero on `V²` and leptons? |
+|---|---|---|---|---|
+| P1 KMS = Markov = vacuum Plancherel | `[J]` | 8, 27, 64, 125, 216 | no | no |
+| P2 ordinary trace | `J` | 8, 27, 64, 125, 216 | no | no |
+| P3 Plancherel of End(V^⊗3) | `m_J` | 5, 15, 34, 65, 111 | no | no |
+| P4 dual Plancherel | `[J]²` | 24, 127, 408, 1003, 2088 | no | no |
+| P5 Haar state, or a Kirby circle around the strands | `δ_{J,1}` | 0, 1, 0, 1, 0 | yes | no for odd N (reads 1 on `V²`); empty for even N |
+| P6 four-point vacuum | `δ_{J,N}` | 2, 3, 4, 5, 6 | no | only for N = 6, and only at `q = 1` |
+| P7 Kirby colour on the Borromean rings | surgery | number of colours, `r − 1` | yes | see below |
+
+**None succeeds.** Three points are worth keeping.
+
+**Blindness forces the regular trace of S₃ at `q = 1`.** Let a trace vanish on `V²` and on the electron word. At
+`q = 1` the crossings are involutions, `V²` is a 3-cycle and the electron is a transposition. The trace is then zero on
+every element of S₃ except the identity, so it is `ψ(1)` times the canonical trace. This is the converse of
+reading A5 of audit 2026-12-25: A5 is the only trace that passes the muon and electron test there, up to scale. If the
+weights are integers at `q = 1`, write `ψ = a·triv + b·std + c·sign`. Zero on a transposition gives `a = c`, zero
+on a 3-cycle gives `b = 2a`, so `ψ(1) = 6a`. **The constant is a multiple of 6.** The multiple is not fixed. The law
+in the form `2(… − 6)` has the smallest one, but nothing proved here selects the smallest.
+
+**The four-point vacuum realises it at N = 6** and gives 6. Colour 6 is a choice, and away from `q = 1` this trace
+is not zero on `V²`, μ or τ, so it is not a constant law.
+
+**The Kirby colour gives exact integers, and never 6 or 12 once the muon is respected.** Zero-framed surgery on the
+Borromean rings is the 3-torus, whose SU(2) invariant at level `r − 2` is `r − 1`. The figure-eight gives the torus bundle
+of monodromy trace 3, with invariant proportional to `Σ_{a=1}^{r−1} (t^{5a²} − t^{a²})`, `t` a primitive `4r`-th root of
+unity. By quadratic reciprocity for Gauss sums this vanishes exactly when `r ≡ ±1 (mod 5)`. So the constants allowed by
+the muon are `r − 1 ≡ 0 or 3 (mod 5)`: 3, 5, 8, 10, 13, 15, … Neither 6 nor 12 is on the list. The electron
+also fails, since zero-framed surgery on the Hopf link is the 3-sphere, with a nonzero invariant. In addition this reading needs
+`q` at a root of unity, while the law has `q` real. Other gauge groups were not tested.
+
 ## The scored candidates
 
 Preregistered: 14 constant-free formulas, no free parameter, pass at 1 ppm, at the q₀ from the fine-structure
@@ -152,7 +195,7 @@ these colours. It is not a lead.
 - A formula with a different normaliser, factor 2, pole or word. Result 1 fixes these.
 - A constant that comes from `q = 1`. `ProtonConstantNoGo` already shows it must be supplied as the value at
   zero volume; the colour-theta reading (audit 2026-12-25) and the tetrahedron reading are of this kind.
-- A coloured trace (N ≥ 3) whose weights are fixed by some independent principle. None is known in the corpus.
+- A coloured trace (N ≥ 3) whose weights are fixed by a principle other than the seven of result 5.
 - Strands of unequal colour in result 4, and colours above 4. Result 3 covers every colour.
 - Pairs of formulas that agree at one value of `q` only. If a constant-free `2 v G(q)/ħ²`, `G` rational in
   `q` over ℚ, were equal to the law for all `q`, then `v` would be rational. Whether Vol(4₁) is irrational is
@@ -170,5 +213,9 @@ these colours. It is not a lead.
 - Coloured Jones polynomial of the Borromean rings, cyclotomic expansion: Habiro,
   [On the quantum sl₂ invariants of knots and integral homology spheres](https://arxiv.org/abs/math/0211044). Prior corpus use:
   [audit 2026-07-07](2026-07-07-borromean-habiro-cyclotomic-coefficients.md).
+- Torus-bundle invariants as traces of the monodromy: Andersen and Jørgensen,
+  [On the Witten–Reshetikhin–Turaev invariants of torus bundles](https://arxiv.org/abs/1206.2552). Haar projection by
+  the Kirby colour: `kirby-moves-chain-surgery` on main. Trace weights as Plancherel weights:
+  [audit 2026-12-19](2026-12-19-contact-weight-as-trace-weight.md).
 - A web search for a derived closed formula for the ratio returned only self-published numerical proposals
   (Zenodo, personal sites). None was used.
