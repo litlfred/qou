@@ -52,6 +52,21 @@
         "reviewed_at": "2026-12-26T13:09:48.436169Z",
         "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
         "evidence": "v2 fails resolved: KnotHolonomySelfDualRoutes.lean:51-58 hsrc scoped to src, hc (input b) used via symSquare_selfDual_of_selfDual, hread only on sym V for src V; amphichiral route (e) dropped; compiles, axioms propext/Quot.sound; non-vacuity witness (Unit model, quaternionic dim-2 passing candidate) compiles. Proof explanatory. NEW blocking error md:23-24 'and must not be conjugate into a real form' is unproved and false in general: complex FS type (rho not iso rho*) is compatible with image in SU(3) (rho* = conj rho) or SL(3,R) (real, not self-dual); the correct condition (preserves no nondegenerate symmetric form, i.e. not conjugate into SO(3,C) = image of PGL(2,C) under Sym^2) is already the first clause. Change needed: delete ', and must not be conjugate into a real form' (end the sentence after 'image of PGL(2,C)'). Nit: statement md:5-6 also concludes 'Sym^2 V is self-dual' but lean.ref concludes only dim != 3; add IsSelfDual dual iso (sym V) as a conjunct of the conclusion or say in the proof that this part is symSquare_selfDual_of_selfDual."
+      },
+      {
+        "field_hash": {
+          "md": "cb9d6fee988c",
+          "ts": "cc70bca2b928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-x1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:13:22.279283Z",
+        "reviewed_sha": "a542213507835b2f3f46d4d7130743e9452d437d",
+        "evidence": "w2 blocker resolved: md:23-24 now ends after 'image of PGL(2,C)', the false real-form clause is gone. KnotHolonomySelfDualRoutes.lean:44-56 matches md:1-7: hypotheses (a)-(d) are hsrc (scoped to src), hc SymSquareDualCompatible (commutes, congr and iso an equivalence), hread (only on sym V for src V), hq; no other hypotheses. The conclusion dim!=3 is not vacuous: Passes plus even dim is satisfiable. The 'Sym^2 V self-dual' conclusion is proved by symSquare_selfDual_of_selfDual (SymSquareHolonomyIsRealType.lean:99-108), and proof.md:6-10 says so (resolves the w2 nit). The proof explains the parity bottleneck and matches sym2Singlets (Sym2GateFSTrichotomy.lean:126-130). Compiled under overlay /tmp/x1 with rc=0; axioms propext, Quot.sound."
       }
     ]
   }
