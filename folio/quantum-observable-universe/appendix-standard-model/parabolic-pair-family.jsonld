@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "One family for the α_EM tree factor and the kaon-pion core: P_N = [N]_q[N+1]_q",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-meson-qcg-fusion-identity",
-    "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode"
+    "papers/quantum-observable-universe/blocks/prop-meson-qcg-fusion-identity"
   ],
   "cites": [
     "references/kassel1995"

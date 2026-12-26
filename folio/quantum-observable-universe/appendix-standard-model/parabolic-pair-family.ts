@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:parabolic-pair-family",
   title: "One family for the α_EM tree factor and the kaon-pion core: P_N = [N]_q[N+1]_q",
   lean: { ref: "qou:QOU.EightfoldWay.ParabolicPairFamily.sum_qIntU_even_eq_pairProduct" },
-  uses: ["prop:meson-qcg-fusion-identity", "conj:em-coupling-bring-zero-mode"],
+  uses: ["prop:meson-qcg-fusion-identity"],
   cites: ["kassel1995"],
   tags: ["standard-model", "alpha-em", "meson", "quantum-integers", "scope"],
   authorNotes: [
