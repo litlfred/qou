@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:43:18.050588+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-26T16:10:00.587393+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 14,
   "computation": "quantum-metrology-and-alpha-recoil-bridge",
   "scriptFile": "quantum_metrology_and_alpha_recoil_bridge_probe.py",
   "scriptHash": "d7dec8c59941",
-  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -181,7 +181,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
