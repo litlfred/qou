@@ -155,14 +155,14 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
         kB_mp = mp.mpf(1380649) / (mp.mpf(10) ** 29)
         e_mp = mp.mpf(1602176634) / (mp.mpf(10) ** 28)
         hbar_mp = h_mp / (mp.mpf(2) * mp.pi)
-        pc_m_mp = mp.mpf("3.0856775814913673") * (mp.mpf(10) ** 16)
+        pc_m_mp = mp.mpf(149597870700) * 648000 / mp.pi  # parsec, exact: IAU 2012 au x 648000/pi
 
         c_arb = flint.arb(299792458)
         h_arb = flint.arb(662607015) / (flint.arb(10) ** 42)
         kB_arb = flint.arb(1380649) / (flint.arb(10) ** 29)
         e_arb = flint.arb(1602176634) / (flint.arb(10) ** 28)
         hbar_arb = h_arb / (flint.arb(2) * flint.arb.pi())
-        pc_m_arb = flint.arb("3.0856775814913673") * (flint.arb(10) ** 16)
+        pc_m_arb = flint.arb(149597870700) * 648000 / flint.arb.pi()  # parsec, exact
 
         # QOU zero-fit anchors from #18978, #19056, #19060 (derived self-consistently at 110 dps)
         alpha_inv_mp = mp.mpf(upstream["alpha_inv_formC"])
