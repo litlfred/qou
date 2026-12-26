@@ -119,6 +119,61 @@ theorem form_nondegenerate : (form b).Nondegenerate := by
   exact hx (b i)
 
 
+section Generic
+
+variable (hσ : ∀ z, σ (σ z) = z)
+
+theorem bar_mul (A B : Module.End L V) : bar σ b (A * B) = bar σ b A * bar σ b B :=
+  ext_coord b fun i j => by
+    rw [coord_bar, RankGroupLieCharTwo.coord_mul_basis, RankGroupLieCharTwo.coord_mul_basis,
+      map_sum]
+    exact Finset.sum_congr rfl fun k _ => by rw [coord_bar, coord_bar, map_mul]
+
+theorem bar_one : bar σ b (1 : Module.End L V) = 1 :=
+  ext_coord b fun i j => by
+    rw [coord_bar]
+    simp only [Module.End.one_apply, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+    split_ifs <;> simp
+
+/-- **The compact orthogonal group**: real units preserving `Σ xᵢ yᵢ`, of determinant `1`. -/
+def SOc : Subgroup (Module.End L V)ˣ where
+  carrier := {u | bar σ b (u : Module.End L V) = u ∧
+    (∀ x y, form b ((u : Module.End L V) x) ((u : Module.End L V) y) = form b x y) ∧
+    LinearMap.det (u : Module.End L V) = 1}
+  one_mem' := ⟨by simpa using bar_one σ b, fun x y => rfl, by simp⟩
+  mul_mem' := by
+    rintro u v ⟨hu, fu, du⟩ ⟨hv, fv, dv⟩
+    refine ⟨?_, fun x y => ?_, by simp [du, dv]⟩
+    · simp only [Units.val_mul, bar_mul, hu, hv]
+    · simp only [Units.val_mul, Module.End.mul_apply, fu, fv]
+  inv_mem' := by
+    rintro u ⟨hu, fu, du⟩
+    have hb : bar σ b ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) * u = 1 := by
+      rw [← hu, ← bar_mul, Units.inv_mul, bar_one]
+    refine ⟨?_, fun x y => ?_, ?_⟩
+    · calc bar σ b ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V)
+          = bar σ b ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) * (u * u⁻¹ : (Module.End L V)ˣ) := by
+            simp
+        _ = ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) := by
+            rw [Units.val_mul, ← mul_assoc, hb, one_mul]
+    · have := fu (((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) x)
+        (((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) y)
+      rw [← Module.End.mul_apply, ← Module.End.mul_apply, Units.mul_inv, Module.End.one_apply,
+        Module.End.one_apply] at this
+      exact this.symm
+    · have := map_mul LinearMap.det (u : Module.End L V)
+        ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V)
+      rw [Units.mul_inv, map_one, du, one_mul] at this
+      exact this.symm
+
+variable [Module K V] [IsScalarTower K L V]
+
+/-- **The compact `𝔰𝔬` over `K`**: real skew-symmetric endomorphisms. -/
+noncomputable abbrev so : LieSubalgebra K (Module.End L V) :=
+  fixed (barInv σ b hσ) (skewAdjointLieSubalgebra (form b))
+
+end Generic
+
 section Hyperbolic
 
 variable {l : Type*} [Fintype l] [DecidableEq l] (c : Basis (l ⊕ l) L V) (ω : L)
@@ -210,10 +265,6 @@ variable {l : Type*} [Fintype l] [DecidableEq l] (c : Basis (l ⊕ l) L V) (hσ 
   (ω : L) (hω : σ ω = -ω) (hω2 : ω * ω = -1) (h2 : (2 : L) ≠ 0)
   (hspan : ∀ z : L, ∃ p q : K, z = algebraMap K L p + algebraMap K L q * ω)
 
-/-- **The compact `𝔰𝔬(2m)` over `K`**: real skew-symmetric endomorphisms. -/
-noncomputable abbrev so : LieSubalgebra K (Module.End L V) :=
-  fixed (barInv σ c hσ) (skewAdjointLieSubalgebra (form c))
-
 include hω hω2 h2 hspan in
 /-- **`rank 𝔰𝔬(2m) = m`** for the compact form. -/
 theorem rank_so [Infinite K] [Module.Finite K L] [Module.Finite L V] :
@@ -225,20 +276,6 @@ theorem rank_so [Infinite K] [Module.Finite K L] [Module.Finite L V] :
     exact one_ne_zero (neg_eq_zero.mp hω2.symm)
   rw [rank_fixed (barInv σ c hσ) _ ω hω hspan (bar_mem_so σ c hσ) hω0 h2]
   exact rank_soL c ω hω2 h2
-
-omit [Module K V] [IsScalarTower K L V] in
-theorem bar_mul (A B : Module.End L V) : bar σ c (A * B) = bar σ c A * bar σ c B :=
-  ext_coord c fun i j => by
-    rw [coord_bar, RankGroupLieCharTwo.coord_mul_basis, RankGroupLieCharTwo.coord_mul_basis,
-      map_sum]
-    exact Finset.sum_congr rfl fun k _ => by rw [coord_bar, coord_bar, map_mul]
-
-omit [Module K V] [IsScalarTower K L V] in
-theorem bar_one : bar σ c (1 : Module.End L V) = 1 :=
-  ext_coord c fun i j => by
-    rw [coord_bar]
-    simp only [Module.End.one_apply, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
-    split_ifs <;> simp
 
 /-- The rotation vector field `t ↦ Σ tₖ Jₖ` on the basis: `uₖ ↦ tₖ vₖ`, `vₖ ↦ −tₖ uₖ`. -/
 noncomputable def rotVec : (l → K) →ₗ[K] (l ⊕ l → V) where
@@ -269,37 +306,6 @@ noncomputable def soToral : Submodule K (Module.End L V) := LinearMap.range (rot
 
 theorem finrank_soToral : finrank K (soToral c (K := K)) = Fintype.card l := by
   rw [soToral, LinearMap.finrank_range_of_inj (rotLin_injective c), Module.finrank_fintype_fun_eq_card]
-
-/-- **The compact `SO(2m)`**: real units preserving `Σ xᵢ yᵢ`, of determinant `1`. -/
-def SOc : Subgroup (Module.End L V)ˣ where
-  carrier := {u | bar σ c (u : Module.End L V) = u ∧
-    (∀ x y, form c ((u : Module.End L V) x) ((u : Module.End L V) y) = form c x y) ∧
-    LinearMap.det (u : Module.End L V) = 1}
-  one_mem' := ⟨by simpa using bar_one σ c, fun x y => rfl, by simp⟩
-  mul_mem' := by
-    rintro u v ⟨hu, fu, du⟩ ⟨hv, fv, dv⟩
-    refine ⟨?_, fun x y => ?_, by simp [du, dv]⟩
-    · simp only [Units.val_mul, bar_mul, hu, hv]
-    · simp only [Units.val_mul, Module.End.mul_apply, fu, fv]
-  inv_mem' := by
-    rintro u ⟨hu, fu, du⟩
-    have hb : bar σ c ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) * u = 1 := by
-      rw [← hu, ← bar_mul, Units.inv_mul, bar_one]
-    refine ⟨?_, fun x y => ?_, ?_⟩
-    · calc bar σ c ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V)
-          = bar σ c ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) * (u * u⁻¹ : (Module.End L V)ˣ) := by
-            simp
-        _ = ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) := by
-            rw [Units.val_mul, ← mul_assoc, hb, one_mul]
-    · have := fu (((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) x)
-        (((u⁻¹ : (Module.End L V)ˣ) : Module.End L V) y)
-      rw [← Module.End.mul_apply, ← Module.End.mul_apply, Units.mul_inv, Module.End.one_apply,
-        Module.End.one_apply] at this
-      exact this.symm
-    · have := map_mul LinearMap.det (u : Module.End L V)
-        ((u⁻¹ : (Module.End L V)ˣ) : Module.End L V)
-      rw [Units.mul_inv, map_one, du, one_mul] at this
-      exact this.symm
 
 /-- Rank datum of `SO(2m)`: the dimension of the Lie algebra of the rotation torus. -/
 noncomputable def soGroupRank : AlgebraicGroupRank (SOc σ c) := ⟨finrank K (soToral c (K := K))⟩

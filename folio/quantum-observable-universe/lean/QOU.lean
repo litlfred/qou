@@ -2200,6 +2200,8 @@ import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.LieRankSlEnd
 import QOU.Confinement.QuadraticDescentLie
 import QOU.Confinement.RankGroupLieCompactSO
+import QOU.Confinement.RankGroupLieCompactSOOdd
+import QOU.Confinement.RankGroupLieCompactSp
 import QOU.Confinement.RankGroupLieCompactSU
 import QOU.Confinement.RankGroupLieCompactSU3
 import QOU.Confinement.RankGroupLieQuaternion
