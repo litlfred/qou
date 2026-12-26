@@ -287,3 +287,40 @@ across the whole range (+5.7 production, +3.7 F, +1.5 G, −0.7 H) by changing o
 enters, while the Q median stays at 12.5–12.7 % against production's 11.75 % and light binding gets worse in
 every variant. So the shell table alone is not the lever. A further step would need a derived deformation
 model (β and its energy together), which is outside this probe-only scope.
+
+## Addendum: reading V, deformation selected by energy minimisation, 2026-12-26
+
+Owner chose "Probe a derived deformation". Preregistration `PREREGISTRATION_V.md` (pushed before the run,
+commit a7d3648245); probe `beta_light_shell_full_levels_v_probe.py`; witness
+`beta-light-shell-full-levels-v.witness.json`. Probe only; nothing wired. Scope (a).
+
+V realises the corpus class `QOU.Nuclear.DeformedShellQuadrupole.DeformedShellSelectionHypothesis`: for
+every nuclide with both Z and N in 1…28, β* maximises [S_Z(β) + S_N(β)]·ħω(A) − (Y₂₀/2)·C₂·β² over the grid,
+with the full deformed-level shell correction and the producer's own liquid-drop stiffness. No fitted input.
+Axial β₂ only. Production's β (FCC-cluster inertia) is not used for these nuclides.
+
+**Validity: void again.** V1 6.9·10⁻¹⁴ ħω passes. V2, now N_max 22 against 20, is 1.08·10⁻⁴ ħω against
+10⁻⁴: still a miss, at β = 0.6, though shrinking (1.43·10⁻⁴ at 20 vs 18). For |β| ≤ 0.5 it is 2.6·10⁻⁵.
+5 % of V nuclides put β* on a grid edge (report only). Scores below are indicative.
+
+| reading | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| F | 12.694 % | 1.251 MeV | 1.551 MeV | +3.74 MeV | 0.616 % |
+| G | 12.528 % | 1.275 MeV | 1.649 MeV | +1.46 MeV | 0.631 % |
+| H | 12.636 % | 1.339 MeV | 1.643 MeV | −0.69 MeV | 0.710 % |
+| **V: β by energy minimum** | 12.462 % | 1.181 MeV | 1.615 MeV | +1.27 MeV | 0.623 % |
+
+V fails the pass test (Q median and binding median worse than production; proton-magic better).
+Predictions: V1 failed (V2 miss), V2' held, V3 held, V4 held.
+
+**Selected shapes.** Median β* is 0.41 for M = 10–13 against the producer's 0.47–0.49, 0.52 at M = 16, 0 at
+M = 20, 0.26 at M = 24; at M = 8 it is 0.17 against 0.09. So the derived selection gives a sensible
+spherical shape at the N or Z = 20 closure and smaller sd-shell deformation than the cluster inertia.
+
+**Reading.** V is the best of the full-level readings on every Q measure (median 12.46 %, rms 1.18 MeV)
+and roughly halves the oxygen offset left by F, with no tuned constant. It is still worse than production on
+Q median and light binding. Production's light-nucleus binding is therefore better than its parts: its
+cluster-inertia β, Gaussian shell damping and deformation gain together outperform the derived shell
+energy. What remains missing from V is not tested here (candidates: β₄ and γ, the zero-point and rotational
+energy of a deformed light nucleus, and pairing at deformation).
