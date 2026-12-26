@@ -157,6 +157,11 @@ structure RingFreeQuantumUniverse where
   /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
   coaction_counit : ∀ X : C,
     aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
+  /-- Universality of the frame coaction: every natural family `φ_X : X ⟶ B ⊗ X` factors through
+  `δ` by a unique morphism `A ⟶ B`. -/
+  coaction_universal : ∀ (B : C)
+    (φ : @CategoryTheory.NatTrans C catInst C catInst (𝟭 C) (@CategoryTheory.MonoidalCategory.tensorLeft C catInst monInst B)),
+    ∃! f : hopfHaar.obj ⟶ B, ∀ X : C, φ.app X = aetherCoaction.app X ≫ (f ▷ X)
 
 namespace RingFreeQuantumUniverse
 

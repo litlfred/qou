@@ -1129,6 +1129,7 @@ import MathlibExt.GenericConeDecomposition
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import MathlibExt.GermStabiliserCyclic
 import MathlibExt.GradedCommutativeSeries
+import MathlibExt.GradedModuleCat
 import MathlibExt.GramNondegenerate
 import MathlibExt.GramRowExtend
 import MathlibExt.GridNonabelianStokes
