@@ -63,6 +63,17 @@ Two conditions enter, and it is worth separating them. In the Euclidean form eve
 
 By the ruling of 2026-11-16, confirmed on 2026-11-21, the model has no virtual photons: an exchange is to be read as prior entangled photons, or as emitters in between that cannot be seen. This note does not choose between those readings, and nothing in it needs a virtual photon. The pair term is the stationary value of a classical action for two fixed sources, not a sum over exchanged quanta.
 
+## The field's lattice and the nucleon sites
+
+N47 puts nucleons on a close-packed lattice with nearest distance d. N64 puts the field on Bring's lattice with layer spacing a. I found no statement in the N table, the rulings or the paper that relates the two, neither the sites nor d/a. N64 gives a only through q = e^{a/ξ}, with no length for ξ.
+
+If two things are assumed, only an integer is left (by hand, not in Lean):
+
+1. The charges rest along p₀. The static lattice is then spanned by p₁, …, p₄ projected along p₀, with sum zero. This is the body-centred lattice A₃*.
+2. The nucleon sites are sites of that lattice, and share the symmetry S₄ that permutes these four steps.
+
+A face-centred lattice with this symmetry is c·A₃, spanned by the vectors c(p_i − p_j). Since p₁ − p₂ is primitive in A₃*, c is a positive integer m. The layer spacing is a = 1/√2 and |p₁ − p₂| = √2, so **d = 2m·a**. Neither assumption is given by the model, and nothing found here fixes m. It matters for neighbouring nucleons, since the correction to 1/r at distance d is of relative order (a/d)².
+
 ## What stays open
 
 * **The constant.** It scales the field term, so it can be absorbed in the charge. Only the charge in units of it has a meaning, and nothing here fixes that. On main, [9]_q[10]_q is not a unit of ℤ[q^{±1/2}, (q − q⁻¹)⁻¹] (`qInt9_mul_qInt10_not_isUnit_R`), so a coefficient with values in that ring cannot be α. A normalisation that divides by [9]_q[10]_q is needed. Until it is derived, α in the Coulomb term is a ruling and not a result.
