@@ -913,15 +913,12 @@
    "field-class": 1
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 1
   },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/OverStrandWeight.lean": {
    "field-class": 1
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
@@ -957,13 +954,7 @@
   "QOU/Confinement/atomic_nf_witness.lean": {
    "field-class": 1
   },
-  "QOU/Confinement/qbeta_counit_vs_trace.lean": {
-   "field-class": 1
-  },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
-   "field-class": 1
-  },
-  "QOU/Confinement/transfer_matrix_identities.lean": {
    "field-class": 1
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
