@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
   ],
+  "leanRef": "qou:QOU.Eightfold.OctetWeightDegeneracy.octet_degeneracy_only_at_origin",
   "text": "baryon-octet-decomposition-proof.md",
   "provenance": "authored"
 }

@@ -1,0 +1,3 @@
+This remark derives the kinematic viscosity $\nu_q = \hbar_q/2$ of the [$q$-Navier--Stokes equation](#def:q-navier-stokes).
+
+Take the viscosity to be Nelson's diffusion constant $D = \hbar/(2m)$, and read the [$q$-Schrödinger equation](#rem:schrodinger-jet-coaction) in the chart of the [$q$-connection](#ex:q-connection). There one step advances the Reeb phase by $\hbar_q$ and reaches the adjacent fibre with weight $q^{-1}$, so light crosses one edge per step, at $c_q = 1/(q-1)$ edges per unit of Reeb phase. In that chart $\nu = \hbar_q c_q^2/2$, which is $\hbar_q/2$ in units with $c_q = 1$. The factor $\tfrac12$ is Nelson's $D\,m/\hbar = \tfrac12$, which holds in every normalisation; the factor $\hbar_q$ is fixed by the chart.

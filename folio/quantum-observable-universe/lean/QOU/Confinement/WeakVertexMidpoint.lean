@@ -64,9 +64,14 @@ theorem oneSidedL_eq_midpoint (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q�
   congr 1
   have hq21 : q ^ 2 + 1 ≠ 0 := by
     intro h0; apply hq2
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
     rw [this, h0, zero_div]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*(q^2*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + (q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (2*q*q⁻¹*(q^2*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹*(q
+      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq2)
+      + (-2*q*q⁻¹^2*(q + q⁻¹)⁻¹^2*(q + q⁻¹)) * (mul_inv_cancel₀ hq21)
 
 /-- **The R-only flip is `(2q²/(q² + 1)) · ½(s + s⁻¹)`.** -/
 theorem oneSidedR_eq_midpoint (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
@@ -76,9 +81,13 @@ theorem oneSidedR_eq_midpoint (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q�
   congr 1
   have hq21 : q ^ 2 + 1 ≠ 0 := by
     intro h0; apply hq2
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
     rw [this, h0, zero_div]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq) + (2*q*(q^2*(q
+      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q*(q ^ 2 + 1)⁻¹ + (q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - (q
+      + q⁻¹)⁻¹)) * (mul_inv_cancel₀ hq2) + (-2*q*(q + q⁻¹)⁻¹^2*(q + q⁻¹)) * (mul_inv_cancel₀ hq21)
 
 end Abstract
 

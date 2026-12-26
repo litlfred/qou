@@ -115,7 +115,13 @@ def radicalPoly3 (q : F) : Fin 6 → F
 /-- `radicalPoly3 q` equals `(-q³)` times `radicalVec3 q` componentwise whenever `q ≠ 0`. -/
 theorem radicalPoly3_eq_neg_q_cube_mul {q : F} (hq : q ≠ 0) (i : Fin 6) :
     radicalPoly3 q i = (-q ^ 3) * radicalVec3 q i := by
-  fin_cases i <;> simp [radicalPoly3, radicalVec3, coxeterLen3] <;> field_simp
+  have e := mul_inv_cancel₀ hq
+  fin_cases i <;> simp [radicalPoly3, radicalVec3, coxeterLen3, ← inv_pow]
+  · linear_combination (-q^2) * e
+  · linear_combination (-q^2) * e
+  · linear_combination (-q*(q*q⁻¹ + 1)) * e
+  · linear_combination (-q*(q*q⁻¹ + 1)) * e
+  · linear_combination (-q^2*q⁻¹^2 - q*q⁻¹ - 1) * e
 
 /-- **Closed-form `<1, ṽ_(1³)>` (polynomial normalisation):**
 `∑ i, 1 * ṽᵢ = -(q - 1) * (q² - q + 1)`. -/
@@ -190,8 +196,11 @@ theorem inner_heckeTraceCost_radicalVec3_eq_zero {q : F} (hq : q ≠ 0)
     (∑ i : Fin 6, heckeTraceCost q i * radicalVec3 q i) = 0 := by
   unfold heckeTraceCost markovZ_D heckeH
   rw [inner_coxeterSymmetric_radicalVec3 hq]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (-q^3*q⁻¹^3*(q^4*T^2 - 2*q^2*T - T + 1)) * e + (q^4*q⁻¹^4*(q^2*T - 1)) * e2
 
 /-- Candidate cost C1a (`ECatProbeAssertions` cyclic separation-weighted pair kernel on
 each Coxeter basis word `wᵢ` of `H₃(q)`):
@@ -209,8 +218,12 @@ theorem inner_ecatPairCyclicCost_radicalVec3 {q : F} (hq : q ≠ 0)
       (2 * q ^ 7 - 3 * q ^ 6 - q ^ 4 - q ^ 2 - 1) / (q ^ 3 * (q ^ 2 + 1) ^ 2) := by
   unfold ecatPairCyclicCost markovZ_D heckeH
   rw [inner_coxeterSymmetric_radicalVec3 hq]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (-q⁻¹^3*(q^6*T^2 + q^4*T^2 - q^4*T + q^2*T^2 + T^2 - 1)) * e
+      + (q*q⁻¹^4*(q^4*T + T + 1)) * e2
 
 /-- Candidate cost C1b (open-word separation `d_open(a,b) = b - a` pair kernel on `H₃(q)`):
 `(0, 0, 0, z_D², z_D², 2 z_D² + (h z_D + 1) / 4)`. -/
@@ -228,8 +241,17 @@ theorem inner_ecatPairOpenCost_radicalVec3 [CharZero F] {q : F} (hq : q ≠ 0)
   unfold ecatPairOpenCost markovZ_D heckeH
   rw [inner_coxeterSymmetric_radicalVec3 hq]
   have h4 : (4 : F) ≠ 0 := by norm_num
-  field_simp
-  ring
+  have e4 := mul_inv_cancel₀ h4
+  have e := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ hq2
+  simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
+  · linear_combination (-2*q^10*T^2*q⁻¹^7*(q - 1)) * e4
+      + (q⁻¹^3*(8*q^10*T^2*q⁻¹^3*4⁻¹ - 2*q^10*T^2*q⁻¹^3 - 8*q^9*T^2*q⁻¹^3*4⁻¹ + 2*q^9*T^2*q⁻¹^3
+      + 8*q^9*T^2*q⁻¹^2*4⁻¹ - 2*q^9*T^2*q⁻¹^2 - 8*q^8*T^2*q⁻¹^2*4⁻¹ + 2*q^8*T^2*q⁻¹^2
+      + 8*q^8*T^2*q⁻¹*4⁻¹ - 2*q^8*T^2*q⁻¹ - 8*q^7*T^2*q⁻¹*4⁻¹ + 2*q^7*T^2*q⁻¹
+      + 8*q^7*T^2*4⁻¹ - 2*q^7*T^2 - 9*q^6*T^2*4⁻¹ + 2*q^6*T^2 - q^4*T^2*4⁻¹
+      + q^4*T*4⁻¹ - q^2*T^2*4⁻¹ - T^2*4⁻¹ + 4⁻¹)) * e + (q*q⁻¹^4*4⁻¹*(q^4*T + T + 1)) * e2
 
 /-- Candidate cost C2a: step-weighted Coxeter crossing-count cost `tᵢ = w * ℓ(wᵢ)`
 (specialising at `w = q⁻²` to the backward Thomae–Jackson proper-time step cost). -/

@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -66,14 +67,18 @@ theorem agree_iff (h z : R) (hh : h ≠ 0) :
     `/2` in the mass normalisation is ill-defined. -/
 theorem epsNP_q (q : R) (hq : q ≠ 0) (htwo : (2 : R) ≠ 0) :
     epsNP (q - q⁻¹) = (q ^ 2 - 1) * (q ^ 2 - 2 * q - 1) / (2 * q ^ 2) := by
-  unfold epsNP; field_simp; ring
+  unfold epsNP
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (-(2)⁻¹*(q⁻¹*q^3 - 2*q⁻¹*q^2 - 2*q⁻¹*q + 2*q⁻¹ + q^2 - 2*q)) * mul_inv_cancel₀ hq + (-q⁻¹ + q) * mul_inv_cancel₀ htwo
 
 /-- **Markov-trace closed form in `q`** (via `h = q − q⁻¹`):
     `tr_M(n−p) = (q² − 1)(q² − 2qz − 1) / (2 q²)` — note **no** spurious
     overall factor of `z` (the identity `γ` carries weight `1`, not `z`). -/
 theorem trMNP_q (q z : R) (hq : q ≠ 0) (htwo : (2 : R) ≠ 0) :
     trMNP (q - q⁻¹) z = (q ^ 2 - 1) * (q ^ 2 - 2 * q * z - 1) / (2 * q ^ 2) := by
-  unfold trMNP; field_simp; ring
+  unfold trMNP
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination ((2)⁻¹*(-q⁻¹*q^3 + 2*q⁻¹*q^2*z + 2*q⁻¹*q - 2*q⁻¹*z - q^2 + 2*q*z)) * mul_inv_cancel₀ hq + (z*(-q⁻¹ + q)) * mul_inv_cancel₀ htwo
 
 /-! ## Bar-decomposition of the evaluation map (the standing reading, realized)
 

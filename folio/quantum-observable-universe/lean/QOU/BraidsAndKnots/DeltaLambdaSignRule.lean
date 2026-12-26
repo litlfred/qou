@@ -432,10 +432,11 @@ example : habiroLeadingCoeff 6 = 524288 := by norm_num [habiroLeadingCoeff, borr
 /-- Scalar core of the standard-rep Hecke character at odd powers. On the Hoefsmit
 diagonal basis `σ₁ = diag(q, −q⁻¹)`, `tr(σ₁ⁿ) = qⁿ + (−q⁻¹)ⁿ`, which for odd `n`
 collapses to `qⁿ − q⁻ⁿ = h·[n]_q`. This proves the arithmetic core of
-`χ_{(2,1)}(σ₁ⁿ)` over any field `K` (`qou-dk7p`). -/
+`χ_{(2,1)}(σ₁ⁿ)` over any commutative ring, with `q⁻¹ = Ring.inverse q` (`qou-dk7p`);
+the field form is `hecke_character_diag_odd_field`. -/
 -- Ref: [ram1997] https://doi.org/10.1007/BF02677006
-theorem hecke_character_diag_odd {K : Type*} [Field K] (q : K) (n : ℕ) (hn : Odd n) :
-    q ^ n + (-(1 / q)) ^ n = q ^ n - (1 / q) ^ n := by
+theorem hecke_character_diag_odd {K : Type*} [CommRing K] (q : K) (n : ℕ) (hn : Odd n) :
+    q ^ n + (-(Ring.inverse q)) ^ n = q ^ n - (Ring.inverse q) ^ n := by
   rw [hn.neg_pow]; ring
 
 /-! ### Standard-rep character identities — formalised in the Hecke compute
@@ -458,27 +459,52 @@ need the representation is captured by `hecke_character_diag_odd` above.
 -/
 
 -- ═══════════════════════════════════════════════════════════════
---  ALGEBRAIC SPECTRAL COSINE + MESON RATIO (over `[Field K]`)
+--  ALGEBRAIC SPECTRAL COSINE + MESON RATIO (over a commutative ring)
 -- ═══════════════════════════════════════════════════════════════
 
-/-- Algebraic cosine argument of the proton spectral correction over `[Field K]`:
-`1 − 3h⁴/2 − h⁶/2` with `h = q − q⁻¹` (`Real.arccos` evaluation moved to
-`QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal`, bean `qou-dk7p`). -/
-def spectralCosArg {K : Type*} [Field K] (q : K) : K :=
-  let h := q - 1 / q
-  1 - 3 * h ^ 4 / 2 - h ^ 6 / 2
+/-- Algebraic cosine argument of the proton spectral correction over a commutative ring:
+`1 − 3h⁴/2 − h⁶/2` with `h = q − q⁻¹`, inverses `Ring.inverse` (`Real.arccos` evaluation moved
+to `QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal`, bean `qou-dk7p`). -/
+noncomputable def spectralCosArg {K : Type*} [CommRing K] (q : K) : K :=
+  let h := q - Ring.inverse q
+  1 - 3 * h ^ 4 * Ring.inverse 2 - h ^ 6 * Ring.inverse 2
 
-/-- `h = (q+1)·ℏ` — the exact relation between `h = q − q⁻¹` and `ℏ = (q−1)/q` over `[Field K]`. -/
-theorem h_eq_qplus1_hbar {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    q - 1 / q = (q + 1) * ((q - 1) / q) := by
-  field_simp
-  ring
+/-- `h = (q+1)·ℏ` — the exact relation between `h = q − q⁻¹` and `ℏ = (q−1)/q`, for a unit `q`. -/
+theorem h_eq_qplus1_hbar {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) :
+    q - Ring.inverse q = (q + 1) * ((q - 1) * Ring.inverse q) := by
+  linear_combination (-q) * Ring.mul_inverse_cancel q hq
 
 /-- The kaon–pion mass ratio `m_K/m_π = (q⁵ − q⁻⁵) · (9/5)²` from Hecke characters
 and Seifert volumes (`(q⁵−q⁻⁵) = χ_{(2,1)}(σ₁⁵)` on `T(2,5)`; `(9/5)²` the squared
-Seifert-volume ratio; power 2 = the two quarks of a meson), over `[Field K]`. -/
+Seifert-volume ratio; power 2 = the two quarks of a meson), over a commutative ring. -/
 -- Ref: [jones1985] https://doi.org/10.1090/S0273-0979-1985-15304-2
-def mesonMassRatio {K : Type*} [Field K] (q : K) : K :=
-  (q ^ 5 - (1 / q) ^ 5) * (9 / 5) ^ 2
+noncomputable def mesonMassRatio {K : Type*} [CommRing K] (q : K) : K :=
+  (q ^ 5 - (Ring.inverse q) ^ 5) * (9 * Ring.inverse 5) ^ 2
+
+/-! ### Field forms -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- The odd-power character core over a field, with `1 / q`. -/
+theorem hecke_character_diag_odd_field (q : K) (n : ℕ) (hn : Odd n) :
+    q ^ n + (-(1 / q)) ^ n = q ^ n - (1 / q) ^ n := by
+  rw [hn.neg_pow]; ring
+
+theorem spectralCosArg_eq (q : K) :
+    spectralCosArg q = 1 - 3 * (q - 1 / q) ^ 4 / 2 - (q - 1 / q) ^ 6 / 2 := by
+  simp only [spectralCosArg, Ring.inverse_eq_inv', one_div, div_eq_mul_inv, one_mul]
+
+theorem h_eq_qplus1_hbar_field (q : K) (hq : q ≠ 0) :
+    q - 1 / q = (q + 1) * ((q - 1) / q) := by
+  simpa only [Ring.inverse_eq_inv', one_div, div_eq_mul_inv, one_mul] using
+    h_eq_qplus1_hbar q (isUnit_iff_ne_zero.2 hq)
+
+theorem mesonMassRatio_eq (q : K) :
+    mesonMassRatio q = (q ^ 5 - (1 / q) ^ 5) * (9 / 5) ^ 2 := by
+  simp only [mesonMassRatio, Ring.inverse_eq_inv', one_div, div_eq_mul_inv, one_mul]
+
+end FieldForm
 
 end QOU.BraidKnot.DeltaLambdaSignRule

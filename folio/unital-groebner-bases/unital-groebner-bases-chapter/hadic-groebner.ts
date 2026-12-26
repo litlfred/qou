@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:ugb-hadic-groebner",
   title: "Theorem (unital Gröbner bases in h-adically complete algebras)",
-  lean: { ref: "ugb:UGB.Adic.hAdicNormalEquiv", validation: "leanok" },
+  lean: { ref: "ugb:UGB.Adic.hAdic_groebner_basis_theorem", validation: "leanok" },
   tags: ["groebner-basis", "buchberger", "h-adic", "completion", "deformation", "diamond-lemma"],
   meta: {
     formalStatus: "proved",

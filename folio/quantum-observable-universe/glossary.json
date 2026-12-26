@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T18:34:07.445Z",
+  "generated": "2026-12-26T07:57:15.055Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -526,9 +526,9 @@
     },
     {
       "slug": "brings-surface",
-      "chapter": "brings-surface",
-      "chapterTitle": "Bring's Surface",
-      "section": "Bring's surface as a QOU",
+      "chapter": "q-geometry",
+      "chapterTitle": "$q$-Geometry",
+      "section": "Bring's surface",
       "block": "def:brings-surface",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.BringsSurfaceRoot"
@@ -2353,9 +2353,9 @@
     },
     {
       "slug": "hyperelliptic-quintic",
-      "chapter": "brings-surface",
-      "chapterTitle": "Bring's Surface",
-      "section": "Bring's surface from symmetry constraints and algebraic substructure",
+      "chapter": "q-geometry",
+      "chapterTitle": "$q$-Geometry",
+      "section": "The hyperelliptic quintic and its $\\mathbb{Z}_5$ symmetry",
       "block": "def:hyperelliptic-quintic",
       "kind": "definition",
       "lean": "qou:QOU.HyperellipticQuintic"
@@ -2440,6 +2440,15 @@
       "block": "def:inter-shell-operator",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.InterShellOperator"
+    },
+    {
+      "slug": "interacting-quantum-partition-function",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
+      "block": "prop:interacting-quantum-pressure",
+      "kind": "proposition",
+      "lean": "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step"
     },
     {
       "slug": "interaction-sector-taxonomy",
@@ -2872,6 +2881,24 @@
       "block": "rem:glossary-metric-space",
       "kind": "remark",
       "lean": null
+    },
+    {
+      "slug": "milnor-longitude",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
+      "block": "prop:milnor-triple-number",
+      "kind": "proposition",
+      "lean": "qou:BraidKnotOctonion.MilnorTriple.milnor_triple_number"
+    },
+    {
+      "slug": "milnor-triple-number",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
+      "block": "prop:milnor-triple-number",
+      "kind": "proposition",
+      "lean": "qou:BraidKnotOctonion.MilnorTriple.milnor_triple_number"
     },
     {
       "slug": "modified-trace",
