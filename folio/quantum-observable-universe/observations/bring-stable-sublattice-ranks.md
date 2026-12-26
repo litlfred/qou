@@ -1,0 +1,5 @@
+*Let $\mathcal{B}$ be :refterm[Bring's surface]{#brings-surface} with the action of $S_5$ on $H_1(\mathcal{B},\mathbb{Z})$, and let $k \ge 0$. Let $S_5$ act diagonally on $H_1(\mathcal{B},\mathbb{Z})^{\oplus k}$. If $L$ is a subgroup of it that is stable under $S_5$, then $4$ divides $\operatorname{rank} L$.*
+
+In particular no such $L$ has rank $2$, $50$, $82$ or $126$. So [the conjecture on the magic numbers](#conj:magic-numbers-bring), which asks for stable lattices of the seven ranks $2, 8, 20, 28, 50, 82, 126$, is false for every choice of the multiplicities $k(n)$. The conjecture also asks for stability under the descent operator, which only restricts $L$ further.
+
+The reason is that $H_1(\mathcal{B},\mathbb{Q})$ contains only one irreducible representation of $S_5$, of dimension $4$. Every multiple of $4$ up to $8k$ is the rank of a stable lattice, so for $k$ large enough the values $8$, $20$ and $28$ occur, but so do $4$, $12$ and $16$. The ranks do not select the magic numbers.

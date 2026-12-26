@@ -4,7 +4,8 @@ Copyright (c) 2026 litlfred. All rights reserved.
 # q-Gevrey growth of the C1 formal solution at ∞ (W2 Stokes signature)
 
 W2 ∞-side brick (bean `qou-xufp`). The C1 module `L1 = (q²x−1)σ² − (q−1)σ − (q−1)` has, at
-`∞`, the formal power-series solution `f(x) = ∑ cₙ x^{−n}` with (witness
+`∞`, the formal power series `f(x) = ∑ cₙ x^{−n}` with `L1 f = q²x` (not `L1 f = 0`: the
+`x¹` coefficient of `L1 f` is `q²c₀`), where (witness
 `computations/qbeta/c3_w2_inf_formal_solution.witness.json`):
 
   `c_{m+1} = c_m·(1 + (q−1)q^m + (q−1)q^{2m})`,  `c_0 = 1`.

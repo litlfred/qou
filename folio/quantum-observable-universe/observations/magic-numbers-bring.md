@@ -1,3 +1,5 @@
+**This conjecture is false.** [Every $S_5$-stable sub-lattice of $H_1(\mathcal{B},\mathbb{Z})^{\oplus k}$ has a rank divisible by $4$](#prop:bring-stable-sublattice-ranks), and $2$, $50$, $82$ and $126$ are not. The statement is kept as a record.
+
 The seven observed nuclear magic numbers $\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$ map directly to the algebraic geometry of :refterm[Bring's surface]{#brings-surface}. Each magic value is the rank of a distinguished $S_5$-stable period sub-lattice that closes a shell under the categorical descent operator.
 
 Let $\mathcal{B}$ be Bring's curve of genus $4$ with coordinate ring $\mathcal{O}_q(\mathcal{B})$ and $S_5$-action by algebra automorphisms. The integer homology $H_1(\mathcal{B}, \mathbb{Z})$ has rank $8$ and carries a natural symplectic pairing under which $S_5$ acts. The categorical descent operator $\hat\tau$ acts on the :refterm[brane]{#brane} tower's level-$n$ jet algebra; restricting to the level-$0$ Reeb-orbit chart of Bring's surface yields an action on $H_1(\mathcal{B}, \mathbb{Z})$ that commutes with the $S_5$-action.

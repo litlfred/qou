@@ -6,7 +6,7 @@ work; the actual Stokes multipliers remain the residual.
 
 ## The explicit formal solution
 
-Solving `L1 f = 0` at `∞` (`L1 = (q²x−1)σ² − (q−1)σ − (q−1)`, `C1`) with the ansatz
+Solving `L1 f = 0` (see the correction below: `L1 f = q²x`) at `∞` (`L1 = (q²x−1)σ² − (q−1)σ − (q−1)`, `C1`) with the ansatz
 `f(x) = ∑_{n≥0} cₙ x^{−n}` gives the exact coefficient recurrence
 (witness `computations/qbeta/c3_w2_inf_formal_solution.witness.json`):
 
@@ -16,6 +16,11 @@ So `c_n = ∏_{m=0}^{n−1} (1 + (q−1)q^m + (q−1)q^{2m})`. The ratio `c_{m+1
 term `(q−1)q^{2m}`, q-degree `2m+1`; hence
 
   **`deg_q(cₙ) = ∑_{m<n}(2m+1) = n²`**   (verified symbolically for `n ≤ 9`).
+
+**Correction (2026-12-26).** The series solves `L1 f = q²x`, not `L1 f = 0`. The
+coefficient of `x¹` in `L1 f` is `q²·c_0`, so the homogeneous equation has no non-zero
+solution of this form, as the slope `½` at `∞` requires. The recurrence and the degree
+law are unaffected.
 
 ## Why this is the ∞ Stokes signature
 

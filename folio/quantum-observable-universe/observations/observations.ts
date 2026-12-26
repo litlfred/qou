@@ -340,6 +340,8 @@ export default chapter({
         // ranks, sibling to conj:magic-numbers-from-q's {2,8,20,28}
         // derivation.
         "magic-numbers-bring",
+        "bring-stable-sublattice-ranks",
+        "bring-stable-sublattice-ranks-proof",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
         "shell-threading-conjecture",

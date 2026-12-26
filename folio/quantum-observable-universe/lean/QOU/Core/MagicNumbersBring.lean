@@ -29,7 +29,7 @@ LaTeX label: `conj:magic-numbers-bring`
 - [klein1884ikosaeder] Klein, *Ikosaeder* II.3 §10 (pp. 210–212): Bring's curve on the
   principal surface, irreducible of genus 4, carried into itself by the 60 even
   collineations (A₅); as a symmetric-function curve it is invariant under all of S₅. Klein does not classify S₅-stable period sub-lattices.
-- [riera-rodriguez-1992] the S₅ action on H₁(Bring, ℤ) is twice a 6-dimensional
+- [riera-rodriguez-1992] the S₅ action on H₁(Bring, ℤ) is twice a 4-dimensional
   irreducible (`QOU.BringsSurface.RieraRodriguez`).
 -/
 
@@ -58,7 +58,10 @@ class MagicNumbersBring where
       rank-preserving bijection `𝔐 ↔ {Lₙ}`. -/
   rank_eq_magic : ∀ n ∈ magicNumbers, magicLattice n = n
 
--- No instance: this is an OPEN primary conjecture (AGENTS.md §3b-tax).
+-- No instance: the conjecture is REFUTED (2026-12-26). An S₅-stable sub-lattice of
+-- `H₁(𝓑, ℤ)^k` has rank divisible by 4, and 2, 50, 82, 126 are not
+-- (`QOU.ShellCondensation.BringLatticeRanks`). This class does not see it, because it
+-- carries only the rank.
 -- The identity model (`magicLattice n := n`) discharges `rank_eq_magic`
 -- by `rfl` for ANY set of naturals — it constructs no actual
 -- S₅-stable period sub-lattice of Bring's curve, so it captures none of

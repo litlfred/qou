@@ -40,4 +40,6 @@ the comparison witness are collected in
 > census knot has the right volume — and the $^4$He "magic" rule is $4\times$
 > the $^3$He prediction using the same $\mathrm{Vol}(L6a4) = 8G$, so it is not
 > an independent confirmation. Kept for the record, not as a live binding
-> route.
+> route. The first of its two conditions, on the magic numbers as lattice ranks,
+> [is false](#prop:bring-stable-sublattice-ranks), so the conditional statement
+> has no content.

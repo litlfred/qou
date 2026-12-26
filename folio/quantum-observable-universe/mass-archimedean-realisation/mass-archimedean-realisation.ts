@@ -134,6 +134,8 @@ export default chapter({
         "five-two-branch-data-reflection-sum",
         "state-integral-residue-holomorphic-blocks",
         "state-integral-residue-holomorphic-blocks-proof",
+        "state-integral-lattice-finite-rank",
+        "state-integral-lattice-finite-rank-proof",
         "huygens-abel-catalan-period-bridge",
         "huygens-abel-catalan-period-bridge-proof",
         "categorical-polyjets-and-q-perturbations",

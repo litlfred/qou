@@ -113,6 +113,8 @@ export default chapter({
         "binding-manybody-jet-filtration",
         "binding-genfun-qdifference",
         "binding-genfun-qdifference-proof",
+        "binding-lift-series-at-infinity-degree",
+        "binding-lift-series-at-infinity-degree-proof",
         "q-difference-rational-obstruction-and-hypertranscendence",
         "q-difference-rational-obstruction-and-hypertranscendence-proof",
         "bond-order-eq-jet-degree-context",

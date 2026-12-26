@@ -52,8 +52,8 @@
   per roast qou-l7vf it is fibre-side structural scaffold for the FW
   Thm 1.4 formalization map (beans qou-h7yk / qou-523q), not a c₃ closure.
 
-  Base ring: generic `[Field R]` (inverses of q and of the top
-  coefficient are genuinely needed); §7c-clean, no ℝ/ℂ.
+  Base ring: a commutative ring with `q` a unit (the top and bottom
+  coefficients are units); §7c-clean, no ℝ/ℂ.
 
   Sorry-free.
 

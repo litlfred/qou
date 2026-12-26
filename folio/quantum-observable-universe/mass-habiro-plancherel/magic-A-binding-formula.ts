@@ -30,6 +30,7 @@ export default conjecture({
   ],
   lean: { ref: "qou:QOU.BraidKnot.magic_A_binding_formula" },
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "One of the two conditions, conj:magic-numbers-bring, is refuted by prop:bring-stable-sublattice-ranks. So the note of 2026-12-01 no longer gives a way back to a proposition." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` (owner: propagation runs both ways). The Lean class `MagicABindingFormula` carries the formula itself as a field and neither conjecture class is a hypothesis, so this is not a §3b-cond conditional. Flip back when `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` are proved." },
     {
       kind: "deprecated",
