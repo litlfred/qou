@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.NewtonShell
+import QOU.Transcendental.Nuclear.NewtonShell.IntegrableRadialNewton
 import QOU.Observations.HeliumScaleBalance
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.FDeriv.Norm
