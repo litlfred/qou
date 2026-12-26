@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T22:16:19.328449+00:00",
-  "commitSha": "a9e5ac6deda4512676b895ded1e2e895bb2837df",
+  "computedAt": "2026-12-26T22:38:52.794173+00:00",
+  "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
   "assertions": [
     {
       "name": "chain_A_reproduces_recorded_cells",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 692,
+  "durationMs": 716,
   "computation": "proton-lifetime-unification-scales",
   "scriptFile": "proton_lifetime_unification_scales_probe.py",
-  "scriptHash": "d4e33d08ad99",
-  "scriptCommitSha": "a9e5ac6deda4512676b895ded1e2e895bb2837df",
+  "scriptHash": "44b21980a316",
+  "scriptCommitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1263,7 +1263,8 @@
   },
   "caveats": [
     "Measured inputs enter through the published lifetime: the proton and pion masses, a lattice matrix element and literature renormalisation factors. sin^2 theta_W is conditional on conj:wz-carrier-fibre-surface-mass.",
-    "Gauge-boson exchange at M_U only: no scalar exchange, heavy thresholds or flavour rotations."
+    "Gauge-boson exchange at M_U only: no scalar exchange, heavy thresholds or flavour rotations.",
+    "Two-loop running uses one-loop couplings inside the two-loop term. The enclosures hold for that approximation, not for the full two-loop equations."
   ],
   "q0Anchor": "proton",
   "work_dps": 30,

@@ -13,15 +13,17 @@ The lifetime follows from the published one by tau ~ M_U^4 / alpha_U^2, as in
 `proton_lifetime_derived_couplings_probe.py`; every other factor of the width is the same.
 
 Normalisation: (X,Y) and (X',Y') form one multiplet (3,2,2) of SU(3) x SU(2)_L x SU(2)_R. SU(2)_R is unbroken just
-below M_U in all three chains, so the verdicts use the SO(10) normalisation, where both contribute equally.
+below M_U in all three chains, so their masses are equal up to (v_R/M_U)^2, with v_R the SU(2)_R breaking scale, and the
+verdicts use the SO(10) normalisation, where both contribute equally.
 
 Rules fixed before the run: EXCLUDED if every lifetime over the input box and both loop orders is below the
 Super-Kamiokande bound, ALLOWED if every one is above, else UNDECIDED. A verdict is robust if it is unchanged when all
 lifetimes are multiplied by 3 or by 1/3. The verdict at each loop order alone was added after the run. Nothing is selected.
 
-Arithmetic: every slope is an exact rational and every coupling an Arb ball. Each two-loop solution is proved to
-exist, uniquely in its ball, by `certified_roots.enclose_system_root`, and the comparisons with the bound are
-between balls.
+Arithmetic: every slope is an exact rational and every coupling an Arb ball. Two-loop running uses the standard
+approximate solution, with one-loop couplings inside the two-loop term. `certified_roots.enclose_system_root` proves
+that each solution of those approximate equations is the only one in its ball. It does not bound the approximation:
+an independent integration of the full two-loop equations gives M_U about 1% lower and lifetimes 3 to 5% shorter.
 
 Usage: python3 computations/standard_model/proton_lifetime_unification_scales_probe.py
 """
@@ -325,6 +327,10 @@ def main() -> int:
         "and literature renormalisation factors. sin^2 theta_W is conditional on conj:wz-carrier-fibre-surface-mass."
     )
     wb.add_caveat("Gauge-boson exchange at M_U only: no scalar exchange, heavy thresholds or flavour rotations.")
+    wb.add_caveat(
+        "Two-loop running uses one-loop couplings inside the two-loop term. The enclosures hold for that approximation, "
+        "not for the full two-loop equations."
+    )
     wb.add_data("selected", "none")
     wb.add_data("fitted_parameters", 0)
     wb.add_data("input_box", {

@@ -3,18 +3,21 @@ Date 2026-12-26. Follow-up to `2026-12-26-unification-period-lower-bound.md` and
 Nothing is wired or selected, and no accuracy row changes. A chain that is allowed is not thereby chosen.
 
 - Probe: `computations/standard_model/proton_lifetime_unification_scales_probe.py` and its witness. It reproduces the one-loop cells of
-  `proton_lifetime_derived_couplings_probe.py` to 1e-37. Every two-loop solution is enclosed in a ball proved to hold exactly one root (Krawczyk test).
+  `proton_lifetime_derived_couplings_probe.py` to 1e-37. Two-loop running uses the standard
+  approximate solution (one-loop couplings inside the two-loop term). Each solution of those equations is proved unique in its ball (Krawczyk test); the approximation
+  itself is not bounded. A full numerical integration by the reviewer gives M_U about 1% lower and lifetimes 3 to 5% shorter.
 - Bound: Super-Kamiokande 2020, tau(p -> e+ pi0) > 2.4e34 yr. It is used only for the comparison.
 - Cases, normalisation and rules were written down before the run. The M_U ranges were already known, so the test is not blind.
 
 ## Set-up
-Chains: A = SM, left-right. B = SM, Pati-Salam. C = SM, left-right, Pati-Salam (1/alpha_U is an input). One bidoublet, D parity,
+Chains: A = SM, left-right. B = SM, Pati-Salam. C = SM, left-right, Pati-Salam (1/alpha_U is an input); its Pati-Salam stage also holds one real (15,1,1), and its
+left-right stage holds no fragments of (15,2,2). One bidoublet, D parity,
 continuous matching, no Yukawa couplings, gauge-boson exchange at M_U only. The lifetime scales as M_U^4 / alpha_U^2 from main's published value, so it keeps
 that value's measured masses, lattice element (0.131 GeV^2) and renormalisation factor. Box: all of main's 1/alpha_EM arms, alpha_s from 0.1150 to 0.1167,
 s2 = 0.2312497 (Conditional on conj:wz-carrier-fibre-surface-mass).
 
 Normalisation: (X,Y) and (X',Y') form one multiplet (3,2,2) of SU(3) x SU(2)_L x SU(2)_R. SU(2)_R is unbroken just below M_U in every chain, so the two
-have equal masses up to M_R/M_U. The SO(10) normalisation therefore applies, and the verdicts use it.
+have equal masses up to (v_R/M_U)^2, where v_R is the SU(2)_R breaking scale (M_R in A and C, M_4C in B). This assumes that the unified group contains SU(2)_R. The SO(10) normalisation therefore applies, and the verdicts use it.
 
 Verdict over the whole box and both loop orders: EXCLUDED if all lifetimes are below the bound, ALLOWED if all are above, else UNDECIDED. "Robust" means unchanged
 when every lifetime is multiplied by 3 or 1/3.
@@ -55,7 +58,8 @@ The doublet without (15,2,2) does not reach either value of 1/alpha_U in chain C
 2. **Chain C: of the twelve cases that reach main's 1/alpha_U, seven are excluded and five are undecided.** The five are undecided only because one loop
    leaves room. At two loops alone all twelve are excluded. Two of them, both with the doublet, (15,2,2) and N_H = 1, reach 2.1 and 0.92 against 2.4. That is within the
    factor 3, so those two are not settled.
-3. **Chain A: the bidoublet (both N_H) and the doublet with N_H = 1 are allowed, robustly.** The doublet with N_H = 2 and both triplets are undecided; at two loops
+3. **Chain A: the bidoublet (both N_H) and the doublet with N_H = 1 are allowed.** The label "robust" for the bidoublet with N_H = 2 sits on the edge: the full
+   integration gives 7.17 at the low end, and a third of that is just below the bound. The doublet with N_H = 2 and both triplets are undecided; at two loops
    alone both triplets are excluded. The bidoublet alone has no field that breaks SU(2)_R x U(1), so it is not a complete chain.
 4. **Together with 1/alpha_U:** the chain A contents miss main's 1/alpha_U (earlier audit). So at two loops no chain tested both reaches it and satisfies the bound.
    At one loop some do, for example chain C with the doublet, (15,2,2) and N_H = 1. The per-order reading was added after the run.
@@ -70,3 +74,8 @@ The loop order matters more than any input: going from one to two loops shortens
 ## Not covered
 Coloured scalar exchange from the breaking multiplets, heavy-state thresholds (which can move M_U, and tau with its fourth power), flavour rotations, three loops, other
 decay channels, and chains without D parity. The factor 3 does not cover these.
+
+## Independent review (2026-12-26, another session, own solver with the full two-loop equations)
+- Confirmed: the normalisation argument; every one-loop entry checked; every verdict; the two-loop table up to the 3 to 5% above; the Krawczyk helper; the comparison with F6.
+- Corrected after it: what the uniqueness proof covers, the size of the mass splitting, the (15,1,1) in chain C, and the edge case in point 3.
+- Not checked: main's published width factors, and the one-loop entry of chain C with the doublet, (15,2,2), N_H = 1 at 41.765.
