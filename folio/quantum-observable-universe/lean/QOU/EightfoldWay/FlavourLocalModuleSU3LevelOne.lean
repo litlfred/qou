@@ -238,4 +238,23 @@ theorem fusion_12_2 (ω r : R) (hω : ω ^ 2 + ω + 1 = 0) (hr : 3 * r ^ 2 = 1) 
 theorem flavour_condition (ω r : R) (hω : ω ^ 2 + ω + 1 = 0) (hr : 3 * r ^ 2 = 1) :
     fusion ω r 1 1 0 = 0 := fusion_11_0 ω r hω hr
 
+/-- The whole conclusion of `prop:su2-level-four-local-modules` in one statement. Given the
+cited input (the three local modules `𝟙, f₊, f₋` and the resolved entries `(S_ff ± x)/2`), the
+resolved table has: the entries `r ω`, `r ω²`; `x² = -1`; `S² = C`; `S S̄ = 1`;
+`(S T)³ = x S²`; and the Verlinde fusion `f₊ ⊗ f₊ = f₋`, `f₊ ⊗ f₋ = 𝟙`, so
+`Hom(𝟙, f₊ ⊗ f₊) = 0`. -/
+theorem local_module_modular_data (ω r : R) (hω : ω ^ 2 + ω + 1 = 0) (hr : 3 * r ^ 2 = 1) :
+    (-r + x ω r = 2 * (r * ω) ∧ -r - x ω r = 2 * (r * ω ^ 2)) ∧
+    x ω r ^ 2 = -1 ∧
+    mul3 (S ω r) (S ω r) = C ∧
+    mul3 (S ω r) (Sbar ω r) = one3 ∧
+    mul3 (mul3 (mul3 (S ω r) (T ω)) (mul3 (S ω r) (T ω))) (mul3 (S ω r) (T ω)) =
+      smul3 (x ω r) (mul3 (S ω r) (S ω r)) ∧
+    (fusion ω r 1 1 0 = 0 ∧ fusion ω r 1 1 1 = 0 ∧ fusion ω r 1 1 2 = 1) ∧
+    (fusion ω r 1 2 0 = 1 ∧ fusion ω r 1 2 1 = 0 ∧ fusion ω r 1 2 2 = 0) :=
+  ⟨resolved_entries ω r hω, phase_sq ω r hω hr, S_sq_eq_C ω r hω hr, S_mul_Sbar ω r hω hr,
+    ST_cube ω r hω hr,
+    ⟨fusion_11_0 ω r hω hr, fusion_11_1 ω r hω hr, fusion_11_2 ω r hω hr⟩,
+    ⟨fusion_12_0 ω r hω hr, fusion_12_1 ω r hω hr, fusion_12_2 ω r hω hr⟩⟩
+
 end QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne

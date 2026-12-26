@@ -1,0 +1,38 @@
+P1 exponent sums and components
+PASS expsum_4_1: 0
+PASS expsum_T28_B2: 8
+PASS expsum_T28_B3: 9
+PASS expsum_L10n36: 0
+PASS components_fig8_4_1: 1
+PASS components_T28_B2: 2
+PASS components_T28_B3: 2
+PASS components_L10n36: 2
+P2 Jones polynomials (Kauffman bracket state sum), s = t^(1/2)
+   V_control_trefoil = -s**8 + s**6 + s**2
+   V_control_hopf = -s**5 - s
+   V_fig8_4_1 = s**4 - s**2 + 1 - 1/s**2 + s**(-4)
+   V_T28_B2 = -s**23 + s**21 - s**19 + s**17 - s**15 + s**13 - s**11 - s**7
+   V_L10n36 = s**9 - s**7 + s**5 - s**3 - s - 1/s - 1/s**3 + s**(-5) - 1/s**7 + s**(-9)
+PASS control_fig8_jones: True
+PASS control_trefoil_jones_up_to_mirror: True
+PASS bar_symmetric_4_1: True
+PASS bar_symmetric_T28: False
+PASS bar_symmetric_L10n36: True
+P3 -chi bounds
+PASS braid_seifert_ub_4_1: 1
+PASS braid_seifert_ub_T28: 6
+   Delta_fig8_4_1(t) = -t**2 + 3*t - 1
+   Delta_T28_B2(t) = -t*(t - 1)*(t**2 + 1)*(t**4 + 1)
+   Delta_L10n36(t) = 0
+PASS alex_lb_4_1: 1
+PASS alex_lb_T28: 6
+   L10n36 single-variable Alexander: 0 (span None)
+P4 components and the strand exchange
+PASS T28_conj_by_sigma0_fixes_word_and_swaps: (True, 1)
+   L10n36 component Seifert genera (HFK): [2, 0]
+PASS L10n36_components_non_isotopic: [0, 2]
+PASS T28_components_both_unknots: [0, 0]
+P5 corpus grep: custodial swap identified with mirror / component exchange?
+   hits: []
+PASS corpus_identifies_custodial_swap: False
+SUMMARY 21 / 21 as preregistered

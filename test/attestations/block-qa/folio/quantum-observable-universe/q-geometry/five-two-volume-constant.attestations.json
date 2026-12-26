@@ -10,21 +10,19 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "6425594a0a57",
-          "ts": "ddcd56470d09",
+          "md": "8464a814b0e8",
+          "ts": "60837acc25ff",
           "lean": "a95fbb000720",
           "lean_statement": "0f299c837f17"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:lane2-2026-12-22",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-22T00:46:10.920Z",
-        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
-        "evidence": "Statement and proof unchanged. lean.ref VOL_5_2_two_forms is item 1; items 2 to 4 are separate declarations, as before this edit. The edit is in the closing context paragraph: the volume of H^3/Gamma is proved by quotientVolume_fiveTwo_proved.",
-        "notes": "Reviewed by the session that made the edit; not an independent review."
+        "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
+        "evidence": "Compared again after an edit to the closing explanatory paragraph only (the group is isomorphic to the knot group by prop:ideal-gluing-presentation); the displayed statement and its proof are unchanged, and VOL_5_2_two_forms gives the two forms of the volume constant."
       },
       {
         "field_hash": {
@@ -79,19 +77,21 @@
       },
       {
         "field_hash": {
-          "md": "8464a814b0e8",
-          "ts": "60837acc25ff",
+          "md": "6425594a0a57",
+          "ts": "ddcd56470d09",
           "lean": "a95fbb000720",
           "lean_statement": "0f299c837f17"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:session",
+          "id": "agent:lane2-2026-12-22",
           "version": "v1"
         },
-        "reviewed_tree": "b9ea15330ca1175f4091849f2c617f9f3d13dab4",
-        "evidence": "Compared again after an edit to the closing explanatory paragraph only (the group is isomorphic to the knot group by prop:ideal-gluing-presentation); the displayed statement and its proof are unchanged, and VOL_5_2_two_forms gives the two forms of the volume constant."
+        "reviewed_at": "2026-12-22T00:46:10.920Z",
+        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
+        "evidence": "Statement and proof unchanged. lean.ref VOL_5_2_two_forms is item 1; items 2 to 4 are separate declarations, as before this edit. The edit is in the closing context paragraph: the volume of H^3/Gamma is proved by quotientVolume_fiveTwo_proved.",
+        "notes": "Reviewed by the session that made the edit; not an independent review."
       },
       {
         "field_hash": {
@@ -107,6 +107,21 @@
         "reviewed_at": "2026-12-26T08:13:48.723102Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "lean.ref QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/VOL52TwoForms.lean:18 VOL_5_2_two_forms states only item 1 (angle form by rfl, dilog form VOL_5_2_eq_dilog). Items 2-4 are separate declarations in the same folder (fiveTwoShape_angles_sum, fiveTwoShape_law_of_sines, fiveTwoTriangulation_volume, fiveTwoTriangulation_middle_shape, edge_zero/edge_one/edge_two) and are not stated by the referenced theorem, so the cited Lean does not say what the 4-item statement says. Needs a bundle theorem. Not compiled here: VOL52EqDilog olean missing from the restored tree."
+      },
+      {
+        "field_hash": {
+          "md": "4517d1181a1c",
+          "ts": "f92e8287663f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.617682Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "lean.ref now folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/FiveTwoVolumeConstantItems.lean:28 five_two_volume_constant, recompiled in a rebuilt overlay (exit 0), axioms [propext, Classical.choice, Quot.sound]. Conjuncts: y1 root of X^3-2X^2+3X-1 with Im>0; item 1 angle form (Lob of tetAngle1..3 = arg z, arg 1/(1-z), arg(1-1/z), matching the md) and dilog form via cLiTwoExt (the integral continuation, unique by eqOn_cLiTwoExt_of_eqOn_ball); item 2 angle sum pi and law of sines; item 3 shapes y1, 1/(1-y1), y1 and triangulation volume VOL_5_2; item 4 the three edge equations as in md:21-23. The r2 fail (ref stated item 1 only) is resolved. Inline proof explains each item."
       }
     ]
   }

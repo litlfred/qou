@@ -17,6 +17,7 @@ export default conjecture({
   ],
   cites: ["wick-wightman-wigner1952", "itoh2015-q-schur-weyl", "mathas-soriano2006", "bichon-derijdt-vaes2006"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Label moved with def:decay-functional-weight-trace to the ruled one (d on K = q, 2026-12-05): K^{⊗3} is q^{-1} on W_p and q on W_n. Only the sign of the amplitude changes; |eps| and Q_beta do not." },
     { kind: "note", date: "2026-12-18", body: "Owner card 2026-12-18 \"Draft PR: Lean, audit, refs\". Premise N as superselection: a definite-charge functional factors through one weight sector (QOU.Nuclear.NPPremiseNSuperselection.sector_support), the charge symmetry Θ = Δ·F·ρ swaps the nucleon sectors and inverts K (QOU.Nuclear.NPChargeSymmetryTheta), a tracial functional on End(W) is c·trace (QOU.Nuclear.NPSectorTracialState). Open owner choice: K⊗³ in the observable or in the density; with the Haar/KMS state (BDV eq. 1.1) conditioned on charge the split is 0. Audit docs/audits/2026-12-18-np-conditional-attacks.md." },
     {
       kind: "status",
