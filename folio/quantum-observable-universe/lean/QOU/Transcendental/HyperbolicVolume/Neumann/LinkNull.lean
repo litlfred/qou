@@ -3,6 +3,7 @@ import QOU.Core.PoincareOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.MeasureTheory.Measure.Hausdorff
+import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
 
 /-!
 # The link of a special singular frame field has volume zero
@@ -22,9 +23,6 @@ open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedea
 open QOU.Core.PoincareOrigin
 
 attribute [local instance] mobiusAction
-
-theorem smul_origin (g : SL2C) : g • origin = (rowNorm g)⁻¹ • originNum g :=
-  (mobiusSMul_of_mem (show origin ∈ upperHalfSpace by simp [origin, upperHalfSpace])).trans (poincareExt_origin g)
 
 variable {Γ : Subgroup SL2C}
 

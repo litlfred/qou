@@ -1,6 +1,10 @@
 import QOU.Transcendental.HyperbolicVolume.Generators.PoincareExtSmulH
 import QOU.Transcendental.HyperbolicVolume.Smearing.ProperSpace
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.FundamentalDomainVolume
+import QOU.BraidsAndKnots.NeumannFrames.CoordPt
+import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousCoordPt
+import QOU.Transcendental.HyperbolicVolume.Neumann.SmulCoordPt
+import QOU.Transcendental.HyperbolicVolume.Neumann.HypVolumeCompact
 
 /-!
 # A group with a fundamental domain in `ℍ³` acts properly discontinuously
@@ -25,33 +29,6 @@ attribute [local instance] mobiusAction
 
 set_option quotPrecheck false in
 local notation "o" => (⟨0, 1, one_pos⟩ : H3)
-
-/-- The element of `SLtwo ℂ` with the entries of `g`. -/
-theorem exists_toSL2C (g : SL2C) : ∃ g' : SL2, toSL2C g' = g :=
-  ⟨⟨⟨g 0 0, g 0 1, g 1 0, g 1 1⟩, sl_det g⟩, Subtype.ext (funext fun i => funext fun j => by fin_cases i <;> fin_cases j <;> rfl)⟩
-
-/-- The point of `ℍ³` with given real coordinates. -/
-noncomputable def coordPt (y : H3) : Fin 3 → ℝ := (vecHomeo y).1
-
-theorem continuous_coordPt : Continuous coordPt := continuous_subtype_val.comp vecHomeo.continuous
-
-theorem coordPt_mem (y : H3) : coordPt y ∈ upperHalfSpace := (vecHomeo y).2
-
-theorem exists_coordPt {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) : ∃ y, coordPt y = p :=
-  ⟨vecHomeo.symm ⟨p, hp⟩, congrArg Subtype.val (vecHomeo.apply_symm_apply ⟨p, hp⟩)⟩
-
-/-- An element of `SL(2, ℂ)` acts by an isometry. -/
-theorem exists_smul_coordPt (g : SL2C) : ∃ T : H3 → H3, (∀ y y', dist (T y) (T y') = dist y y') ∧ ∀ y, g • coordPt y = coordPt (T y) := by
-  obtain ⟨g', rfl⟩ := exists_toSL2C g
-  exact ⟨smulH g', dist_smulH g', fun y => (mobiusSMul_of_mem (coordPt_mem y)).trans (poincareExt_smulH g' y)⟩
-
-/-- The volume of a compact set is finite. -/
-theorem hypVolume_lt_top {K : Set (Fin 3 → ℝ)} (hK : IsCompact K) (hKU : K ⊆ upperHalfSpace) : hypVolume K < ⊤ := by
-  have hc : ContinuousOn (fun p : Fin 3 → ℝ => (p 2 ^ 3)⁻¹) K :=
-    ((continuous_apply 2).pow 3).continuousOn.inv₀ fun p hp => (pow_pos (show (0 : ℝ) < p 2 from hKU hp) 3).ne'
-  rw [hypVolume, withDensity_apply _ hK.measurableSet]
-  simp only [hypDensity, one_div]
-  exact (hc.integrableOn_compact (μ := volume) hK).lintegral_lt_top
 
 /-- **The action is properly discontinuous.** -/
 theorem finite_smul_mem {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume)

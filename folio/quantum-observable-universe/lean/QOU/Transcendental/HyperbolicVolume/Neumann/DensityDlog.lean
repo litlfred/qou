@@ -1,5 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.DivergenceQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.MaurerCartan
+import QOU.Transcendental.HyperbolicVolume.Neumann.DensityMulEntry
 
 /-!
 # An explicit primitive of the Chern–Simons density
@@ -25,15 +26,6 @@ noncomputable def dlogCoeff (u : (Fin 3 → ℝ) → SL2C) (i j : Fin 3) (p : Fi
 /-- The vector field of the 2-form `(d / b) da ∧ db`. -/
 noncomputable def dlogField (u : (Fin 3 → ℝ) → SL2C) (p : Fin 3 → ℝ) : Fin 3 → ℂ :=
   ![dlogCoeff u 1 2 p, dlogCoeff u 2 0 p, dlogCoeff u 0 1 p]
-
-/-- The density in terms of the derivatives of `a`, `b` and `d`. -/
-theorem density_mul_entry {u : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h1 : ∀ a b, DifferentiableAt ℝ (fun q => u q a b) p) :
-    density u p * u p 0 1 = partialDeriv u p 0 1 1 * (partialDeriv u p 1 0 0 * partialDeriv u p 2 0 1 - partialDeriv u p 2 0 0 * partialDeriv u p 1 0 1) +
-      partialDeriv u p 1 1 1 * (partialDeriv u p 2 0 0 * partialDeriv u p 0 0 1 - partialDeriv u p 0 0 0 * partialDeriv u p 2 0 1) +
-        partialDeriv u p 2 1 1 * (partialDeriv u p 0 0 0 * partialDeriv u p 1 0 1 - partialDeriv u p 1 0 0 * partialDeriv u p 0 0 1) := by
-  rw [density_eq_tri, logDeriv_eq_left, logDeriv_eq_left, logDeriv_eq_left]
-  exact tri_left (fun k => partialDeriv u p k 0 0) (fun k => partialDeriv u p k 0 1) (fun k => partialDeriv u p k 1 0)
-    (fun k => partialDeriv u p k 1 1) (sl_det (u p)) (trace_logDeriv h1)
 
 /-- **The density is the divergence of `dlogField`** where `b ≠ 0`. -/
 theorem density_eq_div {u : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (hu : ∀ i j, ContDiffAt ℝ 2 (fun q => u q i j) p) (hb : u p 0 1 ≠ 0) :
