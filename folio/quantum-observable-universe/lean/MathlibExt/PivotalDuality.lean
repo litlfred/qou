@@ -274,7 +274,7 @@ theorem whiskerLeft_pivotor_pivEv (X : C) :
   have hd := pivEv_dinat (ε_ X (HasRightDual.rightDual X))
   rw [pivEv_tensor, ← MonoidalCategory.whiskerLeft_comp_assoc] at hd
   have hu := congrArg (fun t => (ρ_ _).inv ≫ (_ ◁ unitCoev) ≫ t) hd
-  simp only [] at hu
+  beta_reduce at hu
   rw [← MonoidalCategory.whiskerLeft_comp_assoc,
     rightAdjointMate_evaluation] at hu
   have hr : (ρ_ ((HasRightDual.rightDual X) ⊗ X)).inv

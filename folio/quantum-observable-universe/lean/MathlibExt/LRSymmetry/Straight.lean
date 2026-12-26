@@ -124,7 +124,8 @@ private theorem rowFilling_mem (kappa : YoungDiagram) (hk : kappa.card ≤ n) :
       have hL : (univ.filter fun d : SkewCell kappa ⊥ =>
           readLE d.1 c.1 ∧ d.1.1 = (i : ℕ) + 1) ⊆
           univ.filter fun d : SkewCell kappa ⊥ => d.1.1 = (i : ℕ) + 1 :=
-        monotone_filter_right _ (fun _ h => h.2)
+        fun d hd => by
+          simp only [mem_filter] at hd ⊢; exact ⟨hd.1, hd.2.2⟩
       rw [hR]
       refine (card_le_card hL).trans ?_
       rw [card_cells_row, card_cells_row]
