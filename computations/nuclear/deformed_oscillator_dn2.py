@@ -531,8 +531,14 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
         # clipped at the ends, as production's spherical table does; rows are grouped by particle number.
         out = {k_: np.zeros(m_even.shape) for k_ in ("dP", "e_corr", "e_corr_unif", "resid", "delta", "G", "resid_l2")}
         out["steps"] = np.zeros(m_even.shape, dtype=int)
-        q_lv = (ln_quantile_levels(e, e.shape[0] if _LN_CUT_S else min(e.shape[0], int(jf_all.max()) + _LN_MW), width)
-                if _LN_REF_Q else None)
+        j_need = min(e.shape[0], int(jf_all.max()) + _LN_MW)
+        if _LN_CUT_S:
+            # Quantiles are independent per j, so only those that can fall inside cut + 5 width are computed: every
+            # j past the first level above (largest Fermi midpoint + largest cut + 7 width) is outside (asserted below).
+            ef_all = 0.5 * (e[jf_all - 1] + e[jf_all])
+            _, d_all = ln_strength(e, ef_all, width, dbar)
+            j_need = min(e.shape[0], int(np.searchsorted(e, float((ef_all + _LN_MW * d_all).max()) + 7.0 * width)) + 1)
+        q_lv = ln_quantile_levels(e, j_need, width) if _LN_REF_Q else None
         for m_val in np.unique(m_even):
             sel = m_even == m_val
             jf = int(m_val) // 2
@@ -544,9 +550,11 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
                 _, d_t0 = ln_strength(e, np.array([ef0]), width, dbar[sel][:1])
                 cut = _LN_MW * float(d_t0[0])
                 qf = 0.5 * (q_lv[jf - 1] + q_lv[jf])
-                inside = (np.abs(e - ef0) < cut + 5.0 * width) | (np.abs(q_lv - qf) < cut + 5.0 * width)
+                nq = q_lv.shape[0]
+                inside = (np.abs(e[:nq] - ef0) < cut + 5.0 * width) | (np.abs(q_lv - qf) < cut + 5.0 * width)
                 idx = np.nonzero(inside)[0]
                 lo, hi = int(idx.min()), int(idx.max()) + 1
+                assert hi < nq or nq == e.shape[0], "stage 24: quantile range too short"
             eps_w = np.broadcast_to(e[lo:hi], (int(sel.sum()), hi - lo)).copy()
             ef_mid = np.full(int(sel.sum()), ef0)
             g, d_t = ln_strength(e, ef_mid, width, dbar[sel])
