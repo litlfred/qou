@@ -16,4 +16,5 @@ hypotheses contradict (`word_mass_refutes`).
 
 *Addend.* Substitute $k_+ = r\,p_+ + e$ into the laws (`addend_eq`). The sign statements are `share_gt_core` and
 `addend_neg_of_dashen`. With $t = q + q^{-1}$, $[2] = t$, $[3] = t^2 - 1$ and $[4] = t^3 - 2t$, the comparison of the shares with
-the core is a polynomial inequality for $t \ge 2$ (`core_gt_shares`).
+the core is a polynomial inequality for $t \ge 2$ (`core_gt_shares`). Combining `share_gt_core` with `core_gt_shares` excludes the
+three shares.
