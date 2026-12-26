@@ -8,7 +8,7 @@ tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-25T15:49:52Z
-updated_at: 2026-12-26T12:47:00Z
+updated_at: 2026-12-26T13:05:00Z
 parent: qou-5vkl
 related:
     - qou-tz14
@@ -44,3 +44,6 @@ PR #19429 (heavy_isotope retired to fsh-guts, owner tap 17:30Z) merged 17:50Z. R
 
 ## 2026-12-26 claimed (thread "Diagonalise the ΔN=2 deformed oscillator")
 The F-table swarm is stopped, so the F29 pair is free. Taking kl_mumu and radiative_pion: rename the stale 'witten_veneziano_and_eta_etap_nonet' readers to 'u1a_topological_anomaly_and_eta_etap_nonet', then regenerate the substrate witnesses and the two producers in order. Check that no claim moves beyond the EW restamp's ~1e-15.
+
+## 2026-12-26 F29 pair fixed: PR #19846 (ready)
+Four stale readers were moved to the renamed section. Regenerated in order: substrate rare-kaon, then kl_mumu; substrate chiral-anomaly, then radiative_pion; plus abj, kaon bag and vector-meson. Every assertion passes, and the values move ≤ 6.3e-15 relative. Close this bean when #19846 merges. qou-tz14's remainder (dropping the templated zero_fitted assertion in the two SM files) is still open.
