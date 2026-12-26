@@ -60,3 +60,9 @@ Scope: the table-data wiring step. Compare each table that names a stored result
   - qvalue-observation-table: the table is convention C; the stored result is convention D.
 - Still to do: gg-hadron-datum-table. 145 cells agree; 3 differ in the last digit (28.29567→28.29566, 0.01645655→0.01645654, 0.998419657→0.998419678). Needs a per-row map.
 - Of 423 table-data blocks, only 15 name a stored result in their own .ts. Most other tables name none, so there is nothing to compare them with.
+
+## 2026-12-26 progress
+- PR 19593 merged (gamma-gamma hadron table last digits).
+- PR 19786 (n-p channel table re-derived on full-twist words, sympy producer) with merge steward.
+- PR 19830: Q-value table on convention D, convention C to fsh-guts (owner card 12:12Z "A: show convention D, bin C"). Checks clean, with merge steward.
+- Follow-up: appendix-mass-binding-algorithms/qvalue-derivation-chain.md still states the convention-C headline (MAE 4.4%, F_shell 0.5904).
