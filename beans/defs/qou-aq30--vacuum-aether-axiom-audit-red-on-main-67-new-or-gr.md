@@ -32,3 +32,5 @@ PR #18579 merged 07:31Z. On main a63cb6210b `--check` still reports 8 findings, 
 ## 2026-12-26 (thread 'Prove cited formal-group results in Lean')
 
 The 8 findings above landed with PR #18819. Since then 95 new findings came in with other pull requests. 30 or more of them were fields that `docs/audits/base-ring-exceptions.json` already reviews; PR #20085 makes the audit read that list, which leaves 65: wording such as "over a field" in text blocks (many are credits to prior work) and `gratuitous_post_tau_fibre`, `chiral_q_on_bar_even`, `overbundled_qou_axiom`. These 65 need a reading one by one; text changes and new exceptions need an owner card.
+
+19 statements over a field are restated over commutative rings with complete Lean proofs, on one branch (bundle `/mnt/project-files/field-statements-2026-12-26/field-statements-over-rings-2.bundle`, head 27fcb60209). The owner card for the pull request is open. Left after it: credits and remarks that need a written exception, two `overbundled_qou_axiom`, and about 24 findings in Lean files that are not read yet.
