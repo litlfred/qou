@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:35Z
-updated_at: 2026-12-25T16:50:00Z
+updated_at: 2026-12-26T11:55:00Z
 parent: qou-0uga
 ---
 
@@ -26,3 +26,9 @@ Not a duplicate; both stay. The block `nuclear-interactions/deformed-level-pairi
 ## 2026-12-25 claim (thread "Diagonalise the ΔN=2 deformed oscillator")
 
 Part taken: remove the numerical premises c1bP inherits from production's LN rule (the 8/10 damped iteration counts and the ±10-doublet window). LN will be iterated to its fixed point, and a window scan preregistered, to report whether c1bP and production move. The pairing strength G and 3w/√A stay with qou-r6r0.
+
+## 2026-12-26 part done: LN step counts and window (thread "Diagonalise the ΔN=2 deformed oscillator")
+
+- Step counts removed: LN at its fixed point. Stage 20 (#19525); production on Carl's tap "Fixed point, and derive the window" (#19636).
+- Window: stage 21 (#19693) found no limit under the uniform-ladder renormalisation. Stage 22 (#19757) used a density-following (quantile) reference, which makes the drift 2–10× smaller (≈ 0.005 Δ̄ per step at mw 40–128). Stage 23 (#19782) tested the derived 1/mw tail law, which failed narrowly (outcome X). The window stays a named constant (±10) in production. The limit is recorded as it stands.
+- Still open in this bean: G and the 3w/√A pairing term (qou-r6r0), and the modelling identification itself.
