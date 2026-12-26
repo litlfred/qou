@@ -629,15 +629,18 @@ def operator_selection_lp_for_K(per_lambda: list) -> dict:
     # solver saw. Whether that larger number is the honest residual or an
     # artefact is NOT established here; keeping the LP on float64 keeps this
     # change to the defect it was made for. Tracked in bean `qou-sogb`.
-    t = -np.array([float(r["y_times_chi_abs"]) for r in per_lambda],
-                  dtype=float)
-    G = np.eye(K)
+    # Exact inputs (qou-lpf6). The defect described above came from the
+    # solver seeing float64 while the certifier saw the exact data; the
+    # solver now reads each entry by its type, so both see the same LP.
+    import mpmath as _mp
+    t = [-_mp.mpf(str(r["y_times_chi_abs"])) for r in per_lambda]
+    G = [[1 if i == j else 0 for j in range(K)] for i in range(K)]
     # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
     # whether the Rust binary happens to be built, so the same script
     # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
     # makes a missing binary an error rather than a changed answer.
     # Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, G, n_target=1.0, backend="clarabel")
+    res = solve_operator_selection_lp(t, G, n_target=1, backend="clarabel")
     return {
         **res.to_dict(),
         "channel_lambdas": [r["lambda"] for r in per_lambda],

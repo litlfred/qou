@@ -122,8 +122,8 @@ def main() -> int:
     from lp_dual_solver import solve_operator_selection_lp
 
     def solve(tv, Gm, target):
-        r = solve_operator_selection_lp(np.asarray(tv, float),
-                                        np.asarray(Gm, float), float(target))
+        # Inputs as built, no float64 cast (qou-lpf6).
+        r = solve_operator_selection_lp(list(tv), [list(row) for row in Gm], target)
         dd = r.to_dict()
         x = np.asarray(dd.get("x_star", dd.get("primal_x")), float)
         act = sorted(dd.get("active_set") or [])

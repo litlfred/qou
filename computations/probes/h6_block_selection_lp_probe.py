@@ -84,6 +84,8 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _Path, _bridge
 
 import math
+
+import mpmath as mp
 import sys
 
 WIDE = {(6,), (5, 1), (4, 2)}
@@ -109,16 +111,17 @@ def main() -> int:
     for e in six:
         ca, na, _ = atom_character_raw(Z, N, e, include_inter=True)
         cf, nf, _ = atom_character_raw(Z, N, e, include_inter=False)
-        ca, cf = float(ca), float(cf)
+        # mpf throughout, so the LP sees no float64 (qou-lpf6).
+        ca, cf = mp.mpf(ca), mp.mpf(cf)
         if ca == 0 or cf == 0:
             continue
-        la = math.log(abs(ca)) + float(na)
-        lf = math.log(abs(cf)) + float(nf)
-        recs.append((tuple(e["partition"]), float(e["wedderburn_weight"]), la, lf))
+        la = mp.log(abs(ca)) + mp.mpf(na)
+        lf = mp.log(abs(cf)) + mp.mpf(nf)
+        recs.append((tuple(e["partition"]), mp.mpf(str(e["wedderburn_weight"])), la, lf))
     mx = max(r[2] for r in recs)
     lams = [r[0] for r in recs]
-    t = np.array([abs(r[1]) * math.exp(r[2] - mx) for r in recs])
-    S = float(t.sum())
+    t = [abs(r[1]) * mp.exp(r[2] - mx) for r in recs]
+    S = sum(t)
 
     print("Can the operator-selection LP pick the unbinding H_6 blocks?\n")
     print(f"  system {lbl};  {len(lams)} blocks;  sum(t) = {S:.6f}")
@@ -128,7 +131,8 @@ def main() -> int:
     print("  | ----------- | -------: | :----------- |")
     ever = False
     for frac in FRACTIONS:
-        res = solve_operator_selection_lp(t, np.diag(t), float(frac * S))
+        G = [[t[i] if i == j else mp.mpf(0) for j in range(len(t))] for i in range(len(t))]
+        res = solve_operator_selection_lp(t, G, mp.mpf(str(frac)) * S)
         act = res.to_dict().get("active_set") or []
         blocks = {lams[i] for i in act if i < len(lams)}
         hit = blocks == WIDE
@@ -146,9 +150,17 @@ def main() -> int:
     rng = np.random.default_rng(7)
     tt = np.array([0.1, 0.2, 0.05, 0.4, 0.15, 0.3])
     A = rng.normal(size=(6, 6))
+    # Exact inputs (qou-lpf6): tt is read as the decimals it is written as;
+    # the random PSD matrix IS its float64 draw, so it enters as that value.
+    from fractions import Fraction
+    tq = [Fraction(str(v)) for v in tt]
     for name, G in (("G = diag(t)   (what block projectors give)", np.diag(tt)),
                     ("G dense PSD   (overlapping operators)", A @ A.T / 6.0)):
-        res = solve_operator_selection_lp(tt, G, 0.5 * float(tt.sum()))
+        if name.startswith("G = diag"):
+            Gq = [[tq[i] if i == j else Fraction(0) for j in range(6)] for i in range(6)]
+        else:
+            Gq = [[Fraction(float(v)) for v in row] for row in G]
+        res = solve_operator_selection_lp(tq, Gq, Fraction(1, 2) * sum(tq))
         act = res.to_dict().get("active_set") or []
         print(f"    {name:<44} active {len(act)}/6")
     print("\n  Off-diagonal structure restores discrimination; diagonal destroys it.")

@@ -59,16 +59,40 @@ _lp_cache_maxsize = 1024
 _sdp_cache_maxsize = 256
 
 
-def _array_key(arr: np.ndarray) -> bytes:
-    """Stable bytes key for a numpy array (shape + dtype + raw bytes)."""
-    a = np.ascontiguousarray(np.asarray(arr, dtype=np.float64))
+def _array_key(arr) -> bytes:
+    """Stable bytes key for an LP input array, at the precision it carries.
+
+    A float64 array keys on its raw bytes, as before. Any other array or
+    list (mpf, Fraction, decimal strings) keys on the exact value of each
+    entry: the solver now reads those at full precision (bean qou-lpf6),
+    so two inputs equal only to float64 must not share a cache entry.
+    """
+    a = np.asarray(arr) if not isinstance(arr, np.ndarray) else arr
+    if a.dtype.kind == "f":
+        a = np.ascontiguousarray(a, dtype=np.float64)
+        body = a.tobytes()
+        tag = a.dtype.str.encode()
+    else:
+        body = "|".join(_scalar_key(v) for v in a.ravel().tolist()).encode()
+        tag = b"exact"
     return (
         repr(a.shape).encode()
         + b"|"
-        + a.dtype.str.encode()
+        + tag
         + b"|"
-        + hashlib.blake2b(a.tobytes(), digest_size=16).digest()
+        + hashlib.blake2b(body, digest_size=16).digest()
     )
+
+
+def _scalar_key(v) -> str:
+    """Exact text of one entry: str as is, float by repr, else its exact rational."""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, float):
+        return repr(v)
+    from pyhecke.exact_simplex import to_fraction
+    fr = to_fraction(v)
+    return f"{fr.numerator}/{fr.denominator}"
 
 
 def _kwargs_key(kw: dict[str, Any]) -> bytes:
@@ -101,7 +125,7 @@ def cached_solve_operator_selection_lp(
         + b"||"
         + _array_key(G)
         + b"||"
-        + repr(float(n_target)).encode()
+        + _scalar_key(n_target).encode()
         + b"||"
         + _kwargs_key(kwargs)
     )
@@ -219,11 +243,12 @@ if __name__ == "__main__":
     print("=" * 70)
     print("LP-cache smoke test")
     print("=" * 70)
-    t = np.array([1.0, 0.5, 0.3])
-    G = np.array([[1.0, 0.2, 0.1],
-                  [0.2, 1.0, 0.3],
-                  [0.1, 0.3, 1.0]])
-    n_target = 1.0
+    # Exact decimal strings, not float64 (qou-lpf6).
+    t = ["1", "0.5", "0.3"]
+    G = [["1", "0.2", "0.1"],
+         ["0.2", "1", "0.3"],
+         ["0.1", "0.3", "1"]]
+    n_target = "1"
 
     clear_lp_cache()
     # First call: miss
@@ -239,8 +264,8 @@ if __name__ == "__main__":
         f"Cache not behaving: {info}"
 
     # Slightly perturb t → cache miss
-    t2 = t.copy()
-    t2[0] += 1e-12  # different bytes, even if numerically identical
+    t2 = list(t)
+    t2[0] = "1.000000000000000000000000000001"  # equal in float64, distinct exactly
     cached_solve_operator_selection_lp(t2, G, n_target)
     info = lp_cache_info()
     print(f"  After 1 perturbed call:        "
