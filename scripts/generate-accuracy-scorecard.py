@@ -3429,7 +3429,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq((_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_theta_eff_l']) - mpf('0.23153')) / mpf('0.23153'))}` | "
             f"**`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge`, [witness](computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json)): "
-            f"zero-fit QOU DGG $\\overline{{\\mathrm{{MS}}}}$ + Gambino–Sirlin closure (F22 retired) hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
+            f"zero-fit QOU DGG $\\overline{{\\mathrm{{MS}}}}$ + Gambino–Sirlin closure hits LEP/SLD world-average $\\sin^2\\theta_{{\\mathrm{{eff}}}}^\\ell$ to **`{_fmt_fixed(_m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']), 3, signed=True)}σ`** with exact $Zb\\bar b$ top-Yukawa vertex shift; "
             f"agreement {_ag(None, _m(zpas['zpole_arms_85dps']['Arm2_QOU_DGG_GambinoSirlin']['sin2_eff_l_pull_world_sigma']))} |"
         ),
         (
@@ -6570,6 +6570,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": ("F30",),
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F30",),
         "quarkonium-radiative-leptonic-decays-bridge.witness.json": ("F30",),
+        # Owner tap 2026-12-26 12:44Z ("Label rows, reopen F22/F30", decision
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
+        # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
+        # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
+        "hadronic-tau-decay-rtau-bridge.witness.json": ("F22",),
+        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
     # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
@@ -6604,6 +6610,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "top-helicity-and-w-boson-decays-bridge.witness.json": "uses PDG m_b pole",
         "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": "uses PDG m_ρ; the GMO angle is a relation among measured masses",
         "strong-cp-su3-audit.witness.json": "δθ̄_loop uses PDG m_τ as the m_b seed",
+        # Owner tap 2026-12-26 12:44Z (see the F22 entries above): NuFIT read through a witness.
+        "cevns-and-solar-msw-resonance-bridge.witness.json": "the solar MSW arm uses NuFIT 6.0 mixing angles and Δm² (via the neutrino-msw witness)",
+        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": "uses NuFIT 6.0 mixing angles and Δm²₂₁, Δm²₃₁ (via the neutrino-msw witness)",
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}

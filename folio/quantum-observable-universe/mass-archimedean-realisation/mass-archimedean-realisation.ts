@@ -53,6 +53,8 @@ export default chapter({
         "geom-bridge-status",
         "tau-all-orders-bridge",
         "z-eq-n-rho-correction",
+        "dimensional-anomaly-sign-and-underdetermination",
+        "dimensional-anomaly-sign-and-underdetermination-proof",
       ],
     }),
     section({
