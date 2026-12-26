@@ -1,6 +1,6 @@
 **Conditional on [binding scale from Catalan's constant](#conj:binding-scale-catalan).**
 
-*Working over $A = H_n(R, q)$, write the stratum-dependent prefactor of the universal :refterm[curvature-rank]{#curvature-rank} tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the unified mass formula ([universal residue](#conj:plancherel-term-7-formulation)) as $\alpha = m_e \cdot 8\,G_q$. If, as [binding scale from Catalan's constant](#conj:binding-scale-catalan) conjectures,*
+*Working over $A = H_n(R, q)$, write the stratum-dependent prefactor of the universal :refterm[curvature-rank]{#curvature-rank} tail $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ of the [unified mass formula](#conj:unified-curvature-rank-mass-formula), the constant $\alpha$ in $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T}) = \alpha\sum_{k \geq 4}\Phi_k(\mathcal{K}, \mathcal{T})$, as $\alpha = m_e \cdot 8\,G_q$. If, as [binding scale from Catalan's constant](#conj:binding-scale-catalan) conjectures,*
 
 $$
   \alpha \;=\; m_e \cdot 8\,G,
@@ -21,5 +21,7 @@ $$
 $$
 
 *the limiting ratio of the deep-tower mass to the Plancherel-weighted character residue.*
+
+**The tail identity this presupposes.** With the high-tower mass part read as the [log of the deep-block trace](#def:deep-block-trace-mass), no such constant $\alpha$ exists for $n \geq 5$: rescaling $\mathcal{T}$ forces it to be $1/W_{\geq 4}$, and the identity then fails at every argument whose deep block values have one sign ([rescaling proposition](#prop:plancherel-term-7-rescaling)). The conjecture therefore presupposes a reading of the tail $\mathfrak{m}^{\geq 4}$ for which the identity holds, and the corpus does not supply one.
 
 **Scope.** $G_q$ is a dimensionless spectral invariant of the curvature-rank tail. It carries no $[\mathrm{length}]^3[\mathrm{mass}]^{-1}[\mathrm{time}]^{-2}$ content, and no derivation, dimensional bridge, or comparison against a measured gravitational coupling is offered here or elsewhere in this corpus. Whether it bears any relation to Newton's constant is open.

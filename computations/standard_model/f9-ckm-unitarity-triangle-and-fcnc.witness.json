@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:15:49.400683+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T17:11:57.406000+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -46,7 +46,7 @@
     },
     {
       "name": "deltaM_s_over_deltaM_d_short_distance_cancellation_identity",
-      "computed": "3.26183881352601413e-161",
+      "computed": "3.33921946489065815e-161",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-145",
@@ -78,27 +78,19 @@
     },
     {
       "name": "flint_arb_certified_ball_radii_below_1e_minus_135",
-      "computed": "6.05266018149269635e-175",
+      "computed": "6.05853503895384669e-175",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-135",
       "source": "Rigorous python-flint Arb ball radii across all derived observables"
-    },
-    {
-      "name": "honest_section_3b_cond_zero_fake_retirements",
-      "computed": "1",
-      "expected": "1",
-      "passed": true,
-      "tolerance": "0",
-      "source": "F9 remains honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 20,
   "computation": "f9-ckm-unitarity-triangle-and-fcnc",
   "scriptFile": "f9_ckm_unitarity_triangle_and_fcnc_probe.py",
-  "scriptHash": "9c7ea0ad66f2",
-  "scriptCommitSha": "ef28e911e7d29d07312e164461b442c81ef73303",
+  "scriptHash": "dbe6874c8cbe",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,
@@ -131,7 +123,7 @@
       "measurement_based_assertions": 0,
       "global_max_algebraic_residual": "1.2131453403374e-158",
       "global_max_dual_mp_vs_arb_rel_diff": "1.1985234392638e-158",
-      "global_max_flint_arb_radius": "6.0526601814927e-175"
+      "global_max_flint_arb_radius": "6.0585350389538e-175"
     },
     "sympy_exact_verification": {
       "total_checks": 6,
@@ -162,7 +154,7 @@
       "B_K_hat_QOU_VMD_sqrt_s0": "0.7437231673788780196536438250756670706288663030558846054464033687547445192094720113073",
       "B_K_hat_QOU_VMD_mrho": "0.7889659307186962464575323915279417932910086012216481101493550774862892900550662644738",
       "xi_QOU": "1.212923943077667104773253470027906976541073898986003307613419551238662139408658937472",
-      "eta_B_NLO_QOU": "0.5524965817235258938902255008559358689823521645983337321811379602697618107272190869775",
+      "eta_B_NLO_QOU": "0.5524706164469657336921147778471845234899896182925751077403366758916225658129422813194",
       "eta_tt_NLO_QOU": "0.5761835969530829097212631456421637103007772869900981284538822915082917982973144867739",
       "eta_cc_2LRG_QOU": "0.8733252564776480561091055814605444042811785248092779059973416316792480004386395690685",
       "eta_ct_LO_QOU": "0.3643730440832971521977462739243745097574012151711597740529195949651461285410654862036"
@@ -194,8 +186,8 @@
           "J_CP": "0.0000300857940939262750240212844710494559303217579714660186018022754825669295856351523109"
         },
         "pure_qou_fcnc_predictions_85dps": {
-          "DeltaM_s_ps_inv": "16.64196818303575493581670908524189189123158449130914118504901706092413324342430138963",
-          "DeltaM_d_ps_inv": "0.4769851893426415386422148099823826597097820470605075734735443332041766427718004993671",
+          "DeltaM_s_ps_inv": "16.6411860726649904278929753556267524609723586213333673226421285121974047480420717617",
+          "DeltaM_d_ps_inv": "0.476962772819596732452900019734614133853087995921670358973759833816407078826391683155",
           "DeltaM_s_over_DeltaM_d": "34.88990550413300994718956601968513607807544231648746208415077578345828399174769374175",
           "abs_epsilon_K_pure_QOU": "0.001775466196103282778350323547466662278131516720650255825418809905785281637303104286948",
           "abs_epsilon_K_QOU_VMD_sqrt_s0": "0.001746688899324560496684815193082867370630060066230525234672078440025713018312968857081",
@@ -228,8 +220,8 @@
           "J_CP": "0.00003002788714878490813557207100152229225702368578024413916332301313250057361280274802401"
         },
         "pure_qou_fcnc_predictions_85dps": {
-          "DeltaM_s_ps_inv": "16.64397832657293045272759933278739519931224006984870149061019541356413000061959782556",
-          "DeltaM_d_ps_inv": "0.4757987161377507030480985062690201591471135912611262293625873737765155681527266841365",
+          "DeltaM_s_ps_inv": "16.6431961217329246952729172316356464165439710207398724152333823976522574346339103772",
+          "DeltaM_d_ps_inv": "0.4757763553745167541616175644877019108650421975344831191697373143864472606258405522958",
           "DeltaM_s_over_DeltaM_d": "34.98113332814091651175645068270344062091988870649240260005987406079698809322074920993",
           "abs_epsilon_K_pure_QOU": "0.001771875024458116756825327265563436988551152071930674843434198473838877668600364518693",
           "abs_epsilon_K_QOU_VMD_sqrt_s0": "0.001743155934483017709666924250458983481724394194569576874825230932557648536374671610656",
@@ -262,8 +254,8 @@
           "J_CP": "0.00003282644519878549789628544227849011192337769137728485240141227585000408489786040928186"
         },
         "pure_qou_fcnc_predictions_85dps": {
-          "DeltaM_s_ps_inv": "17.9282980120373587347452616752629331586698994557774957927434691472052189732084174593",
-          "DeltaM_d_ps_inv": "0.5260435942991334628402290716676319841104087400633987005692775807711650433891562822157",
+          "DeltaM_s_ps_inv": "17.9274554489672247240705567090346884009329344519044738890274667228904787521438306557",
+          "DeltaM_d_ps_inv": "0.5260188722142183515875606578438906318365323504297668163724159509196836800906442646134",
           "DeltaM_s_over_DeltaM_d": "34.08139212477982174618813273190149058331432633775689332131665323966509562785809559858",
           "abs_epsilon_K_pure_QOU": "0.002062431716802306197127683111296804347486875695633643375365591464199973114503010098064",
           "abs_epsilon_K_QOU_VMD_sqrt_s0": "0.002029003195476171593184891452322822885051172900203094707975606533341051640087661434342",
@@ -542,18 +534,18 @@
           },
           "FCNC_vs_HFLAV_PDG2024": {
             "DeltaM_s_pure_QOU": {
-              "qou_value": "16.641968183",
+              "qou_value": "16.6411860727",
               "exp_value": "17.765",
               "exp_unc": "0.006",
-              "rel_diff_pct": "-6.3215976",
-              "pull_sigma": "-187.17197"
+              "rel_diff_pct": "-6.3260002",
+              "pull_sigma": "-187.30232"
             },
             "DeltaM_d_pure_QOU": {
-              "qou_value": "0.476985189343",
+              "qou_value": "0.47696277282",
               "exp_value": "0.5069",
               "exp_unc": "0.0019",
-              "rel_diff_pct": "-5.9015211",
-              "pull_sigma": "-15.744637"
+              "rel_diff_pct": "-5.9059434",
+              "pull_sigma": "-15.756435"
             },
             "DeltaM_s_over_DeltaM_d_pure_QOU": {
               "qou_value": "34.8899055041",
@@ -711,18 +703,18 @@
           },
           "FCNC_vs_HFLAV_PDG2024": {
             "DeltaM_s_pure_QOU": {
-              "qou_value": "16.6439783266",
+              "qou_value": "16.6431961217",
               "exp_value": "17.765",
               "exp_unc": "0.006",
-              "rel_diff_pct": "-6.3102824",
-              "pull_sigma": "-186.83695"
+              "rel_diff_pct": "-6.3146855",
+              "pull_sigma": "-186.96731"
             },
             "DeltaM_d_pure_QOU": {
-              "qou_value": "0.475798716138",
+              "qou_value": "0.475776355375",
               "exp_value": "0.5069",
               "exp_unc": "0.0019",
-              "rel_diff_pct": "-6.1355857",
-              "pull_sigma": "-16.369097"
+              "rel_diff_pct": "-6.139997",
+              "pull_sigma": "-16.380866"
             },
             "DeltaM_s_over_DeltaM_d_pure_QOU": {
               "qou_value": "34.9811333281",
@@ -880,18 +872,18 @@
           },
           "FCNC_vs_HFLAV_PDG2024": {
             "DeltaM_s_pure_QOU": {
-              "qou_value": "17.928298012",
+              "qou_value": "17.927455449",
               "exp_value": "17.765",
               "exp_unc": "0.006",
-              "rel_diff_pct": "0.919212",
-              "pull_sigma": "27.216335"
+              "rel_diff_pct": "0.91446918",
+              "pull_sigma": "27.075908"
             },
             "DeltaM_d_pure_QOU": {
-              "qou_value": "0.526043594299",
+              "qou_value": "0.526018872214",
               "exp_value": "0.5069",
               "exp_unc": "0.0019",
-              "rel_diff_pct": "3.7766018",
-              "pull_sigma": "10.075576"
+              "rel_diff_pct": "3.7717246",
+              "pull_sigma": "10.062564"
             },
             "DeltaM_s_over_DeltaM_d_pure_QOU": {
               "qou_value": "34.0813921248",
@@ -925,5 +917,8 @@
         }
       }
     }
-  }
+  },
+  "caveats": [
+    "Measured inputs: epsilon_K uses the PDG K0 mass, the measured Delta m_K and kappa_epsilon = 0.94, and Delta m_s, Delta m_d use the PDG B_s and B_d masses. Those numbers are not predictions from q_0 alone; the CKM angles use none of these."
+  ]
 }

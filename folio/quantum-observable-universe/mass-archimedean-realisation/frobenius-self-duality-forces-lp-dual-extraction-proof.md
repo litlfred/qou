@@ -1,70 +1,19 @@
-The argument has one idea: once the trace pairing is non-degenerate, the map $a \mapsto \tau(a \cdot -)$ identifies the algebra with its dual, so extracting an observable with $\tau$ is the same as producing a dual vector. For the operator-selection programme, the dual vectors that matter are the dual variables of its constraints, so under strong duality the extracted coefficients are shadow prices. Since the Markov trace is degenerate on $H_n$ for $n \ge 3$, the argument is run on the quotient where it is not.
+The proof has one idea. Every constraint and the objective of the programme are linear functionals on $A$ of the form $\mathrm{Obs}_t(c) = t(c\,\cdot\,)$, so the LP dual, which is a statement about functionals, is a statement about the operators $c$ as soon as $\mathrm{Obs}_t$ is injective. Injectivity is the non-degeneracy of the descended trace pairing. Strong duality itself is the finite-dimensional Farkas lemma and needs nothing from the algebra; the Frobenius structure enters only to move the dual from $A^*$ back to $A$.
 
-**Steps 1–2 (proved).** The radical of the trace form is the three-row part, the quotient is $TL_n(q)$, the descended pairing is non-degenerate and symmetric, and $\Phi_\tau : a \mapsto \tau(a \cdot -)$ is an isomorphism of $TL_n(q)$ onto its dual: this is [the Frobenius self-duality of the Markov quotient](#prop:markov-quotient-frobenius-self-duality). Steps 3–5 are carried out on $TL_n(q)$; read $H_n$ there as $TL_n$. They are the unproved part.
+**Step 1: the pairing is non-degenerate over $\mathbb{R}$.** By [the Frobenius self-duality of the Markov quotient](#prop:markov-quotient-frobenius-self-duality), an element of the Hecke algebra pairs to zero with everything exactly when its image in $TL_{n+1}$ vanishes, as long as the quantum integers $[3], \dots, [n+2]$ are not zero divisors. Over $\mathbb{R}$ with $q \ne 0$, each $[k] = 1 + q^2 + \dots + q^{2(k-1)}$ is a sum of positive numbers, so the hypothesis always holds. Since $\sigma_i \mapsto q - e_i$ is onto $TL_{n+1}$, every $a \in A$ with $t(ab) = 0$ for all $b$ is $0$. Hence $\mathrm{Obs}_t$ is injective, and, being linear, it turns the equation $\mathrm{Obs}_t(\Theta) = u_0\,\mathrm{Obs}_t(\mathbf{1}) + \sum_i u_i\,\mathrm{Obs}_t(a_i) + \sum_j v_j\,\mathrm{Obs}_t(b_j)$ of functionals into the equation $\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j$ in $A$.
 
-**Step 3: Operator-selection LP under self-duality.** The
-[operator-selection LP](#prop:operator-selection-lp) at level
-$n$ has primal:
+**Step 2: strong duality for the functionals.** $A$ is finite-dimensional (it has the normal-form basis of Temperley–Lieb diagrams). Put all the inequality constraints, $t(a_i\,\cdot\,) \ge 0$ and $t(b_j\,\cdot\,) \ge 0$, in one finite family. For a finite family of linear functionals on a finite-dimensional real space, a feasible programme that is bounded below has a dual point $(u_0, u, v)$, $u, v \ge 0$, whose functionals add up to the cost and whose value $N u_0$ equals the infimum. This is finite-dimensional LP strong duality, checked in Lean as `OperatorSelectionStrongDuality.shadow_prices`: the proof homogenises the programme and applies the Farkas lemma, using that a finitely generated cone is closed. It works with functionals, not with an inner product, which matters because the trace form $t(xy)$ on $TL_{n+1}$ is indefinite for $n \ge 2$. By Step 1, the dual point gives $\Theta - u_0\mathbf{1} - \sum_i u_i a_i = \sum_j v_j b_j$ in $A$.
 
+**Step 3: the order.** That last element is in the $t$-dual cone, which is item 2's $\preceq_t$: if $x \succeq 0$, then $t\bigl((\sum_j v_j b_j) x\bigr) = \sum_j v_j\, t(b_j x) \ge 0$. Conversely (item 1), if $c$ is in the $t$-dual cone, then the programme "minimise $t(cx)$ subject to $t(b_j x) \ge 0$" (target $0$, no equality) is feasible at $x = 0$ and bounded below by $0$, so Step 2 writes $\mathrm{Obs}_t(c)$ as a non-negative combination of the $\mathrm{Obs}_t(b_j)$, and Step 1 writes $c$ as the same combination of the $b_j$.
+
+**Step 4: shadow prices and complementary slackness.** Evaluate $\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j$ against any $x$:
 $$
-  \min_{x \in H_n} \tau(\Theta \cdot x)
-  \quad \text{s.t.} \quad
-  \tau(\mathbf{1} \cdot x) = n_{\mathrm{target}}, \;\;
-  \tau(\pi_\lambda \cdot x) \geq 0 \;\; \forall \lambda
+t(\Theta x) = u_0\, t(x) + \sum_i u_i\, t(a_i x) + \sum_j v_j\, t(b_j x).
 $$
+If $x \succeq 0$, $t(x) = N$ and $t(a_i x) \ge \beta_i$, every term is bounded below and $t(\Theta x) \ge N u_0 + \sum_i u_i \beta_i$: this is the shadow-price inequality, and at $\beta = 0$ it is weak duality, which with Step 2 makes $N u_0$ the greatest lower bound. At an optimum, $t(\Theta x) = N u_0$, so the two sums of non-negative terms add up to $0$, and each term $u_i\, t(a_i x)$ and $v_j\, t(b_j x)$ is $0$.
 
-where $\Theta$ is the cost operator (knot-energy weight) and
-$\pi_\lambda$ is the central idempotent for block $V_\lambda$.
+**Step 5: the converse and the extraction.** If prices with $\Theta - u_0 \mathbf{1} - \sum_i u_i a_i$ in the cone of the $b_j$ exist, Step 4 at $\beta = 0$ bounds every value below by $N u_0$; with Step 2 this is item 3. For item 4, multiply $\Theta - u_0 \mathbf{1} = \sum_i u_i a_i$ on the left by $a_j$: orthogonality kills every term but $u_j a_j$, and applying $t$ gives $t\bigl(a_j(\Theta - u_0\mathbf{1})\bigr) = u_j\, t(a_j)$.
 
-The dual program is
+Steps 1 to 5 are checked in Lean as `tl_frobenius_lp_dual_extraction`, which applies the general statements `dualCone_eq_genCone`, `frobenius_lp_dual_extraction`, `bddBelow_iff` and `price_extraction` (proved for any finite-dimensional real algebra with a non-degenerate trace pairing) to $TL_{n+1}$.
 
-$$
-  \max_{u_0, u_\lambda \geq 0} n_{\mathrm{target}} u_0
-  \quad \text{s.t.} \quad
-  u_0 \mathbf{1} + \sum_\lambda u_\lambda \pi_\lambda
-  \;\preceq_\tau\; \Theta
-$$
-
-where $\preceq_\tau$ denotes the partial order induced by the
-Frobenius pairing: $a \preceq_\tau b \iff \tau(c \cdot (b - a))
-\geq 0$ for all $c \succeq_\tau 0$.
-
-**Step 4: Primal-dual coincidence (under standard LP
-hypotheses).** Under $\Phi_\tau$, the primal feasible set
-$P = \{x \in H_n : \tau(\pi_\lambda \cdot x) \geq 0\}$ is
-$\Phi_\tau$-isomorphic to the dual feasible cone
-$D = \{u : u \succeq_\tau 0\}$. The cost functional
-$x \mapsto \tau(\Theta \cdot x)$ is, under $\Phi_\tau$,
-identified with the dual objective $u \mapsto \langle u, \Theta
-\rangle$. Strong duality holds whenever the standard finite-
-dimensional LP regularity conditions are met: primal
-feasibility and primal boundedness (or, equivalently for the
-canonical operator-selection LP of
-[Knot operator selection as linear program with LP duality](#prop:operator-selection-lp),
-existence of a strictly feasible point, i.e. Slater's
-condition). For the per-atom operator-selection LP these
-hypotheses are verified by direct construction in
-[Knot operator selection as linear program with LP duality](#prop:operator-selection-lp);
-the proposition adds that the primal-
-dual identification itself does not require additional
-analytic argument because the Frobenius pairing is non-
-degenerate. Strong duality + the Frobenius identification
-together imply the $\tau$-extraction is the dual map.
-
-**Step 5: τ-extraction is the dual map.** The Observation
-Frame $\mathrm{Obs}_\tau : H_n(R,q) \to H_n(R,q)^*$ defined by
-$\mathrm{Obs}_\tau(a) = \tau(a \cdot -)$ is
-$\Phi_\tau$. Therefore, an observable produced by τ-extraction
-is, by definition, a dual-space element.
-
-**Corollary.** Every coefficient
-$c_\lambda \in \mathbb{R}$ that arises as a τ-extracted
-observable from a Frobenius-positivity-constrained LP is a
-shadow price $u_\lambda^*$ of the corresponding constraint,
-since by Step 5 such an observable is an element of the dual space.
-
-**Scope.** This does not make the coefficients of the mass formula optimal
-dual variables. For the program with one Frobenius positivity constraint per
-partition, [every optimal price is known](#prop:partition-shadow-prices), and
-the volume, surface, asymmetry and pairing coefficients exceed all of them on
-blocks of non-zero weight. $\square$
+**Scope.** The statement concerns the programme for any choice of data; it does not say that the coefficients of the mass formula are optimal prices. For the programme with one Frobenius positivity constraint per partition, [every optimal price is known](#prop:partition-shadow-prices), and the volume, surface, asymmetry and pairing coefficients exceed all of them on blocks of non-zero weight. $\square$
