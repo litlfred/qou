@@ -680,7 +680,6 @@ theorem hookMultiplicity_eq_maya_particle_hole (ν : YoungDiagram) (M : ℕ)
     have hsub_eq : betaNum ν M x.1 - v = holePos ν M x.1 x.2 := by
       unfold holePos
       rw [← hhv]
-    dsimp only
     rw [Finset.mem_filter]
     refine ⟨Finset.mem_image.mpr ⟨x.1, Finset.mem_range.mpr hi, rfl⟩, ?_, ?_⟩
     · rw [← hhv]
@@ -765,19 +764,17 @@ theorem hookMultiplicity_eq_sum_mayaOcc (ν : YoungDiagram) (M L : ℕ)
     have hlt_L : betaNum ν M i - v < L := by
       unfold betaNum
       omega
-    dsimp only
     rw [Finset.mem_filter, Finset.mem_range]
     refine ⟨hlt_L, hnot, ?_⟩
     rwa [Nat.sub_add_cancel hvb]
   · intro b₁ hb₁ b₂ hb₂ heq
-    dsimp only at heq
     have hvb₁ := (Finset.mem_filter.mp hb₁).2.1
     have hvb₂ := (Finset.mem_filter.mp hb₂).2.1
     omega
   · intro a ha
     obtain ⟨_, hnot, hav_mem⟩ := Finset.mem_filter.mp ha
     exact ⟨a + v, Finset.mem_filter.mpr ⟨hav_mem, by omega, by simpa using hnot⟩, by
-      dsimp only; omega⟩
+      omega⟩
 
 /-- **Zeroth Moment of `hookMultiplicity` (`∑_{v=1}^n N_v(ν) = |ν|`):**
 For any `n` with `ν.cells.card ≤ n`, `∑_{v=1}^n hookMultiplicity ν v = ν.cells.card`. -/
@@ -1041,7 +1038,6 @@ theorem second_moment_nuCoeff_eq_covW_contentSq {R : Type*} [CommRing R]
     (fun ν => ∑ v ∈ Finset.Icc 1 n, (v : R) ^ 2 * (hookMultiplicity ν v : R)) ω₃
     ((n : R) ^ 2) ?_
   intro ν hν
-  dsimp only
   rw [sum_pow_mul_hookMultiplicity ν n (hcard ν hν).le 2, sum_hookSq_cast_eq ν, hcard ν hν]
 
 /-- **Variance Reduction (`∑_{v=1}^n v² ν_v = covW S w ω₃ ω₃`):**
