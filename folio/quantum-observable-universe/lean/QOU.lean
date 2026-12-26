@@ -1266,6 +1266,7 @@ import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
 import MathlibExt.LieRankBaseChange
+import MathlibExt.LieRegularCartanAbelian
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
 import MathlibExt.LineRestriction
