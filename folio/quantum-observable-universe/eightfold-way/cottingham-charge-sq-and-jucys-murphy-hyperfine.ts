@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content hyperfine eigenvalues",
+    "Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content eigenvalues",
   uses: [
     "def:aether-parameter",
     "def:labelled-mass-trace",
