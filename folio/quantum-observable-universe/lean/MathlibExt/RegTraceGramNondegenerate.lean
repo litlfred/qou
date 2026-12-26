@@ -75,11 +75,11 @@ theorem regTraceForm_algEquiv (e : A ≃ₐ[K] B) (x y : A) :
 
 /-- Mathlib's `Nondegenerate` asks for separation on both sides; the regular trace form is
 symmetric (`regTraceForm_comm`), so left separation suffices. -/
-private theorem regTraceBilin_nondegenerate_of_left [FiniteDimensional K A]
+private theorem regTraceBilin_nondegenerate_of_left
     (h : ∀ x : A, (∀ y, regTraceBilin K A x y = 0) → x = 0) :
     (regTraceBilin K A).Nondegenerate := by
-  refine (LinearMap.IsRefl.nondegenerate_iff_separatingLeft ?_).mpr h
-  intro x y hxy
+  refine ⟨h, fun y hy => h y fun x => ?_⟩
+  have hxy := hy x
   rw [regTraceBilin_apply] at hxy ⊢
   rwa [regTraceForm_comm]
 

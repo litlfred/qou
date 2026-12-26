@@ -4,6 +4,9 @@ import Mathlib.Data.Sum.Order
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The basis of the exterior algebra of a free module
 

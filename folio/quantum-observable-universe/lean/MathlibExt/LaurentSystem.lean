@@ -25,32 +25,33 @@ variable {K : Type*} [CommRing K] {ι : Type*} [Fintype ι]
 
 /-- The value at `0` of a row applied to the functions `y`. -/
 noncomputable def pair : (ι → ℤ → K) →ₗ[K] Dual K (ι → K[T;T⁻¹]) where
-  toFun y := ∑ i, (Finsupp.linearCombination K fun k : ℤ => y i (-k)) ∘ₗ (LinearMap.proj (R := K) (φ := fun _ : ι => K[T;T⁻¹]) i)
+  toFun y := ∑ i, (Finsupp.linearCombination K fun k : ℤ => y i (-k)) ∘ₗ
+    (AddMonoidAlgebra.coeffLinearEquiv K).toLinearMap ∘ₗ (LinearMap.proj (R := K) (φ := fun _ : ι => K[T;T⁻¹]) i)
   map_add' y z := by
     ext v
-    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.add_apply, ← Finset.sum_add_distrib]
+    simp only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.add_apply, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [Finsupp.linearCombination_apply, Pi.add_apply, smul_add]
     exact Finsupp.sum_add
   map_smul' c y := by
     ext v
-    simp only [FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.smul_apply, RingHom.id_apply, Finset.smul_sum]
+    simp only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.smul_apply, RingHom.id_apply, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [Finsupp.linearCombination_apply, Pi.smul_apply, Finsupp.smul_sum, smul_comm c]
 
 lemma pair_apply (y : ι → ℤ → K) (v : ι → K[T;T⁻¹]) :
-    pair y v = ∑ i, Finsupp.linearCombination K (fun k : ℤ => y i (-k)) (v i) := by
+    pair y v = ∑ i, Finsupp.linearCombination K (fun k : ℤ => y i (-k)) (v i).coeff := by
   change (∑ i, _ : Dual K _) v = _
-  rw [FunLike.coe_sum, Finset.sum_apply]; rfl
+  rw [LinearMap.sum_apply]; rfl
 
 variable [DecidableEq ι]
 
 lemma pair_single (y : ι → ℤ → K) (i : ι) (k : ℤ) (c : K) : pair y (Pi.single i (C c * T k)) = c * y i (-k) := by
   rw [pair_apply, Finset.sum_eq_single i]
-  · rw [Pi.single_eq_same, ← single_eq_C_mul_T]
+  · rw [Pi.single_eq_same, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single]
     exact Finsupp.linearCombination_single K c k
   · intro j _ hj
-    rw [Pi.single_eq_of_ne hj]; exact map_zero _
+    rw [Pi.single_eq_of_ne hj]; rfl
   · exact fun h => absurd (Finset.mem_univ _) h
 
 lemma pair_single_T (y : ι → ℤ → K) (i : ι) (k : ℤ) : pair y (Pi.single i (T k)) = y i (-k) := by
@@ -115,8 +116,8 @@ theorem finite (r : ι → ι → K[T;T⁻¹]) (hD : (Pi.basisFun K[T;T⁻¹] ι
   exact Module.Finite.equiv (solEquiv r).symm
 
 /-- **The span of the determinant** is at most the dimension of the space of solutions. -/
-theorem sub_le_finrank (r : ι → ι → K[T;T⁻¹]) {m n : ℤ} (hm : (Pi.basisFun K[T;T⁻¹] ι).det r m ≠ 0)
-    (hn : (Pi.basisFun K[T;T⁻¹] ι).det r n ≠ 0) : n - m ≤ finrank K (sol r) := by
+theorem sub_le_finrank (r : ι → ι → K[T;T⁻¹]) {m n : ℤ} (hm : ((Pi.basisFun K[T;T⁻¹] ι).det r).coeff m ≠ 0)
+    (hn : ((Pi.basisFun K[T;T⁻¹] ι).det r).coeff n ≠ 0) : n - m ≤ finrank K (sol r) := by
   haveI := (LaurentCokernel.finrank_quotient r fun h => hm (by rw [h]; rfl)).1
   rw [(solEquiv r).finrank_eq, Subspace.dual_finrank_eq]
   exact LaurentCokernel.le_finrank_quotient r hm hn

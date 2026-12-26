@@ -38,7 +38,7 @@ variable (R : Type*) [CommRing R]
 
 /-- The antipode of the torus coordinate ring `R[ℤ]`: `t^n ↦ t^{-n}`. -/
 noncomputable def torusAntipode (a : AddMonoidAlgebra R ℤ) : AddMonoidAlgebra R ℤ :=
-  Finsupp.mapDomain (fun n : ℤ => -n) a
+  AddMonoidAlgebra.mapDomain (fun n : ℤ => -n) a
 
 /-- The torus antipode reverses the weight. -/
 theorem torusAntipode_mem (n : ℤ) (a : AddMonoidAlgebra R ℤ)
@@ -46,7 +46,7 @@ theorem torusAntipode_mem (n : ℤ) (a : AddMonoidAlgebra R ℤ)
     torusAntipode R a ∈ AddMonoidAlgebra.grade R (-n) := by
   rw [AddMonoidAlgebra.mem_grade_iff] at ha ⊢
   intro m hm
-  have h1 := Finsupp.mapDomain_support hm
+  have h1 := Finsupp.mapDomain_support (f := fun n : ℤ => -n) (s := a.coeff) hm
   rw [Finset.mem_image] at h1
   obtain ⟨k, hk, rfl⟩ := h1
   have := ha hk
@@ -56,9 +56,9 @@ theorem torusAntipode_mem (n : ℤ) (a : AddMonoidAlgebra R ℤ)
 /-- The unit charge `t` of the torus: its antipode image `t⁻¹` has weight `−1`, and the thermal
 step multiplies it by `q²`. -/
 theorem torus_charge_thermal (qU : Rˣ) :
-    torusAntipode R (Finsupp.single (1 : ℤ) 1) ∈ AddMonoidAlgebra.grade R (-1) ∧
-      thermalStep (AddMonoidAlgebra.grade R) qU (torusAntipode R (Finsupp.single (1 : ℤ) 1))
-        = ((qU : R) ^ 2) • torusAntipode R (Finsupp.single (1 : ℤ) 1) := by
+    torusAntipode R (AddMonoidAlgebra.single (1 : ℤ) (1 : R)) ∈ AddMonoidAlgebra.grade R (-1) ∧
+      thermalStep (AddMonoidAlgebra.grade R) qU (torusAntipode R (AddMonoidAlgebra.single (1 : ℤ) (1 : R)))
+        = ((qU : R) ^ 2) • torusAntipode R (AddMonoidAlgebra.single (1 : ℤ) (1 : R)) := by
   obtain ⟨h1, h2, -⟩ := antipode_charge_neg_one (AddMonoidAlgebra.grade R) (torusAntipode R)
     (torusAntipode_mem R) qU (AddMonoidAlgebra.single_mem_grade (1 : ℤ) (1 : R))
   exact ⟨h1, h2⟩

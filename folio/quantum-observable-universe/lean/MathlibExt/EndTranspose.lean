@@ -40,7 +40,7 @@ theorem transp_one : transp (1 : Module.End R (Fin n → R)) = 1 := by
   rw [← scale_one, transp_scale]
 
 theorem isUnit_transp {M : Module.End R (Fin n → R)} (h : IsUnit M) : IsUnit (transp M) :=
-  IsUnit.of_mul_eq_one (a := (N := transp (Ring.inverse M))) (by rw [← transp_mul, Ring.inverse_mul_cancel _ h, transp_one])
+  IsUnit.of_mul_eq_one (a := transp M) (transp (Ring.inverse M)) (by rw [← transp_mul, Ring.inverse_mul_cancel _ h, transp_one])
 
 theorem inverse_transp {M : Module.End R (Fin n → R)} (h : IsUnit M) : Ring.inverse (transp M) = transp (Ring.inverse M) :=
   inverse_eq_of_mul_eq_one (by rw [← transp_mul, Ring.inverse_mul_cancel _ h, transp_one])

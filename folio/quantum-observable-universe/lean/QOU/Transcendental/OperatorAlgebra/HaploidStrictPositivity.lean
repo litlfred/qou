@@ -58,7 +58,7 @@ theorem haploid_strictly_positive [CStarCategory C] {X : C} [MonObj X]
     have h4 : 0 ≤ (-s) • x := smul_nonneg (by linarith) hx
     rw [neg_smul] at h4
     have h5 : s • x = 0 := le_antisymm (neg_nonneg.1 h4) h3
-    rcases eq_zero_or_eq_zero_of_smul_eq_zero h5 with h6 | h6
+    rcases smul_eq_zero.1 h5 with h6 | h6
     · exact hs h6.ge
     · exact hx0 h6
   obtain ⟨g, rfl⟩ := φ.nonneg_iff.1 hT

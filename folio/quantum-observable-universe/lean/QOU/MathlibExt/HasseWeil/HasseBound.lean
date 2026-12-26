@@ -48,7 +48,7 @@ theorem coord_rel : (𝐲 : R) ^ 2 + ι (C W.a₁) * ι Polynomial.X * 𝐲 + ι
   have e : ∀ p : F[X], ι p = CoordinateRing.mk W.toAffine (C p) := fun p => rfl
   simp only [e, ← map_pow, ← map_mul, ← map_add, ← map_sub]
   rw [← h]
-  congr 1
+  refine congrArg (CoordinateRing.mk W.toAffine) ?_
   simp only [Affine.polynomial, map_add, map_mul, map_pow]
   ring
 
@@ -128,7 +128,7 @@ theorem card_point : Nat.card W.toAffine.Point = 1 + ∑ a, fibre W a := by
         | .some (x := x) (y := y) h => some ⟨x, y, h.1⟩
       invFun := fun o => match o with
         | none => .zero
-        | some ⟨_, _, h⟩ => .some (equation_iff_nonsingular.1 h)
+        | some ⟨_, _, h⟩ => .some _ _ (equation_iff_nonsingular.1 h)
       left_inv := by rintro (_ | _) <;> rfl
       right_inv := by rintro (_ | ⟨_, _, _⟩) <;> rfl }
   rw [Nat.card_congr e, Finite.card_option, Nat.card_sigma, add_comm]
@@ -340,7 +340,7 @@ theorem hasse_bound_aux [DecidableEq F] {L : Type*} [Field L] [DecidableEq L] (�
     · rw [h, h'] at hc₁; exact not_isCoprime_zero_zero hc₁
     · exact pow_ne_zero 2 hDne h'
   have hDφ : (φ (Polynomial.X ^ q) - φ Polynomial.X) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.2 hx)
-  have hR₁ : Rep W φ (Point.some hP - Point.some hQ) X₁ Z₁ := by
+  have hR₁ : Rep W φ (Point.some _ _ hP - Point.some _ _ hQ) X₁ Z₁ := by
     refine ⟨hc₁, ?_⟩
     rw [sub_eq_add_neg, Point.neg_some, Point.add_of_X_ne hx]
     change φ X₁ = _ * φ Z₁
@@ -350,11 +350,11 @@ theorem hasse_bound_aux [DecidableEq F] {L : Type*} [Field L] [DecidableEq L] (�
     have h2 := congrArg φ he₁
     rw [map_mul, map_mul, map_pow φ _ 2, map_sub] at h2
     rw [mul_right_comm, h1, h2]
-  have hR₀ : Rep W φ (Point.some hP) (Polynomial.X ^ q) 1 :=
+  have hR₀ : Rep W φ (Point.some _ _ hP) (Polynomial.X ^ q) 1 :=
     ⟨isCoprime_one_right, by simp [XRel]⟩
   have hd₀ : IsDeg (Polynomial.X ^ q : F[X]) 1 q :=
     ⟨natDegree_X_pow_le _, by simp, Or.inl (by simp)⟩
-  obtain ⟨d, h1, h2⟩ := exists_degree hW hφ hQ (Point.some hP) ⟨_, _, hR₀⟩ ⟨_, _, hR₁⟩
+  obtain ⟨d, h1, h2⟩ := exists_degree hW hφ hQ (Point.some _ _ hP) ⟨_, _, hR₀⟩ ⟨_, _, hR₁⟩
   have e0 : d 0 = q := by
     obtain ⟨X, Z, a, b⟩ := h1 0
     rw [zero_smul, sub_zero] at a

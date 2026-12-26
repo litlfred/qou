@@ -471,7 +471,7 @@ theorem burauNegI_natural (g : BraidGroup 2) (v : Fin 2 → ℤ) :
     induction g using QuotientGroup.induction_on with
     | H x =>
       induction x using FreeGroup.induction_on with
-      | one => intro v; simp
+      | one => intro v; erw [map_one, map_one]; simp
       | of i => exact hgen i
       | inv_of i hi => exact hinv _ hi
       | mul x y hx hy => exact hmul _ _ hx hy
@@ -483,7 +483,7 @@ def twisted : BraidGroup 2 →* Module.End GaussianInt (Fin 2 → GaussianInt) w
     (burauNegI g : Module.End GaussianInt (Fin 2 → GaussianInt))
   map_one' := by simp
   map_mul' g h := by
-    simp only [map_mul, toAdd_mul, zpow_add, Units.val_mul]
+    rw [map_mul (exponentSum 2), map_mul burauNegI, toAdd_mul, zpow_add, Units.val_mul, Units.val_mul]
     rw [smul_mul_smul_comm]
 
 theorem burauEnd_i_eq_twisted (g : BraidGroup 2) :
@@ -492,8 +492,6 @@ theorem burauEnd_i_eq_twisted (g : BraidGroup 2) :
     apply PresentedGroup.ext
     intro i
     apply Units.ext
-    simp only [MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, Function.comp_apply,
-      Units.coeHom_apply]
     change ((burauEnd ui (σ i) : Module.End GaussianInt (Fin 2 → GaussianInt))) = twisted (σ i)
     rw [burauEnd_σ]
     simp only [twisted, MonoidHom.coe_mk, OneHom.coe_mk, exponentSum_σ, toAdd_ofAdd, zpow_one,

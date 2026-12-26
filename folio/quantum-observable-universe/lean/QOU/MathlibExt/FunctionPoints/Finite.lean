@@ -55,14 +55,14 @@ theorem card_le_pole_degree {D : X →₀ ℕ} (hx : algebraMap k[X] F Polynomia
   have h3 := linearIndependent_smul h2 h1
   have h4 := h.card_le h3 (D := n • D + G) fun p => by
     rw [Algebra.smul_def, map_pow]
-    refine h.mul_mem_space (h.space_mono (nsmul_le_nsmul_left (zero_le D) (Nat.lt_succ_iff.1 p.1.2)) (hpow p.1)) ?_
-    exact h.space_mono (Finset.single_le_sum (f := E) (fun _ _ => zero_le _) (Finset.mem_univ p.2)) (hE p.2)
+    refine h.mul_mem_space (h.space_mono (nsmul_le_nsmul_left (show 0 ≤ D from zero_le) (Nat.lt_succ_iff.1 p.1.2)) (hpow p.1)) ?_
+    exact h.space_mono (Finset.single_le_sum (f := E) (fun _ _ => zero_le) (Finset.mem_univ p.2)) (hE p.2)
   have h5 : (n • D).degree = n * D.degree := by
     generalize n = n
     induction n with
-    | zero => rw [zero_nsmul, Finsupp.degree_zero, zero_mul]
-    | succ n ih => rw [succ_nsmul, Finsupp.degree_add, ih, Nat.succ_mul]
-  rw [Finsupp.degree_add, h5, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at h4
+    | zero => rw [zero_nsmul, map_zero, zero_mul]
+    | succ n ih => rw [succ_nsmul, map_add, ih, Nat.succ_mul]
+  rw [map_add, h5, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at h4
   have h6 : (n + 1) * (D.degree + 1) ≤ (n + 1) * m := Nat.mul_le_mul_left _ hlt
   have h7 : G.degree = n - 1 := rfl
   have h8 : 1 ≤ n := Nat.succ_le_succ (Nat.zero_le _)
@@ -76,6 +76,6 @@ theorem finite_ratFunc : Module.Finite (RatFunc k) F := by
   have hr : Module.rank (RatFunc k) F ≤ D.degree := rank_le fun s hs => by
     have := hs.comp _ s.equivFin.symm.injective
     exact h.card_le_pole_degree hD this
-  exact Module.rank_lt_aleph0_iff.1 (hr.trans_lt (Cardinal.nat_lt_aleph0 _))
+  exact Module.rank_lt_aleph0_iff.1 (hr.trans_lt Cardinal.natCast_lt_aleph0)
 
 end FunctionPoints.IsCurveOn

@@ -163,7 +163,7 @@ theorem delta_of_minor (hs : final w s = s) (ht : IsLeftRegular ((t : A) - 1)) (
     have h4 : ((t : A) - 1) • f = 0 := by
       rw [LaurentPolynomial.smul_eq_C_mul, map_sub, map_one]; exact hf
     refine LaurentPolynomial.ext fun k => ht ?_
-    have h3 : ((t : A) - 1) * f k = 0 := congrArg (fun g : A[T;T⁻¹] => g k) h4
+    have h3 : ((t : A) - 1) * f.coeff k = 0 := congrArg (fun g : A[T;T⁻¹] => g.coeff k) h4
     exact h3.trans (mul_zero _).symm
   have hr : ∀ j, IsLeftRegular (1 - ((col t ∘ s) j : A[T;T⁻¹])) := fun j x y hxy => by
     have h3 : IsLeftRegular ((col t (s j) : A[T;T⁻¹]) - 1) := by

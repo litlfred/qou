@@ -3,6 +3,9 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 import Mathlib.CategoryTheory.SingleObj
 import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The chains of the nerve of a group
 

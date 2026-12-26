@@ -47,23 +47,23 @@ theorem degen_eq {n : ℕ} {i : ℕ} (hi : i < n + 1) (z : X _⦋n⦌) : degen i
 
 theorem face_degen_self {n j : ℕ} (hj : j < n + 1) (z : X _⦋n⦌) : face j (degen j z) = z := by
   rw [degen_eq hj, face_eq (by omega)]
-  exact congrFun (SimplicialObject.δ_comp_σ_self X (i := ⟨j, hj⟩)) z
+  exact CategoryTheory.types_congr_hom (SimplicialObject.δ_comp_σ_self X (i := ⟨j, hj⟩)) z
 
 theorem face_degen_succ {n j : ℕ} (hj : j < n + 1) (z : X _⦋n⦌) : face (j + 1) (degen j z) = z := by
   rw [degen_eq hj, face_eq (by omega)]
-  exact congrFun (SimplicialObject.δ_comp_σ_succ X (i := ⟨j, hj⟩)) z
+  exact CategoryTheory.types_congr_hom (SimplicialObject.δ_comp_σ_succ X (i := ⟨j, hj⟩)) z
 
 theorem face_degen_lt {n i j : ℕ} (h : i ≤ j) (hj : j < n + 1) (z : X _⦋n + 1⦌) :
     face i (degen (j + 1) z) = degen j (face i z) := by
   rw [degen_eq (show j + 1 < n + 2 by omega), face_eq (show i < n + 3 by omega), degen_eq hj,
     face_eq (show i < n + 2 by omega)]
-  exact congrFun (SimplicialObject.δ_comp_σ_of_le X (i := ⟨i, by omega⟩) (j := ⟨j, hj⟩) h) z
+  exact CategoryTheory.types_congr_hom (SimplicialObject.δ_comp_σ_of_le X (i := ⟨i, by omega⟩) (j := ⟨j, hj⟩) h) z
 
 theorem face_degen_gt {n i j : ℕ} (h : j < i) (hi : i < n + 2) (z : X _⦋n + 1⦌) :
     face (i + 1) (degen j z) = degen j (face i z) := by
   rw [degen_eq (show j < n + 2 by omega), face_eq (show i + 1 < n + 3 by omega),
     degen_eq (show j < n + 1 by omega), face_eq hi]
-  exact congrFun (SimplicialObject.δ_comp_σ_of_gt X (i := ⟨i, hi⟩) (j := ⟨j, by omega⟩) h) z
+  exact CategoryTheory.types_congr_hom (SimplicialObject.δ_comp_σ_of_gt X (i := ⟨i, hi⟩) (j := ⟨j, by omega⟩) h) z
 
 theorem HornFilling.fill_face [HornFilling X] {n k : ℕ} (hk : k < n + 3) (y : ℕ → X _⦋n + 1⦌)
     (h : ∀ i j, i ≤ j → j < n + 2 → i ≠ k → j + 1 ≠ k → face i (y (j + 1)) = face j (y i)) :

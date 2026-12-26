@@ -101,14 +101,14 @@ theorem voltage_eq_of_homotopic (γ δ : Path (p e) (p e)) (h : γ.Homotopic δ)
 theorem voltage_refl : voltage cov reg e (Path.refl (p e)) rfl = (1 : G) := by
   rw [voltage_eq_iff, one_smul]
   have := (monodromy cov).map_id (⟨p e⟩ : FundamentalGroupoid X)
-  exact (congrArg Subtype.val (congr_fun this ⟨e, rfl⟩)).symm
+  exact (congrArg Subtype.val (CategoryTheory.types_congr_hom this ⟨e, rfl⟩)).symm
 
 /-- **Voltages multiply along composite loops.** -/
 theorem voltage_trans [ContinuousConstSMul G E] (γ δ : Path (p e) (p e)) :
     voltage cov reg e (γ.trans δ) rfl = voltage cov reg e γ rfl * voltage cov reg e δ rfl := by
   rw [voltage_eq_iff]
   set g := voltage cov reg e γ rfl
-  have hcomp := congr_fun ((monodromy cov).map_comp
+  have hcomp := CategoryTheory.types_congr_hom ((monodromy cov).map_comp
     (X := (⟨p e⟩ : FundamentalGroupoid X)) (Y := ⟨p e⟩) (Z := ⟨p e⟩)
     (Quotient.mk _ γ) (Quotient.mk _ δ)) ⟨e, rfl⟩
   have h1 : endpoint cov (γ.trans δ) ⟨e, rfl⟩ = endpoint cov δ (endpoint cov γ ⟨e, rfl⟩) := hcomp
@@ -140,16 +140,16 @@ def voltageClass (c : Path.Homotopic.Quotient (p e) (p e)) : G :=
 /-- **The voltage homomorphism** `π₁(X, p e) → Gᵐᵒᵖ`. The opposite group appears because the
 fundamental group composes right to left: `f * g` runs `g` first. -/
 def voltageHom [ContinuousConstSMul G E] : FundamentalGroup X (p e) →* Gᵐᵒᵖ where
-  toFun f := MulOpposite.op (voltageClass cov reg e f.hom)
+  toFun f := MulOpposite.op (voltageClass cov reg e f.asHom)
   map_one' := by
-    show MulOpposite.op (voltageClass cov reg e ⟦Path.refl (p e)⟧) = 1
-    rw [voltageClass, Quotient.lift_mk, voltage_refl, MulOpposite.op_one]
+    show MulOpposite.op (voltage cov reg e (Path.refl (p e)) rfl) = 1
+    rw [voltage_refl, MulOpposite.op_one]
   map_mul' f g := by
-    rw [CategoryTheory.Aut.Aut_mul_def, CategoryTheory.Iso.trans_hom, ← MulOpposite.op_mul,
-      MulOpposite.op_inj]
-    induction f.hom using Quotient.inductionOn with | h γ => ?_
-    induction g.hom using Quotient.inductionOn with | h δ => ?_
-    show voltageClass cov reg e ⟦δ.trans γ⟧ = _
-    simp only [voltageClass, Quotient.lift_mk, voltage_trans]
+    rw [CategoryTheory.End.mul_asHom, ← MulOpposite.op_mul, MulOpposite.op_inj]
+    induction f.asHom using Quotient.inductionOn with | h γ => ?_
+    induction g.asHom using Quotient.inductionOn with | h δ => ?_
+    show voltage cov reg e (δ.trans γ) rfl = _
+    rw [voltage_trans]
+    rfl
 
 end MathlibExt.CoveringVoltage

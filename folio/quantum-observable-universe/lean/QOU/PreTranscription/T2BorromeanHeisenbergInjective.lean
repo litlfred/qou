@@ -77,7 +77,7 @@ theorem commute_comm_mod_gamma3 (g : Q) :
       simpa [commutatorElement_def] using this
     have hmem : c₀ * w * c₀⁻¹ * w⁻¹ ∈ gamma3 := by
       have := Subgroup.commutator_mem_commutator hc₀ (Subgroup.mem_top w)
-      simpa [commutatorElement_def] using this
+      simpa [commutatorElement_def, gamma3] using this
     have h1 : ((c₀ * w * c₀⁻¹ * w⁻¹ : F₂) : Q) = 1 := (QuotientGroup.eq_one_iff _).2 hmem
     simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv] at h1
     show (c₀ : Q) * w = w * c₀

@@ -90,7 +90,7 @@ theorem sum_sq_le_dirichlet [IsArtinianRing R] (hP : IsChain P) (hμ : IsReversi
     by_cases hy : y ∈ C
     · exact ⟨0, by rw [hg y hy, mul_zero]⟩
     · have h1 : 0 < w y := by
-        have := (hP.step_mono (f := fun _ => 0) hw0 y).trans_eq' (hP.step_const 0 y).symm
+        have := (hP.step_mono (f := fun _ => 0) hw0 y).trans_eq' (hP.step_const 0 y)
         linarith [hw.first_step y hy]
       obtain ⟨v, hv⟩ := IsArtinianRing.isUnit_of_mem_nonZeroDivisors
         (mem_nonZeroDivisors_of_ne_zero h1.ne')

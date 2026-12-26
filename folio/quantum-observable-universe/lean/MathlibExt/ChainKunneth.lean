@@ -3,6 +3,9 @@ import MathlibExt.ChainTensor
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.RingTheory.SimpleModule.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Künneth formula for split chain complexes
 
@@ -336,7 +339,7 @@ theorem kunneth_naturality {C' D' : ChainComplex (ModuleCat.{u} k) ℕ} (f : C �
     (n : ℕ) (x : ∀ pq : Pair n, C.homology pq.1.1 ⊗[k] D.homology pq.1.2) :
     kunneth C' D' n (kunnethSrcMap f g n x) =
       HomologicalComplex.homologyMap (map f g) n (kunneth C D n x) := by
-  simp only [kunneth, FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
+  simp only [kunneth, LinearMap.sum_apply, LinearMap.comp_apply,
     LinearMap.proj_apply, map_sum]
   refine Finset.sum_congr rfl fun pq _ => ?_
   exact cross_naturality f g (sum_eq pq) (x pq)
@@ -415,7 +418,7 @@ theorem kunneth_bijective_of_zero (n : ℕ) : Function.Bijective (kunneth A B n)
         rw [TensorProduct.map_tmul, LinearEquiv.coe_coe, LinearEquiv.coe_coe, clsZero_apply,
           clsZero_apply, cross_cls, clsZero_apply]
         rfl
-    simp only [kunneth, FunLike.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
+    simp only [kunneth, LinearMap.sum_apply, LinearMap.comp_apply,
       LinearMap.proj_apply]
     conv_rhs => rw [← sum_ins x, map_sum]
     refine Finset.sum_congr rfl fun pq _ => ?_

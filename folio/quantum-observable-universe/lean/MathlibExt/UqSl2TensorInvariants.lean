@@ -331,7 +331,7 @@ theorem f_eq_zero_of_e_eq_zero {x : ρ.M} (hx : x ∈ ρ.W0) (he : ρ.e x = 0) :
   have hhx : ρ.h x = x := by rw [Module.End.mem_eigenspace_iff, one_smul] at hx; exact hx
   rw [hhx, hhx, ρ.hi_of_W0 hx, ρ.hi_of_W0 hx, he, map_zero, sub_zero, sub_self] at h1
   have h2 : ρ.e (ρ.f x) = 0 :=
-    (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left (tt_sub_ss_ne hts ht ht1)
+    (smul_eq_zero.1 h1).resolve_left (tt_sub_ss_ne hts ht ht1)
   apply ρ.eq_zero_of_B_self
   rw [← ρ.B_e, h2, map_zero, LinearMap.zero_apply]
 

@@ -61,10 +61,10 @@ theorem IsConjSol.exists_iso {X Y₁ Y₂ : C} {r₁ : 𝟙_ C ⟶ Y₁ ⊗ X} {
   refine ⟨leftDualIso p₁ p₂, ?_, ?_⟩
   · have := @coevaluation_comp_leftAdjointMate C _ _ X X (@HasLeftDual.mk _ _ _ X Y₂ p₂)
       (@HasLeftDual.mk _ _ _ X Y₁ p₁) (𝟙 X)
-    simpa only [MonoidalCategory.whiskerLeft_id, Category.comp_id] using this
+    simp only [MonoidalCategory.whiskerLeft_id, Category.comp_id] at this; exact this
   · have := @leftAdjointMate_comp_evaluation C _ _ X X (@HasLeftDual.mk _ _ _ X Y₁ p₁)
       (@HasLeftDual.mk _ _ _ X Y₂ p₂) (𝟙 X)
-    simpa only [id_whiskerRight, Category.id_comp] using this
+    simp only [id_whiskerRight, Category.id_comp] at this; exact this
 
 variable {X : C} [MonObj X]
 

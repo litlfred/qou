@@ -40,26 +40,29 @@ set_option linter.unusedSectionVars false
 
 /-- **Endomorphisms are modules over the vacuum ring.** -/
 instance vacuumModule (X : C) : Module (End (𝟙_ C)) (End X) where
-  smul s f := scalarSMul s f
-  one_smul f := (unit_endomorphisms_commute_and_act (C := C)).2.2.1 f
+  smul s f := End.of (scalarSMul s.asHom f.asHom)
+  one_smul f := End.ext ((unit_endomorphisms_commute_and_act (C := C)).2.2.1 f.asHom)
   mul_smul s t f := by
-    change scalarSMul (t ≫ s) f = scalarSMul s (scalarSMul t f)
+    apply End.ext
+    change scalarSMul (t.asHom ≫ s.asHom) f.asHom = scalarSMul s.asHom (scalarSMul t.asHom f.asHom)
     rw [(unit_endomorphisms_commute_and_act (C := C)).2.2.2.1, endUnit_comm]
-  smul_zero s := (QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.2.2 s
-  smul_add s f g := (QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.1 s f g
-  add_smul s t f := (QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.1 s t f
-  zero_smul f := (QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.2.1 f
+  smul_zero s := End.ext ((QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.2.2 s.asHom)
+  smul_add s f g := End.ext ((QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.1 s.asHom f.asHom g.asHom)
+  add_smul s t f := End.ext ((QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.1 s.asHom t.asHom f.asHom)
+  zero_smul f := End.ext ((QOU.PreTranscription.T2VacuumRing.vacuum_ring_and_hom_action (C := C)).2.2.2.1 f.asHom)
 
 /-- **Endomorphisms are algebras over the vacuum ring**: a closed diagram slides past composition
 on either side. -/
 instance vacuumAlgebra (X : C) : Algebra (End (𝟙_ C)) (End X) :=
   Algebra.ofModule
     (fun s f g => by
-      change g ≫ scalarSMul s f = scalarSMul s (g ≫ f)
-      exact ((unit_endomorphisms_commute_and_act (C := C)).2.2.2.2.1 s g f).2)
+      apply End.ext
+      change g.asHom ≫ scalarSMul s.asHom f.asHom = scalarSMul s.asHom (g.asHom ≫ f.asHom)
+      exact ((unit_endomorphisms_commute_and_act (C := C)).2.2.2.2.1 s.asHom g.asHom f.asHom).2)
     (fun s f g => by
-      change scalarSMul s g ≫ f = scalarSMul s (g ≫ f)
-      exact ((unit_endomorphisms_commute_and_act (C := C)).2.2.2.2.1 s g f).1)
+      apply End.ext
+      change scalarSMul s.asHom g.asHom ≫ f.asHom = scalarSMul s.asHom (g.asHom ≫ f.asHom)
+      exact ((unit_endomorphisms_commute_and_act (C := C)).2.2.2.2.1 s.asHom g.asHom f.asHom).1)
 
 /-- **Pauli elimination over the vacuum ring.**  With `M, ε, u` closed diagrams and `V, T, φ, χ`
 endomorphisms of one object, the large-component statement holds. -/
@@ -78,7 +81,7 @@ categorical Dirac morphism `𝒟_∇` on the aether object, built from the conne
 the elimination is a closed diagram. -/
 theorem pauli_elimination_categorical_dirac [BraidedCategory C] {R : Type*} [CommRing R]
     [Linear R C] {fh : QOU.FrobeniusHopfData C} (D : QOU.CategoricalDiracOperator R C fh)
-    (T : End fh.obj) (_hT : T = D.dirac)
+    (T : End fh.obj) (_hT : T.asHom = D.dirac)
     (M ε u : End (𝟙_ C)) (V φ χ Kinv : End fh.obj)
     (h1 : (V + M • 1) * φ + T * χ = (M + ε) • φ)
     (h2 : T * φ + (V - M • 1) * χ = (M + ε) • χ)

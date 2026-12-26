@@ -248,7 +248,7 @@ theorem formCountermodel_not_formLaw (h2 : (2 : R) ≠ 0) :
   simp only [fh_comp]
   intro h
   apply lam_swap_ne R h2
-  exact congrArg ModuleCat.Hom.hom h
+  exact congrArg (fun f => f.hom.hom) h
 
 /-- **Law 5 does not follow from laws 1-4 and the rest of the structure**,
     already in `FreeFinModuleCat ℤ`. -/
@@ -290,7 +290,7 @@ theorem unit_of_antiMul_of_invariant (S : A →ₗ[R] A) (φ : A →ₗ[R] R)
   have hL : ∀ z, L (S z) = z := by
     intro z
     conv_rhs => rw [hcop z]
-    simp only [L, FunLike.coe_sum, Finset.sum_apply, LinearMap.coe_comp,
+    simp only [L, LinearMap.sum_apply, LinearMap.coe_comp,
       Function.comp_apply, LinearMap.mulLeft_apply, LinearMap.toSpanSingleton_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← hS, hφ]

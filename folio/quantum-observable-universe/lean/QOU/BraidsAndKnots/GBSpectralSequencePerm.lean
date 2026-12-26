@@ -327,13 +327,12 @@ theorem exchange (k m : Fin n) (w : Equiv.Perm (Fin (n + 1)))
 
 /-- The first left descent of `σ ≠ 1`: the least `k` with `k+1` before `k`. -/
 def descentOf (σ : Equiv.Perm (Fin (n + 1))) (hσ : invCount σ ≠ 0) : Fin n :=
-  (Fin.find (fun k : Fin n => σ.symm k.succ < σ.symm k.castSucc)).get
-    (Fin.isSome_find_iff.mpr (exists_descent σ hσ))
+  Fin.find (fun k : Fin n => σ.symm k.succ < σ.symm k.castSucc) (exists_descent σ hσ)
 
 theorem descentOf_spec (σ : Equiv.Perm (Fin (n + 1))) (hσ : invCount σ ≠ 0) :
     invCount (adj (descentOf σ hσ) * σ) + 1 = invCount σ :=
   invCount_adj_mul_of_gt _ σ
-    (Fin.find_spec (fun k : Fin n => σ.symm k.succ < σ.symm k.castSucc) (Option.get_mem _))
+    (Fin.find_spec (exists_descent σ hσ))
 
 /-- The data the construction of the Hecke table uses, for `S_{n+1}`. -/
 def permExistenceData (n : ℕ) : HeckeExistenceData (permLengthData n) where

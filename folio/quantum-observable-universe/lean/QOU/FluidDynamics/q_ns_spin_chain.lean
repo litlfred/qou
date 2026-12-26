@@ -320,7 +320,7 @@ theorem fieldMinus_chainE (i : ℕ) :
     have hc := comm_rel q p
     rw [commD_apply, hL, hk, hk, sub_self] at hc
     rw [chainE_succ, chainE_zero, nuC, zero_add, pow_one, lam_zero, sub_zero]
-    have h0 := (eq_zero_or_eq_zero_of_smul_eq_zero hc).resolve_left (one_sub_ne q hp)
+    have h0 := (smul_eq_zero.1 hc).resolve_left (one_sub_ne q hp)
     linear_combination (norm := module) (-(qi * qi)) • h0 - hr • fieldMinus q (fieldPlus q p)
   | succ i ih =>
     have hc := comm_rel q (chainE q p (i + 1))

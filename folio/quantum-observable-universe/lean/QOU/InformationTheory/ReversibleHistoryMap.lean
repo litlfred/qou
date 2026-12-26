@@ -24,7 +24,7 @@ at a sequence supported at `0`, cell `0` runs through the orbit of `f` exactly
 The continuity of both maps is in `QOU.Transcendental.InformationTheory.TuringSuspensionReal`.
 -/
 
-open Turing Function
+open Turing Function StateTransition
 
 namespace QOU.InformationTheory
 
@@ -118,7 +118,7 @@ theorem machineMap_encodeCfg (M : TM0.Machine (Fin (b + 1)) (Fin (a + 1)))
 /-- The orbit of a configuration reaches control `0` exactly when the machine halts on it. -/
 theorem halts_iff (M : TM0.Machine (Fin (b + 1)) (Fin (a + 1)))
     (c : TM0.Cfg (Fin (b + 1)) (Fin (a + 1))) :
-    (∃ n, ((machineMap M)^[n] (encodeCfg c)).1 = 0) ↔ (Turing.eval (TM0.step M) c).Dom := by
+    (∃ n, ((machineMap M)^[n] (encodeCfg c)).1 = 0) ↔ (StateTransition.eval (TM0.step M) c).Dom := by
   constructor
   · rintro ⟨n, hn⟩
     induction n generalizing c with

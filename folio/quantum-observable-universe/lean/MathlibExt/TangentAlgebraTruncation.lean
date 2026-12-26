@@ -6,6 +6,9 @@ import Mathlib.Algebra.TrivSqZeroExt.Basic
 import MathlibExt.JetModuleSplitting
 import MathlibExt.TangentHopfAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The degree-one truncation of the tangent algebra is the first jet module
 

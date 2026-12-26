@@ -35,7 +35,7 @@ theorem eventually_scalar_eq_inv_of_linear {z r r' δ a b c c' : X → ℂ} {t�
   filter_upwards [h, hc, hc', ht, hab, f₁.eventually_ne h₁, he₀.eventually_ne hE]
     with x h hc hc' ht hab g₁ g₄
   obtain ⟨k, k'⟩ := h.scalar_eq_inv_of_linear ht hab hc hc'
-    (fun a ha => (eq_zero_or_eq_zero_of_smul_eq_zero ha).resolve_right g₄) (IsRegular.of_ne_zero g₁)
+    (fun a ha => (smul_eq_zero.1 ha).resolve_right g₄) (IsRegular.of_ne_zero g₁)
   exact ⟨by rw [hc, k], by rw [hc', k', one_smul]⟩
 
 end QOU.KohnoBCD

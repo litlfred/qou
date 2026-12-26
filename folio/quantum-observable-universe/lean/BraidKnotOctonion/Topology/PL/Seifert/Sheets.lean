@@ -135,8 +135,8 @@ lemma sum_level (w : τ → ℝ) (k M : ℤ) (B : Finset τ) (hw : ∀ T ∈ B, 
     ∑ T ∈ B, (if k + ((M + ∑ T' ∈ B, if w T < w T' then S.s T' else 0) + (S.s T - 1) / 2) = 0 then S.s T else 0) =
       (if 0 < k + (M + ∑ T ∈ B, S.s T) then 1 else 0) - if 0 < k + M then 1 else 0 := by
   induction B using Finset.induction_on_min_value w with
-  | h0 => simp
-  | step a B ha hle ih =>
+  | empty => simp
+  | insert a B ha hle ih =>
     have hlt : ∀ T ∈ B, w a < w T := fun T hT => lt_of_le_of_ne (hle T hT)
       (hw a (Finset.mem_insert_self _ _) T (Finset.mem_insert_of_mem hT) fun e => ha (e ▸ hT))
     have ih := ih fun T hT T' hT' => hw T (Finset.mem_insert_of_mem hT) T' (Finset.mem_insert_of_mem hT')

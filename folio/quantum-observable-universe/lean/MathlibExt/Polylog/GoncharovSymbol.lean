@@ -148,7 +148,7 @@ theorem letter_neg_one : letter (-1 : R) = 0 := by
   have h2 : letter (-1 : R) + letter (-1) = 0 := by
     rw [← letter_mul isUnit_one.neg isUnit_one.neg, neg_one_mul, neg_neg, letter_one]
   have hx : (2 : ℚ) • letter (-1 : R) = 0 := by rw [two_smul, h2]
-  exact (eq_zero_or_eq_zero_of_smul_eq_zero hx).resolve_left two_ne_zero
+  exact (smul_eq_zero.1 hx).resolve_left two_ne_zero
 
 @[simp] theorem letter_neg (a : R) : letter (-a) = letter a := by
   by_cases ha : IsUnit a

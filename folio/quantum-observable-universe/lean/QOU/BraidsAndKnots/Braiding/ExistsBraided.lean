@@ -61,10 +61,10 @@ theorem badCount_link_le {W W' : σ.Slot → R3} (hW : Simple ℝ W) (hW' : Simp
     (h : ∀ e, 0 < turn (W e) (W (nx e)) → 0 < turn (W' e) (W' (nx e))) :
     (link ℝ W' hW').badCount ≤ (link ℝ W hW).badCount := by
   refine Finset.sum_le_sum fun i _ => Finset.card_le_card fun j => ?_
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_filter_univ]
   intro hj
   by_contra hc
-  exact (not_lt.mpr hj) (h ⟨i, j⟩ (lt_of_not_ge hc))
+  exact (not_lt.mpr hj) (h ⟨i, j⟩ (lt_of_not_ge fun h' => hc (Finset.mem_filter.2 ⟨Finset.mem_univ _, h'⟩)))
 
 end Shape
 

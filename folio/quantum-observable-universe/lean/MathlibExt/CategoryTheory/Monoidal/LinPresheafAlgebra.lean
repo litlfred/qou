@@ -3,6 +3,9 @@ import MathlibExt.CategoryTheory.Monoidal.OrderTwoAlgebra
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Monoidal.Linear
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Commutative and separable algebras from linear presheaves with a product
 

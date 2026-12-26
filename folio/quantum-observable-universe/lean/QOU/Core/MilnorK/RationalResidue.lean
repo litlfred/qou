@@ -95,7 +95,6 @@ theorem mult_unique {p : K[X]⁰} {n : ℕ} {q : K[X]} (h : (p : K[X]) = π ^ n 
   multiplicity_eq_of_dvd_of_not_dvd ⟨q, h⟩ fun ⟨r, hr⟩ => hq ⟨r, by
     rw [h, pow_succ, mul_assoc] at hr; exact mul_left_cancel₀ (pow_ne_zero _ hπ.out.ne_zero) hr⟩
 
-omit hπ in
 theorem mk_ne_zero' {q : K[X]} (hq : ¬ π ∣ q) : AdjoinRoot.mk π q ≠ 0 := fun h => hq (AdjoinRoot.mk_eq_zero.1 h)
 
 /-- the unit part of a polynomial at `π`, reduced mod `π` -/

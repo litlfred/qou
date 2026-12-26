@@ -50,7 +50,7 @@ theorem span_image_eq : (Submodule.span K ((IsScalarTower.toAlgHom k R R').toLin
     · rintro _ ⟨a, ha, rfl⟩
       exact Submodule.subset_span ⟨a, ha, rfl⟩
     · intro r' x _ hx
-      refine (‹Algebra.IsPushout k K R R'›.out).inductionOn r' _ (by simp) (fun r => ?_)
+      refine (‹Algebra.IsPushout k K R R'›.out).inductionOn r' (fun r => ?_)
         (fun c y hy => ?_) fun _ _ h h' => by rw [add_smul]; exact add_mem h h'
       · refine Submodule.span_induction ?_ (by simp) (fun _ _ _ _ h h' => ?_) (fun c y _ hy => ?_) hx
         · rintro _ ⟨a, ha, rfl⟩
@@ -112,8 +112,8 @@ theorem isMaximal_of_mem_primesOver {w : Ideal R'} (hw : w ∈ p.primesOver R') 
   haveI := hw.1
   haveI := hw.2
   haveI : Algebra.IsIntegral R R' := Algebra.IsPushout.isIntegral k R K R'
-  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := R) w ?_
-  rw [← Ideal.under_def, ← w.over_def p]; exact hp
+  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) w ?_
+  rw [← w.over_def p]; exact hp
 
 /-- The primes over `p` are the maximal ideals of the fibre. -/
 noncomputable def primesOverEquiv :

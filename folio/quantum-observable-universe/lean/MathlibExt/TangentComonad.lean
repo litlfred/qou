@@ -5,6 +5,9 @@ Released under Apache 2.0 license.
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import MathlibExt.TangentHopfAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Simplicial structure on the iterated tangent algebras
 

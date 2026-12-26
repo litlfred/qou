@@ -1,4 +1,5 @@
 import QOU.MathlibExt.WeilLowerBound.FrobeniusElements
+import Mathlib.RingTheory.Invariant.Galois
 
 /-!
 # Summing Frobenius counts over a finite group

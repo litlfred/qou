@@ -176,7 +176,7 @@ theorem sum_sign_eq_zero {k : Type} [CommRing k] [IsDomain k] [CharZero k] {W : 
   have h2 : (2 : k) • (∑ π : colStab t,
       (Equiv.Perm.sign (π : Equiv.Perm (Fin (nOf μ))) : ℤ) • f π) = 0 := by
     rw [two_smul]; nth_rewrite 1 [hS]; exact neg_add_cancel _
-  exact (eq_zero_or_eq_zero_of_smul_eq_zero h2).resolve_left two_ne_zero
+  exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
 
 /-! ## Maps out of the permutation module -/
 
