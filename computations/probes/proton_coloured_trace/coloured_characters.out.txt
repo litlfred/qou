@@ -1,0 +1,42 @@
+
+N = 2: 2 blocks, multiplicities ['1', '2']
+  4_1: ['1', '(q**8 - 2*q**6 + q**4 - 2*q**2 + 1)/q**4']
+  p: ['1', '-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/q**6']
+  blind to the figure-eight: rank 1, with proton 2 -> trace with nonzero proton value exists
+  blind to e, mu, tauW: rank 2, with proton 2 -> proton value forced to 0
+  blind to e, mu, tauT: rank 2, with proton 2 -> proton value forced to 0
+  blind to e, mu, tauW, 4_1: rank 2, with proton 2 -> proton value forced to 0
+  blind to e, mu, tauT, 4_1: rank 2, with proton 2 -> proton value forced to 0
+  values on the proton of traces blind to the figure-eight: multiples of (q**2 - q + 1)*(q**2 + q + 1)*(q**8 - 3*q**6 + 3*q**4 - 3*q**2 + 1)
+  values on the proton of traces blind to e, mu, tauW: multiples of 0
+  values on the proton of traces blind to e, mu, tauT: multiples of 0
+  values on the proton of traces blind to e, mu, tauW, 4_1: multiples of 0
+  values on the proton of traces blind to e, mu, tauT, 4_1: multiples of 0
+
+N = 3: 4 blocks, multiplicities ['1', '2', '3', '1']
+  4_1: ['1', '(q**16 - 2*q**12 + q**8 - 2*q**4 + 1)/q**8', '(q - 1)**2*(q + 1)**2*(q**2 + 1)**2*(q**4 - q**2 + 1)*(q**12 - q**10 - q**8 - q**4 - q**2 + 1)/q**12', '1']
+  p: ['1', '-(q**8 - q**4 + 1)*(q**16 - 2*q**12 - 2*q**4 + 1)/q**12', '(q**6 - q**3 + 1)*(q**6 + q**3 + 1)*(q**24 - 3*q**22 + 7*q**18 - 6*q**16 - 3*q**14 + 9*q**12 - 3*q**10 - 6*q**8 + 7*q**6 - 3*q**2 + 1)/q**18', '1']
+  blind to the figure-eight: rank 1, with proton 2 -> trace with nonzero proton value exists
+  blind to e, mu, tauW: rank 3, with proton 4 -> trace with nonzero proton value exists
+  blind to e, mu, tauT: rank 3, with proton 4 -> trace with nonzero proton value exists
+  blind to e, mu, tauW, 4_1: rank 4, with proton 4 -> proton value forced to 0
+  blind to e, mu, tauT, 4_1: rank 4, with proton 4 -> proton value forced to 0
+  values on the proton of traces blind to the figure-eight: multiples of 1
+  values on the proton of traces blind to e, mu, tauW: multiples of (q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)*(q**6 - q**2 + 1)*(q**8 - q**4 + 1)*(q**28 - 2*q**26 - q**24 + 4*q**22 - 2*q**20 - q**18 + 5*q**16 - 2*q**14 - q**12 + 5*q**10 - q**8 - q**6 + 2*q**4 - q**2 - 2)
+  values on the proton of traces blind to e, mu, tauT: multiples of (q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**2 + 1)*(q**8 - q**4 + 1)*(q**46 - 3*q**44 - q**42 + 9*q**40 - 6*q**38 - 7*q**36 + 15*q**34 - 6*q**32 - 9*q**30 + 17*q**28 - 4*q**26 - 10*q**24 + 12*q**22 - 2*q**20 - 8*q**18 + 5*q**16 + 3*q**14 - 3*q**12 - 2*q**10 + q**8 + 2*q**6 - q**4 - q**2 + 1)
+  values on the proton of traces blind to e, mu, tauW, 4_1: multiples of 0
+  values on the proton of traces blind to e, mu, tauT, 4_1: multiples of 0
+
+N = 4: 5 blocks, multiplicities ['1', '2', '3', '4', '2']
+  4_1: ['1', '(q**24 - 2*q**18 + q**12 - 2*q**6 + 1)/q**12', '(q - 1)**2*(q + 1)**2*(q**2 + 1)**2*(q**8 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**8 - q**6 + q**4 - q**2 + 1)*(q**12 - q**8 - q**6 - q**4 + 1)/q**20', '(q**48 - 2*q**46 - q**44 + 2*q**42 + 3*q**40 - 2*q**38 - 6*q**36 + 4*q**34 + 8*q**32 - 2*q**30 - 12*q**28 + 2*q**26 + 11*q**24 + 2*q**22 - 12*q**20 - 2*q**18 + 8*q**16 + 4*q**14 - 6*q**12 - 2*q**10 + 3*q**8 + 2*q**6 - q**4 - 2*q**2 + 1)/q**24', '(q**16 - 2*q**12 + q**8 - 2*q**4 + 1)/q**8']
+  p: ['1', '-(q**12 - q**6 + 1)*(q**24 - 2*q**18 - 2*q**6 + 1)/q**18', '(q**12 - q**6 + 1)*(q**48 - 3*q**44 - 2*q**42 + 3*q**40 + 6*q**38 - q**36 - 9*q**34 - 3*q**32 + 9*q**30 + 9*q**28 - 3*q**26 - 11*q**24 - 3*q**22 + 9*q**20 + 9*q**18 - 3*q**16 - 9*q**14 - q**12 + 6*q**10 + 3*q**8 - 2*q**6 - 3*q**4 + 1)/q**30', '-(q**24 - q**22 - q**20 + 2*q**16 - 3*q**12 + 2*q**8 - q**4 - q**2 + 1)*(q**48 - 2*q**46 - q**44 + 2*q**42 + 2*q**40 - q**38 - 4*q**36 + 3*q**34 + 5*q**32 - q**30 - 9*q**28 + 3*q**26 + 8*q**24 + 3*q**22 - 9*q**20 - q**18 + 5*q**16 + 3*q**14 - 4*q**12 - q**10 + 2*q**8 + 2*q**6 - q**4 - 2*q**2 + 1)/q**36', '-(q**8 - q**4 + 1)*(q**16 - 2*q**12 - 2*q**4 + 1)/q**12']
+  blind to the figure-eight: rank 1, with proton 2 -> trace with nonzero proton value exists
+  blind to e, mu, tauW: rank 3, with proton 4 -> trace with nonzero proton value exists
+  blind to e, mu, tauT: rank 3, with proton 4 -> trace with nonzero proton value exists
+  blind to e, mu, tauW, 4_1: rank 4, with proton 5 -> trace with nonzero proton value exists
+  blind to e, mu, tauT, 4_1: rank 4, with proton 5 -> trace with nonzero proton value exists
+  values on the proton of traces blind to the figure-eight: multiples of 1
+  values on the proton of traces blind to e, mu, tauW: multiples of 1
+  values on the proton of traces blind to e, mu, tauT: multiples of 1
+  values on the proton of traces blind to e, mu, tauW, 4_1: multiples of (q**4 + 1)*(q**8 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)*(q**150 - 3*q**148 - 3*q**146 + 12*q**144 + 11*q**142 - 23*q**140 - 48*q**138 + 35*q**136 + 118*q**134 - 12*q**132 - 215*q**130 - 96*q**128 + 312*q**126 + 308*q**124 - 336*q**122 - 596*q**120 + 194*q**118 + 896*q**116 + 139*q**114 - 1098*q**112 - 584*q**110 + 1054*q**108 + 1068*q**106 - 780*q**104 - 1417*q**102 + 345*q**100 + 1512*q**98 + 116*q**96 - 1312*q**94 - 521*q**92 + 986*q**90 + 684*q**88 - 565*q**86 - 669*q**84 + 177*q**82 + 535*q**80 + 168*q**78 - 399*q**76 - 404*q**74 + 166*q**72 + 651*q**70 + 144*q**68 - 867*q**66 - 545*q**64 + 962*q**62 + 986*q**60 - 787*q**58 - 1417*q**56 + 368*q**54 + 1671*q**52 + 174*q**50 - 1579*q**48 - 693*q**46 + 1147*q**44 + 1061*q**42 - 597*q**40 - 1115*q**38 + 87*q**36 + 893*q**34 + 264*q**32 - 563*q**30 - 399*q**28 + 281*q**26 + 329*q**24 - 74*q**22 - 204*q**20 - 24*q**18 + 105*q**16 + 33*q**14 - 39*q**12 - 19*q**10 + 8*q**8 + 10*q**6 - 2*q**4 - 3*q**2 + 1)
+  values on the proton of traces blind to e, mu, tauT, 4_1: multiples of (q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)*(q**166 - 3*q**164 - 2*q**162 + 8*q**160 + 13*q**158 - 17*q**156 - 44*q**154 + 22*q**152 + 94*q**150 + 9*q**148 - 169*q**146 - 86*q**144 + 237*q**142 + 225*q**140 - 265*q**138 - 419*q**136 + 213*q**134 + 654*q**132 - 73*q**130 - 861*q**128 - 175*q**126 + 992*q**124 + 506*q**122 - 1032*q**120 - 827*q**118 + 962*q**116 + 1086*q**114 - 808*q**112 - 1286*q**110 + 640*q**108 + 1423*q**106 - 504*q**104 - 1467*q**102 + 347*q**100 + 1460*q**98 - 173*q**96 - 1417*q**94 + 32*q**92 + 1292*q**90 + 41*q**88 - 1057*q**86 - 71*q**84 + 807*q**82 + 13*q**80 - 602*q**78 + 121*q**76 + 484*q**74 - 306*q**72 - 413*q**70 + 420*q**68 + 430*q**66 - 450*q**64 - 523*q**62 + 424*q**60 + 604*q**58 - 321*q**56 - 608*q**54 + 110*q**52 + 566*q**50 + 111*q**48 - 462*q**46 - 234*q**44 + 237*q**42 + 294*q**40 + q**38 - 285*q**36 - 134*q**34 + 160*q**32 + 203*q**30 - 29*q**28 - 203*q**26 - 34*q**24 + 127*q**22 + 58*q**20 - 47*q**18 - 59*q**16 + 12*q**14 + 34*q**12 - 11*q**8 - 4*q**6 + 3*q**4 + 2*q**2 - 1)
