@@ -227,3 +227,40 @@ binding, but production's combination `max(sh_sph, sh_d + db_def)` then adds its
 **What a valid rerun needs (not run):** an amendment written before it, with V1 taken against a
 spherical reference on the same N ≤ 14 levels, and V2 with N_max 18 against 20 or limited to the β
 actually used (|β| ≤ 0.5).
+
+## Addendum: amended full-levels rerun (A1) and reading G, 2026-12-26
+
+Preregistration `computations/probes/beta_light_shell_full_levels/PREREGISTRATION_A1.md` (pushed before the
+run, commit 16a0d844d6). Probe `beta_light_shell_full_levels_a1_probe.py`, witness
+`beta-light-shell-full-levels-a1.witness.json`. Probe only; nothing wired. Scope (a).
+
+**Validity.** The matched reference levels (all subshells with N ≤ 12, built with the producer's own centroid
+and splitting formulas) fixed V1: 7.6·10⁻¹⁴ ħω against a limit of 10⁻⁶ (was 9.3·10⁻⁴). V2 (N_max 20
+against 18) is 1.43·10⁻⁴ ħω against a limit of 10⁻⁴, so **the run is void again by its own rule**. The miss
+sits at the edge of the grid, β = 0.6; for |β| ≤ 0.5 the difference is 6.5·10⁻⁵ (reported, not a pass
+criterion). I have not loosened the limit. Everything below is indicative only.
+
+**Separation (indicative).** Same picture as the first, void run:
+- C-FO supported: full levels minus first order, mean over 75 sd-shell nuclides (Z 9–13) at the producer's
+  own β, is +0.352 ħω ≈ 4.9 MeV.
+- C-β not supported: the full-level optimum β* is 0.43–0.44 for M = 10–13, below the producer's median β of
+  0.48–0.49, and the gain from moving there is only 0.013–0.018 ħω.
+
+**Scores (main set, excluding Z or N = 28, 29; 951 transitions, 2476 nuclides).**
+
+| reading | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| F: full levels at own β | 12.694 % | 1.251 MeV | 1.551 MeV | +3.74 MeV | 0.616 % |
+| G: F without db_def where Z or N ≤ 28 | 12.528 % | 1.275 MeV | 1.649 MeV | +1.46 MeV | 0.631 % |
+
+Both F and G fail the pass test. Predictions: P1 failed (V2), P2 held, P3 held, **P4 failed** (G's binding
+median is worse than F's, not better), P5 held.
+
+**Reading.** Dropping production's deformation gain does what the double-counting idea expects for the
+oxygen chain (the O→F offset falls from +3.7 to +1.5 MeV, against +5.7 MeV in production), but it makes
+light binding worse overall, so the deformation gain is not simply double counted. A plausible reason, not
+tested: production's β, from the FCC-cluster inertia, is tuned together with that gain, and the full-level
+correction is flat near the producer's β (gain ≤ 0.018 ħω), so neither the shape nor the amplitude of the
+light shell term is being fixed by this replacement. The macroscopic-cost variant (subtracting db_def) is
+still untested.
