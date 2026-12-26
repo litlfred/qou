@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:38:27.361589+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T16:48:24.377285+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "f9-rare-fcnc-golden-modes-and-grossman-nir",
   "scriptFile": "f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py",
   "scriptHash": "372803bd2db9",

@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:38:24.570503+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T16:48:13.980280+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -118,11 +118,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 14,
   "computation": "f2-f6-bring-ceiling-and-doublet-seesaw",
   "scriptFile": "f2_f6_bring_ceiling_and_doublet_seesaw_probe.py",
   "scriptHash": "fd064009e643",
-  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
+  "scriptCommitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -155,7 +155,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 400,
-      "elapsed_ms": 228,
+      "elapsed_ms": 221,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean"
     },
     "sympy_stage_t2_verification": {

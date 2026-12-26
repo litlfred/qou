@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:40:43.390435+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T16:48:33.983240+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "Stage-T2 exact n_f=3 2-loop FOPT identity |48 g_2 - (769 - 432 zeta_3)|",
@@ -624,7 +624,7 @@
       "max_cipt_N256_vs_N160_convergence": "6.81024949115e-97",
       "max_Be_closure_residual": "1.09003771904e-106"
     },
-    "elapsed_ms": 9131
+    "elapsed_ms": 9104
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

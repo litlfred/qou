@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T16:38:08.037437+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-26T16:49:07.651491+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "woronowicz_pivotal_4x4_hecke_trace_and_partial_trace_exact",
@@ -131,7 +131,7 @@
     "work_dps": 115,
     "output_dps": 85,
     "flint_dps": 115,
-    "elapsed_ms": 653,
+    "elapsed_ms": 645,
     "max_rel_diff_flint_vs_mpmath": "8.45893671987943204e-115",
     "per_observable_rel_diff": {
       "z_Markov": "6.213460236e-116",
