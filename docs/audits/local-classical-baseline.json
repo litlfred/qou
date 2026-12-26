@@ -11,7 +11,7 @@
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
    "tactic": 2
   },
-  "brings-surface/brings-is-qou.lean": {
+  "q-geometry/brings-is-qou.lean": {
    "tactic": 1
   },
   "mechanics-of-the-aether/q-exponential-taylor.lean": {
