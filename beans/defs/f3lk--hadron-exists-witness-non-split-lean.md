@@ -10,7 +10,7 @@ tags:
     - hadron
     - fix22-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-26T12:00:00Z
+updated_at: 2026-12-26T17:40:00Z
 ---
 
 Tracks the Lean formalisation of rem:hadron-exists-non-split
@@ -30,3 +30,14 @@ To formalise:
    (the substantial part);
 3. hence the closure is not split, and hopfHadron is a hadron in the sense of def:hadron.
 Once done, the non-split clause can return to the statement of prop:hadron-exists.
+
+## 2026-12-26 update (Carl tapped "Accept, but prove non-split first")
+Non-splitness is now proved in Lean on branch claude/fix22-nonsplit-2026-12-26 (merged into PR #19921):
+`lean/BraidKnotOctonion/Topology/PL/ClosureLinkingNumber.lean` defines `IsSplitLink` (Δ-equivalent to a
+plane-separated link), proves `not_isSplitLink_of_linkNumL_ne_zero`, and computes lk = −1 for the closures of
+σ₁⁻² (B₂) and σ₁⁻³σ₂⁻²σ₃⁻³ (B₄) by `decide +kernel`. `hadron_exists_stable` carries it; the full
+crossing-stable-hadron statement is restored and the remark retired to fsh-guts.
+
+Still open (narrative only, cited):
+1. Plane form ⇔ sphere form of "split": PL Alexander theorem (alexander1924) + PL isotopy = Δ-moves (reidemeister1932).
+2. The components of the B₄ closure have the knot type of the left trefoil.
