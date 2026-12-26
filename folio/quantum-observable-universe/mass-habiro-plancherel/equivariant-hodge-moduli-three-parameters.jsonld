@@ -24,7 +24,7 @@
     "calibration",
     "lean-proved"
   ],
-  "leanRef": "qou:HodgeTheory.EquivariantPolarisedPlane.equiv",
+  "leanRef": "qou:HodgeTheory.EquivariantPolarisedPlane.three_parameters",
   "text": "equivariant-hodge-moduli-three-parameters.md",
   "provenance": "authored"
 }
