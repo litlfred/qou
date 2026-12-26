@@ -26,3 +26,18 @@ As a Laurent polynomial θ has **no constant term**, so the colour factor carrie
 
 ## What it is not
 It is not a derivation. Nothing yet says why the classical value θ(1), and not θ(q), multiplies m_e, or why the cover ratio a = 2 multiplies it. Those two facts are exactly what a proof has to supply. Under the owner's tap of 2026-12-18 the 12 stays **Selected**. If the owner approves, the proposed record is a Lean class with no instance (constant = a·θ_{A₂}(1)·m_e), next to `TetrahedronVacuum`, together with the proved identity θ = −[2][3] over a commutative ring.
+
+## The unit question (2026-12-26)
+Owner card 2026-12-26 11:09:05Z, *"Yes, literature then probe"*. Joint with the thread "Find a new proton mass-ratio formula" (PR 19738, Results 5–6).
+
+**What is now settled.** V³ = (σ₀σ₁⁻¹)³ = [σ₀², σ₁²] (PR 19739, `ProtonStrandRigidity`). Its exponent sum is 0, so on any one-dimensional channel it acts as 1, and the colour-singlet reading of the proton word is θ(q) for every q (PR 19745, `singlet_reading_V_cube`). V² has exponent sum 0 too, so this channel alone does not separate proton from muon. No general principle forces a subtraction at q = 1 (unlinked normalisation, augmentation ideal, vanishing classical limit, zero modes; PR 19738 Result 6). At q = 1 the law reads
+
+  m_p = 12·(m_μ − m_e),  because F_Bor(1) = 6 = |θ(1)|,
+
+so the 12 in the pole and the 12 in the constant are one multiplicity, 2·|θ(1)|. The open question is why each colour unit loses one m_e while the muon's unit does not.
+
+**Corpus.** `rem:proton-normaliser-colour-closure` already identifies [3]!/q³ with the closure of the monic singlet x₋ (and q⁻³ with the electron word Δ = σ₀σ₁σ₀ acting on x₋ by (−q⁻¹)³). `pion-mass-hyperbolic-threshold` states the dichotomy that every derived mass is either hyperbolic (Vol/ħ²) or a Hecke-ring ratio off a Vol = 0 anchor, and the two mass anchors are the two Vol = 0 particles, electron and pion. With `ProtonConstantNoGo` (constant = mass at zero readout), this gives the shape of the constant for free: a Vol = 0 colour web, so a ring element times a Vol = 0 anchor, and by PR 19738 it is read at q = 1. It does not say which anchor. The pion is itself a colour web (a q q̄ loop, [3]), so the corpus does not prefer m_e over m_π; m_e is the content of `ColourThetaVacuum`.
+
+**Literature.** No result found in the A₂ spider, web or foam literature (Kuperberg 1996; Khovanov, *sl(3) link homology*, arXiv:math/0304375; Morrison–Nieh, arXiv:1212.2553) that attaches a classical web value to a mass unit or subtracts one per web edge. Searches recorded in the thread.
+
+**Probe status: not run, and nothing testable.** A preregistered test needs a second law of the same shape: a hyperbolic pole minus a colour constant. The corpus has none. Every baryon is V³, mesons have Vol = 0 and m_π is a calibration (`prop:meson-scale-independence`), and leptons have no colour web. So the hypothesis "each colour unit carries one −m_e" is untestable in the corpus, as R1–R3 were on 2026-12-18. It is already recorded, with no instance, as `ColourThetaVacuum` (P₀ = 2·θ(1)·m_e). The 12 stays **Selected**. The first thing that would make it testable is a derived hyperon or excited-baryon word that is not V³.
