@@ -34,6 +34,7 @@ import mpmath as mp
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bethe as b1  # noqa: E402  (v1 helpers: polynomials, ground state, proposal)
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 Q = b1.Q
 DPS = 80
@@ -347,7 +348,7 @@ def main():
         if "--helium" in args:
             wit["helium"] = [bethe("helium", r) for r in ("comparison", "main")]
         wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
-        json.dump(wit, open(out, "w"), indent=1)
+        atomic_write_json(out, wit, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

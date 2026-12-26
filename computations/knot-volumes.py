@@ -213,6 +213,7 @@ MASS_ASSERTIONS = [
         # Derived from the coarse q check above, not typed: the literal was
         # 0.09905, which is 1 - 1/q for NEITHER pin (both give 0.09908) and
         # sat 3e-5 off the computed value inside a 1e-3 tolerance (qou-q2xx).
+        # reference-literal-intentional: same coarse 5-sig-fig check value as the q row above (tol 1e-3), kept independent of q_parameter.
         "expected": round(1 - 1 / 1.10997, 5),
         "tolerance": _tol(0.001),
         "source": "QOU definition (Ch1)",
