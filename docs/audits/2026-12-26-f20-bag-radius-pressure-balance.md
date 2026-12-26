@@ -29,6 +29,8 @@ The pressure `B` drops out. If `Z = 0`, then `M r = 4x₀ = 8.171…`. Since `x�
 
 (rms means `r_rms = ρ r` with `ρ = 0.72897…`.) Packing at the N47 spacing, `2r ≤ (3/2) λ̄_π`, is equivalent to `Z ≥ 3x₀ − (9/16)(M_p/m_π) = 2.3469…`: a bound on the same missing number, not its value.
 
+The identity is for massless quarks; F20's probe gives them the mass `M_p/3`. The exclusion at `Z = 0` survives this. The three quark energies alone are at least `3x₀/r`, because the mode energy grows with the quark mass, and `3x₀ = 6.128…` already exceeds `M r` for both radii in both readings (at most `4/ρ = 5.487…`).
+
 ## Two inconsistencies on main
 
 **1. `R_Bor` denotes two different lengths.**
