@@ -967,9 +967,6 @@
   "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
    "field-class": 1
   },
-  "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
    "field-class": 1
   },
@@ -1334,7 +1331,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
    "field-class": 1

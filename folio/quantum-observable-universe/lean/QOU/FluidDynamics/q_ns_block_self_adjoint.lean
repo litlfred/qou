@@ -12,7 +12,7 @@ Thread "Audit the q-Bessel special-function dictionary" (2026-11-27); bean `qou-
 `⟨P, Q⟩_s = h(P(ζ)(βδ)^s · (αγ)^s Q(ζ))` is nondegenerate, and listed as not established
 that `L = X₊X₋` is self-adjoint for it. This file proves that, for every `s = r + 1`.
 
-## Results (over a field `K`, `q : Kˣ`, `q^n ≠ 1` for `n > 0` where Haar is used)
+## Results (over a commutative ring `K`, `q : Kˣ`, `q^n − 1` a unit for `n > 0` where Haar is used)
 
 * `fieldPlus_zeta_pow_betaDelta_pow`, `fieldMinus_zeta_pow_betaDelta_pow`: `X±` on the dual
   block monomials `ζ^k (βδ)^r`.
@@ -24,17 +24,17 @@ that `L = X₊X₋` is self-adjoint for it. This file proves that, for every `s 
 * `haarState_mul_lap_block`: `h(a · L b) = q^{-2(2r+1)} h(X₋X₊ a · b)` for `b ∈ B_{r+1}`,
   from `h ∘ X± = 0` and the twisted Leibniz rule.
 * `lap_block_self_adjoint`: `⟨Lb P, Q⟩_{r+1} = ⟨P, Lb Q⟩_{r+1}`. The two scalars cancel.
-* `lap_block_eigen_orthogonal`: eigenvectors of `Lb r` with distinct eigenvalues are
+* `lap_block_eigen_orthogonal`: eigenvectors of `Lb r` whose eigenvalues differ by a unit are
   orthogonal for the block pairing.
 * `bdiag_mul_eq`: `Lb r` is upper triangular in the monomial basis, and with `x = q²` its
-  diagonal is `bdiag r n = (x^{n+1} − 1)(x^{n+2r+2} − 1) / ((x − 1)² x^{n+2r+1})`, that is
+  diagonal is, up to clearing the denominator, `bdiag r n = (x^{n+1} − 1)(x^{n+2r+2} − 1) / ((x − 1)² x^{n+2r+1})`, that is
   `q^{2-2n-4s}(q^{2(n+1)} − 1)(q^{2(n+2s)} − 1)/(q² − 1)²` with `s = r + 1`.
-* `bdiag_injective`: for `q²` not a root of unity the diagonal entries are pairwise distinct.
+* `bdiag_sub_isUnit`: two different diagonal entries differ by a unit.
 * `blockPoly r n`, `Lb_blockPoly`, `blockPoly_span`: a degree-`n` eigenpolynomial for every
   `n`, and together they span `K[X]`. This is the per-block basis (the little q-Jacobi family
   with parameter `α = s`).
-* `blockPoly_orthogonal`, `blockPoly_norm_ne_zero`: orthogonal for the block pairing, with
-  nonzero norms.
+* `blockPoly_orthogonal`, `blockPoly_norm_isUnit`: orthogonal for the block pairing, and the
+  norms are units.
 
 So every weight block now has the same complete description as the Cartan block.
 
@@ -57,7 +57,7 @@ open Polynomial QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2 QOU.FluidDyn
 
 section Left
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -97,11 +97,10 @@ theorem fieldPlus_betaDelta_pow (r : ℕ) :
       smul_mul_assoc, smul_mul_assoc, mul_smul_comm, mul_smul_comm, mul_smul_comm, mul_one,
       ← pow_succ, mul_assoc (zetaB q), ← pow_succ, mul_smul_comm, hz]
     rw [jk_succ' ((q : K) * q) (r + 1), jk_succ _ (r + 1)]
-    have hq0 : (q : K) ≠ 0 := q.ne_zero
-    have h : ((q : K) * q) ^ (r + 1) * (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) ^ (r + 1)
-        = ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) := by
+    have h : ((q : K) * q) ^ (r + 1) * ((qi * qi) * (qi * qi)) ^ (r + 1)
+        = (qi * qi) ^ (r + 1) := by
       rw [← mul_pow]; congr 1
-      linear_combination ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * (q : K)⁻¹ + 1)) * mul_inv_cancel₀ hq0
+      linear_combination (qi * qi * ((q : K) * qi + 1)) * q.mul_inv
     match_scalars <;> first | ring1 | linear_combination (-((q : K) * q + 1)) * h
 
 /-- `X₊(ζ^k) βδ = q⁻¹[k]_{q²} (q² ζ^k + q³ ζ^{k+1})`, including `k = 0`. -/
@@ -149,7 +148,7 @@ end Left
 
 section Coord
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -204,17 +203,16 @@ theorem lap_alphaGamma_pow_ev (r : ℕ) (Q : K[X]) :
 theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     fieldMinus q (fieldPlus q (zetaB (R := K) q ^ n * (β q * δ q) ^ (r + 1))) =
       (((q : K) * q) ^ (2 * r + 1)) • (ev q (blapX q r n) * (β q * δ q) ^ (r + 1)) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   cases n with
   | zero =>
     rw [fieldPlus_zeta_pow_betaDelta_pow, map_add, map_smul, map_smul,
       fieldMinus_zeta_zero_betaDelta_pow, fieldMinus_zeta_pow_betaDelta_pow q 0 r, blapX, ev_C,
       smul_zero, zero_add, smul_smul, smul_mul_assoc, one_mul, pow_zero, one_mul, smul_smul]
     congr 1
-    simp only [qi_eq_inv, jk_zero, jk_one, mul_zero, zero_mul, zero_add]
+    simp only [jk_zero, jk_one, mul_zero, zero_mul, zero_add]
     linear_combination (-(((q : K) * q) ^ r * ((q : K) * q) ^ r) *
-      jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) *
-        ((q : K) * q + 1 + (q : K) * (q : K)⁻¹)) * mul_inv_cancel₀ hq0
+      jk (qi * qi * (qi * qi)) (r + 1) *
+        ((q : K) * q + 1 + (q : K) * qi)) * q.mul_inv
   | succ k =>
     rw [fieldPlus_zeta_pow_betaDelta_pow, map_add, map_smul, map_smul,
       fieldMinus_zeta_pow_betaDelta_pow q k r, fieldMinus_zeta_pow_betaDelta_pow q (k + 1) r, blapX,
@@ -222,16 +220,15 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     simp only [add_mul, smul_mul_assoc, smul_add, smul_smul]
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
-    simp only [Units.val_inv_eq_inv_val] at hr hk
-    have e : (q : K) * (q : K)⁻¹ = 1 := mul_inv_cancel₀ hq0
+    have e : (q : K) * qi = 1 := q.mul_inv
     have e2 : ((q : K) * q) ^ (2 * r + 1) = ((q : K) * q) ^ r * ((q : K) * q) ^ r * ((q : K) * q) := by
       ring
     have e1 : ((q : K) * q) ^ (r + 1) = ((q : K) * q) ^ r * ((q : K) * q) := pow_succ _ _
     match_scalars <;> simp only [← hr, ← hk]
     · simp only [e2, e1]
-      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1))*(jk ((q : K)⁻¹ * (q : K)⁻¹) (r + 1))*(((q : K) * q) ^ r)^2*((q : K))) * e
+      linear_combination (-(jk (qi * qi) (k + 1))*(jk (qi * qi) (r + 1))*(((q : K) * q) ^ r)^2*((q : K))) * e
     · simp only [e2, e1]
-      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2))*(jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1))*(((q : K) * q) ^ r)^2*(((q : K))^2 + ((q : K))*((q : K)⁻¹) + 1)) * e
+      linear_combination (-(jk (qi * qi) (k + 2))*(jk (qi * qi * (qi * qi)) (r + 1))*(((q : K) * q) ^ r)^2*(((q : K))^2 + ((q : K))*(qi) + 1)) * e
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :
     fieldMinus q (fieldPlus q (ev q P * (β q * δ q) ^ (r + 1))) =
@@ -250,7 +247,7 @@ section Haar
 
 open QOU.FluidDynamics.HaarFieldInvarianceFull
 
-variable {K : Type*} [Field K] (q : Kˣ) (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable {K : Type*} [CommRing K] (q : Kˣ) (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -260,7 +257,7 @@ include hq
 theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
     haarState q (f * fieldPlus q g) =
       -haarState q (fieldPlus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
+  have h0 := haarState_fieldPlus_eq_zero q hq (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 
@@ -268,7 +265,7 @@ theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
 theorem haarState_mul_fieldMinus (f g : OqSU2 K q) :
     haarState q (f * fieldMinus q g) =
       -haarState q (fieldMinus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
+  have h0 := haarState_fieldMinus_eq_zero q hq (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 
@@ -285,16 +282,15 @@ theorem haarState_mul_lap_block (a : OqSU2 K q) (r : ℕ) (Q : K[X]) :
     haarState q (a * lap q ((α q * γ q) ^ (r + 1) * ev q Q)) =
       (qi * qi) ^ (2 * r + 1) *
         haarState q (fieldMinus q (fieldPlus q a) * ((α q * γ q) ^ (r + 1) * ev q Q)) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   rw [lap_apply, haarState_mul_fieldPlus q hq, torus_fieldMinus, tw_block]
   simp only [map_smul, mul_smul_comm, smul_eq_mul]
   rw [haarState_mul_fieldMinus q hq, tw_block]
-  simp only [map_smul, mul_smul_comm, smul_eq_mul, Units.val_inv_eq_inv_val, inv_inv]
-  have key : (q : K) * q * (((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) * ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1))
-      = ((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) := by
+  simp only [map_smul, mul_smul_comm, smul_eq_mul]
+  have key : (q : K) * q * ((qi * qi) ^ (r + 1) * (qi * qi) ^ (r + 1))
+      = (qi * qi) ^ (2 * r + 1) := by
     rw [← pow_add, show r + 1 + (r + 1) = 2 * r + 1 + 1 by ring, pow_succ]
-    linear_combination (((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) * ((q : K) * (q : K)⁻¹ + 1)) *
-      mul_inv_cancel₀ hq0
+    linear_combination ((qi * qi) ^ (2 * r + 1) * ((q : K) * qi + 1)) *
+      q.mul_inv
   linear_combination
     (haarState q (fieldMinus q (fieldPlus q a) * ((α q * γ q) ^ (r + 1) * ev q Q))) * key
 
@@ -304,20 +300,19 @@ coordinate `ζ`) satisfies `⟨Lb P, Q⟩ = ⟨P, Lb Q⟩`. -/
 theorem lap_block_self_adjoint (r : ℕ) (P Q : K[X]) :
     haarState q (ev q (Lb q r P) * (β q * δ q) ^ (r + 1) * ((α q * γ q) ^ (r + 1) * ev q Q)) =
       haarState q (ev q P * (β q * δ q) ^ (r + 1) * ((α q * γ q) ^ (r + 1) * ev q (Lb q r Q))) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   rw [← lap_alphaGamma_pow_ev, haarState_mul_lap_block q hq,
     fieldMinus_fieldPlus_ev_betaDelta_pow, smul_mul_assoc, map_smul, smul_eq_mul, ← mul_assoc]
   have key : (qi * qi) ^ (2 * r + 1) * (((q : K) * q) ^ (2 * r + 1)) = 1 := by
-    rw [← mul_pow, Units.val_inv_eq_inv_val,
-      show (q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * q) = 1 by
-        linear_combination ((q : K) * (q : K)⁻¹ + 1) * mul_inv_cancel₀ hq0, one_pow]
+    rw [← mul_pow, 
+      show qi * qi * ((q : K) * q) = 1 by
+        linear_combination ((q : K) * qi + 1) * q.mul_inv, one_pow]
   linear_combination
     (-haarState q (ev q (Lb q r P) * (β q * δ q) ^ (r + 1) * (α q * γ q) ^ (r + 1) * ev q Q)) * key
 
 /-- **Eigenvectors of `L` on a weight block are orthogonal.** If `Lb P = λ P`,
-`Lb Q = μ Q` and `λ ≠ μ`, the block pairing of `P` and `Q` vanishes. -/
+`Lb Q = μ Q` and `λ − μ` is a unit, the block pairing of `P` and `Q` vanishes. -/
 theorem lap_block_eigen_orthogonal (r : ℕ) (P Q : K[X]) (lam mu : K)
-    (hP : Lb q r P = lam • P) (hQ : Lb q r Q = mu • Q) (hne : lam ≠ mu) :
+    (hP : Lb q r P = lam • P) (hQ : Lb q r Q = mu • Q) (hne : IsUnit (lam - mu)) :
     haarState q (ev q P * (β q * δ q) ^ (r + 1) * ((α q * γ q) ^ (r + 1) * ev q Q)) = 0 := by
   have h := lap_block_self_adjoint q hq r P Q
   rw [hP, hQ] at h
@@ -325,7 +320,7 @@ theorem lap_block_eigen_orthogonal (r : ℕ) (P Q : K[X]) (lam mu : K)
   have h2 : (lam - mu) *
       haarState q (ev q P * (β q * δ q) ^ (r + 1) * ((α q * γ q) ^ (r + 1) * ev q Q)) = 0 := by
     linear_combination h
-  exact (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hne)
+  exact hne.mul_right_eq_zero.1 h2
 
 end Haar
 
@@ -333,7 +328,7 @@ section Basis
 
 open Finset
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -354,32 +349,28 @@ theorem blapX_zero (r : ℕ) : blapX q r 0 = C (bdiag q r 0) := rfl
 theorem blapX_succ (r k : ℕ) :
     blapX q r (k + 1) = C (bsub q r k) * X ^ k + C (bdiag q r (k + 1)) * X ^ (k + 1) := rfl
 
-theorem jk_eq_div {y : K} (hy : y ≠ 1) (n : ℕ) : jk y n = (y ^ n - 1) / (y - 1) :=
-  eq_div_of_mul_eq (sub_ne_zero.mpr hy) (jk_mul_sub_one y n)
-
 /-- **Closed form of the diagonal.** With `x = q²`,
 `bdiag r n · (x − 1)² · x^{n+2r+1} = (x^{n+1} − 1)(x^{n+2r+2} − 1)`. -/
-theorem bdiag_mul_eq (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r n : ℕ) :
+theorem bdiag_mul_eq (r n : ℕ) :
     bdiag q r n * ((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (n + 2 * r + 1) =
       (((q : K) * q) ^ (n + 1) - 1) * (((q : K) * q) ^ (n + 2 * r + 2) - 1) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have e : (q : K) * (q : K)⁻¹ = 1 := mul_inv_cancel₀ hq0
-  have hr : (q : K) ^ r * (q : K)⁻¹ ^ r = 1 := by rw [← mul_pow, e, one_pow]
-  have hJ := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1)
+  have e : (q : K) * qi = 1 := q.mul_inv
+  have hr : (q : K) ^ r * qi ^ r = 1 := by rw [← mul_pow, e, one_pow]
+  have hJ := jk_mul_sub_one (qi * qi * (qi * qi)) (r + 1)
   cases n with
   | zero =>
-    simp only [bdiag, qi_eq_inv]
-    generalize jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) = J at hJ ⊢
-    linear_combination (-((q : K))^4*((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)) * hJ + (((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)*((J)*((q : K))^4 + (J)*((q : K))^3*((q : K)⁻¹)^3 + (J)*((q : K))^3*((q : K)⁻¹) + (J)*((q : K))^2*((q : K)⁻¹)^2 - ((q : K))^3*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 - ((q : K))^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 - ((q : K))*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) - ((q : K)⁻¹ ^ r)^4)) * e + (-(((q : K)) - 1)*(((q : K)) + 1)*(((q : K) ^ r)*((q : K)⁻¹ ^ r) + 1)*(((q : K) ^ r)^2*((q : K)⁻¹ ^ r)^2 + 1)) * hr
+    simp only [bdiag]
+    generalize jk (qi * qi * (qi * qi)) (r + 1) = J at hJ ⊢
+    linear_combination (-((q : K))^4*((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)) * hJ + (((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)*((J)*((q : K))^4 + (J)*((q : K))^3*(qi)^3 + (J)*((q : K))^3*(qi) + (J)*((q : K))^2*(qi)^2 - ((q : K))^3*(qi ^ r)^4*(qi)^3 - ((q : K))^2*(qi ^ r)^4*(qi)^2 - ((q : K))*(qi ^ r)^4*(qi) - (qi ^ r)^4)) * e + (-(((q : K)) - 1)*(((q : K)) + 1)*(((q : K) ^ r)*(qi ^ r) + 1)*(((q : K) ^ r)^2*(qi ^ r)^2 + 1)) * hr
   | succ k =>
-    simp only [bdiag, qi_eq_inv]
-    have hk : (q : K) ^ k * (q : K)⁻¹ ^ k = 1 := by rw [← mul_pow, e, one_pow]
-    have hA := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹) (k + 1)
-    have hB := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹) (k + 2)
-    generalize jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) = J at hJ ⊢
-    generalize jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1) = A at hA ⊢
-    generalize jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2) = B at hB ⊢
-    linear_combination ((B)*((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*(((q : K)⁻¹) - 1)*(((q : K)⁻¹) + 1)) * hJ + ((B)*((q : K) ^ k)^4*((q : K))^10*((q : K) ^ r)^4*(((q : K)⁻¹) - 1)*(((q : K)⁻¹) + 1)) * hA + (((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*(((q : K) ^ k)^2*((q : K))^2*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^2 + ((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^4 - 1)) * hB + (((q : K) ^ k)^2*((q : K) ^ r)^4*((A)*(B)*((q : K) ^ k)^2*((q : K))^10 - (A)*(B)*((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹)^3 + 2*(A)*(B)*((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹) - (A)*(B)*((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹)^2 - (A)*(B)*((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹) + (B)*(J)*((q : K))^8 - (B)*(J)*((q : K))^7*((q : K)⁻¹)^5 + (B)*(J)*((q : K))^7*((q : K)⁻¹)^3 + 2*(B)*(J)*((q : K))^7*((q : K)⁻¹) - (B)*(J)*((q : K))^6*((q : K)⁻¹)^4 + (B)*(J)*((q : K))^6*((q : K)⁻¹)^2 - (B)*(J)*((q : K))^5*((q : K)⁻¹)^3 - (B)*(J)*((q : K))^5*((q : K)⁻¹) - (B)*(J)*((q : K))^4*((q : K)⁻¹)^2 + ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^5 - ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^3 - ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^4 - ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^2 + ((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^3 - ((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^6*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^6*((q : K)⁻¹ ^ k)^2 + ((q : K) ^ k)^2*((q : K))^5*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^4*((q : K)⁻¹ ^ k)^4 + ((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^7 - ((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^3 - ((q : K))^7*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 + ((q : K))^6*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^6 - ((q : K))^6*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K))^6*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 + ((q : K))^5*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^5 - ((q : K))^5*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) - ((q : K))^5*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) + ((q : K))^4*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^4 - ((q : K))^4*((q : K)⁻¹ ^ k)^2 - ((q : K))^4*((q : K)⁻¹ ^ r)^4 + ((q : K))^3*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 + ((q : K))^2*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 + ((q : K))*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) + ((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4)) * e + (-((q : K) ^ r)^4*(((q : K) ^ k)*((q : K)⁻¹ ^ k) + 1)*(((q : K) ^ k)^2*((q : K))^8 + ((q : K) ^ k)^2*((q : K))^6 - ((q : K) ^ k)^2*((q : K))^4*((q : K)⁻¹ ^ k)^2 - ((q : K)⁻¹ ^ r)^4)) * hk + (-(((q : K) ^ k)*((q : K))^2 - 1)*(((q : K) ^ k)*((q : K))^2 + 1)*(((q : K) ^ r)*((q : K)⁻¹ ^ r) + 1)*(((q : K) ^ r)^2*((q : K)⁻¹ ^ r)^2 + 1)) * hr
+    simp only [bdiag]
+    have hk : (q : K) ^ k * qi ^ k = 1 := by rw [← mul_pow, e, one_pow]
+    have hA := jk_mul_sub_one (qi * qi) (k + 1)
+    have hB := jk_mul_sub_one (qi * qi) (k + 2)
+    generalize jk (qi * qi * (qi * qi)) (r + 1) = J at hJ ⊢
+    generalize jk (qi * qi) (k + 1) = A at hA ⊢
+    generalize jk (qi * qi) (k + 2) = B at hB ⊢
+    linear_combination ((B)*((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*((qi) - 1)*((qi) + 1)) * hJ + ((B)*((q : K) ^ k)^4*((q : K))^10*((q : K) ^ r)^4*((qi) - 1)*((qi) + 1)) * hA + (((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*(((q : K) ^ k)^2*((q : K))^2*(qi ^ k)^2*(qi)^2 - ((q : K) ^ k)^2*((q : K))^2 + (qi ^ r)^4*(qi)^4 - 1)) * hB + (((q : K) ^ k)^2*((q : K) ^ r)^4*((A)*(B)*((q : K) ^ k)^2*((q : K))^10 - (A)*(B)*((q : K) ^ k)^2*((q : K))^9*(qi)^3 + 2*(A)*(B)*((q : K) ^ k)^2*((q : K))^9*(qi) - (A)*(B)*((q : K) ^ k)^2*((q : K))^8*(qi)^2 - (A)*(B)*((q : K) ^ k)^2*((q : K))^7*(qi) + (B)*(J)*((q : K))^8 - (B)*(J)*((q : K))^7*(qi)^5 + (B)*(J)*((q : K))^7*(qi)^3 + 2*(B)*(J)*((q : K))^7*(qi) - (B)*(J)*((q : K))^6*(qi)^4 + (B)*(J)*((q : K))^6*(qi)^2 - (B)*(J)*((q : K))^5*(qi)^3 - (B)*(J)*((q : K))^5*(qi) - (B)*(J)*((q : K))^4*(qi)^2 + ((q : K) ^ k)^2*((q : K))^9*(qi ^ k)^4*(qi)^5 - ((q : K) ^ k)^2*((q : K))^9*(qi ^ k)^2*(qi)^3 - ((q : K) ^ k)^2*((q : K))^9*(qi ^ k)^2*(qi) + ((q : K) ^ k)^2*((q : K))^8*(qi ^ k)^4*(qi)^4 - ((q : K) ^ k)^2*((q : K))^8*(qi ^ k)^2*(qi)^2 - ((q : K) ^ k)^2*((q : K))^8*(qi ^ k)^2 + ((q : K) ^ k)^2*((q : K))^7*(qi ^ k)^4*(qi)^3 - ((q : K) ^ k)^2*((q : K))^7*(qi ^ k)^2*(qi) + ((q : K) ^ k)^2*((q : K))^6*(qi ^ k)^4*(qi)^2 - ((q : K) ^ k)^2*((q : K))^6*(qi ^ k)^2 + ((q : K) ^ k)^2*((q : K))^5*(qi ^ k)^4*(qi) + ((q : K) ^ k)^2*((q : K))^4*(qi ^ k)^4 + ((q : K))^7*(qi ^ k)^2*(qi ^ r)^4*(qi)^7 - ((q : K))^7*(qi ^ k)^2*(qi)^3 - ((q : K))^7*(qi ^ r)^4*(qi)^3 + ((q : K))^6*(qi ^ k)^2*(qi ^ r)^4*(qi)^6 - ((q : K))^6*(qi ^ k)^2*(qi)^2 - ((q : K))^6*(qi ^ r)^4*(qi)^2 + ((q : K))^5*(qi ^ k)^2*(qi ^ r)^4*(qi)^5 - ((q : K))^5*(qi ^ k)^2*(qi) - ((q : K))^5*(qi ^ r)^4*(qi) + ((q : K))^4*(qi ^ k)^2*(qi ^ r)^4*(qi)^4 - ((q : K))^4*(qi ^ k)^2 - ((q : K))^4*(qi ^ r)^4 + ((q : K))^3*(qi ^ k)^2*(qi ^ r)^4*(qi)^3 + ((q : K))^2*(qi ^ k)^2*(qi ^ r)^4*(qi)^2 + ((q : K))*(qi ^ k)^2*(qi ^ r)^4*(qi) + (qi ^ k)^2*(qi ^ r)^4)) * e + (-((q : K) ^ r)^4*(((q : K) ^ k)*(qi ^ k) + 1)*(((q : K) ^ k)^2*((q : K))^8 + ((q : K) ^ k)^2*((q : K))^6 - ((q : K) ^ k)^2*((q : K))^4*(qi ^ k)^2 - (qi ^ r)^4)) * hk + (-(((q : K) ^ k)*((q : K))^2 - 1)*(((q : K) ^ k)*((q : K))^2 + 1)*(((q : K) ^ r)*(qi ^ r) + 1)*(((q : K) ^ r)^2*(qi ^ r)^2 + 1)) * hr
 
 /-! ### Triangularity of `Lb r` -/
 
@@ -487,17 +478,17 @@ theorem Lb_blockPoly (r n : ℕ) : Lb q r (blockPoly q r n) = bdiag q r n • bl
     aeval_Lb_X_sub_C_apply] at h
   exact sub_eq_zero.mp h
 
-/-- **Distinct diagonal.** For `q²` not a root of unity, `bdiag r` is injective. -/
-theorem bdiag_injective (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : ℕ)
-    {k n : ℕ} (hkn : k < n) : bdiag q r n ≠ bdiag q r k := by
-  intro heq
+/-- **Distinct diagonal.** When every `1 − q^{2(m+1)}` is a unit (over a field: `q²` not a root of
+unity), two different diagonal entries of `Lb r` differ by a unit. -/
+theorem bdiag_sub_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) (r : ℕ)
+    {k n : ℕ} (hkn : k < n) : IsUnit (bdiag q r n - bdiag q r k) := by
   set p : K := (q : K) * q
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have hp0 : p ≠ 0 := mul_ne_zero hq0 hq0
-  have hp1 : p - 1 ≠ 0 := fun h0 => hp 0 (by rw [zero_add, pow_one]; exact sub_eq_zero.mp h0)
+  have hp0 : IsUnit p := q.isUnit.mul q.isUnit
+  have hm1 : ∀ m : ℕ, IsUnit (p ^ (m + 1) - 1) := fun m => by
+    rw [← neg_sub]; exact (hu m).neg
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hkn
-  have en := bdiag_mul_eq q hp r (k + d + 1)
-  have ek := bdiag_mul_eq q hp r k
+  have en := bdiag_mul_eq q r (k + d + 1)
+  have ek := bdiag_mul_eq q r k
   set u := p ^ k
   set v := p ^ (d + 1)
   set w := p ^ (2 * r)
@@ -514,29 +505,23 @@ theorem bdiag_injective (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : �
     simp only [u, w]; ring_nf
   rw [e1, e2, e3] at en
   rw [e4, e5, e6] at ek
-  rw [heq] at en
-  have key : (v - 1) * (p * p * p * u * u * v * w - 1) = 0 := by
+  have key : (bdiag q r (k + d + 1) - bdiag q r k) * (((q : K) * q - 1) ^ 2 * (p * u * v * w)) =
+      (v - 1) * (p * p * p * u * u * v * w - 1) := by
     clear_value u v w p
-    linear_combination v * ek - en
-  have hu0 : u ≠ 0 := pow_ne_zero _ hp0
-  have hw0 : w ≠ 0 := pow_ne_zero _ hp0
-  have hv : v - 1 ≠ 0 := fun h0 => hp d (sub_eq_zero.mp h0)
-  have hz : p * p * p * u * u * v * w - 1 ≠ 0 := by
-    intro h0
-    apply hp (2 * k + d + 2 * r + 3)
-    have e : p ^ (2 * k + d + 2 * r + 3 + 1) = p * p * p * u * u * v * w := by
-      simp only [u, v, w]; ring_nf
-    rw [e]; exact sub_eq_zero.mp h0
-  exact mul_ne_zero hv hz key
+    linear_combination en - v * ek
+  have hz : p * p * p * u * u * v * w - 1 = p ^ (2 * k + d + 2 * r + 3 + 1) - 1 := by
+    simp only [u, v, w]; ring_nf
+  have hR := (hm1 d).mul (hm1 (2 * k + d + 2 * r + 3))
+  rw [← hz, ← key] at hR
+  exact isUnit_of_mul_isUnit_left hR
 
-theorem coeff_blockPoly_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r n : ℕ) :
-    (blockPoly q r n).coeff n ≠ 0 := by
-  rw [show (blockPoly q r n).coeff n = _ from (blockPoly_aux q r n n).2, prod_ne_zero_iff]
-  intro k hk
-  exact sub_ne_zero.mpr (bdiag_injective q hp r (mem_range.mp hk))
+theorem coeff_blockPoly_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) (r n : ℕ) :
+    IsUnit ((blockPoly q r n).coeff n) := by
+  rw [show (blockPoly q r n).coeff n = _ from (blockPoly_aux q r n n).2, IsUnit.prod_iff]
+  exact fun k hk => bdiag_sub_isUnit q hu r (mem_range.mp hk)
 
 /-- **The block eigenpolynomials span `K[X]`.** -/
-theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : ℕ) :
+theorem blockPoly_span (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) (r : ℕ) :
     Submodule.span K (Set.range (blockPoly q r)) = ⊤ := by
   set S := Submodule.span K (Set.range (blockPoly q r))
   have hlt : ∀ n, degreeLT K n ≤ S := by
@@ -550,7 +535,7 @@ theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : �
       · have hk' : k = n := by omega
         subst hk'
         set c := (blockPoly q r k).coeff k
-        have hc : c ≠ 0 := coeff_blockPoly_ne_zero q hp r k
+        have hc : IsUnit c := coeff_blockPoly_isUnit q hu r k
         have hrest : blockPoly q r k - c • X ^ k ∈ degreeLT K k := by
           rw [mem_degreeLT, degree_lt_iff_coeff_zero]
           intro m hm
@@ -561,8 +546,9 @@ theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : �
           · have : m = k := by omega
             subst this
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
-        have hx : (X ^ k : K[X]) = c⁻¹ • (blockPoly q r k - (blockPoly q r k - c • X ^ k)) := by
-          rw [sub_sub_cancel, smul_smul, inv_mul_cancel₀ hc, one_smul]
+        have hx : (X ^ k : K[X]) =
+            ((hc.unit⁻¹ : Kˣ) : K) • (blockPoly q r k - (blockPoly q r k - c • X ^ k)) := by
+          rw [sub_sub_cancel, smul_smul, IsUnit.val_inv_mul, one_smul]
         rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
@@ -570,15 +556,14 @@ theorem blockPoly_span (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r : �
   exact hlt (P.natDegree + 1)
     (mem_degreeLT.mpr (degree_le_natDegree.trans_lt (by exact_mod_cast Nat.lt_succ_self _)))
 
-/-! ### Orthogonality with nonzero norms -/
+/-! ### Orthogonality with unit norms -/
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 
 include hq in
-theorem hp_of_hq : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1 := by
-  intro m
-  rw [← pow_two, ← pow_mul]
-  exact hq _ (by omega)
+theorem one_sub_sq_isUnit (m : ℕ) : IsUnit (1 - ((q : K) * q) ^ (m + 1)) := by
+  have h := (hq (2 * (m + 1)) (by omega)).neg
+  rwa [neg_sub, pow_mul, pow_two] at h
 
 include hq in
 /-- **Orthogonality on every weight block.** -/
@@ -587,32 +572,34 @@ theorem blockPoly_orthogonal (r : ℕ) {m n : ℕ} (hmn : m ≠ n) :
       ((α q * γ q) ^ (r + 1) * ev q (blockPoly q r n))) = 0 := by
   refine lap_block_eigen_orthogonal q hq r _ _ _ _ (Lb_blockPoly q r m) (Lb_blockPoly q r n) ?_
   rcases Nat.lt_or_gt_of_ne hmn with h | h
-  · exact (bdiag_injective q (hp_of_hq q hq) r h).symm
-  · exact bdiag_injective q (hp_of_hq q hq) r h
+  · rw [← neg_sub]
+    exact (bdiag_sub_isUnit q (one_sub_sq_isUnit q hq) r h).neg
+  · exact bdiag_sub_isUnit q (one_sub_sq_isUnit q hq) r h
 
 include hq in
-/-- **Nonzero norms on every weight block.** -/
-theorem blockPoly_norm_ne_zero (r n : ℕ) :
-    haarState q (ev q (blockPoly q r n) * (β q * δ q) ^ (r + 1) *
-      ((α q * γ q) ^ (r + 1) * ev q (blockPoly q r n))) ≠ 0 := by
-  have hp := hp_of_hq q hq
-  intro h0
+/-- **The norms on every weight block are units.** An ideal that contains the norm of `p_n`
+contains all pairings of `p_n`, hence its coefficients, and the leading one is a unit. -/
+theorem blockPoly_norm_isUnit (r n : ℕ) :
+    IsUnit (haarState q (ev q (blockPoly q r n) * (β q * δ q) ^ (r + 1) *
+      ((α q * γ q) ^ (r + 1) * ev q (blockPoly q r n)))) := by
+  have hu := one_sub_sq_isUnit q hq
+  refine isUnit_of_forall_ideal fun I h0 => ?_
   have hall : ∀ Q : K[X], haarState q (ev q (blockPoly q r n) * (β q * δ q) ^ (r + 1) *
-      ((α q * γ q) ^ (r + 1) * ev q Q)) = 0 := by
+      ((α q * γ q) ^ (r + 1) * ev q Q)) ∈ I := by
     intro Q
     have hQ : Q ∈ Submodule.span K (Set.range (blockPoly q r)) := by
-      rw [blockPoly_span q hp r]; trivial
+      rw [blockPoly_span q hu r]; trivial
     induction hQ using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨m, rfl⟩ := hx
       by_cases hmn : n = m
       · subst hmn; exact h0
-      · exact blockPoly_orthogonal q hq r hmn
+      · rw [blockPoly_orthogonal q hq r hmn]; exact I.zero_mem
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add, hx, hy, add_zero]
-    | smul a x _ hx => rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul, hx, smul_zero]
-  have h0' := block_pairing_nondegenerate_left q hp (r + 1) (blockPoly q r n) hall
-  exact coeff_blockPoly_ne_zero q hp r n (by rw [h0', coeff_zero])
+    | add x y _ _ hx hy => rw [map_add, mul_add, mul_add, map_add]; exact I.add_mem hx hy
+    | smul a x _ hx =>
+      rw [map_smul, mul_smul_comm, mul_smul_comm, map_smul]; exact I.mul_mem_left a hx
+  exact ⟨_, block_pairing_coeff_mem_left q hu I (r + 1) _ hall n, coeff_blockPoly_isUnit q hu r n⟩
 
 end Basis
 

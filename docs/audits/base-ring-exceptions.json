@@ -1381,16 +1381,6 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: field_simp made no progress on goal /home/user/qou/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/FluidDynamics/q_ns_block_pairing_nondegenerate.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
-   "field-class": 4,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (61 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -1406,21 +1396,6 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (16 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/FluidDynamics/q_ns_component_haar_biorth.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize HDiv K K ?m.25). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_component_lap.lean": {
-   "field-class": 2,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (16 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_component_lap_quadrants.lean": {
-   "field-class": 4,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/FluidDynamics/q_ns_eigenvalue_cut.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -1435,11 +1410,6 @@
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached Note: Use `set_optio). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_peter_weyl_haar_complete.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (52 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_band_edge.lean": {
    "field-class": 1,
@@ -1460,16 +1430,6 @@
    "field-class": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize HDiv K K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (37 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/FluidDynamics/q_ns_qlegendre_recurrence.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/FluidDynamics/q_ns_qlegendre_scales.lean": {
    "field-class": 1,

@@ -20,15 +20,15 @@ So `L` maps the torus-weight component `α^a β^m R[ζ]` into itself and is lowe
 there, with diagonal `[a+k]_{q⁻²} [m+k+1]_{q²}` on `α^a β^m ζ^k`. The subdiagonal does not
 depend on `a`. These components (`a, m ≥ 0`) are the PBW monomials `α^a β^b γ^c` with `b ≥ c`.
 
-Over a field `K`:
+Over a commutative ring `K`:
 
 * `triPoly`, `tri_triPoly`, `triPoly_span`: a generic lemma. A linear map on `K[X]` that is
-  lower triangular in the monomial basis, with pairwise distinct diagonal, has one
+  lower triangular in the monomial basis, with units as differences of diagonal entries, has one
   eigenpolynomial in each degree, and these span `K[X]`.
 * `Lc a m`, `lap_mono_ev`: `L(α^a β^m Q(ζ)) = α^a β^m (Lc a m Q)(ζ)`.
-* `cdiag_mul_eq`: with `x = q²`,
-  `cdiag a m k · (x − 1)² · x^{a+k} = x (x^{a+k} − 1)(x^{m+k+1} − 1)`.
-* `cdiag_injective`: for `q²` not a root of unity the diagonal is injective in `k`.
+* `cdiag_sub`: with `x = q²`,
+  `x^{a+k+d} (cdiag a m (k+d) − cdiag a m k) = x [d]_x [a+m+2k+d+1]_x`.
+* `cdiag_sub_isUnit`: the differences are units when every `[n]_{q²}`, `n ≥ 1`, is a unit.
 * `compPoly a m n`, `lap_compPoly`, `compPoly_span`: on every component `α^a β^m K[ζ]`, `L`
   has an eigenbasis `α^a β^m p^{(a,m)}_n(ζ)` with eigenvalue `[a+n]_{q⁻²} [m+n+1]_{q²}`.
 
@@ -285,13 +285,13 @@ theorem lap_mono_zeta_pow_zero (a m : ℕ) :
 
 end Ring
 
-/-! ## A lower-triangular operator on `K[X]` with distinct diagonal has an eigenbasis -/
+/-! ## A lower-triangular operator on `K[X]` with invertible diagonal differences has an eigenbasis -/
 
 section Triangular
 
 open Polynomial Finset
 
-variable {K : Type*} [Field K] (T : K[X] →ₗ[K] K[X]) (d : ℕ → K)
+variable {K : Type*} [CommRing K] (T : K[X] →ₗ[K] K[X]) (d : ℕ → K)
   (hT : ∀ n : ℕ, T (X ^ n) - d n • X ^ n ∈ degreeLT K n)
 
 include hT
@@ -383,14 +383,13 @@ theorem tri_triPoly (n : ℕ) : T (triPoly T d n) = d n • triPoly T d n := by
   rw [prod_range_succ, mul_comm, map_mul, Module.End.mul_apply, tri_aeval_X_sub_C T] at h
   exact sub_eq_zero.mp h
 
-theorem coeff_triPoly_ne_zero (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) (n : ℕ) :
-    (triPoly T d n).coeff n ≠ 0 := by
-  rw [show (triPoly T d n).coeff n = _ from (triPoly_aux T d hT n n).2, prod_ne_zero_iff]
-  intro k hk
-  exact sub_ne_zero.mpr (hd (mem_range.mp hk))
+theorem coeff_triPoly_isUnit (hd : ∀ {k n : ℕ}, k < n → IsUnit (d n - d k)) (n : ℕ) :
+    IsUnit ((triPoly T d n).coeff n) := by
+  rw [show (triPoly T d n).coeff n = _ from (triPoly_aux T d hT n n).2]
+  exact IsUnit.prod_iff.2 fun k hk => hd (mem_range.mp hk)
 
 /-- **The eigenpolynomials span `K[X]`.** -/
-theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) :
+theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → IsUnit (d n - d k)) :
     Submodule.span K (Set.range (triPoly T d)) = ⊤ := by
   set S := Submodule.span K (Set.range (triPoly T d))
   have hlt : ∀ n, degreeLT K n ≤ S := by
@@ -404,7 +403,7 @@ theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) :
       · have hk' : k = n := by omega
         subst hk'
         set c := (triPoly T d k).coeff k
-        have hc : c ≠ 0 := coeff_triPoly_ne_zero T d hT hd k
+        have hc : IsUnit c := coeff_triPoly_isUnit T d hT hd k
         have hrest : triPoly T d k - c • X ^ k ∈ degreeLT K k := by
           rw [mem_degreeLT, degree_lt_iff_coeff_zero]
           intro m hm
@@ -415,8 +414,8 @@ theorem triPoly_span (hd : ∀ {k n : ℕ}, k < n → d n ≠ d k) :
           · have : m = k := by omega
             subst this
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
-        have hx : (X ^ k : K[X]) = c⁻¹ • (triPoly T d k - (triPoly T d k - c • X ^ k)) := by
-          rw [sub_sub_cancel, smul_smul, inv_mul_cancel₀ hc, one_smul]
+        have hx : (X ^ k : K[X]) = Ring.inverse c • (triPoly T d k - (triPoly T d k - c • X ^ k)) := by
+          rw [sub_sub_cancel, smul_smul, Ring.inverse_mul_cancel _ hc, one_smul]
         rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
@@ -432,7 +431,7 @@ section Component
 
 open Polynomial Finset
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -498,50 +497,41 @@ theorem pow_mul_jk_inv (n : ℕ) :
   | zero => simp
   | succ n => rw [← jk_rev q n, pow_succ]; ring
 
-/-- **Closed form of the diagonal.** With `x = q²`,
-`cdiag a m k · (x − 1)² · x^{a+k} = x (x^{a+k} − 1)(x^{m+k+1} − 1)`. -/
-theorem cdiag_mul_eq (a m k : ℕ) :
-    cdiag q a m k * ((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (a + k) =
-      (q : K) * q * (((q : K) * q) ^ (a + k) - 1) * (((q : K) * q) ^ (m + k + 1) - 1) := by
-  have h1 := pow_mul_jk_inv q (a + k)
-  have h2 := jk_mul_sub_one ((q : K) * q) (a + k)
-  have h3 := jk_mul_sub_one ((q : K) * q) (m + k + 1)
-  rw [cdiag, ← h2, ← h3]
-  linear_combination (jk ((q : K) * q) (m + k + 1) * ((q : K) * q - 1) ^ 2) * h1
+/-- `[p+d][r+d] - x^d [p][r] = [d][p+r+d]`. -/
+theorem jk_mul_jk_sub (x : K) (p r d : ℕ) :
+    jk x (p + d) * jk x (r + d) - x ^ d * (jk x p * jk x r) = jk x d * jk x (p + r + d) := by
+  have h1 : jk x (p + d) = jk x d + x ^ d * jk x p := by rw [add_comm]; exact jk_add _ _ _
+  have h2 : jk x (r + d) = jk x d + x ^ d * jk x r := by rw [add_comm]; exact jk_add _ _ _
+  have h3 : jk x (p + r + d) = jk x d + x ^ d * (jk x p + x ^ p * jk x r) := by
+    rw [add_comm (p + r) d, jk_add, jk_add]
+  have e1 := jk_mul_sub_one x p
+  have e2 := jk_mul_sub_one x d
+  rw [h1, h2, h3]
+  linear_combination (x ^ d * jk x r * jk x d) * e1 - (x ^ d * jk x r * jk x p) * e2
 
-/-- **Distinct diagonal.** For `q²` not a root of unity, `k ↦ cdiag a m k` is injective. -/
-theorem cdiag_injective (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m : ℕ)
-    {k n : ℕ} (hkn : k < n) : cdiag q a m n ≠ cdiag q a m k := by
-  intro heq
+/-- **Differences of the diagonal.** With `x = q²`,
+`x^{a+k+d} (cdiag a m (k+d) - cdiag a m k) = x [d]_x [a+m+2k+d+1]_x`. -/
+theorem cdiag_sub (a m k d : ℕ) :
+    ((q : K) * q) ^ (a + k + d) * (cdiag q a m (k + d) - cdiag q a m k) =
+      (q : K) * q * (jk ((q : K) * q) d * jk ((q : K) * q) (a + k + (m + k + 1) + d)) := by
+  have h1 := pow_mul_jk_inv q (a + k + d)
+  have h2 := pow_mul_jk_inv q (a + k)
+  have h3 := jk_mul_jk_sub ((q : K) * q) (a + k) (m + k + 1) d
+  rw [← h3, cdiag, cdiag, show a + (k + d) = a + k + d by ring,
+    show m + (k + d) + 1 = m + k + 1 + d by ring, mul_sub, ← mul_assoc, h1, ← mul_assoc,
+    pow_add _ (a + k) d]
+  linear_combination (-(((q : K) * q) ^ d * jk ((q : K) * q) (m + k + 1))) * h2
+
+/-- **The diagonal has invertible differences** when every `[n]_{q²}`, `n ≥ 1`, is a unit.
+Over a field and for `q² ≠ 1` this says that `q²` is not a root of unity. -/
+theorem cdiag_sub_isUnit (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m : ℕ)
+    {k n : ℕ} (hkn : k < n) : IsUnit (cdiag q a m n - cdiag q a m k) := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hkn
-  have en := cdiag_mul_eq q a m (k + d + 1)
-  have ek := cdiag_mul_eq q a m k
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  set x : K := (q : K) * q
-  have hx0 : x ≠ 0 := mul_ne_zero hq0 hq0
-  set u := x ^ k
-  set v := x ^ (d + 1)
-  set A := x ^ a
-  set M := x ^ (m + 1)
-  have e1 : x ^ (a + (k + d + 1)) = A * u * v := by
-    simp only [A, u, v, ← pow_add]; ring_nf
-  have e2 : x ^ (m + (k + d + 1) + 1) = M * u * v := by
-    simp only [M, u, v, ← pow_add]; ring_nf
-  have e3 : x ^ (a + k) = A * u := by simp only [A, u, ← pow_add]
-  have e4 : x ^ (m + k + 1) = M * u := by simp only [M, u, ← pow_add]; ring_nf
-  rw [e1, e2, heq] at en
-  rw [e3, e4] at ek
-  have key : x * (v - 1) * (A * M * u * u * v - 1) = 0 := by
-    clear_value u v A M x
-    linear_combination v * ek - en
-  have hv : v - 1 ≠ 0 := fun h0 => hp d (sub_eq_zero.mp h0)
-  have hz : A * M * u * u * v - 1 ≠ 0 := by
-    intro h0
-    apply hp (a + m + 2 * k + d + 1)
-    have e : x ^ (a + m + 2 * k + d + 1 + 1) = A * M * u * u * v := by
-      simp only [A, M, u, v, ← pow_add]; ring_nf
-    rw [e]; exact sub_eq_zero.mp h0
-  exact mul_ne_zero (mul_ne_zero hx0 hv) hz key
+  have h := cdiag_sub q a m k (d + 1)
+  have hx : IsUnit ((q : K) * q) := q.isUnit.mul q.isUnit
+  refine isUnit_of_mul_isUnit_right (x := ((q : K) * q) ^ (a + k + (d + 1))) ?_
+  rw [show k + d + 1 = k + (d + 1) by ring, h]
+  exact hx.mul ((hu d).mul (hu _))
 
 /-- `p^{(a,m)}_n`: the degree-`n` eigenpolynomial of `L` on `α^a β^m K[ζ]`. -/
 noncomputable def compPoly (a m n : ℕ) : K[X] := triPoly (Lc q a m) (cdiag q a m) n
@@ -557,13 +547,13 @@ theorem compPoly_mem (a m n : ℕ) : compPoly q a m n ∈ degreeLT K (n + 1) :=
   triPoly_mem _ _ (Lc_tri q a m) n
 
 /-- **The component eigenpolynomials span `K[X]`.** -/
-theorem compPoly_span (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m : ℕ) :
+theorem compPoly_span (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m : ℕ) :
     Submodule.span K (Set.range (compPoly q a m)) = ⊤ :=
-  triPoly_span _ _ (Lc_tri q a m) (cdiag_injective q hp a m)
+  triPoly_span _ _ (Lc_tri q a m) (cdiag_sub_isUnit q hu a m)
 
-theorem coeff_compPoly_ne_zero (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m n : ℕ) :
-    (compPoly q a m n).coeff n ≠ 0 :=
-  coeff_triPoly_ne_zero _ _ (Lc_tri q a m) (cdiag_injective q hp a m) n
+theorem coeff_compPoly_isUnit (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m n : ℕ) :
+    IsUnit ((compPoly q a m n).coeff n) :=
+  coeff_triPoly_isUnit _ _ (Lc_tri q a m) (cdiag_sub_isUnit q hu a m) n
 
 end Component
 

@@ -1681,11 +1681,8 @@
   "QOU/FluidDynamics/q_ns_block_ladder_negative.lean": {
    "stage": 4
   },
-  "QOU/FluidDynamics/q_ns_block_pairing_nondegenerate.lean": {
-   "stage": 4
-  },
   "QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
    "stage": 4
@@ -1697,13 +1694,13 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_component_haar_biorth.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_component_lap.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_component_lap_quadrants.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_eigenvalue_cut.lean": {
    "stage": 4
@@ -1724,7 +1721,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_peter_weyl_haar_complete.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_qlegendre_band_edge.lean": {
    "stage": 4
@@ -1739,10 +1736,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
-   "stage": 4
-  },
-  "QOU/FluidDynamics/q_ns_qlegendre_recurrence.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_qlegendre_scales.lean": {
    "stage": 4
