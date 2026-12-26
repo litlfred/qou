@@ -21,6 +21,7 @@ export default definition({
   ],
   cites: ["reshetikhin-turaev1990", "zhang1998", "walton-wang2016", "bichon2003"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap 2026-12-26 10:11:41Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBJkDwNkWhdA2yowudjXoyA), verbatim option \"Hypercharge is a fibre derivation\". Condition 5: preservation of ε by gauge automorphisms is stated as a consequence of naturality, not an extra requirement. Old wording: \"… by strong monoidality) preserved by all monoidal gauge automorphisms, together with …\"." },
     {
       kind: "status",
       date: "2026-12-18",

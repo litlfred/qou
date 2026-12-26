@@ -21,6 +21,11 @@
     "papers/quantum-observable-universe/blocks/conj-g-action-on-aether",
     "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
+  "cites": [
+    "references/tong2017",
+    "references/bilson-thompson2005",
+    "references/baez-huerta2010"
+  ],
   "tags": [
     "appendix",
     "standard-model",

@@ -285,7 +285,7 @@ where $[\sigma_i, \sigma_j] = \sigma_i \sigma_j - \sigma_j \sigma_i$ and $\dagge
 
 **QUO-4: Categorical volume constraint**
 
-The exterior power $\Lambda^2 V$ maps onto $\mathbf{1}$ via a non-degenerate epimorphism $\epsilon$ preserved by gauge automorphisms. The antisymmetriser in $H_2(R, q)$ is:
+The exterior power $\Lambda^2 V$ maps onto $\mathbf{1}$ via a non-degenerate epimorphism $\epsilon$, which every gauge automorphism preserves by naturality. The antisymmetriser in $H_2(R, q)$ is:
 
 $$
   \mathrm{Alt}_2
@@ -304,7 +304,7 @@ $$
   \colon V^{\otimes 2} \to \mathbf{1},
 $$
 
-and for every gauge automorphism $g \in \mathrm{Aut}^{\otimes}(\tau)$:
+and, by naturality of $g$ at $\epsilon \colon \Lambda^2 V \to \mathbf{1}$ (where $g_{\mathbf{1}} = \mathrm{id}$), every gauge automorphism $g \in \mathrm{Aut}^{\otimes}(\tau)$ satisfies:
 
 $$
   \epsilon \circ (\Lambda^2 g_V) =  \epsilon.

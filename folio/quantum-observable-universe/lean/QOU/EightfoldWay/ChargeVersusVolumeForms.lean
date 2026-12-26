@@ -6,8 +6,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Which electric charges the two volume forms allow
 
-Ref: [leitner2026] `def:quantum-observable-universe` (condition 5: the volume form `Λ²V ≅ 𝟙` is
-preserved by all monoidal gauge automorphisms), `def:flavoured-quantum-observable-universe` (the
+Ref: [leitner2026] `def:quantum-observable-universe` (condition 5: the volume form `Λ²V ≅ 𝟙`, which
+every monoidal gauge automorphism preserves by naturality), `def:flavoured-quantum-observable-universe` (the
 colour volume form `Λ³W ≅ 𝟙`, with `Λ²V ≅ 𝟙` kept) and `def:categorical-lagrangian` (a state is a
 morphism `ψ : 𝟙 ⟶ A`).
 
@@ -26,7 +26,9 @@ rule and by zero on the unit. Everything is over a commutative ring.
 * `state_neutral`: a natural transformation of a functor that is the identity at the unit fixes every
   state `𝟙 ⟶ X`. So a state of the Lagrangian is neutral for every charge.
 
-Not claimed: which of the two conditions, joint or separate, nature or the paper should use.
+The paper reads the abelian charge as a derivation of the fibre, not a monoidal gauge automorphism:
+`SU(3) × SU(2)` preserves each volume form, the charge only the joint one. Not claimed: which
+condition nature uses.
 -/
 
 namespace QOU.EightfoldWay.ChargeVersusVolumeForms
