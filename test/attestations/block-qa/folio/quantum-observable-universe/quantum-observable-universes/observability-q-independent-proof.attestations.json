@@ -691,6 +691,27 @@
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no nonspeakable constructions found."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "136de10206ea",
+          "ts": "802721f39902",
+          "lean": "352568c6f1fc",
+          "lean_statement": "26cb728524ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4abe89281567c5ad5444293a0eae05d62e45971",
+        "evidence": "Narrative argues the section touches only d_q and Hom(1,Ad A) is a morphism space of fixed C, so the two spaces coincide; Lean proves exactly this by rfl/Iff.rfl from LayerHom := X ⟶ Y, and the closing Lean paragraph describes the declaration accurately.",
+        "notes": "Hopf-structure argument for Ad(A) is replaced in Lean by taking Ad(A) as a fixed object; corollary on measurability/volume is not formalised.",
+        "reviewed_at": "2026-12-25T18:02:01.000Z",
+        "reviewed_sha": "a9764db2c5a9258e90ce1b605b273be5a2da336b"
+      }
     ]
   }
 }

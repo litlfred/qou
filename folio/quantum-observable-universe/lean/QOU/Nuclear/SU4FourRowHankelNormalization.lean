@@ -298,7 +298,11 @@ theorem qInt_sub_eq (q : K) (hq0 : q ≠ 0) {a b : ℕ} (hab : a ≤ b) :
   generalize q - q⁻¹ = h
   by_cases hh : h = 0
   · simp [hh]
-  · field_simp
+  · have eA : q ^ a * q⁻¹ ^ a = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
+    have eD : q ^ (b - a) * q⁻¹ ^ (b - a) = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    linear_combination (-h⁻¹ * q ^ (b - a)) * eD
+      - (h⁻¹ * ((q ^ (b - a)) ^ 2 - 1) * q⁻¹ ^ (b - a) * (1 + q ^ a * q⁻¹ ^ a)) * eA
 
 /-- Minor determinant of `hankelFactorEntry` on any strictly monotone `f : Selector 4 (N + 1)`. -/
 theorem det_hankelFactor_minor (q : K) {N : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻¹ ≠ 0)
@@ -368,7 +372,12 @@ theorem det_hankelFactor_minor (q : K) {N : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻
     have hf1 : qFact q (f.1 1).val ≠ 0 := fun hz => hdf (by simp [hz])
     have hf2 : qFact q (f.1 2).val ≠ 0 := fun hz => hdf (by simp [hz])
     have hf3 : qFact q (f.1 3).val ≠ 0 := fun hz => hdf (by simp [hz])
-    field_simp
+    have hh6 : h ^ 6 * h⁻¹ ^ 6 = 1 := by rw [← mul_pow, mul_inv_cancel₀ hqh, one_pow]
+    have key : ∀ A B : K, A * (h ^ 6 * h⁻¹ ^ 6) = B → A = B := fun A B hAB => by
+      rwa [hh6, mul_one] at hAB
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    apply key
+    ring
 
 /-- Shifted-part closed form for `W_λ(q)` and equality with the squared `4 × 4` minor of
 `hankelFactorEntry`. -/
@@ -408,8 +417,25 @@ theorem w4_eq_minor_sq (q : K) {n : ℕ} (hq0 : q ≠ 0) (hqh : q - q⁻¹ ≠ 0
          qIntBal q ((p.lam3 + 1) - p.lam4)) ^ 2 := by
     rw [← mul_pow, hhook]
   generalize q - q⁻¹ = h at hqh ⊢
-  field_simp
-  linear_combination (descFactF (qIntBal q) n) * hhook_sq
+  have hh12 : h ^ 12 * h⁻¹ ^ 12 = 1 := by rw [← mul_pow, mul_inv_cancel₀ hqh, one_pow]
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  set D := descFactF (qIntBal q) n
+  set H := prodHooksF (qIntBal q) p.toList
+  set F1 := descFactF (qIntBal q) (p.lam1 + 3)
+  set F2 := descFactF (qIntBal q) (p.lam2 + 2)
+  set F3 := descFactF (qIntBal q) (p.lam3 + 1)
+  set F4 := descFactF (qIntBal q) p.lam4
+  set Q := qIntBal q ((p.lam1 + 3) - (p.lam2 + 2)) * qIntBal q ((p.lam1 + 3) - (p.lam3 + 1)) *
+    qIntBal q ((p.lam1 + 3) - p.lam4) * qIntBal q ((p.lam2 + 2) - (p.lam3 + 1)) *
+    qIntBal q ((p.lam2 + 2) - p.lam4) * qIntBal q ((p.lam3 + 1) - p.lam4) with hQ
+  set Dv := F1⁻¹ * F2⁻¹ * F3⁻¹ * F4⁻¹ with hDv
+  linear_combination (-(D * (H⁻¹ + Q * Dv) * H⁻¹ * Dv)) * hhook
+    + (D * (H⁻¹ + Q * Dv) * Q * Dv) * mul_inv_cancel₀ hhooks_ne
+    - (D * (H⁻¹ + Q * Dv) * H⁻¹ * (F2 * F2⁻¹ * F3 * F3⁻¹ * F4 * F4⁻¹)) * mul_inv_cancel₀ hf1
+    - (D * (H⁻¹ + Q * Dv) * H⁻¹ * (F3 * F3⁻¹ * F4 * F4⁻¹)) * mul_inv_cancel₀ hf2
+    - (D * (H⁻¹ + Q * Dv) * H⁻¹ * (F4 * F4⁻¹)) * mul_inv_cancel₀ hf3
+    - (D * (H⁻¹ + Q * Dv) * H⁻¹) * mul_inv_cancel₀ hf4
+    - (D * Q ^ 2 * Dv ^ 2) * hh12
 
 /-- Left rectangular matrix `A ∈ K[X]^{4 × (N+1)}` for the Hankel factorization. -/
 def hankelMatA (q : K) (N : ℕ) : Matrix (Fin 4) (Fin (N + 1)) (Polynomial K) :=

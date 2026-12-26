@@ -30,6 +30,9 @@
     "schur-complement",
     "insertion"
   ],
+  "defines": [
+    "interacting-quantum-partition-function"
+  ],
   "leanRef": "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step",
   "text": "interacting-quantum-pressure.md",
   "provenance": "authored"

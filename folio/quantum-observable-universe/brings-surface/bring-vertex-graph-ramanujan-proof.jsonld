@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-vertex-graph-ramanujan",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-vertex-graph-ramanujan",
+  "kind": "proof",
+  "title": "Proof that the Bring vertex graph is Ramanujan",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-vertex-graph-ramanujan"
+  ],
+  "text": "bring-vertex-graph-ramanujan-proof.md",
+  "provenance": "authored"
+}

@@ -74,7 +74,6 @@ theorem sum_dim_wenzlWeight_succ (Q : F) (hQ0 : Q ≠ 0)
         (numStandardYoungTableaux L.1 : F) * wenzlWeight r Q L.1)
       = ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
           (numStandardYoungTableaux ν.1 : F) * wenzlWeight r Q ν.1 := by
-  classical
   set G : {ν : YoungDiagram // ν.cells.card = n} → (ℕ × ℕ) → F :=
     fun ν c => (numStandardYoungTableaux ν.1 : F) * wenzlWeight r Q (addCellOrSelf ν.1 c) with hG
   have step : ∀ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},

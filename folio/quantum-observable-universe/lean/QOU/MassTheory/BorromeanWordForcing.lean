@@ -602,14 +602,16 @@ theorem heckeMat_inv (q : R) (hq : q ≠ 0) (i : ℕ) (hi : i < 2) (s : Bool) :
     heckeMat q ⟨i, s⟩ * heckeMat q ⟨i, !s⟩ = 1 := by
   interval_cases i <;> cases s <;>
     (ext j k; fin_cases j <;> fin_cases k <;>
-      simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring)
+      simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first | ring1 | linear_combination (norm := ring1) mul_inv_cancel₀ hq)
 
 theorem heckeMat_quadratic (q : R) (hq : q ≠ 0) (i : ℕ) (hi : i < 2) :
     heckeMat q ⟨i, true⟩ * heckeMat q ⟨i, true⟩
       = (q - q⁻¹) • heckeMat q ⟨i, true⟩ + 1 := by
   interval_cases i <;>
     (ext j k; fin_cases j <;> fin_cases k <;>
-      simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring)
+      simp [heckeMat, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first | ring1 | linear_combination (norm := ring1) mul_inv_cancel₀ hq)
 
 theorem heckeMat_braid (q : R) (hq : q ≠ 0) :
     heckeMat q ⟨0, true⟩ * heckeMat q ⟨1, true⟩ * heckeMat q ⟨0, true⟩
@@ -623,8 +625,9 @@ theorem chi21_borromean (q : R) (hq : q ≠ 0) :
     chi21 q [a, b', a, b', a, b'] =
       4 - 3 * (q ^ 2 + q⁻¹ ^ 2) + 3 * (q ^ 4 + q⁻¹ ^ 4) - (q ^ 6 + q⁻¹ ^ 6) := by
   simp [chi21, rep21, heckeMat, a, b', Matrix.trace_fin_two]
-  field_simp
-  ring
+  simp only [← inv_pow]
+  linear_combination (3*q^4 - 3*q^3*q⁻¹ + 4*q^2*q⁻¹^2 - 3*q^2 - 3*q*q⁻¹^3 + 4*q*q⁻¹ + 3*q⁻¹^4
+    - 3*q⁻¹^2 + 4) * mul_inv_cancel₀ hq
 
 /-- **At writhe 0 the trace depends on the word only through its `(2,1)` character**,
 now with `χ = chi21 q w` computed from the word. -/

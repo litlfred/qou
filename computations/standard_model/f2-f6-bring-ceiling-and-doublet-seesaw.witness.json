@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:10:48.138995+00:00",
-  "commitSha": "65c21e7d2514e69ce8bd094a6bbf873b09374d8d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:08.558031+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -118,10 +118,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 234,
+  "durationMs": 23,
   "computation": "f2-f6-bring-ceiling-and-doublet-seesaw",
   "scriptFile": "f2_f6_bring_ceiling_and_doublet_seesaw_probe.py",
-  "scriptHash": "8d540185296d",
+  "scriptHash": "20ef968873bf",
   "scriptCommitSha": "65c21e7d2514e69ce8bd094a6bbf873b09374d8d",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -130,7 +130,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -152,7 +152,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 400,
-      "elapsed_ms": 1788,
+      "elapsed_ms": 323,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean"
     },
     "sympy_stage_t2_verification": {
@@ -370,7 +370,7 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "46.286370637",
           "davidson_ibarra_eps_max_12dps": "2.2556116565e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.00656748948187",
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.00656748948186",
           "abs_dex_vs_Lambda_inst_3L_up": "0.134207213811"
         },
         "custodial_1101_adjoint_triplet": {
@@ -510,6 +510,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG couplings for t_UV, t_IR, log10 M_R, log10 M_U and PDG M_Z for M_NR; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
