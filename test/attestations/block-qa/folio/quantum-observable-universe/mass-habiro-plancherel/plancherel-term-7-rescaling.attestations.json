@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
         "evidence": "Lean is faithful: plancherel_term_7_rescaling (plancherel-term-7-rescaling.lean) items 1-4 = alpha_forced (c!=0, |c|!=1, nonzero P and sum), residueIdentity_iff, no_alpha_of_one_sign (two distinct deep blocks, w>0, one-signed P; strict inequality weightedLog_lt_of_pos/_neg, each P_i < sum), two_deep_n5 (a((5))=10, a((4,1))=6). Axioms standard, compiles. FAIL only for a reviewer fix (needs re-review): the x = 1 step tau(e_lambda) = w_lambda > 0 was not marked as outside the formal statement; R15 added in plancherel-term-7-rescaling.md (paragraph after item 4) that it rests on prop:molien-weight-probability (Ocneanu weight at z=0 = Molien weight; positivity for q>1), and fixed the .lean docstring (refuted_n5 -> two_deep_n5, x=1 step marked not formalised; resting on ocneanuWeight_zero_eq_molienWeight, molienWeight_pos)."
+      },
+      {
+        "field_hash": {
+          "md": "23d3630e99ab",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R16-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "b74576925e2880ee96f142eb326362fe180c8bda",
+        "evidence": "plancherel-term-7-rescaling.lean recompiled (axioms propext, Classical.choice, Quot.sound); items 1-4 still match alpha_forced / residueIdentity_iff / no_alpha_of_one_sign / two_deep_n5 and the bundle (item 4 quantifies over every positive w and one-signed P on Nat.Partition 5). R15 sentence 'this step is not part of the formal statement, which leaves the P_lambda arbitrary' is ACCURATE. Its attribution is NOT: it says the step rests on prop:molien-weight-probability '(the Ocneanu weight at z = 0 is the Molien weight, and the Molien weights are positive)', but molien-weight-probability.md/.lean state only w_lambda > 0 and sum = 1 (molienWeight_pos, sum_molienWeight_eq_one); the Ocneanu identification is QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (lean/BraidKnotOctonion/MolienSymmetrisingTrace.lean:74), which no content block carries, and it identifies the per-character weight M_lambda = w_lambda / f^lambda, so tau(e_lambda) = f^lambda M_lambda = w_lambda also needs chi_lambda(e_lambda) = f^lambda and MolienBalancedForm.molienWeight_eq_balanced. The math (tau(e_lambda) = w_lambda > 0) is right; the citation must name the symmetrising-trace result for the equality and keep the proposition only for positivity. .ts status note (names ocneanuWeight_zero_eq_molienWeight and molienWeight_pos) is accurate."
       }
     ]
   }

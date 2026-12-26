@@ -322,6 +322,20 @@
         },
         "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
         "evidence": "Restatement under definition B checked: m^{>=4}_tau(x)=log|tau(E_{>=4}x)|, one grading a(lambda) for Phi_k and E_k, block value tau(e_lambda x) for the symmetrising trace, alpha = 1/W_{>=4} forced by rescaling (prop item 1); counterexample remark correct (n>=5: (n),(n-1,1) deep since C(n-1,2)>=6; n=4 only (4), trivial). m_e 8G removed from the statement (kept in authorNotes only). lean.ref -> plancherel_term_7_rescaling; old .lean byte-identical in fsh-guts retired-blocks/mass-habiro-plancherel-2026-12-26 (blob b804a1f9). FAIL only for a reviewer fix (needs re-review): R15 marked in the remark that tau(e_lambda)=w_lambda>0 at x=1 comes from prop:molien-weight-probability and is not evaluated by the formal statement; also corrected the ts status note that claimed x = 1 at n = 5 is in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "869c2049f3f5",
+          "ts": "5a62d70d3fdb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R16-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "b74576925e2880ee96f142eb326362fe180c8bda",
+        "evidence": "Remark: 'the formal statement covers every one-signed argument at n = 5 and does not itself evaluate tau at x = 1' is ACCURATE against plancherel_term_7_rescaling item 4 (plancherel-term-7-rescaling.lean, recompiled, standard axioms). But 'tau(e_lambda) = w_lambda(q) > 0 (by [the Molien-weight proposition])' attributes the equality to prop:molien-weight-probability, which proves only positivity and normalisation (molien-weight-probability.lean:66,78); the equality rests on QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (MolienSymmetrisingTrace.lean:74, no content block) times f^lambda. .ts status note is accurate (names both Lean lemmas). Rest of the block still matches: definition B, grading a(lambda), alpha = 1/W forced (item 1), refutation for n >= 5 via (n),(n-1,1), trivial at n = 4. Fix: cite the symmetrising-trace result for tau(e_lambda) = w_lambda, the proposition for > 0."
       }
     ],
     "proof-rater-strategy-clarity": [
