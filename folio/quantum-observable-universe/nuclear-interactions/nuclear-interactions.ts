@@ -549,6 +549,20 @@ export default chapter({
     }),
 
     section({
+      title: "The q-Hankel Transform on a Lattice",
+      label: "sec:q-hankel-lattice-transform",
+      blocks: [
+        "intro-q-hankel-lattice-transform",
+        "lattice-jacobi-window-identity",
+        "lattice-jacobi-window-identity-proof",
+        "q-hankel-kernel-orthogonality",
+        "q-hankel-kernel-orthogonality-proof",
+        "q-hankel-inversion-plancherel",
+        "q-hankel-inversion-plancherel-proof",
+      ],
+    }),
+
+    section({
       title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [
