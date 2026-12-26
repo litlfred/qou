@@ -4808,6 +4808,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel2020-nedm" },
   { id: "ayres2021-n2edm" },
   { id: "takenaka2020-superk" },
+  { id: "aoki2017-proton-decay" },
   { id: "mescia-smith2007" },
   { id: "aker2022-katrin" },
   { id: "adhikari2021-prex2" },
