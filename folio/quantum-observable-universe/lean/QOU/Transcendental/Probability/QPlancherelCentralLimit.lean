@@ -8,10 +8,9 @@ import QOU.Transcendental.Probability.QPlancherelCharFun
 Let `0 < q < 1`, let `λ` have law `M_{n,q}`, and write `pᵢ = (1 - q) qⁱ`, `i ≥ 0`.
 
 For all real `t₀, …, t_{k-1}`, the law of `∑ᵢ tᵢ (λᵢ - n pᵢ) / √n` converges weakly to the centred
-Gaussian law of variance `∑ pᵢ tᵢ² - (∑ pᵢ tᵢ)²` (`tendsto_rowLaw`). All linear combinations
-converge, which is the Cramér–Wold form of joint convergence of the rescaled rows to a Gaussian
-vector with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`. For one row the variance is `pᵢ (1 - pᵢ)`
-(`tendsto_rowLaw_single`).
+Gaussian law of variance `∑ pᵢ tᵢ² - (∑ pᵢ tᵢ)²` (`tendsto_rowLaw`). For one row the
+variance is `pᵢ (1 - pᵢ)` (`tendsto_rowLaw_single`). The joint convergence of the rows is
+`tendsto_jointLaw` in `QPlancherelJointLimit`.
 
 The proof compares `λ`, the insertion shape of a word of `n` independent geometric letters, with
 the letter counts, which are multinomial. The difference is `O(log n)` in mean.
@@ -57,7 +56,7 @@ theorem charFun_rowLawMeasure {q : ℝ} (h0 : 0 < q) (k : ℕ) (t : ℕ → ℝ)
   rw [e, mul_div_assoc, Complex.ofReal_mul]
 
 /-- **Central limit theorem for the q-Plancherel measure.** -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_rowLaw {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) (t : ℕ → ℝ) :
     Tendsto (rowLaw h0 k t) atTop
       (𝓝 ⟨gaussianReal 0 (rowVar q k t).toNNReal, inferInstance⟩) := by
@@ -82,7 +81,7 @@ theorem tendsto_rowLaw {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) (t : ℕ �
 
 /-- **One row**: `(λᵢ - n pᵢ) / √n` converges in law to the centred Gaussian law of variance
 `pᵢ (1 - pᵢ)`, `pᵢ = (1 - q) qⁱ`. -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_rowLaw_single {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (i : ℕ) :
     Tendsto (rowLaw h0 (i + 1) fun j => if j = i then 1 else 0) atTop
       (𝓝 ⟨gaussianReal 0 ((1 - q) * q ^ i * (1 - (1 - q) * q ^ i)).toNNReal, inferInstance⟩) := by

@@ -27,7 +27,8 @@ theorem hookLength_lt_of_lt {μ : YoungDiagram} {i j k : ℕ} (hjk : j < k) (hk 
     refine card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨?_, fun h => ?_⟩)
     · exact monotone_filter_right _ fun _ hd => ⟨hd.1, hjk.le.trans hd.2⟩
     · have hj : (i, j) ∈ μ.cells.filter fun d => d.1 = i ∧ j ≤ d.2 :=
-        mem_filter.mpr ⟨(YoungDiagram.mem_cells _).mpr (μ.up_left_mem le_rfl hjk.le hk), rfl, le_rfl⟩
+        mem_filter.mpr
+          ⟨(YoungDiagram.mem_cells _).mpr (μ.up_left_mem le_rfl hjk.le hk), rfl, le_rfl⟩
       rw [← h] at hj
       exact absurd (mem_filter.mp hj).2.2 (not_le.mpr hjk)
   have h2 : (μ.cells.filter fun d => d.2 = k ∧ i < d.1).card ≤
@@ -72,7 +73,8 @@ theorem sum_hook_le {A : Type*} [CommRing A] [LinearOrder A] [IsStrictOrderedRin
       range (μ.colLen 0) ×ˢ Icc 1 μ.cells.card := by
     intro x hx
     obtain ⟨c, hc, rfl⟩ := mem_image.mp hx
-    refine mem_product.mpr ⟨mem_range.mpr ?_, mem_Icc.mpr ⟨hookLength_pos hc, hookLength_le_card μ c⟩⟩
+    refine mem_product.mpr
+      ⟨mem_range.mpr ?_, mem_Icc.mpr ⟨hookLength_pos hc, hookLength_le_card μ c⟩⟩
     exact YoungDiagram.mem_iff_lt_colLen.mp
       (μ.up_left_mem le_rfl (Nat.zero_le c.2) ((YoungDiagram.mem_cells c).mp hc))
   rw [h1]

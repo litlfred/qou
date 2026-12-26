@@ -11,7 +11,7 @@ mean, `E |λᵢ / n - (1 - q) qⁱ| → 0` (`tendsto_mean_abs_rowLen`), and henc
 Archimedean step: T3 tendsto_mean_abs_rowLen
 
 Reference: V. Féray, P.-L. Méliot, *Asymptotics of q-Plancherel measures*, arXiv 1001.2180v2,
-Theorem 4.
+Theorem 1.
 -/
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ open Finset Filter Topology QOU.Mathlib
 namespace QOU.QPlancherelProcess
 
 /-- **Law of large numbers**, in mean. -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem tendsto_mean_abs_rowLen {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (i : ℕ) :
     Tendsto (fun n : ℕ => ∑ μ : Level n, qPlancherel q μ.1 *
       |(μ.1.rowLen i : ℝ) / n - (1 - q) * q ^ i|) atTop (𝓝 0) := by
@@ -49,7 +49,7 @@ theorem tendsto_mean_abs_rowLen {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (i : ℕ) :
     simp only [div_eq_mul_inv]
 
 /-- **Law of large numbers**, in probability. -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem tendsto_prob_rowLen {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (i : ℕ) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n : ℕ => ∑ μ : Level n with ε ≤ |(μ.1.rowLen i : ℝ) / n - (1 - q) * q ^ i|,
       qPlancherel q μ.1) atTop (𝓝 0) := by

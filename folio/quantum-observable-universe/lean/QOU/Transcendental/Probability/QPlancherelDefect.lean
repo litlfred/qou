@@ -57,7 +57,7 @@ theorem defectMean_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n M : ℕ) :
   linarith
 
 /-- **The mean defect is `O(log n)`.** -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem defectMean_le_log {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {n : ℕ} (hn : 0 < n) :
     defectMean q n ≤ q / (1 - q) ^ 3 * (Real.log n / Real.log q⁻¹ + 1 + 1 / (1 - q)) := by
   have hp : 0 < 1 - q := sub_pos.mpr h1

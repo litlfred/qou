@@ -64,7 +64,8 @@ theorem tendsto_mul_exp_sub (v : ℝ) :
   rw [hxn]
   have h4 : ((Nat.succ 3 : ℕ) : ℝ) * ((Nat.factorial 3 : ℝ) * (3 : ℕ))⁻¹ ≤ 1 := by
     norm_num [Nat.factorial]
-  calc (n : ℝ) * ((|v| * (√n)⁻¹) ^ 3 * (((Nat.succ 3 : ℕ) : ℝ) * ((Nat.factorial 3 : ℝ) * (3 : ℕ))⁻¹))
+  calc (n : ℝ) * ((|v| * (√n)⁻¹) ^ 3 *
+        (((Nat.succ 3 : ℕ) : ℝ) * ((Nat.factorial 3 : ℝ) * (3 : ℕ))⁻¹))
       ≤ n * ((|v| * (√n)⁻¹) ^ 3 * 1) := by gcongr
     _ = (n * ((√n)⁻¹ * (√n)⁻¹)) * (|v| ^ 3 * (√n)⁻¹) := by ring
     _ = |v| ^ 3 * (√n)⁻¹ := by

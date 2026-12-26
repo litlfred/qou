@@ -36,7 +36,7 @@ theorem tendsto_defect_bound {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n : ℕ) :
   (tendsto_sum_words h0 h1 fun μ : Level n => (nPart μ.1 : ℝ)).const_sub _
 
 /-- **From words to diagrams.** -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem norm_sum_qPlancherel_sub_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ} (f : Level n → E)
     (g : (m : ℕ) → (Fin n → Fin m) → E) {C : ℝ} (hC : 0 ≤ C)

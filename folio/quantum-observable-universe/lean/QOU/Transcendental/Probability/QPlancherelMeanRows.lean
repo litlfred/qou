@@ -18,7 +18,7 @@ open Finset Filter Topology QOU.Mathlib
 
 namespace QOU.QPlancherelProcess
 
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem sum_qPlancherel_mul_rows_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n M : ℕ) :
     ∑ μ : Level n, qPlancherel q μ.1 * (μ.1.colLen 0 : ℝ) ≤ M + n * (q ^ M / (1 - q)) :=
   le_of_tendsto' (tendsto_sum_words h0 h1 fun μ : Level n => (μ.1.colLen 0 : ℝ))

@@ -5,8 +5,8 @@ import MathlibExt.LRSymmetry.Defs
 # Words whose insertion tableau has a given shape
 
 Let `x 0, …, x (m-1)` be nonnegative elements of an ordered commutative ring. The sum of the
-weights `x (w 1) ⋯ x (w n)` over the words `w` of length `n` whose insertion tableau has shape `μ` is
-at most the number of standard tableaux of shape `μ` times the sum of the weights of the
+weights `x (w 1) ⋯ x (w n)` over the words `w` of length `n` whose insertion tableau has shape `μ`
+is at most the number of standard tableaux of shape `μ` times the sum of the weights of the
 semistandard tableaux of shape `μ` with entries in `{0, …, m-1}` (`sum_words_le`). The
 Robinson–Schensted–Knuth map from words to pairs of tableaux is injective and keeps the weight.
 -/
@@ -100,7 +100,8 @@ theorem pq_injective : Function.Injective
   refine Subtype.ext (letters_injective (eq_of_entries (by simp) (v.2.trans w.2.symm) ?_ ?_))
   · intro i j
     by_cases hc : (i, j) ∈ μ
-    · have hc' : (i, j) ∈ skewCells μ ⊥ := by rw [skewCells_bot]; exact (YoungDiagram.mem_cells _).mpr hc
+    · have hc' : (i, j) ∈ skewCells μ ⊥ := by
+        rw [skewCells_bot]; exact (YoungDiagram.mem_cells _).mpr hc
       exact congrArg Fin.val (congrFun h2 ⟨(i, j), hc'⟩)
     · exact ((insertWordSSYT (letters v.1)).zeros (fun h => hc (v.2 ▸ h))).trans
         ((insertWordSSYT (letters w.1)).zeros (fun h => hc (w.2 ▸ h))).symm

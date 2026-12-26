@@ -128,7 +128,8 @@ theorem tendsto_words_exp {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) (t : ℕ
   have hw : ∀ m, ∑ w : Fin n → Fin m, wordWeight q w •
       Complex.exp (((∑ j, centred q k t (w j)) / r : ℝ) * Complex.I) =
         (∑ a ∈ range m, ((letterWeight q a : ℝ) : ℂ) * F a) ^ n := fun m => by
-    rw [← Fin.sum_univ_eq_sum_range (fun a => ((letterWeight q a : ℝ) : ℂ) * F a) m, Fintype.sum_pow]
+    rw [← Fin.sum_univ_eq_sum_range (fun a => ((letterWeight q a : ℝ) : ℂ) * F a) m,
+      Fintype.sum_pow]
     refine sum_congr rfl fun w _ => ?_
     rw [prod_mul_distrib, wordWeight, Complex.real_smul, Complex.ofReal_prod, hF,
       ← Complex.exp_sum, sum_div, Complex.ofReal_sum, sum_mul]
@@ -152,7 +153,7 @@ theorem tendsto_words_exp {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) (t : ℕ
   rw [← sum_range_add_sum_Ico _ hm, hc, ← sum_mul, ← Complex.ofReal_sum, hi, Complex.ofReal_sub]
 
 /-- **The characteristic functions converge.** -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_mean_exp_rowDev {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) (t : ℕ → ℝ) :
     Tendsto (fun n : ℕ => ∑ μ : Level n, qPlancherel q μ.1 •
       Complex.exp ((rowDev q k t μ / √n : ℝ) * Complex.I)) atTop

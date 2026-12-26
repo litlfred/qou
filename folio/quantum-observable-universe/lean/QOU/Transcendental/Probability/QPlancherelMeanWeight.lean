@@ -27,13 +27,15 @@ namespace QOU.QPlancherelProcess
 theorem sum_qPlancherel_mul_nPart {q : ℝ} (hq : 0 < q) (n : ℕ) :
     ∑ μ : Level n, qPlancherel q μ.1 * (nPart μ.1 : ℝ) =
       ∑ μ : Level n, qPlancherel q μ.1 *
-        ∑ c ∈ μ.1.cells, (∑ i ∈ range (hookLength μ.1 c), i * q ^ i) / qnum q (hookLength μ.1 c) := by
+        ∑ c ∈ μ.1.cells,
+          (∑ i ∈ range (hookLength μ.1 c), i * q ^ i) / qnum q (hookLength μ.1 c) := by
   have hu : ∀ x : ℝ, 0 < x → ∀ m, 0 < m → IsUnit (qnum x m) := fun x hx m hm =>
     (qnum_pos hx hm).ne'.isUnit
   have hform : ∀ x : ℝ, 0 < x → ∀ μ : YoungDiagram, qPlancherel x μ =
       x ^ nPart μ * (hookProd x μ)⁻¹ * (numStandardYoungTableaux μ : ℝ) := fun x hx μ => by
     rw [qPlancherel_eq (hu x hx), Ring.inverse_eq_inv']
-  have hdq : ∀ m, HasDerivAt (fun x : ℝ => qnum x m) ((∑ i ∈ range m, i * q ^ i) / q) q := fun m => by
+  have hdq : ∀ m, HasDerivAt (fun x : ℝ => qnum x m) ((∑ i ∈ range m, i * q ^ i) / q) q :=
+    fun m => by
     have h := HasDerivAt.fun_sum (u := range m) fun i _ => hasDerivAt_pow i q
     refine h.congr_deriv ?_
     rw [sum_div]

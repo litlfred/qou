@@ -28,7 +28,8 @@ namespace QOU.QPlancherelProcess
 /-- **Semistandard and reverse semistandard tableaux have the same weights in total.** -/
 theorem ssyt_sum_eq_bsum {R : Type*} [CommRing R] (μ : YoungDiagram) (m : ℕ) (x : Fin m → R) :
     ∑ T : Filling m μ ⊥ with IsSSYT T, ∏ c, x (T c) = bsum μ m x := by
-  have hwt : ∀ (y : Fin m → R) (T : Filling m μ ⊥), ∏ c, y (T c) = ∏ i, y i ^ wt T i := fun y T => by
+  have hwt : ∀ (y : Fin m → R) (T : Filling m μ ⊥), ∏ c, y (T c) = ∏ i, y i ^ wt T i :=
+      fun y T => by
     rw [← prod_fiberwise univ T fun c => y (T c)]
     refine prod_congr rfl fun i _ => ?_
     rw [prod_congr rfl fun c hc => by rw [(mem_filter.mp hc).2], prod_const]
@@ -45,7 +46,8 @@ theorem ssyt_sum_eq_bsum {R : Type*} [CommRing R] (μ : YoungDiagram) (m : ℕ) 
   have hc : ∀ c : ℕ × ℕ, c ∈ μ.cells ↔ c ∈ skewCells μ ⊥ := fun c => by rw [skewCells_bot]
   rw [h1, bsum]
   let e : Cell μ ≃ SkewCell μ ⊥ := Equiv.subtypeEquivRight hc
-  refine sum_bij' (fun T _ c => Fin.rev (T (e c))) (fun T _ c => Fin.rev (T (e.symm c))) ?_ ?_ ?_ ?_ ?_
+  refine sum_bij' (fun T _ c => Fin.rev (T (e c))) (fun T _ c => Fin.rev (T (e.symm c)))
+    ?_ ?_ ?_ ?_ ?_
   · intro T hT
     obtain ⟨h1, h2⟩ := (mem_filter.mp hT).2
     refine mem_filter.mpr ⟨mem_univ _, fun c d h h' => ?_, fun c d h h' => ?_⟩
@@ -66,7 +68,8 @@ theorem ssyt_sum_eq_bsum {R : Type*} [CommRing R] (μ : YoungDiagram) (m : ℕ) 
 /-- There is no reverse semistandard tableau with fewer letters than rows. -/
 theorem bsum_eq_zero {R : Type*} [CommRing R] {μ : YoungDiagram} {m : ℕ} (h : m < μ.colLen 0)
     (x : Fin m → R) : bsum μ m x = 0 := by
-  have hm : (m, 0) ∈ μ.cells := (YoungDiagram.mem_cells _).mpr (YoungDiagram.mem_iff_lt_colLen.mpr h)
+  have hm : (m, 0) ∈ μ.cells :=
+    (YoungDiagram.mem_cells _).mpr (YoungDiagram.mem_iff_lt_colLen.mpr h)
   rw [bsum, filter_false_of_mem, sum_empty]
   intro T _ hT
   cases m with

@@ -23,7 +23,7 @@ theorem defectMean_nonneg {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n : ℕ) : 0 ≤ 
   simpa using this
 
 /-- **`defectMean q n / √n → 0`.** -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_defectMean_div_sqrt {q : ℝ} (h0 : 0 < q) (h1 : q < 1) :
     Tendsto (fun n : ℕ => defectMean q n / √n) atTop (𝓝 0) := by
   have hl : Tendsto (fun n : ℕ => Real.log n / √n) atTop (𝓝 0) := by

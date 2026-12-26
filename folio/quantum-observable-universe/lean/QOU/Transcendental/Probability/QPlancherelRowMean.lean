@@ -71,7 +71,7 @@ theorem sum_words_count_sq_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (n m i : ℕ) 
     exact pow_le_pow_left₀ (mul_nonneg hp0 hqm) (mul_le_of_le_one_left hqm hpi) 2
 
 /-- **The mean deviation of a row** from `n (1 - q) qⁱ`. -/
--- Ref: [feray-meliot2012] §4
+-- Ref: [feray-meliot2012] Theorem 1
 theorem sum_qPlancherel_abs_rowLen_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {n : ℕ} (hn : 0 < n)
     (i : ℕ) :
     ∑ μ : Level n, qPlancherel q μ.1 * |(μ.1.rowLen i : ℝ) - n * letterWeight q i| ≤
