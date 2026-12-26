@@ -105,7 +105,7 @@ lemma mem_segment_of_xK {p q r : Fin 3 → K} (h1 : p 1 = q 1) (h1' : r 1 = q 1)
     (div_le_one hd).2 (by linarith)⟩, ?_⟩
   ext i; fin_cases i
   · simp only [Fin.zero_eta, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-    field_simp; ring
+    rw [div_mul_cancel₀ _ hd.ne']; ring
   · simp [h1, h1']
   · simp [h2, h2']
 

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lp-duality-hypothesis-iff-bounded",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lp-duality-hypothesis-iff-bounded",
+  "kind": "proposition",
+  "title": "An operator-selection LP has a zero-gap optimal pair exactly when it is feasible and bounded below",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-lp-duality-hypothesis-class",
+    "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lp-duality-hypothesis-iff-bounded"
+  ],
+  "cites": [
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "linear-programming",
+    "strong-duality",
+    "operator-selection",
+    "lp-dual"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff",
+  "text": "lp-duality-hypothesis-iff-bounded.md",
+  "provenance": "authored"
+}

@@ -103,6 +103,7 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
     precompute_incident_star_polynomials,
 )
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -990,7 +991,7 @@ def main() -> int:
         ("212Po", 84, 128, mp.mpf("2.944e-7")),
         ("214Po", 84, 130, mp.mpf("0.0001636")),
         ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
+        ("226Ra", 88, 138, mp.mpf(1600) * 36525 * 864),  # 1600 Julian years (NUBASE), in seconds
         ("238U", 92, 146, mp.mpf("1.409993568e17")),
     ]
 
@@ -1124,7 +1125,7 @@ def main() -> int:
         row = {m: mp.mpf(repr(v)) for m, v in row_f.items()}
         ck_rows[(ig, n_max)] = row
         with ck_path.open("a", encoding="utf-8") as fh_ck:
-            fh_ck.write(json.dumps({"key": ck_key, "ig": ig, "n": n_max, "row": {str(k): repr(v) for k, v in row_f.items()}}) + "\n")
+            fh_ck.write(json.dumps({"key": ck_key, "ig": ig, "n": n_max, "row": {str(k): repr(v) for k, v in row_f.items()}}, default=_mpf_strict_json_default) + "\n")
         return row
 
     t_tab = time.monotonic_ns()

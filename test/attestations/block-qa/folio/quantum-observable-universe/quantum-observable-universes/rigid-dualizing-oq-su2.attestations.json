@@ -23,6 +23,22 @@
         },
         "result": "pass",
         "evidence": "Pass, by reading at 13b8cb0c55, and then the diff to 9b27bc7563, which changes only three text files; I did not compile it or print axioms (a text search of the theorem file, MathlibExt/QuantumKoszul and OqSU2Hopf, OqSU2Regular, OqSU2Dualizing found no sorry, axiom or native_decide). The conjuncts of rigid_dualizing_oqSU2 are the four values of nu and items 1 to 5, in order and with the same hypotheses: R commutative, q a unit, M projective over R in item 1 (HasProjectiveDimensionLT 4 is dimension at most 3), every bimodule N in items 2 and 4. Env is A over A^e, Outer has x on the first factor and y on the second, innerMap x y is u (x) v -> u y (x) x v, Canon nu is x.w.y = x w nu^-1(y); these are the actions in the text. Recomputed by hand: d1 d2 = 0, d2 d3 = 0 and the exactness argument of step 2 with its signs; the antipode against the coproduct on alpha, beta, gamma; the two Galois bijections; pi(e Delta'(a)) = eps(a) pi(e); (*) on all four generators and on products; both formulas for tau; K = ker tau and KN = the span of un - n nu(u); the shift l, ql, q^2 l in the dual complex; step 6, where the inner action becomes z -> nu(x) z y and then w -> x w nu^-1(y); the degree 3 - 6 = -3; the action and the bijection of step 7. All are right. The two text-only steps are acceptable. (a) A complex with cohomology only in degree n is isomorphic in the derived category to that cohomology in degree n, by the two truncations; omega is free over R, so omega (x)_R omega is the derived tensor product, and Lean supplies the vanishing and the bimodule isomorphism on Ext^3. (b) Over a field every module is projective over R, so by item 1 Ext^4(M, N) = 0 for all M, which is injective dimension of N at most 3. Both are proved or stated as consequences in the text and named in the author notes. Remarks, not defects. 1. The isomorphism of complexes now stands after the list, so the five items are exactly the Lean theorem, and step 6 of the proof marks where item 5 ends. 2. The isomorphisms of items 3 to 5 are additive in Lean; R-linearity follows from the stated bimodule formulas (item 3 and 5) and naturality (item 4). 3. I did not check the cited theorem of Brown and Zhang against the paper."
+      },
+      {
+        "field_hash": {
+          "md": "62fb5d1c6e81",
+          "ts": "47aa1b3cd897",
+          "lean": "c52d2ae3c00e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:47:52.577225Z",
+        "reviewed_sha": "1c42e8d789d2c3a3f9da2d8aa3c1d52fc6be0fda",
+        "evidence": "Only change since the 2026-12-23 pass (md d94ec4379f8f): b804d8af6c6 adds, after the items, 'A is Noetherian on the left and right, as a quotient of O_q(M_2) by the quantum determinant relation \\cite{klimyk-schmudgen1997}' (key present in references.bib), a cited standard fact used only for the definition's Noetherian hypothesis when R is a field. Items 1-5 unchanged and still = the conjuncts of rigid_dualizing_oqSU2 (quantum-observable-universes/rigid-dualizing-oq-su2.lean): nu on generators; projective dimension < 4 for R-projective left/right modules; Ext^{n+4}(A,N) = 0; Ext^i(A,A^e) = 0 for i != 3 with Ext^3 = A and the v x nu(u) action; natural surjection N -> Ext^3 with kernel spanned by un - n nu(u); item 5 for Canon nu (x) Canon nu. The two text-only steps are stated in the caveat note. lean-direct exit 0 against a private overlay (~100 missing Mathlib and 21 QOU oleans built); #print axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
