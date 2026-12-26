@@ -136,15 +136,38 @@ theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [CommRing K]
   rw [hgF, hr4]
   constructor <;> intro h <;> linear_combination h
 
+/-- `Ring.inverse` of a positive unit in a strictly ordered commutative ring is positive. -/
+private theorem ringInverse_pos {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    {x : F} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel x hu
+  by_contra h
+  push_neg at h
+  have : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx.le h
+  linarith
+
+/-- `Ring.inverse` reverses strict order on positive units. -/
+private theorem ringInverse_lt_ringInverse {F : Type*} [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] {a b : F} (ha : 0 < a) (hb : 0 < b) (hua : IsUnit a) (hub : IsUnit b)
+    (hab : a < b) : Ring.inverse b < Ring.inverse a := by
+  have ea : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel a hua
+  have eb : b * Ring.inverse b = 1 := Ring.mul_inverse_cancel b hub
+  have hp : 0 < Ring.inverse a * Ring.inverse b * (b - a) :=
+    mul_pos (mul_pos (ringInverse_pos ha hua) (ringInverse_pos hb hub)) (sub_pos.mpr hab)
+  have hd : Ring.inverse a - Ring.inverse b = Ring.inverse a * Ring.inverse b * (b - a) := by
+    linear_combination (-Ring.inverse a) * eb + Ring.inverse b * ea
+  linarith
+
 /-- **Strict hierarchy of `(q² - 1)` powers in the sub-unit window `1 < q` and `q² < 2`:**
-`0 < (q² - 1)⁸ < (q² - 1)⁴ < (q² - 1)² < 1` and `((q² - 1)²)⁻¹ < ((q² - 1)⁴)⁻¹`. -/
+`0 < (q² - 1)⁸ < (q² - 1)⁴ < (q² - 1)² < 1` and `((q² - 1)²)⁻¹ < ((q² - 1)⁴)⁻¹`, over any strictly
+ordered commutative ring in which `q² - 1` is a unit (automatic over an ordered field), with the
+inverses written `Ring.inverse`. -/
 theorem sweedler_degree_strict_hierarchy_of_sub_unit
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : F) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) (hu : IsUnit (q ^ 2 - 1)) :
     0 < (q ^ 2 - 1) ^ 8 ∧
     (q ^ 2 - 1) ^ 8 < (q ^ 2 - 1) ^ 4 ∧
     (q ^ 2 - 1) ^ 4 < (q ^ 2 - 1) ^ 2 ∧
-    ((q ^ 2 - 1) ^ 2)⁻¹ < ((q ^ 2 - 1) ^ 4)⁻¹ := by
+    Ring.inverse ((q ^ 2 - 1) ^ 2) < Ring.inverse ((q ^ 2 - 1) ^ 4) := by
   have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
   have hu_lt1 : q ^ 2 - 1 < 1 := by linarith
   have hu2_pos : 0 < (q ^ 2 - 1) ^ 2 := pow_pos hu_pos 2
@@ -160,37 +183,39 @@ theorem sweedler_degree_strict_hierarchy_of_sub_unit
     rw [heq]
     nlinarith
   refine ⟨pow_pos hu_pos 8, hu8_lt_u4, hu4_lt_u2, ?_⟩
-  exact (inv_lt_inv₀ hu2_pos hu4_pos).mpr hu4_lt_u2
+  exact ringInverse_lt_ringInverse hu4_pos hu2_pos (hu.pow 4) (hu.pow 2) hu4_lt_u2
 
 /-- **Reconciliation with `EwVevGaps.su2_coupling_not_selfConsistent`:**
 Whereas a gauge coupling `α₂ > 1 / 30` cannot satisfy `α₂ · N_v = 1` with `N_v > 100`, any
-`q` in an ordered field satisfying `1 < q` and `q² < 5 / 4` (which includes the rational interval
-`1 < q ≤ 111 / 100`, since `(111 / 100)² = 12321 / 10000 < 5 / 4`) gives a Sweedler 4-hop inverse
-coupling `κ_S = (q² - 1)⁴` satisfying `0 < κ_S < 1 / 256 < 1 / 30`, `κ_S⁻¹ > 256 > 100`, and
-`κ_S · κ_S⁻¹ = 1`. -/
+`q` in a strictly ordered commutative ring satisfying `1 < q` and `4 q² < 5` (that is
+`q² < 5 / 4`, which includes the rational interval `1 < q ≤ 111 / 100`), with `q² - 1` a unit
+(automatic over an ordered field), gives a Sweedler 4-hop inverse coupling `κ_S = (q² - 1)⁴`
+satisfying `0 < κ_S`, `256 κ_S < 1` and `30 κ_S < 1` (`κ_S < 1 / 256 < 1 / 30`),
+`κ_S⁻¹ > 256 > 100`, and `κ_S · κ_S⁻¹ = 1` (inverse written `Ring.inverse`). -/
 theorem sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : F) (hq1 : 1 < q) (hq54 : q ^ 2 < 5 / 4) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : F) (hq1 : 1 < q) (hq54 : 4 * q ^ 2 < 5) (hu : IsUnit (q ^ 2 - 1)) :
     0 < (q ^ 2 - 1) ^ 4 ∧
-    (q ^ 2 - 1) ^ 4 < 1 / 256 ∧
-    (q ^ 2 - 1) ^ 4 < 1 / 30 ∧
-    256 < ((q ^ 2 - 1) ^ 4)⁻¹ ∧
-    (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ = 1 := by
+    256 * (q ^ 2 - 1) ^ 4 < 1 ∧
+    30 * (q ^ 2 - 1) ^ 4 < 1 ∧
+    256 < Ring.inverse ((q ^ 2 - 1) ^ 4) ∧
+    (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 1 := by
   have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
-  have hu_lt : q ^ 2 - 1 < 1 / 4 := by linarith
+  have hu_lt : 4 * (q ^ 2 - 1) < 1 := by linarith
   have hu2_pos : 0 < (q ^ 2 - 1) ^ 2 := pow_pos hu_pos 2
-  have hu2_lt : (q ^ 2 - 1) ^ 2 < 1 / 16 := by nlinarith
+  have hu2_lt : 16 * (q ^ 2 - 1) ^ 2 < 1 := by nlinarith
   have hu4_pos : 0 < (q ^ 2 - 1) ^ 4 := pow_pos hu_pos 4
-  have hu4_lt : (q ^ 2 - 1) ^ 4 < 1 / 256 := by
+  have hu4_lt : 256 * (q ^ 2 - 1) ^ 4 < 1 := by
     have heq : (q ^ 2 - 1) ^ 4 = ((q ^ 2 - 1) ^ 2) ^ 2 := by ring
     rw [heq]
     nlinarith
-  have h_inv_mul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ = 1 := mul_inv_cancel₀ hu4_pos.ne'
-  have h_inv_pos : 0 < ((q ^ 2 - 1) ^ 4)⁻¹ := inv_pos.mpr hu4_pos
-  have h_gt256 : 256 < ((q ^ 2 - 1) ^ 4)⁻¹ := by
-    have hmul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ < (1 / 256) * ((q ^ 2 - 1) ^ 4)⁻¹ :=
-      mul_lt_mul_of_pos_right hu4_lt h_inv_pos
-    rw [h_inv_mul] at hmul
+  have h_inv_mul : (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 1 :=
+    Ring.mul_inverse_cancel _ (hu.pow 4)
+  have h_inv_pos : 0 < Ring.inverse ((q ^ 2 - 1) ^ 4) := ringInverse_pos hu4_pos (hu.pow 4)
+  have h_gt256 : 256 < Ring.inverse ((q ^ 2 - 1) ^ 4) := by
+    have hmul := mul_lt_mul_of_pos_right hu4_lt h_inv_pos
+    have : 256 * (q ^ 2 - 1) ^ 4 * Ring.inverse ((q ^ 2 - 1) ^ 4) = 256 := by
+      linear_combination 256 * h_inv_mul
     linarith
   exact ⟨hu4_pos, hu4_lt, by linarith, h_gt256, h_inv_mul⟩
 
@@ -209,15 +234,16 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff (q : ℝ) (hq : 1 < q)
   exact ⟨lt_div_iff₀ hu, eq_div_iff hu.ne'⟩
 
 /-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
-(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
-inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
-theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
+(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler
+coupling `κ_S = (q² - 1)⁴` inside the `EwVevGaps` loop assembly, over any commutative ring
+(`α_v⁻¹` written `Ring.inverse`, as in `IsElectroweakVevFixedPointP`). -/
+theorem ewVev_sweedler_loop_shift_eq {K : Type*} [CommRing K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
     (ewFixedPointConstP p q + ewLoopSign * ((q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - (1 / α_v) =
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - Ring.inverse α_v =
       ewLoopSign * ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
         (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
-  rw [one_div, ← Ring.inverse_eq_inv', hfp]
+  rw [hfp]
   ring
 
 end SweedlerBridge
@@ -228,26 +254,27 @@ section CategoricalHiggsAndStability
 
 /-- Infinitesimal real-4D `su(2)_L ⊕ u(1)_Y` gauge variation `(θ₁, θ₂, θ₃, θ_Y) ↦ δΦ` around a
 neutral Higgs doublet vacuum `⟨Φ⟩ = (0, v0)` of hypercharge `Y = +1/2` (`Q = T₃ + Y`):
-`δΦ = ((1/2) v0 θ₂, (1/2) v0 θ₁, 0, (1/2) v0 (θ_Y - θ₃))` in `(Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰)`. -/
-def ewVacuumOrbit {K : Type*} [Field K] (v0 : K) :
+`δΦ = (½ v0 θ₂, ½ v0 θ₁, 0, ½ v0 (θ_Y - θ₃))` in `(Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰)`, over any
+commutative ring with `2` invertible (`½ = ⅟2`). -/
+def ewVacuumOrbit {K : Type*} [CommRing K] [Invertible (2 : K)] (v0 : K) :
     (K × K × K × K) →ₗ[K] (K × K × K × K) where
   toFun θ :=
-    ((1 / 2 : K) * v0 * θ.2.1,
-     (1 / 2 : K) * v0 * θ.1,
+    (⅟(2 : K) * v0 * θ.2.1,
+     ⅟(2 : K) * v0 * θ.1,
      0,
-     (1 / 2 : K) * v0 * (θ.2.2.2 - θ.2.2.1))
+     ⅟(2 : K) * v0 * (θ.2.2.2 - θ.2.2.1))
   map_add' a b := by ext <;> simp <;> ring
   map_smul' c a := by ext <;> simp <;> ring
 
-/-- **Unbroken `u(1)_EM` photon stabilizer:** For any nonzero VEV `v0 ≠ 0` over a characteristic-zero
-field, `(θ₁, θ₂, θ₃, θ_Y)` annihilates the vacuum iff `θ₁ = 0 ∧ θ₂ = 0 ∧ θ₃ = θ_Y` (the exact
+/-- **Unbroken `u(1)_EM` photon stabilizer:** For any unit VEV `v0` (over a field: `v0 ≠ 0`),
+`(θ₁, θ₂, θ₃, θ_Y)` annihilates the vacuum iff `θ₁ = 0 ∧ θ₂ = 0 ∧ θ₃ = θ_Y` (the exact
 1-parameter electromagnetic subgroup generated by `Q = T₃ + Y`). -/
-theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [Field K] [CharZero K]
-    (v0 : K) (hv : v0 ≠ 0) (θ : K × K × K × K) :
+theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [CommRing K] [Invertible (2 : K)]
+    (v0 : K) (hv : IsUnit v0) (θ : K × K × K × K) :
     ewVacuumOrbit v0 θ = 0 ↔ θ.1 = 0 ∧ θ.2.1 = 0 ∧ θ.2.2.1 = θ.2.2.2 := by
-  have h2 : (1 / 2 : K) * v0 ≠ 0 := mul_ne_zero (by norm_num) hv
+  have h2 : IsUnit (⅟(2 : K) * v0) := (isUnit_of_invertible _).mul hv
   simp only [ewVacuumOrbit, LinearMap.coe_mk, AddHom.coe_mk, Prod.ext_iff, Prod.fst_zero,
-    Prod.snd_zero, mul_eq_zero, h2, false_or, true_and]
+    Prod.snd_zero, h2.mul_right_eq_zero, true_and]
   constructor
   · rintro ⟨hθ2, hθ1, hdiff⟩
     exact ⟨hθ1, hθ2, by linear_combination -hdiff⟩
@@ -255,23 +282,23 @@ theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [Field K] [CharZero K]
     exact ⟨hθ2, hθ1, by linear_combination -heq⟩
 
 /-- **Exact 3-Goldstone surjectivity (`W⁺_L, W⁻_L, Z_L`) and zero radial Higgs gauge shift:**
-For `v0 ≠ 0`, `ewVacuumOrbit v0` always has zero radial (`Re φ⁰`) component, and hits **every**
-3-Goldstone vector `(g₁, g₂, 0, g₃)` (`dim Im = 3`, eaten by `W±` and `Z`). -/
-theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [Field K] [CharZero K]
-    (v0 : K) (hv : v0 ≠ 0) (g₁ g₂ g₃ : K) :
+For a unit `v0` (over a field: `v0 ≠ 0`), `ewVacuumOrbit v0` always has zero radial (`Re φ⁰`)
+component, and hits **every** 3-Goldstone vector `(g₁, g₂, 0, g₃)` (`dim Im = 3`, eaten by `W±`
+and `Z`). -/
+theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [CommRing K] [Invertible (2 : K)]
+    (v0 : K) (hv : IsUnit v0) (g₁ g₂ g₃ : K) :
     (∀ θ, (ewVacuumOrbit v0 θ).2.2.1 = 0) ∧
     ∃ θ : K × K × K × K, ewVacuumOrbit v0 θ = (g₁, g₂, 0, g₃) := by
+  have e1 : v0 * Ring.inverse v0 = 1 := Ring.mul_inverse_cancel v0 hv
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
   refine ⟨fun _ => rfl, ?_⟩
-  refine ⟨(2 * g₂ / v0, 2 * g₁ / v0, 0, 2 * g₃ / v0), ?_⟩
-  ext <;> simp [ewVacuumOrbit] <;>
+  refine ⟨(2 * g₂ * Ring.inverse v0, 2 * g₁ * Ring.inverse v0, 0, 2 * g₃ * Ring.inverse v0), ?_⟩
+  ext <;> simp only [ewVacuumOrbit, LinearMap.coe_mk, AddHom.coe_mk] <;>
     first
     | ring1
-    | linear_combination (norm := ring1) g₁ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) g₂ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) g₃ * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₁) * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₂) * mul_inv_cancel₀ hv
-    | linear_combination (norm := ring1) (-g₃) * mul_inv_cancel₀ hv
+    | linear_combination g₁ * (v0 * Ring.inverse v0) * e2 + g₁ * e1
+    | linear_combination g₂ * (v0 * Ring.inverse v0) * e2 + g₂ * e1
+    | linear_combination g₃ * (v0 * Ring.inverse v0) * e2 + g₃ * e1
 
 /-- Quadratic gauge-boson mass form `(v² / 4) · (g₂² (W₁² + W₂²) + (g₂ W₃ - g_Y B)²)` after EWSB,
 and orthogonal Weinberg rotation `(Z, A) = ((g₂ W₃ - g_Y B), (g_Y W₃ + g₂ B))`:
@@ -287,22 +314,53 @@ theorem ewGaugeMassForm_orthogonal_split {R : Type*} [CommRing R]
       (g2 ^ 2 + gY ^ 2) * (W3 ^ 2 + B ^ 2) := by
   exact ⟨by ring, by ring⟩
 
+/-- `Ring.inverse x = y` as soon as `x * y = 1`. -/
+private theorem ringInverse_eq_of_mul_eq_one {K : Type*} [CommRing K] {x y : K}
+    (h : x * y = 1) : Ring.inverse x = y := by
+  have hu : IsUnit x := isUnit_of_mul_eq_one x y h
+  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
+    _ = (Ring.inverse x * x) * y := by ring
+    _ = y := by rw [Ring.inverse_mul_cancel x hu, one_mul]
+
 /-- **Tree-level custodial `M_W² / M_Z² = cos²θ_W` and `1 / e² = 1 / g₂² + 1 / g_Y²` identities:**
 With `mW_sq = g2² vSq / 4`, `mZ_sq = (g2² + gY²) vSq / 4`, `cosSq = g2² / (g2² + gY²)`,
-`sinSq = gY² / (g2² + gY²)`, and `eSq = g2² gY² / (g2² + gY²)`. -/
-theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [Field K] [CharZero K]
-    (vSq g2 gY : K) (hv : vSq ≠ 0) (hg2 : g2 ≠ 0) (hgY : gY ≠ 0)
-    (hsum : g2 ^ 2 + gY ^ 2 ≠ 0) :
-    (g2 ^ 2 * vSq / 4) / ((g2 ^ 2 + gY ^ 2) * vSq / 4) = g2 ^ 2 / (g2 ^ 2 + gY ^ 2) ∧
-    g2 ^ 2 / (g2 ^ 2 + gY ^ 2) + gY ^ 2 / (g2 ^ 2 + gY ^ 2) = 1 ∧
-    1 / (g2 ^ 2 * gY ^ 2 / (g2 ^ 2 + gY ^ 2)) = 1 / g2 ^ 2 + 1 / gY ^ 2 := by
+`sinSq = gY² / (g2² + gY²)`, and `eSq = g2² gY² / (g2² + gY²)`, over any commutative ring in which
+`2`, `vSq`, `g2`, `gY` and `g2² + gY²` are units (over a characteristic-zero field: nonzero), with
+every quotient written via `Ring.inverse`. -/
+theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [CommRing K]
+    (vSq g2 gY : K) (h2 : IsUnit (2 : K)) (hv : IsUnit vSq) (hg2 : IsUnit g2) (hgY : IsUnit gY)
+    (hsum : IsUnit (g2 ^ 2 + gY ^ 2)) :
+    (g2 ^ 2 * vSq * Ring.inverse 4) * Ring.inverse ((g2 ^ 2 + gY ^ 2) * vSq * Ring.inverse 4) =
+      g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) ∧
+    g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) + gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) = 1 ∧
+    Ring.inverse (g2 ^ 2 * gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) =
+      Ring.inverse (g2 ^ 2) + Ring.inverse (gY ^ 2) := by
+  have h4 : IsUnit (4 : K) := by
+    have : (4 : K) = 2 * 2 := by norm_num
+    rw [this]; exact h2.mul h2
+  have e4 : (4 : K) * Ring.inverse 4 = 1 := Ring.mul_inverse_cancel _ h4
+  have ev : vSq * Ring.inverse vSq = 1 := Ring.mul_inverse_cancel _ hv
+  have eS : (g2 ^ 2 + gY ^ 2) * Ring.inverse (g2 ^ 2 + gY ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ hsum
+  have eg : g2 ^ 2 * Ring.inverse (g2 ^ 2) = 1 := Ring.mul_inverse_cancel _ (hg2.pow 2)
+  have eY : gY ^ 2 * Ring.inverse (gY ^ 2) = 1 := Ring.mul_inverse_cancel _ (hgY.pow 2)
   refine ⟨?_, ?_, ?_⟩
-  · rw [div_eq_div_iff (by simp [hsum, hv]) hsum]; ring
-  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (1) * (mul_inv_cancel₀ hsum)
-  · rw [one_div_div, div_add_div _ _ (pow_ne_zero 2 hg2) (pow_ne_zero 2 hgY),
-      div_eq_div_iff (by simp [hg2, hgY]) (by simp [hg2, hgY])]
-    ring
+  · have hZ : Ring.inverse ((g2 ^ 2 + gY ^ 2) * vSq * Ring.inverse 4) =
+        4 * Ring.inverse vSq * Ring.inverse (g2 ^ 2 + gY ^ 2) := by
+      apply ringInverse_eq_of_mul_eq_one
+      linear_combination (4 * Ring.inverse 4 * vSq * Ring.inverse vSq) * eS +
+        (4 * Ring.inverse 4) * ev + e4
+    rw [hZ]
+    linear_combination (g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2) * 4 * Ring.inverse 4) * ev +
+      (g2 ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) * e4
+  · linear_combination eS
+  · have hE : Ring.inverse (g2 ^ 2 * gY ^ 2 * Ring.inverse (g2 ^ 2 + gY ^ 2)) =
+        (g2 ^ 2 + gY ^ 2) * Ring.inverse (g2 ^ 2) * Ring.inverse (gY ^ 2) := by
+      apply ringInverse_eq_of_mul_eq_one
+      linear_combination (g2 ^ 2 * Ring.inverse (g2 ^ 2) * gY ^ 2 * Ring.inverse (gY ^ 2)) * eS +
+        (gY ^ 2 * Ring.inverse (gY ^ 2)) * eg + eY
+    rw [hE]
+    linear_combination Ring.inverse (gY ^ 2) * eg + Ring.inverse (g2 ^ 2) * eY
 
 /-- Renormalizable tree-level Higgs potential `V(Φ†Φ) = -μ² (Φ†Φ) + λ_H (Φ†Φ)²` written in terms
 of `phiSq = Φ†Φ`. -/
@@ -319,33 +377,32 @@ theorem higgsPotential_complete_square {R : Type*} [CommRing R]
   unfold higgsPotential
   ring
 
-/-- **Tree-level vacuum stability & spontaneous symmetry breaking (`λ_H > 0, v² > 0`):**
-1. At `Φ†Φ = v² / 2`, `V = -λ_H v⁴ / 4 < 0 = V(0)` (broken phase strictly lowers vacuum energy);
-2. For every `phiSq`, `V(v² / 2) ≤ V(phiSq)`;
-3. `V(phiSq) = V(v² / 2)` iff `phiSq = v² / 2` (unique global minimum on `Φ†Φ`). -/
-theorem higgsPotential_unique_global_min_of_pos_quartic
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (lam vSq : F) (hlam : 0 < lam) (hv : 0 < vSq) :
-    higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 ∧
-    higgsPotential (lam * vSq) lam (vSq / 2) < higgsPotential (lam * vSq) lam 0 ∧
-    (∀ phiSq : F, higgsPotential (lam * vSq) lam (vSq / 2) ≤
-      higgsPotential (lam * vSq) lam phiSq) ∧
+/-- **Tree-level vacuum stability & spontaneous symmetry breaking (`λ_H > 0, v² > 0`), over any
+strictly ordered commutative ring:** for every `φ₀` with `2 φ₀ = v²` (that is `φ₀ = v² / 2`),
+1. `4 · V(φ₀) = -λ_H v⁴ < 0 = V(0)` (broken phase strictly lowers vacuum energy);
+2. for every `phiSq`, `V(φ₀) ≤ V(phiSq)`;
+3. `V(phiSq) = V(φ₀)` iff `phiSq = φ₀` (unique global minimum on `Φ†Φ`). -/
+theorem higgsPotential_unique_global_min_of_pos_quartic_ring
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (lam vSq φ₀ : F) (hlam : 0 < lam) (hv : 0 < vSq) (hφ₀ : 2 * φ₀ = vSq) :
+    4 * higgsPotential (lam * vSq) lam φ₀ = -lam * vSq ^ 2 ∧
+    higgsPotential (lam * vSq) lam φ₀ < higgsPotential (lam * vSq) lam 0 ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam φ₀ ≤ higgsPotential (lam * vSq) lam phiSq) ∧
     (∀ phiSq : F, higgsPotential (lam * vSq) lam phiSq =
-      higgsPotential (lam * vSq) lam (vSq / 2) ↔ phiSq = vSq / 2) := by
-  have hv_min : higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 := by
-    unfold higgsPotential; ring
+      higgsPotential (lam * vSq) lam φ₀ ↔ phiSq = φ₀) := by
+  have hv_min : 4 * higgsPotential (lam * vSq) lam φ₀ = -lam * vSq ^ 2 := by
+    unfold higgsPotential
+    linear_combination (lam * (2 * φ₀ + vSq) - 2 * lam * vSq) * hφ₀
   have hv0 : higgsPotential (lam * vSq) lam 0 = 0 := by unfold higgsPotential; ring
   refine ⟨hv_min, ?_, ?_, ?_⟩
-  · rw [hv_min, hv0]
-    have hv2 : 0 < vSq ^ 2 := sq_pos_of_pos hv
+  · rw [hv0]
+    have hv2 : 0 < vSq ^ 2 := pow_pos hv 2
     nlinarith
   · intro phiSq
-    rw [hv_min]
     have h4 := higgsPotential_complete_square lam vSq phiSq
     have hsq : 0 ≤ lam * (2 * phiSq - vSq) ^ 2 := mul_nonneg hlam.le (sq_nonneg _)
     linarith
   · intro phiSq
-    rw [hv_min]
     have h4 := higgsPotential_complete_square lam vSq phiSq
     constructor
     · intro h
@@ -355,7 +412,26 @@ theorem higgsPotential_unique_global_min_of_pos_quartic
       · have hd : 2 * phiSq - vSq = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0
         linarith
     · intro h
-      rw [h]; unfold higgsPotential; ring
+      rw [h]
+
+/-- **Tree-level vacuum stability, ordered-field form** (`ℝ`-facing corollary of
+`higgsPotential_unique_global_min_of_pos_quartic_ring` at `φ₀ = v² / 2`):
+1. At `Φ†Φ = v² / 2`, `V = -λ_H v⁴ / 4 < 0 = V(0)`;
+2. For every `phiSq`, `V(v² / 2) ≤ V(phiSq)`;
+3. `V(phiSq) = V(v² / 2)` iff `phiSq = v² / 2`. -/
+theorem higgsPotential_unique_global_min_of_pos_quartic
+    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    (lam vSq : F) (hlam : 0 < lam) (hv : 0 < vSq) :
+    higgsPotential (lam * vSq) lam (vSq / 2) = -lam * vSq ^ 2 / 4 ∧
+    higgsPotential (lam * vSq) lam (vSq / 2) < higgsPotential (lam * vSq) lam 0 ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam (vSq / 2) ≤
+      higgsPotential (lam * vSq) lam phiSq) ∧
+    (∀ phiSq : F, higgsPotential (lam * vSq) lam phiSq =
+      higgsPotential (lam * vSq) lam (vSq / 2) ↔ phiSq = vSq / 2) := by
+  obtain ⟨h1, h2, h3, h4⟩ :=
+    higgsPotential_unique_global_min_of_pos_quartic_ring lam vSq (vSq / 2) hlam hv (by ring)
+  refine ⟨?_, h2, h3, h4⟩
+  linear_combination h1 / 4
 
 /-- **Physical radial Higgs mass identity (`m_H² = 2 λ_H v²`), integer units:**
 Expanding `Φ†Φ = (v + H)² / 2` around the VEV `v`: whenever `2 φ₁ = (v + H)²` and `2 φ₀ = v²`,
