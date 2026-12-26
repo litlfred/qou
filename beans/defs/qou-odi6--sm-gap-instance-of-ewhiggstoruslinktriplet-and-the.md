@@ -8,7 +8,7 @@ priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-26T11:40:00Z
+updated_at: 2026-12-26T12:25:00Z
 parent: qou-4iop
 ---
 
@@ -53,3 +53,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-26T11:40Z claim (thread "Derive electroweak hypercharge and Higgs", branch claude/odi6-triplet-instance-2026-12-26)
 Attack: derive the genus budget and C_sector from the 12-20 N12 restatement (unique maximiser of the even-twist trace) and Euler additivity on Bring, then build an instance of EWHiggsTorusLinkTriplet, or name the exact residual premise.
+
+## 2026-12-26T12:25Z result (S4 thread)
+Reduced to named premises, not derived. Genera {1,2,3} follow from the 2026-12-20 N12 restatement (triple_of_maximiser); total 6 and g <= 3 stay N12 premises (one_one_four_beats shows g <= 3 is needed). Sector map W->T(2,4), Z->T(2,6), H->T(2,8) follows from g' != 0, the F4 quartic inequality g^2+g'^2 < 8 lambda, and N12 mass-map reading (slots_forced). Every class field is now a theorem from explicit premises (tripletOfPremises); classes themselves are weak (inhabitable by bare data). Lean EWHiggsTorusLinkTripletReduction.lean, branch claude/odi6-triplet-instance-2026-12-26 @671748479d (no PR; owner card). Audit docs/audits/2026-12-26-odi6-triplet-instance.md.
