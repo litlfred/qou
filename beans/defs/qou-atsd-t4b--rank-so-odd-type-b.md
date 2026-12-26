@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-atomicity
 created_at: 2026-12-25T18:30:00Z
-updated_at: 2026-12-26T15:40:00Z
+updated_at: 2026-12-26T16:30:00Z
 parent: qou-atsd
 ---
 
@@ -37,4 +37,9 @@ with |K| >= 3.
 Dec 26: char-2 counterexample in Lean, branch claude/t4-char-two (RankGroupLieCharTwo.lean,
 not_rankGroupEqRankLie_sl_charTwo, needs |K| >= 3). Restated over F4 (no field exception); merged in #19961 Dec 26. #19875 merged Dec 26.
 Docstring of AtomicityGroupRank corrected in #19875 (not a general theorem; G_a, char 2).
-Open: non-split forms.
+Non-split forms (Dec 26, branch claude/t4-non-split): Lie rank invariant under injective base
+change (MathlibExt/LieRankBaseChange, ring-level), so every K-form has its split rank. T4 proved for
+every form of SL2 = SL1 of quaternion algebra (a,b) (infinite field, 2!=0, a!=0), incl. compact SU(2)
+over Q; this is all the paper needs (atomicity uses subgroups of SL2; gauge group SU(2) is non-split).
+Out of reach: group side for higher-rank non-split forms (maximal K-tori have absolute rank: needs
+Grothendieck's theory of tori, absent from Mathlib). One field binder needs an owner card.
