@@ -36,7 +36,7 @@ reopening of `F18` (`qou-2laq`) in owner ruling `#19344`
    (`2` at `N_H = 1` vs `14` at `N_H = 2`, strict jump `>= +12` for every `N_H >= 2`), and
    single-doublet tree-level Yukawa-mass alignment (`v_f Y_f = M_f`).
 4. `f18_discrete_q_ladder_eft_operator_grading`:
-   Constructively proves `0 < s < 1/4` (`s = q^2 - 1`) for `1109/1000 < q < 1110/1000` and
+   Constructively proves `0 < s < 1/4` (`s = q^2 - 1`) for `q > 1` with `4 q^2 < 5` and
    strict geometric `d = 5` and `d = 6` Wilsonian suppression across QOU's UV ladder
    `M_Z < M_{H_2}^{(2)} < M_{4C}^{(7)} < M_R^{(14)} < M_U^{(20)}`.
 5. `f18_n32_bar_even_curved_gradient_protection` &
@@ -257,15 +257,14 @@ private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
       linarith
 
 /-- **Theorem 3 (Microscopic `q`-Ladder EFT Operator Grading & Geometric UV Decoupling):**
-For every strictly ordered commutative ring `R` with `1109 / 1000 < q < 1110 / 1000`
-(cleared: `1109 < 1000 * q` and `1000 * q < 1110`), the Sweedler step `s = q^2 - 1` satisfies:
+For every strictly ordered commutative ring `R` and `q > 1` with `4 q^2 < 5`, the Sweedler step `s = q^2 - 1` satisfies:
 1. `0 < s` and `4 * s < 1` (`s < 1/4`, giving `> 4x` per rung at `d = 5` and `> 16x` at `d = 6`);
 2. Strict geometric `d = 6` suppression bounds at `k = 2, 7, 14, 20`:
    `(4 * s)^4 < 1`, `(4 * s)^14 < 1`, `(4 * s)^28 < 1`, `(4 * s)^52 < 1`;
 3. Strict UV threshold ordering `M_Z < M_{H_2}^{(2)} < M_{4C}^{(7)} < M_R^{(14)} < M_U^{(20)}`! -/
 theorem f18_discrete_q_ladder_eft_operator_grading
     (q MZ MH2 M4C MR MU : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q) (hhi : 4 * q ^ 2 < 5)
     (hMU : 0 < MU)
     (hStep2 : MH2 * (sweedlerStep q) ^ 2 = MZ)
     (hStep7 : M4C * (sweedlerStep q) ^ 5 = MH2)
@@ -284,17 +283,7 @@ theorem f18_discrete_q_ladder_eft_operator_grading
     have : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
     rw [this]; exact mul_pos (by linarith) (by linarith)
   have h4s_lt1 : 4 * sweedlerStep q < 1 := by
-    have hq_pos : (0 : R) < 1000 * q := by linarith
-    have hq_sq : (1000 * q) ^ 2 < (1110 : R) ^ 2 := by
-      have hdiff : (1110 : R) ^ 2 - (1000 * q) ^ 2 = (1110 - 1000 * q) * (1110 + 1000 * q) := by
-        ring
-      have hpos : 0 < (1110 - 1000 * q) * (1110 + 1000 * q) :=
-        mul_pos (by linarith) (by linarith)
-      linarith
-    have h1110 : (1110 : R) ^ 2 < 1250000 := by norm_num
-    have hscaled : 1000000 * (4 * sweedlerStep q) = 4 * (1000 * q) ^ 2 - 4000000 := by
-      unfold sweedlerStep; ring
-    linarith
+    unfold sweedlerStep; linarith
   have h4s_pos : 0 < 4 * sweedlerStep q := by linarith
   have hs_lt1 : sweedlerStep q < 1 := by linarith
   have hs2_lt1 : (sweedlerStep q) ^ 2 < 1 := pow_lt_one_of_pos_lt_one hs_pos hs_lt1 1
@@ -601,8 +590,8 @@ structure F18NonCircularFlatEftPremise
   c2 : R
   gradH : R
   hqp : q * p = 1
-  hlo : (1109 : R) < 1000 * q
-  hhi : 1000 * q < (1110 : R)
+  hlo : 1 < q
+  hhi : 4 * q ^ 2 < 5
   hMZ : 0 < MZ
   hMU : 0 < MU
   hStep2 : MH2 * (sweedlerStep q) ^ 2 = MZ
@@ -621,8 +610,8 @@ theorem f18NonCircularFlatEftPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q p inv2 inv6 inv12 : R)
     (hqp : q * p = 1)
-    (hlo : (1109 : R) < 1000 * q)
-    (hhi : 1000 * q < (1110 : R))
+    (hlo : 1 < q)
+    (hhi : 4 * q ^ 2 < 5)
     (h2 : 2 * inv2 = 1) (h6 : 6 * inv6 = 1) (h12 : 12 * inv12 = 1) :
     Nonempty (F18NonCircularFlatEftPremise R) := by
   have hq_gt1 : (1 : R) < q := by linarith
