@@ -102,6 +102,21 @@
         "reviewed_at": "2026-12-26T16:41:04.053819Z",
         "reviewed_sha": "c2b4f24805f5b3766d81b9d5c0246add51a725e6",
         "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:7"
+      },
+      {
+        "field_hash": {
+          "md": "010a10324cf4",
+          "ts": "67403f815098"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-z1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:30:43.351355Z",
+        "reviewed_sha": "1a7745707141db6be6199ce175ce0f1df9c8a8a1",
+        "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-z1.md:4"
       }
     ],
     "proof-substantive": [
