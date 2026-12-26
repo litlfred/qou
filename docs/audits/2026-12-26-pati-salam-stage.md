@@ -48,3 +48,12 @@ contents fit equally well and give different scales. A further independent relat
 
 ## Not checked
 Heavy-state matching constants, three loops, contents without D parity, and proton decay, which may constrain M_U this low.
+
+## Independent review (2026-12-26, another session, own code written from this note)
+- Confirmed: the three Lean statements; every slope coefficient, rederived from the multiplets; the tables and conclusions of sections 2 and 3
+  (range ends within 0.04); six of eight in section 4 at both orders.
+- Scale ranges in section 4 agree within rounding, except that two solutions at the M_R = M_4C boundary were not resolved numerically.
+- The reviewer held s2 fixed, without the +- 0.000143.
+- Found and fixed: the paper remark contradicted its own premise and omitted the matching at M_4C, the meeting of the Pati-Salam couplings at M_U
+  and D parity; "complex" was missing for (15,2,2); the input box and the absence of Yukawa couplings were not stated.
+- Not reviewed: the corrected wording, and the citation in section 1.
