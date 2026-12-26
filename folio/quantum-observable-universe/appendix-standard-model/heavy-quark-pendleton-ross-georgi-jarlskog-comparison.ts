@@ -85,5 +85,11 @@ export default remark({
       body:
         "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG (15:43Z 2026-12-18), verbatim \"Replace with derived m_s\": the P7 postulate 2 m_s = 3[3]_q^2 (m_u + m_d) is retired; the strange ratio is now 2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d), derived from leading-order GMOR and the N40 kaon-pion core (prop:strange-ratio-from-kaon-pion-core; Lean QOU.StandardModel.StrangeRatioFromKaonPionCore). With N40 and LO GMOR the old postulate would force B (m_u + m_d) = 0 (item 3 there). No number in this comparison changes; the ellipse arm of rem:weinberg-dim5-rg-and-chiral-ckm-alpha-comparison does.",
     },
+    {
+      kind: "status",
+      date: "2026-12-25",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMPCxsVujNfwQGRFEqXqJqDu (17:30Z 2026-12-25), \"Producer PR, k_R free, no arm picked\": item 3 added. The producer computations/standard_model/heavy_quark_unification_rg_probe.py now has a Left-Right stage that implements PR #15476's restated P2: b-tau, GJ and the premise-B norm charm lock at M_U = Lambda_EWB(q_0); G_3221 running to M_R(k_R) with b = (7/5, -7/3, -7) and b_BL = 7; SM (N_H = 2) below. k_R is a free parameter: the bracket is {12..16} and the witness has the full table for 1..21, with k_R = 14 only as the F2 Fit/display row. There are four GJ arms and two named LR Yukawa conventions (Y_SM, Y_BD), and selected = none. The k in [6, 8] and Lambda_EWB rows of item 2 are now labelled legacy SM-only arms. The B-L slope of the legacy two-stage top arm is corrected from 7/5 to b_BL = 7, which moves its m_t^pole from 187.80 to 187.77 GeV; no other legacy number changes. The alpha_s seeds (3/4) m_tau and (12/5) m_tau and the 2L/4L midpoint are labelled as named, underived choices, with their values unchanged. Source: A3-rerun (quark-mass-conditionals 2026-12-25).",
+    },
   ],
 });
