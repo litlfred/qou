@@ -51,3 +51,20 @@ levels exchange by a scalar flip (a diagonal braiding between distinct levels), 
 of the module the levels belong to. Then the slot clause of N18 contains a concrete algebraic premise:
 the levels are mutually independent in this sense. If P2 fails, the braided Fock space factorises
 and the clause reduces further.
+
+## Addendum, 2026-12-26 (before the Verma run): the Verma case
+
+Written and committed before the Verma part first runs. The paper's slot levels are the weights
+K_m = q^{−(2m+1)}, m ≥ 0, of the Verma module M(−1) of highest weight −1, which is simple and infinite.
+The braiding acts on M(−1) ⊗ M(−1) (E is locally nilpotent), which splits as ⊕_{j ≥ 0} M(−2 − 2j), with
+the same sign rule (−1)^j. The exclusion algebra Λ_σ(M(−1)) is graded by degree k and by depth
+d = Σ (level indices), and every graded piece is finite.
+
+Method: the same code with ℓ = −1 (F v_i = [i+1] v_{i+1}, E v_i = [−i] v_{i−1}), working in depth ≤ N
+(N = 12), which is exact for every piece of depth ≤ N because the relations preserve depth. Compare
+dim Λ^k_σ at depth d with the classical count, the number of k-sets of distinct levels with index sum d.
+
+- **P5.** dim Λ²_σ at depth d equals the classical count for every d ≤ N.
+- **P6.** For k = 3 and k = 4 some depth d ≤ N has dim Λ^k_σ strictly below the classical count, so the
+  joint factor ∏ (1 + x K_m) is not the braided Fock character of the Verma slot either.
+- Recorded without prediction: the first depth where k = 3 falls short, and whether Λ^k_σ vanishes.
