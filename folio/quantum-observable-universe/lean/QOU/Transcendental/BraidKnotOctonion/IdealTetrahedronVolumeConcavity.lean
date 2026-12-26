@@ -211,7 +211,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
       (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u * u) s := by
     have base : HasDerivAt (fun t : ℝ => deriv Lob (a + t * u))
         (-(Real.cos (a + s * u) / Real.sin (a + s * u)) * u) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h1 p1).comp s e1
+      exact (hasDerivAt_deriv_Lob h1 p1).comp s e1
     have heq : (fun t : ℝ => deriv Lob (a + t * u)) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (a + t * u))) := by
       have hopen : IsOpen {t : ℝ | 0 < a + t * u ∧ a + t * u < Real.pi} := by
@@ -225,7 +225,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
       (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v * v) s := by
     have base : HasDerivAt (fun t : ℝ => deriv Lob (b + t * v))
         (-(Real.cos (b + s * v) / Real.sin (b + s * v)) * v) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h2 p2).comp s e2
+      exact (hasDerivAt_deriv_Lob h2 p2).comp s e2
     have heq : (fun t : ℝ => deriv Lob (b + t * v)) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (b + t * v))) := by
       have hopen : IsOpen {t : ℝ | 0 < b + t * v ∧ b + t * v < Real.pi} := by
@@ -242,7 +242,7 @@ theorem hasDerivAt_dvolSeg {s : ℝ} (hs : s ∈ segSet a b u v) :
     have base : HasDerivAt (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v)))
         (-(Real.cos (Real.pi - a - b + s * (-u - v)) /
             Real.sin (Real.pi - a - b + s * (-u - v))) * (-u - v)) s := by
-      simpa [Function.comp] using (hasDerivAt_deriv_Lob h3 p3).comp s e3
+      exact (hasDerivAt_deriv_Lob h3 p3).comp s e3
     have heq : (fun t : ℝ => deriv Lob (Real.pi - a - b + t * (-u - v))) =ᶠ[nhds s]
         fun t : ℝ => -(Real.log (2 * Real.sin (Real.pi - a - b + t * (-u - v)))) := by
       have hopen : IsOpen {t : ℝ | 0 < Real.pi - a - b + t * (-u - v) ∧

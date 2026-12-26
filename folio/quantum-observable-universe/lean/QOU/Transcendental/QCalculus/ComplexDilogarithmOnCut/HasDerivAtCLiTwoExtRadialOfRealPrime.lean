@@ -21,8 +21,8 @@ theorem hasDerivAt_cLiTwoExt_radial_ofReal' {x : ℝ} (hx : 0 < x) {t : ℝ}
       (-(Complex.log (1 - ((x : ℝ) : ℂ) * (t : ℂ)) / (t : ℂ))) t := by
   have htne : t ≠ 0 := ne_of_gt ht0
   have hint : IntervalIntegrable (liTwoKernel ((x : ℝ) : ℂ)) MeasureTheory.volume 0 t := by
-    have := intervalIntegrable_clog_one_sub_div_ofReal' hx ht0
-    simpa [liTwoKernel] using this
+    unfold liTwoKernel
+    exact intervalIntegrable_clog_one_sub_div_ofReal' hx ht0
   have hcont : ContinuousAt (liTwoKernel ((x : ℝ) : ℂ)) t :=
     continuousAt_liTwoKernel_ofReal htne hxt
   have hUopen : IsOpen ({u : ℝ | u ≠ 0} ∩ {u : ℝ | 1 - x * u ≠ 0}) := by

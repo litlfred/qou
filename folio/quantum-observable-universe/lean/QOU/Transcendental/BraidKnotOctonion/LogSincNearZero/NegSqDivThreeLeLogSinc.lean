@@ -24,7 +24,8 @@ theorem neg_sq_div_three_le_logSinc {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
   set t : ℝ := Real.sin x / x with ht
   have htpos : 0 < t := by rw [ht]; positivity
   -- `t > 1 − x²/4 ≥ 3/4`
-  have hcube : x - x ^ 3 / 4 < Real.sin x := Real.sin_gt_sub_cube hx hx1
+  have hcube : x - x ^ 3 / 4 < Real.sin x :=
+    lt_of_le_of_lt (by nlinarith [pow_pos hx 3]) (Real.sin_gt_sub_cube hx)
   have htlb : 1 - x ^ 2 / 4 < t := by
     rw [ht, lt_div_iff₀ hx]
     nlinarith
