@@ -41,7 +41,9 @@ variable {R : Type*} [Field R]
 
 /-- Trivial representation: β_Bor ↦ (q·(q − h))³, which is `1` when `h = q − q⁻¹`. -/
 theorem chi3_bor (q : R) (hq : q ≠ 0) : (q * (q - (q - q⁻¹))) ^ 3 = 1 := by
-  field_simp; ring
+  have e := mul_inv_cancel₀ hq
+  have h1 : q * (q - (q - q⁻¹)) = 1 := by linear_combination e
+  rw [h1, one_pow]
 
 /-- `ρ₍₂,₁₎(σ₀)`. -/
 def r21a (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -q⁻¹]
@@ -50,26 +52,42 @@ def r21b (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, 0; 1, q]
 
 theorem hecke_r21a (q : R) (hq : q ≠ 0) :
     r21a q * r21a q = (q - q⁻¹) • r21a q + 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21a, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21a, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
 theorem hecke_r21b (q : R) (hq : q ≠ 0) :
     r21b q * r21b q = (q - q⁻¹) • r21b q + 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21b, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21b, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
 theorem braid_r21 (q : R) (hq : q ≠ 0) :
     r21a q * r21b q * r21a q = r21b q * r21a q * r21b q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21a, r21b, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21a, r21b, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q - q⁻¹) * e
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+  · linear_combination (q + q⁻¹) * e
 
 /-- `σ₀σ₁⁻¹` in `ρ₍₂,₁₎`, multiplied out (`σ₁⁻¹ = σ₁ − h`). -/
 def r21step (q : R) : Matrix (Fin 2) (Fin 2) R := !![1 - q ^ 2, q⁻¹; -q⁻¹, -q⁻¹ ^ 2]
 
 theorem r21step_eq (q : R) (hq : q ≠ 0) :
     r21a q * (r21b q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R)) = r21step q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21a, r21b, r21step, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [r21a, r21b, r21step, Matrix.mul_apply, Fin.sum_univ_two, ← inv_pow]
+  · ring
+  · ring
 
 /-- `T = χ₍₃₎(β_Bor) + χ₍₂,₁₎(β_Bor)`, with `χ₍₃₎(β_Bor) = 1`. -/
 theorem T_eq_chi3_add_chi21 (q : R) (hq : q ≠ 0) :
@@ -80,8 +98,11 @@ theorem T_eq_chi3_add_chi21 (q : R) (hq : q ≠ 0) :
   simp only [r21step, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  simp only [div_eq_mul_inv, ← inv_pow]
+  · linear_combination (-(q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 - 3*q^4
+      + 3*q^2*q⁻¹^4 - 5*q^2*q⁻¹^2 + 3*q^2 - 3*q⁻¹^4 + 3*q⁻¹^2 - 2)) * e
 
 /-- Polynomial form of `T`. -/
 def Tpoly (q : R) : R := -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6
@@ -96,22 +117,29 @@ def qtrace (q t3 t1 tm1 tm3 : R) : R :=
 theorem qtrace_one (q : R) (hq : q ≠ 0) (hs : q + q⁻¹ ≠ 0) : qtrace q 1 3 3 1 = 1 := by
   unfold qtrace
   rw [div_eq_one_iff_eq (pow_ne_zero 3 hs)]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (-3*(q + q⁻¹)) * e
 
 /-- `σ₁`: traces `q` on `uuu`, `tr sPlus1 = h + q`, `tr sMinus1 = h + q`, `q` on `ddd`. -/
 theorem qtrace_sigma (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     qtrace q q (trace (sPlus1 q (q - q⁻¹))) (trace (sMinus1 q (q - q⁻¹))) q
       = q ^ 2 / (q + q⁻¹) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact div_ne_zero hq2 hq
   simp only [qtrace, sPlus1, sMinus1, Matrix.trace_fin_three, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
     Matrix.tail_cons]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have es := mul_inv_cancel₀ hs
+  simp only [div_eq_mul_inv, ← inv_pow, one_mul] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  have hS : S * (q ^ 2 + 1) = q := by linear_combination q * es - S * e
+  · linear_combination (-S*(q^6*S^2*q⁻¹^2 + q^5*S^2*q⁻¹ + 2*q^4*S^2*q⁻¹^2 + q^4*S^2 - q^4*q⁻¹^2
+      + 2*q^3*S^2*q⁻¹ - q^3*q⁻¹ + q^2*S^2*q⁻¹^2 + 2*q^2*S^2 - q^2 + q*S^2*q⁻¹ - S^2*q⁻¹^2)) * e
+      + (q^3*S*q⁻¹^3*(q^2*S + q + S)) * hS
 
 /-- Convention-D weights. -/
 def y3 (q : R) : R := 1 - 2 / (q + q⁻¹) ^ 2
@@ -120,21 +148,39 @@ def y21 (q : R) : R := 1 / (q + q⁻¹) ^ 2
 /-- On β_Bor (traces `1, T, T, 1`): the K-weighted sum is `y₃·1 + y₂₁·(T − 1)`. -/
 theorem qtrace_bor_weights (q T : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     qtrace q 1 T T 1 = y3 q * 1 + y21 q * (T - 1) := by
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have hs : q + q⁻¹ ≠ 0 := by
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+    rw [this]; exact div_ne_zero hq2 hq
   unfold qtrace y3 y21
-  rw [e]
-  field_simp
-  ring
+  have e := mul_inv_cancel₀ hq
+  have es := mul_inv_cancel₀ hs
+  simp only [div_eq_mul_inv, ← inv_pow, one_mul] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  have hS : S * (q ^ 2 + 1) = q := by linear_combination q * es - S * e
+  · linear_combination (-q^5*S^3*q⁻¹^2 - q^4*S^3*q⁻¹ - q^3*S^3*T*q⁻¹^2 - q^3*S^3 - q^2*S^3*T*q⁻¹
+      + q^2*S^2*T*q⁻¹^2 - 3*q^2*S^2*q⁻¹^2 + q^2*q⁻¹^2 - q*S^3*T*q⁻¹^2 - q*S^3*T
+      + q*S^2*T*q⁻¹ - 3*q*S^2*q⁻¹ + q*q⁻¹ - S^3*T*q⁻¹ + S^2*T - 3*S^2 + 1) * e + (q⁻¹^3*(q^4*S^2
+      + q^3*S + q^2*S^2*T - q^2*S^2 + q^2 + q*S + S^2)) * hS
 
 /-- The weights `(y₃, y₂₁, 0)` solve the Markov moment equations at `z = z_D`. -/
 theorem qtrace_weights_D_moments (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     y3 q + 2 * y21 q + 0 = 1 ∧
     q * y3 q + (q - q⁻¹) * y21 q + (-q⁻¹) * 0 = q ^ 2 / (q + q⁻¹) ∧
     q ^ 2 * y3 q + (-1) * y21 q + q⁻¹ ^ 2 * 0 = (q ^ 2 / (q + q⁻¹)) ^ 2 := by
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have hs : q + q⁻¹ ≠ 0 := by
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+    rw [this]; exact div_ne_zero hq2 hq
   unfold y3 y21
-  rw [e]
-  refine ⟨by field_simp; ring, by field_simp; ring, by field_simp; ring⟩
+  have e := mul_inv_cancel₀ hq
+  have es := mul_inv_cancel₀ hs
+  simp only [div_eq_mul_inv, ← inv_pow, one_mul] at es ⊢
+  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+  have hS : S * (q ^ 2 + 1) = q := by linear_combination q * es - S * e
+  refine ⟨by ring, ?_, ?_⟩
+  · linear_combination (-1 : R) * hS - S * es
+  · linear_combination (-(S * (q ^ 2 + 1) + q)) * hS
 
 /-- Any weights solving the moment equations at `z = z_D` are `(y₃, y₂₁, 0)`. -/
 theorem D_moments_force_weights (q a b c : R) (hq : q ≠ 0) (hs : q + q⁻¹ ≠ 0)

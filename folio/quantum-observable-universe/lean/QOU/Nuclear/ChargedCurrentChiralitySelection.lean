@@ -196,9 +196,11 @@ def diagNeg (q : F) : Matrix (Fin 4) (Fin 4) F :=
 
 theorem jimboPos_mul_jimboNeg (q : F) (hq : q ≠ 0) :
     jimboPos q * jimboNeg q = 1 := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [jimboPos, jimboNeg, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    field_simp
+    simp [jimboPos, jimboNeg, Matrix.mul_apply, Fin.sum_univ_four]
+  · linear_combination (1) * e
+  · linear_combination (1) * e
 
 /-- Strand-tracked positive crossing `P σ₅ = diag(q, 1, 1, q) + (q - q⁻¹)(E ⊗ F)`. -/
 theorem strandTracked_pos (q : F) :
@@ -353,11 +355,65 @@ theorem f2SignedBareNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
   simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
-  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
+  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+  have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
+    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
   rw [hd, ht]
-  field_simp [hq, hq1, hq2]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^4*(q ^ 2
+      + 1)⁻¹^4*(2 * q - 1)⁻¹*(2*q^24*q⁻¹^8*(q - 1)⁻¹ - 2*q^23*q⁻¹^8
+      + 2*q^23*q⁻¹^7*(q - 1)⁻¹ - 7*q^22*q⁻¹^8*(q - 1)⁻¹ - 2*q^22*q⁻¹^8 - 2*q^22*q⁻¹^7
+      + 2*q^22*q⁻¹^6*(q - 1)⁻¹
+      + 5*q^21*q⁻¹^8 - 7*q^21*q⁻¹^7*(q - 1)⁻¹ - 2*q^21*q⁻¹^7 - 2*q^21*q⁻¹^6
+      + 2*q^21*q⁻¹^5*(q - 1)⁻¹ + 11*q^20*q⁻¹^8*(q - 1)⁻¹ + 5*q^20*q⁻¹^8
+      + 5*q^20*q⁻¹^7 - 7*q^20*q⁻¹^6*(q - 1)⁻¹ - 2*q^20*q⁻¹^6 - 2*q^20*q⁻¹^5
+      + 2*q^20*q⁻¹^4*(q - 1)⁻¹ + q^20*q⁻¹^2*(q - 1)⁻¹ - 6*q^19*q⁻¹^8 + 11*q^19*q⁻¹^7*(q - 1)⁻¹
+      + 5*q^19*q⁻¹^7
+      + 5*q^19*q⁻¹^6 - 7*q^19*q⁻¹^5*(q - 1)⁻¹ - 2*q^19*q⁻¹^5 - 2*q^19*q⁻¹^4 - q^19*q⁻¹^3*(q
+      - 1)⁻¹ - 15*q^18*q⁻¹^8*(q - 1)⁻¹ - 6*q^18*q⁻¹^8 - 6*q^18*q⁻¹^7 + 11*q^18*q⁻¹^6*(q - 1)⁻¹
+      + 5*q^18*q⁻¹^6
+      + 5*q^18*q⁻¹^5 - 6*q^18*q⁻¹^4*(q - 1)⁻¹ - 2*q^18*q⁻¹^4 - 2*q^18*q⁻¹^3 - 4*q^18*q⁻¹^2*(q
+      - 1)⁻¹ + 9*q^17*q⁻¹^8 - 15*q^17*q⁻¹^7*(q - 1)⁻¹ - 6*q^17*q⁻¹^7 - 6*q^17*q⁻¹^6
+      + 11*q^17*q⁻¹^5*(q - 1)⁻¹ + 5*q^17*q⁻¹^5 + 5*q^17*q⁻¹^4
+      + 8*q^17*q⁻¹^3*(q - 1)⁻¹ - 2*q^17*q⁻¹^3 - 2*q^17*q⁻¹^2 + 11*q^16*q⁻¹^8*(q - 1)⁻¹
+      + 9*q^16*q⁻¹^8 + 9*q^16*q⁻¹^7 - 15*q^16*q⁻¹^6*(q - 1)⁻¹ - 6*q^16*q⁻¹^6 - 6*q^16*q⁻¹^5
+      + 6*q^16*q⁻¹^4*(q - 1)⁻¹ + 5*q^16*q⁻¹^4 + 5*q^16*q⁻¹^3
+      + 8*q^16*q⁻¹^2*(q - 1)⁻¹ - 2*q^16*q⁻¹^2 - 2*q^16*q⁻¹ - q^16*(q - 1)⁻¹ - 2*q^15*q⁻¹^8
+      + 11*q^15*q⁻¹^7*(q - 1)⁻¹ + 9*q^15*q⁻¹^7
+      + 9*q^15*q⁻¹^6 - 15*q^15*q⁻¹^5*(q - 1)⁻¹ - 6*q^15*q⁻¹^5 - 6*q^15*q⁻¹^4 - 20*q^15*q⁻¹^3*(q
+      - 1)⁻¹ + 5*q^15*q⁻¹^3 + 5*q^15*q⁻¹^2
+      + 2*q^15*q⁻¹*(q - 1)⁻¹ - 2*q^15*q⁻¹ - 2*q^15 - q^14*q⁻¹^8*(q - 1)⁻¹ - 2*q^14*q⁻¹^8
+      - 2*q^14*q⁻¹^7 + 11*q^14*q⁻¹^6*(q - 1)⁻¹ + 9*q^14*q⁻¹^6
+      + 9*q^14*q⁻¹^5 - 5*q^14*q⁻¹^4*(q - 1)⁻¹ - 6*q^14*q⁻¹^4 - 6*q^14*q⁻¹^3 - 9*q^14*q⁻¹^2*(q
+      - 1)⁻¹ + 5*q^14*q⁻¹^2 + 5*q^14*q⁻¹
+      + 2*q^14*(q - 1)⁻¹ - 2*q^14 - q^13*q⁻¹^8 - q^13*q⁻¹^7*(q - 1)⁻¹ - 2*q^13*q⁻¹^7
+      - 2*q^13*q⁻¹^6 + 11*q^13*q⁻¹^5*(q - 1)⁻¹ + 9*q^13*q⁻¹^5 + 9*q^13*q⁻¹^4
+      + 19*q^13*q⁻¹^3*(q - 1)⁻¹ - 6*q^13*q⁻¹^3 - 6*q^13*q⁻¹^2 - 6*q^13*q⁻¹*(q - 1)⁻¹ + 5*q^13*q⁻¹
+      + 5*q^13 - 4*q^12*q⁻¹^8*(q - 1)⁻¹ - q^12*q⁻¹^8 - q^12*q⁻¹^7 - q^12*q⁻¹^6*(q - 1)⁻¹
+      - 2*q^12*q⁻¹^6 - 2*q^12*q⁻¹^5 + q^12*q⁻¹^4*(q - 1)⁻¹ + 9*q^12*q⁻¹^4 + 9*q^12*q⁻¹^3
+      + 3*q^12*q⁻¹^2*(q - 1)⁻¹ - 6*q^12*q⁻¹^2 - 6*q^12*q⁻¹ + q^12*(q - 1)⁻¹ + 5*q^12
+      + 3*q^11*q⁻¹^8 - 4*q^11*q⁻¹^7*(q - 1)⁻¹ - q^11*q⁻¹^7 - q^11*q⁻¹^6 - q^11*q⁻¹^5*(q - 1)⁻¹
+      - 2*q^11*q⁻¹^5 - 2*q^11*q⁻¹^4 - 7*q^11*q⁻¹^3*(q - 1)⁻¹ + 9*q^11*q⁻¹^3 + 9*q^11*q⁻¹^2
+      + 3*q^11*q⁻¹*(q - 1)⁻¹ - 6*q^11*q⁻¹ - 6*q^11 + 4*q^10*q⁻¹^8*(q - 1)⁻¹ + 3*q^10*q⁻¹^8
+      + 3*q^10*q⁻¹^7 - 4*q^10*q⁻¹^6*(q - 1)⁻¹ - q^10*q⁻¹^6 - q^10*q⁻¹^5
+      + 3*q^10*q⁻¹^4*(q - 1)⁻¹ - 2*q^10*q⁻¹^4 - 2*q^10*q⁻¹^3 + 9*q^10*q⁻¹^2
+      + 9*q^10*q⁻¹ - 4*q^10*(q - 1)⁻¹ - 6*q^10 - q^9*q⁻¹^8 + 4*q^9*q⁻¹^7*(q - 1)⁻¹ + 3*q^9*q⁻¹^7
+      + 3*q^9*q⁻¹^6 - 4*q^9*q⁻¹^5*(q - 1)⁻¹ - q^9*q⁻¹^5 - q^9*q⁻¹^4 - 3*q^9*q⁻¹^3*(q - 1)⁻¹
+      - 2*q^9*q⁻¹^3 - 2*q^9*q⁻¹^2 + 9*q^9*q⁻¹
+      + 9*q^9 - q^8*q⁻¹^8*(q - 1)⁻¹ - q^8*q⁻¹^8 - q^8*q⁻¹^7 + 4*q^8*q⁻¹^6*(q - 1)⁻¹ + 3*q^8*q⁻¹^6
+      + 3*q^8*q⁻¹^5 - 2*q^8*q⁻¹^4*(q - 1)⁻¹ - q^8*q⁻¹^4 - q^8*q⁻¹^3 - q^8*q⁻¹^2*(q - 1)⁻¹
+      - 2*q^8*q⁻¹^2 - 2*q^8*q⁻¹ + 2*q^8*(q - 1)⁻¹
+      + 9*q^8 - q^7*q⁻¹^7*(q - 1)⁻¹ - q^7*q⁻¹^7 - q^7*q⁻¹^6 + 4*q^7*q⁻¹^5*(q - 1)⁻¹ + 3*q^7*q⁻¹^5
+      + 3*q^7*q⁻¹^4
+      + 5*q^7*q⁻¹^3*(q - 1)⁻¹ - q^7*q⁻¹^3 - q^7*q⁻¹^2 - q^7*q⁻¹*(q - 1)⁻¹ - 2*q^7*q⁻¹ - 2*q^7
+      - q^6*q⁻¹^6*(q - 1)⁻¹ - q^6*q⁻¹^6 - q^6*q⁻¹^5 + q^6*q⁻¹^4*(q - 1)⁻¹ + 3*q^6*q⁻¹^4
+      + 3*q^6*q⁻¹^3 - q^6*q⁻¹^2 - q^6*q⁻¹ - 2*q^6 - q^5*q⁻¹^5*(q - 1)⁻¹ - q^5*q⁻¹^5 - q^5*q⁻¹^4
+      - q^5*q⁻¹^3*(q - 1)⁻¹ + 3*q^5*q⁻¹^3 + 3*q^5*q⁻¹^2 - q^5*q⁻¹ - q^5 - q^4*q⁻¹^4 - q^4*q⁻¹^3
+      + 3*q^4*q⁻¹^2 + 3*q^4*q⁻¹ - q^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2 + 3*q^3*q⁻¹
+      + 3*q^3 - q^2*q⁻¹^2 - q^2*q⁻¹ + 3*q^2 - q*q⁻¹ - q - 1)) * (mul_inv_cancel₀ hq)
+      + (q^9*q⁻¹^13*(q ^ 2 + 1)⁻¹^4*(2 * q - 1)⁻¹*(q + 1)*(2*q^14 - 5*q^12 + 6*q^10 - 9*q^8
+      + 2*q^6 + q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq1)
 
 /-- **Signed linear `F2` on `bare_spectator + C2_neg` has negative classical limit `-5/8`.** -/
 theorem f2SignedBareNeg_one (h2 : (2 : F) ≠ 0) :
@@ -368,8 +424,9 @@ theorem f2SignedBareNeg_one (h2 : (2 : F) ≠ 0) :
   have h16 : (16 : F) ≠ 0 := by
     rw [show (16 : F) = 2 ^ 4 by norm_num]; exact pow_ne_zero 4 h2
   norm_num
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (5*(16*8⁻¹*16⁻¹ - 8⁻¹ + 2*16⁻¹)) * (mul_inv_cancel₀ h8)
+      + (-40*8⁻¹^2) * (mul_inv_cancel₀ h16)
 
 /-- **Exact closed form of signed linear `F2` on `pair_std + C2_neg`.** -/
 theorem f2SignedPairStdNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
@@ -385,11 +442,67 @@ theorem f2SignedPairStdNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
   simp only [Ring.inverse_eq_inv']
   simp only [qd2_eq]
-  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
+  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+  have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
+    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
   rw [hd, ht]
-  field_simp [hq, hq1, hq2]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^4*(q ^ 2
+      + 1)⁻¹^4*(2 * q - 1)⁻¹*(2*q^26*q⁻¹^8*(q - 1)⁻¹ - 2*q^25*q⁻¹^8
+      + 2*q^25*q⁻¹^7*(q - 1)⁻¹ - 6*q^24*q⁻¹^8*(q - 1)⁻¹ - 2*q^24*q⁻¹^8 - 2*q^24*q⁻¹^7
+      + 2*q^24*q⁻¹^6*(q - 1)⁻¹
+      + 4*q^23*q⁻¹^8 - 6*q^23*q⁻¹^7*(q - 1)⁻¹ - 2*q^23*q⁻¹^7 - 2*q^23*q⁻¹^6
+      + 2*q^23*q⁻¹^5*(q - 1)⁻¹ + 8*q^22*q⁻¹^8*(q - 1)⁻¹ + 4*q^22*q⁻¹^8
+      + 4*q^22*q⁻¹^7 - 6*q^22*q⁻¹^6*(q - 1)⁻¹ - 2*q^22*q⁻¹^6 - 2*q^22*q⁻¹^5
+      + 2*q^22*q⁻¹^4*(q - 1)⁻¹ + q^22*q⁻¹^2*(q - 1)⁻¹ - 4*q^21*q⁻¹^8 + 8*q^21*q⁻¹^7*(q - 1)⁻¹
+      + 4*q^21*q⁻¹^7
+      + 4*q^21*q⁻¹^6 - 6*q^21*q⁻¹^5*(q - 1)⁻¹ - 2*q^21*q⁻¹^5 - 2*q^21*q⁻¹^4 - q^21*q⁻¹^3*(q
+      - 1)⁻¹ - 10*q^20*q⁻¹^8*(q - 1)⁻¹ - 4*q^20*q⁻¹^8 - 4*q^20*q⁻¹^7 + 8*q^20*q⁻¹^6*(q - 1)⁻¹
+      + 4*q^20*q⁻¹^6
+      + 4*q^20*q⁻¹^5 - 5*q^20*q⁻¹^4*(q - 1)⁻¹ - 2*q^20*q⁻¹^4 - 2*q^20*q⁻¹^3 - 3*q^20*q⁻¹^2*(q
+      - 1)⁻¹ + 6*q^19*q⁻¹^8 - 10*q^19*q⁻¹^7*(q - 1)⁻¹ - 4*q^19*q⁻¹^7 - 4*q^19*q⁻¹^6
+      + 8*q^19*q⁻¹^5*(q - 1)⁻¹ + 4*q^19*q⁻¹^5 + 4*q^19*q⁻¹^4
+      + 6*q^19*q⁻¹^3*(q - 1)⁻¹ - 2*q^19*q⁻¹^3 - 2*q^19*q⁻¹^2 + 4*q^18*q⁻¹^8*(q - 1)⁻¹
+      + 6*q^18*q⁻¹^8 + 6*q^18*q⁻¹^7 - 10*q^18*q⁻¹^6*(q - 1)⁻¹ - 4*q^18*q⁻¹^6 - 4*q^18*q⁻¹^5
+      + 4*q^18*q⁻¹^4*(q - 1)⁻¹ + 4*q^18*q⁻¹^4 + 4*q^18*q⁻¹^3
+      + 4*q^18*q⁻¹^2*(q - 1)⁻¹ - 2*q^18*q⁻¹^2 - 2*q^18*q⁻¹ - q^18*(q - 1)⁻¹ + 2*q^17*q⁻¹^8
+      + 4*q^17*q⁻¹^7*(q - 1)⁻¹ + 6*q^17*q⁻¹^7
+      + 6*q^17*q⁻¹^6 - 10*q^17*q⁻¹^5*(q - 1)⁻¹ - 4*q^17*q⁻¹^5 - 4*q^17*q⁻¹^4 - 11*q^17*q⁻¹^3*(q
+      - 1)⁻¹ + 4*q^17*q⁻¹^3 + 4*q^17*q⁻¹^2 + 2*q^17*q⁻¹*(q - 1)⁻¹ - 2*q^17*q⁻¹ - 2*q^17
+      + 2*q^16*q⁻¹^8*(q - 1)⁻¹ + 2*q^16*q⁻¹^8 + 2*q^16*q⁻¹^7 + 4*q^16*q⁻¹^6*(q - 1)⁻¹
+      + 6*q^16*q⁻¹^6
+      + 6*q^16*q⁻¹^5 - 4*q^16*q⁻¹^4*(q - 1)⁻¹ - 4*q^16*q⁻¹^4 - 4*q^16*q⁻¹^3 - 2*q^16*q⁻¹^2*(q
+      - 1)⁻¹ + 4*q^16*q⁻¹^2 + 4*q^16*q⁻¹ + q^16*(q - 1)⁻¹ - 2*q^16 + 2*q^15*q⁻¹^7*(q - 1)⁻¹
+      + 2*q^15*q⁻¹^7 + 2*q^15*q⁻¹^6 + 4*q^15*q⁻¹^5*(q - 1)⁻¹ + 6*q^15*q⁻¹^5 + 6*q^15*q⁻¹^4
+      + 5*q^15*q⁻¹^3*(q - 1)⁻¹ - 4*q^15*q⁻¹^3 - 4*q^15*q⁻¹^2 - 5*q^15*q⁻¹*(q - 1)⁻¹ + 4*q^15*q⁻¹
+      + 4*q^15 + q^14*q⁻¹^8*(q - 1)⁻¹ + 2*q^14*q⁻¹^6*(q - 1)⁻¹ + 2*q^14*q⁻¹^6 + 2*q^14*q⁻¹^5
+      + 6*q^14*q⁻¹^4 + 6*q^14*q⁻¹^3 - q^14*q⁻¹^2*(q - 1)⁻¹ - 4*q^14*q⁻¹^2 - 4*q^14*q⁻¹
+      + 3*q^14*(q - 1)⁻¹ + 4*q^14 - q^13*q⁻¹^8 + q^13*q⁻¹^7*(q - 1)⁻¹ + 2*q^13*q⁻¹^5*(q - 1)⁻¹
+      + 2*q^13*q⁻¹^5 + 2*q^13*q⁻¹^4 - 2*q^13*q⁻¹^3*(q - 1)⁻¹ + 6*q^13*q⁻¹^3 + 6*q^13*q⁻¹^2
+      + q^13*q⁻¹*(q - 1)⁻¹ - 4*q^13*q⁻¹ - 4*q^13 - 4*q^12*q⁻¹^8*(q - 1)⁻¹ - q^12*q⁻¹^8
+      - q^12*q⁻¹^7 + q^12*q⁻¹^6*(q - 1)⁻¹ + 3*q^12*q⁻¹^4*(q - 1)⁻¹ + 2*q^12*q⁻¹^4
+      + 2*q^12*q⁻¹^3 - 3*q^12*q⁻¹^2*(q - 1)⁻¹ + 6*q^12*q⁻¹^2
+      + 6*q^12*q⁻¹ - 4*q^12*(q - 1)⁻¹ - 4*q^12
+      + 3*q^11*q⁻¹^8 - 4*q^11*q⁻¹^7*(q - 1)⁻¹ - q^11*q⁻¹^7 - q^11*q⁻¹^6 + q^11*q⁻¹^5*(q - 1)⁻¹
+      + 6*q^11*q⁻¹^3*(q - 1)⁻¹ + 2*q^11*q⁻¹^3 + 2*q^11*q⁻¹^2 + 6*q^11*q⁻¹ + 6*q^11
+      + 4*q^10*q⁻¹^8*(q - 1)⁻¹ + 3*q^10*q⁻¹^8
+      + 3*q^10*q⁻¹^7 - 4*q^10*q⁻¹^6*(q - 1)⁻¹ - q^10*q⁻¹^6 - q^10*q⁻¹^5 + 6*q^10*q⁻¹^2*(q - 1)⁻¹
+      + 2*q^10*q⁻¹^2 + 2*q^10*q⁻¹ + 6*q^10 - q^9*q⁻¹^8 + 4*q^9*q⁻¹^7*(q - 1)⁻¹ + 3*q^9*q⁻¹^7
+      + 3*q^9*q⁻¹^6 - 4*q^9*q⁻¹^5*(q - 1)⁻¹ - q^9*q⁻¹^5 - q^9*q⁻¹^4 - 8*q^9*q⁻¹^3*(q - 1)⁻¹
+      + q^9*q⁻¹*(q - 1)⁻¹ + 2*q^9*q⁻¹ + 2*q^9 - q^8*q⁻¹^8*(q - 1)⁻¹ - q^8*q⁻¹^8 - q^8*q⁻¹^7
+      + 4*q^8*q⁻¹^6*(q - 1)⁻¹ + 3*q^8*q⁻¹^6
+      + 3*q^8*q⁻¹^5 - q^8*q⁻¹^4*(q - 1)⁻¹ - q^8*q⁻¹^4 - q^8*q⁻¹^3 - 5*q^8*q⁻¹^2*(q - 1)⁻¹
+      + q^8*(q - 1)⁻¹ + 2*q^8 - q^7*q⁻¹^7*(q - 1)⁻¹ - q^7*q⁻¹^7 - q^7*q⁻¹^6
+      + 4*q^7*q⁻¹^5*(q - 1)⁻¹ + 3*q^7*q⁻¹^5 + 3*q^7*q⁻¹^4
+      + 6*q^7*q⁻¹^3*(q - 1)⁻¹ - q^7*q⁻¹^3 - q^7*q⁻¹^2 - q^7*q⁻¹*(q - 1)⁻¹ - q^6*q⁻¹^6*(q - 1)⁻¹
+      - q^6*q⁻¹^6 - q^6*q⁻¹^5 + q^6*q⁻¹^4*(q - 1)⁻¹ + 3*q^6*q⁻¹^4 + 3*q^6*q⁻¹^3
+      + q^6*q⁻¹^2*(q - 1)⁻¹ - q^6*q⁻¹^2 - q^6*q⁻¹ - q^5*q⁻¹^5*(q - 1)⁻¹ - q^5*q⁻¹^5 - q^5*q⁻¹^4
+      - q^5*q⁻¹^3*(q - 1)⁻¹ + 3*q^5*q⁻¹^3 + 3*q^5*q⁻¹^2 - q^5*q⁻¹ - q^5 - q^4*q⁻¹^4 - q^4*q⁻¹^3
+      + 3*q^4*q⁻¹^2 + 3*q^4*q⁻¹ - q^4 - q^3*q⁻¹^3 - q^3*q⁻¹^2 + 3*q^3*q⁻¹
+      + 3*q^3 - q^2*q⁻¹^2 - q^2*q⁻¹ + 3*q^2 - q*q⁻¹ - q - 1)) * (mul_inv_cancel₀ hq)
+      + (q^9*q⁻¹^13*(q ^ 2 + 1)⁻¹^4*(2 * q - 1)⁻¹*(q + 1)*(2*q^16 - 4*q^14
+      + 4*q^12 - 6*q^10 - 2*q^8 + q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq1)
 
 /-- **Signed linear `F2` on `pair_std + C2_neg` has negative classical limit `-7/8`.** -/
 theorem f2SignedPairStdNeg_one (h2 : (2 : F) ≠ 0) :
@@ -400,8 +513,9 @@ theorem f2SignedPairStdNeg_one (h2 : (2 : F) ≠ 0) :
   have h16 : (16 : F) ≠ 0 := by
     rw [show (16 : F) = 2 ^ 4 by norm_num]; exact pow_ne_zero 4 h2
   norm_num
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (7*(16*8⁻¹*16⁻¹ - 8⁻¹ + 2*16⁻¹)) * (mul_inv_cancel₀ h8)
+      + (-56*8⁻¹^2) * (mul_inv_cancel₀ h16)
 
 /-- **Plain trace ratio on `bare_spectator + C2_neg`:** equals `1` at `q = 1` with first-order
 factorization `plainRatioBareNeg q - 1 = -q²(q - 1)(q + 1) * (...)` whose `q = 1` slope is `-4/3`
@@ -409,7 +523,8 @@ factorization `plainRatioBareNeg q - 1 = -q²(q - 1)(q + 1) * (...)` whose `q = 
 theorem plainRatioBareNeg_one (h3 : (3 : F) ≠ 0) : plainRatioBareNeg (1 : F) = 1 := by
   unfold plainRatioBareNeg
   norm_num
-  field_simp [h3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ h3)
 
 theorem plainRatioBareNeg_sub_one_factor (q : F)
     (hden : q ^ 14 - 3 * q ^ 12 + 5 * q ^ 10 - 8 * q ^ 8 + 4 * q ^ 6 - q ^ 4 - 2 * q ^ 2 + 1 ≠ 0) :
@@ -420,7 +535,8 @@ theorem plainRatioBareNeg_sub_one_factor (q : F)
   unfold plainRatioBareNeg
   generalize hD :
       q ^ 14 - 3 * q ^ 12 + 5 * q ^ 10 - 8 * q ^ 8 + 4 * q ^ 6 - q ^ 4 - 2 * q ^ 2 + 1 = D at hden ⊢
-  field_simp [hden]
+  rw [div_sub_one hden]
+  congr 1
   subst hD
   ring
 
@@ -466,10 +582,13 @@ theorem qTraceDiff_adj_connected_eq (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 
   unfold qTraceDiffV3
   rw [hconnN, trace_QAdjn_borromeanV3_connected q hq.isUnit, trace_QAdjp_borromeanV3 q hq.isUnit]
   simp only [qd2_eq, Ring.inverse_eq_inv']
-  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
   rw [hd]
-  field_simp [hq, hq2]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹^4*(q ^ 2 + 1)⁻¹^3*(q - 1)^4*(q + 1)^4*(2*q^7*q⁻¹ + 2*q^6*q⁻¹^2
+      + 2*q^6 + 4*q^5*q⁻¹ - q^4*q⁻¹^2 + 4*q^4 + q^3*q⁻¹ + 2*q^2*q⁻¹^2 + q^2 + 2*q*q⁻¹
+      + 2)) * (mul_inv_cancel₀ hq)
 
 /-- Pointlike `SU(6)` magnetic dipole squared difference `(μ_n / μ_p)² - 1 = (-2/3)² - 1 = -5/9`. -/
 def su6DipoleSqDiffRatio : F := (-2 / 3 : F) ^ 2 - 1
@@ -478,7 +597,9 @@ theorem su6DipoleSqDiffRatio_eq (h3 : (3 : F) ≠ 0) :
     (su6DipoleSqDiffRatio : F) = -5 / 9 := by
   have h9 : (9 : F) = 3 * 3 := by ring
   unfold su6DipoleSqDiffRatio
-  rw [h9]; field_simp [h3]; ring
+  rw [h9]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (3*3⁻¹ + 1) * (mul_inv_cancel₀ h3)
 
 /-- Constituent `SU(6)` `56`-plet Breit–Fermi spin-spin matrix element `-∑_{i<j} q_i q_j (σ_i · σ_j)`
 on the proton (`uud`: like-pair `S=1` gives `+1`, two `ud` pairs give `-4` total). -/
@@ -489,18 +610,22 @@ def su6BreitFermiNeutron : F := -((-1 / 3 : F) ^ 2 * 1 + (2 / 3 : F) * (-1 / 3 :
 
 theorem su6BreitFermiProton_eq (h3 : (3 : F) ≠ 0) :
     (su6BreitFermiProton : F) = -4 / 3 := by
-  unfold su6BreitFermiProton; field_simp [h3]; ring
+  unfold su6BreitFermiProton
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*3⁻¹) * (mul_inv_cancel₀ h3)
 
 theorem su6BreitFermiNeutron_eq (h3 : (3 : F) ≠ 0) :
     (su6BreitFermiNeutron : F) = -1 := by
-  unfold su6BreitFermiNeutron; field_simp [h3]; ring
+  unfold su6BreitFermiNeutron
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-3*3⁻¹ - 1) * (mul_inv_cancel₀ h3)
 
 /-- **Positive `(n - p)` sign of constituent magnetic hyperfine (`+1/3`) and exact `k = 0`
 cancellation against static electric `Q_pair(n - p) = -1/3`.** -/
 theorem su6BreitFermi_np_diff_eq (h3 : (3 : F) ≠ 0) :
     (su6BreitFermiNeutron : F) - su6BreitFermiProton = 1 / 3 := by
   rw [su6BreitFermiNeutron_eq h3, su6BreitFermiProton_eq h3]
-  field_simp [h3]; ring
+  linear_combination mul_inv_cancel₀ h3
 
 theorem breitFermi_add_static_QPair_eq_zero (h3 : (3 : F) ≠ 0) :
     ((su6BreitFermiNeutron : F) - su6BreitFermiProton) + (-1 / 3 : F) = 0 := by
