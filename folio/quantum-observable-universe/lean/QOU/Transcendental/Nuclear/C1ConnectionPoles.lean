@@ -250,7 +250,7 @@ theorem summable_qThetaTerm (P w : ℝ) (hP : 1 < P) (hw : w ≠ 0) :
     rw [hexp, hCdef, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have habs : ((n.natAbs : ℝ)) = |(n : ℝ)| := by
-      rw [Int.cast_natAbs]; simp
+      rw [Nat.cast_natAbs]; simp
     rw [habs]
     have h1 : M * (n : ℝ) - L * (n : ℝ) ≤ |M - L| * |(n : ℝ)| := by
       calc M * (n : ℝ) - L * (n : ℝ) = (M - L) * (n : ℝ) := by ring

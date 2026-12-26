@@ -53,8 +53,7 @@ theorem hasDerivAt_Lob_deriv2 {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
     HasDerivAt (fun s => -(Real.cos s / Real.sin s)) (1 / Real.sin t ^ 2) t := by
   have h := (MathlibExt.hasDerivAt_cos_div_sin
     (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hπ))).neg
-  convert h using 1
-  ring
+  exact h.congr_deriv (by ring)
 
 /-! ## Part 2 — Taylor to second order about any interior point -/
 

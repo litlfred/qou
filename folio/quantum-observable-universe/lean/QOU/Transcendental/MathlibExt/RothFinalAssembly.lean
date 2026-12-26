@@ -98,7 +98,7 @@ theorem height_le_mul_den {κ : ℚ} {B : ℝ} (hB : 1 ≤ B) (hκ : |((κ : ℚ
     rw [habs, div_le_iff₀ hden] at hκ
     linarith
   have hnat : ((κ.num.natAbs : ℕ) : ℝ) = |(κ.num : ℝ)| := by
-    rw [Int.cast_natAbs, Int.cast_abs]
+    rw [Nat.cast_natAbs, Int.cast_abs]
   rw [Nat.cast_max]
   refine max_le ?_ ?_
   · rw [hnat]; exact hnum
@@ -892,7 +892,7 @@ theorem not_approximable_of_isAlgebraic {x : ℝ} (hx : IsAlgebraic ℚ x) {ε :
   have hxZ : IsAlgebraic ℤ x := (IsFractionRing.isAlgebraic_iff ℤ ℚ ℝ).mpr hx
   obtain ⟨c, hc0, hcint⟩ := hxZ.exists_integral_multiple
   have hn : 0 < c.natAbs := Int.natAbs_pos.mpr hc0
-  have hcast : ((c.natAbs : ℕ) : ℝ) = |(c : ℝ)| := by rw [Int.cast_natAbs, Int.cast_abs]
+  have hcast : ((c.natAbs : ℕ) : ℝ) = |(c : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
   have hyint : IsIntegral ℤ (((c.natAbs : ℕ) : ℝ) * x) := by
     rw [hcast]
     rcases abs_choice (c : ℝ) with h | h
