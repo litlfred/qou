@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fukuma-hosono-kawai1994",
+  "type": "article-journal",
+  "title": "Lattice topological field theory in two dimensions",
+  "author": [
+    {
+      "family": "Fukuma",
+      "given": "Masafumi"
+    },
+    {
+      "family": "Hosono",
+      "given": "Shinobu"
+    },
+    {
+      "family": "Kawai",
+      "given": "Hikaru"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "volume": "161",
+  "page": "157-175",
+  "DOI": "10.1007/BF02099416",
+  "URL": "https://doi.org/10.1007/BF02099416"
+}

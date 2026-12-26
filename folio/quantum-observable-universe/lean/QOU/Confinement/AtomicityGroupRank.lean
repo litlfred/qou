@@ -5,12 +5,22 @@ import Mathlib.Tactic
 # Atomicity — the GROUP-rank premise `rank G = rank Lie(G)` (conditional scaffold)
 
 **This file is a CONDITIONAL SCAFFOLD, not a closure of `rank G = rank Lie(G)`.**
-It sets up the *target API* for the standard structural theorem
+It sets up the *target API* for the structural statement
 
   `rank G = rank Lie(G)`   (algebraic-group rank = Lie-algebra rank),
 
-which is **absent from Mathlib** and which this file does **not** prove. The theorem
-is a genuine major result (its proof runs through maximal tori of an algebraic group,
+which is **absent from Mathlib** and which this file does **not** prove in general.
+
+**It is not true for every algebraic group.** It holds for a connected reductive group over
+an algebraically closed field of characteristic zero, where a Cartan subalgebra of `Lie(G)`
+is the Lie algebra of a maximal torus. It fails in two ways:
+* **Without reductivity.** The additive group `𝔾ₐ` has rank `0` (no nontrivial torus), but
+  `Lie(𝔾ₐ)` is abelian of dimension one, so its Lie rank is `1`.
+* **In small characteristic.** In characteristic two, `𝔰𝔩₂` is nilpotent (`[h, e] = [h, f] = 0`,
+  `[e, f] = h`), so its rank is `3`, while `SL₂` has rank `1`.
+
+So the class below is a premise to be proved group by group, never a general theorem. In the
+reductive case it is a genuine major result (its proof runs through maximal tori of an algebraic group,
 the Lie functor, and the identification of a maximal torus with a Cartan subalgebra of
 the Lie algebra — see the survey below). Here we (1) axiomatize it as a §3b-cond
 conditional class carrying the *real* equality as its field, provide **no** instance,
@@ -63,7 +73,8 @@ downstream implication. It does **not** construct algebraic-group rank theory.
 -- Ref: [leitner2026] conj:binding-manybody-eq-jet-filtration (atomicity); def:tannaka-dual
 -- Ref: [leitner2026] rank G = rank Lie(G): Milne, *Algebraic Groups*, CUP 2017, §17
 --       (maximal tori); Springer, *Linear Algebraic Groups*, 2nd ed., §6–§7 (tori,
---       Cartan subgroups, and their Lie algebras) — standard, not in Mathlib.
+--       Cartan subgroups, and their Lie algebras) — the connected reductive case,
+--       characteristic zero; not in Mathlib.
 -/
 
 namespace QOU.Atomicity
@@ -91,9 +102,11 @@ class AlgebraicGroupRank (G : Type*) where
 def groupRank (G : Type*) [AlgebraicGroupRank G] : ℕ :=
   AlgebraicGroupRank.groupRank G
 
-/-- **Conditional class (§3b-cond): `rank G = rank Lie(G)`.** This is the standard
-structural theorem identifying the rank of an algebraic group `G` with the rank of its
-Lie algebra `L = Lie(G)`, **absent from Mathlib** (see the survey above). We axiomatize
+/-- **Conditional class (§3b-cond): `rank G = rank Lie(G)`.** The structural statement
+identifying the rank of an algebraic group `G` with the rank of its Lie algebra `L = Lie(G)`.
+It holds for connected reductive `G` in characteristic zero and is **false in general**: it
+fails for `𝔾ₐ` (rank `0`, Lie rank `1`) and for `SL₂` in characteristic two (rank `1`, Lie
+rank `3`). The general reductive theory is **absent from Mathlib** (see the survey above). We axiomatize
 it as a `Prop`-valued class whose single field is the **genuine equality**
 `groupRank G = LieAlgebra.rank R L` — *not* `True`, and *not* the block's own conclusion.
 
@@ -103,10 +116,18 @@ must actually *prove* that the group's maximal-torus dimension equals the Lie-al
 generic-`ad`-nullity — the whole content of the theorem. Establishing that in general
 requires the maximal-torus / Lie-functor theory Mathlib lacks.
 
-**Instances (Dec 19 2026):** `RankGroupLieEnd` proves this class, over `Module.End`, for
-`SL(V)` and for the isometry group of a nondegenerate `±`-symmetric form with a hyperbolic
-basis (`Sp₂ₗ`, split `SO₂ₗ`), in characteristic zero (rank datum = dimension of the Lie
-algebra of the torus diagonal in a chosen basis). For other groups it stays an
+**Instances, with their hypotheses.** Over `Module.End`, with rank datum the dimension of the
+Lie algebra of the torus diagonal in a chosen basis, the class is proved for these split
+reductive groups:
+* `SL(V)`: `RankGroupLieEnd.rankGroupEqRankLie_sl_of_card`;
+* `Sp₂ₗ` and the split `SO₂ₗ` (a nondegenerate `±`-symmetric form with a hyperbolic basis):
+  `RankGroupLieEnd.rankGroupEqRankLie_isom_of_card`;
+* the split `SO₂ₗ₊₁` (a split symmetric form of odd dimension):
+  `SkewAdjointRankOdd.rankGroupEqRankLie_odd_of_card`.
+
+Each holds over any field `K` with `2 ≠ 0` and at least `(dim V)² + dim V` elements, which
+covers every infinite field (`*_of_infinite`) and characteristic zero (the unsuffixed names).
+`2 ≠ 0` cannot be dropped: see `SL₂` above. For other groups it stays an
 **OPEN PREMISE — no general instance is provided.** Per the anti-laundering rule
 (`AGENTS.md §"Axiomatization is NOT a Proof"`), writing this class does **not** prove
 `rank G = rank Lie(G)`; the theorem remains mathematically open in this corpus. Any
