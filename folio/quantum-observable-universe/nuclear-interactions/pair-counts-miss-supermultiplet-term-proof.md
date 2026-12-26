@@ -1,0 +1,3 @@
+*(a)* We have $2(Z^2 + N^2) = A^2 + t^2$ and $4ZN = A^2 - t^2$. So $2E = a(A^2 + t^2) - 2aA + b(A^2 - t^2)$.
+
+*(b)* For even $t$ the value $t = 0$ gives $\alpha = 0$. The values $t = 2$ and $t = 4$ give $4\beta = 20\kappa$ and $16\beta = 48\kappa$. So $80\kappa = 48\kappa$, and $\kappa = 0$ and $\beta = 0$. For odd $t$ the values $1, 3, 5$ give $\alpha + \beta = 9\kappa$, $\alpha + 9\beta = 33\kappa$ and $\alpha + 25\beta = 65\kappa$. The differences are $8\beta = 24\kappa$ and $16\beta = 32\kappa$. So $48\kappa = 32\kappa$, and all three numbers are $0$. Only three values of $t$ are used, so it is enough to have the equation for $t \le 4$ or for $t \le 5$. $\square$
