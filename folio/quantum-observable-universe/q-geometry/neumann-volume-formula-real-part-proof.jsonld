@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-neumann-volume-formula-real-part",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:neumann-volume-formula-real-part",
+  "kind": "proof",
+  "title": "Proof: the real part of Neumann's volume formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-neumann-volume-formula-real-part",
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "cites": [
+    "references/neumann-cspaper",
+    "references/neumann-zagier1985"
+  ],
+  "text": "neumann-volume-formula-real-part-proof.md",
+  "provenance": "authored"
+}

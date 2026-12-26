@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-l6a4-volume-maximum-regular-octahedron",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:l6a4-volume-maximum-regular-octahedron",
+  "kind": "proposition",
+  "title": "On the Borromean-rings angle polytope the regular-octahedron point is the unique maximiser of the Lobachevsky volume",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-l6a4-angle-structure-symmetric-point"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-l6a4-volume-maximum-regular-octahedron"
+  ],
+  "cites": [
+    "references/rivin1994",
+    "references/futer-gueritaud-angled"
+  ],
+  "tags": [
+    "angle-structures",
+    "borromean-rings",
+    "ideal-octahedron",
+    "lobachevsky",
+    "volume-maximisation",
+    "rivin-concavity"
+  ],
+  "leanRef": "qou:QOU.Knot.L6a4VolumeMaximum.vol_lt_regularOctahedron",
+  "text": "l6a4-volume-maximum-regular-octahedron.md",
+  "provenance": "authored"
+}

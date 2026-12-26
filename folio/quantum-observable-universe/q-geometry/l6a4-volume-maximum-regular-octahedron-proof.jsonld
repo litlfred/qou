@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-l6a4-volume-maximum-regular-octahedron",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:l6a4-volume-maximum-regular-octahedron",
+  "kind": "proof",
+  "title": "Proof: the regular-octahedron point is the unique maximiser of the L6a4 volume",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-l6a4-volume-maximum-regular-octahedron",
+    "papers/quantum-observable-universe/blocks/prop-l6a4-angle-structure-symmetric-point",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron"
+  ],
+  "text": "l6a4-volume-maximum-regular-octahedron-proof.md",
+  "provenance": "authored"
+}

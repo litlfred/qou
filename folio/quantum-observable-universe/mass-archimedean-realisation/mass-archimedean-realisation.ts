@@ -275,6 +275,8 @@ export default chapter({
         "one-loop-prefactor-provenance",
         "one-loop-prefactor-provenance-proof",
         "one-loop-prefactor-provenance-context",
+        "two-bridge-collapsed-triangulation-complement",
+        "two-bridge-collapsed-triangulation-complement-proof",
         "two-bridge-one-loop-torsion",
         "two-bridge-one-loop-torsion-proof",
         "stokes-dt-bps-bridge",

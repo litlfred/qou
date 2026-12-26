@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twist-family-volume-quadratic-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twist-family-volume-quadratic-law",
+  "kind": "proposition",
+  "title": "Quadratic law for the Bloch–Wigner volume along the Whitehead deformation curve: $\\lvert V(x) - V(0) + \\lvert x\\rvert^2 \\rvert \\le 16 \\lvert x \\rvert^4$ for $\\lvert x \\rvert \\le 1/4$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twist-family-volume-quadratic-law"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/thurston1978",
+    "references/rolfsen"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "bloch-wigner",
+    "dilogarithm",
+    "twist-knots",
+    "neumann-zagier",
+    "dehn-filling"
+  ],
+  "leanRef": "qou:QOU.Transcendental.TwistFillingNZ.volume_quadratic_bound",
+  "text": "twist-family-volume-quadratic-law.md",
+  "provenance": "authored"
+}
