@@ -136,6 +136,35 @@ theorem c1_isoformal_toNat_zero (r μ : Fin 1 → ℤ) :
 
 /-! ### Part 2 — the scope-(b) sub-exclusion: single-slope local Stokes CANNOT lift. -/
 
+/-- **Ring form of Part 2:** over any strict ordered commutative ring, a zero-dimensional
+local-Stokes amplitude cannot lift the even-face correction (`crossTermR`,
+`evenFaceCorrectionR`). -/
+theorem pureIsoclinic_local_stokes_cannot_liftR {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R) (hd : d = 0)
+    (hsa : evenFaceCorrectionR A (crossTermR B Csa D) ≤ 1) :
+    ¬ (1 < evenFaceCorrectionR A (crossTermR B (Csa + stokesAmplitude d coeff v) D)) := by
+  intro hlift
+  exact amplitude_nonzeroR A B D Csa (stokesAmplitude d coeff v) hsa hlift
+    (stokesAmplitude_eq_zero_of_dim_zero coeff v hd)
+
+/-- **Ring form of Part 3:** a local-Stokes lift forces positive isoformal dimension, over any
+strict ordered commutative ring. -/
+theorem local_stokes_lift_forces_positive_dimR {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R)
+    (hsa : evenFaceCorrectionR A (crossTermR B Csa D) ≤ 1)
+    (hlift : 1 < evenFaceCorrectionR A (crossTermR B (Csa + stokesAmplitude d coeff v) D)) :
+    1 ≤ d := by
+  rcases Nat.eq_zero_or_pos d with h0 | hpos
+  · exact absurd hlift (pureIsoclinic_local_stokes_cannot_liftR A B D Csa coeff v h0 hsa)
+  · exact hpos
+
+section FieldForm
+
+/-! Field forms of Parts 2–3, corollaries of the ring forms through `crossTerm_eq_R` and
+`evenFaceCorrection_eq_R`. -/
+
+variable {R : Type*} [Field R]
+
 /-- **A single-slope module's local Stokes data cannot produce the A=3 lift (sorry-free).**
     Composing Part 1 with `A3AntiSelfAdjointLift.amplitude_nonzero` (a genuine lift forces
     `E ≠ 0`): if the local-Stokes amplitude is drawn from a zero-dimensional isoformal
@@ -147,13 +176,12 @@ theorem c1_isoformal_toNat_zero (r μ : Fin 1 → ℤ) :
     What is excluded is *the local Stokes datum of a single-slope carrier as a source of the
     lift* — not resurgence's role in the magnitude generally, and not the ±i discontinuity's
     existence (proved elsewhere). -/
-theorem pureIsoclinic_local_stokes_cannot_lift {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R) (hd : d = 0)
+theorem pureIsoclinic_local_stokes_cannot_lift [LinearOrder R] [IsStrictOrderedRing R]
+    {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R) (hd : d = 0)
     (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1) :
     ¬ (1 < evenFaceCorrection A (crossTerm B (Csa + stokesAmplitude d coeff v) D)) := by
-  intro hlift
-  exact amplitude_nonzero A B D Csa (stokesAmplitude d coeff v) hsa hlift
-    (stokesAmplitude_eq_zero_of_dim_zero coeff v hd)
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa ⊢
+  exact pureIsoclinic_local_stokes_cannot_liftR A B D Csa coeff v hd hsa
 
 /-! ### Part 3 — the dichotomy: a local-Stokes lift FORCES ≥ 2 distinct slopes. -/
 
@@ -161,14 +189,15 @@ theorem pureIsoclinic_local_stokes_cannot_lift {R : Type*} [Field R] [LinearOrde
     of Part 2: if the local-Stokes amplitude produces a genuine lift `> 1`, the moduli
     dimension is `≥ 1`, i.e. the carrier module has ≥ 2 distinct Newton slopes.  A pure
     isoclinic carrier (like C1's `∞`) is thereby excluded as the source of the lift. -/
-theorem local_stokes_lift_forces_positive_dim {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R)
+theorem local_stokes_lift_forces_positive_dim [LinearOrder R] [IsStrictOrderedRing R]
+    {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R)
     (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1)
     (hlift : 1 < evenFaceCorrection A (crossTerm B (Csa + stokesAmplitude d coeff v) D)) :
     1 ≤ d := by
-  rcases Nat.eq_zero_or_pos d with h0 | hpos
-  · exact absurd hlift (pureIsoclinic_local_stokes_cannot_lift A B D Csa coeff v h0 hsa)
-  · exact hpos
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa hlift
+  exact local_stokes_lift_forces_positive_dimR A B D Csa coeff v hsa hlift
+
+end FieldForm
 
 /-! ### Part 4 — even in the multi-slope branch, local data does NOT pin `E`. -/
 

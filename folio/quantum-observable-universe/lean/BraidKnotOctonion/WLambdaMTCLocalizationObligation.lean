@@ -43,8 +43,12 @@ defect cubic `144·C(n) = −n(n−1)(2n−13)` in
 [`WLambdaDefectClosedForm.lean`](WLambdaDefectClosedForm.lean)) are already Lean-proved, so they are
 genuine consistency obligations, not vacuous.
 
-**Base ring.** Generic `{R : Type*} [Field R]` (§7c): the measure identity `d_q²/D²` and both
-necessary conditions are pure field algebra — no ordering, no `Real.sqrt`, no `q₀`. The
+**Base ring.** Generic `{R : Type*} [CommRing R]` (§7c; owner card
+cmsg_01CLiYvjTLE97k3bqmy2GDQM4xDJbaK6LpYSEf6ijmgE7u, "Restate over a ring"): `D²` is a unit
+(`globalDim_unit`) and the measure is `d_q² · D⁻²` with `Ring.inverse`, so both necessary
+conditions are pure ring algebra — no ordering, no `Real.sqrt`, no `q₀`. Over a field the class is
+the original division form: `BeasleyWittenLocalization.ofField` builds it from `D² ≠ 0` and
+`loc = d_q²/D²`, and `BeasleyWittenLocalization.globalDim_ne` / `.loc_matches` give those back. The
 archimedean specialisation (`R := ℝ`, evaluating `d_q` at the substrate `q₀`) lives downstream and
 is not needed for the obligation. No fit; the geometric side must *derive* the algebraically-fixed
 `τ`, never tune to it.
@@ -71,7 +75,7 @@ owner-gated gauge datum on `S³/2I` must deliver; it is **not** constructed here
 The two structural inputs `conj_mem` (blocks closed under transpose) and `qDim_conj` (the
 corpus-proved `d_q(λ′) = d_q(λ)`) are established facts, not the conclusions; `globalDim_ne` is
 `D² ≠ 0`. -/
-class BeasleyWittenLocalization (R : Type*) [Field R] where
+class BeasleyWittenLocalization (R : Type*) [CommRing R] where
   /-- Partition index for `λ ⊢ n`. -/
   Part : Type*
   /-- The finite set of Hecke partition blocks `λ ⊢ n`. -/
@@ -85,32 +89,69 @@ class BeasleyWittenLocalization (R : Type*) [Field R] where
   /-- **Corpus-proved input** `d_q(λ′) = d_q(λ)` (`KeystoneC2QDimTranspose.qDim_conj`,
   sorry-free) — carried abstractly here (Mathlib-only module). -/
   qDim_conj : ∀ p ∈ parts, qDim (conj p) = qDim p
-  /-- The global quantum dimension `D² = Σ_λ d_q(λ)²` is nonzero. -/
-  globalDim_ne : (∑ p ∈ parts, qDim p ^ 2) ≠ 0
+  /-- The global quantum dimension `D² = Σ_λ d_q(λ)²` is a unit (nonzero, over a field). -/
+  globalDim_unit : IsUnit (∑ p ∈ parts, qDim p ^ 2)
   /-- The Beasley–Witten / RT localization weight on the blocks (the gauge-theory side). -/
   loc : Part → R
   /-- **THE MTC-MATCHING OBLIGATION (residual i).** The localization equals our category's
   Plancherel measure `d_q(λ)² / D²`. The single unproved field — what the owner-gated gauge datum
   must deliver. -/
-  loc_matches : ∀ p ∈ parts, loc p = qDim p ^ 2 / (∑ m ∈ parts, qDim m ^ 2)
+  loc_matches_mul_inverse :
+    ∀ p ∈ parts, loc p = qDim p ^ 2 * Ring.inverse (∑ m ∈ parts, qDim m ^ 2)
 
-variable {R : Type*} [Field R] [h : BeasleyWittenLocalization R]
+section FieldForm
+
+/-! ### Field form: over a field the class is the division form `loc = d_q²/D²`, `D² ≠ 0` -/
+
+variable {R : Type*} [Field R]
+
+/-- Build the class from the field-form data (`D² ≠ 0`, `loc = d_q²/D²`). -/
+def BeasleyWittenLocalization.ofField {Part : Type*} (parts : Finset Part) (conj : Part → Part)
+    (conj_mem : ∀ p ∈ parts, conj p ∈ parts) (qDim : Part → R)
+    (qDim_conj : ∀ p ∈ parts, qDim (conj p) = qDim p)
+    (globalDim_ne : (∑ p ∈ parts, qDim p ^ 2) ≠ 0) (loc : Part → R)
+    (loc_matches : ∀ p ∈ parts, loc p = qDim p ^ 2 / (∑ m ∈ parts, qDim m ^ 2)) :
+    BeasleyWittenLocalization R where
+  Part := Part
+  parts := parts
+  conj := conj
+  conj_mem := conj_mem
+  qDim := qDim
+  qDim_conj := qDim_conj
+  globalDim_unit := globalDim_ne.isUnit
+  loc := loc
+  loc_matches_mul_inverse := fun p hp => by
+    rw [loc_matches p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Field form of `globalDim_unit`: `D² ≠ 0`. -/
+theorem BeasleyWittenLocalization.globalDim_ne (h : BeasleyWittenLocalization R) :
+    (∑ p ∈ h.parts, h.qDim p ^ 2) ≠ 0 :=
+  h.globalDim_unit.ne_zero
+
+/-- Field form of the matching obligation: `loc λ = d_q(λ)²/D²`. -/
+theorem BeasleyWittenLocalization.loc_matches (h : BeasleyWittenLocalization R) :
+    ∀ p ∈ h.parts, h.loc p = h.qDim p ^ 2 / (∑ m ∈ h.parts, h.qDim m ^ 2) := fun p hp => by
+  rw [h.loc_matches_mul_inverse p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+end FieldForm
+
+variable {R : Type*} [CommRing R] [h : BeasleyWittenLocalization R]
 
 /-- **C1 — normalization (derived).** Any localization matching `d_q²/D²` is a probability measure:
-`Σ_λ loc λ = 1`. The `D²` cancels by construction (`Finset.sum_div` + `div_self globalDim_ne`).
+`Σ_λ loc λ = 1`. The `D²` cancels by construction (`Finset.sum_mul` + `Ring.mul_inverse_cancel`).
 This is the keystone's C1 normalization — the genuine Plancherel `D² = Σ d_q²` normaliser forces
 `Σ = 1` (unlike `[n]_q!`). Derived from `loc_matches`, not assumed. -/
 theorem loc_isProbabilityMeasure : (∑ p ∈ h.parts, h.loc p) = 1 := by
-  rw [Finset.sum_congr rfl h.loc_matches]
-  simp only [div_eq_mul_inv]
-  rw [← Finset.sum_mul, mul_inv_cancel₀ h.globalDim_ne]
+  rw [Finset.sum_congr rfl h.loc_matches_mul_inverse, ← Finset.sum_mul,
+    Ring.mul_inverse_cancel _ h.globalDim_unit]
 
 /-- **C2 — chirality-blindness (derived).** Any localization matching `d_q²/D²` is
 transpose-invariant: `loc λ′ = loc λ`. Transports the corpus-proved `qDim_conj`
 (`d_q(λ′)=d_q(λ)`) onto `loc` via the matching. The keystone necessary condition C2 for the
 gauge-theory weight — derived, not assumed. -/
 theorem loc_conj_eq (p : h.Part) (hp : p ∈ h.parts) : h.loc (h.conj p) = h.loc p := by
-  rw [h.loc_matches (h.conj p) (h.conj_mem p hp), h.loc_matches p hp, h.qDim_conj p hp]
+  rw [h.loc_matches_mul_inverse (h.conj p) (h.conj_mem p hp), h.loc_matches_mul_inverse p hp,
+    h.qDim_conj p hp]
 
 end QOU.BraidKnot.Keystone
 
@@ -124,19 +165,14 @@ conditional theorems above are **not** conditional-on-`False`: there is a genuin
 matching holds against the actual `n=2` block combinatorics. (Stronger `n=4` and `n=5` witnesses
 with the genuine non-trivial `d_q` values — the physical electron/muon blocks — are supplied in
 [`KeystoneWLambdaPhysicalBlocks.lean`](KeystoneWLambdaPhysicalBlocks.lean).) -/
-instance localization_two : BeasleyWittenLocalization ℚ where
-  Part := Bool
-  parts := {false, true}
-  conj := not
-  conj_mem := by decide
-  qDim := fun _ => 1
-  qDim_conj := fun _ _ => rfl
-  globalDim_ne := by
-    rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num
-  loc := fun _ => 1 / 2
-  loc_matches := by
-    intro p _
-    rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num
+instance localization_two : BeasleyWittenLocalization ℚ :=
+  BeasleyWittenLocalization.ofField (Part := Bool) {false, true} not (by decide) (fun _ => 1)
+    (fun _ _ => rfl)
+    (by rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num)
+    (fun _ => 1 / 2)
+    (by
+      intro p _
+      rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num)
 
 end QOU.BraidKnot.Keystone.Example
 
@@ -174,9 +210,9 @@ noncomputable def heckeLocalization
   conj_mem := hconj
   qDim := qDim q
   qDim_conj := fun p hp => qDim_conj q p (hsorted p hp)
-  globalDim_ne := hD
+  globalDim_unit := hD.isUnit
   loc := fun p => qDim q p ^ 2 / (∑ m ∈ P, qDim q m ^ 2)
-  loc_matches := fun _ _ => rfl
+  loc_matches_mul_inverse := fun _ _ => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-! ## Discharging `D² ≠ 0` from positivity (no Wedderburn identity needed) -/
 

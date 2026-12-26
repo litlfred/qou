@@ -90,7 +90,8 @@ theorem tau_qFact (hτ : τ q = q⁻¹) : τ (qFactThreeBalanced q) = qFactThree
 /-- `bar(c_sign) = q⁶·c_sign`. -/
 theorem tau_schurSign (hq : q ≠ 0) (hτ : τ q = q⁻¹) : τ (schurSign q) = q ^ 6 * schurSign q := by
   rw [← fBor_normaliser_eq_schurSign q hq, map_div₀, tau_qFact hτ, map_pow, hτ]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- Under "not a root of unity", `q ^ m = 1` only for `m = 0`. -/
 theorem zpow_eq_one_iff (hgen : NotRootOfUnity q) (m : ℤ) : q ^ m = 1 ↔ m = 0 := by
@@ -136,7 +137,9 @@ theorem quartic_ne_zero (hgen : NotRootOfUnity q) : q ^ 4 + q ^ 2 + 1 ≠ 0 := b
   linear_combination (q ^ 2 - 1) * h
 
 theorem chi_symm3_eq_qFact (hq : q ≠ 0) : chi q hq (symm3 q) = qFactThreeBalanced q := by
-  rw [chi_symm3]; unfold qFactThreeBalanced; field_simp; ring
+  rw [chi_symm3]; unfold qFactThreeBalanced
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (2*(q + q⁻¹)) * (mul_inv_cancel₀ hq)
 
 theorem qFact_ne_zero (hq : q ≠ 0) (hgen : NotRootOfUnity q) : qFactThreeBalanced q ≠ 0 := by
   rw [← chi_symm3_eq_qFact hq]
@@ -231,7 +234,7 @@ theorem hash_a (hq : q ≠ 0) (i : Fin 2) : hashMap q hq 2 (a q i) = q • 1 - H
 /-- The sign character `σ_i ↦ −q⁻¹`. -/
 noncomputable def chiSign (hq : q ≠ 0) : H →ₐ[K] K :=
   Hecke.lift K q q⁻¹ 2 (fun _ => -q⁻¹)
-    (fun _ => by simp only [smul_eq_mul, mul_one]; field_simp; ring)
+    (fun _ => by simp only [smul_eq_mul, mul_one]; ring)
     (fun _ _ => rfl) (fun _ _ _ => mul_comm _ _)
 
 @[simp] theorem chiSign_σ (hq : q ≠ 0) (i : Fin 2) : chiSign hq (Hecke.σ K q q⁻¹ 2 i) = -q⁻¹ :=
