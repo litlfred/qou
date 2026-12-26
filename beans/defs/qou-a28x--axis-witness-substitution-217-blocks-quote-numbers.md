@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T03:43:44Z
-updated_at: 2026-12-24T08:11:24Z
+updated_at: 2026-12-23T16:07:00Z
 parent: qou-5vkl
 ---
 
@@ -519,3 +519,7 @@ Design note and 5-block prototype in PR litlfred/qou#18821 (issue #18820), docs/
 
 ## 2026-12-24 08:03Z open-conjectures thread
 Draft PR litlfred/qou#18821 adds a design note and a 5-block prototype. The platform already renders a quoted value from a named witness field (Liquid references), so no new mechanism is needed. Open question: where each shared constant's single source field is listed. The PR changes paper source text, so it waits on the owner card in 'Drain the open-conjectures backlog lane'.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR litlfred/qou#18821 merged 2026-12-24 15:08Z (owner card DR-2573: source list in qou). Source list folio/values/constant-sources.json holds q_0. Next: add the defining witness of each other shared constant to that list, then migrate the 137 COMMON blocks from it.
