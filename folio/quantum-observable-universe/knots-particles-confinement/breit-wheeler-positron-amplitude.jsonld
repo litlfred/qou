@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-breit-wheeler-positron-amplitude",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:breit-wheeler-positron-amplitude",
+  "kind": "remark",
+  "title": "Breit--Wheeler: the positron word has the electron amplitude",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production",
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
+  "text": "breit-wheeler-positron-amplitude.md",
+  "provenance": "authored"
+}
