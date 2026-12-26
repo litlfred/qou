@@ -19,6 +19,11 @@ particle words, relative to the electron word `a b a`:
 * `factor_trivial_of_stabilisation`: a factor unchanged by adding a strand with one crossing,
   `χ b = 1`, is trivial. So no such factor is an invariant of the closed link.
 
+* `sq_eq_one_of_inverse_invariant`: a multiplicative function that takes the same value on a word and
+  on its inverse, as a volume does, has square `1` (`eq_one_of_inverse_invariant`: over an ordered
+  ring, a positive one is constantly `1`). So a law read from the volume of the ratio word cannot
+  multiply when words are stacked; only a separate factor of it can.
+
 That the mass laws carry a multiplicative factor is an assumption, not proved here. No measured
 value is used.
 -/
@@ -57,5 +62,17 @@ theorem tau_factor (χ : G →* M) (h : a * b * a = b * a * b) :
 /-- A factor that ignores one added crossing ignores every crossing. -/
 theorem factor_trivial_of_stabilisation (χ : G →* M) (h : a * b * a = b * a * b)
     (hs : χ b = 1) : χ a = 1 := (factor_eq χ h).trans hs
+
+/-- A multiplicative function that does not see inversion has square one. -/
+theorem sq_eq_one_of_inverse_invariant {R : Type*} [CommRing R] (f : G →* R)
+    (hf : ∀ w, f w⁻¹ = f w) (w : G) : f w ^ 2 = 1 := by
+  have h : f w * f w⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
+  rwa [hf, ← sq] at h
+
+/-- Over an ordered ring a positive one is constantly one. -/
+theorem eq_one_of_inverse_invariant {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (f : G →* R) (hf : ∀ w, f w⁻¹ = f w) (hpos : ∀ w, 0 < f w) (w : G) :
+    f w = 1 :=
+  (pow_eq_one_iff_of_nonneg (hpos w).le two_ne_zero).1 (sq_eq_one_of_inverse_invariant f hf w)
 
 end QOU.BraidKnot.WritheFactor
