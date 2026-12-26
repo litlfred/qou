@@ -3029,7 +3029,6 @@ import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
 import QOU.Core.WedderburnBlockDecomposition
-import QOU.Core.WeightCategoryTwistedForm
 import QOU.Core.WeightFiltration
 import QOU.Core.WeightTwoMotivicLayer
 import QOU.Core.WeightTwoPeriodEval

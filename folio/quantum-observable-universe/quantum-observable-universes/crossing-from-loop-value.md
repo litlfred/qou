@@ -8,7 +8,7 @@ $$
   \tau(\beta_{V_0,V_0}) = a \cdot \mathrm{id}_{V \otimes V} + b \cdot \tau(e) ,
 $$
 and $a b = 1$, $\delta = -(a^2 + a^{-2})$ and $\lambda = -a^{-3}$.
-2. Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over $R$ whose transcribed category $\mathcal{D}_R$ has a faithful $R$-linear functor to the $R$-modules, and let the fibre of the fundamental object $V_{\mathrm f}$ be free of finite rank. Work in $\mathcal{D}_R$. Let $s$ be the twist of $V_{\mathrm f}$, let $\epsilon$ be the volume form and $\eta$ the coform, and let $\delta$ be their loop value. If $\delta^2 - 4$ is not a zero divisor, then there is exactly one unit $a \in R$ with
+2. Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over $R$ whose transcribed category $\mathcal{D}_R$ has a faithful $R$-linear monoidal functor to the $R$-modules, and let the fibre of the fundamental object $V_{\mathrm f}$ be free of finite rank. Work in $\mathcal{D}_R$. Let $s$ be the twist of $V_{\mathrm f}$, let $\epsilon$ be the volume form and $\eta$ the coform, and let $\delta$ be their loop value. If $\delta^2 - 4$ is not a zero divisor, then there is exactly one unit $a \in R$ with
 $$
   \beta_{V_{\mathrm f},V_{\mathrm f}} = a \cdot \mathrm{id} + a^{-1} \cdot e ,
 $$

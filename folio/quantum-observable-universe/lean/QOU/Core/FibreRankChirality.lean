@@ -44,9 +44,7 @@ theorem QuantumObservableUniverse.nontrivial_of_chiral
   letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst
   by_contra h
   haveI := not_nontrivial_iff_subsingleton.1 h
-  refine hχ (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
-  haveI := Module.subsingleton R (Q.fibreFunctor.obj (Q.fundamentalObj ⊗ Q.fundamentalObj))
-  exact Subsingleton.elim _ _
+  exact hχ (map_eq_map_of_subsingleton Q.fibreFunctor _ _)
 
 /-- **Chirality excludes rank one.** -/
 theorem QuantumObservableUniverse.fibreRank_ne_one_of_chiral

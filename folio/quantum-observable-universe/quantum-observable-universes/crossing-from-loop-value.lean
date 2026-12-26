@@ -1,6 +1,5 @@
 import MathlibExt.QuantumSL2.CrossingFromLoop
 import MathlibExt.QuantumSL2.KauffmanSquare
-import QOU.Core.WeightCategoryTwistedForm
 import QOU.MassTheory.BridgeALoopValue
 
 /-!
