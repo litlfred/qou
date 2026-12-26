@@ -20,5 +20,7 @@
   ]
  ],
  "hits_within_1e-3": [],
- "chance_expectation": "0.002546"
+ "chance_expectation": "0.002546",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

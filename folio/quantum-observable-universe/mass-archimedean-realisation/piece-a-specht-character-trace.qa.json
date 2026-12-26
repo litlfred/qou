@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4a9721288ee",
+          "ts": "675fb965d6ae",
+          "lean": "d543dcfbd0fe",
+          "lean_statement": "783e0a3dbcb7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:31:02.723Z",
+        "reviewed_sha": "16f2c7352ed864978d30fc89df4095232bdc6497",
+        "evidence": "Read statement against centralC2_trace_specht_and_regular: C_2 central, trace on S^mu = dim * sum of squared contents, trace on the regular representation = sum over partitions of (sum of squared contents) * dim^2. Lean over any field of characteristic 0, the text over C. The narrative proof uses the same route (content eigenvalues on the seminormal basis, then the Wedderburn split). Reviewed by the agent that assembled the Lean theorem."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:31:02.723Z"
+}

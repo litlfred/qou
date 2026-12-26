@@ -15,9 +15,11 @@ $$
 $$
 
 > **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
-> ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
+> ([Proposition](#prop:schur-weyl-eightfold)), and the
 > weight table below follows from it by the subtraction count in the proof.
-> What is proved about the weights starts from that table: the eight
+> The table is checked by counting: the weights of the $27$ words of length three
+> are those of the decuplet, twice the octet table, and one $(0,0)$. It is
+> then proved that the eight
 > octet weights have exactly one collision, at the origin, while the ten
 > decuplet weights are distinct; any function of the weight therefore takes
 > equal values on $\Lambda$ and $\Sigma^0$; and isospin is not a function of
@@ -31,9 +33,9 @@ octet is the subject here.
 
 **The eight states**
 
-Writing the weight as $(2I_3, Y)$ keeps every entry an integer.
+Writing the weight as $(2I_3, Y_s)$ keeps every entry an integer.
 
-| State | Content | $2I_3$ | $Y$ | $I$ |
+| State | Content | $2I_3$ | $Y_s$ | $I$ |
 |---|---|---|---|---|
 | $\mathfrak{p}$ | $uud$ | $+1$ | $+1$ | $1/2$ |
 | $\mathfrak{n}$ | $udd$ | $-1$ | $+1$ | $1/2$ |
@@ -65,7 +67,7 @@ for no mechanism.  This one is different, and the difference is proved:
   $\Sigma^0$.  The statement holds for an arbitrary target, not for
   real-valued masses alone
 .  Any mass formula built
-  from $(2I_3, Y)$ predicts $\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}$.
+  from $(2I_3, Y_s)$ predicts $\mathfrak{m}_\Lambda = \mathfrak{m}_{\Sigma^0}$.
 
 Experiment gives $\mathfrak{m}_\Lambda \approx 1115.7$ MeV against
 $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
@@ -75,11 +77,11 @@ The class is excluded outright.
 This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
 The obligation it creates falls on every framework, this one included --- a
-label beyond $(2I_3, Y)$ must be supplied.  Physically that label is isospin,
+label beyond $(2I_3, Y_s)$ must be supplied.  Physically that label is isospin,
 which is demonstrably not a function of the weight
 .  The decuplet incurs no such obligation
 , which is precisely why its
-equal-spacing rule runs on $Y$ alone while Gell-Mann--Okubo needs the isospin
+equal-spacing rule runs on $Y_s$ alone while Gell-Mann--Okubo needs the isospin
 Casimir as well.
 
 **Two twos, kept apart, and the diquark projector split**
@@ -99,8 +101,9 @@ $$
   \qquad
   P_\Lambda + P_{\Sigma^0} = 1_{S^{(2,1)}},
 $$
-whose traces match the $3 \times 3$ baryon weight-space sub-projectors on
-$\sigma_1$ and $\sigma_2$.  On the
+whose traces against $\sigma_1$ and $\sigma_2$ are those of the same two
+projectors on the three-dimensional space of words of content $uud$, with its
+symmetric part $S^{(3)}$ removed.  On the
 commuting Jucys--Murphy twists $J_2 = \sigma_1^2$ and $J_3 = \sigma_2\sigma_1^2
 \sigma_2$ ($[J_2, J_3] = 0$), $\mathrm{tr}(P_{\Sigma^0} J_2) = q^2$ and
 $\mathrm{tr}(P_\Lambda J_2) = q^{-2}$; on a single Borromean step,

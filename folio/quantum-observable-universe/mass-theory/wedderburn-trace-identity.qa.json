@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bee76f66632f",
+          "ts": "82984f9a811a",
+          "lean": "470965b717d2",
+          "lean_statement": "5624bd11124b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:10:24.571Z",
+        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
+        "evidence": "wedderburn_trace_identity has three clauses matching statements (1)-(3); the narrative proof follows the Lean: diagonal units see one value (trace_rankOne), cell-adding rule (schurTwo_addable_sum), induction with corner/addable exchange (sum_numSYT_mul_schurTwo). The splitting criterion [k]_q != 0 is cited after the statement and is not claimed in Lean.",
+        "notes": "Author's own reading, not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:10:24.571Z"
+}

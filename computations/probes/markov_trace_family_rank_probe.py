@@ -211,7 +211,8 @@ import sympy as sp  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 120
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(120, mp.mp.dps))
 ZERO = mp.mpf(10) ** -60          # a qdim below this is structurally zero
 GS_REL = mp.mpf(10) ** -60        # Gram-Schmidt drop test, RELATIVE (trap 3)
 IN_SPAN = mp.mpf(10) ** -30       # residual below this: character is in span

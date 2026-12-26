@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "watts1997",
+  "type": "article-journal",
+  "title": "Toward a q-deformed standard model",
+  "author": [
+    {
+      "family": "Watts",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Journal of Geometry and Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "volume": "24",
+  "page": "61-81",
+  "DOI": "10.1016/S0393-0440(97)00006-5",
+  "URL": "https://doi.org/10.1016/S0393-0440(97)00006-5",
+  "note": "arXiv:hep-th/9603143. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

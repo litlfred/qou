@@ -2,6 +2,7 @@ import MathlibExt.HaagDualityRestriction
 import Mathlib.CategoryTheory.Monoidal.Types.Basic
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.FreeModule.Basic
 
 /-!
 # Haag duality holds in the standard models
@@ -13,11 +14,13 @@ standard monoidal categories.
 
 * `haagDual_types` — sets (`Type u`, cartesian product), every `X, Y`. Only the constant maps
   of `Y` are used.
-* `commutant_lTensor_eq_rTensor` — vector spaces over a field, every `V, W`, no finiteness: a
-  linear map on `V ⊗ W` commuting with all `1 ⊗ g` is `f ⊗ 1`. Only the rank-one maps
-  `g = φ₀(·) • w` are used. This is the tensor-factor case of the double commutant theorem
+* `commutant_lTensor_eq_rTensor_of_dual_pair` — modules over any commutative ring `R`, whenever
+  `W` admits a dual pair `(w₀, φ)` with `φ w₀ = 1`: a linear map on `V ⊗ W` commuting with all
+  `1 ⊗ g` is `f ⊗ 1`. Only the rank-one maps `g = φ(·) • w` are used.
+* `commutant_lTensor_eq_rTensor` — free modules over any commutative ring `R` (in particular
+  every vector space over a field, with no finiteness assumption): tensor-factor double commutant
   (`End V ⊗ 1 = (1 ⊗ End W)′`).
-* `haagDual_moduleCat` — the same statement as `HaagDual` in `ModuleCat K`.
+* `haagDual_moduleCat` — the same statement as `HaagDual` in `ModuleCat R` for any free `W`.
 
 Both categories are symmetric, so these models test satisfiability, not the braided case.
 No measured value enters.
@@ -48,46 +51,56 @@ theorem haagDual_types (X Y : Type u) : HaagDual X Y := by
     funext p
     exact (hY ⟨p.2⟩).elim
 
-/-! ## Vector spaces -/
+/-! ## Free modules over a commutative ring -/
 
 section Linear
 
-variable {K : Type u} {V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+variable {R : Type u} {V W : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+  [AddCommGroup W] [Module R W]
 
 /-- The rank-one map `φ(·) • w` acts on `V ⊗ W` by contracting with `φ` and tensoring with `w`. -/
-theorem lTensor_smulRight (φ : Module.Dual K W) (w : W) (t : V ⊗[K] W) :
-    (φ.smulRight w).lTensor V t = TensorProduct.rid K V (φ.lTensor V t) ⊗ₜ w := by
+theorem lTensor_smulRight (φ : Module.Dual R W) (w : W) (t : V ⊗[R] W) :
+    (φ.smulRight w).lTensor V t = TensorProduct.rid R V (φ.lTensor V t) ⊗ₜ w := by
   induction t using TensorProduct.induction_on with
   | zero => simp
   | tmul v x => simp [smul_tmul]
   | add s t hs ht => simp [hs, ht, add_tmul]
 
-/-- Double commutant for a tensor factor: a linear map on `V ⊗ W` that commutes with every
-`1 ⊗ g` is `f ⊗ 1`. -/
-theorem commutant_lTensor_eq_rTensor (F : V ⊗[K] W →ₗ[K] V ⊗[K] W)
-    (hF : ∀ g : W →ₗ[K] W, F ∘ₗ g.lTensor V = g.lTensor V ∘ₗ F) :
-    ∃ f : V →ₗ[K] V, F = f.rTensor W := by
-  by_cases hW : ∃ w₀ : W, w₀ ≠ 0
-  · obtain ⟨w₀, hw₀⟩ := hW
-    obtain ⟨φ₀, hφ₀⟩ : ∃ φ : Module.Dual K W, φ w₀ ≠ 0 := by
-      by_contra h
-      push_neg at h
-      exact hw₀ ((Module.forall_dual_apply_eq_zero_iff K w₀).mp h)
-    set φ := (φ₀ w₀)⁻¹ • φ₀ with hφdef
-    have hφ : φ w₀ = 1 := by simp [hφdef, hφ₀]
-    let f : V →ₗ[K] V :=
-      (TensorProduct.rid K V).toLinearMap ∘ₗ φ.lTensor V ∘ₗ F ∘ₗ (TensorProduct.mk K V W).flip w₀
-    refine ⟨f, TensorProduct.ext' fun v w => ?_⟩
-    have hw : (φ.smulRight w) w₀ = w := by simp [hφ]
-    have key := LinearMap.congr_fun (hF (φ.smulRight w)) (v ⊗ₜ w₀)
-    simp only [LinearMap.comp_apply, LinearMap.lTensor_tmul, hw] at key
-    rw [key, lTensor_smulRight]
-    simp [f]
-  · push_neg at hW
-    refine ⟨0, ?_⟩
-    have hsub : Subsingleton (V ⊗[K] W) := by
+/-- Double commutant for a tensor factor over any commutative ring `R`, given a split dual pair
+`(w₀, φ)` on `W` with `φ w₀ = 1`. -/
+theorem commutant_lTensor_eq_rTensor_of_dual_pair (w₀ : W) (φ : Module.Dual R W) (hφ : φ w₀ = 1)
+    (F : V ⊗[R] W →ₗ[R] V ⊗[R] W)
+    (hF : ∀ g : W →ₗ[R] W, F ∘ₗ g.lTensor V = g.lTensor V ∘ₗ F) :
+    ∃ f : V →ₗ[R] V, F = f.rTensor W := by
+  let f : V →ₗ[R] V :=
+    (TensorProduct.rid R V).toLinearMap ∘ₗ φ.lTensor V ∘ₗ F ∘ₗ (TensorProduct.mk R V W).flip w₀
+  refine ⟨f, TensorProduct.ext' fun v w => ?_⟩
+  have hw : (φ.smulRight w) w₀ = w := by simp [hφ]
+  have key := LinearMap.congr_fun (hF (φ.smulRight w)) (v ⊗ₜ w₀)
+  simp only [LinearMap.comp_apply, LinearMap.lTensor_tmul, hw] at key
+  rw [key, lTensor_smulRight]
+  simp [f]
+
+/-- Double commutant for a tensor factor over any commutative ring `R` when `W` is free (in
+particular, every vector space over a field, with no finiteness assumption): a linear map on
+`V ⊗ W` that commutes with every `1 ⊗ g` is `f ⊗ 1`. -/
+theorem commutant_lTensor_eq_rTensor [Module.Free R W] (F : V ⊗[R] W →ₗ[R] V ⊗[R] W)
+    (hF : ∀ g : W →ₗ[R] W, F ∘ₗ g.lTensor V = g.lTensor V ∘ₗ F) :
+    ∃ f : V →ₗ[R] V, F = f.rTensor W := by
+  let b := Module.Free.chooseBasis R W
+  by_cases hI : Nonempty (Module.Free.ChooseBasisIndex R W)
+  · obtain ⟨i₀⟩ := hI
+    exact commutant_lTensor_eq_rTensor_of_dual_pair (b i₀) (b.coord i₀)
+      (by simp [Module.Basis.coord_apply]) F hF
+  · refine ⟨0, ?_⟩
+    have hW : ∀ x : W, x = 0 := by
+      intro x
+      apply b.repr.injective
+      ext i
+      exact (hI ⟨i⟩).elim
+    have hsub : Subsingleton (V ⊗[R] W) := by
       refine ⟨fun a b => ?_⟩
-      have h0 : ∀ t : V ⊗[K] W, t = 0 := by
+      have h0 : ∀ t : V ⊗[R] W, t = 0 := by
         intro t
         induction t using TensorProduct.induction_on with
         | zero => rfl
@@ -97,8 +110,9 @@ theorem commutant_lTensor_eq_rTensor (F : V ⊗[K] W →ₗ[K] V ⊗[K] W)
     ext v x
     exact Subsingleton.elim _ _
 
-/-- Haag duality holds in `ModuleCat K` for every region and complement. -/
-theorem haagDual_moduleCat (V W : ModuleCat.{u} K) : HaagDual V W := by
+/-- Haag duality holds in `ModuleCat R` for every region `V` and every free complement `W`
+(in particular for all vector spaces over a field). -/
+theorem haagDual_moduleCat (V W : ModuleCat.{u} R) [Module.Free R W] : HaagDual V W := by
   intro F hF
   obtain ⟨f, hf⟩ := commutant_lTensor_eq_rTensor (V := V) (W := W) F.hom (fun g => by
     have := hF (ModuleCat.ofHom g)

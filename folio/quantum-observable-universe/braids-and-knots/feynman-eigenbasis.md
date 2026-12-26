@@ -1,7 +1,7 @@
 In Feynman's continuum formulation, the transition amplitude is expressed as an integral over histories \cite{feynman1948}:
 
 $$
-  \langle\psi_f|\psi_i\rangle
+  \mathcal{A}(\psi_i \to \psi_f)
   =
   \int \mathcal{D}\phi\ e^{iS[\phi]/\hbar}.
 $$

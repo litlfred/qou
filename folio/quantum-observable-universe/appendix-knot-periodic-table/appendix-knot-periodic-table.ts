@@ -53,7 +53,6 @@ export default chapter({
         "particle-nf-table-table-data",
         "gg-hadron-datum-table",
         "gg-hadron-datum-table-data",
-        "gluon-model-comparison",
       ],
     }),
     section({
@@ -80,6 +79,11 @@ export default chapter({
         "knot-centric-table-table3-data",
         "knot-periodic-table-sim",
       ],
+    }),
+    section({
+      title: "Molecular identifiers and database links",
+      label: "sec:molecular-identifiers",
+      blocks: ["molecular-identifier-map"],
     }),
   ],
 });

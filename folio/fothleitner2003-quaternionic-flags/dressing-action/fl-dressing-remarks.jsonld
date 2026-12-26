@@ -15,7 +15,8 @@
   "title": "Another proof, and the orbit picture (§7)",
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
-    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells",
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected"
   ],
   "cites": [
     "references/fothleitner2003",

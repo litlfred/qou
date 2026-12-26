@@ -1,0 +1,265 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T18:01:14.065628+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "gzk_threshold_strictly_below_delta1232_and_hillas_26x_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < E_GZK < E_Delta(1232) across all CMB photon energies and exact E_max(Fe) = 26 E_max(p)"
+    },
+    {
+      "name": "crab_burnoff_157p56MeV_B_independence_across_18_decades",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "E_burn = 9 m_e c^2 / (4 alpha) = 157.557 MeV invariant across B = 1e-10 T, 3e-8 T, 1e8 T"
+    },
+    {
+      "name": "sync_ic_duality_and_cross_scale_gzk_burnoff_lock_exact",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "P_IC * u_B = P_sync * u_rad and 9 m_e c^2 E_GZK eps_gamma = alpha E_burn m_pi (2 m_p + m_pi)"
+    },
+    {
+      "name": "upstream_witness_cross_certification_q0_and_19056_ugamma0",
+      "computed": "4.0220442e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Exact 85-dps match with heavy-quark q_0 and #19056 CMB energy density u_gamma0 = a_rad T_0^4"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_observables",
+      "computed": "4.2322727e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 17 observables (max_rad=8.5718e-115)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "gzk-cutoff-synchrotron-ic-and-hillas-bridge",
+  "scriptFile": "gzk_cutoff_synchrotron_ic_and_hillas_probe.py",
+  "scriptHash": "0afc2352c7d3",
+  "scriptCommitSha": "a7991d3fe652b4b17d2e59ac8a28ec38509b8150",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gzk_cutoff_synchrotron_ic_and_hillas_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gzk_cutoff_synchrotron_ic_and_hillas_probe.py"
+  },
+  "description": "Wave-35 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge: GZK photopion and Delta(1232) thresholds on #19056 CMB photons, Synchrotron/IC u_rad/u_B duality and B_CMB(z) = 3.23915 uG (1+z)^2, exact B-field-independent Crab Nebula synchrotron burnoff ceiling 9 m_e c^2 / (4 alpha) = 157.557 MeV, and Hillas p/Fe acceleration ceilings.",
+  "auditOnly": "docs/audits/2026-12-24-wave35-gzk-cutoff-synchrotron-ic-and-hillas-bridge.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge",
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 17,
+      "max_flint_vs_mpmath_rel_diff": "4.2322727e-110",
+      "max_flint_rel_radius": "8.5717988e-115"
+    },
+    "sympy_stage_t2_defects": {
+      "gzk_mandelstam_threshold": 0,
+      "gzk_redshift_scaling": 0,
+      "sync_ic_universal_power_duality": 0,
+      "cmb_magnetic_field_redshift_sq": 0,
+      "crab_burnoff_4alpha_eq_9mec2": 0,
+      "crab_burnoff_B_independence": 0,
+      "klein_nishina_energy_ceiling_gap": 0,
+      "cross_scale_gzk_burnoff_lock": 0
+    },
+    "qou_zero_fit_anchors_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_formC_from_18978": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "m_e_MeV_from_18978": "0.5109989506682277794879659565297022114890580193192566766559177711654386128244020589687",
+      "M_p_MeV_from_19060": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "T0_CMB_K_from_19056": "2.725480000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kB_T0_meV": "0.2348636945931143819190163024185010053017662470790970229565836996222228016839246951594",
+      "u_gamma0_19056_rel_diff": "7.2149406e-86"
+    },
+    "pillar1_gzk_photopion_and_delta1232_85dps": {
+      "by_cmb_photon_energy": {
+        "CMB_mean_2p701_kBT0": {
+          "epsilon_gamma_meV": "0.6344086525651324891162489780301013973367593910195898006171618896660913744217019229788",
+          "E_GZK_eV": "106992812819018608071.9397733437789551299278221893986623056247515956713263399082249845",
+          "E_GZK_1e19_eV": "10.69928128190186080719397733437789551299278221893986623056247515956713263399082249845",
+          "E_Delta1232_eV": "251206175871094584513.4600189027740086707032526637266479350201371158119303220273096083",
+          "E_Delta1232_1e20_eV": "2.512061758710945845134600189027740086707032526637266479350201371158119303220273096083",
+          "E_Delta_over_E_GZK": "2.347878976656282415785662487792608480830010530931983586961041731197746061230304204515"
+        },
+        "CMB_wien_nu_2p821_kBT0": {
+          "epsilon_gamma_meV": "0.6626536750070683371822700057813457608981527900821163387750218742830479485723955679785",
+          "E_GZK_eV": "102432339508179749281.2274171076649988340572725868075250022793791429075702669483286758",
+          "E_GZK_1e19_eV": "10.24323395081797492812274171076649988340572725868075250022793791429075702669483286758",
+          "E_Delta1232_eV": "240498736460973956593.3503289026614223459460976140124715997026136560260957421486335230",
+          "E_Delta1232_1e20_eV": "2.404987364609739565933503289026614223459460976140124715997026136560260957421486335230",
+          "E_Delta_over_E_GZK": "2.347878976656282415785662487792608480830010530931983586961041731197746061230304204515"
+        },
+        "CMB_planck_tail_5_kBT0": {
+          "epsilon_gamma_meV": "1.174318472965571909595081512092505026508831235395485114782918498111114008419623475797",
+          "E_GZK_eV": "57801327133390857466.20046291643630519201258167773583453481353121433892813462609800664",
+          "E_GZK_1e19_eV": "5.780132713339085746620046291643630519201258167773583453481353121433892813462609800664",
+          "E_Delta1232_eV": "135710520799320736442.2238110331415303894757143539492644972549220565739406805842440981",
+          "E_Delta1232_1e20_eV": "1.357105207993207364422238110331415303894757143539492644972549220565739406805842440981",
+          "E_Delta_over_E_GZK": "2.347878976656282415785662487792608480830010530931983586961041731197746061230304204515"
+        },
+        "CMB_planck_tail_6_kBT0": {
+          "epsilon_gamma_meV": "1.409182167558686291514097814511006031810597482474582137739502197733336810103548170957",
+          "E_GZK_eV": "48167772611159047888.50038576369692099334381806477986211234460934528244011218841500554",
+          "E_GZK_1e19_eV": "4.816777261115904788850038576369692099334381806477986211234460934528244011218841500554",
+          "E_Delta1232_eV": "113092100666100613701.8531758609512753245630952949577204143791017138116172338202034151",
+          "E_Delta1232_1e20_eV": "1.130921006661006137018531758609512753245630952949577204143791017138116172338202034151",
+          "E_Delta_over_E_GZK": "2.347878976656282415785662487792608480830010530931983586961041731197746061230304204515"
+        }
+      },
+      "E_GZK_5kBT_by_redshift": {
+        "z_0_1e19_eV": "5.780132713339085746620046291643630519201258167773583453481353121433892813462609800664",
+        "z_1_1e19_eV": "2.890066356669542873310023145821815259600629083886791726740676560716946406731304900332",
+        "z_2_1e19_eV": "1.926710904446361915540015430547876839733752722591194484493784373811297604487536600221",
+        "z_3_1e19_eV": "1.445033178334771436655011572910907629800314541943395863370338280358473203365652450166"
+      }
+    },
+    "pillar2_synchrotron_ic_and_B_CMB_85dps": {
+      "B_CMB0_Tesla": "0.0000000003239152843666218551628206549776791075955527826677178694103874347027979092187217668704",
+      "B_CMB0_uG": "3.239152843666218551628206549776791075955527826677178694103874347027979092187217668704",
+      "B_CMB_by_redshift_uG": {
+        "z_0_uG": "3.239152843666218551628206549776791075955527826677178694103874347027979092187217668704",
+        "z_1_uG": "12.95661137466487420651282619910716430382211130670871477641549738811191636874887067482",
+        "z_2_uG": "29.15237559299596696465385894799111968359975044009460824693486912325181182968495901834",
+        "z_3_uG": "51.82644549865949682605130479642865721528844522683485910566198955244766547499548269927",
+        "z_6_uG": "158.7184893396447090297821209390627627218208635071817560110898430043709755171736657665"
+      },
+      "sync_ic_duality_rel_res": "0.0"
+    },
+    "pillar3_crab_synchrotron_burnoff_85dps": {
+      "E_gamma_burnoff_9mec2_over_4alpha_MeV": "157.5568165084439912261408930492655343311328679928782938099207669646432692826944095570",
+      "max_B_cancellation_rel_res": "0.0",
+      "cross_scale_gzk_burnoff_rel_res": "0.0",
+      "by_magnetic_environment": {
+        "cluster_1uG": {
+          "B_Tesla": "1.0e-10",
+          "gamma_max_burnoff": "95253158773.82944917355159635600576036199690949420400504680721467898143888509829760499",
+          "E_e_max_PeV": "48.67426418126094278341394838832582231455160717184528537758326186320021713492489060735",
+          "E_gamma_burnoff_MeV": "157.5568165084439912261408930492655343311328679928782938099207669646432692826944095570",
+          "B_cancellation_rel_res": "0.0",
+          "Gamma_KN_on_CMB": "473.0297628302747896463307018405290195847815744042645224815521356346445426771576505292",
+          "E_IC_max_PeV": "48.57158230767848453305150109741398077592324868917006821052578016974472352274266768451"
+        },
+        "crab_nebula_300uG": {
+          "B_Tesla": "3.0e-8",
+          "gamma_max_burnoff": "5499443685.923259569487058397540782875826992826955591043309578799349135194856710729136",
+          "E_e_max_PeV": "2.810209952765796463248953484873630414811538206530383684521247035718613387962757508170",
+          "E_gamma_burnoff_MeV": "157.5568165084439912261408930492655343311328679928782938099207669646432692826944095570",
+          "B_cancellation_rel_res": "0.0",
+          "Gamma_KN_on_CMB": "27.31038609047639815584996317733775461018055732834411413651185201491919073488875248626",
+          "E_IC_max_PeV": "2.710945677676621685214172992712055569142188300823861776584828265977092697003261108300"
+        },
+        "magnetar_1e8T": {
+          "B_Tesla": "1.0e+8",
+          "gamma_max_burnoff": "95.25315877382944917355159635600576036199690949420400504680721467898143888509829760499",
+          "E_e_max_PeV": "0.00000004867426418126094278341394838832582231455160717184528537758326186320021713492489060735",
+          "E_gamma_burnoff_MeV": "157.5568165084439912261408930492655343311328679928782938099207669646432692826944095570",
+          "B_cancellation_rel_res": "0.0",
+          "Gamma_KN_on_CMB": "0.0000004730297628302747896463307018405290195847815744042645224815521356346445426771576505292",
+          "E_IC_max_PeV": "0.00000000000002302436475039020588420217950111962774963369831067919097166005060003676032498938233908"
+        }
+      }
+    },
+    "pillar4_hillas_confinement_benchmarks_85dps": {
+      "Neutron_Star_Magnetar": {
+        "beta": "0.1",
+        "B_Tesla": "1.0e+8",
+        "R_m": "10000.0",
+        "E_max_proton_eV": "29979245800000000000.00000000000000000000000000000000000000000000000000000000000000000",
+        "E_max_proton_1e19_eV": "2.997924580000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "E_max_iron_1e19_eV": "77.94603908000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "AGN_Radio_Hotspot": {
+        "beta": "0.5",
+        "B_Tesla": "1.0e-8",
+        "R_m": "3.0856776e+19",
+        "E_max_proton_eV": "46253143337539615432.39117000000000000000000000000000000000000000000000000000000000000",
+        "E_max_proton_1e19_eV": "4.625314333753961543239117000000000000000000000000000000000000000000000000000000000000",
+        "E_max_iron_1e19_eV": "120.2581726776030001242170420000000000000000000000000000000000000000000000000000000000"
+      },
+      "Galaxy_Cluster_Shock": {
+        "beta": "0.01",
+        "B_Tesla": "1.0e-10",
+        "R_m": "3.0856776e+22",
+        "E_max_proton_eV": "9250628667507923086.478234000000000000000000000000000000000000000000000000000000000000",
+        "E_max_proton_1e19_eV": "0.9250628667507923086478234000000000000000000000000000000000000000000000000000000000000",
+        "E_max_iron_1e19_eV": "24.05163453552060002484340840000000000000000000000000000000000000000000000000000000000"
+      },
+      "GRB_Internal_Shock_Comoving": {
+        "beta": "0.5",
+        "B_Tesla": "1.0",
+        "R_m": "1.0e+10",
+        "E_max_proton_eV": "1498962290000000000.000000000000000000000000000000000000000000000000000000000000000000",
+        "E_max_proton_1e19_eV": "0.1498962290000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "E_max_iron_1e19_eV": "3.897301954000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published Pierre Auger, Telescope Array, and Fermi-LAT Crab Nebula flare observations recorded strictly for zero-fit comparison; NEVER asserted.",
+      "Pierre_Auger_2020_GZK_suppression_eV": "(4.7 - 5.3) x 10^19 eV (spectral steepening)",
+      "Telescope_Array_GZK_suppression_eV": "~5.4 x 10^19 eV",
+      "Fermi_LAT_AGILE_Crab_Nebula_burnoff_MeV": "~160 MeV quiescent synchrotron cutoff (transient super-burnoff flares up to ~375 MeV via relativistic beaming / magnetic reconnection)",
+      "textbook_B_CMB_at_2p73K_uG": "3.25 uG (vs exact COBE/FIRAS 2.72548 K -> 3.23915 uG)"
+    }
+  },
+  "caveats": [
+    "Measured inputs: uses PDG m_pi0 in the GZK threshold kinematics (with T_CMB, row F27 External input); the witness numbers are not pure-QOU predictions."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

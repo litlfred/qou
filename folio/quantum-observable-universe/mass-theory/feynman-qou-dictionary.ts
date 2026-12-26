@@ -19,7 +19,7 @@ export default remark({
   ],
   interprets: "prop:feynman-categorical-trace",
   label: "rem:feynman-qou-dictionary",
-  lean: { ref: "qou:QOU.StandardModel.FeynmanPathIntegrals.FeynmanQOUDictionary",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.FeynmanQOUDictionary",
     validation: "not_checked",
   },
   title: "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
@@ -31,6 +31,7 @@ export default remark({
     "conj:photon-threading-mass",
   ],
   cites: [
+    "reshetikhin-turaev1990",
     "yekutieli2015",
     "ram2006",
     "okounkov-vershik1996",

@@ -54,7 +54,7 @@ consequences and are no longer inputs.
 
 namespace QOU.EightfoldWay.NeutralLeptonFixesCharges
 
-open Matrix QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
+open QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 
 variable {K : Type*} [Field K]
 

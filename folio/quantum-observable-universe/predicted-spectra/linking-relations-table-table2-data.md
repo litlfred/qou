@@ -2,7 +2,7 @@
 |-------|-----------|--------|-----------------|
 | $T_{2,3}$ (backup $e^-$; partner of $u$; primary $e^-: 2^2_1$) | Global mirror $\sigma$ | $T_{2,3}^{\sigma}$ (backup $e^+$; partner of $d$) | Particle $\to$ antiparticle / weak partner |
 | $T_{2,5}$ (backup $\mu^-$; partner of $c$; primary $\mu^-: 4^2_1$) | Global mirror $\sigma$ | $T_{2,5}^{\sigma}$ (backup $\mu^+$; partner of $s$) | Muon $\to$ antimuon (two-strand backup; partners of $c$, $s$) |
-| $T_{2,7}$ (backup $\tau^-$; partner of $b^{\sigma}$; primary $\tau^-: 5^2_1$) | Global mirror $\sigma$ | $T_{2,7}^{\sigma}$ (backup $\tau^+$; partner of $b$) | Tau $\to$ antitau (two-strand backup; partners of $b^{\sigma}$, $b$) |
+| $T_{2,7}$ (backup $\tau^-$; partner of $b^{\sigma}$; primary $\tau^-: T(2,6)$) | Global mirror $\sigma$ | $T_{2,7}^{\sigma}$ (backup $\tau^+$; partner of $b$) | Tau $\to$ antitau (two-strand backup; partners of $b^{\sigma}$, $b$) |
 | $T_{1,0}$ ($\nu$) | Global mirror $\sigma$ | $T_{1,0}^{\sigma}$ ($\nu^{\sigma}$) | :refterm[Neutrino]{#neutrino-knot} $\to$ antineutrino |
 | $4_1$ ($H$) | Global mirror $\sigma$ | $4_1$ ($H$) | Self-mirror (amphichiral Higgs) |
 | $\mathfrak{n}$ = $[u,d,d]_p$ | Local $\sigma$ at one $d$ | $\mathfrak{p}$ = $[u,u,d]_p$ | :refterm[Beta decay]{#beta-decay-skein} ($n \to p$) |

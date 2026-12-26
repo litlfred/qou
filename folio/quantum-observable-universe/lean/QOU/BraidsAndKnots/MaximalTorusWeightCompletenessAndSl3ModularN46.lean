@@ -1164,7 +1164,7 @@ theorem kms_hecke_alignment_eq_two_of_ne_zero {R : Type*} [CommRing R] [LinearOr
     linarith
 
 /-- **`q = 1` Haar Traciality Theorem (`Option 5`, Part D):**
-At the classical loop value `δ_TL = -2` (`q = qi = 1`), a scalar modular operator `M_E = ε · I_n`
+At the classical Kauffman loop value `δ_TL = -2` (`q = qi = 1`; vacuum loop `d = −δ_TL = 2`), a scalar modular operator `M_E = ε · I_n`
 (`ε ∈ {+1, -1}`, trivial modular automorphism `σ_{-i} = id`) satisfies unimodularity
 `det(ε · I_n) = ε^n = 1` and trace `Tr(ε · I_n) = n · ε = -2` over `ℤ` **if and only if
 `n = 2` and `ε = -1` (`M_E = -I_2`)**; in contrast, at `n = 3` and `q = qi = 1`,
@@ -1688,5 +1688,166 @@ theorem reeb_neutral_vector_on_fundamental_strand {R : Type*} [CommRing R] [Line
     have hqip1_ne : qi + 1 ≠ 0 := ne_of_gt (by linarith)
     have hqp1_ne : q + 1 ≠ 0 := ne_of_gt hqp1
     exact ⟨(mul_eq_zero.mp h0).resolve_left hqip1_ne, (mul_eq_zero.mp h1).resolve_left hqp1_ne⟩
+
+/-- **The rank-2 intrinsic clock is diagonal.** Over any `[CommRing R]`,
+`U_* = E_std⁻ᵀ E_std = diag(-qi, -q)` entrywise. -/
+theorem stdIntrinsicClock2_eq_diag {R : Type*} [CommRing R] (q qi : R) :
+    stdIntrinsicClock2 q qi 0 0 = -qi ∧ stdIntrinsicClock2 q qi 0 1 = 0 ∧
+      stdIntrinsicClock2 q qi 1 0 = 0 ∧ stdIntrinsicClock2 q qi 1 1 = -q := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    (simp [stdIntrinsicClock2, op2Mul, op2Trans, stdClockE2, stdClockE2Inv]; try ring)
+
+/-- **The rank-3 companion clock fixes `v₀ = (1, 1, 1)ᵀ` over any commutative ring.**
+`U_* v₀ = v₀` for `U_* = E⁻ᵀ E` of the companion form, with no order hypothesis. -/
+theorem companionIntrinsicClock3_fixes_v0 {R : Type*} [CommRing R] (q qi : R) :
+    op3Act (companionIntrinsicClock3 q qi) companionFixedVec = companionFixedVec := by
+  funext i
+  fin_cases i <;>
+    (simp [op3Act, companionIntrinsicClock3, op3Mul, op3Trans, sum3,
+      companionE, companionEInv, companionFixedVec]; try ring)
+
+/-- **The theorem `thm:maximal-torus-kms-csco-and-sl3-modular`, as one statement.**
+This conjoins the declarations above, in the order of the statement's two items.
+
+Item 1, over any commutative ring `R`:
+* every invertible form `E` gives `M_E U_* = U_* M_E = 1`, `U_*ᵀ E U_* = E`, and `M_E` commutes
+  with every invertible `U` preserving `E` (`universal_character_modular_commutation_and_point`);
+* at `n = 2, 3` every power of `U ⊗ U` lies in the span of the symmetrised tensor operators, and
+  the index set has `n(n+1)/2` elements (`cayley_hamilton_sym2_clock_span_bound`);
+* at `n = 3` with `Tr M_E = -s`, the degree-five palindromic relation for `U_* ⊗ U_*`
+  (`universal_rank3_kms_clock_cubic_and_degree5_tensor_collapse`);
+* the cleared deficit `(n-2)(n+1)` and the count `n² ≤ 1 + n(n+1)/2 ↔ n = 2`
+  (`csco_process_times_clock_complete_iff_rank_two`);
+* `U_* = diag(-q⁻¹, -q)` for `E_std` (`stdIntrinsicClock2_eq_diag`);
+* over a strictly ordered ring with `1 < q`: `det V₃ = q⁻⁴(q²-1)³(q²+1) > 0`,
+  `det(U_* - 1) = (q+1)² q⁻¹ > 0`, and `U_* v = v` forces `v = 0`
+  (`vandermonde_kms_clock_triplet_det`, `reeb_neutral_vector_on_fundamental_strand`);
+* `Σ (k+1) Mult_k(m) = 2^m` (`gelfand_tsetlin_times_kms_clock_resolves_all_strands`).
+
+Item 2, for the companion form `E`, with `q * qi = 1` where the relations need it:
+`det E = 1`, the division-free inverse and `Tr(E⁻¹Eᵀ) = -(q+qi)`
+(`companionE_unimodular_inv_and_loop_trace`); the snake identities
+(`companionE_ev_surjective_and_snake_identities`); the two-strand Temperley–Lieb, Hecke and
+chirality relations (`companionE_two_strand_tl_hecke_and_chirality`); the three-strand
+Temperley–Lieb and Yang–Baxter relations (`companionE_three_strand_tl_and_yang_baxter`); the
+characteristic polynomial `(x-1)(x²+(q+qi+1)x+1)` and the fixed vector of `M_E`
+(`companionModularM_spectrum_and_fixed_vector`); `U_* v₀ = v₀` (`companionIntrinsicClock3_fixes_v0`);
+and the integer recurrence `d_{k+2} = 3d_{k+1} - d_k` for `d_k = F_{2k+2}`
+(`rank_three_fibonacci_recurrence`). -/
+theorem maximal_torus_kms_csco_and_sl3_modular {R : Type*} [CommRing R] {q qi : R}
+    (hq : q * qi = 1) :
+    -- Item 1
+    (∀ (n : ℕ) (E E_inv : OpN R n), opNMul E_inv E = opNId n → opNMul E E_inv = opNId n →
+      opNMul (opNMul E_inv (opNTrans E)) (opNMul (opNTrans E_inv) E) = opNId n ∧
+      opNMul (opNMul (opNTrans E_inv) E) (opNMul E_inv (opNTrans E)) = opNId n ∧
+      opNMul (opNMul (opNTrans (opNMul (opNTrans E_inv) E)) E) (opNMul (opNTrans E_inv) E) = E ∧
+      (∀ (U U_inv : OpN R n), opNMul U U_inv = opNId n →
+        opNMul (opNMul (opNTrans U) E) U = E →
+        opNMul (opNMul E_inv (opNTrans E)) U = opNMul U (opNMul E_inv (opNTrans E)))) ∧
+    (∀ (U2 : Op2 R) (U3 : Op3 R) (n m : ℕ),
+      (∃ c00 c01 c11 : R, ∀ i1 i2 j1 j2 : Fin 2,
+        op2Pow U2 m i1 j1 * op2Pow U2 m i2 j2 =
+          c00 * (op2Id i1 j1 * op2Id i2 j2) +
+            c01 * (op2Id i1 j1 * U2 i2 j2 + U2 i1 j1 * op2Id i2 j2) +
+            c11 * (U2 i1 j1 * U2 i2 j2)) ∧
+      (∃ c00 c11 c22 c01 c02 c12 : R, ∀ i1 i2 j1 j2 : Fin 3,
+        op3Pow U3 m i1 j1 * op3Pow U3 m i2 j2 =
+          c00 * (op3Id i1 j1 * op3Id i2 j2) +
+            c11 * (U3 i1 j1 * U3 i2 j2) +
+            c22 * (op3Pow U3 2 i1 j1 * op3Pow U3 2 i2 j2) +
+            c01 * (op3Id i1 j1 * U3 i2 j2 + U3 i1 j1 * op3Id i2 j2) +
+            c02 * (op3Id i1 j1 * op3Pow U3 2 i2 j2 + op3Pow U3 2 i1 j1 * op3Id i2 j2) +
+            c12 * (U3 i1 j1 * op3Pow U3 2 i2 j2 + op3Pow U3 2 i1 j1 * U3 i2 j2)) ∧
+      2 * (unorderedPairs n).card = n * (n + 1)) ∧
+    (∀ (E E_inv : Op3 R) (s : R), op3Mul E_inv E = op3Id → op3Mul E E_inv = op3Id →
+      op3Trace (op3Mul E_inv (op3Trans E)) = -s →
+      ∀ i1 i2 j1 j2 : Fin 3,
+        op3Pow (op3Mul (op3Trans E_inv) E) 5 i1 j1 * op3Pow (op3Mul (op3Trans E_inv) E) 5 i2 j2 =
+          (s ^ 2 + s - 1) * (op3Pow (op3Mul (op3Trans E_inv) E) 4 i1 j1 *
+              op3Pow (op3Mul (op3Trans E_inv) E) 4 i2 j2) +
+            (s ^ 3 + 2 * s ^ 2 - 1) * (op3Pow (op3Mul (op3Trans E_inv) E) 3 i1 j1 *
+              op3Pow (op3Mul (op3Trans E_inv) E) 3 i2 j2) -
+            (s ^ 3 + 2 * s ^ 2 - 1) * (op3Pow (op3Mul (op3Trans E_inv) E) 2 i1 j1 *
+              op3Pow (op3Mul (op3Trans E_inv) E) 2 i2 j2) -
+            (s ^ 2 + s - 1) * (op3Mul (op3Trans E_inv) E i1 j1 * op3Mul (op3Trans E_inv) E i2 j2) +
+            op3Id i1 j1 * op3Id i2 j2) ∧
+    (∀ (nz : ℤ) (n : ℕ), 2 ≤ n →
+      2 * nz ^ 2 - (2 + nz * (nz + 1)) = (nz - 2) * (nz + 1) ∧
+        (n ^ 2 ≤ 1 + n * (n + 1) / 2 ↔ n = 2)) ∧
+    (stdIntrinsicClock2 q qi 0 0 = -qi ∧ stdIntrinsicClock2 q qi 0 1 = 0 ∧
+      stdIntrinsicClock2 q qi 1 0 = 0 ∧ stdIntrinsicClock2 q qi 1 1 = -q) ∧
+    (∀ {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] {p pi : S},
+      p * pi = 1 → 1 < p →
+      det3 (tripletKrylovVandermonde p pi) = pi ^ 4 * (p ^ 2 - 1) ^ 3 * (p ^ 2 + 1) ∧
+      0 < det3 (tripletKrylovVandermonde p pi) ∧
+      det2 (fun i j => stdIntrinsicClock2 p pi i j - op2Id i j) = (p + 1) ^ 2 * pi ∧
+      0 < det2 (fun i j => stdIntrinsicClock2 p pi i j - op2Id i j) ∧
+      (∀ v : Fin 2 → S,
+        (∀ i : Fin 2,
+          stdIntrinsicClock2 p pi i 0 * v 0 + stdIntrinsicClock2 p pi i 1 * v 1 = v i) →
+        v 0 = 0 ∧ v 1 = 0)) ∧
+    (∀ m : ℕ, (∑ k ∈ Finset.range (m + 1), (k + 1) * gtMult2 m k) = 2 ^ m) ∧
+    -- Item 2
+    (det3 (companionE q qi) = 1 ∧
+      op3Mul (companionE q qi) (companionEInv q qi) = op3Id ∧
+      op3Mul (companionEInv q qi) (companionE q qi) = op3Id ∧
+      op3Trace (op3Mul (companionEInv q qi) (op3Trans (companionE q qi))) = -(q + qi)) ∧
+    ((∀ (v : Vec3 R) (a : Fin 3),
+        sum3 (fun b => sum3 (fun k => companionEInv q qi a b * companionE q qi b k * v k)) = v a) ∧
+      (∀ (v : Vec3 R) (b : Fin 3),
+        sum3 (fun k => sum3 (fun a => v k * companionE q qi k a * companionEInv q qi a b)) = v b)) ∧
+    (∀ T : Tensor2_3 R,
+      (∀ a b : Fin 3,
+        companionTlCupCap q qi (companionTlCupCap q qi T) a b =
+          -(q + qi) * companionTlCupCap q qi T a b) ∧
+      companionBeta q qi (companionBetaInv q qi T) = T ∧
+      companionBetaInv q qi (companionBeta q qi T) = T ∧
+      (∀ a b : Fin 3,
+        (companionBeta q qi (fun i j => companionBeta q qi T i j + qi * T i j) a b -
+          q * (companionBeta q qi T a b + qi * T a b)) = 0) ∧
+      (∀ a b : Fin 3,
+        companionBeta q qi T a b - companionBetaInv q qi T a b = (q - qi) * T a b)) ∧
+    (∀ T : Tensor3_3 R,
+      companionTlE1 q qi (companionTlE2 q qi (companionTlE1 q qi T)) = companionTlE1 q qi T ∧
+      companionTlE2 q qi (companionTlE1 q qi (companionTlE2 q qi T)) = companionTlE2 q qi T ∧
+      companionBeta1 q qi (companionBeta2 q qi (companionBeta1 q qi T)) =
+        companionBeta2 q qi (companionBeta1 q qi (companionBeta2 q qi T))) ∧
+    (∀ x : R,
+      det3 (charOp3 x (companionModularM q qi)) =
+        (x - 1) * (x ^ 2 + (q + qi + 1) * x + 1)) ∧
+    op3Act (companionModularM q qi) companionFixedVec = companionFixedVec ∧
+    op3Act (companionIntrinsicClock3 q qi) companionFixedVec = companionFixedVec ∧
+    (∀ k : ℕ, rankThreeSimpleDim 0 = 1 ∧ rankThreeSimpleDim 1 = 3 ∧
+      rankThreeSimpleDim (k + 2) + rankThreeSimpleDim k = 3 * rankThreeSimpleDim (k + 1)) := by
+  refine ⟨?_, ?_, ?_, ?_, stdIntrinsicClock2_eq_diag q qi, ?_, ?_,
+    companionE_unimodular_inv_and_loop_trace q qi, ?_, ?_, ?_, ?_,
+    (companionModularM_spectrum_and_fixed_vector q qi 0).2.2.2.2.2,
+    companionIntrinsicClock3_fixes_v0 q qi, ?_⟩
+  · intro n E E_inv hL hR
+    exact universal_character_modular_commutation_and_point E E_inv hL hR
+  · intro U2 U3 n m
+    exact cayley_hamilton_sym2_clock_span_bound U2 U3 n m
+  · intro E E_inv s hL hR htr
+    exact (universal_rank3_kms_clock_cubic_and_degree5_tensor_collapse E E_inv s hL hR htr).2.2
+  · intro nz n hn
+    exact ⟨(csco_process_times_clock_complete_iff_rank_two nz hn).1,
+      (csco_process_times_clock_complete_iff_rank_two nz hn).2.1⟩
+  · intro S _ _ _ p pi hp hp1
+    have hV := vandermonde_kms_clock_triplet_det hp hp1
+    have hR := reeb_neutral_vector_on_fundamental_strand hp hp1 (op3Id : Op3 S)
+    exact ⟨hV.2.2.2.2.1, hV.2.2.2.2.2, hR.2.2.2.1, hR.2.2.2.2.1, hR.2.2.2.2.2⟩
+  · exact gelfand_tsetlin_times_kms_clock_resolves_all_strands
+  · have h := companionE_ev_surjective_and_snake_identities q qi
+    exact ⟨h.2.2.1, h.2.2.2⟩
+  · intro T
+    exact companionE_two_strand_tl_hecke_and_chirality hq T
+  · intro T
+    exact companionE_three_strand_tl_and_yang_baxter hq T
+  · intro x
+    have h := companionModularM_spectrum_and_fixed_vector q qi x
+    rw [h.2.1, h.2.2.1]
+  · intro k
+    have h := rank_three_fibonacci_recurrence k
+    exact ⟨h.1, h.2.1, h.2.2.2.2.2.1⟩
 
 end QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46

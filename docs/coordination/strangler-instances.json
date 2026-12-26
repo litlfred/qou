@@ -250,6 +250,19 @@
    "ratchet": "scripts/lean-duplicate-fqn-audit.py --verify --check-baseline",
    "baseline": "docs/audits/lean-duplicate-fqn-baseline.json",
    "skill": "none in KG yet"
+  },
+  {
+   "id": "external-formulas",
+   "domain": "compute / F-table provenance (F22-F30)",
+   "ratchet": "scripts/external-formula-ratchet.py --check",
+   "baseline": "docs/audits/external-formula-baseline.json",
+   "audit": "docs/audits/2026-12-25-f22-f30-external-formula-and-input-provenance-audit.md",
+   "ownerRuling": "2026-12-25 ('All need to be flagged in F/N table and derived'; 'Be clear what is derived and what is fitted'; 'Comparison against external experimental data sources is OK with citation and provenance'; 'Add to strangulation milestone - the external formulas')",
+   "milestones": [
+    "qou-ifwe"
+   ],
+   "status": "baseline initialized 2026-12-25 across F22-F30; drain queue: F28 -> F26 -> F24 -> F22 -> F23 -> F25 -> F27 -> F30 -> F29",
+   "skill": "strangler-guard (qou local)"
   }
  ],
  "umbrella": {

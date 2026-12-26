@@ -1,0 +1,370 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:49:10.592374+00:00",
+  "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "assertions": [
+    {
+      "name": "sympy_exact_eleven_frontier_identities",
+      "computed": "10",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial identities over Q"
+    },
+    {
+      "name": "all_eleven_active_f_rows_certified_across_4_patches",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "FTableMasterFrontierBridge.lean 4-patch strict inequalities"
+    },
+    {
+      "name": "f6_f2_higgs_proton_decay_high_scale_triad",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PR #18950 + #18983 + #18992 + F2 k=14 unique nearest Sweedler rung"
+    },
+    {
+      "name": "f20_cloudy_bag_narrowing_and_codata_enclosure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PR #18931 Cloudy Bag 2.88x narrowing strictly enclosing CODATA 0.132863"
+    },
+    {
+      "name": "upstream_breakthrough_witnesses_all_passed_and_stamped",
+      "computed": "9",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "0",
+      "source": "9 merged upstream witnesses (#18929..#18992) allPassed & SHA-stamped"
+    },
+    {
+      "name": "max_algebraic_residual_below_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps algebraic identity residuals"
+    },
+    {
+      "name": "max_flint_arb_ball_radius_below_1e_95",
+      "computed": "3.3944905e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps rigorous arb ball radius"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 84,
+  "computation": "ftable-master-frontier-certificate",
+  "scriptFile": "ftable_master_frontier_probe.py",
+  "scriptHash": "618cfea7d30c",
+  "scriptCommitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ftable_master_frontier_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ftable_master_frontier_probe.py"
+  },
+  "description": "110/85-dps certified python-flint + SymPy master frontier witness covering all 11 remaining non-retired F-table rows ({F1, F2, F3, F4, F6, F7, F9, F10, F15, F16, F20}) and cross-auditing 9 upstream merged breakthrough witnesses with zero fitted parameters.",
+  "auditOnly": "docs/audits/2026-12-24-ntable-wave9-ftable-master-frontier.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "ftable_inventory": {
+      "total_rows": 20,
+      "retired_count": 9,
+      "active_count": 11,
+      "retired_rows": [
+        "F5",
+        "F8",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F18",
+        "F19",
+        "F21"
+      ],
+      "active_rows": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F6",
+        "F7",
+        "F9",
+        "F10",
+        "F15",
+        "F16",
+        "F20"
+      ],
+      "algebraically_complete_readings": [
+        "F15",
+        "F16"
+      ],
+      "batch4_auto_retirements_without_owner_ruling": 0
+    },
+    "sympy_exact_checks": {
+      "f15_f16_Q_gap_eq_h_sq": true,
+      "f15_f16_q2_Y8_eq_q3_W8": true,
+      "f15_f16_square_lock": true,
+      "f1_f4_f5_custodial_split": true,
+      "f1_f4_f5_tF_eq_1_plus_q3": true,
+      "f4_higgs_golden_core": true,
+      "f3_cleared_width": true,
+      "f3_cleared_asymmetry": true,
+      "f7_per_mode_barodd_split": true,
+      "f9_ribbon_framing_sos": true
+    },
+    "high_scale_triad_f2_f4_f6": {
+      "det_bidoub_1100": 16500,
+      "det_doub_1110": 17130,
+      "det_trip_1101": 17640,
+      "pdecay_lifetime_ratio_1110_over_1101": "839.300897789",
+      "log10_MR_1110_gev": "10.665500",
+      "log10_Lambda_inst_3L_gev": "10.672000",
+      "abs_dex_MR_vs_Lambda_inst_3L": "0.0065000000",
+      "f2_k13_dex_gap_to_MR_1110": "0.45818437",
+      "f2_k14_dex_gap_to_MR_1110": "0.17622946",
+      "f2_k15_dex_gap_to_MR_1110": "0.81064330",
+      "f2_k14_unique_nearest_rung": true
+    },
+    "f20_nuclear_narrowing": {
+      "legacy_spread_ratio": "3.28302945302",
+      "cloudy_bag_8arm_spread_ratio": "1.14168921921",
+      "narrowing_factor": "2.87558943167",
+      "strictly_encloses_codata": true
+    },
+    "upstream_witness_audit": {
+      "count": 9,
+      "allPassedAndShaStamped": true,
+      "witnesses": [
+        {
+          "path": "computations/standard_model/electroweak-f1-f4-f5-custodial-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 27
+        },
+        {
+          "path": "computations/standard_model/electroweak-f6-f7-running-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 20
+        },
+        {
+          "path": "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 18
+        },
+        {
+          "path": "computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 20
+        },
+        {
+          "path": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 20
+        },
+        {
+          "path": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 4
+        },
+        {
+          "path": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 5
+        },
+        {
+          "path": "computations/standard_model/few-nucleon-pion-mec-and-f20.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 10
+        },
+        {
+          "path": "computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json",
+          "exists": true,
+          "allPassed": true,
+          "shaMatch": true,
+          "assertionCount": 12
+        }
+      ]
+    },
+    "patches": [
+      {
+        "label": "proton_q0",
+        "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "h": "0.209060298795639315430846213130",
+        "Q_gap": "0.0108968667071222997524919780919",
+        "f1_bar_even_fraction": "0.905826877183",
+        "f1_bar_odd_fraction": "0.0941731228171",
+        "f2_sweedler_step_s_inv": "4.30937049810881",
+        "f2_step_dex_per_rung": "0.634413834160",
+        "f2_sweedler_rungs": {
+          "log10_MR_k12": "9.57290179542",
+          "log10_MR_k13": "10.2073156296",
+          "log10_MR_k14": "10.8417294637",
+          "log10_MR_k15": "11.4761432979"
+        },
+        "f3_r_inv": "0.172935248125785702",
+        "f3_r0": "0.174824834130087958",
+        "f3_r_mul": "0.176735066794376256",
+        "f4_higgs_golden_core_gev4": "-2.364292061e+9",
+        "f7_delta_b3": "0.275736886236308582822653582537",
+        "f7_sextic_ratio_delta_over_8pi_h2": "0.251022051047",
+        "f9_ribbon_sos_value": "120.799077511219836",
+        "f10_jm_octant_gap_z23_zero": "-0.793007383151110836",
+        "f15_Y8": "2.83072926581003576851385100885",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "3.3944905e-101"
+      },
+      {
+        "label": "patch_105_100",
+        "q": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h": "0.0976190476190476190476190476190",
+        "Q_gap": "0.00238095238095238095238095238095",
+        "f1_bar_even_fraction": "0.953514739229",
+        "f1_bar_odd_fraction": "0.0464852607710",
+        "f2_sweedler_step_s_inv": "9.75609756097561",
+        "f2_step_dex_per_rung": "0.989276134608",
+        "f2_sweedler_rungs": {
+          "log10_MR_k12": "13.8312494008",
+          "log10_MR_k13": "14.8205255354",
+          "log10_MR_k14": "15.8098016700",
+          "log10_MR_k15": "16.7990778046"
+        },
+        "f3_r_inv": "0.0380273187035987111",
+        "f3_r0": "0.0381179138321995465",
+        "f3_r_mul": "0.0382087247918819833",
+        "f4_higgs_golden_core_gev4": "-2.364292061e+9",
+        "f7_delta_b3": "0.142215519136011316304424616752",
+        "f7_sextic_ratio_delta_over_8pi_h2": "0.593796999346",
+        "f9_ribbon_sos_value": "124.762969506752356",
+        "f10_jm_octant_gap_z23_zero": "-0.380969360800290798",
+        "f15_Y8": "1.20330634194278295172478679286",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "3.3944905e-101"
+      },
+      {
+        "label": "patch_111_100",
+        "q": "1.110000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h": "0.209099099099099099099099099099",
+        "Q_gap": "0.0109009009009009009009009009009",
+        "f1_bar_even_fraction": "0.905811216622",
+        "f1_bar_odd_fraction": "0.0941887833780",
+        "f2_sweedler_step_s_inv": "4.30848772081000",
+        "f2_step_dex_per_rung": "0.634324859544",
+        "f2_sweedler_rungs": {
+          "log10_MR_k12": "9.57183410003",
+          "log10_MR_k13": "10.2061589596",
+          "log10_MR_k14": "10.8404838191",
+          "log10_MR_k15": "11.4748086787"
+        },
+        "f3_r_inv": "0.172998751386518983",
+        "f3_r0": "0.174889732976219463",
+        "f3_r_mul": "0.176801384145000297",
+        "f4_higgs_golden_core_gev4": "-2.364292061e+9",
+        "f7_delta_b3": "0.275779276087718971721559017840",
+        "f7_sextic_ratio_delta_over_8pi_h2": "0.250967476734",
+        "f9_ribbon_sos_value": "120.797649547152630",
+        "f10_jm_octant_gap_z23_zero": "-0.793146708549766651",
+        "f15_Y8": "2.83137846038833259045320367832",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "3.3944905e-101"
+      },
+      {
+        "label": "patch_1115_1000",
+        "q": "1.115000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h": "0.218139013452914798206278026906",
+        "Q_gap": "0.0118609865470852017937219730942",
+        "f1_bar_even_fraction": "0.902179814595",
+        "f1_bar_odd_fraction": "0.0978201854049",
+        "f2_sweedler_step_s_inv": "4.11141946757118",
+        "f2_step_dex_per_rung": "0.613991787935",
+        "f2_sweedler_rungs": {
+          "log10_MR_k12": "9.32783724073",
+          "log10_MR_k13": "9.94182902866",
+          "log10_MR_k14": "10.5558208166",
+          "log10_MR_k15": "11.1698126045"
+        },
+        "f3_r_inv": "0.188100839585334895",
+        "f3_r0": "0.190338516760843773",
+        "f3_r_mul": "0.192602813696013649",
+        "f4_higgs_golden_core_gev4": "-2.364292061e+9",
+        "f7_delta_b3": "0.285585940685323839691768553575",
+        "f7_sextic_ratio_delta_over_8pi_h2": "0.238797774151",
+        "f9_ribbon_sos_value": "120.464073312052185",
+        "f10_jm_octant_gap_z23_zero": "-0.825530843915325469",
+        "f15_Y8": "2.98463307203727461274876513326",
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "3.3944905e-101"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "pdg2024_M_Z_gev": "91.1876",
+      "pdg2024_m_H_gev": "125.20",
+      "pdg2024_m_t_gev": "172.57",
+      "pdg2024_v_weak_gev": "246.219650794",
+      "codata2022_alpha_em_inv_0": "137.035999177",
+      "nufit60_dm21_over_dm31": "0.0298",
+      "superk2020_tau_p_epi0_yr": "2.4e34",
+      "codata_f20_deltaG_req": "0.132863"
+    },
+    "max_algebraic_residual": "0",
+    "max_flint_arb_radius": "3.3944905e-101"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

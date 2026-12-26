@@ -12,7 +12,7 @@
   ],
   "label": "rem:markov-trace-inductive-limit",
   "kind": "remark",
-  "title": "Markov trace on the inductive limit $\\mathbf{B}_\\infty = \\bigcup_n \\mathbf{B}_n$ — single global trace operator $\\mathrm{tr}_M : \\mathbf{B}_\\infty \\to \\mathbb{R}$ deriving every per-$n$ $\\mathtt{MarkovTraceN}\\ n\\ q$ via Jones-Wenzl axioms M1-M3 (M4 derived via the Hecke quadratic relation) on the inductive structure",
+  "title": "The Markov trace on the inductive limit $H_\\infty(q) = \\bigcup_n H_n(q)$ exists and is unique",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-group-n-strand"
   ],
@@ -25,10 +25,9 @@
   "tags": [
     "lean-infrastructure",
     "markov-trace",
-    "inductive-limit",
-    "consolidation",
-    "scaffolding"
+    "inductive-limit"
   ],
+  "leanRef": "qou:QOU.BraidKnot.markov_trace_inductive_limit",
   "text": "markov-trace-inductive-limit.md",
   "leanSource": "markov-trace-inductive-limit.lean",
   "provenance": "authored"

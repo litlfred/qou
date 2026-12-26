@@ -26,16 +26,15 @@ two ingredients, **neither of which needs the coinvariant algebra, the major ind
   (`QOU.Mathlib.SYTBranchingBijection`, `QOU.Mathlib.YoungDiagramAddCell.cornerAddEquiv :
   CornerPair n ≃ AddPair n`, `QOU.Mathlib.SYTBranching2Row.dimHLF_branching_pair`).
 * **(B) the addable-box hook identity**
-  `Σ_{b addable to μ} q^{−c(b)} · qDim(μ+b)/qDim(μ) = [|μ|+1]_q`, equivalently
-  `Σ_{b addable to μ} q^{−c(b)} · ∏_{x∈μ}[h_x]_q / ∏_{x∈μ+b}[h_x]_q = [n]_q`.
-  This is a **single, self-contained q-hook identity** — the q-analogue of the classical
-  addable-box count. It is **verified exact for all `μ ⊢ n`, `n ≤ 6`** in
-  `computations/qbeta/fake_degree_addable_box_recursion_probe.py`. It is the one genuinely-open
-  lemma; the `q`-Jucys–Murphy content eigenvalues (`QOU.SchurWeyl.QJucysMurphyEigen`) are the natural
-  tool, since `c(b)` is exactly a JM content.
+  `Σ_{b addable to μ} q^{−c(b)} · qDim(μ+b)/qDim(μ) = [|μ|+1]_q`, equivalently with
+  `qDim(μ) = [|μ|]_q! / ∏_{x∈μ}[h_x]_q`.
+  This is the q-analogue of the classical addable-box count. It is proved for every `μ` in
+  `BraidKnotOctonion/HookProductAddBox.lean` (`HookProductAddBox.sum_balanced`), in the form
+  `Σ_{b addable to μ} q^{−c(b)} · ∏_{x∈μ}[h_x]_q / ∏_{x∈μ+b}[h_x]_q = 1`, over any commutative
+  ring in which the quantum integers `[1], …, [|μ|+1]` are units.
 
-So the multi-week "prove `normalizedSum n q = 1` for all `n`" is reduced here to **one bounded,
-numerically-certified q-hook identity (B)** plus wiring the existing branching (A). This file proves
+So the multi-week "prove `normalizedSum n q = 1` for all `n`" is reduced here to the hook identity
+(B) plus the existing branching (A). This file proves
 the induction skeleton and the base case sorry-free, and states the reduction to (RECURSION)
 explicitly (`molienSum_eq_qFactorial_of_recursion`) — a genuine §3b-cond conditional result, not a
 `sorry`.

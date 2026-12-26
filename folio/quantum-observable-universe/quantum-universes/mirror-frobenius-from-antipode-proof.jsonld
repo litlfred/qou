@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mirror-frobenius-from-antipode",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mirror-frobenius-from-antipode",
+  "kind": "proof",
+  "title": "Proof: the two forms of the Frobenius relation are exchanged by an involution",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-mirror-frobenius-from-antipode"
+  ],
+  "text": "mirror-frobenius-from-antipode-proof.md",
+  "provenance": "authored"
+}

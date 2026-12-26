@@ -18,6 +18,8 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma  # noqa: E402
 from pmns_theta13_qhyperbolic_lift_probe import t  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -26,8 +28,20 @@ set_compute_dps(DPS)
 def run():
     q0 = q_at(DPS)
     qs = {"q0": q0, "q=1.5": mp.mpf(3) / 2, "q=2": mp.mpf(2), "q=0.8": mp.mpf(4) / 5}
-    out = {"preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
-           "q0": mp.nstr(q0, 30), "rows": []}
+    out = {
+        "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
+        "q0": mp.nstr(q0, 30),
+        "comparison_boundary_experimental": {
+            "provenance_note": (
+                "Pure algebraic Hecke bar-involution test on the seminormal (3,1) module; "
+                "experimental leptonic CP benchmarks from NuFIT 6.0 and PDG 2024 recorded strictly "
+                "for comparison context and NEVER used inside the algebraic computation."
+            ),
+            "NuFIT60_delta_CP_NO_deg": "177 (+19 / -20) deg (NuFIT 6.0, IC24 w/ SK-atm)",
+            "PDG2024_J_CP_max": "0.0332 +/- 0.0008 (PDG 2024 PMNS Jarlskog upper scale)",
+        },
+        "rows": [],
+    }
     for name, q in qs.items():
         h = q - 1 / q
         for i in (1, 2, 3):
@@ -38,7 +52,7 @@ def run():
                 "sigma_bar_minus_sigma": mp.nstr(mp.mnorm(sigma(i, 1 / q) - sigma(i, q), 1), 12),
                 "h": mp.nstr(abs(h), 12)})
     with open(_HERE / "pmns-cp-image-bar-lift.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     for r in out["rows"]:
         print(r)

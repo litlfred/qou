@@ -6,7 +6,7 @@ import Mathlib.Data.Real.Archimedean
 # QOU.Mass.CoordinationSaturation — nuclear saturation forces bounded coordination
 
 Formalizes the *qualitative* saturation argument already stated in the corpus
-(`folio/quantum-observable-universe/mass-theory/bk-coordination-multiplicity.md`,
+(`folio/quantum-observable-universe/mass-habiro-plancherel/bk-coordination-multiplicity.md`,
 § "for `n_α ≥ 5` the complete graph over-counts … saturates to a geometric
 close-packing count"; `q-clt-jsj-mass-scaling.md`, `B/𝔪` "plateaus under nuclear
 saturation"). This file is the machine-checked structural half; it claims no new
@@ -85,8 +85,8 @@ theorem perNucleonComplete_eq (ε : ℝ) {A : ℕ} (hA : 1 ≤ A) :
     perNucleonComplete ε A = ε * ((A : ℝ) - 1) / 2 := by
   unfold perNucleonComplete
   have hA0 : (A : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  rw [Nat.cast_choose_two]
-  field_simp
+  rw [Nat.cast_choose_two, div_eq_iff hA0]
+  ring
 
 /-- **Complete-graph coordination cannot saturate.** For `ε > 0` the per-nucleon
     binding exceeds every bound `B` at large enough `A` — no finite `B/A` plateau
@@ -122,7 +122,8 @@ theorem perNucleonBounded_eq (ε : ℝ) (k : ℕ) {A : ℕ} (hA : 1 ≤ A) :
   unfold perNucleonBounded
   have hA0 : (A : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   push_cast
-  field_simp
+  rw [div_eq_iff hA0]
+  ring
 
 /-- **Bounded-degree coordination saturates:** the per-nucleon binding is the
     same at every `A ≥ 1` — a finite `B/A` plateau, the observed behaviour. -/

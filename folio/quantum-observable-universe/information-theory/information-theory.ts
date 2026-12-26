@@ -38,7 +38,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Toffoli cone stability and contact Reeb computation",
+      title: "Toffoli cone stability",
       label: "sec:toffoli-reversible-automata-reeb-turing",
       renamedFrom: ["sec:planck-scale-computation"],
       blocks: [
@@ -123,6 +123,7 @@ export default chapter({
       blocks: [
         "phase-transitions-intro",
         "phase-transition-boundary",
+        "phase-transition-split-channels",
         "noble-gas-characterization",
         "composite-crossing-parity",
         "composite-crossing-sublimation-criteria",
@@ -143,7 +144,7 @@ export default chapter({
 
     // ── Part III: Information-Geometric, Optical, and Horizon Clusters ───
     section({
-      title: "Golden Ratio, Julia Sets, and Discrete Dynamics",
+      title: "Reeb Julia sets and the Planck step",
       label: "sec:golden-julia-dynamics",
       blocks: [
         "golden-julia-dynamics-intro",
@@ -230,6 +231,7 @@ export default chapter({
         "horizon-functor-remark",
         "cmb-functor",
         "jet-tower-figure",
+        "jet-tower-sim",
         "aeon-boundary-generates-chart",
         "horizon-conformal-invariance",
         "horizon-conformal-invariance-proof",
@@ -239,6 +241,7 @@ export default chapter({
         "aeon-boundary-inheritance",
         "penrose-ccc",
         "penrose-ccc-table-data",
+        "schwinger-measure-unit",
       ],
     }),
     section({

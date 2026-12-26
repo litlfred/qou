@@ -23,7 +23,9 @@ Usage: PYTHONPATH=tools/pyhecke/python python3 tl_hecke_block_lean_gen.py [--che
 """
 from __future__ import annotations
 
+import re
 import sys
+import textwrap
 from pathlib import Path
 
 import sympy as sp
@@ -69,8 +71,29 @@ def nz_facts(exprs):
                    for k, s in enumerate(fs)), [f"z{k}" for k in range(len(fs))]
 
 
+def shared_values():
+    """Names of the `hA_*`, `hA'_*`, `hB_*_sq`, `hB_*_pos` theorems `HeckeBlockHoefsmitOrth42` proves."""
+    src = (HC.CORE / "HeckeBlockHoefsmitOrth42.lean").read_text()
+    return re.findall(r"^theorem (h[AB]'?_\w+)", src, re.M)
+
+
+def open_shared(src):
+    """Extend the `open QOU.Mass.HoefsmitOrth42` line by the shared value theorems `src` uses."""
+    used = [s for s in shared_values() if re.search(rf"(?<![\w']){re.escape(s)}(?![\w'])", src)]
+    names = textwrap.fill(" ".join(["hA", "hA'", "hB"] + used), 98, initial_indent="  ",
+                          subsequent_indent="  ")
+    old = "open QOU.Mass.HoefsmitOrth42 (hA hA' hB)\n"
+    assert src.count(old) == 1
+    return src.replace(old, f"open QOU.Mass.HoefsmitOrth42 (\n{names})\n")
+
+
 def orth_section(shape, N, K, n, pairs, YP, Mn, title):
-    """The orthogonal form, the rescaling `hoefsmitD` and `orth_intertwine_k`, as Lean source."""
+    """The orthogonal form, the rescaling `hoefsmitD` and `orth_intertwine_k`, as Lean source.
+
+    The values `hA_*`, `hA'_*`, `hB_*` that `HeckeBlockHoefsmitOrth42` already proves are not
+    restated; `open_shared` brings them into scope.
+    """
+    shared = set(shared_values())
     out = []
     # ---- orthogonal form ----
     from hecke_characters import standard_young_tableaux
@@ -88,11 +111,15 @@ def orth_section(shape, N, K, n, pairs, YP, Mn, title):
     nm, zi = H.nm, H.zi
     for r in rhos:
         for nmA, val in (("hA", H.h_a(r)), ("hA'", H.h_a(-r))):
+            if f"{nmA}_{nm(r)}" in shared:
+                continue
             fs, dp = frac(val)
             out.append(OPTS + f"theorem {nmA}_{nm(r)} (q : ℝ) (hq : 1 < q) : {nmA} {zi(r)} q = {fs} := by\n"
                        + NZ + (f"  rw [eq_div_iff (ne_of_gt {dp})]\n" if dp else "")
                        + f"  simp only [{nmA}]; norm_num\n  field_simp <;> ring\n")
     for r in brhos:
+        if f"hB_{nm(r)}_sq" in shared:
+            continue
         num, den = sp.fraction(rr[r])
         expr = f"{H.prod_str(num)} / ({H.prod_str(den)})"
         da, dap = frac(H.h_a(r))[1], frac(H.h_a(-r))[1]
@@ -216,20 +243,18 @@ noncomputable def hoefsmitDInv (q : ℝ) : {Mn} ℝ :=
             out.append(OPTS + f"theorem {name} (q : ℝ) (hq : 1 < q) :\n    (dY q)⁻¹ * ({L(P)}) = {tgt} := by\n"
                        + prf)
     for k in range(K):
-        cases = []
+        cases = []  # `simp` closes the zero entries; one line for each entry that is left
         for i in range(n):
             for j in range(n):
-                base = (f"  · simp [hoefsmitD, young, youngP_{k + 1}, orth, Matrix.diagonal_mul,\n"
-                        f"      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]")
                 if (i, j) in vals[k]:
                     kind, r = vals[k][(i, j)]
                     name = lem[(sp.srepr(YP[k][i, j]), kind, r)]
-                    base += f" <;>\n      linear_combination ({dstr(i)}) * {name} q hq"
-                cases.append(base)
+                    cases.append(f"  · linear_combination ({dstr(i)}) * {name} q hq")
         out.append(OPTS + f"""/-- **Young to Hoefsmit**: `hoefsmitD · σ_{k + 1}^{{Young}} = σ_{k + 1}^{{orth}} · hoefsmitD`. -/
 theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
     hoefsmitD q * young {k} q = orth {k} q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
+  ext a b; fin_cases a <;> fin_cases b <;> simp [hoefsmitD, young, youngP_{k + 1}, orth,
+    Matrix.diagonal_mul, Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
 """ + "\n".join(cases) + "\n")
     return out
 
@@ -327,7 +352,7 @@ variable {{R : Type*}} [CommRing R]
     out.append(f"""/-! ### Over `ℝ`, `qi = q⁻¹`, `q > 1` -/
 
 /-- Hoefsmit's seminormal `σ_{{k+1}}` on `{title}`, Young's normalisation. -/
-noncomputable def young (k : Fin {K}) (q : ℝ) : {Mn} ℝ :=
+def young (k : Fin {K}) (q : ℝ) : {Mn} ℝ :=
   (dY q)⁻¹ • ![{ylist}] k
 """)
     zY, zYn = nz_facts([dY])
@@ -354,10 +379,10 @@ theorem intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
     out.append(f"""/-! ### Consequences -/
 
 /-- `σ_{{k+1}}` on the TL module, at `qi = q⁻¹`. -/
-noncomputable def tlSigma (k : Fin {K}) (q : ℝ) : {Mn} ℝ := q • 1 - ![{tl_list}] k
+def tlSigma (k : Fin {K}) (q : ℝ) : {Mn} ℝ := q • 1 - ![{tl_list}] k
 
 /-- `σ_{{k+1}}⁻¹` on the TL module, at `qi = q⁻¹`. -/
-noncomputable def tlSigmaInv (k : Fin {K}) (q : ℝ) : {Mn} ℝ := q⁻¹ • 1 - ![{tl_list}] k
+def tlSigmaInv (k : Fin {K}) (q : ℝ) : {Mn} ℝ := q⁻¹ • 1 - ![{tl_list}] k
 
 /-- `σ_{{k+1}}⁻¹` in the orthogonal form: `σ − (q − q⁻¹)`. -/
 noncomputable def orthInv (k : Fin {K}) (q : ℝ) : {Mn} ℝ := orth k q - (q - q⁻¹) • 1
@@ -429,7 +454,7 @@ def main():
     bad = 0
     for tag in tags:
         out = HC.CORE / f"HeckeBlockTLHecke{tag}.lean"
-        src = HC.to_core(render(tag))
+        src = open_shared(HC.to_core(render(tag)))
         if "--check" in sys.argv:
             ok = out.exists() and out.read_text() == src
             print(out.name, "is current" if ok else "is STALE")

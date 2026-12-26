@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-centre-symmetric-traces",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-centre-symmetric-traces",
+  "kind": "proof",
+  "title": "Proof: twisted invariants correspond to trace maps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-centre-symmetric-traces"
+  ],
+  "text": "twisted-centre-symmetric-traces-proof.md",
+  "provenance": "authored"
+}

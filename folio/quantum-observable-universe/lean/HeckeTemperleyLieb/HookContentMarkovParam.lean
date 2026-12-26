@@ -134,7 +134,8 @@ because `field_simp` clears `q⁻¹` and then meets `q² − 1` in the denominat
 theorem sq_sub_one_ne_zero (hq0 : q ≠ 0) (ha : q - q⁻¹ ≠ 0) : q ^ 2 - 1 ≠ 0 := by
   intro h
   apply ha
-  have : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+  have : q - q⁻¹ = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq0, sub_mul, inv_mul_cancel₀ hq0, sq]
   rw [this, h, zero_div]
 
 /-- `[1]_q = 1`.  This is why the hook-`1` cells contribute no denominator. -/
@@ -210,13 +211,17 @@ theorem qIntBalanced_mul_markovParam (hq : 1 < q) {N : ℕ} (hN : 1 ≤ N) :
     qIntBalanced (N : ℤ) q * markovParam N q = q ^ N := by
   have hq0 := q_ne_zero hq
   have ha := hecke_ne_zero hq
-  have hq2 : q ^ 2 - 1 ≠ 0 := sq_sub_one_ne_zero hq0 ha
   have ht : q ^ N ≠ 0 := pow_ne_zero N hq0
   have hd : q ^ (2 * N) - 1 ≠ 0 := ne_of_gt (denom_pos hq hN)
   have hpow : q ^ (2 * N) = (q ^ N) ^ 2 := by rw [mul_comm, pow_mul]
   rw [hpow] at hd
   rw [qIntBalanced_eq, zpow_natCast, markovParam, hpow]
-  field_simp
+  rw [div_mul_div_comm, div_eq_iff (mul_ne_zero ha hd)]
+  have hti : (q ^ N)⁻¹ * q ^ N = 1 := inv_mul_cancel₀ ht
+  calc (q ^ N - (q ^ N)⁻¹) * ((q - q⁻¹) * (q ^ N) ^ 2)
+      = q ^ N * (q - q⁻¹) * ((q ^ N) ^ 2 - (q ^ N)⁻¹ * q ^ N) := by ring
+    _ = q ^ N * (q - q⁻¹) * ((q ^ N) ^ 2 - 1) := by rw [hti]
+    _ = q ^ N * ((q - q⁻¹) * ((q ^ N) ^ 2 - 1)) := by ring
 
 /-! ### The hook-content weights at `n = 2` -/
 
@@ -275,8 +280,7 @@ theorem schur_sum (hq : 1 < q) (N : ℕ) :
       + qIntBalanced (N : ℤ) q / qIntBalanced 2 q * qIntBalanced ((N : ℤ) - 1) q
       = qIntBalanced (N : ℤ) q / qIntBalanced 2 q
         * (qIntBalanced ((N : ℤ) + 1) q + qIntBalanced ((N : ℤ) - 1) q) := by ring
-  rw [expand, qIntBalanced_shift_sum hq0 ha]
-  field_simp
+  rw [expand, qIntBalanced_shift_sum hq0 ha, ← mul_assoc, div_mul_cancel₀ _ hd, sq]
 
 /-- **The unnormalised trace is `[N]_q · q^N`** — `s_{(2)}·q + s_{(1,1)}·(−q⁻¹)`,
 by `q[N+1]_q − q⁻¹[N−1]_q = q^N[2]_q`.  The two coefficients are the eigenvalues
@@ -294,8 +298,7 @@ theorem schur_combo (hq : 1 < q) (N : ℕ) :
       + qIntBalanced (N : ℤ) q / qIntBalanced 2 q * qIntBalanced ((N : ℤ) - 1) q * (-(q⁻¹))
       = qIntBalanced (N : ℤ) q / qIntBalanced 2 q
         * (q * qIntBalanced ((N : ℤ) + 1) q - q⁻¹ * qIntBalanced ((N : ℤ) - 1) q) := by ring
-  rw [expand, key]
-  field_simp
+  rw [expand, key, mul_comm (q ^ N), ← mul_assoc, div_mul_cancel₀ _ hd]
 
 /-! ### The identity -/
 

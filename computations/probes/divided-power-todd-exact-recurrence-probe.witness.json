@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-03T14:07:58.646675+00:00",
-  "commitSha": "6a939ee0a09a000a1e2fcda073103fb9ef84a86c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:55:12.011457+00:00",
+  "commitSha": "4263f0efdb341089537a5f7d27a7850d59420d16",
   "assertions": [
     {
       "name": "hurwitz_moment_cumulant_exact_through_40",
@@ -33,27 +33,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 97,
   "computation": "divided-power-todd-exact-recurrence-probe",
   "scriptFile": "divided_power_todd_exact_recurrence_probe.py",
-  "scriptHash": "907ec07ec1c0",
-  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
+  "scriptHash": "391f88c3f8e6",
+  "scriptCommitSha": "4263f0efdb341089537a5f7d27a7850d59420d16",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 90,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 30,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "1c30e8866fefd67e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

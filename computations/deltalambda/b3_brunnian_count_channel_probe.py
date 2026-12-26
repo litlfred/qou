@@ -105,7 +105,7 @@ sys.path[:0] = [str(_COMP), str(_COMP / "substrate")]
 
 from mpmath import mp, mpf, nstr  # noqa: E402
 
-mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV_REGISTRY  # noqa: E402
@@ -122,8 +122,9 @@ M_E_MEV = _M_E_MEV_REGISTRY
 # Both cumulants, MeV, from computations/probes/pair-locality-shortfall.witness.json.
 # b_2 is the one that refutes T4; b_3 is the A=3 shortfall.
 AME_B2 = AME_B_DEUTERON_MEV_VALIDATION
-AME_B3 = mpf("1.42622016")
-AME_B_A3 = mpf("8.09991876")            # B_AME(A=3) = b_3 + 3 b_2, checked below
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    AME_B3 = mpf("1.42622016")
+    AME_B_A3 = mpf("8.09991876")        # B_AME(A=3) = b_3 + 3 b_2, checked below
 
 # L6a4 = Borromean: 3 component pairs, 2 inter-component crossings each, lk = 0 => n+ = n- = 1.
 N_PLUS, N_MINUS = 1, 1
@@ -143,6 +144,11 @@ def count_channel(np_, nn, q):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     checks = []
     q = Q0
 

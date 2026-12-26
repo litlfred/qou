@@ -49,12 +49,12 @@ def run(name, eqs, p, par=True):
       subprocess.run(['msolve', '-t', '4'] + (['-P', '1'] if (par and p == 0) else []) + ['-f', fn, '-o', f'{W}/{name}.out'], check=True)
     s = open(f'{W}/{name}.out').read()
     if s.strip().startswith('[-1]'):
-        return {'empty': True, 'sec': round(time.time() - t0, 1)}
+        return {'empty': True, 'ms': int(round((time.time() - t0) * 1000))}
     if s.strip().startswith('[1,'):
         raise RuntimeError(f'{name}: msolve reports positive dimension')
     d = load(f'{W}/{name}.out')
     body = d[1][5][1]
-    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'sec': round(time.time() - t0, 1),
+    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'ms': int(round((time.time() - t0) * 1000)),
             'names': d[1][3], 'body': body}
 res = {}
 r_all = run('ch1_all_Q', system(*CH1, 'all'), 0)
@@ -62,7 +62,7 @@ r_33 = run('ch1_33_Q', system(*CH1, '33'), 0)
 r_all2 = run('ch2_all_p', system(*CH2, 'all'), P)
 r_33_2 = run('ch2_33_p', system(*CH2, '33'), P)
 for k, r in [('ch1_all_Q', r_all), ('ch1_33_Q', r_33), ('ch2_all_modp', r_all2), ('ch2_33_modp', r_33_2)]:
-    res['C1_' + k] = {x: r[x] for x in ('ideal_degree_with_mult', 'distinct', 'sec')}
+    res['C1_' + k] = {x: r[x] for x in ('ideal_degree_with_mult', 'distinct', 'ms')}
 # factorisation of the eliminants over Q
 def facdeg(r):
     E = flint.fmpz_poly(r['body'][0][1]); f = E.factor()[1]
@@ -184,5 +184,6 @@ res['pass'] = (r_all['distinct'] == 174 and r_33['distinct'] == 150 and r_all2['
                and res['C2_all_empty'] and len(pairs) == 24 and ok and nonexcl and neig == 24 and n33 == 150)
 res['conclusion'] = ('the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; '
                      'there are 75 canonical divisors of profile {3,3}') if res['pass'] else 'see fields'
+res.update({"q0Anchor": "independent", "q0AnchorReason": 'algebraic geometry of the Bring curve (canonical divisors, msolve); no q_0 is read'})
 json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bring-123-completeness.witness.json'), 'w'), indent=1, default=str)
 print(json.dumps(res, indent=1, default=str))

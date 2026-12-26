@@ -93,7 +93,6 @@ try:  # carry the corpus dps (>= 80) rather than a bare literal
     from qou_substrate.precision import COMPUTE_DPS as _DPS
 except Exception:  # pragma: no cover - thin container
     _DPS = 80
-mp.mp.dps = max(int(_DPS), 80)
 
 
 def _ruled_base_reference():
@@ -101,7 +100,11 @@ def _ruled_base_reference():
     in >= 80-dps mpmath from QOU substrate and CODATA constants (order-zero E_0
     routed via qbeta_e0.order_zero_scaled; evaluated ONLY to locate where the
     derived closed form crosses — never as a target)."""
-    mp.mp.dps = max(int(_DPS), 80)
+    with mp.workdps(max(int(_DPS), 80, mp.mp.dps)):
+        return _ruled_base_reference_impl()
+
+
+def _ruled_base_reference_impl():
     q_mp = g.q_at(int(mp.mp.dps))
     h_mp = q_mp - mp.mpf(1) / q_mp
     z_d_mp = q_mp ** 3 / (q_mp ** 2 + 1)
@@ -329,6 +332,11 @@ def run():
 
 
 def main():
+    with mp.workdps(max(int(_DPS), 80, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     checks, data = run()
     out = {
         "computation": "gg-scalar-per-step",

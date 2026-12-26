@@ -30,7 +30,7 @@ flat-file issue tracker storing issues as markdown under `.beans/`. Cloud
 sandboxes do **not** ship it, so reinstall on demand (Go ships in the sandbox):
 
 ```bash
-scripts/install-beans.sh          # idempotent; installs into a PATH dir
+cat-harness-tools/scripts/install-beans.sh # idempotent; installs into a PATH dir
 # equivalently, the one-liner it runs:
 GOBIN="$HOME/.local/bin" go install github.com/hmans/beans@latest
 ```

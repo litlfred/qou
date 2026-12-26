@@ -333,10 +333,10 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
           (-1 * (2⁻¹ * c) * 1 + -1 * 2⁻¹ * -1)) := mul_nonneg (le_of_lt h2pos) hminus
       have hp_eq : 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * 1 +
           (1 * (2⁻¹ * c) * 1 + 1 * 2⁻¹ * 1)) = 2 * (1 + c) := by
-        field_simp; ring
+        ring
       have hm_eq : 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * -1 +
           (-1 * (2⁻¹ * c) * 1 + -1 * 2⁻¹ * -1)) = 2 * (1 - c) := by
-        field_simp; ring
+        ring
       rw [hp_eq] at hp'
       rw [hm_eq] at hm'
       constructor <;> linarith
@@ -344,7 +344,6 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       have hquadD : ∑ i : Fin 2, ∑ j : Fin 2, v i * symDoubletGram c i j * v j =
           (4 : R)⁻¹ * ((1 + c) * (v 0 + v 1) ^ 2 + (1 - c) * (v 0 - v 1) ^ 2) := by
         simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one]
-        field_simp
         ring
       have hquadQ : ∑ i : Fin 2, ∑ j : Fin 2,
             v i * ((1 : Matrix (Fin 2) (Fin 2) R) - symDoubletGram c) i j * v j =
@@ -353,7 +352,6 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
         have h01 : ((1 : Matrix (Fin 2) (Fin 2) R) 1 0) = 0 := Matrix.one_apply_ne (by decide)
         simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Matrix.sub_apply,
           Matrix.one_apply_eq, h10, h01, Fin.val_zero, Fin.val_one]
-        field_simp
         ring
       have h4inv : (0 : R) ≤ 4⁻¹ := inv_nonneg.mpr (by norm_num)
       have h1p : 0 ≤ 1 + c := by linarith
@@ -371,19 +369,18 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
         Fin.val_zero] at h00
       have hc2 : c ^ 2 = 1 := by
-        field_simp at h00
         linarith
       exact sq_eq_one_iff.mp hc2
     · rintro (rfl | rfl) <;>
       (ext i j; fin_cases i <;> fin_cases j <;>
         simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        field_simp <;> ring)
+        ring)
   · constructor
     · rintro ⟨hidem, hpos⟩
       have h00 := congr_fun (congr_fun hidem 0) 0
       simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
         Fin.val_zero] at h00
-      have hc2 : c ^ 2 = 1 := by field_simp at h00; linarith
+      have hc2 : c ^ 2 = 1 := by linarith
       rcases sq_eq_one_iff.mp hc2 with rfl | rfl
       · rfl
       · exfalso; norm_num at hpos
@@ -391,7 +388,7 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       refine ⟨?_, by norm_num⟩
       ext i j; fin_cases i <;> fin_cases j <;>
         simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        field_simp <;> ring
+        ring
 
 /-- **Exact Convention-D Axial Cross-Weight Identity (`wsymD_mul_gACross_eq_one`).**
 Over any field `R` with `2 ≠ 0`, `q² + 1 ≠ 0`, and `q⁴ + q² + 1 ≠ 0`,
@@ -448,8 +445,8 @@ theorem meson_stratum_7_unique_optimal_at_3_4
     have hnum1 : (q ^ 3 - (q⁻¹) ^ 3) * (q ^ 4 - (q⁻¹) ^ 4) -
         (q ^ 2 - (q⁻¹) ^ 2) * (q ^ 5 - (q⁻¹) ^ 5) =
           (q + q⁻¹) * (q - q⁻¹) ^ 2 := by
-      field_simp [hq0]
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination ((q - q⁻¹)^2*(q + q⁻¹)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq0)
     have hdiff : mesonNegProdCost q 1 - mesonNegProdCost q 2 =
         ((q + q⁻¹) * (q - q⁻¹) ^ 2) / (q - q⁻¹) ^ 2 := by
       simp only [mesonNegProdCost, qBalNat, Matrix.cons_val_one, Matrix.cons_val]
@@ -463,8 +460,8 @@ theorem meson_stratum_7_unique_optimal_at_3_4
     have hnum0 : (q ^ 3 - (q⁻¹) ^ 3) * (q ^ 4 - (q⁻¹) ^ 4) -
         (q ^ 1 - (q⁻¹) ^ 1) * (q ^ 6 - (q⁻¹) ^ 6) =
           (q + q⁻¹) * (q - q⁻¹) ^ 2 * ((q - q⁻¹) ^ 2 + 3) := by
-      field_simp [hq0]
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination ((q - q⁻¹)^2*(q + q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2 + 3)) * (mul_inv_cancel₀ hq0)
     have hdiff : mesonNegProdCost q 0 - mesonNegProdCost q 2 =
         ((q + q⁻¹) * (q - q⁻¹) ^ 2 * ((q - q⁻¹) ^ 2 + 3)) / (q - q⁻¹) ^ 2 := by
       simp only [mesonNegProdCost, qBalNat, Matrix.cons_val_zero, Matrix.cons_val]

@@ -19,7 +19,7 @@ namespace QOU.BraidKnot.Keystone
 
 open Matrix
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **2-block PF witness:** `N = [[1,1],[2,2]]`, `rho = 3`, `d = (1,2)` over any ordered field.
 (Built with `Matrix.of ![![…]]` / `![…]` vector notation — the `!![…]` matrix notation module is not

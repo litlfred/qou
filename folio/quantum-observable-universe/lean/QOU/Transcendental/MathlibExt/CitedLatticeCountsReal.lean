@@ -32,6 +32,7 @@ def interiorLatticePointsDilate {d : ℕ} (S : Finset (Fin d → ℤ)) (t : ℕ)
 
 /-- **Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`
 of full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`.
+Proved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartTheorem`).
 Ref: [beck-robins2015] Theorem 3.8. Cited result: beck-robins2015#theorem:3.8 -/
 def EhrhartTheorem (d : ℕ) : Prop :=
   ∀ S : Finset (Fin d → ℤ),
@@ -40,6 +41,7 @@ def EhrhartTheorem (d : ℕ) : Prop :=
       ∀ t : ℕ, 1 ≤ t → ((latticePointsDilate S t).ncard : ℚ) = p.eval (t : ℚ)
 
 /-- **Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.
+Proved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`).
 Ref: [beck-robins2015] Theorem 4.1. Cited result: beck-robins2015#theorem:4.1 -/
 def EhrhartMacdonaldReciprocity (d : ℕ) : Prop :=
   ∀ (S : Finset (Fin d → ℤ)) (p : Polynomial ℚ),
@@ -55,7 +57,8 @@ noncomputable def fccLambda (k : Fin 3 → ℝ) : ℝ :=
 
 /-- **Watson's FCC integral**, in the corrected form:
 `(2π)⁻³ ∫_{[−π,π]³} dk / (1 − λ(k)) = 9 Γ(1/3)⁶ / (2^{14/3} π⁴) ≈ 1.344661`.
-Ref: [guttmann2010] §1.1, p. 4 (corrected). Cited result: arxiv-1004.1435v1#display:p4-watson -/
+Ref: [guttmann2010] §1.1, p. 4 (corrected). Cited result: arxiv-1004.1435v1#display:p4-watson.
+Proved: `MathlibExt.WatsonFCC.watsonFCC` (`QOU/Transcendental/MathlibExt/WatsonFCC.lean`). -/
 def WatsonFCC : Prop :=
   (2 * Real.pi)⁻¹ ^ 3 * ∫ k in Set.pi Set.univ (fun _ : Fin 3 => Set.Icc (-Real.pi) Real.pi),
       1 / (1 - fccLambda k)

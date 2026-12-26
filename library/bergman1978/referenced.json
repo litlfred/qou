@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The diamond lemma for ring theory",
+    "authors": "George M. Bergman",
+    "version": "published",
+    "document_number": "doi:10.1016/0001-8708(78)90010-5",
+    "date": "1978",
+    "publisher": "Advances in Mathematics 29 (1978), no. 2, 178-218 (Academic Press)"
+  },
+  "source": {
+    "file": "litlfred/qou-private:library/bergman1978/bergman1978.pdf",
+    "sha256": "7b40480f05fce93dac13ab313f73e4ebc7d84404479461778a6f98c763164bd9",
+    "bytes": 2739705,
+    "mtime": "2026-12-25T16:05:41Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://doi.org/10.1016/0001-8708(78)90010-5"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record and to check the corpus's citations of it."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (publisher)",
+      "url": "https://doi.org/10.1016/0001-8708(78)90010-5"
+    }
+  ]
+}

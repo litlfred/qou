@@ -11,17 +11,17 @@ the list cannot silently break the pointers.
 | Ingredient | Status | Where |
 |---|---|---|
 | $H_3(q)$ has Coxeter type $A_2$; $W(A_2) \cong S_3$ | standard, and true by construction ($B_n$ has type $A_{n-1}$) | [$A_2$ from three strands](#prop:a2-from-three-strands) |
-| $A_2$ Cartan datum is independent of $q$ under Drinfeld--Jimbo quantisation | **standard** ([deformation theorem](#prop:quantum-weight-multiplicities)) | [$q$-deformation](#rem:q-deformation-weight-lattice) |
+| $A_2$ Cartan datum is independent of $q$ under Drinfeld--Jimbo quantisation | true by construction: $\mathcal{U}_q(\mathfrak{g})$ is built from the Cartan matrix | [$q$-deformation](#rem:q-deformation-weight-lattice) |
 | Serre exponent; root-angle ratio; the "two $2$s" separation (the Serre coefficient $[2]_q$ *moves* with $q$ while the Cartan datum does not) | proved | [$q$-deformation](#rem:q-deformation-weight-lattice) |
-| Root/weight lattices, Weyl group, Kazhdan–Lusztig multiplicities are $q$-independent | standard ([deformation theorem](#prop:quantum-weight-multiplicities)) | [$q$-deformation](#rem:q-deformation-weight-lattice) |
-| Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; at generic $q$ over a field the trace side is **proved**: the Markov trace of the Jimbo action is the level-$N$ Wenzl sum $\sum_\lambda w_\lambda \chi_\lambda$, its kernel is the trace radical, and each multiplicity space has trace $s_\lambda(1, q^2, \dots, q^{2(N-1)})$, the $q$-Weyl character. The double centraliser is **proved** in both halves: over a linearly ordered field, for every $q$ that is not a root of unity, and over any field of characteristic zero for $q$ transcendental over $\mathbb{Q}$. Open: algebraic $q$ off the real line that is not a root of unity | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | traceless/scalar vector-space split, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; the decuplet weight is the Markov trace of the three-strand cable symmetriser at the $\mathfrak{sl}_3$ parameter, $[3]^3 \operatorname{tr}(P_{(3)}) = [4][5]/[2]$ (the hook-content dimension, $10$ at $q = 1$; here $N = 3$, $k = 2$), and the colour singlet $(1,1,1)$ has $\operatorname{tr}(P_{(1^3)}) = 1/[3]^3$; $\mathrm{SU}(3)_{\mathrm{f}}$ equivariance and applicability **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
-| $N = 2$ cannot host the eightfold-way decomposition | **standard**, with a proved *arithmetic* instance: $\dim V_{(1^3)}$ is taken to be $\binom{N}{3}$, and $\binom{N}{3} = 0 \iff N < 3$ is proved. For the singlet channel the row cap is now **proved on the actual module**: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ is **proved** for the Jimbo action at generic $q$ and for the Wenzl weights, and from the Markov rule alone for the antisymmetriser: at $[N] z = q^N$ the antisymmetriser on $N+1$ or more strands has trace $0$. The quantum dimensions are the principal specialisations $s_\lambda(1, q^2, \dots)$; for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\dim V = N = 3$ for the rank-three fundamental $W$ (the colour triple) | **postulated**: the framework supplies $\dim V = 2$ (given the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46})) and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
+| Weight multiplicities and tensor product multiplicities are $q$-independent, for $q$ not a root of unity; the modules are still not tensor-equivalent to those of $\mathfrak{g}$ | **proved** ([weight multiplicities](#prop:quantum-weight-multiplicities), [no symmetry](#prop:quantum-modules-no-symmetry)) | [$q$-deformation](#rem:q-deformation-weight-lattice) |
+| Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; at generic $q$ over a field the trace side is **proved**: the Markov trace of the Jimbo action is the level-$N$ Wenzl sum $\sum_\lambda w_\lambda \chi_\lambda$, its kernel is the trace radical, and each multiplicity space has trace $s_\lambda(1, q^2, \dots, q^{2(N-1)})$, the $q$-Weyl character. The double centraliser is **proved** over any field, for every $q \neq 0$ that is not a root of unity | [Schur–Weyl](#prop:schur-weyl-eightfold) |
+| $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | decomposition of $V \otimes V^*$ into irreducibles of $U_q(\mathfrak{sl}_N)$, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; the decuplet weight is the Markov trace of the three-strand cable symmetriser at the $\mathfrak{sl}_3$ parameter, $[3]^3 \operatorname{tr}(P_{(3)}) = [4][5]/[2]$ (the hook-content dimension, $10$ at $q = 1$; here $N = 3$, $k = 2$), and the colour singlet $(1,1,1)$ has $\operatorname{tr}(P_{(1^3)}) = 1/[3]^3$; applicability to $\mathrm{SU}(3)_{\mathrm{f}}$ **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
+| $N = 2$ cannot host the eightfold-way decomposition | **proved**: $\dim V_{(1^3)} = \binom{N}{3}$ by the [dimension formula](#prop:weyl-module-dimension), and $\binom{N}{3} = 0 \iff N < 3$. For the singlet channel there is also a direct proof: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ is **proved** for the Jimbo action at generic $q$ and for the Wenzl weights, and from the Markov rule alone for the antisymmetriser: at $[N] z = q^N$ the antisymmetriser on $N+1$ or more strands has trace $0$. The quantum dimensions are the principal specialisations $s_\lambda(1, q^2, \dots)$; for the one-row shapes the hook-content form is derived from the Markov trace of the cable symmetriser | [Schur–Weyl](#prop:schur-weyl-eightfold) |
+| $\dim V = N = 3$ for the rank-three fundamental $W$ (the colour triple) | **postulated**: the framework supplies $\dim V = 2$ (given the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46})) and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **standard** \cite{bichon2003}: they exist at every dimension $n \ge 2$ and are real at $q_0$; and **proved** that none of them supplies a one-dimensional summand of $V^{\otimes 3}$ --- the spin-$0$ object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
-| Hypercharge $Y$ and split-bundle $F = V_2 \oplus W_3^*$ coupling | **derived up to one premise**, given the colour datum $W$ of :refterm[N34]{#named-choice-n34}: single-fibre writhe map falsified ($p$, $n$ share $Y = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{3}$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; the scale is fixed by one neutral line of $V$, part of :refterm[N12]{#named-choice-n12} (neutral lepton fixes charges), so $Y$ is **derived up to that premise**; no second crossing invariant is needed | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge $Y$* |
+| Hypercharge and split-bundle $F = V_2 \oplus W_3^*$ coupling | **derived up to one premise**, given the colour datum $W$ of :refterm[N34]{#named-choice-n34}: single-fibre writhe map falsified ($p$, $n$ share the strong hypercharge $Y_s = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{6}$ at $y_2 = \tfrac12$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; the scale is fixed by one neutral line of $V$, part of :refterm[N12]{#named-choice-n12} (neutral lepton fixes charges), so the weak hypercharge $Y$ (with $Q = T_3 + Y$) is **derived up to that premise**; no second crossing invariant is needed | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge* |
 | Baryon octet weight degeneracy and $H_3(q)$ $S^{(2,1)}$ diquark split | **proved** (exclusion + operator split), **open** (scale): weight-only formulas give $m_\Lambda = m_{\Sigma^0}$ (excluded at $77\;\mathrm{MeV}$), while internal $S^{(2,1)}$ diquark projectors $P_\Lambda, P_{\Sigma^0}$ give $\mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3) = (q - q^{-1})^3(q^2 + q^{-2})[3]_q/[2]_q \neq 0$ ($31.5\;\mathrm{MeV}$ at $q_0$ vs empirical $77.0\;\mathrm{MeV}$) | [baryon octet](#prop:baryon-octet-decomposition) |
 | Ordered 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2)$ on neutral mesons | **proved** (invariants), **open** (absolute mass scale): $\mathrm{SL}_2(\mathbb{Z})$ trace $2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2$ across $\{3,5,7\}^2$, separating $\bar D^0 = (-5,+3)$ from $K^0 = (+3,-5)$ in both $z_2$ and $z_3$ Markov traces | [meson mass splitting](#rem:meson-mass-splitting), [dictionary supplement](#rem:dictionary-flavor-layer) |
 | $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3,\mathbb{F}_2)$, order $168$, irreps $\{1,3,\bar 3,6,7,8\}$ | standard; machine-verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
@@ -34,7 +34,7 @@ the list cannot silently break the pointers.
 | Flavour vs. colour ($\mathrm{SU}(3)_{\mathrm{f}}$ vs. $\mathrm{SU}(3)_{\mathrm{c}}$) | **shared**: one $W$ serves both roles; $\mathrm{SU}(3)_{\mathrm{f}}$ is approximate and an exact flavour object is Open \cite{greenberg1964} | item *Flavour versus colour separation* |
 | Gell-Mann–Okubo has no discriminating power | **proved**: $4m_K^2 - 3m_\eta^2 - m_\pi^2 = 0$ identically for *any* first-order octet breaking | [meson mass splitting](#rem:meson-mass-splitting) |
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
-| Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, and at $N_c = 3$ the colour singlet is unique up to scale (**proved**). **Open**: deriving either input from the braid structure; the Cauchy pairing of spin $3/2$ with the decuplet stays cited | item *Spin--flavour--colour selection rule* |
+| Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, at $N_c = 3$ the colour singlet is unique up to scale, and symmetry of the spin $\otimes$ flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with the octet (**proved**). **Open**: deriving either input from the braid structure | item *Spin--flavour--colour selection rule* |
 | Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
 | Three generations | **superseded as the generation assignment** ([named choice](#sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is proved on that ladder (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
 
@@ -98,7 +98,7 @@ Gell-Mann--Nishijima relation.
    reaches it without the Euler characteristic and without Schur--Weyl.
    A third route reaches the same negative from a different direction
    again: $N \neq 3$ follows from the rank of the fibre ($N = 2$ given
-   the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), consistent with $\Lambda^2 V \cong \mathbf{1}$), without the
+   the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), consistent with $\Lambda^2 V \cong \mathbf{1}$), without the
    $\mathrm{Sym}^2$ gate, the row cap or the Euler characteristic.
 
    The three are not three votes on one proposition, and the difference
@@ -171,11 +171,11 @@ Gell-Mann--Nishijima relation.
    ([Definition](#def:quantum-observable-universe), condition 5) forbids for
    the fundamental.
 
-2. **Hypercharge $Y$.**
+2. **Hypercharge.**
    The writhe-to-isospin map $w \mapsto I_3$ is derived.  The
-   hypercharge $Y$ is not: the writhe map is falsified as a $Y$
-   assignment (:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} share $Y = +1$ while their writhes
-   differ).  It is derived instead from the determinant: an abelian
+   strong hypercharge $Y_s$ is not: the writhe map is falsified as a $Y_s$
+   assignment (:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} share $Y_s = +1$ while their writhes
+   differ).  The weak hypercharge $Y$ ($Q = T_3 + Y$) is derived instead from the determinant: an abelian
    charge on $V \oplus W^*$ that commutes with $\mathfrak{sl}(V)$ and
    $\mathfrak{sl}(W^*)$ and preserves
    $\Lambda^5(V \oplus W^*) \cong \mathbf{1}$ is fixed up to one scale,
@@ -216,7 +216,7 @@ Gell-Mann--Nishijima relation.
    [the flavour-charges remark](#rem:flavor-charge-assignments),
    tracelessness of $\mathrm{diag}(y_2, y_2, y_3, y_3, y_3)$ forces
    $y_3 = -\tfrac{2}{3}y_2$, pinning the exterior-pair doublet hypercharge
-   $y_2 + y_3 = +\tfrac{1}{3}$ at $y_2 = 1$ with Killing Weinberg ratio
+   $y_2 + y_3 = +\tfrac{1}{6}$ at $y_2 = \tfrac12$ with Killing Weinberg ratio
    $3/8$, and separating $\bar u$ ($-\tfrac{2}{3}$) from $d$ ($-\tfrac{1}{3}$)
    despite their shared crossing sign $-1$.  With $W$ the colour datum of
    :refterm[N34]{#named-choice-n34}, this is the same determinant
@@ -370,10 +370,12 @@ Gell-Mann--Nishijima relation.
    simultaneous permutation (Fermi statistics) and the colour factor $\chi$ is
    a nonzero colour singlet, then $\varphi$ is symmetric;
    at $N_c = 3$ the colour-singlet
-   channel is one-dimensional, spanned by the determinant.  What remains open is exactly the two
-   inputs --- Fermi statistics and colour antisymmetry are not derived from the
-   braid structure --- together with the cited Cauchy decomposition that pairs
-   spin $3/2$ with the decuplet ($4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56$).
+   channel is one-dimensional, spanned by the determinant.  A symmetric
+   spin--flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with
+   the octet ($4 \cdot 10 + 2 \cdot 8 + 0 \cdot 1 = 56$), by
+   [the Cauchy decomposition](#prop:cauchy-decomposition).  What remains open is
+   exactly the two inputs: Fermi statistics and colour antisymmetry are not
+   derived from the braid structure.
 
    **This item is where item 4's discriminator lives.**  Item 4 asks
    what separates flavour from colour and shows that no invariant of
@@ -389,10 +391,10 @@ Gell-Mann--Nishijima relation.
    breaking, whatever the mechanism, as proved in
    [the meson mass-splitting remark](#rem:meson-mass-splitting).  Reproducing it would therefore
    be no evidence for the framework.  An unconstrained second-order
-   polynomial in $(I(I+1), Y)$ surjects onto every scalar residual and
+   polynomial in $(I(I+1), Y_s)$ surjects onto every scalar residual and
    likewise carries no separating power.  Replacing the classical Casimir
    by the parameter-free rational quantum Casimir
-   $d_q(I, Y) = [I]_q[I+1]_q - [Y/2]_q^2$ \cite{kleinkreisler1996} yields
+   $d_q(I, Y_s) = [I]_q[I+1]_q - [Y_s/2]_q^2$ \cite{kleinkreisler1996} yields
    the $(a,b,c)$-free bar-even ratio
    $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q - 1)/(q + 1))^2$,
    equal to $-2.7168 \times 10^{-3}$ at $q_0$.  This predicts the observed
@@ -407,7 +409,7 @@ Gell-Mann--Nishijima relation.
 
 9. **Ocneanu/Markov trace parameter.**
    The Markov trace $\tau$ on $H_n(q)$ involves a second parameter
-   $z$ (the trace parameter).  In QOU, $q$ is the :refterm[aether parameter]{#aether-parameter}
+   $z$ (the trace parameter).  In QOU, $q$ is the :refterm[aether deformation parameter]{#aether-parameter}
    (observed at the point of observation as $q_0$, not derived from Bring topology).
    Along the Wenzl family $z_r = q^r/[r]_q$, a fibre of quantum dimension
    $[r]_q$ pins $z = z_r$ with nothing left to choose: $V_2$ fixes

@@ -12,7 +12,7 @@ export default remark({
   title: "Open problems",
   interprets: "prop:schur-weyl-eightfold",
   lean: {
-    ref: "qou:QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
+    ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   },
   cites: ["jimbo1986", "bichon2003", "baez2002", "kleinkreisler1996", "muger2000-galois"],
   computation: {
@@ -25,14 +25,18 @@ export default remark({
   },
   uses: [
     "prop:a2-from-three-strands",
+    "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
+    "prop:quantum-modules-no-symmetry",
     "prop:quantum-schur-weyl-duality",
+    "prop:weyl-module-dimension",
     "conj:fibre-polynomial-growth",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Item 2 was titled 'Hypercharge Y' and used one Y for the nucleon value Y = +1 (strong) and for the determinant-derived weak hypercharge; now Y_s for the former and Y (Q = T_3 + Y) for the latter. Split-bundle doublet hypercharge was y_2 + y_3 = +1/3 at y_2 = 1; now +1/6 at y_2 = 1/2. Gell-Mann–Okubo Casimir d_q(I, Y) now d_q(I, Y_s)." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): repository reference for the exact check at $q = 3/2$: \"([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-07-colour-antisymmetriser-n30-factor.md))\"" },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): Schur–Weyl row of the ledger: (`JimboGL.jimboTrace_eq_wenzl`) | Schur–Weyl row of the ledger: (`ker_jimbo_eq_traceRadicalIdeal`) | Schur–Weyl row of the ledger: (`JimboGLWeyl.qtr_jimbo_blockIdempotent`) | Schur–Weyl row of the ledger: (`QuantumGLCommutant.range_jimbo_eq_commutant`, `QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_ordered`) | Schur–Weyl row of the ledger: (`QuantumGLGenericField.range_jimbo_eq_commutant_generic`, `QuantumGLGenericField.commutant_strandBraid_eq_adjoin_gens_generic`) | Decuplet row of the ledger: (`ColourWeightFromTrace.tr_sym_hook_content`, $N = 3$, $k = 2$); (`tr_singlet`) | \"N = 2 cannot host\" row of the ledger: (`JimboGL.jimbo_eq_zero_iff_rowCap_blocks_vanish`) | \"N = 2 cannot host\" row of the ledger: (`wenzlWeight_eq_zero_iff`) | \"N = 2 cannot host\" row of the ledger: (`ColourWeightFromTrace.tr_alt_rowCap`) | \"N = 2 cannot host\" row of the ledger: (`qtr_jimbo_blockIdempotent`) | \"N = 2 cannot host\" row of the ledger: (`ColourWeightFromTrace.tr_sym_hook_content`) | (colour triple since the 2026-12-05 ruling) | (read as the colour triple since 2026-12-05; flavour is derived) | *Ruled (owner, 2026-12-05).* | the $\\mathfrak{gl}_3$ braiding datum `LeviColourGl3Braiding` | (`tr_alt_rowCap`, $N = 2$); (`tr_singlet`); the difference $z_2 - z_3$ is `z2_sub_z3`. | *Open:* an instance of `LeviColourGl3Braiding` inside the aether | (T3f)" },
     { kind: "note", date: "2026-12-14", body: "Hypercharge row restated (owner card 2026-12-14 15:11Z, \"Open PR and restate the rows\"). Sources: `QOU/StandardModel/QuarkHyperchargeFromDeterminant.lean` (determinant route), `QOU/StandardModel/HyperchargeClassInstances.lean` (`witness_eq`, `not_factor_Q`, `not_of_up_quark`, `hyperchargeInputs_rat`, `hyperchargeInputs_unique`), `QOU/StandardModel/NeutralLineNotHecke.lean` (`degree_eq_zero_of_quadratic`, `neutral_line_iff_signed_idempotent`); audits `docs/audits/2026-12-14-hypercharge-class-instances.md`, `docs/audits/2026-12-14-neutral-line-in-h3q-terms.md`. The least-faithful ℤ/6 glue form of the neutral line is `HyperchargeScaleNotAnomalyFixed.neutral_iff_least`." },

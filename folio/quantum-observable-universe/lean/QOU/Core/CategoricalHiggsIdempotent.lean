@@ -122,8 +122,7 @@ theorem m_W_over_m_Z_eq_cos_theta_W :
   -- m_W/m_Z = (g·v/2) / (√(g²+g'²)·v/2) = g/√(g²+g'²)
   -- Requires v ≠ 0; uses vev_v_pos
   have hv : vev_v_GeV ≠ 0 := ne_of_gt vev_v_pos
-  have hgg_sqrt : gauge_norm ≠ 0 := ne_of_gt gauge_norm_pos
-  field_simp
+  rw [div_div_div_cancel_right₀ (by norm_num : (2 : ℝ) ≠ 0), mul_div_mul_right _ _ hv]
 
 /- Status: ratio identity proved; absolute m_W, m_Z, m_H values
     require specific values for v, g, g', λ — instances supply these. -/

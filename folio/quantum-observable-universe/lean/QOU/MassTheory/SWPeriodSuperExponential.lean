@@ -195,8 +195,8 @@ theorem classicalPeriod_ratio_unbounded (C : ℕ) (n : ℕ) (hn : C ≤ n) (h2 :
   have hcast : ((n + 2 : ℕ) : ℝ) = (n : ℝ) + 2 := by push_cast; ring
   rw [hcast]
   have lhs_eq : (C : ℝ) / 2 * ((involutionNumber n : ℝ) / (n : ℝ))
-      = ((C : ℝ) * (involutionNumber n : ℝ)) / (2 * (n : ℝ)) := by
-    field_simp
+      = ((C : ℝ) * (involutionNumber n : ℝ)) / (2 * (n : ℝ)) :=
+    div_mul_div_comm _ _ _ _
   rw [lhs_eq, div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [hstep, hIn, hI2, hCn, hnR, h2R]
 

@@ -160,6 +160,32 @@ theorem markovTrace_centred_cube_ne_zero
         * (ofMarkovTrace (by norm_num) T).centred) ≠ 0 :=
   centred_cube_at_two_ne_zero _ _ rfl rfl
 
+/-- **Closed form of the centred third moment under convention D, over any commutative
+ring.** With `z·(q² + 1) = q³` and `q·qi = 1`,
+`q (q² + 1)³ · tr(σ̃³) = −(q⁴ + 1)(q⁴ + q² + 1)`. No division is used. -/
+theorem centred_cube_conventionD_ring {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    q * (q ^ 2 + 1) ^ 3 * H.tr (H.centred * H.centred * H.centred)
+      = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  rw [H.centred_cube, hh]
+  linear_combination
+    (q*(q^5*qi - q^5*H.z + q^4*qi^2 + 3*q^4*qi*H.z + 2*q^4*H.z^2 - 3*q^4 - q^3*qi - 4*q^3*H.z + 2*q^2*qi^2 + 6*q^2*qi*H.z + 4*q^2*H.z^2 - 3*q^2 - 2*q*qi - 3*q*H.z + qi^2 + 3*qi*H.z + 2*H.z^2 - 2)) * hz
+      + ((q^2 + 1)*(q^6 + q^5*qi - 2*q^4 + q^3*qi - q^2 - 1)) * hqi
+
+/-- **The centred third moment is non-zero under convention D, in any ordered commutative
+ring**: `q (q² + 1)³ · tr(σ̃³)` equals a strictly negative number. -/
+theorem centred_cube_ne_zero_conventionD_ring {K A : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
+  intro h0
+  have key := centred_cube_conventionD_ring H hqi hh hz
+  rw [h0, mul_zero] at key
+  have hpos : (0 : K) < (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) := by positivity
+  linarith
+
 /-- **Closed form at general `q`, convention D.** With `h = q − q⁻¹` and
 `z = q³/(q² + 1)`, the centred third moment factorises as
 `−(q⁴ + 1)(q⁴ + q² + 1) / (q (q² + 1)³)`. -/
@@ -168,9 +194,10 @@ theorem centred_cube_conventionD {K A : Type*} [Field K] [Ring A] [Algebra K A]
     (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
     H.tr (H.centred * H.centred * H.centred)
       = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) / (q * (q ^ 2 + 1) ^ 3) := by
-  rw [H.centred_cube, hh, hz]
-  field_simp
-  ring
+  have hz' : H.z * (q ^ 2 + 1) = q ^ 3 := by rw [hz, div_mul_cancel₀ _ hq2]
+  have key := centred_cube_conventionD_ring H (mul_inv_cancel₀ hq) hh hz'
+  rw [eq_div_iff (mul_ne_zero hq (pow_ne_zero 3 hq2))]
+  linear_combination key
 
 /-- For every `q > 0` in an ordered field, the centred third moment under
 convention D is non-zero. -/
@@ -179,10 +206,8 @@ theorem centred_cube_conventionD_ne_zero {K A : Type*} [Field K] [LinearOrder K]
     (hq : 0 < q) (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
     H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
   have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
-  rw [centred_cube_conventionD H hq.ne' hq2.ne' hh hz]
-  have hnum : (0 : K) < (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) := by positivity
-  have hden : (0 : K) < q * (q ^ 2 + 1) ^ 3 := by positivity
-  exact div_ne_zero (neg_ne_zero.mpr hnum.ne') hden.ne'
+  exact centred_cube_ne_zero_conventionD_ring H (mul_inv_cancel₀ hq.ne') hh
+    (by rw [hz, div_mul_cancel₀ _ hq2.ne'])
 
 open QOU.SchurWeyl in
 /-- **The Jones–Markov trace has a nonzero third centred moment at every

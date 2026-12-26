@@ -1,0 +1,665 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:26:00.018806+00:00",
+  "commitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
+  "assertions": [
+    {
+      "name": "eos_5pt_stencil_matches_exact_Kinf_Lsym_lt_1e55",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "blaizot_Ktau_and_Kcoul_cleared_identities_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "roca_maza_polarizability_skin_bridge_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "ivgdr_e2_cancelled_dispersion_law_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "trk_isospin_asymmetry_identity_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "flint_vs_mpmath_95dps_alpha_D_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "linear_walecka_qhd1_decisively_falsified_by_ISGMR_gt_30sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "wave5_unified_h0_slashes_ISGMR_error_below_4pct_median_and_hits_90Zr_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "wave5_unified_1over5_hits_208Pb_ISGMR_within_5pct_and_90Zr_2pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "zero_fit_alpha_D_hits_208Pb_and_48Ca_within_1p3sigma_on_both_radius_arms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "zero_fit_alpha_D_hits_all_4_measured_nuclei_within_1p8sigma_and_2pi_surf_within_1p3sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    },
+    {
+      "name": "bare_TRK_IVGDR_strictly_below_experimental_peak_implying_positive_kappa_TRK",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 43,
+  "computation": "giant-resonances-and-dipole-polarizability",
+  "scriptFile": "giant_resonances_and_dipole_polarizability_probe.py",
+  "scriptHash": "594961f2022a",
+  "scriptCommitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/giant_resonances_and_dipole_polarizability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/giant_resonances_and_dipole_polarizability_probe.py"
+  },
+  "description": "Zero-fit N43 Wave-6 certification (105-dps python-flint Arb + 95-dps mpmath, 85-dps output, q0Anchor='proton') of finite-nucleus collective ISGMR breathing modes (90Zr, 116Sn, 120Sn, 208Pb; falsifying linear QHD-I vs validating Wave-5 unified q_0-invariant K_inf = 218.5/227.0 MeV) and Migdal-Droplet electric dipole polarizability alpha_D, Roca-Maza alpha_D*J_sym neutron-skin correlation, and TRK IVGDR centroids across 48Ca, 68Ni, 90Zr, 120Sn, 208Pb (fitted_parameters = 0, selected = 'none'; backs Stage-T2 Lean QOU.Nuclear.GiantResonancesAndDipolePolarizability).",
+  "parameters": {
+    "work_dps": 95,
+    "flint_dps": 105,
+    "output_dps": 85,
+    "duration_ms": 57,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "lean_module": "QOU.Nuclear.GiantResonancesAndDipolePolarizability"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0_anchor": "proton",
+      "calibration_inputs": [
+        "Cal_e (M_E_MEV)",
+        "Cal_q (proton-pinned q_0)",
+        "Cal_pi (M_PI_PM_MEV_VALIDATION)"
+      ],
+      "upstream_zero_fit_sources": [
+        "#18925 (J_sym^QOU = 29.2921 MeV)",
+        "#18928 (B_sat^QOU = 16.62488 MeV, y_0 = 0.534101)",
+        "#18936 (r_0^FCC = 1.17206 fm, kappa_sv = 9/(4 q_0), 3 a_diff^2 = 3/4 r_pi^2)",
+        "#18975 (unified RMF K_inf = 218.47 / 227.02 MeV, L_sym = 54.67 / 54.42 MeV)"
+      ]
+    },
+    "derived_inputs_and_residuals_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r0_fcc_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "J_sym_QOU_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+      "kappa_sv_QOU": "2.027066138900418357361851485582461356033168659873746906555015917876351895476524517233",
+      "Q_stiff_QOU_MeV": "32.51364607934042344832267921698879737195729379793867523315035852169295586965531827252",
+      "e2_MeV_fm": "1.439964546860266841258231593601900159493139751142079215353318208365732274755566828137",
+      "surf_3a_diff_sq_fm2": "1.499158735954281748623639756545427623095008217029237217691571973180803616563150897466",
+      "max_eos_stencil_diff": "7.253911669486e-72",
+      "max_blaizot_cleared_resid": "0",
+      "max_roca_maza_cleared_resid": "0",
+      "max_ivgdr_e2_cancel_resid": "0",
+      "max_trk_isospin_resid": "0",
+      "flint_vs_mpmath_95dps_alpha_D_diff": "6.6501452194228703244e-85"
+    },
+    "isgmr_breathing_mode_arms": {
+      "linear_walecka_qhd1": {
+        "description": "Linear Walecka QHD-I baseline (zeta_f = 0, xi_wr = 0)",
+        "eos_parameters_85dps": {
+          "K_inf_MeV": "573.0919058922398730861615345988346232877869969586084378128850009455639726011183722651",
+          "Q_0_MeV": "2254.56531590965780026337476523728003180613034737",
+          "J_sym_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+          "L_sym_MeV": "99.03149978602808346011718264814583384556527609191678181393019212842204675649756799691",
+          "K_sym_MeV": "94.502797105588113620358289867635864559272127372879",
+          "K_tau_MeV": "-889.279881619867203415632909883344925151197167357",
+          "K_coul_MeV": "-8.79712095907225131679911637322399983638515661029"
+        },
+        "median_abs_err_2pi_surf_pct": "73.4521798920",
+        "median_abs_err_unif_pct": "80.5377402515",
+        "nuclei": {
+          "90Zr": {
+            "Z": 40,
+            "N": 50,
+            "A": 90,
+            "exp_E_ISGMR_MeV": "17.81",
+            "exp_unc_MeV": "0.30",
+            "reference": "Youngblood et al. PRC 69 (2004) 034315 / Gupta et al. PRC 93 (2016)",
+            "K_A_MeV": "399.3326727066344380849311742818735812011297038393",
+            "r_rms_unif_fm": "4.068550365301830582201111",
+            "r_rms_2pi_surf_fm": "4.248795218759306223158056",
+            "E_ISGMR_2pi_surf_MeV": "30.28838239514002255236034821758357528221329596493",
+            "err_2pi_surf_pct": "70.0639101355",
+            "pull_2pi_surf_sigma": "41.5946079838",
+            "E_ISGMR_unif_MeV": "31.630217829410477124645994054046548334872006324024",
+            "err_unif_pct": "77.5980787727",
+            "pull_unif_sigma": "46.0673927647"
+          },
+          "116Sn": {
+            "Z": 50,
+            "N": 66,
+            "A": 116,
+            "exp_E_ISGMR_MeV": "15.85",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "399.7892955421370856178866503346910188102076868790",
+            "r_rms_unif_fm": "4.427700024171063562802648",
+            "r_rms_2pi_surf_fm": "4.593874861160098972043036",
+            "E_ISGMR_2pi_surf_MeV": "28.02921126928965756795469028079633250075117714429",
+            "err_2pi_surf_pct": "76.8404496485",
+            "pull_2pi_surf_sigma": "60.8960563464",
+            "E_ISGMR_unif_MeV": "29.08116817426933683838070202437733906138636303356",
+            "err_unif_pct": "83.4774017304",
+            "pull_unif_sigma": "66.1558408713"
+          },
+          "120Sn": {
+            "Z": 50,
+            "N": 70,
+            "A": 120,
+            "exp_E_ISGMR_MeV": "15.40",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "395.0441439941341364245104058744131908075012705416",
+            "r_rms_unif_fm": "4.478019104896767288378787",
+            "r_rms_2pi_surf_fm": "4.642393115600479461816562",
+            "E_ISGMR_2pi_surf_MeV": "27.57118025480210983817091956804486084719486425221",
+            "err_2pi_surf_pct": "79.0336380182",
+            "pull_2pi_surf_sigma": "60.8559012740",
+            "E_ISGMR_unif_MeV": "28.58323164899134846171499017661288217412189068392",
+            "err_unif_pct": "85.6054003181",
+            "pull_unif_sigma": "65.9161582450"
+          },
+          "208Pb": {
+            "Z": 82,
+            "N": 126,
+            "A": 208,
+            "exp_E_ISGMR_MeV": "14.17",
+            "exp_unc_MeV": "0.28",
+            "reference": "Youngblood et al. PRL 82 (1999) 691 / Patel et al. PLB 735 (2014)",
+            "K_A_MeV": "388.5761076361312684262914898898525941344196422630",
+            "r_rms_unif_fm": "5.379145666583140223474867",
+            "r_rms_2pi_surf_fm": "5.516735161150520348269736",
+            "E_ISGMR_2pi_surf_MeV": "23.01072849779298702392533797535100181714970953013",
+            "err_2pi_surf_pct": "62.3904622286",
+            "pull_2pi_surf_sigma": "31.5740303493",
+            "E_ISGMR_unif_MeV": "23.59930421220557475592572656660952464426941467937",
+            "err_unif_pct": "66.5441369951",
+            "pull_unif_sigma": "33.6760864722"
+          }
+        }
+      },
+      "wave5_unified_h0_invq0": {
+        "description": "Wave-5 pure q_0 unified RMF (zeta_f = h_0, xi_wr = q_0^-1)",
+        "eos_parameters_85dps": {
+          "K_inf_MeV": "218.4733227151904215042591126913615180412225362679473957490960770022318642658349641087",
+          "Q_0_MeV": "427.18556548835959333667417937995336478551471655",
+          "J_sym_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+          "L_sym_MeV": "54.66837169115943758861449688186911880924580332516039013911356260099074552829418467385",
+          "K_sym_MeV": "88.857551496926313785170161945996792231703842235103",
+          "K_tau_MeV": "-346.04691628498529608244137789994991882166575161",
+          "K_coul_MeV": "-7.3385191903154923580684969374838362523108078529"
+        },
+        "median_abs_err_2pi_surf_pct": "3.36918780972",
+        "median_abs_err_unif_pct": "5.81034820477",
+        "nuclei": {
+          "90Zr": {
+            "Z": 40,
+            "N": 50,
+            "A": 90,
+            "exp_E_ISGMR_MeV": "17.81",
+            "exp_unc_MeV": "0.30",
+            "reference": "Youngblood et al. PRC 69 (2004) 034315 / Gupta et al. PRC 93 (2016)",
+            "K_A_MeV": "136.3380786900218513946930770575662734371324152479",
+            "r_rms_unif_fm": "4.068550365301830582201111",
+            "r_rms_2pi_surf_fm": "4.248795218759306223158056",
+            "E_ISGMR_2pi_surf_MeV": "17.69771683242490621446066917657345982585146601485",
+            "err_2pi_surf_pct": "-0.630450126755",
+            "pull_2pi_surf_sigma": "-0.374277225250",
+            "E_ISGMR_unif_MeV": "18.48176080154895041389394152716134525766607660948",
+            "err_unif_pct": "3.77181808843",
+            "pull_unif_sigma": "2.23920267183"
+          },
+          "116Sn": {
+            "Z": 50,
+            "N": 66,
+            "A": 116,
+            "exp_E_ISGMR_MeV": "15.85",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "134.6638022880152939067370147998427229813637670832",
+            "r_rms_unif_fm": "4.427700024171063562802648",
+            "r_rms_2pi_surf_fm": "4.593874861160098972043036",
+            "E_ISGMR_2pi_surf_MeV": "16.26749690046840725040027689512670613336354590860",
+            "err_2pi_surf_pct": "2.63404984523",
+            "pull_2pi_surf_sigma": "2.08748450234",
+            "E_ISGMR_unif_MeV": "16.87802801840724454595313674340300300091647392711",
+            "err_unif_pct": "6.48598118869",
+            "pull_unif_sigma": "5.14014009204"
+          },
+          "120Sn": {
+            "Z": 50,
+            "N": 70,
+            "A": 120,
+            "exp_E_ISGMR_MeV": "15.40",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "133.5715317940873942645103209651144258906184914644",
+            "r_rms_unif_fm": "4.478019104896767288378787",
+            "r_rms_2pi_surf_fm": "4.642393115600479461816562",
+            "E_ISGMR_2pi_surf_MeV": "16.03206616922797182099865100845385268206132154113",
+            "err_2pi_surf_pct": "4.10432577421",
+            "pull_2pi_surf_sigma": "3.16033084614",
+            "E_ISGMR_unif_MeV": "16.62055294303865469133086396174983027499663242248",
+            "err_unif_pct": "7.92566846129",
+            "pull_unif_sigma": "6.10276471519"
+          },
+          "208Pb": {
+            "Z": 82,
+            "N": 126,
+            "A": 208,
+            "exp_E_ISGMR_MeV": "14.17",
+            "exp_unc_MeV": "0.28",
+            "reference": "Youngblood et al. PRL 82 (1999) 691 / Patel et al. PLB 735 (2014)",
+            "K_A_MeV": "126.075885266197833445499756270231328215552131230",
+            "r_rms_unif_fm": "5.379145666583140223474867",
+            "r_rms_2pi_surf_fm": "5.516735161150520348269736",
+            "E_ISGMR_2pi_surf_MeV": "13.10715196166264498683053855878332302042480803951",
+            "err_2pi_surf_pct": "-7.50069187253",
+            "pull_2pi_surf_sigma": "-3.79588585120",
+            "E_ISGMR_unif_MeV": "13.44241085320490375213113791412953575636715598827",
+            "err_unif_pct": "-5.13471522085",
+            "pull_unif_sigma": "-2.59853266713"
+          }
+        }
+      },
+      "wave5_unified_1over5_invq0": {
+        "description": "Wave-5 vacuum-stable unified RMF (zeta_f = 1/5, xi_wr = q_0^-1)",
+        "eos_parameters_85dps": {
+          "K_inf_MeV": "227.0175547499085819374415164454337272317604019665886009229948263160235768664686703435",
+          "Q_0_MeV": "422.63128347078793878178985686225067994706056507",
+          "J_sym_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+          "L_sym_MeV": "54.42460021381109526303032874867791325796776645245217937713736674886947446264861018073",
+          "K_sym_MeV": "92.519674529410396690132953265597123375775457948752",
+          "K_tau_MeV": "-335.348455318248873549391684477764144044657540804",
+          "K_coul_MeV": "-7.2694829022697283805549608027456412778603381664"
+        },
+        "median_abs_err_2pi_surf_pct": "5.00286127265",
+        "median_abs_err_unif_pct": "7.87655843566",
+        "nuclei": {
+          "90Zr": {
+            "Z": 40,
+            "N": 50,
+            "A": 90,
+            "exp_E_ISGMR_MeV": "17.81",
+            "exp_unc_MeV": "0.30",
+            "reference": "Youngblood et al. PRC 69 (2004) 034315 / Gupta et al. PRC 93 (2016)",
+            "K_A_MeV": "143.3816613208866382821261038479628867182600532775",
+            "r_rms_unif_fm": "4.068550365301830582201111",
+            "r_rms_2pi_surf_fm": "4.248795218759306223158056",
+            "E_ISGMR_2pi_surf_MeV": "18.14911536760286089423610688120961397042940862693",
+            "err_2pi_surf_pct": "1.90407281080",
+            "pull_2pi_surf_sigma": "1.13038455868",
+            "E_ISGMR_unif_MeV": "18.95315718744001372723568347758316776205351378327",
+            "err_unif_pct": "6.41862542077",
+            "pull_unif_sigma": "3.81052395813"
+          },
+          "116Sn": {
+            "Z": 50,
+            "N": 66,
+            "A": 116,
+            "exp_E_ISGMR_MeV": "15.85",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "141.9647027346570168235881467586918839907494758744",
+            "r_rms_unif_fm": "4.427700024171063562802648",
+            "r_rms_2pi_surf_fm": "4.593874861160098972043036",
+            "E_ISGMR_2pi_surf_MeV": "16.70265401071385794947818687715183619156911785875",
+            "err_2pi_surf_pct": "5.37952057233",
+            "pull_2pi_surf_sigma": "4.26327005357",
+            "E_ISGMR_unif_MeV": "17.32951689491167876241978238148414265750973930794",
+            "err_unif_pct": "9.33449145055",
+            "pull_unif_sigma": "7.39758447456"
+          },
+          "120Sn": {
+            "Z": 50,
+            "N": 70,
+            "A": 120,
+            "exp_E_ISGMR_MeV": "15.40",
+            "exp_unc_MeV": "0.20",
+            "reference": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+            "K_A_MeV": "140.9722772463350992329998570716522086357608577818",
+            "r_rms_unif_fm": "4.478019104896767288378787",
+            "r_rms_2pi_surf_fm": "4.642393115600479461816562",
+            "E_ISGMR_2pi_surf_MeV": "16.47022003080899919568518843182449378174672109257",
+            "err_2pi_surf_pct": "6.94948071954",
+            "pull_2pi_surf_sigma": "5.35110015404",
+            "E_ISGMR_unif_MeV": "17.07479005613029680989877305793312482293024487288",
+            "err_unif_pct": "10.8752601047",
+            "pull_unif_sigma": "8.37395028065"
+          },
+          "208Pb": {
+            "Z": 82,
+            "N": 126,
+            "A": 208,
+            "exp_E_ISGMR_MeV": "14.17",
+            "exp_unc_MeV": "0.28",
+            "reference": "Youngblood et al. PRL 82 (1999) 691 / Patel et al. PLB 735 (2014)",
+            "K_A_MeV": "134.0334551323338770333271707619893859421002133946",
+            "r_rms_unif_fm": "5.379145666583140223474867",
+            "r_rms_2pi_surf_fm": "5.516735161150520348269736",
+            "E_ISGMR_2pi_surf_MeV": "13.51446718042980419525867452108340963882987699144",
+            "err_2pi_surf_pct": "-4.62620197297",
+            "pull_2pi_surf_sigma": "-2.34118864132",
+            "E_ISGMR_unif_MeV": "13.86014450987158421303971232603372615851218259864",
+            "err_unif_pct": "-2.18670070662",
+            "pull_unif_sigma": "-1.10662675046"
+          }
+        }
+      }
+    },
+    "dipole_polarizability_and_ivgdr": {
+      "median_abs_err_alpha_D_unif_pct": "4.12086889268",
+      "median_abs_err_alpha_D_2pi_surf_pct": "1.97283638527",
+      "max_pull_alpha_D_unif_sigma": "1.73669910324",
+      "max_pull_alpha_D_2pi_surf_sigma": "1.27134960317",
+      "nuclei": {
+        "48Ca": {
+          "Z": 20,
+          "N": 28,
+          "A": 48,
+          "reference": "Birkhan et al. PRL 118 (2017) 252501",
+          "f_skin": "0.358056191386197365623716535362",
+          "Delta_r_np_QOU_fm": "0.1312647001741532298687227",
+          "alpha_D_Migdal_bulk_fm3": "1.070309216975981064875404755662174822385616046740219914006124997094097469173737214059",
+          "alpha_D_Droplet_unif_fm3": "2.065284261763525087209222846611092694134821602655470180931827366424248853626592230761",
+          "alpha_D_Droplet_2pi_surf_fm3": "2.349696912697418357125802966803838196360983730050985576608657789912125027170313111291",
+          "alpha_D_times_J_unif_MeV_fm3": "60.4965920817696823380421782866",
+          "m1_TRK_MeV2_fm3": "348.351357574845029505374071519",
+          "E_IVGDR_bare_TRK_unif_MeV": "18.36681424560332081268284",
+          "E_IVGDR_bare_TRK_2pi_surf_MeV": "17.21939261541089353261825",
+          "exp_E_IVGDR_MeV": "18.90",
+          "implied_kappa_TRK_unif": "0.0589024200746",
+          "implied_kappa_TRK_2pi_surf": "0.204725079913",
+          "exp_alpha_D_fm3": "2.07",
+          "exp_alpha_D_unc_fm3": "0.22",
+          "err_alpha_D_unif_pct": "-0.227813441376",
+          "pull_alpha_D_unif_sigma": "-0.0214351738022",
+          "err_alpha_D_2pi_surf_pct": "13.5119281496",
+          "pull_alpha_D_2pi_surf_sigma": "1.27134960317"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "reference": "Rossi et al. PRL 111 (2013) 242503",
+          "f_skin": "0.331831501060450696890169786920",
+          "Delta_r_np_QOU_fm": "0.1446640158549546748761016",
+          "alpha_D_Migdal_bulk_fm3": "1.912590778867505700752406618408931655920174861254858072111688824925449393200571185948",
+          "alpha_D_Droplet_unif_fm3": "3.495669174195547691132122603102114493434759249688559019121038250716217295396253516150",
+          "alpha_D_Droplet_2pi_surf_fm3": "3.877309521733085135009207820760522358287428334543288530255579906883951591516351267856",
+          "alpha_D_times_J_unif_MeV_fm3": "102.395624660184783430791741104",
+          "m1_TRK_MeV2_fm3": "491.790151870369453419351630380",
+          "E_IVGDR_bare_TRK_unif_MeV": "16.77412014290119818226415",
+          "E_IVGDR_bare_TRK_2pi_surf_MeV": "15.92720888449605685495998",
+          "exp_E_IVGDR_MeV": "17.10",
+          "implied_kappa_TRK_unif": "0.0392325053064",
+          "implied_kappa_TRK_2pi_surf": "0.152690911904",
+          "exp_alpha_D_fm3": "3.88",
+          "exp_alpha_D_unc_fm3": "0.31",
+          "err_alpha_D_unif_pct": "-9.90543365475",
+          "pull_alpha_D_unif_sigma": "-1.23977685743",
+          "err_alpha_D_2pi_surf_pct": "-0.0693422233741",
+          "pull_alpha_D_2pi_surf_sigma": "-0.00867896215134"
+        },
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "reference": "Berman & Fultz RMP 47 (1975) 713",
+          "f_skin": "0.311450442749872408598360877646",
+          "Delta_r_np_QOU_fm": "0.09386309723136372297542801",
+          "alpha_D_Migdal_bulk_fm3": "3.051486025955585345053100934152706872779698862664111665156431699402454327950416340996",
+          "alpha_D_Droplet_unif_fm3": "5.351941778248592848226927211616071407061069872156460726049649625582381157995127411732",
+          "alpha_D_Droplet_2pi_surf_fm3": "5.836649130068702130776585746773143659596470747624505767206018700268862844201624058914",
+          "alpha_D_times_J_unif_MeV_fm3": "156.769818372420398727771081805",
+          "m1_TRK_MeV2_fm3": "663.526395380657199057855374322",
+          "E_IVGDR_bare_TRK_unif_MeV": "15.74665852557396015593760",
+          "E_IVGDR_bare_TRK_2pi_surf_MeV": "15.07864465052168391362123",
+          "exp_E_IVGDR_MeV": "16.85",
+          "implied_kappa_TRK_unif": "0.145046150472",
+          "implied_kappa_TRK_2pi_surf": "0.248749126010"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "reference": "Hashimoto et al. PRC 92 (2015) 031305(R)",
+          "f_skin": "0.291266465666799979186225522304",
+          "Delta_r_np_QOU_fm": "0.1449218664301876271060455",
+          "alpha_D_Migdal_bulk_fm3": "4.928816085780802798808351265533856691229117538431894908293995404554911307747486103642",
+          "alpha_D_Droplet_unif_fm3": "8.304788322835322379107137002718477525436774905386223325574350733093053161253750571773",
+          "alpha_D_Droplet_2pi_surf_fm3": "8.925663508688275187689201664341031812969137687260741594723399692390042746687790363508",
+          "alpha_D_times_J_unif_MeV_fm3": "243.265007531219329865417341841",
+          "m1_TRK_MeV2_fm3": "870.878393937112573763435178798",
+          "E_IVGDR_bare_TRK_unif_MeV": "14.48203097924117018040566",
+          "E_IVGDR_bare_TRK_2pi_surf_MeV": "13.96926322004519504856640",
+          "exp_E_IVGDR_MeV": "15.40",
+          "implied_kappa_TRK_unif": "0.130791401162",
+          "implied_kappa_TRK_2pi_surf": "0.215330620473",
+          "exp_alpha_D_fm3": "8.93",
+          "exp_alpha_D_unc_fm3": "0.36",
+          "err_alpha_D_unif_pct": "-7.00125058415",
+          "pull_alpha_D_unif_sigma": "-1.73669910324",
+          "err_alpha_D_2pi_surf_pct": "-0.0485609329420",
+          "pull_alpha_D_2pi_surf_sigma": "-0.0120458091992"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "reference": "Tamii et al. PRL 107 (2011) 062502",
+          "f_skin": "0.254910875727720500749241849622",
+          "Delta_r_np_QOU_fm": "0.1933747443319550287144792",
+          "alpha_D_Migdal_bulk_fm3": "12.32762537245235922420123858347378425386992022334640449254437498982338324677341025213",
+          "alpha_D_Droplet_unif_fm3": "19.35686450856306801391714613182664049389708201374170796386677706759092356865545536978",
+          "alpha_D_Droplet_2pi_surf_fm3": "20.35976078724470681569516827535325213843274771336272374544425270146866889200850959437",
+          "alpha_D_times_J_unif_MeV_fm3": "567.003950902477415805539286483",
+          "m1_TRK_MeV2_fm3": "1483.17289552059018331711191220",
+          "E_IVGDR_bare_TRK_unif_MeV": "12.37922289982939860893668",
+          "E_IVGDR_bare_TRK_2pi_surf_MeV": "12.07048032434400045557971",
+          "exp_E_IVGDR_MeV": "13.43",
+          "implied_kappa_TRK_unif": "0.176969637844",
+          "implied_kappa_TRK_2pi_surf": "0.237949476257",
+          "exp_alpha_D_fm3": "19.60",
+          "exp_alpha_D_unc_fm3": "0.60",
+          "err_alpha_D_unif_pct": "-1.24048720121",
+          "pull_alpha_D_unif_sigma": "-0.405225819062",
+          "err_alpha_D_2pi_surf_pct": "3.87633054717",
+          "pull_alpha_D_2pi_surf_sigma": "1.26626797874"
+        }
+      }
+    },
+    "verification_checks": {
+      "eos_5pt_stencil_matches_exact_Kinf_Lsym_lt_1e55": true,
+      "blaizot_Ktau_and_Kcoul_cleared_identities_lt_1e80": true,
+      "roca_maza_polarizability_skin_bridge_lt_1e80": true,
+      "ivgdr_e2_cancelled_dispersion_law_lt_1e80": true,
+      "trk_isospin_asymmetry_identity_lt_1e80": true,
+      "flint_vs_mpmath_95dps_alpha_D_lt_1e80": true,
+      "linear_walecka_qhd1_decisively_falsified_by_ISGMR_gt_30sigma": true,
+      "wave5_unified_h0_slashes_ISGMR_error_below_4pct_median_and_hits_90Zr_1sigma": true,
+      "wave5_unified_1over5_hits_208Pb_ISGMR_within_5pct_and_90Zr_2pct": true,
+      "zero_fit_alpha_D_hits_208Pb_and_48Ca_within_1p3sigma_on_both_radius_arms": true,
+      "zero_fit_alpha_D_hits_all_4_measured_nuclei_within_1p8sigma_and_2pi_surf_within_1p3sigma": true,
+      "bare_TRK_IVGDR_strictly_below_experimental_peak_implying_positive_kappa_TRK": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published TAMU/RCNP ISGMR breathing-mode centroids, RCNP/GSI electric dipole polarizabilities alpha_D, and photoneutron IVGDR centroids isolated for post-prediction comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions.",
+      "authoritative_datasets": [
+        "RCNP / TAMU ISGMR compilation (Youngblood et al., PRL 82, 691, 1999; PRC 69, 034315, 2004; Li et al., PRL 99, 162503, 2007; PRC 81, 034309, 2010; Patel et al., PLB 735, 387, 2014; Garg & Colo, PPNP 101, 55, 2018)",
+        "RCNP / GSI electric dipole polarizability (Tamii et al., PRL 107, 062502, 2011; Rossi et al., PRL 111, 242503, 2013; Hashimoto et al., PRC 92, 031305(R), 2015; Birkhan et al., PRL 118, 252501, 2017)",
+        "Photoneutron IVGDR compilation (Berman & Fultz, RMP 47, 713, 1975; IAEA/RIPL-3)"
+      ],
+      "isgmr_centroids_MeV": {
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "E_ISGMR_exp_MeV": "17.81",
+          "E_ISGMR_unc_MeV": "0.30",
+          "citation": "Youngblood et al. PRC 69 (2004) 034315 / Gupta et al. PRC 93 (2016)",
+          "role": "experimental_comparison_target_only"
+        },
+        "116Sn": {
+          "Z": 50,
+          "N": 66,
+          "A": 116,
+          "E_ISGMR_exp_MeV": "15.85",
+          "E_ISGMR_unc_MeV": "0.20",
+          "citation": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+          "role": "experimental_comparison_target_only"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "E_ISGMR_exp_MeV": "15.40",
+          "E_ISGMR_unc_MeV": "0.20",
+          "citation": "Li et al. PRL 99 (2007) 162503 / PRC 81 (2010) 034309",
+          "role": "experimental_comparison_target_only"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "E_ISGMR_exp_MeV": "14.17",
+          "E_ISGMR_unc_MeV": "0.28",
+          "citation": "Youngblood et al. PRL 82 (1999) 691 / Patel et al. PLB 735 (2014)",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "dipole_polarizability_and_ivgdr": {
+        "48Ca": {
+          "Z": 20,
+          "N": 28,
+          "A": 48,
+          "alpha_D_exp_fm3": "2.07",
+          "alpha_D_unc_fm3": "0.22",
+          "E_IVGDR_exp_MeV": "18.90",
+          "citation": "Birkhan et al. PRL 118 (2017) 252501",
+          "role": "experimental_comparison_target_only"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "alpha_D_exp_fm3": "3.88",
+          "alpha_D_unc_fm3": "0.31",
+          "E_IVGDR_exp_MeV": "17.10",
+          "citation": "Rossi et al. PRL 111 (2013) 242503",
+          "role": "experimental_comparison_target_only"
+        },
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "alpha_D_exp_fm3": null,
+          "alpha_D_unc_fm3": null,
+          "E_IVGDR_exp_MeV": "16.85",
+          "citation": "Berman & Fultz RMP 47 (1975) 713",
+          "role": "experimental_comparison_target_only"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "alpha_D_exp_fm3": "8.93",
+          "alpha_D_unc_fm3": "0.36",
+          "E_IVGDR_exp_MeV": "15.40",
+          "citation": "Hashimoto et al. PRC 92 (2015) 031305(R)",
+          "role": "experimental_comparison_target_only"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "alpha_D_exp_fm3": "19.60",
+          "alpha_D_unc_fm3": "0.60",
+          "E_IVGDR_exp_MeV": "13.43",
+          "citation": "Tamii et al. PRL 107 (2011) 062502",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

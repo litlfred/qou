@@ -10,7 +10,8 @@ Target: for every `d ≥ 3`, lift a rational associator modulo `d` for `expHalfT
 group-like modulo `FF2 d`, to one modulo `d + 1` for `expHalfTrunc (d + 1)`. That fills the
 tower `RationalTower : ∀ N, ∃ Φ, AssocU4 N (expHalfTrunc N) Φ ∧ GL N Φ`.
 
-**Result: the step is not proved for `d ≥ 6`.** This file proves the reduction, stated with
+**Result: the step is not proved here for `d ≥ 6`.** (`KZLevelTen.lean` proves it for `d ≤ 9`
+from an explicit associator modulo `10`; for `d ≥ 10` it is open.) This file proves the reduction, stated with
 the two open statements as explicit hypotheses, and its converse.
 
 * `exists_lift_expHalfTrunc`: at `d ≥ 2`, `PentagonLiftVanishes (E (d + 1)) d` and
@@ -49,6 +50,9 @@ algebraic input is hidden in them. The mathematics is not open; the bridge to it
   `Φ` here lives in the two-generator free algebra `F2` and must be primitive and homogeneous;
   and his cohomology is that of `A^P`, not of the `U4` presentation used by `AssocU4`.
   Formalising that comparison is the open work.
+* The two steps themselves, for `expHalfTrunc` in every degree, are proved in `AllLevels.lean`
+  (`pentagonLiftVanishes_expHalfTrunc`, `furushoGroupStep_expHalfTrunc`) through the KZ associator
+  over `ℂ`. Only the algebraic proof described above is still missing.
 * **Correction (audit §17s, 2026-12-04).** The third difference is not only a formalisation
   gap. Bar-Natan proves `H⁴_Harr = 0` for his `A^P`, whose diagrams need not be horizontal. For
   horizontal chords (`A^P_hor`, the setting of `U4`) he states the same vanishing as his

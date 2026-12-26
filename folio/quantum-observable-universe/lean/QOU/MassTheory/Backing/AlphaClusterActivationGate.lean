@@ -60,7 +60,7 @@ theorem equivariant_to_sign_eq_zero (h2 : ∀ x : R, x + x = 0 → x = 0)
   simp [map_smul, hb]
 
 /-- **`prop:alpha-cluster-activation-gate`, parts (1)–(4).** -/
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/alpha-cluster-activation-gate.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-activation-gate.md
 theorem alpha_cluster_activation_gate :
     -- (1) Hopf-spectator gate closed
     (∀ l12 l13 l23 : ℤ, (l12.natAbs = 1 ∨ l13.natAbs = 1 ∨ l23.natAbs = 1) →

@@ -94,7 +94,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-from mpmath import mp, mpf, log, sinh, cosh, coth, findroot
+from mpmath import mp, mpf, log, sinh, cosh, coth
 
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
@@ -262,7 +262,7 @@ inv = {}
 x_req_auth = None  # cache the LIVE root for the assertion (findroot is costly)
 for tag, c3m in [("live/registry", C3_MUON_LIVE), ("superseded", C3_MUON_SUPERSEDED)]:
     target = abs((c3m - C3_PROTON) / dq / C3_PROTON)  # |d ln c_3 / dq₀|
-    x_req = findroot(lambda x: coth(x * se) * x * ce / Q0_PROTON - target, mpf("2e6"))
+    x_req = mp.findroot(lambda x: coth(x * se) * x * ce / Q0_PROTON - target, mpf("2e6"))  # measured-inverse: target is the slope of the extracted (empirical) c3 pair
     if tag == "live/registry":
         x_req_auth = x_req
     arg = x_req * se

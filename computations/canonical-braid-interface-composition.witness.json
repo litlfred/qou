@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-06T06:58:28.928542+00:00",
-  "commitSha": "d0f6edc82f65a2845ee35580c1d0faa93cc84e07",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:32:23.557446+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "interface_composition_D",
@@ -54,24 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 2198,
   "computation": "canonical-braid-interface-composition",
   "scriptFile": "probe_canonical_braid_interface_composition.py",
-  "scriptHash": "5b76d69a5062",
-  "scriptCommitSha": "d645877e7ca70b97951bcd1ea443a07b2fbb5b39",
+  "scriptHash": "c7538a410381",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -602,5 +605,7 @@
       }
     ],
     "n_atoms": 19
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure algebraic canonical-braid interface composition sweep; no q0 evaluation"
 }

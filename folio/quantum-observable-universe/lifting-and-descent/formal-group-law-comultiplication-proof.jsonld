@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-formal-group-law-comultiplication",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:formal-group-law-comultiplication",
+  "kind": "proof",
+  "title": "Proof that the comultiplication of a formal group law is coassociative and counital",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-formal-group-law-comultiplication"
+  ],
+  "text": "formal-group-law-comultiplication-proof.md",
+  "provenance": "authored"
+}

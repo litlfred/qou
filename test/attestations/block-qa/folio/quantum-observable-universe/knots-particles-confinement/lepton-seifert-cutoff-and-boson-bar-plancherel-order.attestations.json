@@ -23,6 +23,21 @@
         "reviewed_at": "2026-12-17T06:42:58.412Z",
         "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
         "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/LeptonLadderSeifertRibbonGenusCutoffN5.lean and BosonLadderWeinbergBarGradingAndPlancherelN12.lean: Item 1 matches stabilised_charged_lepton_b3_seifert_invariants, unbounded_bring_subsaturation_and_fermion_boson_genus_shift, adamsChebyshevV_comp, adamsCablingComposite_iff_factorizable, and n5_charged_lepton_cutoff_at_g_eq_3_iff; Item 2 matches t28_bar_grading_separates_b_and_h_and_blocks_sector_swap, plancherelTwoP_laurent_schur_identity, plancherelTwoP_steps_and_strict_monotonicity_2_4_6_8, ocneanuTwoRowCleared_partition_and_strict_monotonicity, unique_monotone_carrier_permutation_4_6_8, inverted_wz_permutations_violate_weinberg_universally, and zh_swap_falsification_certificate."
+      },
+      {
+        "field_hash": {
+          "md": "45f74eca0882",
+          "ts": "5cd800a1448d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

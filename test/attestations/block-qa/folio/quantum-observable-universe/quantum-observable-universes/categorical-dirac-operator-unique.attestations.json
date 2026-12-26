@@ -214,6 +214,23 @@
         "severity": "major",
         "evidence": "categorical-dirac-operator-unique.lean:46-50 '(D₁ D₂ : CategoricalDiracOperator R C fh) (hconn : D₁.connection = D₂.connection) (hq : D₁.q = D₂.q) (hqinv : D₁.qinv = D₂.qinv) (hnabla : D₁.nablaEndo = D₂.nablaEndo) (hreeb : D₁.reeb = D₂.reeb) : D₁ = D₂' with key step line 57 'have hd : d₁ = d₂ := hf₁.trans hf₂.symm'; QDifferentialGeometry.lean structure field 'dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb'; categorical-dirac-operator-unique-proof.md:2-5 'Any morphism D' that equals this combination with the same coefficients is literally the same morphism'",
         "notes": "Definitional laundering / vacuity: the only content is transitivity through the dirac_formula field of the structure (hf₁.trans hf₂.symm), with every other field assumed equal; the .md claim ('any endomorphism that decomposes as alpha nabla + beta iota_xi nabla with alpha = q^-1, beta = 1 - q^-1 equals D') is likewise transitivity of equality, the same defect that was removed from prop:categorical-action-unique (bean qou-jy1r). Also hqinv is redundant (inverses in a commutative ring are unique) and xi is absent (reeb free). Smallest fix: restate substantively and strengthen the Lean - e.g. D is determined by (connection, q, xi) alone: drop hqinv (derive from q_unit), drop hnabla/hreeb by pinning nablaEndo and reeb to the connection and iota_xi by formula fields; update the .md to say 'determined by nabla, q and xi'."
+      },
+      {
+        "field_hash": {
+          "md": "6459c03ba744",
+          "ts": "baeb18d9e6a8",
+          "lean": "2037a61fab1f"
+        },
+        "result": "pass",
+        "evidence": "Same shared data (connection, connection term, q, interior product) and the same three steps as unique_of_contraction; exists_withContraction supplies instances.",
+        "notes": "Independent read by a reviewer agent that did not write the block; second reading, no change requested.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -977,6 +994,25 @@
         "reviewed_at": "2026-08-22T01:02:35.461Z",
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Two short declaratives."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6459c03ba744",
+          "ts": "baeb18d9e6a8",
+          "lean": "2037a61fab1f"
+        },
+        "result": "pass",
+        "evidence": "Same shared data (connection, connection term, q, interior product) and the same three steps as unique_of_contraction; exists_withContraction supplies instances.",
+        "notes": "Independent read by a reviewer agent that did not write the block; second reading, no change requested.",
+        "reviewed_at": "2026-12-22T11:11:59.000Z",
+        "reviewed_sha": "21cb28997d8596e5fa0857ee615bd0f3d8c047cb",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a8e203de",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

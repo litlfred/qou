@@ -53,16 +53,35 @@ def trefoil_crossings : ℕ := 3
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
 def figure_eight_crossings : ℕ := 4
 
-/-- **Definitional unfolding** of the strangelet double-beta rate. The physical model — the
-    interaction descends through two Skein smoothings (cinquefoil → figure-eight → trefoil)
-    with rate proportional to `s⁴`, `s = skein_amplitude q = tanh(ln q)` the EM/strong ratio —
-    is *encoded in the definition* `double_beta_rate q := (skein_amplitude q) ^ 4`; this lemma
-    only exposes that definition (the earlier `1 < q` hypothesis was unused and is dropped).
-    The descent derivation and the parameter-free `s⁴ ≈ 10⁻⁴` reading are narrative
-    (`.md` / Ch. 7), NOT a Lean consequence of this equation. -/
+/-- Over any commutative ring: if `u v = 1`, then `(u − v)⁴ (u²)² = (u² − 1)⁴`. The fourth power
+    of the amplitude needs only the even powers of `u`. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
-theorem strangelet_double_beta (q : ℝ) :
-    double_beta_rate q = (skein_amplitude q) ^ 4 := rfl
+theorem sub_pow_four_mul_of_mul_eq_one {R : Type*} [CommRing R] {u v : R} (h : u * v = 1) :
+    (u - v) ^ 4 * (u ^ 2) ^ 2 = (u ^ 2 - 1) ^ 4 := by
+  calc (u - v) ^ 4 * (u ^ 2) ^ 2 = (u ^ 2 - u * v) ^ 4 := by ring
+    _ = (u ^ 2 - 1) ^ 4 := by rw [h]
+
+/-- **The double-beta rate in closed form**: `double_beta_rate q = (q − 1)⁴/q²` for `q > 0`,
+    a rational function of `q` although the amplitude is not. That the rate is the fourth power
+    of the amplitude, one square for each of the two crossing changes, is the definition of
+    `double_beta_rate`; the descent argument for it is in the narrative. -/
+-- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
+theorem strangelet_double_beta {q : ℝ} (hq : 0 < q) :
+    double_beta_rate q = (q - 1) ^ 4 / q ^ 2 := by
+  rw [eq_div_iff (pow_ne_zero 2 hq.ne')]
+  have h := sub_pow_four_mul_of_mul_eq_one
+    (mul_inv_cancel₀ (Real.rpow_pos_of_pos hq (1 / 2)).ne')
+  have h2 : (q ^ (_ : ℝ)) ^ 2 = q := Real.rpow_inv_natCast_pow hq.le two_ne_zero
+  rw [← Real.rpow_neg hq.le] at h
+  simp only [Nat.cast_ofNat, ← one_div] at h2
+  rwa [h2] at h
+
+/-- The rate is positive away from the classical point `q = 1`. -/
+-- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
+theorem double_beta_rate_pos {q : ℝ} (hq : 0 < q) (h1 : q ≠ 1) : 0 < double_beta_rate q := by
+  rw [strangelet_double_beta hq]
+  have := sub_ne_zero.mpr h1
+  positivity
 
 /-- The descent path goes cinquefoil → figure-eight → trefoil:
     5 → 4 → 3 crossings. -/

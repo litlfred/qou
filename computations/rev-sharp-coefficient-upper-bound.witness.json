@@ -48,7 +48,7 @@
   ],
   "checks_passed": 8,
   "checks_total": 8,
-  "computedAt": "2026-11-20T15:19:46.438795+00:00",
+  "computedAt": "2026-12-19T07:21:41.991319+00:00",
   "constants": {
     "A": "3.603377725719857264313303015738948753938",
     "A_sqrt2": "5.09594565006614074432446001423",
@@ -897,5 +897,9 @@
       "n": 40,
       "r": 4
     }
-  ]
+  ],
+  "engine": "python",
+  "scriptFile": "rev_sharp_coefficient_upper_bound_probe.py",
+  "scriptHash": "53b3ae2dfb65",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

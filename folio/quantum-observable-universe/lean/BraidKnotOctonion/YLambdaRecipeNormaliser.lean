@@ -4,7 +4,7 @@ import BraidKnotOctonion.WenzlNormalisation
 # QOU.SchurWeyl.YLambdaRecipeNormaliser — the `y_λ` recipe's `Z_n`, in closed form
 
 `prop:y-lambda-recipe-from-partition`
-([`y-lambda-recipe-from-partition.md`](../../../mass-theory/y-lambda-recipe-from-partition.md))
+([`y-lambda-recipe-from-partition.md`](../../../mass-archimedean-realisation/y-lambda-recipe-from-partition.md))
 computes the Jones–Markov central coefficient in four steps.  Step 3 forms the
 Schur principal specialisation, and step 4 divides by
 

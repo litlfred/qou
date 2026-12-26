@@ -12,7 +12,7 @@
   ],
   "label": "rem:hopf-link-non-magic",
   "kind": "remark",
-  "title": "Hopf link as the canonical non-magic knot operator (lowest cohomological degree)",
+  "title": "Basic facts about the Hopf link",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],

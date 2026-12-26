@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-08T03:51:15.307975+00:00",
-  "commitSha": "f157216a9fcf982e5106dc2b23f6e2ae9d915669",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:46:01.629104+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "position_graphs_are_paths",
@@ -30,24 +30,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 39,
+  "durationMs": 4284,
   "computation": "linear-layout-no-bulk",
   "scriptFile": "linear_layout_no_bulk_probe.py",
-  "scriptHash": "64174c682f72",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "871e304609ad",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -81,5 +84,5 @@
     "Scope-(b) over the ENCODING atom_braid_word_3A only: a different strand layout (one block touching three or more others) is not excluded by this invariant, merely not derived anywhere in the corpus."
   ],
   "q0Anchor": "independent",
-  "q0AnchorNote": "letter values never read; graph depends on generator indices only"
+  "q0AnchorReason": "letter values never read; graph depends on generator indices only"
 }

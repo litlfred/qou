@@ -78,7 +78,8 @@ theorem sq_sub_one_mul_qInt2 (q : K) (hq0 : q ≠ 0) (c : ℤ) :
     have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq0
     have hshift : ∑ j ∈ Finset.range m, r ^ (j + 1) = r * ∑ j ∈ Finset.range m, r ^ j := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun j _ => by ring)
-    have hqr : (q ^ 2 - 1) * r = 1 - r := by rw [hr]; field_simp
+    have hqr : (q ^ 2 - 1) * r = 1 - r := by
+      rw [hr]; linear_combination mul_inv_cancel₀ hq2
     have hz : q ^ (2 * -(m : ℤ)) = r ^ m := by
       rw [hr, inv_pow, ← pow_mul, show (2 : ℤ) * -(m : ℤ) = -((2 * m : ℕ) : ℤ) by push_cast; ring,
         zpow_neg, zpow_natCast]
@@ -166,7 +167,7 @@ theorem sq_sub_one_smul_jmAdd (hq0 : q ≠ 0) (n : ℕ) :
             = s * ((q ^ 2 - 1) • jmAdd q n k) * s by
           rw [mul_smul_comm, smul_mul_assoc]]
         rw [ih]
-        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by field_simp
+        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by linear_combination q * mul_inv_cancel₀ hq0
         rw [hc, mul_sub, sub_mul, mul_one, hquad]
         abel
       · have ih := sq_sub_one_smul_jmAdd hq0 n k
@@ -215,7 +216,7 @@ end Proj
 
 section Diag
 
-variable {K : Type*} [Field K] {m : Type*} [Fintype m] [DecidableEq m]
+variable {K : Type*} [CommSemiring K] {m : Type*} [Fintype m] [DecidableEq m]
 
 theorem list_prod_diagonal {α : Type*} (l : List α) (F : α → m → K) :
     (l.map fun x => Matrix.diagonal (F x)).prod
@@ -232,7 +233,6 @@ end Diag
 
 theorem cellContent_bound {μ : YoungDiagram} {n : ℕ} (hN : μ.cells.card = n + 1)
     {c : ℕ × ℕ} (hc : c ∈ μ.cells) : -(n : ℤ) ≤ cellContent c ∧ cellContent c ≤ n := by
-  classical
   obtain ⟨i, j⟩ := c
   have hmem : (i, j) ∈ μ := by simpa using hc
   have hj : j + 1 ≤ n + 1 := by
@@ -355,7 +355,6 @@ end Seminormal
 theorem shape_eq_of_contentVec_eq {μ ν : YoungDiagram} {n : ℕ} (hμ : μ.cells.card = n + 1)
     (hν : ν.cells.card = n + 1) (S : StandardYoungTableau μ) (T : StandardYoungTableau ν)
     (h : ∀ k ∈ Finset.range (n + 1), contentVec S k = contentVec T k) : μ = ν := by
-  classical
   refine youngDiagram_eq_of_contentCount_eq (fun d => ?_)
   have hS := sum_cellOf_range S hμ (fun c => if cellContent c = d then (1 : ℕ) else 0)
   have hT := sum_cellOf_range T hν (fun c => if cellContent c = d then (1 : ℕ) else 0)
@@ -390,7 +389,6 @@ theorem heckeProduct_jmProj (n : ℕ) (lam : Nat.Partition (n + 1))
     (T : StandardYoungTableau (QOU.Mathlib.partitionShape lam)) :
     heckeProduct q hq0 hq2 n (jmProjIn q (σ K q q⁻¹ n) (contentVec T))
       = Pi.single lam (Matrix.single T T 1) := by
-  classical
   have hinj : Set.InjOn (qInt2 q) {d | d ∈ contentRange n} :=
     (qInt2_injective q hq0 hq2).injOn
   funext mu
