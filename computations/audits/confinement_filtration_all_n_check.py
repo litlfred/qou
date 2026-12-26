@@ -5,7 +5,8 @@ docs/audits/2026-12-19-qou-sw8n-confinement-filtration-all-n.md, commit 5a104535
 K1  d_q(λ) has non-negative integer coefficients summing to f^λ (SYM: palindromic).
 K2  gbDepth (n) = gbDepth (n-1,1) = n and E((n-1,1)) > E((n)) = 0 at q0.
 K3  d_q(λ) >= f^λ at q0 for every λ ⊢ n.
-Exact sympy over Q(q); mpmath at 60 dps at the proton q0. No float.
+Exact sympy over Q(q). q0 enters as the exact rational of its 50-digit
+string, so K2/K3 are exact rational comparisons (no mpmath, no rounding).
 """
 import sys
 from pathlib import Path
@@ -14,13 +15,11 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "computations" / "audits"))
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 import sympy as sp                                           # noqa: E402
-from mpmath import mp                                        # noqa: E402
 import confinement_filtration_vs_gbdepth_probe as P          # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR           # noqa: E402
 
-mp.dps = 60
 q = P.q
-Q0 = mp.mpf(Q_50_DIGIT_STR)
+Q0 = sp.Rational(Q_50_DIGIT_STR)
 NMAX = 12
 
 
@@ -66,7 +65,7 @@ def main():
                 ok1 = all(c.is_integer and c >= 0 for c in cf.values()) and sum(cf.values()) == f
                 if conv == "sym":
                     ok1 = ok1 and all(cf.get(a, 0) == cf.get(-a, 0) for a in cf)
-                dv = sp.lambdify(q, d, "mpmath")(Q0)
+                dv = d.subs(q, Q0)
                 ok3 = dv >= f
                 E[lam] = dv - 1          # positive multiple of E; [n]_q! > 0
                 checks += 2
@@ -79,9 +78,9 @@ def main():
             checks += 1
             if not ok2:
                 fails.append(f"K2 n={n} {conv}")
-            print(f"n={n:2d} {conv:4s}  p(n)={len(parts):3d}  E(n-1,1)/[n]!^-1 = {mp.nstr(E[hook], 8)}"
+            print(f"n={n:2d} {conv:4s}  p(n)={len(parts):3d}  E(n-1,1)/[n]!^-1 = {sp.N(E[hook], 8)}"
                   f"  gbDepth strata={len({P.gb_depth(l) for l in parts})}"
-                  f"  E groups={len({mp.nstr(v, 40) for v in E.values()})}", flush=True)
+                  f"  E groups={len(set(E.values()))}", flush=True)
     print(f"{checks} checks, {len(fails)} failures")
     for f in fails:
         print("  FAIL", f)

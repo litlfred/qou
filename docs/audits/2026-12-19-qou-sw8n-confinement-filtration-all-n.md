@@ -58,3 +58,5 @@ Under SYM the E groups are the transpose pairs (d_q(λ) = d_q(λ') for the symme
 - It does not settle which reading the paper uses. Report F row 2 still asks the owner to choose J^•; the bean's 2026-12-05 options (A)–(D) on the prose of `jet-prefix-gb-filtration.md` are unchanged.
 - The underlying word-depth → partition-depth bridge (`wpdb`, `qou-wjbd`, `qou-09e0`) remains an open conjecture, so per rule 13a the bean stays open.
 - No mass, binding, witness or content block is touched.
+
+**Note (2026-12-26, before merge).** The check was made fully exact: q₀ now enters as the exact rational of its 50-digit string, and K2/K3 are exact rational comparisons instead of mpmath evaluations at 60 dps. The re-run gives the same table and 1092/1092. This only removes rounding from the verification step; the argument is unchanged.
