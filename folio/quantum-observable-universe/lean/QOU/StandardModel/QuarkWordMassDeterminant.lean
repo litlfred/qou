@@ -41,7 +41,8 @@ commutative ring. With flavour-diagonal mass matrices `M_u = diag(m k · w₊)` 
 
 The shared weights `w₊`, `w₋` above are the special case of a per-generation dual pair: the
 up line of generation `k` carries `x k` and the down line `(x k)⁻¹`, with `x k` a unit of `R`
-(`massUpGen`, `massDownGen`). The shared reading is `x k = q` for every `k`
+(`massUpGen`, `massDownGen`). The shared reading is `x k = q⁻¹` for every `k` (up on `K = q⁻¹`, down on `K = q`; the
+const lemmas hold for any unit, so instantiate them at `q⁻¹`)
 (`massUp_eq_massUpGen_const`, `massDown_eq_massDownGen_const`).
 
 **Human statement.**
