@@ -2802,7 +2802,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # Left-right stage family (owner card 2026-12-25, "Producer PR, k_R free, no arm picked"): implements P2 as
     # restated in PR #15476 (b-tau at M_U = Lambda_EWB, G_3221 running to M_R(k_R), SM below); k_R free (F2)
     # over {12..16}; GJ arms and Yukawa conventions listed, selected = none. Values only, no PDG comparison.
-    lr_br_all = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]
+    # Owner decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA (2026-12-26): BD-III is excluded (N12
+    # one-electroweak-doublet count) and is not in the producer's brackets; the three-stage arm BD-3stage (k_H
+    # scanned, none picked) is added to the unions.
+    lr_br_all = dict(hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"])
+    lr_br_all.update(hqur["lr_three_stage_bidoublet_family"]["bracket_over_k_H_and_k_R_12_16"])
     fp_hq = hqur["alpha_s_threshold_fixed_point"]
 
     def _lr_union(arm_prefix: str, gj_keys: Any, field: str, places: int) -> str:
@@ -2819,16 +2823,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         return f"[{_fmt_fixed(min(vals), places)},\\;{_fmt_fixed(max(vals), places)}]"
 
     _gj_all = ("GJ_classical_3", "GJ_norm_qdim3", "GJ_minus_q_minus4_qdim3", "GJ_minus_q_plus4_qdim3")
-    _as_rng = fp_hq["alpha_s_MZ_star_range_all_fixed_points"]
+    _as_rng = fp_hq["alpha_s_MZ_star_range_admissible_fixed_points"]
     lr_clause = (
         "left–right stage implementing the restated P2 ($y_b = y_\\tau$, Georgi–Jarlskog and the premise-B charm lock at "
         "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2) with the "
         "left–right Yukawa $\\beta$-functions derived from QOU content (complex bidoublet, $\\chi$ doublets, $s = 0$, $y_\\nu = 0$: "
         "$(c_{\\mathrm{self}}, c_{b\\tau}, c_{ct}) = (5, 4, 2)$ plus the $\\Phi$–$\\tilde\\Phi$ strange term; conventions $Y_{\\mathrm{SM}}$, "
         "$Y_{\\mathrm{BD}}$ dropped), both gauge contents ($\\chi$; $\\Delta$ at $f = 0$), every arm at its own "
-        "self-consistent $\\alpha_s$ thresholds $m_c(m_c)$, $m_b(m_b)$, `selected = none`: "
+        "self-consistent $\\alpha_s$ thresholds $m_c(m_c)$, $m_b(m_b)$, `selected = none`; BD-III (both doublets light to $M_Z$) "
+        "excluded by the N12 one-electroweak-doublet count and left out of every range: "
         f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_union('BD1', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-1, one doublet light) and "
-        f"${_lr_union('BD3', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-III, both light); "
+        f"${_lr_union('BD3stage', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-3stage, both light on $M_{{H_2}} \\to M_R$, "
+        "$M_{H_2} = M_Z(q_0^2-1)^{-k_H}$, every rung $1 \\le k_H \\le k_R$, none picked); "
         f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_union('', ('GJ_classical_3',), 'mc_msbar_mc_gev', 3)}$, "
         f"norm $[3]_q$: ${_lr_union('', ('GJ_norm_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
         f"$-q^{{-4}}[3]_q$: ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
@@ -2836,7 +2842,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_union('', ('GJ_classical_3',), 'ms_msbar_2gev_mev', 1)}$, "
         f"${_lr_union('', ('GJ_norm_qdim3',), 'ms_msbar_2gev_mev', 1)}$, ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'ms_msbar_2gev_mev', 1)}$, "
         f"${_lr_union('', ('GJ_minus_q_plus4_qdim3',), 'ms_msbar_2gev_mev', 1)}\\;\\mathrm{{MeV}}$; "
-        f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all fixed-point arms; "
+        f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all admissible fixed-point arms; "
         "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage) shown at the retired "
         "$\\alpha_s$ threshold seeds $(3/4, 12/5)\\,m_\\tau(q_0)$, kept for downstream witnesses"
     )
