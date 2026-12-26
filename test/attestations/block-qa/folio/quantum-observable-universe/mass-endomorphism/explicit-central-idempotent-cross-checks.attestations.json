@@ -97,6 +97,21 @@
         "reviewed_at": "2026-12-22T23:10:24.539Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "8e4c65ca399b",
+          "ts": "bf3c2545a863"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:56.094204Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Lean bundle ExplicitCentralIdempotentCentreBasis.lean:186-197 matches items 1, 2 and 4 and the centrality/primitivity claims (hq0: q != 0, hq2: NotRootOfUnity q; field K of any characteristic). The defect is item 3. The .md asserts bar-invariance in two readings: (a) a ring automorphism when K = k(q) with q transcendental, and (b) 'otherwise ... read as the isomorphism H_n(K,q) -> H_n(K,q^{-1})'. The Lean (:190-191, IsBar in CentralIdempotentInvolution.lean:198) covers only (a): a ring endomorphism phi of Hecke K q q^{-1} n, semilinear over a ring endomorphism tau of K with tau q = q^{-1}, sending sigma_i to sigma_i^{-1}. Reading (b), with values in a different algebra and with e_lambda at q^{-1} on the right, is neither formalised nor argued in the narrative proof (Cross-check 3 says only that 'such a map exists when K has a field automorphism with q -> q^{-1}'). So an unproved trailing clause, standing-rule case (3). Fix: drop the 'and otherwise is read as the isomorphism H_n(K,q) -> H_n(K,q^{-1})' clause from item 3 (or move it to a Remark as unproved), and state item 3 as: for every ring endomorphism of H_n(q) that is semilinear over a field endomorphism tau with tau(q) = q^{-1} and sends sigma_i to sigma_i^{-1} (one exists when K = k(q), q transcendental), bar(e_lambda) = e_lambda. Not compiled this round: rebuilding the ~160 stale oleans in its cone was out of budget. The last agent passes (2026-12-07/12-22) recorded a compile."
       }
     ]
   }
