@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-web-triality-flux",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:web-triality-flux",
+  "kind": "proposition",
+  "title": "Webs conserve quark number only modulo three",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-triality-selection"
+  ],
+  "cites": [
+    "references/kuperberg1996"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "kuperberg-spiders",
+    "triality"
+  ],
+  "leanRef": "qou:QOU.Eightfold.WebTrialityFlux.TrivalentWeb.boundary_flux_eq",
+  "text": "web-triality-flux.md",
+  "provenance": "authored"
+}

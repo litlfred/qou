@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-su3-colour-commutant-and-cp-framing-arithmetic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:su3-colour-commutant-and-cp-framing-arithmetic",
+  "kind": "remark",
+  "title": "Commutant count, the $N = 3$ Markov parameter, and the framing dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/prop-k4-transported-colour-braid-no-go"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "strong-cp",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.single_t29_bar_asymmetric_vs_balanced_3x3_singlet_cp_even",
+  "text": "su3-colour-commutant-and-cp-framing-arithmetic.md",
+  "provenance": "authored"
+}

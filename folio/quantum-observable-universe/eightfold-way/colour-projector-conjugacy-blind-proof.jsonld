@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colour-projector-conjugacy-blind",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colour-projector-conjugacy-blind",
+  "kind": "proof",
+  "title": "Proof: a trace cannot separate a strand-interface conjugate from the generator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-projector-conjugacy-blind"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre.trace_invariant_under_unit_conjugation",
+  "text": "colour-projector-conjugacy-blind-proof.md",
+  "provenance": "authored"
+}

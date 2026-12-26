@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-k4-transported-colour-braid-no-go",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:k4-transported-colour-braid-no-go",
+  "kind": "proposition",
+  "title": "The transported colour–flavour crossing braids only at the undeformed point",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-transport-sign-twist"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "hecke",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming.k4_transported_4x4_yang_baxter_iff_p2_q2_eq_one",
+  "text": "k4-transported-colour-braid-no-go.md",
+  "provenance": "authored"
+}

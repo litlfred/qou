@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kuperberg-web-face-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kuperberg-web-face-count",
+  "kind": "proof",
+  "title": "Proof: face counting for $A_2$ webs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kuperberg-web-face-count"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KuperbergWebFaceCount.web_curvature_sum",
+  "text": "kuperberg-web-face-count-proof.md",
+  "provenance": "authored"
+}

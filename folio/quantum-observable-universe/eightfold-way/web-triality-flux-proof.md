@@ -1,0 +1,3 @@
+Count tails: each edge has one tail, at a source or on the boundary, and each source carries three. So $|E| = 3\,\#\mathrm{sources} + b_{\mathrm{in}}$ (`three_mul_sources_add_bin`). Counting heads in the same way gives $|E| = 3\,\#\mathrm{sinks} + b_{\mathrm{out}}$ (`three_mul_sinks_add_bout`). Subtracting gives item 1, and reducing modulo $3$ gives the congruence.
+
+For item 2, apply the hypothesis to the web with one sink and three boundary edges flowing into it. It has $b_{\mathrm{in}} = 3$ and $b_{\mathrm{out}} = 0$ (`sinkWeb_bin`, `sinkWeb_bout`, by `decide`), so $3c = 0 \cdot c = 0$. In $\mathbb Z$, $3c = 0$ gives $c = 0$.

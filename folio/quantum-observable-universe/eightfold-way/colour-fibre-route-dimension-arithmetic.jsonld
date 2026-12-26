@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-colour-fibre-route-dimension-arithmetic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:colour-fibre-route-dimension-arithmetic",
+  "kind": "remark",
+  "title": "Dimension arithmetic for candidate colour fibres",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-projector-conjugacy-blind",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre.colour_fibre_route_dimension_classification",
+  "text": "colour-fibre-route-dimension-arithmetic.md",
+  "provenance": "authored"
+}
