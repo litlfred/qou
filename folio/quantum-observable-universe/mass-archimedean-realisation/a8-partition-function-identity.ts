@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "prop:cyclotomic-strand-doubling",
   ],
-  proofs: ["prf:a8-partition-function-identity"],
   cites: [
     "habiro2000",
   ],

@@ -23,6 +23,22 @@
         "reviewed_at": "2026-12-26T08:13:48.681394Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Mathematics of items 1-3 is correct and formalised in QOU/StandardModel/StrangeRatioFromKaonPionCore.lean (gmor_n40_strange_law :64, gmor_n40_strange_law_of_regular :71, gmor_n40charged_strange_law :83, n40_p7_incompatible(_q) :89/:96, obstruction_at_one :103), and the proof block explains each linear combination. But lean.ref names only gmor_n40_strange_law_of_regular, the regular-B half of item 1; items 1 (B(...)=0 form), 2 and 3 are not stated by the referenced declaration (same defect as the 2026-12-25 maximal-torus fail). Needs a bundle theorem. Compiled exit 0 (validation field still not_checked); axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "2b14e9e4c94a",
+          "ts": "3cc97d8c892d",
+          "lean": "2e1a9d8fde16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.579701Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "lean.ref now folio/quantum-observable-universe/lean/QOU/StandardModel/StrangeRatioFromKaonPionCore.lean:126 strange_ratio_from_kaon_pion_core, recompiled (exit 0), axioms [propext, Classical.choice, Quot.sound]; block witness strange-ratio-from-kaon-pion-core.lean compiles too. Bundle states all three items of the md: item 1 B(2m_s-(2r-1)(m_u+m_d))=0 and, for IsLeftRegular B, 2m_s=(2r-1)(m_u+m_d); item 2 charged-pair law with the (m_d-m_u) term; item 3 B(m_u+m_d)(3[3]^2-2r+1)=0 and the value 4 at q=1. GMOR hypotheses hP,hPp,hKp,hK0 match the md; r=[3]_q[4]_q by core. The r2 fail (ref named only half of item 1) is resolved. Proof explains each linear combination. The 'm_s/m-hat' form in md item 1 is the stated restatement where 2 is invertible; not separately in the bundle (it is gmor_isospin_quark_ratio_iff over a field)."
       }
     ]
   }

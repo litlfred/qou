@@ -74,8 +74,8 @@ theorem segment_subset_union_of_mem_field {a b c : E} (hc : c ∈ segment K a b)
           ((1 - (θ - s) / (1 - s)) * (1 - s)) • a +
             ((1 - (θ - s) / (1 - s)) * s + (θ - s) / (1 - s)) • b by module]
       congr 2
-      · field_simp; ring
-      · field_simp; ring
+      · linear_combination (-(θ - s)) * mul_inv_cancel₀ h1
+      · linear_combination (θ - s) * mul_inv_cancel₀ h1
     · have : θ = 1 := le_antisymm hθ1 h
       subst this
       simp only [AffineMap.lineMap_apply_one]

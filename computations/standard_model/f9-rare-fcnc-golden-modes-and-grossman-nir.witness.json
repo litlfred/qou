@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:08:36.276375+00:00",
-  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
+  "computedAt": "2026-12-26T21:32:55.958545+00:00",
+  "commitSha": "6b7974ce7641b33a8fd0f5994d0f13f80eb852b3",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -70,10 +70,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 13,
   "computation": "f9-rare-fcnc-golden-modes-and-grossman-nir",
   "scriptFile": "f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py",
-  "scriptHash": "372803bd2db9",
+  "scriptHash": "0b717fe5b0e1",
   "scriptCommitSha": "6bd35d84bdf15cc262e08aadee5bc8f6ba65a483",
   "precisionMetadata": {
     "compute_dps": 160,
@@ -481,6 +481,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: the B -> mu mu rates use the PDG B_s and B_d masses and lifetimes and y_s, and the K -> pi nu nu rates use the Mescia-Smith (2007) kappa factors, which rest on measured K_l3 rates. Those rates are not predictions from q_0 alone."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

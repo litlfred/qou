@@ -24,6 +24,22 @@
         "reviewed_at": "2026-12-07T19:01:06.143Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "lean.ref repointed from bond_into_proton (one of four identities) to new QOU.LightNucleiBond.light_nuclei_a2_bond_tail (sibling .lean): the two free tail traces, the two bond terms and their vanishing on z^2 − hz − 1 = 0, over any field with 2 ≠ 0; tail is the Markov trace on H_4 (tail_eq_trWord). Not formalised: the leading-order coefficients (1 − z^2)/2 and (1 − z^2)/z of the Consequence paragraph (read off by hand) and the identification of the h^2 part of V^3 − 1 with the commutator."
+      },
+      {
+        "field_hash": {
+          "md": "4553ee9ce2e1",
+          "ts": "a58dd48df9a5",
+          "lean": "0f3404d368f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:48:22.582887Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "The four displayed identities and the vanishing on z^2-hz-1=0 are exactly light_nuclei_a2_bond_tail (mass-endomorphism/light-nuclei-a2-bond-tail.lean, end of file), Field K with 2!=0; protonW/neutronW/V3w = p, n, V^3_0 as in the statement. Full A=2 reduction = a2_bond_into_proton/neutron, h^2 step = towerTr_shift_commutator. Hand-checked leading orders (1-z^2)/2 h^4, (1-z^2)/z h^5, values 3/8, 3/2. Proof .md explains the computation, the 1-dim-character reason for the factor, and leading orders. Compiled against rebuilt overlay (MarkovTraceRecursiveReducer, MarkovTraceHeckeFunctional + HeckeTemperleyLieb cone): exit 0, axioms propext, Classical.choice, Quot.sound. Note: identification of the h^2 part of V^3-1 with the commutator is stated but not formalised (status note says so)."
       }
     ]
   }

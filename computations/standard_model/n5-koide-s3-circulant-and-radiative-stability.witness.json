@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:08:37.441052+00:00",
-  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
+  "computedAt": "2026-12-26T21:32:56.954032+00:00",
+  "commitSha": "6b7974ce7641b33a8fd0f5994d0f13f80eb852b3",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -102,10 +102,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 17,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
-  "scriptHash": "d0c74b6d1c5a",
+  "scriptHash": "bc5ba9a582f6",
   "scriptCommitSha": "6bd35d84bdf15cc262e08aadee5bc8f6ba65a483",
   "precisionMetadata": {
     "compute_dps": 160,
@@ -402,6 +402,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: none in the model values beyond m_e (CAL-1) and the q_0 pin. The CODATA muon-electron mass ratio and the measured tau masses enter only the comparison block."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
