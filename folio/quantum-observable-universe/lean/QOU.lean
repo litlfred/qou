@@ -4966,6 +4966,7 @@ import QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds
 import QOU.StandardModel.ElectroweakTriangleAndWeinbergRG
 import QOU.StandardModel.ElectroweakVacuumCount
 import QOU.StandardModel.ElectroweakVacuumHom
+import QOU.StandardModel.ElectroweakVacuumStabilityAndH2PortalBridge
 import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
