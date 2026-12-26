@@ -70,3 +70,23 @@ is 3.30.
 - **Status.** The harmonic mean is a Reading (pooled ports), picked knowing it lies inside the interval. It is not
   derived and must not be wired. The derivation question is now specific: **does the braid/TL port algebra give a
   cell the pooled budget kP/Σe_i?** If it does, the level problem of the heavy nuclei closes without the weak Coulomb.
+
+## Derivation check: pooled-port cap against the merged placement theorems (2026-12-26)
+
+**Literature and corpus first.** The cell-cap question was settled on 2026-12-07 (`docs/audits/2026-12-07-strong-cell-cap.md`,
+`QOU/Nuclear/ThreeStrandPortCapDerivation.lean`). Under the derived port placement (P1–P3, class
+`SymmetricSaturatedStrandPlacement`, which has no instance), a cell's joint occupancy is at most its smallest vertex cap.
+This is the Fréchet–Hoeffding upper bound (Nelsen 2006, §2.5): `joint_le_left` / `joint_le_right`, k-vertex form.
+
+**Consequence for H.** For unequal caps a < b, the harmonic mean 2ab/(a+b) exceeds a, just as the geometric mean does
+(`geomean_gt_frechet`). So the pooled-port cap is **not** a joint occupancy of any placement that obeys P1–P3.
+- **Scope (b), conditional on P1–P3.** The invariant is the Fréchet bound. H cannot be derived inside the current
+  placement picture.
+- **What it would take.** H could only come from a different premise: ports pooled across a cell, so a cell is not a
+  joint event of its vertices' placements. That is a model change and needs the owner.
+- **The consistent rule moves the other way.** MIN is the largest rule P1–P3 allow, and on the derived stack it
+  underbinds heavy nuclei by 100 to 190 MeV (arm M). That agrees with the 2026-12-07 finding: once the caps are made
+  consistent, the bulk deficit grows, it does not shrink.
+
+**So H's 0.531 % is a Reading that the derived placement excludes.** It is not a candidate for wiring under the
+current premises. Its harmonic-mean no-go is a one-line sibling of `geomean_gt_frechet`, and is not yet in Lean.
