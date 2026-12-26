@@ -54,8 +54,11 @@ theorem exists_places_frob (hA : ¬ (⊥ : Ideal A).IsMaximal) (Ps : Finset (Ide
         rintro rfl
         haveI := hQ
         have h := (under_of_isFrobAt (A := A) ((isFrobAt_iff_on (Fintype.card k) σ ⊥).2 hF)).1
-        have hinjAB : Function.Injective (algebraMap A B) :=
-          (faithfulSMul_iff_algebraMap_injective A B).1 inferInstance
+        have hinjAB : Function.Injective (algebraMap A B) := by
+          rw [injective_iff_map_eq_zero]
+          intro a ha
+          rw [Algebra.algebraMap_eq_smul_one] at ha
+          exact (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero ha).resolve_right one_ne_zero
         rw [Ideal.under, Ideal.comap_bot_of_injective _ hinjAB] at h
         exact hA h
       exact ⟨⟨Q, hQ.isPrime, hne⟩, hF, rfl⟩
@@ -99,9 +102,15 @@ theorem finite_ratIdeals {R A : Type*} [CommRing R] [CommRing A] [IsDedekindDoma
     [Algebra.IsIntegral R A] (Ps : Finset (Ideal R))
     (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (R ⧸ P) = Fintype.card k) :
     {P : Ideal A | P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k}.Finite := by
+  have hinjRA : Function.Injective (algebraMap R A) := by
+    rw [injective_iff_map_eq_zero]
+    intro a ha
+    rw [Algebra.algebraMap_eq_smul_one] at ha
+    exact (NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero ha).resolve_right one_ne_zero
+  haveI : IsDomain R := Function.Injective.isDomain (algebraMap R A) hinjRA
   refine (Ps.finite_toSet.biUnion (t := fun p => p.primesOver A) fun p hp => ?_).subset ?_
   · haveI := ((hPs p).1 hp).1
-    exact primesOver_finite p A
+    exact _root_.primesOver_finite p A
   · rintro P ⟨hP, hc⟩
     haveI := hP
     exact Set.mem_biUnion ((hPs _).2 (under_rat k P hc)) ⟨hP.isPrime, ⟨rfl⟩⟩
