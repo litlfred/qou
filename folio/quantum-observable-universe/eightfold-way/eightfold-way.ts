@@ -111,6 +111,7 @@ export default chapter({
         "kuperberg-a2-web-space-dimension-readings",
         "knot-holonomy-self-dual-routes",
         "knot-holonomy-self-dual-routes-proof",
+        "knot-holonomy-amphichiral-route-fails",
         "knot-holonomy-ambient-involution-scope",
         "obstruction-class-forces-complex-type",
         "obstruction-class-forces-complex-type-proof",
