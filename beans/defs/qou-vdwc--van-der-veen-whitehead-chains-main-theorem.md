@@ -23,7 +23,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7), session
 
 ## Done when
 - [x] The results compile without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass (f362cc34e0: all files compile, ratchets clean, KG, deletion guard, paper preflight).
 - [ ] An agent other than the author reads the statements against the source and signs here.
 
 ## State (2026-12-26)
