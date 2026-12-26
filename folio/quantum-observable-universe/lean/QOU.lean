@@ -3579,6 +3579,7 @@ import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.DeuteronNaiveZMagnitude
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.MassTheory.DoorVParityNoIdentity
+import QOU.MassTheory.ElectronPhaseTest
 import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
@@ -6705,6 +6706,7 @@ import QOU.Transcendental.ConeJacksonLimit
 import QOU.Transcendental.ConeJacksonLimit.ContinuousBlochD
 import QOU.Transcendental.ConeJacksonLimit.FigureEightConeSum
 import QOU.Transcendental.Confinement.BondRuleGeneralN
+import QOU.Transcendental.Confinement.ColourWeightAreaLaw
 import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal

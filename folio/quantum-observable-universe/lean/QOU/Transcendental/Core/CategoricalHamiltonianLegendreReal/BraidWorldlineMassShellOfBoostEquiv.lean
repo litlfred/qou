@@ -30,6 +30,7 @@ theorem braidWorldline_mass_shell_of_boost_equiv
       (holonomyMass β / (q - 1) ^ 2) ^ 2 := by
   rw [hBoost.inertial_eq_holonomy β, worldline_mass_shell_identity (holonomyMass β) q v hq hv]
   unfold lightconeSpeed
+  rw [Ring.inverse_eq_inv']
   have hsub : q - 1 ≠ 0 := ne_of_gt (sub_pos.mpr hq)
   field_simp [hsub]
 
