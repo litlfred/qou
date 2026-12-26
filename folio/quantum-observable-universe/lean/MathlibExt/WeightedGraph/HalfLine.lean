@@ -9,7 +9,7 @@ integers `[n + 1]_q` as eigenvector and the eigenvalue `[2]_q = q + q⁻¹`. Her
 ring and `q > 0` this is a weighted graph (`halfLine`).
 
 * `halfLine_form_le`: `⟨x, N x⟩ ≤ 2 ⟨x, x⟩`, for every `q`;
-* `halfLine_amenable_iff`: over an archimedean ordered field the graph with the weights `[n + 1]_q` is amenable exactly when `q = 1`;
+* `halfLine_amenable_iff`: over an archimedean ordered commutative ring the graph with the weights `[n + 1]_q` is amenable exactly when `q = 1`;
 * `amenable_of_halfLine`: a graph that is the half-line, with eigenvalue `2`, is amenable.
 
 -- Ref: [popa1994]; [banica1998-quantum-subfactors] Corollary 6.2.
@@ -82,15 +82,10 @@ theorem halfLine_form_le (q : Kˣ) (hq : 0 < (q : K)) (x : ℕ →₀ K) : ip x 
   have e : (halfLine (1 : Kˣ) one_pos).D = 2 := by change ((1 : Kˣ) : K) + ((1⁻¹ : Kˣ) : K) = 2; simp; norm_num
   rwa [e] at h
 
-end ring
-
-section field
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
-
-theorem halfLine_amenable_one : (halfLine (1 : Kˣ) one_pos).Amenable := by
-  intro ε hε
-  obtain ⟨n, hn⟩ := exists_nat_gt (6 / ε)
+theorem halfLine_amenable_one [Archimedean K] : (halfLine (1 : Kˣ) one_pos).Amenable := by
+  intro ε m hε hm
+  obtain ⟨n, hn⟩ := Archimedean.arch (6 * m) hε
+  rw [nsmul_eq_mul] at hn
   have hmass : ∀ n : ℕ, ((n : K) + 1) ^ 3 ≤ 3 * (halfLine (1 : Kˣ) one_pos).mass (range (n + 1)) := by
     intro n
     induction n with
@@ -119,30 +114,34 @@ theorem halfLine_amenable_one : (halfLine (1 : Kˣ) one_pos).Amenable := by
       rw [sum_singleton]
       change halfLineRow K a (n + 1) * _ * _ = 0
       rw [halfLineRow_apply, if_neg (by rw [mem_range] at ha; omega)]; ring
-  refine ⟨range (n + 1), ⟨0, by simp⟩, hbd.trans ?_⟩
+  refine ⟨range (n + 1), ⟨0, by simp⟩, (mul_le_mul_of_nonneg_left hbd hm.le).trans ?_⟩
   have h1 := hmass n
-  have h2 : 6 < ε * n := by rwa [div_lt_iff₀ hε, mul_comm] at hn
   have h3 : (0 : K) ≤ n := Nat.cast_nonneg n
   have h4 := mul_le_mul_of_nonneg_left h1 hε.le
-  nlinarith [mul_pos (show (0 : K) < (n : K) + 1 by linarith) (show (0 : K) < (n : K) + 1 by linarith),
-    mul_nonneg (sq_nonneg ((n : K) + 1)) (by linarith : 0 ≤ ε * n + ε - 6)]
+  have h5 := mul_le_mul_of_nonneg_right hn (sq_nonneg ((n : K) + 1))
+  have h6 := mul_nonneg hm.le h3
+  have h7 := mul_nonneg h6 h3
+  have h8 := mul_nonneg hε.le (sq_nonneg ((n : K) + 1))
+  nlinarith
 
 /-- The dimension function `[n + 1]_q` is amenable exactly when `q = 1`. -/
-theorem halfLine_amenable_iff {q : Kˣ} (hq : 0 < (q : K)) : (halfLine q hq).Amenable ↔ q = 1 := by
+theorem halfLine_amenable_iff [Archimedean K] {q : Kˣ} (hq : 0 < (q : K)) : (halfLine q hq).Amenable ↔ q = 1 := by
   constructor
   · intro hA
-    have h2 : (q : K) + ((q⁻¹ : Kˣ) : K) ≤ 2 := le_of_forall_pos_le_add fun δ hδ => by
-      obtain ⟨x, hx, h⟩ := (halfLine q hq).amenable_iff_form.1 hA δ hδ
-      have := le_of_mul_le_mul_right (h.trans (halfLine_form_le q hq x)) (ip_self_pos hx)
-      change (q : K) + ((q⁻¹ : Kˣ) : K) - δ ≤ 2 at this
-      linarith
+    have h2 : (q : K) + ((q⁻¹ : Kˣ) : K) ≤ 2 := by
+      by_contra hlt
+      obtain ⟨x, hx, h⟩ := (halfLine q hq).amenable_iff_form.1 hA (q + ((q⁻¹ : Kˣ) : K) - 2) 2 (by linarith) two_pos
+      change (2 * ((q : K) + ((q⁻¹ : Kˣ) : K)) - _) * _ ≤ _ at h
+      have h1 := h.trans (mul_le_mul_of_nonneg_left (halfLine_form_le q hq x) zero_le_two)
+      rw [← mul_assoc] at h1
+      linarith [le_of_mul_le_mul_right h1 (ip_self_pos hx)]
     have h : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := q.mul_inv
     have h3 : ((q : K) - 1) ^ 2 ≤ 0 := by nlinarith [mul_le_mul_of_nonneg_left h2 hq.le]
     exact Units.ext (sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h3 (sq_nonneg _))))
   · rintro rfl; exact halfLine_amenable_one
 
 /-- A graph that is the half-line, with eigenvalue `2`, is amenable. -/
-theorem amenable_of_halfLine {I : Type*} [DecidableEq I] (G : WeightedGraph I K) (e : I ≃ ℕ)
+theorem amenable_of_halfLine [Archimedean K] {I : Type*} [DecidableEq I] (G : WeightedGraph I K) (e : I ≃ ℕ)
     (hN : ∀ a b, G.N a b = if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) (hD : G.D = 2) :
     G.Amenable := by
   refine Amenable.of_relabel G e ((G.relabel e).amenable_iff_form.2 ?_)
@@ -155,6 +154,6 @@ theorem amenable_of_halfLine {I : Type*} [DecidableEq I] (G : WeightedGraph I K)
     change ((1 : Kˣ) : K) + ((1⁻¹ : Kˣ) : K) = G.D; rw [hD]; simp; norm_num
   rwa [op_congr _ h, ← e]
 
-end field
+end ring
 
 end MathlibExt.WeightedGraph

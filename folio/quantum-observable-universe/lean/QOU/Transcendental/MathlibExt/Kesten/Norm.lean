@@ -10,7 +10,7 @@ as a bounded operator (`WeightedGraph.l2op`). `WeightedGraph.kesten_norm`:
 2. it equals `D` exactly when there are non-empty finite sets whose boundary is an arbitrarily small part of their mass.
 
 The norm enters only through "the norm is the numerical radius on finitely supported vectors". The rest is
-`WeightedGraph.amenable_iff_form`, over an ordered field.
+`WeightedGraph.amenable_iff_form`, over an ordered commutative ring.
 
 Archimedean step: T3 kesten_norm
 
@@ -105,9 +105,12 @@ theorem kesten_norm [Nonempty I] :
       · exact (div_le_iff₀ (ip_self_pos hx)).1 (hr ⟨x, hx, rfl⟩)
   · rw [G.amenable_iff_form]
     constructor
-    · intro h δ hδ
+    · intro h ε m hε hm
       by_contra hn
       simp only [not_exists, not_and, not_le] at hn
+      obtain ⟨δ, hδ, rfl⟩ : ∃ δ, 0 < δ ∧ ε = m * δ := ⟨ε / m, div_pos hε hm, (mul_div_cancel₀ _ hm.ne').symm⟩
+      replace hn : ∀ x : I →₀ ℝ, x ≠ 0 → ip x (G.op x) < (G.D - δ) * ip x x := fun x hx =>
+        lt_of_mul_lt_mul_left (by linarith [hn x hx]) hm.le
       have hform : ∀ x, ip x (G.op x) ≤ (G.D - δ) * ip x x := fun x => by
         rcases eq_or_ne x 0 with rfl | hx
         · simp [ip]
@@ -118,13 +121,12 @@ theorem kesten_norm [Nonempty I] :
       · linarith
       · obtain ⟨a⟩ := ‹Nonempty I›
         have h3 := hn (Finsupp.single a 1) (by simp)
-        have h4 : 0 ≤ ip (Finsupp.single a (1 : ℝ)) (G.op (Finsupp.single a 1)) := by
-          rw [ip, Finsupp.sum_single_index (zero_mul _), one_mul, op, Finsupp.linearCombination_single, one_smul]
-          exact G.nonneg _ _
+        have h4 := G.form_single_nonneg a
         nlinarith [ip_self_nonneg (Finsupp.single a (1 : ℝ))]
     · intro h
       refine le_antisymm norm_le_D (le_of_forall_pos_le_add fun ε hε => ?_)
-      obtain ⟨x, hx, h1⟩ := h ε hε
+      obtain ⟨x, hx, h1⟩ := h ε 1 hε one_pos
+      rw [one_mul, one_mul] at h1
       have := le_of_mul_le_mul_right (h1.trans ((norm_le_iff (norm_nonneg _)).1 le_rfl x)) (ip_self_pos hx)
       linarith
 

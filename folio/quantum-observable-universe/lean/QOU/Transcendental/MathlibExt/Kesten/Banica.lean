@@ -11,7 +11,7 @@ entry `N_{ab}`; the dimensions are a positive eigenvector for the eigenvalue `n`
 `PositiveHaarAlgebra.banica`: the norm of the fusion graph on `ℓ²` equals `n` exactly when the quantum group is coamenable, that is, when
 the counit is bounded by the norm of left multiplication on the `L²` space of the Haar state.
 
-The proof is `PositiveHaarAlgebra.coamenable_iff_form` over an archimedean ordered field, together with the theorem of Kesten for the
+The proof is `PositiveHaarAlgebra.coamenable_iff_form` over an archimedean ordered commutative ring, together with the theorem of Kesten for the
 norm of a weighted graph.
 
 Archimedean step: T3 banica

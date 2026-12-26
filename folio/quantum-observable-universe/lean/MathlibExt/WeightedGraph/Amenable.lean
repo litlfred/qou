@@ -1,12 +1,13 @@
 import MathlibExt.WeightedGraph.Cheeger
 
 /-!
-# Amenable weighted graphs over an ordered field
+# Amenable weighted graphs over an ordered commutative ring
 
 A weighted graph is *amenable* when it has non-empty finite sets whose boundary is an arbitrarily small part of their mass.
+A small part is written without division, as `m · boundary ≤ ε · mass` for every `ε, m > 0`.
 
-* `WeightedGraph.amenable_iff_form`: over an ordered field, this is so exactly when the quotients `⟨x, N x⟩ / ⟨x, x⟩` of finitely
-  supported vectors come arbitrarily close to the eigenvalue `D`. This is the theorem of Kesten without the completion `ℓ²`.
+* `WeightedGraph.amenable_iff_form`: this is so exactly when the quotients `⟨x, N x⟩ / ⟨x, x⟩` of finitely supported vectors come
+  arbitrarily close to the eigenvalue `D`. This is the theorem of Kesten without the completion `ℓ²`.
 * `WeightedGraph.sum_sq_le`: a bound for the quadratic form bounds every finite part of `N y`, for each `y ≥ 0`.
 
 -- Ref: [kesten1959]; [popa1994].
@@ -19,14 +20,12 @@ open Finset
 
 namespace MathlibExt.WeightedGraph
 
-section ring
-
 variable {I K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (G : WeightedGraph I K)
 
 /-- **The isoperimetric condition** (Følner): there are non-empty finite sets whose boundary is an
-arbitrarily small part of their mass. -/
+arbitrarily small part of their mass. Over a field it is enough to take `m = 1`. -/
 def Amenable [DecidableEq I] (G : WeightedGraph I K) : Prop :=
-  ∀ ε : K, 0 < ε → ∃ S : Finset I, S.Nonempty ∧ G.boundary S ≤ ε * G.mass S
+  ∀ ε m : K, 0 < ε → 0 < m → ∃ S : Finset I, S.Nonempty ∧ m * G.boundary S ≤ ε * G.mass S
 
 theorem form_le_of_le {r s : K} (hrs : r ≤ s) (h : ∀ x : I →₀ K, ip x (G.op x) ≤ r * ip x x)
     (x : I →₀ K) : ip x (G.op x) ≤ s * ip x x :=
@@ -77,8 +76,8 @@ noncomputable def relabel {J : Type*} (e : I ≃ J) : WeightedGraph J K where
 
 theorem Amenable.of_relabel {J : Type*} [DecidableEq J] (e : I ≃ J) (h : (G.relabel e).Amenable) :
     G.Amenable := by
-  intro ε hε
-  obtain ⟨S, hne, hS⟩ := h ε hε
+  intro ε m hε hm
+  obtain ⟨S, hne, hS⟩ := h ε m hε hm
   refine ⟨S.map e.symm.toEmbedding, hne.map, ?_⟩
   have h1 : G.mass (S.map e.symm.toEmbedding) = (G.relabel e).mass S := by
     rw [mass, sum_map]; rfl
@@ -99,19 +98,50 @@ theorem Amenable.of_relabel {J : Type*} [DecidableEq J] (e : I ≃ J) (h : (G.re
       rw [e.symm_apply_apply]; rfl
   rw [h1, h2]; exact hS
 
-end ring
+/-! ## The theorem of Kesten -/
 
-section field
+/-- The graph with every weight multiplied by `m > 0`. -/
+noncomputable def scale (m : K) (hm : 0 < m) : WeightedGraph I K where
+  N a := m • G.N a
+  d := G.d
+  D := m * G.D
+  nonneg a b := mul_nonneg hm.le (G.nonneg a b)
+  symm a b := by rw [Finsupp.smul_apply, Finsupp.smul_apply, G.symm]
+  d_pos := G.d_pos
+  eigen a := by
+    rw [Finsupp.sum_smul_index' fun _ => zero_mul _, mul_assoc, ← G.eigen, Finsupp.mul_sum]
+    exact Finsupp.sum_congr fun b _ => by rw [smul_eq_mul, mul_assoc]
 
-variable {I K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq I] (G : WeightedGraph I K)
+theorem scale_op (m : K) (hm : 0 < m) (x : I →₀ K) : (G.scale m hm).op x = m • G.op x := by
+  ext a
+  rw [Finsupp.smul_apply, op_apply _ subset_rfl, op_apply _ subset_rfl, smul_eq_mul, mul_sum]
+  exact sum_congr rfl fun b _ => mul_assoc _ _ _
+
+theorem scale_boundary (m : K) (hm : 0 < m) (S : Finset I) : (G.scale m hm).boundary S = m * G.boundary S := by
+  have hV : ∀ a ∈ S, ((G.scale m hm).N a).support ⊆ G.nbhd S := fun a ha =>
+    Finsupp.support_smul.trans (G.support_subset_nbhd ha)
+  rw [boundary_eq _ hV, G.boundary_eq fun a ha => G.support_subset_nbhd ha, mul_sum]
+  refine sum_congr rfl fun a _ => ?_
+  rw [mul_sum]
+  exact sum_congr rfl fun b _ => by
+    change m * G.N a b * G.d a * G.d b = _
+    ring
+
+theorem ip_smul_right (m : K) (x y : I →₀ K) : ip x (m • y) = m * ip x y := by
+  rw [ip_comm, ip_smul_left, ip_comm]
+
+/-- The form of a basis vector is not negative. -/
+theorem form_single_nonneg (a : I) : 0 ≤ ip (Finsupp.single a (1 : K)) (G.op (Finsupp.single a 1)) := by
+  rw [ip, Finsupp.sum_single_index (zero_mul _), one_mul, op, Finsupp.linearCombination_single, one_smul]
+  exact G.nonneg _ _
 
 /-- **Kesten's theorem without `ℓ²`.** A weighted graph is amenable exactly when the quotients `⟨x, N x⟩ / ⟨x, x⟩` of finitely
-supported vectors come arbitrarily close to the eigenvalue. -/
+supported vectors come arbitrarily close to the eigenvalue. The number `ε / m` is the distance. -/
 theorem amenable_iff_form :
-    G.Amenable ↔ ∀ δ > 0, ∃ x : I →₀ K, x ≠ 0 ∧ (G.D - δ) * ip x x ≤ ip x (G.op x) := by
+    G.Amenable ↔ ∀ ε m : K, 0 < ε → 0 < m → ∃ x : I →₀ K, x ≠ 0 ∧ (m * G.D - ε) * ip x x ≤ m * ip x (G.op x) := by
   constructor
-  · intro hA δ hδ
-    obtain ⟨S, hne, hS⟩ := hA δ hδ
+  · intro hA ε m hε hm
+    obtain ⟨S, hne, hS⟩ := hA ε m hε hm
     refine ⟨G.indicator S, fun h => ?_, ?_⟩
     · have := G.ip_indicator S
       rw [h] at this
@@ -120,15 +150,16 @@ theorem amenable_iff_form :
   · intro h
     by_contra hA
     simp only [Amenable, not_forall, not_exists, not_and, not_le] at hA
-    obtain ⟨δ, hδ, hS⟩ := hA
-    have hS' : ∀ S : Finset I, δ * G.mass S ≤ G.boundary S := fun S => by
+    obtain ⟨δ, m, hδ, hm, hS⟩ := hA
+    have hS' : ∀ S : Finset I, δ * (G.scale m hm).mass S ≤ (G.scale m hm).boundary S := fun S => by
+      rw [scale_boundary]
       rcases S.eq_empty_or_nonempty with rfl | hne
       · simp [mass, boundary]
       · exact (hS S hne).le
     have hD : 0 < G.D := by
-      obtain ⟨x, hx, -⟩ := h 1 one_pos
+      obtain ⟨x, hx, -⟩ := h 1 1 one_pos one_pos
       obtain ⟨a, -⟩ := Finsupp.support_nonempty_iff.2 hx
-      have h1 := hS' {a}
+      have h1 := hS {a} (singleton_nonempty a)
       have h2 := G.form_indicator {a}
       have h3 := G.mass_pos (singleton_nonempty a)
       have h4 : 0 ≤ ip (G.indicator {a}) (G.op (G.indicator {a})) := by
@@ -137,17 +168,14 @@ theorem amenable_iff_form :
         rw [G.op_apply (G.indicator_support _), indicator_apply, if_pos hb]
         refine mul_nonneg (G.d_pos b).le (sum_nonneg fun c hc => mul_nonneg (G.nonneg _ _) ?_)
         rw [indicator_apply, if_pos hc]; exact (G.d_pos c).le
-      have h5 : 0 < G.D * G.mass {a} := by nlinarith [mul_pos hδ h3]
-      exact pos_of_mul_pos_left h5 h3.le
-    obtain ⟨x, hx, h1⟩ := h (δ ^ 2 / (4 * G.D)) (div_pos (pow_pos hδ 2) (by linarith))
-    have h2 := G.form_le hδ.le hD hS' x
-    have h3 := ip_self_pos hx
-    have h4 : 4 * G.D * (δ ^ 2 / (4 * G.D)) = δ ^ 2 := mul_div_cancel₀ _ (by positivity)
-    have h5 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 4 * G.D)
-    have h6 : 4 * G.D * ((G.D - δ ^ 2 / (4 * G.D)) * ip x x) = (4 * G.D ^ 2 - δ ^ 2) * ip x x := by
-      linear_combination -(ip x x) * h4
-    nlinarith [mul_pos (pow_pos hδ 2) h3]
-
-end field
+      have h5 : 0 < G.boundary {a} := pos_of_mul_pos_right ((mul_pos hδ h3).trans h1) hm.le
+      have h6 : 0 < G.D * G.mass {a} := by linarith
+      exact pos_of_mul_pos_left h6 h3.le
+    obtain ⟨x, hx, h1⟩ := h (δ ^ 2) (4 * m ^ 2 * G.D) (pow_pos hδ 2) (by positivity)
+    have h2 := (G.scale m hm).form_le hδ.le (mul_pos hm hD) hS' x
+    change 2 * (m * G.D) * _ ≤ (2 * (m * G.D) ^ 2 - δ ^ 2) * _ at h2
+    rw [scale_op, ip_smul_right] at h2
+    have h3 := mul_pos (pow_pos hδ 2) (ip_self_pos hx)
+    linarith
 
 end MathlibExt.WeightedGraph

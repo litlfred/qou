@@ -8,7 +8,7 @@ import QOU.Transcendental.MathlibExt.Kesten.Banica
 For real `q ≠ 0, ±1` (`GenericReal`) the algebra `O_q(SU(2))` over `ℂ`, with the conjugate-linear star of
 `CompactQuantumMetrics.OqSU2ConjugateStar`, is a compact quantum group (`suq2`). This file only takes the square roots `len n i` of the
 norms in `ℝ`. The construction, the fusion graph (the half-line) and coamenability are in
-`CompactQuantumMetrics.OqSU2CompactQuantumGroup`, over a commutative ring and an archimedean ordered field.
+`CompactQuantumMetrics.OqSU2CompactQuantumGroup`, over a commutative ring and an archimedean ordered commutative ring.
 
 `suq2_norm`: the fusion graph of `U^1` has norm `2`.
 

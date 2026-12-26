@@ -4,9 +4,9 @@ import Mathlib.Algebra.Star.Subalgebra
 import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
-# Banica's theorem over an ordered field
+# Banica's theorem over an ordered commutative ring
 
-Let `K` be an ordered field and `R` a commutative `K`-algebra with an involution and a real part `re : R → K` (`RealPart`), such as
+Let `K` be an ordered commutative ring and `R` a commutative `K`-algebra with an involution and a real part `re : R → K` (`RealPart`), such as
 `ℝ` and `ℂ`. Let `G` be a `HaarAlgebra` over `R` with `re h(x* x) > 0` for `x ≠ 0`, and let `u` be a unitary corepresentation of
 dimension `n` with self-adjoint character and with coefficients that generate the algebra. The fusion graph of `u` has the characters
 of `G` as vertices and the multiplicity of `b` in `u ⊗ a` as the entry `N_{ab}`.
@@ -16,8 +16,7 @@ of `G` as vertices and the multiplicity of `b` in `u ⊗ a` as the entry `N_{ab}
   `⟨x, N x⟩ / ⟨x, x⟩` of finitely supported vectors `x`;
 * `PositiveHaarAlgebra.coamenable_iff_amenable`: this is so exactly when the fusion graph has finite sets with small boundary.
 
-No completion and no norm occur. The identities (`defect`, `haar_comb`, `fusionGraph`, `comb_op`) hold over every ordered commutative
-ring `K`; the division by small constants needs a field.
+No completion, no norm and no division occur. "Close to `n`" is written as `m n - ε` for every `ε, m > 0`: the distance is `ε / m`.
 
 -- Ref: [banica1998-quantum-subfactors] Theorem 6.1.
 -/
@@ -304,54 +303,65 @@ theorem combK_op (hχ : star u.character = u.character) (x : G.Irr →₀ K) :
 
 end ring
 
-section field
+section theorems
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra K R] [RealPart K R]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra K R] [RealPart K R]
 variable (G : PositiveHaarAlgebra.{u, v, w} K R A)
 variable {ι : Type w} [Fintype ι] [DecidableEq ι] (u : UnitaryCorep R A ι)
 
 /-- `a` is bounded, and it moves almost invariant vectors by almost its counit. -/
 def Tame (a : A) : Prop :=
-  (∃ C, 0 ≤ C ∧ ∀ x, G.nsq (a * x) ≤ C * G.nsq x) ∧ ∀ η > 0, ∃ δ > 0, ∀ x,
-    Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x →
-      G.nsq (a * x - counit (R := R) a • x) ≤ η * G.nsq x
+  (∃ C, 0 ≤ C ∧ ∀ x, G.nsq (a * x) ≤ C * G.nsq x) ∧ ∀ η m : K, 0 < η → 0 < m → ∃ δ n : K, 0 < δ ∧ 0 < n ∧ ∀ x,
+    n * (Fintype.card ι * G.nsq x - G.re x (u.character * x)) ≤ δ * G.nsq x →
+      m * G.nsq (a * x - counit (R := R) a • x) ≤ η * G.nsq x
+
+/-- Two conditions `n s ≤ δ t` and `n' s ≤ δ' t` follow from one. -/
+theorem common_bound {δ δ' n n' : K} (hδ : 0 < δ) (hδ' : 0 < δ') (hn : 0 < n) (hn' : 0 < n') :
+    ∃ e k : K, 0 < e ∧ 0 < k ∧ ∀ s t : K, 0 ≤ t → k * s ≤ e * t → n * s ≤ δ * t ∧ n' * s ≤ δ' * t := by
+  refine ⟨min (δ * n') (δ' * n), n * n', lt_min (mul_pos hδ hn') (mul_pos hδ' hn), mul_pos hn hn', fun s t ht h => ⟨?_, ?_⟩⟩
+  · have h1 := h.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) ht)
+    exact le_of_mul_le_mul_left (by linarith) hn'
+  · have h1 := h.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) ht)
+    exact le_of_mul_le_mul_left (by linarith) hn
 
 variable {u} in
 theorem Tame.add {a b : A} (ha : G.Tame u a) (hb : G.Tame u b) : G.Tame u (a + b) := by
   obtain ⟨⟨C, hC0, hC⟩, ha⟩ := ha
   obtain ⟨⟨C', hC0', hC'⟩, hb⟩ := hb
-  refine ⟨⟨2 * C + 2 * C', by positivity, fun x => ?_⟩, fun η hη => ?_⟩
+  refine ⟨⟨2 * C + 2 * C', by positivity, fun x => ?_⟩, fun η m hη hm => ?_⟩
   · rw [add_mul]
     refine (G.nsq_add_le _ _).trans ?_
     linarith [hC x, hC' x]
-  · obtain ⟨δ, hδ, h1⟩ := ha (η / 4) (by positivity)
-    obtain ⟨δ', hδ', h2⟩ := hb (η / 4) (by positivity)
-    refine ⟨min δ δ', lt_min hδ hδ', fun x hx => ?_⟩
+  · obtain ⟨δ, n, hδ, hn, h1⟩ := ha η (4 * m) hη (by positivity)
+    obtain ⟨δ', n', hδ', hn', h2⟩ := hb η (4 * m) hη (by positivity)
+    obtain ⟨e, k, he, hk, h3⟩ := common_bound hδ hδ' hn hn'
+    refine ⟨e, k, he, hk, fun x hx => ?_⟩
     have h0 := G.nsq_nonneg x
-    have e1 := h1 x (hx.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) h0))
-    have e2 := h2 x (hx.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) h0))
+    have e1 := h1 x (h3 _ _ h0 hx).1
+    have e2 := h2 x (h3 _ _ h0 hx).2
     have e : (a + b) * x - counit (R := R) (a + b) • x =
         (a * x - counit (R := R) a • x) + (b * x - counit (R := R) b • x) := by
       rw [map_add, add_smul, add_mul]; abel
     rw [e]
-    refine (G.nsq_add_le _ _).trans ?_
+    refine (mul_le_mul_of_nonneg_left (G.nsq_add_le _ _) hm.le).trans ?_
     linarith
 
 variable {u} in
 theorem Tame.mul {a b : A} (ha : G.Tame u a) (hb : G.Tame u b) : G.Tame u (a * b) := by
   obtain ⟨⟨C, hC0, hC⟩, ha⟩ := ha
   obtain ⟨⟨C', hC0', hC'⟩, hb⟩ := hb
-  refine ⟨⟨C * C', by positivity, fun x => ?_⟩, fun η hη => ?_⟩
+  refine ⟨⟨C * C', by positivity, fun x => ?_⟩, fun η m hη hm => ?_⟩
   · rw [mul_assoc, mul_assoc]
     exact (hC _).trans (mul_le_mul_of_nonneg_left (hC' x) hC0)
   · set t := normSq K (counit (R := R) b)
     have ht : 0 ≤ t := G.normSq_nonneg _
-    obtain ⟨δ, hδ, h1⟩ := ha (η / (4 * (t + 1))) (by positivity)
-    obtain ⟨δ', hδ', h2⟩ := hb (η / (4 * (C + 1))) (by positivity)
-    refine ⟨min δ δ', lt_min hδ hδ', fun x hx => ?_⟩
+    obtain ⟨δ, n, hδ, hn, h1⟩ := ha η (4 * m * (t + 1)) hη (by positivity)
+    obtain ⟨δ', n', hδ', hn', h2⟩ := hb η (4 * m * (C + 1)) hη (by positivity)
+    obtain ⟨e, k, he, hk, h3⟩ := common_bound hδ hδ' hn hn'
+    refine ⟨e, k, he, hk, fun x hx => ?_⟩
     have h0 := G.nsq_nonneg x
-    have e1 := h1 x (hx.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) h0))
-    have e2 := h2 x (hx.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) h0))
+    have e1 := h1 x (h3 _ _ h0 hx).1
+    have e2 := h2 x (h3 _ _ h0 hx).2
     have e : a * b * x - counit (R := R) (a * b) • x =
         a * (b * x - counit (R := R) b • x) +
           counit (R := R) b • (a * x - counit (R := R) a • x) := by
@@ -359,24 +369,16 @@ theorem Tame.mul {a b : A} (ha : G.Tame u a) (hb : G.Tame u b) : G.Tame u (a * b
         mul_comm (counit (R := R) b)]
       abel
     rw [e]
-    refine (G.nsq_add_le _ _).trans ?_
+    refine (mul_le_mul_of_nonneg_left (G.nsq_add_le _ _) hm.le).trans ?_
     rw [nsq_smul]
-    have f1 : C * (η / (4 * (C + 1)) * G.nsq x) ≤ η / 4 * G.nsq x := by
-      rw [← mul_assoc]
-      refine mul_le_mul_of_nonneg_right ?_ h0
-      rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith
-    have f2 : t * (η / (4 * (t + 1)) * G.nsq x) ≤ η / 4 * G.nsq x := by
-      rw [← mul_assoc]
-      refine mul_le_mul_of_nonneg_right ?_ h0
-      rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith
-    have g1 := (hC _).trans (mul_le_mul_of_nonneg_left e2 hC0)
-    have g2 := mul_le_mul_of_nonneg_left e1 ht
+    have g1 := mul_le_mul_of_nonneg_left (hC (b * x - counit (R := R) b • x)) hm.le
+    have g2 := mul_nonneg hm.le (G.nsq_nonneg (b * x - counit (R := R) b • x))
+    have g3 := mul_nonneg hm.le (G.nsq_nonneg (a * x - counit (R := R) a • x))
+    change m * (2 * _ + 2 * (t * _)) ≤ _
     linarith
 
 theorem Tame.algebraMap (c : R) : G.Tame u (algebraMap R A c) := by
-  refine ⟨⟨normSq K c, G.normSq_nonneg c, fun x => ?_⟩, fun η hη => ⟨1, one_pos, fun x _ => ?_⟩⟩
+  refine ⟨⟨normSq K c, G.normSq_nonneg c, fun x => ?_⟩, fun η m hη hm => ⟨1, 1, one_pos, one_pos, fun x _ => ?_⟩⟩
   · rw [← Algebra.smul_def, nsq_smul]
   · rw [Bialgebra.counit_algebraMap, ← Algebra.smul_def, sub_self]
     have h0 := G.nsq_nonneg x
@@ -385,7 +387,7 @@ theorem Tame.algebraMap (c : R) : G.Tame u (algebraMap R A c) := by
 
 theorem Tame.mat (i j : ι) : G.Tame u (u.mat i j) := by
   haveI := G.faithful
-  refine ⟨⟨1, one_pos.le, fun x => ?_⟩, fun η hη => ⟨η / 2, by positivity, fun x hx => ?_⟩⟩
+  refine ⟨⟨1, one_pos.le, fun x => ?_⟩, fun η m hη hm => ⟨η, 2 * m, hη, by positivity, fun x hx => ?_⟩⟩
   · rw [one_mul, ← G.sum_nsq_mat u j x]
     exact single_le_sum (f := fun i => G.nsq (u.mat i j * x)) (fun _ _ => G.nsq_nonneg _)
       (mem_univ i)
@@ -397,7 +399,7 @@ theorem Tame.mat (i j : ι) : G.Tame u (u.mat i j) := by
           (fun _ _ => sum_nonneg fun _ _ => G.nsq_nonneg _) (mem_univ j))
     rw [defect] at h1
     rw [u.counit_mat, ite_smul, one_smul, zero_smul]
-    linarith
+    linarith [mul_le_mul_of_nonneg_left h1 hm.le]
 
 theorem counit_star_mat [FaithfulSMul R A] (i j : ι) :
     counit (R := R) (star (u.mat i j)) = if i = j then 1 else 0 := by
@@ -412,7 +414,7 @@ theorem counit_star_mat [FaithfulSMul R A] (i j : ι) :
 
 theorem Tame.star_mat (i j : ι) : G.Tame u (star (u.mat i j)) := by
   haveI := G.faithful
-  refine ⟨⟨1, one_pos.le, fun x => ?_⟩, fun η hη => ⟨η / 2, by positivity, fun x hx => ?_⟩⟩
+  refine ⟨⟨1, one_pos.le, fun x => ?_⟩, fun η m hη hm => ⟨η, 2 * m, hη, by positivity, fun x hx => ?_⟩⟩
   · rw [one_mul, ← G.sum_nsq_star u i x]
     exact single_le_sum (f := fun j => G.nsq (star (u.mat i j) * x)) (fun _ _ => G.nsq_nonneg _)
       (mem_univ j)
@@ -424,7 +426,7 @@ theorem Tame.star_mat (i j : ι) : G.Tame u (star (u.mat i j)) := by
           (fun _ _ => sum_nonneg fun _ _ => G.nsq_nonneg _) (mem_univ i))
     rw [defect_star] at h1
     rw [counit_star_mat, ite_smul, one_smul, zero_smul]
-    linarith
+    linarith [mul_le_mul_of_nonneg_left h1 hm.le]
 
 /-- The coefficients of `u` generate the algebra. -/
 def Generates : Prop := StarAlgebra.adjoin R {x | ∃ i j, x = u.mat i j} = ⊤
@@ -446,58 +448,52 @@ theorem tame (hu : Generates u) (a : A) : G.Tame u a := by
 
 /-- Almost invariant vectors make the quantum group coamenable. -/
 theorem coamenable_of_vectors (hu : Generates u)
-    (h : ∀ δ > 0, ∃ x : A, x ≠ 0 ∧
-      Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x) : G.Coamenable := by
+    (h : ∀ δ n : K, 0 < δ → 0 < n → ∃ x : A, x ≠ 0 ∧
+      n * (Fintype.card ι * G.nsq x - G.re x (u.character * x)) ≤ δ * G.nsq x) : G.Coamenable := by
   intro a C hC
-  refine le_of_forall_pos_le_add fun ε hε => ?_
   have hC0 : 0 ≤ C := by
     have h1 := (G.nsq_nonneg _).trans (hC 1)
     rwa [nsq_one, mul_one] at h1
-  -- `s` is the weight in `‖x + y‖² ≤ (1 + s) ‖x‖² + (1 + s⁻¹) ‖y‖²`
-  set s := ε / (2 * (C + 1))
-  have hs : 0 < s := by positivity
-  obtain ⟨δ, hδ, h1⟩ := (G.tame hu a).2 (ε / (2 * (1 + s⁻¹))) (by positivity)
-  obtain ⟨x, hx, h2⟩ := h δ hδ
+  by_contra hlt
+  set T := normSq K (counit (R := R) a)
+  -- `t / r` is the weight `s` in `‖y‖² ≤ (1 + s) ‖x‖² + (1 + s⁻¹) ‖x - y‖²`
+  set t := T - C
+  have ht : 0 < t := sub_pos.2 (not_le.1 hlt)
+  set r := 2 * C + 2
+  have hr : 0 < r := by positivity
+  obtain ⟨δ, n, hδ, hn, h1⟩ := (G.tame hu a).2 (t ^ 2) (r * (r + t)) (by positivity) (by positivity)
+  obtain ⟨x, hx, h2⟩ := h δ n hδ hn
   have hpos : 0 < G.nsq x := G.haar_pos x hx
   have h3 := h1 x h2
   set y := a * x
   set z := counit (R := R) a • x
-  have h4 : G.nsq z ≤ (1 + s) * G.nsq y + (1 + s⁻¹) * G.nsq (y - z) := by
-    have h5 := G.nsq_nonneg (algebraMap K R s • y + (y - z))
-    rw [nsq_add, nsq_smul, re_rsmul_left, normSq_algebraMap] at h5
+  have h4 : t * r * G.nsq z ≤ t * (t + r) * G.nsq y + r * (r + t) * G.nsq (y - z) := by
+    have h5 := G.nsq_nonneg (algebraMap K R t • y + algebraMap K R r • (y - z))
+    rw [nsq_add, nsq_smul, nsq_smul, re_rsmul_left, re_rsmul_right, normSq_algebraMap, normSq_algebraMap] at h5
     have h6 : G.re y (y - z) = G.nsq y - G.re y z := by
       rw [sub_eq_add_neg, re_add_right, re_neg_right, nsq, ← sub_eq_add_neg]
     have h7 := G.nsq_sub y z
-    have h8 : 0 ≤ s⁻¹ * (s ^ 2 * G.nsq y + G.nsq (y - z) + 2 * (s * G.re y (y - z))) :=
-      mul_nonneg (inv_nonneg.2 hs.le) h5
-    have h9 : s⁻¹ * (s ^ 2 * G.nsq y + G.nsq (y - z) + 2 * (s * G.re y (y - z))) =
-        s * G.nsq y + s⁻¹ * G.nsq (y - z) + 2 * G.re y (y - z) := by
-      have : s⁻¹ * s = 1 := inv_mul_cancel₀ hs.ne'
-      linear_combination (s * G.nsq y + 2 * G.re y (y - z)) * this
-    rw [h9, h6] at h8
+    rw [h6] at h5
+    have h8 : 2 * G.re y z = G.nsq y + G.nsq z - G.nsq (y - z) := by rw [h7]; ring
+    have h9 : 2 * (t * (r * (G.nsq y - G.re y z))) = t * r * (G.nsq y - G.nsq z + G.nsq (y - z)) := by
+      linear_combination -(t * r) * h8
+    rw [h9] at h5
     linarith
-  rw [nsq_smul] at h4
-  have h10 := hC x
-  have h11 : (1 + s⁻¹) * (ε / (2 * (1 + s⁻¹)) * G.nsq x) = ε / 2 * G.nsq x := by
-    have : (1 + s⁻¹) ≠ 0 := by positivity
-    rw [← mul_assoc]; congr 1
-    rw [mul_div_assoc', div_eq_div_iff (by positivity) (by norm_num)]; ring
-  have h12 : s * C ≤ ε / 2 := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
-  have h13 := mul_le_mul_of_nonneg_left h3 (by positivity : 0 ≤ 1 + s⁻¹)
-  have h14 := mul_le_mul_of_nonneg_left h10 (by positivity : 0 ≤ 1 + s)
-  refine le_of_mul_le_mul_right ?_ hpos
-  nlinarith [mul_le_mul_of_nonneg_right h12 hpos.le]
-
-
+  have hz : G.nsq z = T * G.nsq x := G.nsq_smul _ _
+  have h10 := mul_le_mul_of_nonneg_left (hC x) (by positivity : 0 ≤ t * (t + r))
+  rw [hz] at h4
+  have h11 : t * r * (T * G.nsq x) - t * (t + r) * (C * G.nsq x) - t ^ 2 * G.nsq x = t ^ 2 * (C + 1) * G.nsq x := by
+    simp only [r, t]; ring
+  have h12 : 0 < t ^ 2 * (C + 1) * G.nsq x := by positivity
+  linarith
 
 variable {u} in
 /-- If the quotients `⟨x, N x⟩ / ⟨x, x⟩` of the fusion graph come close to the dimension of `u`, then `G` is coamenable. -/
 theorem coamenable_of_form [IsDomain R] (hu : Generates u) (hχ : star u.character = u.character)
-    (h : ∀ δ > 0, ∃ x : G.Irr →₀ K, x ≠ 0 ∧ (Fintype.card ι - δ) * ip x x ≤ ip x ((G.fusionGraph hχ).op x)) : G.Coamenable := by
-  refine G.coamenable_of_vectors u hu fun δ hδ => ?_
-  obtain ⟨x, hx, h1⟩ := h δ hδ
+    (h : ∀ ε m : K, 0 < ε → 0 < m → ∃ x : G.Irr →₀ K, x ≠ 0 ∧
+      (m * Fintype.card ι - ε) * ip x x ≤ m * ip x ((G.fusionGraph hχ).op x)) : G.Coamenable := by
+  refine G.coamenable_of_vectors u hu fun ε m hε hm => ?_
+  obtain ⟨x, hx, h1⟩ := h ε m hε hm
   refine ⟨G.combK x, fun h0 => ?_, ?_⟩
   · have := G.re_combK x x
     rw [h0] at this
@@ -505,12 +501,38 @@ theorem coamenable_of_form [IsDomain R] (hu : Generates u) (hχ : star u.charact
   · rw [← G.combK_op hχ, re_combK, nsq, re_combK]
     linarith
 
+/-- If `a^m c ≤ b^m M` for all `m`, with `b, c > 0`, then `a ≤ b`. -/
+theorem le_of_pow_mul_le [Archimedean K] {a b c M : K} (hb : 0 < b) (hc : 0 < c) (h : ∀ m : ℕ, a ^ m * c ≤ b ^ m * M) : a ≤ b := by
+  by_contra hlt
+  rw [not_le] at hlt
+  have hd : 0 < a - b := sub_pos.2 hlt
+  have key : ∀ m : ℕ, b ^ m * (b + m * (a - b)) ≤ a ^ m * b := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      have h1 := mul_le_mul_of_nonneg_left ih (hb.trans hlt).le
+      have h2 : 0 ≤ b ^ m * (m * (a - b) ^ 2) := by positivity
+      have h3 : b ^ (m + 1) * (b + ((m + 1 : ℕ) : K) * (a - b)) + b ^ m * (m * (a - b) ^ 2) = a * (b ^ m * (b + m * (a - b))) := by
+        push_cast; ring
+      calc _ ≤ _ := le_add_of_nonneg_right h2
+        _ = _ := h3
+        _ ≤ _ := h1
+        _ = _ := by ring
+  obtain ⟨m, hm⟩ := Archimedean.arch (b * M) (mul_pos hd hc)
+  rw [nsmul_eq_mul] at hm
+  have h1 := (mul_le_mul_of_nonneg_right (key m) hc.le).trans (by linarith [mul_le_mul_of_nonneg_left (h m) hb.le] :
+    a ^ m * b * c ≤ b ^ m * (b * M))
+  rw [mul_assoc] at h1
+  have h2 := le_of_mul_le_mul_left h1 (pow_pos hb m)
+  linarith [mul_pos hb hc]
+
 variable {u} in
-/-- Multiplication by the character of `u` is bounded on `A` by each bound of the form of the fusion graph. The moments of the character
-grow no faster than the powers of that bound. -/
-theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.character = u.character) {r : K} (hr : 0 < r)
-    (h : ∀ x, ip x ((G.fusionGraph hχ).op x) ≤ r * ip x x) (b : A) :
-    G.nsq (u.character * b) ≤ r ^ 2 * G.nsq b := by
+/-- Multiplication by the character of `u` is bounded on `A` by each bound `r / s` of the form of the fusion graph. The moments of the
+character grow no faster than the powers of that bound. -/
+theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.character = u.character) {s r : K} (hs : 0 < s) (hr : 0 < r)
+    (h : ∀ x, s * ip x ((G.fusionGraph hχ).op x) ≤ r * ip x x) (b : A) :
+    s ^ 2 * G.nsq (u.character * b) ≤ r ^ 2 * G.nsq b := by
   set χ := u.character
   let t : ℕ → K := fun m => G.nsq (χ ^ m * b)
   have ht0 : ∀ m, 0 ≤ t m := fun m => G.nsq_nonneg _
@@ -521,29 +543,24 @@ theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.characte
       simp only [t, nsq, re_mul_left, hstar, ← mul_assoc, ← pow_add]
       congr 3; ring
     rw [e]; exact G.re_sq_le _ _
-  -- the moments are at most `M r^(2m)`
+  -- the moments are at most `M (r / s)^(2m)`
   let e0 : G.Irr →₀ K := Finsupp.single G.triv 1
   let k : ℕ → G.Irr →₀ K := fun m => ((G.fusionGraph hχ).op ^ m) e0
-  have hk : ∀ m, ip (k m) (k m) ≤ (r ^ 2) ^ m := by
+  have hsucc : ∀ m, k (m + 1) = (G.fusionGraph hχ).op (k m) := fun m => by simp only [k, pow_succ']; rfl
+  have hk : ∀ m, (s ^ 2) ^ m * ip (k m) (k m) ≤ (r ^ 2) ^ m := by
     intro m
     induction m with
     | zero => simp [k, e0, ip, Finsupp.sum_single_index]
     | succ m ih =>
-      have : k (m + 1) = (G.fusionGraph hχ).op (k m) := by
-        simp only [k, pow_succ']; rfl
-      rw [this, pow_succ']
-      have h1 := (G.fusionGraph hχ).normSq_op_le zero_le_one hr (by simpa using h) (k m)
-      rw [one_pow, one_mul] at h1
-      exact h1.trans
-        (mul_le_mul_of_nonneg_left ih (sq_nonneg r))
+      have h1 := mul_le_mul_of_nonneg_left ((G.fusionGraph hχ).normSq_op_le hs.le hr h (k m)) (by positivity : 0 ≤ (s ^ 2) ^ m)
+      have h2 := mul_le_mul_of_nonneg_left ih (sq_nonneg r)
+      rw [hsucc, pow_succ (s ^ 2), pow_succ (r ^ 2)]
+      linarith
   have hpow : ∀ m, χ ^ m = G.combK (k m) := by
     intro m
     induction m with
     | zero => rw [pow_zero]; simp [k, e0, combK_single, G.chi_triv]
-    | succ m ih =>
-      have : k (m + 1) = (G.fusionGraph hχ).op (k m) := by
-        simp only [k, pow_succ']; rfl
-      rw [this, combK_op, ← ih, pow_succ']
+    | succ m ih => rw [hsucc, combK_op, ← ih, pow_succ']
   let β : G.Irr → K := fun a => G.re b (G.chi a * b)
   have hβ : (Function.support β).Finite := by
     refine (G.finite_haar b b).subset fun a ha => ?_
@@ -552,7 +569,7 @@ theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.characte
     refine ha ?_
     simp only [β, re, HaarAlgebra.chi, Corep.character, sum_mul, mul_sum, map_sum, hn, sum_const_zero, map_zero]
   set M := ∑ a ∈ hβ.toFinset, |β a|
-  have hmom : ∀ m, t m ≤ (r ^ 2) ^ m * M := by
+  have hmom : ∀ m, (s ^ 2) ^ m * t m ≤ (r ^ 2) ^ m * M := by
     intro m
     have e1 : t m = ∑ a ∈ (k (2 * m)).support, k (2 * m) a * β a := by
       have : t m = G.re b (G.combK (k (2 * m)) * b) := by
@@ -561,20 +578,22 @@ theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.characte
         congr 3; ring
       rw [this, combK_apply, Finsupp.sum, sum_mul, re_sum_right]
       exact sum_congr rfl fun a _ => by rw [smul_mul_assoc, re_rsmul_right]
-    have e2 : ∀ a, |k (2 * m) a| ≤ (r ^ 2) ^ m := by
+    have e2 : ∀ a, |(s ^ 2) ^ m * k (2 * m) a| ≤ (r ^ 2) ^ m := by
       intro a
       refine abs_le_of_sq_le_sq ?_ (by positivity)
-      calc k (2 * m) a ^ 2 ≤ ip (k (2 * m)) (k (2 * m)) := by
-            rw [ip_eq _ (subset_union_left (s₂ := {a})), sq]
-            exact single_le_sum (f := fun a => k (2 * m) a * k (2 * m) a)
-              (fun _ _ => mul_self_nonneg _) (mem_union_right _ (mem_singleton_self a))
+      have h1 : k (2 * m) a ^ 2 ≤ ip (k (2 * m)) (k (2 * m)) := by
+        rw [ip_eq _ (subset_union_left (s₂ := {a})), sq]
+        exact single_le_sum (f := fun a => k (2 * m) a * k (2 * m) a)
+          (fun _ _ => mul_self_nonneg _) (mem_union_right _ (mem_singleton_self a))
+      calc ((s ^ 2) ^ m * k (2 * m) a) ^ 2 = (s ^ 2) ^ (2 * m) * k (2 * m) a ^ 2 := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left h1 (by positivity)
         _ ≤ _ := (hk _).trans (le_of_eq (by ring))
-    rw [e1, mul_sum]
+    rw [e1, mul_sum, mul_sum]
     calc _ ≤ ∑ a ∈ (k (2 * m)).support ∪ hβ.toFinset, (r ^ 2) ^ m * |β a| := by
           refine (sum_le_sum fun a _ => ?_).trans (sum_le_sum_of_subset_of_nonneg
             subset_union_left fun a _ _ => by positivity)
           refine (le_abs_self _).trans ?_
-          rw [abs_mul]
+          rw [← mul_assoc, abs_mul]
           exact mul_le_mul_of_nonneg_right (e2 a) (abs_nonneg _)
       _ = _ := (sum_subset subset_union_right fun a _ ha => by
           have : β a = 0 := by simpa using ha
@@ -582,72 +601,68 @@ theorem nsq_character_mul_le [IsDomain R] [Archimedean K] (hχ : star u.characte
   have e0' : t 0 = G.nsq b := by simp [t]
   have e1' : t 1 = G.nsq (χ * b) := by simp [t]
   rw [← e0', ← e1']
-  by_contra hlt
-  rw [not_le] at hlt
-  have hr2 : 0 < r ^ 2 := by positivity
-  have h0 : 0 < t 0 := by
-    refine (ht0 0).lt_of_ne fun h' => ?_
-    have := hconv 0
-    have h1 : t 1 = 0 := by
-      have : t 1 ^ 2 ≤ 0 := by simpa [← h'] using hconv 0
+  rcases (ht0 0).eq_or_lt with h0 | h0
+  · have h1 : t 1 = 0 := by
+      have : t 1 ^ 2 ≤ 0 := by simpa [← h0] using hconv 0
       exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm this (sq_nonneg _))
-    rw [h1, ← h', mul_zero] at hlt
-    exact lt_irrefl _ hlt
-  set ρ := t 1 / t 0
-  have hρ : r ^ 2 < ρ := (lt_div_iff₀ h0).2 hlt
-  have hρ0 : 0 < ρ := hr2.trans hρ
-  have hgrow : ∀ m, 0 < t m ∧ ρ * t m ≤ t (m + 1) := by
+    rw [h1, ← h0, mul_zero, mul_zero]
+  rcases (ht0 1).eq_or_lt with h1 | h1
+  · rw [← h1, mul_zero]; positivity
+  -- the quotients of consecutive moments increase
+  have hgrow : ∀ m, 0 < t m ∧ t 1 * t m ≤ t 0 * t (m + 1) := by
     intro m
     induction m with
-    | zero => exact ⟨h0, (div_mul_cancel₀ _ h0.ne').le⟩
+    | zero => exact ⟨h0, (mul_comm _ _).le⟩
     | succ m ih =>
-      have h1 : 0 < t (m + 1) := (mul_pos hρ0 ih.1).trans_le ih.2
-      refine ⟨h1, ?_⟩
-      have h2 := hconv m
-      refine le_of_mul_le_mul_left ?_ ih.1
-      nlinarith [mul_le_mul_of_nonneg_right ih.2 h1.le]
-  have hlow : ∀ m, ρ ^ m * t 0 ≤ t m := by
+      have h2 : 0 < t (m + 1) := pos_of_mul_pos_right ((mul_pos h1 ih.1).trans_le ih.2) h0.le
+      refine ⟨h2, le_of_mul_le_mul_left ?_ ih.1⟩
+      change t m * (t 1 * t (m + 1)) ≤ t m * (t 0 * t (m + 2))
+      linarith [mul_le_mul_of_nonneg_right ih.2 h2.le, mul_le_mul_of_nonneg_left (hconv m) h0.le]
+  have hlow : ∀ m, t 1 ^ m * t 0 ≤ t 0 ^ m * t m := by
     intro m
     induction m with
     | zero => simp
     | succ m ih =>
-      calc ρ ^ (m + 1) * t 0 = ρ * (ρ ^ m * t 0) := by ring
-        _ ≤ ρ * t m := mul_le_mul_of_nonneg_left ih hρ0.le
-        _ ≤ _ := (hgrow m).2
-  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (M / t 0) ((one_lt_div hr2).2 hρ)
-  rw [div_lt_iff₀ h0, div_pow, div_mul_eq_mul_div, lt_div_iff₀ (by positivity)] at hm
-  have := (hlow m).trans (hmom m)
-  linarith
+      calc t 1 ^ (m + 1) * t 0 = t 1 * (t 1 ^ m * t 0) := by ring
+        _ ≤ t 1 * (t 0 ^ m * t m) := mul_le_mul_of_nonneg_left ih h1.le
+        _ = t 0 ^ m * (t 1 * t m) := by ring
+        _ ≤ t 0 ^ m * (t 0 * t (m + 1)) := mul_le_mul_of_nonneg_left (hgrow m).2 (by positivity)
+        _ = _ := by ring
+  refine le_of_pow_mul_le (c := t 0) (M := M) (by positivity) h0 fun m => ?_
+  calc (s ^ 2 * t 1) ^ m * t 0 = (s ^ 2) ^ m * (t 1 ^ m * t 0) := by ring
+    _ ≤ (s ^ 2) ^ m * (t 0 ^ m * t m) := mul_le_mul_of_nonneg_left (hlow m) (by positivity)
+    _ = t 0 ^ m * ((s ^ 2) ^ m * t m) := by ring
+    _ ≤ t 0 ^ m * ((r ^ 2) ^ m * M) := mul_le_mul_of_nonneg_left (hmom m) (by positivity)
+    _ = _ := by ring
 
 variable {u} in
-/-- If `G` is coamenable, each bound of the form of the fusion graph is at least the dimension of `u`. -/
-theorem card_le_of_coamenable [IsDomain R] [Archimedean K] (hχ : star u.character = u.character) (h : G.Coamenable) {r : K} (hr : 0 < r)
-    (hform : ∀ x, ip x ((G.fusionGraph hχ).op x) ≤ r * ip x x) : (Fintype.card ι : K) ≤ r := by
+/-- If `G` is coamenable, each bound `r / s` of the form of the fusion graph is at least the dimension of `u`. -/
+theorem card_le_of_coamenable [IsDomain R] [Archimedean K] (hχ : star u.character = u.character) (h : G.Coamenable) {s r : K}
+    (hs : 0 < s) (hr : 0 < r) (hform : ∀ x, s * ip x ((G.fusionGraph hχ).op x) ≤ r * ip x x) : s * Fintype.card ι ≤ r := by
   haveI := G.faithful
-  have h1 := h u.character _ (G.nsq_character_mul_le hχ hr hform)
-  rw [u.counit_character, normSq_natCast] at h1
+  have h1 := h (algebraMap K R s • u.character) (r ^ 2) fun b => by
+    rw [smul_mul_assoc, nsq_smul, normSq_algebraMap]; exact G.nsq_character_mul_le hχ hs hr hform b
+  rw [map_smul, u.counit_character, smul_eq_mul, ← map_natCast (algebraMap K R), ← map_mul, normSq_algebraMap] at h1
   exact le_of_sq_le_sq h1 hr.le
 
 variable {u} in
-/-- **Banica's theorem over an archimedean ordered field.** Let the coefficients of `u` generate the algebra and let its character be
-self-adjoint. Then `G` is coamenable exactly when the quotients `⟨x, N x⟩ / ⟨x, x⟩` of the fusion graph come arbitrarily close to the
-dimension of `u`. -/
+/-- **Banica's theorem over an archimedean ordered commutative ring.** Let the coefficients of `u` generate the algebra and let its
+character be self-adjoint. Then `G` is coamenable exactly when the quotients `⟨x, N x⟩ / ⟨x, x⟩` of the fusion graph come arbitrarily
+close to the dimension of `u`. -/
 theorem coamenable_iff_form [IsDomain R] [Archimedean K] (hu : Generates u) (hχ : star u.character = u.character) :
-    G.Coamenable ↔ ∀ δ > 0, ∃ x : G.Irr →₀ K, x ≠ 0 ∧ (Fintype.card ι - δ) * ip x x ≤ ip x ((G.fusionGraph hχ).op x) := by
-  refine ⟨fun h δ hδ => ?_, G.coamenable_of_form hu hχ⟩
+    G.Coamenable ↔ ∀ ε m : K, 0 < ε → 0 < m → ∃ x : G.Irr →₀ K, x ≠ 0 ∧
+      (m * Fintype.card ι - ε) * ip x x ≤ m * ip x ((G.fusionGraph hχ).op x) := by
+  refine ⟨fun h ε m hε hm => ?_, G.coamenable_of_form hu hχ⟩
   by_contra hn
   simp only [not_exists, not_and, not_le] at hn
-  have hb : ∀ s : K, Fintype.card ι - δ ≤ s → 0 < s → (Fintype.card ι : K) ≤ s := fun s h1 h2 =>
-    G.card_le_of_coamenable hχ h h2 fun x => by
+  rcases lt_or_ge 0 (m * (Fintype.card ι : K) - ε) with h1 | h1
+  · have := G.card_le_of_coamenable hχ h hm h1 fun x => by
       rcases eq_or_ne x 0 with rfl | hx
       · simp [ip]
-      · exact (hn x hx).le.trans (mul_le_mul_of_nonneg_right h1 (ip_self_nonneg x))
-  rcases lt_or_ge 0 ((Fintype.card ι : K) - δ) with h1 | h1
-  · linarith [hb _ le_rfl h1]
+      · exact (hn x hx).le
+    linarith
   · have h2 := hn (Finsupp.single G.triv 1) (by simp)
-    have h3 : 0 ≤ ip (Finsupp.single G.triv (1 : K)) ((G.fusionGraph hχ).op (Finsupp.single G.triv 1)) := by
-      rw [ip, Finsupp.sum_single_index (zero_mul _), one_mul, op, Finsupp.linearCombination_single, one_smul]
-      exact (G.fusionGraph hχ).nonneg _ _
+    have h3 := mul_nonneg hm.le ((G.fusionGraph hχ).form_single_nonneg G.triv)
     linarith [mul_nonneg (neg_nonneg.2 h1) (ip_self_nonneg (Finsupp.single G.triv (1 : K)))]
 
 variable {u} in
@@ -665,7 +680,7 @@ theorem coamenable_of_halfLine [IsDomain R] [Archimedean K] (hu : Generates u) (
   (G.coamenable_iff_amenable hu hχ).2
     (amenable_of_halfLine _ e he (by change (Fintype.card ι : K) = 2; rw [hcard]; norm_num))
 
-end field
+end theorems
 
 end PositiveHaarAlgebra
 

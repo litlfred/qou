@@ -1,13 +1,13 @@
 import MathlibExt.WeightedGraph.Amenable
-import Mathlib.Algebra.Order.Field.Basic
 
 /-!
-# Flows and gradients on weighted graphs over an ordered field
+# Flows and gradients on weighted graphs over an ordered commutative ring
 
-A function `φ` on pairs of vertices has the outflow `(flow φ)_a = d_a⁻¹ ∑_b N_{ab} d_b φ(a, b)`.
+A function `φ` on pairs of vertices has the outflow `(outflow φ)_a = ∑_b N_{ab} d_b φ(a, b)`. No division is used: the average of `f`
+over a finite set `S` is the sum `∑_{a ∈ S} d_a² f_a`, to be compared with the mass of `S`.
 
-* `average_flow_sub`: the averages of `flow φ` and of the outflow of the transpose, over a finite set, differ by at most
-  `2 C · boundary / mass` for `|φ| ≤ C`;
+* `abs_sum_outflow_sub_le`: the sums over `S` of `d · outflow φ` and of `d ·` the outflow of the transpose differ by at most
+  `2 C · boundary S` for `|φ| ≤ C`;
 * `le_absSum_grad`: the co-area inequality as a bound for a linear functional of the gradient;
 * `grad_injective`: if the boundaries are large, the gradient is injective.
 
@@ -21,26 +21,24 @@ open Finset
 
 namespace MathlibExt.WeightedGraph
 
-variable {I K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (G : WeightedGraph I K)
+variable {I K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (G : WeightedGraph I K)
 
 /-- The outflow of a function on pairs. -/
-noncomputable def flow (φ : I → I → K) (a : I) : K :=
-  ((G.N a).sum fun b n => n * G.d b * φ a b) / G.d a
+def outflow (φ : I → I → K) (a : I) : K := (G.N a).sum fun b n => n * G.d b * φ a b
 
 variable {G}
 
-theorem flow_eq (φ : I → I → K) {a : I} {V : Finset I} (h : (G.N a).support ⊆ V) :
-    G.d a ^ 2 * G.flow φ a = ∑ b ∈ V, G.N a b * G.d a * G.d b * φ a b := by
-  have h0 := (G.d_pos a).ne'
-  have e : (G.N a).sum (fun b n => n * G.d b * φ a b) = ∑ b ∈ V, G.N a b * G.d b * φ a b :=
-    Finsupp.sum_of_support_subset (G.N a) h (fun b n => n * G.d b * φ a b) fun _ _ => by simp
-  rw [flow, e, sq, mul_assoc, mul_div_cancel₀ _ h0, mul_sum]
-  exact sum_congr rfl fun b _ => by ring
+theorem outflow_eq (φ : I → I → K) {a : I} {V : Finset I} (h : (G.N a).support ⊆ V) :
+    G.outflow φ a = ∑ b ∈ V, G.N a b * G.d b * φ a b :=
+  Finsupp.sum_of_support_subset (G.N a) h (fun b n => n * G.d b * φ a b) fun _ _ => by simp
 
-theorem flow_bdd {φ : I → I → K} {C : K} (h : ∀ a b, |φ a b| ≤ C) (a : I) :
-    |G.flow φ a| ≤ G.D * C := by
-  rw [flow, abs_div, abs_of_pos (G.d_pos a), div_le_iff₀ (G.d_pos a)]
-  calc _ ≤ ∑ b ∈ (G.N a).support, G.N a b * G.d b * C := by
+/-- A function `f` with `d f = outflow φ` is bounded, if `φ` is. -/
+theorem abs_le_of_outflow {φ : I → I → K} {C : K} (h : ∀ a b, |φ a b| ≤ C) {f : I → K} {a : I}
+    (hf : G.d a * f a = G.outflow φ a) : |f a| ≤ G.D * C := by
+  refine le_of_mul_le_mul_left ?_ (G.d_pos a)
+  calc G.d a * |f a| = |G.outflow φ a| := by rw [← hf, abs_mul, abs_of_pos (G.d_pos a)]
+    _ ≤ ∑ b ∈ (G.N a).support, G.N a b * G.d b * C := by
+        rw [outflow_eq φ subset_rfl]
         refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun b _ => ?_)
         have h0 : 0 ≤ G.N a b * G.d b := mul_nonneg (G.nonneg a b) (G.d_pos b).le
         rw [abs_mul, abs_of_nonneg h0]
@@ -48,28 +46,19 @@ theorem flow_bdd {φ : I → I → K} {C : K} (h : ∀ a b, |φ a b| ≤ C) (a :
     _ = G.D * G.d a * C := by rw [← sum_mul, G.row_sum subset_rfl]
     _ = _ := by ring
 
-variable [DecidableEq I]
-
-/-- The average over a finite set, weighted by `d²`. -/
-noncomputable def average (G : WeightedGraph I K) (S : Finset I) (f : I → K) : K :=
-  (∑ a ∈ S, G.d a ^ 2 * f a) / G.mass S
-
-omit [DecidableEq I] in
-theorem abs_average_le {S : Finset I} (hS : S.Nonempty) {f : I → K} {C : K}
-    (h : ∀ a, |f a| ≤ C) : |G.average S f| ≤ C := by
-  have hm := G.mass_pos hS
-  rw [average, abs_div, abs_of_pos hm, div_le_iff₀ hm, mass, mul_sum]
+theorem abs_sum_sq_mul_le (S : Finset I) {f : I → K} {C : K} (h : ∀ a, |f a| ≤ C) :
+    |∑ a ∈ S, G.d a ^ 2 * f a| ≤ C * G.mass S := by
+  rw [mass, mul_sum]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun a _ => ?_)
   rw [abs_mul, abs_of_nonneg (sq_nonneg _), mul_comm]
   exact mul_le_mul_of_nonneg_right (h a) (sq_nonneg _)
 
-theorem average_flow_sub {S : Finset I} (hS : S.Nonempty) {φ : I → I → K} {C : K}
-    (h : ∀ a b, |φ a b| ≤ C) :
-    |G.average S (G.flow φ) - G.average S (G.flow fun a b => φ b a)| ≤
-      2 * C * (G.boundary S / G.mass S) := by
-  have hm := G.mass_pos hS
+variable [DecidableEq I]
+
+theorem abs_sum_outflow_sub_le (S : Finset I) {φ : I → I → K} {C : K} (h : ∀ a b, |φ a b| ≤ C) :
+    |∑ a ∈ S, G.d a * G.outflow φ a - ∑ a ∈ S, G.d a * G.outflow (fun a b => φ b a) a| ≤ 2 * C * G.boundary S := by
   have hV : ∀ a ∈ S, (G.N a).support ⊆ G.nbhd S := fun a ha => G.support_subset_nbhd ha
-  have e : ∑ a ∈ S, G.d a ^ 2 * G.flow φ a - ∑ a ∈ S, G.d a ^ 2 * G.flow (fun a b => φ b a) a =
+  have e : ∑ a ∈ S, G.d a * G.outflow φ a - ∑ a ∈ S, G.d a * G.outflow (fun a b => φ b a) a =
       ∑ a ∈ S, ∑ b ∈ G.nbhd S \ S, G.N a b * G.d a * G.d b * (φ a b - φ b a) := by
     have e1 : ∑ a ∈ S, ∑ b ∈ S, G.N a b * G.d a * G.d b * (φ a b - φ b a) = 0 := by
       have : ∑ a ∈ S, ∑ b ∈ S, G.N a b * G.d a * G.d b * φ a b =
@@ -79,12 +68,9 @@ theorem average_flow_sub {S : Finset I} (hS : S.Nonempty) {φ : I → I → K} {
       simp only [mul_sub, sum_sub_distrib, this, sub_self]
     rw [← sum_sub_distrib, ← add_zero (∑ a ∈ S, ∑ b ∈ G.nbhd S \ S, _), ← e1, ← sum_add_distrib]
     refine sum_congr rfl fun a ha => ?_
-    rw [sum_sdiff (G.subset_nbhd S), flow_eq φ (hV a ha), flow_eq _ (hV a ha), ← sum_sub_distrib]
+    rw [sum_sdiff (G.subset_nbhd S), outflow_eq φ (hV a ha), outflow_eq _ (hV a ha), mul_sum, mul_sum, ← sum_sub_distrib]
     exact sum_congr rfl fun b _ => by ring
-  rw [average, average, ← sub_div, e, abs_div, abs_of_pos hm, ← mul_div_assoc,
-    G.boundary_eq hV]
-  refine div_le_div_of_nonneg_right ?_ hm.le
-  rw [mul_sum]
+  rw [e, G.boundary_eq hV, mul_sum]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun a _ => ?_)
   rw [mul_sum]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun b _ => ?_)
@@ -161,9 +147,8 @@ theorem grad_apply (f : I →₀ K) (a b : I) :
   exact sum_congr rfl fun c _ => by ring
 
 /-- The co-area inequality as a bound for a linear functional. -/
-theorem le_absSum_grad {δ : K} (hδ0 : 0 < δ)
-    (hδ : ∀ S : Finset I, δ * G.mass S ≤ G.boundary S) (f : I →₀ K) :
-    |f.sum fun a t => t * G.d a ^ 2| ≤ (2 * δ)⁻¹ * absSum (G.grad f) := by
+theorem le_absSum_grad {δ : K} (hδ0 : 0 ≤ δ) (hδ : ∀ S : Finset I, δ * G.mass S ≤ G.boundary S) (f : I →₀ K) :
+    2 * δ * |f.sum fun a t => t * G.d a ^ 2| ≤ absSum (G.grad f) := by
   set V := G.nbhd f.support
   have hV := G.subset_nbhd f.support
   have h1 := G.coarea hδ (f := fun a => |f a|) (fun a => abs_nonneg _) (W := f.support) (V := V)
@@ -190,8 +175,7 @@ theorem le_absSum_grad {δ : K} (hδ0 : 0 < δ)
     rw [Finsupp.sum_of_support_subset f hV (fun a t => t * G.d a ^ 2) fun _ _ => zero_mul _]
     refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun a _ => ?_)
     rw [abs_mul, abs_of_nonneg (sq_nonneg (G.d a))]
-  rw [inv_mul_eq_div, le_div_iff₀ (by positivity)]
-  nlinarith
+  exact (mul_le_mul_of_nonneg_left h3 (by positivity)).trans (h1.trans h2)
 
 /-- If every finite set has boundary at least `δ` times its mass, the gradient is injective. -/
 theorem grad_injective {δ : K} (hδ0 : 0 < δ) (hδ : ∀ S : Finset I, δ * G.mass S ≤ G.boundary S) :

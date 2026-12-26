@@ -19,10 +19,11 @@ open Finset
 
 namespace MathlibExt.WeightedGraph
 
-/-- A mean is reversible when it gives a function on pairs and its transpose the same outflow. -/
+/-- A mean is reversible when it gives a bounded function `φ` on pairs and its transpose the same outflow. The outflow of `φ` per unit
+of the eigenvector `d` is the function `f` with `d f = outflow φ`. -/
 def Reversible {I : Type*} (G : WeightedGraph I ℝ) (μ : Mean I) : Prop :=
-  ∀ φ : I → I → ℝ, (∃ C, ∀ a b, |φ a b| ≤ C) →
-    μ.toFun (G.flow φ) = μ.toFun (G.flow fun a b => φ b a)
+  ∀ φ : I → I → ℝ, (∃ C, ∀ a b, |φ a b| ≤ C) → ∀ f g : I → ℝ, (∀ a, G.d a * f a = G.outflow φ a) →
+    (∀ a, G.d a * g a = G.outflow (fun a b => φ b a) a) → μ.toFun f = μ.toFun g
 
 variable {Γ : Type*} [Group Γ]
 
@@ -62,11 +63,11 @@ theorem groupAmenable_iff_right : GroupAmenable Γ ↔
     refine ⟨inv μ, fun s f hf => ?_⟩
     simpa [inv, mul_inv_rev] using hμ s⁻¹ (fun g => f g⁻¹) (hf.comp _)
 
-theorem cayley_flow {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {w : Γ →₀ K} {h0 : ∀ s, 0 ≤ w s}
+theorem cayley_outflow {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {w : Γ →₀ K} {h0 : ∀ s, 0 ≤ w s}
     {hs : ∀ s, w s⁻¹ = w s} (φ : Γ → Γ → K) (g : Γ) :
-    (cayley w h0 hs).flow φ g = ∑ s ∈ w.support, w s * φ g (g * s) := by
-  change (w.equivMapDomain (Equiv.mulLeft g)).sum (fun b n => n * 1 * φ g b) / 1 = _
-  rw [Finsupp.sum_equivMapDomain, div_one]
+    (cayley w h0 hs).outflow φ g = ∑ s ∈ w.support, w s * φ g (g * s) := by
+  change (w.equivMapDomain (Equiv.mulLeft g)).sum (fun b n => n * 1 * φ g b) = _
+  rw [Finsupp.sum_equivMapDomain]
   exact sum_congr rfl fun s _ => by simp
 
 variable {w : Γ →₀ ℝ} {h0 : ∀ s, 0 ≤ w s} {hs : ∀ s, w s⁻¹ = w s}
@@ -88,17 +89,17 @@ theorem cayley_reversible_iff [DecidableEq Γ] (hgen : Subgroup.closure (w.suppo
         beta_reduce
         split_ifs
         · exact hC a
-        · rw [abs_zero]; exact (abs_nonneg _).trans (hC a))
-      have e1 : (cayley w h0 hs).flow (fun g k => if k = g * s then f g else 0) =
+        · rw [abs_zero]; exact (abs_nonneg _).trans (hC a)) _ _ (fun _ => one_mul _) fun _ => one_mul _
+      have e1 : (cayley w h0 hs).outflow (fun g k => if k = g * s then f g else 0) =
           fun g => w s * f g := by
         funext g
-        simp [cayley_flow, hw]
-      have e2 : (cayley w h0 hs).flow (fun k g => if k = g * s then f g else 0) =
+        simp [cayley_outflow, hw]
+      have e2 : (cayley w h0 hs).outflow (fun k g => if k = g * s then f g else 0) =
           fun g => w s * f (g * s⁻¹) := by
         funext g
         have : ∀ t, (g = g * t * s) ↔ t = s⁻¹ := fun t => by
           rw [mul_assoc, left_eq_mul, mul_eq_one_iff_eq_inv]
-        simp only [cayley_flow, this, mul_ite, mul_zero, sum_ite_eq', if_pos hsw', hs]
+        simp only [cayley_outflow, this, mul_ite, mul_zero, sum_ite_eq', if_pos hsw', hs]
       rw [e1, e2, μ.smul _ hf, μ.smul _ (hf.comp _)] at e
       exact (mul_left_cancel₀ hw e).symm
     let H : Subgroup Γ :=
@@ -117,10 +118,10 @@ theorem cayley_reversible_iff [DecidableEq Γ] (hgen : Subgroup.closure (w.suppo
       simpa using H.inv_mem this
     intro s f hf
     exact (hH ▸ Subgroup.mem_top s : s ∈ H) f hf
-  · rintro h φ ⟨C, hC⟩
+  · rintro h φ ⟨C, hC⟩ f₁ f₂ hf₁ hf₂
     have hb : ∀ (a b : Γ → Γ), Bdd fun g => φ (a g) (b g) := fun a b => ⟨C, fun g => hC _ _⟩
-    rw [show (cayley w h0 hs).flow φ = _ from funext (cayley_flow φ),
-      show (cayley w h0 hs).flow (fun a b => φ b a) = _ from funext (cayley_flow _)]
+    rw [show f₁ = _ from funext fun a => (one_mul _).symm.trans ((hf₁ a).trans (cayley_outflow φ a)),
+      show f₂ = _ from funext fun a => (one_mul _).symm.trans ((hf₂ a).trans (cayley_outflow _ a))]
     rw [μ.sum _ fun s _ => (hb _ _).smul _, μ.sum _ fun s _ => (hb _ _).smul _]
     refine sum_nbij' (·⁻¹) (·⁻¹) (fun s h => ?_) (fun s h => ?_) (fun s _ => inv_inv s)
       (fun s _ => inv_inv s) fun s _ => ?_

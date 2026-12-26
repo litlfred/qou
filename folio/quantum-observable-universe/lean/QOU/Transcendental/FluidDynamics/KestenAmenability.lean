@@ -65,7 +65,12 @@ theorem kesten_amenability (𝕜 : Type*) [RCLike 𝕜] :
       Generates U ∧
       (∀ a b, (G.fusionGraph hχ).N a b = if e a = e b + 1 ∨ e b = e a + 1 then 1 else 0) ∧
       ‖(G.fusionGraph hχ).l2op 𝕜‖ = 2 ∧ G.Coamenable) :=
-  ⟨fun _ _ _ G => ⟨G.kesten_norm.1, G.kesten_norm.2, G.kesten_norm.2.trans amenable_iff_mean⟩,
+  ⟨fun _ _ _ G => ⟨G.kesten_norm.1, G.kesten_norm.2.trans
+        ⟨fun h ε hε => by simpa only [one_mul] using h ε 1 hε one_pos, fun h ε m hε hm => by
+          obtain ⟨S, hne, hS⟩ := h (ε / m) (div_pos hε hm)
+          rw [div_mul_eq_mul_div, le_div_iff₀ hm, mul_comm] at hS
+          exact ⟨S, hne, hS⟩⟩,
+      G.kesten_norm.2.trans amenable_iff_mean⟩,
     fun _ _ _ _ _ _ hgen => kesten_group hgen,
     fun _ hq => ⟨halfLine_norm 𝕜 hq, halfLine_amenable_iff hq⟩,
     fun _ _ _ _ _ G _ _ _ _ hχ hU => ⟨G.banica 𝕜 hU hχ,

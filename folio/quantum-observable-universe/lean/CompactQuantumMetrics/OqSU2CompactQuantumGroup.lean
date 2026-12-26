@@ -15,7 +15,7 @@ of `OqSU2ConjugateStar` is a `HaarAlgebra` (`haarAlgebra`): the irreducible core
 * `positive`: if `R` is an algebra over an ordered commutative ring `K` with a real part and `q` is in `K`, the Haar functional is
   positive;
 * `fusion`: the fusion graph of `U^1` is the half-line;
-* `coamenable`: over an archimedean ordered field `K`, `SU_q(2)` is coamenable.
+* `coamenable`: over an archimedean ordered commutative ring `K`, `SU_q(2)` is coamenable.
 
 The character of `U^n` at the point `z` of the diagonal torus is `∑_i z^{n-2i}`, a polynomial of degree `n` in `z + z⁻¹`. The points
 `z = q^k` give infinitely many values of `z + z⁻¹`, so no root of a quadratic equation is needed.
@@ -319,8 +319,8 @@ theorem fusion (a b : ℕ) :
 
 end Positive
 
-/-- **`SU_q(2)` is coamenable**, over every archimedean ordered field `K`. -/
-theorem coamenable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] [Algebra K R] [RealPart K R] [IsDomain R]
+/-- **`SU_q(2)` is coamenable**, over every archimedean ordered commutative ring `K`. -/
+theorem coamenable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] [Algebra K R] [RealPart K R] [IsDomain R]
     {q : Kˣ} (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (h : (P.q : R) = algebraMap K R q)
     (hR : ∀ z : R, z ≠ 0 → 0 < RealPart.normSq K z) : (positive P hq h hR).Coamenable :=
   (positive P hq h hR).coamenable_of_halfLine (generates P) (star_character P) (Fintype.card_fin 2)

@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Localization.FractionRing
@@ -325,16 +326,17 @@ theorem coord_character (v : Corep R A ι) (a : G.Irr) (i j : G.J a) :
 /-- The trace of an idempotent matrix over a domain is a natural number: the rank over the field of fractions. -/
 theorem exists_trace_eq_natCast [IsDomain R] {T : Module.End R (ι → R)} (hT : IsIdempotentElem T) :
     ∃ n : ℕ, LinearMap.trace R (ι → R) T = n := by
-  have fld : ∀ (K V : Type _) [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (S : Module.End K V),
-      IsIdempotentElem S → ∃ n : ℕ, LinearMap.trace K V S = n := fun K V _ _ _ _ S hS =>
+  have pid : ∀ (K V : Type _) [CommRing K] [IsDomain K] [IsPrincipalIdealRing K] [AddCommGroup V] [Module K V] [Module.Free K V]
+      [Module.Finite K V] (S : Module.End K V), IsIdempotentElem S →
+      ∃ n : ℕ, LinearMap.trace K V S = n := fun K V _ _ _ _ _ _ _ S hS =>
+    haveI : NoZeroSMulDivisors K V := Module.Free.noZeroSMulDivisors K V
+    haveI : Module.Free K (LinearMap.range S) := Module.free_of_finite_type_torsion_free'
+    haveI : Module.Free K (LinearMap.ker S) := Module.free_of_finite_type_torsion_free'
     ⟨_, (LinearMap.IsIdempotentElem.isProj_range _ hS).trace⟩
-  have key : ∀ (K : Type _) [Field K] [Algebra R K] [IsFractionRing R K], ∃ n : ℕ, LinearMap.trace R (ι → R) T = n := by
-    intro K _ _ _
-    have h : IsIdempotentElem (T.baseChange K) := by rw [IsIdempotentElem, ← LinearMap.baseChange_mul, hT]
-    obtain ⟨n, h2⟩ := fld K _ _ h
-    rw [LinearMap.trace_baseChange, ← map_natCast (algebraMap R K)] at h2
-    exact ⟨n, IsFractionRing.injective R K h2⟩
-  exact key (FractionRing R)
+  have h : IsIdempotentElem (T.baseChange (FractionRing R)) := by rw [IsIdempotentElem, ← LinearMap.baseChange_mul, hT]
+  obtain ⟨n, h2⟩ := pid (FractionRing R) _ _ h
+  rw [LinearMap.trace_baseChange, ← map_natCast (algebraMap R (FractionRing R))] at h2
+  exact ⟨n, IsFractionRing.injective R (FractionRing R) h2⟩
 
 /-- **Over a domain a multiplicity is a natural number.** -/
 theorem exists_mult_eq_natCast [IsDomain R] (v : Corep R A ι) (a : G.Irr) : ∃ n : ℕ, G.mult v a = n := by

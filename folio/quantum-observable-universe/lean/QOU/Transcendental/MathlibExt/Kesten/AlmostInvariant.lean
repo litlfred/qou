@@ -116,7 +116,12 @@ theorem norm_le_norm_lam (V : G.GNS) {ι : Type w} [Fintype ι] [DecidableEq ι]
     | empty => exact ⟨1, one_pos, by simp⟩
     | cons p T _ ih =>
       obtain ⟨δ, hδ, h1⟩ := ih
-      obtain ⟨δ', hδ', h2⟩ := (G.tame hu p.1).2 ((ε / (M + 1)) ^ 2) (by positivity)
+      obtain ⟨δ', hδ', h2⟩ : ∃ δ > 0, ∀ x : A, Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x →
+          G.nsq (p.1 * x - counit (R := ℂ) p.1 • x) ≤ (ε / (M + 1)) ^ 2 * G.nsq x := by
+        obtain ⟨e, n, he, hn, h2⟩ := (G.tame hu p.1).2 ((ε / (M + 1)) ^ 2) (1 : ℝ) (by positivity) one_pos
+        refine ⟨e / n, div_pos he hn, fun x hx => ?_⟩
+        rw [div_mul_eq_mul_div, le_div_iff₀ hn, mul_comm] at hx
+        simpa only [one_mul] using h2 x hx
       refine ⟨min δ δ', lt_min hδ hδ', fun p' hp' x hx => ?_⟩
       have h0 := G.nsq_nonneg x
       rcases Finset.mem_cons.1 hp' with rfl | hp'
