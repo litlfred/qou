@@ -47,8 +47,16 @@ theorem kennelly {x y z s : K} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
     (hsd : s = x * y + y * z + z * x) (hs : s ≠ 0) :
     (s / y) * (s / z) / (s / y + s / z + s / x) = x := by
   have hsum : s / y + s / z + s / x = s * s / (x * y * z) := by
-    rw [hsd]; field_simp; ring
-  rw [hsum]; field_simp
+    rw [hsd]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((x*y + x*z
+        + y*z)*(y*z*x⁻¹*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hx) + (x*x⁻¹*(x*y + x*z
+        + y*z)*(z*y⁻¹*z⁻¹ - x⁻¹ - y⁻¹ - z⁻¹)) * (mul_inv_cancel₀ hy) + (-x*y*x⁻¹*y⁻¹*(x⁻¹
+        + y⁻¹)*(x*y + x*z + y*z)) * (mul_inv_cancel₀ hz)
+  rw [hsum]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (x) * (mul_inv_cancel₀ hy) + (x*y*y⁻¹) * (mul_inv_cancel₀ hz)
+      + (x*y*z*y⁻¹*z⁻¹*(s*s⁻¹ + 1)) * (mul_inv_cancel₀ hs)
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
