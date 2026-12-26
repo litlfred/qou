@@ -520,7 +520,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F29 Wave 7 Nuclear Continuum Bridge)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): boguta-bodmer-unified-rmf, hadron-octet-decuplet-spectrum-bridge, kaon-decays-vector-meson-ksrf, nucleon-two-body-pion-cloud-moments, quantum-metrology-and-alpha-recoil-bridge, superheavy-magic-and-charge-radii'})
         print(f"Wrote {out_path}")
     print(f"  Q_GT(half-rho0) = {fmt_arb(Q_GT_surf, 6)} (vs RCNP 0.88+/-0.06: {fmt_arb((Q_GT_surf - rcnp_90Zr_exp)/rcnp_90Zr_unc, 4)} sigma)")
     print(f"  U_Lambda = {fmt_arb(U_L, 6)} MeV, U_Xi = {fmt_arb(U_X, 6)} MeV, U_Sigma = +{fmt_arb(U_S, 6)} MeV")

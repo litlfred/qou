@@ -998,7 +998,7 @@ def run_probe(write_witness: bool) -> dict[str, Any]:
                     tolerance="0",
                     source=detail,
                 )
-            out_path = wb.save()
+            out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
             payload["witness_path"] = str(out_path)
 
         return {

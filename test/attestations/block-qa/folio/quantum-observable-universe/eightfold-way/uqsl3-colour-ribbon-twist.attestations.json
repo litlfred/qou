@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-ribbon-twist",
+    "path": "folio/quantum-observable-universe/eightfold-way/uqsl3-colour-ribbon-twist"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c79ec47b5a0",
+          "ts": "c1128e8a1b4e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:11:25.582361Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Lean content agrees in substance: UqSl3DrinfeldU.lean braid0_comm_dK1..dF2 (117-138), braid0_hecke (143), braid_hecke_eigen (276: (R - t^2)(R + ti^4) = 0), braid0_braid_relation (188), qdim_is_q3 (213), ribbon_twist (297, t*ti=1, q=t^3). Failures: (a) the proof block (uqsl3-colour-ribbon-twist-proof.md) is a list of Lean names with one sentence of mechanism, failing req-narrative-proof-exposition: it never says why R0 has minimal polynomial (x-q)(x+q^-1) (q on e_aa, the 2x2 block on {e_ab, e_ba}) or how the K_2rho-weighted partial trace of R0 sums to q^3; (b) the .md claims 'the quantum Serre relations' but UqSl3FundamentalGenerators.lean:83-91 proves only E1^2E2 - [2]E1E2E1 + E2E1^2 = 0 and the F analogue; the (i,j) = (2,1) relations are absent; (c) lean.ref ribbon_twist carries a supplied PartialTrace T as hypothesis; the unconditional form is UqSl3ConcreteInstance.concrete_ribbon_twist:70."
+      }
+    ]
+  }
+}

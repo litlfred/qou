@@ -481,7 +481,7 @@ theorem expansion_run_approximates (α : ℝ) (n k : ℕ)
   -- `hm` is the multiplicative dyadic form; turn it into `hi = m / 2ⁿ`.
   have h2 : (2 : ℚ) ^ n ≠ 0 := by positivity
   have hhi : (expandState α n).hi = (m : ℚ) / 2 ^ n := by
-    field_simp at hm ⊢; linarith [hm]
+    rw [eq_div_iff h2]; linarith [hm]
   rwa [hhi, Rat.cast_div, Rat.cast_intCast, Rat.cast_pow, Rat.cast_ofNat] at hmain
 
 /-! ### From a run to an approximation *exponent*

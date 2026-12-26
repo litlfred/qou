@@ -68,6 +68,7 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
@@ -119,6 +120,7 @@ export default chapter({
       blocks: [
         "skein-particle-generation-intro",
         "atomic-braid",
+        "atomic-braid-scope",
         "atomic-braid-table1-data",
         "pn-crossing-trace-average",
         "pn-crossing-trace-average-proof",
@@ -162,6 +164,7 @@ export default chapter({
             "tau-candidates-braid-closure-figure",
             "tau-excluded-braid-closure-figure",
             "interaction-sector-taxonomy",
+            "interaction-sector-em-parity",
             "fusion-process",
             "closed-braid-alexander",
             "closed-braid-alexander-proof",
@@ -349,6 +352,8 @@ export default chapter({
         "collision-augmented-dirichlet-numerics",
         "collision-fusion-bond-gaps",
         "collision-fusion-bond-gaps-proof",
+        "tait-cap-upper-bound",
+        "tait-cap-upper-bound-proof",
       ],
     }),
 
@@ -487,6 +492,7 @@ export default chapter({
         "up-quark-properties",
         "down-quark-properties",
         "breit-wheeler-pair-production",
+        "breit-wheeler-positron-amplitude",
         "quark-antiquark-production-reduction",
         "derived-atom-normal-form",
         "hadron-interpretation",

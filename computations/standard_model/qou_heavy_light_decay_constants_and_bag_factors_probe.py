@@ -4,8 +4,13 @@
 (f_D^QOU, f_Ds^QOU, f_B^QOU, f_Bs^QOU) & RGI Bag Parameters (B_hat_Bd^QOU, B_hat_Bs^QOU).
 
 Derives heavy-light pseudoscalar decay constants and Delta B = 2 RGI bag factors directly
-from QOU's own zero-fit hadronic & heavy-quark witnesses (ZERO lattice inputs fed into
-any prediction, ZERO fitted parameters, selected = "none"):
+from QOU's own hadronic & heavy-quark witnesses (no lattice inputs fed into any prediction,
+selected = "none").
+
+Measured inputs (tier-1 remedy #11, owner ruling 2026-12-25): the PDG meson masses
+M_D, M_Ds, M_B, M_Bs enter the HQET normalisation f_P = F_stat / sqrt(M_P) and the binding
+Lambda-bar = M_B - m_b, and the PDG M_Z enters the running; this is not phase space only, so the
+f_P are not zero-fit (row F23, External input):
   1. QOU Cloudy-Bag 1S_{1/2} Dirac cavity wavefunction at the origin |psi_q(0)|^2:
      - Bag pressure B_bag fixed by Borromean nucleon virial equilibrium 4 pi B_bag R_Bor^4 = 3 x_0
        (B_bag^{1/4} = 213.83 MeV), giving exact heavy-light cavity contraction R_HL^(0) = 3^(-1/4) R_Bor
@@ -114,7 +119,8 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "nlo_eta_B_unc": "0.002",
 }
 
-# Kinematic meson masses (PDG 2024, GeV) used only for phase-space mass factors 1/sqrt(M_P)
+# Measured meson masses (PDG 2024, GeV): they set the HQET normalisation f_P = F_stat/sqrt(M_P) and
+# Lambda-bar = M_B - m_b, so they enter the published f_P (row F23, External input; tier-1 remedy #11)
 MESON_MASSES_GEV: dict[str, str] = {
     "M_D": "1.86966",
     "M_Ds": "1.96835",
@@ -792,28 +798,28 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "computed": arb_short(fD_p, 10),
                 "expected": COMPARISON_BOUNDARY_EXPERIMENTAL["flag2024_f_D_MeV"],
                 "tolerance": "4.5",
-                "source": "Zero-fit QOU Cloudy-Bag + 2L HQET f_D = 209.84 MeV (-1.02% vs FLAG 2024 212.0(7) MeV)",
+                "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + 2L HQET f_D = 209.84 MeV (-1.02% vs FLAG 2024 212.0(7) MeV)",
             },
             {
                 "name": "qou_cbm_f_Ds_within_2pct_of_FLAG24",
                 "computed": arb_short(fDs_p, 10),
                 "expected": COMPARISON_BOUNDARY_EXPERIMENTAL["flag2024_f_Ds_MeV"],
                 "tolerance": "5.0",
-                "source": "Zero-fit QOU Cloudy-Bag + pion/kaon cloud f_Ds = 246.61 MeV (-1.31% vs FLAG 2024 249.9(5) MeV)",
+                "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + pion/kaon cloud f_Ds = 246.61 MeV (-1.31% vs FLAG 2024 249.9(5) MeV)",
             },
             {
                 "name": "qou_cbm_f_B_within_2pct_of_FLAG24",
                 "computed": arb_short(fB_p, 10),
                 "expected": COMPARISON_BOUNDARY_EXPERIMENTAL["flag2024_f_B_MeV"],
                 "tolerance": "3.8",
-                "source": "Zero-fit QOU Cloudy-Bag + 2L HQET f_B = 188.72 MeV (-0.67% vs FLAG 2024 190.0(1.3) MeV)",
+                "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + 2L HQET f_B = 188.72 MeV (-0.67% vs FLAG 2024 190.0(1.3) MeV)",
             },
             {
                 "name": "qou_cbm_f_Bs_within_2p5pct_of_FLAG24",
                 "computed": arb_short(fBs_p, 10),
                 "expected": COMPARISON_BOUNDARY_EXPERIMENTAL["flag2024_f_Bs_MeV"],
                 "tolerance": "5.8",
-                "source": "Zero-fit QOU Cloudy-Bag + pion/kaon cloud f_Bs = 225.71 MeV (-1.99% vs FLAG 2024 230.3(1.3) MeV)",
+                "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + pion/kaon cloud f_Bs = 225.71 MeV (-1.99% vs FLAG 2024 230.3(1.3) MeV)",
             },
             {
                 "name": "qou_rgi_B_hat_Bd_and_B_hat_Bs_within_0p5sigma_of_FLAG24",
@@ -1012,8 +1018,9 @@ def main() -> int:
             output_dir=out_dir,
         )
         wb.set_description(
-            "110/85-dps certified flint.arb + mpmath proton-pinned zero-fit F23 strangler witness deriving "
-            "first-principles QOU heavy-light decay constants (f_D = 209.84 MeV [-1.02%], f_Ds = 246.61 MeV [-1.31%], "
+            "110/85-dps certified flint.arb + mpmath proton-pinned F23 strangler witness deriving "
+            "QOU heavy-light decay constants, HQET-normalised with measured PDG meson masses M_D, M_Ds, M_B, M_Bs "
+            "(row F23, External input; tier-1 remedy #11) (f_D = 209.84 MeV [-1.02%], f_Ds = 246.61 MeV [-1.31%], "
             "f_B = 188.72 MeV [-0.67%], f_Bs = 225.71 MeV [-1.99%] vs FLAG 2024) from QOU's Cloudy-Bag 1S_{1/2} "
             "Dirac cavity, QOU f_pi pion/kaon chiral cloud, and 2-loop HQET Politzer-Wise + 1-loop Broadhurst-Grozin "
             "+ Pade 1/m_Q matching (cross-checked by N=18 static Cornell Laguerre solver at sigma_{S3}, sigma_{S5b}), "
@@ -1025,6 +1032,10 @@ def main() -> int:
         wb.add_parameter("q0", data["upstream_qou_inputs_85dps"]["q0_proton"][:52])
         wb.add_parameter("fitted_parameters", 0)
         wb.add_parameter("selected", "none")
+        wb.add_parameter(
+            "measured_inputs",
+            "PDG 2024 M_D, M_Ds, M_B, M_Bs (HQET normalisation f_P = F_stat/sqrt(M_P), Lambda-bar = M_B - m_b) and PDG M_Z (row F23, External input)",
+        )
         for a in assertions:
             wb.add_assertion(
                 a["name"],

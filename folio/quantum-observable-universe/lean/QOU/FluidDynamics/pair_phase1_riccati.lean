@@ -71,7 +71,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem d2_mul_Om_invariant (Om0 d0sq r t : K) (hd : d2 d0sq r t ≠ 0) :
     d2 d0sq r t * Om Om0 d0sq r t = d0sq * Om0 := by
   unfold Om
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (Om0*d0sq) * (mul_inv_cancel₀ hd)
 
 /-- **Phase 1 is a uniform Riccati flow**: the closed form
     `Ω(t) = Ω₀ / (1 − c′·Ω₀·t)` — the exact solution of `Ω' = c′·Ω²`
@@ -95,12 +96,17 @@ theorem Om_closed_form (Om0 d0sq r t : K) (h0 : d0sq ≠ 0)
         _ = 0 := h
     · calc d0sq - r * t
           = d0sq * ((1 : K) - r / (d0sq * Om0) * Om0 * t) := by
-            field_simp
+            simp only [div_eq_mul_inv, mul_inv]
+            linear_combination (r * t * (Om0 * Om0⁻¹)) * mul_inv_cancel₀ h0
+              + (r * t) * mul_inv_cancel₀ hOm
         _ = 0 := h'
   unfold Om d2 cPrime at *
   by_cases hOm : Om0 = 0
   · simp [hOm]
-  · field_simp
+  · rw [div_eq_div_iff hd hOm0ne]
+    simp only [div_eq_mul_inv, mul_inv]
+    linear_combination (-(Om0 * r * t * (Om0 * Om0⁻¹))) * mul_inv_cancel₀ h0
+      - (Om0 * r * t) * mul_inv_cancel₀ hOm
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Derivative-free uniformity of `c′`**: the reciprocal enstrophy
@@ -112,8 +118,8 @@ theorem one_div_Om_sub (Om0 d0sq r t s : K) (h0 : d0sq ≠ 0)
     1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + s)
       = cPrime Om0 d0sq r * s := by
   unfold Om d2 cPrime
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `Ω` is positive on the pre-collision interval. -/
 theorem Om_pos (Om0 d0sq r t : K) (hOm0 : 0 < Om0) (h0 : 0 < d0sq)
@@ -149,7 +155,7 @@ theorem discrete_riccati_lower (Om0 d0sq r t δ : K) (hOm0 : 0 < Om0)
     unfold d2; nlinarith
   have hd1 : 0 < d2 d0sq r t := lt_of_lt_of_le hd2 hstep
   have hO1 : 0 < Om Om0 d0sq r t := Om_pos _ _ _ _ hOm0 h0 hd1
-  -- `hO2` is consumed implicitly by the `field_simp` in `h1` below (it
+  -- `hO2` is consumed implicitly in `h1` below (it
   -- clears the `1/Ω(t+δ)` denominator); removing it leaves `h1` unprovable
   have hO2 : 0 < Om Om0 d0sq r (t + δ) := Om_pos _ _ _ _ hOm0 h0 hd2
   have hmono : Om Om0 d0sq r t ≤ Om Om0 d0sq r (t + δ) :=
@@ -162,7 +168,15 @@ theorem discrete_riccati_lower (Om0 d0sq r t δ : K) (hOm0 : 0 < Om0)
     have h1 : (1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + δ))
         * (Om Om0 d0sq r t * Om Om0 d0sq r (t + δ))
         = Om Om0 d0sq r (t + δ) - Om Om0 d0sq r t := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination ((Om Om0 d0sq r (t + δ))^2*(Om Om0 d0sq r t)*(Om Om0 d0sq r (t
+          + δ))⁻¹*(Om Om0 d0sq r t)⁻¹ + (Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r (t + δ))⁻¹ - (Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹ + (Om Om0 d0sq r (t
+          + δ)) - (Om Om0 d0sq r t)) * (mul_inv_cancel₀ hO1.ne')
+          + (-(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹*((Om Om0 d0sq r (t
+          + δ))*(Om Om0 d0sq r t)*(Om Om0 d0sq r t)⁻¹ - (Om Om0 d0sq r (t + δ))
+          + (Om Om0 d0sq r t))) * (mul_inv_cancel₀ hO2.ne')
     calc Om Om0 d0sq r (t + δ) - Om Om0 d0sq r t
         = (1 / Om Om0 d0sq r t - 1 / Om Om0 d0sq r (t + δ))
             * (Om Om0 d0sq r t * Om Om0 d0sq r (t + δ)) := h1.symm
@@ -197,10 +211,12 @@ theorem Om_hits_every_level (Om0 d0sq r M : K) (hOm0 : 0 < Om0)
       _ = d0sq / r := mul_one _
   · unfold Om d2
     have hd : d0sq - r * (d0sq / r * (1 - Om0 / M)) = d0sq * Om0 / M := by
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (d0sq*(Om0*M⁻¹ - r*M*r⁻¹*M⁻¹ + r*r⁻¹ - 1)) * (mul_inv_cancel₀ hr.ne')
+          + (d0sq*r*r⁻¹*(r*r⁻¹ - 1)) * (mul_inv_cancel₀ hMpos.ne')
     rw [hd]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (M) * (mul_inv_cancel₀ hOm0.ne') + (Om0*M*Om0⁻¹) * (mul_inv_cancel₀ h0.ne')
 
 /-!
 ## Γ-robustness of the overlap race (the lock-uniformity caveat)

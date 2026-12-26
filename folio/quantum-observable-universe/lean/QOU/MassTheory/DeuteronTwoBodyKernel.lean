@@ -188,9 +188,15 @@ theorem interfaceFactorR_eq (q t : K) : interfaceFactorR q t = interfaceFactor q
 `f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
 theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  have et : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
   unfold interfaceFactor zD hq QStep.stepTwo
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, one_mul]
+  generalize (2 : K)⁻¹ = t at et ⊢
+  generalize q⁻¹ = v at ev ⊢
+  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
+  linear_combination (-a*q^3) * et + (-2*a*q^3*t + q*t) * ev + (q^2*t*v - t*v) * ea
 
 theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
     L x⁻¹ = -L x := by
@@ -273,13 +279,14 @@ theorem bondL_gap {L : K → K} (hL : IsLogCut L) {q : K}
       L (interfaceFactor q t₁) + L (interfaceFactor q t₂ / interfaceFactor q t₁) := by
     rw [← hL.map_mul_pos hf1pos hq2]
     congr 1
-    field_simp
+    rw [div_eq_mul_inv, mul_left_comm, mul_inv_cancel₀ hf1pos.ne', mul_one]
   have b1 : L (interfaceFactor q t₂ / interfaceFactor q t₁)
       ≤ interfaceFactor q t₂ / interfaceFactor q t₁ - 1 := hL.le_sub_one hq2
   have hA : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
       ≤ L (interfaceFactor q t₁) - L (interfaceFactor q t₂) := by
     have : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
-        = 1 - interfaceFactor q t₂ / interfaceFactor q t₁ := by field_simp
+        = 1 - interfaceFactor q t₂ / interfaceFactor q t₁ := by
+      rw [sub_div, div_self hf1pos.ne']
     rw [this]; linarith
   have hB : (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q
       ≤ (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁ :=
@@ -288,10 +295,11 @@ theorem bondL_gap {L : K → K} (hL : IsLogCut L) {q : K}
   have h1h : 0 < 1 - hq q := by linarith
   have hinv : 0 < 1 / (1 - hq q) := by positivity
   have e2 : L 1 = L (1 - hq q) + L (1 / (1 - hq q)) := by
-    rw [← hL.map_mul_pos h1h hinv]; congr 1; field_simp
+    rw [← hL.map_mul_pos h1h hinv, mul_one_div_cancel h1h.ne']
   have b2 : L (1 / (1 - hq q)) ≤ 1 / (1 - hq q) - 1 := hL.le_sub_one hinv
   have hC : -L (1 - hq q) ≤ hq q / (1 - hq q) := by
-    have : 1 / (1 - hq q) - 1 = hq q / (1 - hq q) := by field_simp; ring
+    have : 1 / (1 - hq q) - 1 = hq q / (1 - hq q) := by
+      rw [div_sub_one h1h.ne', sub_sub_cancel]
     rw [hL.map_one] at e2
     linarith
   have hD : hq q / (1 - hq q) < hq q / zD q :=
@@ -299,7 +307,8 @@ theorem bondL_gap {L : K → K} (hL : IsLogCut L) {q : K}
   have htpos : 0 < t₂ - t₁ := by linarith
   have hE : (t₂ - t₁) * (-L (1 - hq q)) < (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q := by
     rw [hd]
-    have : hq q * (t₂ - t₁) / zD q = (t₂ - t₁) * (hq q / zD q) := by field_simp
+    have : hq q * (t₂ - t₁) / zD q = (t₂ - t₁) * (hq q / zD q) := by
+      simp only [div_eq_mul_inv]; ring
     rw [this]
     calc (t₂ - t₁) * (-L (1 - hq q)) ≤ (t₂ - t₁) * (hq q / (1 - hq q)) :=
           mul_le_mul_of_nonneg_left hC htpos.le
