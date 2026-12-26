@@ -26,7 +26,7 @@ from functools import lru_cache
 import mpmath as mp
 
 import numpy as np
-from scipy.special import erf
+from scipy.special import erf, erfc
 
 MP_DPS = 40
 U64 = 2.0 ** -53
@@ -357,6 +357,9 @@ _LN_FP_CAP = 20000
 # Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile replaces the uniform ladder by
 # the quantiles of the smoothed doublet-counting function (same Gaussian and width as g_tilde) and renormalises G on it.
 _LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+# Stage 24 (PREREGISTRATION_dn2m_stage24_ln_smooth_cutoff.md): DN2M_LN_CUT=smooth weights each level's gap by
+# f = erfc((|xi| - mw d_tilde)/width)/2 (state-dependent gap f Delta) instead of the sharp +-mw window.
+_LN_CUT_S = os.environ.get("DN2M_LN_CUT", "") == "smooth"
 
 
 def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndarray:
@@ -374,9 +377,18 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
     return 0.5 * (lo + hi)
 
 
-def ln_strength_ref(eps_ref: np.ndarray, dbar: np.ndarray) -> np.ndarray:
-    """G from 1/G = 1/2 sum_j 1/sqrt(eps_ref_j^2 + dbar^2) on the reference spectrum (eps_ref relative to lambda)."""
-    return 1.0 / (0.5 * (1.0 / np.sqrt(eps_ref[None, :] ** 2 + dbar[:, None] ** 2)).sum(axis=1))
+def ln_strength_ref(eps_ref: np.ndarray, dbar: np.ndarray, f_ref: np.ndarray | None = None) -> np.ndarray:
+    """G from 1/G = 1/2 sum_j 1/sqrt(eps_ref_j^2 + dbar^2) on the reference spectrum (eps_ref relative to lambda).
+    Stage 24: with weights f_ref, 1/G = 1/2 sum_j f_j^2/sqrt(eps_ref_j^2 + f_j^2 dbar^2)."""
+    if f_ref is None:
+        return 1.0 / (0.5 * (1.0 / np.sqrt(eps_ref[None, :] ** 2 + dbar[:, None] ** 2)).sum(axis=1))
+    fd2 = (f_ref[None, :] * dbar[:, None]) ** 2
+    return 1.0 / (0.5 * (f_ref[None, :] ** 2 / np.sqrt(eps_ref[None, :] ** 2 + fd2)).sum(axis=1))
+
+
+def ln_cut_weights(xi: np.ndarray, cut: float, width: float) -> np.ndarray:
+    """Stage 24 smooth cutoff f(xi) = erfc((|xi| - cut)/width)/2."""
+    return 0.5 * erfc((np.abs(xi) - cut) / width)
 
 
 def ln_strength(eps_all: np.ndarray, ef_mid: np.ndarray, width: float, dbar: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -389,9 +401,12 @@ def ln_strength(eps_all: np.ndarray, ef_mid: np.ndarray, width: float, dbar: np.
     return 1.0 / inv_g, d_t
 
 
-def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray, dbar: np.ndarray) -> dict[str, np.ndarray]:
-    """Production's discrete-window LN (10 damped outer steps, 24 bisections at step 0, 4 Newton steps)."""
+def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray, dbar: np.ndarray,
+                f_w: np.ndarray | None = None) -> dict[str, np.ndarray]:
+    """Production's discrete-window LN (10 damped outer steps, 24 bisections at step 0, 4 Newton steps).
+    Stage 24: f_w (b, k) gives each level a gap f Delta."""
     b, k = eps_w.shape
+    fw = np.ones((b, k)) if f_w is None else f_w
     floor = dbar * 1e-6
     delta = dbar.copy()
     lam2 = g / 8.0
@@ -409,14 +424,14 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
             for _ in range(24):
                 mid = 0.5 * (lo + hi)
                 d_e = te - mid[:, None]
-                n_sum = (1.0 - d_e / np.sqrt(d_e ** 2 + delta[:, None] ** 2)).sum(axis=1)
+                n_sum = (1.0 - d_e / np.sqrt(d_e ** 2 + (fw * delta[:, None]) ** 2)).sum(axis=1)
                 below = n_sum < target
                 lo = np.where(below, mid, lo)
                 hi = np.where(below, hi, mid)
             lam1 = 0.5 * (lo + hi)
         for _ in range(4):
             d_e = te - lam1[:, None]
-            d2 = delta[:, None] ** 2
+            d2 = (fw * delta[:, None]) ** 2
             ek = np.sqrt(d_e ** 2 + d2)
             n_sum = (1.0 - d_e / ek).sum(axis=1)
             dn = (d2 / ek ** 3).sum(axis=1)
@@ -424,12 +439,12 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
             step = np.clip((target - n_sum) / np.where(ok, dn, 1.0), -4.0 * dbar, 4.0 * dbar)
             lam1 = lam1 + np.where(ok, step, 0.0)
         d_e = te - lam1[:, None]
-        ek = np.sqrt(d_e ** 2 + delta[:, None] ** 2)
+        ek = np.sqrt(d_e ** 2 + (fw * delta[:, None]) ** 2)
         v2 = 0.5 * (1.0 - d_e / ek)
         u2 = 0.5 * (1.0 + d_e / ek)
-        uv = delta[:, None] / (2.0 * ek)
+        uv = fw * delta[:, None] / (2.0 * ek)
         u2v2 = u2 * v2
-        uv_sum = uv.sum(axis=1)
+        uv_sum = (fw * uv).sum(axis=1)
         s2 = u2v2.sum(axis=1)
         s4 = (u2v2 * u2v2).sum(axis=1)
         s1 = (u2 * uv).sum(axis=1)
@@ -455,7 +470,7 @@ def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray
 
 
 def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndarray,
-               eps_ref: np.ndarray | None = None) -> dict[str, np.ndarray]:
+               eps_ref: np.ndarray | None = None, f_ref: np.ndarray | None = None) -> dict[str, np.ndarray]:
     """Production's uniform Strutinsky ladder LN (8 damped steps) at spacing d_t; adds its correlation energy.
     Stage 22: eps_ref (k reference energies relative to lambda) replaces the ladder when given."""
     b = d_t.shape[0]
@@ -463,6 +478,7 @@ def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndar
         eps = (np.arange(k) - n_occ + 0.5)[None, :] * d_t[:, None]
     else:
         eps = np.broadcast_to(eps_ref, (b, k)).copy()
+    fr = np.ones((b, k)) if f_ref is None else np.broadcast_to(f_ref, (b, k))
     dc = dbar.copy()
     l2 = g / 8.0
     v2 = np.zeros((b, k))
@@ -472,12 +488,12 @@ def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndar
         te = eps + 4.0 * l2[:, None] * v2
         l1 = 0.5 * (te[:, n_occ - 1] + te[:, n_occ])
         d_e = te - l1[:, None]
-        ek = np.sqrt(d_e ** 2 + dc[:, None] ** 2)
+        ek = np.sqrt(d_e ** 2 + (fr * dc[:, None]) ** 2)
         v2 = 0.5 * (1.0 - d_e / ek)
         u2 = 0.5 * (1.0 + d_e / ek)
-        uv = dc[:, None] / (2.0 * ek)
+        uv = fr * dc[:, None] / (2.0 * ek)
         u2v2 = u2 * v2
-        uvs = uv.sum(axis=1)
+        uvs = (fr * uv).sum(axis=1)
         s2 = u2v2.sum(axis=1)
         s4 = (u2v2 * u2v2).sum(axis=1)
         s1 = (u2 * uv).sum(axis=1)
@@ -515,20 +531,34 @@ def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray
         # clipped at the ends, as production's spherical table does; rows are grouped by particle number.
         out = {k_: np.zeros(m_even.shape) for k_ in ("dP", "e_corr", "e_corr_unif", "resid", "delta", "G", "resid_l2")}
         out["steps"] = np.zeros(m_even.shape, dtype=int)
-        q_lv = ln_quantile_levels(e, min(e.shape[0], int(jf_all.max()) + _LN_MW), width) if _LN_REF_Q else None
+        q_lv = (ln_quantile_levels(e, e.shape[0] if _LN_CUT_S else min(e.shape[0], int(jf_all.max()) + _LN_MW), width)
+                if _LN_REF_Q else None)
         for m_val in np.unique(m_even):
             sel = m_even == m_val
             jf = int(m_val) // 2
             lo, hi = max(0, jf - _LN_MW), min(e.shape[0], jf + _LN_MW)
+            ef0 = 0.5 * (e[jf - 1] + e[jf])
+            f_w = f_ref = None
+            if _LN_CUT_S:
+                # Stage 24: every level within cut + 5 width of either spectrum's Fermi midpoint, same index range.
+                _, d_t0 = ln_strength(e, np.array([ef0]), width, dbar[sel][:1])
+                cut = _LN_MW * float(d_t0[0])
+                qf = 0.5 * (q_lv[jf - 1] + q_lv[jf])
+                inside = (np.abs(e - ef0) < cut + 5.0 * width) | (np.abs(q_lv - qf) < cut + 5.0 * width)
+                idx = np.nonzero(inside)[0]
+                lo, hi = int(idx.min()), int(idx.max()) + 1
             eps_w = np.broadcast_to(e[lo:hi], (int(sel.sum()), hi - lo)).copy()
-            ef_mid = np.full(int(sel.sum()), 0.5 * (e[jf - 1] + e[jf]))
+            ef_mid = np.full(int(sel.sum()), ef0)
             g, d_t = ln_strength(e, ef_mid, width, dbar[sel])
             eps_ref = None
             if _LN_REF_Q:
                 eps_ref = q_lv[lo:hi] - 0.5 * (q_lv[jf - 1] + q_lv[jf])
-                g = ln_strength_ref(eps_ref, dbar[sel])
-            dis = ln_discrete(eps_w, jf - lo, ef_mid, g, dbar[sel])
-            uni = ln_uniform(d_t, hi - lo, jf - lo, g, dbar[sel], eps_ref)
+                if _LN_CUT_S:
+                    f_w = np.broadcast_to(ln_cut_weights(e[lo:hi] - ef0, cut, width), eps_w.shape).copy()
+                    f_ref = ln_cut_weights(eps_ref, cut, width)
+                g = ln_strength_ref(eps_ref, dbar[sel], f_ref)
+            dis = ln_discrete(eps_w, jf - lo, ef_mid, g, dbar[sel], f_w)
+            uni = ln_uniform(d_t, hi - lo, jf - lo, g, dbar[sel], eps_ref, f_ref)
             out["dP"][sel] = -(dis["e_corr"] - uni["e_corr"])
             out["e_corr"][sel], out["e_corr_unif"][sel] = dis["e_corr"], uni["e_corr"]
             out["resid"][sel], out["delta"][sel], out["G"][sel] = dis["resid"], dis["delta"], g
