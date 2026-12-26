@@ -14,7 +14,9 @@ Simultaneously, Pati–Salam leptoquark exchange $X_\mu$ at $M_{4C} = M_Z(q_0^2 
 
 ### Rare Flavour-Changing Neutral-Current Golden Modes
 
-Evaluating the top-loop Inami–Lim functions at the zero-fit top mass and Bring-curve CKM matrix locks four ultra-clean rare branching ratios for LHCb, Belle II, NA62, and KOTO (all strictly minimal-flavour-violating, with zero new tree-level FCNC parameters):
+The top-loop Inami–Lim functions, evaluated at the derived top mass and with the Bring-curve CKM matrix, fix the short-distance part of four rare branching ratios for LHCb, Belle II, NA62, and KOTO. All four are strictly minimal-flavour-violating, with no new tree-level FCNC parameter.
+
+The rates also use measured inputs, so they are not predictions from $q_0$ alone. Both $B \to \mu^+\mu^-$ rates take the measured $B_s$, $B_d$ and muon masses, the $B_s$ and $B_d$ lifetimes and the $B_s$ width difference \cite{pdg2024}, and their decay constants are normalised with measured meson masses. Both $K \to \pi\nu\bar\nu$ rates take the hadronic factors $\kappa_+$ and $\kappa_L$ of \cite{mescia-smith2007}, which are extracted from measured $K_{\ell 3}$ decays. The table lists the resulting rates:
 
 | Rare Decay Golden Mode | Stage 3A (Ribbon-Framed) | Stage 3B (Asymmetric Hecke) | Falsification Threshold |
 |---|---|---|---|
