@@ -1294,8 +1294,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
-   "field-class": 8,
-   "field-tactic": 1
+   "field-class": 8
   },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
    "field-class": 7
@@ -1326,8 +1325,7 @@
    "field-class": 4
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
    "field-class": 1
@@ -1337,12 +1335,10 @@
    "field-tactic": 7
   },
   "QOU/Nuclear/DFrameRungOnePhase.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/DecayConjectures.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/DecayLadderConventionDPositivity.lean": {
    "field-class": 1,
@@ -1392,11 +1388,10 @@
   },
   "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": {
    "field-class": 1,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "QOU/Nuclear/HydrogenCaptureFactor.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 2
   },
   "QOU/Nuclear/HydrogenFlavourSplit.lean": {
    "field-class": 1,
@@ -1410,15 +1405,14 @@
    "field-tactic": 9
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "QOU/Nuclear/LadderPhaseFromWeights.lean": {
    "field-class": 1
   },
   "QOU/Nuclear/LadderPhaseMirrorCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
    "field-class": 1
