@@ -31,3 +31,5 @@ character ratio. No scored value uses the theorem.
 
 2026-12-26: proved (`fulman_theorem_1_2`, `kerov_clt_rate`), rebased onto main 5eab06f5c2, repository checks running. The pull
 request needs a new owner answer, because the window for proof-only pull requests ended on 2026-12-24 at 15:59 UTC.
+
+2026-12-26: PR #20235 open on main f29045c232, all checks clean, labelled ready-to-merge (owner card 22:12Z, 'Open this one only').
