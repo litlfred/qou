@@ -116,10 +116,17 @@ theorem exists_chart_sign {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
 
 /-! ### Small charts -/
 
-/-- **Small charts onto `ℝ³` around an interior point.** -/
-theorem exists_smoothChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior (range I)) {O : Set M}
-    (hO : O ∈ 𝓝 x₀) :
-    ∃ k : OpenPartialHomeomorph M R3, SmoothChart I k ∧ x₀ ∈ k.source ∧ k.source ⊆ O := by
+variable (I) in
+/-- The chart `k` lies in the domain of the chart at `x₀`, and differs from it by a `C²` map. -/
+structure InChart (k : OpenPartialHomeomorph M R3) (x₀ : M) : Prop where
+  mem : ∀ z, k.symm z ∈ (extChartAt I x₀).source
+  smooth : ContDiff ℝ 2 fun z => extChartAt I x₀ (k.symm z)
+  nhds : ∀ z, (extChartAt I x₀).target ∈ 𝓝 (extChartAt I x₀ (k.symm z))
+
+/-- Small charts onto `ℝ³` around an interior point, inside the chart at the point. -/
+theorem exists_inChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior (range I)) {O : Set M}
+    (hO : O ∈ 𝓝 x₀) : ∃ k : OpenPartialHomeomorph M R3,
+      SmoothChart I k ∧ x₀ ∈ k.source ∧ k.source ⊆ O ∧ InChart I k x₀ := by
   haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (one_le_two.trans two_le_infty)
   let φ := extChartAt I x₀
   have h1 : φ.target ∩ φ.symm ⁻¹' O ∈ 𝓝 (φ x₀) := by
@@ -169,9 +176,25 @@ theorem exists_smoothChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior 
       open_target := isOpen_univ
       continuousOn_toFun := hsm.continuousOn
       continuousOn_invFun := hinv.continuous.continuousOn }
-  refine ⟨k, ⟨rfl, hsm, hinv⟩, ⟨mem_extChartAt_source x₀, Metric.mem_ball_self hr⟩, fun x hx => ?_⟩
-  have h5 := (hrO hx.2).2
-  rwa [mem_preimage, φ.left_inv hx.1] at h5
+  refine ⟨k, ⟨rfl, hsm, hinv⟩, ⟨mem_extChartAt_source x₀, Metric.mem_ball_self hr⟩, fun x hx => ?_,
+    fun z => φ.map_target (hrO (hBm _)).1, ?_, fun z => ?_⟩
+  · have h5 := (hrO hx.2).2
+    rwa [mem_preimage, φ.left_inv hx.1] at h5
+  · have h6 : (fun z => φ (k.symm z)) = fun z => B (toR3.symm z) := funext fun z =>
+      φ.right_inv (hrO (hBm _)).1
+    change ContDiff ℝ 2 fun z => φ (k.symm z)
+    rw [h6]
+    exact OpenPartialHomeomorph.contDiff_univBall.comp toR3.symm.contDiff
+  · change φ.target ∈ 𝓝 (φ (φ.symm (B (toR3.symm z))))
+    rw [φ.right_inv (hrO (hBm _)).1]
+    exact mem_of_superset (Metric.isOpen_ball.mem_nhds (hBm _)) fun u hu => (hrO hu).1
+
+/-- **Small charts onto `ℝ³` around an interior point.** -/
+theorem exists_smoothChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior (range I)) {O : Set M}
+    (hO : O ∈ 𝓝 x₀) :
+    ∃ k : OpenPartialHomeomorph M R3, SmoothChart I k ∧ x₀ ∈ k.source ∧ k.source ⊆ O := by
+  obtain ⟨k, h1, h2, h3, -⟩ := exists_inChart hx hO
+  exact ⟨k, h1, h2, h3⟩
 
 end
 
