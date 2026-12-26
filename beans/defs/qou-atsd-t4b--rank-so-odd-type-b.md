@@ -47,3 +47,11 @@ Compact SU (branch claude/t4-compact-su): L⊗su(V)≅sl(V) for quadratic L/K, r
 SU(V); rational compact SU(3) over Q(i) (colour group). Lie side of maximal tori: regular Engel subalgebras are
 Cartan, abelian under IsKilling (MathlibExt/LieRegularCartanAbelian). Still open: Cartan's criterion
 (semisimple char 0 => Killing non-degenerate), group side of maximal K-tori, compact Sp/SO forms.
+Dec 26 evening: compact SO(2m), SO(2m+1), Sp(m) via quadratic Galois descent (QuadraticDescentLie) -> PR #20241.
+Cartan's criterion (char 0: trivial radical => IsKilling; Mathlib issue #10068) in MathlibExt/CartanCriterion,
+plus exists_abelian_cartan without IsKilling -> PR #20252. Remaining open item, out of reach: the group side
+of maximal K-tori for general reductive G. It needs (1) algebraic groups as group schemes with Lie algebras
+(Mathlib has neither), (2) K-tori and their character modules (Grothendieck: a torus splits over a finite
+separable extension, dimension = absolute rank), and (3) existence of a maximal K-torus defined over K
+(Grothendieck's theorem, via regular elements of Lie G and the centralizer being a torus). Each concrete
+family (split classical, SL1(D) quaternions, compact SU/SO/Sp) is instead done by exhibiting the torus.
