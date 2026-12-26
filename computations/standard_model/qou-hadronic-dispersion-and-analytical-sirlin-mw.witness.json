@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T16:18:58.234834+00:00",
-  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "computedAt": "2026-12-25T17:37:11.228526+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "sympy_all_four_stage_t2_and_dispersion_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 14,
   "computation": "qou-hadronic-dispersion-and-analytical-sirlin-mw",
   "scriptFile": "qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py",
-  "scriptHash": "3c2443c6962e",
+  "scriptHash": "43ab72ac8120",
   "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -81,7 +81,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/qou_hadronic_dispersion_and_analytical_sirlin_mw_probe.py"
   },
-  "description": "Strangler Drain F22 — First-principles QOU SVZ-VMD + running-QCD Delta_alpha_had^(5)_QOU(M_Z^2), 1/alpha(M_Z)^QOU, and analytical Sirlin M_W^QOU without external dispersion or polynomial fits (110/85-dps)",
+  "description": "Strangler Drain F22 — First-principles QOU SVZ-VMD + running-QCD Delta_alpha_had^(5)_QOU(M_Z^2), 1/alpha(M_Z), and analytical Sirlin M_W without external dispersion or polynomial fits (110/85-dps); uses measured PDG M_Z (M_Z_anchor of the qcd-running witness; row F22, External input)",
   "data": {
     "protocol": {
       "strangler_gap_addressed": "F22",
@@ -92,6 +92,7 @@
       "selected": "none",
       "uses_external_hadronic_vp_input": false,
       "uses_published_mw_polynomial_fit": false,
+      "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness; row F22, External input)",
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUHadronicDispersionAndAnalyticalSirlinMW.lean"
     },
     "symbolic_verification": {

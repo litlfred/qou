@@ -1,0 +1,5 @@
+*Part 1.* The constant term is $\gamma_0(a) = 1$. The product formula is the divided-power axiom $\gamma_n(a + b) = \sum_{i + j = n} \gamma_i(a)\gamma_j(b)$, read coefficient by coefficient. The derivative formula is the axiom $\gamma_1(a)\gamma_{n}(a) = (n + 1)\gamma_{n+1}(a)$ with $\gamma_1(a) = a$.
+
+*Part 2.* Writing $\exp h = \sum e_n t^n$, the equation $(\exp h)' = h'\exp h$ reads $(n + 1)e_{n+1} = \sum_{i + j = n} (i + 1)h_{i+1}e_j$. With $e_0 = 1$ and $n + 1$ a unit, this determines every $e_{n+1}$ from the earlier ones. So $\exp h$ exists and is unique. Both $\log(\exp h)$ and $h$ have constant term $0$, and their derivatives are $(\exp h)'(\exp h)^{-1} = h'$ and $h'$. So they are equal. Next, $\log$ is injective on series with constant term $1$: if $\log f = \log g$ then $(fg^{-1})' = fg^{-1}(f'f^{-1} - g'g^{-1}) = 0$, so $fg^{-1}$ is constant, equal to $1$. Since $\log(\exp(\log f)) = \log f$, injectivity gives $\exp(\log f) = f$. Finally, $\log$ is a homomorphism, so its inverse $\exp$ is one too.
+
+*Part 3.* Both $\exp(at)$ and $\exp_\gamma(at)$ have constant term $1$ and satisfy $E' = aE$. By the uniqueness in part 2 they are equal.

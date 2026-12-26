@@ -140,14 +140,26 @@ braid relation for arbitrary `λ`. -/
 theorem genA_genB_braid (hs : a₁ + a₂ - c ≠ 0) (hrel : a₃ * (a₁ + a₂ - c) = a₁ * a₂) :
     genA c a₁ a₂ a₃ * genB c a₁ a₂ a₃ * genA c a₁ a₂ a₃
       = genB c a₁ a₂ a₃ * genA c a₁ a₂ a₃ * genB c a₁ a₂ a₃ := by
-  have ha₃ : a₃ = a₁ * a₂ / (a₁ + a₂ - c) := by
-    rw [eq_div_iff hs]
-    exact hrel
-  subst ha₃
+  -- Every entry of `ABA - BAB` is a polynomial multiple of `a₃ (a₁ + a₂ - c) - a₁ a₂`, so the
+  -- identity holds without dividing by `a₁ + a₂ - c` (`hs` is not needed).
+  clear hs
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [genA, genB, Matrix.mul_apply, Fin.sum_univ_six, Matrix.of_apply] <;>
-    norm_num <;> field_simp <;> ring
+    norm_num <;>
+    first
+      | ring1
+      | linear_combination 1 * hrel
+      | linear_combination -1 * hrel
+      | linear_combination (-a₃^2 + a₃*c + 1) * hrel
+      | linear_combination (a₃^2 - a₃*c - 1) * hrel
+      | linear_combination (-a₂^2 + a₂*c + 1) * hrel
+      | linear_combination (a₂^2 - a₂*c - 1) * hrel
+      | linear_combination (-a₁^2 + a₁*c + 1) * hrel
+      | linear_combination (a₁^2 - a₁*c - 1) * hrel
+      | linear_combination (a₁ + a₃ - c) * hrel
+      | linear_combination (-a₂ - a₃ + c) * hrel
+      | linear_combination (a₂ - a₁) * hrel
 
 /-- **The Hecke quadratic relation on the orbit** for `ρ(σ_i)`.  Unlike the braid this is
 pair-local — it needs no relation among the parameters, and indeed holds for *every* `c`,

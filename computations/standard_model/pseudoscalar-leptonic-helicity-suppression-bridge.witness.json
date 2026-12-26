@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:45:59.906036+00:00",
-  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "computedAt": "2026-12-25T17:42:43.815054+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -135,7 +135,7 @@
   "durationMs": 14,
   "computation": "pseudoscalar-leptonic-helicity-suppression-bridge",
   "scriptFile": "pseudoscalar_leptonic_helicity_suppression_probe.py",
-  "scriptHash": "df6cf586f2d1",
+  "scriptHash": "010170cf5e8f",
   "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -147,14 +147,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -162,18 +159,19 @@
     ],
     "reproduce": "python3 -u computations/standard_model/pseudoscalar_leptonic_helicity_suppression_probe.py"
   },
-  "description": "115/85-dps certified flint.arb/acb proton-pinned zero-fit witness for Gap #9 Wave-21: purely leptonic pseudoscalar meson decays P^- -> l^- nubar across all 6 flavors (pi, K, D, D_s, B, B_c) using pure-QOU decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, Laguerre Cornell F_Bc), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, first-principles MS93 QED locks, and flavor-monotonic LFU ladders.",
+  "description": "115/85-dps certified flint.arb/acb proton-pinned witness for Gap #9 Wave-21: purely leptonic pseudoscalar meson decays P^- -> l^- nubar across all 6 flavors (pi, K, D, D_s, B, B_c) using decay constants (ChPT f_pi/f_K, Cloudy-Bag F_D/F_Ds/F_B, Laguerre Cornell F_Bc), exact chiral helicity maximum at m_l^2 = M_P^2 / 3, first-principles MS93 QED locks, and flavor-monotonic LFU ladders. Measured inputs (tier-1 remedy #30): the measured PDG M_B, M_D and M_Ds set Lambda-bar and the HQET-normalised F_D, F_Ds, F_B (row F23, External input); these F_P are not pure-QOU.",
   "parameters": {
     "q0_proton_80dps": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
     "working_dps": 115,
     "arb_dps": 115,
     "output_dps": 85,
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the measured PDG M_B, M_D and M_Ds set Lambda-bar and the HQET-normalised F_D, F_Ds, F_B (row F23, External input); these F_P are not pure-QOU."
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-21 (Strangler F23 Part 4 Pure-QOU 6-Flavor F_P Upgrade)",
+      "wave": "Gap #9 Wave-21 (Strangler F23 Part 4 6-Flavor F_P Upgrade; F_D, F_Ds, F_B HQET-normalised with PDG meson masses, F23 External input)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,

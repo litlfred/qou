@@ -186,7 +186,8 @@ theorem pairOnly_quark_lepton_not_carried (q : R) (hq : q ≠ 0) (hh : q - q⁻�
     crossingR q * diagonal (quadVec 0 0 β (1 / 3) (-1)) ≠
       diagonal (quadVec 0 0 β (-1) (1 / 3)) * crossingR q := by
   rw [Ne, pairOnly_carry_iff q hq]
-  have h4 : (1 / 3 : R) - -1 = 2 * 2 / 3 := by field_simp; ring
+  have h4 : (1 / 3 : R) - -1 = 2 * 2 / 3 := by
+    linear_combination (-1 : R) * mul_inv_cancel₀ h3
   rw [h4]
   exact mul_ne_zero hh (mul_ne_zero (mul_ne_zero h2 hβ) (div_ne_zero (mul_ne_zero h2 h2) h3))
 
@@ -199,7 +200,7 @@ theorem lepton_self_weight_forced (q : R) (hq : q ≠ 0) (hh : q - q⁻¹ ≠ 0)
     αℓ = 2 * β / 3 := by
   have h := (quad_carry_iff q hq 0 αℓ β (1 / 3) (-1)).mp hcarry
   have h' := (mul_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hh)).resolve_left h2
-  have h3' : (3 : R) * (1 / 3) = 1 := by field_simp
+  have h3' : (3 : R) * (1 / 3) = 1 := by rw [one_div]; exact mul_inv_cancel₀ h3
   have key : (2 : R) * (αℓ * 3 - 2 * β) = 0 := by linear_combination (3 : R) * h' + β * h3'
   have k2 := (mul_eq_zero.mp key).resolve_left h2
   rw [eq_div_iff h3]
@@ -209,7 +210,8 @@ theorem lepton_self_weight_forced (q : R) (hq : q ≠ 0) (hh : q - q⁻¹ ≠ 0)
 theorem lepton_completion_carried (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) (β : R) :
     crossingR q * diagonal (quadVec 0 (2 * β / 3) β (1 / 3) (-1)) =
       diagonal (quadVec (2 * β / 3) 0 β (-1) (1 / 3)) * crossingR q :=
-  (quad_carry_iff q hq 0 (2 * β / 3) β (1 / 3) (-1)).mpr (by field_simp; ring)
+  (quad_carry_iff q hq 0 (2 * β / 3) β (1 / 3) (-1)).mpr
+    (by linear_combination (q - q⁻¹) * 2 * β * mul_inv_cancel₀ h3)
 
 /-- A doublet strand braided by the same `Ř` but with charge `0` on both states, next to a strand
 with charge `T³ + y/2`: the single charge cannot be carried for `h ≠ 0`, `char R ≠ 2`. -/
@@ -270,8 +272,14 @@ theorem sq_div_y (T y : R) (h2 : (2 : R) ≠ 0) (hT : (2 * T) ^ 2 = 1) (hy : y �
   have h4 : (4 : R) ≠ 0 := by
     have : (4 : R) = 2 * 2 := by norm_num
     rw [this]; exact mul_ne_zero h2 h2
-  field_simp
-  linear_combination (4 : R) * hT
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*T^2*2⁻¹*y⁻¹ - T^2*y⁻¹
+      + 16*T*y*2⁻¹^2*y⁻¹*4⁻¹ - 4*T*y*2⁻¹^2*y⁻¹ - 2*T*y*2⁻¹*y⁻¹ + 2*T*2⁻¹ + T
+      + 8*y^2*2⁻¹^3*y⁻¹*4⁻¹ - 2*y^2*2⁻¹^3*y⁻¹ + 4*y^2*2⁻¹^2*y⁻¹*4⁻¹ - y^2*2⁻¹^2*y⁻¹ + 2*y*2⁻¹*4⁻¹
+      + y*4⁻¹ + 2*2⁻¹*y⁻¹*4⁻¹ + y⁻¹*4⁻¹) * (mul_inv_cancel₀ h2) + (4*2⁻¹^2*y⁻¹*4⁻¹) * hT
+      + (4*2⁻¹^2*(4*T^2*y⁻¹*4⁻¹ - T^2*y⁻¹ + 8*T*y*2⁻¹*y⁻¹*4⁻¹ - 2*T*y*2⁻¹*y⁻¹ + T
+      + 4*y^2*2⁻¹^2*y⁻¹*4⁻¹ - y^2*2⁻¹^2*y⁻¹ + y*4⁻¹)) * (mul_inv_cancel₀ hy)
+      + (-4*y*2⁻¹^2*y⁻¹*(T^2*y⁻¹ + 2*T*y*2⁻¹*y⁻¹ - T + y^2*2⁻¹^2*y⁻¹)) * (mul_inv_cancel₀ h4)
 
 /-- Per-state value of the carried family on four strands. -/
 def natVal (β κ : R) (Q y : Fin 4 → R) : R :=
@@ -298,8 +306,8 @@ theorem connected_zero_of_scalar {n : Type*} [Fintype n] [DecidableEq n] (c : R)
         trace (c • (1 : Matrix n n R)) / (Fintype.card n : R) * trace X = 0 := by
   rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_one,
     smul_eq_mul, smul_eq_mul]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-c*X.trace) * (mul_inv_cancel₀ hd)
 
 /-- Charges and hypercharges of `n ⊗ ν = (u, d, d) ⊗ ν` and `p ⊗ e⁻ = (u, u, d) ⊗ e⁻`. -/
 def Qnnu : Fin 4 → R := ![2 / 3, -1 / 3, -1 / 3, 0]
@@ -310,9 +318,10 @@ def Ysm : Fin 4 → R := ![1 / 3, 1 / 3, 1 / 3, -1]
 theorem natural_beta_split_zero (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) (β κ : R) :
     natVal β κ Qnnu Ysm - natVal β κ Qpe Ysm = 0 := by
   simp only [natVal, Qnnu, Qpe, Ysm, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
-  field_simp
-  ring
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    div_eq_mul_inv, one_mul, inv_inv, inv_neg, inv_one]
+  linear_combination (-(β * (2 : R)⁻¹ * (3 * (3 : R)⁻¹ - 1)) - κ * (3 * (3 : R)⁻¹ + 1)) *
+    mul_inv_cancel₀ h3
 
 /-- Pair sum on four strands. -/
 def pairSum (Q : Fin 4 → R) : R :=
@@ -324,15 +333,23 @@ theorem pairOnly_beta_split (h3 : (3 : R) ≠ 0) :
       pairSum (Qnnu : Fin 4 → R) - pairSum Qpe = 2 / 3 := by
   simp only [pairSum, Qnnu, Qpe, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+  have e := mul_inv_cancel₀ h3
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (-(3 : R)⁻¹) * e
+  · linear_combination (-1 : R) * e
+  · linear_combination (-(3 : R)⁻¹) * e
 
 /-- **Nucleon recovery.** With equal hypercharges `y ≠ 0` and `κ = −βy/2`, the carried family is
 `β·(Q₁Q₂ + Q₁Q₃ + Q₂Q₃)`: the ruled all-pairs insertion. -/
 theorem natural_family_nucleon (β y Q₁ Q₂ Q₃ : R) (h2 : (2 : R) ≠ 0) (hy : y ≠ 0) :
     β / 2 * (Q₁ + Q₂ + Q₃) ^ 2 + (-(β * y) / 2) * (Q₁ ^ 2 / y + Q₂ ^ 2 / y + Q₃ ^ 2 / y) =
       β * (Q₁ * Q₂ + Q₁ * Q₃ + Q₂ * Q₃) := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (β*(y*Q₁^2*2⁻¹*y⁻¹ + 2*y*Q₁*Q₂*2⁻¹*y⁻¹ + 2*y*Q₁*Q₃*2⁻¹*y⁻¹
+      + y*Q₂^2*2⁻¹*y⁻¹ + 2*y*Q₂*Q₃*2⁻¹*y⁻¹ + y*Q₃^2*2⁻¹*y⁻¹ - Q₁^2*2⁻¹ - 2*Q₁*Q₂*2⁻¹
+      + Q₁*Q₂ - 2*Q₁*Q₃*2⁻¹ + Q₁*Q₃ - Q₂^2*2⁻¹ - 2*Q₂*Q₃*2⁻¹
+      + Q₂*Q₃ - Q₃^2*2⁻¹)) * (mul_inv_cancel₀ h2) + (-2*β*2⁻¹*(Q₁^2*2⁻¹ + 2*Q₁*Q₂*2⁻¹ - Q₁*Q₂
+      + 2*Q₁*Q₃*2⁻¹ - Q₁*Q₃ + Q₂^2*2⁻¹ + 2*Q₂*Q₃*2⁻¹ - Q₂*Q₃ + Q₃^2*2⁻¹)) * (mul_inv_cancel₀ hy)
 
 /-- **Lepton completion.** The same `κ = −β·y_q/2` with a lepton strand (`y_q = 1/3`, `y_ℓ = −1`) is
 the all-pairs sum (quark–lepton pairs included) plus `(2/3)·β·Q_ℓ²`. -/
@@ -340,8 +357,10 @@ theorem natural_family_lepton (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) (β Q₁
     natVal β (-(β * (1 / 3)) / 2) ![Q₁, Q₂, Q₃, ℓ] Ysm =
       β * pairSum ![Q₁, Q₂, Q₃, ℓ] + 2 * β / 3 * ℓ ^ 2 := by
   simp only [natVal, pairSum, Ysm, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
-  field_simp
-  ring
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
+    div_eq_mul_inv, one_mul, inv_inv, inv_neg, inv_one]
+  linear_combination (-(β * (2 : R)⁻¹ * (Q₁ ^ 2 + Q₂ ^ 2 + Q₃ ^ 2 + ℓ ^ 2))) * mul_inv_cancel₀ h3 +
+    (2 * β * (3 : R)⁻¹ * ℓ ^ 2 + β * (Q₁ * Q₂ + Q₁ * Q₃ + Q₂ * Q₃ + Q₁ * ℓ + Q₂ * ℓ + Q₃ * ℓ)) *
+      mul_inv_cancel₀ h2
 
 end QOU.QBeta.LeptonTwoTermStokesCovariance

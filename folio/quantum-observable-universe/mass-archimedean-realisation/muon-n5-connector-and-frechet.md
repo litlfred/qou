@@ -7,7 +7,7 @@ $$
 (\sigma_0^2)^{-1}(\beta_\mu\beta_e^{-1})^3\sigma_0^2 &= W_{\mathrm{Bor}}, \qquad \beta_\tau\beta_\mu^{-1} = \sigma_0^2.
 \end{aligned}
 $$
-2. *Division-free first-order jet Fréchet Jacobian and four-strand Markov boundary trace.* For any elements $dq, M_\mu, dM_\mu, V_{4_1}, C_p, C_p', K_{12}, dK_{12}, r_{pe}, z \in R$ satisfying the first-order jet carrier equation $\bigl((q, dq) - 1\bigr)^2(M_\mu, dM_\mu) = (q, dq)^2(V_{4_1}, 0)$, the first-order jet calibration equation $(M_\mu, dM_\mu)(C_p, C_p'\,dq) - (K_{12}, dK_{12}) = (r_{pe}, 0)$, and the four-strand canonical :refterm[Hecke normal form]{#hecke-normal-form} ([Hecke normal form in $H_n(q)$](#def:hecke-normal-form)) weight relation $z(q^2 + 1) = q^3$ \cite{rozansky1995,rozansky1997}, one has $M_\mu C_p = r_{pe} + K_{12}$, $h^2 + 4 = (q + q^{-1})^2$, and
+2. *Division-free first-order jet Fréchet Jacobian and four-strand Markov boundary trace.* For any elements $dq, M_\mu, dM_\mu, V_{4_1}, C_p, C_p', K_{12}, dK_{12}, r_{pe}, z \in R$ satisfying the first-order jet carrier equation $\bigl((q, dq) - 1\bigr)^2(M_\mu, dM_\mu) = (q, dq)^2(V_{4_1}, 0)$, the first-order jet calibration equation $(M_\mu, dM_\mu)(C_p, C_p'\,dq) - (K_{12}, dK_{12}) = (r_{pe}, 0)$, and the four-strand canonical :refterm[Hecke normal form]{#hecke-normal-form} ([Hecke normal form in $H_n(q)$](#def:hecke-normal-form)) weight relation $z(q^2 + 1) = q^3$ \cite{jones1987,wenzl1988}, one has $M_\mu C_p = r_{pe} + K_{12}$, $h^2 + 4 = (q + q^{-1})^2$, and
 $$
 \begin{aligned}
 q(q - 1)\,dM_\mu &= -2 M_\mu\,dq, \\

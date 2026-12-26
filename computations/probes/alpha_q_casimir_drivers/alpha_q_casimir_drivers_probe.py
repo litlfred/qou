@@ -1,6 +1,6 @@
 """Which nuclides drive the alpha-Q rise under the R3 Casimir replacement. Preregistration beside this file.
 Exact Fractions only. Isospin functions copied verbatim from PR 13722 (su4_casimir_cusp_replacement_probe.py). Nothing wired; zero fit."""
-import json, os
+import json, os, sys
 from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 rat = lambda x: F(str(x))
@@ -106,6 +106,12 @@ for (A, Z) in ak:
     nm = near(A, Z) or near(A - 4, Z - 2)
     small = (per.get(A, (0, 0, 0, 0))[3] < 6) or (per.get(A - 4, (0, 0, 0, 0))[3] < 6)
     T.append(dict(A=A, Z=Z, s0=s0, d=d, e0=e0, e3=e3, w=e3 - e0, qe=qe, near=nm, small=small))
+# Preregistration 2026-12-25 (FCC site-sum Coulomb rerun): structural reproduction checks R1, R2.
+sys.path[:0] = [os.path.join(ROOT, "computations"), os.path.join(ROOT, "computations", "substrate")]
+from coulomb_energy import coulomb_energy_mev
+used = sorted({k for (A, Z) in ak for k in ((A, Z), (A - 4, Z - 2)) if k[0] >= 5})
+r1_bad = [k for k in used if rows[k].get("E_C_corpus_MeV") is None or dec(F(str(coulomb_energy_mev(k[1], k[0]))), 6) != dec(rat(rows[k]["E_C_corpus_MeV"]), 6)]
+R1 = not r1_bad; R2 = len(ak) == 1477
 n = len(T); med0 = median([t["e0"] for t in T]); med3 = median([t["e3"] for t in T])
 repro = (dec(med0, 3) == "1.020") and (dec(med3, 4) == "1.2515")  # amended: the preregistered "1.252" was a rounding slip, see Amendment 1
 pos = sorted([t["w"] for t in T if t["w"] > 0], reverse=True); tot = sum(pos)
@@ -136,9 +142,17 @@ out = dict(n=n, baseline_median=dec(med0, 5), R3_median=dec(med3, 5), reproducti
            bands=bands, top15_worsened=topl)
 out["A3_holds"] = abs(rho_dA) > 0.3
 out["A3_spearman_d_vs_A"] = f"{float(rho_dA):.4f}" if False else str(rho_dA)[:8]
+out["fcc_rerun_R1_table_on_production_coulomb"] = R1
+out["fcc_rerun_R1_rows_checked"] = len(used)
+out["fcc_rerun_R1_mismatches"] = [list(k) for k in r1_bad[:20]]
+out["fcc_rerun_R2_n_equals_1477"] = R2
+out["mass_table_provenance"] = {k: w.get(k) for k in ("scriptHash", "commitSha", "computedAt")}
 out["corpus_object_explains_sign_falsified"] = not (out["A3_holds"] or out["A4_systematic"] or out["A5_holds"])
 print(json.dumps(out, indent=1))
 from qou_substrate.witness import atomic_write_json, q0_stamped
-atomic_write_json(os.path.join(HERE, "alpha-q-casimir-drivers.witness.json"),
-    dict(q0_stamped(dict(description="Diagnostic: nuclides driving the alpha-Q rise under R3; exact rationals; nothing wired.", allPassed=bool(repro), checks=dict(reproduction=bool(repro)), data=out), "proton"),
+# 2026-12-25: the old witness (old ball Coulomb) is kept; this run writes the FCC site-sum rerun witness.
+atomic_write_json(os.path.join(HERE, "alpha-q-casimir-drivers-fcc.witness.json"),
+    dict(q0_stamped(dict(description="Diagnostic: nuclides driving the alpha-Q rise under R3, rerun on the FCC site-sum production Coulomb (PREREGISTRATION.md, Preregistration 2026-12-25); exact rationals; nothing wired.",
+                         preregistration="computations/probes/alpha_q_casimir_drivers/PREREGISTRATION.md (Preregistration 2026-12-25, FCC site-sum Coulomb rerun)",
+                         allPassed=bool(R1 and R2), checks=dict(R1_table_on_production_coulomb=bool(R1), R2_n_equals_1477=bool(R2), old_numeric_reproduction_2026_12_12=bool(repro)), data=out), "proton"),
          q0AnchorReason="takes q_0-derived B_pred_MeV from mass-table-comprehensive.witness.json, computed at the proton pin q_at(95); reads no q_0 of its own"))

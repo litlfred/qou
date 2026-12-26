@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/integral-shuffle-character-trivial",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/integral-shuffle-character-trivial"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa373304786e",
+          "ts": "1cb54875887f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:12:38.730374Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Items 1-3 agree with lean/QOU/LiftingDescent/ShuffleDividedPowers.lean: shufflePow:99 is u^[k] (a-prefix of v-shuffles), sum_shuffleEval_shufflePow:109 is u sh u^[k] = (k+1)u^[k+1] tested against every S, IsShuffleGroupLike.pow_eq:135 is S(u)^k = k!<S,u^[k]>, eq_zero_of_int:163 (lean.ref) is item 3; IsShuffleGroupLike (ChenMultiplicativeIntegralBridge.lean:333) = S([])=1 and <S,u sh v> = S(u)S(v), as in the .md. Failures: (a) the closing sentence 'The exponential of a nonzero Lie series always has denominators' is a further claim (needs Ree's theorem, exp of a Lie series is group-like) with no proof, no Lean and no citation -> standing rule case (3); (b) minor drift: the proof of part 3 uses |n|^k/k! -> 0, the Lean uses a prime p > |n| (p | p! | n^p forces p | n, int_eq_zero_of_factorial_dvd_pow:152)."
+      }
+    ]
+  }
+}

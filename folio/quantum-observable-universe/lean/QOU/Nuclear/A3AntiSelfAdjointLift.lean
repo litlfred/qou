@@ -185,8 +185,16 @@ theorem amplitude_surjective {R : Type*} [Field R] (A B D Csa r : R)
   refine ⟨(evenFaceCorrection A (crossTerm B Csa D) - r) * A * D * B⁻¹, ?_⟩
   rw [factor_affine_in_amplitude A B D Csa _]
   unfold evenFaceCorrection crossTerm
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (-A^3*B*D^2*A⁻¹^3*B⁻¹*D⁻¹^2 + A^3*B*D*A⁻¹^3*B⁻¹*D⁻¹
+      + A^2*B*D^2*r*A⁻¹^2*B⁻¹*D⁻¹^2 - A^2*B*D*r*A⁻¹^2*B⁻¹*D⁻¹
+      + A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A^2*A⁻¹^2 - A*B^2*D*Csa*A⁻¹^2*B⁻¹*D⁻¹^2 - A*B*D*r*A⁻¹*B⁻¹*D⁻¹
+      + A*B*Csa*A⁻¹^2*D⁻¹ + A*r*A⁻¹ - A*A⁻¹ + B*Csa*A⁻¹*D⁻¹ + r) * (mul_inv_cancel₀ hA)
+      + (-A^2*A⁻¹^2*(A^2*B*D^2*A⁻¹^2*B⁻¹*D⁻¹^2 - A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A*B*D^2*r*A⁻¹*B⁻¹*D⁻¹^2
+      + A*B*D*r*A⁻¹*B⁻¹*D⁻¹ + A*A⁻¹ - B*Csa*A⁻¹*D⁻¹ - r)) * (mul_inv_cancel₀ hB)
+      + (A^2*B*A⁻¹^2*B⁻¹*(A^2*B*D*A⁻¹^2*B⁻¹*D⁻¹ - A*B*D*r*A⁻¹*B⁻¹*D⁻¹ - A*D*A⁻¹*D⁻¹ - A*A⁻¹
+      + B*Csa*A⁻¹*D⁻¹ + D*r*D⁻¹ + r)) * (mul_inv_cancel₀ hD)
 
 /-! ### Part 4 — the amplitude is UNIQUE: the lift has exactly one real DOF. -/
 

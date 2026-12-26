@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""85-dps proton-pinned zero-fit probe: Stage-T2 3x3 skew-Cayley electroweak unitarity,
+"""85-dps proton-pinned probe: Stage-T2 3x3 skew-Cayley electroweak unitarity,
 correlated (V_ud^*, g_A^*, Delta_R^V, delta_RC^lambda, Delta B_e(Z)) evaluation on superallowed
 0+ -> 0+ Ft^* and free-neutron tau_n^*, and self-contained two-coupling projective
 Georgi-Quinn-Weinberg running (Wave-4 Phase 1A: qou-w4e2, RT-02 & RT-03).
@@ -20,6 +20,11 @@ Strict precision and anti-fit invariants (REQ-GLOBAL-01..06, NO FITTING, EXCEPT 
     (pure UV-to-IR) and Route-B (QOU-derived IR alpha_EM(M_Z; q_0) eliminating alpha_U) projective
     running while strictly separating MS-bar sin^2 theta_W(M_Z) from on-shell 1 - M_W^2 / M_Z^2, and
     evaluates correlated (V_ud^*, g_A^*, Delta_R^V, delta_RC^lambda) on both Ft^* and tau_n^* (RT-03).
+
+External input (tier-1 remedy #18, owner ruling 2026-12-25): tau_n^* uses the literature
+Wilkinson (1982) neutron phase-space factor f_C = 1.6887, which is built on the measured
+Delta m_np (row F25, External input). Ft^* does not use f_C. (Delta_R^V here is computed in this
+probe from the q_0-derived M_Z, not read from the PDG-anchored inner-RC witness.)
 """
 
 from __future__ import annotations
@@ -994,7 +999,8 @@ def main() -> int:
             output_dir=out_dir,
         )
         wb.set_description(
-            "85-dps proton-pinned zero-fit witness for Wave-4 Phase 1A (qou-w4e2, RT-02 & RT-03): "
+            "85-dps proton-pinned witness for Wave-4 Phase 1A (qou-w4e2, RT-02 & RT-03); tau_n^* uses the "
+            "literature Wilkinson 1982 f_C (measured Delta m_np, row F25 External input; tier-1 remedy #18): "
             "full 3x3 rational skew-Cayley CKM unitarity (|V_ud^*| = 0.974365 [+0.065%], "
             "|V_us^*| = 0.224920 [+0.272%, +0.72 sigma], |V_cb^*| = 0.042660 [+1.09%], "
             "|V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0057%, +0.24 sigma) "

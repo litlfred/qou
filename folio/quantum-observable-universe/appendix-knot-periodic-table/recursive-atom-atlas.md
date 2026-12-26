@@ -1,4 +1,4 @@
-**Atlas (recursive, $q_0$-indexed).**
+**:defterm[Atlas]{#recursive-atom-atlas} (recursive, $q_0$-indexed).**
 *Each confined particle or atom is identified by the Markov-equivalence class of the closure $\widehat{T_w}$ of its canonical Hecke element:*
 
 $$

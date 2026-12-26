@@ -1,0 +1,251 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:20:09.178064+00:00",
+  "commitSha": "aa75aae7740d38d09dad5eef007fcc6176bd0db1",
+  "assertions": [
+    {
+      "name": "sympy_all_22_stage_t2_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of Theorems 1-6 (22/22)"
+    },
+    {
+      "name": "dual_flint_vs_mpmath_max_relative_diff",
+      "computed": "3.93425510079e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "400-bit python-flint (arb) vs 115-dps mpmath across pure-q_0 H_2 decoupling and Palatini xi benchmarks"
+    },
+    {
+      "name": "h2_rung_k2_exceeds_16_MZ_and_d8_strictly_below_d6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: M_{H2}^{(2)} / M_Z = s_0^(-2) > 16 (18.545) and (v/M_2)^4 < (v/M_2)^2"
+    },
+    {
+      "name": "h2_1loop_custodial_signs_dkV_neg_and_dklam_pos",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 1-2: exact SOS c_HBox^1L < 0 (Delta_kappa_V < 0) and CW 1-loop Delta_kappa_lambda > 0 for lam_3 > 0"
+    },
+    {
+      "name": "palatini_vs_metric_kinetic_gap_exact_across_all_4_xi_benchmarks",
+      "computed": "1.05086654201e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Theorems 4-5: Omega^4 (K_Met - K_Pal) = 6 xi_c^2 (phi/M)^2, K_Pal = K_Met at xi=0 and K_Pal < K_Met for xi != 0"
+    },
+    {
+      "name": "higgs_inflation_palatini_6xiH_r_suppression_and_plateau_ceiling",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Theorem 5: exact 6 xi_H r_Pal = r_Met and strict Einstein-frame plateau bound V_E / V_plateau < 1"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 160,
+  "computation": "f18-n63-h2-decoupling-palatini-xi",
+  "scriptFile": "f18_n63_h2_decoupling_palatini_xi_probe.py",
+  "scriptHash": "12a6c1bb09ef",
+  "scriptCommitSha": "aa75aae7740d38d09dad5eef007fcc6176bd0db1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_n63_h2_decoupling_palatini_xi_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_n63_h2_decoupling_palatini_xi_probe.py"
+  },
+  "description": "Pure Stage-T2 Lean 4 + 115-dps FLINT/mpmath + SymPy F18+N63 heavy doublet H_2 decoupling (Delta_rho, S, T, U, kappa_V, kappa_gamma, kappa_lambda) and N28 curved-q(x) Palatini-vs-Metric xi R |H|^2 bridge (0 measurement pass/fail gates, 0 measured literals in model).",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "measurement_based_pass_fail_gates": 0,
+    "measured_literals_in_model": 0,
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F18N63HeavyDoubletDecouplingAndPalatiniXiBridge.lean",
+    "lean_sha256": "49a5c05ee43a52b1e8751c5c6d2d85248ad6fa2ba042266b93f44de9ed064d95",
+    "precision_config": {
+      "mpmath_work_dps": 115,
+      "flint_prec_bits": 400,
+      "output_dps": 85
+    },
+    "sympy_stage_t2_verification": {
+      "checks": {
+        "thm1_h2_mass_splitting_lock": true,
+        "thm1_1loop_drho_lock": true,
+        "thm1_1loop_ds_lock": true,
+        "thm1_1loop_cHBox_sos_identity": true,
+        "thm2_d6_potential_minimization_Vp_zero": true,
+        "thm2_d6_mass_curvature_mh2_identity": true,
+        "thm2_d6_trilinear_V3_identity": true,
+        "thm2_coleman_weinberg_cubic_coeff_1_over_3": true,
+        "thm2_tree_dklam_identity": true,
+        "thm2_1loop_custodial_dklam_identity": true,
+        "thm3_rung_k2_16_MZ_lt_M2": true,
+        "thm3_rung_k2_256_MZ2_lt_M2_sq": true,
+        "thm4_metric_kinetic_factorization": true,
+        "thm4_palatini_vs_metric_kinetic_gap_6xi2phi2": true,
+        "thm5_conformal_1_6_metric_cancels_phi2": true,
+        "thm5_conformal_1_6_palatini_metric_gap": true,
+        "thm5_spectral_action_1_12_palatini_metric_gap": true,
+        "thm5_higgs_inflation_6_xiH_rPal_eq_rMet": true,
+        "thm5_higgs_inflation_LamPal2_eq_xiH_LamMet2": true,
+        "thm5_einstein_frame_plateau_ceiling_identity": true,
+        "thm6_n32_bar_even_conformal_factor_invariance": true,
+        "thm6_n32_bar_even_kinetic_numerator_invariance": true
+      },
+      "all_zero_defects": true,
+      "count_passed": 22,
+      "count_total": 22
+    },
+    "cross_certification": {
+      "max_flint_vs_mpmath_rel_diff": "3.93425510079317e-115",
+      "max_palatini_metric_gap_res": "1.05086654201351e-116",
+      "higgs_inf_r_ratio_res": "0.0"
+    },
+    "pure_qou_h2_k2_decoupling": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "s0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "MH2_over_MZ": "18.5706740899705997647870989664",
+      "v_over_MH2_sq_at_v_over_MZ_2p7": "0.02113840389005207300211019",
+      "d8_over_d6_suppression_ratio": "0.02113840389005207300211019",
+      "benchmark_A_custodial_lam3_0p5": {
+        "Delta_rho_1L": "0",
+        "Delta_T_1L": "0",
+        "Delta_S_1L": "0",
+        "Delta_U_d6": "0",
+        "Delta_kappa_V_1L": "-5.5775211001298781635e-6",
+        "Delta_kappa_gamma_Hpm": "0.00027100517807759067951",
+        "Delta_kappa_lambda_1L": "4.4620168801039025308e-5"
+      },
+      "benchmark_B_noncustodial_lam3_1_lam4_0p2": {
+        "Delta_rho_1L": "4.4620168801039025308e-7",
+        "Delta_T_1L": "6.1129631257423464672e-5",
+        "Delta_S_1L": "5.6071357802912277813e-5",
+        "Delta_U_d6": "0",
+        "Delta_kappa_V_1L": "-2.7218302968633805438e-5",
+        "Delta_kappa_gamma_Hpm": "0.00054201035615518135903",
+        "Delta_kappa_lambda_1L": "0.00035696135040831220247"
+      }
+    },
+    "palatini_vs_metric_xi_curvature": {
+      "phi_over_M_sq_benchmark": "1/4",
+      "benchmarks": {
+        "minimal_0": {
+          "xic": "0",
+          "Omega_sq": "1.00000000000000000000000000000",
+          "K_Palatini": "1.00000000000000000000000000000",
+          "K_Metric": "1.00000000000000000000000000000",
+          "K_gap_residual": "0"
+        },
+        "spectral_action_1_12": {
+          "xic": "0.0833333333333",
+          "Omega_sq": "0.979166666666666666666666666667",
+          "K_Palatini": "1.02127659574468085106382978723",
+          "K_Metric": "1.03214124038026256224535989135",
+          "K_gap_residual": "0e-119"
+        },
+        "conformal_1_6": {
+          "xic": "0.166666666667",
+          "Omega_sq": "0.958333333333333333333333333333",
+          "K_Palatini": "1.04347826086956521739130434783",
+          "K_Metric": "1.08884688090737240075614366730",
+          "K_gap_residual": "0e-119"
+        },
+        "higgs_inf_neg100": {
+          "xic": "-100.000000000",
+          "Omega_sq": "26.0000000000000000000000000000",
+          "K_Palatini": "0.0384615384615384615384615384615",
+          "K_Metric": "22.2278106508875739644970414201",
+          "K_gap_residual": "0e-115"
+        }
+      },
+      "higgs_inflation_at_N55_xiH10000": {
+        "r_Metric": "0.003966942148760330578512397",
+        "r_Palatini": "6.611570247933884297520661e-8",
+        "r_Metric_over_r_Palatini": "60000",
+        "Lambda_Pal_over_Lambda_Met": "100.00000000000000000",
+        "V_E_over_V_plateau_at_x_0p01": "0.9802960494069208901088129"
+      }
+    },
+    "honest_f18_n63_verdict": {
+      "status": "OPEN (fake_retirements = 0)",
+      "h2_decoupling_summary": "At QOU's k = 2 rung M_{H2}^{(2)} / M_Z = 18.571 (~1.693 TeV), exact tree-level oblique zeros and 1-loop custodial protection keep |Delta T| ~ 6.1e-5, |Delta S| ~ 5.6e-5, |Delta kappa_V| ~ 2.7e-5, |Delta kappa_gamma| ~ 5.4e-4, and |Delta kappa_lambda| ~ 3.6e-4 — clearing LHC Run 2/3 and sitting far inside HL-LHC projections.",
+      "palatini_xi_summary": "On N28's central-metric Palatini branch, Weyl rescaling g_E = Omega^2 g_J eliminates the +6 xi_c^2 phi^2 / (M^2 Omega^4) Metric kinetic shift (K_Pal < K_Met strictly for every xi_c != 0, phi != 0), preserves N32 bar-evenness (xi(q) = xi_0 + xi_2 h^2), breaks the Metric conformal cancellation at xi_c = 1/6, raises the Higgs-inflation unitarity cutoff by sqrt(xi_H), and suppresses r_Pal = r_Met / (6 xi_H).",
+      "open_residual_core": [
+        "Dynamical origin of the two-scale ratio M_{H2}^{(2)} / v (N63 Obstruction 1)",
+        "Non-perturbative curved-q(x) Palatini spectral-action matching fixing xi_0 (flat-space degenerate at R = 0)"
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Published experimental limits and HL-LHC projections below are strictly diagnostic comparison targets; zero measured literals enter any model calculation and zero measurement-based pass/fail gates appear in this witness (#19239 Section 4).",
+      "references": {
+        "PDG_2024_EWPO": {
+          "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "S_oblique": "-0.04",
+          "S_unc": "0.10",
+          "T_oblique": "0.01",
+          "T_unc": "0.12",
+          "U_oblique": "-0.01",
+          "U_unc": "0.09"
+        },
+        "LHC_Run2_Higgs": {
+          "citation": "ATLAS Collaboration, Nature 607, 52 (2022); CMS Collaboration, Nature 607, 60 (2022)",
+          "kappa_V_unc_approx": "0.03",
+          "kappa_gamma_unc_approx": "0.06",
+          "kappa_lambda_95CL_approx": "-1.2_to_6.5"
+        },
+        "HL_LHC_Yellow_Report_2019": {
+          "citation": "M. Cepeda et al., CERN Yellow Rep. Monogr. 7, 221 (2019), arXiv:1902.00134",
+          "kappa_V_proj_unc": "0.015",
+          "kappa_gamma_proj_unc": "0.018",
+          "kappa_lambda_proj_unc": "0.50"
+        },
+        "BICEP_Keck_2021_Planck_2018": {
+          "citation": "P. A. R. Ade et al. (BICEP/Keck), PRL 127, 151301 (2021); Planck Collaboration, A&A 641, A10 (2020)",
+          "r_upper_95CL": "0.036"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

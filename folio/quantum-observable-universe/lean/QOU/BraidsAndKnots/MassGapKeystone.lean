@@ -95,8 +95,10 @@ theorem massGapBound_div_hbarSq {q : ℝ} (h0 : q ≠ 0) (h1 : q ≠ 1) :
     massGapBound q / ((q - 1) / q) ^ 2 = q * (q - 1) * (q + 1) / 2 := by
   have hq1 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
   unfold massGapBound minCrossingEnergy
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*2⁻¹*(q - 1)*(q^3*(q - 1)⁻¹^2 - q^2*(q - 1)⁻¹^2 - q
+      - 1)) * (mul_inv_cancel₀ h0) + (q^2*q⁻¹*2⁻¹*(q - 1)*(q + 1)*(q*(q - 1)⁻¹ - (q - 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ hq1)
 
 /-! ## Step 2 — the ε³ lemma (exact forms at `q = 1 + ε`) -/
 
@@ -111,8 +113,8 @@ theorem massGapBound_div_hbarSq {q : ℝ} (h0 : q ≠ 0) (h1 : q ≠ 1) :
 theorem massGapBound_one_add_eps (ε : ℝ) (hm : (1 : ℝ) + ε ≠ 0) :
     massGapBound (1 + ε) = ε ^ 3 * (2 + ε) / (2 * (1 + ε)) := by
   unfold massGapBound minCrossingEnergy
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-ε^2*2⁻¹*(ε + 1)) * (mul_inv_cancel₀ hm)
 
 /-- **ε³ lemma, physical-units form (exact cubic).** At `q = 1 + ε`,
     with `ℏ_q = (q−1)/q = ε/(1+ε)`:
@@ -152,16 +154,18 @@ theorem massGapBound_one_add_eps_bounds {ε : ℝ} (h0 : 0 < ε) :
   · -- lower bound: the difference is exactly ε³ / (2(1+ε)) ≥ 0
     have key : ε ^ 3 * (2 + ε) / (2 * (1 + ε)) - ε ^ 3 / 2
         = ε ^ 3 / (2 * (1 + ε)) := by
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (ε^3*2⁻¹) * (mul_inv_cancel₀ (right_ne_zero_of_mul hden.ne'))
     have hpos : 0 ≤ ε ^ 3 / (2 * (1 + ε)) :=
       le_of_lt (div_pos (pow_pos h0 3) hden)
     linarith
   · -- upper bound: the difference is exactly ε⁴ / (2(1+ε)) ≥ 0
     have key : ε ^ 3 - ε ^ 3 * (2 + ε) / (2 * (1 + ε))
         = ε ^ 4 / (2 * (1 + ε)) := by
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-ε^3*(1 + ε)⁻¹*(ε
+          + 1)) * (mul_inv_cancel₀ (left_ne_zero_of_mul hden.ne'))
+          + (-ε^3) * (mul_inv_cancel₀ (right_ne_zero_of_mul hden.ne'))
     have hpos : 0 ≤ ε ^ 4 / (2 * (1 + ε)) :=
       le_of_lt (div_pos (pow_pos h0 4) hden)
     linarith

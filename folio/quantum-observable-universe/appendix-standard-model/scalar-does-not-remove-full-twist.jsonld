@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-scalar-does-not-remove-full-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:scalar-does-not-remove-full-twist",
+  "kind": "proposition",
+  "title": "A framing scalar does not remove the full twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-scalar-does-not-remove-full-twist"
+  ],
+  "tags": [
+    "standard-model",
+    "neutrinos",
+    "majorana",
+    "full-twist",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist",
+  "text": "scalar-does-not-remove-full-twist.md",
+  "provenance": "authored"
+}

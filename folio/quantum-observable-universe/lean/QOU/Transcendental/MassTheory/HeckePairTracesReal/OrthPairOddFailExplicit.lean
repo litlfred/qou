@@ -18,7 +18,7 @@ include hq
 
 theorem orth_pair_odd_fail_explicit {k : ℕ} (he : Even k)
     (hk : QOU.Mass.PairOddBound.pairThreshold ((q - q⁻¹) ^ 2) < k) :
-    Matrix.trace (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
+    LinearMap.trace ℝ _ (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
   rw [orth_trace_eq q hq]; exact hecke_pair_odd_fail_explicit q hq he hk
 
 end Orth

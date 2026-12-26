@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "calegari2005",
+  "type": "article",
+  "title": "Irrationality of certain p-adic periods for small p",
+  "author": [
+    {
+      "family": "Calegari",
+      "given": "Frank"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "note": "arXiv:math/0408214, submitted 16 Aug 2004. Published in International Mathematics Research Notices (2005); journal volume and pages not verified here.",
+  "URL": "https://arxiv.org/abs/math/0408214"
+}

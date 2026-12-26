@@ -85,8 +85,8 @@ theorem core_meets_sep_at_tOverlap (hr : 0 < r) (hν : 0 < ν) :
       = sepSq d0sq r (tOverlap d0sq a0sq r ν) := by
   unfold coreSq sepSq tOverlap
   have hden : r + 4 * ν ≠ 0 := by nlinarith
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-a0sq + d0sq) * (mul_inv_cancel₀ hden)
 
 /-- **Positive separation at overlap**: the cutoff engages while the
     pair is still separated — `d²(t_ov) > 0`.  (Explicitly,

@@ -223,4 +223,80 @@ theorem chi21_beta_mirror :
   rw [h0, h1]
   exact trace_beta_mirror q qi q_mul_qi
 
+/-! ## Not faithful at a root of unity with `[2]_q` a unit
+
+The generic parameter matters. Over any commutative ring `K` with `q qi = 1`, the generator
+`σᵢ` satisfies `σᵢ² = (q − qi)σᵢ + 1`, with "eigenvalues" `q` and `−qi`. Multiplying out gives
+`(q + qi) σᵢᵐ = (qᵐ − (−qi)ᵐ) σᵢ + (q (−qi)ᵐ + qi qᵐ)` (`σ_pow_mul`). So if `qᵐ = 1`,
+`(−qi)ᵐ = 1` (for instance `m` even) and `q + qi = [2]_q` is a unit, then `σᵢᵐ = 1`,
+and `σ₀ᵐ`, a braid of exponent sum `m ≠ 0`, lies in the kernel of `B₃ → H₃(q)ˣ`
+(`heckeK_not_injective`).
+
+The argument needs `[2]_q` to be a unit: at `q² = −1` (that is `[2]_q = 0`) the two
+eigenvalues coincide and `(σᵢ − q)² = −[2]_q σᵢ + (1 + q²) = 0`, a unipotent rather than a
+finite-order generator. That case is left out here. -/
+
+section RootOfUnity
+
+variable {K : Type*} [CommRing K] (qK qiK : K)
+
+/-- The Hecke representation `B₃ → H₃(q)ˣ` over any commutative ring. -/
+noncomputable def heckeK (hK : qK * qiK = 1) : BraidGroup 2 →* (QOU.SchurWeyl.Hecke K qK qiK 2)ˣ :=
+  PresentedGroup.toGroup (rels := braidRelators 2)
+    (f := fun i => QOU.SchurWeyl.Hecke.σUnit K qK qiK 2 hK i) (by
+      rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
+      · exfalso; have := i.isLt; have := j.isLt; omega
+      · have hi : i = 0 := by ext; have := i.isLt; simp at h ⊢; omega
+        subst hi
+        simp only [map_mul, map_inv, FreeGroup.lift_apply_of, mul_inv_eq_one]
+        apply Units.ext
+        simpa [QOU.SchurWeyl.Hecke.σUnit] using
+          QOU.SchurWeyl.Hecke.σ_braid K qK qiK 2 0 (by decide))
+
+/-- `(q + qi) σᵢᵐ = (qᵐ − (−qi)ᵐ) σᵢ + (q (−qi)ᵐ + qi qᵐ)`. -/
+theorem σ_pow_mul (hK : qK * qiK = 1) (i : Fin 2) (m : ℕ) :
+    (qK + qiK) • QOU.SchurWeyl.Hecke.σ K qK qiK 2 i ^ m =
+      (qK ^ m - (-qiK) ^ m) • QOU.SchurWeyl.Hecke.σ K qK qiK 2 i +
+        (qK * (-qiK) ^ m + qiK * qK ^ m) • (1 : QOU.SchurWeyl.Hecke K qK qiK 2) := by
+  have hq := QOU.SchurWeyl.Hecke.σ_quadratic_qou K qK qiK 2 hK i
+  induction m with
+  | zero => simp only [pow_zero, sub_self, zero_smul, zero_add, mul_one]
+  | succ m ih =>
+    rw [pow_succ, ← smul_mul_assoc, ih, add_mul, smul_mul_assoc, hq, smul_mul_assoc, one_mul,
+      smul_add, smul_smul]
+    have e1 : (qK ^ m - (-qiK) ^ m) * (qK - qiK) + (qK * (-qiK) ^ m + qiK * qK ^ m) =
+        qK ^ (m + 1) - (-qiK) ^ (m + 1) := by
+      ring
+    have e2 : qK ^ m - (-qiK) ^ m = qK * (-qiK) ^ (m + 1) + qiK * qK ^ (m + 1) := by
+      linear_combination (-(qK ^ m - (-qiK) ^ m)) * hK
+    rw [← e1, ← e2]
+    simp only [add_smul]
+    abel
+
+/-- **At a root of unity with `q + qi` a unit, every generator has finite order.** -/
+theorem σ_pow_eq_one (hK : qK * qiK = 1) (hu : IsUnit (qK + qiK)) (i : Fin 2) (m : ℕ) (hm : qK ^ m = 1)
+    (hm' : (-qiK) ^ m = 1) : QOU.SchurWeyl.Hecke.σ K qK qiK 2 i ^ m = 1 := by
+  have h := σ_pow_mul qK qiK hK i m
+  rw [hm, hm', sub_self, zero_smul, zero_add, mul_one, mul_one] at h
+  exact hu.smul_left_cancel.mp h
+
+/-- **`B₃ → H₃(q)ˣ` is not injective at a root of unity with `q + qi` a unit:** for `m ≥ 1`
+with `qᵐ = (−qi)ᵐ = 1`, the braid `σ₀ᵐ ≠ 1` maps to `1`. -/
+theorem heckeK_not_injective (hK : qK * qiK = 1) (hu : IsUnit (qK + qiK)) (m : ℕ) (hm0 : 0 < m) (hm : qK ^ m = 1)
+    (hm' : (-qiK) ^ m = 1) : ¬ Function.Injective (heckeK qK qiK hK) := by
+  intro hinj
+  have h1 : heckeK qK qiK hK (σ 0 ^ m) = 1 := by
+    apply Units.ext
+    have hs : heckeK qK qiK hK (σ 0) = QOU.SchurWeyl.Hecke.σUnit K qK qiK 2 hK 0 :=
+      PresentedGroup.toGroup.of _
+    rw [map_pow, hs, Units.val_pow_eq_pow_val, Units.val_one]
+    exact σ_pow_eq_one qK qiK hK hu 0 m hm hm'
+  have h2 : σ (0 : Fin 2) ^ m = 1 := hinj (h1.trans (map_one _).symm)
+  have h3 := congrArg (fun g => Multiplicative.toAdd (exponentSum 2 g)) h2
+  simp only [map_pow, exponentSum_σ, map_one, toAdd_pow, toAdd_ofAdd, toAdd_one] at h3
+  simp at h3
+  omega
+
+end RootOfUnity
+
 end QOU.StandardModel.GaugeHeckeBraidThree

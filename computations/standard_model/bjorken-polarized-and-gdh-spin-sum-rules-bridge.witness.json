@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T04:16:49.271970+00:00",
-  "commitSha": "28ed224ba9111866dc54ee1fb764dcbf3054a117",
+  "computedAt": "2026-12-25T18:00:16.185648+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 73,
+  "durationMs": 14,
   "computation": "bjorken-polarized-and-gdh-spin-sum-rules-bridge",
   "scriptFile": "bjorken_polarized_and_gdh_spin_sum_rules_probe.py",
-  "scriptHash": "c4a7addcf93c",
-  "scriptCommitSha": "28ed224ba9111866dc54ee1fb764dcbf3054a117",
+  "scriptHash": "81b4e7246842",
+  "scriptCommitSha": "43aa4185b8abf04e177d10f42c8aabfa2307a84e",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -74,7 +74,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -87,6 +87,9 @@
     ],
     "reproduce": "python3 -u computations/standard_model/bjorken_polarized_and_gdh_spin_sum_rules_probe.py"
   },
+  "caveats": [
+    "Measured inputs: uses measured asymptotic Gamma_1^p (DIS) and CODATA kappa_p, kappa_n in the Burkert-Ioffe G_BI arms; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "fitted_parameters": 0,
   "selected": "none",
@@ -97,7 +100,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "3.98553902580458284806464e-103",
     "max_gdh_ratio_rel_residual": "0",
-    "elapsed_ms": 454
+    "elapsed_ms": 150
   },
   "sympy_stage_t2_defects": {
     "gdh_alpha_free_ratio_defect": "0",

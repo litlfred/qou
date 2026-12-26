@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-4: Zero-Fit Superallowed 0+ -> 0+ Nuclear Ft Master Constant,
+Gap #9 Wave-4: Superallowed 0+ -> 0+ Nuclear Ft Master Constant,
 First-Row CKM Unitarity & Solar pp-Fusion S_11(0) Bridge Probe.
+
+Measured inputs (tier-1 remedy #24, owner ruling 2026-12-25): the published solar S_11(0)
+arm `pathway_A1_PDG_gA_KB_Lambda_Stage3A` uses the measured AME2020 deuteron binding B_d, the
+measured PDG g_A = 1.2754 and the literature Kamionkowski-Bahcall Lambda^2 = 7.05; the
+Bargmann-Levinger arms also use the measured a_pp, r_pp and rho_t (rows F25/F30, External input).
+S_11 is therefore not zero-fit.
 
 Unifies five merged zero-fit QOU electroweak and nuclear closures at 115/85-dps
 precision (`python-flint` Arb balls + `mpmath` scoped `workdps`, zero raw
@@ -647,7 +653,7 @@ def main() -> None:
                 g_A_pdg,
                 dRV_wein,
                 Lambda_sq_KB,
-                "Pathway A1 Delta m_np + custodial G_F + Stage 3A V_ud + Weinberg ln3 dRV + PDG g_A + KB Lambda^2=7.05",
+                "Published arm; uses measured AME B_d, PDG g_A and literature KB Lambda^2=7.05 (F25/F30 External input): Pathway A1 Delta m_np + custodial G_F + Stage 3A V_ud + Weinberg ln3 dRV + PDG g_A + KB Lambda^2=7.05",
             ),
             "pathway_A1_PDG_gA_BL_NLO_Stage3A": pack_S11(
                 "pathway_A1_PDG_gA_BL_NLO_Stage3A",
@@ -834,9 +840,10 @@ def main() -> None:
             output_dir=REPO_ROOT / "computations" / "standard_model",
         )
         wb.set_description(
-            "Zero-fit superallowed 0+ -> 0+ nuclear Ft master constant, first-row CKM "
+            "Superallowed 0+ -> 0+ nuclear Ft master constant, first-row CKM "
             "unitarity (Cabibbo Angle Anomaly), solar pp-fusion S_11(0) bridge, and "
-            "weak-coupling-free Ft * S_11(0) master cancellation certified at 115/85-dps."
+            "weak-coupling-free Ft * S_11(0) master cancellation certified at 115/85-dps; "
+            "published S_11 arm pathway_A1_PDG_gA_KB_Lambda_Stage3A uses AME2020 B_d, PDG g_A = 1.2754 and the literature Kamionkowski-Bahcall Lambda^2 = 7.05; the BL arms also use measured a_pp, r_pp, rho_t (rows F25/F30, External input; tier-1 remedy #24)."
         )
         wb.set_output_dps(OUT_DPS)
         wb.add_parameter("q0_proton_80dps", fmt(q0_proton, 80))
@@ -846,6 +853,7 @@ def main() -> None:
         wb.add_parameter("g_A_cloudy_bag_borromean_m3", fmt(g_A_cloudy_bag, 15))
         wb.add_parameter("fitted_parameters", 0)
         wb.add_parameter("selected", "none")
+        wb.add_parameter("measured_inputs", "published S_11 arm pathway_A1_PDG_gA_KB_Lambda_Stage3A uses AME2020 B_d, PDG g_A = 1.2754 and the literature Kamionkowski-Bahcall Lambda^2 = 7.05; the BL arms also use measured a_pp, r_pp, rho_t (rows F25/F30, External input; tier-1 remedy #24)")
 
         # Assertions (string-encoded for zero float64, drained qou-t0rf convention)
         wb.add_assertion(

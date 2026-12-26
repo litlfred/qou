@@ -13,4 +13,4 @@ and $x$ admits a lift if and only if $\kappa(x) = 0$.
 
 This is the categorical form of the gerbe central-extension obstruction of Yekutieli \cite{yekutieli2010}; one adopts the name *Quantum Lifting Condition* to emphasise its role in specialising the categorical :refterm[aether]{#aether}.
 
-For central extensions of groups the condition holds, with both directions proved; for central extensions of gerbes on sites it holds, with the class in Čech cohomology of a covering, under local-lift and descent hypotheses, by Yekutieli's Theorem 4.17 ([the group and gerbe cases](#rem:yekutieli-lifting-condition-cases)).
+For central extensions of groups the condition holds, with both directions proved; for central extensions of gerbes on sites it holds, with the class in Čech cohomology of a covering, under local-lift, descent and local-comparison hypotheses, by Yekutieli's Theorem 4.17 ([the group and gerbe cases](#rem:yekutieli-lifting-condition-cases)).

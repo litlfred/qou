@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Strangler Drain F25 (Part 1) — First-Principles QOU Inner Weak Radiative Correction
-delta_rv^QOU (Zero External Dispersion, Zero Published Fit).
+delta_rv (No External Dispersion, No Published Fit).
+
+Measured input (tier-1 remedy #10, owner ruling 2026-12-25): the measured PDG M_Z = 91.1876 GeV
+(`M_Z_anchor_GeV_85dps` of the qcd-running witness) enters log(M_Z/m_p), the alpha running and
+alpha_s(M_W), so Delta_R^V is not a pure-QOU number (row F25, External input; F22 M_Z). The
+witness key `M_Z_QOU_GeV` is kept only as a read alias for existing consumers; it holds the
+PDG M_Z, written also under the honest key `M_Z_anchor_measured_GeV`.
 
 Replaces external dispersive inner-radiative-correction inputs (Seng, Gorchtein, Patel &
 Ramsey-Musolf 2018) with a 100% closed-form first-principles derivation from QOU's own
-certified zero-fit constants (`alpha(0)`, `M_W^Planch`, `M_Z`, `m_rho_ksrf`, Weinberg sum rule
+certified constants plus the measured PDG M_Z (`alpha(0)`, `M_W^Planch`, `M_Z` (PDG), `m_rho_ksrf`, Weinberg sum rule
 `m_a1 = sqrt(2) * m_rho_ksrf`, `s0_SVZ`, `alpha_s(M_Z)^QOU`, `m_p`, `g_A^QOU`, `mu_S^QOU`):
 
   1. Exact universal short-distance electroweak logarithm (Sirlin 1978 charge-averaging law
@@ -559,7 +565,8 @@ def main() -> None:
     ).set_description(
         "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation "
         "+ Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak "
-        "radiative correction delta_rv^QOU without external dispersion inputs (110/85-dps)"
+        "radiative correction delta_rv without external dispersion inputs (110/85-dps); uses measured "
+        "PDG M_Z (M_Z_anchor of the qcd-running witness; row F25 External input, tier-1 remedy #10)"
     )
 
     wb.add_assertion(
@@ -614,6 +621,7 @@ def main() -> None:
             "fitted_parameters": 0,
             "selected": "none",
             "uses_external_dispersive_delta_rv": False,
+            "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness)",
             "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUInnerRadiativeDeltaRV.lean",
         },
         "symbolic_verification": sympy_defects,
@@ -621,7 +629,12 @@ def main() -> None:
             "alpha_inv_0_QOU": fmt_arb(arb(1) / alpha0),
             "alpha_inv_MZ_QOU": fmt_arb(arb(1) / a_MZ),
             "M_W_plancherel_QOU_GeV": fmt_arb(M_W),
-            "M_Z_QOU_GeV": fmt_arb(M_Z),
+            "M_Z_QOU_GeV": fmt_arb(M_Z),  # misnamed alias kept for existing consumers; PDG M_Z
+            "M_Z_anchor_measured_GeV": fmt_arb(M_Z),
+            "M_Z_key_note": (
+                "M_Z_QOU_GeV is a legacy alias: the value is the measured PDG M_Z anchor, not a QOU "
+                "prediction (tier-1 remedy #10, 2026-12-25); read M_Z_anchor_measured_GeV."
+            ),
             "m_p_QOU_GeV": fmt_arb(m_p),
             "m_rho_ksrf_QOU_GeV": fmt_arb(m_rho),
             "m_a1_weinberg_QOU_GeV": fmt_arb(m_a1),

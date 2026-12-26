@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:58:53.363163+00:00",
-  "commitSha": "f9f0ff935da58daf308a0d2e4f6d2fbca53854e4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:12.032596+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_exact_3_stage_t2_n70_seesaw_and_f3_locks",
@@ -78,10 +78,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 107,
+  "durationMs": 22,
   "computation": "f3-f6-n70-seesaw-mediator",
   "scriptFile": "f3_f6_n70_seesaw_mediator_probe.py",
-  "scriptHash": "6f9ca6c2701b",
+  "scriptHash": "415b57eec3f3",
   "scriptCommitSha": "f9f0ff935da58daf308a0d2e4f6d2fbca53854e4",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -90,7 +90,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -430,6 +430,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z, m_c, m_tau, a reference log10 M_R and NuFIT m_3 in the M_R ladder and m_D; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

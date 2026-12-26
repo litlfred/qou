@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:13:08.400017+00:00",
-  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:03:01.256226+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "all_6_upstream_witnesses_verified",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 13,
   "computation": "dirac-large-numbers-eddington-and-dicke-bridge",
   "scriptFile": "dirac_large_numbers_eddington_and_dicke_probe.py",
-  "scriptHash": "d85c22857335",
+  "scriptHash": "95239e2d3618",
   "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -114,16 +114,16 @@
     "large_numbers_certification_85dps": {
       "dirac_and_eddington_numbers_85dps": {
         "alpha_G_proton": "5.9061494297943200735e-39",
-        "N_1_ep_force_ratio": "2.2686614315342488886e+39",
-        "N_2_dH_over_re": "4.8705674316240640469e+40",
-        "N_2_over_N_1": "21.468903926886083870",
+        "N_1_ep_force_ratio": "2.2686614315342376093e+39",
+        "N_2_dH_over_re": "4.8705674316240882624e+40",
+        "N_2_over_N_1": "21.468903926886297348",
         "N_1_times_N_2": "1.1049668481812339032e+80",
         "Omega_b_planck18": "0.0492431913638",
         "N_crit_proton_equiv": "5.5248342409061695160e+79",
         "N_Edd_baryon_protons": "2.7206046977844088632e+78"
       },
       "dicke_salpeter_and_varying_G_85dps": {
-        "t_Salpeter_Gyr": "0.45049040981015309730",
+        "t_Salpeter_Gyr": "0.45049040981014861781",
         "t_Hubble_Gyr": "14.507302992296575546",
         "H0_per_yr": "6.8930799924079838254e-11",
         "dirac_varying_G_excl_vs_LLR_factor": "970.856336959",
@@ -241,6 +241,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses Planck Omega_b, H0 (row F27 External input) in N_Edd; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

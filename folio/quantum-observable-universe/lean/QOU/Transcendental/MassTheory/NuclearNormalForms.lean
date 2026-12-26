@@ -102,6 +102,6 @@ noncomputable def delta_s1_tritium_he3 :=
   tritium_coeff_s1 q - he3_coeff_s1 q
 
 -- Q-value = |some function of Δ coefficients| × κ
--- where κ = E_× · μ₀ = m_e/3 (evaluated at q₀)
+-- where κ = E_× · μ_× = m_e/3, μ_× = m_e/(3E_×) (evaluated at q₀)
 
 end QOU.NuclearNormalForms

@@ -2585,6 +2585,60 @@ theorem fundamental_adjoint_monodromy_nontrivial {R : Type w} [CommRing R] (u : 
   rw [smul_eq_mul, hpow] at heval
   exact hq4 heval
 
+
+/-- The crossing of the fundamental object, as a linear map on `R² ⊗ R²`. -/
+noncomputable def crossVf (u : Rˣ) :
+    (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
+  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom
+
+theorem crossVf_eb (u : Rˣ) (i j : Fin 2) :
+    crossVf u (eb i ⊗ₜ[R] eb j) =
+      ((u ^ lorentzForm (wtV i) (wtV j) : Rˣ) : R) • (eb j ⊗ₜ[R] eb i) :=
+  braidRaw_eb_tmul u wtV wtV i j
+
+/-- The coordinate `x_i y_j` of `x ⊗ y`. -/
+noncomputable def coordVf (i j : Fin 2) : (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] R :=
+  LinearMap.mul' R R ∘ₗ TensorProduct.map (LinearMap.proj i) (LinearMap.proj j)
+
+@[simp] theorem coordVf_tmul (i j : Fin 2) (x y : Fin 2 → R) :
+    coordVf i j (x ⊗ₜ[R] y) = x i * y j := rfl
+
+/-- **The crossing of the fundamental object satisfies no quadratic relation** when `q⁴ ≠ 1`:
+it has the three eigenvalues `q, q⁻¹, -q⁻¹`. -/
+theorem braiding_objVf_sq_ne (u : Rˣ) (h4 : (u : R) ^ 4 ≠ 1) (a b : R) :
+    (β_ (objVf (R := R) u) (objVf u)).hom ≫ (β_ (objVf u) (objVf u)).hom ≠
+      a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) := by
+  intro h
+  have hL : ∀ t, crossVf u (crossVf u t) = a • crossVf u t + b • t := fun t =>
+    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom t) h
+  have w00 : lorentzForm (wtV 0) (wtV 0) = 1 := rfl
+  have w01 : lorentzForm (wtV 0) (wtV 1) = -1 := rfl
+  have w10 : lorentzForm (wtV 1) (wtV 0) = -1 := rfl
+  have e00 := congrArg (coordVf 0 0) (hL (eb 0 ⊗ₜ[R] eb 0))
+  have e01 := congrArg (coordVf 0 1) (hL (eb 0 ⊗ₜ[R] eb 1))
+  have e10 := congrArg (coordVf 1 0) (hL (eb 0 ⊗ₜ[R] eb 1))
+  simp only [crossVf_eb, map_smul, map_add, w00, w01, w10, zpow_one, zpow_neg, coordVf_tmul,
+    smul_eq_mul] at e00 e01 e10
+  simp [eb] at e00 e01 e10
+  have hu : (u : R) * ↑u⁻¹ = 1 := u.mul_inv
+  apply h4
+  have ha : a = 0 := by linear_combination -(u : R) * e10 - a * hu
+  have hb : (u : R) * u = ↑u⁻¹ * ↑u⁻¹ := by
+    rw [e00, ha, e01]; ring
+  calc (u : R) ^ 4 = (u * u) * (u * u) := by ring
+    _ = (↑u⁻¹ * ↑u⁻¹) * (u * u) := by rw [← hb]
+    _ = (u * ↑u⁻¹) * (u * ↑u⁻¹) := by ring
+    _ = 1 := by rw [hu, one_mul]
+
+/-- The braiding of the object `A` is an involution. -/
+theorem braiding_objA_involutive (u : Rˣ) :
+    (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) := by
+  apply CartanCat.Hom.ext
+  rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, braidRaw_objA_eq_comm]
+  apply ModuleCat.hom_ext
+  refine LinearMap.ext fun t => ?_
+  exact (TensorProduct.comm R (F4 R) (F4 R)).symm_apply_apply t
+
 end ConcreteWitness
 
 end QOU.QFaithfulWitness

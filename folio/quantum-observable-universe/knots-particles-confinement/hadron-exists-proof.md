@@ -24,11 +24,11 @@ $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} < 0,
 $$
 
-and $\mathfrak{H}_p$ satisfies the stability condition. The constituents' words
+and $\mathfrak{H}_p$ is crossing-stable. The constituents' words
 $\sigma_1^{-3}$ are all-negative as well, so the same two steps give each of them
 energy $-3\,q^{-1} < 0$: counting their crossings too would not change the sign.
 
-*The constituents are prime*, as [hadron](#def:hadron) requires. The trefoil $T(2, 3)$ has
+*The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,
 since a reflection carries surfaces to surfaces. So it is enough that every knot $K$ of
 genus one is prime.

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T08:55:11.132336+00:00",
-  "commitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
+  "computedAt": "2026-12-25T17:38:39.544583+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "stage_t2_symbolic_9_identities_zero_defects",
@@ -66,7 +66,7 @@
       "expected": "212.0",
       "passed": true,
       "tolerance": "4.5",
-      "source": "Zero-fit QOU Cloudy-Bag + 2L HQET f_D = 209.84 MeV (-1.02% vs FLAG 2024 212.0(7) MeV)"
+      "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + 2L HQET f_D = 209.84 MeV (-1.02% vs FLAG 2024 212.0(7) MeV)"
     },
     {
       "name": "qou_cbm_f_Ds_within_2pct_of_FLAG24",
@@ -74,7 +74,7 @@
       "expected": "249.9",
       "passed": true,
       "tolerance": "5.0",
-      "source": "Zero-fit QOU Cloudy-Bag + pion/kaon cloud f_Ds = 246.61 MeV (-1.31% vs FLAG 2024 249.9(5) MeV)"
+      "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + pion/kaon cloud f_Ds = 246.61 MeV (-1.31% vs FLAG 2024 249.9(5) MeV)"
     },
     {
       "name": "qou_cbm_f_B_within_2pct_of_FLAG24",
@@ -82,7 +82,7 @@
       "expected": "190.0",
       "passed": true,
       "tolerance": "3.8",
-      "source": "Zero-fit QOU Cloudy-Bag + 2L HQET f_B = 188.72 MeV (-0.67% vs FLAG 2024 190.0(1.3) MeV)"
+      "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + 2L HQET f_B = 188.72 MeV (-0.67% vs FLAG 2024 190.0(1.3) MeV)"
     },
     {
       "name": "qou_cbm_f_Bs_within_2p5pct_of_FLAG24",
@@ -90,7 +90,7 @@
       "expected": "230.3",
       "passed": true,
       "tolerance": "5.8",
-      "source": "Zero-fit QOU Cloudy-Bag + pion/kaon cloud f_Bs = 225.71 MeV (-1.99% vs FLAG 2024 230.3(1.3) MeV)"
+      "source": "QOU Cloudy-Bag (HQET-normalised with PDG meson masses, F23) + pion/kaon cloud f_Bs = 225.71 MeV (-1.99% vs FLAG 2024 230.3(1.3) MeV)"
     },
     {
       "name": "qou_rgi_B_hat_Bd_and_B_hat_Bs_within_0p5sigma_of_FLAG24",
@@ -110,10 +110,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 12,
   "computation": "qou-heavy-light-decay-constants-and-bag-factors",
   "scriptFile": "qou_heavy_light_decay_constants_and_bag_factors_probe.py",
-  "scriptHash": "a32fd511d80c",
+  "scriptHash": "055c352d8b5c",
   "scriptCommitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -124,7 +124,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -137,13 +137,14 @@
     ],
     "reproduce": "python3 -u computations/standard_model/qou_heavy_light_decay_constants_and_bag_factors_probe.py"
   },
-  "description": "110/85-dps certified flint.arb + mpmath proton-pinned zero-fit F23 strangler witness deriving first-principles QOU heavy-light decay constants (f_D = 209.84 MeV [-1.02%], f_Ds = 246.61 MeV [-1.31%], f_B = 188.72 MeV [-0.67%], f_Bs = 225.71 MeV [-1.99%] vs FLAG 2024) from QOU's Cloudy-Bag 1S_{1/2} Dirac cavity, QOU f_pi pion/kaon chiral cloud, and 2-loop HQET Politzer-Wise + 1-loop Broadhurst-Grozin + Pade 1/m_Q matching (cross-checked by N=18 static Cornell Laguerre solver at sigma_{S3}, sigma_{S5b}), together with 2-loop NLO-QCD VIA RGI bag factors B_hat_Bd = 1.3214 (+0.21 sigma), B_hat_Bs = 1.3590 (+0.15 sigma), xi = 1.2129 (+0.49 sigma), and short-distance NLO eta_B = 0.55250 (+0.75 sigma).",
+  "description": "110/85-dps certified flint.arb + mpmath proton-pinned F23 strangler witness deriving QOU heavy-light decay constants, HQET-normalised with measured PDG meson masses M_D, M_Ds, M_B, M_Bs (row F23, External input; tier-1 remedy #11) (f_D = 209.84 MeV [-1.02%], f_Ds = 246.61 MeV [-1.31%], f_B = 188.72 MeV [-0.67%], f_Bs = 225.71 MeV [-1.99%] vs FLAG 2024) from QOU's Cloudy-Bag 1S_{1/2} Dirac cavity, QOU f_pi pion/kaon chiral cloud, and 2-loop HQET Politzer-Wise + 1-loop Broadhurst-Grozin + Pade 1/m_Q matching (cross-checked by N=18 static Cornell Laguerre solver at sigma_{S3}, sigma_{S5b}), together with 2-loop NLO-QCD VIA RGI bag factors B_hat_Bd = 1.3214 (+0.21 sigma), B_hat_Bs = 1.3590 (+0.15 sigma), xi = 1.2129 (+0.49 sigma), and short-distance NLO eta_B = 0.55250 (+0.75 sigma).",
   "parameters": {
     "work_dps": 110,
     "out_dps": 85,
     "q0": "1.10997858275138080759166909561076887987449912187357",
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "PDG 2024 M_D, M_Ds, M_B, M_Bs (HQET normalisation f_P = F_stat/sqrt(M_P), Lambda-bar = M_B - m_b) and PDG M_Z (row F23, External input)"
   },
   "data": {
     "policy": {

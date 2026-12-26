@@ -162,6 +162,56 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "fc37e2498f24",
+          "ts": "684c59746118",
+          "lean": "dac46fb6f70b",
+          "lean_statement": "20b9c9c25dbb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "evidence": "mass-element-nf.md:55 '| 0 | gamma | Descended (killed) |'; mass-element-nf.md:41 'The descended part is not zero: it is the multiple a_0 gamma'; mass-element-nf-proof.md:11 'By the definition of the Hecke mass element, Phi^desc(beta) is the image of an element of im tau_0'; mass-endomorphism/hecke-mass-element.md (desc/trans parts) 'Phi^desc(beta) := tau(tau_n(L_alpha))'; mass-element-nf.md:31 'Vanishing of gamma (photon masslessness)'",
+        "notes": "The statement and the proof match the cited Lean QOU.MassTheory.Backing.MassElementNF.mass_element_nf exactly. Its hypotheses are Phi_desc in span{gamma}, Phi_trans in the span of the other five basis words, and s Phi = Phi with s permuting the basis by swapIdx. Its conclusion is Phi_desc = a0 gamma, Phi_trans = a1(s0+s1) + a3(L+ + L-) + a5 e-, and Phi = a0 gamma + Phi_trans. Proof steps 1-4 mirror the Lean (the swap is consistent with the quadratic and braid relations of prop:hecke-standard-basis, normalisation (q - q^-1, 1)). Signs of a1, a3, a5 are correctly left undetermined, unlike the separate HeckeMassNF class, whose docstring says so. I recomputed the numerical reading at q0: S1/hbar^2 = 86.11 (77.0%), S2 = 18.64 (16.7%), S0 = 7.14 (6.4%), total 111.90. All match, and the reading is marked as not part of the proposition. The brane-tower degree cycling is marked as pending. Mismatches (minor): (1) The degree table at line 55 labels the degree-0 row 'Descended (killed)'. The proposition and line 41 say the descended part is a0 gamma and 'is not zero'; only the transient gamma coefficient vanishes. (2) Proof Step 2 says 'By the definition of the Hecke mass element, Phi_desc(beta) is the image of an element of im tau_0', but def:hecke-mass-element defines Phi_desc through tau_n. The specialisation to level 0 is not stated in the definition or in the proposition. Hypothesis 1 can be read as carrying it, but the proof attributes it to the definition. (3) The heading 'Vanishing of gamma (photon masslessness)' (line 31) attaches a physical claim that no cited block or the Lean supports; the result is only that the transient gamma coefficient is zero."
+      },
+      {
+        "field_hash": {
+          "md": "fc37e2498f24",
+          "ts": "684c59746118",
+          "lean": "dac46fb6f70b",
+          "lean_statement": "20b9c9c25dbb"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "evidence": "mass-element-nf.md:55 '| 0 | gamma | Descended (killed) |'; mass-element-nf.md:41 'The descended part is not zero: it is the multiple a_0 gamma'; mass-element-nf-proof.md:11 'By the definition of the Hecke mass element, Phi^desc(beta) is the image of an element of im tau_0'; mass-theory/hecke-mass-element.md:35 'Phi^desc(beta) := tau(tau_n(L_alpha))'; mass-element-nf.md:31 'Vanishing of gamma (photon masslessness)'",
+        "notes": "The statement and the proof match the cited Lean QOU.MassTheory.Backing.MassElementNF.mass_element_nf exactly. Its hypotheses are Phi_desc in span{gamma}, Phi_trans in the span of the other five basis words, and s Phi = Phi with s permuting the basis by swapIdx. Its conclusion is Phi_desc = a0 gamma, Phi_trans = a1(s0+s1) + a3(L+ + L-) + a5 e-, and Phi = a0 gamma + Phi_trans. Proof steps 1-4 mirror the Lean (the swap is consistent with the quadratic and braid relations of prop:hecke-standard-basis, normalisation (q - q^-1, 1)). Signs of a1, a3, a5 are correctly left undetermined. I recomputed the numerical reading at q0: S1/hbar^2 = 86.11 (77.0%), S2 = 18.64 (16.7%), S0 = 7.14 (6.4%), total 111.90. All match, and the reading is marked as not part of the proposition. The brane-tower degree cycling is marked as pending. Mismatches (minor): (1) The degree table at line 55 labels the degree-0 row 'Descended (killed)'. The proposition and line 41 say the descended part is a0 gamma and 'is not zero'; only the transient gamma coefficient vanishes. (2) Proof Step 2 says 'By the definition of the Hecke mass element, Phi_desc(beta) is the image of an element of im tau_0', but def:hecke-mass-element defines Phi_desc through tau_n. The specialisation to level 0 is stated neither in the definition nor in the proposition. Hypothesis 1 can be read as carrying it, but the proof attributes it to the definition. (3) The heading 'Vanishing of gamma (photon masslessness)' (line 31) attaches a physical claim that no cited block or the Lean supports; the result is only that the transient gamma coefficient is zero."
+      },
+      {
+        "field_hash": {
+          "md": "3aee5b7b2349",
+          "ts": "684c59746118",
+          "lean": "dac46fb6f70b",
+          "lean_statement": "20b9c9c25dbb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "notes": "Statement and proof match the cited Lean QOU.MassTheory.Backing.MassElementNF.mass_element_nf exactly: hypothesis 1 = Phi_desc in span{gamma}, Phi_trans in span of the other five basis words; hypothesis 2 = s Phi = Phi with s permuting the basis by swapIdx; conclusion = exists a0 a1 a3 a5 with Phi_desc = a0 gamma, Phi_trans = a1(s0+s1)+a3(L+ + L-)+a5 e-, Phi = a0 gamma + Phi_trans. Proof steps 1-4 follow the Lean proof; basis cited from prop:hecke-standard-basis. Signs of a1,a3,a5 explicitly not determined; the sibling conjecture class HeckeMassNF (a0=0, positivity) disowns being the proposition. Brane-tower cycling is marked pending. Numerical reading is marked not part of the proposition and was re-checked at q0 = 1.109978595642739 (muon pin, per witness): Li2(q^-2)/hbar^2 = 111.90; group shares 77.0/16.7/6.4 percent; group values 86.1/18.6/7.14."
       }
     ],
     "milnor-amalgamated-flow": [

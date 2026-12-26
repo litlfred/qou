@@ -571,6 +571,11 @@ def main() -> None:
         },
     }
 
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: uses PDG m_omega (row F30 External input) for kappa_phys, c3, the stability window and K_0; the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
     out_path = wb.save(payload)
     print(f"Wrote certified witness: {out_path}")
     print(f"allPassed={all(a.passed for a in wb.assertions)} ({len(wb.assertions)} assertions)")

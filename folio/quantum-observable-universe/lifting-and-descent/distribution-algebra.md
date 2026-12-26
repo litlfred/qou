@@ -1,0 +1,5 @@
+Let $F$ be a formal group law over a commutative ring $R$ in coordinates indexed by a finite set $\iota$ ([formal group laws](#prop:gm-formal-group-law)). A *distribution* is a finitely supported family $\mu = (\mu_d)$ of elements of $R$, indexed by multi-indices $d \in \mathbb{N}^{\iota}$. It pairs with power series by $\langle \mu, f \rangle = \sum_d \mu_d \operatorname{coeff}_d(f)$. Write $\mu \boxtimes \nu$ for the distribution in the variables $(X, Y)$ with $\langle \mu \boxtimes \nu, P(X)Q(Y) \rangle = \langle \mu, P \rangle \langle \nu, Q \rangle$. The *convolution* is the distribution with
+$$
+  \langle \mu * \nu, f \rangle = \langle \mu \boxtimes \nu,\ f(F(X, Y)) \rangle .
+$$
+Then convolution is associative, the distribution $\varepsilon$ with $\langle \varepsilon, f \rangle = f(0)$ is a two-sided unit, and the distributions form a unital associative $R$-algebra $\mathrm{Dist}(F)$. Its multiplication is the transpose of the [comultiplication](#prop:formal-group-law-comultiplication) of $F$.

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:45:55.644861+00:00",
-  "commitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "computedAt": "2026-12-25T17:42:42.562172+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -123,10 +123,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 13,
   "computation": "hqe-b-and-c-hadron-lifetime-hierarchy-bridge",
   "scriptFile": "hqe_b_and_c_hadron_lifetime_hierarchy_probe.py",
-  "scriptHash": "2527be5288cb",
+  "scriptHash": "be0b6229dd5b",
   "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -138,14 +138,11 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -153,14 +150,15 @@
     ],
     "reproduce": "python3 -u computations/standard_model/hqe_b_and_c_hadron_lifetime_hierarchy_probe.py"
   },
-  "description": "115/85-dps certified flint.arb proton-pinned zero-fit witness for Gap #9 Wave-20: HQE b- & c-hadron lifetime hierarchy, QCD destructive Pauli-interference sign flip (2 C_+^2 - C_-^2 < 0), cubic (m_b/m_c)^3 amplification to tau(D^+)/tau(D^0), 1/m_b^2 chromomagnetic tau(Lambda_b) < tau(B_d) splitting, and additive 3-channel B_c^+ (bbar c) lifetime collapse.",
+  "description": "115/85-dps certified flint.arb proton-pinned witness for Gap #9 Wave-20: HQE b- & c-hadron lifetime hierarchy, QCD destructive Pauli-interference sign flip (2 C_+^2 - C_-^2 < 0), cubic (m_b/m_c)^3 amplification to tau(D^+)/tau(D^0), 1/m_b^2 chromomagnetic tau(Lambda_b) < tau(B_d) splitting, and additive 3-channel B_c^+ (bbar c) lifetime collapse. Measured inputs (tier-1 remedy #28): the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
     "working_dps": 115,
     "arb_dps": 115,
     "output_dps": 85,
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit."
   },
   "data": {
     "protocol": {

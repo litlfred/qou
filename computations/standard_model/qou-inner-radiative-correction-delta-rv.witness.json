@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T16:19:00.085832+00:00",
-  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "computedAt": "2026-12-25T17:45:13.352584+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_and_gls_antiderivative_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 21,
   "computation": "qou-inner-radiative-correction-delta-rv",
   "scriptFile": "qou_inner_radiative_correction_delta_rv_probe.py",
-  "scriptHash": "84ade6e114fb",
+  "scriptHash": "090ad41ccb6e",
   "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -81,7 +81,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
   },
-  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv^QOU without external dispersion inputs (110/85-dps)",
+  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv without external dispersion inputs (110/85-dps); uses measured PDG M_Z (M_Z_anchor of the qcd-running witness; row F25 External input, tier-1 remedy #10)",
   "data": {
     "protocol": {
       "strangler_gap_addressed": "F25",
@@ -91,6 +91,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "uses_external_dispersive_delta_rv": false,
+      "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness)",
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUInnerRadiativeDeltaRV.lean"
     },
     "symbolic_verification": {
@@ -105,6 +106,8 @@
       "alpha_inv_MZ_QOU": "128.9500129812192528856703377716020245054038669539305924896747308567446866320696923565",
       "M_W_plancherel_QOU_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
       "M_Z_QOU_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_Z_anchor_measured_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_Z_key_note": "M_Z_QOU_GeV is a legacy alias: the value is the measured PDG M_Z anchor, not a QOU prediction (tier-1 remedy #10, 2026-12-25); read M_Z_anchor_measured_GeV.",
       "m_p_QOU_GeV": "0.9382720894273242473639400000000000000000000000000000000000000000000000000000000000000",
       "m_rho_ksrf_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
       "m_a1_weinberg_QOU_GeV": "1.168240293777282799375280093534020205208660442961223738912034888956503529263802435543",

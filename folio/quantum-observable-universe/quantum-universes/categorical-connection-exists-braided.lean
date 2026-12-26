@@ -1,6 +1,8 @@
 import Mathlib.CategoryTheory.Monoidal.Bimod
 import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
+import QOU.Core.LeibnizConnectionCurvature
+import QOU.Core.AntipodeDetermined
 
 /-!
 # QOU.CategoricalConnection.UniversalCalculus — the universal first-order calculus
@@ -24,6 +26,13 @@ of `ι` (`ι_retraction`, the map `a ⊗ b ↦ a ⊗ b − ab ⊗ 1`).
 No braiding, no abelian structure and no exactness of `⊗` is used: only additivity of `⊗`
 on morphisms and the existence of `ker μ`. Every abelian monoidal category with additive `⊗`
 satisfies these hypotheses.
+
+A **first-order calculus** (`FirstOrderCalculus`) is a bimodule object `M` with a derivation
+`δ : A ⟶ M` whose forms `a·δb` span `M`, a categorical form of the `Ω¹(A)` that
+`def:higher-forms` leaves unspecified. Every one is an epimorphic image of `Ω¹_u(A)` (a quotient
+when `C` is abelian): exactly one bimodule morphism carries `d` to `δ`, and it is an epimorphism
+(`FirstOrderCalculus.quotient_of_universal`). `(Ω¹_u(A), d)` is itself one
+(`universalFirstOrder`).
 
 `derivation_affine` is the affine statement of `prop:categorical-connection-unique` in the
 same generality: any two derivations `A ⟶ M` into a bimodule object differ by exactly one
@@ -286,6 +295,224 @@ theorem universal_calculus :
         ∃! φ : omegaBimod A ⟶ M, d A ≫ φ.hom = δ) ∧
     (¬ IsZero (Omega A) → d A ≠ 0) :=
   ⟨isDerivation_d A, exists_universal A, fun h hd => h ((d_eq_zero_iff A).1 hd)⟩
+
+/-! ## First-order calculi as quotients of the universal one
+
+A **first-order differential calculus** on `A` (Woronowicz; Beggs–Majid §1.1) is a bimodule
+object `M` with a derivation `δ : A ⟶ M` whose forms `a·δb` span `M`: the span map
+`a ⊗ b ↦ a·δb`, `(A ◁ δ) ≫ act_L : A ⊗ A ⟶ M`, is an epimorphism. This is a categorical
+form of the bimodule `Ω¹(A)` of `def:higher-forms`, which fixes no particular calculus. (The
+curvature of `def:categorical-connection` is formalised separately, in
+`QOU.LeibnizConnection.curvature`, for free `A`-valued forms `A ⊗ Ω¹`; the section *Free
+one-forms* below shows these are a first-order calculus when they are spanned by `a·∇b`.) `FirstOrderCalculus.quotient_of_universal` shows that exactly one bimodule morphism
+`Ω¹_u(A) ⟶ M` carries `d` to `δ`, and that it is an epimorphism (a quotient map when `C` is
+abelian). `universalFirstOrder` shows `(Ω¹_u(A), d)` is one. -/
+
+omit [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+/-- The span map `a ⊗ b ↦ a·δb` of a morphism `δ : A ⟶ M` into a bimodule object. -/
+def spanMap (M : Bimod A A) (δ : A.X ⟶ M.X) : A.X ⊗ A.X ⟶ M.X := (A.X ◁ δ) ≫ M.actLeft
+
+omit [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+/-- A **first-order differential calculus** on `A`: a bimodule object `M` with a derivation
+`δ : A ⟶ M` such that the forms `a·δb` span `M`. -/
+structure FirstOrderCalculus where
+  /-- The bimodule object of one-forms `Ω¹(A)`. -/
+  M : Bimod A A
+  /-- The differential `δ : A ⟶ Ω¹(A)`. -/
+  δ : A.X ⟶ M.X
+  /-- The Leibniz rule. -/
+  isDerivation : IsDerivation A M δ
+  /-- One-forms are spanned by `a·δb`. -/
+  span_epi : Epi (spanMap A M δ)
+
+/-- The comparison morphism carries `d` to `δ`. -/
+lemma d_lift (M : Bimod A A) (δ : A.X ⟶ M.X) (hδ : IsDerivation A M δ) :
+    d A ≫ (lift A M δ hδ).hom = δ := by
+  obtain ⟨φ, hφ, hu⟩ := exists_universal A M δ hδ
+  have : lift A M δ hδ = φ := by
+    apply hu
+    simp only [lift_hom, d_ι_assoc, dTilde, Preadditive.sub_comp, Category.assoc]
+    rw [← whiskerLeft_comp_assoc, unit_comp_eq_zero A M δ hδ,
+      MonoidalPreadditive.whiskerLeft_zero, Limits.zero_comp, Limits.comp_zero, sub_zero,
+      ← whisker_exchange_assoc, M.one_actLeft]
+    monoidal
+  rw [this, hφ]
+
+/-- The span map of `d` followed by the comparison morphism is the span map of `δ`. -/
+lemma spanMap_lift (M : Bimod A A) (δ : A.X ⟶ M.X) (hδ : IsDerivation A M δ) :
+    spanMap A (omegaBimod A) (d A) ≫ (lift A M δ hδ).hom = spanMap A M δ := by
+  have hl := (lift A M δ hδ).left_act_hom
+  simp only [omegaBimod_actLeft, omegaBimod_X] at hl
+  simp only [spanMap, omegaBimod_actLeft, omegaBimod_X, Category.assoc, hl]
+  rw [← whiskerLeft_comp_assoc, d_lift]
+
+/-- The comparison morphism `Ω¹_u(A) ⟶ Ω¹(A)` of a first-order calculus is an
+epimorphism. -/
+theorem FirstOrderCalculus.lift_epi (Θ : FirstOrderCalculus A) :
+    Epi (lift A Θ.M Θ.δ Θ.isDerivation).hom := by
+  have := Θ.span_epi
+  rw [← spanMap_lift A Θ.M Θ.δ Θ.isDerivation] at this
+  exact epi_of_epi (spanMap A (omegaBimod A) (d A)) _
+
+/-- **Every first-order calculus is an epimorphic image of the universal one**: exactly one
+bimodule morphism `Ω¹_u(A) ⟶ Ω¹(A)` carries `d` to `δ`, and it is an epimorphism. -/
+theorem FirstOrderCalculus.quotient_of_universal (Θ : FirstOrderCalculus A) :
+    (∃! φ : omegaBimod A ⟶ Θ.M, d A ≫ φ.hom = Θ.δ) ∧
+      ∀ φ : omegaBimod A ⟶ Θ.M, d A ≫ φ.hom = Θ.δ → Epi φ.hom :=
+  ⟨exists_universal A Θ.M Θ.δ Θ.isDerivation, fun _ hφ =>
+    (exists_universal A Θ.M Θ.δ Θ.isDerivation).unique (d_lift A _ _ _) hφ ▸ Θ.lift_epi⟩
+
+/-- **The universal calculus is a first-order calculus**: its span map is split by `ι`. -/
+noncomputable def universalFirstOrder : FirstOrderCalculus A where
+  M := omegaBimod A
+  δ := d A
+  isDerivation := isDerivation_d A
+  span_epi := by
+    have : IsSplitEpi (spanMap A (omegaBimod A) (d A)) :=
+      ⟨⟨ι A, by simpa [spanMap] using ι_retraction A⟩⟩
+    infer_instance
+
+/-! ## Free one-forms and first-order calculi
+
+`def:categorical-connection` is formalised (`QOU.LeibnizConnection`) with free `A`-valued forms
+`A ⊗ Ω¹` and a Leibniz rule whose term `d(a)·b` moves `b` past the form with the braiding.
+This section connects that model to `FirstOrderCalculus`:
+
+* `freeBimod`: `A ⊗ Ω` is an `A`-bimodule object, `x·(a ⊗ ω)·b = xab ⊗ ω` (the right action
+  through the braiding). This uses associativity of `A` and the hexagon.
+* `isDerivation_free_iff`: the braided Leibniz rule of `MathlibExt.ModuleConnection` is exactly
+  the bimodule Leibniz rule into `freeBimod`.
+* `FirstOrderCalculus.ofFree`: a derivation `d : A ⟶ A ⊗ Ω` whose forms `a·db` span `A ⊗ Ω`
+  is a first-order calculus, so `quotient_of_universal` applies to it.
+* `LeibnizConnection.toFirstOrderCalculus`: the same for a Leibniz connection on a
+  Frobenius–Hopf object, given the spanning hypothesis (no instance supplies it yet).
+
+Scope: free forms capture only calculi with a basis of constant forms that braided-commute
+with `A` (`(1 ⊗ ω)·b = b·(1 ⊗ ω)` through the braiding). Classical de Rham forms on a
+parallelizable space are of this kind (`A = k[x]`, `d p = p′ ⊗ dx`); the universal calculus
+`ker μ` is not, for `A ≠ 𝟙`, and neither are bicovariant calculi in `Vect`. Curvature is not
+yet defined for a general `FirstOrderCalculus`. -/
+
+section FreeForms
+
+variable [BraidedCategory C] (Ω : C)
+
+/-- Left action on free one-forms: `x · (a ⊗ ω) = xa ⊗ ω`. -/
+def freeActL : A.X ⊗ (A.X ⊗ Ω) ⟶ A.X ⊗ Ω := (α_ _ _ _).inv ≫ μ[A.X] ▷ Ω
+/-- Right action on free one-forms: `(a ⊗ ω) · b = ab ⊗ ω`, moving `b` past `ω` with the
+braiding. -/
+def freeActR : (A.X ⊗ Ω) ⊗ A.X ⟶ A.X ⊗ Ω :=
+  (α_ _ _ _).hom ≫ A.X ◁ (β_ Ω A.X).hom ≫ (α_ _ _ _).inv ≫ μ[A.X] ▷ Ω
+
+/-- **Free one-forms** `A ⊗ Ω` as an `A`-bimodule object, with the right action fixed by
+the braiding. -/
+def freeBimod : Bimod A A where
+  X := A.X ⊗ Ω
+  actLeft := freeActL A Ω
+  one_actLeft := by
+    simp only [freeActL]
+    calc _ = (α_ _ _ _).inv ≫ (η[A.X] ▷ A.X ≫ μ[A.X]) ▷ Ω := by monoidal
+      _ = _ := by rw [MonObj.one_mul]; monoidal
+  left_assoc := by
+    simp only [freeActL]
+    calc _ = (α_ _ _ _).inv ≫ (μ[A.X] ▷ A.X ≫ μ[A.X]) ▷ Ω := by monoidal
+      _ = (α_ _ _ _).inv ≫ ((α_ _ _ _).hom ≫ A.X ◁ μ[A.X] ≫ μ[A.X]) ▷ Ω := by
+        rw [MonObj.mul_assoc]
+      _ = _ := by monoidal
+  actRight := freeActR A Ω
+  actRight_one := by
+    simp only [freeActR]
+    calc _ = (α_ _ _ _).hom ≫ A.X ◁ (Ω ◁ η[A.X] ≫ (β_ Ω A.X).hom) ≫ (α_ _ _ _).inv ≫
+          μ[A.X] ▷ Ω := by monoidal
+      _ = (α_ _ _ _).hom ≫ A.X ◁ ((β_ Ω (𝟙_ C)).hom ≫ η[A.X] ▷ Ω) ≫ (α_ _ _ _).inv ≫
+          μ[A.X] ▷ Ω := by rw [BraidedCategory.braiding_naturality_right]
+      _ = (α_ _ _ _).hom ≫ A.X ◁ (β_ Ω (𝟙_ C)).hom ≫ (α_ _ _ _).inv ≫
+          (A.X ◁ η[A.X] ≫ μ[A.X]) ▷ Ω := by monoidal
+      _ = _ := by rw [MonObj.mul_one, braiding_tensorUnit_right]; monoidal
+  right_assoc := by
+    simp only [freeActR]
+    have nf : (α_ _ _ _).hom ≫ A.X ◁ ((β_ Ω (A.X ⊗ A.X)).hom) ≫ (α_ _ _ _).inv ≫
+        ((α_ _ _ _).inv ≫ μ[A.X] ▷ A.X ≫ μ[A.X]) ▷ Ω =
+        (α_ _ _ _).inv ≫ ((α_ _ _ _).hom ≫ A.X ◁ (β_ Ω A.X).hom ≫ (α_ _ _ _).inv) ▷ A.X ⊗≫
+          ((A.X ⊗ A.X) ◁ (β_ Ω A.X).hom ≫ μ[A.X] ▷ (A.X ⊗ Ω)) ⊗≫ μ[A.X] ▷ Ω := by
+      rw [BraidedCategory.braiding_tensor_right_hom]; monoidal
+    calc _ = (α_ _ _ _).hom ≫ A.X ◁ (Ω ◁ μ[A.X] ≫ (β_ Ω A.X).hom) ≫ (α_ _ _ _).inv ≫
+          μ[A.X] ▷ Ω := by monoidal
+      _ = (α_ _ _ _).hom ≫ A.X ◁ ((β_ Ω (A.X ⊗ A.X)).hom ≫ μ[A.X] ▷ Ω) ≫ (α_ _ _ _).inv ≫
+          μ[A.X] ▷ Ω := by rw [BraidedCategory.braiding_naturality_right]
+      _ = (α_ _ _ _).hom ≫ A.X ◁ ((β_ Ω (A.X ⊗ A.X)).hom) ≫ (α_ _ _ _).inv ≫
+          (A.X ◁ μ[A.X] ≫ μ[A.X]) ▷ Ω := by monoidal
+      _ = (α_ _ _ _).hom ≫ A.X ◁ ((β_ Ω (A.X ⊗ A.X)).hom) ≫ (α_ _ _ _).inv ≫
+          ((α_ _ _ _).inv ≫ μ[A.X] ▷ A.X ≫ μ[A.X]) ▷ Ω := by rw [MonObj.mul_assoc_flip]
+      _ = _ := by
+        rw [nf, whisker_exchange]
+        monoidal
+  middle_assoc := by
+    simp only [freeActL, freeActR]
+    calc _ = ((α_ _ _ _).inv ▷ A.X ≫ (α_ _ _ _).hom) ⊗≫
+          (μ[A.X] ▷ (Ω ⊗ A.X) ≫ A.X ◁ (β_ Ω A.X).hom) ⊗≫ μ[A.X] ▷ Ω := by monoidal
+      _ = ((α_ _ _ _).inv ▷ A.X ≫ (α_ _ _ _).hom) ⊗≫
+          ((A.X ⊗ A.X) ◁ (β_ Ω A.X).hom ≫ μ[A.X] ▷ (A.X ⊗ Ω)) ⊗≫ μ[A.X] ▷ Ω := by
+        rw [whisker_exchange]
+      _ = ((α_ _ _ _).inv ▷ A.X ≫ (α_ _ _ _).hom) ⊗≫ (A.X ⊗ A.X) ◁ (β_ Ω A.X).hom ⊗≫
+          (μ[A.X] ▷ A.X ≫ μ[A.X]) ▷ Ω := by monoidal
+      _ = ((α_ _ _ _).inv ▷ A.X ≫ (α_ _ _ _).hom) ⊗≫ (A.X ⊗ A.X) ◁ (β_ Ω A.X).hom ⊗≫
+          ((α_ _ _ _).hom ≫ A.X ◁ μ[A.X] ≫ μ[A.X]) ▷ Ω := by rw [MonObj.mul_assoc]
+      _ = _ := by monoidal
+
+omit [Preadditive C] [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+@[simp] lemma freeBimod_X : (freeBimod A Ω).X = A.X ⊗ Ω := rfl
+omit [Preadditive C] [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+@[simp] lemma freeBimod_actLeft : (freeBimod A Ω).actLeft = freeActL A Ω := rfl
+omit [Preadditive C] [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+@[simp] lemma freeBimod_actRight : (freeBimod A Ω).actRight = freeActR A Ω := rfl
+
+/-- The unital algebra of `MathlibExt.ModuleConnection` underlying a monoid object. -/
+def toUnitalAlgebra : MathlibExt.ModuleConnection.UnitalAlgebra C :=
+  ⟨A.X, μ[A.X], η[A.X], MonObj.one_mul _, MonObj.mul_one _⟩
+
+omit [MonoidalPreadditive C] [HasKernel μ[A.X]] in
+/-- **The braided Leibniz rule is the bimodule Leibniz rule into free one-forms.** This is an
+identification by unfolding: the braided term `d(a)·b` is `(d ▷ A) ≫ freeActR`. -/
+theorem isDerivation_free_iff (d : A.X ⟶ A.X ⊗ Ω) :
+    MathlibExt.ModuleConnection.IsDerivation (A := toUnitalAlgebra A) d ↔
+      IsDerivation A (freeBimod A Ω) d := by
+  unfold MathlibExt.ModuleConnection.IsDerivation MathlibExt.ModuleConnection.IsModuleConnection
+    MathlibExt.ModuleConnection.leibnizD MathlibExt.ModuleConnection.leibnizN IsDerivation
+  simp only [freeBimod_actLeft, freeBimod_actRight, freeActL, freeActR,
+    MathlibExt.ModuleConnection.UnitalAlgebra.regular, toUnitalAlgebra]
+  rw [add_comm]
+
+/-- A derivation into free one-forms whose forms `a·db` span them is a **first-order
+calculus**. -/
+def FirstOrderCalculus.ofFree (d : A.X ⟶ A.X ⊗ Ω)
+    (hd : MathlibExt.ModuleConnection.IsDerivation (A := toUnitalAlgebra A) d)
+    (hspan : Epi (spanMap A (freeBimod A Ω) d)) : FirstOrderCalculus A where
+  M := freeBimod A Ω
+  δ := d
+  isDerivation := (isDerivation_free_iff A Ω d).1 hd
+  span_epi := hspan
+
+end FreeForms
+
+/-- The monoid object underlying a Frobenius–Hopf object. -/
+def _root_.QOU.FrobeniusHopfData.toMon [BraidedCategory C] (fh : QOU.FrobeniusHopfData C) :
+    Mon C :=
+  @Mon.mk C _ _ fh.obj fh.toMonObj
+
+omit [Preadditive C] [MonoidalPreadditive C] in
+/-- The two unital algebras attached to a Frobenius–Hopf object agree. -/
+lemma toUnitalAlgebra_toMon [BraidedCategory C] (fh : QOU.FrobeniusHopfData C) :
+    toUnitalAlgebra fh.toMon = QOU.CategoricalConnection.toUnitalAlgebra fh := rfl
+
+/-- **A Leibniz connection whose forms `a·∇b` span `A ⊗ Ω¹` is a first-order calculus.** Its
+`Ω¹(A)` is then the free bimodule `A ⊗ Ω¹`, an epimorphic image of the universal calculus
+`ker μ` (`FirstOrderCalculus.quotient_of_universal`). -/
+def _root_.QOU.LeibnizConnection.toFirstOrderCalculus [BraidedCategory C]
+    {fh : QOU.FrobeniusHopfData C} (D : QOU.LeibnizConnection fh)
+    (hspan : Epi (spanMap fh.toMon (freeBimod fh.toMon D.Omega1) D.nabla)) :
+    FirstOrderCalculus fh.toMon :=
+  FirstOrderCalculus.ofFree fh.toMon D.Omega1 D.nabla D.isDerivation hspan
 
 omit [HasKernel μ[A.X]] in
 /-- **Affine structure** (`prop:categorical-connection-unique`, in this generality): any two

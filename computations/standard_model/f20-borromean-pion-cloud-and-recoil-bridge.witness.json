@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:42:37.096106+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-26T12:08:01.731655+00:00",
+  "commitSha": "5814932fc95f58c94f9b958bfa77ec7fa70c7d88",
   "assertions": [
     {
       "name": "sympy_all_ten_su6_64dim_and_stage_t2_defects_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "f20-borromean-pion-cloud-and-recoil-bridge",
   "scriptFile": "f20_borromean_pion_cloud_and_recoil_bridge_probe.py",
-  "scriptHash": "f7c33f23165a",
-  "scriptCommitSha": "98ee33c560fffcfa988b38c9d5a857d8bd12ddb0",
+  "scriptHash": "0a02ab1c6744",
+  "scriptCommitSha": "5814932fc95f58c94f9b958bfa77ec7fa70c7d88",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -72,7 +72,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/f20_borromean_pion_cloud_and_recoil_bridge_probe.py"
   },
-  "description": "Zero-fit first-principles derivation attack on Free Factor F20 (delta G_MEC): exact 3-quark SU(6) 3-channel (N + Delta(1232) + 70-plet) 2-body pion-in-flight + Peierls-Yoccoz CM-recoil on QOU's Borromean cavity (110/85-dps FLINT + independent Euler-Maclaurin mpmath cross-check)",
+  "description": "Derivation attack on Free Factor F20 (delta G_MEC), F20 Conditional on N47: R_4 excluded by the FCC packing ceiling, R_Bor the remaining arm (owner card 2026-12-26). Exact 3-quark SU(6) 3-channel (N + Delta(1232) + 70-plet) 2-body pion-in-flight + Peierls-Yoccoz CM-recoil on QOU's Borromean cavity (110/85-dps FLINT + independent Euler-Maclaurin mpmath cross-check)",
   "data": {
     "protocol": {
       "f_gap_addressed": "F20",
@@ -80,7 +80,8 @@
       "work_dps": 110,
       "out_dps": 85,
       "fitted_parameters": 0,
-      "selected": "none",
+      "selected": "R_4 excluded by the FCC packing ceiling (conditional on N47 and the MIT 1s profile); R_Bor is the remaining arm",
+      "selection_status": "F20 Conditional (owner card 2026-12-26, supersedes the 2026-12-25 Selected label): no continuous parameter is tuned; conditional on named choice N47 (spacing d = 3/2 lbar_pi via its mechanism C, the two-pion range plus K_4 simplex; mechanism B feeds the PDG rho mass through g_rho^KSRF1 and is not used) and the MIT 1s_{1/2} bag profile, R_4 is excluded by the FCC packing ceiling (its bags overpack at d = 3/2: touching diameter 1.6325 > 1.5; docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md); R_Bor is the remaining arm, not derived.",
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20BorromeanPionCloudAndRecoilBridge.lean",
       "upstream_qou_witnesses": [
         "computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json",
@@ -113,7 +114,7 @@
     },
     "canonical_borromean_derivation_85dps": {
       "arm_id": "R_Bor_mq_Mp_over_3_fpi_hbar_q",
-      "selection_rationale": "R_Bor = 4 G_q(q_0) bar_lambda_p is uniquely selected over classical q->1 R_4 (all 4 R_4 arms fall -10.9% to -15.8% low once Delta(1232) + CM recoil are included); m_q = M_p/3 enforces exact 3-strand partition 3 m_q = M_p and 4 mu_S = 1 + Q_A; f_pi = hbar_{q_0} M_p is QOU's canonical chiral decay constant.",
+      "selection_rationale": "R_Bor = 4 G_q(q_0) bar_lambda_p is the remaining arm: conditional on named choice N47 (spacing d = 3/2 lbar_pi via its mechanism C, the two-pion range plus K_4 simplex; mechanism B feeds the PDG rho mass through g_rho^KSRF1 and is not used) and the MIT 1s_{1/2} bag profile, R_4 is excluded by the FCC packing ceiling (its bags overpack at d = 3/2: touching diameter 1.6325 > 1.5; docs/audits/2026-12-26-f20-rbor-kepler-noncircularity.md); R_Bor is the remaining arm, not derived; m_q = M_p/3 enforces exact 3-strand partition 3 m_q = M_p and 4 mu_S = 1 + Q_A; f_pi = hbar_{q_0} M_p is QOU's canonical chiral decay constant.",
       "Q_axial": "0.7670115561664526951903497657797866552608222172154419959925085116332302807687931582886",
       "Q_orbital_pauli": "0.8835057780832263475951748828898933276304111086077209979962542558166151403843965791443",
       "g_A_protected_G_parity": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",

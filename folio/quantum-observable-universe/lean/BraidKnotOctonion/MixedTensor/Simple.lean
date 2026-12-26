@@ -64,7 +64,8 @@ theorem hw_ne_bot {γ : Fin d → ℤ} (hγ : γ ∈ stairs d m n) :
   obtain ⟨s, hs⟩ : ∃ s, m = ∑ x, (γ x).toNat + s := ⟨m - ∑ x, (γ x).toNat, by omega⟩
   have hs' : n = ∑ x, (-γ x).toNat + s := by omega
   subst hs hs'
-  obtain ⟨v, hv, hv0⟩ := hw_mixed_ne_bot hq hgen (α := fun x => (γ x).toNat) (β := fun x => (-γ x).toNat)
+  obtain ⟨v, hv, hv0⟩ := hw_mixed_ne_bot (mul_inv_cancel₀ hq) (notRootOfUnity_iff_genericUnits.1 hgen)
+    (α := fun x => (γ x).toNat) (β := fun x => (-γ x).toNat)
     (fun i j hij => Int.toNat_le_toNat (h1 (Fin.le_def.2 (by omega)))) (fun i j hij => Int.toNat_le_toNat
       (neg_le_neg (h1 (Fin.le_def.2 (by omega))))) rfl rfl s
   have h6 : (fun x => (γ x).toNat + (∑ x, (-γ x).toNat - (-γ x).toNat) + s) = wtOf (∑ x, (-γ x).toNat + s) γ := funext fun x => by

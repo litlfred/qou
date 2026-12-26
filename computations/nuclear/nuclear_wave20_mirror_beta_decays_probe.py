@@ -119,6 +119,7 @@ def _load_upstream_inputs() -> dict[str, str]:
     sa_path = ROOT / "computations" / "standard_model" / "superallowed-ft-and-solar-pp-bridge.witness.json"
     cb_path = ROOT / "computations" / "standard_model" / "neutron-beta-correlations-and-fierz-bridge.witness.json"
     nu_path = ROOT / "computations" / "nuclear" / "nuclear-wave17-cluster-radioactivity.witness.json"
+    ntbp_path = ROOT / "computations" / "standard_model" / "nucleon-two-body-pion-cloud-moments.witness.json"
 
     gt = json.loads(gt_path.read_text())["data"]
     tr = json.loads(tr_path.read_text())["data"]
@@ -147,6 +148,11 @@ def _load_upstream_inputs() -> dict[str, str]:
         "two_Ft_bar_Stage3A_Weinberg_s": tr["superallowed_anchor_2Ftbar"]["two_Ft_bar_Stage3A_Weinberg_s"],
         "Ft_bar_Stage3A_Sector5_s": tr["superallowed_anchor_2Ftbar"]["Ft_bar_Stage3A_Sector5_s"],
         "g_A_cloudy_bag_18924": cb["correlation_arms"]["qou_full_zero_fit_CB_gA_mu_A1"]["g_A_over_g_V"],
+        # Tier-1 remedy #29 (owner ruling 2026-12-25): the Ft predictions of arms A-C use the
+        # Cloudy-Bag g_A (protected_g_A_borromean_m3, carries the F20 condition), not PDG g_A.
+        "protected_g_A_borromean_m3": json.loads(ntbp_path.read_text())["data"]["headline_before_after_summary"][
+            "protected_g_A_borromean_m3"
+        ],
     }
 
 
@@ -164,11 +170,11 @@ def _mp_crosscheck(up: dict[str, str], arb_vals: dict[str, arb]) -> arb:
         chi_d = mp.mpf(up["chi_Delta_bulk_rho0"])
         q_ll = mp.mpf(1) / (1 + chi_d / 3)
         q_ll2 = q_ll**2
-        ga_pdg = mp.mpf(GA_PDG2024_STR)
+        ga_qou = mp.mpf(up["protected_g_A_borromean_m3"])
         two_ft_qou = mp.mpf(up["two_Ft_bar_Stage3A_Weinberg_s"])
 
-        ft_17f_ll = two_ft_qou / (1 + mp.mpf("1.0103") * (q_ll * ga_pdg)**2 * (mp.mpf(7) / 5))
-        ft_41sc_c = two_ft_qou / (1 + mp.mpf("1.0243") * (q_ll2 * ga_pdg)**2 * (mp.mpf(9) / 7))
+        ft_17f_ll = two_ft_qou / (1 + mp.mpf("1.0103") * (q_ll * ga_qou)**2 * (mp.mpf(7) / 5))
+        ft_41sc_c = two_ft_qou / (1 + mp.mpf("1.0243") * (q_ll2 * ga_qou)**2 * (mp.mpf(9) / 7))
 
         gf = mp.mpf(up["G_F_custodial_sigma_minus_1"])
         vud_3a_m = mp.mpf(up["V_ud_stage3A"])
@@ -232,7 +238,8 @@ def main() -> int:
     q_gt_19021 = arb(up["Q_GT_Delta_bulk_rho0"])
     r_qgt_19021 = abs(q_ll_sq - q_gt_19021)
 
-    ga_pdg = arb(GA_PDG2024_STR)
+    ga_pdg = arb(GA_PDG2024_STR)  # comparison only: empirical quenching extraction q_GT^exp
+    ga_qou = arb(up["protected_g_A_borromean_m3"])  # Cloudy-Bag g_A used in the arm A-C Ft predictions
     ga_cb = arb(up["g_A_cloudy_bag_18924"])
     two_ft_ht = arb(HT2020_TWO_FT_S)
     two_ft_qou = arb(up["two_Ft_bar_Stage3A_Weinberg_s"])
@@ -274,8 +281,8 @@ def main() -> int:
         if not (ft_exp < two_ft_ht):
             all_11_below_ceiling = False
 
-        # Arm A: Bare Schmidt (q_GT = 1, free g_A)
-        b_sch_pdg = rfa * ga_pdg**2 * m2_sch
+        # Arm A: Bare Schmidt (q_GT = 1, unquenched Cloudy-Bag g_A)
+        b_sch_pdg = rfa * ga_qou**2 * m2_sch  # name kept for diff locality; uses the Cloudy-Bag g_A (remedy #29)
         ft_armA_sch = two_ft_qou / (1 + b_sch_pdg)
 
         # Arm B: Zero-fit QOU Ericson-Figureau-Thevenet Lorentz-Lorenz (q_LL = 0.8611 for complex A >= 15 nuclei)
@@ -482,8 +489,11 @@ def main() -> int:
         "chain (n, 3H, 15O, 17F, 39Ca, 41Sc) + 5 correlation-measured mirrors (19Ne, 21Na, 29P, "
         "35Ar, 37K), universal mixed-decay ceiling Ft^mirror < 2 Ft_{0+}, exact Schmidt spin-orbit "
         "dichotomy, zero-fit QOU Ericson-Figureau-Thevenet Lorentz-Lorenz & 2p-2h GT quenching "
-        "collapse (22.35% -> 2.89%, 7.73x), and direct mirror |V_ud| closure against QOU Bring-curve "
-        "CKM (Stage 3A -0.073 sigma, Stage 3B -0.001 sigma!). Zero fitted parameters, zero quadrature."
+        f"collapse ({_fmt_short(mean_err_A_4, 4)}% -> {_fmt_short(mean_err_C_4, 3)}%, {_fmt_short(collapse_A_to_C, 3)}x), "
+        "and direct mirror |V_ud| closure against QOU Bring-curve "
+        "CKM (Stage 3A -0.073 sigma, Stage 3B -0.001 sigma!). Zero fitted parameters, zero quadrature. "
+        "Ft predictions use the Cloudy-Bag g_A (protected_g_A_borromean_m3, Conditional on F20; tier-1 "
+        "remedy #29 replaced PDG g_A, which stays only in the empirical q_GT^exp extraction)."
     )
 
     wb.add_data("protocol", {

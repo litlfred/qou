@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lubotzky-phillips-sarnak1988",
+  "type": "article-journal",
+  "title": "Ramanujan graphs",
+  "author": [
+    {
+      "family": "Lubotzky",
+      "given": "Alexander"
+    },
+    {
+      "family": "Phillips",
+      "given": "Ralph"
+    },
+    {
+      "family": "Sarnak",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Combinatorica",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "volume": "8",
+  "issue": "3",
+  "page": "261-277",
+  "DOI": "10.1007/BF02126799",
+  "URL": "https://doi.org/10.1007/BF02126799"
+}

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T09:19:47.800844+00:00",
-  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "computedAt": "2026-12-25T18:02:04.596066+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -102,10 +102,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 21,
   "computation": "weinberg-sum-rules-and-dgmly-pion-splitting-bridge",
   "scriptFile": "weinberg_sum_rules_and_dgmly_pion_splitting_probe.py",
-  "scriptHash": "4cb5679fd0e7",
+  "scriptHash": "bdbed55b91da",
   "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -116,7 +116,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -129,7 +129,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/weinberg_sum_rules_and_dgmly_pion_splitting_probe.py"
   },
-  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for Weinberg 1st & 2nd chiral sum rules (m_{a_1} = sqrt(2) m_rho and exact cross-wave KSRF-Weinberg-GT chiral scale lock m_{a_1} = 4 pi f_pi^{GT} = g_A M_p = 1187.5 MeV, -1.06 sigma vs PDG 1230 +/- 40 MeV), DGMLY UV-finite electromagnetic pion mass splitting (Delta m_pi^2 = (3 alpha / (2 pi)) m_rho^2 ln 2 -> +5.274 MeV vs PDG 4.5936 MeV, plus +0.107 MeV LO ChPT pi0-eta8 strong shift proving 97.7% EM origin), and Dashen's m_d > m_u theorem with zero-fit QOU Type-B Dashen violation (eps = [3]_{q0}/2 -> R = 39.09 at +0.66 sigma and Q = 22.96 at +0.92 sigma vs FLAG 2024, with {[3]_{q0}/2, [2]_{q0}} strictly bracketing both FLAG 2024 R and Q).",
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked witness (fitted_parameters=0, selected='none') for Weinberg 1st & 2nd chiral sum rules (m_{a_1} = sqrt(2) m_rho and exact cross-wave KSRF-Weinberg-GT chiral scale lock m_{a_1} = 4 pi f_pi^{GT} = g_A M_p = 1187.5 MeV, -1.06 sigma vs PDG 1230 +/- 40 MeV), DGMLY UV-finite electromagnetic pion mass splitting (Delta m_pi^2 = (3 alpha / (2 pi)) m_rho^2 ln 2 -> +5.274 MeV vs PDG 4.5936 MeV, plus +0.107 MeV LO ChPT pi0-eta8 strong shift proving 97.7% EM origin), and Dashen's m_d > m_u theorem with QOU Type-B Dashen violation (eps = [3]_{q0}/2 -> R = 39.09 at +0.66 sigma and Q = 22.96 at +0.92 sigma vs FLAG 2024, with {[3]_{q0}/2, [2]_{q0}} strictly bracketing both FLAG 2024 R and Q).",
   "parameters": {
     "flint_dps": 105,
     "out_dps": 85,
@@ -317,6 +317,9 @@
       "qou_arms_strictly_bracket_FLAG24_R_and_Q": true
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_rho (row F30 External input) with kaon and eta masses in the DGMLY Delta m_pi; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357"
 }

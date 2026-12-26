@@ -154,4 +154,26 @@ theorem betti_amplitude_weight (t b : R) (L : ℕ) :
     IsPWeight (C t * bettiLoop b ^ L) (-(L : ℤ)) := by
   simpa using amplitude_weight t (bettiLoop_weight b) L
 
+/-! ## One named choice for both loops
+
+The α_EM one-loop measure `μ₁ = 1/(p·b₁)` is `PerLoopMeasureBettiRoute.bettiMeasure`
+(Carl's adopted Betti route). The α_EM two-loop audit (2026-12-25) reduces its premise D to the
+per-loop share Φ, whose value that Betti-route choice fixes. The `w = −1` above is that same definition: `bettiLoop b₁` realises to
+`bettiMeasure` (`realise_bettiLoop_eq_bettiMeasure`). So one named choice, "each loop is
+normalised by one period, averaged over the `b₁` cycles", fixes the `π`-power of the α_EM loop
+and of the meson torus loop alike. -/
+
+/-- The Laurent Betti loop at `b₁ = 8` realises to the corpus Betti-route measure. -/
+theorem realise_bettiLoop_eq_bettiMeasure (π : Rˣ) (h8 : IsUnit (8 : R)) :
+    realise (RingHom.id R) π
+        (bettiLoop (QOU.MassTheory.PerLoopMeasureBettiRoute.bringB1 : R)) =
+      QOU.MassTheory.PerLoopMeasureBettiRoute.bettiMeasure (π : R) := by
+  rw [QOU.MassTheory.PerLoopMeasureBettiRoute.bettiMeasure_eq,
+    QOU.MassTheory.PerLoopMeasureBettiRoute.bringB1_eq]
+  unfold bettiLoop
+  rw [realise_loopNorm, RingHom.id_apply]
+  obtain ⟨u, hu⟩ := h8
+  rw [← hu, ← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, mul_inv_rev, Units.val_mul,
+    mul_comm]
+
 end QOU.EightfoldWay.PeriodWeightGrading

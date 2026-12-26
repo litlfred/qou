@@ -548,6 +548,11 @@ def main() -> None:
     all_ok = all(a.passed for a in wb.assertions)
     print(f"All passed = {all_ok} ({len(wb.assertions)} assertions)")
     if not args.no_write_witness:
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) for the M_k ladder; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save(data)
         print(f"Witness written to {out_path}")
 

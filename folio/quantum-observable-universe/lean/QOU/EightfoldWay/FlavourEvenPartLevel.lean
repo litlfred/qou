@@ -172,9 +172,7 @@ The monodromy charge of `L_k` against `L_j` is `h_{k-j} − h_k − h_j = −j/2
 theorem top_monodromy_charge (k j : ℕ) (hj : j ≤ k) :
     confWeight k (k - j) - confWeight k k - confWeight k j = -(j : ℚ) / 2 := by
   unfold confWeight
-  have hk : ((k : ℚ) + 2) ≠ 0 := by positivity
-  rw [Nat.cast_sub hj]
-  field_simp
+  rw [Nat.cast_sub hj, ← sub_div, ← sub_div, div_eq_iff (by positivity)]
   ring
 
 /-- `L_k` is in the integer-spin part exactly when `k` is even. -/
@@ -204,5 +202,18 @@ theorem level_five_top_splits :
   have h : (j : ℚ) = -2 * n := by linarith
   have h' : (j : ℤ) = -2 * n := by exact_mod_cast h
   omega
+
+/-- **`prop:integer-spin-rank-three-levels`, bundled.** The integer-spin part of `C_k` has three
+simple objects exactly at `k = 4` and `k = 5`; `L_j` is invertible exactly for `j = 0` or `j = k`;
+rank three with no nontrivial invertible object happens exactly at `k = 5`; and at `k = 5` the
+conformal weights are `0, 2/7, 6/7`, all of order `7` and not all integral. -/
+theorem integer_spin_rank_three_levels :
+    (∀ k : ℕ, (evenLabels k).card = 3 ↔ k = 4 ∨ k = 5) ∧
+    (∀ k j : ℕ, j ≤ k → (IsInvertible k j ↔ j = 0 ∨ j = k)) ∧
+    (∀ k : ℕ, ((evenLabels k).card = 3 ∧ ∀ j ∈ evenLabels k, IsInvertible k j → j = 0) ↔ k = 5) ∧
+    (confWeight 5 0 = 0 ∧ confWeight 5 2 = 2 / 7 ∧ confWeight 5 4 = 6 / 7) ∧
+    ((∀ j ∈ evenLabels 5, ∃ n : ℤ, 7 * confWeight 5 j = n) ∧ ¬ ∃ n : ℤ, confWeight 5 2 = n) :=
+  ⟨evenLabels_card_eq_three_iff, invertible_iff, rank_three_no_invertible_iff,
+    confWeight_level_five, level_five_conductor⟩
 
 end QOU.EightfoldWay.FlavourEvenPartLevel

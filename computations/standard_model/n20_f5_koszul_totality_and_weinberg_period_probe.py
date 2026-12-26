@@ -678,6 +678,11 @@ def main() -> int:
             },
         )
 
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG M_Z (row F22 External input) for M_R(k=14) and PDG alpha^-1(M_Z) in the post-hoc desert arms; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_str_85})
         print(
             f"t_F = {_arb_str(t_F_a, 14)}, sW_1L(t_F) = {_arb_str(sW_F_a, 8)}, "
