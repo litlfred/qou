@@ -8835,8 +8835,6 @@ import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.AllPairsAdd
 import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.SymmetryCurvaturePos
 import QOU.Transcendental.MassTheory.UniversalityVolumeBlind
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
-import QOU.Transcendental.MassTheory.VolumeTranscendental
-import QOU.Transcendental.MassTheory.VolumeTranscendental.VolTranscendentalImpIrrational
 import QOU.Transcendental.MassTheory.VolumeTriple.ExistsShapeRoot
 import QOU.Transcendental.MassTheory.VolumeTriple.Iff
 import QOU.Transcendental.MassTheory.VolumeTriple.Irrational
