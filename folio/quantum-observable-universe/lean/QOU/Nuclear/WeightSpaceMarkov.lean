@@ -68,7 +68,7 @@ theorem hecke_r21aR (q : R) (hq : IsUnit q) :
     r21aR q * r21aR q = (q - Ring.inverse q) • r21aR q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, mul_apply, Fin.sum_univ_two]
+    simp [r21aR, Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -77,7 +77,7 @@ theorem hecke_r21bR (q : R) (hq : IsUnit q) :
     r21bR q * r21bR q = (q - Ring.inverse q) • r21bR q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21bR, mul_apply, Fin.sum_univ_two]
+    simp [r21bR, Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -86,7 +86,7 @@ theorem braid_r21R (q : R) (hq : IsUnit q) :
     r21aR q * r21bR q * r21aR q = r21bR q * r21aR q * r21bR q := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, r21bR, mul_apply, Fin.sum_univ_two]
+    simp [r21aR, r21bR, Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (-q - Ring.inverse q) * e
   · linear_combination (-1) * e
   · linear_combination (1) * e
@@ -99,7 +99,7 @@ theorem r21stepR_eq (q : R) (hq : IsUnit q) :
     r21aR q * (r21bR q - (q - Ring.inverse q) • 1) = r21stepR q := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, r21bR, r21stepR, mul_apply, Fin.sum_univ_two]
+    simp [r21aR, r21bR, r21stepR, Matrix.mul_apply, Fin.sum_univ_two]
   all_goals first | ring1 | linear_combination e | linear_combination (-1 : R) * e
 
 /-- Polynomial form of `T` over a ring. -/
@@ -278,9 +278,9 @@ theorem T_eq_chi3_add_chi21 (q : R) (hq : q ≠ 0) :
         - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) R))) ^ 3)
       = 1 + trace ((r21a q * (r21b q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) R))) ^ 3) := by
   rw [trace_plus_closed q hq, r21step_eq q hq, pow_three]
-  simp only [r21step, mul_fin_two, trace_fin_two, of_apply,
-    cons_val', cons_val_zero, cons_val_one, empty_val',
-    cons_val_fin_one, head_cons, head_fin_const]
+  simp only [r21step, Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
   have e := mul_inv_cancel₀ hq
   simp only [div_eq_mul_inv, ← inv_pow]
   · linear_combination (-(q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2
@@ -315,10 +315,10 @@ theorem qtrace_sigma (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     have : q + q⁻¹ = (q ^ 2 + 1) / q := by
       rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact div_ne_zero hq2 hq
-  simp only [qtrace, sPlus1, sMinus1, trace_fin_three, of_apply,
-    cons_val', cons_val_zero, cons_val_one, cons_val_two,
-    empty_val', cons_val_fin_one, head_cons, head_fin_const,
-    tail_cons]
+  simp only [qtrace, sPlus1, sMinus1, Matrix.trace_fin_three, Matrix.of_apply,
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
+    Matrix.tail_cons]
   have e := mul_inv_cancel₀ hq
   have es := mul_inv_cancel₀ hs
   simp only [div_eq_mul_inv, ← inv_pow, one_mul] at es ⊢

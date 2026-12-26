@@ -27,7 +27,7 @@ The archimedean `Real.log` limits at `q = 1⁺` and `Real.sqrt` evaluation live 
 
 namespace QOU.QBeta.E0WeightCandidates
 
-open Matrix QOU.QBeta.WeightSpaceMarkov
+open QOU.QBeta.WeightSpaceMarkov
 
 section RingForm
 
@@ -47,13 +47,13 @@ noncomputable def inv21R (q : R) (M) := inv21Q q (Ring.inverse q) M
 theorem r21aR_mul_inv (q : R) (hq : IsUnit q) : r21aR q * inv21R q (r21aR q) = 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21aR, inv21R, mul_apply, Fin.sum_univ_two, e, mul_comm (Ring.inverse q) q]
+    simp [r21aR, inv21R, Matrix.mul_apply, Fin.sum_univ_two, e, mul_comm (Ring.inverse q) q]
   all_goals first | ring1 | linear_combination e | linear_combination (-1 : R) * e
 
 theorem r21bR_mul_inv (q : R) (hq : IsUnit q) : r21bR q * inv21R q (r21bR q) = 1 := by
   have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [r21bR, inv21R, mul_apply, Fin.sum_univ_two, e, mul_comm (Ring.inverse q) q]
+    simp [r21bR, inv21R, Matrix.mul_apply, Fin.sum_univ_two, e, mul_comm (Ring.inverse q) q]
   all_goals first | ring1 | linear_combination e | linear_combination (-1 : R) * e
 
 theorem inv21R_r21aR (q : R) : inv21R q (r21aR q) = r21aQ (Ring.inverse q) q := by
@@ -87,9 +87,7 @@ theorem tau_electronR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
       q ^ 3 * (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
   unfold tauD3R
   rw [y3R_closed q hq hq2, y21R_closed q hq hq2, ← Ring.inverse_pow]
-  simp only [r21aR, r21bR, trace_fin_two, mul_fin_two, of_apply,
-    cons_val', cons_val_zero, cons_val_one, empty_val',
-    cons_val_fin_one, head_cons, head_fin_const]
+  simp [r21aR, r21bR, Matrix.trace_fin_two]
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
   generalize Ring.inverse (q ^ 2 + 1) = T at *
@@ -106,9 +104,7 @@ theorem tau_electron_invR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   unfold tauD3R
   rw [y3R_closed q hq hq2, y21R_closed q hq hq2, Ring.mul_inverse_rev, ← Ring.inverse_pow,
     ← Ring.inverse_pow]
-  simp only [trace_fin_two, mul_fin_two, of_apply,
-    cons_val', cons_val_zero, cons_val_one, empty_val',
-    cons_val_fin_one, head_cons, head_fin_const]
+  simp [Matrix.trace_fin_two]
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
   generalize Ring.inverse (q ^ 2 + 1) = T at *
@@ -122,9 +118,7 @@ theorem tau_vertexR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   rw [inv21R_r21bR]
   unfold tauD3R
   rw [y3R_closed q hq hq2, y21R_closed q hq hq2, ← Ring.inverse_pow]
-  simp only [r21aR, trace_fin_two, mul_fin_two, of_apply,
-    cons_val', cons_val_zero, cons_val_one, empty_val',
-    cons_val_fin_one, head_cons, head_fin_const]
+  simp [r21aR, Matrix.trace_fin_two]
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
   generalize Ring.inverse (q ^ 2 + 1) = T at *

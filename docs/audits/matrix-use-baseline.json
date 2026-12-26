@@ -2450,7 +2450,7 @@
    "type": 10
   },
   "lean/QOU/Nuclear/E0WeightCandidates.lean": {
-   "type": 5,
+   "type": 9,
    "literal": 2
   },
   "lean/QOU/Nuclear/EMInsertionNeutronMass.lean": {
@@ -2669,7 +2669,7 @@
    "type": 17
   },
   "lean/QOU/Nuclear/WeightSpaceMarkov.lean": {
-   "type": 7,
+   "type": 16,
    "literal": 3
   },
   "lean/QOU/Nuclear/WeightSpaceNucleon.lean": {
