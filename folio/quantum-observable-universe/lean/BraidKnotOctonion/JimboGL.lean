@@ -554,13 +554,13 @@ noncomputable def jimboMarkov (q : K) (hq : q ≠ 0) (hL : levelBracket d (q ^ 2
     exact inv_mul_cancel₀ (pow_ne_zero _ hL)
   tr_cyclic n x y := by rw [jimboTrace_apply, jimboTrace_apply, qtr_jimbo_comm]
   tr_incl n x := by
-    rw [jimboTrace_apply, jimboTrace_apply, jimbo_heckeIncl, qtr_extLast]
-    field_simp
-    ring
+    rw [jimboTrace_apply, jimboTrace_apply, jimbo_heckeIncl, qtr_extLast, pow_succ _ (n + 1),
+      mul_inv]
+    linear_combination ((levelBracket d (q ^ 2) ^ (n + 1))⁻¹ * qtr q ((jimbo d q hq n) x))
+      * inv_mul_cancel₀ hL
   tr_markov n x := by
     rw [jimboTrace_apply, jimboTrace_apply, map_mul, jimbo_heckeIncl, jimbo_last,
-      qtr_extLast_mul_last q q⁻¹ (hqi hq)]
-    field_simp
+      qtr_extLast_mul_last q q⁻¹ (hqi hq), pow_succ _ (n + 1), mul_inv, div_eq_mul_inv, mul_inv]
     ring
 
 /-- **The `gl_d` Jimbo trace is the level-`d` Wenzl trace**, by uniqueness of the Markov trace at

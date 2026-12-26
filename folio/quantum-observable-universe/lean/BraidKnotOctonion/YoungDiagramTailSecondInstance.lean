@@ -574,11 +574,8 @@ theorem nuV_depthOne_closed_form (n : ℕ) (hn : 4 ≤ n) :
   have hsub1 : 2 * (r + 3) - 6 = 2 * r := by omega
   have hsub2 : r + 3 - 3 = r := by omega
   rw [hsub1, hsub2]
-  have hfac : (0 : ℝ) < (Nat.factorial (r + 3) : ℝ) := by
-    exact_mod_cast Nat.factorial_pos (r + 3)
-  field_simp
   push_cast
-  linarith [hcast]
+  linear_combination ((Nat.factorial (r + 3) : ℝ)⁻¹ / 6) * hcast
 
 /-- Exact positivity decomposition of the depth-1 cubic factor around `n₁ = 8`:
 `x³ - 11x² + 32x - 30 = (x - 8)((x - 2)² + (x - 1) + 5) + 34`. -/

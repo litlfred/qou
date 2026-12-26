@@ -161,7 +161,7 @@ lemma crossPt_mem_segment {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
     crossPt ψ c u v ∈ segment 𝕜 u v := by
   have hd : 0 < ψ v - ψ u := by linarith
   refine ⟨(ψ v - c) / (ψ v - ψ u), (c - ψ u) / (ψ v - ψ u), div_nonneg (by linarith) hd.le,
-    div_nonneg (by linarith) hd.le, by field_simp; ring, ?_⟩
+    div_nonneg (by linarith) hd.le, by rw [div_add_div_same, div_eq_one_iff_eq hd.ne']; ring, ?_⟩
   simp only [crossPt, div_eq_inv_mul, mul_smul]
   module
 
@@ -242,7 +242,7 @@ theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v
           fun v => w u / A * (w v * (ψ v - c)) + w u * (c - ψ u) / A * w v by
             funext v; ring]
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← hAdef]
-        field_simp
+        linear_combination (w u) * inv_mul_cancel₀ hApos.ne'
       rw [Finset.sum_congr rfl this, Finset.sum_add_distrib]
       rw [show (fun u => w u * (c - ψ u) * (∑ v ∈ P, w v) / A) =
         fun u => (w u * (c - ψ u)) * ((∑ v ∈ P, w v) / A) by funext u; ring]
@@ -257,7 +257,7 @@ theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v
           intro h; linarith
         simp only [μ, crossPt, smul_smul]
         rw [show w u * w v * (ψ v - ψ u) / A * (ψ v - ψ u)⁻¹ = w u * w v / A by
-          field_simp]
+          linear_combination (w u * w v / A) * mul_inv_cancel₀ hd]
         module
       rw [Finset.sum_product, Finset.sum_congr rfl fun u hu =>
         Finset.sum_congr rfl fun v hv => hterm u hu v hv]
