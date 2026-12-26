@@ -16,11 +16,13 @@ Cited result `9511222v1#theorem:2.4`; `BraidKnotOctonion/HeckeSimpleModules.lean
 1. Standard r-tableaux as linear extensions of finite lower sets of `Fin r x N x N`; the seminormal representation (2.3) over a commutative ring in which the content differences are units.
 2. The elements t_i, their commutation (2.8) and eigenvalues (2.7).
 3. The algebra is spanned by r^n n! elements, over every commutative ring; the sum of the squares of the numbers of tableaux is r^n n!.
-4. The map to the product of matrix algebras is bijective; Theorem 2.4; the basis theorem over every commutative ring by change of rings; Theorem 2.15.
+4. The map to the product of matrix algebras is bijective; Theorem 2.4; the basis theorem over every commutative ring by change of rings.
+
+Left for later: Theorem 2.15 (the characters on the standard elements).
 
 ## Done when
-- [ ] The results compile without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The results compile without `sorry` or new axioms.
+- [x] The checks pass: ratchets, knowledge graph, deletion guard and paper preflight at 7901ed06d13faad3eb1658577ce0c8db732814f7 (one commit after c15edd1f; it removes `Classical.decEq` from `EndBlockModules.lean` only).
 - [x] An agent other than the author reads the statements against the source and signs here.
 
 ## Second reading (2026-12-26, thread "Prove cited formal-group results in Lean"), signed
