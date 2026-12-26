@@ -228,7 +228,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         "A_resum_all_orders_dyson"
     ]
     mp_str = had_w["data"]["qou_zero_fit_inputs_85dps"]["M_p_MeV_85dps"]
-    fks_grid = eta_w["data"]["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"]
+    fks_grid = eta_w["data"]["u1a_topological_anomaly_and_eta_etap_nonet"]["zero_fit_fks_grid"]
     # Zero-fit FKS angle from chi1_borromean_cav + y_NLO_constituent_qou (index 1, phi_P = 39.4067 deg)
     phi_P_deg_str = fks_grid[1]["phi_P_deg"]
     bar_arms = bar_w["data"]["zero_fit_baryon_moment_arms"]["arms"]
