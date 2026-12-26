@@ -12,7 +12,7 @@
   ],
   "label": "prop:self-dual-higgs-real-volume",
   "kind": "proposition",
-  "title": "The self-dual Higgs ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)",
+  "title": "The Higgs mass mechanism ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-self-dual-higgs-real-volume"
   ],

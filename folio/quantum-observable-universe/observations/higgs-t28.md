@@ -1,4 +1,4 @@
-*The Higgs boson is the torus link $T(2,8)$ — the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
+*The torus link $T(2,8)$ carries the Higgs doublet, and the Higgs boson $h$ is its bar-even part $A_+$; $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
 
 **The three exceptional divisors.**
 
@@ -11,7 +11,7 @@ The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link propositi
 | $T(2,2)$ | 0 | 0 (trivial Seifert) | Gluon |
 | $T(2,4)$ | 1 | 1 ($D_r$ or $D_g$ or $D_b$) | $W$ boson |
 | $T(2,6)$ | 2 | 2 ($D_r \cup D_g$ etc.) | $Z$ boson |
-| $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | **Higgs** |
+| $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | **Higgs doublet** (boson $h$ = its $A_+$ part) |
 
 The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three exceptional divisors. Its genus ($3$) exactly matches the number of color tubes.
 

@@ -1,8 +1,10 @@
 /-!
-# Higgs boson as T(2,8) (conjectural)
+# Higgs doublet on T(2,8) (conjectural)
 
-Class-axiomatised stub for `conj:higgs-t28`: the Higgs boson is
-the torus link `T(2, 8)` — the unique genus-3 link on Bring's
+Class-axiomatised stub for `conj:higgs-t28`: the torus link
+`T(2, 8)` carries the Higgs doublet, and the Higgs boson `h` is
+its bar-even part `A₊` (owner card 2026-12-26, "Restate both
+definitions"); `T(2, 8)` is the unique genus-3 link on Bring's
 surface whose Seifert surface spans all three exceptional
 divisors `D_r ∪ D_g ∪ D_b` simultaneously.
 

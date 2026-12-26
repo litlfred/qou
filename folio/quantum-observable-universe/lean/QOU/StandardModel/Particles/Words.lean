@@ -311,8 +311,10 @@ def wBosonWord : BraidWord 2 := torusWord2 4 true
 /-- **Z boson**: the word `σ₀⁶ ∈ B₂`, closure `T(2,6)`. -/
 def zBosonWord : BraidWord 2 := torusWord2 6 true
 
-/-- **Higgs boson**: the word `σ₀⁸ ∈ B₂`, closure `T(2,8)`. (The Higgs *field* is the
-figure-eight knot `4₁`, a different object.) -/
+/-- **Higgs carrier** (`def:higgs-boson`): the word `H = σ₀⁸ ∈ B₂`, closure `T(2,8)`. The word
+carries the Higgs doublet; the Higgs boson `h` is its bar-even part `A₊` (owner card 2026-12-26,
+"Restate both definitions"). The Higgs mass mechanism `𝔎_H` is the figure-eight knot `4₁`, a
+different object. -/
 def higgsBosonWord : BraidWord 2 := torusWord2 8 true
 
 /-- **Pion** `π⁺`: the meson word `σ₀² ∈ B₂` (`def:categorical-meson`); `π⁻` is its antiparticle,
@@ -373,9 +375,10 @@ def neutrinoWord : BraidWord 2 := torusWord2 1 true
 `−1`. -/
 def antineutrinoWord : BraidWord 2 := crossingReversal neutrinoWord
 
-/-- The Higgs field's word `σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃`, whose closure is the figure-eight knot `4₁`
-(owner card 2026-12-14, "Add all, statuses as ruled"). Its identification with the Higgs field is
-open; this declaration fixes the word only. -/
+/-- The word `𝔎_H = σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃` of the Higgs mass mechanism (`def:higgs-field`), whose
+closure is the figure-eight knot `4₁` (owner card 2026-12-14, "Add all, statuses as ruled"; renamed
+from "Higgs field" by owner card 2026-12-26, "Restate both definitions"). Its identification with
+the Higgs mass mechanism is open; this declaration fixes the word only. -/
 def higgsFieldWord : BraidWord 3 := [⟨0, true⟩, ⟨1, false⟩, ⟨0, true⟩, ⟨1, false⟩]
 
 /-! ## What the words are -/
@@ -397,7 +400,7 @@ theorem writhe_higgsBosonWord : BraidWord.writhe higgsBosonWord = 8 := by decide
 theorem writhe_positronWord : BraidWord.writhe positronWord = -3 := by decide
 theorem writhe_neutrinoWord : BraidWord.writhe neutrinoWord = 1 := by decide
 theorem writhe_antineutrinoWord : BraidWord.writhe antineutrinoWord = -1 := by decide
-/-- The Higgs field's word is balanced: writhe `0`, as for the amphichiral `4₁`. -/
+/-- The mass-mechanism word is balanced: writhe `0`, as for the amphichiral `4₁`. -/
 theorem writhe_higgsFieldWord : BraidWord.writhe higgsFieldWord = 0 := by decide
 theorem neutrinoWord_eq_lepton : neutrinoWord = Lepton.neutrino.word := rfl
 theorem antineutrinoWord_eq : antineutrinoWord = torusWord2 1 false := rfl

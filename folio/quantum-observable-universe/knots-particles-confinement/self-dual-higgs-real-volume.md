@@ -1,4 +1,4 @@
-The figure-eight knot $4_1$ (the Higgs mass-scale motif) is amphichiral: it is isotopic to its mirror image, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Consequently:
+The figure-eight knot $4_1$ (the Higgs mass mechanism) is amphichiral: it is isotopic to its mirror image, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Consequently:
 
 1. Its colored Jones polynomials are fixed by the :refterm[bar-involution]{#bar-involution} $q \mapsto q^{-1}$:
    $$
