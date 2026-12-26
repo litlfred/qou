@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-word-functional",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-word-functional"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "833338556026",
+          "ts": "70b093554146"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:crossing-energy-word-functional and prf:crossing-energy-word-functional against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

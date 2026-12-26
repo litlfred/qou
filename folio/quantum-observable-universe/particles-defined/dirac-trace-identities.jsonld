@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-trace-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-trace-identities",
+  "kind": "proposition",
+  "title": "From the Clifford relation and a cyclic trace alone, the two- and four-gamma trace formulas and the vanishing of anticommuting traces follow, and the Weyl matrices realise them",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electron-anomalous-moment-sum-rule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dirac-trace-identities"
+  ],
+  "tags": [
+    "clifford-algebra",
+    "dirac-trace",
+    "qft"
+  ],
+  "leanRef": "qou:QOU.QFTMath.Clifford.trace_four",
+  "text": "dirac-trace-identities.md",
+  "provenance": "authored"
+}

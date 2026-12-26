@@ -1,0 +1,7 @@
+*Let $A$ be a ring with elements $a, a', b_\pm$ and cup–cap elements $e_1, e_2$, and write a braid letter as $\sigma_i^{\pm 1} = a^{\pm 1} + b_\pm e_i$ ($a^{+1} = a$, $a^{-1} = a'$).*
+
+1. *For any ring map $f \colon A \to B$ with $f(e_1) = f(e_2) = 0$ and $f(a)f(a') = f(a')f(a) = 1$, a word with as many positive as negative letters maps to $1$. Hence for every word $\ell$, every such balanced word $X$ (for instance $V = \sigma_1\sigma_2^{-1}$) and every additive map $t$, $t(f(\ell X)) = t(f(\ell))$.*
+2. *Weight each cup term by a first-order parameter $\varepsilon$ ($\sigma^{\pm 1} = \alpha^{\pm 1} + \varepsilon\beta_\pm e$, $\alpha\alpha' = 1$), and let $t$ be additive and $R$-linear. For a balanced vertex $X$, the first-order part of $\ell X$ is $s_\ell\cdot\mathrm{first}(X) + \mathrm{first}(\ell)$ with $s_\ell$ a scalar, so the first-order response coefficient is $t(\mathrm{first}\,X)/t(1)$ for every $\ell$.*
+3. *For $V$, $t(\mathrm{first}\,V) = (\alpha\beta' + \beta\alpha')\,t_e$ when both cups have trace $t_e$. Under the braid relation $\alpha^2 + \alpha\beta d + \beta^2 = 0$, the inverse relation $\beta'(\alpha + \beta d) = -\beta\alpha'$ with $\alpha + \beta d$ a unit, and the Markov value $d\,t_e = 1$, this is $-1$.*
+
+The response of a lepton to the magnetic vertex at tree level in the vacuum quotient and at one-cup order is the same for every lepton: it depends only on the vertex.

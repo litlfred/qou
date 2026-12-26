@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crossing-energy-word-functional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-energy-word-functional",
+  "kind": "proposition",
+  "title": "A crossing-additive functional is a braid invariant only if it is a multiple of the writhe, so the crossing energy depends on the written word unless q equals its inverse",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-crossing-energy-word-functional"
+  ],
+  "tags": [
+    "crossing-energy",
+    "writhe",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CrossingEnergyWordDependence.crossingEnergy_wellDefined_iff",
+  "text": "crossing-energy-word-functional.md",
+  "provenance": "authored"
+}

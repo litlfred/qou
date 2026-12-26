@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/component-framing-constant-on-knots",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/component-framing-constant-on-knots"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d10d09b0d085",
+          "ts": "3801239abc8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:component-framing-constant-on-knots and prf:component-framing-constant-on-knots against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

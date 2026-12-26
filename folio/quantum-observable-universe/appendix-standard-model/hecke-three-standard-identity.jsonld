@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-three-standard-identity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-three-standard-identity",
+  "kind": "proposition",
+  "title": "The Amitsur–Levitzki standard polynomial in four variables vanishes on the three-strand Hecke algebra over every commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-two-strand-faithful"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-three-standard-identity"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "polynomial-identity",
+    "amitsur-levitzki"
+  ],
+  "leanRef": "qou:QOU.HeckeH3StandardPolynomial.S4_elem_eq_zero",
+  "text": "hecke-three-standard-identity.md",
+  "provenance": "authored"
+}

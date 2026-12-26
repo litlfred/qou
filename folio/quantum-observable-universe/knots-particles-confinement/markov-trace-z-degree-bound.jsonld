@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-markov-trace-z-degree-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-z-degree-bound",
+  "kind": "proposition",
+  "title": "Any Markov trace on a Hecke-type braid tower has z-degree at most the word length minus the strand number plus one, with equality on positive words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-word-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-z-degree-bound"
+  ],
+  "tags": [
+    "markov-trace",
+    "hecke-algebra",
+    "homfly",
+    "morton-franks-williams"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MFWBraidedTraceDegree.trace_word_mem",
+  "text": "markov-trace-z-degree-bound.md",
+  "provenance": "authored"
+}

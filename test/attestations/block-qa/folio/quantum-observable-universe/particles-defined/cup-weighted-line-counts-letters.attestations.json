@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/cup-weighted-line-counts-letters",
+    "path": "folio/quantum-observable-universe/particles-defined/cup-weighted-line-counts-letters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6651d0a1aba2",
+          "ts": "b3a07e08aadd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:cup-weighted-line-counts-letters and prf:cup-weighted-line-counts-letters against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

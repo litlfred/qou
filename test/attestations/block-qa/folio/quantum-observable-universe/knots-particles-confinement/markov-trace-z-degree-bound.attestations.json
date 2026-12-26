@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/markov-trace-z-degree-bound",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/markov-trace-z-degree-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ade8953af999",
+          "ts": "a4e907523182"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b470d2e5aacb079635f533103f264cd8d8cd3670",
+        "evidence": "Independent review agent read prop:markov-trace-z-degree-bound and prf:markov-trace-z-degree-bound against the cited Lean on 2026-12-26; 31 findings across the batch (4 errors, 27 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-z-coupling-generation-trace-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:z-coupling-generation-trace-identities",
+  "kind": "proposition",
+  "title": "Over one generation the vector, axial and chiral Z couplings sum to zero for every value of the mixing parameter, with explicit electromagnetic and width sum rules",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-trace-identities"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-z-coupling-generation-trace-identities"
+  ],
+  "tags": [
+    "z-boson",
+    "neutral-current",
+    "sum-rule"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutralCurrentVertexRow34EulerAndMirrorExclusion.ffz_mixed_em_z_and_quadratic_width_sum_rules",
+  "text": "z-coupling-generation-trace-identities.md",
+  "provenance": "authored"
+}

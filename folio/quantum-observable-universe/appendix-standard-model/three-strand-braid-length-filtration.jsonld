@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-three-strand-braid-length-filtration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-strand-braid-length-filtration",
+  "kind": "proposition",
+  "title": "In the census of short three-strand pure words, the strands become linked as a whole only at length six, where the Borromean cubes carry Gauss triple count plus or minus one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lepton-and-quark-word-components",
+    "papers/quantum-observable-universe/blocks/prop-pure-braids-and-independent-labels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-strand-braid-length-filtration"
+  ],
+  "tags": [
+    "pure-braid",
+    "milnor-invariant",
+    "census"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidLengthFiltrationComponentsAndBrunnianBirth.borromean_cubes_connect_at_degree_two",
+  "text": "three-strand-braid-length-filtration.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-torus-family-hook-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:torus-family-hook-trace",
+  "kind": "proposition",
+  "title": "Along the three-strand torus family T(3, 3m+2) the hook trace does not depend on m, so only the writhe distinguishes the family",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-iota-odd-block-functionals"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-torus-family-hook-trace"
+  ],
+  "tags": [
+    "torus-knot",
+    "hecke-algebra",
+    "electron-word"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.TorusFamily.torusWord_hook_trace",
+  "text": "torus-family-hook-trace.md",
+  "provenance": "authored"
+}

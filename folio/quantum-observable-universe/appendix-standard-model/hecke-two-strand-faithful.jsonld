@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-two-strand-faithful",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-two-strand-faithful",
+  "kind": "proposition",
+  "title": "The Hecke quotient of the two-strand braid group is faithful exactly when q is not a root of unity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-two-strand-faithful"
+  ],
+  "tags": [
+    "braid-group",
+    "hecke-algebra",
+    "faithfulness"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeHeckeCanonical.braidTwo_hecke_injective_iff",
+  "text": "hecke-two-strand-faithful.md",
+  "provenance": "authored"
+}

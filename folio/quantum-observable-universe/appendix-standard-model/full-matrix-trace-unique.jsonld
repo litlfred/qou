@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-full-matrix-trace-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:full-matrix-trace-unique",
+  "kind": "proposition",
+  "title": "A tracial functional on a full matrix algebra is a multiple of the trace, and a diagonally twisted trace is tracial only when the twist is scalar",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-annular-label-universal-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-full-matrix-trace-unique"
+  ],
+  "tags": [
+    "trace",
+    "matrix-algebra",
+    "open-strand"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace",
+  "text": "full-matrix-trace-unique.md",
+  "provenance": "authored"
+}

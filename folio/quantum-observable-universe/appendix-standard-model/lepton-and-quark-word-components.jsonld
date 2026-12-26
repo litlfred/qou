@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-and-quark-word-components",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-and-quark-word-components",
+  "kind": "proposition",
+  "title": "The electron word closes to two components and loses its bare strand to leave the neutrino word, while the Borromean quark strands are framing-zero unknots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pure-braids-and-independent-labels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lepton-and-quark-word-components"
+  ],
+  "tags": [
+    "braid-closure",
+    "linking-number",
+    "framing",
+    "lepton-words"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandComponentLedger.minimal_chiral_two_strand_closure_iff",
+  "text": "lepton-and-quark-word-components.md",
+  "provenance": "authored"
+}

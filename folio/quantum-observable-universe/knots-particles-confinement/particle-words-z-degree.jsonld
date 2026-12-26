@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-particle-words-z-degree",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-words-z-degree",
+  "kind": "proposition",
+  "title": "On the meson, lepton, electron and Borromean words the HOMFLY z-degree count equals the number of crossings, and it drops below it on non-homogeneous words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-z-degree-bound",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-word-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-particle-words-z-degree"
+  ],
+  "tags": [
+    "homfly",
+    "crossing-energy",
+    "particle-words"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CrossingEnergyTraceDegree.borromean",
+  "text": "particle-words-z-degree.md",
+  "provenance": "authored"
+}

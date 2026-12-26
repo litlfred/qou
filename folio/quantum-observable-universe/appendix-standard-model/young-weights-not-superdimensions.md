@@ -1,0 +1,3 @@
+*Let $K$ be an integral domain of characteristic zero and $d \in K$. The cleared Schur-functor dimensions at $q = 1$ are $6\dim S_{(3)}V = d(d+1)(d+2)$, $6\dim S_{(2,1)}V = 2d(d-1)(d+1)$ and $6\dim S_{(1^3)}V = d(d-1)(d-2)$, with $d$ the (super)dimension of $V$ (a cited identification). For no $d$ and no $c \ne 0$ are these equal to $6c$, $0$ and $-6c$.*
+
+A Schur–Weyl (super)trace on $V^{\otimes 3}$ has these block weights (cited), so at $q = 1$ no single super vector space supplies the [$\iota$-odd weights](#prop:iota-odd-block-functionals) $(1, 0, -1)$ through its supertrace. The $q$-deformed case is checked numerically, not in Lean.

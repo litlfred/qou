@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-component-framing-constant-on-knots",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:component-framing-constant-on-knots",
+  "kind": "proof",
+  "title": "Proof of a per-strand framing that is constant along each closed component is constant on a knot closure, so a knot word with total twist 3Q carries Q on every strand",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-component-framing-constant-on-knots"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComponentFraming.lepton_framing_determined",
+  "text": "component-framing-constant-on-knots-proof.md",
+  "provenance": "authored"
+}

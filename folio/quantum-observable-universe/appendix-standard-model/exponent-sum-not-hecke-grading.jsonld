@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exponent-sum-not-hecke-grading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exponent-sum-not-hecke-grading",
+  "kind": "proposition",
+  "title": "In any graded ring a homogeneous element satisfying the Hecke quadratic has degree zero, so the exponent sum of braid words is not a grading of the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cup-cap-is-fermi-channel-projector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exponent-sum-not-hecke-grading"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "grading",
+    "neutral-line"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutralLineNotHecke.degree_eq_zero_of_quadratic",
+  "text": "exponent-sum-not-hecke-grading.md",
+  "provenance": "authored"
+}

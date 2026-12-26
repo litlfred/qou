@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hopf-electron-framing-needs-unit-range",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hopf-electron-framing-needs-unit-range",
+  "kind": "proposition",
+  "title": "On the two-component Hopf closure of the electron word, total twist minus three forces twist minus one on every strand only under the unit range cap",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-component-framing-constant-on-knots",
+    "papers/quantum-observable-universe/blocks/prop-framing-slides-preserve-component-twist"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hopf-electron-framing-needs-unit-range"
+  ],
+  "tags": [
+    "framing",
+    "hopf-link",
+    "electron-word"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HopfFramingAndHirzebruchDefect.hopf_electron_forced_with_range",
+  "text": "hopf-electron-framing-needs-unit-range.md",
+  "provenance": "authored"
+}

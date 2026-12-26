@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-writhe-markov-moves",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:writhe-markov-moves",
+  "kind": "proposition",
+  "title": "The writhe is unchanged by conjugation and shifts by one under stabilisation, so half the writhe is not a link invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-word-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-writhe-markov-moves"
+  ],
+  "tags": [
+    "writhe",
+    "markov-moves",
+    "coulomb-charge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MarkovInvariance.writhe_conj",
+  "text": "writhe-markov-moves.md",
+  "provenance": "authored"
+}

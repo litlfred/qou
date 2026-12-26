@@ -1,0 +1,5 @@
+*For a three-strand word, the crossing graph joins two strands that cross at least once in the word, and the linking graph joins two strands with nonzero linking number; the Gauss triple count is a three-term signed count of ordered pairs of crossings, equal to Milnor's triple linking number on pure words with zero pairwise linking (cited, Polyak 1997; not proved here). On freely reduced words of length at most $6$:*
+
+1. *a pure word of length at most $1$ has three linking components, and one of length at most $3$ has at least two; $\sigma_1^2$ has two and $\sigma_1^2\sigma_2^2$ has one;*
+2. *on each of the four Borromean cubes the crossing graph is connected, the linking graph has three components, and the Gauss triple count is $\pm 1$, with the four values summing to $0$; on the twelve words of length $6$ that are trivial by the braid relation the crossing graph is connected, the linking graph has three components and the count is $0$;*
+3. *every pure word with connected crossing graph has canonical genus $0$ at length $4$ (all $24$) and $2g = 2$ at length $6$ (all $336$), while the split word $\sigma_1^4$ has $2g = 2$ at length $4$.*

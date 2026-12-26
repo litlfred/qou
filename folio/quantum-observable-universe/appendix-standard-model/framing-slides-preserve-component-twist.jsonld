@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-framing-slides-preserve-component-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:framing-slides-preserve-component-twist",
+  "kind": "proposition",
+  "title": "Framing slides change per-strand twists by a coboundary of the closure permutation, so the total twist of each closed component is invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-component-framing-constant-on-knots"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-framing-slides-preserve-component-twist"
+  ],
+  "tags": [
+    "framing",
+    "framed-braid",
+    "markov-moves"
+  ],
+  "leanRef": "qou:QOU.StandardModel.FramedBraidTwistMonodromy.FramedBraidWord.componentTwistSum_framingSlide_eq",
+  "text": "framing-slides-preserve-component-twist.md",
+  "provenance": "authored"
+}

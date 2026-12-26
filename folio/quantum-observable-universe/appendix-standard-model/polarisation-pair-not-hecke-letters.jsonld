@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-polarisation-pair-not-hecke-letters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:polarisation-pair-not-hecke-letters",
+  "kind": "proposition",
+  "title": "Unit quaternions act transitively on orthogonal polarisation pairs, but no automorphism of the Hecke block carries the two braid letters to generators of such a pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exponent-sum-not-hecke-grading"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-polarisation-pair-not-hecke-letters"
+  ],
+  "tags": [
+    "polarisation",
+    "hecke-algebra",
+    "quaternion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PolarizationHecke.no_automorphism_to_orthogonal_pair",
+  "text": "polarisation-pair-not-hecke-letters.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-young-weights-not-superdimensions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:young-weights-not-superdimensions",
+  "kind": "proposition",
+  "title": "No super-dimension of a vector space gives the three-strand block weights one, zero and minus one through its supertrace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-iota-odd-block-functionals"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-young-weights-not-superdimensions"
+  ],
+  "tags": [
+    "schur-weyl",
+    "supertrace",
+    "block-functional"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.YoungTrace.no_superdim_gives_young_trace",
+  "text": "young-weights-not-superdimensions.md",
+  "provenance": "authored"
+}
