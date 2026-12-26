@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-q-hankel-lattice-orthogonality-inversion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:q-hankel-lattice-orthogonality-inversion",
+  "kind": "theorem",
+  "title": "Orthogonality, inversion and Plancherel for the $q$-Hankel kernel on the Jackson lattice, on cuts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
+    "papers/quantum-observable-universe/blocks/rem-hahn-exton-connection-prior-art"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-hankel-lattice-orthogonality-inversion"
+  ],
+  "cites": [
+    "references/koornwinderswarttouw1992"
+  ],
+  "tags": [
+    "q-bessel",
+    "hahn-exton",
+    "q-hankel-transform",
+    "orthogonality",
+    "plancherel",
+    "cut-form",
+    "ordered-ring"
+  ],
+  "leanRef": "qou:QOU.Core.QHankelInversionCut.winSmall_inversion",
+  "text": "q-hankel-lattice-orthogonality-inversion.md",
+  "provenance": "authored"
+}

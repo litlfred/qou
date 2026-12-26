@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-figure-eight-kashaev-asymptotic-constant",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:figure-eight-kashaev-asymptotic-constant",
+  "kind": "theorem",
+  "title": "The constant in the asymptotics of the figure-eight Kashaev invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading",
+    "papers/quantum-observable-universe/blocks/thm-volume-conjecture-figure-eight-borromean"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-kashaev-asymptotic-constant"
+  ],
+  "cites": [
+    "references/andersen-hansen2006"
+  ],
+  "tags": [
+    "kashaev",
+    "figure-eight",
+    "volume-conjecture",
+    "asymptotics",
+    "saddle-point",
+    "clausen"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.tendsto_kashaev_constant",
+  "text": "figure-eight-kashaev-asymptotic-constant.md",
+  "provenance": "authored"
+}

@@ -117,6 +117,8 @@ export default chapter({
         "all-orders-saddle-and-knot-cut-separation-proof",
         "garoufalidis-zagier-torsion-denominators",
         "garoufalidis-zagier-torsion-denominators-proof",
+        "figure-eight-saddle-series-gevrey-one",
+        "figure-eight-saddle-series-gevrey-one-proof",
         "denominator-free-commring-formulations",
         "denominator-free-commring-formulations-proof",
         "divided-power-exp-log",

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-saddle-series-gevrey-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-saddle-series-gevrey-one",
+  "kind": "proposition",
+  "title": "The formal saddle series of the figure-eight Kashaev sum is Gevrey-1, with an explicit radius",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-saddle-series-gevrey-one"
+  ],
+  "cites": [
+    "references/garoufalidis2018",
+    "references/garoufalidis-zagier-2024",
+    "references/garoufalidis-zagier2023"
+  ],
+  "tags": [
+    "surreals",
+    "kashaev-invariant",
+    "figure-eight-knot",
+    "asymptotic-expansion",
+    "gevrey",
+    "borel-transform"
+  ],
+  "leanRef": "qou:QOU.Core.FigureEightGevreyBound.gevrey_one",
+  "text": "figure-eight-saddle-series-gevrey-one.md",
+  "provenance": "authored"
+}
