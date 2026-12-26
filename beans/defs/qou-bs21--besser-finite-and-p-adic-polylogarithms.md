@@ -37,3 +37,5 @@ complete ultrametric normed commutative Q_p-algebra; W is the ring of Witt vecto
 Coleman's formula is proved from the two defining properties by the Mahler basis, and `exists_isColemanPolylog` shows that
 a function with these properties exists for n >= 1. For p = 2 the source's step "the order of alpha is prime to p" fails for
 alpha = -zeta; the corollary is stated for odd p, and for every p when alpha^(p^r) = alpha. Pull request: needs the owner's answer.
+
+2026-12-26: restated over every perfect commutative ring of characteristic p (field-free Witt algebra; hypothesis: the map W -> R detects divisibility by p, automatic for a field). Branch claude/besser-padic-polylog, local commit 9c5917ac98 on main 5eab06f5c2 (27 Lean files), not pushed; patch /mnt/project-files/cited-results/patches/. Audit: proposition 2.1 and corollary 2.2 proved. Waits for the owner's answer on opening the pull request.
