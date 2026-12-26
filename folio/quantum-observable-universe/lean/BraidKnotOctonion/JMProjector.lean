@@ -51,9 +51,9 @@ open TableauCells SeminormalRep Hecke
 
 /-! ## Signed `q²`-integers -/
 
-section QInt
+section QIntDef
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Inv K]
 
 /-- The signed `q²`-integer `[c]_{q²}`: `1 + q² + ⋯ + q^{2(c−1)}` for `c ≥ 0`, and
 `−(q^{−2} + ⋯ + q^{2c})` for `c < 0`. It is the unique Laurent polynomial with
@@ -61,6 +61,12 @@ variable {K : Type*} [Field K]
 def qInt2 (q : K) (c : ℤ) : K :=
   if 0 ≤ c then ∑ j ∈ Finset.range c.toNat, q ^ (2 * j)
   else -∑ j ∈ Finset.range (-c).toNat, (q ^ 2)⁻¹ ^ (j + 1)
+
+end QIntDef
+
+section QInt
+
+variable {K : Type*} [Field K]
 
 theorem sq_sub_one_mul_qInt2 (q : K) (hq0 : q ≠ 0) (c : ℤ) :
     (q ^ 2 - 1) * qInt2 q c = q ^ (2 * c) - 1 := by
@@ -118,7 +124,7 @@ end QInt
 
 section JM
 
-variable {K : Type*} [Field K] (q : K) {A : Type*} [Ring A] [Algebra K A] {n : ℕ}
+variable {K : Type*} [CommRing K] [Inv K] (q : K) {A : Type*} [Ring A] [Algebra K A] {n : ℕ}
 
 /-- The **additive Jucys–Murphy elements** in any `K`-algebra `A` carrying `n` "generators" `g`:
 `Y_0 = 0`, `Y_{k+1} = g_k Y_k g_k + q⁻¹ g_k`. With `g = σ` in `H_{n+1}(q)` this is
@@ -153,24 +159,25 @@ theorem map_jmAddIn {B : Type*} [Ring B] [Algebra K B] (φ : A →ₐ[K] B) (g :
 noncomputable abbrev jmAdd (n : ℕ) (k : ℕ) : Hecke K q q⁻¹ n :=
   jmAddIn q (σ K q q⁻¹ n) k
 
-/-- **`(q² − 1)·Y_k = L_k − 1`** in `H_{n+1}(q)`, for every `q ≠ 0`. -/
-theorem sq_sub_one_smul_jmAdd (hq0 : q ≠ 0) (n : ℕ) :
+/-- **`(q² − 1)·Y_k = L_k − 1`** in `H_{n+1}(q)`, over any commutative ring in which
+`q⁻¹` is an inverse of `q`. -/
+theorem sq_sub_one_smul_jmAddR (hqi : q * q⁻¹ = 1) (n : ℕ) :
     ∀ k, (q ^ 2 - 1) • jmAdd q n k = qJM K q q⁻¹ n k - 1
   | 0 => by simp [jmAdd, jmAddIn, qJM_zero]
   | k + 1 => by
       by_cases hk : k < n
-      · have ih := sq_sub_one_smul_jmAdd hq0 n k
-        have hquad := σ_quadratic_qou K q q⁻¹ n (mul_inv_cancel₀ hq0) ⟨k, hk⟩
+      · have ih := sq_sub_one_smul_jmAddR hqi n k
+        have hquad := σ_quadratic_qou K q q⁻¹ n hqi ⟨k, hk⟩
         set s := σ K q q⁻¹ n ⟨k, hk⟩
         rw [jmAdd, jmAddIn_succ q _ hk, qJM_succ K q q⁻¹ n hk, smul_add, smul_smul]
         rw [show (q ^ 2 - 1) • (s * jmAddIn q (σ K q q⁻¹ n) k * s)
             = s * ((q ^ 2 - 1) • jmAdd q n k) * s by
           rw [mul_smul_comm, smul_mul_assoc]]
         rw [ih]
-        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by linear_combination q * mul_inv_cancel₀ hq0
+        have hc : (q ^ 2 - 1) * q⁻¹ = q - q⁻¹ := by linear_combination q * hqi
         rw [hc, mul_sub, sub_mul, mul_one, hquad]
         abel
-      · have ih := sq_sub_one_smul_jmAdd hq0 n k
+      · have ih := sq_sub_one_smul_jmAddR hqi n k
         rw [jmAdd, jmAddIn_succ_of_le q _ (by omega), ← jmAdd, ih]
         simp only [qJM, dif_neg hk]
 
@@ -180,7 +187,7 @@ end JM
 
 section Proj
 
-variable {K : Type*} [Field K] (q : K) {A : Type*} [Ring A] [Algebra K A] {n : ℕ}
+variable {K : Type*} [CommRing K] [Inv K] (q : K) {A : Type*} [Ring A] [Algebra K A] {n : ℕ}
 
 /-- The integers `−n, …, n`, as a list. -/
 def contentRange (n : ℕ) : List ℤ := (List.range (2 * n + 1)).map (fun j : ℕ => (j : ℤ) - n)
@@ -275,6 +282,13 @@ section Seminormal
 
 variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
   (hq2 : GenericParameter.NotRootOfUnity q)
+
+include hq0 in
+/-- **`(q² − 1)·Y_k = L_k − 1`** in `H_{n+1}(q)`, for every `q ≠ 0`: the field form of
+`sq_sub_one_smul_jmAddR`. -/
+theorem sq_sub_one_smul_jmAdd (n : ℕ) :
+    ∀ k, (q ^ 2 - 1) • jmAdd q n k = qJM K q q⁻¹ n k - 1 :=
+  sq_sub_one_smul_jmAddR q (mul_inv_cancel₀ hq0) n
 
 theorem seminormalRep_jmAdd {μ : YoungDiagram} (n : ℕ) (hN : μ.cells.card = n + 1) (k : ℕ)
     (hk : k ≤ n) :
