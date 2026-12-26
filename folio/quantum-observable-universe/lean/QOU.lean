@@ -3274,6 +3274,7 @@ import QOU.Gravity.PalatiniFrameVariation
 import QOU.Gravity.PalatiniTraceReversal
 import QOU.Gravity.StressEnergyConservation
 import QOU.Gravity.VacuumCouplingDropsOut
+import QOU.Gravity.ChargedMatterCoupling
 import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
