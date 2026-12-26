@@ -8,7 +8,7 @@ for an arbitrary commutative ring `R` and an arbitrary ideal `J`; no Noetherian,
 regularity hypothesis is used, except in the principal-ideal criterion at the end, which needs
 only that `h` is a non-zero-divisor on the target.
 
-* `AdicCompletion.of_bijective`: a `J`-adically complete and separated module is its own
+* `AdicCompletion.of_bijective_of_isAdicComplete`: a `J`-adically complete and separated module is its own
   completion.
 * `AdicCompletion.map_bijective_of_forall`: a linear map that is bijective modulo every `J ^ n`
   induces a bijection of completions.
@@ -73,7 +73,7 @@ variable {F M : Type*} [AddCommGroup F] [Module R F] [AddCommGroup M] [Module R 
 
 /-- A `J`-adically complete and separated module is its own completion: `of J M` is a
 bijection. -/
-theorem of_bijective [IsAdicComplete J M] : Function.Bijective (of J M) := by
+theorem of_bijective_of_isAdicComplete [IsAdicComplete J M] : Function.Bijective (of J M) := by
   constructor
   · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
@@ -127,15 +127,15 @@ noncomputable def equivOfForallBijective [IsAdicComplete J M] (φ : F →ₗ[R] 
     (h : ∀ n : ℕ, Function.Bijective (φ.reduceModIdeal (J ^ n))) :
     AdicCompletion J F ≃ₗ[R] M :=
   (LinearEquiv.ofBijective ((map J φ).restrictScalars R) (map_bijective_of_forall J φ h)).trans
-    (LinearEquiv.ofBijective (of J M) (of_bijective J)).symm
+    (LinearEquiv.ofBijective (of J M) (of_bijective_of_isAdicComplete J)).symm
 
 /-- The equivalence of `equivOfForallBijective` extends `φ`. -/
 theorem equivOfForallBijective_of [IsAdicComplete J M] (φ : F →ₗ[R] M)
     (h : ∀ n : ℕ, Function.Bijective (φ.reduceModIdeal (J ^ n))) (x : F) :
     equivOfForallBijective J φ h (of J F x) = φ x := by
-  apply (of_bijective (M := M) J).1
+  apply (of_bijective_of_isAdicComplete (M := M) J).1
   simp only [equivOfForallBijective, LinearEquiv.trans_apply]
-  erw [(LinearEquiv.ofBijective (of J M) (of_bijective J)).apply_symm_apply]
+  erw [(LinearEquiv.ofBijective (of J M) (of_bijective_of_isAdicComplete J)).apply_symm_apply]
   ext n
   rfl
 
@@ -272,7 +272,7 @@ theorem of_mem_range_map_of_surjective (φ : F →ₗ[R] M)
 onto modulo `J`, then the completion of `φ`, read in `M`, is onto. -/
 theorem surjective_of_surjective_mod [IsAdicComplete J M] (φ : F →ₗ[R] M)
     (hs : ∀ m : M, ∃ x : F, m - φ x ∈ (J • ⊤ : Submodule R M)) :
-    Function.Surjective ((LinearEquiv.ofBijective (of J M) (of_bijective J)).symm.toLinearMap ∘ₗ
+    Function.Surjective ((LinearEquiv.ofBijective (of J M) (of_bijective_of_isAdicComplete J)).symm.toLinearMap ∘ₗ
       (map J φ).restrictScalars R) := by
   intro m
   obtain ⟨x, hx⟩ := of_mem_range_map_of_surjective J φ hs m
@@ -280,7 +280,7 @@ theorem surjective_of_surjective_mod [IsAdicComplete J M] (φ : F →ₗ[R] M)
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
     LinearEquiv.coe_coe]
   rw [hx]
-  exact (LinearEquiv.ofBijective (of J M) (of_bijective J)).symm_apply_apply m
+  exact (LinearEquiv.ofBijective (of J M) (of_bijective_of_isAdicComplete J)).symm_apply_apply m
 
 end AdicCompletion
 

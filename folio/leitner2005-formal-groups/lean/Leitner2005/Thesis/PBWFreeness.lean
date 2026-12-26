@@ -6,6 +6,9 @@ import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Freeness is necessary in the PBW theorem
 
@@ -33,6 +36,8 @@ class two on three generators over `K`, written as pairs `(u, v)` of vectors in 
 open Matrix
 
 namespace Leitner2005.Thesis.PBWFreeness
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 /-! ### Vectors with the cross product into the centre -/
 

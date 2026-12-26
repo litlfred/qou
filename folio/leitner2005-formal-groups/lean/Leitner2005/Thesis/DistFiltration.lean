@@ -43,7 +43,7 @@ lemma nsmul_order_le_order_pow (f : MvPowerSeries σ R) (n : ℕ) :
   | zero => simp
   | succ n ih =>
     rw [pow_succ, Nat.cast_succ, add_mul, one_mul]
-    exact (add_le_add_right ih _).trans le_order_mul
+    exact (add_le_add_left ih _).trans le_order_mul
 
 end Order
 
@@ -67,14 +67,14 @@ lemma degree_pairIdx (d e : ι →₀ ℕ) : (pairIdx d e).degree = d.degree + e
     fun k c => by
       change (Finsupp.mapDomain (blk k) c).sum (fun _ n => n) = c.sum (fun _ n => n)
       exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-  rw [Finsupp.degree_add, h, h]
+  simp only [pairIdx, map_add, h]
 
 omit [Finite ι] in
 /-- `F^K` has order at least `|K|`. -/
 lemma degree_le_order_powF (K : ι →₀ ℕ) : (K.degree : ℕ∞) ≤ (powF G K).order := by
   classical
   refine le_trans ?_ (le_order_prod _ K.support)
-  rw [Finsupp.degree, Nat.cast_sum]
+  rw [Finsupp.degree_apply, Nat.cast_sum]
   refine Finset.sum_le_sum fun j _ => ?_
   calc ((K j : ℕ) : ℕ∞) = (K j : ℕ∞) * 1 := (mul_one _).symm
     _ ≤ (K j : ℕ∞) * (G.F j).order := by
@@ -451,7 +451,7 @@ theorem coeff_powF_additive [Fintype ι] [DecidableEq ι] :
     have hKK : K = K' + Finsupp.single j 1 :=
       (tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.one_le_iff_ne_zero.mpr hj))).symm
     have hdeg : K'.degree = n := by
-      have := hK; rw [hKK, Finsupp.degree_add, Finsupp.degree_single] at this; omega
+      have := hK; rw [hKK, map_add, Finsupp.degree_single] at this; omega
     rw [hKK, powF_add_single,
       show (FormalGroupLaw.additive (R := R) (ι := ι)).F j =
         monomial (Finsupp.single ((0 : Fin 2), j) 1) 1 +

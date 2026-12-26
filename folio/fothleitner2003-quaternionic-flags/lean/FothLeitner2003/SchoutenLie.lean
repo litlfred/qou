@@ -62,9 +62,9 @@ theorem cl_ιMulti (d : Module.Dual K V) : ∀ (p : ℕ) (x : Fin (p + 1) → V)
       congr 1
       · simp [Matrix.vecTail, pow_succ]
       · congr 1
-        · simp
-        · congr 1; funext j
-          simp [Matrix.vecTail, Function.comp_def]
+        all_goals first
+          | (congr 1; funext j; simp [Matrix.vecTail, Function.comp_def]; done)
+          | simp
 
 /-- The grade involution on a product of `p` vectors is multiplication by `(-1)^p`. -/
 lemma involute_ιMulti : ∀ (p : ℕ) (x : Fin p → V),

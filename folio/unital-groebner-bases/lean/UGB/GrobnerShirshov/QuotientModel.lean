@@ -114,7 +114,7 @@ theorem isGrobnerShirshovBasis_of_model (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc
     (hind : LinearIndependent k
       fun i : {m : Monomial G // NormalFormMonomial ord sys m} => (i.1.map φ).prod) :
     IsGrobnerShirshovBasis G k ord sys := by
-  refine ((compositionDiamond_tfae hlc).out 0 3).mpr ?_
+  refine ((compositionDiamond_tfae hlc).out 1 4).mpr ?_
   refine LinearIndependent.of_comp (quotEval φ h) ?_
   have e : (quotEval φ h) ∘ (nfVec (ord := ord) (sys := sys)) =
       fun i => (i.1.map φ).prod := funext fun i => quotEval_nfVec φ h i
