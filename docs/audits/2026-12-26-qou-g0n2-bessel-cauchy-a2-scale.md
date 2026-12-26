@@ -130,3 +130,15 @@ cd ~/space_cats/qou && git fetch && git switch claude/project-thread-pdf72c && g
   python3 -u computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py
 ```
 Needs `python-flint` (0.9). Full run about 70 minutes on this container.
+
+## Follow-up preregistration: n = 1024 (committed before the run)
+
+The post-hoc form $r_1(n) = r_\infty - c\,n^{-1/2}$ with $r_\infty \approx 0.166$, $c \approx 0.188$ was read
+from the table above. It is tested here on a value it was not fitted to.
+
+- **H4.** $r_1(1024) = A(1024)/1024^{3/2}$ lies in $[0.1597, 0.1607]$ (prediction $0.1602 \pm 0.0005$).
+- **H5.** $A(1024) > 0$.
+
+Same probe, same 320-bit precision, same window rule $m^* = \lceil e\sqrt n\,\rceil + 60$ and the exact alias
+rule ($M = 524$). Run with `--single 1024`. No threshold is changed after the run. If H4 fails, the
+$n^{-1/2}$ form is refuted at scope (a) as a description of $r_1$.
