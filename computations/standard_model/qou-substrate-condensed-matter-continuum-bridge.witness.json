@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T09:15:57.275250+00:00",
-  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "computedAt": "2026-12-26T13:22:48.060127+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "stage_t2_sympy_10_identities_zero_defects",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 103,
+  "durationMs": 12,
   "computation": "qou-substrate-condensed-matter-continuum-bridge",
   "scriptFile": "qou_substrate_condensed_matter_continuum_bridge_probe.py",
   "scriptHash": "06e3aae2266a",
-  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -108,12 +108,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -169,7 +172,7 @@
       "m_p_over_m_e_q0": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
       "alpha_inv_formC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862400000",
       "alpha_formC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557339290",
-      "a_e_qou_wave5": "0.001159652180516645999444437008744972976878757688605511971254954867753124669474802421539",
+      "a_e_qou_wave5": "0.001159652180516640242553436224005547191723578027687554588189110129847246486805889320252",
       "m_e_kg_from_Cal_e": "9.109383713868747429561729044296266153208376522066753069409706456161061356220240114839e-31",
       "m_p_kg_from_Cal_e_Cal_q": "1.672621925948336522605973440817962107400319745825008053122802384919402507806541120131e-27"
     },
@@ -194,8 +197,8 @@
       "f_c_per_B_GHz_per_T": "27.99248983432475792030427623957173291006698488561568209375549744995861721265946810777",
       "hbar_omega_c_per_B_ueV_per_T": "115.7676359642863970650718176110790217773001694213193946088486040494658170430409009097",
       "E0_cyclotron_zpe_per_B_J_per_T": "9.274010065769886193085212185419025410958374152553961774666140152578595612403955187189e-24",
-      "f_a_per_B_MHz_per_T": "32.46155187446475223764607770000168710985203675512792562812503169486931877182039834632",
-      "qed_schwinger_lifting_ueV_per_T": "0.13425019147924200848694463092048928",
+      "f_a_per_B_MHz_per_T": "32.46155187446459108793326091750133964664271298132646756068042720205892022878806331791",
+      "qed_schwinger_lifting_ueV_per_T": "0.13425019147924134202528296599638042",
       "onsager_period_residual": "0e-109",
       "onsager_flux_residual": "0e-109"
     },

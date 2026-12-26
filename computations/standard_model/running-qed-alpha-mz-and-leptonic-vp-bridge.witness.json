@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T07:50:41.254427+00:00",
-  "commitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:28:21.363185+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -46,7 +46,7 @@
     },
     {
       "name": "alpha_inv_MZ_QOU_matches_PDG2024_within_1sigma",
-      "computed": "0.317691406303",
+      "computed": "0.317691406304",
       "expected": "0",
       "passed": true,
       "tolerance": "1.0",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 25,
   "computation": "running-qed-alpha-mz-and-leptonic-vp-bridge",
   "scriptFile": "running_qed_alpha_mz_and_leptonic_vp_probe.py",
   "scriptHash": "537cb8f13588",
-  "scriptCommitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -82,12 +82,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -105,7 +108,7 @@
     "output_dps": 85,
     "max_flint_vs_mpmath_rel_diff": "6.68880873196977687143414e-103",
     "dyson_resummation_rel_residual": "0e-102",
-    "elapsed_ms": 636
+    "elapsed_ms": 392
   },
   "sympy_stage_t2_defects": {
     "dyson_inverse_linearity_defect": "0",
@@ -121,7 +124,7 @@
     "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
     "alpha_s_MZ_QOU": "0.11795",
     "alpha_s_mt_1L": "0.1080367711025868557686041885287580386867142700512643267256945375511607309236259224331",
-    "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329"
+    "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459400105270553662676186730178291547789229598312820687542250755942415985242"
   },
   "steinhauser_1L_2L_3L_leptonic_vp_85dps": {
     "Delta_alpha_1L_e": "0.01743466263977669659963671742287438078909191293162904028160536810987908390295094671334",
@@ -141,16 +144,16 @@
     "Delta_alpha_top_2L_QCD": "-6.466806555855544315840546493239464056711238707324520590046055990737639643326807557480e-5"
   },
   "dyson_running_alpha_MZ_85dps": {
-    "Delta_alpha_had5_QOU_SVZ_VMD": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329",
-    "Delta_alpha_tot_QOU": "0.05896663316742972579857398107861955326127110337219748093579463702373556269743251474463",
-    "alpha_inv_MZ_QOU": "128.9554476796882397447247302062261782918999404961658749063389942116677156626534568152",
-    "pull_QOU_vs_PDG2024_sigma": "0.317691406303",
-    "pull_da_had5_QOU_vs_KNT19_sigma": "-0.695175230962",
-    "pull_da_had5_QOU_vs_PDG2024_sigma": "-2.09241822008"
+    "Delta_alpha_had5_QOU_SVZ_VMD": "0.02753353072459400105270553662676186730178291547789229598312820687542250755942415985242",
+    "Delta_alpha_tot_QOU": "0.05896663316742958890742666971170118881063179955088320142200811252569951982613135563376",
+    "alpha_inv_MZ_QOU": "128.9554476796882585037398800529678551884264335517810850763243717631469265004179871031",
+    "pull_QOU_vs_PDG2024_sigma": "0.317691406304",
+    "pull_da_had5_QOU_vs_KNT19_sigma": "-0.695175230964",
+    "pull_da_had5_QOU_vs_PDG2024_sigma": "-2.09241822009"
   },
   "qed_landau_pole_scales_85dps": {
     "log10_Lambda_Landau_pure_electron_GeV": "277.161435354855208955375",
-    "log10_Lambda_Landau_3gen_SM_GeV": "34.9493914442380169481968",
+    "log10_Lambda_Landau_3gen_SM_GeV": "34.9493914442380217471387",
     "log10_M_Pl_GeV": "19.0866765365533606032157"
   },
   "comparison_boundary_experimental": {

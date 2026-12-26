@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:04:48.785303+00:00",
-  "commitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:19:50.504245+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -141,11 +141,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 153,
+  "durationMs": 13,
   "computation": "neutron-beta-correlations-and-fierz-bridge",
   "scriptFile": "neutron_beta_correlations_and_fierz_bridge_probe.py",
   "scriptHash": "f89d7a2f0977",
-  "scriptCommitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -153,12 +153,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -174,7 +177,7 @@
     "g_A_cloudy_bag_borromean_m3": "1.26562077927554",
     "kappa_V_cloudy_bag_2body": "3.73948196",
     "M_R_custodial_1110_GeV": "46286370637.021054941647909170210476",
-    "M_W_2L_qou_GeV": "80.355161799285295208042646527066615",
+    "M_W_2L_qou_GeV": "80.355161799285167991726373382484398",
     "tau_n_Pathway_A1_s": "878.260807635906",
     "fitted_parameters": 0,
     "selected": "none"
@@ -387,7 +390,7 @@
       "M_W_2L_qou_GeV": "80.3551618",
       "M_R_custodial_1110_GeV": "46286370637.0",
       "delta_LR_MW_over_MR_sq": "3.013847703e-18",
-      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083277975261098624942053891341576147837755573286119320177535968514939472060504587392e-36",
+      "delta_LR_sq_MW_over_MR_pow4_85dps": "9.083277975261041103252702605421546467488665419136775298523335771789869758407695454912e-36",
       "delta_LR_sq_MW_over_MR_pow4_short": "9.083277975e-36",
       "delta_A0_from_WR": "2.103957672e-36",
       "delta_B0_from_WR": "-1.794577304e-35",

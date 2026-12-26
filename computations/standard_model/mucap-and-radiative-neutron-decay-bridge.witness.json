@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:54:18.756603+00:00",
-  "commitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:26:31.514795+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 86,
+  "durationMs": 13,
   "computation": "mucap-and-radiative-neutron-decay-bridge",
   "scriptFile": "mucap_and_radiative_neutron_decay_bridge_probe.py",
   "scriptHash": "778b982f3b53",
-  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -144,12 +144,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -211,12 +214,12 @@
       "Q2_GeV2": "0.00978797447261",
       "Q2_over_mmu2": "0.8767685635",
       "Delta_RC_QOU_Weinberg_plus_outer": "0.028243936",
-      "hyperfine_ratio_weak_invariance_diff": "[+/- 9.77e-112]",
+      "hyperfine_ratio_weak_invariance_diff": "[+/- 9.76e-112]",
       "arms": {
         "qou_full_zero_fit_CB_gP_q3_Stage3A": {
           "note": "100% zero-fit QOU: Cloudy Bag g_A=1.26562, #18958 g_P=8.1085, #18924 mu_p/mu_n, #18949 r_E^p/M_A, #18907 Weinberg ln3 + 0.35% outer RC",
           "Lam_S_tree_s_inv": "693.2869728",
-          "Lam_S_RC_s_inv_85dps": "712.8681255238760682514009738988317284110957153396989816014284850871395145990912021087",
+          "Lam_S_RC_s_inv_85dps": "712.8681255238759792612644540913260763397332233288867951221305016128169265077629764726",
           "Lam_S_RC_short_s_inv": "712.868126",
           "Lam_T_RC_short_s_inv": "11.998348",
           "hyperfine_ratio_LamS_over_LamT": "59.413856",
@@ -227,7 +230,7 @@
         "qou_full_zero_fit_CB_gP_m3_Stage3A": {
           "note": "100% zero-fit QOU: GT r_E^p=0.8376 fm + #18958 g_P(m3)=8.1237 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "693.2873557",
-          "Lam_S_RC_s_inv_85dps": "712.8685192648426032896522527326429111309701715140317023062410013451085716233734849889",
+          "Lam_S_RC_s_inv_85dps": "712.8685192648425142994665806891053221115558311182244242565327830128263447226782907677",
           "Lam_S_RC_short_s_inv": "712.868519",
           "Lam_T_RC_short_s_inv": "12.016583",
           "hyperfine_ratio_LamS_over_LamT": "59.323731",
@@ -238,7 +241,7 @@
         "qou_full_zero_fit_CB_gP_dGT_Stage3A": {
           "note": "100% zero-fit QOU: #18958 g_P(+dGT)=8.3812 + Cloudy Bag g_A",
           "Lam_S_tree_s_inv": "689.2005635",
-          "Lam_S_RC_s_inv_85dps": "708.6662999714099216803486969272961532958242254855356179587096002118353639809003384297",
+          "Lam_S_RC_s_inv_85dps": "708.6662999714098332147426143189415156541790401516861690889264127402262474027351182106",
           "Lam_S_RC_short_s_inv": "708.666300",
           "Lam_T_RC_short_s_inv": "12.390228",
           "hyperfine_ratio_LamS_over_LamT": "57.195583",
@@ -249,7 +252,7 @@
         "qou_gP_q3_PDG_gA_Stage3A": {
           "note": "QOU #18958 g_P=8.1085 + PDG 2024 g_A=1.2754 + QOU Stage 3A electroweak",
           "Lam_S_tree_s_inv": "701.6709144",
-          "Lam_S_RC_s_inv_85dps": "721.4888626271860722844313564004876465923372883278298950091375382995031105246338890114",
+          "Lam_S_RC_s_inv_85dps": "721.4888626271859822181342617865935213696188055133645927077984684375612990323948461017",
           "Lam_S_RC_short_s_inv": "721.488863",
           "Lam_T_RC_short_s_inv": "12.145384",
           "hyperfine_ratio_LamS_over_LamT": "59.404369",
@@ -271,7 +274,7 @@
         "qou_gP_zero_pseudoscalar_ablation": {
           "note": "Ablation g_P = 0 demonstrating ~140 s^-1 pseudoscalar suppression",
           "Lam_S_tree_s_inv": "820.3195451",
-          "Lam_S_RC_s_inv_85dps": "843.4885975823009390572711909789782402523230029346623747494768187333488808570747000681",
+          "Lam_S_RC_s_inv_85dps": "843.4885975823008337612665525504066130769916330168300449212829524399889780018235350401",
           "Lam_S_RC_short_s_inv": "843.488598",
           "Lam_T_RC_short_s_inv": "6.0211185",
           "hyperfine_ratio_LamS_over_LamT": "140.08836",
@@ -303,7 +306,7 @@
       "arb_working_dps": 115,
       "max_rdk_acb_integral_ball_rad": "[8.858734463573084541601661971216204890101949906985623123766277365002940565731755255252525611609204880287339101130827e-103 +/- 5.10e-219]",
       "rdk_window_additivity_diff": "[+/- 2.19e-102]",
-      "mucap_hyperfine_ratio_invariance_diff": "[+/- 9.77e-112]"
+      "mucap_hyperfine_ratio_invariance_diff": "[+/- 9.76e-112]"
     }
   },
   "q0Anchor": "proton",

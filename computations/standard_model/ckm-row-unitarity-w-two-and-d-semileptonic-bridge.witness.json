@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:00:29.419040+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-26T13:21:00.950424+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -123,11 +123,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 12,
   "computation": "ckm-row-unitarity-w-two-and-d-semileptonic-bridge",
   "scriptFile": "ckm_row_unitarity_w_two_and_d_semileptonic_probe.py",
   "scriptHash": "3c655ce0fb9b",
-  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -141,8 +141,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -227,8 +230,8 @@
       "pull_row2_unitary_vs_PDG2024_sigma": "-0.20000",
       "pull_w_two_row_vs_LEP2_LHC_sigma": "-0.074074",
       "pull_R_c_W_half_vs_LEP2_sigma": "0.25000",
-      "R_QCD_4L_MW_19040_85dps": "1.039453467513812902767513395133010555675121365942171824968575497548918945415953216565",
-      "Gamma_had_W_19040_GeV_85dps": "1.409349687213393180207153833899965231256749545879070237474815947007083602856922065374",
+      "R_QCD_4L_MW_19040_85dps": "1.039453467513812912428203707279405575280406707975282743097649737146989361033226491173",
+      "Gamma_had_W_19040_GeV_85dps": "1.409349687213386499562354014243981453352480186474599153653433746794455043562956653229",
       "BR_had_W_19040_pct": "67.4967"
     },
     "d_semileptonic_phase_space_integrals": {

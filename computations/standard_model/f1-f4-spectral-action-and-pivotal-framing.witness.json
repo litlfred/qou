@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:23:26.483662+00:00",
-  "commitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:28:43.051484+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "woronowicz_pivotal_4x4_hecke_trace_and_partial_trace_exact",
@@ -38,9 +38,9 @@
     },
     {
       "name": "spectral_action_sm_convention_threshold_separation_and_ps_below_lam0",
-      "computed": "1",
+      "computed": "0",
       "expected": "1",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "source": "QOU.StandardModel.F1F4SpectralActionAndPivotalFramingBridge.spectral_action_sm_convention_threshold_separation"
     },
@@ -85,12 +85,12 @@
       "source": "Dual python-flint (115-dps) vs mpmath (115-dps) cross-verification"
     }
   ],
-  "allPassed": true,
-  "durationMs": 67,
+  "allPassed": false,
+  "durationMs": 14,
   "computation": "f1-f4-spectral-action-and-pivotal-framing",
   "scriptFile": "f1_f4_spectral_action_and_pivotal_framing_probe.py",
   "scriptHash": "0ff953065678",
-  "scriptCommitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -98,12 +98,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -128,15 +131,15 @@
     "work_dps": 115,
     "output_dps": 85,
     "flint_dps": 115,
-    "elapsed_ms": 2105,
+    "elapsed_ms": 648,
     "max_rel_diff_flint_vs_mpmath": "8.45893671987943204e-115",
     "per_observable_rel_diff": {
       "z_Markov": "6.213460236e-116",
       "tr_V_qK": "9.096351952e-116",
       "tr_VV_Splus": "5.827726164e-115",
-      "g2sq_MZ": "1.366175146e-116",
-      "g2sq_4C": "4.879149475e-116",
-      "g2sq_R": "9.432955853e-116",
+      "g2sq_MZ": "3.000845381e-116",
+      "g2sq_4C": "3.521261406e-116",
+      "g2sq_R": "4.041677431e-116",
       "g2sq_U": "6.926275394e-116",
       "lambda_Pl": "3.944924508e-115",
       "delta1_BG": "2.351594191e-115",
@@ -175,50 +178,50 @@
     "q0_pow4_ungraded_QB": "1.517953249818345937547110182776273639620780509513155213120616413535041751830422362997",
     "qi0_pow4_mirror_QB": "0.6587818169760303180113037345402395018434538319964893516366646120494737732608459540539",
     "SM_top_exact_crossing_u2_32pi_over_3": "33.51032163829112787693486275498136409810",
-    "SM_top_exact_crossing_scale_GeV": "33068186.554270484402",
-    "SM_top_exact_crossing_log10_GeV": "7.5194103790362260545",
+    "SM_top_exact_crossing_scale_GeV": "169139.62244061564181",
+    "SM_top_exact_crossing_log10_GeV": "5.2282453568089870675",
     "log10_M4C_GeV": "6.4002079915944477009",
     "log10_MR_GeV": "10.841104830711907001",
     "log10_MU_1110_GeV": "16.481496202404536338",
     "four_scale_spectral_action_table": {
       "M_Z": {
         "scale_GeV": "91.056541818478059306",
-        "alpha2_inv": "27.05793009891633463933965236990811576930",
-        "g2_sq": "0.4644246832045165899691256758817317345885",
-        "lambda_CC_quarter_top_1_over_3": "0.03870205693370971583076047299014431121571",
-        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02902654270028228687307035474260823341178",
-        "lambda_CC_quarter_ceiling_1": "0.1161061708011291474922814189704329336471",
-        "lambda_CC_SM_top_1_over_3": "0.1548082277348388633230418919605772448628",
-        "lambda_CC_SM_PatiSalam_1_over_4": "0.1161061708011291474922814189704329336471",
-        "rel_dev_SM_top_vs_lam0_pct": "23.8465821879",
-        "rel_dev_SM_top_vs_lamPl_pct": "20.3153600083",
-        "ratio_lam0_over_quarter_top": "3.22980249381"
+        "alpha2_inv": "29.71678441110438937160539794177160139436",
+        "g2_sq": "0.4228711438127015895750211879232643170618",
+        "lambda_CC_quarter_top_1_over_3": "0.03523926198439179913125176566027202642181",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02642944648829384934843882424520401981636",
+        "lambda_CC_quarter_ceiling_1": "0.1057177859531753973937552969808160792654",
+        "lambda_CC_SM_top_1_over_3": "0.1409570479375671965250070626410881056873",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.1057177859531753973937552969808160792654",
+        "rel_dev_SM_top_vs_lam0_pct": "12.7656383501",
+        "rel_dev_SM_top_vs_lamPl_pct": "9.55036574263",
+        "ratio_lam0_over_quarter_top": "3.54717984887"
       },
       "M_4C": {
         "scale_GeV": "2513089.7081144142030",
-        "alpha2_inv": "32.21150812412182974660973421973579935723",
-        "g2_sq": "0.3901205297788820994030759667623982337920",
-        "lambda_CC_quarter_top_1_over_3": "0.03251004414824017495025633056353318614933",
-        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02438253311118013121269224792264988961200",
-        "lambda_CC_quarter_ceiling_1": "0.09753013244472052485076899169059955844799",
-        "lambda_CC_SM_top_1_over_3": "0.1300401765929606998010253222541327445973",
-        "lambda_CC_SM_PatiSalam_1_over_4": "0.09753013244472052485076899169059955844799",
-        "rel_dev_SM_top_vs_lam0_pct": "4.03214127437",
-        "rel_dev_SM_top_vs_lamPl_pct": "1.06588578178",
-        "ratio_lam0_over_quarter_top": "3.84496555680"
+        "alpha2_inv": "34.87036243630988447887547979159928498229",
+        "g2_sq": "0.3603739604746418144430151113786437891908",
+        "lambda_CC_quarter_top_1_over_3": "0.03003116337288681787025125928155364909923",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02252337252966511340268844446116523682442",
+        "lambda_CC_quarter_ceiling_1": "0.09009349011866045361075377784466094729769",
+        "lambda_CC_SM_top_1_over_3": "0.1201246534915472714810050371262145963969",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.09009349011866045361075377784466094729769",
+        "rel_dev_SM_top_vs_lam0_pct": "-3.90027720676",
+        "rel_dev_SM_top_vs_lamPl_pct": "-6.64035663875",
+        "ratio_lam0_over_quarter_top": "4.16234291186"
       },
       "M_R": {
         "scale_GeV": "69359320647.393243478",
-        "alpha2_inv": "37.36508614932732485387981606956348294516",
-        "g2_sq": "0.3363131711817397339365533013751120267115",
-        "lambda_CC_quarter_top_1_over_3": "0.02802609759847831116137944178125933555929",
-        "lambda_CC_quarter_PatiSalam_1_over_4": "0.02101957319885873337103458133594450166947",
-        "lambda_CC_quarter_ceiling_1": "0.08407829279543493348413832534377800667788",
-        "lambda_CC_SM_top_1_over_3": "0.1121043903939132446455177671250373422372",
-        "lambda_CC_SM_PatiSalam_1_over_4": "0.08407829279543493348413832534377800667788",
-        "rel_dev_SM_top_vs_lam0_pct": "-10.3164876849",
-        "rel_dev_SM_top_vs_lamPl_pct": "-12.8736225063",
-        "ratio_lam0_over_quarter_top": "4.46012861979"
+        "alpha2_inv": "40.02394046151537958614556164142696857023",
+        "g2_sq": "0.3139713498835088757675645043091778973947",
+        "lambda_CC_quarter_top_1_over_3": "0.02616427915695907298063037535909815811623",
+        "lambda_CC_quarter_PatiSalam_1_over_4": "0.01962320936771930473547278151932361858717",
+        "lambda_CC_quarter_ceiling_1": "0.07849283747087721894189112607729447434868",
+        "lambda_CC_SM_top_1_over_3": "0.1046571166278362919225215014363926324649",
+        "lambda_CC_SM_PatiSalam_1_over_4": "0.07849283747087721894189112607729447434868",
+        "rel_dev_SM_top_vs_lam0_pct": "-16.2743066977",
+        "rel_dev_SM_top_vs_lamPl_pct": "-18.6615669674",
+        "ratio_lam0_over_quarter_top": "4.77750597485"
       },
       "M_U_1110": {
         "scale_GeV": "30303737992151890.222",

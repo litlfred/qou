@@ -54,6 +54,16 @@ from qou_substrate.constants import q_at, q_muon_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+import importlib.util as _ilu  # noqa: E402
+
+# Full-SM kappa-hat route (DGG 2015) of computations/standard_model/sin2_thetaw_kappa_hat_dgg.py, reused
+# so that the reference MS-bar s-hat^2(M_Z) is the SM image of this probe's own on-shell M_W/M_Z
+# (owner card 2026-12-26, cmsg_01CLiYvjTLE97k3bqmy2GDQMVoobojAGfgs5yWw5zpyVyM).
+_KAPPA_SPEC = _ilu.spec_from_file_location("sin2_thetaw_kappa_hat_dgg", _HERE.parent / "sin2_thetaw_kappa_hat_dgg.py")
+assert _KAPPA_SPEC is not None and _KAPPA_SPEC.loader is not None
+_KAPPA = _ilu.module_from_spec(_KAPPA_SPEC)
+_KAPPA_SPEC.loader.exec_module(_KAPPA)
+
 WORK_DPS = 105
 OUT_DPS = 85
 
@@ -90,6 +100,37 @@ def _qou_mt_pole_gev() -> mp.mpf:
     for k in _HQ_MT_POLE_KEY:
         node = node[k]
     return mp.mpf(str(node))
+
+
+_HQ_MB_KEY = tuple(_KAPPA.MB_MSBAR_PATH.split("/"))
+_AS_WITNESS = _ROOT / "computations" / "standard_model" / "strong-coupling-upward-rg-audit.witness.json"
+_AS_KEY = tuple(_KAPPA.ALPHA_S_PATH.split("/"))
+
+
+def _witness_mpf(path: Path, keys: tuple[str, ...]) -> mp.mpf:
+    import json
+
+    node: Any = json.loads(path.read_text("utf-8"))["data"]
+    for k in keys:
+        node = node[k]
+    return mp.mpf(str(node))
+
+
+def _kappa_hat_s2hat_mz(
+    mw: mp.mpf, mz: mp.mpf, mh: mp.mpf, mt: mp.mpf, alpha_em_0: mp.mpf
+) -> tuple[mp.mpf, dict[str, Any]]:
+    """MS-bar s-hat^2(M_Z) (top decoupled, PDG convention) = full-SM kappa-hat image of the on-shell
+    s^2_OS = 1 - M_W^2/M_Z^2 (DGG 2015 eq. A4 + eq. 41). Conditional on conj:wz-carrier-fibre-surface-mass.
+    QOU inputs: M_W, M_Z, m_H, M_t, alpha(0) (this probe), m_b(m_b) and alpha_s(M_Z) (upstream witnesses).
+    EXTERNAL: Delta alpha_had^(5)(M_Z^2) (PDG 2024), only in the alpha-hat prefactor."""
+    mb = _witness_mpf(_HQ_WITNESS, _HQ_MB_KEY)
+    als = _witness_mpf(_AS_WITNESS, _AS_KEY)
+    da5 = mp.mpf(_KAPPA.DA5_HAD_EXTERNAL)
+    scale = mp.mpf(_KAPPA.INV_ALPHA0_CODATA) * alpha_em_0
+    ahat = _KAPPA.ahat_dgg(mt, mh, als, da5, scale)
+    res = _KAPPA.run(mw, mz, mh, mt, mb, als, ahat)
+    res.update({"m_b_msbar": mb, "alpha_s_MZ": als, "inv_alpha_hat_ND_MZ": 1 / ahat})
+    return res["s_d"], res
 
 
 def _binom(n: int, k: int) -> int:
@@ -615,7 +656,11 @@ def _derive_pure_q0_electroweak_and_qcd_scales(qv: mp.mpf, m_e_mev: mp.mpf) -> d
     )
     inv_aem_mz = (one / alpha_em_0) - d_inva_vp
 
-    # Self-contained zero-fit 1-loop projective Georgi-Quinn-Weinberg sin^2 theta_W(M_Z)_MSbar (qou-ac0w)
+    # CANDIDATE ONLY (selected = none; owner ruling 2026-12-10, owner card 2026-12-26): one-loop
+    # single-desert projective Georgi-Quinn-Weinberg sin^2 theta_W(M_Z)_MSbar at the Sweedler rung
+    # k = 20 = lcm(4, 5), one of four candidate UV rungs k = 17/18/20/21. It feeds nothing downstream;
+    # the reference MS-bar s-hat^2(M_Z) is the full-SM kappa-hat image of this q's own M_W/M_Z
+    # (_kappa_hat_s2hat_mz below, Conditional on conj:wz-carrier-fibre-surface-mass).
     inv_au = t_ew / (two * pi)
     u_sw = qv ** 2 - one
     # Sweedler k = 20 = lcm(4, 5) UV unification log L_U = ln(M_U / M_Z) = -20 ln(q^2 - 1)
@@ -624,7 +669,7 @@ def _derive_pure_q0_electroweak_and_qcd_scales(qv: mp.mpf, m_e_mev: mp.mpf) -> d
     b2_gqw = -nineteen / six
     inv_a1_gqw = inv_au + b1_gqw * l_gqw
     inv_a2_gqw = inv_au + b2_gqw * l_gqw
-    sin2_msbar_mz = (three * inv_a2_gqw) / (five * inv_a1_gqw + three * inv_a2_gqw)
+    sin2_single_desert_k20_candidate = (three * inv_a2_gqw) / (five * inv_a1_gqw + three * inv_a2_gqw)
 
     # Zero-fit upward 2-loop PDG+Lambert-W_{-1} QCD alpha_s(M_Z; q) from Type-B dressed Lambda_MSbar^(3)(q)
     # across pure-q thresholds (m_tau(q), [3]_q m_tau(q)) matching qou-w6s2 Arm 2
@@ -649,7 +694,8 @@ def _derive_pure_q0_electroweak_and_qcd_scales(qv: mp.mpf, m_e_mev: mp.mpf) -> d
         "M_W_gev": mw_gev,
         "M_Z_gev": mz_gev,
         "inv_alpha_em_MZ": inv_aem_mz,
-        "sin2_theta_W_MSbar_MZ": sin2_msbar_mz,
+        "sin2_theta_W_MSbar_MZ_single_desert_k20_candidate": sin2_single_desert_k20_candidate,
+        "alpha_em_0": alpha_em_0,
         "sin2_theta_W_on_shell": s2w_os,
         "lambda3_type_b_dressed_mev": lam3_dressed_mev,
         "alpha_s_MZ_pure_q0_2l": alpha_s_mz_2l_pure,
@@ -693,8 +739,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         vew = sc["v_weak_gev"]
         mw = sc["M_W_gev"]
         mz = sc["M_Z_gev"]
-        sw2 = sc["sin2_theta_W_MSbar_MZ"]
-        cw2 = one - sw2
+        sin2_k20_candidate = sc["sin2_theta_W_MSbar_MZ_single_desert_k20_candidate"]
         aem_mz = one / sc["inv_alpha_em_MZ"]
         as_mz = sc["alpha_s_MZ_pure_q0_2l"]
 
@@ -725,6 +770,37 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         # Near-critical UV quantum-group curvature minimum at chiral bar-breaking M_R(q_0)
         lam_uv_crit = (q3 - three) / twenty_four
         lam_uv_identity_res = mp.fabs(twenty_four * lam_uv_crit - (h0 ** 2))
+
+        # Reference MS-bar s-hat^2(M_Z; q_0): full-SM kappa-hat image of this q_0's own M_W/M_Z
+        # (owner card 2026-12-26). The kappa-hat route takes m_H, and the H_3-mean 2-loop pole m_H takes
+        # s-hat^2 only through g_3(M_t) (two-loop gauge mixing), so the pair is solved jointly by
+        # fixed-point substitution from m_H = H_3-mean tree value.
+        def _h3_pole_2l_given_sw2(sw2_x: mp.mpf) -> mp.mpf:
+            g2_x = mp.sqrt(four * mp.pi * aem_mz / sw2_x)
+            g1_x = mp.sqrt((five / three) * four * mp.pi * aem_mz / (one - sw2_x))
+            g3_x = mp.sqrt(four * mp.pi * as_mz)
+            st_x = _step_rge_rk4([g1_x, g2_x, g3_x, one, lam_pl], mp.log(mz), mp.log(mt_pole_ref), 60)
+            l1_x, l2q_x, l2y_x = _degrassi_higgs_threshold_shifts(
+                mh_h3_single_bare, mt_pole_ref, mw, mz, vew, st_x[2], mt_pole_ref
+            )
+            return mp.sqrt(two * (vew ** 2) * (lam_h3_single - l1_x - l2q_x - l2y_x))
+
+        kappa_tol = mp.mpf(10) ** (-45)
+        mh_fp = mh_h3_single_bare
+        sw2 = mp.mpf(0)
+        kappa_res: dict[str, Any] = {}
+        kappa_fp_iters = 0
+        kappa_fp_residual = mp.mpf(1)
+        for kappa_fp_iters in range(1, 41):
+            sw2_new, kappa_res = _kappa_hat_s2hat_mz(mw, mz, mh_fp, mt_pole_ref, sc["alpha_em_0"])
+            mh_fp = _h3_pole_2l_given_sw2(sw2_new)
+            kappa_fp_residual = mp.fabs(sw2_new - sw2)
+            sw2 = sw2_new
+            if kappa_fp_residual < kappa_tol:
+                break
+        else:
+            raise RuntimeError("kappa-hat / m_H fixed point did not converge")
+        cw2 = one - sw2
 
         # Gauge couplings at M_Z(q_0) and 2-loop evolution to M_t
         g2_mz = mp.sqrt(four * mp.pi * aem_mz / sw2)
@@ -942,15 +1018,6 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 and mp.fabs(mh_pl_bare - mh_pdg) < (mp.mpf(1) / two),
                 "source": "PDG 2024 Higgs boson mass m_H = 125.20 +- 0.11 GeV bracketed by [124.903, 125.593] GeV",
             },
-            {
-                "name": "arm_b_sweedler_k12_k14_chiral_thresholds_bracket_pdg_mh",
-                "computed": fmt(mh_k14_2l, 12),
-                "expected": COMPARISON_BOUNDARY["pdg2024_mh_gev"],
-                "tolerance": "1.5",
-                "passed": (mh_k12_2l < mh_pdg < mh_k14_2l)
-                and mp.fabs(mh_k14_2l - mh_pdg) / mh_pdg < (mp.mpf(15) / mp.mpf(1000)),
-                "source": "2-loop SM downward Coleman-Weinberg flow from lambda(M_R) = h_A(q_0)^2 / 24 across k=12..14 Sweedler thresholds",
-            },
         ]
 
         data: dict[str, Any] = {
@@ -968,6 +1035,37 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "M_Z_q0_GeV_85dps": fmt(mz, OUT_DPS),
                 "inv_alpha_EM_MZ_q0_85dps": fmt(sc["inv_alpha_em_MZ"], OUT_DPS),
                 "sin2_theta_W_MSbar_MZ_q0_85dps": fmt(sw2, OUT_DPS),
+                "sin2_theta_W_MSbar_MZ_q0_status": (
+                    "Conditional on conj:wz-carrier-fibre-surface-mass: full-SM kappa-hat (DGG 2015 eq. A4 + "
+                    "eq. 41, top decoupled, PDG convention) image of this q_0's own on-shell s^2_OS = 1 - M_W^2/M_Z^2, "
+                    "via sin2_thetaw_kappa_hat_dgg.py. EXTERNAL input: Delta alpha_had^(5)(M_Z^2) = "
+                    + _KAPPA.DA5_HAD_EXTERNAL + " +- " + _KAPPA.DA5_HAD_EXTERNAL_UNC
+                    + " (PDG 2024), alpha-hat prefactor only. Owner card 2026-12-26 "
+                    "(cmsg_01CLiYvjTLE97k3bqmy2GDQMVoobojAGfgs5yWw5zpyVyM)."
+                ),
+                "sin2_theta_W_kappa_hat_route": {
+                    "sin2_theta_W_on_shell_q0_85dps": fmt(sc["sin2_theta_W_on_shell"], OUT_DPS),
+                    "kappa_hat_Z_50dps": fmt(kappa_res["k_d"], 50),
+                    "s2hat_ND_50dps": fmt(kappa_res["s_nd"], 50),
+                    "Y_total_50dps": fmt(kappa_res["Y"], 50),
+                    "m_H_input_H3_mean_2loop_pole_GeV_50dps": fmt(mh_fp, 50),
+                    "m_b_msbar_input_GeV": fmt(kappa_res["m_b_msbar"], 30),
+                    "m_b_source": "heavy-quark-unification-rg.witness.json " + _KAPPA.MB_MSBAR_PATH,
+                    "alpha_s_MZ_input": fmt(kappa_res["alpha_s_MZ"], 30),
+                    "alpha_s_source": "strong-coupling-upward-rg-audit.witness.json " + _KAPPA.ALPHA_S_PATH,
+                    "inv_alpha_hat_ND_MZ_50dps": fmt(kappa_res["inv_alpha_hat_ND_MZ"], 50),
+                    "delta_alpha_had5_MZ_external": _KAPPA.DA5_HAD_EXTERNAL,
+                    "fixed_point_iterations": kappa_fp_iters,
+                    "fixed_point_last_step_residual": fmt(kappa_fp_residual, 10),
+                    "precision_note": "the DGG higher-order fit and its inner s-hat^2 iteration (tol 1e-50) limit "
+                    "the meaningful digits to about 50; the 85-digit string is the serialised value",
+                },
+                "sin2_theta_W_MSbar_MZ_single_desert_k20_candidate": fmt(sin2_k20_candidate, OUT_DPS),
+                "sin2_theta_W_MSbar_MZ_single_desert_k20_candidate_note": (
+                    "CANDIDATE, selected = none: one-loop single-desert minimal-SM GQW at the Sweedler rung "
+                    "k = 20, one of four candidate UV rungs 17/18/20/21 (owner ruling 2026-12-10). Feeds nothing "
+                    "downstream (owner card 2026-12-26)."
+                ),
                 "alpha_s_MZ_pure_q0_2loop_85dps": fmt(as_mz, OUT_DPS),
                 "m_t_pole_input_GeV_85dps": fmt(mt_pole_ref, OUT_DPS),
                 "m_t_pole_input_source": (
@@ -1038,6 +1136,15 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
             "arm_b_two_loop_coleman_weinberg_downward_flow": {
                 "selected": "none",
+                "k12_k14_bracket_of_pdg_mh_comparison_only": {
+                    "brackets": bool(mh_k12_2l < mh_pdg < mh_k14_2l),
+                    "m_H_k12_2loop_GeV": fmt(mh_k12_2l, 12),
+                    "m_H_k14_2loop_GeV": fmt(mh_k14_2l, 12),
+                    "note": "recorded, not asserted: the former gate arm_b_sweedler_k12_k14_chiral_thresholds_"
+                    "bracket_pdg_mh picked two of six M_R candidates by comparison with PDG (flagged S in "
+                    "docs/audits/2026-12-17-stage-t2-fit-audit.md); with the kappa-hat reference s-hat^2(M_Z) "
+                    "(owner card 2026-12-26) the bracket no longer holds",
+                },
                 "lambda_UV_hA_sq_over_24_85dps": fmt(lam_uv_crit, OUT_DPS),
                 "max_rk4_step_halving_200_vs_400_diff": fmt(max_rk4_step_halving_diff, 25),
                 "pre_existing_MR_thresholds": arm_b_table,

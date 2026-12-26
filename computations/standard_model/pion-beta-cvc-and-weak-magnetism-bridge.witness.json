@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:54:14.663423+00:00",
-  "commitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:26:30.054446+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 13,
   "computation": "pion-beta-cvc-and-weak-magnetism-bridge",
   "scriptFile": "pion_beta_cvc_and_weak_magnetism_bridge_probe.py",
   "scriptHash": "3e60279cec52",
-  "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -144,12 +144,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -163,7 +166,7 @@
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
     "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
     "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
-    "delta_rv_QOU_inner_radiative": "0.024743935740932687532",
+    "delta_rv_QOU_inner_radiative": "0.024743935740932559172",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
     "mu_V_cloudy_bag_2body": "4.73948196",
     "r2_pi_KSRF_ChLog_fm2": "0.415295534282164",
@@ -226,7 +229,7 @@
           "note": "QOU G_F + Stage 3A |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
           "Gamma_0_s_inv": "0.3861405353",
           "Gamma_rad_s_inv": "0.3991240998",
-          "BR_85dps": "1.039039769122133926166153791074138793151385341473892027671835557423372675117421945606e-8",
+          "BR_85dps": "1.039039769122133797133851599425631885869040902731874110124561789203486373397922377535e-8",
           "BR_1e_8": "1.0390398",
           "rel_err_vs_PIBETA_pct": "0.29341",
           "pull_sigma_vs_PIBETA_1p036_0p006": "0.50663"
@@ -235,7 +238,7 @@
           "note": "QOU G_F + Stage 3B |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
           "Gamma_0_s_inv": "0.3861906336",
           "Gamma_rad_s_inv": "0.3991758826",
-          "BR_85dps": "1.039174575262458194786023997135857584021900321663072520457788931553790866537787877752e-8",
+          "BR_85dps": "1.039174575262458065736981015430482137777476334959084973767845888494432311799574072701e-8",
           "BR_1e_8": "1.0391746",
           "rel_err_vs_PIBETA_pct": "0.30643",
           "pull_sigma_vs_PIBETA_1p036_0p006": "0.5291"
@@ -244,7 +247,7 @@
           "note": "100% zero-fit QOU including #18963 tree tau_pi+ = 26.1058 ns",
           "Gamma_0_s_inv": "0.3861405353",
           "Gamma_rad_s_inv": "0.3991240998",
-          "BR_85dps": "1.041946614868472564564789128834025634741564334618820008084839659948236960472373503928e-8",
+          "BR_85dps": "1.041946614868472435171502680458780478175819485236941533016599604192694747967509730632e-8",
           "BR_1e_8": "1.0419466",
           "rel_err_vs_PIBETA_pct": "0.574",
           "pull_sigma_vs_PIBETA_1p036_0p006": "0.9911"
@@ -253,7 +256,7 @@
           "note": "100% zero-fit QOU including #18963 MS tau_pi+ = 25.6397 ns",
           "Gamma_0_s_inv": "0.3861405353",
           "Gamma_rad_s_inv": "0.3991240998",
-          "BR_85dps": "1.023340394298890069042617973183206064413233191523443258007478943641351091772359946137e-8",
+          "BR_85dps": "1.023340394298889941959929777661391902041552816361529126797703636080900462784558479000e-8",
           "BR_1e_8": "1.0233404",
           "rel_err_vs_PIBETA_pct": "-1.222",
           "pull_sigma_vs_PIBETA_1p036_0p006": "-2.1099"

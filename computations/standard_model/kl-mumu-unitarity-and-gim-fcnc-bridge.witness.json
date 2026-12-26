@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:03:19.751840+00:00",
-  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:19:18.826801+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_no_arm_selection",
@@ -83,7 +83,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "f_K^2 G_F^2 m_mu^2 cancels identically in Gamma_SD / Gamma(K+->munu) (max rel resid [+/- 1.57e-113])"
+      "source": "f_K^2 G_F^2 m_mu^2 cancels identically in Gamma_SD / Gamma(K+->munu) (max rel resid [+/- 1.60e-113])"
     },
     {
       "name": "qou_short_distance_BR_SD_in_physical_sub_nanobr_window",
@@ -92,7 +92,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Stage-3 ribbon BR_SD = 7.1117571e-10 (f_K-free) / 6.8618625e-10 (direct QOU F_K)"
+      "source": "Stage-3 ribbon BR_SD = 7.1116001e-10 (f_K-free) / 6.8617110e-10 (direct QOU F_K)"
     },
     {
       "name": "sweedler_k6_excluded_over_200x_by_bnl_e871",
@@ -137,15 +137,15 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Cross-certification of x_t, Y_0(x_t), beta_mu, L_mu (< 1e-80; diff=[9.610e-86 +/- 2.73e-90]) and R_unit(mu) (< 1e-13 vs 15-digit master-atlas alpha; diff=[9.944e-15 +/- 4.05e-19]) against QOUSubstrateRareKaonAndRecombinationBridge"
+      "source": "Cross-certification of x_t, Y_0(x_t), beta_mu, L_mu (< 1e-80; diff=[7.759e-86 +/- 3.85e-91]) and R_unit(mu) (< 1e-13 vs 15-digit master-atlas alpha; diff=[3.665e-80 +/- 4.32e-84]) against QOUSubstrateRareKaonAndRecombinationBridge"
     }
   ],
   "allPassed": true,
-  "durationMs": 76,
+  "durationMs": 21,
   "computation": "kl-mumu-unitarity-and-gim-fcnc-bridge",
   "scriptFile": "kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py",
   "scriptHash": "d9aa4acb1186",
-  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -153,12 +153,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -170,11 +173,11 @@
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
-    "sin2_thetaW_MSbar_DGG": "0.23124715786648867393760130542972760",
-    "G_F_sigma_minus1_GeV_inv2": "1.1663787681654581909623934944527499e-5",
-    "M_W_plancherel_torus_link_GeV": "80.355161799285295208042646527066615",
-    "x_t_qou": "4.1356444061335044535861971463589578",
-    "P_c_Y_qou_1L2L_rg": "0.1211893741689403453977209",
+    "sin2_thetaW_MSbar_DGG": "0.23124971013872696459223069831381694",
+    "G_F_sigma_minus1_GeV_inv2": "1.1663787681654498856283065392360652e-5",
+    "M_W_plancherel_torus_link_GeV": "80.355161799285167991726373382484398",
+    "x_t_qou": "4.1356444061335175484872584649075802",
+    "P_c_Y_qou_1L2L_rg": "0.1211893741689406956284718",
     "F_K_qou_pdg_MeV": "153.3426808889721306109659",
     "M_4C_Sweedler_k7_GeV": "2516706.811955273474400747",
     "fitted_parameters": 0,
@@ -191,8 +194,8 @@
       "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
       "f29_wave18_substrate_bridge": {
         "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
-        "max_exact_rel_diff_vs_wave18_substrate": "9.60972731544e-86",
-        "R_unit_mu_rel_diff_vs_wave18_substrate": "9.94359558755e-15"
+        "max_exact_rel_diff_vs_wave18_substrate": "7.75896174887e-86",
+        "R_unit_mu_rel_diff_vs_wave18_substrate": "3.66456809421e-80"
       },
       "upstream_witnesses": [
         "computations/master-atlas-80dps.witness.json",
@@ -289,21 +292,21 @@
       }
     },
     "inami_lim_Y0_and_gim_short_distance": {
-      "M_W_plancherel_torus_link_GeV_85dps": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
-      "x_t_85dps": "4.135644406133504453586197146358957765257498260925341565974746687573062218140692340148",
-      "x_c_85dps": "0.0002520437573958149201467443708607031850328586173390005917940339947082885613871047823370",
-      "Y0_xt_85dps": "0.9484316575880130991465330530599045011864565534025337050914248355524895510689379003751",
+      "M_W_plancherel_torus_link_GeV_85dps": "80.35516179928516799172637338248439776660695882591349149941596628744949040273735002324",
+      "x_t_85dps": "4.135644406133517548487258464907580242632664945842700956694448477631245936205508464541",
+      "x_c_85dps": "0.0002520437573958157182057025652048330145513917181577610124416990855802150711338434911903",
+      "Y0_xt_85dps": "0.9484316575880154306601419123601230943442720617092869229832480950746380158039963008085",
       "Y0_xt_short": "0.9484316576",
       "Y0_xt_universal_sandwich_lo": "0.8189364766",
       "Y0_xt_universal_sandwich_hi": "1.292388877",
       "Y0_xc_LO_short": "0.0001258482183",
       "Y_t_qou_LO_short": "0.9484316576",
-      "P_c_Y_qou_1L2L_rg_85dps": "0.1211893741689403453977209092909905858877102257948799791463649024047574123424130487636",
+      "P_c_Y_qou_1L2L_rg_85dps": "0.1211893741689406956284718095690313390977577898385924949638328265863233509721046740383",
       "P_c_Y_qou_1L2L_rg_short": "0.1211893742",
       "P_c_Y_qou_pull_vs_GH06_sigma": "0.481728",
       "F_K_qou_pdg_MeV_short": "153.3426809",
       "alpha_inv_MZ_qou_short": "128.9500083",
-      "sin2_thetaW_qou_short": "0.2312471579",
+      "sin2_thetaW_qou_short": "0.2312497101",
       "ps_ratio_KL_over_Kp": "1.002284502",
       "arms": {
         "stage2_wave14_jm_h5_unframed": {
@@ -316,12 +319,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00026500892",
           "charm_amplitude_Re_lamc_YNL": "-5.5254482e-5",
           "charm_over_top_constructive_pct": "20.8500",
-          "BR_SD_direct_QOU_fK_85dps": "5.815200643463135938994345888706211351522116800031623215260134836257332233733660474309e-10",
-          "BR_SD_direct_QOU_fK_short": "5.8152006e-10",
-          "BR_SD_fK_free_ratio_85dps": "6.609530128630190972403883129689522857927799767530890471574070448272474121073992701575e-10",
-          "BR_SD_fK_free_ratio_short": "6.6095301e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "9.66306",
-          "fK_free_cancellation_rel_resid": "[+/- 1.57e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "5.815072280982113711152457040876723425988046265850465145178294378596102402328800300648e-10",
+          "BR_SD_direct_QOU_fK_short": "5.8150723e-10",
+          "BR_SD_fK_free_ratio_85dps": "6.609384232428637122410718325036601982536855641210161408695727407428698740111534097570e-10",
+          "BR_SD_fK_free_ratio_short": "6.6093842e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "9.66284",
+          "fK_free_cancellation_rel_resid": "[+/- 1.60e-113]"
         },
         "stage3_wave15_ribbon_framed_ad": {
           "arm_id": "stage3_wave15_ribbon_framed_ad",
@@ -333,12 +336,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027846849",
           "charm_amplitude_Re_lamc_YNL": "-6.9424734e-5",
           "charm_over_top_constructive_pct": "24.9309",
-          "BR_SD_direct_QOU_fK_85dps": "6.861862482702099806499650899786963880847434099128900131436582525725881968930080124632e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8618625e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.111757096591198114611778853688268702152728754624386459294273222040069544078651534631e-10",
-          "BR_SD_fK_free_ratio_short": "7.1117571e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "10.3973",
-          "fK_free_cancellation_rel_resid": "[+/- 1.75e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "6.861711016614046221003321724000999961753373846575197851449769997781839009751834414565e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8617110e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.111600114426570289364518504977279557912593365275778373953267137757546203450060970317e-10",
+          "BR_SD_fK_free_ratio_short": "7.1116001e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "10.3971",
+          "fK_free_cancellation_rel_resid": "[+/- 1.78e-113]"
         },
         "stage3_wave15_asym_iwahori_ad": {
           "arm_id": "stage3_wave15_asym_iwahori_ad",
@@ -350,12 +353,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027811031",
           "charm_amplitude_Re_lamc_YNL": "-6.9011488e-5",
           "charm_over_top_constructive_pct": "24.8144",
-          "BR_SD_direct_QOU_fK_85dps": "6.831465008506097129267088106491957262121868840459392725649921039898548236827550061118e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8314650e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.097365782499753473449466330166032374303454272905326232854789105157569641275192824596e-10",
-          "BR_SD_fK_free_ratio_short": "7.0973658e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "10.3763",
-          "fK_free_cancellation_rel_resid": "[+/- 1.75e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "6.831314213400085919974647897690680138034350465809830913132517486065988590034246106584e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8313142e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.097209118003404696177737019407130757619376673438720660518157462331940907834436873964e-10",
+          "BR_SD_fK_free_ratio_short": "7.0972091e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "10.3760",
+          "fK_free_cancellation_rel_resid": "[+/- 1.76e-113]"
         },
         "stage3_wave15_ribbon_down_sector": {
           "arm_id": "stage3_wave15_ribbon_down_sector",
@@ -367,12 +370,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00028344163",
           "charm_amplitude_Re_lamc_YNL": "-6.9416354e-5",
           "charm_over_top_constructive_pct": "24.4905",
-          "BR_SD_direct_QOU_fK_85dps": "7.059110441970936430827391245515514792384437509134029899423187529439085192576401971825e-10",
-          "BR_SD_direct_QOU_fK_short": "7.0591104e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.316473154997708901944321425919895125001717073760271790102275723312069062826651027491e-10",
-          "BR_SD_fK_free_ratio_short": "7.3164732e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "10.6966",
-          "fK_free_cancellation_rel_resid": "[+/- 1.72e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "7.058954621908019251564132096004869224769345564454289196343059480248911035883895831575e-10",
+          "BR_SD_direct_QOU_fK_short": "7.0589546e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.316311654010299817571754064432392404707969081483927159178922882111141676952896235232e-10",
+          "BR_SD_fK_free_ratio_short": "7.3163117e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "10.6964",
+          "fK_free_cancellation_rel_resid": "[+/- 1.76e-113]"
         },
         "stage3_wave15_ribbon_down_and_cu": {
           "arm_id": "stage3_wave15_ribbon_down_and_cu",
@@ -384,12 +387,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030905228",
           "charm_amplitude_Re_lamc_YNL": "-6.9404840e-5",
           "charm_over_top_constructive_pct": "22.4573",
-          "BR_SD_direct_QOU_fK_85dps": "8.120512464503384974291095772066140778472451414066985840150643369769677164119942193407e-10",
-          "BR_SD_direct_QOU_fK_short": "8.1205125e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.416717581563054622673853800304829944010069847140044902396012110312189887193342315094e-10",
-          "BR_SD_fK_free_ratio_short": "8.4167176e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "12.3051",
-          "fK_free_cancellation_rel_resid": "[+/- 1.64e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "8.120333215464353644523468626438891317541663909649871363068724094018444702185921684880e-10",
+          "BR_SD_direct_QOU_fK_short": "8.1203332e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.416531794207402530671589645569148253542377366581275860452350425644477926246460943581e-10",
+          "BR_SD_fK_free_ratio_short": "8.4165318e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "12.3049",
+          "fK_free_cancellation_rel_resid": "[+/- 1.67e-113]"
         },
         "stage3_wave15_p7_chiral_non_n40": {
           "arm_id": "stage3_wave15_p7_chiral_non_n40",
@@ -401,12 +404,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00027843024",
           "charm_amplitude_Re_lamc_YNL": "-6.9380506e-5",
           "charm_over_top_constructive_pct": "24.9185",
-          "BR_SD_direct_QOU_fK_85dps": "6.858609306557048301390715948394858441300243454827248390715106175871176346299476856079e-10",
-          "BR_SD_direct_QOU_fK_short": "6.8586093e-10",
-          "BR_SD_fK_free_ratio_85dps": "7.110217443477405904978349770971482801888060153202111338518940469809247866365344955415e-10",
-          "BR_SD_fK_free_ratio_short": "7.1102174e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "10.3951",
-          "fK_free_cancellation_rel_resid": "[+/- 1.74e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "6.858457912278341766946795709368474817271576133110879144751583514370599906532351135554e-10",
+          "BR_SD_direct_QOU_fK_short": "6.8584579e-10",
+          "BR_SD_fK_free_ratio_85dps": "7.110060495298483059930366826245133263882763049286074381969993527455285694305072857793e-10",
+          "BR_SD_fK_free_ratio_short": "7.1100605e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "10.3948",
+          "fK_free_cancellation_rel_resid": "[+/- 1.78e-113]"
         },
         "pdg2024_reference_benchmark": {
           "arm_id": "pdg2024_reference_benchmark",
@@ -418,12 +421,12 @@
           "top_amplitude_Re_lamt_Yt": "-0.00030929933",
           "charm_amplitude_Re_lamc_YNL": "-6.6896055e-5",
           "charm_over_top_constructive_pct": "21.6283",
-          "BR_SD_direct_QOU_fK_85dps": "8.272335081896166471513092737159362055699030083405855540699244182610664324521443760463e-10",
-          "BR_SD_direct_QOU_fK_short": "8.2723351e-10",
-          "BR_SD_fK_free_ratio_85dps": "8.438356345567192274331682807152851635396361198975530101062919870306651753562501956765e-10",
-          "BR_SD_fK_free_ratio_short": "8.4383563e-10",
-          "BR_SD_fraction_of_PDG_total_pct": "12.3368",
-          "fK_free_cancellation_rel_resid": "[+/- 1.59e-113]"
+          "BR_SD_direct_QOU_fK_85dps": "8.272152481583629909285390026594556211986472639812847254052107063263656233770030744919e-10",
+          "BR_SD_direct_QOU_fK_short": "8.2721525e-10",
+          "BR_SD_fK_free_ratio_85dps": "8.438170080565865928505003488305730300058932919075621194934060380797180185463427991626e-10",
+          "BR_SD_fK_free_ratio_short": "8.4381701e-10",
+          "BR_SD_fraction_of_PDG_total_pct": "12.3365",
+          "fK_free_cancellation_rel_resid": "[+/- 1.61e-113]"
         }
       }
     },

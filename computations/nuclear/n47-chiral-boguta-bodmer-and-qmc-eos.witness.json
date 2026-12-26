@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
-  "computedAt": "2026-12-25T13:08:44.313722+00:00",
-  "commitSha": "a3c5583fd75d1679c51a8bebd4c74008fb38f2f4",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.4.1",
+  "computedAt": "2026-12-26T13:29:56.627789+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 23,
   "computation": "n47-chiral-boguta-bodmer-and-qmc-eos",
   "scriptFile": "n47_chiral_boguta_bodmer_and_qmc_eos_probe.py",
   "scriptHash": "ccd95e451091",
-  "scriptCommitSha": "a3c5583fd75d1679c51a8bebd4c74008fb38f2f4",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -76,12 +76,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -96,7 +99,7 @@
     "mpmath_working_dps": 110,
     "output_dps": 85,
     "flint_version": "0.9.0",
-    "duration_ms": 6757
+    "duration_ms": 551
   },
   "data": {
     "protocol": {
@@ -534,7 +537,7 @@
       ],
       "remaining_open_boundary": "Deriving the positive Boguta-Bodmer cubic sign (b = +0.00152 > 0, opposite to bare O(4) Mexican-Hat b_MH = -0.00195 < 0) directly from QOU's simplicial braid effective action remains an honest open research boundary (N47 NOT retired)."
     },
-    "elapsed_ms": 6757
+    "elapsed_ms": 551
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"

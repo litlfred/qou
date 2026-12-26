@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:17:08.871240+00:00",
-  "commitSha": "3fafb29825b44fc9f934125559bd7c2ff89c1037",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:22:43.321579+00:00",
+  "commitSha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_identities_zero_defects",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 120,
+  "durationMs": 12,
   "computation": "f27-cosmic-epoch-separation-bridge",
   "scriptFile": "f27_cosmic_epoch_separation_bridge_probe.py",
   "scriptHash": "6d4e0d42032a",
-  "scriptCommitSha": "3fafb29825b44fc9f934125559bd7c2ff89c1037",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -92,12 +92,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -144,8 +147,8 @@
       "all_symbolic_zero_defects": true
     },
     "qou_microphysics_anchors_loaded": {
-      "alpha_inv_formC_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
-      "sigma_T_QOU_m2": "6.652458705364380140722819676142452394995985712353670933509310930625952452450134728003e-29",
+      "alpha_inv_formC_QOU": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "sigma_T_QOU_m2": "6.652458705364313991363790659560659658590011073084384572965031897218076604612032239265e-29",
       "E_I_H_QOU_eV": "13.59828726428329045705625374611153454757097123423226227318886016651264870452861989949",
       "bbn_primary_arm_name": "codata_pdg_SM_benchmark_N3",
       "bbn_Y_p_primary_arm": "0.24419210172416990019"
