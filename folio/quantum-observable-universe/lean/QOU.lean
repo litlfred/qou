@@ -2137,6 +2137,7 @@ import QOU.BringsSurface.HoefsmitBarSelfDual
 import QOU.BringsSurface.HomogeneousThreeBraidGenus
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
+import QOU.BringsSurface.HurwitzTriangleStatements
 import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import QOU.BringsSurface.IcosahedralExtensions
