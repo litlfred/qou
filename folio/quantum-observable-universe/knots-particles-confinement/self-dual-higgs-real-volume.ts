@@ -23,6 +23,11 @@ export default proposition({
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 14:17:20Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1), verbatim option \"Restate both definitions\" on \"Restate the Higgs boson and Higgs field definitions to match the ruling?\"; follows the 13:12:03Z ruling (T(2,8) carries the doublet H, h is its A+ part, 4_1 the mass mechanism). def:higgs-boson is now the bar-even A+ part of the T(2,8) word sigma_0^8; def:higgs-field (label kept) now defines the Higgs mass mechanism, the 4_1 word, with symbol \\mathfrak{K}_H (as in the knot-notation table), so Phi names only the N12 bidoublet. No number changed. Former wording: title \"The self-dual Higgs ($4_1$) has a real complex volume ($\\mathrm{CS}=0$)\". The statement text is unchanged (it reads \"the Higgs mass-scale motif\"), so its narrative/Lean agreement review stays current; only the title is restated." },
     {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Statement reworded on the owner taps of 2026-12-26 (13:12:03Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC; 14:17:20Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1): 4₁ is the Higgs mass mechanism. Former wording: \"(the Higgs mass-scale motif)\". No mathematical change.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-12-07",
       body: "Restated on the owner's card of 2026-12-07 (\"Fix the derivation, then prove\"). The old text derived CS(4₁) = 0 from J_N symmetry with \"Consequently\", a step that needs the volume conjecture. CS(4₁) = 0 now comes from amphichirality (orientation reversal negates CS mod π²) together with Neumann's computed value. The decay-face and saddle sentences moved to rem:self-dual-higgs-real-volume-reading.",
