@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:19:05.073749+00:00",
-  "commitSha": "883e8f608cc5e37019937902fb798a7422e49b40",
+  "computedAt": "2026-12-26T15:15:58.130356+00:00",
+  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
   "assertions": [
     {
       "name": "Stage-T2 exact vacuum CP-asymmetry identity |P_nu - P_nubar + 16 J sin D21 sin D31 sin D32|",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "long-baseline-neutrino-cp-bridge",
   "scriptFile": "long_baseline_neutrino_cp_bridge_probe.py",
   "scriptHash": "5466c84c1193",
-  "scriptCommitSha": "939a2494b73154bc4b5fc90bbd5c8ad3cfa06f13",
+  "scriptCommitSha": "e99ea4ddd3d3058fe11af740145e1aaf0b66f5b1",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -3397,7 +3397,7 @@
       "max_stage_t2_vacuum_cp_residual": "1.71833709164e-86",
       "max_cervera_freund_square_residual": "1.78591779888e-102"
     },
-    "elapsed_ms": 976
+    "elapsed_ms": 1157
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
