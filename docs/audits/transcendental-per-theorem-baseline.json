@@ -372,7 +372,7 @@
   "QOU/Transcendental/MathlibExt/Kesten/HalfLine.lean": 7,
   "QOU/Transcendental/MathlibExt/Kesten/Mean.lean": 14,
   "QOU/Transcendental/MathlibExt/Kesten/Norm.lean": 15,
-  "QOU/Transcendental/MathlibExt/Kesten/SUq2.lean": 29,
+  "QOU/Transcendental/MathlibExt/Kesten/SUq2.lean": 23,
   "QOU/Transcendental/MathlibExt/LatticeGreen/Decay/Asymptotics.lean": 15,
   "QOU/Transcendental/MathlibExt/LatticeGreen/Decay/CubicAndTetrahedral.lean": 2,
   "QOU/Transcendental/MathlibExt/LatticeGreen/Decay/GaussianLimit.lean": 13,
