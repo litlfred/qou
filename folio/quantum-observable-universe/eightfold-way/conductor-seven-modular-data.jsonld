@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-conductor-seven-modular-data",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:conductor-seven-modular-data",
+  "kind": "proposition",
+  "title": "Explicit modular data at conductor seven",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven",
+    "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-conductor-seven-modular-data"
+  ],
+  "cites": [
+    "references/rowell-stong-wang2009"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor",
+    "modular-data",
+    "psl27"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ConductorSevenModular.psl27_relations",
+  "text": "conductor-seven-modular-data.md",
+  "provenance": "authored"
+}

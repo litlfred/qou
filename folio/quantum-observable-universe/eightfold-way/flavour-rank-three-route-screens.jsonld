@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-flavour-rank-three-route-screens",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:flavour-rank-three-route-screens",
+  "kind": "remark",
+  "title": "Screens on routes to a three-dimensional flavour object",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object",
+    "papers/quantum-observable-universe/blocks/prop-spin-multiplicity-three-unique",
+    "papers/quantum-observable-universe/blocks/prop-flavour-cartan-third-grading"
+  ],
+  "tags": [
+    "eightfold-way",
+    "rank-three",
+    "flavour-charges",
+    "frobenius-schur",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan.approximate_two_plus_one_flavour_qdim_breaking",
+  "text": "flavour-rank-three-route-screens.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,3 @@
+Part 1 holds because $3Y_s$ and $6Q$ are $\mathbb{Z}$-linear in $(2I_3, 3B, S, C)$, while composition adds the four coordinates and conjugation negates them (`flavour_cartan_gmn_linearity_and_conjugation`).
+
+For part 2, the four coordinates of $c_u u + c_d d + c_s s + c_c c$ are $c_u - c_d$, $c_u + c_d + c_s + c_c$, $-c_s$ and $c_c$. The last two vanish, so $c_s = c_c = 0$. Then $c_u = c_d$ and $2c_u = 0$, and in an ordered ring $c_u = 0$. Parts 3 and 4 are finite checks on the given vectors: $uds = (0, 3, -1, 0)$ and $ssc = (0, 3, -2, 1)$ give $3Y_s = 3 - 3 = 0$ and $3 - 6 + 3 = 0$, hence $6Q = 0$ for both (`flavour_cartan_rank_four_and_third_grading_necessity`). $\square$

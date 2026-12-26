@@ -1,0 +1,3 @@
+For $k = 1$, $m(n, 1) = n - 1$, which is $3$ exactly at $n = 4$.
+
+For $k \ge 2$ we show $m(n, k) \ge 5$ except at $(n, k) = (4, 2)$, where $m(4, 2) = 6 - 4 = 2$. Pascal's rule gives $m(n+1, k) = m(n, k) + m(n, k-1)$ for $k \ge 2$ and $2k \le n$ (`spinMult_succ`), so $m(n, k)$ is non-decreasing in $n$ (`spinMult_mono'`). On the diagonal, $m(2k+2, k+1) = m(2k+1, k)$ (`spinMult_diag`), and from $m(6, 3) = 5$ this gives $m(2k, k) \ge 5$ for all $k \ge 3$ (`spinMult_diag_ge`). For $k = 2$ and $n \ge 5$, monotonicity and $m(5, 2) = 5$ give $m(n, 2) \ge 5$. For $k \ge 3$, monotonicity from $n = 2k$ gives the same bound (`spinMult_ge_five`). So $m(n, k) \ne 3$ for $k \ge 2$, and $m(4, 1) = 3$ gives the converse (`spinMult_eq_three_iff`). $\square$
