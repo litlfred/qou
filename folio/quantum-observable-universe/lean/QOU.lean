@@ -5090,6 +5090,8 @@ import QOU.StandardModel.FewNucleonPionMECAndF20
 import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourMuTauStructural
 import QOU.StandardModel.FlavourResidualS4Patterns
+import QOU.StandardModel.FluxFieldCertificate
+import QOU.StandardModel.FluxFieldCharge
 import QOU.StandardModel.FormLadderAnchorDominance
 import QOU.StandardModel.FortyFourDecadeScaleSpanningClosureCapstone
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
@@ -5450,6 +5452,7 @@ import QOU.StandardModel.TorusLinkElectroweakSchurRatio
 import QOU.StandardModel.TorusChargeOrthogonal
 import QOU.StandardModel.TorusChargeOscillation
 import QOU.StandardModel.TorusPlaquetteCharge
+import QOU.StandardModel.TorusWilsonKernel
 import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TriangleThresholdChargeClassification
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
@@ -6730,10 +6733,14 @@ import QOU.Transcendental.Confinement.ColourWeightAreaLaw
 import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
+import QOU.Transcendental.Confinement.HeatBathVarianceLimit
 import QOU.Transcendental.Confinement.KKTMap
+import QOU.Transcendental.Confinement.LinkKernelLimit
 import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.OperatorPositiveTrace
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
+import QOU.Transcendental.Confinement.SU3FluxFieldCharge
+import QOU.Transcendental.Confinement.SU3OverlapSusceptibility
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.CrossingEnergyEqOneIff
 import QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal.HoefsmitBSquaredAtSilverRatio
