@@ -7,8 +7,8 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 # The Gaussian vector with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`
 
 Let `0 < q < 1`, `pₐ = (1 - q) qᵃ` for `a < k` and `P_k = q^k`, `Pₐ = pₐ`. With independent standard
-Gaussian variables `Z₀, …, Z_k` put `Yᵢ = ∑ₐ √Pₐ (δₐᵢ - pᵢ) Zₐ`. The law of `Y` is `rowGaussian q k`,
-and `E e^{i ⟨t, Y⟩} = e^{-V/2}`, `V = ∑ᵢⱼ tᵢ tⱼ (δᵢⱼ pᵢ - pᵢ pⱼ)` (`rowVar_eq_sum`).
+Gaussian variables `Z₀, …, Z_k` put `Yᵢ = ∑ₐ √Pₐ (δₐᵢ - pᵢ) Zₐ`. The law of `Y` is
+`rowGaussian q k`, and `E e^{i ⟨t, Y⟩} = e^{-V/2}`, `V = ∑ᵢⱼ tᵢ tⱼ (δᵢⱼ pᵢ - pᵢ pⱼ)` (`rowVar_eq_sum`).
 
 Archimedean step: T3 integral_exp_rowGaussian
 

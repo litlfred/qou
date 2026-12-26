@@ -4,8 +4,8 @@ import QOU.Transcendental.Probability.QPlancherelGaussianVector
 # Linear combinations of the Gaussian vector
 
 Every linear combination `∑ tᵢ Yᵢ` of the coordinates of `rowGaussian q k` has the centred Gaussian
-law of variance `∑ᵢⱼ tᵢ tⱼ (δᵢⱼ pᵢ - pᵢ pⱼ)` (`rowVar_eq_sum`), so `Y` is the centred Gaussian vector
-with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`.
+law of variance `∑ᵢⱼ tᵢ tⱼ (δᵢⱼ pᵢ - pᵢ pⱼ)` (`rowVar_eq_sum`), so `Y` is the centred Gaussian
+vector with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`.
 
 Archimedean step: T3 map_rowGaussian
 

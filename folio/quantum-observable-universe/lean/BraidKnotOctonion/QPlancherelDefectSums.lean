@@ -15,8 +15,8 @@ geometric letter weights:
   `e(h) {h}_q = ∑_{i < h} i qⁱ` (`le_sum_hook_mean`).
 
 The defect of a word is the sum of its letters minus `b(λ)`, `λ` its insertion shape. For words of
-independent letters its mean `n q r - ∑_λ M_{n,q}(λ) b(λ)` is at most `q r³` times the mean number of
-rows (`defectMean_le`).
+independent letters its mean `n q r - ∑_λ M_{n,q}(λ) b(λ)` is at most `q r³` times the mean number
+of rows (`defectMean_le`).
 -/
 
 set_option autoImplicit false

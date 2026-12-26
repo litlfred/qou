@@ -6,8 +6,8 @@ import QOU.Transcendental.Probability.QPlancherelJointLimit
 
 Let `q > 1` and let `λ` have law `M_{n,q}`. For every `k`, the vector
 `((λ'ᵢ - n (1 - q⁻¹) q⁻ⁱ) / √n)_{i < k}` of rescaled columns converges in law to the centred Gaussian
-vector with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`, `pᵢ = (1 - q⁻¹) q⁻ⁱ`. This follows from the case `q < 1` by
-`M_{n,q⁻¹}(λ') = M_{n,q}(λ)`.
+vector with covariance `δᵢⱼ pᵢ - pᵢ pⱼ`, `pᵢ = (1 - q⁻¹) q⁻ⁱ`. This follows from the case `q < 1`
+by `M_{n,q⁻¹}(λ') = M_{n,q}(λ)`.
 
 Archimedean step: T3 tendsto_columnLaw
 

@@ -7,8 +7,8 @@ import MathlibExt.LRSymmetry.BenderKnuth
 # Words of a given insertion shape, and the q-Plancherel measure
 
 Fix `0 < q < 1` in an ordered commutative ring in which the q-integers are units, and give the
-letter `i` the weight `(1 - q) qⁱ`. The words of length `n` over the letters `0, …, m-1` whose insertion tableau has shape `μ` have total weight at
-most `M_{n,q}(μ)` (`sum_words_shape_le`).
+letter `i` the weight `(1 - q) qⁱ`. The words of length `n` over the letters `0, …, m-1` whose
+insertion tableau has shape `μ` have total weight at most `M_{n,q}(μ)` (`sum_words_shape_le`).
 
 The proof bounds the words by pairs of tableaux (`Schensted.sum_words_le`), turns semistandard
 tableaux into reverse semistandard tableaux by the symmetry of their weights

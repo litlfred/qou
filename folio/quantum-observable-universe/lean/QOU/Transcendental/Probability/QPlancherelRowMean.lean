@@ -38,7 +38,8 @@ theorem sum_qPlancherel_abs_rowLen_le {q : ℝ} (h0 : 0 < q) (h1 : q < 1) {n : �
   have hq := tendsto_pow_atTop_nhds_zero_of_lt_one h0.le h1
   have hU : Tendsto (fun m : ℕ => ((n + (n : ℝ) ^ 2 * (q ^ m) ^ 2) / √n + √n) / 2 +
       (n * (q * (1 - q)⁻¹) - ∑ w : Fin n → Fin m, wordWeight q w •
-        (QOU.QBeta.WenzlWeight.nPart (wordShape w).1 : ℝ))) atTop (𝓝 (√n + defectMean q (1 - q)⁻¹ n)) := by
+        (QOU.QBeta.WenzlWeight.nPart (wordShape w).1 : ℝ))) atTop
+          (𝓝 (√n + defectMean q (1 - q)⁻¹ n)) := by
     refine Tendsto.add ?_ hD
     have h := ((((((hq.pow 2).const_mul ((n : ℝ) ^ 2)).const_add (n : ℝ)).div_const √n).add_const
       √n).div_const 2)
