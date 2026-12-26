@@ -125,8 +125,8 @@ def triv (q a0 a1 a2 : K) : K := 1 + q * a0 + q * a1 + a2
 theorem t_derived {q : K} (hq : q ≠ 0) :
     triv q 0 0 (q * hh q) * triv q 0 0 (-(q⁻¹ * hh q)) = 1 := by
   unfold triv hh
-  field_simp
-  ring
+  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
+  linear_combination (-(-q⁻¹ + q)^2) * mul_inv_cancel₀ hq
 variable {q : K} (hq : q ≠ 0) (hn : q ^ 2 + 1 ≠ 0)
 include hq hn
 
@@ -170,8 +170,8 @@ theorem nf5_derived : nf5 q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = 0 := by
 theorem flipCoeff_derived :
     flipCoeff q 0 0 (q * hh q) 0 0 (-(q⁻¹ * hh q)) = q ^ 2 * hh q ^ 3 := by
   unfold flipCoeff nf2 nf3 nf4 nf5 hh
-  field_simp
-  ring
+  (try simp only [QStep.stepTwo, div_eq_mul_inv, mul_inv, ← inv_pow])
+  linear_combination (q*(-q⁻¹ + q)^2*(-q⁻¹ + q - 1)*(-q⁻¹ + q + 1)) * mul_inv_cancel₀ hq
 /-- **The Borromean base flips flavour at order `h³`.** -/
 theorem flip_V3 : F.Lu * (V q * V q * V q) * F.Ld = (q ^ 2 * hh q ^ 3) • F.eS q := by
   rw [← pair_eq_V3 hq hn, flip_pair hq hn, flipCoeff_derived hq hn]

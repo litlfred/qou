@@ -2620,7 +2620,7 @@
    "type": 197
   },
   "lean/QOU/Nuclear/PairReadoutTensorReduction.lean": {
-   "type": 61
+   "type": 43
   },
   "lean/QOU/Nuclear/PairingSeesCommutator.lean": {
    "type": 9,
@@ -3546,7 +3546,7 @@
   "quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean": {
    "type": 12
   },
-  "quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean": {
+  "q-geometry/high-energy-impact-folding-rebound.lean": {
    "type": 6
   },
   "knots-particles-confinement/qem-cartan-line-projection.lean": {
@@ -3558,7 +3558,7 @@
   "quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean": {
    "type": 3
   },
-  "quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
+  "q-geometry/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
    "type": 3
   },
   "quantum-observable-universes/fiber-adjoint-involution.lean": {
