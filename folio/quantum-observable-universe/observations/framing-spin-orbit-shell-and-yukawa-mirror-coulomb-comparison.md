@@ -12,7 +12,7 @@
 |---|---:|---:|---:|---:|
 | Unmirrored three-strand port-capped placement (no shell) | $23.78\%$ / $24.79\%$ | $-1.1066$ | $-8.62\%$ / $-7.59\%$ | $-21.48\%$ / $-29.40\%$ / $-33.76\%$ |
 | `A10` $\min(Z, N_n)$ contact budget, pre-shell ($B_{\mathrm{pre}}$) | $5.69\%$ / $5.09\%$ | $-0.7617$ | $-16.53\%$ / $-10.75\%$ | $-11.10\%$ / $-6.35\%$ / $-3.59\%$ |
-| Production $B_{\mathrm{pre}}$ + binary64 grid folded-Yukawa shell | $5.84\%$ / $5.41\%$ | $-0.4610$ | $-7.77\%$ / $-7.64\%$ | $-12.00\%$ / $-6.17\%$ / $-2.95\%$ |
+| $B_{\mathrm{pre}}$ on the ball Coulomb ($c = q_0^2$) + binary64 grid folded-Yukawa shell | $5.84\%$ / $5.41\%$ | $-0.4610$ | $-7.77\%$ / $-7.64\%$ | $-12.00\%$ / $-6.17\%$ / $-2.95\%$ |
 | `A10` $B_{\mathrm{pre}}$ + exact 85-dps Thomas--Dirac spin--orbit $\delta B_{\mathrm{TD}}$ | **$4.53\%$ / $3.85\%$** | **$-0.5038$** | $-16.53\%$ / $-10.75\%$ | **$-9.07\%$ / $-5.46\%$ / $-1.59\%$** |
 
 2. *Single-Yukawa surface-diffuseness site-pair Coulomb across $36$ ($A = 5\text{--}75$) + ${}^3\mathrm{H}/{}^3\mathrm{He}$ mirror pairs.* With two-strand Yukawa range $a = \bar\lambda_\pi / 2 = 0.706908\;\mathrm{fm}$, inverse screening length $\mu = 2 / \bar\lambda_\pi = 1.414610\;\mathrm{fm}^{-1}$, and packed $\Lambda_{\mathrm{FCC}}$ site spacing $d = \tfrac{3}{2}\bar\lambda_\pi = 2.120725\;\mathrm{fm}$ ($\mu d = 3$), folding the site core once via $V_{\mathrm{Y1}}(r_{ij}) = \alpha_{\mathrm{EM}}\hbar c\,(1 - e^{-\mu r_{ij}}) / r_{ij}$ cures the short-range double-smearing suppression of $V_{\mathrm{YY}}(r_{ij})$ [@nolen-schiffer1969] while preserving heavy-pair accuracy and passing the preregistered flatness threshold $|\rho| < 0.4$ over $A \ge 11$:
