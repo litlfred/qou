@@ -25,10 +25,12 @@ theorem lieHom_smoothing [l.IsMulLeftInvariant] (hπ : ∀ g v w, ⟪π g v, π 
     (lieHom π x ⟨smoothing π l w.f v, smoothing_mem hπc _ w.contDiff w.isCompact w.subset w.eq_zero⟩ :
       H) = ∫ g : Aˣ, w.f g • (lieHom π x (restrict π g v) : H) ∂l := by
   refine (dense_smoothVectors hπc).eq_of_inner_left (𝕜 := ℝ) fun u => ?_
+  intro hu
+  obtain ⟨u, rfl⟩ : ∃ u' : smoothVectors π, (u' : H) = u := ⟨⟨u, hu⟩, rfl⟩
   rw [inner_lieHom_left hπ, real_inner_comm, inner_smoothing hπc w.contDiff.continuous w.isCompact
     w.subset w.eq_zero, ← integral_neg]
   have hi := integrable_smul (l := l) w (continuous_lieHom_apply x v)
-  rw [real_inner_comm, ← innerSL_apply (𝕜 := ℝ), ← (innerSL ℝ (u : H)).integral_comp_comm hi]
+  rw [real_inner_comm, ← innerSL_apply_apply (𝕜 := ℝ), ← (innerSL ℝ (u : H)).integral_comp_comm hi]
   refine integral_congr_ae (Eventually.of_forall fun g => ?_)
   change -(w.f g * ⟪(lieHom π x u : H), π g v⟫_ℝ) =
     ⟪(u : H), w.f g • (lieHom π x (restrict π g v) : H)⟫_ℝ
