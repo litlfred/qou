@@ -277,7 +277,8 @@ theorem strip_dirichlet_eq_ladder (n : ℕ) (q t : K) (ht : 0 < t)
       have := congrArg (fun x => (x.1 : ℕ)) h
       simp [keep] at this; exact this
     rw [if_neg hne, if_neg hkl]
-    split_ifs <;> field_simp <;> ring
+    split_ifs <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ ht0))
 
 /-- Kenyon's criticality at a middle-row vertex: two horizontal rhombi of angle `π − 2θ` and two
 vertical rhombi of angle `2θ` fill `2π`. -/

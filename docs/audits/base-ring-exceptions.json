@@ -1578,7 +1578,7 @@
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
   },
   "QOU/MassTheory/CyclotomicJets.lean": {
-   "field-tactic": 6,
+   "field-tactic": 2,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
@@ -1604,7 +1604,7 @@
   },
   "QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "field-class": 9,
-   "field-tactic": 11,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (70 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1635,7 +1635,6 @@
   },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (54 errors; first: failed to synthesize Field ℕ). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1646,7 +1645,6 @@
   },
   "QOU/MassTheory/MTower/TriangularStrip.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1657,7 +1655,6 @@
   },
   "QOU/MassTheory/ProtonNormaliserBarSchur.lean": {
    "field-class": 1,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },

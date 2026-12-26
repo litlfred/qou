@@ -51,16 +51,32 @@ theorem jet_mul {P Q : ℚ[X]} (hP : m0 P ≠ 0) (hQ : m0 Q ≠ 0) : J (P * Q) =
   have h2 := κ2_mul hP hQ
   have hPQ : m0 (P * Q) = m0 P * m0 Q := m0_mul P Q
   have a1 : m1 (P * Q) / m0 (P * Q) = m1 P / m0 P + m1 Q / m0 Q := by
-    rw [hPQ, m1_mul]; field_simp
+    rw [hPQ, m1_mul]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(m0 Q)*(m1 P)*(m0 P)⁻¹*(m0 Q)⁻¹ + (m1 P)*(m0 P)⁻¹
+        + (m1 Q)*(m0 Q)⁻¹) * (mul_inv_cancel₀ hP)
+        + ((m0 P)*(m1 P)*(m0 P)⁻¹^2) * (mul_inv_cancel₀ hQ)
   have a2 : m2 (P * Q) / m0 (P * Q)
       = m2 P / m0 P + 2 * (m1 P / m0 P) * (m1 Q / m0 Q) + m2 Q / m0 Q := by
-    rw [hPQ, m2_mul]; field_simp
+    rw [hPQ, m2_mul]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((m2 Q)*(m0 Q)⁻¹ - (m0 Q)*(m2 P)*(m0 P)⁻¹*(m0 Q)⁻¹
+        + (m2 P)*(m0 P)⁻¹) * (mul_inv_cancel₀ hP)
+        + ((m0 P)*(m2 P)*(m0 P)⁻¹^2) * (mul_inv_cancel₀ hQ)
   have a3 : m3 (P * Q) / m0 (P * Q) = m3 P / m0 P + 3 * (m2 P / m0 P) * (m1 Q / m0 Q)
       + 3 * (m1 P / m0 P) * (m2 Q / m0 Q) + m3 Q / m0 Q := by
-    rw [hPQ, m3_mul]; field_simp
+    rw [hPQ, m3_mul]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((m3 Q)*(m0 Q)⁻¹ - (m0 Q)*(m3 P)*(m0 P)⁻¹*(m0 Q)⁻¹
+        + (m3 P)*(m0 P)⁻¹) * (mul_inv_cancel₀ hP)
+        + ((m0 P)*(m3 P)*(m0 P)⁻¹^2) * (mul_inv_cancel₀ hQ)
   have a4 : m4 (P * Q) / m0 (P * Q) = m4 P / m0 P + 4 * (m3 P / m0 P) * (m1 Q / m0 Q)
       + 6 * (m2 P / m0 P) * (m2 Q / m0 Q) + 4 * (m1 P / m0 P) * (m3 Q / m0 Q) + m4 Q / m0 Q := by
-    rw [hPQ, m4_mul]; field_simp
+    rw [hPQ, m4_mul]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((m4 Q)*(m0 Q)⁻¹ - (m0 Q)*(m4 P)*(m0 P)⁻¹*(m0 Q)⁻¹
+        + (m4 P)*(m0 P)⁻¹) * (mul_inv_cancel₀ hP)
+        + ((m0 P)*(m4 P)*(m0 P)⁻¹^2) * (mul_inv_cancel₀ hQ)
   simp only [J, Prod.mk_add_mk, Prod.mk.injEq]
   refine ⟨?_, h2, ?_, ?_⟩
   · unfold κ1; rw [a1]
@@ -203,8 +219,6 @@ theorem κ2_cleared_tail {E P : ℚ[X]} (hE : E = (X - 1) ^ 2 * P) (c : ℚ)
   have hP : m0 P ≠ 0 := by intro h; apply h2; rw [e2, h]; ring
   have hc : m1 P = (c - 1) * m0 P := by rw [e3, e2] at h3; linarith
   unfold κ2
-  rw [e4, e3, e2, hc]
-  field_simp
-  ring
+  rw [e4, e3, e2, hc] <;> field_simp <;> ring
 
 end QOU.Mass.CyclotomicJets

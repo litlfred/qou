@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.GroupTheory.Perm.Fin
@@ -294,9 +295,8 @@ theorem det_heckeTable3 {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
   rw [heckeTable3, Matrix.det_fin_three]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
-    Matrix.head_fin_const, Matrix.tail_cons]
-  field_simp
-  ring
+    Matrix.head_fin_const, Matrix.tail_cons] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^5*q⁻¹^2 - q^4*q⁻¹ - 2*q^3*q⁻¹^2 - q^3 - 2*q^2*q⁻¹ - 2*q*q⁻¹^2 - q - q⁻¹) * (mul_inv_cancel₀ hq))
 
 /-- **L5 (consequence).** If `q² ≠ −1` and `q⁴ + q² + 1 ≠ 0` (that is, `q` is not a primitive
 4th, 3rd or 6th root of unity), the table is invertible, so the annular label of a three-strand
@@ -447,13 +447,22 @@ reversal gives the positive Hopf link and the electron's mass. So the reading sw
 coincides with the electron; it does not remove the coincidence. -/
 theorem mass2_reversed_meson (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     mass2 q (-2) = q ^ 6 * mass2 q 2 := by
-  simp [mass2, trace2, y2, y11, zpow_neg]
-  field_simp
-  ring
+  simp [mass2, trace2, y2, y11, zpow_neg] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, zpow_ofNat, zpow_neg, inv_neg, inv_inv])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^4*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)^2*(q*q⁻¹ + 1)*(q^6*q⁻¹^2 + q^4*q⁻¹^2 + q^4 + q^2*q⁻¹^4 + q^2*q⁻¹^2 + q⁻¹^2)) * (mul_inv_cancel₀ hq))
 
 /-- The two-strand weights are invariant under `q ↦ q⁻¹`. -/
-theorem y2_inv (q : R) (hq : q ≠ 0) : y2 q⁻¹ = y2 q := by simp only [y2]; field_simp; ring
-theorem y11_inv (q : R) (hq : q ≠ 0) : y11 q⁻¹ = y11 q := by simp only [y11]; field_simp; ring
+theorem y2_inv (q : R) (hq : q ≠ 0) : y2 q⁻¹ = y2 q := by
+  have hu : q⁻¹ ^ 4 ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
+  have e1 : q⁻¹ ^ 4 + q⁻¹ ^ 2 + 1 = (q ^ 4 + q ^ 2 + 1) * q⁻¹ ^ 4 := by linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  have e2 : (q⁻¹ ^ 2 + 1) ^ 2 = (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 4 := by
+    linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 2*q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  rw [y2, y2, e1, e2, mul_div_mul_right _ _ hu]
+theorem y11_inv (q : R) (hq : q ≠ 0) : y11 q⁻¹ = y11 q := by
+  have hu : q⁻¹ ^ 4 ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
+  have e1 : q⁻¹ ^ 2 = q ^ 2 * q⁻¹ ^ 4 := by linear_combination (-q⁻¹^2*(q*q⁻¹ + 1)) * mul_inv_cancel₀ hq
+  have e2 : (q⁻¹ ^ 2 + 1) ^ 2 = (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 4 := by
+    linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 2*q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  rw [y11, y11, e2, e1, mul_div_mul_right _ _ hu]
 
 /-- **L9′ (two strands, every `w`).** The antiparticle `σ₁^{−w}` of `σ₁^w` has mass
 `m(σ₁^w)(q⁻¹)`: on two strands too, crossing reversal acts on the mass as `q ↦ q⁻¹`
@@ -476,11 +485,11 @@ def s2m (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 1; 0, q]
 
 /-- The inverse of `σ` at `q` is `σ` at `q⁻¹`, on both generators. -/
 theorem s1m_mul_inv (q : K) (hq : q ≠ 0) : s1m q * s1m q⁻¹ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [s1m, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp
+  ext i j; fin_cases i <;> fin_cases j <;> simp [s1m, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 theorem s2m_mul_inv (q : K) (hq : q ≠ 0) : s2m q * s2m q⁻¹ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [s2m, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp
+  ext i j; fin_cases i <;> fin_cases j <;> simp [s2m, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 /-- Image of a three-strand word on the `(2,1)` block. -/
 def evalM (q : K) : Word → Matrix (Fin 2) (Fin 2) K
@@ -515,9 +524,17 @@ def mass3 (q : K) (w : Word) : K :=
   (q + q⁻¹) ^ 3 * q ^ (-2 * writhe w) * (y3 q * q ^ writhe w + y21 q * (evalM q w).trace)
 
 theorem y3_inv (q : K) (hq : q ≠ 0) : y3 q⁻¹ = y3 q := by
-  simp only [y3]; field_simp; ring
+  have hu : q⁻¹ ^ 4 ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
+  have e1 : q⁻¹ ^ 4 + 1 = (q ^ 4 + 1) * q⁻¹ ^ 4 := by linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  have e2 : (q⁻¹ ^ 2 + 1) ^ 2 = (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 4 := by
+    linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 2*q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  rw [y3, y3, e1, e2, mul_div_mul_right _ _ hu]
 theorem y21_inv (q : K) (hq : q ≠ 0) : y21 q⁻¹ = y21 q := by
-  simp only [y21]; field_simp; ring
+  have hu : q⁻¹ ^ 4 ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
+  have e1 : q⁻¹ ^ 2 = q ^ 2 * q⁻¹ ^ 4 := by linear_combination (-q⁻¹^2*(q*q⁻¹ + 1)) * mul_inv_cancel₀ hq
+  have e2 : (q⁻¹ ^ 2 + 1) ^ 2 = (q ^ 2 + 1) ^ 2 * q⁻¹ ^ 4 := by
+    linear_combination (-(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 2*q⁻¹^2 + 1)) * mul_inv_cancel₀ hq
+  rw [y21, y21, e2, e1, mul_div_mul_right _ _ hu]
 
 /-- **L10.** For every three-strand word, the mass of its antiparticle (crossing reversal) is
 its own mass with `q` replaced by `q⁻¹`. -/
@@ -536,12 +553,10 @@ theorem mass3_electron (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     mass3 q electronWord = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 6 ∧
     mass3 q (mirror electronWord) = (q ^ 2 + 1) * (q ^ 4 + 1) := by
   constructor
-  · simp [mass3, electronWord, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two]
-    field_simp
-    ring
-  · simp [mass3, electronWord, mirror, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two]
-    field_simp
-    ring
+  · simp [mass3, electronWord, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, zpow_ofNat, zpow_neg, inv_neg, inv_inv])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q⁻¹^6*(q^20*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^19*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + 3*q^18*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^18*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 3*q^17*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + q^17*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + 4*q^16*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^16*q⁻¹^10 + 3*q^16*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^16*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + 4*q^15*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^15*q⁻¹^9 + 3*q^15*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^15*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 4*q^14*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^10 + 4*q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^8 + 3*q^14*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + q^14*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + 4*q^13*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^9 + 4*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^7 + 3*q^13*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + 3*q^12*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^10 + 4*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^8 + 4*q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^6 + 3*q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + 3*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^9 + 4*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^7 + 4*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^5 + 3*q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^10 + 3*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^8 + 4*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^6 + 4*q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^4 + 3*q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^10*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^9 + 3*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^7 + 4*q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^5 + 4*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^3 + 3*q^9*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^8 + 3*q^8*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^6 + 4*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^4 + 4*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^2 + q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^7 + 3*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^5 + 4*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^3 + q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹ + q^6*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^6 + 3*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^4 + 3*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^2 + 2*q^6*(q ^ 2 + 1)⁻¹^2 - q^6 + q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^5 + 3*q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^3 + 5*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹ + q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^4 + 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^2 - q^4 - q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^3 - q^3*q⁻¹ - q^2*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^2 - q^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^11*q⁻¹^17*(q^2 + 1)*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h2))
+  · simp [mass3, electronWord, mirror, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, zpow_ofNat, zpow_neg, inv_neg, inv_inv])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^15*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - 3*q^13*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - 3*q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^12*(q ^ 2 + 1)⁻¹^2 - 4*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹^5 + 2*q^11*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^5 - 3*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^3 - 4*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^4 + q^8*q⁻¹^2 - 3*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^7*q⁻¹^5 + q^7*q⁻¹^3 + q^7*q⁻¹ + q^6*q⁻¹^4 + q^6*q⁻¹^2 + q^6 + q^5*q⁻¹^5 + q^5*q⁻¹^3 + q^5*q⁻¹ + q^4*q⁻¹^4 + q^4*q⁻¹^2 + q^4 + q^3*q⁻¹^3 + q^3*q⁻¹ + q^2*q⁻¹^2 + q^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq) + (q^6*q⁻¹^6*(q^2 + 1)*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h2))
 
 /-- **L11 (spin channels).** `V^{⊗3} = V_{3/2} ⊕ 2V_{1/2}`, and the convention-D weights are
 `y₃ = [4]/[2]³`, `y₂₁ = [2]/[2]³`. So the mass splits as
