@@ -9549,6 +9549,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
+import QOU.Transcendental.MathlibExt.KhesinClosed.CurveRegularity
+import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings
 import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
@@ -9557,6 +9559,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear
 import QOU.Transcendental.MathlibExt.KhesinClosed.Phase
 import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures
+import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing
+import QOU.Transcendental.MathlibExt.KhesinClosed.RingDegree
 import QOU.Transcendental.MathlibExt.KhesinClosed.Winding
 import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
 import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
