@@ -35,3 +35,6 @@ Claimed by 'Work the backlog, lane 1 of 3' (restart after litlfred 21:15Z).
 
 ## 2026-12-26 — claimed by lane 1
 Thread "Work the backlog, lane 1 of 3 (evening)", session session_01Qmmkt4qaJYpd5vfkXzZ8Sg. Scope: the dilogarithm and Clausen modules (DilogarithmArchimedeanLimit 9, DilogReflection 4, ComplexDilogarithm 4, ClausenFunctionMathlibFiller 4, DilogPartB*, ComplexDilogarithmSlit, ComplexRogersDilog). Bloch–Wigner modules left to c6tz and eao2.
+
+## 2026-12-26 slice 3 (lane 1)
+Draft PR #20211 (issue #20210, branch claude/tnz8-dilog-strangler-2, head ee44d4ee348): ten algebraic declarations to Core (QPochhammerDenomLocal, DilogCoeff, DilogEulerTailCoeff, ComplexDilogDomains, DilogPartBSchedule); baseline 2817 -> 2807. Left: one-analytic-step splits of DilogarithmArchimedeanLimit, DilogReflection, ClausenFunctionMathlibFiller, ComplexDilogarithm, Polylog, DilogPartBBoundarySeed, tm_dilogarithm_evaluation.
