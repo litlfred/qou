@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/mass-ansatz-content-dichotomy",
+    "path": "folio/quantum-observable-universe/eightfold-way/mass-ansatz-content-dichotomy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ecbd2e0a939b",
+          "ts": "ff9d3027e858"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r7-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:39:14.027160Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-4 (md:1-14) = folio/quantum-observable-universe/lean/QOU/EightfoldWay/AnsatzContentDichotomy.lean vacuous_of_forces_of_unconstraining (ref), not_unconstraining_of_discriminating / exists_unreachable_of_discriminating, gmoAnsatz_forces_gmoRel + gmoRel_not_vacuous + gmoAnsatz_not_unconstraining, decupletAnsatz_* (Nontrivial R as stated), nonetAnsatz_unconstraining / nonet_no_discriminating with d1 fixed. Definitions (forces, vacuous, unconstraining = surjective) match. Proof names the preimage and the violating tuples (1,0,0), (0,0,0,1). Compiled exit 0; axioms none / propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

@@ -79,7 +79,8 @@ class CarrierMassOnFibreSurface {R : Type*} [CommRing R] (D : R) (w : ℕ → R)
   fibre_weight : ∀ k : ℕ, 1 ≤ k → w k = D ^ (2 * k - 2)
 
 /-- **Premise 2 (`StepFromHeckeTrace`).** The trace factor of carrier `k` is the two-strand
-Plancherel trace polynomial `2 P_k(h)` of the folio. -/
+Plancherel trace polynomial `2 P_k(h)` of the folio. This is the `W`/`Z`-only orientation bit
+(`CarrierMirrorWord`): `2 P_k = τ₀(g^(2k) · g²)`, one extra full twist (`mirror_reading_eq_twist`). -/
 class StepFromHeckeTrace {R : Type*} [CommRing R] (h : R) (t : ℕ → R) : Prop where
   hecke_trace : ∀ k : ℕ, t k = plancherelTwoP k h
 
@@ -172,5 +173,39 @@ theorem hz_mass_ratio {R : Type*} [CommRing R] (D h : R) (m t w : ℕ → R)
 the fibre rule has `e_H - e_W = 4`, the anchors have `1`. -/
 theorem anchors_ne_fibre_rule (a : ℤ) (hW : 2 * 2 - 2 = a) (hH : 2 * 4 - 2 = a + 1) : False := by
   omega
+
+/-! ## Premise 2 is a W/Z-only orientation bit (`CarrierMirrorWord`)
+
+On `H₂` (elements `a + b g`, `g² = 1 + h g`) the symmetrising trace is `τ₀(a + b g) = a`, and on
+words `τ₀(g^(2k)) = 2P_(k-1)`. The trace factor `2P_k` of premise 2 is the trace `τₕ` with
+`τₕ g = h`, and `τₕ x = τ₀ (x · g²)`: the carrier is read with one extra positive full twist
+(`mirror_reading_eq_twist`). This is a W/Z-only bit; read with the same bit as the leptons
+(`τ₀`, index `k - 1`) the ratio would be `(P₂/P₁)·D²` (`wz_mass_ratio_shared_bit`). -/
+
+/-- Constant term of `(a + b g)(c + d g)` in `H₂` (`g² = 1 + h g`): `τ₀` of the product. -/
+def tau0Mul {R : Type*} [CommRing R] (a b c d : R) : R := a * c + b * d
+
+/-- The mirror-reading trace `τₕ(a + b g) = a + h b`. -/
+def tauMirror {R : Type*} [CommRing R] (h a b : R) : R := a + h * b
+
+/-- `τₕ x = τ₀ (x · g²)` with `g² = 1 + h g`: the mirror reading is one extra full twist. -/
+theorem mirror_reading_eq_twist {R : Type*} [CommRing R] (h a b : R) :
+    tauMirror h a b = tau0Mul a b 1 h := by
+  simp only [tauMirror, tau0Mul]; ring
+
+/-- Shared-bit reading: if the trace factor were `t k = 2P_(k-1)` (the lepton bit), premises 1 and 3
+would give `m 3 * 2P₁ = m 2 * 2P₂ * D²`, i.e. `M_Z/M_W = (P₂/P₁)·D²`. Recorded, not selected. -/
+theorem wz_mass_ratio_shared_bit {R : Type*} [CommRing R] (D h : R) (m t w : ℕ → R)
+    [CarrierMassOnFibreSurface D w] [MassLinear m t w]
+    (hshared : ∀ k : ℕ, 1 ≤ k → t k = plancherelTwoP (k - 1) h) :
+    m 3 * plancherelTwoP 1 h = m 2 * plancherelTwoP 2 h * D ^ 2 := by
+  obtain ⟨c, hc⟩ := (MassLinear.linear : ∃ c : R, ∀ k : ℕ, m k = c * t k * w k)
+  have h2 := CarrierMassOnFibreSurface.fibre_weight (D := D) (w := w) 2 (by norm_num)
+  have h3 := CarrierMassOnFibreSurface.fibre_weight (D := D) (w := w) 3 (by norm_num)
+  have t2 := hshared 2 (by norm_num)
+  have t3 := hshared 3 (by norm_num)
+  norm_num at h2 h3 t2 t3
+  rw [hc 3, hc 2, h2, h3, t2, t3]
+  ring
 
 end QOU.StandardModel.CarrierFibreSurfaceMassRatio

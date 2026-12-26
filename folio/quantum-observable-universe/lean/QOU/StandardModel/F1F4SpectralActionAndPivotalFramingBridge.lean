@@ -37,8 +37,10 @@ Quillen–Bismut superconnection `𝔸_q` directly to open electroweak gaps `F1`
      * In the `λ_CC^(1/4) = (g₂²/4)(b/a²)` convention, `0 < g₂² < 1/2` and `0 < b ≤ a²` imply
        `λ_CC^(1/4) < λ₀ = 1/8 < λ_Pl(q)` STRICTLY across ALL scales `[M_Z, M_U]`.
      * In the SM-normalized `λ_CC^SM = g₂²(b/a²)` convention, top dominance hits `λ₀ = 1/8` iff
-       `8 g₂² = 3` (`g₂² = 3/8`, between `M_4C` and `M_R`), separating strictly below `λ₀` at both
-       `M_R` and `M_U` (`g₂² < 3/8`) and above `λ₀` at both `M_Z` and `M_4C` (`g₂² > 3/8`), while
+       `8 g₂² = 3` (`g₂² = 3/8`), strictly below `λ₀` where `g₂² < 3/8` and strictly above where `g₂² > 3/8`.
+       Which scale that is depends on `g₂²(M_Z) = 4π/(α⁻¹ ŝ²)`: with the companion probe's reference
+       `ŝ²(M_Z)` (the κ̂ image of the model's `M_W/M_Z`) it lies between `M_Z` and `M_4C`, for every
+       `ŝ²` in the window the probe records; the theorem itself takes `g₂²` as a hypothesis, while
        Pati–Salam (`b/a² = 1/4`) stays strictly below `λ₀ = 1/8` at ALL four scales (`g₂² < 1/2`).
 3. **`N28` Quillen–Bismut Supertrace Annihilation & Ungraded `q⁴` Bar-Asymmetry**
    (`quillen_bismut_supertrace_annihilates_odd_even_powers`,
@@ -315,8 +317,8 @@ theorem spectral_action_quartic_separation_quarter_convention {K : Type*} [CommR
 /-- **Theorem 5 (Spectral-Action Threshold Separation in the SM-Normalized `λ_CC^SM = g₂²(b/a²)` Convention).**
 For `a > 0`, `8 * lam0 = 1`, and `a² * lamCC = g2sq * b`:
 1. **Top dominance (`3 b = a²`)**: `lamCC = lam0 ↔ 8 * g2sq = 3`; moreover
-   `8 * g2sq < 3 → lamCC < lam0` (strictly below at `M_R` & `M_U`) and
-   `3 < 8 * g2sq → lam0 < lamCC` (strictly above at `M_Z` & `M_4C`).
+   `8 * g2sq < 3 → lamCC < lam0` (strictly below at `M_4C`, `M_R` & `M_U` with the probe's reference `ŝ²(M_Z)`) and
+   `3 < 8 * g2sq → lam0 < lamCC` (strictly above at `M_Z`).
 2. **Pati–Salam (`4 b = a²`)**: `lamCC = lam0 ↔ 2 * g2sq = 1`; whenever `2 * g2sq < 1`
    (ALL four QOU scales `M_Z, M_4C, M_R, M_U`), `lamCC < lam0` strictly! -/
 theorem spectral_action_sm_convention_threshold_separation {K : Type*} [CommRing K]
