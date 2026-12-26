@@ -44,7 +44,7 @@ def wt (T : List (Finset (Fin (n + 1)))) (x : Fin (n + 1)) : ℕ :=
 def demazureModule (R : Type*) [CommRing R] (ks : List ℕ) (w : Perm (Fin (n + 1))) :
     Submodule R (Shape n ks → R) :=
   Submodule.span R (Set.range fun (m : Fin (n + 1) × Fin (n + 1) →₀ ℕ) (T : Shape n ks) =>
-    coeff m (minorPoly R w T.1))
+    (minorPoly R w T.1).coeff m)
 
 /-- The part of weight `ν`. -/
 def weightPart (R : Type*) [CommRing R] (ks : List ℕ) (ν : Fin (n + 1) → ℕ) :
@@ -93,7 +93,7 @@ theorem homogeneous_minorPoly (R : Type*) [CommRing R] (w : Perm (Fin (n + 1))) 
 
 theorem wt_eq_of_coeff_ne_zero {R : Type*} [CommRing R] {w : Perm (Fin (n + 1))}
     {T : List (Finset (Fin (n + 1)))} {m : Fin (n + 1) × Fin (n + 1) →₀ ℕ}
-    (h : coeff m (minorPoly R w T) ≠ 0) : wt T = fun x => Finsupp.weight (rowDeg x) m :=
+    (h : (minorPoly R w T).coeff m ≠ 0) : wt T = fun x => Finsupp.weight (rowDeg x) m :=
   funext fun x => (homogeneous_minorPoly R w x T h).symm
 
 /-- The projection to the part of weight `ν`. -/
@@ -109,23 +109,23 @@ theorem proj_mem {R : Type*} [CommRing R] {ks : List ℕ} {w : Perm (Fin (n + 1)
   refine Submodule.span_induction (fun v hv => ?_) ?_ (fun u v _ _ hu hv => ?_) (fun c v _ hv => ?_) hv
   · obtain ⟨m, rfl⟩ := hv
     by_cases h : (fun x => Finsupp.weight (rowDeg x) m) = ν
-    · have e : proj R ks ν (fun T : Shape n ks => coeff m (minorPoly R w T.1)) =
-          fun T => coeff m (minorPoly R w T.1) := by
+    · have e : proj R ks ν (fun T : Shape n ks => (minorPoly R w T.1).coeff m) =
+          fun T => (minorPoly R w T.1).coeff m := by
         funext T
-        by_cases h0 : coeff m (minorPoly R w T.1) = 0
-        · show (if _ then coeff m (minorPoly R w T.1) else 0) = coeff m (minorPoly R w T.1)
+        by_cases h0 : (minorPoly R w T.1).coeff m = 0
+        · show (if _ then (minorPoly R w T.1).coeff m else 0) = (minorPoly R w T.1).coeff m
           rw [h0, ite_self]
         · exact if_pos ((wt_eq_of_coeff_ne_zero h0).trans h)
-      show proj R ks ν (fun T : Shape n ks => coeff m (minorPoly R w T.1)) ∈ _
+      show proj R ks ν (fun T : Shape n ks => (minorPoly R w T.1).coeff m) ∈ _
       rw [e]
       exact Submodule.subset_span ⟨m, rfl⟩
-    · have e : proj R ks ν (fun T : Shape n ks => coeff m (minorPoly R w T.1)) = 0 := by
+    · have e : proj R ks ν (fun T : Shape n ks => (minorPoly R w T.1).coeff m) = 0 := by
         funext T
-        by_cases h0 : coeff m (minorPoly R w T.1) = 0
-        · show (if _ then coeff m (minorPoly R w T.1) else 0) = 0
+        by_cases h0 : (minorPoly R w T.1).coeff m = 0
+        · show (if _ then (minorPoly R w T.1).coeff m else 0) = 0
           rw [h0, ite_self]
         · exact if_neg fun e => h ((wt_eq_of_coeff_ne_zero h0).symm.trans e)
-      show proj R ks ν (fun T : Shape n ks => coeff m (minorPoly R w T.1)) ∈ _
+      show proj R ks ν (fun T : Shape n ks => (minorPoly R w T.1).coeff m) ∈ _
       rw [e]
       exact Submodule.zero_mem _
   · rw [map_zero]; exact Submodule.zero_mem _
@@ -151,7 +151,7 @@ theorem colMon_prod (T : List (Finset (Fin (n + 1)))) :
 
 /-- The coefficients of the Demazure operator polynomial count standard sequences of given weight. -/
 theorem coeff_demPerm (ks : List ℕ) (w : Perm (Fin (n + 1))) (ν : Fin (n + 1) →₀ ℕ) :
-    coeff ν (demPerm w (ks.map fun k => colMon (col 1 k)).prod) =
+    (demPerm w (ks.map fun k => colMon (col 1 k)).prod).coeff ν =
       ((std w ks).filter fun T => wt T = ν).card := by
   rw [demPerm_prod_colMon, coeff_sum, Finset.card_filter, Nat.cast_sum]
   refine Finset.sum_congr rfl fun T _ => ?_
@@ -170,7 +170,7 @@ theorem restr_bijective (R : Type*) [CommRing R] {ks : List ℕ} (hk : ∀ k ∈
     Bijective ((restr R (fun k h => (hk k h).2) w).domRestrict (demazureModule R ks w)) := by
   obtain ⟨N, hN, hexp⟩ := integral_expansion hk w
   let a : List (Finset (Fin (n + 1))) → std w ks → ℤ := fun T S =>
-    (N S).sum fun m z => z * coeff m (minorPoly ℤ w T)
+    (N S).sum fun m z => z * (minorPoly ℤ w T).coeff m
   -- the coordinates of a vector of the module are determined by those in `B_w`
   have hdet : ∀ v ∈ demazureModule R ks w, ∀ T : Shape n ks,
       v T = ∑ S, (a T.1 S : R) * restr R (fun k h => (hk k h).2) w v S := by
@@ -178,9 +178,9 @@ theorem restr_bijective (R : Type*) [CommRing R] {ks : List ℕ} (hk : ∀ k ∈
     refine Submodule.span_induction (fun v hv => ?_) ?_ (fun u v _ _ hu hv => ?_)
       (fun c v _ hv => ?_) hv
     · obtain ⟨m, rfl⟩ := hv
-      have h := congrArg (coeff m) (hexp T.1 T.2)
+      have h := congrArg (fun p : MvPolynomial _ ℤ => p.coeff m) (hexp T.1 T.2)
       simp only [coeff_sum, coeff_C_mul] at h
-      show coeff m (minorPoly R w T.1) = ∑ S, (a T.1 S : R) * coeff m (minorPoly R w S.1)
+      show (minorPoly R w T.1).coeff m = ∑ S, (a T.1 S : R) * (minorPoly R w S.1).coeff m
       rw [coeff_minorPoly, h, Int.cast_sum]
       refine Finset.sum_congr rfl fun S _ => ?_
       rw [Int.cast_mul, coeff_minorPoly R w S.1]
@@ -197,7 +197,7 @@ theorem restr_bijective (R : Type*) [CommRing R] {ks : List ℕ} (hk : ∀ k ∈
     rw [show restr R (fun k h => (hk k h).2) w u = restr R (fun k h => (hk k h).2) w v from h]
   · intro u
     let e : std w ks → Shape n ks → R := fun S =>
-      (N S).sum fun m z => (z : R) • fun T : Shape n ks => coeff m (minorPoly R w T.1)
+      (N S).sum fun m z => (z : R) • fun T : Shape n ks => (minorPoly R w T.1).coeff m
     have he : ∀ S, e S ∈ demazureModule R ks w := fun S =>
       Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨m, rfl⟩)
     refine ⟨⟨∑ S, u S • e S, Submodule.sum_mem _ fun S _ => Submodule.smul_mem _ _ (he S)⟩, ?_⟩
@@ -248,7 +248,7 @@ theorem demazure_character_formula (R : Type*) [CommRing R] [Nontrivial R] {ks :
       (∀ v ∈ demazureModule R ks w, ∀ ν, proj R ks ν v ∈ demazureModule R ks w ⊓ weightPart R ks ν) ∧
       ∀ ν : Fin (n + 1) →₀ ℕ, Module.Free R ↥(demazureModule R ks w ⊓ weightPart R ks ν) ∧
         (Module.finrank R ↥(demazureModule R ks w ⊓ weightPart R ks ν) : ℤ) =
-          coeff ν (demPerm w (ks.map fun k => colMon (col 1 k)).prod) := by
+          (demPerm w (ks.map fun k => colMon (col 1 k)).prod).coeff ν := by
   refine ⟨restr_bijective R hk w, fun v hv ν => ⟨proj_mem ν hv, fun T hT => if_neg hT⟩, fun ν => ?_⟩
   have e := weightEquiv R hk w ν
   refine ⟨Module.Free.of_equiv e.symm, ?_⟩
@@ -272,7 +272,7 @@ theorem demazure_character_formula_partition (R : Type*) [CommRing R] [Nontrivia
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n + 1) (w : Perm (Fin (n + 1))) (ν : Fin (n + 1) →₀ ℕ) :
     Module.Free R ↥(demazureModule R (cols μ) w ⊓ weightPart R (cols μ) ν) ∧
       (Module.finrank R ↥(demazureModule R (cols μ) w ⊓ weightPart R (cols μ) ν) : ℤ) =
-        coeff ν (demChar w μ) := by
+        (demChar w μ).coeff ν := by
   rw [demChar, xpow_eq]
   exact (demazure_character_formula R (cols_bounds hμ) w).2.2 ν
 
@@ -292,7 +292,7 @@ theorem linear_form_iff {K : Type*} [CommRing K] [IsDomain K] [Infinite K] (ks :
     rw [← vanish_iff]
     exact forall₂_congr fun b _ => by rw [hf]
   rw [h1, MvPolynomial.ext_iff]
-  simp only [coeff_sum, coeff_C_mul, coeff_zero]
+  simp only [coeff_sum, coeff_C_mul, MvPolynomial.coeff_zero]
   constructor
   · intro h m
     exact (hf _).symm.trans (h _ (Submodule.subset_span ⟨m, rfl⟩))

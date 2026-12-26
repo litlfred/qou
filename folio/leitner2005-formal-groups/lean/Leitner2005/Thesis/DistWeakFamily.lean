@@ -93,21 +93,21 @@ lemma extMA_ofW (w : List X) : extMA (R := R) S (ofW w) = ofW w := by
   rw [extMA, ofW, MonoidAlgebra.lift_single, one_smul]; rfl
 
 lemma extMA_apply (z : MA X R) (w : FreeMonoid X) :
-    extMA S z w = algebraMap R S (z w) := by
+    (extMA S z).coeff w = algebraMap R S (z.coeff w) := by
   classical
-  rw [extMA, MonoidAlgebra.lift_apply, Finsupp.sum, Finsupp.finset_sum_apply]
-  have : ∀ v ∈ z.support, (z v • MonoidAlgebra.of S (FreeMonoid X) v : MA X S) w =
-      if v = w then algebraMap R S (z v) else 0 := by
-    intro v _
-    rw [MonoidAlgebra.of_apply, MonoidAlgebra.smul_single, MonoidAlgebra.single_apply,
-      Algebra.smul_def, mul_one]
-  rw [Finset.sum_congr rfl this, Finset.sum_ite_eq']
-  split_ifs with h
-  · rfl
-  · rw [Finsupp.notMem_support_iff.mp h, map_zero]
+  induction z using MonoidAlgebra.induction_linear with
+  | zero => simp
+  | add a b ha hb =>
+    rw [map_add, MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_add, Finsupp.add_apply,
+      Finsupp.add_apply, ha, hb, map_add]
+  | single v r =>
+    rw [extMA, MonoidAlgebra.lift_single, MonoidAlgebra.of_apply, MonoidAlgebra.smul_single,
+      Algebra.smul_def, mul_one, MonoidAlgebra.coeff_single, MonoidAlgebra.coeff_single,
+      Finsupp.single_apply, Finsupp.single_apply]
+    split_ifs <;> simp
 
-lemma mem_support_extMA {z : MA X R} {w : FreeMonoid X} (h : w ∈ (extMA S z).support) :
-    w ∈ z.support := by
+lemma mem_support_extMA {z : MA X R} {w : FreeMonoid X} (h : w ∈ (extMA S z).coeff.support) :
+    w ∈ z.coeff.support := by
   rw [Finsupp.mem_support_iff, extMA_apply] at h
   exact Finsupp.mem_support_iff.mpr fun h0 => h (by rw [h0, map_zero])
 
@@ -172,23 +172,23 @@ def evF : MA (ι × ℕ) S →ₐ[R] D :=
 
 lemma evF_single (w : FreeMonoid (ι × ℕ)) (s : S) :
     evF g ε (MonoidAlgebra.single w s) = ε s • FreeMonoid.lift g w := by
-  rw [evF, MonoidAlgebra.coe_liftNCAlgHom, MonoidAlgebra.liftNC_single, Algebra.smul_def]
+  rw [evF]; erw [MonoidAlgebra.coe_liftNCAlgHom, MonoidAlgebra.liftNC_single]; rw [Algebra.smul_def]
   rfl
 
 lemma evF_smul (s : S) (z : MA (ι × ℕ) S) : evF g ε (s • z) = ε s • evF g ε z := by
-  induction z using Finsupp.induction_linear with
+  induction z using MonoidAlgebra.induction_linear with
   | zero => rw [smul_zero, map_zero, smul_zero]
   | add a b ha hb => rw [smul_add, map_add, map_add, ha, hb, smul_add]
   | single w r =>
     have h1 := evF_single g ε w (s * r)
     have h2 := evF_single g ε w r
-    rw [Finsupp.smul_single, smul_eq_mul]
+    rw [MonoidAlgebra.smul_single, smul_eq_mul]
     exact h1.trans (by rw [map_mul, mul_smul, ← h2])
 
 lemma evF_extMA (z : MA (ι × ℕ) R) :
     evF g ε (extMA S z) = DistPresentationData.evalMA R g z := by
   have : (evF g ε).comp (extMA S) = DistPresentationData.evalMA R g := by
-    refine MonoidAlgebra.algHom_ext fun w => ?_
+    refine MonoidAlgebra.algHom_ext (fun w => ?_) (Subsingleton.elim _ _)
     rw [AlgHom.comp_apply, extMA, MonoidAlgebra.lift_single, one_smul, MonoidAlgebra.of_apply,
       evF_single, map_one, one_smul, DistPresentationData.evalMA, MonoidAlgebra.lift_single, one_smul]
   exact congrArg (fun f => f z) this
@@ -278,7 +278,7 @@ variable {S} (ε : S →ₐ[R] R)
 lemma evalMA_cgen (z : MA (ι × ℕ) R) :
     DistPresentationData.evalMA R (cgen G p) z = qC G p z := by
   have : DistPresentationData.evalMA R (cgen G p) = qC G p := by
-    refine MonoidAlgebra.algHom_ext fun w => ?_
+    refine MonoidAlgebra.algHom_ext (fun w => ?_) (Subsingleton.elim _ _)
     rw [DistPresentationData.evalMA, MonoidAlgebra.lift_single, one_smul]
     exact (FreeMonoid.lift_apply _ _).trans (qC_ofW G p w.toList).symm
   exact congrArg (fun f => f z) this
@@ -343,7 +343,7 @@ lemma CommClass.mul_left {x x' y : Fam S G p t} {u u' : Cx G p}
   obtain ⟨c', h', rfl⟩ := h'
   refine ⟨x * c' + c * x', ?_, by rw [map_add, map_mul, map_mul]⟩
   rw [smul_add, ← mul_smul_comm, ← smul_mul_assoc, ← h, ← h']
-  noncomm_ring
+  simp only [mul_sub, sub_mul, mul_assoc]; abel
 
 lemma CommClass.add_left {x x' y : Fam S G p t} {u u' : Cx G p}
     (h : CommClass p t ε hε x y u) (h' : CommClass p t ε hε x' y u') :
@@ -358,8 +358,8 @@ lemma CommClass.smul_left {x y : Fam S G p t} {u : Cx G p} (r : R)
     (h : CommClass p t ε hε x y u) : CommClass p t ε hε (r • x) y (r • u) := by
   obtain ⟨c, h, rfl⟩ := h
   refine ⟨r • c, ?_, map_smul _ _ _⟩
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, h, ← algebraMap_smul S r c,
-    ← algebraMap_smul S r (t • c), smul_smul, smul_smul, mul_comm]
+  rw [smul_mul_assoc, mul_smul_comm, ← algebraMap_smul S r (x * y), ← algebraMap_smul S r (y * x),
+    ← smul_sub, h, ← algebraMap_smul S r c, smul_smul, smul_smul, mul_comm]
 
 lemma commClass_zero_left (y : Fam S G p t) : CommClass p t ε hε 0 y 0 :=
   ⟨0, by simp, map_zero _⟩
@@ -410,7 +410,7 @@ lemma commClass_of_letters {y : Fam S G p t} {b : MvPolynomial (ι × ℕ) R}
     rw [famToCx_qF_ofW, famToCx_qF_ofW, ← map_mul, ← ofW_append] at this
     rw [wmon_cons, skewLift_mul_left]
     convert this using 3
-    rw [cnt_cons, cnt_nil, add_zero, cmon_single, psi, MvPolynomial.aeval_X]
+    all_goals first | rfl | rw [cnt_cons, cnt_nil, add_zero, cmon_single, psi, MvPolynomial.aeval_X]
 
 /-- The commutator of two words is `t c`, where `c` maps to the antisymmetrisation of `π_<`. -/
 lemma commClass_words (v w : List (ι × ℕ)) :
