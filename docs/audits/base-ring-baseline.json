@@ -610,7 +610,7 @@
    "field-class": 1
   },
   "MathlibExt/ExtensionClass.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "MathlibExt/FinitelyGeneratedConeClosed.lean": {
    "field-tactic": 1
@@ -691,7 +691,7 @@
    "field-class": 2
   },
   "MathlibExt/ZBarParity.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "field-tactic": 2
   },
   "QCalculus/FaddeevPhiEllipticFreedom.lean": {
