@@ -35,3 +35,22 @@ k-dependence carries.
   question then becomes how a surface edge's share should depend on its cells, which is a derivation question and is
   not answered here.
 - **Fail reading.** If P3 fails, the surface softness sits elsewhere (cell caps, octahedral weight, Coulomb surface).
+
+## Addendum 1 (2026-12-26, before these runs): the other 60 %
+
+U4 moved the A^(2/3) residual from 2.27 to 1.37. Three more attribution arms on the same F1 base, each a diagnostic and
+none a proposal. The harness gains the switches MINCAP and NOOCT; nothing else changes.
+
+- **M.** Every cell cap is the min of its vertex caps instead of their geometric mean (the admissible projection, arm M
+  of the earlier probe). On the B2 base it moved a_surf by +4.26 and a_vol by −0.23.
+  - **PM1.** a_surf rises by 3 to 5 MeV, and the A^(2/3) residual overshoots to between −3 and −1.
+  - **PM2.** The light median (A ≤ 16) rises above 10 %.
+- **UM.** U4 and M together.
+  - **PUM.** The two shifts of the A^(2/3) residual add to within 0.3 MeV.
+- **X.** F1 without the octahedral weight (w_oct back to production's).
+  - **PX1.** The A^(2/3) residual rises by 0.5 to 1.5 over F1.
+  - **PX2.** a_vol falls by 0.5 to 1.0.
+
+**Reading rule.** Each arm's share of the 2.27 surface gap is its shift of the A^(2/3) coefficient over 2.27. The cap
+rule counts as the remaining carrier if M alone spans the gap, as it did on B2. No interpolation between the geometric
+mean and the min is computed, because choosing the point that closes the gap would be a fit.

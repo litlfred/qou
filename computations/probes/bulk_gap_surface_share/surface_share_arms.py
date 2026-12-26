@@ -36,14 +36,15 @@ assert arm in ("C0", "B0", "B1", "B2", "B12", "M0", "M2") + ARMS3, arm
 SITE = arm != "C0"
 USE_RHO = arm in ("B1", "B12")
 USE_EX = arm in ("B2", "B12", "M2") + ARMS3
-MINCAP = arm in ("M0", "M2", "MO1")
+import os as _os
+MINCAP = arm in ("M0", "M2", "MO1") or bool(_os.environ.get("MINCAP"))
 # Addendum 3. Junction ratios J(4,4)/J(1,1) and octahedral n_eff, read from the 2026-12-05 witnesses.
 _PR = HERE.parent
 _JT = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-table.witness.json").read_text())
 _JM = json.loads((_PR / "quartet_junction_weight" / "junction-transfer-markov.witness.json").read_text())
 _OT = json.loads((_PR / "octahedral_tv_weight" / "octahedral-tv.witness.json").read_text())
 JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_equals_over_b_pair"]["4,4"]}.get(arm)
-NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4", "F1", "F2", "L1", "L2") else arm)
+NEFF = None if _os.environ.get("NOOCT") else {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm in ("MO1", "S1", "S2", "S3", "S4", "F1", "F2", "L1", "L2") else arm)
 SYM = arm if arm in ("S1", "S2", "S3", "S4") else None  # addendum 7: cell-count symmetry term
 
 import mpmath as mp  # noqa: E402
@@ -335,5 +336,5 @@ out = {
     "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
 }
 _mpj = lambda x: mp.nstr(x, 20)  # noqa: E731  (mpmath values written as decimal strings; no float64)
-(Path(__file__).resolve().parent / f"arm-{arm}{os.environ.get('NOSHARE','')}.json").write_text(json.dumps(out, indent=1, default=_mpj) + "\n")
+(Path(__file__).resolve().parent / f"arm-{arm}{os.environ.get('NOSHARE','')}{'M' if os.environ.get('MINCAP') else ''}{'X' if os.environ.get('NOOCT') else ''}.json").write_text(json.dumps(out, indent=1, default=_mpj) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k not in ("B_model_MeV_by_Z_N", "bulk_rows_A_Z_dB_EC")}, indent=1, default=_mpj))
