@@ -65,6 +65,10 @@ open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.KaroubiTLJW QOU.HeckeTemperleyLieb.TLRect
 open QOU.HeckeTemperleyLieb.KaroubiTLFusion
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 universe u
 
 variable {K : Type u} [CommRing K] {δ : K}
@@ -447,7 +451,7 @@ noncomputable def isoBiproduct (N : ℕ) :
 a finite biproduct of simple objects (`isoBiproduct`). -/
 noncomputable def retractT (P : Karoubi (TLCat K δ)) :
     { ie : (P ⟶ T δ P.X.n) × (T δ P.X.n ⟶ P) // ie.1 ≫ ie.2 = 𝟙 P } :=
-  ⟨(⟨P.p, by simp [P.idem]⟩, ⟨P.p, by simp [P.idem]⟩), Karoubi.hom_ext _ _ (by simp [P.idem])⟩
+  ⟨(⟨P.p, by simp [P.idem]⟩, ⟨P.p, by simp [P.idem]; try exact Category.id_comp _⟩), Karoubi.hom_ext _ _ (by simp [P.idem])⟩
 
 /-- **The simple objects are pairwise orthogonal:** `Hom(S s, S t) = 0` for `s ≠ t`. For two
 projectors this is `hom_jwR_eq_zero`. Between the empty object and `p_b` (`b + 1` strands), every

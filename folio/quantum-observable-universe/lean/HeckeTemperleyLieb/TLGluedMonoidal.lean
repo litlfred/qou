@@ -50,6 +50,10 @@ open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLSlideIso
 open QOU.HeckeTemperleyLieb.TLZigzag QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLGluedAssoc
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 variable {K : Type*} [CommRing K]
 
 /-! ## Bilinearity of `tensHom` on `GObj` -/

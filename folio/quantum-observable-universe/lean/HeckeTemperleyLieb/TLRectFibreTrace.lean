@@ -65,6 +65,10 @@ namespace QOU.HeckeTemperleyLieb.TLRectFibreTrace
 open CategoryTheory RTL QOU.HeckeTemperleyLieb.TLRect QOU.HeckeTemperleyLieb.TLRectFibre
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 section Words
 
 variable {N : ℕ}
@@ -455,7 +459,6 @@ theorem trace_weight (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q)) {n : ℕ
           refine Finset.sum_congr rfl fun w hw => ?_
           have hw' : ones w = k := (Finset.mem_filter.mp hw).2
           have := sym_conn q (col_sym hq hδ hg w) w
-          simp only at this
           rw [hw'] at this
           rw [this, mul_comm]
       _ = ∑ u, coeff P b u * symVec q k u := by
