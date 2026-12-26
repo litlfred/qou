@@ -30,3 +30,9 @@ The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.
 
 ## 2026-12-26 — claimed (thread "Derive the 12 in the proton mass formula", after the owner's stop on the 12)
 Working the open reading step D1 (Q_β = |ε_flavour(V³)|·E₀): literature first, then a preregistered exact probe. No trace-definition change (owner tap 2026-12-15 T1a holds), and nothing adopted without an owner card.
+
+## 2026-12-26 — reconciled against main: headline superseded
+The ×2.236 gap above (and the ×2.40 / −58 % in the title) is under reading R1 with the U-1 unit. Both were superseded on 2026-12-07:
+- owner ruling R2 (17:10Z): the N33 decay functional is m_n − m_p, so Q_β = |ε|·Λ − m_e;
+- owner tap 21:02:48Z: the covariant unit Λ = m_e·[2]²/m_rw·1/(1−ħ²) is wired.
+Main's ACCURACY.md row 25 now gives Q_β = 0.76509 MeV (−2.20 %, Conditional), with m_n − m_p 1.276089 MeV (−1.33 %). Row D1 (`NucleonSplitScale`, reading R2) is listed as Open. So what remains of this bean is (a) the −1.33 % second-order residual of m_n − m_p, which the 2026-12-07 ruling called "second order and open", and (b) D1 staying a conditional reading. Proposed: retitle to the −1.33 % residual, or close as superseded if another bean already holds it.
