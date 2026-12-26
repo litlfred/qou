@@ -1566,6 +1566,7 @@ import MathlibExt.SubgroupsS5
 import MathlibExt.SubspaceExcision
 import MathlibExt.SurrealNumbers.Cut
 import MathlibExt.SurrealNumbers.Dyadic
+import MathlibExt.SurrealNumbers.DyadicBirthday
 import MathlibExt.SurrealNumbers.Field
 import MathlibExt.SurrealNumbers.Omega
 import MathlibExt.SurrealNumbers.SignExpansion
@@ -5775,6 +5776,8 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic.LogKashaevProdA
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNLog
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderSecond
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderLimit
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNWide
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
@@ -8815,6 +8818,10 @@ import QOU.Transcendental.MathlibExt.AmenableCollapse.CommGroupMean
 import QOU.Transcendental.MathlibExt.AnalyticIntegral
 import QOU.Transcendental.MathlibExt.AnnulusHomotopy
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.TranslateLossInterval
+import QOU.Transcendental.MathlibExt.TranslateLossFibre
+import QOU.Transcendental.MathlibExt.TranslateLossLayers
+import QOU.Transcendental.MathlibExt.TranslateLossBall
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.ArgumentPrinciple
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.CircleIntegrableSumSimplePoles
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.CircleIntegralLogDerivEqZeroOfAnalyticOnNhd
