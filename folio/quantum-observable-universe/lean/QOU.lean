@@ -4442,6 +4442,7 @@ import QOU.Nuclear.ProjectorBridgeTraces
 import QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge
 import QOU.Nuclear.ProtonBorromeanAssembly
 import QOU.Nuclear.ProtonPlaquetteDecoupling
+import QOU.Nuclear.ProtonRadiusAndBaryonOctetDecupletBridge
 import QOU.Nuclear.ProtonSpectralActionBridge
 import QOU.Nuclear.QBesselBarCovariance
 import QOU.Nuclear.QBesselQuadraticActionTerm
