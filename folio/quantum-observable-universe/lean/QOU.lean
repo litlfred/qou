@@ -1392,6 +1392,7 @@ import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction
 import MathlibExt.QuantumSL2.Contraction
+import MathlibExt.QuantumSL2.CrossingFromLoop
 import MathlibExt.QuantumSL2.FusionRule
 import MathlibExt.QuantumSL2.HalfTwist
 import MathlibExt.QuantumSL2.KauffmanCrossing
@@ -3028,6 +3029,7 @@ import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
 import QOU.Core.WedderburnBlockDecomposition
+import QOU.Core.WeightCategoryTwistedForm
 import QOU.Core.WeightFiltration
 import QOU.Core.WeightTwoMotivicLayer
 import QOU.Core.WeightTwoPeriodEval

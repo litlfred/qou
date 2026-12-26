@@ -13,14 +13,14 @@ Let `C` be an `R`-linear braided monoidal category and `(η, ε)` a self-duality
   against `ε` turns a crossing by a quarter turn into its inverse, and turns the identity into `U`;
   the second snake identity cancels the spare strand.
 * `cube_mul_eq_neg_one`: if moreover `(B - p)(B - r) = 0`, `B ≫ ε = r • ε` and `B` is not the scalar
-  `r`, then `p³ r = -1`.
-* `eq_kauffman`: if also `p⁴ ≠ 1`, then `B = p • 𝟙 + p⁻¹ • U`, the Kauffman crossing.
+  `r`, even after multiplication by a scalar `u ≠ 0`, then `p³ r = -1`.
+* `eq_kauffman`: if also `p⁴ - 1` cancels on `End(V ⊗ V)`, then `B = p • 𝟙 + p⁻¹ • U`, the Kauffman crossing.
 * `cupCap_sq`: `U ≫ U = -(p² + p⁻²) • U`.
 * `antisymmetriser_eq_zero`: the `q`-antisymmetriser of `H₃(q)`, `q = p²`, with generators
   `σ_i = p • B_i`, is zero on `V ⊗ V ⊗ V`.
 
-`R` is any commutative ring and the inverse of `p` is an explicit witness `p * p' = 1`; "not a
-scalar" and "`p⁴ ≠ 1`" are used through `NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)`.
+`R` is any commutative ring and the inverse of `p` is an explicit witness `p * p' = 1`. Over a
+domain with `End(V ⊗ V)` torsion-free the two conditions say that `B ≠ r` and `p⁴ ≠ 1`.
 
 Kazhdan and Wenzl (`[kazhdanwenzl1993]`) classify the monoidal categories with `SL(N)` fusion
 rules; the argument here does not use that classification or the fusion rules.
@@ -81,14 +81,14 @@ theorem whiskerLeft_comp_rightUnitor_eq_braid_inv {V : C} (ε : V ⊗ V ⟶ 𝟙
 variable [Preadditive C] [Linear R C] [MonoidalPreadditive C] [MonoidalLinear R C]
 variable {V : C} {η : 𝟙_ C ⟶ V ⊗ V} {ε : V ⊗ V ⟶ 𝟙_ C}
 
-/-- **Rotation.** A quadratic relation on the crossing of a self-dual object, turned by a quarter
-turn, expresses the inverse crossing through the crossing and the cup–cap. -/
-theorem rotation
+/-- **Rotation, up to a scalar.** If a quadratic relation on the crossing holds after multiplication by `u`, then so does the
+relation it gives by a quarter turn. -/
+theorem smul_rotation
     (hl : (λ_ V).inv ≫ η ▷ V ≫ (α_ V V V).hom ≫ V ◁ ε ≫ (ρ_ V).hom = 𝟙 V)
-    (hr : (ρ_ V).inv ≫ V ◁ η ≫ (α_ V V V).inv ≫ ε ▷ V ≫ (λ_ V).hom = 𝟙 V) {a b : R}
-    (hH : (β_ V V).hom ≫ (β_ V V).hom = a • (β_ V V).hom + b • 𝟙 (V ⊗ V)) :
-    (β_ V V).inv = b • (β_ V V).hom + a • (ε ≫ η) := by
-  have hB : (β_ V V).hom = a • 𝟙 (V ⊗ V) + b • (β_ V V).inv := by
+    (hr : (ρ_ V).inv ≫ V ◁ η ≫ (α_ V V V).inv ≫ ε ▷ V ≫ (λ_ V).hom = 𝟙 V) {a b u : R}
+    (hH : u • ((β_ V V).hom ≫ (β_ V V).hom) = u • (a • (β_ V V).hom + b • 𝟙 (V ⊗ V))) :
+    u • (β_ V V).inv = u • (b • (β_ V V).hom + a • (ε ≫ η)) := by
+  have hB : u • (β_ V V).hom = u • (a • 𝟙 (V ⊗ V) + b • (β_ V V).inv) := by
     have := congrArg (fun f => f ≫ (β_ V V).inv) hH
     simpa [Preadditive.add_comp, Linear.smul_comp] using this
   -- `R` closes strands two and three, `L` closes strands one and two.
@@ -104,23 +104,53 @@ theorem rotation
   have n2 : (β_ V V).hom ▷ V ≫ K = T' ≫ L := by
     rw [hK, whiskerLeft_comp_rightUnitor_eq_braid_inv ε]
     simp [hT', hL]
-  have hTT : T = a • 𝟙 _ + b • T' := by
-    rw [hT, hT']
-    conv_lhs => rw [hB]
+  have hTT : u • T = u • (a • 𝟙 _ + b • T') := by
+    have h0 : u • T = (α_ V V V).hom ≫ V ◁ (u • (β_ V V).hom) ≫ (α_ V V V).inv := by
+      simp [hT, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    rw [h0, hB, hT']
     simp [MonoidalPreadditive.whiskerLeft_add, MonoidalLinear.whiskerLeft_smul,
       Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
   have hU : (ε ≫ η) ▷ V ≫ K = L := by
     calc _ = ε ▷ V ≫ (λ_ V).hom ≫
           ((λ_ V).inv ≫ η ▷ V ≫ (α_ V V V).hom ≫ V ◁ ε ≫ (ρ_ V).hom) := by simp [hK]
       _ = _ := by rw [hl, Category.comp_id]
-  have key : (β_ V V).inv ▷ V ≫ K = (b • (β_ V V).hom + a • (ε ≫ η)) ▷ V ≫ K := by
-    rw [MonoidalPreadditive.add_whiskerRight, MonoidalLinear.smul_whiskerRight,
-      MonoidalLinear.smul_whiskerRight, Preadditive.add_comp, Linear.smul_comp, Linear.smul_comp,
-      n1, n2, hU, hTT, Preadditive.add_comp, Linear.smul_comp, Linear.smul_comp, Category.id_comp,
-      add_comm]
-  rw [eq_snake_closure η ε hr (β_ V V).inv, eq_snake_closure η ε hr (b • _ + a • _)]
+  have key : (u • (β_ V V).inv) ▷ V ≫ K = (u • (b • (β_ V V).hom + a • (ε ≫ η))) ▷ V ≫ K := by
+    rw [MonoidalLinear.smul_whiskerRight, MonoidalLinear.smul_whiskerRight,
+      MonoidalPreadditive.add_whiskerRight, MonoidalLinear.smul_whiskerRight,
+      MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.smul_comp, Preadditive.add_comp,
+      Linear.smul_comp, Linear.smul_comp, n1, n2, hU, ← Linear.smul_comp, hTT, Linear.smul_comp,
+      Preadditive.add_comp, Linear.smul_comp, Linear.smul_comp, Category.id_comp, add_comm]
+  rw [eq_snake_closure η ε hr (u • (β_ V V).inv), eq_snake_closure η ε hr (u • (b • _ + a • _))]
   rw [hK] at key
   rw [key]
+
+/-- **Rotation.** A quadratic relation on the crossing of a self-dual object, turned by a quarter
+turn, expresses the inverse crossing through the crossing and the cup–cap. -/
+theorem rotation
+    (hl : (λ_ V).inv ≫ η ▷ V ≫ (α_ V V V).hom ≫ V ◁ ε ≫ (ρ_ V).hom = 𝟙 V)
+    (hr : (ρ_ V).inv ≫ V ◁ η ≫ (α_ V V V).inv ≫ ε ▷ V ≫ (λ_ V).hom = 𝟙 V) {a b : R}
+    (hH : (β_ V V).hom ≫ (β_ V V).hom = a • (β_ V V).hom + b • 𝟙 (V ⊗ V)) :
+    (β_ V V).inv = b • (β_ V V).hom + a • (ε ≫ η) := by
+  simpa only [one_smul] using smul_rotation hl hr (u := (1 : R)) (by rw [hH])
+
+/-- If the crossing is a scalar after multiplication by `u`, then the identity factors through the unit after multiplication
+by `u`. -/
+theorem smul_id_eq_of_smul_sub_eq_zero
+    (hl : (λ_ V).inv ≫ η ▷ V ≫ (α_ V V V).hom ≫ V ◁ ε ≫ (ρ_ V).hom = 𝟙 V)
+    (hr : (ρ_ V).inv ≫ V ◁ η ≫ (α_ V V V).inv ≫ ε ▷ V ≫ (λ_ V).hom = 𝟙 V) {r u : R}
+    (h : u • ((β_ V V).hom - r • 𝟙 (V ⊗ V)) = 0) :
+    u • 𝟙 (V ⊗ V) = u • (((r * r) • ε) ≫ η) := by
+  have h1 : u • (β_ V V).hom = (u * r) • 𝟙 (V ⊗ V) := by
+    rwa [smul_sub, sub_eq_zero, smul_smul] at h
+  have h2 : u • ((β_ V V).hom ≫ (β_ V V).hom) = u • (r • (β_ V V).hom + (0 : R) • 𝟙 (V ⊗ V)) := by
+    rw [← Linear.smul_comp, h1, Linear.smul_comp, Category.id_comp, zero_smul, add_zero, smul_smul]
+  have h3 := smul_rotation hl hr h2
+  rw [zero_smul, zero_add] at h3
+  calc u • 𝟙 (V ⊗ V) = (β_ V V).hom ≫ (u • (β_ V V).inv) := by simp
+    _ = r • ((u • (β_ V V).hom) ≫ (ε ≫ η)) := by
+        rw [h3]; simp only [Linear.comp_smul, Linear.smul_comp, smul_smul]; rw [mul_comm]
+    _ = _ := by
+        rw [h1]; simp only [Linear.smul_comp, Category.id_comp, smul_smul]; congr 1; ring
 
 section Hecke
 
@@ -163,15 +193,14 @@ theorem smul_sub_eq_zero :
   module
 
 /-- **The two eigenvalues are tied:** `p³ r = -1`, unless the crossing is the scalar `r`. -/
-theorem cube_mul_eq_neg_one [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
-    (hne : (β_ V V).hom ≠ r • 𝟙 (V ⊗ V)) : p ^ 3 * r = -1 := by
-  rcases smul_eq_zero.mp (smul_sub_eq_zero hl hr hH hε) with h | h
-  · exact eq_neg_of_add_eq_zero_left h
-  · exact absurd (sub_eq_zero.mp h) hne
+theorem cube_mul_eq_neg_one
+    (hne : ∀ u : R, u • ((β_ V V).hom - r • 𝟙 (V ⊗ V)) = 0 → u = 0) : p ^ 3 * r = -1 :=
+  eq_neg_of_add_eq_zero_left (hne _ (smul_sub_eq_zero hl hr hH hε))
 
 /-- **A Hecke braiding on a self-dual object is the Kauffman crossing** `p + p⁻¹ U`. -/
-theorem eq_kauffman [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
-    (hne : (β_ V V).hom ≠ r • 𝟙 (V ⊗ V)) {p' : R} (hp : p * p' = 1) (hp4 : p ^ 4 ≠ 1) :
+theorem eq_kauffman
+    (hne : ∀ u : R, u • ((β_ V V).hom - r • 𝟙 (V ⊗ V)) = 0 → u = 0) {p' : R} (hp : p * p' = 1)
+    (hp4 : ∀ X : V ⊗ V ⟶ V ⊗ V, (p ^ 4 - 1) • X = 0 → X = 0) :
     (β_ V V).hom = p • 𝟙 (V ⊗ V) + p' • (ε ≫ η) := by
   have hpr := cube_mul_eq_neg_one hl hr hH hε hne
   have hr' : r = -p' ^ 3 := by
@@ -204,13 +233,12 @@ theorem eq_kauffman [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
     calc _ = (p ^ 4 - 1) • B + (-(p ^ 4 - 1) * p) • 𝟙 (V ⊗ V) + (-(p ^ 4 - 1) * p') • U := by
           module
       _ = _ := by rw [← h3, ← c2, ← c3, ← c1]; module
-  rcases smul_eq_zero.mp h2 with h | h
-  · exact absurd (sub_eq_zero.mp h) hp4
-  · exact sub_eq_zero.mp h
+  exact sub_eq_zero.mp (hp4 _ h2)
 
 /-- **The loop value** of the forced self-duality is `-(p² + p⁻²)`. -/
-theorem cupCap_sq [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
-    (hne : (β_ V V).hom ≠ r • 𝟙 (V ⊗ V)) {p' : R} (hp : p * p' = 1) (hp4 : p ^ 4 ≠ 1) :
+theorem cupCap_sq
+    (hne : ∀ u : R, u • ((β_ V V).hom - r • 𝟙 (V ⊗ V)) = 0 → u = 0) {p' : R} (hp : p * p' = 1)
+    (hp4 : ∀ X : V ⊗ V ⟶ V ⊗ V, (p ^ 4 - 1) • X = 0 → X = 0) :
     (ε ≫ η) ≫ (ε ≫ η) = (-(p ^ 2 + p' ^ 2)) • (ε ≫ η) := by
   have hpr := cube_mul_eq_neg_one hl hr hH hε hne
   have hr' : r = -p' ^ 3 := by
@@ -229,8 +257,9 @@ theorem cupCap_sq [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
 
 /-- **The `q`-antisymmetriser of `H₃(q)` acts as zero** (`q = p²`, `σ_i = p • B_i`,
 `Σ_w (-q⁻¹)^{ℓ(w)} σ_w`, with the scalars `(-q⁻¹)^k p^k = (-p⁻¹)^k` collected). -/
-theorem antisymmetriser_eq_zero [NoZeroSMulDivisors R (V ⊗ V ⟶ V ⊗ V)]
-    (hne : (β_ V V).hom ≠ r • 𝟙 (V ⊗ V)) {p' : R} (hp : p * p' = 1) (hp4 : p ^ 4 ≠ 1)
+theorem antisymmetriser_eq_zero
+    (hne : ∀ u : R, u • ((β_ V V).hom - r • 𝟙 (V ⊗ V)) = 0 → u = 0) {p' : R} (hp : p * p' = 1)
+    (hp4 : ∀ X : V ⊗ V ⟶ V ⊗ V, (p ^ 4 - 1) • X = 0 → X = 0)
     {T₁ T₂ : (V ⊗ V) ⊗ V ⟶ (V ⊗ V) ⊗ V} (hT₁ : T₁ = (β_ V V).hom ▷ V)
     (hT₂ : T₂ = (α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv) :
     𝟙 _ - p' • (T₁ + T₂) + p' ^ 2 • (T₁ ≫ T₂ + T₂ ≫ T₁) - p' ^ 3 • (T₁ ≫ T₂ ≫ T₁) = 0 := by
