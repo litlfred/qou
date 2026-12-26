@@ -289,7 +289,7 @@ theorem g_comm_fullTwist {m : ℕ} (hm : m ≤ n) {i : ℕ} (hi : i ≠ m) :
 theorem fullTwist_central (x : Hecke K q qi n) : Commute (fullTwist K q qi n n) x := by
   obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective (S := K) (s := HeckeRel K q qi n) x
   induction y using FreeAlgebra.induction with
-  | grade0 r => rw [AlgHom.commutes]; exact Algebra.commute_algebraMap_right r _
+  | grade0 r => rw [AlgHom.commutes]; exact Algebra.commute_algebraMap_right (R := K) (A := RingQuot (HeckeRel K q qi n)) r _
   | grade1 i =>
       have := (g_comm_fullTwist K q qi n (m := n) le_rfl (i := i) (by omega)).symm
       rw [g_of_lt K q qi n i.isLt] at this

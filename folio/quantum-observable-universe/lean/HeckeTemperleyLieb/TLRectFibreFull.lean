@@ -74,6 +74,10 @@ open CategoryTheory RTL RTL.Assoc QOU.HeckeTemperleyLieb.TLRect
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open Coproduct
 
+-- Lean v4.32: restore the pre-v4.32 defeq behaviour for definitional synonyms inside
+-- `simp`/`rw` (Mathlib idiom).
+set_option backward.isDefEq.respectTransparency false
+
 universe u
 
 variable {K : Type u} [CommRing K]
@@ -384,10 +388,9 @@ theorem eq_zero_of_capRel : ∀ (n : ℕ) (y : (Fin n → Fin 2) → K), CapRel 
   | succ n ih =>
     intro y hc hz
     have h1 : ∀ u, y (sn u 1) = 0 := ih (fun v => y (sn v 1)) (capRel_snoc hc 1)
-      (fun a ha => by simp only; rw [zoN_one ha]; exact hz a (by omega))
+      (fun a ha => by rw [zoN_one ha]; exact hz a (by omega))
     have h0 : ∀ u, y (sn u 0) = 0 := by
       refine ih (fun v => y (sn v 0)) (capRel_snoc hc 0) (fun a ha => ?_)
-      simp only
       rcases ha.lt_or_eq with ha | rfl
       · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
         rw [← zoN_one (show a ≤ m by omega), capRel_last hc, h1, mul_zero]

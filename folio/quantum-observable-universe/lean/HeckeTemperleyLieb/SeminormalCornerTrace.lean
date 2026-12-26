@@ -99,7 +99,6 @@ theorem trace_heckeIncl_mul_lastGen_corner_of_isUnit {q : K} (qi : K) (hqi : q *
   have hcomp := compress_seminormalRepOf_heckeIncl qi hqi hq2 m hN c.1 c.2
     (card_eraseCorner_of_card c.1 c.2 hN) y
   have hentry := congrArg (fun M => M S S) hcomp
-  simp only at hentry
   rw [show (branchEquiv (μ := μ) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl]
   rw [axialDist_insertMax_top hN c.1 c.2 S, ← hentry]
   rfl

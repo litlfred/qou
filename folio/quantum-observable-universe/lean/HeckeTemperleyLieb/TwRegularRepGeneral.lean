@@ -59,6 +59,7 @@ theorem simple_mul_eq_mul_simple {w : W} {i j : B} (hs : ℓ (σ i * w) = ℓ w 
   have h3 : ℓ (σ i * w * σ j) + 1 = ℓ (σ i * w) := by
     rcases cs.length_mul_simple (σ i * w) j with h | h <;> omega
   obtain ⟨ω, hωlen, hω⟩ := cs.exists_reduced_word w
+  have hωlen' : ω.length = ℓ w := by rw [hω]; exact (CoxeterSystem.IsReduced.eq cs hωlen).symm
   have hprod : π (i :: ω) = σ i * w := by rw [cs.wordProd_cons, ← hω]
   have hdesc : cs.IsRightDescent (π (i :: ω)) j := by
     rw [hprod]; show ℓ (σ i * w * σ j) < ℓ (σ i * w); omega
