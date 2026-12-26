@@ -177,6 +177,8 @@ export default chapter({
         "gram-degeneracy-blocks-connes-proof",
         "finite-connes-forces-trivial-kernel",
         "finite-connes-forces-trivial-kernel-proof",
+        "gram-distance-euclidean",
+        "gram-distance-euclidean-proof",
         "twisted-star-gram-radical-quotient",
         "markov-trace-product",
         "markov-trace-product-proof",

@@ -149,7 +149,6 @@ theorem sum_c2_closed_form (m : ℕ) :
   | succ m ih =>
       rw [Finset.sum_range_succ, ih]
       push_cast
-      field_simp
       ring
 
 /-- `n`-indexed form of `sum_c2_closed_form` for `n ≥ 1`:
