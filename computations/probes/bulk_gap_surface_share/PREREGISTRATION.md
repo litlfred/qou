@@ -54,3 +54,25 @@ none a proposal. The harness gains the switches MINCAP and NOOCT; nothing else c
 **Reading rule.** Each arm's share of the 2.27 surface gap is its shift of the A^(2/3) coefficient over 2.27. The cap
 rule counts as the remaining carrier if M alone spans the gap, as it did on B2. No interpolation between the geometric
 mean and the min is computed, because choosing the point that closes the gap would be a fit.
+
+## Addendum 2 (2026-12-26, after Addendum 1's runs, before this one): a pooled-port cell cap
+
+**What Addendum 1 found** (details in RESULTS.md):
+- M alone shifts the A^(2/3) residual by −4.41, overshooting the 2.27 gap.
+- U4 and M add exactly (−5.30).
+- Dropping the octahedral weight raises the residual by +1.04.
+
+So the cell-cap rule spans the gap. The target lies between the geometric mean of the vertex caps and their minimum.
+
+**Candidate (one only; no other mean is tried).** The vertex cap is c_i = P/e_i: P ports, shared among e_i = max(P, deg_i)
+neighbours.
+- **Pooled reading.** The cell pools its ports, so its cap is the total ports kP divided by the total demand Σe_i:
+  c_cell = P/mean(e_i). This is the harmonic mean of the vertex caps.
+- **Where it lies.** By AM–GM it sits between the min and the geometric mean, for every cell.
+- **Status.** It is chosen as a structural reading, not derived. Because it was picked knowing it lies inside the
+  interval, a landing would be a Reading that still needs a derivation, not evidence.
+
+**Arm H.** F1 with c_cell = harmonic mean of the vertex caps (switch HARMCAP).
+- **PH1.** The A^(2/3) residual lies between −2.14 and +2.27; predicted inside [−1.0, +1.5].
+- **PH2.** The light median (A ≤ 16) lies between F1's 4.77 % and M's 12.25 %.
+- **PH3.** Q_α stays above 46 %, because a surface fix alone does not repair the level (the same lesson as U4).

@@ -167,6 +167,14 @@ if MINCAP:
     assert usrc.count(old) == 1
     usrc = usrc.replace(old, old.replace("        den = 1\n", "        return min(mp.mpf(CAP_PORTS) / mp.mpf(eff[ix]) for ix in idxs)\n"), 1)
     exec(compile(usrc, U.__file__, "exec"), U.__dict__)
+if _os.environ.get("HARMCAP"):
+    # Addendum 2, arm H: pooled ports, cell cap = P / mean(eff) = harmonic mean of the vertex caps.
+    import unified_bstarstar_joint_probe as U
+    usrc = Path(U.__file__).read_text(encoding="utf-8")
+    old = "    def cap_root(k_arity: int, idxs: tuple[int, ...]) -> mp.mpf:\n        den = 1\n"
+    assert usrc.count(old) == 1
+    usrc = usrc.replace(old, old.replace("        den = 1\n", "        return mp.mpf(CAP_PORTS) * len(idxs) / mp.mpf(sum(eff[ix] for ix in idxs))\n"), 1)
+    exec(compile(usrc, U.__file__, "exec"), U.__dict__)
 
 
 def _e_mf(comp, sh, wts, p):
@@ -336,5 +344,5 @@ out = {
     "bulk_rows_A_Z_dB_EC": [[a, z, d, ec] for a, d, ec, _es, z, n in rows if a >= 57 and cls(z, n) == "bulkFccHoneycomb"],
 }
 _mpj = lambda x: mp.nstr(x, 20)  # noqa: E731  (mpmath values written as decimal strings; no float64)
-(Path(__file__).resolve().parent / f"arm-{arm}{os.environ.get('NOSHARE','')}{'M' if os.environ.get('MINCAP') else ''}{'X' if os.environ.get('NOOCT') else ''}.json").write_text(json.dumps(out, indent=1, default=_mpj) + "\n")
+(Path(__file__).resolve().parent / f"arm-{arm}{os.environ.get('NOSHARE','')}{'M' if os.environ.get('MINCAP') else ''}{'X' if os.environ.get('NOOCT') else ''}{'H' if os.environ.get('HARMCAP') else ''}.json").write_text(json.dumps(out, indent=1, default=_mpj) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k not in ("B_model_MeV_by_Z_N", "bulk_rows_A_Z_dB_EC")}, indent=1, default=_mpj))
