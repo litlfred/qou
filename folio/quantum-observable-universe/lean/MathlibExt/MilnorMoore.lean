@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.TensorAlgebra.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
 import Mathlib.RingTheory.Bialgebra.Basic
 import MathlibExt.ColorBialgebra
+import Mathlib.Algebra.RingQuot
 
 attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -141,7 +142,7 @@ theorem tadSum_logId (M : ℕ) :
         rw [← map_pow] at this
         exact this) le_rfl
     convert this using 2
-    rw [hw, logSum, map_sum]; rfl
+    all_goals (try rw [hw, logSum, map_sum]); rfl
   have t2 : der l (h.logId hF hF0) - der l w ∈ vanish F M := by
     have := series_comp_sub_mem hF (fun n => ((-1) ^ n * invSucc k n) • J ^ (n + 1))
       (fun n => Submodule.smul_mem _ _ (vanish_anti (Nat.le_succ n) (pow_mem_vanish hF hJ _)))
@@ -149,7 +150,7 @@ theorem tadSum_logId (M : ℕ) :
         Submodule.smul_mem _ (((-1) ^ n * invSucc k n))
           (twisted_pow_mem hF (h.sig i) (der l) hd hJ hsJ (n + 1))) le_rfl
     convert this using 2
-    rw [hw, logSum, map_sum]; rfl
+    all_goals (try rw [hw, logSum, map_sum]); rfl
   convert add_mem (tadSum_sub_mem hF t1 t0 t2 M) s5 using 1
   abel
 
@@ -165,7 +166,7 @@ theorem Rel.smul {f : primitive k H →ₗ[k] A} {i : ι} {m m'} (c : k) (hm : R
     Rel 𝒜 f i (c • m) (c • m') :=
   ⟨fun j x hx => Submodule.smul_mem _ c (hm.1 j x hx), fun x => by
     obtain ⟨h1, h2⟩ := hm.2 x
-    exact ⟨Submodule.smul_mem _ c h1, by rw [smul_apply, h2, ← map_smul]; rfl⟩⟩
+    exact ⟨Submodule.smul_mem _ c h1, by rw [Convolution.smul_apply, h2, ← map_smul]; rfl⟩⟩
 
 omit [Algebra ℚ k] [DecidableEq ι] [GradedAlgebra 𝒜] in
 theorem Rel.sum {f : primitive k H →ₗ[k] A} {i : ι} {m : ℕ → Convolution k H H}
@@ -179,7 +180,7 @@ theorem Rel.sum {f : primitive k H →ₗ[k] A} {i : ι} {m : ℕ → Convolutio
     refine ⟨fun j x hx => add_mem (ih.1 j x hx) ((hm N).1 j x hx), fun x => ?_⟩
     obtain ⟨h1, h2⟩ := ih.2 x
     obtain ⟨h3, h4⟩ := (hm N).2 x
-    exact ⟨add_mem h1 h3, by rw [add_apply, h2, h4, ← map_add]; rfl⟩
+    exact ⟨add_mem h1 h3, by rw [Convolution.add_apply, h2, h4, ← map_add]; rfl⟩
 
 omit [Algebra ℚ k] in
 /-- `f` carries twisted commutators in `H` to twisted commutators in `A`. This is where
@@ -295,7 +296,7 @@ include h in
 theorem log_apply_one {y : Convolution k H A} (hy' : y ∈ vanish F 1) (hy : y 1 = 0) :
     log hF y hy' 1 = 0 := by
   refine (series_apply hF _ _ (1 : H) 0 fun n _ => ?_).trans (sum_range_zero _)
-  rw [smul_apply, h.pow_succ_apply_one hy, smul_zero]
+  rw [Convolution.smul_apply, h.pow_succ_apply_one hy, smul_zero]
 
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
 include h in
@@ -303,8 +304,8 @@ theorem log_apply_primitive {y : Convolution k H A} (hy' : y ∈ vanish F 1) (hy
     (hl : l ∈ primitive k H) : log hF y hy' l = y l := by
   refine (series_apply hF _ _ l 1 fun n hn => ?_).trans ?_
   · obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    rw [smul_apply, h.pow_apply_primitive hy hl, smul_zero]
-  · rw [sum_range_one, smul_apply, zero_add, pow_one]; simp
+    rw [Convolution.smul_apply, h.pow_apply_primitive hy hl, smul_zero]
+  · rw [sum_range_one, Convolution.smul_apply, zero_add, pow_one]; simp
 
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
 include h in
@@ -312,8 +313,8 @@ theorem exp_apply_one {y : Convolution k H A} (hy' : y ∈ vanish F 1) (hy : y 1
     exp hF y hy' 1 = 1 := by
   refine (series_apply hF _ _ (1 : H) 1 fun n hn => ?_).trans ?_
   · obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    rw [smul_apply, h.pow_succ_apply_one hy, smul_zero]
-  · rw [sum_range_one, smul_apply, pow_zero, one_apply, h.counit_one]; simp
+    rw [Convolution.smul_apply, h.pow_succ_apply_one hy, smul_zero]
+  · rw [sum_range_one, Convolution.smul_apply, pow_zero, one_apply, h.counit_one]; simp
 
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
 include h in
@@ -321,8 +322,8 @@ theorem exp_apply_primitive {y : Convolution k H A} (hy' : y ∈ vanish F 1) (hy
     (hl : l ∈ primitive k H) : exp hF y hy' l = y l := by
   refine (series_apply hF _ _ l 2 fun n hn => ?_).trans ?_
   · obtain ⟨n, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
-    rw [smul_apply, h.pow_apply_primitive hy hl, smul_zero]
-  · rw [sum_range_succ, sum_range_one, smul_apply, smul_apply, pow_zero, pow_one, one_apply,
+    rw [Convolution.smul_apply, h.pow_apply_primitive hy hl, smul_zero]
+  · rw [sum_range_succ, sum_range_one, Convolution.smul_apply, Convolution.smul_apply, pow_zero, pow_one, one_apply,
       h.counit_primitive hl]; simp
 
 omit [DecidableEq ι] [GradedAlgebra 𝒜] in
@@ -379,7 +380,7 @@ theorem extend_mul {f : primitive k H →ₗ[k] A} (hf : IsColorLie h f) {i : ι
           Submodule.smul_mem _ (dpOne k n)
             (twisted_pow_mem hF (h.sig i) (der (l : H)) hd hy hs n)) le_rfl
       convert this using 2
-      rw [expSum, map_sum]; rfl
+      all_goals (try rw [expSum, map_sum]); rfl
     have hr : Rel 𝒜 f i (der (l : H) (h.logId hF hF0)) (der (l : H) y) := by
       refine ⟨fun j x hx => ?_, fun x => (h.pushLog_rel hF hF0 f).2 (l * x)⟩
       have := h.hasDegree_logId hF hF0 (i + j) (l * x) (SetLike.mul_mem_graded hl hx)
@@ -387,7 +388,7 @@ theorem extend_mul {f : primitive k H →ₗ[k] A} (hf : IsColorLie h f) {i : ι
     have s4 : tadSum k M (h.sig i y) y (der (l : H) y) - const (f l) ∈ vanish F M := by
       intro n hn x hx
       have h1 := h.tadSum_logId hF hF0 hl l.2 M n hn x hx
-      rw [sub_apply, sub_eq_zero] at h1 ⊢
+      rw [Convolution.sub_apply, sub_eq_zero] at h1 ⊢
       obtain ⟨h2, h3⟩ := (Rel.tadSum_rel h hf (h.pushLog_rel hF hF0 f) hr M).2 x
       rw [h3, const_apply, ← map_smul]
       congr 1; ext; exact h1
@@ -416,7 +417,7 @@ theorem adjoin_eq_top :
   refine Algebra.eq_top_iff.2 fun x => ?_
   obtain ⟨n, hn⟩ := hF.exhaustive x
   have h2 := exp_sub_mem hF (h.logId_mem hF hF0) (le_refl (n + 1)) n (Nat.lt_succ_self n) x hn
-  rw [h.exp_logId, sub_apply, sub_eq_zero, expSum, Convolution.sum_apply] at h2
+  rw [h.exp_logId, Convolution.sub_apply, sub_eq_zero, expSum, Convolution.sum_apply] at h2
   have h3 : (ident : Convolution k H H) x = x := rfl
   rw [← h3, h2]
   exact sum_mem fun m _ => S.smul_mem (Convolution.pow_mem S h1 m x) _

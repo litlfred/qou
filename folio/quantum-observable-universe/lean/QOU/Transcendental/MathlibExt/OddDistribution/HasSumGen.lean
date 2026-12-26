@@ -24,8 +24,10 @@ theorem hasSum_gen (hψ : ψ.IsPrimitive) (h0 : ψ 0 = 0) (hs : ∑ j, ψ j = 0)
     rw [norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith)
   have h1 : ∀ j : ZMod f, HasSum (fun n : ℕ => ψ j * (ZMod.stdAddChar j * (Real.exp (-t) : ℝ)) ^ n)
-      (ψ j * (1 - ZMod.stdAddChar j * (Real.exp (-t) : ℝ))⁻¹) := fun j =>
-    (hasSum_geometric_of_norm_lt_one (by rw [norm_mul, norm_std, one_mul]; exact hx)).mul_left _
+      (ψ j * (1 - ZMod.stdAddChar j * (Real.exp (-t) : ℝ))⁻¹) := fun j => by
+    have hn : ‖(ZMod.stdAddChar j : ℂ) * ((Real.exp (-t) : ℝ) : ℂ)‖ < 1 := by
+      rw [norm_mul, norm_std, one_mul]; exact hx
+    exact HasSum.mul_left (ψ j) (hasSum_geometric_of_norm_lt_one hn)
   have h2 := hasSum_sum fun j (_ : j ∈ univ) => h1 j
   convert h2 using 1
   · ext n

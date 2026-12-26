@@ -27,7 +27,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [HopfAlgebra R A]
 
 /-- Coassociativity, under a linear map. -/
 theorem sum_coassoc {M : Type*} [AddCommMonoid M] [Module R M] (F : A ⊗[R] (A ⊗[R] A) →ₗ[R] M) {a : A}
-    (r : Repr R a) : ∑ i ∈ r.index, F (TensorProduct.assoc R A A A (comul (R := R) (r.left i) ⊗ₜ r.right i)) =
+    {ι : Type*} (r : Repr R a ι) : ∑ i ∈ r.index, F (TensorProduct.assoc R A A A (comul (R := R) (r.left i) ⊗ₜ r.right i)) =
       ∑ i ∈ r.index, F (r.left i ⊗ₜ comul (R := R) (r.right i)) := by
   have h := congrArg F (coassoc_apply (R := R) a)
   rw [← r.eq] at h
@@ -46,21 +46,21 @@ variable (R A) in
 def envDelta : A →ₐ[R] A ⊗[R] Aᵐᵒᵖ :=
   (Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A)).comp (Bialgebra.comulAlgHom R A)
 
-theorem envDelta_eq {a : A} (r : Repr R a) :
+theorem envDelta_eq {a : A} {ι : Type*} (r : Repr R a ι) :
     envDelta R A a = ∑ i ∈ r.index, r.left i ⊗ₜ[R] op (antipode R (r.right i)) := by
   change Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A) (comul (R := R) a) = _
   rw [← r.eq, map_sum]
   rfl
 
 /-- The linear map `x ⊗ (y ⊗ z) ↦ x ⊗ f (y ⊗ z)`. -/
-theorem sum_right_counit {a : A} (r : Repr R a) (f : A ⊗[R] A →ₗ[R] A) (hf : ∀ x, f (comul (R := R) x) =
+theorem sum_right_counit {a : A} {ι : Type*} (r : Repr R a ι) (f : A ⊗[R] A →ₗ[R] A) (hf : ∀ x, f (comul (R := R) x) =
     algebraMap R A (counit (R := R) x)) :
     ∑ i ∈ r.index, r.left i ⊗ₜ[R] f (comul (R := R) (r.right i)) = a ⊗ₜ[R] (1 : A) := by
   have h := congrArg (LinearMap.lTensor A (Algebra.linearMap R A)) (sum_tmul_counit_eq r)
   rw [map_sum] at h
   simpa only [LinearMap.lTensor_tmul, Algebra.linearMap_apply, map_one, hf] using h
 
-theorem sum_left_counit {a : A} (r : Repr R a) (f : A ⊗[R] A →ₗ[R] A) (hf : ∀ x, f (comul (R := R) x) =
+theorem sum_left_counit {a : A} {ι : Type*} (r : Repr R a ι) (f : A ⊗[R] A →ₗ[R] A) (hf : ∀ x, f (comul (R := R) x) =
     algebraMap R A (counit (R := R) x)) :
     ∑ i ∈ r.index, f (comul (R := R) (r.left i)) ⊗ₜ[R] r.right i = (1 : A) ⊗ₜ[R] a := by
   have h := congrArg (LinearMap.rTensor A (Algebra.linearMap R A)) (sum_counit_tmul_eq r)
@@ -69,7 +69,7 @@ theorem sum_left_counit {a : A} (r : Repr R a) (f : A ⊗[R] A →ₗ[R] A) (hf 
 
 /-! ### Freeness on the right -/
 
-theorem comul_mul_antipode {a : A} (r : Repr R a) :
+theorem comul_mul_antipode {a : A} {ι : Type*} (r : Repr R a ι) :
     ∑ i ∈ r.index, comul (R := R) (r.left i) * ((1 : A) ⊗ₜ[R] antipode R (r.right i)) = a ⊗ₜ[R] (1 : A) := by
   let f : A ⊗[R] A →ₗ[R] A := LinearMap.mul' R A ∘ₗ LinearMap.lTensor A (antipode R)
   have h := sum_coassoc (LinearMap.lTensor A f) r
@@ -79,11 +79,10 @@ theorem comul_mul_antipode {a : A} (r : Repr R a) :
   refine Finset.sum_congr rfl fun i _ => ?_
   generalize comul (R := R) (r.left i) = t
   induction t with
-  | zero => simp only [zero_mul, zero_tmul, map_zero]
   | tmul x y => rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]; rfl
   | add s t hs ht => rw [add_mul, hs, ht, add_tmul, map_add, map_add]
 
-theorem op_mul_envDelta {a : A} (r : Repr R a) :
+theorem op_mul_envDelta {a : A} {ι : Type*} (r : Repr R a ι) :
     ∑ i ∈ r.index, ((1 : A) ⊗ₜ[R] op (r.right i)) * envDelta R A (r.left i) = a ⊗ₜ[R] (1 : Aᵐᵒᵖ) := by
   let f : A ⊗[R] A →ₗ[R] A := LinearMap.mul' R A ∘ₗ LinearMap.rTensor A (antipode R)
   have h := sum_coassoc (LinearMap.lTensor A ((opLinearEquiv R).toLinearMap ∘ₗ f)) r
@@ -95,7 +94,6 @@ theorem op_mul_envDelta {a : A} (r : Repr R a) :
   change _ * Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A) (comul (R := R) (r.left i)) = _
   generalize comul (R := R) (r.left i) = t
   induction t with
-  | zero => simp only [mul_zero, zero_tmul, map_zero]
   | tmul x y =>
     rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, antipodeOp_apply, ← op_mul]
     rfl
@@ -176,7 +174,7 @@ theorem galoisLeftFun_tmul (a x : A) :
 def twistComul : A →ₗ[R] A ⊗[R] A :=
   LinearMap.lTensor A T ∘ₗ (TensorProduct.comm R A A).toLinearMap ∘ₗ comul
 
-theorem twistComul_eq {a : A} (r : Repr R a) :
+theorem twistComul_eq {a : A} {ι : Type*} (r : Repr R a ι) :
     twistComul T a = ∑ i ∈ r.index, r.right i ⊗ₜ[R] T (r.left i) := by
   change LinearMap.lTensor A T (TensorProduct.comm R A A (comul (R := R) a)) = _
   rw [← r.eq, map_sum, map_sum]
@@ -193,7 +191,7 @@ theorem galoisLeftInv_tmul (x y : A) :
 variable {T}
 
 theorem envDelta_mul_T (hT : ∀ x, LinearMap.mul' R A (twistComul T x) = algebraMap R A (counit (R := R) x)) {a : A}
-    (r : Repr R a) : ∑ i ∈ r.index, envDelta R A (r.right i) * (T (r.left i) ⊗ₜ[R] (1 : Aᵐᵒᵖ)) =
+    {ι : Type*} (r : Repr R a ι) : ∑ i ∈ r.index, envDelta R A (r.right i) * (T (r.left i) ⊗ₜ[R] (1 : Aᵐᵒᵖ)) =
       (1 : A) ⊗ₜ[R] op (antipode R a) := by
   let f : A ⊗[R] A →ₗ[R] A := LinearMap.mul' R A ∘ₗ LinearMap.lTensor A T ∘ₗ (TensorProduct.comm R A A).toLinearMap
   let S' : A →ₗ[R] Aᵐᵒᵖ := (antipodeOp R A).toLinearMap
@@ -205,14 +203,13 @@ theorem envDelta_mul_T (hT : ∀ x, LinearMap.mul' R A (twistComul T x) = algebr
   change Algebra.TensorProduct.map (AlgHom.id R A) (antipodeOp R A) (comul (R := R) (r.right i)) * _ = _
   generalize comul (R := R) (r.right i) = t
   induction t with
-  | zero => simp only [zero_mul, tmul_zero, map_zero]
   | tmul x y =>
     rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one]
     rfl
   | add s t hs ht => rw [map_add, add_mul, hs, ht, tmul_add, map_add, map_add]
 
 theorem twistComul_mul (hT : ∀ x, LinearMap.mul' R A (LinearMap.rTensor A T (TensorProduct.comm R A A
-    (comul (R := R) x))) = algebraMap R A (counit (R := R) x)) {a : A} (r : Repr R a) :
+    (comul (R := R) x))) = algebraMap R A (counit (R := R) x)) {a : A} {ι : Type*} (r : Repr R a ι) :
     ∑ i ∈ r.index, twistComul T (r.right i) * ((1 : A) ⊗ₜ[R] r.left i) = a ⊗ₜ[R] (1 : A) := by
   let f : A ⊗[R] A →ₗ[R] A := LinearMap.mul' R A ∘ₗ LinearMap.rTensor A T ∘ₗ (TensorProduct.comm R A A).toLinearMap
   have h := sum_coassoc ((TensorProduct.comm R A A).toLinearMap ∘ₗ LinearMap.rTensor A f ∘ₗ
@@ -224,7 +221,6 @@ theorem twistComul_mul (hT : ∀ x, LinearMap.mul' R A (LinearMap.rTensor A T (T
   change LinearMap.lTensor A T (TensorProduct.comm R A A (comul (R := R) (r.right i))) * _ = _
   generalize comul (R := R) (r.right i) = t
   induction t with
-  | zero => simp only [zero_mul, tmul_zero, map_zero]
   | tmul x y =>
     rw [TensorProduct.comm_tmul, LinearMap.lTensor_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one]
     rfl
@@ -290,7 +286,7 @@ variable {ι : Type*} [DecidableEq ι] (bas : Module.Basis ι R A)
 
 /-- The coordinates of `A ⊗ A` in a basis of the second factor. -/
 def coords : A ⊗[R] A ≃ₗ[R] (ι →₀ A) :=
-  (TensorProduct.congr (LinearEquiv.refl R A) bas.repr).trans (TensorProduct.finsuppScalarRight R A ι)
+  (TensorProduct.congr (LinearEquiv.refl R A) bas.repr).trans (TensorProduct.finsuppScalarRight R R A ι)
 
 theorem coords_tmul (a y : A) (i : ι) : coords bas (a ⊗ₜ y) i = bas.repr y i • a :=
   TensorProduct.finsuppScalarRight_apply_tmul_apply a (bas.repr y) i

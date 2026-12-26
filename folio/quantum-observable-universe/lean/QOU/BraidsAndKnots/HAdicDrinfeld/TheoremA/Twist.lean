@@ -154,8 +154,9 @@ theorem face2_cof2_tmul (D : CasimirData k A) (a b : A) : D.face2 (cof2 D.Δ (a 
   induction D.Δ b using TensorProduct.induction_on with
   | zero => simp [T4.mul_zero]
   | tmul u v =>
-    simp only [Algebra.TensorProduct.assoc_symm_tmul, Algebra.TensorProduct.map_tmul,
-      AlgHom.id_apply, AlgHom.comp_apply, AlgHom.coe_coe, CasimirData.leg23_eq_assoc,
+    simp only [AlgHom.coe_ofClass, AlgEquiv.coe_algHom, Algebra.TensorProduct.assoc_symm_tmul,
+      Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgHom.comp_apply, AlgHom.coe_coe,
+      CasimirData.leg23_eq_assoc, Algebra.TensorProduct.assoc_symm_tmul,
       Algebra.TensorProduct.tmul_mul_tmul, one_mul]
     congr 1
     induction D.Δ u using TensorProduct.induction_on with
@@ -185,7 +186,7 @@ theorem commute_cof3_cof1 (Y : A ⊗[k] A) : Commute (cof3 X) (cof1 Δ Y) := by
 include hX in
 theorem commute_leg23_cof2 (Y : A ⊗[k] A) : Commute (leg23 X) (cof2 Δ Y) := by
   rw [CasimirData.leg23_eq_assoc]
-  refine Commute.map (f := (Algebra.TensorProduct.assoc k k A A A).symm) ?_
+  refine Commute.map (f := (Algebra.TensorProduct.assoc k k k A A A).symm) ?_
   induction Y using TensorProduct.induction_on with
   | zero => rw [map_zero]; exact Commute.zero_right _
   | tmul a b => exact (Commute.one_left a).tmul (hX b)
@@ -245,14 +246,14 @@ theorem commute_face3_face1 {D : CasimirData k A} {X : A ⊗[k] A} (hX : ∀ a, 
 theorem commute_face0_face3 {D : CasimirData k A} {X : A ⊗[k] A} (hX : ∀ a, Commute X (D.Δ a))
     (T : T3 k A) : Commute (D.face0 (leg23 X)) (D.face3 T) := by
   have h : D.face0 (leg23 X) =
-      (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm ((1 : A ⊗[k] A) ⊗ₜ[k] X) := by
+      (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm ((1 : A ⊗[k] A) ⊗ₜ[k] X) := by
     clear hX
     induction X using TensorProduct.induction_on with
     | zero => simp
     | tmul a b => simp [CasimirData.face0, omit1, leg23, Algebra.TensorProduct.one_def]
     | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, hx, hy]
   rw [h]
-  refine Commute.map (f := (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm) ?_
+  refine Commute.map (f := (Algebra.TensorProduct.assoc k k k (A ⊗[k] A) A A).symm) ?_
   induction T using TensorProduct.induction_on with
   | zero => rw [map_zero]; exact Commute.zero_right _
   | tmul x z => exact (Commute.one_left x).tmul (hX z)
@@ -434,8 +435,8 @@ theorem face3_cof2 (X : A ⊗[k] A) : D.face3 (cof2 D.Δ X) = D.face2 (cof2 D.Δ
   induction X using TensorProduct.induction_on with
   | zero => simp
   | tmul a b =>
-    have l : ∀ T : A ⊗[k] A, D.face3 ((Algebra.TensorProduct.assoc k k A A A).symm (a ⊗ₜ[k] T)) =
-        ((a ⊗ₜ[k] 1) ⊗ₜ[k] 1) ⊗ₜ[k] 1 * D.face0 ((Algebra.TensorProduct.assoc k k A A A).symm
+    have l : ∀ T : A ⊗[k] A, D.face3 ((Algebra.TensorProduct.assoc k k k A A A).symm (a ⊗ₜ[k] T)) =
+        ((a ⊗ₜ[k] 1) ⊗ₜ[k] 1) ⊗ₜ[k] 1 * D.face0 ((Algebra.TensorProduct.assoc k k k A A A).symm
           (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ T)) := by
       intro T
       induction T using TensorProduct.induction_on with
@@ -633,7 +634,7 @@ theorem midCounit_cof2 (hl : ∀ a, Algebra.TensorProduct.lid k A
   induction X using TensorProduct.induction_on with
   | zero => simp
   | tmul a b =>
-    have h : ∀ T : A ⊗[k] A, midCounit ε ((Algebra.TensorProduct.assoc k k A A A).symm (a ⊗ₜ[k] T)) =
+    have h : ∀ T : A ⊗[k] A, midCounit ε ((Algebra.TensorProduct.assoc k k k A A A).symm (a ⊗ₜ[k] T)) =
         a ⊗ₜ[k] Algebra.TensorProduct.lid k A (Algebra.TensorProduct.map ε (AlgHom.id k A) T) := by
       intro T
       induction T using TensorProduct.induction_on with
