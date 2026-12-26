@@ -138,9 +138,9 @@ theorem hecke_ringHom_ext {B : Type*} [Ring B] {q₁ : K₁} {n : ℕ}
   | grade1 i =>
       exact hgen i
   | add a b iha ihb =>
-      simp only [map_add, iha, ihb]
+      erw [map_add, map_add, map_add, iha, ihb]
   | mul a b iha ihb =>
-      simp only [map_mul, iha, ihb]
+      erw [map_mul, map_mul, map_mul, iha, ihb]
 
 /-- Universal `K₁`-algebra homomorphism out of `IwahoriHecke K₁ q₁ n`. -/
 def liftHeckeAlgHom {A : Type*} [Ring A] [Algebra K₁ A] (q₁ : K₁) (n : ℕ)
@@ -230,20 +230,23 @@ def πBar (i : Fin n) : RevZeroHecke R n :=
 /-- Idempotency `πBar_i² = πBar_i` in `RevZeroHecke R n`. -/
 theorem πBar_sq (i : Fin n) : πBar R n i * πBar R n i = πBar R n i := by
   have h := RingQuot.mkAlgHom_rel (S := R) (RevZeroHeckeRel.idempotent (R := R) i)
-  simpa only [πBar, map_mul] using h
+  simp only [map_mul] at h
+  exact h
 
 /-- Braid relation in `RevZeroHecke R n`. -/
 theorem πBar_braid (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     πBar R n i * πBar R n ⟨(i : ℕ) + 1, hi⟩ * πBar R n i =
       πBar R n ⟨(i : ℕ) + 1, hi⟩ * πBar R n i * πBar R n ⟨(i : ℕ) + 1, hi⟩ := by
   have h := RingQuot.mkAlgHom_rel (S := R) (RevZeroHeckeRel.braid (R := R) i hi)
-  simpa only [πBar, map_mul] using h
+  simp only [map_mul] at h
+  exact h
 
 /-- Far commutation in `RevZeroHecke R n`. -/
 theorem πBar_commute (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) :
     πBar R n i * πBar R n j = πBar R n j * πBar R n i := by
   have hr := RingQuot.mkAlgHom_rel (S := R) (RevZeroHeckeRel.commute (R := R) i j h)
-  simpa only [πBar, map_mul] using hr
+  simp only [map_mul] at hr
+  exact hr
 
 /-- Universal `R`-algebra lift out of `RevZeroHecke R n`. -/
 def liftAlg {A : Type*} [Ring A] [Algebra R A] (s : Fin n → A)
@@ -410,7 +413,7 @@ noncomputable instance : Algebra (Polynomial R) (InvPolyHecke R n) :=
   inferInstanceAs (Algebra (Polynomial R) (RingQuot (InvPolyHeckeRel R n)))
 
 /-- Rescaled generator `τ̂_i` (`= q⁻¹ σ_i`) of `InvPolyHecke R n`. -/
-def τHat (i : Fin n) : InvPolyHecke R n :=
+noncomputable def τHat (i : Fin n) : InvPolyHecke R n :=
   RingQuot.mkAlgHom (Polynomial R) (InvPolyHeckeRel R n) (ι (Polynomial R) i)
 
 /-- Quadratic relation `τ̂_i² = (1 - X) • τ̂_i + X • 1` in `InvPolyHecke R n`. -/
@@ -418,20 +421,23 @@ theorem τHat_quadratic (i : Fin n) :
     τHat R n i * τHat R n i =
       (1 - Polynomial.X : Polynomial R) • τHat R n i + (Polynomial.X : Polynomial R) • 1 := by
   have h := RingQuot.mkAlgHom_rel (S := Polynomial R) (InvPolyHeckeRel.quadratic (R := R) i)
-  simpa only [τHat, map_mul, map_add, map_smul, map_one] using h
+  simp only [map_mul, map_add, map_smul, map_one] at h
+  exact h
 
 /-- Braid relation in `InvPolyHecke R n`. -/
 theorem τHat_braid (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     τHat R n i * τHat R n ⟨(i : ℕ) + 1, hi⟩ * τHat R n i =
       τHat R n ⟨(i : ℕ) + 1, hi⟩ * τHat R n i * τHat R n ⟨(i : ℕ) + 1, hi⟩ := by
   have h := RingQuot.mkAlgHom_rel (S := Polynomial R) (InvPolyHeckeRel.braid (R := R) i hi)
-  simpa only [τHat, map_mul] using h
+  simp only [map_mul] at h
+  exact h
 
 /-- Far commutation in `InvPolyHecke R n`. -/
 theorem τHat_commute (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) :
     τHat R n i * τHat R n j = τHat R n j * τHat R n i := by
   have hr := RingQuot.mkAlgHom_rel (S := Polynomial R) (InvPolyHeckeRel.commute (R := R) i j h)
-  simpa only [τHat, map_mul] using hr
+  simp only [map_mul] at hr
+  exact hr
 
 /-- Universal `Polynomial R`-algebra lift out of `InvPolyHecke R n`. -/
 noncomputable def liftAlg {A : Type*} [Ring A] [Algebra (Polynomial R) A] (s : Fin n → A)
@@ -536,11 +542,11 @@ theorem evalAtZeroHom_surjective (R : Type*) [CommRing R] (n : ℕ) :
   | add a b iha ihb =>
       rcases iha with ⟨a', ha'⟩
       rcases ihb with ⟨b', hb'⟩
-      exact ⟨a' + b', by simp [map_add, ha', hb']⟩
+      exact ⟨a' + b', by erw [map_add, map_add, ha', hb']; rfl⟩
   | mul a b iha ihb =>
       rcases iha with ⟨a', ha'⟩
       rcases ihb with ⟨b', hb'⟩
-      exact ⟨a' * b', by simp [map_mul, ha', hb']⟩
+      exact ⟨a' * b', by erw [map_mul, map_mul, ha', hb']; rfl⟩
 
 /-- Reverse `q → ∞` (`u = q⁻¹ → 0`) specialization `InvPolyHecke R n →+* RevZeroHecke R n`
     (`X ↦ 0`, `τ̂_i ↦ πBar_i`). -/
@@ -595,11 +601,11 @@ theorem evalAtInftyHom_surjective (R : Type*) [CommRing R] (n : ℕ) :
   | add a b iha ihb =>
       rcases iha with ⟨a', ha'⟩
       rcases ihb with ⟨b', hb'⟩
-      exact ⟨a' + b', by simp [map_add, ha', hb']⟩
+      exact ⟨a' + b', by erw [map_add, map_add, ha', hb']; rfl⟩
   | mul a b iha ihb =>
       rcases iha with ⟨a', ha'⟩
       rcases ihb with ⟨b', hb'⟩
-      exact ⟨a' * b', by simp [map_mul, ha', hb']⟩
+      exact ⟨a' * b', by erw [map_mul, map_mul, ha', hb']; rfl⟩
 
 /-- **Boundary Intertwining Theorem (`q → 0` ↔ `q → ∞` for all `n : ℕ`):**
     The global parameter-duality isomorphism `polyToInvPolyEquiv : PolyHecke R n ≃ₐ[Polynomial R]
@@ -701,7 +707,7 @@ noncomputable def invPolyToLaurentHom (R : Type*) [CommRing R] (n : ℕ) :
         IwahoriHecke.σ_commute (LaurentPolynomial R) (LaurentPolynomial.T 1) n i j hij])).toRingHom
 
 /-- Scalar bar involution `T k ↦ T (-k)` on `LaurentPolynomial R` as an `R`-algebra equivalence. -/
-def laurentBarEquiv (R : Type*) [CommRing R] :
+noncomputable def laurentBarEquiv (R : Type*) [CommRing R] :
     LaurentPolynomial R ≃ₐ[R] LaurentPolynomial R :=
   AddMonoidAlgebra.domCongr R R (AddEquiv.neg ℤ)
 
@@ -710,13 +716,13 @@ def laurentBarEquiv (R : Type*) [CommRing R] :
 theorem laurentBarEquiv_T (R : Type*) [CommRing R] (k : ℤ) :
     laurentBarEquiv R (LaurentPolynomial.T k) = LaurentPolynomial.T (-k) := by
   unfold laurentBarEquiv LaurentPolynomial.T
-  exact AddMonoidAlgebra.domCongr_single R R (AddEquiv.neg ℤ) k 1
+  exact AddMonoidAlgebra.domCongr_single (AddEquiv.neg ℤ) k 1
 
 /-- `laurentBarEquiv` is an involution on `LaurentPolynomial R`. -/
 @[simp]
 theorem laurentBarEquiv_involutive (R : Type*) [CommRing R] (p : LaurentPolynomial R) :
     laurentBarEquiv R (laurentBarEquiv R p) = p := by
-  refine Finsupp.induction_linear p ?_ ?_ ?_
+  refine AddMonoidAlgebra.induction_linear p ?_ ?_ ?_
   · simp
   · intro f g hf hg
     simp only [map_add, hf, hg]
@@ -785,7 +791,9 @@ noncomputable def klBarRingHom (R : Type*) [CommRing R] (n : ℕ) :
       Units.ext (IwahoriHecke.σ_braid (LaurentPolynomial R) (LaurentPolynomial.T 1) n i hi)
     have hinv := congrArg
       (fun u : (LaurentHecke R n)ˣ => ((u⁻¹ : (LaurentHecke R n)ˣ) : LaurentHecke R n)) hb
-    simpa only [mul_inv_rev, Units.val_mul, mul_assoc] using hinv
+    simp only [mul_inv_rev, Units.val_mul, mul_assoc] at hinv
+    simp only [mul_assoc]
+    exact hinv
   · have hc :
         IwahoriHecke.σUnit (LaurentPolynomial R) (LaurentPolynomial.T 1) n i *
             IwahoriHecke.σUnit (LaurentPolynomial R) (LaurentPolynomial.T 1) n j =
@@ -794,7 +802,8 @@ noncomputable def klBarRingHom (R : Type*) [CommRing R] (n : ℕ) :
       Units.ext (IwahoriHecke.σ_commute (LaurentPolynomial R) (LaurentPolynomial.T 1) n i j hij)
     have hinv := congrArg
       (fun u : (LaurentHecke R n)ˣ => ((u⁻¹ : (LaurentHecke R n)ˣ) : LaurentHecke R n)) hc
-    simpa only [mul_inv_rev, Units.val_mul] using hinv.symm
+    simp only [mul_inv_rev, Units.val_mul] at hinv
+    exact hinv.symm
 
 /-- Scalar action of `klBarRingHom`. -/
 @[simp]
