@@ -22,6 +22,48 @@ No measured value appears here.
 
 namespace QOU.QBeta.StrandWeightSplit
 
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `pairSkein`: `(q² μ_a + q'² μ_b) · [2]_q⁻¹` with `[2]_q = q + q'` and
+`Ring.inverse`. At a field with `q' = q⁻¹` it is `pairSkein` (`pairSkein_eq_R`). -/
+noncomputable def pairSkeinR (q qi μa μb : R) : R := (q ^ 2 * μa + qi ^ 2 * μb) * Ring.inverse (q + qi)
+
+/-- Ring form of `nucleon`: the sum of `pairSkeinR` over the three ordered pairs. -/
+noncomputable def nucleonR (q qi μ₁ μ₂ μ₃ : R) : R :=
+  pairSkeinR q qi μ₁ μ₂ + pairSkeinR q qi μ₁ μ₃ + pairSkeinR q qi μ₂ μ₃
+
+/-- `m_n − m_p` with `p = (u,u,d)`, `n = (u,d,d)`, ring form. -/
+theorem pairSkein_diffR (q qi μu μd : R) :
+    nucleonR q qi μu μd μd - nucleonR q qi μu μu μd
+      = ((q ^ 2 + qi ^ 2) * Ring.inverse (q + qi)) * (μd - μu) := by
+  unfold nucleonR pairSkeinR
+  ring
+
+/-- The ring-form nucleon mass is a weighted sum with position weights
+`(2q², q² + q'², 2q'²) · [2]_q⁻¹`. -/
+theorem nucleon_weightsR (q qi μ₁ μ₂ μ₃ : R) :
+    nucleonR q qi μ₁ μ₂ μ₃
+      = (2 * q ^ 2 * μ₁ + (q ^ 2 + qi ^ 2) * μ₂ + 2 * qi ^ 2 * μ₃) * Ring.inverse (q + qi) := by
+  unfold nucleonR pairSkeinR
+  ring
+
+/-- **T2, ring form.** If `[2]_q = q + q'` is a unit, cyclic relabelling of the three Borromean
+components changes the mass by `(q − q')(2μ₁ − μ₂ − μ₃)`. -/
+theorem nucleon_cyclic_diffR (q qi μ₁ μ₂ μ₃ : R) (hs : IsUnit (q + qi)) :
+    nucleonR q qi μ₁ μ₂ μ₃ - nucleonR q qi μ₂ μ₃ μ₁ = (q - qi) * (2 * μ₁ - μ₂ - μ₃) := by
+  rw [nucleon_weightsR, nucleon_weightsR]
+  linear_combination ((q - qi) * (2 * μ₁ - μ₂ - μ₃)) * Ring.mul_inverse_cancel _ hs
+
+/-- **The reduction step `σ² → hσ + 1` changes no eigen-channel value (ring form).** If
+`q · q' = 1` and `h = q − q'`, then `q² = h q + 1` and `q'² = h(−q') + 1`. -/
+theorem reduction_step_preserves_channelsR (q qi : R) (hq : q * qi = 1) :
+    q ^ 2 = (q - qi) * q + 1 ∧ qi ^ 2 = (q - qi) * (-qi) + 1 :=
+  ⟨by linear_combination hq, by linear_combination hq⟩
+
+end RingForms
+
 section Generic
 
 variable {R : Type*} [Field R]
@@ -33,13 +75,39 @@ def pairSkein (q μa μb : R) : R := (q ^ 2 * μa + q⁻¹ ^ 2 * μb) / (q + q�
 def nucleon (q μ₁ μ₂ μ₃ : R) : R :=
   pairSkein q μ₁ μ₂ + pairSkein q μ₁ μ₃ + pairSkein q μ₂ μ₃
 
+/-- At a field the pair-Skein mass is its ring form at `q' = q⁻¹`. -/
+theorem pairSkein_eq_R (q μa μb : R) : pairSkein q μa μb = pairSkeinR q q⁻¹ μa μb := by
+  simp only [pairSkein, pairSkeinR, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+/-- At a field the nucleon mass is its ring form at `q' = q⁻¹`. -/
+theorem nucleon_eq_R (q μ₁ μ₂ μ₃ : R) : nucleon q μ₁ μ₂ μ₃ = nucleonR q q⁻¹ μ₁ μ₂ μ₃ := by
+  simp only [nucleon, nucleonR, pairSkein_eq_R]
+
+/-! The field statements below are the corollaries, at `q' = q⁻¹`, of the ring statements with
+suffix `R` in `RingForms`. -/
+
 /-- `m_n − m_p` with `p = (u,u,d)`, `n = (u,d,d)`. -/
 theorem pairSkein_diff (q μu μd : R) :
     nucleon q μu μd μd - nucleon q μu μu μd
       = ((q ^ 2 + q⁻¹ ^ 2) / (q + q⁻¹)) * (μd - μu) := by
-  unfold nucleon pairSkein
-  ring
-
+  simpa only [nucleon_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using pairSkein_diffR q q⁻¹ μu μd
+/-- The pair-Skein nucleon mass is a weighted sum with position weights
+`(2q², q² + q⁻², 2q⁻²)/[2]_q`. -/
+theorem nucleon_weights (q μ₁ μ₂ μ₃ : R) :
+    nucleon q μ₁ μ₂ μ₃
+      = (2 * q ^ 2 * μ₁ + (q ^ 2 + q⁻¹ ^ 2) * μ₂ + 2 * q⁻¹ ^ 2 * μ₃) / (q + q⁻¹) := by
+  simpa only [nucleon_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using nucleon_weightsR q q⁻¹ μ₁ μ₂ μ₃
+/-- **T2.** Cyclic relabelling of the three Borromean components changes the mass by
+`(q − q⁻¹)(2μ₁ − μ₂ − μ₃)`. -/
+theorem nucleon_cyclic_diff (q μ₁ μ₂ μ₃ : R) (hs : q + q⁻¹ ≠ 0) :
+    nucleon q μ₁ μ₂ μ₃ - nucleon q μ₂ μ₃ μ₁ = (q - q⁻¹) * (2 * μ₁ - μ₂ - μ₃) := by
+  simpa only [nucleon_eq_R] using nucleon_cyclic_diffR q q⁻¹ μ₁ μ₂ μ₃ hs.isUnit
+/-- **The reduction step `σ² → hσ + 1` changes no eigen-channel value.** With `h = q − q⁻¹`,
+`q² = h q + 1` (symmetric channel, eigenvalue `q`) and `q⁻² = h(−q⁻¹) + 1` (antisymmetric
+channel, eigenvalue `−q⁻¹`). So the step that defines `E₀` leaves every trace value fixed. -/
+theorem reduction_step_preserves_channels (q : R) (hq : q ≠ 0) :
+    q ^ 2 = (q - q⁻¹) * q + 1 ∧ q⁻¹ ^ 2 = (q - q⁻¹) * (-q⁻¹) + 1 := by
+  exact reduction_step_preserves_channelsR q q⁻¹ (mul_inv_cancel₀ hq)
 end Generic
 
 /-- `q² + q⁻² − (q + q⁻¹) = (s − 2)(s + 1)` with `s = q + q⁻¹`. -/
@@ -66,26 +134,6 @@ theorem pairSkein_factor_ne_one (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
   have : 0 < ((q + q⁻¹) - 2) * ((q + q⁻¹) + 1) := by positivity
   linarith
 
-section Symmetry
-
-variable {R : Type*} [Field R]
-
-/-- The pair-Skein nucleon mass is a weighted sum with position weights
-`(2q², q² + q⁻², 2q⁻²)/[2]_q`. -/
-theorem nucleon_weights (q μ₁ μ₂ μ₃ : R) :
-    nucleon q μ₁ μ₂ μ₃
-      = (2 * q ^ 2 * μ₁ + (q ^ 2 + q⁻¹ ^ 2) * μ₂ + 2 * q⁻¹ ^ 2 * μ₃) / (q + q⁻¹) := by
-  unfold nucleon pairSkein
-  ring
-
-/-- **T2.** Cyclic relabelling of the three Borromean components changes the mass by
-`(q − q⁻¹)(2μ₁ − μ₂ − μ₃)`. -/
-theorem nucleon_cyclic_diff (q μ₁ μ₂ μ₃ : R) (hs : q + q⁻¹ ≠ 0) :
-    nucleon q μ₁ μ₂ μ₃ - nucleon q μ₂ μ₃ μ₁ = (q - q⁻¹) * (2 * μ₁ - μ₂ - μ₃) := by
-  rw [nucleon_weights, nucleon_weights, ← sub_div, div_eq_iff hs]
-  ring
-
-end Symmetry
 
 /-- **T2 fails** for real `q > 0`, `q ≠ 1`, whenever `2μ₁ ≠ μ₂ + μ₃` (e.g. the proton `(u,u,d)`
 with `μ_u ≠ μ_d`). -/
@@ -125,7 +173,7 @@ theorem weights_first_ne_last (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
 
 section BraidCrossings
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The six crossings of `β_Bor = (σ₀σ₁⁻¹)³`, read left to right with strands tracked by
 starting position. The σ crossings meet `(0,1), (1,2), (2,0)` and the σ⁻¹ crossings meet
@@ -154,13 +202,6 @@ theorem borromean_np (α β γ δ μu μd : R) :
       = (α + β + γ + δ) * (μd - μu) := by
   rw [borromeanCrossingSum_eq, borromeanCrossingSum_eq]
   ring
-
-/-- **The reduction step `σ² → hσ + 1` changes no eigen-channel value.** With `h = q − q⁻¹`,
-`q² = h q + 1` (symmetric channel, eigenvalue `q`) and `q⁻² = h(−q⁻¹) + 1` (antisymmetric
-channel, eigenvalue `−q⁻¹`). So the step that defines `E₀` leaves every trace value fixed. -/
-theorem reduction_step_preserves_channels (q : R) (hq : q ≠ 0) :
-    q ^ 2 = (q - q⁻¹) * q + 1 ∧ q⁻¹ ^ 2 = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  constructor <;> linear_combination mul_inv_cancel₀ hq
 
 end BraidCrossings
 

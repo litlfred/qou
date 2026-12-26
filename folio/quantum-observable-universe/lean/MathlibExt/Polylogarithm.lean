@@ -2,6 +2,8 @@ import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -47,6 +49,55 @@ theorem beta3_from_jonquiere {K : Type*} [Field K] [CharZero K] (pi3 : K) :
   have h32 : (32 : K) ≠ 0 := by norm_num
   rw [div_eq_div_iff h192 h32]
   ring
+
+/-! ## Ring forms of the closed-form values
+
+The three closed-form values are rational in their period symbol, so they make sense over any
+commutative ring once the denominators are units: `Ring.inverse` stands in for division, and
+the arithmetic needs only `2`, `3` (Theorem A at `n = 4`) or `5` (Theorem B at `N = 5`) to be
+units. The field definitions above are unchanged; over a field `Ring.inverse x = x⁻¹`. -/
+
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `imLi3ZetaPredicted`: `(n - 1)(n - 2) · pi3 · (3 n³)⁻¹`. -/
+noncomputable def imLi3ZetaPredictedR (n pi3 : R) : R :=
+  (n - 1) * (n - 2) * pi3 * Ring.inverse (3 * n ^ 3)
+
+/-- Ring form of `cl3OrbitSumPredicted`: `-((N² - 1) · (N²)⁻¹) · zeta3`. -/
+noncomputable def cl3OrbitSumPredictedR (N : ℕ) (zeta3 : R) : R :=
+  -(((N : R) ^ 2 - 1) * Ring.inverse ((N : R) ^ 2)) * zeta3
+
+/-- Ring form of `beta3`: `pi3 · 32⁻¹`. -/
+noncomputable def beta3R (pi3 : R) : R :=
+  pi3 * Ring.inverse 32
+
+/-- **Theorem A at `n = 4` over a commutative ring** in which `2` and `3` are units:
+`(4 - 1)(4 - 2) · (3 · 4³)⁻¹ = 32⁻¹`. -/
+theorem beta3_from_jonquiereR (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) (pi3 : R) :
+    imLi3ZetaPredictedR (4 : R) pi3 = beta3R pi3 := by
+  unfold imLi3ZetaPredictedR beta3R
+  have e192 : (3 : R) * 4 ^ 3 = 2 ^ 6 * 3 := by norm_num
+  have e32 : (32 : R) = 2 ^ 5 := by norm_num
+  have h192 : (2 ^ 6 * 3 : R) * Ring.inverse (2 ^ 6 * 3) = 1 :=
+    Ring.mul_inverse_cancel _ ((h2.pow 6).mul h3)
+  have h32 : (2 ^ 5 : R) * Ring.inverse (2 ^ 5) = 1 := Ring.mul_inverse_cancel _ (h2.pow 5)
+  rw [e192, e32]
+  generalize Ring.inverse (2 ^ 6 * 3 : R) = u at h192 ⊢
+  generalize Ring.inverse (2 ^ 5 : R) = v at h32 ⊢
+  linear_combination pi3 * v * h192 - 6 * pi3 * u * h32
+
+/-- **Theorem B at `N = 5` over a commutative ring:** the orbit sum is
+`-(24 · 25⁻¹) · zeta3`. No unit hypothesis is needed: both sides carry the same `25⁻¹`. -/
+theorem cl3OrbitSumPredictedR_five (zeta3 : R) :
+    cl3OrbitSumPredictedR 5 zeta3 = -(24 * Ring.inverse 25) * zeta3 := by
+  unfold cl3OrbitSumPredictedR
+  have e25 : ((5 : ℕ) : R) ^ 2 = 25 := by norm_num
+  rw [e25]
+  ring
+
+end RingForms
 
 /-! ## Conditional-class wrappers for Theorems A and B -/
 

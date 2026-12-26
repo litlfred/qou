@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 # QOU.MassTheory.brings_riemann_hurwitz
 
 Content block
-[`lem:brings-riemann-hurwitz`](../../../quantum-observable-universe/brings-surface/brings-riemann-hurwitz.md):
+[`lem:brings-riemann-hurwitz`](../../../quantum-observable-universe/q-geometry/brings-riemann-hurwitz.md):
 *Let `π : Σ₄ → ℙ¹` be a branched covering of degree `4` from a genus-`4` curve
 onto the projective line. Its total ramification is fixed by the
 Riemann–Hurwitz formula: `R_tot = 2g(Σ₄) − 2 − 4(2g(ℙ¹) − 2) = 14`.*
@@ -35,7 +35,7 @@ Riemann–Hurwitz formula: `R_tot = 2g(Σ₄) − 2 − 4(2g(ℙ¹) − 2) = 14`
 
 ## References
 
-- [leitner2026] brings-surface/brings-riemann-hurwitz.md.
+- [leitner2026] q-geometry/brings-riemann-hurwitz.md.
 -/
 
 namespace QOU.MassTheory
@@ -79,7 +79,7 @@ end BringsRiemannHurwitzContext
     under `BringsRiemannHurwitzContext`, the covering has degree `4`, total
     ramification `R_tot = 14` (derived from Riemann–Hurwitz with `g_Σ = 4`,
     `g_{ℙ¹} = 0`, `deg = 4`), and `6` branch points. -/
--- Ref: [leitner2026] brings-surface/brings-riemann-hurwitz.md
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz.md
 theorem brings_riemann_hurwitz [ctx : BringsRiemannHurwitzContext] :
     ctx.deg = 4 ∧ BringsRiemannHurwitzContext.R_tot = 14 ∧ ctx.n_branch = 6 := by
   refine ⟨ctx.deg_is_four, ?_, ctx.branch_is_six⟩
@@ -100,7 +100,7 @@ def bringsAdjunctionGenus : ℕ :=
   ((completeIntersectionCanonicalDeg 4 [1, 2, 3] + 2) / 2).toNat
 
 /-- Adjunction evaluation: `deg K_{Σ₄} = 6` and `g(Σ₄) = 4`. -/
--- Ref: [leitner2026] brings-surface/brings-riemann-hurwitz-proof.md
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz-proof.md
 theorem brings_adjunction_genus_eq_four :
     completeIntersectionCanonicalDeg 4 [1, 2, 3] = 6 ∧
     bringsAdjunctionGenus = 4 := by
@@ -135,7 +135,7 @@ private theorem sum_sub_one_add_length :
 
 /-- **Fiber Hurwitz identity**: for any partition `e₁ + ⋯ + e_m = d` with `eᵢ ≥ 1`,
     the local ramification `∑ᵢ (eᵢ − 1)` equals `d − m`. -/
--- Ref: [leitner2026] brings-surface/brings-riemann-hurwitz-proof.md
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz-proof.md
 theorem localRamification_eq_deg_sub_length {deg : ℕ} (F : FiberProfile deg) :
     F.localRamification = deg - F.mults.length ∧
     F.localRamification + F.mults.length = deg := by
@@ -208,7 +208,7 @@ private theorem sum_ramification_bounds_deg_four :
 /-- **Universal Riemann–Hurwitz forcing for `Σ₄ → ℙ¹`**:
     for **any** degree-`4` branched cover from Bring's genus-`4` curve (`g_X = bringsAdjunctionGenus`)
     to `ℙ¹` (`g_Y = 0`), Riemann–Hurwitz forces `R_tot = 14` and `5 ≤ b ≤ 14`. -/
--- Ref: [leitner2026] brings-surface/brings-riemann-hurwitz.md
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz.md
 theorem brings_cover_ramification_forced (C : BranchedCoverData)
     (hgX : C.g_source = bringsAdjunctionGenus)
     (hgY : C.g_target = 0)
@@ -229,7 +229,7 @@ theorem brings_cover_ramification_forced (C : BranchedCoverData)
     if `n₁, n₂, n₃` count fibers of local ramification `1, 2, 3` (`[2,1,1]`,
     `[3,1]`/`[2,2]`, `[4]`) over `6` branch points with total ramification `14`,
     then `(n₁, n₂, n₃) ∈ {(0, 4, 2), (1, 2, 3), (2, 0, 4)}`. -/
--- Ref: [leitner2026] brings-surface/brings-riemann-hurwitz-proof.md
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz-proof.md
 theorem six_branch_ramification_classification (n₁ n₂ n₃ : ℕ) :
     (n₁ + n₂ + n₃ = 6 ∧ n₁ + 2 * n₂ + 3 * n₃ = 14) ↔
     (n₁, n₂, n₃) ∈ ({(0, 4, 2), (1, 2, 3), (2, 0, 4)} : Finset (ℕ × ℕ × ℕ)) := by
@@ -298,5 +298,57 @@ theorem brings_riemann_hurwitz_branched_cover :
     exact (F.localRamification_eq_deg_sub_length).1.trans
       (congr_arg (· - F.mults.length) hdeg)
   · exact (brings_cover_ramification_forced bringsCanonicalCover rfl rfl rfl).1
+
+/-- For branched fibers of a degree-`4` cover, counting fibers by local ramification `1, 2, 3`
+    recovers the number of fibers and the total ramification. -/
+private theorem count_by_ramification_deg_four :
+    ∀ (fs : List (FiberProfile 4)), (∀ F ∈ fs, F.mults.length < 4) →
+      fs.countP (fun F => F.localRamification = 1) + fs.countP (fun F => F.localRamification = 2) +
+          fs.countP (fun F => F.localRamification = 3) = fs.length ∧
+      fs.countP (fun F => F.localRamification = 1) +
+          2 * fs.countP (fun F => F.localRamification = 2) +
+          3 * fs.countP (fun F => F.localRamification = 3) =
+        (fs.map FiberProfile.localRamification).sum
+  | [], _ => by simp
+  | F :: rest, hbr => by
+    have hF := F.localRamification_bounds_of_branched (by omega) (hbr F (by simp))
+    have ih := count_by_ramification_deg_four rest (fun G hG => hbr G (by simp [hG]))
+    simp only [List.countP_cons, List.map_cons, List.sum_cons, List.length_cons,
+      decide_eq_true_eq]
+    have h3 : F.localRamification = 1 ∨ F.localRamification = 2 ∨ F.localRamification = 3 := by
+      omega
+    rcases h3 with h | h | h <;> simp [h] <;> omega
+
+/-- **Riemann–Hurwitz count for `Σ₄ → ℙ¹`, explicit hypotheses** (`lem:brings-riemann-hurwitz`).
+    Let `C` be a tamely branched cover datum (`BranchedCoverData`: degree `d > 0`, a list of
+    branched fibers, each a partition of `d` with fewer than `d` parts, and the Riemann–Hurwitz
+    formula `2g_X − 2 = d(2g_Y − 2) + ∑ R_k`, which is a *stated hypothesis* carried by the
+    structure). If `g_X = 4`, `g_Y = 0` and `d = 4`, then
+    1. the total ramification is `14`;
+    2. the number `b` of branch points satisfies `5 ≤ b ≤ 14`;
+    3. if `b = 6`, the numbers `(n₁, n₂, n₃)` of branch fibers with local ramification `1, 2, 3`
+       are one of `(0, 4, 2)`, `(1, 2, 3)`, `(2, 0, 4)`. -/
+-- Ref: [leitner2026] q-geometry/brings-riemann-hurwitz.md
+theorem brings_riemann_hurwitz_explicit (C : BranchedCoverData)
+    (hgX : C.g_source = 4) (hgY : C.g_target = 0) (hdeg : C.deg = 4) :
+    C.totalRamification = 14 ∧
+    5 ≤ C.numBranchPoints ∧ C.numBranchPoints ≤ 14 ∧
+    (C.numBranchPoints = 6 →
+      (C.branchFibers.countP (fun F => F.localRamification = 1),
+        C.branchFibers.countP (fun F => F.localRamification = 2),
+        C.branchFibers.countP (fun F => F.localRamification = 3)) ∈
+        ({(0, 4, 2), (1, 2, 3), (2, 0, 4)} : Finset (ℕ × ℕ × ℕ))) := by
+  have hforced := brings_cover_ramification_forced C
+    (hgX.trans brings_adjunction_genus_eq_four.2.symm) hgY hdeg
+  refine ⟨hforced.1, hforced.2.1, hforced.2.2, fun h6 => ?_⟩
+  have h14 := hforced.1
+  rcases C with ⟨gX, gY, d, hdpos, fs, hbr, hrh⟩
+  dsimp only at hdeg
+  subst hdeg
+  unfold BranchedCoverData.totalRamification at h14
+  unfold BranchedCoverData.numBranchPoints at h6
+  dsimp only at h14 h6 ⊢
+  have hc := count_by_ramification_deg_four fs hbr
+  exact (six_branch_ramification_classification _ _ _).1 ⟨by omega, by omega⟩
 
 end QOU.MassTheory

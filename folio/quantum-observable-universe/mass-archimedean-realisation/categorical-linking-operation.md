@@ -31,7 +31,3 @@ $$
 Properties 1, 2 and the pre-trace half of 3 hold in every rigid monoidal category.
 
 **Bar-compatible traces.** Call the trace **bar-compatible** if the bar involution $\iota$ is multiplicative, is semilinear over a ring involution $r \mapsto \bar r$ of $R$ (so $\iota(r x) = \bar r\,\iota(x)$), inverts the braiding ($\iota(c_{A,A}^{\,k}) = c_{A,A}^{\,-k}$ for every integer $k$), and commutes with the trace and the dual ($\tau_R \circ \iota = \overline{\tau_R(\cdot)}$, $\iota(a^*) = \iota(a)^*$). For such a trace, property 5 follows in one line. Apply $\iota$ to $\mathrm{Lk}_R^{(k)}(a, b) = \tau_R(c^k b)\, a^*$: the scalar becomes $\overline{\tau_R(c^k b)} = \tau_R(\iota(c^k b)) = \tau_R(c^{-k}\iota(b))$, and $a^*$ becomes $\iota(a)^*$. The result is $\mathrm{Lk}_R^{(-k)}(\iota(a), \iota(b))$. The same condition does not give property 4, by the example above. In this algebra model a left trace and a right trace are the same map, so asking the trace to be spherical as well changes nothing. The post-trace half of property 3 stays open; it fails for some rigid data, so it is a condition on the trace, not a consequence.
-
-**Significance for electroweak symmetry breaking**
-
-The Higgs mechanism lifts a gauge boson from $\mathrm{Hom}_R(\mathbf{1}, A)$ (unbroken 1-component knot) to $\mathrm{End}_R(A)$ (broken 2-component link). The linking operation $\mathrm{Lk}_R^{(1)}$ realizes this lift categorically. The post-EWSB boson mass is the resulting Markov trace evaluated on the broken endomorphism.

@@ -383,16 +383,24 @@ theorem shuffleEval_wordProd (x : α → R) :
     push_cast
     ring
 
-/-- Exponential Chen signature of a linear segment `x : α → K`:
-    `segmentSig x w = wordProd x w / |w|!`. -/
-def segmentSig {K : Type*} [Field K] (x : α → K) (w : List α) : K :=
-  wordProd x w / (Nat.factorial w.length : K)
+/-- Exponential Chen signature of a linear segment `x : α → R`:
+    `segmentSig x w = wordProd x w · (|w|!)⁻¹`, with `Ring.inverse` (over a field this is
+    `wordProd x w / |w|!`; the factorials are units over any `ℚ`-algebra). -/
+noncomputable def segmentSig (x : α → R) (w : List α) : R :=
+  wordProd x w * Ring.inverse (Nat.factorial w.length : R)
+
+/-- Factorials are units in a `ℚ`-algebra. -/
+theorem isUnit_factorial_cast [Algebra ℚ R] (n : ℕ) : IsUnit (Nat.factorial n : R) := by
+  have h : IsUnit (Nat.factorial n : ℚ) :=
+    (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)).isUnit
+  simpa using h.map (algebraMap ℚ R)
 
 /-- **Every linear segment signature is shuffle-group-like (`Δ_sh(S_x) = S_x ⊗ S_x`):**
-    over `[Field K] [CharZero K]`, `segmentSig x` satisfies `IsShuffleGroupLike`. -/
-theorem isShuffleGroupLike_segmentSig {K : Type*} [Field K] [CharZero K] (x : α → K) :
+    over any `ℚ`-algebra `R` (so over every characteristic-zero field), `segmentSig x`
+    satisfies `IsShuffleGroupLike`. -/
+theorem isShuffleGroupLike_segmentSig [Algebra ℚ R] (x : α → R) :
     IsShuffleGroupLike (segmentSig x) := by
-  refine ⟨by simp [segmentSig, wordProd], fun u v => ?_⟩
+  refine ⟨by simp [segmentSig, wordProd, Ring.inverse_one], fun u v => ?_⟩
   have hlen_sh : ∀ w ∈ shuffles u v, w.length = u.length + v.length := by
     intro w hw
     have aux : ∀ (p q : List α) (z : List α), z ∈ shuffles p q → z.length = p.length + q.length := by
@@ -411,31 +419,32 @@ theorem isShuffleGroupLike_segmentSig {K : Type*} [Field K] [CharZero K] (x : α
           · have := ihq z' hz'; simp at this ⊢; omega
     exact aux u v w hw
   have hmap : (shuffles u v).map (segmentSig x) =
-      (shuffles u v).map (fun w => (Nat.factorial (u.length + v.length) : K)⁻¹ * wordProd x w) := by
+      (shuffles u v).map (fun w =>
+        Ring.inverse (Nat.factorial (u.length + v.length) : R) * wordProd x w) := by
     refine List.map_congr_left fun w hw => ?_
-    rw [segmentSig, hlen_sh w hw, div_eq_inv_mul]
+    rw [segmentSig, hlen_sh w hw, mul_comm]
   unfold shuffleEval
   rw [hmap, list_map_sum_const_mul]
-  change (Nat.factorial (u.length + v.length) : K)⁻¹ * shuffleEval (wordProd x) u v = _
+  change Ring.inverse (Nat.factorial (u.length + v.length) : R) * shuffleEval (wordProd x) u v = _
   rw [shuffleEval_wordProd x u v, segmentSig, segmentSig]
-  have hfu : (Nat.factorial u.length : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfv : (Nat.factorial v.length : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfuv : (Nat.factorial (u.length + v.length) : K) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+  have hfu := isUnit_factorial_cast (R := R) u.length
+  have hfv := isUnit_factorial_cast (R := R) v.length
+  have hfuv := isUnit_factorial_cast (R := R) (u.length + v.length)
   have hcho := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right u.length v.length)
   rw [Nat.add_sub_cancel_left] at hcho
-  have hchoK : (Nat.choose (u.length + v.length) u.length : K) *
-      (Nat.factorial u.length : K) * (Nat.factorial v.length : K) =
-      (Nat.factorial (u.length + v.length) : K) := by exact_mod_cast hcho
-  simp only [div_eq_mul_inv]
-  set F : K := ((u.length + v.length).factorial : K)
-  set a : K := (u.length.factorial : K)
-  set b : K := (v.length.factorial : K)
-  set C : K := ((u.length + v.length).choose u.length : K)
-  set P : K := wordProd x u * wordProd x v with hP
-  linear_combination (-F⁻¹ * C * P * b * b⁻¹) * mul_inv_cancel₀ hfu
-    + (-F⁻¹ * C * P) * mul_inv_cancel₀ hfv + (F⁻¹ * P * a⁻¹ * b⁻¹) * hchoK
-    + (P * a⁻¹ * b⁻¹) * inv_mul_cancel₀ hfuv
+  have hchoK : (Nat.choose (u.length + v.length) u.length : R) *
+      (Nat.factorial u.length : R) * (Nat.factorial v.length : R) =
+      (Nat.factorial (u.length + v.length) : R) := by
+    rw [← Nat.cast_mul, ← Nat.cast_mul, hcho]
+  set F : R := ((u.length + v.length).factorial : R)
+  set a : R := (u.length.factorial : R)
+  set b : R := (v.length.factorial : R)
+  set C : R := ((u.length + v.length).choose u.length : R)
+  set P : R := wordProd x u * wordProd x v with hP
+  linear_combination (-Ring.inverse F * C * P * b * Ring.inverse b) * Ring.mul_inverse_cancel a hfu
+    + (-Ring.inverse F * C * P) * Ring.mul_inverse_cancel b hfv
+    + (Ring.inverse F * P * Ring.inverse a * Ring.inverse b) * hchoK
+    + (P * Ring.inverse a * Ring.inverse b) * Ring.inverse_mul_cancel F hfuv
 
 /-- **Shuffle–Deconcatenation Hopf Bialgebra Theorem over `[CommRing R]`:**
     `⟨F ⋆ G, u ⊔⊔ v⟩ = ∑_{i=0}^{|u|} ∑_{j=0}^{|v|} ⟨F, u_{<i} ⊔⊔ v_{<j}⟩ · ⟨G, u_{≥i} ⊔⊔ v_{≥j}⟩`. -/
@@ -550,12 +559,12 @@ theorem IsShuffleGroupLike.chenSigMul {S₂ S₁ : List α → R}
   refine Finset.sum_congr rfl fun j _ => by ring
 
 /-- Time-ordered Chen signature of a piecewise-linear path `[x₁, …, x_N]` of segment covectors. -/
-def piecewiseLinearSig {K : Type*} [Field K] : List (α → K) → (List α → K)
+noncomputable def piecewiseLinearSig : List (α → R) → (List α → R)
   | [] => chenSigOne
   | x :: xs => chenSigMul (piecewiseLinearSig xs) (segmentSig x)
 
 /-- Path-concatenation homomorphism `J(γ₁ ++ γ₂) = J(γ₂) ⋆ J(γ₁)` for piecewise-linear Chen signatures. -/
-theorem piecewiseLinearSig_append {K : Type*} [Field K] (xs₁ xs₂ : List (α → K)) :
+theorem piecewiseLinearSig_append (xs₁ xs₂ : List (α → R)) :
     piecewiseLinearSig (xs₁ ++ xs₂) =
       chenSigMul (piecewiseLinearSig xs₂) (piecewiseLinearSig xs₁) := by
   induction xs₁ with
@@ -568,8 +577,8 @@ theorem piecewiseLinearSig_append {K : Type*} [Field K] (xs₁ xs₂ : List (α 
     exact chenSigMul_assoc (piecewiseLinearSig xs₂) (piecewiseLinearSig xs) (segmentSig x) w
 
 /-- **Every piecewise-linear path Chen signature is group-like (`Δ_sh(J(γ)) = J(γ) ⊗ J(γ)`).** -/
-theorem isShuffleGroupLike_piecewiseLinear {K : Type*} [Field K] [CharZero K]
-    (xs : List (α → K)) : IsShuffleGroupLike (piecewiseLinearSig xs) := by
+theorem isShuffleGroupLike_piecewiseLinear [Algebra ℚ R]
+    (xs : List (α → R)) : IsShuffleGroupLike (piecewiseLinearSig xs) := by
   induction xs with
   | nil => exact isShuffleGroupLike_one
   | cons x xs ih => exact ih.chenSigMul (isShuffleGroupLike_segmentSig x)

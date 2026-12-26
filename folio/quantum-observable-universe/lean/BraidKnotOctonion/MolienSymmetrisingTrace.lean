@@ -105,7 +105,8 @@ theorem eval_pow_wenzlPoly (Q : F) (hQ0 : Q ≠ 0) {r : ℕ} (hbr : levelBracket
     ring
   rw [Finset.prod_congr rfl key, Finset.prod_mul_distrib, Finset.prod_const]
   have hpow : levelBracket r Q ^ μ.cells.card ≠ 0 := pow_ne_zero _ hbr
-  field_simp
+  rw [mul_div_assoc', mul_right_comm _ (levelBracket r Q ^ _), mul_div_cancel_right₀ _ hpow]
+  ring
 
 /-- Powers `Q^{r+1}` of a non-root-of-unity are pairwise distinct. -/
 theorem pow_succ_injective (Q : F) (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) :
@@ -207,8 +208,8 @@ theorem sum_molienWeight_mul_eq_zero (Q q : F) (hQ0 : Q ≠ 0) (hq : q ≠ 0)
         refine Finset.sum_congr rfl fun ν _ => ?_
         rw [ν.2]; ring
       rw [e1, e2, hw r hr, one_sub_pow_eq_mul_levelBracket r Q]
-      field_simp
-      ring)
+      linear_combination (((1 - Q) * levelBracket r Q) ^ (m + 1) * (1 - Q) * Q ^ r * q⁻¹
+        * ∑ ν, wenzlWeight r Q ν.1 * t' ν) * mul_inv_cancel₀ hbr)
   simp only [eval_finset_sum, eval_mul, eval_C, eval_X, eval_zero_wenzlPoly, zero_mul] at h
   calc ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2}, molienWeight Q L.1 * t L
       = ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2}, t L * molienWeight Q L.1 :=

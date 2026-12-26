@@ -21,4 +21,4 @@ So $o$ is a coordinate on $\mathbb{G}_m$ for the **hyperbolic formal group law**
 
 **Proof.** Each identity is a rational-function identity in $q$ cleared of denominators under the stated hypotheses; for (1), $1 + o(q)o(q') = 2(q^2q'^2+1)/((q^2+1)(q'^2+1))$. $\square$
 
-The bar-odd $o$ is a group-like coordinate, whereas $[n]_q$ is bar-even and has no single-valued addition law. The factor $z = q(1+o)/2$ is a group-like factor $q$ times a one-sided weight $(1+o)/2$; at $q = 1$ the weight is $1/2$. Reading the one-sided weak-vertex factor as the Doppler factor of the rapidity $\ln q$ is a separate geometric interpretation, not established here.
+Its group-like reading is in [a remark](#rem:hyperbolic-coordinate-o-reading).

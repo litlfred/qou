@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tarasov2018-60ca",
+  "type": "article-journal",
+  "title": "Discovery of 60Ca and Implications for the Stability of 70Ca",
+  "author": [
+    {
+      "family": "Tarasov",
+      "given": "O. B."
+    },
+    {
+      "family": "Ahn",
+      "given": "D. S."
+    },
+    {
+      "family": "Bazin",
+      "given": "D."
+    },
+    {
+      "family": "Fukuda",
+      "given": "N."
+    },
+    {
+      "family": "Gade",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "volume": "121",
+  "issue": "2",
+  "page": "022501",
+  "DOI": "10.1103/PhysRevLett.121.022501",
+  "URL": "https://doi.org/10.1103/PhysRevLett.121.022501"
+}

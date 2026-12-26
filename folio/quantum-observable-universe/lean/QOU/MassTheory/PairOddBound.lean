@@ -16,7 +16,7 @@ The transcendental `Real.logb` / `Real.sqrt` threshold `pairThreshold` lives beh
 
 namespace QOU.Mass.PairOddBound
 
-open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6
+open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6 QOU.KernelOperator
 
 /-- Pure rational threshold `χ₁(x) · (χ₁(x) - χ₃(x))⁻¹` over any commutative ring `K`
 (`0` `logb`, `0` `sqrt`; over a field this is `χ₁(x) / (χ₁(x) - χ₃(x))`). -/
@@ -30,7 +30,7 @@ theorem pair42_odd_fail_rat_explicit {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (q : Kˣ) (hq : 1 < (q : K)) {k : ℕ} (he : Even k)
     (hD : IsUnit (chi42_1 (((q : K) - ↑q⁻¹) ^ 2) - chi42_3 (((q : K) - ↑q⁻¹) ^ 2)))
     (hk : 2 * ratPairThreshold (((q : K) - ↑q⁻¹) ^ 2) < (k : K)) :
-    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 := by
+    LinearMap.trace K _ (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (k + 1)) < 0 := by
   set x := ((q : K) - ↑q⁻¹) ^ 2 with hxdef
   have hqq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have hq0 : (0 : K) < ↑q⁻¹ := by
@@ -39,18 +39,18 @@ theorem pair42_odd_fail_rat_explicit {K : Type*} [CommRing K] [LinearOrder K]
   have hx : 0 < x := by
     have : 0 < (q : K) - ↑q⁻¹ := by linarith
     positivity
-  have hc : QOU.Mass.BondRecurrence.BondCubic x (bondS6D2 (q : K) ↑q⁻¹) :=
-    bondS6D2_cubic (q : K) ↑q⁻¹ hqq
-  have ht := bondRec_of_cubic hc (Matrix.traceLinearMap (Fin 9) K K) (pairPrefix (q : K) ↑q⁻¹)
-  set t : ℕ → K := fun m => Matrix.traceLinearMap (Fin 9) K K
-    (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (m + 1)) with htdef
+  have hc : QOU.Mass.BondRecurrence.BondCubic x (kop (bondS6D2 (q : K) ↑q⁻¹)) :=
+    bondS6D2E_cubic (q : K) ↑q⁻¹ hqq
+  have ht := bondRec_of_cubic hc (LinearMap.trace K (Fin 9 → K)) (pairPrefix (q : K) ↑q⁻¹)
+  set t : ℕ → K := fun m => LinearMap.trace K (Fin 9 → K)
+    (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (m + 1)) with htdef
   have h1 : t 0 = chi42_1 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply, zero_add] using
+    simpa only [htdef, zero_add] using
       pair42_trace_one (q : K) ↑q⁻¹ hqq
   have h2 : t 1 = chi42_2 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_two (q : K) ↑q⁻¹ hqq
+    simpa only [htdef] using pair42_trace_two (q : K) ↑q⁻¹ hqq
   have h3 : t 2 = chi42_3 x := by
-    simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_three (q : K) ↑q⁻¹ hqq
+    simpa only [htdef] using pair42_trace_three (q : K) ↑q⁻¹ hqq
   have he0 : evenStep t 0 < 0 := by
     unfold evenStep; rw [h3, h1]; exact pair42_evenStep_zero_neg hx
   have he1 : evenStep t 1 ≤ evenStep t 0 :=
@@ -72,9 +72,9 @@ theorem pair42_odd_fail_rat_explicit {K : Type*} [CommRing K] [LinearOrder K]
     rwa [e] at this
   have he0_eq : evenStep t 0 = chi42_3 x - chi42_1 x := by unfold evenStep; rw [h3, h1]
   have hneg : t (2 * n) < 0 := by rw [h1, he0_eq] at hlin; linarith
-  have htr : Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (n + n + 1)) =
+  have htr : LinearMap.trace K _ (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (n + n + 1)) =
       t (2 * n) := by
-    rw [h2n]; simp only [htdef, Matrix.traceLinearMap_apply]
+    rw [h2n]
   rwa [htr]
 
 end QOU.Mass.PairOddBound

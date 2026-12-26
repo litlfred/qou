@@ -140,8 +140,16 @@ theorem certW_local_step_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) :
       = -((q * x - 1) ^ 2 * (q * x + 1) * (q * x ^ 2 - 1)
           * (q ^ 3 * x ^ 2 - 1)) / (q ^ 2 * x ^ 8) - -feRhs q x
   simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-x⁻¹^6*(q*x
+      + 1)*(q^5*x^5*q⁻¹^2*x⁻¹^2 - q^5*x^4*q⁻¹^2*x⁻¹ - q^4*x^4*q⁻¹*x⁻¹ - q^4*x^3*q⁻¹^2*x⁻¹^2
+      + q^4*x^2*q⁻¹^2*x⁻¹ + q^3*x^2*q⁻¹*x⁻¹ + 2*q^3*x^2*q⁻¹ - q^3*x*q⁻¹ - q^2*x^3*q⁻¹^2*x⁻¹^2
+      + q^2*x^2*q⁻¹^2*x⁻¹ + 2*q^2*x^2 - 2*q^2*x*q⁻¹ - q^2*x + q*x^2*q⁻¹*x⁻¹
+      + q*x*q⁻¹^2*x⁻¹^2 - q*x*q⁻¹ - 2*q*x - q*q⁻¹^2*x⁻¹ + 2*q*q⁻¹ - x - q⁻¹*x⁻¹
+      + 2)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*x⁻¹^6*(q*x
+      + 1)*(q^4*x^4*q⁻¹*x⁻¹ - q^3*x^2*q⁻¹*x⁻¹ - 2*q^2*x^3*x⁻¹ + q^2*x^2*x⁻¹ - 2*q^2*x^2
+      + q^2*x - q*x^2*q⁻¹*x⁻¹ + 2*q*x^2*x⁻¹ + 2*q*x + x^2*x⁻¹ - 2*x*x⁻¹ + x
+      + q⁻¹*x⁻¹ - 2)) * (mul_inv_cancel₀ hx)
 
 /-- Local step at `k = 1`: the three ladder factors are the explicit
     `Λ_M − λ₁`, and `certW 2` is the explicit cleared form. -/
@@ -158,21 +166,36 @@ theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
       = (q ^ N - q) * (q ^ N * q - 1) / (q ^ N * q) := by
     simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one]
-    field_simp
-    ring
+    have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    generalize q⁻¹ ^ N = y at f2 ⊢
+    generalize q ^ N = x at f2 ⊢
+    generalize q⁻¹ = u at f1 ⊢
+    linear_combination (q + u - x) * f2 + (q*x*y - x^2*y - y) * f1
   have hl1 : lam q (N + 1) - lam q 1
       = (q * q ^ N - q) * (q * q ^ N * q - 1) / (q * q ^ N * q) := by
     simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one, hxq1]
-    field_simp
-    ring
+    have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    generalize q⁻¹ ^ N = y at f2 ⊢
+    generalize q ^ N = x at f2 ⊢
+    generalize q⁻¹ = u at f1 ⊢
+    linear_combination (-q*x + q + u) * f2 + (-q^2*u*x^2*y + q^2*u*x*y - q*x^2*y + q*x*y + u*x*y - u*y) * f1
   have hl2 : lam q (N + 2) - lam q 1
       = (q * (q * q ^ N) - q) * (q * (q * q ^ N) * q - 1)
           / (q * (q * q ^ N) * q) := by
     simp only [lam, Ring.inverse_eq_inv']
     rw [pow_one, hxq2]
-    field_simp
-    ring
+    have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
+    simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+    generalize q⁻¹ ^ N = y at f2 ⊢
+    generalize q ^ N = x at f2 ⊢
+    generalize q⁻¹ = u at f1 ⊢
+    linear_combination (-q^2*x + q + u) * f2 + (-q^4*u^2*x^2*y + q^3*u^2*x*y - q^3*u*x^2*y + q^2*u*x*y - q^2*x^2*y + q*u^2*x*y + q*x*y - u^2*y + u*x*y) * f1
   rw [hl0, hl1, hl2]
   show feCoeff 2 q (q ^ N)
         * ((q * (q * q ^ N) - q) * (q * (q * q ^ N) * q - 1)
@@ -190,8 +213,13 @@ theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
   simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv, risingA, risingB, clearD,
     Finset.prod_range_succ, Finset.prod_range_zero]
   norm_num
-  field_simp
-  ring
+  have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize q⁻¹ ^ N = y at f2 ⊢
+  generalize q ^ N = x at f2 ⊢
+  generalize q⁻¹ = u at f1 ⊢
+  linear_combination (-q^8*u^3*x^6*y^8 - q^8*u^3*x^5*y^7 + q^7*u^3*x^5*y^8 + q^7*u^3*x^4*y^8 + q^7*u^3*x^4*y^7 + q^7*u^3*x^3*y^7 + q^7*u^2*x^7*y^8 + q^6*u^3*x^5*y^8 + q^6*u^3*x^4*y^7 - q^6*u^3*x^3*y^8 - q^6*u^3*x^2*y^7 - q^6*u^2*x^6*y^8 - q^6*u^2*x^5*y^8 + q^5*u^3*x^5*y^8 - q^5*u^3*x^4*y^8 + q^5*u^3*x^4*y^7 - q^5*u^3*x^3*y^8 - q^5*u^3*x^3*y^7 - q^5*u^3*x^2*y^7 - q^5*u^2*x^5*y^8 + q^5*u^2*x^4*y^8 + q^5*u*x^5*y^8 - q^5*u*x^4*y^8 + q^5*u*x^4*y^7 - q^5*u*x^3*y^7 - q^4*u^3*x^4*y^8 - q^4*u^3*x^3*y^8 - q^4*u^3*x^3*y^7 + q^4*u^3*x^2*y^8 - q^4*u^3*x^2*y^7 + q^4*u^3*x*y^7 - q^4*u^2*x^5*y^8 + q^4*u^2*x^4*y^8 + q^4*u^2*x^3*y^8 - q^4*u*x^6*y^8 + q^4*u*x^5*y^8 - q^4*u*x^5*y^7 - q^4*u*x^4*y^8 + q^4*u*x^4*y^7 + q^4*u*x^3*y^8 - q^4*u*x^3*y^7 + q^4*u*x^2*y^7 - q^3*u^3*x^4*y^8 - q^3*u^3*x^3*y^7 + q^3*u^3*x^2*y^8 + q^3*u^3*x*y^7 + q^3*u^2*x^4*y^8 + q^3*u^2*x^3*y^8 - q^3*u^2*x^2*y^8 + q^3*u*x^5*y^8 - q^3*u*x^4*y^8 + q^3*u*x^4*y^7 - q^3*u*x^3*y^7 + q^2*u^3*x^3*y^8 + q^2*u^3*x^2*y^8 + q^2*u^3*x^2*y^7 + q^2*u^3*x*y^7 + q^2*u^2*x^3*y^8 - q^2*u^2*x^2*y^8 - q^2*u*x^3*y^8 + q^2*u*x^2*y^8 - q^2*u*x^2*y^7 + q^2*u*x*y^7 - q*u^3*x*y^8 - q*u^3*y^7 - q*u^2*x^2*y^8 - q*u^2*x*y^8 + q*u*x^4*y^8 - q*u*x^3*y^8 + q*u*x^3*y^7 + q*u*x^2*y^8 - q*u*x^2*y^7 - q*u*x*y^8 + q*u*x*y^7 - q*u*y^7 + u^2*y^8 - u*x^3*y^8 + u*x^2*y^8 - u*x^2*y^7 + u*x*y^7) * f2 + (q^10*u^4*x^9*y^9 - q^10*u^4*x^8*y^9 - q^9*u^4*x^8*y^9 + q^9*u^4*x^6*y^9 - q^8*u^4*x^8*y^9 + 2*q^8*u^4*x^6*y^9 - q^8*u^4*x^5*y^9 + q^8*u^3*x^8*y^9 - q^8*u^3*x^7*y^9 + 2*q^7*u^4*x^6*y^9 - q^7*u^4*x^5*y^9 - q^7*u^4*x^4*y^9 - q^7*u^3*x^7*y^9 + q^7*u^3*x^6*y^9 + q^7*u^2*x^8*y^9 + 2*q^6*u^4*x^6*y^9 - 2*q^6*u^4*x^5*y^9 - q^6*u^4*x^4*y^9 + q^6*u^4*x^3*y^9 - q^6*u^3*x^7*y^9 + q^6*u^3*x^6*y^9 - q^6*u^2*x^7*y^9 - q^6*u^2*x^5*y^9 + q^5*u^4*x^6*y^9 - q^5*u^4*x^5*y^9 - 2*q^5*u^4*x^4*y^9 + 2*q^5*u^4*x^3*y^9 + q^5*u^3*x^6*y^9 - q^5*u^3*x^5*y^9 - q^5*u^2*x^7*y^9 + q^5*u^2*x^4*y^9 + q^5*u*x^6*y^9 - q^5*u*x^5*y^9 - q^4*u^4*x^5*y^9 - q^4*u^4*x^4*y^9 + 2*q^4*u^4*x^3*y^9 - q^4*u^3*x^4*y^9 + q^4*u^3*x^3*y^9 + q^4*u^2*x^4*y^9 - q^4*u*x^7*y^9 + q^4*u*x^6*y^9 - q^4*u*x^5*y^9 + q^4*u*x^4*y^9 - q^3*u^4*x^4*y^9 + 2*q^3*u^4*x^3*y^9 - q^3*u^4*x*y^9 + q^3*u^3*x^3*y^9 - q^3*u^3*x^2*y^9 + q^3*u^2*x^5*y^9 + q^3*u*x^6*y^9 - q^3*u*x^5*y^9 + q^2*u^4*x^3*y^9 - q^2*u^4*x*y^9 + q^2*u^3*x^3*y^9 - q^2*u^3*x^2*y^9 + q^2*u^2*x^5*y^9 - q^2*u^2*x^2*y^9 - q^2*u*x^4*y^9 + q^2*u*x^3*y^9 - q*u^4*x*y^9 + q*u^4*y^9 - q*u^3*x^2*y^9 + q*u^3*x*y^9 - q*u^2*x^4*y^9 - q*u^2*x^2*y^9 + q*u*x^5*y^9 - q*u*x^4*y^9 + q*u*x^3*y^9 - q*u*x^2*y^9 + u^2*x*y^9 - u*x^4*y^9 + u*x^3*y^9) * f1
 
 /-- **Local step at `k = m + 2` — the master identity.**  All divisions are
     by powers of `q`, `x` and by `clearD` (nonzero); the B-side shift
@@ -366,8 +394,21 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
   have e1 : (q : K) ^ (m + 2) = q ^ (m + 1) * q := by ring
   have e2 : (q : K) ^ (m + 3) = q ^ (m + 1) * q ^ 2 := by ring
   rw [e1, e2]
-  field_simp
-  ring
+  have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
+  have fP : q ^ (m + 1) * q⁻¹ ^ (m + 1) = 1 := by rw [← mul_pow, f1, one_pow]
+  have fC : clearD q (q ^ N) (m + 2) * (clearD q (q ^ N) (m + 2))⁻¹ = 1 := mul_inv_cancel₀ hD
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  generalize (clearD q (q ^ N) (m + 2))⁻¹ = iC at fC ⊢
+  generalize clearD q (q ^ N) (m + 2) = C at fC ⊢
+  generalize risingA q (q ^ N) m = RA
+  generalize risingB q (q ^ N) (m + 2) = RB
+  generalize q⁻¹ ^ (m + 1) = iP at fP ⊢
+  generalize q ^ (m + 1) = P at fP ⊢
+  generalize q⁻¹ ^ N = y at f2 ⊢
+  generalize q ^ N = x at f2 ⊢
+  generalize q⁻¹ = u at f1 ⊢
+  linear_combination (-P^2*RA*RB*iC*q^8*u^2*x^8*y^8 + P^2*RA*RB*iC*q^8*u^2*x^7*y^8 + P^2*RA*RB*iC*q^7*u^2*x^7*y^8 - P^2*RA*RB*iC*q^7*u^2*x^5*y^8 + P^2*RA*RB*iC*q^6*u^2*x^6*y^8 - P^2*RA*RB*iC*q^6*u^2*x^5*y^8 - P^2*RA*RB*iC*q^6*u*x^5*y^6 + P^2*RA*RB*iC*q^6*u*x^4*y^6 + P^2*RA*RB*iC*q^5*u^2*x^6*y^8 - P^2*RA*RB*iC*q^5*u^2*x^5*y^8 - P^2*RA*RB*iC*q^5*u^2*x^4*y^8 + P^2*RA*RB*iC*q^5*u^2*x^3*y^8 + P^2*RA*RB*iC*q^5*u*x^3*y^6 - P^2*RA*RB*iC*q^5*u*x^2*y^6 - P^2*RA*RB*iC*q^4*u^2*x^4*y^8 + P^2*RA*RB*iC*q^4*u^2*x^3*y^8 - P^2*RA*RB*iC*q^4*x^3*y^6 + P^2*RA*RB*iC*q^4*x^2*y^6 - P^2*RA*RB*iC*q^3*u^2*x^4*y^8 + P^2*RA*RB*iC*q^3*u^2*x^2*y^8 + P^2*RA*RB*iC*q^2*u^2*x^2*y^8 - P^2*RA*RB*iC*q^2*u^2*x*y^8 + P^2*RA*RB*iC*q*x*y^6 - P^2*RA*RB*iC*q*y^6 + P*RA*RB*iC*q^8*u^2*x^9*y^8 - P*RA*RB*iC*q^8*u^2*x^8*y^8 - P*RA*RB*iC*q^7*u^2*x^8*y^8 + P*RA*RB*iC*q^7*u^2*x^7*y^7 + P*RA*RB*iC*q^7*u^2*x^6*y^8 - P*RA*RB*iC*q^7*u^2*x^6*y^7 - P*RA*RB*iC*q^6*u^2*x^5*y^7 + P*RA*RB*iC*q^6*u^2*x^4*y^7 - P*RA*RB*iC*q^5*u^2*x^7*y^8 + P*RA*RB*iC*q^5*u^2*x^5*y^8 - P*RA*RB*iC*q^5*u^2*x^5*y^7 + P*RA*RB*iC*q^5*u^2*x^4*y^7 - P*RA*RB*iC*q^4*u^2*x^5*y^7 + P*RA*RB*iC*q^4*u^2*x^4*y^7 + P*RA*RB*iC*q^4*u^2*x^3*y^7 - P*RA*RB*iC*q^4*u^2*x^2*y^7 + P*RA*RB*iC*q^4*u*x^4*y^6 - P*RA*RB*iC*q^4*u*x^3*y^6 + P*RA*RB*iC*q^4*x^4*y^6 - P*RA*RB*iC*q^4*x^3*y^6 + P*RA*RB*iC*q^3*u^2*x^4*y^8 + P*RA*RB*iC*q^3*u^2*x^3*y^7 - P*RA*RB*iC*q^3*u^2*x^2*y^8 - P*RA*RB*iC*q^3*u^2*x^2*y^7 + P*RA*RB*iC*q^3*u*x^4*y^6 - P*RA*RB*iC*q^3*u*x^3*y^6 - P*RA*RB*iC*q^3*u*x^2*y^6 + P*RA*RB*iC*q^3*u*x*y^6 + P*RA*RB*iC*q^3*x^4*y^6 - P*RA*RB*iC*q^3*x^3*y^6 + P*RA*RB*iC*q^2*u^2*x^3*y^7 - P*RA*RB*iC*q^2*u^2*x^2*y^7 - P*RA*RB*iC*q^2*u*x^2*y^6 + P*RA*RB*iC*q^2*u*x*y^6 + P*RA*RB*iC*q*u^2*x^3*y^8 - P*RA*RB*iC*q*u^2*x*y^8 - P*RA*RB*iC*q*u^2*x*y^7 + P*RA*RB*iC*q*u^2*y^7 - P*RA*RB*iC*q*x^2*y^6 + P*RA*RB*iC*q*x*y^6 - P*RA*RB*iC*u^2*x*y^8 + P*RA*RB*iC*u^2*y^8 - P*RA*RB*iC*x^2*y^6 + P*RA*RB*iC*x*y^6 - RA*RB*iC*q^6*u^2*x^8*y^8 + RA*RB*iC*q^6*u^2*x^7*y^8 + RA*RB*iC*q^5*u^2*x^7*y^8 - RA*RB*iC*q^5*u^2*x^5*y^8 + RA*RB*iC*q^4*u^2*x^6*y^8 - RA*RB*iC*q^4*u^2*x^5*y^8 + RA*RB*iC*q^3*u^2*x^6*y^8 - RA*RB*iC*q^3*u^2*x^5*y^8 - RA*RB*iC*q^3*u^2*x^4*y^8 + RA*RB*iC*q^3*u^2*x^3*y^8 - RA*RB*iC*q^3*x^5*y^6 + RA*RB*iC*q^3*x^4*y^6 - RA*RB*iC*q^2*u^2*x^4*y^8 + RA*RB*iC*q^2*u^2*x^3*y^8 - RA*RB*iC*q*u^2*x^4*y^8 + RA*RB*iC*q*u^2*x^2*y^8 - RA*RB*iC*q*u*x^3*y^6 + RA*RB*iC*q*u*x^2*y^6 + RA*RB*iC*u^2*x^2*y^8 - RA*RB*iC*u^2*x*y^8 + RA*RB*iC*u*x*y^6 - RA*RB*iC*u*y^6 + RA*RB*iC*x^3*y^6 - RA*RB*iC*x^2*y^6) * fP + (-P^3*RA*RB*iC*iP*q^6*u*x^6*y^7 + P^3*RA*RB*iC*iP*q^6*u*x^5*y^7 - P^3*RA*RB*iC*iP*q^6*u*x^5*y^6 + P^3*RA*RB*iC*iP*q^6*u*x^4*y^6 + P^3*RA*RB*iC*iP*q^5*u*x^4*y^7 - P^3*RA*RB*iC*iP*q^5*u*x^3*y^7 + P^3*RA*RB*iC*iP*q^5*u*x^3*y^6 - P^3*RA*RB*iC*iP*q^5*u*x^2*y^6 - P^3*RA*RB*iC*iP*q^4*x^4*y^7 + P^3*RA*RB*iC*iP*q^4*x^3*y^7 - P^3*RA*RB*iC*iP*q^4*x^3*y^6 + P^3*RA*RB*iC*iP*q^4*x^2*y^6 + P^3*RA*RB*iC*iP*q*x^2*y^7 - P^3*RA*RB*iC*iP*q*x*y^7 + P^3*RA*RB*iC*iP*q*x*y^6 - P^3*RA*RB*iC*iP*q*y^6 + P^2*RA*RB*iC*iP*q^7*u^2*x^7*y^7 - P^2*RA*RB*iC*iP*q^7*u^2*x^6*y^7 - P^2*RA*RB*iC*iP*q^6*u^2*x^5*y^7 + P^2*RA*RB*iC*iP*q^6*u^2*x^4*y^7 - P^2*RA*RB*iC*iP*q^5*u^2*x^5*y^7 + P^2*RA*RB*iC*iP*q^5*u^2*x^4*y^7 - P^2*RA*RB*iC*iP*q^4*u^2*x^5*y^7 + P^2*RA*RB*iC*iP*q^4*u^2*x^4*y^7 + P^2*RA*RB*iC*iP*q^4*u^2*x^3*y^7 - P^2*RA*RB*iC*iP*q^4*u^2*x^2*y^7 + P^2*RA*RB*iC*iP*q^4*u*x^5*y^7 - P^2*RA*RB*iC*iP*q^4*u*x^4*y^7 + P^2*RA*RB*iC*iP*q^4*u*x^4*y^6 - P^2*RA*RB*iC*iP*q^4*u*x^3*y^6 + P^2*RA*RB*iC*iP*q^4*x^5*y^7 - P^2*RA*RB*iC*iP*q^4*x^4*y^7 + P^2*RA*RB*iC*iP*q^4*x^4*y^6 - P^2*RA*RB*iC*iP*q^4*x^3*y^6 + P^2*RA*RB*iC*iP*q^3*u^2*x^3*y^7 - P^2*RA*RB*iC*iP*q^3*u^2*x^2*y^7 + P^2*RA*RB*iC*iP*q^3*u*x^5*y^7 - P^2*RA*RB*iC*iP*q^3*u*x^4*y^7 + P^2*RA*RB*iC*iP*q^3*u*x^4*y^6 - P^2*RA*RB*iC*iP*q^3*u*x^3*y^7 - P^2*RA*RB*iC*iP*q^3*u*x^3*y^6 + P^2*RA*RB*iC*iP*q^3*u*x^2*y^7 - P^2*RA*RB*iC*iP*q^3*u*x^2*y^6 + P^2*RA*RB*iC*iP*q^3*u*x*y^6 + P^2*RA*RB*iC*iP*q^3*x^5*y^7 - P^2*RA*RB*iC*iP*q^3*x^4*y^7 + P^2*RA*RB*iC*iP*q^3*x^4*y^6 - P^2*RA*RB*iC*iP*q^3*x^3*y^6 + P^2*RA*RB*iC*iP*q^2*u^2*x^3*y^7 - P^2*RA*RB*iC*iP*q^2*u^2*x^2*y^7 - P^2*RA*RB*iC*iP*q^2*u*x^3*y^7 + P^2*RA*RB*iC*iP*q^2*u*x^2*y^7 - P^2*RA*RB*iC*iP*q^2*u*x^2*y^6 + P^2*RA*RB*iC*iP*q^2*u*x*y^6 - P^2*RA*RB*iC*iP*q*u^2*x*y^7 + P^2*RA*RB*iC*iP*q*u^2*y^7 - P^2*RA*RB*iC*iP*q*x^3*y^7 + P^2*RA*RB*iC*iP*q*x^2*y^7 - P^2*RA*RB*iC*iP*q*x^2*y^6 + P^2*RA*RB*iC*iP*q*x*y^6 - P^2*RA*RB*iC*iP*x^3*y^7 + P^2*RA*RB*iC*iP*x^2*y^7 - P^2*RA*RB*iC*iP*x^2*y^6 + P^2*RA*RB*iC*iP*x*y^6 - P*RA*RB*iC*iP*q^3*x^6*y^7 + P*RA*RB*iC*iP*q^3*x^5*y^7 - P*RA*RB*iC*iP*q^3*x^5*y^6 + P*RA*RB*iC*iP*q^3*x^4*y^6 - P*RA*RB*iC*iP*q*u*x^4*y^7 + P*RA*RB*iC*iP*q*u*x^3*y^7 - P*RA*RB*iC*iP*q*u*x^3*y^6 + P*RA*RB*iC*iP*q*u*x^2*y^6 + P*RA*RB*iC*iP*u*x^2*y^7 - P*RA*RB*iC*iP*u*x*y^7 + P*RA*RB*iC*iP*u*x*y^6 - P*RA*RB*iC*iP*u*y^6 + P*RA*RB*iC*iP*x^4*y^7 - P*RA*RB*iC*iP*x^3*y^7 + P*RA*RB*iC*iP*x^3*y^6 - P*RA*RB*iC*iP*x^2*y^6) * f2 + (-P^3*RA*RB*iC*iP*q^9*u^3*x^8*y^8 + P^3*RA*RB*iC*iP*q^9*u^3*x^7*y^8 + P^3*RA*RB*iC*iP*q^8*u^3*x^6*y^8 - P^3*RA*RB*iC*iP*q^8*u^3*x^5*y^8 - P^3*RA*RB*iC*iP*q^8*u^2*x^8*y^8 + P^3*RA*RB*iC*iP*q^8*u^2*x^7*y^8 + P^3*RA*RB*iC*iP*q^7*u^3*x^6*y^8 - P^3*RA*RB*iC*iP*q^7*u^3*x^5*y^8 + P^3*RA*RB*iC*iP*q^7*u^2*x^6*y^8 - P^3*RA*RB*iC*iP*q^7*u^2*x^5*y^8 + P^3*RA*RB*iC*iP*q^6*u^3*x^6*y^8 - P^3*RA*RB*iC*iP*q^6*u^3*x^5*y^8 - P^3*RA*RB*iC*iP*q^6*u^3*x^4*y^8 + P^3*RA*RB*iC*iP*q^6*u^3*x^3*y^8 + P^3*RA*RB*iC*iP*q^6*u^2*x^6*y^8 - P^3*RA*RB*iC*iP*q^6*u^2*x^5*y^8 - P^3*RA*RB*iC*iP*q^6*u*x^7*y^8 + P^3*RA*RB*iC*iP*q^6*u*x^6*y^8 - P^3*RA*RB*iC*iP*q^5*u^3*x^4*y^8 + P^3*RA*RB*iC*iP*q^5*u^3*x^3*y^8 + P^3*RA*RB*iC*iP*q^5*u^2*x^6*y^8 - P^3*RA*RB*iC*iP*q^5*u^2*x^5*y^8 - P^3*RA*RB*iC*iP*q^5*u^2*x^4*y^8 + P^3*RA*RB*iC*iP*q^5*u^2*x^3*y^8 - P^3*RA*RB*iC*iP*q^4*u^3*x^4*y^8 + P^3*RA*RB*iC*iP*q^4*u^3*x^3*y^8 - P^3*RA*RB*iC*iP*q^4*u^2*x^4*y^8 + P^3*RA*RB*iC*iP*q^4*u^2*x^3*y^8 - P^3*RA*RB*iC*iP*q^4*x^5*y^8 + P^3*RA*RB*iC*iP*q^4*x^4*y^8 + P^3*RA*RB*iC*iP*q^3*u^3*x^2*y^8 - P^3*RA*RB*iC*iP*q^3*u^3*x*y^8 - P^3*RA*RB*iC*iP*q^3*u^2*x^4*y^8 + P^3*RA*RB*iC*iP*q^3*u^2*x^3*y^8 + P^3*RA*RB*iC*iP*q^2*u^2*x^2*y^8 - P^3*RA*RB*iC*iP*q^2*u^2*x*y^8 + P^3*RA*RB*iC*iP*q^2*u*x^3*y^8 - P^3*RA*RB*iC*iP*q^2*u*x^2*y^8 + P^3*RA*RB*iC*iP*q*x^3*y^8 - P^3*RA*RB*iC*iP*q*x^2*y^8 + P^2*RA*RB*iC*iP*q^9*u^3*x^9*y^8 - P^2*RA*RB*iC*iP*q^9*u^3*x^8*y^8 - P^2*RA*RB*iC*iP*q^8*u^3*x^7*y^8 + P^2*RA*RB*iC*iP*q^8*u^3*x^6*y^8 + P^2*RA*RB*iC*iP*q^8*u^2*x^9*y^8 - P^2*RA*RB*iC*iP*q^8*u^2*x^8*y^8 - P^2*RA*RB*iC*iP*q^7*u^2*x^7*y^8 + P^2*RA*RB*iC*iP*q^7*u^2*x^6*y^8 - P^2*RA*RB*iC*iP*q^6*u^3*x^7*y^8 + P^2*RA*RB*iC*iP*q^6*u^3*x^6*y^8 - P^2*RA*RB*iC*iP*q^5*u^2*x^7*y^8 + P^2*RA*RB*iC*iP*q^5*u^2*x^6*y^8 + P^2*RA*RB*iC*iP*q^5*u*x^6*y^8 - P^2*RA*RB*iC*iP*q^5*u*x^5*y^8 + P^2*RA*RB*iC*iP*q^4*u^3*x^3*y^8 - P^2*RA*RB*iC*iP*q^4*u^3*x^2*y^8 + 2*P^2*RA*RB*iC*iP*q^4*u*x^6*y^8 - 2*P^2*RA*RB*iC*iP*q^4*u*x^5*y^8 + P^2*RA*RB*iC*iP*q^4*x^6*y^8 - P^2*RA*RB*iC*iP*q^4*x^5*y^8 + P^2*RA*RB*iC*iP*q^3*u^2*x^3*y^8 - P^2*RA*RB*iC*iP*q^3*u^2*x^2*y^8 + P^2*RA*RB*iC*iP*q^3*u*x^6*y^8 - P^2*RA*RB*iC*iP*q^3*u*x^5*y^8 - P^2*RA*RB*iC*iP*q^3*u*x^4*y^8 + P^2*RA*RB*iC*iP*q^3*u*x^3*y^8 + P^2*RA*RB*iC*iP*q^3*x^6*y^8 - P^2*RA*RB*iC*iP*q^3*x^5*y^8 + P^2*RA*RB*iC*iP*q^2*u^3*x^3*y^8 - P^2*RA*RB*iC*iP*q^2*u^3*x^2*y^8 - 2*P^2*RA*RB*iC*iP*q^2*u*x^4*y^8 + 2*P^2*RA*RB*iC*iP*q^2*u*x^3*y^8 - P^2*RA*RB*iC*iP*q*u^3*x*y^8 + P^2*RA*RB*iC*iP*q*u^3*y^8 + P^2*RA*RB*iC*iP*q*u^2*x^3*y^8 - P^2*RA*RB*iC*iP*q*u^2*x^2*y^8 - P^2*RA*RB*iC*iP*q*u*x^4*y^8 + P^2*RA*RB*iC*iP*q*u*x^3*y^8 - P^2*RA*RB*iC*iP*q*x^4*y^8 + P^2*RA*RB*iC*iP*q*x^3*y^8 - P^2*RA*RB*iC*iP*u^2*x*y^8 + P^2*RA*RB*iC*iP*u^2*y^8 - P^2*RA*RB*iC*iP*x^4*y^8 + P^2*RA*RB*iC*iP*x^3*y^8 - P*RA*RB*iC*iP*q^7*u^3*x^8*y^8 + P*RA*RB*iC*iP*q^7*u^3*x^7*y^8 + P*RA*RB*iC*iP*q^6*u^3*x^6*y^8 - P*RA*RB*iC*iP*q^6*u^3*x^5*y^8 - P*RA*RB*iC*iP*q^6*u^2*x^8*y^8 + P*RA*RB*iC*iP*q^6*u^2*x^7*y^8 + P*RA*RB*iC*iP*q^5*u^3*x^6*y^8 - P*RA*RB*iC*iP*q^5*u^3*x^5*y^8 + P*RA*RB*iC*iP*q^5*u^2*x^6*y^8 - P*RA*RB*iC*iP*q^5*u^2*x^5*y^8 + P*RA*RB*iC*iP*q^4*u^3*x^6*y^8 - P*RA*RB*iC*iP*q^4*u^3*x^5*y^8 - P*RA*RB*iC*iP*q^4*u^3*x^4*y^8 + P*RA*RB*iC*iP*q^4*u^3*x^3*y^8 + P*RA*RB*iC*iP*q^4*u^2*x^6*y^8 - P*RA*RB*iC*iP*q^4*u^2*x^5*y^8 - P*RA*RB*iC*iP*q^4*u*x^7*y^8 + P*RA*RB*iC*iP*q^4*u*x^6*y^8 - P*RA*RB*iC*iP*q^3*u^3*x^4*y^8 + P*RA*RB*iC*iP*q^3*u^3*x^3*y^8 + P*RA*RB*iC*iP*q^3*u^2*x^6*y^8 - P*RA*RB*iC*iP*q^3*u^2*x^5*y^8 - P*RA*RB*iC*iP*q^3*u^2*x^4*y^8 + P*RA*RB*iC*iP*q^3*u^2*x^3*y^8 - P*RA*RB*iC*iP*q^3*x^7*y^8 + P*RA*RB*iC*iP*q^3*x^6*y^8 - P*RA*RB*iC*iP*q^2*u^3*x^4*y^8 + P*RA*RB*iC*iP*q^2*u^3*x^3*y^8 - P*RA*RB*iC*iP*q^2*u^2*x^4*y^8 + P*RA*RB*iC*iP*q^2*u^2*x^3*y^8 + P*RA*RB*iC*iP*q*u^3*x^2*y^8 - P*RA*RB*iC*iP*q*u^3*x*y^8 - P*RA*RB*iC*iP*q*u^2*x^4*y^8 + P*RA*RB*iC*iP*q*u^2*x^3*y^8 + P*RA*RB*iC*iP*u^2*x^2*y^8 - P*RA*RB*iC*iP*u^2*x*y^8 + P*RA*RB*iC*iP*u*x^3*y^8 - P*RA*RB*iC*iP*u*x^2*y^8 + P*RA*RB*iC*iP*x^5*y^8 - P*RA*RB*iC*iP*x^4*y^8) * f1
 
 end LocalSteps
 
@@ -402,8 +443,9 @@ theorem figureEightOperator_annihilates_field {q : K} (hq : q ≠ 0) :
         show (0 + 2 : ℕ) = 2 from rfl, hJ0, hJ1, coloredJones41_two hq.isUnit,
         pow_zero]
       simp only [feCoeff, feRhs, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (-(q - 1)^2*(q + 1)*(q^3*q⁻¹ - 2*q^2*q⁻¹ + q^2 - q - 2*q⁻¹
+          + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) h3))
   | (M + 1) =>
       have hN : 1 ≤ M + 1 := by omega
       have hx : (q : K) ^ (M + 1) ≠ 0 := pow_ne_zero _ hq

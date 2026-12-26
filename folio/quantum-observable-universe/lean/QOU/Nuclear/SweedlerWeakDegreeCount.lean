@@ -107,6 +107,37 @@ theorem three_crossing_lepton_passage_linear_in_h
 
 end LeptonNilpotency
 
+section DegreeLadderRing
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `singlePassageAmp`: `q · (q − q⁻¹)` with `q⁻¹ = Ring.inverse q`. -/
+noncomputable def singlePassageAmpR (q : R) : R := q * (q - Ring.inverse q)
+
+/-- Ring form of `multiChannelAmp`. -/
+noncomputable def multiChannelAmpR (r : ℕ) (q : R) : R := singlePassageAmpR q ^ r
+
+/-- Ring form of `multiChannelRate`. -/
+noncomputable def multiChannelRateR (r : ℕ) (q : R) : R := multiChannelAmpR r q ^ 2
+
+theorem singlePassageAmpR_eq (q : R) (hq : IsUnit q) :
+    singlePassageAmpR q = q ^ 2 - 1 := by
+  unfold singlePassageAmpR
+  linear_combination (-1) * Ring.mul_inverse_cancel q hq
+
+/-- The `(q² − 1)` degree ladder over a commutative ring with `q` a unit. -/
+theorem sweedler_weak_degree_ladderR (q : R) (hq : IsUnit q) :
+    multiChannelRateR 1 q = (q ^ 2 - 1) ^ 2 ∧
+    multiChannelAmpR 2 q = (q ^ 2 - 1) ^ 2 ∧
+    multiChannelRateR 2 q = (q ^ 2 - 1) ^ 4 ∧
+    multiChannelAmpR 4 q = (q ^ 2 - 1) ^ 4 ∧
+    multiChannelRateR 4 q = (q ^ 2 - 1) ^ 8 := by
+  unfold multiChannelRateR multiChannelAmpR
+  rw [singlePassageAmpR_eq q hq]
+  exact ⟨by ring, rfl, by ring, rfl, by ring⟩
+
+end DegreeLadderRing
+
 section DegreeLadder
 
 variable {K : Type*} [Field K]
@@ -118,10 +149,20 @@ def singlePassageAmp (q : K) : K := q * (q - q⁻¹)
 def multiChannelAmp (r : ℕ) (q : K) : K := singlePassageAmp q ^ r
 def multiChannelRate (r : ℕ) (q : K) : K := multiChannelAmp r q ^ 2
 
+theorem singlePassageAmp_eq_R (q : K) : singlePassageAmp q = singlePassageAmpR q := by
+  rw [singlePassageAmp, singlePassageAmpR, Ring.inverse_eq_inv']
+
+theorem multiChannelAmp_eq_R (r : ℕ) (q : K) : multiChannelAmp r q = multiChannelAmpR r q := by
+  rw [multiChannelAmp, multiChannelAmpR, singlePassageAmp_eq_R]
+
+theorem multiChannelRate_eq_R (r : ℕ) (q : K) : multiChannelRate r q = multiChannelRateR r q := by
+  rw [multiChannelRate, multiChannelRateR, multiChannelAmp_eq_R]
+
 theorem singlePassageAmp_eq (q : K) (hq : q ≠ 0) :
     singlePassageAmp q = q ^ 2 - 1 := by
   unfold singlePassageAmp
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-1) * (mul_inv_cancel₀ hq)
 
 /-- **Exact `(q² - 1)` degree table across `r = 1, 2, 4` independent Sweedler channels:**
 - `r = 1` (single passage): amplitude `(q² - 1)`, squared rate `(q² - 1)²`;

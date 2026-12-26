@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-divided-powers",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/chen-signature-divided-powers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "46cabb5f89a8",
+          "ts": "d26e4e4ffa66"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.806024Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "QOU/LiftingDescent/ChenDividedPowerSignature.lean: definitions IsShuffleGroupLikeDP and chenSigMulDP match the md; item 1 = isShuffleGroupLikeDP_wordProd, item 2 = IsShuffleGroupLikeDP.chenSigMulDP, item 3 = isShuffleGroupLikeDP_piecewiseLinearDP (piecewiseLinearSigDP is defined recursively as the DP Chen product of segments; its equality with |w|! times piecewiseLinearSig is not proved, so 'the divided-power signature' in item 3 is by definition). Proof explains the Hurwitz lift well. But lean.ref names only item 2; items 1 and 3 are not stated by it. Needs a bundle theorem. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

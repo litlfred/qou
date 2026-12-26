@@ -626,7 +626,6 @@ theorem template_S0_zero (q : R) (hq : q ≠ 0) :
   simp only [nucleonState, lA, lB, Matrix.mul_fin_two, Matrix.trace_fin_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
-  field_simp
   ring
 
 /-- The cofactor `g(q) = (q+1)(q⁴+1)P(q)/(4q⁹)` of the corpus template. -/
@@ -646,8 +645,8 @@ theorem template_SplusAVG_proton (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) :
   simp only [nucleonState, lA, lB, gSplus, Matrix.mul_fin_two, Matrix.trace_fin_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (-4*(2)⁻¹^2*(4)⁻¹*q*(q⁻¹^8*q^16 - 3*q⁻¹^8*q^14 + 5*q⁻¹^8*q^12 - 8*q⁻¹^8*q^10 + 9*q⁻¹^8*q^8 - 9*q⁻¹^8*q^6 + 8*q⁻¹^8*q^4 - 5*q⁻¹^8*q^2 + 3*q⁻¹^8 + q⁻¹^7*q^15 - 3*q⁻¹^7*q^13 + 5*q⁻¹^7*q^11 - 8*q⁻¹^7*q^9 + 9*q⁻¹^7*q^7 - 9*q⁻¹^7*q^5 + 8*q⁻¹^7*q^3 - 5*q⁻¹^7*q + q⁻¹^6*q^14 - 3*q⁻¹^6*q^12 + 5*q⁻¹^6*q^10 - 8*q⁻¹^6*q^8 + 9*q⁻¹^6*q^6 - 9*q⁻¹^6*q^4 + 8*q⁻¹^6*q^2 + q⁻¹^5*q^13 - 3*q⁻¹^5*q^11 + 5*q⁻¹^5*q^9 - 8*q⁻¹^5*q^7 + 9*q⁻¹^5*q^5 - 9*q⁻¹^5*q^3 + q⁻¹^4*q^12 - 3*q⁻¹^4*q^10 + 5*q⁻¹^4*q^8 - 8*q⁻¹^4*q^6 + 9*q⁻¹^4*q^4 + q⁻¹^3*q^11 - 3*q⁻¹^3*q^9 + 5*q⁻¹^3*q^7 - 8*q⁻¹^3*q^5 + q⁻¹^2*q^10 - 3*q⁻¹^2*q^8 + 5*q⁻¹^2*q^6 + q⁻¹*q^9 - 3*q⁻¹*q^7 + q^8)) * mul_inv_cancel₀ hq + ((4)⁻¹*(2*q⁻¹^9*(2)⁻¹*q^18 - 6*q⁻¹^9*(2)⁻¹*q^16 + 10*q⁻¹^9*(2)⁻¹*q^14 - 16*q⁻¹^9*(2)⁻¹*q^12 + 18*q⁻¹^9*(2)⁻¹*q^10 - 18*q⁻¹^9*(2)⁻¹*q^8 + 16*q⁻¹^9*(2)⁻¹*q^6 - 10*q⁻¹^9*(2)⁻¹*q^4 + 6*q⁻¹^9*(2)⁻¹*q^2 + 2*q⁻¹^9*(2)⁻¹ + q⁻¹^9*q^18 - 3*q⁻¹^9*q^16 + 5*q⁻¹^9*q^14 - 8*q⁻¹^9*q^12 + 9*q⁻¹^9*q^10 - 9*q⁻¹^9*q^8 + 8*q⁻¹^9*q^6 - 5*q⁻¹^9*q^4 + 3*q⁻¹^9*q^2 - q⁻¹^9 - 16*q⁻¹^8*(2)⁻¹*q + 32*q⁻¹^7*(2)⁻¹*q^2 - 48*q⁻¹^6*(2)⁻¹*q^3 + 56*q⁻¹^5*(2)⁻¹*q^4 - 56*q⁻¹^4*(2)⁻¹*q^5 + 48*q⁻¹^3*(2)⁻¹*q^6 - 32*q⁻¹^2*(2)⁻¹*q^7 + 16*q⁻¹*(2)⁻¹*q^8 - 4*(2)⁻¹*q^9)) * mul_inv_cancel₀ h2 + ((2)⁻¹*(-q⁻¹ + q)*(q⁻¹^2*(2)⁻¹ - q⁻¹^2 - 2*q⁻¹*(2)⁻¹*q + q⁻¹*q + (2)⁻¹*q^2 - q^2)*(q⁻¹^6 - 2*q⁻¹^5*q + 2*q⁻¹^4*q^2 - 3*q⁻¹^3*q^3 + 2*q⁻¹^2*q^4 - 2*q⁻¹*q^5 + q^6)) * mul_inv_cancel₀ h4
 
 /-- …and the `t¹` coefficient is nonzero: `g(1) = −1`. -/
 theorem gSplus_one (h2 : (2 : R) ≠ 0) : gSplus (1 : R) = -1 := by

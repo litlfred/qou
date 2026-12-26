@@ -223,8 +223,7 @@ theorem covHookSq_eq_omegaVar (k : ℕ) : covHookSq k = omegaVar k := by
   rw [hnum1, hnum2]
   rcases eq_or_ne (tiltNormZero k) 0 with hZ | hZ
   · simp [hZ]
-  · field_simp
-    ring
+  · linear_combination (-(c * tiltOmegaZero k * (tiltNormZero k)⁻¹)) * mul_inv_cancel₀ hZ
 
 
 /-- The variance in centered form: `Var₂(ω₃) = E₂[(ω₃ − E₂[ω₃])²]`. -/
@@ -247,8 +246,7 @@ theorem omegaVar_eq_centered (k : ℕ) :
   unfold omegaVar omegaSqMoment tiltedMeanZero
   rcases eq_or_ne (tiltNormZero k) 0 with hZ | hZ
   · simp [hZ]
-  · field_simp
-    ring
+  · linear_combination (-(tiltOmegaZero k ^ 2 * (tiltNormZero k)⁻¹ ^ 2)) * mul_inv_cancel₀ hZ
 
 /-- **The second-moment anchor, Lean-locked**: `0 ≤ Cov₂(Σ_□h², ω₃)` — the ν-system's second
 moment `Σ_v v²·ν_v` is a variance, hence nonnegative, at every level `k`. (Contrast with the
@@ -401,8 +399,7 @@ theorem sum_nuV_eq_zero (k : ℕ) : ∑ v ∈ Finset.range (2 * k + 1), nuV k v 
   unfold tiltedMeanZero
   rcases eq_or_ne (tiltNormZero k) 0 with hZ0 | hZ0
   · simp [hZ0]
-  · field_simp
-    ring
+  · linear_combination (-((k : ℝ) * tiltOmegaZero k * (tiltNormZero k)⁻¹)) * mul_inv_cancel₀ hZ0
 
 /-! ## The spectral links: `Σ v²·ν_v = Cov₂(Σh², ω₃)` and `Σ ln(v)·ν_v = Cov₂(ln ∏h, ω₃)`
 
