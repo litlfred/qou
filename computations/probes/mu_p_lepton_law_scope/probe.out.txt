@@ -1,0 +1,7 @@
+One block: mass ratio from 206.77 (attained by the muon word) to 746.4
+tau, no grading: volume needed 34.14, so blocks from 5 to 16; the ruled word has 1
+tau, grading q^2: volume needed 27.71, so blocks from 4 to 13; the ruled word has 1
+
+check of the tail formula at N=5: True
+muon-only cutoff: shift 2.1121e-07; first level left out 176 (1 sigma range 175 to 177)
+cutoff shared with the proton: shift 1.5773e-06; level 155; leaves alpha 9.5 sigma away
