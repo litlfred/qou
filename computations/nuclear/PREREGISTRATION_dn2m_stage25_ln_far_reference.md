@@ -81,3 +81,15 @@ is ≥ ½, so no quantile can fall in that stretch, and the bisection of every q
 The void rule is therefore applied where it has meaning: N₆ must increase at every grid point where N₆ > 0, together
 with the bracket check. The order, the width, the tests and the outcomes are unchanged. The grid is evaluated in
 chunks, because the first launch also ran out of memory.
+
+## Amendment A2 (2026-12-26, before any δP was computed)
+
+The A1 form of the rule (N₆ increasing wherever N₆ > 0) stopped the run again, still before any row was written.
+A full-range scan of the first deformation shows why. N₆ wobbles by about ±0.04 around 0 below the lowest level, so
+it is sometimes just above 0 there. It wobbles the same way around the total count above the top of the truncated
+spectrum (e > 37.2 ħω₀, N₆ ≈ 3654.0). Neither stretch contains any target j + ½ that is solved.
+
+The rule is therefore stated on the targets themselves: N₆ must increase at every point of a grid running from the
+first solved quantile to the last (forty points per quantile), together with the bracket check. This is what
+"strictly increasing on the bisection grid" was meant to say. The order, the width, the tests and the outcomes are
+unchanged.

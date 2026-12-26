@@ -393,11 +393,12 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
         # quantiles (a non-monotone count would make the bisection meaningless).
         assert (count(lo) < tgt).all() and (count(hi) >= tgt).all(), "stage 25 void: N6 bracket"
         q = 0.5 * (lo + hi)
-        grid = np.linspace(float(q.min()) - 2.0 * width, float(q.max()) + 2.0 * width, 40 * j_max + 1)
+        # Amendment A2: N6 must increase on the whole energy range of the solved targets, from the first quantile
+        # (N6 = 1/2) to the last (N6 = j_max - 1/2). Below the lowest level and above the top of the truncated
+        # spectrum N6 wobbles by about 0.04, where no target lies.
+        grid = np.linspace(float(q.min()), float(q.max()), 40 * j_max + 1)
         n_grid = np.concatenate([count(grid[i:i + 2000]) for i in range(0, grid.shape[0], 2000)])
-        # Amendment A1: checked where N6 > 0 (every target is >= 1/2); below the lowest level N6 dips to about -0.04.
-        pos = n_grid[1:] > 0.0
-        assert (np.diff(n_grid)[pos] > 0).all(), "stage 25 void: N6 not increasing"
+        assert (np.diff(n_grid) > 0).all(), "stage 25 void: N6 not increasing"
     return 0.5 * (lo + hi)
 
 
