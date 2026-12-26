@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-surface-state-sum-depends-on-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:surface-state-sum-depends-on-genus",
+  "kind": "proposition",
+  "title": "A channel sum over a cell decomposition of a surface depends only on the genus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-lattice-qcd-from-qou"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-surface-state-sum-depends-on-genus"
+  ],
+  "cites": [
+    "references/migdal1975",
+    "references/rusakov1990",
+    "references/fukuma-hosono-kawai1994"
+  ],
+  "tags": [
+    "brings-surface",
+    "state-sum",
+    "lattice-gauge",
+    "pachner-moves"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.stateSum2D_eq_migdalRusakov2D_and_bring_invariance",
+  "text": "surface-state-sum-depends-on-genus.md",
+  "provenance": "authored"
+}
