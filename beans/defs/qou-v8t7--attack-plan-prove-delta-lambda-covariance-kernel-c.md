@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:34Z
-updated_at: 2026-12-24T02:13:09Z
+updated_at: 2026-12-26T12:00:00Z
 parent: b9cj
 ---
 
@@ -66,3 +66,12 @@ Claimed by 'Derive electric charge from braid writhe', after its second reading 
 
 ## 2026-12-24 02:13Z next step corrected (electric charge thread read it; claim released)
 The finite-n Fulman route is blocked by docs/audits/2026-08-28-covariance-kernel-M1-fulman-stein-finite-n.md: those theorems bound a distribution's distance from the normal law, not the sign of a covariance. The live target is the explicit finite-n bound on rho_P and V_D/V_A (2026-09-04 audit, qou-k5r5). That proves only M_1 > 0, not the full inequality. 16 routes are recorded as failed, and no new one was found. Next step: qou-k5r5.
+
+## 2026-12-26 — literature pass for the h315 ratio route (thread "Finish Δm_np and β-decay readout PRs")
+Target restated: a rigorous C ≤ 2.66812 in |m − m_∞| ≤ C n^{-1/2}, for n ≥ 79 (n ≤ 78 is certified exhaustively), with m = ρ_P − √(V_D/V_A). The ratio route needs about 0.0659 of that budget (docs/audits/2026-09-04-covariance-kernel-M1-k5r5-ratio-route-is-the-target.md).
+Checked, none of them gives an explicit finite-n constant for Var(Σ|c|) or for the ratio V_D/V_A:
+- Fulman, arXiv math/0305423 (Stein, exchangeable pair): proves an error term for the character ratio on transpositions, which is Σc / C(n,2). Σc is a polynomial statistic. Σ|c| is not.
+- Fulman, arXiv math/0503227 (inductive Berry–Esseen): rate n^{-1/2} for the same character ratio. It bounds a distribution distance, not a variance remainder for a kinked linear statistic.
+- Tolmachov, arXiv 1202.1806: precise asymptotics of the variance of descents on a growing interval. Asymptotic only, no finite-n constant. Not held in library/.
+Why polynomial-function theory does not close it: Plancherel expectations of polynomial functions on diagrams (Kerov–Olshanski) are exact polynomials in n. |c| is not one, and its kink is the edge term qou-tvok has to handle.
+Status: the conjecture is OPEN. The bean goes back to todo: no next step can be done this session. No new mechanism. The next real step is still qou-tvok's explicit edge-term constant.
