@@ -13062,6 +13062,7 @@ import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.MassTheory.LeptonEquipartitionIndependence
 import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
+import QOU.MassTheory.LeptonRuleOnClasses
 import QOU.MassTheory.NaturalOperatorGeneration
 import QOU.MassTheory.ThirdLepton
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
