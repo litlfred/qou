@@ -336,6 +336,20 @@
         },
         "reviewed_tree": "b74576925e2880ee96f142eb326362fe180c8bda",
         "evidence": "Remark: 'the formal statement covers every one-signed argument at n = 5 and does not itself evaluate tau at x = 1' is ACCURATE against plancherel_term_7_rescaling item 4 (plancherel-term-7-rescaling.lean, recompiled, standard axioms). But 'tau(e_lambda) = w_lambda(q) > 0 (by [the Molien-weight proposition])' attributes the equality to prop:molien-weight-probability, which proves only positivity and normalisation (molien-weight-probability.lean:66,78); the equality rests on QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (MolienSymmetrisingTrace.lean:74, no content block) times f^lambda. .ts status note is accurate (names both Lean lemmas). Rest of the block still matches: definition B, grading a(lambda), alpha = 1/W forced (item 1), refutation for n >= 5 via (n),(n-1,1), trivial at n = 4. Fix: cite the symmetrising-trace result for tau(e_lambda) = w_lambda, the proposition for > 0."
+      },
+      {
+        "field_hash": {
+          "md": "6139c2ae6f01",
+          "ts": "5a62d70d3fdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R17-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "f8d5e62960330bbb670947905a375344027a6a6e",
+        "evidence": "R17 re-review at 9f3c65643e. Remark now credits the equality tau(e_lambda) = w_lambda to QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (symmetrising/Ocneanu z=0 weight = Molien weight M_mu, MolienSymmetrisingTrace.lean:74) and positivity alone to prop:molien-weight-probability (molienWeight_pos): correct. The chi_lambda(e_lambda) = f^lambda and balanced-form steps (molienWeight_eq_balanced) are spelled out in the linked rescaling proposition, which the remark invokes. 'Formal statement ... does not itself evaluate tau at x = 1' accurate; rest of block (alpha = 1/W_{>=4}, n = 5 deep pair (5),(4,1), n = 4 trivial) matches plancherel-term-7-rescaling.lean (recompiled, 0 errors). Optional nit: name the f^lambda factor here too, e.g. 'tau(e_lambda) = f^lambda M_lambda = w_lambda'."
       }
     ],
     "proof-rater-strategy-clarity": [

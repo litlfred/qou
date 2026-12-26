@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "b74576925e2880ee96f142eb326362fe180c8bda",
         "evidence": "plancherel-term-7-rescaling.lean recompiled (axioms propext, Classical.choice, Quot.sound); items 1-4 still match alpha_forced / residueIdentity_iff / no_alpha_of_one_sign / two_deep_n5 and the bundle (item 4 quantifies over every positive w and one-signed P on Nat.Partition 5). R15 sentence 'this step is not part of the formal statement, which leaves the P_lambda arbitrary' is ACCURATE. Its attribution is NOT: it says the step rests on prop:molien-weight-probability '(the Ocneanu weight at z = 0 is the Molien weight, and the Molien weights are positive)', but molien-weight-probability.md/.lean state only w_lambda > 0 and sum = 1 (molienWeight_pos, sum_molienWeight_eq_one); the Ocneanu identification is QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (lean/BraidKnotOctonion/MolienSymmetrisingTrace.lean:74), which no content block carries, and it identifies the per-character weight M_lambda = w_lambda / f^lambda, so tau(e_lambda) = f^lambda M_lambda = w_lambda also needs chi_lambda(e_lambda) = f^lambda and MolienBalancedForm.molienWeight_eq_balanced. The math (tau(e_lambda) = w_lambda > 0) is right; the citation must name the symmetrising-trace result for the equality and keep the proposition only for positivity. .ts status note (names ocneanuWeight_zero_eq_molienWeight and molienWeight_pos) is accurate."
+      },
+      {
+        "field_hash": {
+          "md": "d03549989efa",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R17-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "f8d5e62960330bbb670947905a375344027a6a6e",
+        "evidence": "R17 re-review at 9f3c65643e. Items 1-4 match plancherel-term-7-rescaling.lean (unchanged since R16; recompiled 0 errors, axioms propext/Classical.choice/Quot.sound, Mathlib-only imports). The x = 1 step is now correctly attributed: QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight (MolienSymmetrisingTrace.lean:74) proves ocneanuWeight q 0 mu = molienWeight (q^2) mu (per-character M_mu); with chi_lambda(e_lambda) = f^lambda (central idempotent) and molienWeight_eq_balanced (M_mu(q^2) = q^{-kappa}/prod [h]_q, MolienBalancedForm.lean:116) this gives tau(e_lambda) = f^lambda M_lambda = f^lambda q^{-kappa} dim_q/[n]_q! = w_lambda exactly as in prop:molien-weight-probability's definition; positivity correctly credited to molienWeight_pos only. Stated as prose, not part of the formal statement: accurate. Optional nit: the identification of the symmetrising trace with the Molien(=Ocneanu z=0)-weighted seminormal trace is SeminormalRep.molienMarkovTrace_symmetrising / wtraceW_ocneanu_zero_eq_molien in the same file; citing it alongside would make the chain fully explicit."
       }
     ]
   }
