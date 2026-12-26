@@ -629,8 +629,8 @@ theorem twoQ_gt_two_of_pos_ne_one {q : K} (hq0 : 0 < q) (hq1 : q ≠ 1) :
   have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hq1)
   have hdiv : 0 < (q - 1) ^ 2 / q := div_pos hsq hq0
   have heq : (q - 1) ^ 2 / q = q + q⁻¹ - 2 := by
-    field_simp [hq0.ne']
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q - 2) * (mul_inv_cancel₀ hq0.ne')
   rw [heq] at hdiv
   exact sub_pos.mp hdiv
 

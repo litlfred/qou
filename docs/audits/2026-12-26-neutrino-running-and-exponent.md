@@ -85,6 +85,11 @@ be singular at q = 1. The N70 tower has poles, so E2 does not exclude it.
   scale is excluded. The gallium row moves from −0.58 σ to −0.91 σ, and its improvement factor over no oscillation from 28.0 to 17.8. The producer
   asserted a factor above 20, a bound set on the scale without running. The bound is kept, the miss is recorded in the witness
   (`ga71_collapse_factor_vs_bound`), and the scored row says so. It no longer gates the witness.
-- Not covered by that tap, still on the scale without running: the relic-neutrino density in the cosmology row, the falsification ledger (its test 2
-  asks for a mass sum above 58 meV; 47.6 meV fails it), and the mass scales in the predictions chapter, which come from a different seesaw arm.
+- Carried further: owner tap 14:38Z, "Yes, all three".
+  - Relic density: Ω_ν h² goes from 0.000637 to 0.000512. The acoustic angle in the same row goes from −1.10 σ to −2.15 σ against Planck 2018, outside
+    the producer's bound of 0.0005. The bound is kept and the miss recorded (`theta_star_vs_bound`). The closure row reads the same density: 188 to 234.
+  - Falsification ledger: 11 of 12 tests pass. Test 2 needs a mass sum between 58 and 72 meV and gets 47.6. Its provenance check compared two commit ids
+    and failed for 4 of 15 witnesses on main for reasons unrelated to their content; it now compares the recorded script hash with the script.
+  - Predictions chapter: this uses another seesaw arm, with heavy mass M_R²/Λ₁₅ = 3.57e10 GeV and the Yukawa already at M_R. Only the operator runs, by a
+    factor 0.7794, so m3 goes from 55.9 to 43.6 meV. Its splitting was 24 % too high without running and is 24 % too low with it. Excluded both ways.
 - The exponent itself (`conj:majorana-condensate-scale`, bean `qou-mrsc`) stays a conjecture with no instance.
