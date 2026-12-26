@@ -25,3 +25,5 @@ The open claim: the framework's Reeb derivation $\xi_q$, acting on the eight fun
 ## Done when
 
 A sorry-free, ring-first Lean instance (or theorem constructing one) of `HasReebSpectralCoords Z R` with `R` built from the framework's Reeb derivation, not from the exponents, lean-direct exit 0 with `-DautoImplicit=false`, and `cor:spectral-half-line` restated without the hypothesis. Or: a refutation (a candidate $\xi_q$ failing one of the necessary conditions), recorded in the block. Or: the owner rules otherwise and the bean is closed with that ruling quoted.
+
+2026-12-26 (Wenzl thread): owner card chose option A. Periodic reading refuted for every Weil datum with algebraic q and one algebraic eigenvalue (so every curve over a finite field), conditional only on the cited class GelfondSchneider (a 1934 theorem, not in Mathlib). Lean QOU/Transcendental/BringsSurface/ReebPeriodicGelfondSchneider.lean, PR #19894, issue #19892. Bean stays open: the non-periodic identification of the Reeb derivation is unresolved.
