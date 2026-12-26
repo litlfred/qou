@@ -1570,9 +1570,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "ToricConicOpt/NuclearChamberGS.lean": {
-   "field-class": 6
-  },
   "ToricConicOpt/SymmetryReducedDualCertificate.lean": {
    "field-class": 5
   },
