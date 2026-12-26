@@ -158,6 +158,56 @@ theorem addComul_unique {Δ : k[X] →ₐ[k] k[X] ⊗[k] k[X]}
 
 end Additive
 
+/-! ## The statement as one theorem -/
+
+section Bundle
+
+open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2 QOU.LiftingDescent
+  QOU.LiftingDescent.Sweedler Polynomial
+
+universe u
+
+/-- **The proposition `prop:matrix-coefficient-coproducts`, as one statement.**
+
+* (general) When the entries of a square array `M` over an `R`-algebra `A` generate `A`,
+  at most one algebra map `A → A ⊗ A` is the matrix-coefficient coproduct for `M`.
+* (case 1) For `((α, β), (γ, δ))` on `O_q(SU(2))` the entries generate and `OqSU2.coprod`
+  is the matrix-coefficient coproduct, so it is the only one.
+* (case 2) For `((G, X), (0, 1))` on Sweedler's `H₄` the entries generate, `Sweedler.comul`
+  is the matrix-coefficient coproduct (so the only one) and `Sweedler.counit` is the
+  matrix-coefficient counit.
+* (case 3) For `((1, X), (0, 1))` on `R[X]` the entries generate and `addComul` is the
+  matrix-coefficient coproduct, so the only one.
+
+The array in the general clause is written as `n → n → A` (definitionally the matrix type). -/
+theorem matrix_coefficient_coproducts {R : Type u} [CommRing R] (q : Rˣ) :
+    (∀ (n A : Type u) [Fintype n] [DecidableEq n] [Ring A] [Algebra R A] (M : n → n → A),
+        Function.Surjective (present (R := R) M) →
+        ∀ Δ₁ Δ₂ : A →ₐ[R] A ⊗[R] A,
+          IsMatrixCoproduct M Δ₁ → IsMatrixCoproduct M Δ₂ → Δ₁ = Δ₂) ∧
+    (Function.Surjective (present (R := R) (oqMatrix q)) ∧
+      IsMatrixCoproduct (R := R) (oqMatrix q) (coprod q) ∧
+      ∀ Δ : OqSU2 R q →ₐ[R] OqSU2 R q ⊗[R] OqSU2 R q,
+        IsMatrixCoproduct (oqMatrix q) Δ → Δ = coprod q) ∧
+    (Function.Surjective (present (R := R) (sweedlerMatrix R)) ∧
+      IsMatrixCoproduct (R := R) (sweedlerMatrix R) (Sweedler.comul (k := R)) ∧
+      IsMatrixCounit (R := R) (sweedlerMatrix R) (Sweedler.counit (k := R)) ∧
+      ∀ Δ : Sweedler R →ₐ[R] Sweedler R ⊗[R] Sweedler R,
+        IsMatrixCoproduct (sweedlerMatrix R) Δ → Δ = Sweedler.comul) ∧
+    (Function.Surjective (present (R := R) (addMatrix R)) ∧
+      IsMatrixCoproduct (R := R) (addMatrix R) (addComul (k := R)) ∧
+      ∀ Δ : R[X] →ₐ[R] R[X] ⊗[R] R[X],
+        IsMatrixCoproduct (addMatrix R) Δ → Δ = addComul) :=
+  ⟨fun _ _ _ _ _ _ _ hM _ _ h₁ h₂ => IsMatrixCoproduct.unique hM h₁ h₂,
+    ⟨oqSU2_present_surjective q, oqSU2_isMatrixCoproduct q,
+      fun _ h => oqSU2_coprod_unique q h⟩,
+    ⟨sweedler_present_surjective R, sweedler_isMatrixCoproduct R, sweedler_isMatrixCounit R,
+      fun _ h => sweedler_comul_unique R h⟩,
+    ⟨add_present_surjective R, addComul_isMatrixCoproduct R,
+      fun _ h => addComul_unique R h⟩⟩
+
+end Bundle
+
 end
 
 end Coproduct
