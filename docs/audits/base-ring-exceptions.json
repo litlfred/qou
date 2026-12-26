@@ -580,7 +580,7 @@
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBkfdmZNrfxETi1x9PdAY4n, Carl, 2026-12-26: field-bound by statement] sn_wedderburnArtin(_alg), _algClosed, sn_block_finrank_sq, sn_sum_sq_eq_factorial: Wedderburn–Artin decomposition of k[S_n], algebraic closure, Σ dim² = n!."
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
-   "field-class": 4,
+   "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
