@@ -12,7 +12,7 @@
   ],
   "label": "prop:hadron-exists",
   "kind": "proposition",
-  "title": "A hadron-form composite with negative crossing energy",
+  "title": "A crossing-stable hadron exists",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",

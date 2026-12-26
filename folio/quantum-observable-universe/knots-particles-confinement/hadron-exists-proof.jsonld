@@ -12,10 +12,11 @@
   ],
   "label": "prf:hadron-exists",
   "kind": "proof",
-  "title": "Proof that a hadron-form composite with negative crossing energy exists",
+  "title": "Proof that a crossing-stable hadron exists",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-exists",
-    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
+    "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
