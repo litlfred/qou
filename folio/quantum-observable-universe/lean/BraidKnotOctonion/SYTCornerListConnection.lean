@@ -76,7 +76,7 @@ theorem removeCorner_getD (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·)
 open YoungDiagram
 
 /-- Cell membership in `ofRowLens` via `getD`: `(r,c) ∈ ofRowLens w hw ↔ c < w_r`. -/
-theorem mem_ofRowLens_iff (w : List ℕ) (hw : List.Sorted (· ≥ ·) w) (r c : ℕ) :
+theorem mem_ofRowLens_iff (w : List ℕ) (hw : w.SortedGE) (r c : ℕ) :
     ((r, c) ∈ ofRowLens w hw) ↔ c < w.getD r 0 := by
   rw [YoungDiagram.mem_ofRowLens]
   constructor
@@ -92,7 +92,7 @@ def cornerCell (l : List ℕ) (i : ℕ) : ℕ × ℕ := (i, l.getD i 0 - 1)
 /-- **List corner ⇔ diagram corner.** Row index `i` is a removable corner of `λ` iff the cell
 `(i, λ_i − 1)` is a removable corner of the diagram of `λ`. -/
 theorem isCornerCell_ofRowLens_iff (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l) :
-    IsCornerCell (ofRowLens l hl) (cornerCell l i) ↔ IsCorner l i := by
+    IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l i) ↔ IsCorner l i := by
   unfold IsCornerCell IsCorner cornerCell
   simp only [mem_ofRowLens_iff]
   constructor
@@ -111,9 +111,9 @@ theorem isCornerCell_ofRowLens_iff (l : List ℕ) (i : ℕ) (hl : List.Sorted (�
 /-- **The geometric heart.** Deleting the corner cell `(i, λ_i − 1)` from the diagram of `λ` gives the
 diagram of `removeCorner λ i`. -/
 theorem eraseCorner_ofRowLens (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l) (hci : IsCorner l i)
-    (hcc : IsCornerCell (ofRowLens l hl) (cornerCell l i)) :
-    eraseCorner (ofRowLens l hl) (cornerCell l i) hcc
-      = ofRowLens (removeCorner l i) (sorted_removeCorner l i hl hci) := by
+    (hcc : IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l i)) :
+    eraseCorner (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l i) hcc
+      = ofRowLens (removeCorner l i) (List.Pairwise.sortedGE (sorted_removeCorner l i hl hci)) := by
   have hpi : 1 ≤ l.getD i 0 := by have := hci.2; omega
   apply YoungDiagram.ext
   ext x
@@ -133,7 +133,7 @@ theorem eraseCorner_ofRowLens (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥
 /-- **A diagram corner is the last cell of its row.** Any removable corner `cell` of the diagram of `λ`
 equals `cornerCell λ (row)` — its column is `λ_row − 1`. -/
 theorem eq_cornerCell_of_isCornerCell (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (cell : ℕ × ℕ)
-    (h : IsCornerCell (ofRowLens l hl) cell) : cell = cornerCell l cell.1 := by
+    (h : IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) cell) : cell = cornerCell l cell.1 := by
   obtain ⟨r, c⟩ := cell
   obtain ⟨hin, _hdown, hright⟩ := h
   dsimp only at hin hright
@@ -145,8 +145,8 @@ theorem eq_cornerCell_of_isCornerCell (l : List ℕ) (hl : List.Sorted (· ≥ �
 /-- **Per-corner summand equality.** The structural count of the corner-deleted diagram equals the
 brute-force count of the list-level `removeCorner`. -/
 theorem num_eraseCorner_eq (l : List ℕ) (i : ℕ) (hl : List.Sorted (· ≥ ·) l) (hci : IsCorner l i)
-    (hcc : IsCornerCell (ofRowLens l hl) (cornerCell l i)) :
-    numStandardYoungTableaux (eraseCorner (ofRowLens l hl) (cornerCell l i) hcc)
+    (hcc : IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l i)) :
+    numStandardYoungTableaux (eraseCorner (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l i) hcc)
       = numSYTenum (removeCorner l i) := by
   rw [eraseCorner_ofRowLens l i hl hci hcc,
     ← numSYTenum_eq_numStandardYoungTableaux (removeCorner l i) (sorted_removeCorner l i hl hci)]
@@ -166,16 +166,16 @@ theorem mem_corners_of {l : List ℕ} {i : ℕ} (h : IsCorner l i) : i ∈ corne
 proved through the structural branching rule and the diagram↔list corner correspondence. -/
 theorem cornerRecursion_proof (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (hsz : 0 < sz l) :
     numSYTenum l = ((corners l).map (fun i => numSYTenum (removeCorner l i))).sum := by
-  have hszpos : 0 < (ofRowLens l hl).cells.card := by
+  have hszpos : 0 < (ofRowLens l (List.Pairwise.sortedGE hl)).cells.card := by
     rw [card_cells_ofRowLens l hl]; exact hsz
   rw [numSYTenum_eq_numStandardYoungTableaux l hl, numStandardYoungTableaux_branching hszpos]
   -- replace each structural summand by its list-level count
-  have hsummand : ∀ cc : {cell : ℕ × ℕ // IsCornerCell (ofRowLens l hl) cell},
-      numStandardYoungTableaux (eraseCorner (ofRowLens l hl) cc.1 cc.2)
+  have hsummand : ∀ cc : {cell : ℕ × ℕ // IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) cell},
+      numStandardYoungTableaux (eraseCorner (ofRowLens l (List.Pairwise.sortedGE hl)) cc.1 cc.2)
         = numSYTenum (removeCorner l cc.1.1) := by
     intro cc
     have hcell : cc.1 = cornerCell l cc.1.1 := eq_cornerCell_of_isCornerCell l hl cc.1 cc.2
-    have hcc' : IsCornerCell (ofRowLens l hl) (cornerCell l cc.1.1) := hcell ▸ cc.2
+    have hcc' : IsCornerCell (ofRowLens l (List.Pairwise.sortedGE hl)) (cornerCell l cc.1.1) := hcell ▸ cc.2
     have hci : IsCorner l cc.1.1 := (isCornerCell_ofRowLens_iff l cc.1.1 hl).mp hcc'
     rw [eraseCorner_congr cc.2 hcc' hcell, num_eraseCorner_eq l cc.1.1 hl hci hcc']
   rw [Finset.sum_congr rfl (fun cc _ => hsummand cc)]
@@ -207,7 +207,8 @@ theorem cornerRecursion_proof (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) (h
 contributes no cells). -/
 theorem ofRowLens_filter_eq (x : List ℕ) (hx : List.Sorted (· ≥ ·) x)
     (hxf : List.Sorted (· ≥ ·) (x.filter (· != 0))) :
-    ofRowLens x hx = ofRowLens (x.filter (· != 0)) hxf := by
+    ofRowLens x (List.Pairwise.sortedGE hx) =
+      ofRowLens (x.filter (· != 0)) (List.Pairwise.sortedGE hxf) := by
   apply YoungDiagram.ext
   ext cell
   obtain ⟨r, c⟩ := cell
