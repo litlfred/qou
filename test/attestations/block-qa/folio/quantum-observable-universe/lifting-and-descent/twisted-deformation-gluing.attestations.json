@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/twisted-deformation-gluing",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/twisted-deformation-gluing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e298d8dd8c1",
+          "ts": "d1582bccefb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:24:33.424594Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "global_gluing (lean/QOU/LiftingDescent/GluedDeformation.lean:246; QOU.Torsion.global_gluing is a different declaration) = items 1 and 2: exists untwisted H twisted-gauge-equivalent to G, strict, glued presheaf a sheaf when local ones are, k-th local algebra inside U_k compatibly with restriction and overlap maps; two untwisted equivalent ones are related by a LocalIso intertwining the gluing maps. Item 3 = TwistedEquivalence.lean (symm, trans, restrict). Hypotheses match the .md: Deformation (TwistedDeformation.lean:61) with IsAdicDeformation = flat, a-adically complete, reduction O mod a (AdicDeformation.lean:41); twist with Ad(g) composition and tetrahedron; contractible Cech layers = K : Contraction (layer a O n) U; R not Noetherian. Proof (filtration layers abelian, layer-by-layer killing of the 2-cocycle/1-cocycle, completeness) is the route of exists_untwisted / exists_intertwiner. lean-direct exit 0 for GluedDeformation and TwistedEquivalence (missing Mathlib and QOU oleans built in a private overlay); axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}
