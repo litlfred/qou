@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.BurauUnitary
 import HeckeTemperleyLieb.JonesFourBraid
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A 4-braid knot with a large Alexander polynomial at a fifth root of unity
 

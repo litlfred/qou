@@ -4,6 +4,9 @@ import BraidKnotOctonion.SchurWeylMarkovWeights
 import BraidKnotOctonion.SplitTraceWeights
 import HeckeTemperleyLieb.ProductTrace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The block weights of the Markov trace, over a commutative ring
 

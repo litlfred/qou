@@ -1,5 +1,8 @@
 import BraidKnotOctonion.WenzlPath.OrthogonalForm
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Seminormal representations of the Hecke algebra of type A (Ram 1997, Theorems 3.22 and 3.23)
 

@@ -9,6 +9,9 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.Defs
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.HasFlowCutN
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.IntegrableOfContinuous
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Cutoff functions at the identity of the 3-sphere: `integral_cutD_flux`
 
