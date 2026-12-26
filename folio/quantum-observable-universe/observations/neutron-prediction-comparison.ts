@@ -12,7 +12,7 @@ export default remark({
     "comparison",
     "beta-stability",
   ],
-  lean: { ref: "qou:QOU.Archimedean.stable_neutron_max_error",
+  lean: { ref: "qou:QOU.Archimedean.stability_line_mass_unique",
     validation: "not_checked",
   },
   uses: ["prop:integer-stability"],
@@ -23,6 +23,11 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "**Vacuous Lean replaced (owner card 2026-12-26, \"Clean all, keep comparisons as prose\").** `stable_neutron_max_error` asked only for some integer within 8 of the prediction, which the prediction itself satisfies. The Lean reference is now `stability_line_mass_unique`: a proton number fixes at most one mass number on the line, so the inversion used here is well defined. The comparison with measured neutron numbers is prose. Old Lean in fsh-guts retired-lean/q0-windows-main-2026-12-26/.",
+    },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",
