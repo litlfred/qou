@@ -29,7 +29,7 @@ theorem lintegral_lastExceed (hF : Measurable F) (l : ENNReal) (M N : ℕ) {g g'
   obtain ⟨π, h1, h2⟩ := exists_perm_injections hg hg'
   have hms := measurableSet_lastExceed hF l M N
   have hp : Measurable fun (y : OffDiagPair → ℝ) s => y (permPair π s) :=
-    measurable_pi_lambda _ fun _ => measurable_pi_apply _
+    Measurable.of_eval fun _ => measurable_pi_apply _
   rw [← lintegral_indicator hms, ← lintegral_indicator hms]
   conv_lhs => rw [← map_perm_arrayLaw ν (permPair π)]
   rw [lintegral_map ((measurable_term hF g).indicator hms) hp]

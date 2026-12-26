@@ -25,6 +25,7 @@ theorem isKZSol_G₁ (A B : R) (H₁ : ℕ → R) (h0 : H₁ 0 = 1)
   have h := hw.scomp t hc
   unfold G₁
   convert h using 1
+  case e'_8 => rfl
   rw [neg_one_smul, ← neg_mul]
   congr 1
   unfold kzΩ

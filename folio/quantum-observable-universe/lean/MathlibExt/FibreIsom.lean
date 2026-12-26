@@ -97,7 +97,7 @@ theorem induction {p : Iso F G → Prop} (h0 : p 0) (h : ∀ X ψ x, p (tc X ψ 
     have h1 : (Submodule.Quotient.mk (.single s r) : Iso F G) = tc s.1 (r • s.2.1) s.2.2 := by
       rw [map_smul, LinearMap.smul_apply]
       change _ = r • Submodule.Quotient.mk (Finsupp.single s (1 : R))
-      rw [← Submodule.Quotient.mk_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
+      rw [show Finsupp.single s r = r • Finsupp.single s (1 : R) by rw [Finsupp.smul_single, smul_eq_mul, mul_one]]; rfl
     exact h1 ▸ h _ _ _
 
 /-! ## The product -/

@@ -98,13 +98,13 @@ theorem demWord_eq {u v : List (Fin n)} (hu : (permCoxeterSystem n).IsReduced u)
 /-- **The Demazure operator `π_w`.** -/
 noncomputable def demPerm (w : Perm (Fin (n + 1))) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     MvPolynomial (Fin (n + 1)) ℤ :=
-  demWord ((permCoxeterSystem n).exists_reduced_word' w).choose f
+  demWord ((permCoxeterSystem n).exists_isReduced w).choose f
 
 /-- `π_w` is the product of the `π_i` along any reduced word of `w`. -/
 theorem demWord_eq_demPerm {u : List (Fin n)} (hu : (permCoxeterSystem n).IsReduced u)
     (f : MvPolynomial (Fin (n + 1)) ℤ) :
     demWord u f = demPerm ((permCoxeterSystem n).wordProd u) f := by
-  have h := ((permCoxeterSystem n).exists_reduced_word' ((permCoxeterSystem n).wordProd u)).choose_spec
+  have h := ((permCoxeterSystem n).exists_isReduced ((permCoxeterSystem n).wordProd u)).choose_spec
   exact demWord_eq hu h.1 h.2 f
 
 /-! ## The longest permutation -/
@@ -128,7 +128,7 @@ theorem length_simple_mul_longest (i : Fin n) :
 /-- `π_i π_{w₀} = π_{w₀}`. -/
 theorem dem_demPerm_longest (i : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     dem i.castSucc i.succ (demPerm (longest n) f) = demPerm (longest n) f := by
-  obtain ⟨u, hu, hw⟩ := (permCoxeterSystem n).exists_reduced_word'
+  obtain ⟨u, hu, hw⟩ := (permCoxeterSystem n).exists_isReduced
     ((permCoxeterSystem n).simple i * longest n)
   have hprod : (permCoxeterSystem n).wordProd (i :: u) = longest n := by
     rw [CoxeterSystem.wordProd_cons, ← hw, CoxeterSystem.simple_mul_simple_cancel_left]
@@ -143,7 +143,7 @@ theorem dem_demPerm_longest (i : Fin n) (f : MvPolynomial (Fin (n + 1)) ℤ) :
 /-- The values of `π_{w₀}` are symmetric polynomials. -/
 theorem act_demPerm_longest (σ : Perm (Fin (n + 1))) (f : MvPolynomial (Fin (n + 1)) ℤ) :
     act σ (demPerm (longest n) f) = demPerm (longest n) f := by
-  obtain ⟨u, -, rfl⟩ := (permCoxeterSystem n).exists_reduced_word' σ
+  obtain ⟨u, -, rfl⟩ := (permCoxeterSystem n).exists_isReduced σ
   induction u with
   | nil => rw [CoxeterSystem.wordProd_nil, act_one]
   | cons i t ih =>

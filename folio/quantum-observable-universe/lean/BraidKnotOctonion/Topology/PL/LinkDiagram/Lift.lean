@@ -147,8 +147,8 @@ theorem IsLift.deltaEquiv {L L' : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : D.IsL
     (fun x v => D.lift (fun v => (1 - x.1) * h v + x.1 * h' v) (D.next A v))
     (fun v => continuous_vertical _ _ _ _) (fun v => continuous_vertical _ _ _ _)
     (fun x => edgeSystem_lift (hf.convex hf' x.2.1 x.2.2)) ?_ ?_
-  · simpa using hL
-  · simpa using hL'
+  · exact hL
+  · exact hL'
 
 /-! ## Heights for given signs -/
 

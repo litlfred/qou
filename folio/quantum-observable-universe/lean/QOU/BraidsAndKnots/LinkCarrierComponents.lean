@@ -113,7 +113,7 @@ theorem jones_one_close (z : K) (hz : (-2 : K) * z = 1) (U : MarkovTraceFamily K
   obtain ⟨m, b⟩ := a
   rw [tr_heckeRep, components_close]
   set c := braidComponents ⟨m, b⟩
-  have hle : c ≤ m + 1 := by simpa using cycleCount_le (permHom m b)
+  have hle : c ≤ m + 1 := cycleCount_le (permHom m b)
   have hpos : 0 < c := cycleCount_pos _
   obtain ⟨k, hk⟩ : ∃ k, m = (c - 1) + k := ⟨m + 1 - c, by omega⟩
   have he : m + 1 - c = k := by omega

@@ -187,7 +187,7 @@ theorem headCross_naturality (X : C) {Y Z : C} (f : Y ⟶ Z) :
   rw [whisker_exchange_assoc]
 
 /-- The crossing of the strands `i` and `i + 1` of `X^{⊗(n+1)}`: `id ⊗ β_{X,X} ⊗ id`. -/
-def cross (X : C) : (n : ℕ) → Fin n → Aut (strandPow X (n + 1))
+def cross (X : C) : (n : ℕ) → Fin n → (strandPow X (n + 1) ≅ strandPow X (n + 1))
   | 0, i => i.elim0
   | n + 1, i => Fin.cases (headCross X (strandPow X n))
       (fun j => whiskerLeftIso X (cross X n j)) i
@@ -230,21 +230,21 @@ theorem cross_braid (X : C) : ∀ (n : ℕ) (i j : Fin n), (i : ℕ) + 1 = j →
 /-! ## 4. The action -/
 
 theorem cross_relators (X : C) (n : ℕ) :
-    ∀ r ∈ braidRelators n, FreeGroup.lift (cross X n) r = 1 := by
+    ∀ r ∈ braidRelators n, FreeGroup.lift (fun i => Aut.of (cross X n i)) r = 1 := by
   rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
   · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
     rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul]
-    exact Iso.ext (cross_comm X n i j hij).symm
+    exact Aut.ext (Iso.ext (cross_comm X n i j hij).symm)
   · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
     rw [mul_inv_eq_one]
-    exact Iso.ext (cross_braid X n i ⟨(i : ℕ) + 1, h⟩ rfl)
+    exact Aut.ext (Iso.ext (cross_braid X n i ⟨(i : ℕ) + 1, h⟩ rfl))
 
 /-- **The braid group acts on every tensor power.** On `n + 1` strands, `σᵢ` acts as
 `id ⊗ β_{X,X} ⊗ id`, with the braiding on the strands `i` and `i + 1`. -/
 def braidAut (X : C) (n : ℕ) : BraidGroup n →* Aut (strandPow X (n + 1)) :=
   PresentedGroup.toGroup (cross_relators X n)
 
-@[simp] theorem braidAut_σ (X : C) {n : ℕ} (i : Fin n) : braidAut X n (σ i) = cross X n i :=
+@[simp] theorem braidAut_σ (X : C) {n : ℕ} (i : Fin n) : braidAut X n (σ i) = Aut.of (cross X n i) :=
   PresentedGroup.toGroup.of _
 
 /-! ## 5. When the action is one of the symmetric group -/
@@ -291,7 +291,7 @@ theorem braidAut_factors_of_symmetric {X : C} (h : (β_ X X).hom ≫ (β_ X X).h
       braidAut X n = φ.comp (braidPerm n) :=
   (factors_iff_sq _).2 fun i => by
     rw [braidAut_σ]
-    exact Iso.ext (cross_sq_of_symmetric h n i)
+    exact Aut.ext (Iso.ext (cross_sq_of_symmetric h n i))
 
 /-- **The action factors through the symmetric group exactly when the braiding is symmetric.**
 Here `X` has the unit as a retract of some `X ⊗ W`, and there are at least two strands. -/
@@ -301,6 +301,6 @@ theorem braidAut_factors_iff {X : C} (hX : UnitRetract X) {n : ℕ} (hn : 0 < n)
   refine ⟨fun h => ?_, fun h => braidAut_factors_of_symmetric h n⟩
   have hs := (factors_iff_sq _).1 h ⟨0, hn⟩
   rw [braidAut_σ] at hs
-  exact symmetric_of_cross_sq hX n ⟨0, hn⟩ (congrArg Iso.hom hs)
+  exact symmetric_of_cross_sq hX n ⟨0, hn⟩ (congrArg (fun a : Aut _ => a.asIso.hom) hs)
 
 end QOU.HeckeTemperleyLieb.BraidedTensorPowerAction

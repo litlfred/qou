@@ -12,6 +12,8 @@ product of their commutators has the right second-order part.
 Archimedean step: T3 `exists_commutators_of_tangent`
 -/
 
+open scoped commutatorElement
+
 namespace QOU.InformationTheory
 
 variable {𝓡 : Type*} [NormedRing 𝓡] [NormedAlgebra ℝ 𝓡] [StarRing 𝓡] [CStarRing 𝓡]

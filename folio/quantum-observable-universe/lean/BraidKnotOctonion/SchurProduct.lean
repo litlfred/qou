@@ -69,8 +69,8 @@ theorem bsum_eq_ssytSum (lam : YoungDiagram) (M : ℕ) (x : Fin M → R) :
     exact card_equiv (cellEquiv lam) (by simp)
 
 theorem coeff_bsum (lam : YoungDiagram) (M : ℕ) (ρ : Fin M → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm ρ)
-        (bsum lam M (MvPolynomial.X : Fin M → MvPolynomial (Fin M) R)) =
+    (bsum lam M (MvPolynomial.X : Fin M → MvPolynomial (Fin M) R)).coeff
+        (Finsupp.equivFunOnFinite.symm ρ) =
       ssytSum M lam ⊥ fun v => if v = ρ then 1 else 0 := by
   rw [bsum_eq_ssytSum]
   unfold ssytSum

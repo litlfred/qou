@@ -326,7 +326,7 @@ theorem end_unit (f : 𝟙_ (TLMonObj T hε) ⟶ 𝟙_ (TLMonObj T hε)) : ∃ c
   obtain ⟨a, b, rfl⟩ := hall x
   refine ⟨a + b, TLMonHom.ext ?_⟩
   have h : glE T hε 1 (vacTL δ) ≫ f.f ≫ glE T hε 1 (vacTL δ) = f.f := f.comm
-  rw [smul_f, id_f, ← h, hx, glE_comp, glE_comp]
+  rw [smul_f, id_f, ← h, hx]; erw [glE_comp, glE_comp]
   have : vacTL δ * (a • 1 + b • vacTL δ) * vacTL δ = (a + b) • vacTL δ := by
     simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, mul_one, hv]; module
   rw [this, glE_smul]

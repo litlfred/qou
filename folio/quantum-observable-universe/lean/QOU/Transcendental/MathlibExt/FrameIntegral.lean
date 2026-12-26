@@ -88,7 +88,7 @@ theorem exists_lintegral_frame_le (𝕜 : Type*) [RCLike 𝕜] {n : ℕ}
         by_cases hx : (Fin.snoc w x : Fin (k + 1) → _) ∈ boundedFrames 𝕜 (k + m) (k + 1) c
         swap
         · rw [indicator_of_notMem hx]
-          exact zero_le _
+          exact zero_le
         rw [indicator_of_mem hx,
           indicator_of_mem (show x ∈ {x | ∀ i, ‖⟪unitVec w i, x⟫_𝕜‖ ≤ c * radius w i} from
             (snoc_mem_boundedFrames x hx).2)]

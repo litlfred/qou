@@ -111,7 +111,7 @@ noncomputable def ofNatEnd (η : NatEnd F) : Dual R (Coend F) :=
 
 @[simp] theorem ofNatEnd_coeff (η : NatEnd F) (X : C) (ψ : Dual R (F.obj X)) (x : F.obj X) :
     ofNatEnd η (coeff X ψ x) = ψ (η.1 X x) := by
-  rw [ofNatEnd, lift_coeff]; rfl
+  rw [ofNatEnd]; erw [lift_coeff]; rfl
 
 theorem act_ofNatEnd (η : NatEnd F) (X : C) (x : F.obj X) : act (ofNatEnd η) X x = η.1 X x :=
   F.ext_dual fun ψ => by rw [dual_act, ofNatEnd_coeff]

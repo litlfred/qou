@@ -39,6 +39,10 @@ namespace QOU.MathlibExt.PL
 
 open Polygon
 
+@[simp] private lemma finRotate_three_zero : finRotate 3 0 = 1 := by decide
+@[simp] private lemma finRotate_three_one : finRotate 3 1 = 2 := by decide
+@[simp] private lemma finRotate_three_two : finRotate 3 2 = 0 := by decide
+
 variable (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-- The first component: a triangle in the plane `x₂ = 0`. -/

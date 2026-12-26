@@ -123,7 +123,7 @@ theorem same_of_rigid (hg : IsGradedAlg 𝓛) {X : Bi 𝓛} (h : IsRigidDualizin
       (f := twistMap F F ∘ₗ tmap (X' := F) (Y' := F) LinearMap.id (diff F.swap (op z) c))
       (g := tmap (X' := F.swap) (Y' := F.swap) (diff F.swap (op z) c) LinearMap.id ∘ₗ twistMap F F) fun x y => by
         change twistMap F F (tn x (diff F.swap (op z) c y)) = tmap _ _ (twistMap F F (tn x y))
-        rw [twistMap_tn, twistMap_tn, map_add]
+        erw [twistMap_tn]; (try erw [twistMap_tn]); rw [map_add]
         exact congrArg (_ + tn (X := F.swap) (Y := F.swap) · (par F 1 x)) (diff_sgn (X := F.swap) hz' hc y)) w
   obtain ⟨η, c1, c2, c3⟩ := exists_homotopy_resolution hg hP hz hzc
   have s3 : Same (homOuter P F hL) c b := same_of_homogeneous fun i φ hφ hd => by

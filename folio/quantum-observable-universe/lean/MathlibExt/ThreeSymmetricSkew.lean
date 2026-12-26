@@ -1,5 +1,6 @@
 import MathlibExt.ThreeSymmetric
 import Mathlib.Algebra.Star.Module
+import Mathlib.Tactic.NoncommRing
 
 attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 

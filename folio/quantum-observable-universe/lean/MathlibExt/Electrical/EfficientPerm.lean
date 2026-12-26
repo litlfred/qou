@@ -188,7 +188,7 @@ theorem exists_reduced_of_not_efficient {w : Perm (Fin (2 * n + 1))} (h : ¬ IsE
     have := h1 ⟨a, by omega⟩ ha
     refine lt_of_le_of_ne ?_ fun h => absurd (congrArg Fin.val (w.injective h)) (by omega)
     convert this using 2
-    all_goals first | exact Fin.ext hab.symm | (apply Fin.ext; simp; omega) | skip
+    all_goals first | rfl | exact Fin.ext hab.symm | (apply Fin.ext; simp; done) | (apply Fin.ext; simp; omega) | skip
   -- neighbours of the same parity in the wrong order
   obtain ⟨p, hp, hlt⟩ : ∃ p : ℕ, ∃ hp : p + 2 < 2 * n + 1, w ⟨p + 2, hp⟩ < w ⟨p, by omega⟩ := by
     by_contra hn

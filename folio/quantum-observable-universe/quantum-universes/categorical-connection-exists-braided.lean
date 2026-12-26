@@ -2,6 +2,8 @@ import Mathlib.CategoryTheory.Monoidal.Bimod
 import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.CategoricalConnection.UniversalCalculus — the universal first-order calculus
 

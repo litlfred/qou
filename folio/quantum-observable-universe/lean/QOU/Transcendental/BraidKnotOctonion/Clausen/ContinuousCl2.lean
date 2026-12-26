@@ -45,7 +45,7 @@ theorem continuous_Cl_2 : Continuous ClausenFunctionMathlibFiller.Cl_2 := by
       rw [Real.norm_eq_abs, abs_div, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
       gcongr
       exact abs_le.mpr ⟨Real.neg_one_le_sin _, Real.sin_le_one _⟩)
-  simpa only [ClausenFunctionMathlibFiller.Cl_2] using hcont
+  exact hcont
 
 
 end QOU.Knot

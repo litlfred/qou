@@ -74,7 +74,7 @@ theorem chartIdeal_sup (E E' : HeightOneSpectrum R →₀ ℤ) :
 
 theorem one_le_primeDeg (k : Type*) [Field k] [Algebra k R] (v : HeightOneSpectrum R)
     [FiniteDimensional k (R ⧸ v.asIdeal)] : 1 ≤ primeDeg k v := by
-  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial v.isPrime.ne_top
+  haveI : Nontrivial (R ⧸ v.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr v.isPrime.ne_top
   exact Module.finrank_pos
 
 theorem mem_chartIdeal_iff {E : HeightOneSpectrum R →₀ ℤ} {x : K} (hx : x ≠ 0) :

@@ -586,7 +586,7 @@ lemma period_strand (i : Fin L.k) (q : Fin (w hL hk i)) :
   unfold Function.IsPeriodicPt Function.IsFixedPt at hm
   rw [Equiv.Perm.iterate_eq_pow, hfix] at hm
   have hd := Nat.ModEq.add_left_cancel' q.val (show q.val + _ ≡ q.val + 0 [MOD w hL hk i]
-    by simpa using hm)
+    by unfold Nat.ModEq; simpa only [add_zero] using hm)
   exact Nat.le_of_dvd hpos (Nat.dvd_of_mod_eq_zero (by simpa [Nat.ModEq] using hd))
 
 /-- The block of each cycle. -/

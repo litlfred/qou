@@ -44,7 +44,7 @@ theorem coeffW_int {p : F2} (hp : p ∈ ZForm) (w : List (Fin 2)) : ∃ n : ℤ,
       intro q hq w
       obtain ⟨n, hn⟩ := hq w
       refine ⟨r * n, ?_⟩
-      rw [AlgHom.commutes, ← Algebra.smul_def, ← Int.cast_smul_eq_zsmul ℚ, coeffW_smul, hn]
+      rw [AlgHom.commutes, ← Algebra.smul_def, ← Int.cast_smul_eq_zsmul (R := ℚ), coeffW_smul, hn]
       push_cast; ring
     | grade1 i =>
       intro q hq w
@@ -70,9 +70,9 @@ theorem exists_eq_sum_coeffW (p : F2) :
     ∃ s : Finset (List (Fin 2)), p = ∑ w ∈ s, coeffW w p • word w := by
   set e : F2 ≃ₐ[ℚ] MonoidAlgebra ℚ (FreeMonoid (Fin 2)) :=
     FreeAlgebra.equivMonoidAlgebraFreeMonoid with he
-  refine ⟨(e p).support.image FreeMonoid.toList, e.injective ?_⟩
+  refine ⟨(e p).coeff.support.image FreeMonoid.toList, e.injective ?_⟩
   rw [map_sum, Finset.sum_image (fun a _ b _ h => FreeMonoid.toList.injective h)]
-  conv_lhs => rw [← Finsupp.sum_single (e p)]
+  conv_lhs => rw [← MonoidAlgebra.sum_coeff_single (e p)]
   refine Finset.sum_congr rfl fun w _ => ?_
   rw [map_smul]
   have h := equiv_word (FreeMonoid.toList w)

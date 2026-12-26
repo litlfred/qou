@@ -5,6 +5,8 @@ Released under Apache 2.0 license.
 import QOU.BraidsAndKnots.BraidClosureGeometry
 import QOU.BraidsAndKnots.GenBraid.SeifertSurface
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

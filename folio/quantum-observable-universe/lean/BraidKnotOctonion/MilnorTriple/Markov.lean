@@ -97,8 +97,8 @@ theorem lk_of_names {n : ℕ} {b : Braid m} {c : Braid n} (e : Comp b ≃ Comp c
 def conjComp (g b : Braid m) : Comp b ≃ Comp (g * b * g⁻¹) :=
   Quotient.congr (perm m g) fun p q => by
     change (perm m b).SameCycle p q ↔ (perm m (g * b * g⁻¹)).SameCycle (perm m g p) (perm m g q)
-    rw [map_mul, map_mul, map_inv, Equiv.Perm.sameCycle_conj, Equiv.Perm.inv_def, Equiv.symm_apply_apply,
-      Equiv.Perm.inv_def, Equiv.symm_apply_apply]
+    rw [map_mul, map_mul, map_inv, Equiv.Perm.sameCycle_conj]
+    simp only [Equiv.Perm.inv_def, Equiv.symm_apply_apply]
 
 theorem conjComp_comp (g b : Braid m) (p : Fin (m + 1)) :
     conjComp g b (comp b p) = comp (g * b * g⁻¹) (perm m g p) := rfl
@@ -149,7 +149,8 @@ def snoc (t : Fin (m + 1) → X) (z : X) : Fin (m + 2) → X := fun p =>
   if h : p.val < m + 1 then t ⟨p.val, h⟩ else z
 
 @[simp] theorem snoc_castSucc (t : Fin (m + 1) → X) (z : X) (p : Fin (m + 1)) :
-    snoc t z p.castSucc = t p := by simp [snoc]
+    snoc t z p.castSucc = t p := by
+  simp [snoc]; try (intro h; exfalso; have := p.isLt; omega)
 
 @[simp] theorem snoc_last (t : Fin (m + 1) → X) (z : X) : snoc t z (Fin.last (m + 1)) = z := by
   simp [snoc]

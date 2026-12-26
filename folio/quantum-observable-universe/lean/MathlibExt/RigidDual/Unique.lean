@@ -193,7 +193,7 @@ theorem Rigid.existsUnique_iso (h : IsDualizing R A W) (r : Rigid R A W) (r₀ :
     obtain ⟨v, rfl⟩ := jsurj x
     rw [← hφ₀, ← hφ₀, hfg]
   have hsurj : Function.Surjective φ₀ := fun w =>
-    ⟨show A →ₗ[R] R from LinearMap.applyₗ w ∘ₗ J.symm.toLinearMap, ext_dual (R := R) fun v => by
+    ⟨(LinearMap.applyₗ w ∘ₗ J.symm.toLinearMap : A →ₗ[R] R), ext_dual (R := R) fun v => by
       rw [hφ₀]
       change (J.symm (J v)) w = v w
       rw [J.symm_apply_apply]⟩

@@ -164,7 +164,8 @@ theorem finrank_of_antidiagonal [IsDomain k] [IsPrincipalIdealRing k] {W V : ℕ
       ((LinearMap.ker_eq_bot.mp (LinearMap.ker_single k (fun a : Finset.antidiagonal n =>
         Fin (PowerSeries.coeff a.1.1 (1 + PowerSeries.X)) → V a.1.2) a)).comp
           (LinearMap.ker_eq_bot.mp (LinearMap.ker_single k (fun _ => V n) i)))
-    have : NoZeroSMulDivisors k (V n) := hj.noZeroSMulDivisors j (map_zero j) (map_smul j)
+    have : NoZeroSMulDivisors k (V n) := by
+      haveI := hj.moduleIsTorsionFree j (map_smul j); exact ⟨fun h => smul_eq_zero.mp h⟩
     infer_instance
   refine ⟨fin n hn, ?_⟩
   have key : ∀ n ≤ N, ∑ a ∈ Finset.antidiagonal n, PowerSeries.coeff a.1 (1 + PowerSeries.X) *
@@ -212,7 +213,8 @@ theorem IsTraceForm.finrank_relCohomology_ker [IsDomain k] [IsPrincipalIdealRing
     (fun n hn => by
       obtain ⟨e⟩ := hc.relCohomology hP hm hn
       exact ⟨Module.Finite.equiv e.symm,
-        e.injective.noZeroSMulDivisors e (map_zero e) (map_smul e)⟩)
+        by haveI := e.injective.moduleIsTorsionFree e (map_smul e)
+           exact ⟨fun h => smul_eq_zero.mp h⟩⟩)
     (fun n hn => hc.finrank_relCohomology hP hm hn) hn
 
 end Dimension

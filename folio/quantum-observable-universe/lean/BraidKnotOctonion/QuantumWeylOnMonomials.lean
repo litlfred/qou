@@ -61,7 +61,8 @@ noncomputable def Y (R : Type*) [CommRing R] (a b : ℕ) : Col R :=
 /-- Functions of a quantum `2 × 2` matrix: polynomials in `x₁₁, x₂₁` tensor those in `x₁₂, x₂₂`. -/
 abbrev V (R : Type*) [CommRing R] : Type _ := ((ℕ →₀ R) ⊗[R] (ℕ →₀ R)) ⊗[R] ((ℕ →₀ R) ⊗[R] (ℕ →₀ R))
 
-noncomputable instance : AddCommGroup (V R) := TensorProduct.addCommGroup
+noncomputable instance : AddCommGroup (V R) :=
+  inferInstanceAs (AddCommGroup (((ℕ →₀ R) ⊗[R] (ℕ →₀ R)) ⊗[R] ((ℕ →₀ R) ⊗[R] (ℕ →₀ R))))
 
 /-- The monomial `x₁₁^a x₂₁^b x₁₂^c x₂₂^d`. -/
 noncomputable def X (R : Type*) [CommRing R] (a b c d : ℕ) : V R :=

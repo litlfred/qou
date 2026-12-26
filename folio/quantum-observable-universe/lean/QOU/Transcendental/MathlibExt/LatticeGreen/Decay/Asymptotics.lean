@@ -38,7 +38,7 @@ theorem integral_sqrt_inv {d : ℕ} (hd : 3 ≤ d) {b : ℝ} (hb : 0 < b) :
     · rw [rpow_neg_one, div_eq_mul_inv]
   have hg : IntegrableOn g (Ioi 0) := by
     have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := (d : ℝ) / 2 - 1 - 1)
-      (by linarith) le_rfl hb
+      (by linarith) one_pos hb
     simpa [g] using this
   constructor
   · exact ((integrableOn_Ioi_comp_rpow_iff g (by norm_num : (-1 : ℝ) ≠ 0)).2 hg).congr_fun e

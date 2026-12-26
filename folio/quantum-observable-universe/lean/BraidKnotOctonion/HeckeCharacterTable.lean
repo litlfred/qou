@@ -95,7 +95,7 @@ theorem schurMap_injective : Function.Injective (schurMap (R := R) n) := by
     simp only [schurMap, Fintype.linearCombination_apply, mul_sum, mul_zero, mul_smul_comm] at h1
     rw [← h1]
     exact sum_congr rfl fun mu _ => by rw [altOf_eq, ← bsum_eq_ite]
-  have h2 := congrArg (MvPolynomial.coeff
+  have h2 := congrArg (fun p : MvPolynomial _ _ => p.coeff
     (Finsupp.equivFunOnFinite.symm (expo (n + 1) (partitionShape lam)))) h
   simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, MvPolynomial.coeff_zero,
     coeff_altOf (n + 1) _ _ (rowLen_eq_zero n lam)] at h2

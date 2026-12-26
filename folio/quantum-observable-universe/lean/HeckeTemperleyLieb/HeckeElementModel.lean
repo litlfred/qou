@@ -110,7 +110,7 @@ theorem iwahori_hom_ext {A : Type*} [Semiring A] [Algebra K A]
   have key : φ.comp (IwahoriHecke.mk K (Q q u) m) = ψ.comp (IwahoriHecke.mk K (Q q u) m) := by
     apply FreeAlgebra.hom_ext
     funext i
-    simpa only [AlgHom.comp_apply, IwahoriHecke.mk, IwahoriHecke.σ] using h i
+    simpa only [Function.comp_apply, AlgHom.comp_apply, IwahoriHecke.mk, IwahoriHecke.σ] using h i
   ext z
   obtain ⟨x, rfl⟩ := RingQuot.mkAlgHom_surjective K (QOU.Hecke.HeckeRel K (Q q u) m) z
   exact AlgHom.congr_fun key x

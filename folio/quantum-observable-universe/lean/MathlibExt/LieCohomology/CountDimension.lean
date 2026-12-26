@@ -87,8 +87,8 @@ theorem HasCount.finrank_invAlt [IsDomain R] [IsPrincipalIdealRing R] [Module.Fr
   have hi : Function.Injective i := fun x y hxy => by
     simpa [i] using congrFun hxy ⟨0, hd⟩
   have : Module.Finite R (invAlt R D A n F) := Module.Finite.of_injective i hi
-  have : NoZeroSMulDivisors R (invAlt R D A n F) :=
-    hi.noZeroSMulDivisors i (map_zero i) (map_smul i)
+  have : Module.IsTorsionFree R (invAlt R D A n F) :=
+    hi.moduleIsTorsionFree i (map_smul i)
   have : Module.Free R (invAlt R D A n F) := Module.free_of_finite_type_torsion_free'
   refine ⟨this, ‹_›, Nat.eq_of_mul_eq_mul_left hd ?_⟩
   have := g'.finrank_eq

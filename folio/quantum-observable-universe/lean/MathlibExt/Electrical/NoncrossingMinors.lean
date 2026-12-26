@@ -269,7 +269,7 @@ theorem exists_separating (hσ : Noncrossing σ) :
       ∀ τ, Noncrossing τ → ∑ p, k p * sgn τ p.1 p.2 = if τ = σ then 1 else 0 := by
   have wf : WellFounded fun τ σ : Setoid (Fin n) => width σ < width τ :=
     haveI : IsTrans (Setoid (Fin n)) fun τ σ => width σ < width τ := ⟨fun _ _ _ h1 h2 => h2.trans h1⟩
-    haveI : IsIrrefl (Setoid (Fin n)) fun τ σ => width σ < width τ := ⟨fun _ => lt_irrefl _⟩
+    haveI : Std.Irrefl (fun τ σ : Setoid (Fin n) => width σ < width τ) := ⟨fun _ => lt_irrefl _⟩
     Finite.wellFounded_of_trans_of_irrefl _
   revert hσ
   refine wf.induction (C := fun σ => Noncrossing σ → ∃ k : Finset (Fin n) × (Fin n → Fin n) → ℤ,

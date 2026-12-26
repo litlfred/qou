@@ -53,9 +53,7 @@ theorem abs_coeff_one_le (n : σ →₀ ℕ) : |(1 : MvPolynomial σ ℤ).coeff 
   · simp
   · have hnot : n ∉ (1 : MvPolynomial σ ℤ).support := by
       intro hm
-      have h0 : n ∈ ({0} : Finset (σ →₀ ℕ)) :=
-        support_monomial_subset (by simpa [← monomial_zero'] using hm)
-      exact hn (Finset.mem_singleton.mp h0)
+      exact hn (by simpa using hm)
     rw [notMem_support_iff.mp hnot]
     simp
 

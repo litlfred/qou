@@ -159,7 +159,7 @@ theorem exists_corestrict_eq_zero (hS : Directed (· ≤ ·) S) (hG : ⨆ i, S i
     refine (corestrict_π (Subgroup.inclusion hij) ((Rep.res (S j).subtype A)) n z).trans ?_
     rw [π_eq_zero_iff_exists]
     refine ⟨w', chainsMap_f_injective (S j).subtype_injective A n ?_⟩
-    rw [← d_chainsMap, hw, iCycles_cyclesMap, iCycles_cyclesMap]
+    rw [← d_chainsMap, hw]; erw [iCycles_cyclesMap, iCycles_cyclesMap]
     exact congrArg (fun φ => (φ.f n).hom (iCycles _ n z))
       (chainsMap_comp (A := (Rep.res (S i).subtype A))
         (B := (Rep.res (S j).subtype A)) (C := A)

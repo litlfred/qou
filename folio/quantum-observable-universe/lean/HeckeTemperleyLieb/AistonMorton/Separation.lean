@@ -104,7 +104,7 @@ theorem card_rows (r : ℕ) : #{x : Fin (n + 1) | rowF h x < r} = rowPrefix lam 
   · exact mem_coe.mpr (mem_range.mpr (mem_filter.mp (mem_coe.mp hx)).2)
   · have h3 := mem_range.mp (mem_coe.mp hk)
     simp [show k < n + 1 by omega, h3]
-  · simp
+  · simp [x.isLt]
   · have h3 := mem_range.mp (mem_coe.mp hk)
     simp [show k < n + 1 by omega]
 
@@ -305,7 +305,7 @@ theorem eq_transPerm (hlk : kap.transpose = lam) {w : Perm (Fin (n + 1))}
   refine Equiv.ext fun x => ext_cell hk ?_ ?_
   · rw [rowF_transPerm, rowF_apply_of_reduced h hk hlk hs hr]
   · have hs' : Separates (rowF hk) (rowF h) w⁻¹ := fun i j h1 h2 => by
-      have := hs (w⁻¹ i) (w⁻¹ j) h2 (by rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply, h1])
+      have := hs (w⁻¹ i) (w⁻¹ j) h2 (by simp only [Perm.inv_def, Equiv.apply_symm_apply]; first | exact h1 | rw [h1])
       exact w⁻¹.injective this
     have hr' : Reduced (rowF hk) (rowF h) w⁻¹ := ⟨hr.2, by rw [inv_inv]; exact hr.1⟩
     have h1 := rowF_apply_of_reduced hk h (by rw [← hlk, YoungDiagram.transpose_transpose]) hs' hr' (w x)

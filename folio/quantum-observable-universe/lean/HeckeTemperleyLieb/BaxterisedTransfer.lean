@@ -365,7 +365,7 @@ theorem transfer_commute (hτ : ∀ x y, τ (x * y) = τ (y * x)) (hP : IsFlip P
     rw [dQ]
     exact (add_le_add le_rfl dc).trans_lt (by decide)) H
   have := congrArg (atZero (k := k)) this
-  simpa only [map_mul, transfer_natural, sites_atZero, map_add, atZero_C, atZero_X, zero_add]
+  simpa only [Commute, SemiconjBy, map_mul, transfer_natural, sites_atZero, map_add, atZero_C, atZero_X, zero_add]
     using this
 
 /-- The cyclic shift commutes with every transfer matrix. -/
@@ -384,7 +384,7 @@ theorem transfer_commute_cyc (hτ : ∀ x y, τ (x * y) = τ (y * x)) (hP : IsFl
     rw [degree_X_add_C]
     exact (add_le_add le_rfl degree_C_le).trans_lt (by decide)) H
   have := congrArg (atZero (k := k)) this
-  simpa only [map_mul, transfer_natural, cyc_natural, sites_atZero, map_add, atZero_C, atZero_X,
+  simpa only [Commute, SemiconjBy, map_mul, transfer_natural, cyc_natural, sites_atZero, map_add, atZero_C, atZero_X,
     zero_add] using this
 
 end Generic

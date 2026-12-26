@@ -90,12 +90,12 @@ theorem specialise_Tw (w : Equiv.Perm (Fin (n + 1))) :
 /-- The group-element basis of `R[S_{n+1}]`, indexed through `w ↦ w⁻¹`. -/
 noncomputable def invBasis :
     Module.Basis (Equiv.Perm (Fin (n + 1))) R (MonoidAlgebra R (Equiv.Perm (Fin (n + 1)))) :=
-  (Finsupp.basisSingleOne).reindex (Equiv.inv _)
+  (MonoidAlgebra.basis _ R).reindex (Equiv.inv _)
 
 theorem invBasis_apply (w : Equiv.Perm (Fin (n + 1))) :
     invBasis R n w = MonoidAlgebra.of R _ w⁻¹ := by
   unfold invBasis
-  erw [Module.Basis.reindex_apply, Finsupp.coe_basisSingleOne]
+  erw [Module.Basis.reindex_apply, MonoidAlgebra.basis_apply]
   rfl
 
 theorem specialise_toLinearMap :

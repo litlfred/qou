@@ -81,7 +81,7 @@ theorem exists_surface {m : ℕ} {P : Fin m → MvPolynomial (Fin (m + 2)) ℂ} 
         have h3 := (he x _ ((e x).map_target h0)).2.2
         rw [(e x).right_inv h0] at h3
         exact h3.symm
-      rw [mfderiv, if_pos (hF x x (hx x)), ← fderiv_deriv, ← h3]
+      rw [mfderiv, if_pos (hF x x (hx x)), ← fderiv_apply_one_eq_deriv, ← h3]
       simp only [mfld_simps, fderivWithin_univ]
       rfl
     have h3 := hasDerivAt_pi.1 (hgd x _ hz).hasDerivAt

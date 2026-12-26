@@ -238,8 +238,8 @@ noncomputable def Series.eval : Series k O →ₐ[PowerSeries k] AtZero k O :=
 theorem Series.eval_map (f : O →ₐ[k] P) (x : Series k O) :
     Series.eval k P (Series.map k f x) = AtZero.map k f (Series.eval k O x) := by
   change PowerSeries.constantCoeff (PowerSeries.map (f : O →+* P) x) = f (PowerSeries.constantCoeff x)
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
+  exact congrArg f (PowerSeries.coeff_zero_eq_constantCoeff_apply x)
   rfl
 
 /-- **The undeformed product**: `O[[X]]` is a deformation of `O` over `k[[X]]`, for

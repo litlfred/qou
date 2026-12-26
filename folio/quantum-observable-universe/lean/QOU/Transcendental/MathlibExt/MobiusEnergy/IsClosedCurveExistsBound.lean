@@ -55,7 +55,7 @@ theorem exists_bound : ∃ C, ∀ t s, |integrand p γ t s| ≤ C := by
   have hper : Function.Periodic (fun t => ‖deriv γ t‖) p := fun t => by simp only [h.periodic_deriv t]
   obtain ⟨V, hV, hV'⟩ := exists_bound_of_periodic h.pos h.contDiff_speed.continuous hper
   obtain ⟨W, hW, hW'⟩ := exists_bound_of_periodic h.pos
-    (h.contDiff_speed.continuous.inv₀ fun t => (h.speed_pos t).ne') (fun t => by rw [h.periodic_deriv])
+    (h.contDiff_speed.continuous.fun_inv₀ fun t => (h.speed_pos t).ne') (fun t => by rw [h.periodic_deriv])
   have hm (x : ℝ) : W⁻¹ ≤ ‖deriv γ x‖ := inv_le_of_inv_le₀ (h.speed_pos x) ((le_abs_self _).trans (hW' x))
   have hVb (x : ℝ) : ‖deriv γ x‖ ≤ V := (le_abs_self _).trans (hV' x)
   have hl := ((strictMono_of_hasDerivAt_pos h.arc.hasDeriv h.arc.speed).pos_of_map_add h.arc.per h.arc.pos)

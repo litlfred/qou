@@ -25,7 +25,7 @@ theorem hasDerivAt_rayInt_base (hb : (I * b ^ 3).re < 0) (z s : ℝ) :
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ))) (𝕜 := ℝ) (x₀ := s)
     (F := fun x (v : ℝ) => rayFn b 0 (-(I * x)) z v)
     (F' := fun x (v : ℝ) => rayFn b 2 (-(I * x)) z v + z * rayFn b 0 (-(I * x)) z v)
-    (bound := fun v => (1 + |z|) * K * Real.exp (-1 * v)) one_pos
+    (bound := fun v => (1 + |z|) * K * Real.exp (-1 * v)) (Metric.ball_mem_nhds s one_pos)
     (Eventually.of_forall fun x => (continuous_rayFn b 0 _ z).aestronglyMeasurable) (integrableOn_ray hb (by omega) _ z)
     ((continuous_rayFn b 2 _ z).add (continuous_const.mul (continuous_rayFn b 0 _ z))).aestronglyMeasurable ?_ (integrable_expDecay _)
     (Eventually.of_forall fun v x _ => hasDerivAt_rayFn_base b z x v)

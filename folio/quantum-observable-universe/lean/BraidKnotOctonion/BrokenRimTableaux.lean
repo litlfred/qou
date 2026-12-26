@@ -226,7 +226,7 @@ theorem linearIndependent_ratSchur (S : Finset (Fin N → ℤ)) (hS : ∀ γ ∈
     rw [sum_congr rfl h2, ← mul_sum] at h6
     exact (Units.mul_right_eq_zero _).mp h6
   intro γ hγ
-  have h2 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (coord e γ))) h1
+  have h2 := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.equivFunOnFinite.symm (coord e γ))) h1
   rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero, sum_eq_single γ] at h2
   · rwa [MvPolynomial.coeff_C_mul, coeff_alt _ _ (coord_strictMono (he γ hγ) (hS γ hγ))
       (coord_strictMono (he γ hγ) (hS γ hγ)), if_pos rfl, mul_one] at h2

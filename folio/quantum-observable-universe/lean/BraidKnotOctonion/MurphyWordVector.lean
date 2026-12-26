@@ -353,7 +353,7 @@ theorem rowLens_getD (μ : YoungDiagram) (i : ℕ) : μ.rowLens.getD i 0 = μ.ro
     exact h (YoungDiagram.mem_iff_lt_colLen.1 this)
 
 theorem rowLens_pairwise (μ : YoungDiagram) : μ.rowLens.Pairwise (· ≥ ·) :=
-  μ.rowLens_sorted
+  μ.rowLens_sorted.pairwise
 
 variable {K q}
 

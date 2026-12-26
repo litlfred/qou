@@ -33,7 +33,7 @@ theorem pTr_ampR_comm {J : Type*} [Fintype J] (f : Op R (J × ι)) (u : Op R ι)
     intro x
     rw [mul_single_apply, Fintype.sum_prod_type, Finset.sum_eq_single b]
     · refine Finset.sum_congr rfl fun y _ => ?_
-      rw [ampR_single, mapDomain_apply (f := fun x : ι => (b, x)) (fun _ _ h => (Prod.mk.inj h).2)]
+      rw [ampR_single, mapDomain_apply_of_injective (f := fun x : ι => (b, x)) (fun _ _ h => (Prod.mk.inj h).2)]
     · intro c _ hc
       refine Finset.sum_eq_zero fun y _ => ?_
       rw [ampR_single, mapDomain_notin_range, mul_zero]
@@ -44,7 +44,7 @@ theorem pTr_ampR_comm {J : Type*} [Fintype J] (f : Op R (J × ι)) (u : Op R ι)
     intro x
     rw [mul_single_apply, Fintype.sum_prod_type, Finset.sum_eq_single a]
     · refine Finset.sum_congr rfl fun y _ => ?_
-      rw [ampR_single, mapDomain_apply (f := fun x : ι => (a, x)) (fun _ _ h => (Prod.mk.inj h).2)]
+      rw [ampR_single, mapDomain_apply_of_injective (f := fun x : ι => (a, x)) (fun _ _ h => (Prod.mk.inj h).2)]
     · intro c _ hc
       refine Finset.sum_eq_zero fun y _ => ?_
       rw [ampR_single, mapDomain_notin_range, zero_mul]
