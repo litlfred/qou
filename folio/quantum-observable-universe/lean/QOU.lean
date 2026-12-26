@@ -1214,6 +1214,7 @@ import MathlibExt.KashaevJones.Tensor
 import MathlibExt.KashaevJones.Twisted
 import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
+import MathlibExt.LabelledCrossings
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LaurentCokernel
@@ -3818,6 +3819,7 @@ import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
 import QOU.MassTheory.ProtonStrandRigidity
+import QOU.MassTheory.ProtonThreeColours
 import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
