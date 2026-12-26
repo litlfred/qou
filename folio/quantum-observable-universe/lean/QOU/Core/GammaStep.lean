@@ -497,7 +497,7 @@ def unitTower (s : ℕ → ℚ) : AdicCut ℚ where
   ideal _ := ⊤
   ideal_anti _ _ _ := le_rfl
   stage := s
-  compat _ := Submodule.mem_top
+  compat _ := trivial
 
 theorem gaussBounded_of_pos {x : ℚ} {p q : ℕ} (hx : 0 < x) (hq : 0 < q)
     (hqx : (q : ℚ) * x = p) : ∃ C B, GaussBounded x p q B C :=
