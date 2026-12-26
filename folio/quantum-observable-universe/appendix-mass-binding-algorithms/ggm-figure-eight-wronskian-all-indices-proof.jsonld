@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ggm-figure-eight-wronskian-all-indices",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ggm-figure-eight-wronskian-all-indices",
+  "kind": "proof",
+  "title": "Proof: the $4_1$ Wronskian for every integer index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
+  ],
+  "text": "ggm-figure-eight-wronskian-all-indices-proof.md",
+  "provenance": "authored"
+}
