@@ -110,6 +110,7 @@ with mp.workdps(max(70, mp.mp.dps)):
 # value 1.10997859303152… was computed on the AME-2020 Q_β (0.78233341 MeV) and
 # moves by dq*/dQ_β · ΔQ_β ≈ -0.539 × 1.49e-7 ≈ -8.05e-8 under the dataset switch,
 # which is a Q_β-dataset move, not a ladder effect. Re-pinned 2026-12-19.
+# reference-literal-intentional: this is the decay-sector point q*, a committed reference for the re-pin check, not q0.
 QSTAR_COMMITTED = mp.mpf("1.109978512558623839574375")
 DQ_DQBETA_COMMITTED = mp.mpf("-0.5389652")
 
