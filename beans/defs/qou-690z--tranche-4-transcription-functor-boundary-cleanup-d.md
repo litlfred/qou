@@ -14,3 +14,6 @@ parent: qou-dq3c
 ---
 
 Pull back pre-fibre algebraic theorems currently typed in T3 (293 R-Mod/LinearMap files) or T4 (1,057 Matrix/Field files) to V1 (k, δ), V2 (k_q), or T2 (D_R), isolating the transcription fibre functor τ strictly to module rank n = rank_R τ(V_0) (N46), post-τ module trace tr_R (N14, N33), symmetric module flip & modular clock U_* = E^{-T}E, maximal torus R-points, and Λ^{even} R^5 state counting; lock gains with scripts/pre-transcription-audit.py --shrink.
+
+## 2026-12-26 claim: T3-only rows
+Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator-confirmed). Scope: T3-only (Module/LinearMap/TensorProduct) rows of docs/audits/pre-transcription-baseline.json, generic parts to MathlibExt; no [Field binder edits in base-ring shard files; avoids Burau rows (PR 19519) and PR 19498 rows.
