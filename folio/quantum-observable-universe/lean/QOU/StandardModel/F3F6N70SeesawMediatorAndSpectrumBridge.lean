@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -17,7 +18,7 @@ unifying the remaining high-scale `d = 5` seesaw mediator & neutrino-spectrum br
 `F3`, `F6`, and `N70`:
 
 1. **Exact `N70` Bring Contraction-Disk Pole Ceiling & Unique `d = 5` Mediator Rung `k = 15` (`§1`):**
-   On the proton-pinned bracket `1106 / 1000 ≤ q ≤ 1109979 / 1000000` (`q * qi = 1`):
+   On the exact window `W15`, `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (`r₁₆ < q < r₁₅`, `q * qi = 1`):
    - Proves exact finite pole-positivity ceiling `0 < D_k(q) ↔ k ≤ 15` for Bring's resolvent
      denominator `D_k(q) = 1 - (q - q⁻¹) q^k` (`D_{14} > 0`, `D_{15} > 0`, `D_{16} < 0`),
    - **Unique Mediator-Rung Theorem:** `(14 < k ∧ 0 < D_k(q)) ↔ k = 15`!
@@ -252,73 +253,27 @@ private lemma pow_mono_exp_of_gt_one {q : R} (hq1 : 1 < q) {m n : ℕ} (hmn : m 
     nlinarith only [hm, hk]
 
 /-- **Theorem 4 (`n70_bring_pole_ceiling_at_15`):**
-On the proton-pinned bracket `1106 / 1000 ≤ q ≤ 1109979 / 1000000` (cleared:
-`1106 ≤ 1000 * q` and `1000000 * q ≤ 1109979`, `q * qi = 1`):
+On the exact window `W15`, `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently `r₁₆ < q < r₁₅`,
+`r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`), with `1 < q` and `q * qi = 1`:
 1. `0 < bringDenom q qi 14` and `0 < bringDenom q qi 15` (pole-safe inside the `N70` disk),
 2. `bringDenom q qi 16 < 0` (pole crossed at `n = 16`),
-3. Complete classification for EVERY `k : ℕ`: `0 < bringDenom q qi k ↔ k ≤ 15`! -/
-theorem n70_bring_pole_ceiling_at_15 {q qi : R} (hq : q * qi = 1)
-    (hlo : (1106 : R) ≤ 1000 * q) (hhi : (1000000 : R) * q ≤ 1109979) :
+3. Complete classification for EVERY `k : ℕ`: `0 < bringDenom q qi k ↔ k ≤ 15`.
+The window is an iff in `q`: the conclusion holds on all of `W15` and fails outside it. -/
+theorem n70_bring_pole_ceiling_at_15 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     0 < bringDenom q qi 14 ∧
     0 < bringDenom q qi 15 ∧
     bringDenom q qi 16 < 0 ∧
     (∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15) := by
-  have hq1 : 1 < q := by linarith only [hlo]
   have hq0 : 0 < q := by linarith only [hq1]
-  have hq2 : 1 < q ^ 2 := pow_gt_one hq1 2 (by norm_num)
-  have h1e6 : (0 : R) < 1000000 := by norm_num
-  -- Upper certificate for D_15 > 0: 1000000^16 * (q^2 - 1) * q^14 < 1000000^16
   have hD15 : 0 < bringDenom q qi 15 := by
     rw [bringDenom_cleared_form hq 14]
-    have hq_le : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 :=
-      pow_mono_le (by linarith only [hq0]) hhi 14
-    have hq2_le : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_mono_le (by linarith only [hq0]) hhi 2
-    have hdiff_le : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤ (1109979 : R) ^ 2 - 1000000 ^ 2 := by
-      linarith only [hq2_le]
-    have hdiff_nn : 0 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      have hf : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 = 1000000 ^ 2 * (q ^ 2 - 1) := by ring
-      rw [hf]; exact mul_nonneg (by norm_num) (by linarith only [hq2])
-    have hpow_nn : 0 ≤ (1000000 * q) ^ 14 := le_of_lt (pow_pos_of_pos (mul_pos h1e6 hq0) 14)
-    have hprod_le :
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 ≤
-          ((1109979 : R) ^ 2 - 1000000 ^ 2) * 1109979 ^ 14 :=
-      mul_le_mul hdiff_le hq_le hpow_nn (by norm_num)
-    have hnum : ((1109979 : R) ^ 2 - 1000000 ^ 2) * 1109979 ^ 14 < (1000000 : R) ^ 16 := by
-      norm_num
-    have hscale :
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 =
-          (1000000 : R) ^ 16 * ((q ^ 2 - 1) * q ^ 14) := by ring
-    have hstrict : (1000000 : R) ^ 16 * ((q ^ 2 - 1) * q ^ 14) < (1000000 : R) ^ 16 := by
-      linarith only [hprod_le, hnum, hscale]
-    have hpos16 : (0 : R) < (1000000 : R) ^ 16 := by norm_num
-    have hdiff_pos : 0 < (1000000 : R) ^ 16 * (1 - (q ^ 2 - 1) * q ^ 14) := by
-      linarith only [hstrict]
-    exact pos_of_mul_pos_left hpos16 hdiff_pos
-  -- Lower certificate for D_16 < 0: 1000^17 < (1000^2 q^2 - 1000^2) * (1000 q)^15
+    have e : (q ^ 2 - 1) * q ^ 14 = q ^ 14 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith only [hw15]
   have hD16 : bringDenom q qi 16 < 0 := by
     rw [bringDenom_cleared_form hq 15]
-    have hq_ge : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 :=
-      pow_mono_le (by norm_num) hlo 15
-    have hq2_ge : (1106 : R) ^ 2 ≤ (1000 * q) ^ 2 :=
-      pow_mono_le (by norm_num) hlo 2
-    have hdiff_ge : (1106 : R) ^ 2 - 1000 ^ 2 ≤ (1000 * q) ^ 2 - (1000 : R) ^ 2 := by
-      linarith only [hq2_ge]
-    have hprod_ge :
-        ((1106 : R) ^ 2 - 1000 ^ 2) * 1106 ^ 15 ≤
-          ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1000 * q) ^ 15 :=
-      mul_le_mul hdiff_ge hq_ge (by norm_num) (by linarith only [hdiff_ge, (by norm_num : (0 : R) ≤ 1106 ^ 2 - 1000 ^ 2)])
-    have hnum : (1000 : R) ^ 17 < ((1106 : R) ^ 2 - 1000 ^ 2) * 1106 ^ 15 := by norm_num
-    have hscale :
-        ((1000 * q) ^ 2 - (1000 : R) ^ 2) * (1000 * q) ^ 15 =
-          (1000 : R) ^ 17 * ((q ^ 2 - 1) * q ^ 15) := by ring
-    have hstrict : (1000 : R) ^ 17 < (1000 : R) ^ 17 * ((q ^ 2 - 1) * q ^ 15) := by
-      linarith only [hprod_ge, hnum, hscale]
-    have hpos17 : (0 : R) < (1000 : R) ^ 17 := by norm_num
-    have hneg_pos : 0 < (1000 : R) ^ 17 * ((q ^ 2 - 1) * q ^ 15 - 1) := by
-      linarith only [hstrict]
-    have hgt : 0 < (q ^ 2 - 1) * q ^ 15 - 1 := pos_of_mul_pos_left hpos17 hneg_pos
-    linarith only [hgt]
+    have e : (q ^ 2 - 1) * q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith only [hw16]
   -- Monotonicity of bringDenom q qi k in k
   have hqi_pos : 0 < qi := pos_of_mul_pos_left hq0 (by linarith only [hq])
   have hqi_lt1 : qi < 1 := by
@@ -347,13 +302,14 @@ theorem n70_bring_pole_ceiling_at_15 {q qi : R} (hq : q * qi = 1)
   exact ⟨hD14, hD15, hD16, hiff⟩
 
 /-- **Theorem 5 (`n70_f2_f6_unique_mediator_rung_15`):**
-On the proton-pinned bracket `1106 / 1000 ≤ q ≤ 1109979 / 1000000`, `k_med = 15` is the **UNIQUE**
-natural number rung strictly above `F2`'s maximal even rung `k_R = 14` that remains inside `N70`'s
-Bring contraction disk: `(14 < k ∧ 0 < bringDenom q qi k) ↔ k = 15`. -/
-theorem n70_f2_f6_unique_mediator_rung_15 {q qi : R} (hq : q * qi = 1)
-    (hlo : (1106 : R) ≤ 1000 * q) (hhi : (1000000 : R) * q ≤ 1109979) (k : ℕ) :
+On the exact window `W15` (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`, i.e. `r₁₆ < q < r₁₅`),
+`k_med = 15` is the **UNIQUE** natural number rung strictly above `F2`'s maximal even rung
+`k_R = 14` that remains inside `N70`'s Bring contraction disk:
+`(14 < k ∧ 0 < bringDenom q qi k) ↔ k = 15`. Above `r₁₅` no such rung exists (knife edge). -/
+theorem n70_f2_f6_unique_mediator_rung_15 {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) (k : ℕ) :
     (14 < k ∧ 0 < bringDenom q qi k) ↔ k = 15 := by
-  have hceil := (n70_bring_pole_ceiling_at_15 hq hlo hhi).2.2.2 k
+  have hceil := (n70_bring_pole_ceiling_at_15 hq hq1 hw15 hw16).2.2.2 k
   rw [hceil]
   omega
 
@@ -546,7 +502,11 @@ conditional across `F3`, `F6`, and `N70` is:
 - `N70`/`F2`/`F6`: the dynamical identification placing the heavy UV mediator at the maximal
   pole-safe Bring rung `k_med = 15` (`Λ_15`) with `O(1)` Wilson coefficient `c_5` and Dirac
   Yukawa mass `m_D`,
-- `F3`: the normalized bidoublet readout premise selecting `k = -1` (`r_inv = 16 h² / [2]_q² = m₂/m₃`). -/
+- `F3`: the normalized bidoublet readout premise selecting `k = -1` (`r_inv = 16 h² / [2]_q² = m₂/m₃`).
+The window fields are exact: `hw16` is `q > r₁₆` and `hh_window` is `31 h² < 4`
+(`31 q⁴ - 66 q² + 31 < 0`, `q < 1.1956…`). The field `hkMed_n70_safe` together with
+`14 < kMed` can only be met when also `q < r₁₅`, so the premise is non-empty only on `W15`
+(knife edge: whether a numerical `q` lies below `r₁₅` is a probe fact). -/
 structure F3F6N70SeesawMediatorPremise (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where
   q : R
@@ -563,8 +523,9 @@ structure F3F6N70SeesawMediatorPremise (R : Type*) [CommRing R] [LinearOrder R]
   u2 : R
   u3 : R
   hq : q * qi = 1
-  hlo : (1106 : R) ≤ 1000 * q
-  hhi : (1000000 : R) * q ≤ 1109979
+  hq1 : 1 < q
+  hw16 : 1 < q ^ 15 * (q ^ 2 - 1)
+  hh_window : 31 * q ^ 4 - 66 * q ^ 2 + 31 < 0
   hMZ : 0 < MZ
   hlam : ∀ k : ℕ, (q ^ 2 - 1) ^ k * lam k = MZ
   hkMed_above_14 : 14 < kMed
@@ -586,7 +547,7 @@ Under `F3F6N70SeesawMediatorPremise`, simultaneously certifies:
 1. Unique mediator rung `P.kMed = 15`,
 2. Strict Sweedler ladder ordering `0 < P.lam 13 < P.lam 14 < P.lam 15`,
 3. Strict Davidson–Ibarra clearance `P.mDI < P.lam 13`,
-4. Strict `F3` ratio bound `0 < P.rInv < 1/2` (proved unconditionally from the proton bracket!),
+4. Strict `F3` ratio bound `0 < P.rInv < 1/2` (from the exact window field `31 h² < 4`),
 5. Strict NO < IO cosmic mass-sum separation `P.m2NO + P.mAtm < P.m1IO + P.mAtm` and
    NO Majorana envelope bound `P.u2 * P.m2NO + P.u3 * P.mAtm < P.m2NO + P.mAtm`. -/
 theorem f3_f6_n70_conditional_seesaw_closure_capstone {R : Type*} [CommRing R] [LinearOrder R]
@@ -599,22 +560,32 @@ theorem f3_f6_n70_conditional_seesaw_closure_capstone {R : Type*} [CommRing R] [
     2 * P.rInv < 1 ∧
     P.m2NO + P.mAtm < P.m1IO + P.mAtm ∧
     P.u2 * P.m2NO + P.u3 * P.mAtm < P.m2NO + P.mAtm := by
-  have hk15 : P.kMed = 15 :=
-    (n70_f2_f6_unique_mediator_rung_15 P.hq P.hlo P.hhi P.kMed).mp
-      ⟨P.hkMed_above_14, P.hkMed_n70_safe⟩
-  have hq1 : 1 < P.q := by linarith only [P.hlo]
+  have hq1 : 1 < P.q := P.hq1
   have hq0 : 0 < P.q := by linarith only [hq1]
+  have hk15 : P.kMed = 15 := by
+    have hD16 : bringDenom P.q P.qi 16 < 0 := by
+      rw [bringDenom_cleared_form P.hq 15]
+      have e : (P.q ^ 2 - 1) * P.q ^ 15 = P.q ^ 15 * (P.q ^ 2 - 1) := by ring
+      rw [e]; linarith only [P.hw16]
+    have hle : P.kMed ≤ 15 := by
+      rcases le_or_gt P.kMed 15 with h | h
+      · exact h
+      · have hqi_pos : 0 < P.qi := pos_of_mul_pos_left hq0 (by linarith only [P.hq])
+        have hqi_lt1 : P.qi < 1 := by
+          have : 1 * P.qi < P.q * P.qi := mul_lt_mul_of_pos_right hq1 hqi_pos
+          linarith only [this, P.hq]
+        have hp : P.q ^ 16 ≤ P.q ^ P.kMed := pow_mono_exp_of_gt_one hq1 (by omega)
+        have hm : (P.q - P.qi) * P.q ^ 16 ≤ (P.q - P.qi) * P.q ^ P.kMed :=
+          mul_le_mul_of_nonneg_left hp (by linarith only [hq1, hqi_lt1])
+        have hsafe := P.hkMed_n70_safe
+        unfold bringDenom at hsafe hD16
+        linarith only [hm, hsafe, hD16]
+    have := P.hkMed_above_14
+    omega
   have hq2_gt : 1 < P.q ^ 2 := pow_gt_one hq1 2 (by norm_num)
   have hw0 : 0 < P.q ^ 2 - 1 := by linarith only [hq2_gt]
   have hw1 : P.q ^ 2 - 1 < 1 := by
-    have hq_le : (1000000 * P.q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_mono_le (by linarith only [hq0]) P.hhi 2
-    have hnum : (1109979 : R) ^ 2 < 2 * (1000000 : R) ^ 2 := by norm_num
-    have hsc : (1000000 * P.q) ^ 2 = (1000000 : R) ^ 2 * P.q ^ 2 := by ring
-    have hpos : (0 : R) < (1000000 : R) ^ 2 := by norm_num
-    have hdiff : 0 < (1000000 : R) ^ 2 * (2 - P.q ^ 2) := by linarith only [hq_le, hnum, hsc]
-    have h2 : 0 < 2 - P.q ^ 2 := pos_of_mul_pos_left hpos hdiff
-    linarith only [h2]
+    nlinarith only [P.hh_window, hq2_gt, sq_nonneg (P.q ^ 2 - 2)]
   have hlad := sweedler_ladder_strict_monotonicity_and_di_window
     (c5 := P.lam 13 * P.lam 15) (vR := 1) (mDI := P.mDI) P.lam hw0 hw1 P.hMZ P.hlam
     (pos_of_mul_pos_left (pow_pos_of_pos hw0 15) (by rw [P.hlam 15]; exact P.hMZ))
@@ -633,36 +604,17 @@ theorem f3_f6_n70_conditional_seesaw_closure_capstone {R : Type*} [CommRing R] [
     have := mul_pos hh_pos hh_pos
     have heq : skeinH P.q P.qi ^ 2 = skeinH P.q P.qi * skeinH P.q P.qi := by ring
     linarith only [this, heq]
-  -- h^2 = (q - qi)^2 = q^2 - 2 + qi^2 < q^2 - 1 (since qi^2 < 1), and q^2 < 1.25 implies 31 h^2 < 4
-  -- Actually (1.11)^2 - 2 + (1/1.106)^2 < 1.2321 - 2 + 0.818 = 0.0501 < 4/31 = 0.129!
-  -- Even simpler: q * h = q^2 - 1 < 0.24 (since 1109979^2 < 1.24 * 1000000^2), and q > 1 => h < 0.24 => 31 h^2 < 31 * 0.0576 = 1.7856 < 4!
+  -- `q² (31 h² - 4) = 31 q⁴ - 66 q² + 31` (using `q qi = 1`), so the window field gives `31 h² < 4`.
   have hh2_lt : 31 * skeinH P.q P.qi ^ 2 < 4 := by
-    have hq_le : (1000000 * P.q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_mono_le (by linarith only [hq0]) P.hhi 2
-    have hnum : (1109979 : R) ^ 2 < (1240000000000 : R) := by norm_num
-    have hsc : (1000000 * P.q) ^ 2 = (1000000000000 : R) * P.q ^ 2 := by ring
-    have hq2_lt_124 : 100 * P.q ^ 2 < 124 := by
-      have hpos : (0 : R) < 10000000000 := by norm_num
-      have hd : 0 < (10000000000 : R) * (124 - 100 * P.q ^ 2) := by linarith only [hq_le, hnum, hsc]
-      have h2 := pos_of_mul_pos_left hpos hd
-      linarith only [h2]
-    have hqh : P.q * skeinH P.q P.qi = P.q ^ 2 - 1 := by
+    have hid : P.q ^ 2 * (31 * skeinH P.q P.qi ^ 2 - 4) = 31 * P.q ^ 4 - 66 * P.q ^ 2 + 31 := by
       unfold skeinH
-      calc
-        P.q * (P.q - P.qi) = P.q ^ 2 - P.q * P.qi := by ring
-        _ = P.q ^ 2 - 1 := by rw [P.hq]
-    have h100h : 100 * skeinH P.q P.qi < 24 := by
-      have hlt1 : 100 * skeinH P.q P.qi < 100 * (P.q * skeinH P.q P.qi) := by
-        have : skeinH P.q P.qi < P.q * skeinH P.q P.qi := by nlinarith only [hq1, hh_pos]
-        linarith only [this]
-      linarith only [hlt1, hqh, hq2_lt_124]
-    have h10000h2 : 10000 * skeinH P.q P.qi ^ 2 < 576 := by
-      have hsq : (100 * skeinH P.q P.qi) ^ 2 < (24 : R) ^ 2 := by
-        nlinarith only [h100h, hh_pos]
-      have hexp : (100 * skeinH P.q P.qi) ^ 2 = 10000 * skeinH P.q P.qi ^ 2 := by ring
-      have h24 : (24 : R) ^ 2 = 576 := by norm_num
-      linarith only [hsq, hexp, h24]
-    linarith only [h10000h2]
+      linear_combination (-62 * P.q ^ 2 + 31 * P.q * P.qi + 31) * P.hq
+    have hq2pos : 0 < P.q ^ 2 := by linarith only [hq2_gt]
+    have hneg : P.q ^ 2 * (31 * skeinH P.q P.qi ^ 2 - 4) < 0 := by
+      rw [hid]; exact P.hh_window
+    rcases le_or_gt 0 (31 * skeinH P.q P.qi ^ 2 - 4) with hge | hlt
+    · have := mul_nonneg (le_of_lt hq2pos) hge; linarith only [this, hneg]
+    · linarith only [hlt]
   have hrf := f3_r_inv_half_bound_from_h_sq P.hq hh2_pos hh2_lt P.hrInv_eq
   have hspec := f3_no_vs_io_spectrum_ordering_and_majorana_envelopes
     hrf.1 hrf.2.1 P.hmAtm P.hm2NO P.hm1IO P.hm2Sq P.hm1Sq P.hu1 P.hu2 P.hu3 P.hunit
