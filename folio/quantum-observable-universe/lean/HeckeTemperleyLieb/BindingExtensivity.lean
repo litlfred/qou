@@ -5,13 +5,22 @@ The `Delta_bind` arc ended on a refutation and a replacement, and both are
 statements about **growth class**, not about nuclear data. This file proves them
 with no data in it.
 
-The closed form derived in `computations/qbeta/qbeta_bond_factors_derived_probe.py`
-makes the Markov trace of the atom word a **product** along the chain:
+The closed form in `computations/qbeta/qbeta_bond_factors_derived_probe.py`
+was derived on the superseded **grouped** intra-nucleon word σ₀³σ₁⁻³. On that
+word it writes the Markov trace as a **product** along the chain:
 
 ```
 tr_M(beta_free) = t_p^Z . t_n^N
 tr_M(beta_atom) = t_p^Z . t_n^N . b_pp^(Z-1) . b_pn . b_nn^(N-1)
 ```
+
+This product form does **not** reproduce the atom traces on the paper's
+Borromean intra-nucleon word (σ₀σ₁⁻¹)³: against the ²H, ³H, ³He and ⁴He traces
+it misses by 12–43 %, and the probe's witness records that check as failed
+(owner rulings 2026-12-15 and 2026-12-25, bean `qou-gq09`). The theorems below
+do not depend on it: they take the product shape, a base `t > 1` and positive
+bond energies as hypotheses, and prove the growth-class separation for any such
+data. The numbers quoted under "measurement" are grouped-word values.
 
 Binding energy is **extensive** — a sum over bonds, so `Theta(A)` in the nucleon
 count. Two consequences, and they are the whole argument:
