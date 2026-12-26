@@ -34,7 +34,7 @@ binding $T_{nn}$ and anti-binding $T_{pp}$ contributions.
 
 **The exhaustive sweep below refutes this heuristic.**
 
-**What the exhaustive sweep found**
+**Result of the exhaustive sweep**
 
 $\Phi_q$ was evaluated over **every** $\binom{A}{Z}$ arrangement for
 each $(Z, N)$ with $Z \leq N$ and $A \leq 16$, at the experimental
@@ -50,7 +50,7 @@ arrangement head-pack rather than tail-pack.  Full tallies and the
 proved counterexample are in
 [the proposition](#prop:ground-state-ordering).
 
-**Why the heuristic failed**
+**Failure of the heuristic**
 
 The transfer factors are $T(d) = S + d\,\mathbf{1}$ for a single fixed
 matrix $S$, so they all **commute**: the chain product at a position

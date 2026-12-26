@@ -1,21 +1,20 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:qvalue-observation-table-data",
-  title: "Predicted vs observed $\\beta^-$ $Q$-values, $q$-weighted method ($z = q^{1/2}/(q+1)$)",
+  title: "Predicted vs observed $\\beta^-$ $Q$-values at $z = q^3/(q^2+1)$",
   uses: ["rem:qvalue-observation"],
   tags: ["extracted-table"],
+  computation: { engine: "mpmath", script: "computations/spectral_decomposition_qvalue_d.py", witness: "computations/spectral-decomposition-qvalue-d.witness.json", status: "verified" },
   authorNotes: [
     {
-      kind: "caveat",
-      date: "2026-11-20",
+      kind: "note",
+      date: "2026-12-26",
       body:
-        "Every row is a convention-C output of the q-weighted method in " +
-        "`computations/_deprecated/qvalue-representation-theory.py`, as the referring block " +
-        "`rem:qvalue-observation` already states. The `F_shell` column carries that file's " +
-        "hard-coded constants (0.590 is `F_deg2 = 0.5904`), which are not computed there. The " +
-        "q-weighted stage has no convention-D producer. The convention-D bare and combined " +
-        "figures are in `computations/spectral-decomposition-qvalue-d.witness.json`. " +
-        "The title was relabelled to say so (bean qou-wlnx).",
+        "Rows read from `computations/spectral-decomposition-qvalue-d.witness.json`. " +
+        "The convention-C q-weighted table this replaces is in fsh-guts at " +
+        "`retired-blocks/observations/` (owner card 2026-12-26: 'A: show convention D, bin C'; bean qou-t0fc). " +
+        "For 60Co and 137Cs the experimental column is the total decay Q-value (mass difference), " +
+        "not the endpoint of the main beta branch (0.31817 and 0.51400 MeV) that the earlier table printed.",
     },
   ],
 });

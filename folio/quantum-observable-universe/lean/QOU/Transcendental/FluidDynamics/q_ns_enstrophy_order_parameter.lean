@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.ChebyshevSeq
 import QOU.Transcendental.FluidDynamics.q_ns_wellposedness
 import QOU.Transcendental.FluidDynamics.q_ns_wellposedness.CanonicalQNsWellposedness
 
@@ -90,51 +91,13 @@ Archimedean step: T3 `junkAmp_hasDerivAt`. The remaining 13 statement(s) of this
 namespace QOU.FluidDynamics.EnstrophyOrderParameter
 
 open Filter Topology Set
-open QOU.QInteger
+open QOU.QInteger MathlibExt.ChebyshevSeq
 
 /-! ### Step 1: the balanced quantum integer is monotone in `q` -/
-
-/-- The Chebyshev sequence `U_{n-1}(s/2)`: `u₀ = 0`, `u₁ = 1`,
-    `u_{n+2} = s·u_{n+1} − u_n`.  Defined over any commutative ring. -/
-def chebU {K : Type*} [CommRing K] (s : K) : ℕ → K
-  | 0 => 0
-  | 1 => 1
-  | (n + 2) => s * chebU s (n + 1) - chebU s n
 
 section Ordered
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- For `s ≥ 2` the Chebyshev sequence is nonnegative and nondecreasing. -/
-theorem chebU_nonneg_mono {s : K} (hs : 2 ≤ s) :
-    ∀ n, 0 ≤ chebU s n ∧ chebU s n ≤ chebU s (n + 1) := by
-  intro n
-  induction n with
-  | zero => simp [chebU]
-  | succ n ih =>
-    obtain ⟨h0, h1⟩ := ih
-    refine ⟨le_trans h0 h1, ?_⟩
-    show chebU s (n + 1) ≤ s * chebU s (n + 1) - chebU s n
-    have hu : 0 ≤ chebU s (n + 1) := le_trans h0 h1
-    nlinarith [mul_nonneg (sub_nonneg.mpr hs) hu]
-
-/-- For `2 ≤ s ≤ t`, the difference `U(t) − U(s)` is nonnegative and
-    nondecreasing in `n`; in particular `U_n(s) ≤ U_n(t)`. -/
-theorem chebU_mono_param {s t : K} (hs : 2 ≤ s) (hst : s ≤ t) :
-    ∀ n, 0 ≤ chebU t n - chebU s n ∧
-      chebU t n - chebU s n ≤ chebU t (n + 1) - chebU s (n + 1) := by
-  intro n
-  induction n with
-  | zero => simp [chebU]
-  | succ n ih =>
-    obtain ⟨h0, h1⟩ := ih
-    refine ⟨le_trans h0 h1, ?_⟩
-    show chebU t (n + 1) - chebU s (n + 1) ≤
-      (t * chebU t (n + 1) - chebU t n) - (s * chebU s (n + 1) - chebU s n)
-    have hu : 0 ≤ chebU s (n + 1) := (chebU_nonneg_mono hs (n + 1)).1
-    have hw : 0 ≤ chebU t (n + 1) - chebU s (n + 1) := le_trans h0 h1
-    have ht2 : 0 ≤ t - 2 := by linarith
-    nlinarith [mul_nonneg ht2 hw, mul_nonneg (sub_nonneg.mpr hst) hu]
 
 /-- The three-term recurrence of the balanced quantum integer. -/
 theorem qIntBal_rec (q : K) (hq0 : q ≠ 0) (n : ℕ) :
@@ -157,34 +120,11 @@ theorem qIntBal_eq_chebU (q : K) (hq0 : q ≠ 0) (hq : q - q⁻¹ ≠ 0) :
       qIntBal_eq_chebU q hq0 hq n]
     rfl
 
-/-- `q + q⁻¹ ≥ 2` for `q > 0`. -/
-theorem two_le_add_inv {q : K} (hq : 0 < q) : 2 ≤ q + q⁻¹ := by
-  have hi : 0 < q⁻¹ := inv_pos.mpr hq
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq.ne'
-  nlinarith [mul_nonneg (sq_nonneg (q - 1)) hi.le]
-
-/-- `q ↦ q + q⁻¹` is nondecreasing on `q ≥ 1`. -/
-theorem add_inv_mono {q p : K} (hq : 1 ≤ q) (hqp : q ≤ p) :
-    q + q⁻¹ ≤ p + p⁻¹ := by
-  have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq
-  have hp0 : 0 < p := lt_of_lt_of_le hq0 hqp
-  have key : q⁻¹ - p⁻¹ ≤ p - q := by
-    rw [inv_sub_inv hq0.ne' hp0.ne']
-    apply div_le_self (sub_nonneg.mpr hqp)
-    nlinarith
-  linarith
-
-theorem sub_inv_ne_zero {q : K} (hq : 1 < q) : q - q⁻¹ ≠ 0 := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  intro h
-  linarith
-
 /-- `[n]_q ≥ 0` for `q > 1`. -/
 theorem qIntBal_nonneg {q : K} (hq : 1 < q) (n : ℕ) : 0 ≤ qIntBal q n := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero hq)]
-  exact (chebU_nonneg_mono (two_le_add_inv hq0) n).1
+  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero (mul_inv_cancel₀ hq0.ne') hq)]
+  exact (chebU_nonneg_mono (two_le_add_inv (mul_inv_cancel₀ hq0.ne') hq0) n).1
 
 /-- **`[n]_q` is nondecreasing in `q` on `q > 1`.**  Algebraic: no limits,
     no derivatives. -/
@@ -193,9 +133,10 @@ theorem qIntBal_mono {q p : K} (hq : 1 < q) (hqp : q ≤ p) (n : ℕ) :
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have hp : 1 < p := lt_of_lt_of_le hq hqp
   have hp0 : 0 < p := lt_trans zero_lt_one hp
-  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero hq),
-    qIntBal_eq_chebU p hp0.ne' (sub_inv_ne_zero hp)]
-  have := (chebU_mono_param (two_le_add_inv hq0) (add_inv_mono hq.le hqp) n).1
+  rw [qIntBal_eq_chebU q hq0.ne' (sub_inv_ne_zero (mul_inv_cancel₀ hq0.ne') hq),
+    qIntBal_eq_chebU p hp0.ne' (sub_inv_ne_zero (mul_inv_cancel₀ hp0.ne') hp)]
+  have := (chebU_mono_param (two_le_add_inv (mul_inv_cancel₀ hq0.ne') hq0)
+    (add_inv_mono (mul_inv_cancel₀ hq0.ne') (mul_inv_cancel₀ hp0.ne') hq.le hqp) n).1
   linarith
 
 end Ordered

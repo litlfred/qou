@@ -16,6 +16,8 @@ export default conjecture({
     "def:gravitational-constant",
     "prose:cr-structure-lorentzian-lift",
     "rem:gravitational-coupling-routes",
+    "prop:gravitational-coupling-scale",
+    "prop:scalar-curvature-coupling-no-source",
   ],
   cites: ["fefferman1976", "lee1986", "graham1987", "cap-gover2006"],
   authorNotes: [

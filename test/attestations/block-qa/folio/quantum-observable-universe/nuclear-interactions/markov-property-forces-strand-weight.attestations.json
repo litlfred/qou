@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/markov-property-forces-strand-weight",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/markov-property-forces-strand-weight"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1cc06a79bcc0",
+          "ts": "d997f7f382f0",
+          "lean": "38e781fa56a9",
+          "lean_statement": "fd7c5ef09f77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `NucleonSplitFullTower.markov_forces_K`, `markov_forces_z_cleared`, `markov_K_exists` (a), `left_markov_forces_K`, `no_two_sided_markov` (b), `strandWeight_flip` (c). `markov_K_exists` also assumes that q - 1 is a unit; the proof here does not need this. The module comments still name the first line u; the paper puts d there (owner ruling of 2026-12-05)."
+      }
+    ]
+  }
+}

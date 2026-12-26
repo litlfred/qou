@@ -5,6 +5,10 @@
 - **Witness Artifact:** [`computations/standard_model/muon-figure-eight-ye-closure.witness.json`](../../computations/standard_model/muon-figure-eight-ye-closure.witness.json)
 - **Untouched Protected Files:** `scripts/named-choices-baseline.json`, `intro-named-choices.md`, and `tools/qou-substrate/python/qou_substrate/constants.py` (`fake_retirements = 0`, `fitted_parameters = 0`, `selected = "none"`).
 
+> **Changed 2026-12-26.** The Lean module no longer takes the measured gap as a hypothesis. Its classification theorem
+> (the former Theorem 5) is removed, and Theorem 4 and the master theorem now bound the terms themselves. The comparison table in item 3 is numerical and lives here and in the
+> probe, not in Lean. See [`2026-12-26-muon-nonperturbative-sectors.md`](2026-12-26-muon-nonperturbative-sectors.md).
+
 ## 1. Exact Physics & Algebraic Findings (Owner Directive `#43`)
 
 1. **Exact `(q_p, q_μ, q_α)` Elasticity Jacobian & Custodial `y_e(q)` VEV-Cancellation No-Go:**
@@ -31,4 +35,4 @@
 
 ## 2. Lean 4 Declaration Inventory (`QOU.MassTheory.MuonFigureEightAndYeClosureBridge`)
 
-9 verified declarations (7 theorems + 2 constructive ordered-ring helper lemmas), plus 1 zero-instance `§3b-cond` premise structure (`MuonFigureEightAndYeOpenPremise`) and 4 algebraic definitions.
+8 verified declarations (6 theorems + 2 constructive ordered-ring helper lemmas), plus 1 zero-instance `§3b-cond` premise structure (`MuonFigureEightAndYeOpenPremise`) and 4 algebraic definitions.
