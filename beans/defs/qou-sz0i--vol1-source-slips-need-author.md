@@ -8,7 +8,7 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-24T07:32:19Z
+updated_at: 2026-12-26T16:21:01Z
 related: [qou-4jgs]
 parent: qou-q4oa
 ---
@@ -61,3 +61,5 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 2026-12-24 02:10Z: remaining SU(2) pages and the pages that rely on them are corrected in a draft (bundle su2b in lane-R5-N4-pending); one card open, cmsg_01H9cBvdoT3vcjHkS7QAyTqgAk2c34uoupzdL7Jp8QGX8k, replaces the earlier ones.
 
 2026-12-24 07:35Z: wording items are in PR 18778. SU(2) corrections: all cards answered yes (last 07:16Z, DR-2586); PR follows after 18778 and the citation keys (branch bundle lane-R5-N4-pending/su2b.bundle, issue 18647).
+
+2026-12-26 16:25Z: wording items merged in PR 18778. SU(2) corrections rebased on 5eab06f5c2 (the owner ruling is now DR-2587, because DR-2586 was taken on main); PR follows after PR 20035 (citation keys), issue 18647.
