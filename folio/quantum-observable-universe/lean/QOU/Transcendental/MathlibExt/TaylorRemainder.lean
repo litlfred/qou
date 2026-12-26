@@ -51,10 +51,9 @@ theorem integral_sq_weight (a b : ℝ) :
     have hbt : HasDerivAt (fun s : ℝ => b - s) (-1) t := by
       simpa using (hasDerivAt_id t).const_sub b
     have h3 : HasDerivAt (fun s : ℝ => (b - s) ^ 3) (3 * (b - t) ^ 2 * (-1)) t := by
-      simpa using hbt.pow 3
+      exact (hbt.pow 3).congr_deriv (by norm_num)
     have := (h3.neg).div_const 6
-    convert this using 1
-    ring
+    exact this.congr_deriv (by ring)
   have hc : ContinuousOn (fun t : ℝ => (b - t) ^ 2 / 2) (Set.uIcc a b) := by fun_prop
   rw [integral_eq_sub_of_hasDerivAt hG (hc.intervalIntegrable ..)]
   ring
@@ -154,13 +153,11 @@ theorem taylor_two_integral_remainder {f f₁ f₂ f₃ : ℝ → ℝ} {a b : �
       simpa using (hasDerivAt_id x).const_sub b
     have hbx2 : HasDerivAt (fun s : ℝ => (b - s) ^ 2 / 2) (-(b - x)) x := by
       have h2 : HasDerivAt (fun s : ℝ => (b - s) ^ 2) (2 * (b - x) * (-1)) x := by
-        simpa using hbx.pow 2
+        exact (hbx.pow 2).congr_deriv (by norm_num)
       have := h2.div_const 2
-      convert this using 1
-      ring
+      exact this.congr_deriv (by ring)
     have hterm := ((hf x hx).add ((hf1 x hx).mul hbx)).add ((hf2 x hx).mul hbx2)
-    convert hterm using 1
-    ring
+    exact hterm.congr_deriv (by ring)
   have hwc : ContinuousOn (fun t : ℝ => (b - t) ^ 2 / 2) (Set.uIcc a b) := by fun_prop
   have hint : IntervalIntegrable (fun x => f₃ x * ((b - x) ^ 2 / 2)) volume a b :=
     (hc.mul hwc).intervalIntegrable ..

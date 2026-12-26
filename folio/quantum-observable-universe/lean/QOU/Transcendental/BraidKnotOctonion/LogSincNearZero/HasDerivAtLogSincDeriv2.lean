@@ -21,10 +21,10 @@ theorem hasDerivAt_logSinc_deriv2 {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
   have hsin : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi hx hxpi
   have h1 : HasDerivAt (fun y : ℝ => 1 / y ^ 2) (-(2 / x ^ 3)) x := by
     have hx2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
-      have h := (hasDerivAt_id x).pow 2; norm_num at h; convert h using 1
+      have h := (hasDerivAt_id x).pow 2; norm_num at h; exact h
     have h := hx2.inv (by positivity)
     simp only [one_div]
-    convert h using 1
+    refine h.congr_deriv ?_
     field_simp
   have h2 : HasDerivAt (fun y : ℝ => 1 / Real.sin y ^ 2)
       (-(2 * Real.cos x / Real.sin x ^ 3)) x := by
@@ -32,13 +32,13 @@ theorem hasDerivAt_logSinc_deriv2 {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
         (2 * Real.sin x * Real.cos x) x := by
       have h := (Real.hasDerivAt_sin x).pow 2
       norm_num at h
-      convert h using 1
+      exact h
     have h := hs2.inv (by positivity)
     simp only [one_div]
-    convert h using 1
+    refine h.congr_deriv ?_
     field_simp
   have h := h1.sub h2
-  convert h using 1
+  refine h.congr_deriv ?_
   ring
 
 end QOU.Knot.FigureEightVolume
