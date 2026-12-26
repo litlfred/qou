@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "908b9eebf984",
+          "ts": "d5dbc796d98f",
+          "lean": "14021e394d18",
+          "lean_statement": "d6b8c8a7e1bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_qlegendre_norm` (`H_eq_prod`, `haarState_jacobiPoly_sq_eq`, `coupling_raise_sq`, `H_pos_of_one_lt`, `H_pos_of_lt_one`), `q_ns_qlegendre_recurrence` (`X_mul_mp_zero`, `X_mul_mp_succ`, `tb_eq`, `bco_eq`), `q_ns_triad_raising_coupling` (`coupling_eq_zero_of_lt`, `coupling_raise`). Lean states (c) for the unnormalised `jacobiPoly`; both sides scale by the same squares of leading coefficients, which gives the monic form."
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8d042c3871f3",
+          "ts": "9afa7ec471eb",
+          "lean": "c88be77d5030",
+          "lean_statement": "60d690ac5a17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_qlegendre_classical_limit` (`nf_eq_nfc`, `coupling_raise_sq_eq_nfc`, `Rc_one`, `Rc_one_ge`, `Rc_ge`, `Rc_le`), `q_ns_qlegendre_band_edge` (`Rcz_pow_eq_Rc`, `Rcz_bounds`, `Rcz_infinitesimal_iff`), `q_ns_qlegendre_surreal_band` (`Rc_ge_of_infinitesimal`, `Rc_not_infinitesimal`), `q_ns_qlegendre_scales` (`Rc_le_beyond`, `Rc_ge_before`: the edge near log2(1/δ)/δ without logarithms)."
+      }
+    ]
+  }
+}
