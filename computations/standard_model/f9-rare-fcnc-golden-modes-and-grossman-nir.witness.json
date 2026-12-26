@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T16:16:17.641273+00:00",
-  "commitSha": "0de55539e80287d8d10592a656c27621e6b85242",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:09:20.028071+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_all_six_lean_theorems_zero_defects",
@@ -22,7 +22,7 @@
     },
     {
       "name": "mfv_bd_over_bs_mumu_short_distance_cancellation",
-      "computed": "2.02333230665073283e-161",
+      "computed": "2.95693600439575886e-161",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-145",
@@ -30,7 +30,7 @@
     },
     {
       "name": "grossman_nir_exact_deficit_and_jarlskog_squared_lock",
-      "computed": "2.42960021316958793e-158",
+      "computed": "2.42462214221238464e-158",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-145",
@@ -62,7 +62,7 @@
     },
     {
       "name": "flint_arb_certified_ball_radii_below_1e_minus_135",
-      "computed": "4.71461548851124231e-179",
+      "computed": "4.47314674707158594e-179",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-135",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 184,
+  "durationMs": 17,
   "computation": "f9-rare-fcnc-golden-modes-and-grossman-nir",
   "scriptFile": "f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py",
   "scriptHash": "d8c354ee4439",
@@ -90,7 +90,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -116,9 +116,9 @@
       "lean_companion": "QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge",
       "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
       "f29_substrate_witness_bridge": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
-      "global_max_algebraic_residual": "2.4296002131696e-158",
+      "global_max_algebraic_residual": "2.4246221422124e-158",
       "global_max_dual_mp_vs_arb_rel_diff": "1.1985234392638e-158",
-      "global_max_flint_arb_radius": "4.7146154885112e-179"
+      "global_max_flint_arb_radius": "4.4731467470716e-179"
     },
     "sympy_exact_verification": {
       "total_checks": 6,
@@ -133,68 +133,68 @@
       }
     },
     "inami_lim_loop_functions_and_f18_decoupling_85dps": {
-      "x_t_MSbar_QOU": "4.135644406133504453586197146358957765257498260925341565974746687573062218140692340148",
-      "x_t_pole_QOU": "4.609128421925807052632283014989521102206898196164611900827358133454007839563512255851",
-      "Y0_xt_MSbar": "0.9484316575880130991465330530599045011864565534025337050914248355524895510689379003751",
-      "X0_xt_MSbar": "1.48976956556607325001798228638726604197889762323890962577428369557578227243564446984",
-      "S0_xt_MSbar": "2.321044833192722602130686844869567678890949336760208672984270253956793139250054394161",
-      "Y0_xt_pole": "1.031779345671314459018764033611464539698606261601664105892300438883673271952481416634",
-      "X0_xt_pole": "1.584068086092128462548514047010008398358724715324262376424526093083661388489907077532",
-      "S0_xt_pole": "2.522013167911847720253818636599917972023819985342944840405975730414589165393842216985",
+      "x_t_MSbar_QOU": "4.14755788502190232254192964644019105862062135370388359825240531226746501998403348945",
+      "x_t_pole_QOU": "4.622405857980776013348684731479492550829078120987138776340211393329750881442856440021",
+      "Y0_xt_MSbar": "0.9505521836602066915577735545242370852059113792102119076425456159434128278185675847288",
+      "X0_xt_MSbar": "1.49218501434693884851460970007397739919977340121005483635589012129534916815830374864",
+      "S0_xt_MSbar": "2.326172892729507691396268188322840356539771889574671115648990955893431117726414101215",
+      "Y0_xt_pole": "1.034090571905169277336564496572065627268227959554668503260989803813076626714515866298",
+      "X0_xt_pole": "1.586665311693641600637497657137228681369561745132721865363612950410254847192440402507",
+      "S0_xt_pole": "2.527568911667392408929623236939379606329120255081316356051588022854974429187844443494",
       "f_Bs_QOU_GeV": "0.2257143456719576247563524316986186794572078275293355300663822420702292004216605869113",
       "f_Bd_QOU_GeV": "0.1887216766566962298355628256915514894245342467029866829777215379495019438519946111468",
-      "P_c_QOU_1L2L_RG": "0.385018142932622484896622695466608237622214669683306065546096518232394326956801800017",
+      "P_c_QOU_1L2L_RG": "0.3860248023928215281144211415846495708074526455032196104648429690337069552070174880243",
       "Grossman_Nir_ratio_R_GN": "4.325755150624888390282000069413731238176156150647961669660053037519672879066350414088",
-      "M_W_QOU_GeV": "80.3551617992852952080426465271",
+      "M_W_QOU_GeV": "80.2396723974222433159779787556",
       "M_R_14_QOU_GeV": "69359320647.393243477646898838",
-      "M_U_1110_QOU_GeV": "30303737992151890.2222272793195",
-      "F18_ratio_MW_over_MR_sq": "1.3422020518156051723e-18",
-      "F18_ratio_MW_over_MU_sq": "7.0312923404671177215e-30",
-      "F18_conservative_10x_dC10_NP_over_SM_at_MR": "1.3422020518156051723e-17",
-      "F18_conservative_10x_dC10_NP_over_SM_at_MU": "7.0312923404671177215e-29"
+      "M_U_1110_QOU_GeV": "30260184342373096.0324735131324",
+      "F18_ratio_MW_over_MR_sq": "1.3383466997622883628e-18",
+      "F18_ratio_MW_over_MU_sq": "7.031292340467095458e-30",
+      "F18_conservative_10x_dC10_NP_over_SM_at_MR": "1.3383466997622883628e-17",
+      "F18_conservative_10x_dC10_NP_over_SM_at_MU": "7.031292340467095458e-29"
     },
     "rare_decay_golden_mode_arms_85dps": {
       "Stage3A_ribbon_0010": {
         "description": "Wave 15A canonical ribbon-framed a_d = v h/[2], (0,0,1,0)",
         "V_td_over_V_ts_sq_85dps": "0.04286298228350940837440218437335316948823036153157210126778974749808724295507701650283",
         "J_CP_85dps": "0.0000300857940939262750240212844710494559303217579714660186018022754825669295856351523109",
-        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003308494679936284252414209336923824141161246765951952565957687828958718672205811636546",
-        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009110236353067924055111954059112755877534286587979215963576469232657022854921616274845",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003304241280657140136563769528204850148419354395562330745030252721955952975931281765246",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009098524237291537836686396920856633280857529698011299634005870260307179200464570515504",
         "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02753589542795749960636358278923957142941766253019908307666705995753472670428534746832",
-        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007206743685187986330088301822081883702699632187780532067095528297152527463349280350915",
-        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002782241021734386039422241738663233216522782484463264140229230246086529754949032332996",
-        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.000000000311746086154353210461211614062459610432357955578282635295992823452908285473707890788",
-        "Grossman_Nir_saturation_fraction": "0.089247023308476",
-        "Grossman_Nir_saturation_pct": "8.924702331",
-        "Grossman_Nir_headroom_factor": "11.2048555"
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007234486997350471533823812976185731375749248520245840921441096893648441251451097317074",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002791270349346458497191254880754727283273347727135273842840927949358368195501776536882",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.000000000312946193909175855266571544323098169422176706975139047448455693190719896631464044451",
+        "Grossman_Nir_saturation_fraction": "0.089193299157252",
+        "Grossman_Nir_saturation_pct": "8.919329916",
+        "Grossman_Nir_headroom_factor": "11.21160457"
       },
       "Stage3B_asym_iwahori": {
         "description": "Wave 15B asymmetric Iwahori-Hecke a_d = 2(q-1)/[2]",
         "V_td_over_V_ts_sq_85dps": "0.04275119926700352699372222830350352934884266154475357414452861684159781734768712606422",
         "J_CP_85dps": "0.00003002788714878490813557207100152229225702368578024413916332301313250057361280274802401",
-        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003308894305096331898778331477051522135642169248510124814473919732379477044454727102235",
-        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009087575164493004104344571607318779216105493448137173000545687092215219708452682674572",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003304640392059260958259265939348994451989934560092889343855058038483043648802362529913",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009075892181930503231999438703882774058704403003306594833613736447305516159783904674605",
         "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02746408415190656072312490367571779650916452820575989096436030682948829781683966957804",
-        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007189615848786426039667992447164222124498385727116708676904802317001120555688197700688",
-        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002777879707978011053517182142532709852002168540547486083571707819948067760952781491857",
-        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003110051778890221116568202800867977906221253855748063261536904153254175819501878740849",
-        "Grossman_Nir_saturation_fraction": "0.089319403838648",
-        "Grossman_Nir_saturation_pct": "8.931940384",
-        "Grossman_Nir_headroom_factor": "11.19577558"
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007217293259811943318721815912831915984966752042789431680572656633924441614369771643378",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002786894881629151399200492430721798920478165156141532908776479823394195381737810847879",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003122024349220180460978600076573816667954922918274099716384335095036788161053615231229",
+        "Grossman_Nir_saturation_fraction": "0.089265635686834",
+        "Grossman_Nir_saturation_pct": "8.926563569",
+        "Grossman_Nir_headroom_factor": "11.20251923"
       },
       "Stage3A_twin_1110": {
         "description": "Wave 15A surviving binary twin (1,1,1,0)",
         "V_td_over_V_ts_sq_85dps": "0.04387982145863215618731400298672199530791077626606890183549301348915240320128728509762",
         "J_CP_85dps": "0.00003282644519878549789628544227849011192337769137728485240141227585000408489786040928186",
-        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003564222569155144014204958319299812959595159903748929755401845591726047842967797382525",
-        "BR_Bd_to_mumu_pure_QOU_85dps": "0.0000000001004723329604240765640006563874631771508103721902422973383978280241370988129241745439",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003559640406216122563490976592587491259123685670590370815538332201490985017428451093673",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.0000000001003431657741567480814478598277021829438111261245936333717419781855039493588520885466",
         "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02818912989046018854156738990815103768795611377364512924478960621836613974243112962092",
-        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000008161938599466383852484027016576227703834397857769064281512453347230739865404580713219",
-        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000003284186747975043854086287213407837424573926719323694404640991873166698332387113556204",
-        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003530654793572579787476069087599462607279511377876677085587767248715367180163653452372",
-        "Grossman_Nir_saturation_fraction": "0.093019197287534",
-        "Grossman_Nir_saturation_pct": "9.301919729",
-        "Grossman_Nir_headroom_factor": "10.75046903"
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000008193070994826502602721785638105982698014531086393826344135533909928774873650456865698",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.0000000000329484506185045637410372882424593234077140390265516523331536020253822621144405626257",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003544121905530612193563544637123131893121936630255085103322024095299836634030095169982",
+        "Grossman_Nir_saturation_fraction": "0.092966470953181",
+        "Grossman_Nir_saturation_pct": "9.296647095",
+        "Grossman_Nir_headroom_factor": "10.75656621"
       }
     },
     "honest_section_3b_cond_status": {
@@ -286,34 +286,34 @@
       "post_hoc_arm_diagnostics": {
         "Stage3A_ribbon_0010": {
           "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
-            "qou_value": "3.30849467994e-9",
+            "qou_value": "3.30424128066e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "-0.94327306",
-            "pull_sigma": "-0.11668637"
+            "rel_diff_pct": "-1.0706203",
+            "pull_sigma": "-0.1324397"
           },
           "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
-            "qou_value": "3.44429223014e-9",
+            "qou_value": "3.43986424959e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "3.1225219",
-            "pull_sigma": "0.38626752"
+            "rel_diff_pct": "2.9899476",
+            "pull_sigma": "0.36986759"
           },
           "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
-            "qou_value": "9.11023635307e-11",
+            "qou_value": "9.09852423729e-11",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-11.551103",
-            "pull_sigma": "-2.3795273"
+            "rel_diff_pct": "-11.664813",
+            "pull_sigma": "-2.4029515"
           },
           "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
-            "qou_value": "9.23407236421e-11",
+            "qou_value": "9.22220104492e-11",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-10.348812",
-            "pull_sigma": "-2.1318553"
+            "rel_diff_pct": "-10.464068",
+            "pull_sigma": "-2.1555979"
           },
-          "BR_Bd_mumu_headroom_below_95CL_upper": "2.250216",
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.2531126",
           "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
             "qou_value": "0.027535895428",
             "exp_value": "0.0281",
@@ -329,58 +329,58 @@
             "pull_sigma": "-0.80638628"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
-            "qou_value": "7.20674368519e-11",
+            "qou_value": "7.23448699735e-11",
             "exp_value": "13.0e-11",
             "exp_unc": "3.15e-11",
-            "rel_diff_pct": "-44.56351",
-            "pull_sigma": "-1.839129"
+            "rel_diff_pct": "-44.3501",
+            "pull_sigma": "-1.8303216"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "7.20674368519e-11",
+            "qou_value": "7.23448699735e-11",
             "exp_value": "8.60e-11",
             "exp_unc": "0.42e-11",
-            "rel_diff_pct": "-16.200655",
-            "pull_sigma": "-3.3172769"
+            "rel_diff_pct": "-15.878058",
+            "pull_sigma": "-3.2512214"
           },
           "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "2.78224102173e-11",
+            "qou_value": "2.79127034935e-11",
             "exp_value": "2.94e-11",
             "exp_unc": "0.15e-11",
-            "rel_diff_pct": "-5.3659516",
-            "pull_sigma": "-1.0517265"
+            "rel_diff_pct": "-5.0588317",
+            "pull_sigma": "-0.991531"
           },
-          "BR_KL_headroom_below_KOTO_90CL_upper": "79.072948"
+          "BR_KL_headroom_below_KOTO_90CL_upper": "78.817159"
         },
         "Stage3B_asym_iwahori": {
           "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
-            "qou_value": "3.3088943051e-9",
+            "qou_value": "3.30464039206e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "-0.93130823",
-            "pull_sigma": "-0.11520628"
+            "rel_diff_pct": "-1.0586709",
+            "pull_sigma": "-0.13096151"
           },
           "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
-            "qou_value": "3.44470825796e-9",
+            "qou_value": "3.44027974256e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "3.1349778",
-            "pull_sigma": "0.38780836"
+            "rel_diff_pct": "3.0023875",
+            "pull_sigma": "0.37140645"
           },
           "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
-            "qou_value": "9.08757516449e-11",
+            "qou_value": "9.07589218193e-11",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-11.771115",
-            "pull_sigma": "-2.4248497"
+            "rel_diff_pct": "-11.884542",
+            "pull_sigma": "-2.4482156"
           },
           "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
-            "qou_value": "9.21110314069e-11",
+            "qou_value": "9.19926135062e-11",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-10.571814",
-            "pull_sigma": "-2.1777937"
+            "rel_diff_pct": "-10.686783",
+            "pull_sigma": "-2.2014773"
           },
-          "BR_Bd_mumu_headroom_below_95CL_upper": "2.2558273",
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.2587311",
           "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
             "qou_value": "0.0274640841519",
             "exp_value": "0.0281",
@@ -396,58 +396,58 @@
             "pull_sigma": "-0.85008481"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
-            "qou_value": "7.18961584879e-11",
+            "qou_value": "7.21729325981e-11",
             "exp_value": "13.0e-11",
             "exp_unc": "3.15e-11",
-            "rel_diff_pct": "-44.695263",
-            "pull_sigma": "-1.8445664"
+            "rel_diff_pct": "-44.48236",
+            "pull_sigma": "-1.8357799"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "7.18961584879e-11",
+            "qou_value": "7.21729325981e-11",
             "exp_value": "8.60e-11",
             "exp_unc": "0.42e-11",
-            "rel_diff_pct": "-16.399816",
-            "pull_sigma": "-3.3580575"
+            "rel_diff_pct": "-16.077985",
+            "pull_sigma": "-3.2921589"
           },
           "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "2.77787970798e-11",
+            "qou_value": "2.78689488163e-11",
             "exp_value": "2.94e-11",
             "exp_unc": "0.15e-11",
-            "rel_diff_pct": "-5.5142956",
-            "pull_sigma": "-1.0808019"
+            "rel_diff_pct": "-5.2076571",
+            "pull_sigma": "-1.0207008"
           },
-          "BR_KL_headroom_below_KOTO_90CL_upper": "79.197094"
+          "BR_KL_headroom_below_KOTO_90CL_upper": "78.940904"
         },
         "Stage3A_twin_1110": {
           "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
-            "qou_value": "3.56422256916e-9",
+            "qou_value": "3.55964040622e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "6.7132506",
-            "pull_sigma": "0.83045396"
+            "rel_diff_pct": "6.5760601",
+            "pull_sigma": "0.81348299"
           },
           "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
-            "qou_value": "3.71051650041e-9",
+            "qou_value": "3.70574626206e-9",
             "exp_value": "3.34e-9",
             "exp_unc": "0.27e-9",
-            "rel_diff_pct": "11.093308",
-            "pull_sigma": "1.3722833"
+            "rel_diff_pct": "10.950487",
+            "pull_sigma": "1.3546158"
           },
           "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
-            "qou_value": "1.0047233296e-10",
+            "qou_value": "1.00343165774e-10",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-2.4540457",
-            "pull_sigma": "-0.50553341"
+            "rel_diff_pct": "-2.5794507",
+            "pull_sigma": "-0.53136685"
           },
           "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
-            "qou_value": "1.01838059651e-10",
+            "qou_value": "1.01707136687e-10",
             "exp_value": "1.03e-10",
             "exp_unc": "0.05e-10",
-            "rel_diff_pct": "-1.1280974",
-            "pull_sigma": "-0.23238807"
+            "rel_diff_pct": "-1.2552071",
+            "pull_sigma": "-0.25857266"
           },
-          "BR_Bd_mumu_headroom_below_95CL_upper": "2.0403627",
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.0429892",
           "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
             "qou_value": "0.0281891298905",
             "exp_value": "0.0281",
@@ -463,27 +463,27 @@
             "pull_sigma": "-0.40888075"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
-            "qou_value": "8.16193859947e-11",
+            "qou_value": "8.19307099483e-11",
             "exp_value": "13.0e-11",
             "exp_unc": "3.15e-11",
-            "rel_diff_pct": "-37.215857",
-            "pull_sigma": "-1.5358925"
+            "rel_diff_pct": "-36.976377",
+            "pull_sigma": "-1.5260092"
           },
           "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "8.16193859947e-11",
+            "qou_value": "8.19307099483e-11",
             "exp_value": "8.60e-11",
             "exp_unc": "0.42e-11",
-            "rel_diff_pct": "-5.0937372",
-            "pull_sigma": "-1.0430033"
+            "rel_diff_pct": "-4.7317326",
+            "pull_sigma": "-0.96887858"
           },
           "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
-            "qou_value": "3.28418674798e-11",
+            "qou_value": "3.29484506185e-11",
             "exp_value": "2.94e-11",
             "exp_unc": "0.15e-11",
-            "rel_diff_pct": "11.707032",
-            "pull_sigma": "2.2945783"
+            "rel_diff_pct": "12.06956",
+            "pull_sigma": "2.3656337"
           },
-          "BR_KL_headroom_below_KOTO_90CL_upper": "66.987664"
+          "BR_KL_headroom_below_KOTO_90CL_upper": "66.77097"
         }
       }
     }

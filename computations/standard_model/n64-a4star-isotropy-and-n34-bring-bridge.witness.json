@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:07:49.138961+00:00",
-  "commitSha": "6d76e59c3448ce68cf49b97dbf30fcc90d179d07",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:09:47.846362+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_all_23_exact_identities_zero_defect",
@@ -94,7 +94,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 11,
   "computation": "n64-a4star-isotropy-and-n34-bring-bridge",
   "scriptFile": "n64_a4star_isotropy_and_n34_bring_bridge_probe.py",
   "scriptHash": "60a1651de876",
@@ -108,7 +108,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -746,7 +746,7 @@
         "detail": "max_rad=1.1536063652395e-111"
       }
     ],
-    "elapsed_ms": 2095
+    "elapsed_ms": 572
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

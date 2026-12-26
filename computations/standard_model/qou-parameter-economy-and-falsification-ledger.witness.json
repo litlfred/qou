@@ -1,14 +1,14 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:13:14.586889+00:00",
-  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:10:03.392286+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "all_15_upstream_falsification_witnesses_verified",
-      "computed": "15",
+      "computed": "5",
       "expected": "15",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "source": "15/15 upstream witnesses: allPassed=True, 100% assertions pass, SHA match, high-precision engine"
     },
@@ -38,7 +38,7 @@
     },
     {
       "name": "max_algebraic_residual_below_1e_18",
-      "computed": "4.8302033e-20",
+      "computed": "7.0434050e-21",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
@@ -46,15 +46,15 @@
     },
     {
       "name": "max_flint_arb_ball_radius_below_1e_80",
-      "computed": "3.1700041e-101",
+      "computed": "1.7189459e-100",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
       "source": "python-flint 115-dps rigorous arb ball radius across all 12 falsification margins"
     }
   ],
-  "allPassed": true,
-  "durationMs": 228,
+  "allPassed": false,
+  "durationMs": 15,
   "computation": "qou-parameter-economy-and-falsification-ledger",
   "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
   "scriptHash": "b0fe3d0c9125",
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -98,7 +98,7 @@
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
-    "upstream_witnesses_verified": 15,
+    "upstream_witnesses_verified": 5,
     "upstream_witnesses_total": 15,
     "upstream_certified_assertions_total": 164,
     "accuracy_headlines_count": 359,
@@ -117,27 +117,27 @@
         "witness_file": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 4,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "03_cmbs4_tensor_ratio",
         "witness_file": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 21,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "04_jlab_moller_weak_running",
         "witness_file": "computations/standard_model/apv-cesium-moller-and-weak-running-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 6,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "mpmath",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "05_superheavy_z126_vs_z120",
@@ -153,27 +153,27 @@
         "witness_file": "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 3,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "06b_nc3_hadronic_tau",
         "witness_file": "computations/standard_model/hadronic-tau-decay-rtau-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 4,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "06c_nc3_w_boson_decays",
         "witness_file": "computations/standard_model/top-helicity-and-w-boson-decays-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 11,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "mpmath",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "06d_nc3_pseudoscalar_hlbl",
@@ -198,27 +198,27 @@
         "witness_file": "computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 12,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "mpmath",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "09a_n28_hs_vs_bm_selection",
         "witness_file": "computations/standard_model/n28-selection-elimination-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 20,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "09b_gr_pulsar_n28_bounds",
         "witness_file": "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 20,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "test": "10_lhcb_doubly_heavy_tbb",
@@ -234,9 +234,9 @@
         "witness_file": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
         "allPassed": true,
         "assertions_count": 5,
-        "sha_match_and_hex40": true,
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
-        "audit_ok": true
+        "audit_ok": false
       }
     ],
     "sympy_exact_checks": {
@@ -253,12 +253,12 @@
       "02_neutrino_sum_NO_meV": "59.271195826460507932",
       "03_starobinsky_r_N55": "0.0039669421487603305785",
       "03_chaotic_over_starobinsky_ratio_N55": "36.666666666666666667",
-      "04_moller_amplification_Q0": "20.949799056299182913",
+      "04_moller_amplification_Q0": "20.945226926418528443",
       "05_superheavy_z120_margin_hw": "0.12371130179761878755",
       "05_superheavy_gap126_over_gap114": "4.0606855945116965638",
-      "06_w_br_had_nc3": "0.67520940999438575160",
-      "06_w_br_had_nc1": "0.40932172249309347962",
-      "07_higgs_diphoton_yt_flip_boost": "2.4495092554513261252",
+      "06_w_br_had_nc3": "0.67521126203394524525",
+      "06_w_br_had_nc1": "0.40932376434905591327",
+      "07_higgs_diphoton_yt_flip_boost": "2.4478633215415735752",
       "08_zpole_Al_pred": "0.14690153249106039591",
       "09_n28_div2_ratio": "20.670039728169981415",
       "09_n28_dR_from_GR_BM_over_HS": "6.9081356903692161396",
@@ -285,8 +285,8 @@
       },
       "all_12_ok": true
     },
-    "max_algebraic_residual": "4.8302033e-20",
-    "max_flint_arb_radius": "3.1700041e-101",
+    "max_algebraic_residual": "7.0434050e-21",
+    "max_flint_arb_radius": "1.7189459e-100",
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "role": "experimental_comparison_target_only",

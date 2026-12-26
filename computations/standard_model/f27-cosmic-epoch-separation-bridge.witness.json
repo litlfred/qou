@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:17:08.871240+00:00",
-  "commitSha": "3fafb29825b44fc9f934125559bd7c2ff89c1037",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:02:13.988103+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_identities_zero_defects",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 120,
+  "durationMs": 10,
   "computation": "f27-cosmic-epoch-separation-bridge",
   "scriptFile": "f27_cosmic_epoch_separation_bridge_probe.py",
   "scriptHash": "6d4e0d42032a",
@@ -92,7 +92,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -144,8 +144,8 @@
       "all_symbolic_zero_defects": true
     },
     "qou_microphysics_anchors_loaded": {
-      "alpha_inv_formC_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
-      "sigma_T_QOU_m2": "6.652458705364380140722819676142452394995985712353670933509310930625952452450134728003e-29",
+      "alpha_inv_formC_QOU": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "sigma_T_QOU_m2": "6.652458705364313991363790659560659658590011073084384572965031897218076604612032239265e-29",
       "E_I_H_QOU_eV": "13.59828726428329045705625374611153454757097123423226227318886016651264870452861989949",
       "bbn_primary_arm_name": "codata_pdg_SM_benchmark_N3",
       "bbn_Y_p_primary_arm": "0.24419210172416990019"

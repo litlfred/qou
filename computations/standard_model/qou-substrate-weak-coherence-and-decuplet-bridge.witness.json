@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T10:04:37.675446+00:00",
-  "commitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
+  "computedAt": "2026-12-26T13:07:56.041702+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -50,11 +50,11 @@
       "expected": "0",
       "passed": true,
       "tolerance": "1e-100",
-      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 9 observables (max_rad=6.051815734e-115)"
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 9 observables (max_rad=6.084186808e-115)"
     }
   ],
   "allPassed": true,
-  "durationMs": 111,
+  "durationMs": 13,
   "computation": "qou-substrate-weak-coherence-and-decuplet-bridge",
   "scriptFile": "qou_substrate_weak_coherence_and_decuplet_bridge_probe.py",
   "scriptHash": "922d7408c345",
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -99,7 +99,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
-      "elapsed_ms": 690
+      "elapsed_ms": 207
     },
     "symbolic_verification": {
       "p1_cevns_weak_charge_and_n2_lock": 0,
@@ -114,7 +114,7 @@
     "precision_certification": {
       "n_cross_certified_observables": 9,
       "max_flint_vs_mpmath_rel_diff": "2.406771335e-110",
-      "max_flint_rel_radius": "6.051815734e-115"
+      "max_flint_rel_radius": "6.084186808e-115"
     },
     "pillar1_cevns_and_msw_85dps": {
       "sin2_thetaW_0_QOU": "0.2386571578664886739376013054297275995461621323463200000000000000000000000000000000000",
@@ -127,8 +127,8 @@
         "133Cs": "75.50457473062750826627228719454007190015566911619040000000000000000000000000000000000"
       },
       "coherence_ratio_133Cs_over_40Ar": "12.70453189770541180867115996492807812474883292920149793946435825120995174765593851523",
-      "V_CC_solar_core_eV": "7.632466670806030439592624378939839954190660554194897061650728516090285120542497453550e-12",
-      "E_MSW_res_tbm_solar_core_MeV": "1.641131435679039534981726032181095621770751174185515156045978297615568541797795010173"
+      "V_CC_solar_core_eV": "7.632466670805976091736388708309698446026885659129566539394372645224334206017574932467e-12",
+      "E_MSW_res_tbm_solar_core_MeV": "1.641131435679051220846751985272435467006504988576326595089683160746917560719293603230"
     },
     "pillar2_neutron_beta_correlations_85dps": {
       "g_A_borromean_QOU": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
@@ -154,8 +154,8 @@
       "Q_c_sq_over_Q_b_sq": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "KMRR_static_charm_4_over_3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
       "KMRR_static_bottom_1_over_3": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
-      "OZI_Upsilon_at_mb_nf5": "66.49171629871688313326762404704040554149089956076657393983155939953525589881613214893",
-      "OZI_Jpsi_at_mc_nf4": "82.55361720041236289855282582974373921722748913296924931272204326037178932829706794194"
+      "OZI_Upsilon_at_mb_nf5": "66.40469411649087079760366766781815970921830248537891571528351647135443331856179693834",
+      "OZI_Jpsi_at_mc_nf4": "82.34799574704131445561725742016777529435743437776497782338350950376677632360006173245"
     },
     "comparison_boundary_experimental": {
       "provenance_note": "Published COHERENT, PERKEO III, UCNA, aSPECT, and PDG 2024 measurements recorded strictly for post-hoc comparison; NEVER fed into QOU proofs or assertions.",

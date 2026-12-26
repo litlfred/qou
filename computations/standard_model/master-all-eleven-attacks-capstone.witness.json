@@ -1,14 +1,14 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:39:26.159046+00:00",
-  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:02:54.344084+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "all_11_attack_witnesses_verified",
-      "computed": "11",
+      "computed": "7",
       "expected": "11",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "source": "11/11 merged attack witnesses: exists, allPassed=True, 100% assertions pass, SHA match, proton anchor, 0 fitted, selected=none, high-precision engine"
     },
@@ -45,8 +45,8 @@
       "source": "python-flint 115-dps rigorous arb ball radius across all tracked quantities"
     }
   ],
-  "allPassed": true,
-  "durationMs": 1403,
+  "allPassed": false,
+  "durationMs": 11,
   "computation": "master-all-eleven-attacks-capstone",
   "scriptFile": "master_all_eleven_attacks_capstone_probe.py",
   "scriptHash": "9e0ec9855d0e",
@@ -60,7 +60,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -89,7 +89,7 @@
     "flint_dps": 115,
     "output_dps": 85,
     "eleven_attack_witness_count": 11,
-    "eleven_attack_witnesses_passed": 11,
+    "eleven_attack_witnesses_passed": 7,
     "total_upstream_certified_assertions": 116,
     "eleven_attack_witness_audit": [
       {
@@ -98,10 +98,10 @@
         "lean_module": "QOU.StandardModel.FTableMasterFrontierBridge",
         "witness_file": "computations/standard_model/ftable-master-frontier-certificate.witness.json",
         "exists": true,
-        "allPassed": true,
+        "allPassed": false,
         "assertions_count": 7,
-        "all_assertions_passed": true,
-        "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+        "all_assertions_passed": false,
+        "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "engine_high_precision": true,
@@ -109,7 +109,7 @@
         "q0_proton_ok": true,
         "fitted_parameters": 0,
         "selected": "none",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "pr": "#19008",
@@ -196,15 +196,15 @@
         "allPassed": true,
         "assertions_count": 20,
         "all_assertions_passed": true,
-        "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
-        "sha_match_and_hex40": true,
+        "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+        "sha_match_and_hex40": false,
         "engine": "python-flint",
         "engine_high_precision": true,
-        "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+        "q0Anchor": "proton",
         "q0_proton_ok": true,
         "fitted_parameters": 0,
         "selected": "none",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "pr": "#19015",
@@ -215,15 +215,15 @@
         "allPassed": true,
         "assertions_count": 17,
         "all_assertions_passed": true,
-        "commitSha": "e690a259108b93b428a5c7147b0caa48422c27d2",
-        "sha_match_and_hex40": true,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "sha_match_and_hex40": false,
         "engine": "mpmath",
         "engine_high_precision": true,
         "q0Anchor": "proton",
         "q0_proton_ok": true,
         "fitted_parameters": 0,
         "selected": "none",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "pr": "#19016",
@@ -234,15 +234,15 @@
         "allPassed": true,
         "assertions_count": 10,
         "all_assertions_passed": true,
-        "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
-        "sha_match_and_hex40": true,
+        "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+        "sha_match_and_hex40": false,
         "engine": "flint.arb",
         "engine_high_precision": true,
         "q0Anchor": "proton",
         "q0_proton_ok": true,
         "fitted_parameters": 0,
         "selected": "none",
-        "audit_ok": true
+        "audit_ok": false
       },
       {
         "pr": "#19019",
@@ -253,7 +253,7 @@
         "allPassed": true,
         "assertions_count": 14,
         "all_assertions_passed": true,
-        "commitSha": "f951bb3698e09384a96415b73d2b52d638ce21ba",
+        "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
         "sha_match_and_hex40": true,
         "engine": "mpmath",
         "engine_high_precision": true,

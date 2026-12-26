@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:54:52.519880+00:00",
-  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:08:06.007793+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "Stage-T2 1P Thomas-precession and 1S variational cubic virial exact residuals",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 4,
   "computation": "quarkonium-spectroscopy-and-leptonic-width-bridge",
   "scriptFile": "quarkonium_spectroscopy_and_leptonic_width_bridge_probe.py",
   "scriptHash": "111ca9aa45f5",
@@ -50,7 +50,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -306,7 +306,7 @@
       "variational_1S_cubic_virial_residual": "1.9900341e-104",
       "max_basis_N18_virial_residual": "6.00070557558e-12"
     },
-    "elapsed_ms": 5889,
+    "elapsed_ms": 1394,
     "f29_wave4_discrete_substrate_provenance": {
       "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",

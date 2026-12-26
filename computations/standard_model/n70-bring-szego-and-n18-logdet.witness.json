@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T13:29:35.646789+00:00",
-  "commitSha": "f0b0d8e447ca83e286c2d9137b8dc8cdd4a6fb13",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T13:09:56.304079+00:00",
+  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
   "assertions": [
     {
       "name": "sympy_all_22_pillar1_2_3_identities_zero_defect",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 127,
+  "durationMs": 17,
   "computation": "n70-bring-szego-and-n18-logdet",
   "scriptFile": "n70_bring_szego_and_n18_logdet_probe.py",
   "scriptHash": "d21992d59c46",
@@ -76,7 +76,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -425,7 +425,7 @@
         "detail": "max_arb_rad=3.4858059225565e-106, max_flint_vs_mpmath_diff=8.0454650156623e-107"
       }
     ],
-    "elapsed_ms": 26794
+    "elapsed_ms": 7462
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
