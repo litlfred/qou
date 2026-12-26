@@ -32,7 +32,9 @@ Issue 20108, commit b3560589992554c164dff58b64a4988cf655ce10 (local branch `clau
 Findings on the source: for b >= 2 the printed `+2π(c+d) log 2` in E should be `−2π(c+d) log 2` (its Lemmas 3 and 5 give it); the expansion needs c + d >= 1.
 
 Left open:
-- `chainJones` as the coloured Jones polynomial of a link diagram, as `TwistKnotDiagram` does for twist knots.
 - The hyperbolic volume `8(c+d)Λ(π/4)` (octahedral decomposition, reference [10]).
 - Simplification: the older files for the Whitehead link (`WhiteheadVolumeConjecture*`, `WhiteheadLowerRate*`, `WhiteheadLemma4Reduction`) give the growth rate that `volume_one_belt` now contains; see whether they can rest on it.
 - The library entry has no extracted results, so the theorems carry no `Cited result:` line yet.
+
+## Diagram (2026-12-26)
+Commit 305e215d3fecfece431eb8c8bc7318ca404d11b1 (same branch and bundle): `BraidKnotOctonion/WhiteheadChain{Kernels,Diagram,Components,Link}.lean`. `framedValue_eq_chainJones`: the coloured state sum of the diagram of any composition of twists, belts and clasps, with framing zero on every component, is `[N] * chainJones`. `isCompLabel_chain` and `selfWrithe_chainCode` prove the source's remark on the framing factor of the clasp. Standard axioms only.
