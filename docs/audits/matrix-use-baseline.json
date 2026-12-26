@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 25303,
-  "literal": 1863
+  "type": 25106,
+  "literal": 1857
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -2877,10 +2877,6 @@
   "lean/QOU/StandardModel/ColourObstruction.lean": {
    "type": 10,
    "literal": 2
-  },
-  "lean/QOU/StandardModel/ColourOnSingleFibreThreeStrands.lean": {
-   "type": 197,
-   "literal": 6
   },
   "lean/QOU/StandardModel/ColourSingletFramingPhase.lean": {
    "type": 83,
