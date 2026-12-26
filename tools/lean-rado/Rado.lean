@@ -32,3 +32,5 @@ import Rado.RunsNat
 import Rado.SurfaceSegments
 import Rado.Triangulation
 import Rado.TriEdges
+import Rado.PuncturedChart
+import Rado.LinkConnected
