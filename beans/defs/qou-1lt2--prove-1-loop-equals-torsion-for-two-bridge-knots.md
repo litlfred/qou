@@ -53,3 +53,8 @@ Claimed by thread "Complete the surreals appendix results" (2026-12-23 06:4xZ, A
 - 2026-12-24: the theorem for any solution of the gluing equations, without functions and derivatives in the hypotheses (Word.exists_hasInvTorsion_solution). PR #18660, head 09d438eeff. Draft of a proposition and its proof for the paper in /mnt/project-files/one-loop-torsion/paper-draft; waits for the owner's card.
 - 2026-12-24: PR #18660 merged (0fa066b897). Paper proposition prop:two-bridge-one-loop-torsion with proof is draft PR #18798 (owner card 07:15Z); needs the owner's yes before merge. Then the library lean_status of Garoufalidis–Yoon Theorem 1.1.
 - 2026-12-26: PR #18798 merged 2026-12-24 15:06Z (9a7a37c8c5): prop:two-bridge-one-loop-torsion with proof is in the paper. The library row for Theorem 1.1 of Garoufalidis–Yoon (arXiv:2411.03801) stays doc-cited and is NOT set to proved-here: Theorem 1.1 is about the invariant of the knot, defined from any essential ideal triangulation, and our Lean theorem is about the collapsed octahedral triangulation of the alternating diagram. The full statement also needs invariance under the 2-3 and 0-2 Pachner moves and the connectedness of the essential triangulations, neither of which is in Lean.
+
+2026-12-26: branch `claude/project-thread-dj3ne9` has the invariance of the 1-loop invariant under the 2–3 move
+(`OneLoopTorsion.exists_oneLoop_twoThree`) and the 0–2 move (`OneLoopTorsion.exists_oneLoop_zeroTwo`), over any
+commutative ring, up to the sign. The owner card to open the pull request is open. Still cited for
+Garoufalidis–Yoon Theorem 1.1: these moves connect all essential triangulations (Kalelkar–Schleimer–Segerman).
