@@ -143,9 +143,8 @@ def chi (x : ZMod 2) : ℤ := if x = 0 then 1 else -1
 theorem chi_add (x y : ZMod 2) : chi (x + y) = chi x * chi y := by
   fin_cases x <;> fin_cases y <;> decide
 
-theorem chi_sum {ι : Type*} (s : Finset ι) (h : ι → ZMod 2) :
+theorem chi_sum {ι : Type*} [DecidableEq ι] (s : Finset ι) (h : ι → ZMod 2) :
     chi (∑ i ∈ s, h i) = ∏ i ∈ s, chi (h i) := by
-  classical
   induction s using Finset.induction_on with
   | empty => rfl
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, chi_add, ih]
