@@ -40,3 +40,13 @@ Read against the TeX source of math/0009181, Section 2 and Theorem 2.2, from the
 2. The Killing form. This is a gap. The source assumes "simple complex"; Lean assumes `IsKilling`. The step between them is Cartan's criterion, a theorem that Mathlib at our version has only in the other direction (`IsKilling.instSemisimple`). The splitting hypothesis is no gap over the complex numbers (`instIsTriangularizableOfIsAlgClosed`).
 3. The functions. Not a gap in content. The curvature is a matrix of rational functions, so it is 0 on holomorphic functions when it is 0 here. `casimirOp_commute` gives the holomorphic case directly, with `S` the holomorphic functions on `h_reg`; an instance of that would remove the point from the docstring.
 4. Not in Lean: the second form in the source, `d - (h/2) ∑_{α ∈ R}`. It follows from `κ_{-α} = κ_α` and `d(-α)/(-α) = dα/α`; one line, worth adding.
+
+## Second reading, new files (2026-12-26, same reader)
+
+All seven files of `reading/v2/` were compiled by the reader: `CartanCriterion` 385dee35953c5f09, `LocalizationDerivation` 307d8cb4d41a6b6b, `KohnoLemma`, `RootConnection`, `RootVectors` (hashes as before), `SemisimpleRootVectors` e1cc5a398486d33d, `SemisimpleConnection` 38b8861bcee45e48. No `sorry`; `casimir_connection_flat`, `casimirOp_roots`, `exists_partial` and `exists_rootVectors` use only `propext`, `Classical.choice`, `Quot.sound`.
+
+**Signed as all of Theorem 2.2 for a simple complex Lie algebra.** This replaces the restriction in the first reading.
+
+- `isSolvable_of_traceForm_eq_zero` and `isKilling_of_hasTrivialRadical` are Cartan's criteria (Humphreys 4.3 and 5.1), with a trace form on a faithful finite free module over a domain of characteristic 0. `HasTrivialRadical` follows from `IsSimple` by instance (checked), and the splitting hypothesis holds over an algebraically closed field by a Mathlib instance.
+- `casimirOp_roots` with `h/2` in place of `h` is the second form in the source.
+- One sentence stays without Lean proof: that on a simple Lie algebra every invariant form is a multiple of the Killing form. The theorem does not need it, because the source's normalisation of the form only changes `h`. It is a remark in the docstring.
