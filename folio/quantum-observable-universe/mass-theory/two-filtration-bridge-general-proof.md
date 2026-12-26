@@ -74,7 +74,7 @@ $d_{\mathrm{II}}(\lambda) = 3$ for a chiral pair therefore does not follow from
 the sign alone. It needs a non-zero depth-3 period on the antisymmetric part,
 and none is known.
 
-**What this argument does not prove.** Steps 2 and 3 assume that $\#$ on the
+**Scope of the argument.** Steps 2 and 3 assume that $\#$ on the
 Hecke side matches orientation reversal on the period side, and that "pairing
 with a depth-$n$ grouplike" lands in the matching eigenspace. Neither is proved
 here, and $d_{\mathrm{II}}$ itself is defined only through
