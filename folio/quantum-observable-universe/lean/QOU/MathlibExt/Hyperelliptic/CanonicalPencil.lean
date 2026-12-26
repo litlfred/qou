@@ -25,9 +25,9 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
 
 local notation "Dv" => Divisor (chart₁ k F) (chart₂ k F)
 
-instance : AddLeftMono Dv := ⟨fun a _ _ h => ⟨add_le_add_left h.1 a.1, add_le_add_left h.2 a.2⟩⟩
+instance : AddLeftMono Dv := ⟨fun a _ _ h => ⟨add_le_add_right h.1 a.1, add_le_add_right h.2 a.2⟩⟩
 instance : AddRightMono Dv :=
-  ⟨fun a _ _ h => ⟨add_le_add_right h.1 a.1, add_le_add_right h.2 a.2⟩⟩
+  ⟨fun a _ _ h => ⟨add_le_add_left h.1 a.1, add_le_add_left h.2 a.2⟩⟩
 
 theorem deg_nsmul (D : Dv) (n : ℕ) : deg k (n • D) = n * deg k D := by
   induction n with

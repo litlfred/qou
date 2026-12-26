@@ -176,7 +176,7 @@ variable (E : Type*) [Field E] [DecidableEq E]
 with `q ≠ 0` in `E`: `L = ∏ (1 - α_i X)`, `N_r = [e ∣ r] e (1 + q ^ r) - ∑ α_i ^ r` for `r > 0`,
 and `α_i ↦ q / α_i` permutes the `α_i`. -/
 theorem exists_recipRoots (hq : (Nat.card k : E) ≠ 0)
-    (hs : Splits (RingHom.id E) ((lPoly k F).reverse.map (Int.castRingHom E))) :
+    (hs : ((lPoly k F).reverse.map (Int.castRingHom E)).Splits) :
     ∃ α : Fin (2 * genus k F) → E,
       (lPoly k F).map (Int.castRingHom E) = ∏ i, (1 - C (α i) * X) ∧
       (∀ r, 0 < r → (placeCount k F r : E) =

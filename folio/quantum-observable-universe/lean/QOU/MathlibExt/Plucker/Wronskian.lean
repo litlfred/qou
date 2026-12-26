@@ -118,6 +118,7 @@ theorem lowerMap_apply {n : ℕ} (T : ℕ → ℕ → K) (u : Fin n → K) (i : 
     lowerMap T u i = ∑ l : Fin n, (if (l : ℕ) ≤ i then T i l else 0) * u l := by
   simp only [lowerMap, LinearMap.pi_apply, FunLike.coe_sum, Finset.sum_apply,
     LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
+  rw [LinearMap.sum_apply]; simp only [LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
 
 theorem det_lowerMap {n : ℕ} (T : ℕ → ℕ → K) :
     LinearMap.det (lowerMap (n := n) T) = ∏ i : Fin n, T i i := by
@@ -259,7 +260,7 @@ theorem det_map {n : ℕ} (v : Fin n → Fin n → k) :
       algebraMap k K ((Pi.basisFun k (Fin n)).det ((Pi.basisFun k (Fin n)) ∘ _))
     rw [e1, e2, Units.smul_def, Units.smul_def, map_zsmul, map_one]
   have := congrArg (fun F => F v) key
-  simp only at this
+  (try simp only at this)
   convert this using 2
 
 /-- **A change of basis with constant coefficients multiplies the Wronskian by a constant.** -/
@@ -274,7 +275,7 @@ theorem wronskian_linearCombination {n : ℕ} (v : Fin n → Fin n → k) (f : F
     simp only [column, Function.comp_apply, wronskianMap, FunLike.coe_sum, Finset.sum_apply,
       LinearMap.smulRight_apply, LinearMap.proj_apply, Pi.smul_apply, smul_eq_mul]
     rw [hlin, map_sum]
-    refine sum_congr rfl fun l _ => ?_
+    refine Finset.sum_congr rfl fun l _ => ?_
     rw [map_smul, hlin, Algebra.smul_def]
   rw [wronskian_eq D, hM, Module.Basis.det_comp, ← wronskian, det_map]
 

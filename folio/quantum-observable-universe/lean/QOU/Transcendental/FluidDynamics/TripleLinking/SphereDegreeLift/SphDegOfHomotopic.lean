@@ -32,7 +32,7 @@ theorem sphDeg_of_homotopic {G : E3 → ℍ[ℝ]} {p : Fin 3 → ℤ} (h : SphMa
   let v : E3 → ℍ[ℝ] := fun x => W (1, x)
   have cv : Continuous v := cW.comp (continuous_const.prodMk continuous_id)
   have cG := h.smooth.continuous
-  have ev : ∀ x, v x = circ (v x).re (-(v x * G x).re) (G x) := fun x => eq_circ_of_comm (isRegular_of_ne_zero two_ne_zero) (h.im x) (h.perp x).1 (WG x)
+  have ev : ∀ x, v x = circ (v x).re (-(v x * G x).re) (G x) := fun x => eq_circ_of_comm (IsRegular.of_ne_zero two_ne_zero) (h.im x) (h.perp x).1 (WG x)
   have n : ∀ x, (v x).re ^ 2 + (-(v x * G x).re) ^ 2 = 1 := fun x => by
     have e := normSq_coord (v x)
     have g := (h.perp x).1
