@@ -1,14 +1,15 @@
 # What one bond, and the action's main term, do to two nucleons (2026-12-24)
 
 Beans `qou-o16c`, `qou-r6r0`; issue #18350. No measured value is used or compared. Write `d = [2] = q + q⁻¹`, `h = q − q⁻¹`, `e = q − σ` (the ruled bond,
-owner card 2026-12-07) and `[3] = d² − 1`. The baseline is sections 1b and 5a of the first-principles chain: the connection comes from the twisted Dirac
+owner card 2026-12-07) and `[3] = d² − 1`. The baseline is sections 1 and 5a of the first-principles chain: the connection comes from the twisted Dirac
 operator and the frame coaction, and the strand spin in `V` is read as isospin.
 
 ## Literature first
 
 The compressions below are Racah coefficients of `U_q(sl₂)` (Kirillov and Reshetikhin 1989; Kauffman and Lins 1994, Temperley–Lieb recoupling). The
-one-strand identity `e = [2] ×` (projector on the singlet) is already in the corpus, `QOU/Nuclear/BondWordFermiChannel.lean`. I did not find the bond
-compressed to two three-strand doublets in the corpus.
+one-strand identity `e = [2] ×` (projector on the singlet) is already in the corpus, `QOU/Nuclear/BondWordFermiChannel.lean`. The two
+doublets are the space `V ⊗ M` of `eightfold-way/nucleon-q-tensor-element` (proof, Step 4), with `M` the two inner channels. A search of the audits and of the
+nuclear Lean files for a bond compressed to two such doublets found nothing.
 
 ## 1. On two strands the bond comes out of the action
 
@@ -37,13 +38,16 @@ A nucleon is taken as a doublet inside three strands. There are two such doublet
 The table entries are read off from the polynomial theorems and need `d` and `[3]` invertible; the theorems do not. A numerical check at `q` = 1.0001, 1.1
 and 2 agrees.
 
-**The answer depends on the inner channel, and changes sign of preference with it:** for (0, 0) only `T = 0` feels the bond, for (0, 1) only `T = 1`.
-Nothing found so far says which inner channel a nucleon is in.
+**The answer depends on the inner channel, and so does the isospin that feels it more:** for (0, 0) only `T = 0` feels the bond, for (0, 1) only `T = 1`.
+The paper leaves the vector in `M` free (same Step 4).
 
 **Withdrawn.** I had quoted 2/3 for `T = 0` and 4/9 for `T = 1` at `q = 1`. These average the four rows with equal weight. No postulate or ruling gives
 that weight, so the averages are not results.
+They would hold under one further condition: the inner isospin channel is maximally entangled with an inner spin channel, as in the classical quark state that
+is totally symmetric in spin and isospin. That condition is not used here.
 
-The strands on which the bond acts (last of one nucleon, first of the other) are the reading of "one bond between neighbours" used here. It is an input.
+The strands on which the bond acts (last of one nucleon, first of the other) are the reading of "one bond between neighbours" used here. It is an input. The
+owner's ruling of 2026-12-19 forbids choosing an order of the nucleons, so a use of this table in a nucleus needs the average over relabellings.
 
 ## 3. The action's main term on two nucleons
 
@@ -57,15 +61,17 @@ is a morphism. So on two doublets the main term is the two-strand operator of se
 
 It does **not** depend on the inner channels. This step is an argument from naturality, not a separate Lean theorem.
 
-Sections 2 and 3 are therefore different operators on nucleons. The main term agrees with one bond on the facing strands, up to scale and a constant, only
-for inner channels (0, 0). Reasons: the main term sees all six strands, one bond sees two. On single strands the two agree.
+Any function of `T` on two doublets is a constant plus a multiple of `E`, so agreement up to scale and a constant says nothing by itself. What differs is
+that both numbers depend on the inner channels for the single bond (the multiple of `E` is `1`, `−1/[3]`, `1/[3]²` for (0, 0), (0, 1), (1, 1)) and do not
+for the main term. The main term sees all six strands, one bond sees two.
 
 ## 4. What stays open
 
+* how a braid word on the strands gives a state. The inner channels of section 2 are one case of this: the word acts on `M`, and no rule picks a vector there;
 * the scale `c` and its sign, so which channel is lower;
 * how the main term gives an energy: `L₂ − L₀` contains the representative `N` and the state;
-* ordinary spin: the only spin here is that of `V`, read as isospin, so a spin 0 pair and a spin 1 pair are not distinguished;
-* position and motion: no distance occurs;
+* ordinary spin: the paper's nucleon block has a second factor `V_spin`, on which neither operator acts here, so a spin 0 pair and a spin 1 pair are not distinguished;
+* position: no distance occurs. Motion may not be added to a bond energy, which is net by the owner's ruling of 2026-12-24;
 * the difference between two protons and two neutrons: none here, both are `T = 1`;
 * whether a nucleus uses the main term on all strands or one bond per pair of neighbours. They differ, by section 3.
 
