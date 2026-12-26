@@ -1459,8 +1459,7 @@
    "field-tactic": 3
   },
   "QOU/Nuclear/NeutralExchangeSplit.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/NeutronHeavierSign.lean": {
    "field-class": 1
@@ -1479,8 +1478,7 @@
    "field-class": 1
   },
   "QOU/Nuclear/OneSidedLeptonFactor.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/Nuclear/OneSidedReading.lean": {
    "field-class": 1
@@ -1517,8 +1515,7 @@
    "field-class": 3
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
    "field-class": 1
