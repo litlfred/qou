@@ -159,8 +159,8 @@ theorem twoTerm_connected_zero (h3 : (3 : R) ≠ 0) (M : Matrix Ix Ix R) :
         ((-1 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₁₁ M) = 0 ∧
       QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace
         ((-1 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₂₂ M) = 0 :=
-  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _,
-    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _⟩
+  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _,
+    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _⟩
 
 /-- **Reading L-B** (pre-registered conjecture, not claimed): the neutron's factor is the
 sector-trace ratio of the selected word. -/
