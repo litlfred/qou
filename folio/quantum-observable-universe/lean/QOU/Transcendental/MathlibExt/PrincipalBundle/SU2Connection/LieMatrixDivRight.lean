@@ -23,7 +23,7 @@ theorem lieMatrix_divRight (g : SU₂) (ζ : TangentSpace (𝓡 3) g) (i j : Fin
   haveI h1 : LieGroup (𝓡 3) ((⊤ : ℕ∞) : WithTop ℕ∞) SU₂ := lieGroup
   have d : MDifferentiableAt (𝓡 3) (𝓡 3) (fun h : SU₂ => h * g⁻¹) g :=
     (contMDiff_mul_right (I := 𝓡 3) (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (a := g⁻¹)).mdifferentiable
-      (mod_cast le_top) g
+      (by simp) g
   have e : (fun h : SU₂ => (1 * h * g⁻¹).1 i j) = fun h : SU₂ => (h * g⁻¹).1 i j :=
     funext fun h => by rw [one_mul]
   have h2 := mfderiv_entry_mul 1 g⁻¹ g ζ i j
@@ -36,5 +36,6 @@ theorem lieMatrix_divRight (g : SU₂) (ζ : TangentSpace (𝓡 3) g) (i j : Fin
     have : ∀ p, (1 : SU₂).1 i p = if i = p then 1 else 0 := fun p => rfl
     simp [this]
   simp only [h3]
+  rfl
 
 end SU2Sphere

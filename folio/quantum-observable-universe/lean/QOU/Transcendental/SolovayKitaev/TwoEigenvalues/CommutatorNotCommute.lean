@@ -14,6 +14,7 @@ Archimedean step: T3 `commutator_not_commute`
 namespace QOU.InformationTheory
 
 open Filter Topology
+open scoped commutatorElement
 
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡]
 

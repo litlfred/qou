@@ -844,7 +844,7 @@ theorem cellular_depth_filtration [Nontrivial R] (h : QIntUnits q (m + 1)) :
     rw [show a (ones (m + 1)) = 0 from (aDepth_eq_zero_iff _).2 rfl, conj_ones] at h1
     have h2 := (aDepth_eq_zero_iff _).1 h1
     have h3 := congrArg (fun p => Multiset.card (Nat.Partition.parts p)) h2
-    dsimp only at h3
+    try dsimp only at h3
     rw [Nat.Partition.indiscrete_parts (Nat.succ_ne_zero m)] at h3
     simp [ones] at h3
     omega

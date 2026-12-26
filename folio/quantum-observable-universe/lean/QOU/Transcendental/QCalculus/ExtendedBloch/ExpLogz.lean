@@ -39,7 +39,7 @@ def SplitPlane : Type :=
   {w : ℂ × ℂ × ℂ // exp w.2.1 = w.1 ∧ exp w.2.2 = 1 - w.1 ∧
     |w.2.1.im| ≤ Real.pi ∧ |w.2.2.im| ≤ Real.pi}
 
-instance : TopologicalSpace SplitPlane := instTopologicalSpaceSubtype
+noncomputable instance : TopologicalSpace SplitPlane := instTopologicalSpaceSubtype
 
 namespace SplitPlane
 

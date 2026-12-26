@@ -22,7 +22,7 @@ theorem inner_smoothing [IsFiniteMeasureOnCompacts l] [CompleteSpace H]
     (hπc : ∀ v, Continuous fun g => π g v) (hf : Continuous f) (hK : IsCompact K)
     (hKu : K ⊆ {x | IsUnit x}) (hfK : ∀ x, x ∉ K → f x = 0) (v w : H) :
     ⟪w, smoothing π l f v⟫_ℝ = ∫ g : Aˣ, f g * ⟪w, π g v⟫_ℝ ∂l := by
-  rw [smoothing, ← innerSL_apply (𝕜 := ℝ), ← (innerSL ℝ w).integral_comp_comm
+  rw [smoothing, ← innerSL_apply_apply (𝕜 := ℝ), ← (innerSL ℝ w).integral_comp_comm
     (integrable_smul_apply hπc v hf hK hKu hfK)]
   refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
   exact real_inner_smul_right _ _ _

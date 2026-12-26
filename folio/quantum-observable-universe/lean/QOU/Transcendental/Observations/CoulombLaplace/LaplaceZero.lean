@@ -50,7 +50,7 @@ theorem laplace_zero
     have h1 := hasDerivAt_normSq (u := u) (hγ τ) (hpos τ) ℓ
     have h2 : HasDerivAt (fun τ : ℝ => (a ^ 2 + τ ^ 2) ^ (2 * ℓ + 2))
         ((2 * ℓ + 2 : ℕ) * (a ^ 2 + τ ^ 2) ^ (2 * ℓ + 1) * (2 * τ)) τ := by
-      have := ((hasDerivAt_pow 2 τ).const_add (a ^ 2)).pow (2 * ℓ + 2)
+      have := ((hasDerivAt_pow 2 τ).const_add (a ^ 2)).fun_pow (2 * ℓ + 2)
       simpa using this
     have h3 := h1.mul (h2.inv (pow_ne_zero _ (hP τ).ne'))
     refine h3.congr_deriv ?_
