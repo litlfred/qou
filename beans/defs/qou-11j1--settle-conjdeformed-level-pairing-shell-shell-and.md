@@ -36,3 +36,5 @@ Part taken: remove the numerical premises c1bP inherits from production's LN rul
 ## 2026-12-26 stage 24 (owner card "Try deriving the window again")
 
 Smooth cutoff one shell period wide (PR #20115): outcome X. The edge oscillation is gone, but a smooth log-like drift of ~0.01 Δ̄ per step remains, from a density mismatch far from λ. The window stays a named constant. Also: a labelled He-4-dropped Q_α row (owner card, PR #20042).
+
+- 2026-12-26 21:4xZ: restated conj:deformed-level-pairing-shell as Conditional on premises W (±10 window), G (window-renormalised strength), Δ (3w/√A gap), on the owner tap 21:11:49Z. PR litlfred/qou#20153 (ready).
