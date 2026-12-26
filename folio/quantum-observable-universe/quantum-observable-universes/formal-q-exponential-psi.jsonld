@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-formal-q-exponential-psi",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-q-exponential-psi",
+  "kind": "proposition",
+  "title": "The Fock–Goncharov $q$-exponential $\\Psi_q$: difference equation, inverse, product and logarithmic derivative",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-formal-q-exponential-psi"
+  ],
+  "cites": [
+    "references/fock-goncharov2009",
+    "references/goncharov-kenyon2013"
+  ],
+  "tags": [
+    "q-exponential",
+    "quantum-dilogarithm",
+    "q-difference",
+    "formal-power-series",
+    "q-pochhammer"
+  ],
+  "leanRef": "qou:QCalculus.QExponential.eq_const_mul_psi",
+  "text": "formal-q-exponential-psi.md",
+  "provenance": "authored"
+}

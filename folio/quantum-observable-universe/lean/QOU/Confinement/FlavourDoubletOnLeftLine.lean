@@ -54,58 +54,60 @@ open QOU.QuarkState.Helicity QOU.QuarkState.OneSidedWeakVertex
 
 section Abstract
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
+local notation "ri" => Ring.inverse
+
 /-- **`u` and `d` are proportional on the `q`-line.** -/
-theorem flavours_proportional_on_Pp (hq : q ≠ 0) (hs : IsLetter q s) :
-    q⁻¹ • (s * Pp q s) = q • (flip q s * Pp q s) := by
-  rw [eigen_plus hq hs, flip_eigen_plus hq hs, smul_smul, smul_smul, inv_mul_cancel₀ hq,
-    mul_inv_cancel₀ hq]
+theorem flavours_proportional_on_PpR (hq : IsUnit q) (hs : IsLetter q s) :
+    ri q • (s * Pp q s) = q • (flip q s * Pp q s) := by
+  rw [eigen_plusR hq hs, flip_eigen_plusR hq hs, smul_smul, smul_smul,
+    Ring.inverse_mul_cancel q hq, Ring.mul_inverse_cancel q hq]
 
 /-- **… and on the `(−q⁻¹)`-line.** -/
-theorem flavours_proportional_on_Pm (hq : q ≠ 0) (hs : IsLetter q s) :
-    q • (s * Pm q s) = q⁻¹ • (flip q s * Pm q s) := by
-  rw [eigen_minus hq hs, flip_eigen_minus hq hs, smul_smul, smul_smul]
+theorem flavours_proportional_on_PmR (hq : IsUnit q) (hs : IsLetter q s) :
+    q • (s * Pm q s) = ri q • (flip q s * Pm q s) := by
+  rw [eigen_minusR hq hs, flip_eigen_minusR hq hs, smul_smul, smul_smul]
   congr 1
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  ring
 
 /-- `σ = q P₊ − q⁻¹ P₋`. -/
-theorem sigma_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    s = q • Pp q s + (-q⁻¹) • Pm q s := by
-  calc s = s * (Pp q s + Pm q s) := by rw [Pp_add_Pm hq2, mul_one]
-    _ = q • Pp q s + (-q⁻¹) • Pm q s := by rw [mul_add, eigen_plus hq hs, eigen_minus hq hs]
+theorem sigma_splitR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    s = q • Pp q s + (-ri q) • Pm q s := by
+  calc s = s * (Pp q s + Pm q s) := by rw [Pp_add_PmR hq2, mul_one]
+    _ = q • Pp q s + (-ri q) • Pm q s := by rw [mul_add, eigen_plusR hq hs, eigen_minusR hq hs]
 
 /-- `σ⁻¹ = q⁻¹ P₊ − q P₋`. -/
-theorem flip_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
-    flip q s = q⁻¹ • Pp q s + (-q) • Pm q s := by
-  calc flip q s = flip q s * (Pp q s + Pm q s) := by rw [Pp_add_Pm hq2, mul_one]
-    _ = q⁻¹ • Pp q s + (-q) • Pm q s := by
-      rw [mul_add, flip_eigen_plus hq hs, flip_eigen_minus hq hs]
+theorem flip_splitR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) :
+    flip q s = ri q • Pp q s + (-q) • Pm q s := by
+  calc flip q s = flip q s * (Pp q s + Pm q s) := by rw [Pp_add_PmR hq2, mul_one]
+    _ = ri q • Pp q s + (-q) • Pm q s := by
+      rw [mul_add, flip_eigen_plusR hq hs, flip_eigen_minusR hq hs]
 
 /-- **The corner over the `q`-line is a line**: `P₊ (a + b σ) P₊ = (a + b q) P₊`. -/
-theorem corner_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b : K) :
+theorem corner_PpR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s) (a b : K) :
     Pp q s * (a • (1 : A) + b • s) * Pp q s = (a + b * q) • Pp q s := by
-  rw [mul_add, mul_smul_comm, mul_one, mul_smul_comm, Pp_eigen_right hq hs, smul_smul,
-    add_mul, smul_mul_assoc, smul_mul_assoc, Pp_idem hq hq2 hs, ← add_smul, mul_comm b q]
+  rw [mul_add, mul_smul_comm, mul_one, mul_smul_comm, Pp_eigen_rightR hq hs, smul_smul,
+    add_mul, smul_mul_assoc, smul_mul_assoc, Pp_idemR hq hq2 hs, ← add_smul, mul_comm b q]
 
 /-- Corner elements commute. -/
-theorem corner_comm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b c d : K) :
+theorem corner_commR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s)
+    (a b c d : K) :
     (Pp q s * (a • (1 : A) + b • s) * Pp q s) * (Pp q s * (c • (1 : A) + d • s) * Pp q s)
       = (Pp q s * (c • (1 : A) + d • s) * Pp q s)
           * (Pp q s * (a • (1 : A) + b • s) * Pp q s) := by
-  rw [corner_Pp hq hq2 hs, corner_Pp hq hq2 hs, smul_mul_smul_comm, smul_mul_smul_comm,
+  rw [corner_PpR hq hq2 hs, corner_PpR hq hq2 hs, smul_mul_smul_comm, smul_mul_smul_comm,
     mul_comm (a + b * q)]
 
 end Abstract
 
 section Sl2
 
-variable {K S : Type*} [Field K] [Ring S] [Algebra K S]
+variable {K S : Type*} [CommRing K] [Ring S] [Algebra K S]
 
-/-- **A commuting `sl₂`-triple is zero.** -/
-theorem sl2_triple_trivial_of_comm (h2 : (2 : K) ≠ 0) {e f h : S}
+/-- **A commuting `sl₂`-triple is zero** (`2` a unit). -/
+theorem sl2_triple_trivial_of_commR (h2 : IsUnit (2 : K)) {e f h : S}
     (hef : e * f - f * e = h) (hhe : h * e - e * h = (2 : K) • e)
     (hhf : h * f - f * h = (-2 : K) • f) (hcomm : e * f = f * e) :
     e = 0 ∧ f = 0 ∧ h = 0 := by
@@ -113,10 +115,65 @@ theorem sl2_triple_trivial_of_comm (h2 : (2 : K) ≠ 0) {e f h : S}
   subst hh
   refine ⟨?_, ?_, rfl⟩
   · have : (2 : K) • e = 0 := by rw [← hhe]; simp
-    exact (smul_eq_zero.mp this).resolve_left h2
+    calc e = (Ring.inverse (2 : K) * 2) • e := by rw [Ring.inverse_mul_cancel _ h2, one_smul]
+      _ = 0 := by rw [mul_smul, this, smul_zero]
   · have : (-2 : K) • f = 0 := by rw [← hhf]; simp
-    exact (smul_eq_zero.mp this).resolve_left (neg_ne_zero.mpr h2)
+    calc f = (Ring.inverse (-2 : K) * (-2)) • f := by
+          rw [Ring.inverse_mul_cancel _ h2.neg, one_smul]
+      _ = 0 := by rw [mul_smul, this, smul_zero]
 
 end Sl2
+
+/-! ### Field forms (each specialises the ring statement above) -/
+
+section FieldForms
+
+variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {q : K} {s : A}
+
+private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
+  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+
+/-- **`u` and `d` are proportional on the `q`-line.** -/
+theorem flavours_proportional_on_Pp (hq : q ≠ 0) (hs : IsLetter q s) :
+    q⁻¹ • (s * Pp q s) = q • (flip q s * Pp q s) := by
+  simpa only [Ring.inverse_eq_inv'] using flavours_proportional_on_PpR hq.isUnit hs
+
+/-- **… and on the `(−q⁻¹)`-line.** -/
+theorem flavours_proportional_on_Pm (hq : q ≠ 0) (hs : IsLetter q s) :
+    q • (s * Pm q s) = q⁻¹ • (flip q s * Pm q s) := by
+  simpa only [Ring.inverse_eq_inv'] using flavours_proportional_on_PmR hq.isUnit hs
+
+/-- `σ = q P₊ − q⁻¹ P₋`. -/
+theorem sigma_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+    s = q • Pp q s + (-q⁻¹) • Pm q s := by
+  simpa only [Ring.inverse_eq_inv'] using sigma_splitR hq.isUnit (isUnit_add_inv hq2) hs
+
+/-- `σ⁻¹ = q⁻¹ P₊ − q P₋`. -/
+theorem flip_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) :
+    flip q s = q⁻¹ • Pp q s + (-q) • Pm q s := by
+  simpa only [Ring.inverse_eq_inv'] using flip_splitR hq.isUnit (isUnit_add_inv hq2) hs
+
+/-- **The corner over the `q`-line is a line**: `P₊ (a + b σ) P₊ = (a + b q) P₊`. -/
+theorem corner_Pp (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b : K) :
+    Pp q s * (a • (1 : A) + b • s) * Pp q s = (a + b * q) • Pp q s :=
+  corner_PpR hq.isUnit (isUnit_add_inv hq2) hs a b
+
+/-- Corner elements commute. -/
+theorem corner_comm (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s) (a b c d : K) :
+    (Pp q s * (a • (1 : A) + b • s) * Pp q s) * (Pp q s * (c • (1 : A) + d • s) * Pp q s)
+      = (Pp q s * (c • (1 : A) + d • s) * Pp q s)
+          * (Pp q s * (a • (1 : A) + b • s) * Pp q s) :=
+  corner_commR hq.isUnit (isUnit_add_inv hq2) hs a b c d
+
+/-- **A commuting `sl₂`-triple is zero.** -/
+theorem sl2_triple_trivial_of_comm {S : Type*} [Ring S] [Algebra K S] (h2 : (2 : K) ≠ 0)
+    {e f h : S}
+    (hef : e * f - f * e = h) (hhe : h * e - e * h = (2 : K) • e)
+    (hhf : h * f - f * h = (-2 : K) • f) (hcomm : e * f = f * e) :
+    e = 0 ∧ f = 0 ∧ h = 0 :=
+  sl2_triple_trivial_of_commR h2.isUnit hef hhe hhf hcomm
+
+end FieldForms
 
 end QOU.QuarkState.FlavourDoublet
