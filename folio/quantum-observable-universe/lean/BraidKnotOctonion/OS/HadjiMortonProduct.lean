@@ -42,19 +42,14 @@ theorem hadji_morton_product : ∃ d : YoungDiagram × YoungDiagram → YoungDia
     ((ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_F (good hδ))))) (fun n hn => ext0_neg _ hn)
     (fun n hn => ext0_neg _ hn) p q
 
-variable {k : Type r} [CommRing k] [CharZero k] [IsDomain k] {R : Type r} [CommRing R] [Algebra k[X][X] R]
-  [IsLocalization (den k) R] {s v : Rˣ} {δ : R}
-
-/-- **The skein of the annulus is the polynomial algebra** in the closed rows `h_n`, `h*_n`, `n ≥ 1`. -/
-theorem annulus_polynomial
-    (hs : (s : R) = algebraMap k[X][X] R (C X)) (hv : (v : R) = algebraMap k[X][X] R X)
-    (hδ : ((s : R) - ((s⁻¹ : Rˣ) : R)) * δ = ((v⁻¹ : Rˣ) : R) - v) :
-    ∃ H, RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) s.mul_inv H ∧
-      Function.Bijective (MvPolynomial.aeval (Sum.elim (fun n : ℕ => h hδ H (n + 1)) fun n : ℕ => h' hδ H (n + 1)) :
-        MvPolynomial (ℕ ⊕ ℕ) R →ₐ[R] Annulus hδ) := by
+/-- If the elements `Q_{λ,μ}` are linearly independent, the skein is the polynomial algebra in `h_n`, `h*_n`, `n ≥ 1`. -/
+theorem polynomial_of_independent {R : Type r} [CommRing R] {s v : Rˣ} {δ : R}
+    (hδ : ((s : R) - ((s⁻¹ : Rˣ) : R)) * δ = ((v⁻¹ : Rˣ) : R) - v)
+    {H : ∀ n, Hecke R (s : R) ((s⁻¹ : Rˣ) : R) n} (hH : RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) s.mul_inv H)
+    (h3 : LinearIndependent R fun p : YoungDiagram × YoungDiagram => Q hδ H p.1 p.2) :
+    Function.Bijective (MvPolynomial.aeval (Sum.elim (fun n : ℕ => h hδ H (n + 1)) fun n : ℕ => h' hδ H (n + 1)) :
+      MvPolynomial (ℕ ⊕ ℕ) R →ₐ[R] Annulus hδ) := by
   letI := Letters.braided (good hδ)
-  obtain ⟨H, hH, -, -, h3⟩ := hadji_morton_independent (k := k) hs hv hδ
-  refine ⟨H, hH, ?_⟩
   let φ : MvPolynomial (ℕ ⊕ ℕ) R →ₐ[R] Annulus hδ :=
     MvPolynomial.aeval (Sum.elim (fun n : ℕ => h hδ H (n + 1)) fun n : ℕ => h' hδ H (n + 1))
   have e1 : (fun n => φ (uh R n)) = h hδ H := by
@@ -86,5 +81,18 @@ theorem annulus_polynomial
       (show y ∈ Submodule.span R (Set.range fun p : YoungDiagram × YoungDiagram => Q hδ H p.1 p.2) by
         rw [span_Q hδ hH]; trivial)
     exact ⟨_, (hlin c).trans hc⟩
+
+variable {k : Type r} [CommRing k] [CharZero k] [IsDomain k] {R : Type r} [CommRing R] [Algebra k[X][X] R]
+  [IsLocalization (den k) R] {s v : Rˣ} {δ : R}
+
+/-- **The skein of the annulus is the polynomial algebra** in the closed rows `h_n`, `h*_n`, `n ≥ 1`. -/
+theorem annulus_polynomial
+    (hs : (s : R) = algebraMap k[X][X] R (C X)) (hv : (v : R) = algebraMap k[X][X] R X)
+    (hδ : ((s : R) - ((s⁻¹ : Rˣ) : R)) * δ = ((v⁻¹ : Rˣ) : R) - v) :
+    ∃ H, RowIdempotents R (s : R) ((s⁻¹ : Rˣ) : R) s.mul_inv H ∧
+      Function.Bijective (MvPolynomial.aeval (Sum.elim (fun n : ℕ => h hδ H (n + 1)) fun n : ℕ => h' hδ H (n + 1)) :
+        MvPolynomial (ℕ ⊕ ℕ) R →ₐ[R] Annulus hδ) := by
+  obtain ⟨H, hH, -, -, h3⟩ := hadji_morton_independent (k := k) hs hv hδ
+  exact ⟨H, hH, polynomial_of_independent hδ hH h3⟩
 
 end QOU.OrientedSkein.OS
