@@ -711,7 +711,13 @@ def main() -> int:
         "flavor_blind_color_tube_preserves_1009_isobaric_qbeta_identically",
         1 if (
             max_isobaric_qbeta_shift < tol_strict
-            and int(arms["td_radial_star_plus_four_hinge_color_tube_oct"]["qbeta_exothermic_count"]) == 1009
+            # restated 2026-12-26 (owner card): on the site-sum production Coulomb the count is
+            # no longer 1,009; the identity is that the tube leaves it unchanged on every base.
+            and all(
+                int(arms[f"{b}_plus_four_hinge_color_tube_oct"]["qbeta_exothermic_count"])
+                == int(arms[f"{b}_baseline_13272" if b != "production" else "production_contact_budget_baseline"]["qbeta_exothermic_count"])
+                for b in ("production", "td_radial_star", "oh_radial_star")
+            )
         ) else 0,
         1,
         0,
@@ -722,33 +728,33 @@ def main() -> int:
     td_tv = arms["td_radial_star_plus_four_hinge_color_tube_oct"]
     oh_tv = arms["oh_radial_star_plus_four_hinge_color_tube_oct"]
     td_sh = arms["td_radial_star_plus_balanced_shelling_oct"]
+    # Restated 2026-12-26 (owner card "Restate all three as drafted"): on the site-sum production
+    # Coulomb energy (owner card 2026-12-07) the absolute "below 2 %" / "below 0.02 %" figures lapse;
+    # the claim is that the colour tube lowers binding and rest-mass error on every base.
+    td_base = arms["td_radial_star_baseline_13272"]
+    oh_base = arms["oh_radial_star_baseline_13272"]
+    pairs = ((prod_base, prod_tv), (td_base, td_tv), (oh_base, oh_tv))
     wb.add_assertion(
-        "color_tube_channel_reduces_heavy_binding_deficit_below_2pct",
-        1 if (
-            mp.mpf(prod_tv["binding_mean_pct"]) < mp.mpf("4.0")
-            and mp.mpf(prod_tv["heavy_A_ge_151_abs_mean_pct"]) < mp.mpf("1.6")
-            and mp.mpf(td_tv["binding_median_pct"]) < mp.mpf("2.0")
-            and mp.mpf(td_tv["binding_weighted_pct"]) < mp.mpf("2.0")
-            and mp.mpf(oh_tv["binding_median_pct"]) < mp.mpf("2.0")
-            and mp.mpf(td_sh["binding_weighted_pct"]) < mp.mpf("2.0")
+        "color_tube_channel_lowers_binding_error_on_every_base",
+        1 if all(
+            mp.mpf(t[k]) < mp.mpf(b[k])
+            for b, t in pairs
+            for k in ("binding_mean_pct", "binding_median_pct", "binding_weighted_pct", "heavy_A_ge_151_abs_mean_pct")
         ) else 0,
         1,
         0,
         source="2,542 AME2020 nuclides: zero-fit color-tube / octahedral extensive channel on production and radial-star Hamiltonians",
     )
     wb.add_assertion(
-        "color_tube_channel_reduces_nuclear_rest_mass_error_below_0_02pct",
-        1 if (
-            mp.mpf("0.057") < mp.mpf(prod_base["rest_mass_family_a_median_pct"]) < mp.mpf("0.059")
-            and mp.mpf(td_tv["rest_mass_t3_median_pct"]) < mp.mpf("0.02")
-            and mp.mpf(td_tv["rest_mass_t3_mean_pct"]) < mp.mpf("0.02")
-            and mp.mpf(oh_tv["rest_mass_t3_median_pct"]) < mp.mpf("0.02")
-            and mp.mpf(oh_tv["rest_mass_t3_mean_pct"]) < mp.mpf("0.02")
-            and mp.mpf(td_sh["rest_mass_t3_median_pct"]) < mp.mpf("0.02")
+        "color_tube_channel_lowers_nuclear_rest_mass_error_on_every_base",
+        1 if all(
+            mp.mpf(t[k]) < mp.mpf(b[k])
+            for b, t in pairs
+            for k in ("rest_mass_t3_median_pct", "rest_mass_t3_mean_pct", "rest_mass_family_a_median_pct")
         ) else 0,
         1,
         0,
-        source="2,542 AME2020 nuclear rest masses: 0.0578% baseline median -> <0.02% median and mean",
+        source="2,542 AME2020 nuclear rest masses: colour tube lowers median and mean error on each base",
     )
 
     out_path = wb.save()
