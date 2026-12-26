@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
+import QOU.EightfoldWay.NeutralLeptonFixesChargesCleared
 
 /-!
 # One neutral lepton fixes every first-generation charge
@@ -33,6 +34,10 @@ fibre with `Λ²V ≅ 𝟙`.
 * `qWeight5_neg`: `α ↦ −α` is the swap of the two isospin indices composed with a sign. So the
   `α = −1/6` root is the same table with the doublet relabelled and all charges negated, i.e.
   charge conjugation, and not a second spectrum.
+* `six_mul_qWeight5`, `neutral_lepton_iff_cleared`: six times the field weight is the cleared
+  weight `6Q(6α)` of `NeutralLeptonFixesChargesCleared`, which states the neutral-lepton condition,
+  the `3/8` ratio and the charge table over any commutative ring. The field statements here are
+  that ring statement with `6` inverted.
 * `colourSinglet_charges_integer`: at `α = ±1/6`, every colour-singlet weight (the doublet of
   `5̄` and the isospin wedge of `10`) is an integer, and every coloured weight is a third of an odd
   integer.
@@ -70,6 +75,30 @@ def qWeight5bar (α : K) (i : Fin 5) : K := -qWeight5 α i
 
 /-- The charge of the wedge `e_i ∧ e_j` of `10 = Λ²5`. -/
 def qWeight10 (α : K) (i j : Fin 5) : K := qWeight5 α i + qWeight5 α j
+
+/-- **Bridge to the division-free form.** Six times the field weight of `Q(α)` is the cleared
+weight `6Q(a) = 6T₃ + a·Y₀` at `a = 6α`. -/
+theorem six_mul_qWeight5 [CharZero K] (α : K) (i : Fin 5) :
+    6 * qWeight5 α i = NeutralLeptonFixesChargesCleared.q6 (6 * α) i := by
+  obtain ⟨h0, h1, h2, h3, h4⟩ := qWeight5_apply α
+  have hh : (2 : K) * (1 / 2) = 1 := mul_one_div_cancel two_ne_zero
+  fin_cases i <;>
+    simp only [NeutralLeptonFixesChargesCleared.q6, NeutralLeptonFixesChargesCleared.t3x6,
+      NeutralLeptonFixesChargesCleared.y0, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+      h0, h1, h2, h3, h4]
+  · ring
+  · ring
+  · ring
+  · linear_combination 3 * hh
+  · linear_combination -3 * hh
+
+/-- The field neutral-lepton condition is the cleared one at `a = 6α`. -/
+theorem neutral_lepton_iff_cleared [CharZero K] (α : K) :
+    (qWeight5bar α 3 = 0 ∨ qWeight5bar α 4 = 0) ↔
+      (NeutralLeptonFixesChargesCleared.q6 (6 * α) 3 = 0 ∨
+        NeutralLeptonFixesChargesCleared.q6 (6 * α) 4 = 0) := by
+  have h6 : (6 : K) ≠ 0 := by exact_mod_cast (by norm_num : (6 : ℕ) ≠ 0)
+  simp only [qWeight5bar, neg_eq_zero, ← six_mul_qWeight5, mul_eq_zero, h6, false_or]
 
 /-- **A neutral lepton fixes the scale.** The isospin doublet of the `5̄` (indices `3`, `4`) has a
 member of charge zero if and only if `α = 1/6` or `α = −1/6`. -/
