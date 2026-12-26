@@ -2,7 +2,8 @@
 
 Bean `qou-8are`. Follows [`2026-12-18-lepton-number-cp-followon.md`](2026-12-18-lepton-number-cp-followon.md)
 and the owner ruling of 2026-12-25 (*"Majorana: dualise the weights"*), which `prop:even-strand-generation`
-carries as "a third input, not proved here". No measured value is used. No block or ruling is changed.
+carried as "a third input, not proved here". No measured value is used. On the owner's tap of 2026-12-26 the
+Scope of that block now states the result below; the ruling itself stands.
 
 ## Question
 
