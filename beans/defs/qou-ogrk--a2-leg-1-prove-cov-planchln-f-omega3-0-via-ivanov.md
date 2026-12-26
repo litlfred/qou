@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:30:08Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-26T13:40:00Z
 parent: qou-m6dn
 ---
 
@@ -67,3 +67,9 @@ Verdict: APPLIES. Pure Plancherel combinatorics (Cov(ln f, omega3)); no ruling o
 
 ## Progress Update (2026-11-28)
 - Landed `HeckeTemperleyLieb/HookSquareContentAndMayaPolynomial.lean` (1,264 lines) via PR #10221 (`3adf2e55d0ba3ac7492dff1b0604bebc08ad93da`).
+
+## 2026-12-26: growth exponent of A(n) (N28 thread, session_0151ZZK1WzRoaA7eyeHZwXf3)
+Preregistered exact probe `computations/probes/covariance_kernel_a2_growth_exponent_probe.py` (commit 92972b770c before the run; int/Fraction with rational ln enclosures). A(n) = -Cov_Planch(ln f, omega3) = sum nu_v ln v.
+- H1 PASS: A(n) > 0 for n = 3..40 (A(40) in [34.60688, 34.60695]).
+- H2 FAIL: local exponent e(40) = ln(A(40)/A(35))/ln(40/35) in [1.65967, 1.65969], outside the preregistered [0.75, 1.25]; e(n) oscillates 1.56-1.70 for n = 20..40.
+Scope (a): the "first variation of the hook functional vanishes, so the Gaussian-order covariance cancels" mechanism is refuted; ln f has a leading-order component correlated with omega3. Post-hoc only (not preregistered): n^{3/2} sqrt(log n) has local exponent 1.636 at n = 40, inside the band. Proof consequence: effective Route 1's main term does not vanish; computing its constant from Kerov's CLT is the next step. Literature: Bufetov arXiv 1001.4275 (LLN only), Bogachev-Su math/0607635 (bulk CLT); no paper gives Cov(ln f, omega3). Audit: docs/audits/2026-12-26-qou-ogrk-a2-growth-exponent.md (branch claude/project-thread-pdf72c, 251d02c2ca). A2 stays open (rule 13a).
