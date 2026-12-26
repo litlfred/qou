@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wilson-loop-central-idempotent-area-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wilson-loop-central-idempotent-area-law",
+  "kind": "proposition",
+  "title": "Orthogonal central idempotents give the Wilson-loop area law with no perimeter term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-plaquette-loop-area-law"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wilson-loop-central-idempotent-area-law"
+  ],
+  "cites": [
+    "references/migdal1975",
+    "references/witten1991"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "central-idempotent"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourWilsonLoopAreaLaw.wilson_area_law",
+  "text": "wilson-loop-central-idempotent-area-law.md",
+  "provenance": "authored"
+}

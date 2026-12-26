@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-screening-triality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-screening-triality",
+  "kind": "proposition",
+  "title": "Triality is conserved under gluon dressing, so the fundamental string cannot break while the adjoint string can",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wilson-loop-central-idempotent-area-law"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-screening-triality"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "triality",
+    "screening"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourScreeningTriality.fundamental_never_screened",
+  "text": "colour-screening-triality.md",
+  "provenance": "authored"
+}

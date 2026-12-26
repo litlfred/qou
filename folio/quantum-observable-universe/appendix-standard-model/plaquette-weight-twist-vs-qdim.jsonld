@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-plaquette-weight-twist-vs-qdim",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plaquette-weight-twist-vs-qdim",
+  "kind": "proposition",
+  "title": "The ribbon-twist weight and the quantum-dimension degree pick the same leading surfaces",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-character-expansion-order",
+    "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-plaquette-weight-twist-vs-qdim"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "quantum-dimension",
+    "ribbon-twist"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourPlaquetteWeightBridge.same_leading_terms",
+  "text": "plaquette-weight-twist-vs-qdim.md",
+  "provenance": "authored"
+}

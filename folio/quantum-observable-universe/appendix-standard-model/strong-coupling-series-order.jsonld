@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strong-coupling-series-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strong-coupling-series-order",
+  "kind": "proposition",
+  "title": "The full strong-coupling series has order m·Rt·Rx for any channel exponent at least m off the singlet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-character-expansion-order"
+  ],
+  "tags": [
+    "confinement",
+    "wilson-loop",
+    "area-law",
+    "strong-coupling",
+    "power-series"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourStrongCouplingSeries.order_series",
+  "text": "strong-coupling-series-order.md",
+  "provenance": "authored"
+}
