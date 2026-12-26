@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-26T17:48:58Z
+updated_at: 2026-12-26T22:17:58Z
 parent: qou-5vkl
 ---
 
@@ -75,3 +75,5 @@ Still open here: Lean for the rank 7+8(n-2) (E5.5, E7.1); Prop 3.2 on manifolds 
 2026-12-26: Propositions 4.1 and 5.4 of fothleitner2003 proved on the Lie group (Lean prop_4_1_sp2, prop_5_4_sp), issue 20081, PR 20088. Lemma 6 of the unital Groebner bases paper is false read literally (LT(g) need not divide f); wording question is with the owner.
 
 2026-12-26: Sp(n) as a Lie group and the flag manifold of cosets are now constructed in Lean; FlagManifold.prop_4_1 and prop_5_4 have no hypotheses (PR 20088). Proposition 5.6, n=4: exact mod p tests at random points find rank 36 on cells of length 5 and 6 but kappa^9=0, and rank 32 on the cells of words 010 and 121 but kappa^8=0, so no leaf (Definitions 3.5, 3.7) at any tested point. Not a proof; scripts and notes in project files milestone-drain-2026-12-22/prop-5-6.
+
+2026-12-26: Proposition 5.1 is proved in Lean on the flag manifold for every n (`FlagManifold.prop_5_1`), and 5.5, 5.7 and 7.2 are withdrawn (PR 20176). Proposition 5.6 is now `conj:fl-leaves-in-cells`, tracked by this bean. What remains: show that if the bracket field kappa at g has rank 4l > 0 and kappa^l is nonzero on its image, then g lies in some Sigma P_w Sigma. Exact tests mod p for n = 3 and 4 found no counterexample; this is evidence, not a proof.
