@@ -121,7 +121,7 @@ theorem sep_pos {D0 D1 : ℝ × ℝ} (h : ∀ u ∈ Icc (0 : ℝ) 1, (1 - u) •
         rw [eq_div_iff hd.ne', sub_mul, div_mul_cancel₀ _ hd.ne']; ring
       have key : ∀ x y : ℝ, -ip * x + a * y = 0 → (1 - u) * x + u * y = 0 := by
         intro x y hxy
-        rw [e1, div_mul_eq_mul_div, div_mul_eq_mul_div, div_add_div_same, hxy, zero_div]
+        rw [e1, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, hxy, zero_div]
       refine h u hu (Prod.ext ?_ ?_)
       · simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero]
         exact key _ _ (by simp only [a, ip]; linear_combination (-D0.2) * hδ)
@@ -523,9 +523,9 @@ theorem exists_moveList {K : ℕ} (B : GenBraid n K) (hB : B.Distinct) :
   -- the list of positions
   set l0 := (List.range (K + 1)).map (Pn B)
   obtain ⟨h0, e0⟩ := leq_genClosure B hB l0 (by simp [l0]) (fun i p => by
-    rw [getD_eq' (by simp [l0])]
+    rw [getD_eq' (by have := i.isLt; simp [l0]; omega)]
     simp only [l0, List.getElem_map, List.getElem_range, Pn]
-    congr 1; exact Fin.ext (by simp; omega))
+    congr 1; exact Fin.ext (by have := i.isLt; simp; omega))
   -- repeated
   have e1 := leq_stutter (Pn B) K (N * (n + 1)) hR h0
   have hZ0 : (List.range (K * (N * (n + 1)) + 1)).map (fun i => Pn B (i / (N * (n + 1)))) = Zl B N 0 := by

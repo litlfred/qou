@@ -162,7 +162,7 @@ theorem pt_old (p : Fin (k + 1)) (r : ℕ) (h : Fin.castSucc p ≠ qS w ∨ r �
       simp only [GenBraidZ.lerpYZ_zero]
       rw [BZ_pos]
       show stabPos w b 1 (Fin.castSucc p) r = _
-      rcases le_or_lt r (2 * w.length) with hr | hr
+      rcases le_or_gt r (2 * w.length) with hr | hr
       · rw [stabPos_old_le w b 1 hp hr, wordPos_stabW_le w b _ hr, wordPos_inclW_castSucc,
           Fin.coe_castSucc, min_eq_left hr]
       · have hq : Fin.castSucc p ≠ qS w := h.resolve_right (by omega)
@@ -527,9 +527,9 @@ theorem deltaEquiv_LS_BZ :
       L'.comp (Fin.cast hk (φS w b a)) =
         (((BZ w b).genClosure (BZ_distinct w b)).comp a).rotateBy r := by
     intro a
-    rw [hc, GenBraidZ.genClosure_comp, GenBraidZ.comp, polyOf_eq_ofList]
+    erw [hc]; rw [GenBraidZ.genClosure_comp, GenBraidZ.comp, polyOf_eq_ofList]
     by_cases h : (endPerm w).SameCycle (repOf (BZ w b).perm a) (Fin.last k)
-    · rw [(φS_eq_mS_iff w b a).2 h, Function.update_self]
+    · erw [(φS_eq_mS_iff w b a).2 h, Function.update_self]
       obtain ⟨s, -, hs⟩ := ((sameCycle_BZ w b _ _).2 h).exists_pow_eq'
       refine ⟨s * (KS w b + 5) + (X + KS w b), ?_⟩
       rw [Polygon.ofList_rotateBy]
@@ -537,7 +537,7 @@ theorem deltaEquiv_LS_BZ :
       rw [← List.rotate_rotate, GenBraidZ.ofFn_verts_rotate, hs]
       exact hrot.symm
     · have hne : φS w b a ≠ mS w b := fun e => h ((φS_eq_mS_iff w b a).1 e)
-      rw [Function.update_of_ne hne]
+      erw [Function.update_of_ne hne]
       obtain ⟨s, -, hs⟩ := (φS_spec w b a).symm.exists_pow_eq'
       refine ⟨s * (KS w b + 5), ?_⟩
       rw [Polygon.ofList_rotateBy]
