@@ -21,6 +21,8 @@ export default chapter({
             "intro-surreal-transcendental-discharge",
             "transcendental-accounting",
             "transcendental-accounting-table-data",
+            "period-weight-grading",
+            "period-weight-grading-proof",
             "grothendieck-period-proton-pin-bridge",
             "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",

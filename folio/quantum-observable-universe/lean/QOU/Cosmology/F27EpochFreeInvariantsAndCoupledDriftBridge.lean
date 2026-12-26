@@ -33,19 +33,15 @@ and `QOU.Observations.GabrielsHornDifferentialRedshift`:
      `E_p = d ln(m_p/m_e) / d ln q < 0`, proves the exact cleared coupled-drift identity
      `δln_μ = R_{μ/α} * δln_α` with `E_α * R_{μ/α} = -E_p > 0`: under any `δln q ≠ 0`, BOTH `α`
      and `μ = m_p/m_e` shift with the **SAME SIGN** in an exact epoch-free ratio.
-   * From QOU's certified elasticity brackets (`68333 ≤ 10000 * E_α ≤ 68334`,
-     `209969 ≤ -10000 * E_p ≤ 209970`), proves the sharp constructive bracket
-     `30726 < 10000 * R_{μ/α} < 30728` (hence `307 < 100 * R_{μ/α} < 308`) and strict `> 9.7×`
-     separation `97 * R_{μ/α} < 10 * R_GUT` against conventional GUT models (`R_GUT ≥ 30`).
-   * Proves the strict charged-lepton/proton coupled-drift ordering
-     `0 < R_{τ/α} < R_{μ_lep/α} < R_{μ/α}` with certified brackets.
+   * Proves the exact threshold `t < R_{μ/α} ↔ t * E_α < -E_p`, so separation from a GUT value
+     `R_GUT` is one linear inequality in the elasticities.
+   * Proves the ordering `0 < R_{τ/α} < R_{μ_lep/α} < R_{μ/α}` from `0 < -E_τ < -E_μ < -E_p`.
 3. **Differential-`q` Multi-Channel Spectral-Line Algebra & Clock-Bound Amplification:**
    * Proves exact kinematic/cosmological redshift `δln(1 + z)` cancellation across every pairwise
      co-spatial spectral ratio (Rydberg/Balmer, fine-structure, molecular vibrational, molecular
      rotational, 21-cm HI hyperfine, and Hecke 2-strand skein), exact multi-channel syzygy
-     `Δ_{21/Ryd} = Δ_{FS/Ryd} + Δ_{rot/Ryd}`, exact QOU positive sign lock
-     `733 < 100 * (2 κ_α - E_p) < 734` for 21-cm/optical, and exact JWST Hecke-minus-Rydberg
-     lever-arm bracket `2328 < 100 * (κ_Hecke - κ_Ryd) < 2329`.
+     `Δ_{21/Ryd} = Δ_{FS/Ryd} + Δ_{rot/Ryd}`, the 21-cm/optical sign criterion
+     `0 < 2 κ_α - E_p ↔ 2 E_α < -E_p`, and positivity of the Hecke-minus-Rydberg slope.
    * Proves exact clock-bound amplification: `|δln α| ≤ ε_α` enforces `E_α * |δln q| ≤ ε_α` and
      `|δln μ| ≤ R_{μ/α} * ε_α`.
 4. **Honest `§3b-cond` Cosmic-Epoch & Varying-`q(z)` Boundary Certificate (`fake_retirements = 0`):**
@@ -192,98 +188,30 @@ theorem coupled_drift_ratio_cleared_lock
   · intro hdq
     exact ⟨mul_pos_of_neg_of_neg (neg_neg_of_pos hEα) hdq, mul_pos_of_neg_of_neg hEp hdq⟩
 
-/-- **Sharp QOU `R_{μ/α}^{QOU}` constructive rational bracket & `> 9.7×` GUT separation.**
-From QOU's certified analytical elasticity enclosures at `q_0`:
-* `68333 ≤ 10000 * E_α ≤ 68334` (`E_α ≈ +6.83339029`),
-* `209969 ≤ -10000 * E_p ≤ 209970` (`E_p ≈ -20.99698540`),
-proves without division or field axioms:
-1. `30726 < 10000 * R_μ_α < 30728` (hence `307 < 100 * R_μ_α < 308`, i.e. `3.0726 < R_μ_α < 3.0728`);
-2. For ANY conventional GUT model predicting `R_GUT ≥ 30`, `97 * R_μ_α < 10 * R_GUT`
-   (a strict `> 9.7×` falsifiable separation between QOU and conventional GUTs). -/
-theorem qou_coupled_drift_ratio_bracket_and_gut_separation
+/-- **The coupled-drift ratio against any threshold.** With `0 < E_α` and `E_α * R = -E_p`, the
+ratio `R` lies above `t` exactly when `t * E_α < -E_p`, and below `t` exactly when
+`-E_p < t * E_α`. So separation from a model that predicts `R_GUT` is one linear inequality in the
+two elasticities. -/
+theorem qou_coupled_drift_ratio_threshold
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (E_α E_p R_μ_α R_GUT : R)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hR : E_α * R_μ_α = -E_p)
-    (hGUT : 30 ≤ R_GUT) :
-    30726 < 10000 * R_μ_α ∧
-      10000 * R_μ_α < 30728 ∧
-      307 < 100 * R_μ_α ∧
-      100 * R_μ_α < 308 ∧
-      97 * R_μ_α < 10 * R_GUT := by
-  have hEα_pos : 0 < 10000 * E_α := by linarith
-  have h10kR : (10000 * E_α) * (10000 * R_μ_α) = 10000 * (-10000 * E_p) := by
-    linear_combination 100000000 * hR
-  have h_lo : 30726 < 10000 * R_μ_α := by
-    have hmul : (10000 * E_α) * 30726 < (10000 * E_α) * (10000 * R_μ_α) := by
-      rw [h10kR]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have h_hi : 10000 * R_μ_α < 30728 := by
-    have hmul : (10000 * E_α) * (10000 * R_μ_α) < (10000 * E_α) * 30728 := by
-      rw [h10kR]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  refine ⟨h_lo, h_hi, by linarith, by linarith, by linarith⟩
+    (E_α E_p R_μ_α : R) (hEα : 0 < E_α) (hR : E_α * R_μ_α = -E_p) (t : R) :
+    (t < R_μ_α ↔ t * E_α < -E_p) ∧ (R_μ_α < t ↔ -E_p < t * E_α) := by
+  rw [← hR, mul_comm t E_α]
+  exact ⟨(mul_lt_mul_iff_right₀ hEα).symm, (mul_lt_mul_iff_right₀ hEα).symm⟩
 
-/-- **Strict QOU coupled-drift hierarchy across proton, muon, and tau ratios.**
-From QOU's certified analytical elasticities (`E_p ≈ -20.9970`, `E_μ ≈ -18.1854`,
-`E_τ ≈ -16.5927`, `E_α ≈ +6.8334`), proves:
-* `242 < 100 * R_{τ/α} < 243`,
-* `266 < 100 * R_{μ_lep/α} < 267`,
-* `307 < 100 * R_{μ/α} < 308`,
-* and the strict epoch-free ordering `0 < R_{τ/α} < R_{μ_lep/α} < R_{μ/α}`. -/
+/-- **Order of the proton, muon and tau drift ratios.** If `0 < -E_τ < -E_μ < -E_p` and `0 < E_α`,
+then the ratios to the fine-structure drift are ordered the same way: `0 < R_τ < R_μ < R_p`. -/
 theorem qou_lepton_proton_coupled_drift_hierarchy
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (E_α E_p E_μ E_τ R_p R_μ R_τ : R)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hEμ_lo : 181853 ≤ -10000 * E_μ) (hEμ_hi : -10000 * E_μ ≤ 181854)
-    (hEτ_lo : 165926 ≤ -10000 * E_τ) (hEτ_hi : -10000 * E_τ ≤ 165927)
+    (hEα : 0 < E_α) (hEτ : 0 < -E_τ) (hτμ : -E_τ < -E_μ) (hμp : -E_μ < -E_p)
     (hRp : E_α * R_p = -E_p) (hRμ : E_α * R_μ = -E_μ) (hRτ : E_α * R_τ = -E_τ) :
-    242 < 100 * R_τ ∧ 100 * R_τ < 243 ∧
-      266 < 100 * R_μ ∧ 100 * R_μ < 267 ∧
-      307 < 100 * R_p ∧ 100 * R_p < 308 ∧
-      0 < R_τ ∧ R_τ < R_μ ∧ R_μ < R_p := by
-  have hEα_pos : 0 < 10000 * E_α := by linarith
-  have h100Rp : (10000 * E_α) * (100 * R_p) = 100 * (-10000 * E_p) := by
-    linear_combination 1000000 * hRp
-  have h100Rμ : (10000 * E_α) * (100 * R_μ) = 100 * (-10000 * E_μ) := by
-    linear_combination 1000000 * hRμ
-  have h100Rτ : (10000 * E_α) * (100 * R_τ) = 100 * (-10000 * E_τ) := by
-    linear_combination 1000000 * hRτ
-  have hτ_lo : 242 < 100 * R_τ := by
-    have hmul : (10000 * E_α) * 242 < (10000 * E_α) * (100 * R_τ) := by
-      rw [h100Rτ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hτ_hi : 100 * R_τ < 243 := by
-    have hmul : (10000 * E_α) * (100 * R_τ) < (10000 * E_α) * 243 := by
-      rw [h100Rτ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hμ_lo : 266 < 100 * R_μ := by
-    have hmul : (10000 * E_α) * 266 < (10000 * E_α) * (100 * R_μ) := by
-      rw [h100Rμ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hμ_hi : 100 * R_μ < 267 := by
-    have hmul : (10000 * E_α) * (100 * R_μ) < (10000 * E_α) * 267 := by
-      rw [h100Rμ]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hp_lo : 307 < 100 * R_p := by
-    have hmul : (10000 * E_α) * 307 < (10000 * E_α) * (100 * R_p) := by
-      rw [h100Rp]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  have hp_hi : 100 * R_p < 308 := by
-    have hmul : (10000 * E_α) * (100 * R_p) < (10000 * E_α) * 308 := by
-      rw [h100Rp]
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (le_of_lt hEα_pos)
-  exact ⟨hτ_lo, hτ_hi, hμ_lo, hμ_hi, hp_lo, hp_hi, by linarith, by linarith, by linarith⟩
+    0 < R_τ ∧ R_τ < R_μ ∧ R_μ < R_p := by
+  rw [← hRτ] at hEτ hτμ
+  rw [← hRμ] at hτμ hμp
+  rw [← hRp] at hμp
+  exact ⟨(mul_pos_iff_of_pos_left hEα).mp hEτ, lt_of_mul_lt_mul_left hτμ hEα.le,
+    lt_of_mul_lt_mul_left hμp hEα.le⟩
 
 /-! ## Section 3: Differential-`q` Spectral-Line Channel Algebra & Clock-Bound Amplification -/
 
@@ -301,17 +229,13 @@ proves that:
 2. Exact linear syzygy: `Δ(21, Ryd) = Δ(FS, Ryd) + Δ(rot, Ryd)` and
    `Δ(21, rot) = Δ(FS, Ryd)` (so 21-cm vs rotational isolates pure `α²`, while 21-cm vs FS
    isolates pure `μ⁻¹`, and `2 * Δ(vib, Ryd) = Δ(rot, Ryd)`);
-3. Exact QOU sign lock on 21-cm vs Rydberg (`733 < 100 * (2 * κ_α - E_p) < 734`, strictly positive
-   because `R_{μ/α} > 2`, opposing the negative fine-structure slope `2 * κ_α < 0`);
-4. Exact JWST Hecke-minus-Rydberg differential lever arm bracket
-   `2328 < 100 * (κ_Hecke - 2 * κ_α) < 2329`. -/
+3. the 21-cm vs Rydberg slope `2 * κ_α - E_p` is positive exactly when `2 * E_α < -E_p`;
+4. the Hecke-minus-Rydberg slope `κ_Hecke - 2 * κ_α` equals `κ_Hecke + 2 * E_α`, so it is positive
+   when `κ_Hecke` and `E_α` are. -/
 theorem differential_q_spectral_channels_and_jwst_lever_arm
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (δz δq E_α E_p κ_vib κ_Hecke : R)
-    (h_vib : 2 * κ_vib = 4 * (-E_α) - E_p)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hH_lo : 96187 ≤ 10000 * κ_Hecke) (hH_hi : 10000 * κ_Hecke ≤ 96188) :
+    (h_vib : 2 * κ_vib = 4 * (-E_α) - E_p) (hEα : 0 < E_α) (hH : 0 < κ_Hecke) :
     let κ_α := -E_α
     let ν_Ryd := -δz + (2 * κ_α) * δq
     let ν_FS := -δz + (4 * κ_α) * δq
@@ -326,98 +250,50 @@ theorem differential_q_spectral_channels_and_jwst_lever_arm
       (ν_21 - ν_rot = ν_FS - ν_Ryd) ∧
       (2 * (ν_vib - ν_Ryd) = ν_rot - ν_Ryd) ∧
       (ν_Hecke - ν_Ryd = (κ_Hecke + 2 * E_α) * δq) ∧
-      (733 < 100 * (2 * κ_α - E_p) ∧ 100 * (2 * κ_α - E_p) < 734) ∧
-      (2328 < 100 * (κ_Hecke - 2 * κ_α) ∧ 100 * (κ_Hecke - 2 * κ_α) < 2329) := by
+      (0 < 2 * κ_α - E_p ↔ 2 * E_α < -E_p) ∧
+      0 < κ_Hecke - 2 * κ_α := by
   dsimp only
-  refine ⟨by ring, by ring, by ring, by ring, by ring, ?_, by ring, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  refine ⟨by ring, by ring, by ring, by ring, by ring, ?_, by ring, ⟨?_, ?_⟩, ?_⟩
   · linear_combination δq * h_vib
-  · linarith
-  · linarith
-  · linarith
+  · intro h; linarith
+  · intro h; linarith
   · linarith
 
 /-- **Exact clock-bound and quasar-bound amplification lock.**
 Any experimental upper bound `|(-E_α) * δq| ≤ ε_α` on fine-structure constant drift with
-`0 < E_α`, `E_p < 0`, `E_α * R_μ_α = -E_p`, and `6 < E_α`, `100 * R_μ_α < 308` automatically
-implies:
-1. Exact cleared `q`-stability bound `E_α * |δq| ≤ ε_α` (hence `6 * |δq| ≤ ε_α`);
-2. Exact coupled `m_p/m_e` stability bound `|E_p * δq| ≤ R_μ_α * ε_α` (hence
-   `100 * |E_p * δq| ≤ 308 * ε_α`). -/
+`0 < E_α`, `E_p < 0` and `E_α * R_μ_α = -E_p` implies:
+1. the `q`-stability bound `E_α * |δq| ≤ ε_α`;
+2. the coupled `m_p/m_e` stability bound `|E_p * δq| ≤ R_μ_α * ε_α`. -/
 theorem clock_bound_amplification_lock
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (E_α E_p R_μ_α δq ε_α : R)
-    (hEα : 6 < E_α) (hEp : E_p < 0)
-    (hR : E_α * R_μ_α = -E_p) (hR_hi : 100 * R_μ_α < 308)
-    (hε : 0 ≤ ε_α) (h_bound : |(-E_α) * δq| ≤ ε_α) :
-    E_α * |δq| ≤ ε_α ∧
-      6 * |δq| ≤ ε_α ∧
-      |E_p * δq| ≤ R_μ_α * ε_α ∧
-      100 * |E_p * δq| ≤ 308 * ε_α := by
-  have hEα_pos : 0 < E_α := by linarith
-  have hR_pos : 0 < R_μ_α := by
-    have hp : 0 < E_α * R_μ_α := by linarith
-    exact (mul_pos_iff_of_pos_left hEα_pos).mp hp
-  have h_abs_α : |(-E_α) * δq| = E_α * |δq| := by
-    rw [abs_mul, abs_neg, abs_of_pos hEα_pos]
-  have h_q_exact : E_α * |δq| ≤ ε_α := by
-    rw [← h_abs_α]
-    exact h_bound
-  have h_q_six : 6 * |δq| ≤ ε_α := by
-    have h1 : 6 * |δq| ≤ E_α * |δq| :=
-      mul_le_mul_of_nonneg_right (le_of_lt hEα) (abs_nonneg δq)
-    exact le_trans h1 h_q_exact
+    (hEα : 0 < E_α) (hEp : E_p < 0)
+    (hR : E_α * R_μ_α = -E_p) (h_bound : |(-E_α) * δq| ≤ ε_α) :
+    E_α * |δq| ≤ ε_α ∧ |E_p * δq| ≤ R_μ_α * ε_α := by
+  have hR_pos : 0 < R_μ_α :=
+    (mul_pos_iff_of_pos_left hEα).mp (by rw [hR]; exact neg_pos.mpr hEp)
+  have h_q : E_α * |δq| ≤ ε_α := by
+    rwa [abs_mul, abs_neg, abs_of_pos hEα] at h_bound
   have h_abs_p : |E_p * δq| = R_μ_α * (E_α * |δq|) := by
     have hEp_eq : E_p = -(E_α * R_μ_α) := by linarith
-    rw [hEp_eq, show -(E_α * R_μ_α) * δq = -(R_μ_α * (E_α * δq)) by ring]
-    rw [abs_neg, abs_mul, abs_mul, abs_of_pos hR_pos, abs_of_pos hEα_pos]
-  have h_p_exact : |E_p * δq| ≤ R_μ_α * ε_α := by
-    rw [h_abs_p]
-    exact mul_le_mul_of_nonneg_left h_q_exact (le_of_lt hR_pos)
-  have h_p_308 : 100 * |E_p * δq| ≤ 308 * ε_α := by
-    have h1 : 100 * |E_p * δq| ≤ (100 * R_μ_α) * ε_α := by
-      have := mul_le_mul_of_nonneg_left h_p_exact (by norm_num : (0 : R) ≤ 100)
-      linarith
-    have h2 : (100 * R_μ_α) * ε_α ≤ 308 * ε_α :=
-      mul_le_mul_of_nonneg_right (le_of_lt hR_hi) hε
-    exact le_trans h1 h2
-  exact ⟨h_q_exact, h_q_six, h_p_exact, h_p_308⟩
+    rw [hEp_eq, abs_mul, abs_neg, abs_mul, abs_of_pos hR_pos, abs_of_pos hEα]
+    ring
+  exact ⟨h_q, by rw [h_abs_p]; exact mul_le_mul_of_nonneg_left h_q hR_pos.le⟩
 
-/-- **Exact Hecke 2-strand elasticity bracket `96187 ≤ 10000 * κ_Hecke ≤ 96188` from `q_0`.**
-For any invertible `q` (`q * q_inv = 1`) in `q_0`'s certified rational enclosure
-`11099785 ≤ 10000000 * q ≤ 11099786`, proves that the exact cleared Hecke elasticity
-`(q - q_inv) * κ_Hecke = q + q_inv` satisfies `96187 ≤ 10000 * κ_Hecke ≤ 96188` purely over
-`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`. -/
-theorem hecke_elasticity_q0_sharp_bracket
+/-- **The Hecke 2-strand elasticity for `q > 1`.** If `(q - q⁻¹) * κ = q + q⁻¹`, then
+`(q² - 1) * κ = q² + 1`, so `κ > 1`, and `t < κ` exactly when `t * (q² - 1) < q² + 1`. -/
+theorem hecke_elasticity_bounds
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q q_inv κ_Hecke : R)
-    (h_inv : q * q_inv = 1)
-    (hq_lo : 11099785 ≤ 10000000 * q) (hq_hi : 10000000 * q ≤ 11099786)
+    (q q_inv κ_Hecke : R) (h_inv : q * q_inv = 1) (hq : 1 < q)
     (h_def : (q - q_inv) * κ_Hecke = q + q_inv) :
-    96187 ≤ 10000 * κ_Hecke ∧ 10000 * κ_Hecke ≤ 96188 := by
+    (q ^ 2 - 1) * κ_Hecke = q ^ 2 + 1 ∧ 1 < κ_Hecke ∧
+      ∀ t : R, t < κ_Hecke ↔ t * (q ^ 2 - 1) < q ^ 2 + 1 := by
   have h_mul : (q ^ 2 - 1) * κ_Hecke = q ^ 2 + 1 := by
     linear_combination q * h_def + (κ_Hecke + 1) * h_inv
-  have hq2_lo : 123205227046225 ≤ 100000000000000 * q ^ 2 := by
-    have h := mul_le_mul hq_lo hq_lo (by norm_num) (by linarith)
-    linarith
-  have hq2_hi : 100000000000000 * q ^ 2 ≤ 123205249245796 := by
-    have h := mul_le_mul hq_hi hq_hi (by linarith) (by norm_num)
-    linarith
-  have h_den_pos : 0 < q ^ 2 - 1 := by linarith
-  have h_lo : 96187 ≤ 10000 * κ_Hecke := by
-    have hmul : (q ^ 2 - 1) * 96187 ≤ (q ^ 2 - 1) * (10000 * κ_Hecke) := by
-      have h10k : (q ^ 2 - 1) * (10000 * κ_Hecke) = 10000 * (q ^ 2 + 1) := by
-        linear_combination 10000 * h_mul
-      rw [h10k]
-      linarith
-    exact le_of_mul_le_mul_left hmul h_den_pos
-  have h_hi : 10000 * κ_Hecke ≤ 96188 := by
-    have hmul : (q ^ 2 - 1) * (10000 * κ_Hecke) ≤ (q ^ 2 - 1) * 96188 := by
-      have h10k : (q ^ 2 - 1) * (10000 * κ_Hecke) = 10000 * (q ^ 2 + 1) := by
-        linear_combination 10000 * h_mul
-      rw [h10k]
-      linarith
-    exact le_of_mul_le_mul_left hmul h_den_pos
-  exact ⟨h_lo, h_hi⟩
+  have h_pos : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq (by decide))
+  have h_iff : ∀ t : R, t < κ_Hecke ↔ t * (q ^ 2 - 1) < q ^ 2 + 1 := fun t => by
+    rw [← h_mul, mul_comm t]; exact (mul_lt_mul_iff_right₀ h_pos).symm
+  exact ⟨h_mul, (h_iff 1).2 (by linarith), h_iff⟩
 
 /-- **Epoch-free flat-`ΛCDM` deceleration-to-acceleration transition redshift lock.**
 Given `Ω_m + Ω_Λ = 1` with `0 < Ω_m` and `3 * Ω_m < 2` (present-day acceleration), any
@@ -568,34 +444,22 @@ theorem f27_epoch_free_and_coupled_drift_capstone
     {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (B : F27EpochFreeAndVaryingQBoundaryPremise R)
     (q q_inv E_α E_p E_μ E_τ R_p R_μ R_τ κ_Hecke R_GUT ε_α : R)
-    (h_inv : q * q_inv = 1)
-    (hq_lo : 11099785 ≤ 10000000 * q) (hq_hi : 10000000 * q ≤ 11099786)
+    (h_inv : q * q_inv = 1) (hq : 1 < q)
     (h_hecke : (q - q_inv) * κ_Hecke = q + q_inv)
-    (hEα_lo : 68333 ≤ 10000 * E_α) (hEα_hi : 10000 * E_α ≤ 68334)
-    (hEp_lo : 209969 ≤ -10000 * E_p) (hEp_hi : -10000 * E_p ≤ 209970)
-    (hEμ_lo : 181853 ≤ -10000 * E_μ) (hEμ_hi : -10000 * E_μ ≤ 181854)
-    (hEτ_lo : 165926 ≤ -10000 * E_τ) (hEτ_hi : -10000 * E_τ ≤ 165927)
+    (hEα : 0 < E_α) (hEτ : 0 < -E_τ) (hτμ : -E_τ < -E_μ) (hμp : -E_μ < -E_p)
     (hRp : E_α * R_p = -E_p) (hRμ : E_α * R_μ = -E_μ) (hRτ : E_α * R_τ = -E_τ)
-    (hGUT : 30 ≤ R_GUT) (hε : 0 ≤ ε_α) (h_clock : |(-E_α) * B.δq| ≤ ε_α) :
+    (h_clock : |(-E_α) * B.δq| ≤ ε_α) :
     (0 < B.T_CMB0 ∧ 0 < B.H_0 ∧ 0 < B.Ω_den - B.Ω_m_num) ∧
-      (30726 < 10000 * R_p ∧ 10000 * R_p < 30728 ∧ 97 * R_p < 10 * R_GUT) ∧
+      (R_p < R_GUT ↔ -E_p < R_GUT * E_α) ∧
       (0 < R_τ ∧ R_τ < R_μ ∧ R_μ < R_p) ∧
-      (96187 ≤ 10000 * κ_Hecke ∧ 10000 * κ_Hecke ≤ 96188) ∧
-      (2328 < 100 * (κ_Hecke + 2 * E_α) ∧ 100 * (κ_Hecke + 2 * E_α) < 2329) ∧
-      (E_α * |B.δq| ≤ ε_α ∧ 100 * |E_p * B.δq| ≤ 308 * ε_α) := by
-  have hB : 0 < B.T_CMB0 ∧ 0 < B.H_0 ∧ 0 < B.Ω_den - B.Ω_m_num :=
-    ⟨B.hT_pos, B.hH_pos, sub_pos.mpr B.hΩm_lt_den⟩
-  have hR_br :=
-    qou_coupled_drift_ratio_bracket_and_gut_separation E_α E_p R_p R_GUT
-      hEα_lo hEα_hi hEp_lo hEp_hi hRp hGUT
-  have hHier :=
+      1 < κ_Hecke ∧
+      (E_α * |B.δq| ≤ ε_α ∧ |E_p * B.δq| ≤ R_p * ε_α) :=
+  ⟨⟨B.hT_pos, B.hH_pos, sub_pos.mpr B.hΩm_lt_den⟩,
+    (qou_coupled_drift_ratio_threshold E_α E_p R_p hEα hRp R_GUT).2,
     qou_lepton_proton_coupled_drift_hierarchy E_α E_p E_μ E_τ R_p R_μ R_τ
-      hEα_lo hEα_hi hEp_lo hEp_hi hEμ_lo hEμ_hi hEτ_lo hEτ_hi hRp hRμ hRτ
-  have hH := hecke_elasticity_q0_sharp_bracket q q_inv κ_Hecke h_inv hq_lo hq_hi h_hecke
-  have hClk :=
-    clock_bound_amplification_lock E_α E_p R_p B.δq ε_α
-      (by linarith) (by linarith) hRp hR_br.2.2.2.1 hε h_clock
-  refine ⟨hB, ⟨hR_br.1, hR_br.2.1, hR_br.2.2.2.2⟩, ⟨hHier.2.2.2.2.2.2.1, hHier.2.2.2.2.2.2.2.1, hHier.2.2.2.2.2.2.2.2⟩, hH, ⟨by linarith, by linarith⟩, ⟨hClk.1, hClk.2.2.2⟩⟩
+      hEα hEτ hτμ hμp hRp hRμ hRτ,
+    (hecke_elasticity_bounds q q_inv κ_Hecke h_inv hq h_hecke).2.1,
+    clock_bound_amplification_lock E_α E_p R_p B.δq ε_α hEα (by linarith) hRp h_clock⟩
 
 end QOU.Cosmology.F27EpochFreeInvariantsAndCoupledDriftBridge
 
