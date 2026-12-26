@@ -28,6 +28,10 @@ namespace QOU.Core.SlTwoForm
 
 variable {R : Type*} [CommRing R]
 
+theorem vec_zero (a b c : R) : (![a, b, c] : Fin 3 → R) 0 = a := rfl
+theorem vec_one (a b c : R) : (![a, b, c] : Fin 3 → R) 1 = b := rfl
+theorem vec_two (a b c : R) : (![a, b, c] : Fin 3 → R) 2 = c := rfl
+
 /-- The determinant of three elements of `sl₂` in the coordinates `h, e, f`. -/
 def tri (a b c : Fin 3 → R) : R :=
   a 0 * (b 1 * c 2 - b 2 * c 1) - b 0 * (a 1 * c 2 - a 2 * c 1) + c 0 * (a 1 * b 2 - a 2 * b 1)
@@ -40,7 +44,7 @@ def br (a b : Fin 3 → R) : Fin 3 → R :=
   ![a 1 * b 2 - a 2 * b 1, 2 * (a 0 * b 1 - a 1 * b 0), 2 * (a 2 * b 0 - a 0 * b 2)]
 
 theorem tr_br (a b c : Fin 3 → R) : tr a (br b c) = 2 * tri a b c := by
-  simp only [tr, br, tri, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+  simp only [tr, br, tri, vec_zero, vec_one, vec_two]; ring
 
 /-- `g⁻¹ x` for `g` with the rows `a, b` and `c, d`, and a matrix with the entries `x`, `y`, `z`, `w`: the entries `h, e, f`. -/
 def left (a b c d x y z w : R) : Fin 3 → R := ![d * x - b * z, d * y - b * w, a * z - c * x]
@@ -60,7 +64,7 @@ theorem left_comm {a b c d x y z w x' y' z' w' : R} (h : a * d - b * c = 1) (t :
       br (left a b c d x y z w) (left a b c d x' y' z' w') := by
   obtain ⟨h1, h2, h3, h4⟩ := eq_mul_left h t
   obtain ⟨h1', h2', h3', h4'⟩ := eq_mul_left h t'
-  simp only [left, br, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [left, br, vec_zero, vec_one, vec_two]
   generalize d * x - b * z = p at *
   generalize d * y - b * w = q at *
   generalize a * z - c * x = r at *
@@ -88,8 +92,7 @@ theorem left_mul_inv {a b c d x y z w a' b' c' d' x' y' z' w' : R} (h : a * d - 
       (w * a' + d * x' - (z * b' + c * y')) = conj d' (-b') (-c') a' (left a b c d x y z w - left a' b' c' d' x' y' z' w') := by
   obtain ⟨h1, h2, h3, h4⟩ := eq_mul_left h t
   obtain ⟨h1', h2', h3', h4'⟩ := eq_mul_left h' t'
-  simp only [left, conj, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-    Matrix.tail_cons]
+  simp only [left, conj, Pi.sub_apply, vec_zero, vec_one, vec_two]
   generalize d * x - b * z = p at *
   generalize d * y - b * w = q at *
   generalize a * z - c * x = r at *
@@ -109,7 +112,7 @@ theorem tri_left {a b c d : R} (x y z w : Fin 3 → R) (h : a * d - b * c = 1) (
     tri (left a b c d (x 0) (y 0) (z 0) (w 0)) (left a b c d (x 1) (y 1) (z 1) (w 1)) (left a b c d (x 2) (y 2) (z 2) (w 2)) * b =
       w 0 * (x 1 * y 2 - x 2 * y 1) + w 1 * (x 2 * y 0 - x 0 * y 2) + w 2 * (x 0 * y 1 - x 1 * y 0) := by
   have e := fun k => eq_mul_left h (t k)
-  simp only [left, tri, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  simp only [left, tri, vec_zero, vec_one, vec_two]
   rw [(e 0).2.2.2, (e 1).2.2.2, (e 2).2.2.2]
   have ex := fun k => (e k).1
   have ey := fun k => (e k).2.1
@@ -128,7 +131,7 @@ theorem tri_left {a b c d : R} (x y z w : Fin 3 → R) (h : a * d - b * c = 1) (
 theorem tri_conj {a b c d : R} (h : a * d - b * c = 1) (x y z : Fin 3 → R) :
     tri (conj a b c d x) (conj a b c d y) (conj a b c d z) = tri x y z := by
   have e : tri (conj a b c d x) (conj a b c d y) (conj a b c d z) = (a * d - b * c) ^ 3 * tri x y z := by
-    simp only [tri, conj, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]; ring
+    simp only [tri, conj, vec_zero, vec_one, vec_two]; ring
   rw [e, h, one_pow, one_mul]
 
 /-- **Change of coordinates:** three combinations of `x, y, z` multiply the form by the determinant of the coefficients. -/
@@ -164,8 +167,7 @@ theorem tri_add {A B : Fin 3 → Fin 3 → R} {dA dB : Fin 3 → Fin 3 → Fin 3
   have key : 2 * tri (A 0 + B 0) (A 1 + B 1) (A 2 + B 2) = 2 * tri (A 0) (A 1) (A 2) + 2 * tri (B 0) (B 1) (B 2) -
       (tr (br (A 1) (A 0)) (B 2) + tr (br (A 2) (A 1)) (B 0) + tr (br (A 0) (A 2)) (B 1) - tr (A 2) (br (B 0) (B 1)) -
         tr (A 0) (br (B 1) (B 2)) - tr (A 1) (br (B 2) (B 0))) := by
-    simp only [tri, tr, br, Pi.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-      Matrix.tail_cons]
+    simp only [tri, tr, br, Pi.add_apply, vec_zero, vec_one, vec_two]
     ring
   rw [key]
   linear_combination -e1 - e2 - e3 + f1 + f2 + f3

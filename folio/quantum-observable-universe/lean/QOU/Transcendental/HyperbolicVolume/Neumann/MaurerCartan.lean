@@ -30,7 +30,7 @@ theorem logDeriv_eq_left (β : (Fin 3 → ℝ) → SL2C) (p : Fin 3 → ℝ) (k 
 theorem trace_logDeriv {β : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h1 : ∀ a b, DifferentiableAt ℝ (fun q => β q a b) p) (k : Fin 3) :
     β p 0 0 * partialDeriv β p k 1 1 + β p 1 1 * partialDeriv β p k 0 0 - β p 0 1 * partialDeriv β p k 1 0 -
       β p 1 0 * partialDeriv β p k 0 1 = 0 := by
-  have hdet : ∀ q, β q 0 0 * β q 1 1 - β q 0 1 * β q 1 0 = 1 := fun q => (Matrix.det_fin_two _).symm.trans (β q).2
+  have hdet : ∀ q, β q 0 0 * β q 1 1 - β q 0 1 * β q 1 0 = 1 := fun q => sl_det (β q)
   have e1 := (((h1 0 0).hasFDerivAt.mul (h1 1 1).hasFDerivAt).sub ((h1 0 1).hasFDerivAt.mul (h1 1 0).hasFDerivAt)).fderiv
   have e2 : ((fun q => β q 0 0) * (fun q => β q 1 1) - (fun q => β q 0 1) * fun q => β q 1 0 : (Fin 3 → ℝ) → ℂ) = fun _ => 1 := funext hdet
   rw [e2, fderiv_const_apply] at e1
@@ -65,7 +65,7 @@ theorem maurerCartan {β : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (hβ : 
     refine (congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℂ => T (Pi.single k 1))
       (((h1 a b).hasFDerivAt.mul (h3 i c d)).sub ((h1 a' b').hasFDerivAt.mul (h3 i c' d'))).fderiv).trans ?_
     simp [D2, partialDeriv, mul_comm]
-  have hdet : ∀ q, β q 0 0 * β q 1 1 - β q 0 1 * β q 1 0 = 1 := fun q => (Matrix.det_fin_two _).symm.trans (β q).2
+  have hdet : ∀ q, β q 0 0 * β q 1 1 - β q 0 1 * β q 1 0 = 1 := fun q => sl_det (β q)
   have ht := trace_logDeriv h1
   rw [logDeriv_eq_left, logDeriv_eq_left, ← left_comm (hdet p) (ht i) (ht k)]
   funext m

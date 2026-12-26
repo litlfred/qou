@@ -14,17 +14,15 @@ namespace QOU.HyperbolicVolume.Neumann
 
 open Set ContDiff
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicMobius
-open QOU.Core.QuaternionPoincare (cqEmb real_pos_isUnit complex_eq_zero_or_isUnit)
+open QOU.Core.QuaternionPoincare (SL2C cqEmb real_pos_isUnit complex_eq_zero_or_isUnit)
 open QOU.Core.UnitSphereInversion (inversion nsq nsq_pos_of_mem)
 
 /-- **An element of `SL(2, ℂ)` acts by a smooth map.** -/
-theorem contDiffAt_poincareExt {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1) : ∀ p ∈ upperHalfSpace,
+theorem contDiffAt_poincareExt (g : SL2C) : ∀ p ∈ upperHalfSpace,
     ContDiffAt ℝ ∞ (poincareExt g) p := by
   have hopen : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
-  have reflXL_apply : ∀ p, reflXL p = QOU.Core.QuaternionPoincare.reflX p := fun p => by
-    ext i; fin_cases i <;> simp [reflXL, QOU.Core.QuaternionPoincare.reflX, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   refine QOU.Core.QuaternionPoincare.det_one_induction complex_eq_zero_or_isUnit (fun g => ∀ p ∈ upperHalfSpace,
-    ContDiffAt ℝ ∞ (poincareExt g) p) ?_ ?_ ?_ ?_ hg
+    ContDiffAt ℝ ∞ (poincareExt g) p) ?_ ?_ ?_ ?_ g.2
   · intro g h hg hh hG hH p hp
     refine ((hG _ (poincareExt_mapsTo hh hp)).comp p (hH p hp)).congr_of_eventuallyEq ?_
     filter_upwards [hopen.mem_nhds hp] with q hq using poincareExt_mul hg hh hq
@@ -47,10 +45,7 @@ theorem contDiffAt_poincareExt {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1)
   · intro c c' hc p hp
     have h : poincareExt (QOU.Core.MobiusDivisionRing.diagonal c c') = diagMap c := cqEmb.poincareExt_diagonal hc
     show ContDiffAt ℝ ∞ (poincareExt _) p
-    have hfun : ⇑(diagLin c) = diagMap c := by
-      funext p; rw [diagMap_apply]
-      ext i; fin_cases i <;> (simp [diagLin, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; try ring)
-    rw [h, ← hfun]
+    rw [h, ← coe_diagLin]
     exact (diagLin c).contDiff.contDiffAt
 
 end QOU.HyperbolicVolume.Neumann

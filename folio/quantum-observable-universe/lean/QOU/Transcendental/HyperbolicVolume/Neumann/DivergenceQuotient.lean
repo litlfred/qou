@@ -88,7 +88,7 @@ theorem setIntegral_div_eq_zero {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fi
     (hsum : ∀ p ∈ upperHalfSpace, ∑ᶠ γ : Γ, χ (γ⁻¹ • p) = 1) : ∫ p in D, div W p = 0 := by
   have hopen : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
   have hdiff : ∀ (γ : SL2C), ∀ p ∈ upperHalfSpace, DifferentiableAt ℝ (fun q => γ • q) p := fun γ p hp => by
-    obtain ⟨L, hL, -⟩ := hasFDerivAt_poincareExt γ.2 p hp
+    obtain ⟨L, hL, -⟩ := hasFDerivAt_poincareExt γ p hp
     refine (hL.congr_of_eventuallyEq (f₁ := fun q => γ • q) ?_).differentiableAt
     filter_upwards [hopen.mem_nhds hp] with q hq using mobiusSMul_of_mem hq
   have hmem : ∀ (γ : SL2C) (p : Fin 3 → ℝ), γ • p ∈ upperHalfSpace ↔ p ∈ upperHalfSpace := fun γ p => mobiusSMul_mem_iff γ p

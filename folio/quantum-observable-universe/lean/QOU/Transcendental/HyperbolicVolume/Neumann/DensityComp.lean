@@ -1,3 +1,4 @@
+import QOU.Core.SlTwoEntries
 import QOU.Core.SlTwoForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 
@@ -14,6 +15,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
+open QOU.Core.SlTwoEntries
 open Filter Topology
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing QOU.Core.SlTwoForm
 
@@ -34,7 +36,7 @@ theorem logDeriv_of_comp {β β' : (Fin 3 → ℝ) → SL2C} {φ : (Fin 3 → �
     logDeriv β p k = fun i => (L (Pi.single k 1) 0 : ℂ) * logDeriv β' (φ p) 0 i +
       L (Pi.single k 1) 1 * logDeriv β' (φ p) 1 i + L (Pi.single k 1) 2 * logDeriv β' (φ p) 2 i := by
   have h0 : β' (φ p) = γ * β p := h.self_of_nhds
-  have hd : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := (Matrix.det_fin_two _).symm.trans γ.2
+  have hd : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := sl_det γ
   have e1 : ∀ k i j, γ i 0 * partialDeriv β p k 0 j + γ i 1 * partialDeriv β p k 1 j =
       ∑ m, (L (Pi.single k 1) m : ℂ) * partialDeriv β' (φ p) m i j := fun k i j => by
     have a1 : HasFDerivAt (fun q => β' (φ q) i j) ((fderiv ℝ (fun q => β' q i j) (φ p)).comp L) p :=
@@ -43,7 +45,7 @@ theorem logDeriv_of_comp {β β' : (Fin 3 → ℝ) → SL2C} {φ : (Fin 3 → �
     have a3 : HasFDerivAt (fun q => (γ * β q) i j) (γ i 0 • fderiv ℝ (fun q => β q 0 j) p + γ i 1 • fderiv ℝ (fun q => β q 1 j) p) p := by
       have := ((hβ 0 j).hasFDerivAt.const_mul (γ i 0)).add ((hβ 1 j).hasFDerivAt.const_mul (γ i 1))
       refine this.congr_of_eventuallyEq (Eventually.of_forall fun q => ?_)
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [mul_entry]
     have a4 := congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℂ => T (Pi.single k 1)) (a3.unique a2)
     refine a4.trans ?_
     show fderiv ℝ (fun q => β' q i j) (φ p) (L (Pi.single k 1)) = _
@@ -52,7 +54,7 @@ theorem logDeriv_of_comp {β β' : (Fin 3 → ℝ) → SL2C} {φ : (Fin 3 → �
     rw [map_sum]
     exact Finset.sum_congr rfl fun m _ => by rw [map_smul, Complex.real_smul]; rfl
   have g : ∀ i j, β' (φ p) i j = γ i 0 * β p 0 j + γ i 1 * β p 1 j := fun i j => by
-    rw [h0]; simp [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [h0]; simp [mul_entry]
   have e := fun i j => (e1 k i j).trans (Fin.sum_univ_three _)
   funext i
   fin_cases i

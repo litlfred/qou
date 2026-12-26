@@ -16,17 +16,22 @@ namespace QOU.HyperbolicVolume.Neumann
 
 open Set
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicMobius
-open QOU.Core.QuaternionPoincare (cqEmb real_pos_isUnit complex_eq_zero_or_isUnit)
+open QOU.Core.QuaternionPoincare (SL2C cqEmb real_pos_isUnit complex_eq_zero_or_isUnit)
 open QOU.Core.UnitSphereInversion (inversion nsq nsq_pos_of_mem)
 
+theorem reflXL_apply (p : Fin 3 → ℝ) : reflXL p = QOU.Core.QuaternionPoincare.reflX p := by
+  ext i; fin_cases i <;> simp [reflXL, QOU.Core.QuaternionPoincare.reflX, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+
+theorem coe_diagLin (c : ℂ) : ⇑(diagLin c) = diagMap c := by
+  funext p; rw [diagMap_apply]
+  ext i; fin_cases i <;> (simp [diagLin, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; try ring)
+
 /-- **The Jacobian determinant of an element of `SL(2, ℂ)`.** -/
-theorem hasFDerivAt_poincareExt {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1) : ∀ p ∈ upperHalfSpace,
+theorem hasFDerivAt_poincareExt (g : SL2C) : ∀ p ∈ upperHalfSpace,
     ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (poincareExt g) L p ∧ L.det * p 2 ^ 3 = poincareExt g p 2 ^ 3 := by
   have hopen : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
-  have reflXL_apply : ∀ p, reflXL p = QOU.Core.QuaternionPoincare.reflX p := fun p => by
-    ext i; fin_cases i <;> simp [reflXL, QOU.Core.QuaternionPoincare.reflX, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   refine QOU.Core.QuaternionPoincare.det_one_induction complex_eq_zero_or_isUnit (fun g => ∀ p ∈ upperHalfSpace,
-    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (poincareExt g) L p ∧ L.det * p 2 ^ 3 = poincareExt g p 2 ^ 3) ?_ ?_ ?_ ?_ hg
+    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (poincareExt g) L p ∧ L.det * p 2 ^ 3 = poincareExt g p 2 ^ 3) ?_ ?_ ?_ ?_ g.2
   · intro g h hg hh hG hH p hp
     obtain ⟨L, h1, h2⟩ := hH p hp
     obtain ⟨M, h3, h4⟩ := hG _ (poincareExt_mapsTo hh hp)
@@ -66,10 +71,7 @@ theorem hasFDerivAt_poincareExt {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det = 1
     have h : poincareExt (QOU.Core.MobiusDivisionRing.diagonal c c') = diagMap c := cqEmb.poincareExt_diagonal hc
     show ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (poincareExt _) L p ∧ L.det * p 2 ^ 3 = poincareExt _ p 2 ^ 3
     rw [h]
-    have hfun : ⇑(diagLin c) = diagMap c := by
-      funext p; rw [diagMap_apply]
-      ext i; fin_cases i <;> (simp [diagLin, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; try ring)
-    refine ⟨diagLin c, hfun ▸ (diagLin c).hasFDerivAt, ?_⟩
+    refine ⟨diagLin c, coe_diagLin c ▸ (diagLin c).hasFDerivAt, ?_⟩
     rw [diagMap_apply, ContinuousLinearMap.det, diagLin, LinearMap.coe_toContinuousLinearMap, LinearMap.det_toLin',
       Matrix.det_fin_three]
     simp

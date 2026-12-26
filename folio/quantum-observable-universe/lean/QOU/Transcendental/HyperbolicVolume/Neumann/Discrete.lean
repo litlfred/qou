@@ -28,7 +28,7 @@ local notation "o" => (⟨0, 1, one_pos⟩ : H3)
 
 /-- The element of `SLtwo ℂ` with the entries of `g`. -/
 theorem exists_toSL2C (g : SL2C) : ∃ g' : SL2, toSL2C g' = g :=
-  ⟨⟨⟨g 0 0, g 0 1, g 1 0, g 1 1⟩, (Matrix.det_fin_two _).symm.trans g.2⟩, Subtype.ext (funext fun i => funext fun j => by fin_cases i <;> fin_cases j <;> rfl)⟩
+  ⟨⟨⟨g 0 0, g 0 1, g 1 0, g 1 1⟩, sl_det g⟩, Subtype.ext (funext fun i => funext fun j => by fin_cases i <;> fin_cases j <;> rfl)⟩
 
 /-- The point of `ℍ³` with given real coordinates. -/
 noncomputable def coordPt (y : H3) : Fin 3 → ℝ := (vecHomeo y).1

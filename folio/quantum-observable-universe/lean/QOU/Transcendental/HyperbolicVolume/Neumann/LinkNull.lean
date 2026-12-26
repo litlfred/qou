@@ -1,3 +1,4 @@
+import QOU.Core.SlTwoEntries
 import QOU.Core.PoincareOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import Mathlib.Topology.MetricSpace.HausdorffDimension
@@ -15,6 +16,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
+open QOU.Core.SlTwoEntries
 open MeasureTheory Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 open QOU.Core.PoincareOrigin
@@ -38,7 +40,7 @@ theorem FrameField.volume_link [Countable Γ] (S : FrameField Γ) : volume S.lin
     have h1 := fun i k => ((S.curve j).smooth i k).of_le (show (1 : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) by exact_mod_cast le_top)
     have e : (fun x => ((γ : SL2C) * (S.curve j).frame x) i k) = fun x => (γ : SL2C) i 0 * (S.curve j).frame x 0 k +
         (γ : SL2C) i 1 * (S.curve j).frame x 1 k := by
-      funext x; simp [Matrix.mul_apply, Fin.sum_univ_two]
+      funext x; simp [mul_entry]
     rw [e]
     exact (contDiff_const.mul (h1 0 k)).add (contDiff_const.mul (h1 1 k))
   have hr : ∀ i k, ContDiff ℝ 1 fun x => (((γ : SL2C) * (S.curve j).frame x) i k).re := fun i k => Complex.reCLM.contDiff.comp (hs i k)

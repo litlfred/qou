@@ -12,6 +12,7 @@ set_option autoImplicit false
 namespace QOU.Core.PoincareOrigin
 
 open Quaternion QOU.Core.QuaternionPoincare QOU.Core.GeodesicHermitianMobius
+open QOU.Core.MobiusDivisionRing (sl_det)
 
 /-- `|c|² + |d|²` for the second row of `g`. -/
 def rowNorm (g : SL2C) : ℝ := (g 1 0).re ^ 2 + (g 1 0).im ^ 2 + (g 1 1).re ^ 2 + (g 1 1).im ^ 2
@@ -33,7 +34,7 @@ theorem poincareExt_origin (g : SL2C) : poincareExt g ![0, 0, 1] = (rowNorm g)�
   have hN := rowNorm_pos g
   obtain ⟨h1, h2⟩ := emb_poincareExt_mul_den g (p := ![0, 0, 1]) (by simp [upperHalf])
   have hne : cq (g 1 0) * emb ![0, 0, 1] + cq (g 1 1) ≠ 0 := fun h0 => by rw [h0, map_zero] at h2; exact lt_irrefl _ h2
-  have hd : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := (Matrix.det_fin_two _).symm.trans g.2
+  have hd : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := sl_det g
   have hre := congrArg Complex.re hd
   have him := congrArg Complex.im hd
   simp only [Complex.sub_re, Complex.mul_re, Complex.sub_im, Complex.mul_im, Complex.one_re, Complex.one_im] at hre him

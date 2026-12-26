@@ -1,3 +1,4 @@
+import QOU.Core.SlTwoEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
 import QOU.Transcendental.HyperbolicVolume.Neumann.LinkComplementDense
 import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
@@ -16,6 +17,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
+open QOU.Core.SlTwoEntries
 open Filter Topology Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
@@ -28,11 +30,11 @@ theorem eventually_not_sameFrame {X : Type*} [TopologicalSpace X] {u v : X → S
   obtain ⟨i, j, hij⟩ : ∃ i j, u p i j - v p i j ≠ 0 := by
     by_contra hc
     push_neg at hc
-    exact h1 (Matrix.SpecialLinearGroup.ext _ _ fun i j => sub_eq_zero.1 (hc i j))
+    exact h1 (sl_ext fun i j => sub_eq_zero.1 (hc i j))
   obtain ⟨k, l, hkl⟩ : ∃ k l, u p k l + v p k l ≠ 0 := by
     by_contra hc
     push_neg at hc
-    exact h2 (Matrix.SpecialLinearGroup.ext _ _ fun i j => eq_neg_of_add_eq_zero_left (hc i j))
+    exact h2 (sl_ext fun i j => eq_neg_of_add_eq_zero_left (hc i j))
   filter_upwards [((hu i j).sub (hv i j)).eventually_ne hij, ((hu k l).add (hv k l)).eventually_ne hkl] with q h3 h4
   rintro (h5 | h5)
   · exact h3 (by rw [h5]; exact sub_self _)
@@ -45,7 +47,7 @@ theorem eventually_eq_or_neg {X : Type*} [TopologicalSpace X] {u v : X → SL2C}
   obtain ⟨i, j, hij⟩ : ∃ i j, v p i j ≠ 0 := by
     by_contra hc
     push_neg at hc
-    have h1 := (Matrix.det_fin_two (v p : Matrix (Fin 2) (Fin 2) ℂ)).symm.trans (v p).2
+    have h1 := sl_det (v p)
     rw [hc, hc 0 1, zero_mul, zero_mul, sub_zero] at h1
     exact zero_ne_one h1
   rcases h.self_of_nhds with h0 | h0
@@ -89,7 +91,7 @@ theorem FrameField.IsDensity.smul {S : FrameField Γ} {κ : (Fin 3 → ℝ) → 
   have hp' := S.smul_mem hγ hp
   obtain ⟨U, β, hU, hpU, hβ, hs⟩ := S.smooth p hp
   obtain ⟨U', β', hU', hpU', hβ', hs'⟩ := S.smooth _ hp'
-  obtain ⟨L, hL, hdet⟩ := hasFDerivAt_poincareExt γ.2 p hp.1
+  obtain ⟨L, hL, hdet⟩ := hasFDerivAt_poincareExt γ p hp.1
   have hopen : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
   have hφ : HasFDerivAt (fun q => γ • q) L p := hL.congr_of_eventuallyEq (by
     filter_upwards [hopen.mem_nhds hp.1] with q hq using mobiusSMul_of_mem hq)
@@ -100,9 +102,9 @@ theorem FrameField.IsDensity.smul {S : FrameField Γ} {κ : (Fin 3 → ℝ) → 
   have hγβ : ∀ q, (∀ i j, ContinuousAt (fun q => β q i j) q) → ∀ i j, ContinuousAt (fun q => (γ * β q) i j) q := fun q hq i j => by
     refine ((continuousAt_const.mul (hq 0 j)).add (continuousAt_const.mul (hq 1 j))).congr
       (Eventually.of_forall fun q => ?_) (f := fun q => γ i 0 * β q 0 j + γ i 1 * β q 1 j)
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mul_entry]
   have hγc : ∀ q ∈ upperHalfSpace, ContinuousAt (fun q => γ • q) q := fun q hq => by
-    obtain ⟨M, hM, -⟩ := hasFDerivAt_poincareExt γ.2 q hq
+    obtain ⟨M, hM, -⟩ := hasFDerivAt_poincareExt γ q hq
     refine hM.continuousAt.congr ?_
     filter_upwards [hopen.mem_nhds hq] with r hr using (mobiusSMul_of_mem hr).symm
   have hW : ∀ᶠ q in 𝓝 p, q ∈ U ∧ γ • q ∈ U' ∧ q ∈ upperHalfSpace :=

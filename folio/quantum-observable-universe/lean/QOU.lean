@@ -2830,6 +2830,7 @@ import QOU.Core.PlaneTriangle
 import QOU.Core.PoincareDistanceInvariant
 import QOU.Core.PoincareHeight
 import QOU.Core.PoincareOrigin
+import QOU.Core.SlTwoEntries
 import QOU.Core.SlTwoForm
 import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.PolylogCoefficientIdentities

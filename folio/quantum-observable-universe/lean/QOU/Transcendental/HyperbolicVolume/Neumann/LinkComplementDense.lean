@@ -1,3 +1,4 @@
+import QOU.Core.SlTwoEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 
@@ -13,6 +14,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
+open QOU.Core.SlTwoEntries
 open Filter Topology Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
@@ -36,7 +38,7 @@ theorem FrameField.exists_notMem_link (S : FrameField Γ) {p : Fin 3 → ℝ} {V
   have hb1 : ∀ i k, Continuous fun t : ℝ => boost₂ t i k := fun i k => by
     fin_cases i <;> fin_cases k <;> simp [boost₂, slMk] <;> fun_prop
   have hc1 : Continuous fun t : ℝ => (β P * boost₂ t) • origin := continuous_smul_point (fun i k => by
-    simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp only [mul_entry]
     exact (continuous_const.mul (hb1 0 k)).add (continuous_const.mul (hb1 1 k))) horig
   have h0 : (β P * boost₂ 0) • origin = P := by
     have : boost₂ 0 = 1 := by ext i k; fin_cases i <;> fin_cases k <;> simp [boost₂, slMk]
