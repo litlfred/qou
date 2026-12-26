@@ -208,4 +208,40 @@ theorem wz_mass_ratio_shared_bit {R : Type*} [CommRing R] (D h : R) (m t w : ℕ
   rw [hc 3, hc 2, h2, h3, t2, t3]
   ring
 
+/-! ## The balancing axiom does not fix the extra twist
+
+With `h = q - qi`, `q * qi = 1`, the full twist `g² = 1 + h g` acts by `q²` on the symmetric and by
+`qi²` on the antisymmetric channel, and `f` extra twists act by `q^(2f)` and `qi^(2f)`
+(`twist_channels_pow`). Balancing `θ_{V⊗V} = c²(θ_V ⊗ θ_V)` identifies these channel values with
+ribbon twists for every `f`, so it cannot select `f`; premise 2 is the choice `f = 1` (the carrier
+read as the two-strand cable with framing `k + 1`). Reading the spin-1 channel alone instead gives
+the trace factor `q^(2k)`, because `S₊ = 1 + q g` satisfies `S₊ g = q S₊` (`symmetriser_eigen`);
+under premises 1 and 3 that reading would give `M_Z/M_W = q² D²` (`wz_mass_ratio_spin_one`). -/
+
+/-- Channel values of `f` full twists: `(1 + h q)^f = q^(2f)`, `(1 - h qi)^f = qi^(2f)`. -/
+theorem twist_channels_pow {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) (f : ℕ) :
+    (1 + (q - qi) * q) ^ f = q ^ (2 * f) ∧ (1 - (q - qi) * qi) ^ f = qi ^ (2 * f) := by
+  have e1 : 1 + (q - qi) * q = q ^ 2 := by linear_combination (-1 : R) * hq
+  have e2 : 1 - (q - qi) * qi = qi ^ 2 := by linear_combination (-1 : R) * hq
+  exact ⟨by rw [e1, ← pow_mul], by rw [e2, ← pow_mul]⟩
+
+/-- `S₊ g = q S₊` for `S₊ = 1 + q g`: the `g`-coefficient of `(1 + q g) g = q + (1 + h q) g`
+is `q · q`. -/
+theorem symmetriser_eigen {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) :
+    1 + (q - qi) * q = q * q := by
+  linear_combination (-1 : R) * hq
+
+/-- Spin-1 reading: with trace factor `t k = q^(2k)`, premises 1 and 3 give
+`m 3 * q⁴ = m 2 * q⁶ * D²`, i.e. `M_Z/M_W = q² D²`. Recorded, not selected. -/
+theorem wz_mass_ratio_spin_one {R : Type*} [CommRing R] (D q : R) (m t w : ℕ → R)
+    [CarrierMassOnFibreSurface D w] [MassLinear m t w]
+    (hspin : ∀ k : ℕ, t k = q ^ (2 * k)) :
+    m 3 * q ^ 4 = m 2 * q ^ 6 * D ^ 2 := by
+  obtain ⟨c, hc⟩ := (MassLinear.linear : ∃ c : R, ∀ k : ℕ, m k = c * t k * w k)
+  have h2 := CarrierMassOnFibreSurface.fibre_weight (D := D) (w := w) 2 (by norm_num)
+  have h3 := CarrierMassOnFibreSurface.fibre_weight (D := D) (w := w) 3 (by norm_num)
+  norm_num at h2 h3
+  rw [hc 3, hc 2, h2, h3, hspin 3, hspin 2]
+  ring
+
 end QOU.StandardModel.CarrierFibreSurfaceMassRatio
