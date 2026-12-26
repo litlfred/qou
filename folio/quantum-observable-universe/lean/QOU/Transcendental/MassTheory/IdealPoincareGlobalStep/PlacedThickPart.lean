@@ -219,6 +219,7 @@ theorem placed_thick_compact {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
         D.devTile ⟨(i, h), hr⟩ ∩ ⋂ v, {y | poincareExt (G v : SL2C) y.1 2 ≤ T v} := by
       ext y; simp
     rw [e]
+    letI : TopologicalSpace (TetIdx D.toGluing D.pair 0) := ⊥
     exact ((placed_tet_connected D hC.toEdgeConditions).1 ⟨(i, h), hr⟩).1.inter
       (isClosed_iInter fun v => isClosed_le (hAc (G v)) continuous_const)
   · rintro y ⟨hy, hT⟩

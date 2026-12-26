@@ -46,7 +46,7 @@ lemma dal_eq (x u v : Eu4) :
   have hL : ∀ (w : Eu4) l, WithLp.ofLp (fderiv ℝ a x w) l = WithLp.ofLp w 0 * fderiv ℝ a x (ee 0) l +
       WithLp.ofLp w 1 * fderiv ℝ a x (ee 1) l + WithLp.ofLp w 2 * fderiv ℝ a x (ee 2) l +
       WithLp.ofLp w 3 * fderiv ℝ a x (ee 3) l := clm_apply4 _
-  simp only [dal, inner_eq_dot, formR, dotProduct, Fin.sum_univ_four, hL]
+  simp only [dal, inner_eq_dot, formR, dotProduct, Fin.sum_univ_four, hL u, hL v]
   ring
 
 lemma vol4_Zf (x u v : Eu4) : vol4 x (Zf a x) u v =

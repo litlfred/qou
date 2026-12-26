@@ -112,6 +112,7 @@ noncomputable def star (hn : ∀ (e : S.IE) f, C.t f ∉ S.ed e.1.1 e.1.2 ∧ C.
   bal := fun v T => by
     have := sum_IE v T
     convert this
+    all_goals (try rfl)
 
 include hS in
 /-- **At most `1 - χ` independent colourings.** -/

@@ -290,6 +290,7 @@ theorem tet_right (hL : L.IsBraided) (hL' : L'.IsBraided) (h : IsDelta L M a b m
     have h2 := (Homeomorph.addLeft b).isClosedMap _ (h1 (Ici (0 : ℝ)) isClosed_Ici)
     rw [← image_comp] at h2
     convert h2 using 2
+    all_goals (try (funext c; rfl))
   have ray2 : Disjoint (convexHull ℝ {m, d, d}) ((fun c : ℝ => pt b z c) '' Ici 0) := by
     rw [disjoint_left]
     rintro _ hy ⟨c, hc, rfl⟩
