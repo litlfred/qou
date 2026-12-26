@@ -5,7 +5,8 @@ sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import json, os, mpmath as mp
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
-q = mp.mpf("1.1099785827513808")
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q = q_at(mp.mp.dps)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
 e = mp.mpf("2.953"); AME_d = mp.mpf("2.2246")  # ruled bond e (PR 13741)
 rel = lambda x: abs(x-AME_d)/AME_d
