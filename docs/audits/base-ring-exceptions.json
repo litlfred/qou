@@ -2791,7 +2791,6 @@
   },
   "QOU/Observations/LeptonUniversalityLadder.lean": {
    "field-class": 2,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The two-dimensional Hecke representation (eigenvalues q, -q^-1) and the identity q + q^-1 = (q^2+1)/q are proved with field_simp over a field R; the braid-algebra part (delta swap lemmas) is already generic."
   },
@@ -2802,7 +2801,6 @@
   },
   "QOU/Observations/MesonElectronMassCoincidence.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
@@ -2843,7 +2841,6 @@
   },
   "QOU/Observations/RingMassLinkingNumber.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tr_D on H2(q): ([3] q^n + (-q^-1)^n)/[2]^2, forced Ocneanu weights ocneanu_weights_forced; division by (q+q^-1)^2 and q^2+1 with field_simp. Tried CommRing: 38 errors."
   },

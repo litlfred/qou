@@ -95,7 +95,9 @@ theorem ringMass2_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
   simp only [inv_pow]
   have e2 : q ^ (2 * n) = q ^ n * q ^ n := by ring
   have e3 : q ^ (3 * n) = q ^ n * q ^ n * q ^ n := by ring
-  rw [e2, e3] <;> field_simp <;> ring
+  rw [e2, e3]
+  simp only [mul_inv]
+  linear_combination (qInt3 q * (q ^ n)⁻¹) * mul_inv_cancel₀ (pow_ne_zero n hq)
 
 /-- **Hopf link (`n = 2`): the two-strand ring mass is the electron's `[4]/q³`.** -/
 theorem ringMass2_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :

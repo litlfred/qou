@@ -198,10 +198,10 @@ theorem ladderMass_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
     rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
   have hk' : q⁻¹ ^ (6 * k) ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
   unfold qInt4
-  simp only [Ring.inverse_eq_inv]
-  field_simp
-  have : q ^ (6 * k) = (q⁻¹ ^ (6 * k))⁻¹ := by rw [inv_pow, inv_inv]
-  rw [this] <;> field_simp <;> ring
+  simp only [Ring.inverse_eq_inv, div_eq_mul_inv, one_mul, ← inv_pow]
+  have es : (q + q⁻¹) * (q + q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hs
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  linear_combination (-2*(q ^ (6 * k))*(q)^3*(q⁻¹ ^ (6 * k))^2*(q⁻¹)^6*((q) + (q⁻¹))*((q)*((q + q⁻¹)⁻¹) + ((q + q⁻¹)⁻¹)*(q⁻¹) + 1)) * es + ((q)^3*(q⁻¹ ^ (6 * k))*(q⁻¹)^6*((q) + (q⁻¹))*((q)^2 + 2*(q)*(q⁻¹) + (q⁻¹)^2 - 2)) * hk + ((q⁻¹ ^ (6 * k))*(q⁻¹)^3*((q) + (q⁻¹))*((q)^4*(q⁻¹)^2 + 2*(q)^3*(q⁻¹)^3 + (q)^3*(q⁻¹) + (q)^2*(q⁻¹)^4 + (q)^2 + (q)*(q⁻¹)^3 + (q⁻¹)^2 + 1)) * e
 
 /-- The electron row: `m(Δ) = [4]/q³`. -/
 theorem ladderMass_zero (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
