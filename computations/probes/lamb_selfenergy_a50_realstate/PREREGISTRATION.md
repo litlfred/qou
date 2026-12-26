@@ -108,3 +108,17 @@ A failure is reported as a failure, with which stage and by how much.
 - No paper text in this tranche (2026-12-14 ruling); probe, findings, Lean, PR.
 - Cost estimate: several sessions. Stage 1 is standard; stage 2 (Dirac traces with
   one off-shell leg) is the bulk.
+
+## Addendum (2026-12-26, after stage 1, before any stage 2 code): normalisation of P3
+
+With m = 1, the tree electron factor for the forward amplitude (electron at rest,
+two γ⁰ Coulomb couplings, spin averaged, ū u = 2m) is `−4/k²`. Comparing EGS
+eq. (66) (`−16(Zα)⁵/(πn³) ∫dk/k⁴` for the skeleton) with the target integral above
+fixes the relation between the radiative insertions and `L(k)` with no free
+constant:
+
+    R(k) := (sum of radiative insertions in the electron factor) / (tree factor)
+          = (α/π) k² L(k).
+
+P3 is therefore stated as `R(k) = (α/π) k² L(k)` at each test k. No constant is
+fitted at any k.
