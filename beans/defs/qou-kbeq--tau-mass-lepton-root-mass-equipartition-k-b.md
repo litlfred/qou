@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T14:55:00Z
-updated_at: 2026-12-26T16:05:00Z
+updated_at: 2026-12-26T21:45:00Z
 ---
 
 The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).
@@ -40,6 +40,16 @@ The owner asked for derivation from first principles, not a search for terms (07
 - The owner answered the level card on 2026-12-24: full twists, as for leptons. For leptons that is N5 as it stands.
 - Deriving K-b waits on an energy operator that tells the lepton words apart (thread "Derive the energies from first principles").
 - PR #18441: owner chose "Merge it" on 2026-12-24 (08:56Z); merged 2026-12-26 (0b8f343015).
+
+## 2026-12-26
+
+Branch claude/project-thread-oa7gqf, 2c727ebed7; no PR until the owner approves one. Note:
+docs/audits/2026-12-26-operators-that-see-the-lepton-generation.md, Lean `QOU/MassTheory/NaturalOperatorGeneration.lean`.
+
+- An operator that commutes with braids sees the three lepton words through one number, so its values obey one relation that
+  does not depend on the operator (one_relation, normalised_relation). In the closure state (E_mu - E_e)/(E_tau - E_e) > 1/2
+  for every q > 0, q != 1 (ratio_gt_half); measured 0.059.
+- So K-b needs an operator that does not commute with braids, or a value that is not linear in the word.
 
 ## Done when
 
