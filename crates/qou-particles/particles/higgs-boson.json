@@ -28,7 +28,7 @@
  ],
  "dictionary": {
   "tex": "H",
-  "name": "Higgs boson",
+  "name": "Higgs doublet",
   "family": "scalar",
   "rowKind": "word",
   "closure": "T(2,8)",

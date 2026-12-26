@@ -339,7 +339,7 @@ pub const HIGGS_BOSON: Particle = Particle {
     comparison: &["qou.library.pdg-2024.h-mass"],
 };
 
-/// Φ (`higgs-field`), defined in `def:higgs-field`.
+/// 𝔎_H (`higgs-field`), defined in `def:higgs-field`.
 ///
 /// defined-in: def:higgs-field
 /// lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord defines
@@ -347,7 +347,7 @@ pub const HIGGS_BOSON: Particle = Particle {
 pub const HIGGS_FIELD: Particle = Particle {
     id: "higgs-field",
     label: "def:higgs-field",
-    symbol: "Φ",
+    symbol: "𝔎_H",
     kind: Kind::ScalarBoson,
     lean_ref: "qou:QOU.StandardModel.Particles.higgsFieldWord",
     lean_data: &["qou:QOU.StandardModel.Particles.higgsFieldWord"],
@@ -840,8 +840,8 @@ pub static FAMILIES: [Family; 25] = [
     // lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
     Family { label: "def:antiparticle", kind: Kind::Operation, lean_ref: "qou:QOU.StandardModel.Particles.antiparticleCP" },
     // defined-in: def:borromean-quark
-    // lean-ref: qou:QOU.ParticleInteractions.BorromeanQuark defines
-    Family { label: "def:borromean-quark", kind: Kind::Quark, lean_ref: "qou:QOU.ParticleInteractions.BorromeanQuark" },
+    // lean-ref: qou:QOU.Archimedean.BorromeanBaryon defines
+    Family { label: "def:borromean-quark", kind: Kind::Quark, lean_ref: "qou:QOU.Archimedean.BorromeanBaryon" },
     // defined-in: def:hadron
     // lean-ref: qou:QOU.Hadron defines
     Family { label: "def:hadron", kind: Kind::Hadron, lean_ref: "qou:QOU.Hadron" },
@@ -867,8 +867,8 @@ pub static FAMILIES: [Family; 25] = [
     // lean-ref: qou:QOU.Torsion.StableNucleus defines
     Family { label: "def:stable-nucleus", kind: Kind::Nucleus, lean_ref: "qou:QOU.Torsion.StableNucleus" },
     // defined-in: def:isotope-word
-    // lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord defines
-    Family { label: "def:isotope-word", kind: Kind::Nucleus, lean_ref: "qou:QOU.BraidsAndKnots.IsotopeWord" },
+    // lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope defines
+    Family { label: "def:isotope-word", kind: Kind::Nucleus, lean_ref: "qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope" },
     // defined-in: def:atom-word
     // lean-ref: qou:QOU.BraidKnot.AtomWord defines
     Family { label: "def:atom-word", kind: Kind::Atom, lean_ref: "qou:QOU.BraidKnot.AtomWord" },

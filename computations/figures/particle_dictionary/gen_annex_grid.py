@@ -60,7 +60,7 @@ def panel(ax, r, generator=False):
         top = f"$B_{n}$, {wi['components']} comp." + (f", lk {wi['lk'][0]}".replace('-', '−') if wi['lk'] else '') + (f", framing {r['framing']:+d}".replace('-', '−') if 'framing' in r else '')
         mid = 'closure ' + cname(r['closure']) + ('\nstrand weights ' + ''.join(f'${x}$' for x in r['weights']) if isinstance(r.get('weights'), list) else '')
     name = (f"${r['tex']}$ " if 'tex' in r else '') + r['name']
-    ax.set_title(name + ('\n' + wtxt(r['word']) if r['kind'] == 'word' else '\nfour weighted terms'), fontsize=FS + .5, loc='left')
+    ax.set_title(name + ('\n' + wtxt(r['word']) if r['kind'] == 'word' else '\nfour weighted terms'), fontsize=FS + .5 if len(r['name']) <= 16 else FS - 1.5, loc='left')  # long names (e.g. Higgs mass mechanism) step down so they stay inside the cell
     ax.text(0, -.02, f"{top}\n{mid}", transform=ax.transAxes, fontsize=FS, va='top', color=S.INK)
     st = r['id_status']; src = (r.get('block') or '').replace('rem:knot-particle-dictionary', 'dictionary remark')
     if 'antiparticle_of' in r: src = 'CP image of ' + NAMES[r['antiparticle_of']]
