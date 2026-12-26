@@ -38,3 +38,6 @@ Thread "Work the backlog, lane 1 of 3 (evening)", session session_01Qmmkt4qaJYpd
 
 ## 2026-12-26 slice 3 (lane 1)
 Draft PR #20211 (issue #20210, branch claude/tnz8-dilog-strangler-2, head ee44d4ee348): ten algebraic declarations to Core (QPochhammerDenomLocal, DilogCoeff, DilogEulerTailCoeff, ComplexDilogDomains, DilogPartBSchedule); baseline 2817 -> 2807. Left: one-analytic-step splits of DilogarithmArchimedeanLimit, DilogReflection, ClausenFunctionMathlibFiller, ComplexDilogarithm, Polylog, DilogPartBBoundarySeed, tm_dilogarithm_evaluation.
+
+## 2026-12-26 slices 3-4 (lane 1)
+PR #20211 (slice 3) fixed for the ratchet: field code kept in Transcendental; debt 2817 -> 2812; ready. PR #20277 (slice 4, issue #20276): DilogReflection split to one archimedean step per file, debt 2817 -> 2813; ready. Next: ClausenFunctionMathlibFiller, DilogPartBBoundarySeed, DilogarithmArchimedeanLimit root.

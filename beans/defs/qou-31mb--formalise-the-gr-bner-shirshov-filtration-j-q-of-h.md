@@ -35,3 +35,6 @@ Card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2i5hX35nvvyiSG3zNtwgy9, option C. Redefine the
 - 21:38Z "Read it from the trace" (card 2k59Fnj…): the curvature rank gets a trace-read definition.
 - 21:41Z "On the free algebra of words" (card AbNzzZr…): the Hecke curvature cocycle F is zero on H_n (all three relation defects vanish there), so it acts before the relations are imposed.
 - 21:51Z "BMW trace, cup-cap depth" (card Vqfr5v1…): a trace through H_n kills every relation, so the curvature is read by the Kauffman trace on the BMW algebra, where σ² − zσ − 1 is a multiple of the cup-cap e_i; rank = cup-cap depth. Then restate conj:curvature-rank-gb-stratification as level = rank (may be false; a disproof is a result). Not started; owner-rulings rows go in with that PR.
+
+## 2026-12-26 23:30Z (lane 1)
+PR #20237 (issue #20236): defs restated on BMW; prop:curvature-rank-no-gb-stratification replaces the conjecture (owner card 23:22Z "Refute it, reword the ten"); old blocks in fsh-guts. Ready; merge waits for the owner card.
