@@ -132,6 +132,21 @@
         "reviewed_at": "2026-12-26T11:56:49.418972Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "Lean folio/quantum-observable-universe/lean/BraidKnotOctonion/JonesMobiusDiagonal.lean:83 markov_eq_mobius_contact recompiled (exit 0), axioms [propext]. Statement jones-mobius-diagonal.md:25 now ends at the self-energy sentence; the strictness clause (r3 fail) is gone from statement and proof and lives in rem:jones-mobius-diagonal-strictness, which says it is not proved. Lean proves tr_M = T_reg - E_cat from the contact hypothesis (contact_is_markov) and the finite-part decomposition (renormalization), both stated as assumptions in the md; the J_K form is that identity times the normalisation of thm:jones-markov-trace, which the statement cites explicitly (md:19-21). Proof is explanatory. Follow-up (non-blocking, Lean docstring only): JonesMobiusDiagonal.lean:71-74 docstring still repeats 'the converse map loses the off-diagonal fusion content'; drop it to match the md."
+      },
+      {
+        "field_hash": {
+          "md": "3b40605b477d",
+          "ts": "df66ca3b68e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-referee-jmd-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:37:47.519194Z",
+        "reviewed_sha": "cc1e90d885197bd0a2e95fdcc8b7b27104e93183",
+        "evidence": "Statement matches JonesMobiusDiagonal.lean:64-74 jones_eq_mobius_contact: ring R commutative, q unit, [2]_q unit (h2, l.65), q-q^-1 non-zero-divisor (hu, l.66) all stated; contact hypothesis C=tr_M(rho(beta_K)) (l.71) and E_cat=T_reg-C (l.72) are explicit hypotheses as in the .md; conclusion V(bc w)=[2]^m q^(-2 signedLength w)(T_reg-E_cat) (l.73-74) = statement's J_K=q^(-2e)[2]^(n-1)(T_reg-E_cat) with n=m+1, e=exponent sum; V is any IsJones invariant (stronger than J_K), S any Markov family at z=q^3/(q^2+1) reconciled by uniqueness (l.75-76). Not vacuous: hypotheses on contact/energy are free equalities, S exists via jones_markov_trace_commRing. Narrative proof explains rearrangement (markov_eq_mobius_contact l.51-56, sub_sub_cancel) and the two Jones-Markov parts used (uniqueness, closure formula), says the contact hypothesis is not computed; isotopy remark is a stated consequence, Scope paragraph claims nothing beyond N=2. Strictness claim removed from statement and proof; jones-mobius-diagonal-strictness.md explicitly says 'This strictness is not proved here' and names what a proof would need. Lean file unchanged from main (not rebuilt)."
       }
     ],
     "voice-scholarly-default": [
