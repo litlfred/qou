@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-positive",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-positive"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f8859df7456",
+          "ts": "85a9929d9670",
+          "lean": "2e8d2b0e4264",
+          "lean_statement": "9be39e30655e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Statement matches haarState_star_mul_self_nonneg: linearly ordered field (Field+LinearOrder+IsStrictOrderedRing), q unit with 0<q, q!=1, compactStar values (delta, -q gamma, -q^-1 beta, alpha), h = haarState. Proof follows Lean outline: monoMap_cyclic, haarState_star_mono_mul_ne, star_mono_mul_mono, haarState_normSq (blkC,blkR,blkA=|a|+1,denQ), gram_isWSOS via isWSOS_qPick at points q^(n+m+2i+1), invHom/isOqSU2Quadruple_inv/invHom_compactStar/haarMoment_inv/haarState_invHom. Context: faithfulness and q=1 correctly excluded.",
+        "notes": "Non-blocking: the linked Haar functional result assumes every [k+1]_{q^2} is a unit; here it holds because [k+1]_{q^2}>0 for q>0, worth one clause. Step 3 reuses rho for both rho_a and -q rho_a; consider a different letter."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6f8859df7456",
+          "ts": "85a9929d9670",
+          "lean": "2e8d2b0e4264",
+          "lean_statement": "9be39e30655e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
+        "evidence": "Checked: star respects relations (alpha beta=q beta alpha, det); m(a,b,c)^* m(a,b',c') = (-q^-1)^c(-q)^b N_a zeta^(b+c') using that N_a is a polynomial in zeta commuting with beta,gamma and b+c'=c+b'; N_a factors 1+q^(-(2s+1))zeta resp. 1+q^(2s+1)zeta; closed forms verified for a=0,+1,-1 (C=1-q^2, q^2(1-q^2)^2, (1-q^2)^2; rho=1,q^2,1); sign/q-power prefactor is r_i r_j; Pick identity from (1-ax)(1-ay)-(x-a)(y-a)=(1-a^2)(1-xy); Hadamard/sum closure of WSOS; points in (0,1); invHom respects relations of O_{q^-1}; (-q)^k/[k+1]_{q^2} = (-q^-1)^k/[k+1]_{q^-2} via [k+1]_{q^2}=q^(2k)[k+1]_{q^-2}; torus-weight orthogonality via u or v = 2."
+      }
+    ]
+  }
+}

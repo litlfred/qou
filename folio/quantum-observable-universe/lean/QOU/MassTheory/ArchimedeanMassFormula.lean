@@ -115,7 +115,7 @@ theorem ArchimedeanMassFormula.h_q_ne_zero {M : Type*}
   have hq_ne : amf.q ≠ 0 := ne_of_gt (lt_trans zero_lt_one hq)
   intro h
   have : 1 / amf.q = 1 := by linarith
-  have : amf.q = 1 := by field_simp at this; linarith
+  have : amf.q = 1 := by rwa [one_div, inv_eq_one] at this
   linarith
 
 /-- **Theorem.** Given the two evaluation hypotheses, the total mass
@@ -132,9 +132,7 @@ theorem ArchimedeanMassFormula.mass_eq_vol_div_h_q_sq {M : Type*}
   rw [amf.baseline_eq_volume, amf.exceptional_sum_eq] at hdecomp
   -- Now: totalMass = knotVolume + knotVolume * (1/h_q² - 1)
   -- Simplify: = knotVolume * (1 + 1/h_q² - 1) = knotVolume / h_q²
-  have h_ne : amf.h_q ^ 2 ≠ 0 := pow_ne_zero 2 amf.h_q_ne_zero
   rw [hdecomp]
-  field_simp
   ring
 
 /-- The mass is positive (since the knot volume is positive and ℏ_q² > 0). -/
