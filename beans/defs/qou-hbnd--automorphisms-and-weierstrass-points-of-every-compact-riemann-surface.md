@@ -26,7 +26,7 @@ Branch claude/surface-automorphisms-g0novz, on top of PR 18825. Held by "Prove c
 ## Done when
 - [x] The proofs compile without `sorry` or new axioms.
 - [x] The modules that depend on the changed files compile.
-- [ ] The checks pass.
+- [x] The checks pass (0d3b02c54d).
 - [x] An agent other than the author reads the statements against the source and signs here.
 - [ ] Merged (owner card).
 

@@ -26,7 +26,7 @@ All six compile, standard axioms only: `MathlibExt/CellularSimple.lean` (2.10, 2
 
 ## Done when
 - [x] The six results compile without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass (1b06062782).
 - [x] An agent other than the author reads the statements against the source and signs here.
 - [ ] Merged (owner card).
 

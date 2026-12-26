@@ -18,9 +18,9 @@ Claim `hecke-alg#lemma:3.12`. Lean had the algebra half (bean qou-i94k): `x_λ T
 Held by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
 ## Done when
-- [ ] `MurphyLemma312.lemma_3_12` compiles without `sorry` or new axioms, over every commutative ring with `q` invertible.
-- [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] `MurphyLemma312.lemma_3_12` compiles without `sorry` or new axioms, over every commutative ring with `q` invertible.
+- [x] The checks pass (1b06062782).
+- [x] An agent other than the author reads the statement against the source and signs here.
 - [ ] Merged (owner card).
 
 ## Second reading (2026-12-26)

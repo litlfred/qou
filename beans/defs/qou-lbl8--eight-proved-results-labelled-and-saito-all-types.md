@@ -21,7 +21,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7), session
 
 ## Done when
 - [x] The changed files compile, with every file that imports them.
-- [ ] The checks pass.
+- [x] The checks pass (1b06062782).
 - [x] An agent other than the author reads the nine statements against the sources and signs here.
 
 ## Second reading (2026-12-26)

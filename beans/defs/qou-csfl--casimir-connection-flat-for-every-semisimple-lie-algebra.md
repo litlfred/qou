@@ -26,7 +26,7 @@ Commit 490ab69ae3 on branch claude/casimir-flat-all-types-g0novz (not pushed yet
 
 ## Done when
 - [x] The proofs compile without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass (df772fe51e, issue 20094).
 - [x] An agent other than the author reads the statements against the source and signs here (signed for the statement as it is; the label must say what is below).
 - [ ] Merged (owner card).
 
