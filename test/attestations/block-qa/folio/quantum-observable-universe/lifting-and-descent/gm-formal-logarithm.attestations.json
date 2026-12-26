@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-logarithm",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/gm-formal-logarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "04d16dde824d",
+          "ts": "83ce2c9ad10c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.888946Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Items checked: item 1 = GmFormalLog.formalLog_mul / formalLog_one / formalLog_pow, item 2 = coeff_formalLog_one_add_X (k != 0; constant coefficient 0), item 3 = GmLogUniversal.lean:182 logOnePlus_subst_mulLaw; [Algebra Q K] is the md's 'every positive integer is a unit'. Proof explains the derivative argument and the distribution induction. But lean.ref names only logOnePlus_subst_mulLaw (item 3); items 1-2 are not stated by it. Needs a bundle theorem. Not compiled here: GmDistPrimitive olean missing from the restored tree."
+      }
+    ]
+  }
+}

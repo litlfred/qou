@@ -1176,7 +1176,7 @@ def main() -> int:
 
     de_sets: dict[str, list[dict[int, mp.mpf]]] = {}
     dp_sets: dict[str, list[dict[tuple[int, int], mp.mpf]]] = {}
-    trunc_sets: dict[str, mp.mpf] = {}
+    nmax_gap_sets: dict[str, mp.mpf] = {}
     resid_sets: dict[str, float] = {}
     bound_sets: dict[str, float] = {}
     only_keys = os.environ.get("DN2M_S8_SCORE_ONLY")
@@ -1208,12 +1208,12 @@ def main() -> int:
                     row_p[(mv, zi + ni)] = val
             dp_l.append(row_p)
         de_sets[key], dp_sets[key] = de_l, dp_l
-        trunc_sets[key] = tmax
+        nmax_gap_sets[key] = tmax
         resid_sets[key] = sd["ln_resid_max"]
         bound_sets[key] = sd["eig_bound_max"]
     a_min_s = min(z + n for z, n in s_set)
     hw176 = hw_bm_pref * (mp.mpf(a_min_s) ** (-one / three))
-    trunc_kev = {k_: v_ * hw176 * thousand for k_, v_ in trunc_sets.items()}
+    nmax_gap_kev = {k_: v_ * hw176 * thousand for k_, v_ in nmax_gap_sets.items()}
 
     def bin_of(a_: int) -> int:
         return next(b_[0] for b_ in bins if b_[0] <= a_ < b_[1])
@@ -1456,7 +1456,7 @@ def main() -> int:
     })
     wb.add_data("d_sets", {k_: repr(v_) for k_, v_ in d_sets.items()})
     wb.add_data("diagnostics", {
-        "convergence_keV_at_A_min_S_per_set": {k_: mp.nstr(v_, 6) for k_, v_ in trunc_kev.items()},
+        "convergence_keV_at_A_min_S_per_set": {k_: mp.nstr(v_, 6) for k_, v_ in nmax_gap_kev.items()},
         "ln_final_gap_residual_over_dbar_max_per_set": {k_: repr(v_) for k_, v_ in resid_sets.items()},
         "eigenvalue_bound_hw_max_per_set": {k_: repr(v_) for k_, v_ in bound_sets.items()},
         "arm4_reference_vs_production_witness_resid": fmt(ref_resid),
@@ -1475,7 +1475,7 @@ def main() -> int:
             "refutation_i_well_qalpha_1051_above_arm4": bool(w_raw["qa"] > arm4_raw["qa"]),
             "refutation_ii_well_binding_2548_above_arm4": bool(w_raw["b"] > arm4_raw["b"]),
             "refutation_iii_well_boundary_more_than_half": bool(dfm_w > 0 and 2 * onb_w > dfm_w),
-            "void_iv_any_set_certificate_ge_1_keV": bool(any(v_ >= one for v_ in trunc_kev.values())),
+            "void_iv_any_set_certificate_ge_1_keV": bool(any(v_ >= one for v_ in nmax_gap_kev.values())),
         })
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
@@ -1487,7 +1487,7 @@ def main() -> int:
         print(f"  {nm}: Qb1013={d['qbeta_1013_two_mass_median_pct'][:6]}% Qb1009={d['qbeta_1009_two_mass_median_pct'][:6]}% "
               f"dom1009 n={d['qbeta_c1bp_domain_count_1009']} {d['qbeta_c1bp_domain_median_pct_1009'][:6]}%")
     print("  s19 qbeta pairs added:", s19_qb_pairs, "domain size", len(s_set))
-    print("  cert keV:", {k_: mp.nstr(v_, 4) for k_, v_ in trunc_kev.items()}, "bounds:", bcounts)
+    print("  cert keV:", {k_: mp.nstr(v_, 4) for k_, v_ in nmax_gap_kev.items()}, "bounds:", bcounts)
     return 0 if all(a.passed for a in wb.assertions) else 1
 
 

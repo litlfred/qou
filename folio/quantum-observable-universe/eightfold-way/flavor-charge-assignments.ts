@@ -40,6 +40,7 @@ export default remark({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Old wording: flavour Y with Q = I_3 + Y/2 (now Y_s); battery B2 targets {+1/3,+1/3,-1,-1} and {+4/3,-2/3,-2,0} (now {+1/6,+1/6,-1/2,-1/2} and {+2/3,-1/3,-1,0}); neutral exchange g'^2 (Y/2)(Y'/2) with three-quark blocks Y = 1 (now g'^2 YY', Y = 1/2); lepton sector 'Y = B - L' (now 2Y = B - L on left doublets); split bundle y_2 = 1, y_3 = -2/3, doublet +1/3, tr((Y_F/2)^2) = 5/6 (now y_2 = 1/2, y_3 = -1/3, +1/6, tr(Y_F^2) = 5/6). Lean: NeutralExchangeSplit.charge = T + Y; HyperbolicMesonClaspAndDiquarkSplit.splitBundle_killing_traces literal 1/2 + (-1/3) = 1/6." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): is multiset counting. Proved in\n`QOU/StandardModel/TwistBatteryVacuity.lean`:\n\nIn\n   `strand_twist_y_battery.py` it is a function of the\n\nonly consistent with them. See\n`strand-twist-y-battery.witness.json`." },
     {
       kind: "note",

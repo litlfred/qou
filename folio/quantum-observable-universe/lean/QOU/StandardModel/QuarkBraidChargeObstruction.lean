@@ -3,6 +3,13 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 
 # The quark braid element cannot carry the Coulomb charge
 
+**Superseded premise (owner ruling 2026-12-03, "two markers").** This file reads an
+older Table 4 in which the down-type quarks carry the negative crossing `σᵢ⁻¹`. Under the
+ruling, every quark carries the positive crossing `σᵢ` and up and down differ by the strand
+weight `T₃ = ±½` (`QOU.StandardModel.Particles`, `knot-particle-dictionary-table4-data.md`).
+The theorems below remain true of the braid words they define, but `downQuark := [-1]` is
+not the current down quark, and `antiUp_eq_down` describes the rejected reading.
+
 Bean `qou-cvoq` (V8), under epic `qou-qia8`.
 
 `sm-open-problems.md` records the hypercharge blocker as "framework braid words

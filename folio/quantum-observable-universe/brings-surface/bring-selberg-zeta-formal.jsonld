@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-selberg-zeta-formal",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-selberg-zeta-formal",
+  "kind": "proposition",
+  "title": "Bring's Selberg zeta before the archimedean place",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-selberg-zeta-formal"
+  ],
+  "cites": [
+    "references/sarnak1987"
+  ],
+  "tags": [
+    "brings-surface",
+    "selberg-zeta",
+    "q-pochhammer",
+    "divided-powers",
+    "length-spectrum"
+  ],
+  "leanRef": "qou:QOU.BringSelbergZetaFormal.sum_logTerm_eulerFactor",
+  "text": "bring-selberg-zeta-formal.md",
+  "provenance": "authored"
+}

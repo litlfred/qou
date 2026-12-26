@@ -133,7 +133,177 @@ noncomputable def schurPrincipal (r : ℕ) (Q : R) (μ : YoungDiagram) : R :=
   Q ^ nPart μ * ∏ x ∈ μ.cells,
     (1 - QOU.QInteger.ringZpow Q ((r : ℤ) + content x)) * Ring.inverse (1 - Q ^ hook μ x)
 
+
+/-- A cell of `μ` of content `−r` forces `μ` to contain `(r, 0)`, hence to have
+more than `r` rows. -/
+theorem colLen_gt_of_content_eq_neg {μ : YoungDiagram} {x : ℕ × ℕ} {r : ℕ}
+    (hx : x ∈ μ.cells) (hc : (r : ℤ) + content x = 0) : r < μ.colLen 0 := by
+  have hx' : (x.1, x.2) ∈ μ := by simpa using (YoungDiagram.mem_cells x).mp hx
+  have hxr : x.1 = x.2 + r := by
+    unfold content at hc
+    omega
+  have : (r, 0) ∈ μ := μ.up_left_mem (by omega) (Nat.zero_le _) hx'
+  exact YoungDiagram.mem_iff_lt_colLen.mp this
+
+/-- Wenzl's parameter relation, solved for `Q^r`: `Q^r(1 − Q + z) = z`.
+
+Pure algebra — no hypothesis at all, not even `Q ≠ 0`. This is the inversion
+`Q^r = z/(1 − Q + z)` quoted in the file header, in the form that avoids
+dividing. -/
+theorem pow_level_mul_eq_of_markovParameter {Q z : R} {r : ℕ}
+    (h : z * (1 - Q ^ r) = Q ^ r * (1 - Q)) :
+    Q ^ r * (1 - Q + z) = z := by linear_combination -h
+
+/-- **Golden constraint forced by `z_W = Q/(Q+1)` (`qou-niah`).**
+If `z * (Q + 1) = Q` and `z` satisfies Wenzl's level-`r` relation
+`z * (1 - Q^r) = Q^r * (1 - Q)`, then `Q^r * (1 + Q - Q^2) = Q`. -/
+theorem pow_level_mul_golden_of_inv_two_bracket {Q z : R} {r : ℕ}
+    (hz : z * (Q + 1) = Q)
+    (h : z * (1 - Q ^ r) = Q ^ r * (1 - Q)) :
+    Q ^ r * (1 + Q - Q ^ 2) = Q := by
+  have hstep : Q ^ r * (1 + Q - Q ^ 2) - Q =
+      (Q + 1) * (Q ^ r * (1 - Q) - z * (1 - Q ^ r))
+        + (1 - Q ^ r) * (z * (Q + 1) - Q) := by ring
+  have h1 : Q ^ r * (1 - Q) - z * (1 - Q ^ r) = 0 := by linear_combination -h
+  have h2 : z * (Q + 1) - Q = 0 := by linear_combination hz
+  linear_combination hstep + (Q + 1) * h1 + (1 - Q ^ r) * h2
+
+/-- **All-`r` exclusion of `1/[2]_q` from the Wenzl level family (`qou-niah`).**
+In any strict ordered field, whenever `0 < Q` and `1 + Q < Q²` (e.g. `Q = 2`),
+`Q^r (1 + Q - Q²) ≤ 0 < Q` for every `r : ℕ`, so `z_W = Q/(Q+1)` satisfies
+Wenzl's parameter relation at **no** integer level `r`. -/
+theorem inv_two_bracket_no_wenzl_level_of_sq_gt_add_one
+    [LinearOrder R] [IsStrictOrderedRing R]
+    {Q z : R} (hQpos : 0 < Q) (hgt : 1 + Q < Q ^ 2) (hz : z * (Q + 1) = Q)
+    (r : ℕ) :
+    z * (1 - Q ^ r) ≠ Q ^ r * (1 - Q) := by
+  intro h
+  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
+  have hpow : 0 < Q ^ r := pow_pos hQpos r
+  have hneg : 1 + Q - Q ^ 2 < 0 := sub_neg.mpr hgt
+  have hlhs : Q ^ r * (1 + Q - Q ^ 2) < 0 := mul_neg_of_pos_of_neg hpow hneg
+  linarith
+
+/-- **Convention D is Wenzl level `r = 2`, over a commutative ring.** The ring form of
+`wenzlLevel_conventionD`, with `q² + 1` a unit and division through `Ring.inverse`. -/
+theorem wenzlLevel_conventionD_ring (q : R) (hq2 : IsUnit (q ^ 2 + 1)) :
+    q * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        * Ring.inverse (1 - q ^ 2 + q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+      = (q ^ 2) ^ 2 := by
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
+  have hden : 1 - q ^ 2 + q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = Ring.inverse (q ^ 2 + 1) := by
+    linear_combination (q ^ 2 - 1) * hv
+  have hr2 : Ring.inverse (q ^ 2 + 1) * Ring.inverse (Ring.inverse (q ^ 2 + 1)) = 1 :=
+    Ring.mul_inverse_cancel _ hq2.ringInverse
+  rw [hden]
+  linear_combination q ^ 4 * hr2
+
 end RingForm
+
+section DomainForm
+
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- **The vanishing criterion over a domain.** The ring form of `schurPrincipal_eq_zero_iff`:
+`Q` a unit that is not a root of unity (in `ringZpow` exponents), with the hook denominators
+`1 − Qⁱ` units. -/
+theorem schurPrincipal_eq_zero_iff_ring {Q : R} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hhook : ∀ i : ℕ, 0 < i → IsUnit (1 - Q ^ i)) (r : ℕ) (μ : YoungDiagram) :
+    schurPrincipal r Q μ = 0 ↔ r < μ.colLen 0 := by
+  have hpow : Q ^ nPart μ ≠ 0 := (hQ0.pow _).ne_zero
+  have hden : ∀ x ∈ μ.cells, Ring.inverse (1 - Q ^ hook μ x) ≠ 0 := fun x hx =>
+    (hhook _ (one_le_hook hx)).ringInverse.ne_zero
+  constructor
+  · intro h
+    unfold schurPrincipal at h
+    rcases mul_eq_zero.mp h with h | h
+    · exact absurd h hpow
+    obtain ⟨x, hx, hfac⟩ := Finset.prod_eq_zero_iff.mp h
+    rcases mul_eq_zero.mp hfac with hnum | hbad
+    · have hone : QOU.QInteger.ringZpow Q ((r : ℤ) + content x) = 1 := (sub_eq_zero.mp hnum).symm
+      by_contra hlt
+      exact hlt (colLen_gt_of_content_eq_neg hx (by by_contra hk; exact hQ _ hk hone))
+    · exact absurd hbad (hden x hx)
+  · intro h
+    have hmem : (r, 0) ∈ μ := YoungDiagram.mem_iff_lt_colLen.mpr h
+    have hcell : ((r, 0) : ℕ × ℕ) ∈ μ.cells := (YoungDiagram.mem_cells _).mpr hmem
+    unfold schurPrincipal
+    refine mul_eq_zero_of_right _ (Finset.prod_eq_zero hcell ?_)
+    have : ((r : ℤ) + content ((r, 0) : ℕ × ℕ)) = 0 := by unfold content; simp
+    rw [this, QOU.QInteger.ringZpow_zero, sub_self, zero_mul]
+
+/-- **`Q^r` is determined by the Markov parameter, over a domain.** The ring form of
+`level_unique_of_markovParameter`. -/
+theorem level_unique_of_markovParameter_ring {Q z : R} {r s : ℕ} (hQ0 : IsUnit Q)
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow Q k ≠ 1)
+    (hr : z * (1 - Q ^ r) = Q ^ r * (1 - Q))
+    (hs : z * (1 - Q ^ s) = Q ^ s * (1 - Q)) : r = s := by
+  have hQ1 : Q ≠ 1 := fun h => hQ 1 one_ne_zero (by
+    rw [show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl, QOU.QInteger.ringZpow_natCast, h, one_pow])
+  have hne : 1 - Q + z ≠ 0 := by
+    intro hz0
+    have hzv : z = Q - 1 := by linear_combination hz0
+    subst hzv
+    exact hQ1 (by linear_combination hr)
+  have hpow : Q ^ r = Q ^ s :=
+    mul_right_cancel₀ hne ((pow_level_mul_eq_of_markovParameter hr).trans
+      (pow_level_mul_eq_of_markovParameter hs).symm)
+  have key : ∀ a b : ℕ, Q ^ (a + b) = Q ^ a → b = 0 := fun a b hab => by
+    have hb : Q ^ b = 1 := mul_left_cancel₀ (hQ0.pow a).ne_zero (by rw [← pow_add, hab, mul_one])
+    by_contra hb0
+    exact hQ b (by exact_mod_cast hb0) (by rw [QOU.QInteger.ringZpow_natCast]; exact hb)
+  rcases le_total s r with hsr | hrs
+  · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hsr
+    rw [key s t hpow, add_zero]
+  · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hrs
+    rw [key r t hpow.symm, add_zero]
+
+/-- **Convention D pins the level to `r = 2`, over a domain.** The ring form of
+`level_eq_two_of_conventionD`. -/
+theorem level_eq_two_of_conventionD_ring {q z : R} {r : ℕ} (hq0 : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1))
+    (hQ : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (q ^ 2) k ≠ 1)
+    (hz : z = q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+    (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 := by
+  subst hz
+  have hv : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
+  refine level_unique_of_markovParameter_ring (hq0.pow 2) hQ h ?_
+  linear_combination (-q ^ 4 * (q - 1) * (q + 1)) * hv
+
+/-- **The `1/[2]_q` spelling is not at Wenzl level `r = 1` (`qou-niah`).** -/
+theorem inv_two_bracket_not_wenzl_level_one {Q z : R}
+    (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hz : z * (Q + 1) = Q) :
+    z * (1 - Q ^ 1) ≠ Q ^ 1 * (1 - Q) := by
+  intro h
+  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
+  have hfac : Q * (Q - 1) * Q = 0 := by
+    calc Q * (Q - 1) * Q = Q - Q ^ 1 * (1 + Q - Q ^ 2) := by ring
+      _ = 0 := by linear_combination -hgold
+  rcases mul_eq_zero.mp hfac with h12 | h3
+  · rcases mul_eq_zero.mp h12 with h1 | h2
+    · exact hQ0 h1
+    · exact hQ1 (sub_eq_zero.mp h2)
+  · exact hQ0 h3
+
+/-- **The `1/[2]_q` spelling is not at Wenzl level `r = 2` (`qou-niah`).** -/
+theorem inv_two_bracket_not_wenzl_level_two {Q z : R}
+    (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q + 1 ≠ 0) (hz : z * (Q + 1) = Q) :
+    z * (1 - Q ^ 2) ≠ Q ^ 2 * (1 - Q) := by
+  intro h
+  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
+  have hfac : Q * (Q - 1) ^ 2 * (Q + 1) = 0 := by
+    calc Q * (Q - 1) ^ 2 * (Q + 1) = Q - Q ^ 2 * (1 + Q - Q ^ 2) := by ring
+      _ = 0 := by linear_combination -hgold
+  rcases mul_eq_zero.mp hfac with h12 | h3
+  · rcases mul_eq_zero.mp h12 with h1 | h2
+    · exact hQ0 h1
+    · exact hQ1 (sub_eq_zero.mp (pow_eq_zero h2))
+  · exact hQm1 h3
+
+end DomainForm
+
+section FieldForm
 
 variable {R : Type*} [Field R]
 
@@ -155,28 +325,13 @@ Wenzl's parameter relation `z_W = Q^r(1−Q)/(1−Q^r)` inverts to
 on the nose — the SU(2) level, whose row cap is the Temperley–Lieb one.
 
 Not cited: this is an algebraic identity in `q`, so it is proved. -/
-theorem wenzlLevel_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem wenzlLevel_conventionD (q : R) (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     q * (q ^ 3 / (q ^ 2 + 1)) / (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)))
       = (q ^ 2) ^ 2 := by
-  have hden : 1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)) = 1 / (q ^ 2 + 1) := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination ((q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
-  rw [hden]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^4) * (mul_inv_cancel₀ hq2)
+  have h := wenzlLevel_conventionD_ring q (Ne.isUnit hq2)
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 /-! ## The vanishing criterion -/
-
-/-- A cell of `μ` of content `−r` forces `μ` to contain `(r, 0)`, hence to have
-more than `r` rows. -/
-theorem colLen_gt_of_content_eq_neg {μ : YoungDiagram} {x : ℕ × ℕ} {r : ℕ}
-    (hx : x ∈ μ.cells) (hc : (r : ℤ) + content x = 0) : r < μ.colLen 0 := by
-  have hx' : (x.1, x.2) ∈ μ := by simpa using (YoungDiagram.mem_cells x).mp hx
-  have hxr : x.1 = x.2 + r := by
-    unfold content at hc
-    omega
-  have : (r, 0) ∈ μ := μ.up_left_mem (by omega) (Nat.zero_le _) hx'
-  exact YoungDiagram.mem_iff_lt_colLen.mp this
 
 /-- **The vanishing criterion, for every `n`, every `λ` and every level `r`.**
 
@@ -192,39 +347,11 @@ decorating the signature: at a root of unity a *hook length* can also kill a
 denominator and further numerator factors can vanish off content `−r`. -/
 theorem schurPrincipal_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
     (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (r : ℕ) (μ : YoungDiagram) :
-    schurPrincipal r Q μ = 0 ↔ r < μ.colLen 0 := by
-  have hpow : (Q : R) ^ nPart μ ≠ 0 := pow_ne_zero _ hQ0
-  -- denominators never vanish: hook lengths are ≥ 1 and `Q` is not a root of unity
-  have hden : ∀ x ∈ μ.cells, (1 : R) - Q ^ hook μ x ≠ 0 := by
-    intro x hx hcon
-    have h1 : (Q : R) ^ hook μ x = 1 := (sub_eq_zero.mp hcon).symm
-    have h1' : (Q : R) ^ ((hook μ x : ℤ)) = 1 := by
-      rw [zpow_natCast]; exact h1
-    exact hQ _ (by have := one_le_hook hx; omega) h1'
-  constructor
-  · -- a vanishing product exhibits a cell of content `−r`
-    intro h
-    rw [schurPrincipal_def, mul_eq_zero] at h
-    rcases h with h | h
-    · exact absurd h hpow
-    rw [Finset.prod_eq_zero_iff] at h
-    obtain ⟨x, hx, hfac⟩ := h
-    rcases div_eq_zero_iff.mp hfac with hnum | hbad
-    · have hone : (Q : R) ^ ((r : ℤ) + content x) = 1 := by
-        exact (sub_eq_zero.mp hnum).symm
-      by_contra hlt
-      exact hlt (colLen_gt_of_content_eq_neg hx
-        (by by_contra hk; exact hQ _ hk hone))
-    · exact absurd hbad (hden x hx)
-  · -- more than `r` rows ⇒ the cell `(r, 0)` is present, and it kills the product
-    intro h
-    have hmem : (r, 0) ∈ μ := YoungDiagram.mem_iff_lt_colLen.mpr h
-    have hcell : ((r, 0) : ℕ × ℕ) ∈ μ.cells := (YoungDiagram.mem_cells _).mpr hmem
-    rw [schurPrincipal_def]
-    refine mul_eq_zero_of_right _ (Finset.prod_eq_zero hcell ?_)
-    have : ((r : ℤ) + content ((r, 0) : ℕ × ℕ)) = 0 := by unfold content; simp
-    rw [this]
-    simp
+    schurPrincipal r Q μ = 0 ↔ r < μ.colLen 0 :=
+  schurPrincipal_eq_zero_iff_ring (Ne.isUnit hQ0)
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
+    (fun i hi => Ne.isUnit fun hc => hQ i (by exact_mod_cast hi.ne') (by
+      rw [zpow_natCast]; linear_combination -hc)) r μ
 
 /-! ## The Temperley–Lieb corollary -/
 
@@ -341,15 +468,6 @@ and `SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff` (convention D), both uncon
 
 /-! ### Recovering the level from the Markov parameter (unconditional) -/
 
-/-- Wenzl's parameter relation, solved for `Q^r`: `Q^r(1 − Q + z) = z`.
-
-Pure algebra — no hypothesis at all, not even `Q ≠ 0`. This is the inversion
-`Q^r = z/(1 − Q + z)` quoted in the file header, in the form that avoids
-dividing. -/
-theorem pow_level_mul_eq_of_markovParameter {Q z : R} {r : ℕ}
-    (h : z * (1 - Q ^ r) = Q ^ r * (1 - Q)) :
-    Q ^ r * (1 - Q + z) = z := by linear_combination -h
-
 /-- **`Q^r` is determined by the Markov parameter, and hence so is `r`.**
 
 If two levels `r` and `s` sit at the same parameter `z` then `r = s`, for `Q`
@@ -359,23 +477,8 @@ D's parameter into the *integer* 2 rather than merely into `Q^r = Q²`. -/
 theorem level_unique_of_markovParameter {Q z : R} {r s : ℕ} (hQ0 : Q ≠ 0)
     (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1)
     (hr : z * (1 - Q ^ r) = Q ^ r * (1 - Q))
-    (hs : z * (1 - Q ^ s) = Q ^ s * (1 - Q)) : r = s := by
-  have hQ1 : Q ≠ 1 := fun h => hQ 1 one_ne_zero (by rw [h]; simp)
-  -- `1 − Q + z ≠ 0`: otherwise `z = Q − 1` and the relation collapses to `Q = 1`
-  have hne : 1 - Q + z ≠ 0 := by
-    intro hz0
-    have hzv : z = Q - 1 := by linear_combination hz0
-    subst hzv
-    exact hQ1 (by linear_combination hr)
-  have hpow : Q ^ r = Q ^ s :=
-    mul_right_cancel₀ hne ((pow_level_mul_eq_of_markovParameter hr).trans
-      (pow_level_mul_eq_of_markovParameter hs).symm)
-  -- `Q^(r−s) = 1` in `ℤ`-exponents, so `r = s`
-  have hz : Q ^ ((r : ℤ) - (s : ℤ)) = 1 := by
-    rw [zpow_sub₀ hQ0, zpow_natCast, zpow_natCast, hpow]
-    exact div_self (pow_ne_zero _ hQ0)
-  by_contra hrs
-  exact hQ _ (by omega) hz
+    (hs : z * (1 - Q ^ s) = Q ^ s * (1 - Q)) : r = s :=
+  level_unique_of_markovParameter_ring (Ne.isUnit hQ0) (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk) hr hs
 
 /-- **Convention D pins the level to the integer `r = 2`.**
 
@@ -389,11 +492,9 @@ theorem level_eq_two_of_conventionD {q z : R} {r : ℕ} (hq0 : q ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0)
     (hQ : ∀ k : ℤ, k ≠ 0 → (q ^ 2) ^ k ≠ 1)
     (hz : z = q * (q ^ 3 / (q ^ 2 + 1)))
-    (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 := by
-  subst hz
-  refine level_unique_of_markovParameter (pow_ne_zero 2 hq0) hQ h ?_
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^4*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
+    (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 :=
+  level_eq_two_of_conventionD_ring (Ne.isUnit hq0) (Ne.isUnit hq2) (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
+    (by rw [hz, Ring.inverse_eq_inv', div_eq_mul_inv]) h
 
 /-! ### Conjugate-pair survival at level 2: `n = 2` vs `n = 6` (`qou-8zjc`)
 
@@ -492,64 +593,6 @@ polynomial constraint `Q^r(1 + Q − Q²) = Q`. That relation fails at `r = 1` a
 `1 + Q < Q²` (e.g. `Q = 2`), certifying that `q/(q²+1)` sits at no integer
 Wenzl level in `ℚ(q)`. -/
 
-/-- **Golden constraint forced by `z_W = Q/(Q+1)` (`qou-niah`).**
-If `z * (Q + 1) = Q` and `z` satisfies Wenzl's level-`r` relation
-`z * (1 - Q^r) = Q^r * (1 - Q)`, then `Q^r * (1 + Q - Q^2) = Q`. -/
-theorem pow_level_mul_golden_of_inv_two_bracket {Q z : R} {r : ℕ}
-    (hz : z * (Q + 1) = Q)
-    (h : z * (1 - Q ^ r) = Q ^ r * (1 - Q)) :
-    Q ^ r * (1 + Q - Q ^ 2) = Q := by
-  have hstep : Q ^ r * (1 + Q - Q ^ 2) - Q =
-      (Q + 1) * (Q ^ r * (1 - Q) - z * (1 - Q ^ r))
-        + (1 - Q ^ r) * (z * (Q + 1) - Q) := by ring
-  have h1 : Q ^ r * (1 - Q) - z * (1 - Q ^ r) = 0 := by linear_combination -h
-  have h2 : z * (Q + 1) - Q = 0 := by linear_combination hz
-  linear_combination hstep + (Q + 1) * h1 + (1 - Q ^ r) * h2
-
-/-- **The `1/[2]_q` spelling is not at Wenzl level `r = 1` (`qou-niah`).** -/
-theorem inv_two_bracket_not_wenzl_level_one {Q z : R}
-    (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hz : z * (Q + 1) = Q) :
-    z * (1 - Q ^ 1) ≠ Q ^ 1 * (1 - Q) := by
-  intro h
-  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
-  have hfac : Q * (Q - 1) * Q = 0 := by
-    calc Q * (Q - 1) * Q = Q - Q ^ 1 * (1 + Q - Q ^ 2) := by ring
-      _ = 0 := by linear_combination -hgold
-  rcases mul_eq_zero.mp hfac with h12 | h3
-  · rcases mul_eq_zero.mp h12 with h1 | h2
-    · exact hQ0 h1
-    · exact hQ1 (sub_eq_zero.mp h2)
-  · exact hQ0 h3
-
-/-- **The `1/[2]_q` spelling is not at Wenzl level `r = 2` (`qou-niah`).** -/
-theorem inv_two_bracket_not_wenzl_level_two {Q z : R}
-    (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q + 1 ≠ 0) (hz : z * (Q + 1) = Q) :
-    z * (1 - Q ^ 2) ≠ Q ^ 2 * (1 - Q) := by
-  intro h
-  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
-  have hfac : Q * (Q - 1) ^ 2 * (Q + 1) = 0 := by
-    calc Q * (Q - 1) ^ 2 * (Q + 1) = Q - Q ^ 2 * (1 + Q - Q ^ 2) := by ring
-      _ = 0 := by linear_combination -hgold
-  rcases mul_eq_zero.mp hfac with h12 | h3
-  · rcases mul_eq_zero.mp h12 with h1 | h2
-    · exact hQ0 h1
-    · exact hQ1 (sub_eq_zero.mp (pow_eq_zero h2))
-  · exact hQm1 h3
-
-/-- **All-`r` exclusion of `1/[2]_q` from the Wenzl level family (`qou-niah`).**
-In any strict ordered field, whenever `0 < Q` and `1 + Q < Q²` (e.g. `Q = 2`),
-`Q^r (1 + Q - Q²) ≤ 0 < Q` for every `r : ℕ`, so `z_W = Q/(Q+1)` satisfies
-Wenzl's parameter relation at **no** integer level `r`. -/
-theorem inv_two_bracket_no_wenzl_level_of_sq_gt_add_one
-    [LinearOrder R] [IsStrictOrderedRing R]
-    {Q z : R} (hQpos : 0 < Q) (hgt : 1 + Q < Q ^ 2) (hz : z * (Q + 1) = Q)
-    (r : ℕ) :
-    z * (1 - Q ^ r) ≠ Q ^ r * (1 - Q) := by
-  intro h
-  have hgold := pow_level_mul_golden_of_inv_two_bracket hz h
-  have hpow : 0 < Q ^ r := pow_pos hQpos r
-  have hneg : 1 + Q - Q ^ 2 < 0 := sub_neg.mpr hgt
-  have hlhs : Q ^ r * (1 + Q - Q ^ 2) < 0 := mul_neg_of_pos_of_neg hpow hneg
-  linarith
+end FieldForm
 
 end QOU.QBeta.WenzlWeight

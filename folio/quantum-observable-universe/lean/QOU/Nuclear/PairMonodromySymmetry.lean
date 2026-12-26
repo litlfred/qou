@@ -53,7 +53,14 @@ theorem θ_diag (d : ι → F) : θ (diagonal d) = diagonal (d ∘ φ) :=
 
 theorem kv_φ (q : F) (hq : q ≠ 0) (x : ι) : kv q (φ x) = (kv q x)⁻¹ := by
   obtain ⟨a, b, c⟩ := x
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [φ, fl, kv, kv1] <;> field_simp
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [φ, fl, kv, kv1] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹) * mul_inv_cancel₀ hq
 
 theorem θ_K3 (q : F) (hq : q ≠ 0) : θ (K3 q) = K3i q := by
   rw [K3, θ_diag, K3i]; congr 1; funext x; exact kv_φ q hq x
@@ -99,11 +106,25 @@ theorem site1_one : site1 (1 : Matrix (Fin 4) (Fin 4) F) = 1 := by
 
 theorem R4_mul_R4i (q : F) (hq : q ≠ 0) : R4 q * R4i q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [R4, R4i, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> field_simp <;> ring
+    simp [R4, R4i, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹) * mul_inv_cancel₀ hq
 
 theorem R4i_mul_R4 (q : F) (hq : q ≠ 0) : R4i q * R4 q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [R4, R4i, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> field_simp <;> ring
+    simp [R4, R4i, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹) * mul_inv_cancel₀ hq
 
 theorem letter_inv (q : F) (hq : q ≠ 0) (g : Bool) :
     letter8 q (g, false) * letter8 q (g, true) = 1 := by
@@ -124,7 +145,14 @@ theorem ybe8 (q : F) (hq : q ≠ 0) :
   ext ⟨a, b, c⟩ ⟨a', b', c'⟩
   simp only [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, letter8, site0, site1]
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases a' <;> fin_cases b' <;> fin_cases c' <;>
-    simp [R4, pr] <;> field_simp <;> ring
+    simp [R4, pr] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first
+      | ring1
+      | linear_combination (-q) * mul_inv_cancel₀ hq
+      | linear_combination (-q⁻¹ + q) * mul_inv_cancel₀ hq
+      | linear_combination (1) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹ - q) * mul_inv_cancel₀ hq
+      | linear_combination (q⁻¹) * mul_inv_cancel₀ hq
 
 /-! ### Quantum-group relations on one block -/
 
@@ -790,7 +818,8 @@ theorem PKi_nn (q : F) (hq : q ≠ 0) :
   rw [hs.commKi, hs.eigKi, hs.commK, hs.eigK, smul_smul]
   congr 1
   simp only [kOf, Bool.false_eq_true, ↓reduceIte, inv_inv]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q) * (mul_inv_cancel₀ hq)
 
 theorem block_image (q : F) (hq : q ≠ 0) (w : List Letter) :
     θ (P true * K3 q * word8 q w)

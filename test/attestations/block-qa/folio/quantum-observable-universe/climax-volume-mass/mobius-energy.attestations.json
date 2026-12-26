@@ -245,6 +245,21 @@
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "evidence": "Core conditional limit matches; statement overclaims Mobius invariance of E_cat (proof says it is not used) and 'every const realised' (a different declaration).",
         "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "b6b57dc3c59e",
+          "ts": "4de795687494"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:20.672077Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Lean QOU.BraidsAndKnots.mobius_energy (lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58) compiles, axioms [propext, Classical.choice, Quot.sound]; hypotheses hlim/hFH/hR+hRconst/hN match (L)/kernel lemma/(R)/(N) and conclusion lim = E/4 + c with one c, matching the boxed limit and the proof. Disagreement: mobius-energy.md paragraph 'The additive constant is not determined...' asserts that shifting E_cat preserves 'the Mobius invariance of E_cat' (never established; the proof says invariance at q != 1 is not used) and that every real const is realised / no single value holds (only QOU.MassTheory classicalLimitConst_surjective / no_universal_classicalLimitConst, not the lean.ref). Unproved trailing claim inside the statement -> standing rule case (3): move that paragraph to a remark (or drop 'both the Mobius invariance of E_cat and')."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -274,6 +274,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "648226f998b9",
+          "ts": "07c63edc2c9d",
+          "lean": "e929b4ad21f7",
+          "lean_statement": "6d4bf5cebb37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s1-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
+        "evidence": "Independent review 2026-12-25. Change is the rename Y -> Y_s (strong hypercharge) in the weight coordinates, table header and prose; values unchanged; no bare hypercharge Y left in statement or proof. Weights (a-b,(a+b-2c)/3) and multiplicity count unchanged; Lean baryon_octet_decomposition untouched and still matches."
       }
     ],
     "proof-substantive": [

@@ -10,7 +10,7 @@ and both cusp equations of the triangulation. A cusp equation is `∏ z_j^a (z_j
 with integer exponents, stated with integer powers (`SatisfiesCuspEquation`). NOT proved here:
 that each `P` is irreducible over `ℚ`, and the discriminants.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.md
+-- Ref: [leitner2026] quantum-observable-universe/q-geometry/hyperbolic-knot-shape-fields.md
 -/
 
 set_option linter.unusedSimpArgs false

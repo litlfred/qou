@@ -10,7 +10,7 @@ phenomenon governed by the Markov trace and the :refterm[crossing energy]{#cross
 
 **$q$-independent structure.**
 The weight lattice and the state assignments (which meson sits at
-which $(I_3, Y)$) are $q$-independent
+which $(I_3, Y_s)$) are $q$-independent
 ([Remark](#rem:q-deformation-weight-lattice)).
 The hexagonal pattern itself --- $\pi^\pm$ at $(\pm 1, 0)$,
 $K^\pm$ at $(\pm 1/2, \pm 1)$, $\pi^0$ and $\eta$ at the origin
@@ -51,10 +51,10 @@ $q$-deformation of the adjoint quantum dimension.
 First-order $\mathrm{SU}(3)_{\mathrm{f}}$ breaking means the mass operator is a
 singlet plus an octet piece transforming like $\lambda_8$, so that
 $$
-  m^2(I, Y) \;=\; a \;+\; b\,Y \;+\; c\left(I(I+1) - \tfrac{Y^2}{4}\right)
+  m^2(I, Y_s) \;=\; a \;+\; b\,Y_s \;+\; c\left(I(I+1) - \tfrac{Y_s^2}{4}\right)
 $$
 for *some* constants $a, b, c$.  Evaluated on the pseudoscalar octet
---- $\pi$ at $(I,Y) = (1,0)$, $K$ at $(\tfrac12, \pm 1)$, $\eta$ at
+--- $\pi$ at $(I,Y_s) = (1,0)$, $K$ at $(\tfrac12, \pm 1)$, $\eta$ at
 $(0,0)$ --- the Gell-Mann--Okubo combination collapses identically:
 $$
   4m_K^2 - 3m_\eta^2 - m_\pi^2 \;=\; 0
@@ -76,15 +76,15 @@ $\approx 6.4\%$ *deviation*, which measures the failure of first-order
 breaking through second-order operators and $\eta$--$\eta'$ singlet mixing.
 
 **Second-order quantum Casimir curvature versus singlet mixing.**
-An unconstrained second-order polynomial in $(I(I+1), Y)$ surjects onto
+An unconstrained second-order polynomial in $(I(I+1), Y_s)$ surjects onto
 every scalar residual over $\mathbb{Q}$, so a second-order fit carries
 no separating power unless the operator is fixed in advance.  Replacing
 the classical isospin Casimir by the parameter-free rational quantum
-Casimir $d_q(I, Y) = [I]_q[I+1]_q - [Y/2]_q^2$ \cite{kleinkreisler1996}
+Casimir $d_q(I, Y_s) = [I]_q[I+1]_q - [Y_s/2]_q^2$ \cite{kleinkreisler1996}
 (which evaluates over any field without square roots to $d_q(1,0) =
 q + q^{-1}$, $d_q(0,0) = 0$, and $d_q(\tfrac{1}{2}, \pm 1) =
 (q + q^{-1})/(q + 2 + q^{-1})$) yields an $(a, b, c)$-independent ratio
-for $M(I, Y) = a + b\,Y + c\,d_q(I, Y)$ ($c \neq 0$):
+for $M(I, Y_s) = a + b\,Y_s + c\,d_q(I, Y_s)$ ($c \neq 0$):
 $$
   \frac{4 M_K - 3 M_\eta - M_\pi}{M_\pi - M_\eta}
   \;=\;
@@ -128,9 +128,9 @@ $\bar D^0 \mapsto (4, 2)$ from $K^0 \mapsto (2, 4)$ by exact closed-form
 multiples of $q^2 - q^{-2}$ ($+0.2125$ at $z_2$ and $+0.1442$ at $z_3$
 for $q = q_0$).
 
-**Conditional on $N = 3$ and on $Y$.**
+**Conditional on $N = 3$ and on $Y_s$.**
 Mass splittings between isospin multiplets (for example $\pi$ against
-$K$) depend on the hypercharge $Y$, which is open
+$K$) depend on the strong hypercharge $Y_s$, which is open
 ([the $q$-deformed lattice and flavour-charges section](#sec:q-deformed-eightfold)).
 Within an isospin multiplet (for example $K^+$ against $K^0$), the
 model supplies one splitting term, from the writhe difference, which is

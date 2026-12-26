@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Neutral exchange was g^2 T_3T_3' + g'^2 (Y/2)(Y'/2); now g'^2 YY' with Q = T_3 + Y (Lean QOU/Nuclear/NeutralExchangeSplit.lean rescaled). 'Y = 2(Q - I_3)' is the Gell-Mann–Nishijima strong hypercharge, now written Y_s." },
     {
       kind: "refined-framing",
       date: "2026-08-29",

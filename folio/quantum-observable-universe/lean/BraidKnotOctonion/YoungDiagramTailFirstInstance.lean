@@ -191,7 +191,6 @@ theorem nuV_top_closed_form (r : ℕ) (hr : 1 ≤ r) (hk' : r + 2 ≤ 20)
   have hfac : (0 : ℝ) < (Nat.factorial (r + 2) : ℝ) := by
     have := Nat.factorial_pos (r + 2)
     exact_mod_cast this
-  field_simp
-  linarith [h6]
+  linear_combination (1 / (6 * ((r + 2).factorial : ℝ))) * h6
 
 end QOU.BraidsAndKnots.YoungDiagramTailFirstInstance

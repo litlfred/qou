@@ -1,5 +1,6 @@
 import QOU.GrobnerShirshov.QSerrePBW
 import Mathlib.RingTheory.TwoSidedIdeal.Operations
+import Mathlib.Tactic.LinearCombination
 
 set_option linter.unusedSectionVars false
 
@@ -251,7 +252,7 @@ theorem uq_ideal_eq :
       convert h using 1
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, ← ofW_append,
         List.cons_append, List.nil_append, ofW_nil, mul_one, one_mul, smul_sub, smul_smul]
-      match_scalars <;> field_simp <;> ring
+      match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
     · rw [QSerreGS.r7]
       have h := add_mem
         (TwoSidedIdeal.mul_mem_left _ ((-(qs.q ^ 2)) • ofW [K_inv]) _ s4)
@@ -259,7 +260,7 @@ theorem uq_ideal_eq :
       convert h using 1
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, ← ofW_append,
         List.cons_append, List.nil_append, ofW_nil, mul_one, one_mul, smul_sub, smul_smul]
-      match_scalars <;> field_simp <;> ring
+      match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
   · rw [TwoSidedIdeal.span_le]
     intro x hx
     simp only [uqStdRels, gE, gF, gK, gKi, ← ofW_append, List.cons_append, List.nil_append,

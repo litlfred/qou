@@ -77,8 +77,9 @@ theorem trialNum_eq (E ED g : R) (hd : E < ED) :
     trialNum E ED g (-g / (ED - E)) = E * (1 + (-g / (ED - E)) ^ 2) - g ^ 2 / (ED - E) := by
   have hd' : ED - E ≠ 0 := (sub_pos.2 hd).ne'
   unfold trialNum
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (g^2*(ED - E)⁻¹) * (mul_inv_cancel₀ hd')
 
 /-- **Derived.** For every `g ≠ 0` (either sign) and partner `ED > E`, the trial Rayleigh quotient
 is strictly below `E`. -/

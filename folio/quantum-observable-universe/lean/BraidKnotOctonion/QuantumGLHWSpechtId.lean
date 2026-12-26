@@ -537,8 +537,8 @@ theorem cells_ne_col_of_double (q : L) (hq : q ≠ 0) (hgen : GenericParameter.N
     Nat.cast_ne_zero.mpr fun h =>
       hwSpace_ne_bot_of_dom q hq hgen 1 hμ hs (Submodule.finrank_eq_zero.mp h)
   have h' := mul_right_cancel₀ hn (eσ.trans (mul_comm _ _))
-  field_simp at h'
-  exact hgen 4 (by omega) (by linear_combination (q ^ 2 - 1) * h')
+  have h'' : q ^ 2 = -1 := by linear_combination q * h' - mul_inv_cancel₀ hq
+  exact hgen 4 (by omega) (by linear_combination (q ^ 2 - 1) * h'')
 
 end Base
 

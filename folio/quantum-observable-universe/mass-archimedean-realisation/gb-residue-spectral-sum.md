@@ -25,7 +25,7 @@ $$
   \Bigl|\, L(u_0) \;+\; \frac{B(u_0)}{(u_0^{4}+1)^{\,n-1}} \Bigr|,
 $$
 
-   *and the cyclotomic term $B(u_0)/(u_0^4+1)^{n-1}$ is a real number.*
+   *and the cyclotomic term $B(u_0)/(u_0^4+1)^{n-1}$ is a real number. This claim rests on the mass identity $\mathfrak{m}_{q_0,\mathcal{K}} = \bigl|\int_A \rho(\beta_\mathcal{K})\bigr|$ of the [single-level categorical mass](#prop:categorical-mass-markov), taken here as a hypothesis.*
 
 3. *For $n = 2$ the cyclotomic term is $B(u)/(u^4+1)$ with $\deg B < 4$, so every cyclotomic pole is simple. For example $\mathrm{tr}_M(\sigma_1) = z = u^2 - u^2/(u^4+1)$.*
 

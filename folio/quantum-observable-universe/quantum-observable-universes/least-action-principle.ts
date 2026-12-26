@@ -16,6 +16,12 @@ export default conjecture({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-25",
+      body:
+        "Owner card 2026-12-25, \"Add evidence note (math PR)\". Optimiser-agreement test (issue #16232, PR #19233; preregistered, exact, computations/probes/least_action_agreement/). Gluon stabiliser: all 84 candidates over {sigma_0, sigma_1, L_+ = sigma_0 sigma_1, L_- = sigma_1 sigma_0} are positive, so deg_q tr_M equals the crossing count (prop:positive-word-degree) and fewest crossings agrees with least action on any feasible subset. Covalent bond, photon alphabet: on the positive feasible bonds (sigma_4, sigma_5, sigma_6) the degree equals the crossing count and least action picks sigma_5^2, as fewest crossings does. On the full alphabet with V_s = sigma_s sigma_{s+1}^{-1} the two rules disagree: V-letter bonds have degree offsets -2 to -10, least action picks V_5 V_4 (order pe) or a four-way tie at degree -1 (order ep). This agrees with the statement's restriction to positive feasible sets. The selection postulate has no finite feasible set and is not tested. Statement unchanged.",
+    },
+    {
+      kind: "status",
       date: "2026-12-20",
       body:
         "Owner card 2026-12-20, \"Definition, lemma, conjecture\" (issue #16232, PR #16259). Evidence: preregistered exact test in H_3(q), z = q^3/(q^2+1): for all 511 positive words of length <= 8, deg_q tr_M(T_w) equals the crossing count; over all 5,461 words of length <= 6 in sigma_1^{+-1}, sigma_2^{+-1} the two-sided degree is not the crossing count (14 distinct offsets). For the bond words V^k, deg_q tr_M = 2k - 2 for 2 <= k <= 10; V^1 (deg -2) is outside the feasible set. Agreement of optimisers on the rebuilt ILP feasible sets is untested. Tracking bean qou-0fgy.",

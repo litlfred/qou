@@ -13,8 +13,8 @@ The quotient `TraceQuot τ` (`MarkovTraceQuotient`, brick 1), its descended brai
 presentation (brick 2) and the tower inclusion composed with the quotient map are enough to
 *state* `WenzlTowerStep` with `Hn1 := TraceQuot τ`. This file gives two ways to discharge it.
 
-* **Trace route** (`isSemisimpleRing_of_trace_nondegenerate`): a finite algebra over a field
-  with a tracial functional that kills nilpotent elements and pairs non-degenerately is a
+* **Trace route** (`isSemisimpleRing_of_trace_nondegenerate`): an Artinian ring (for instance a
+  finite algebra over a field) with a tracial functional that kills nilpotent elements and pairs non-degenerately is a
   semisimple ring. This generalises `MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`
   from the regular trace to any such trace. On the quotient, non-degeneracy is
   `quot_pairing_nondegenerate`, so the only input is that `quotTrace` kills nilpotents
@@ -40,13 +40,14 @@ namespace QOU.QBeta.MarkovTraceQuotientWenzl
 
 open QOU.QBeta.MarkovTraceQuotient
 
-/-- **Trace route.** A finite algebra over a field, with a tracial functional that kills
-nilpotent elements and whose pairing `(y, z) ↦ τ (y z)` is non-degenerate, is semisimple. -/
-theorem isSemisimpleRing_of_trace_nondegenerate {K B : Type*} [Field K] [Ring B] [Algebra K B]
-    [Module.Finite K B] (τ : B → K) (hcyc : ∀ x y : B, τ (x * y) = τ (y * x))
+/-- **Trace route.** An Artinian ring with a tracial function (valued in any type with a zero)
+that kills nilpotent elements and whose pairing `(y, z) ↦ τ (y z)` is non-degenerate, is
+semisimple. A finite algebra over a field is Artinian (`IsArtinianRing.of_finite`), which is the
+case of a finite-dimensional Hecke quotient. -/
+theorem isSemisimpleRing_of_trace_nondegenerate {K B : Type*} [Zero K] [Ring B]
+    [IsArtinianRing B] (τ : B → K) (hcyc : ∀ x y : B, τ (x * y) = τ (y * x))
     (hnil : ∀ x : B, IsNilpotent x → τ x = 0)
     (hnd : ∀ y : B, y ≠ 0 → ∃ z : B, τ (y * z) ≠ 0) : IsSemisimpleRing B := by
-  haveI : IsArtinianRing B := IsArtinianRing.of_finite K B
   rw [IsArtinianRing.isSemisimpleRing_iff_jacobson, eq_bot_iff]
   obtain ⟨n, hn⟩ : IsNilpotent (Ring.jacobson B) :=
     Ideal.jacobson_bot (R := B) ▸ IsArtinianRing.isNilpotent_jacobson_bot
@@ -85,11 +86,12 @@ theorem wenzlTowerStep_traceQuot_of_ambient [IsSemisimpleRing A] (q : Rˣ) (rank
   letI := heckeBraidedPresentationOfRank_quot tau hcyc q rank σ
   exact ⟨fun _ _ => isSemisimpleRing_traceQuot tau hcyc⟩
 
-/-- `WenzlTowerStep` with `Hn1 := TraceQuot τ` over a field, when the quotient is finite and the
-descended trace kills nilpotent classes. Non-degeneracy is `quot_pairing_nondegenerate`. -/
-theorem wenzlTowerStep_traceQuot_of_nil {K : Type*} [Field K] {B : Type*} [Ring B] [Algebra K B]
+/-- `WenzlTowerStep` with `Hn1 := TraceQuot τ` over a commutative ring, when the quotient is an
+Artinian ring (over a field: finite-dimensional, `IsArtinianRing.of_finite`) and the descended
+trace kills nilpotent classes. Non-degeneracy is `quot_pairing_nondegenerate`. -/
+theorem wenzlTowerStep_traceQuot_of_nil {K : Type*} [CommRing K] {B : Type*} [Ring B] [Algebra K B]
     (tauK : B →ₗ[K] K) (hcycK : ∀ x y : B, tauK (x * y) = tauK (y * x))
-    [Module.Finite K (TraceQuot tauK hcycK)] (q : Kˣ) (rank : ℕ) (σ : ℕ → B)
+    [IsArtinianRing (TraceQuot tauK hcycK)] (q : Kˣ) (rank : ℕ) (σ : ℕ → B)
     [QOU.Machinery.HeckeTower.HeckeBraidedPresentationOfRank q rank B σ]
     {Hn : Type*} [Ring Hn] [Algebra K Hn] (ι : Hn →ₐ[K] TraceQuot tauK hcycK)
     (hnil : ∀ x : TraceQuot tauK hcycK, IsNilpotent x → quotTrace tauK hcycK x = 0) :
