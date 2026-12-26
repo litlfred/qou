@@ -35,7 +35,7 @@ noncomputable def kashaevRoot (N : ℕ) : ℂ := Complex.exp (2 * Real.pi * I / 
 theorem aeval_kashaevRoot_cyclotomic {N : ℕ} (hN : N ≠ 0) :
     aeval (kashaevRoot N) (cyclotomic N ℤ) = 0 := by
   have h := (Complex.isPrimitiveRoot_exp N hN).isRoot_cyclotomic (Nat.pos_of_ne_zero hN)
-  simpa [aeval_def, eval₂_eq_eval_map, IsRoot.def] using h
+  simpa [kashaevRoot, aeval_def, eval₂_eq_eval_map, IsRoot.def] using h
 
 end HabiroReading
 end QOU.Knot.FigureEightVolume

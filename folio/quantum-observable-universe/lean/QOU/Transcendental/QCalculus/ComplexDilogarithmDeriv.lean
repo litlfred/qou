@@ -136,7 +136,7 @@ theorem hasDerivAt_integrand {w : ℂ} {z : ℝ} (hz : z ≠ 0)
     simpa using ((hasDerivAt_id w).mul_const ((z : ℝ) : ℂ)).const_sub 1
   have hlog := hbase.clog hslit
   have h2 := hlog.div_const ((z : ℝ) : ℂ)
-  convert h2 using 1
+  convert h2 using 1 <;> try rfl
   field_simp
 
 /-- **`cLiTwoExt` is complex-differentiable off the cut**, with derivative given
@@ -195,9 +195,9 @@ theorem hasDerivAt_cLiTwoExt {w : ℂ} (hw : w ∈ notCut) :
       exact ne_of_gt hz.1
     exact hasDerivAt_integrand hzne (hslit x (ball_subset_closedBall hx) z hzI)
   have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (bound := fun _ : ℝ => δ⁻¹) hε hmeasF (hint w (mem_closedBall_self hε.le))
+    (bound := fun _ : ℝ => δ⁻¹) (ball_mem_nhds w hε) hmeasF (hint w (mem_closedBall_self hε.le))
     hmeasF' hb hbint hdiff
-  simpa [cLiTwoExt, hF, hF'] using key.2.neg
+  exact key.2.neg
 
 /-- The closed form, for `w ≠ 0`: `d/dw Li₂(w) = −log(1−w)/w`.
 
@@ -219,7 +219,7 @@ theorem hasDerivAt_cLiTwoExt' {w : ℂ} (hw : w ∈ notCut) (hw0 : w ≠ 0) :
       have hne : (1 : ℂ) - w * (z : ℂ) ≠ 0 := Complex.slitPlane_ne_zero hslit
       have hlog := hbase.clog_real hslit
       have h2 := hlog.div_const w
-      convert h2 using 1
+      convert h2 using 1 <;> try rfl
       field_simp
     have hcont : IntervalIntegrable (fun z : ℝ => -(1 - w * (z : ℂ))⁻¹) volume 0 1 := by
       apply ContinuousOn.intervalIntegrable
