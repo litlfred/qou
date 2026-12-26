@@ -151,7 +151,7 @@ theorem compress_vev_d (q a b : R) :
     simp [compress, Rc]
 
 /-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`, with `q⁻¹` read as `Ring.inverse q`. -/
-theorem compress_vev_u_ring (q a b : R) :
+theorem compress_vev_u (q a b : R) :
     compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
       !![a + b * q, 0; 0, a + b * (q - Ring.inverse q)] := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -243,12 +243,6 @@ end DomainLevel
 section FieldLevel
 
 variable {R : Type*} [Field R]
-
-/-- **Vev in `u`:** `a·1 + b·Ř` compresses to `diag(a + b q, a + b(q − q⁻¹))`. -/
-theorem compress_vev_u (q a b : R) :
-    compress (a • (1 : Matrix (Fin 4) (Fin 4) R) + b • Rc q) 0 =
-      !![a + b * q, 0; 0, a + b * (q - q⁻¹)] := by
-  rw [compress_vev_u_ring, Ring.inverse_eq_inv']
 
 /-- **`tr e_H = 1` iff the vev slot has weight exponent 0**, for `q` not a root of unity. -/
 theorem qtrace_weight_eq_one_iff (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) (n : ℤ) :
