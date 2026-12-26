@@ -28,6 +28,8 @@ export default chapter({
       blocks: [
         "intro-sm-hecke-realization",
         "gauge-hecke-realization",
+        "gauge-hecke-braid-three-faithful",
+        "gauge-hecke-braid-three-faithful-proof",
         "hecke-image-of-braid-words",
         "sm-hypercharge-invariant",
         "sm-gauge-truncation",
@@ -102,6 +104,7 @@ export default chapter({
         "bar-even-vertex-conjugate-mass",
         "charm-lock-coefficient-from-bar-even-mass",
         "charm-lock-coefficient-from-bar-even-mass-proof",
+        "generation-word-mass-not-fixed",
         "heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
       ],
     }),

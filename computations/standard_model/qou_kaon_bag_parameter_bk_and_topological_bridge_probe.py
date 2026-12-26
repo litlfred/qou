@@ -225,7 +225,7 @@ def main() -> None:
     fK_over_fpi = arb(w_gmor["upstream_qou_inputs_85dps"]["fK_over_fpi_from_18968"])
     f_K_GeV = f_pi_GeV * fK_over_fpi
     m_pi_MeV = arb(w_wv["upstream_qou_inputs_85dps"]["m_pi_Cal3_MeV"])
-    m_K_MeV = arb(w_scp["witten_veneziano_and_eta_etap_nonet"]["m_K_qou_MeV_85dps"])
+    m_K_MeV = arb(w_scp["u1a_topological_anomaly_and_eta_etap_nonet"]["m_K_qou_MeV_85dps"])
     ms_over_mhat = arb(w_gmor["upstream_qou_inputs_85dps"]["ms_over_mhat_from_18962_stage3F"])
 
     m_rho_GeV = arb(w_disp["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["m_rho_ksrf_QOU_GeV"])
@@ -294,7 +294,7 @@ def main() -> None:
     # PART B: Pure-QOU Chiral-Large-N_c Topological Susceptibility chi_top
     # =========================================================================
     # Quenched pure Yang-Mills arms from QOU Borromean cavity + FKS nonet (#18962)
-    fks_grid = w_scp["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"]
+    fks_grid = w_scp["u1a_topological_anomaly_and_eta_etap_nonet"]["zero_fit_fks_grid"]
     bor_lo = next(
         it for it in fks_grid
         if it["chi_scale_arm"] == "chi1_borromean_cavity_inv_sqrt2_RBor"
@@ -381,7 +381,7 @@ def main() -> None:
 
         mp_fpi_MeV = mp.mpf(w_gmor["upstream_qou_inputs_85dps"]["f_pi_hbar_q0_Mp_MeV"])
         mp_mpi_MeV = mp.mpf(w_wv["upstream_qou_inputs_85dps"]["m_pi_Cal3_MeV"])
-        mp_mK_MeV = mp.mpf(w_scp["witten_veneziano_and_eta_etap_nonet"]["m_K_qou_MeV_85dps"])
+        mp_mK_MeV = mp.mpf(w_scp["u1a_topological_anomaly_and_eta_etap_nonet"]["m_K_qou_MeV_85dps"])
         mp_ms_mh = mp.mpf(w_gmor["upstream_qou_inputs_85dps"]["ms_over_mhat_from_18962_stage3F"])
         mp_meta = mp.mpf(bor_lo["m_eta_MeV_85dps"])
         mp_metap = mp.mpf(bor_lo["m_etap_MeV_85dps"])
