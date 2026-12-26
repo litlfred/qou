@@ -2,7 +2,7 @@
 # f3lk
 $schema: bean/1.0.0
 title: 'Lean: the witness of prop:hadron-exists (closure of sigma_1^{-2}) is non-split'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -41,3 +41,7 @@ crossing-stable-hadron statement is restored and the remark retired to fsh-guts.
 Still open (narrative only, cited):
 1. Plane form ⇔ sphere form of "split": PL Alexander theorem (alexander1924) + PL isotopy = Δ-moves (reidemeister1932).
 2. The components of the B₄ closure have the knot type of the left trefoil.
+
+## 2026-12-26 21:35Z — claimed by the knot-theory Lean layer thread
+
+Working item 2 first (each component of the B4 hadron closure is Δ-equivalent to the closure of σ₁⁻³ on two strands, the left trefoil), with the GenBraid isotopy tools. Item 1 (sphere form of split) needs the 3-dimensional PL Schönflies theorem (alexander1924) and PL isotopy ⇒ Δ (the converse of DeltaEquiv.plAmbientIsotopic, #8902, claimed under qou-bxeb); assessed after item 2.
