@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T14:45:00Z
+updated_at: 2026-12-26T16:10:00Z
 parent: qou-qm2d
 ---
 
@@ -31,3 +31,8 @@ PR 19980 (branch claude/nuclear-kg-backfill-beta-2026-12-26): 2 results, 11 expl
 ## 2026-12-26T14:50Z — spin-isospin cluster drafted
 Branch claude/nuclear-kg-backfill-su4-2026-12-26: 7 results after prop:uqsu4-casimir-from-full-twist in nuclear-interactions, 9 modules labelled as helpers or working notes. PR waits for the owner card. It conflicts with PR 19973 in docs/audits/lean-kg-coverage.json only (resolve line by line).
 Next candidates: the five-two / four-one Stokes and saddle modules (FiveTwo*, FourOne*, Stokes*), and the bond-network modules (Bond*, PortCap*, EdgeShare*).
+
+## 2026-12-26T16:10Z — bond-network cluster, quark label
+Merged: 19958 (alpha), 19973 (neutron-proton split), 19980 (beta decay). Open, each on an owner tap: 20000 (spin-isospin), 20027 (bond network: 6 results, 34 modules labelled), 20025 (quark label).
+- PR 20025 moves prop:colour-factor-nucleon-blind, def:decay-functional-weight-trace and conj:weak-amplitude-weight-trace, with their Lean, to the down quark on K = q. The two notes above on these texts are done when it merges. Still open: QOU.Nuclear.NucleonSplitSingleElement, and the phrase "up to the label sign" in def:sector-labelled-mass.
+- Next: the five-two / four-one Stokes and saddle modules (FiveTwo*, FourOne*, Stokes*).
