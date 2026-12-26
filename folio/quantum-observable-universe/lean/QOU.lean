@@ -9568,6 +9568,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
 import QOU.Transcendental.MathlibExt.KhesinClosed.Link
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
+import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
 import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear
 import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow
