@@ -2195,6 +2195,8 @@ import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.LieRankSlEnd
+import QOU.Confinement.RankGroupLieCompactSU
+import QOU.Confinement.RankGroupLieCompactSU3
 import QOU.Confinement.RankGroupLieQuaternion
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
