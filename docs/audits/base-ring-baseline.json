@@ -95,7 +95,7 @@
    "field-class": 4
   },
   "BraidKnotOctonion/ExplicitCentralIdempotentGeneral.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/HeckeCarrierSemisimple.lean": {
    "field-class": 2
@@ -119,7 +119,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "BraidKnotOctonion/HeckeSeminormalWeight.lean": {
    "field-class": 1
@@ -735,7 +735,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
    "field-class": 2
@@ -754,8 +754,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/JimboGLWeyl.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "field-tactic": 1
@@ -1166,7 +1165,7 @@
    "field-class": 3
   },
   "QOU/MassTheory/confinement_categorical.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/MassTheory/pair_skein_mass_formula.lean": {
    "field-class": 1
