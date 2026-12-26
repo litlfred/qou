@@ -1,4 +1,4 @@
-A torus knot $T(p, r)$ with $2 \le p < r$ and $\gcd(p, r) = 1$ has Seifert genus $g$ with $2g = (p-1)(r-1)$ \cite{rolfsen}. In this normal form, `TorusGenusIndexReading` proves:
+A torus knot $T(p, r)$ with $2 \le p < r$ and $\gcd(p, r) = 1$ has Seifert genus $g$ with $2g = (p-1)(r-1)$ \cite{rolfsen}. That formula is cited, not formalised: `TorusGenusIndexReading` takes it as the definition of genus and, in this normal form, proves:
 
 1. The torus knots of genus $4$ are exactly $T(2,9)$ and $T(3,5)$ (`torusGenus_four_iff`). This is the [genus-four classification](#prop:torus-knot-genus-four-unique) again.
 2. The only torus knot of genus $1$ is the trefoil $T(2,3)$ (`torusGenus_one_iff`).
