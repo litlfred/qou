@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/two-block-full-twist-mirror",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/two-block-full-twist-mirror"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0d3b2b0b03ae",
+          "ts": "5b8a5d25bbd3",
+          "lean": "6140cc3b7f5f",
+          "lean_statement": "d58742147d73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab5455090225a4797763ca2f8a5f812a3e9d326b",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Both formulas checked numerically on the 64-dimensional space. The author then added two reasons to the written proof and corrected the wording on the Casimir operator and one author note, not re-reviewed."
+      }
+    ]
+  }
+}
