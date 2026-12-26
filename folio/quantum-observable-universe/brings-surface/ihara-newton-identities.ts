@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/Newton.lean` (`ihara_newton`), from `newton_coeff_relOp`, `newton_det_one_sub_X_smul` and Jacobi's formula `derivative_det` in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean`, and `trace_hashimoto_pow`. The exponential form over a Q-algebra is stated in the commentary and not formalised.",
+      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/Newton.lean` (`ihara_newton`, from the congruence `ihara_newton_dvd`), proved in Module.End form by a Taylor shift and a truncated geometric inverse modulo u^(m+1), with `trace_hashimoto_pow` and two change-of-ring lemmas in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean` (`det_intertwines`, `coeff_det_one_add_X_smul_one_of_intertwines`). The exponential form over a Q-algebra is stated in the commentary and not formalised.",
     },
   ],
 });
