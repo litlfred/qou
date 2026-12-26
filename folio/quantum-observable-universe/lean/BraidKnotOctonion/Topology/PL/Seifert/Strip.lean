@@ -47,16 +47,29 @@ variable {nx : I → I} {U D : I → Prop} {E : I → ℕ} {q : I → V} {e : V}
 def Large (nx : I → I) (q : I → V) (f : I → V →ₗ[𝕜] 𝕜) (S : I → Prop) (R : 𝕜) : Prop :=
   1 ≤ R ∧ ∀ r, S r → ∀ s, f r (q s) < R * f r (q r) ∧ f r (q s) < R * f r (q (nx r))
 
-/-- A large number exists. -/
-theorem exists_large [Finite I] {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {V : Type*} [AddCommGroup V] [Module 𝕜 V]
-    (nx : I → I) (q : I → V) (f : I → V →ₗ[𝕜] 𝕜) (S : I → Prop) (h : ∀ r, S r → 0 < f r (q r) ∧ 0 < f r (q (nx r))) :
-    ∃ R, Large nx q f S R := by
-  obtain ⟨M, hM⟩ := (Set.finite_range fun x : I × I => max (f x.1 (q x.2) / f x.1 (q x.1)) (f x.1 (q x.2) / f x.1 (q (nx x.1)))).bddAbove
-  refine ⟨max 1 (M + 1), le_max_left _ _, fun r hr s => ?_⟩
-  have h1 := hM ⟨(r, s), rfl⟩
-  have h2 : M < max 1 (M + 1) := (lt_add_one M).trans_le (le_max_right _ _)
-  simp only [max_le_iff] at h1
-  exact ⟨(div_lt_iff₀ (h r hr).1).1 (h1.1.trans_lt h2), (div_lt_iff₀ (h r hr).2).1 (h1.2.trans_lt h2)⟩
+/-- A large number exists over an Archimedean ring. Without this assumption `f r (q r)` can be infinitesimal and have no large multiple. -/
+theorem exists_large [Finite I] [Archimedean 𝕜] (nx : I → I) (q : I → V) (f : I → V →ₗ[𝕜] 𝕜) (S : I → Prop)
+    (h : ∀ r, S r → 0 < f r (q r) ∧ 0 < f r (q (nx r))) : ∃ R, Large nx q f S R := by
+  have key : ∀ x : I × I, ∃ n : ℕ, S x.1 → f x.1 (q x.2) < n * f x.1 (q x.1) ∧ f x.1 (q x.2) < n * f x.1 (q (nx x.1)) := by
+    rintro ⟨r, s⟩
+    by_cases hr : S r
+    · obtain ⟨h1, h2⟩ := h r hr
+      obtain ⟨a, ha⟩ := Archimedean.arch (f r (q s)) h1
+      obtain ⟨b, hb⟩ := Archimedean.arch (f r (q s)) h2
+      rw [nsmul_eq_mul] at ha hb
+      refine ⟨a + b + 1, fun _ => ⟨?_, ?_⟩⟩ <;> push_cast
+      · nlinarith [mul_nonneg (Nat.cast_nonneg (α := 𝕜) b) h1.le]
+      · nlinarith [mul_nonneg (Nat.cast_nonneg (α := 𝕜) a) h2.le]
+    · exact ⟨0, fun h => (hr h).elim⟩
+  choose n hn using key
+  obtain ⟨N, hN⟩ := (Set.finite_range n).bddAbove
+  have le : ∀ x, (n x : 𝕜) ≤ (N : 𝕜) + 1 := fun x => by
+    have : (n x : 𝕜) ≤ N := by exact_mod_cast hN ⟨x, rfl⟩
+    linarith
+  refine ⟨N + 1, by linarith [Nat.cast_nonneg (α := 𝕜) N], fun r hr s => ?_⟩
+  obtain ⟨h1, h2⟩ := h r hr
+  obtain ⟨h3, h4⟩ := hn (r, s) hr
+  exact ⟨h3.trans_le (mul_le_mul_of_nonneg_right (le _) h1.le), h4.trans_le (mul_le_mul_of_nonneg_right (le _) h2.le)⟩
 
 /-- A smaller exponent gives a smaller value. -/
 lemma small {R δ x y : 𝕜} (hδ : 0 < δ) (hR : 1 ≤ R) (hy : 0 < y) (h : x < R * y) {i j : ℕ} (hij : i < j) :

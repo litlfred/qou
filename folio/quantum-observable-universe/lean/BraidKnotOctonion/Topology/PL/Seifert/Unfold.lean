@@ -365,7 +365,7 @@ theorem exists_unfold (S : SeifertSurface K) (hs : S.Simple) {M : PolygonalLink 
         exact ⟨_, _, Or.inl rfl, (1 + τ) / 2, (1 + τ') / 2, by linarith, by linarith, by linarith, by rw [e1, key _ t0 (by linarith)],
           by rw [e2, key _ (by linarith) t2]⟩
       · have hval : ∀ s, f (pt a b s) + c = 1 - s / k := fun s => by
-          rw [fpt, fr, fp]; field_simp; linear_combination -s * hκk
+          rw [fpt, fr, fp, div_eq_mul_inv]; linear_combination -s * k⁻¹ * hκk + (s * κ + s) * mul_inv_cancel₀ k0.ne'
         have out : τ' ≤ k ∨ k ≤ τ := by
           by_contra hcon
           push_neg at hcon

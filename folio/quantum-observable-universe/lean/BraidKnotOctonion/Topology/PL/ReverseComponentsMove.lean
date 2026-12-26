@@ -20,10 +20,12 @@ namespace QOU.MathlibExt.PL
 
 open Set PolygonalLink
 
-variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {E : Type*} [AddCommGroup E] [Module 𝕜 E] {L L' : PolygonalLink 𝕜 E}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DenselyOrdered 𝕜] {E : Type*} [AddCommGroup E] [Module 𝕜 E] [NoZeroSMulDivisors 𝕜 E] {L L' : PolygonalLink 𝕜 E}
 
+omit [DenselyOrdered 𝕜] [NoZeroSMulDivisors 𝕜 E] in
 lemma edge_mem_comp {L : PolygonalLink 𝕜 E} {e : E × E} : e ∈ L.dedges ↔ ∃ i, e ∈ (L.comp i).dedges := Iff.rfl
 
+omit [DenselyOrdered 𝕜] [NoZeroSMulDivisors 𝕜 E] in
 /-- The start of a directed edge determines the component. -/
 lemma comp_unique {L : PolygonalLink 𝕜 E} {i j : Fin L.k} {a b b' : E} (h : (a, b) ∈ (L.comp i).dedges) (h' : (a, b') ∈ (L.comp j).dedges) :
     i = j := by

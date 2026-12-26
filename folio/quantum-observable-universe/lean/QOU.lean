@@ -540,6 +540,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.Sheets
 import BraidKnotOctonion.Topology.PL.Seifert.Shelling
 import BraidKnotOctonion.Topology.PL.Seifert.AnnulusSurface
+import BraidKnotOctonion.Topology.PL.Seifert.StackedCircles
 import BraidKnotOctonion.Topology.PL.Seifert.Strip
 import BraidKnotOctonion.Topology.PL.Seifert.Surface
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceCount
