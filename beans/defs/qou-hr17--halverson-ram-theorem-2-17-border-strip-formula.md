@@ -22,6 +22,10 @@ Follow-up to qou-hr15. Cited: `9511222v1#theorem:2.17`. Claimed by "Prove cited 
 The formula was checked with exact rational numbers on 10 skew shapes and `k = 0, …, 4` (50 cases): `round5/halverson-ram/check_2_17.py`.
 
 ## Done when
-- [ ] The theorem compiles without `sorry` or new axioms.
+- [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statement against the source and signs here.
+
+## Proved, 2026-12-26
+
+Issue 20232. Head 905eb1b87211a075dfab94a6e4d8a9d2e114aabc on top of qou-hr15; bundle `round5/bundles/halverson-ram-217.bundle`. In `BraidKnotOctonion/ArikiKoike/SkewDeltaFormula.lean`: `halverson_ram_theorem_2_17_block` is part (a), `halverson_ram_theorem_2_17_zero` and `halverson_ram_theorem_2_17_pos` are part (b). Every commutative ring with `Sep`; every `k`, not only `k < r`; components are the connected components of the graph of boxes that share an edge. The source proves this through planar posets (Section 4); here the sum over the fillings is a product over the boxes (`sum_wt`). 818 theorems scanned, standard axioms only.

@@ -17,7 +17,7 @@ Follow-up to qou-arko (issue 20122, PR 20192). Cited: `9511222v1#theorem:2.15`. 
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 Claimed by "Prove cited information and knot results in Lean", 2026-12-26.
 
@@ -36,3 +36,7 @@ Read at head 16e7ff8da915723b03f9ab0023eb9a298ae7b274 against arXiv math/9511222
 - `character`: the trace on the module of Theorem 2.4, over every commutative ring with `Sep q u (n + 1)`; more general than the source.
 
 Signed for the statements **with the patch applied**. Not signed for 16e7ff8da9 as it stands. The ratchets were not run here.
+
+## Patch applied, 2026-12-26
+
+Head 4da69c5bafec6265b3db94c116faa337d2ec5b73: the patch, unchanged. `StandardElements.lean` and `Characters.lean` compile. The signature above is for this version.
