@@ -40,9 +40,9 @@ with strict scientific honesty (`fake_retirements = 0`):
    algebraically explaining the cliff from `k_R = 14` (`> 650×` Super-K safe) to `k_R = 15`
    (`5.5×–8.9×` excluded by Super-K).
 4. **`f2_n70_ceiling_and_unique_rung_14`:**
-   On the proton-pin bracket `1109978 ≤ 1000000 q ≤ 1109979`:
+   On the exact window `W15`, `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (`r₁₆ < q < r₁₅`):
    - Proves exact `N70` Bring contraction-disk ceiling `0 < D_k(q, qi) ↔ k ≤ 15` (`D_14 > 0`, `D_15 > 0`, `D_16 < 0`);
-   - Proves `23205 ≤ 100000 w ≤ 23206` (`w = q² - 1`) and `256 w⁴ < 1` (`> 256×` E871 rate cliff);
+   - Proves `256 w⁴ < 1` (`w = q² - 1`; equivalently `4 q² < 5`, implied by `q < r₁₅`);
    - Proves BOTH unique-selection theorems for `k_R = 14`:
      * Pure-substrate (`N70` + `F19` even parity + `k > 12`): `(∃ j, k = 2 * j) ∧ 0 < D_k ∧ 12 < k ↔ k = 14`;
      * Parity-free phenomenological window (`13 < k ∧ k < 15`): `(13 < k ∧ k < 15) ↔ k = 14`.
@@ -256,18 +256,42 @@ theorem f2_quartic_proton_decay_per_rung_cliff
       mul_le_mul_of_nonneg_right hge (le_of_lt hu1_sq)
     linarith
 
+/-- **Helper (`quarter_window_of_w15`):** for `1 < q`, `q^14 (q^2 - 1) < 1` (i.e. `q < r₁₅`) forces
+`4 q² < 5` (i.e. `q < √5/2`), hence `256 w⁴ < 1` for `w = q² - 1`. -/
+theorem quarter_window_of_w15 {q : R} (hq1 : 1 < q) (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) :
+    4 * q ^ 2 < 5 ∧ 256 * sweedlerStep q ^ 4 < 1 := by
+  have h45 : 4 * q ^ 2 < 5 := by
+    rcases lt_or_ge (4 * q ^ 2) 5 with hok | hge
+    · exact hok
+    · have h7 : (5 : R) ^ 7 ≤ (4 * q ^ 2) ^ 7 := pow_le_pow_of_le_nonneg (by norm_num) hge 7
+      have hw4 : (1 : R) ≤ 4 * (q ^ 2 - 1) := by linarith
+      have hprod : (5 : R) ^ 7 * 1 ≤ (4 * q ^ 2) ^ 7 * (4 * (q ^ 2 - 1)) :=
+        mul_le_mul h7 hw4 (by norm_num) (pow_nonneg_of_nonneg (by linarith) 7)
+      have hsc : (4 * q ^ 2) ^ 7 * (4 * (q ^ 2 - 1)) = (4 : R) ^ 8 * (q ^ 14 * (q ^ 2 - 1)) := by
+        ring
+      have hlt : (4 : R) ^ 8 * (q ^ 14 * (q ^ 2 - 1)) < (4 : R) ^ 8 * 1 :=
+        mul_lt_mul_of_pos_left hw15 (by norm_num)
+      have hnum : (4 : R) ^ 8 * 1 < (5 : R) ^ 7 * 1 := by norm_num
+      linarith
+  have hw0 : 0 ≤ 4 * sweedlerStep q := by
+    unfold sweedlerStep; nlinarith
+  have hw1 : 4 * sweedlerStep q < 1 := by unfold sweedlerStep; linarith
+  have h4 : (4 * sweedlerStep q) ^ 4 < 1 := pow_lt_one₀ hw0 hw1 (by norm_num)
+  have hsc : (4 * sweedlerStep q) ^ 4 = 256 * sweedlerStep q ^ 4 := by ring
+  exact ⟨h45, by rw [← hsc]; exact h4⟩
+
 /-- **Theorem 5 (`f2_n70_ceiling_and_unique_rung_14`):**
-Exact `N70` Bring contraction-disk ceiling, Sweedler step bracket, E871 cliff, and BOTH
-unique-selection theorems for `k_R = 14` on the proton-pin bracket `1109978 ≤ 1000000 q ≤ 1109979`:
-1. `23205 ≤ 100000 w ≤ 23206` (`w = q² - 1`) and `256 w⁴ < 1` (`> 256×` E871 amplification);
+Exact `N70` Bring contraction-disk ceiling, quartic Sweedler bound, and BOTH unique-selection
+theorems for `k_R = 14` on the exact window `W15`, `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`
+(equivalently `r₁₆ < q < r₁₅`, `r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`):
+1. `256 w⁴ < 1` (`w = q² - 1`; equivalently `4 q² < 5`, implied by `q < r₁₅`);
 2. `0 < D_14(q, qi)`, `0 < D_15(q, qi)`, `D_16(q, qi) < 0`, and exact ceiling `∀ k, 0 < D_k ↔ k ≤ 15`;
 3. Pure-substrate (`N70` + `F19` even parity + `k > 12`): `∀ k, ((∃ j, k = 2 * j) ∧ 0 < D_k ∧ 12 < k) ↔ k = 14`;
-4. Parity-free phenomenological window (`13 < k ∧ k < 15`, from DI/`α_s` + Super-K): `∀ k, (13 < k ∧ k < 15) ↔ k = 14`. -/
+4. Parity-free window (`13 < k ∧ k < 15`): `∀ k, (13 < k ∧ k < 15) ↔ k = 14`.
+(Numerical values of `w` at a particular `q`, and comparisons with measured rates, are probe facts.) -/
 theorem f2_n70_ceiling_and_unique_rung_14
     {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
-    (hlo : 1109978 ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979) :
-    23205 ≤ 100000 * sweedlerStep q ∧
-    100000 * sweedlerStep q ≤ 23206 ∧
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     256 * sweedlerStep q ^ 4 < 1 ∧
     0 < bringDen q qi 14 ∧
     0 < bringDen q qi 15 ∧
@@ -275,86 +299,18 @@ theorem f2_n70_ceiling_and_unique_rung_14
     (∀ k : ℕ, 0 < bringDen q qi k ↔ k ≤ 15) ∧
     (∀ k : ℕ, ((∃ j : ℕ, k = 2 * j) ∧ 0 < bringDen q qi k ∧ 12 < k) ↔ k = 14) ∧
     (∀ k : ℕ, (13 < k ∧ k < 15) ↔ k = 14) := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
   have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have h1m_nn : (0 : R) ≤ 1000000 * q := by linarith
-  -- Sweedler step w = q^2 - 1 bracket: 23205 <= 100000 * w <= 23206
-  have hw_lo : 23205 ≤ 100000 * sweedlerStep q := by
-    unfold sweedlerStep
-    have hsq : (1109978 : R) ^ 2 ≤ (1000000 * q) ^ 2 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hlo 2
-    nlinarith
-  have hw_hi : 100000 * sweedlerStep q ≤ 23206 := by
-    unfold sweedlerStep
-    have hsq : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_le_pow_of_le_nonneg h1m_nn hhi 2
-    nlinarith
-  have hw_pos : 0 < sweedlerStep q := by linarith
-  have he871 : 256 * sweedlerStep q ^ 4 < 1 := by
-    have hp4 : (100000 * sweedlerStep q) ^ 4 ≤ (23206 : R) ^ 4 :=
-      pow_le_pow_of_le_nonneg (by linarith) hw_hi 4
-    have hnum : (256 : R) * (23206 : R) ^ 4 < (100000 : R) ^ 4 := by norm_num
-    have hsc : (100000 : R) ^ 4 * (256 * sweedlerStep q ^ 4) =
-        256 * (100000 * sweedlerStep q) ^ 4 := by ring
-    rcases lt_or_ge (256 * sweedlerStep q ^ 4) 1 with hok | hge
-    · exact hok
-    · have hbad : (100000 : R) ^ 4 * 1 ≤ (100000 : R) ^ 4 * (256 * sweedlerStep q ^ 4) :=
-        mul_le_mul_of_nonneg_left hge (by norm_num)
-      linarith
-  -- D_15 > 0 via D_15 = 1 - (q^2 - 1) q^14
+  have he871 : 256 * sweedlerStep q ^ 4 < 1 := (quarter_window_of_w15 hq1 hw15).2
   have hD15_pos : 0 < bringDen q qi 15 := by
     rw [bringDen_succ_cleared hinv 14]
     unfold sweedlerStep
-    have hpow14 : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 :=
-      pow_le_pow_of_le_nonneg h1m_nn hhi 14
-    have hsq : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-      pow_le_pow_of_le_nonneg h1m_nn hhi 2
-    have hpow2 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤ (1109979 : R) ^ 2 - (1000000 : R) ^ 2 := by
-      linarith
-    have hnn2 : (0 : R) ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      have h1 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 = (1000000 : R) ^ 2 * sweedlerStep q := by
-        unfold sweedlerStep; ring
-      rw [h1]
-      exact mul_nonneg (by norm_num) (le_of_lt hw_pos)
-    have hprod_le :
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 ≤
-          ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) * (1109979 : R) ^ 14 :=
-      le_trans (mul_le_mul_of_nonneg_left hpow14 hnn2)
-        (mul_le_mul_of_nonneg_right hpow2 (by norm_num))
-    have hnum : ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) * (1109979 : R) ^ 14 < (1000000 : R) ^ 16 := by
-      norm_num
-    have hsc : (1000000 : R) ^ 16 * ((q ^ 2 - 1) * q ^ 14) =
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 14 := by ring
-    rcases lt_or_ge ((q ^ 2 - 1) * q ^ 14) 1 with hok | hge
-    · linarith
-    · have hbad : (1000000 : R) ^ 16 * 1 ≤ (1000000 : R) ^ 16 * ((q ^ 2 - 1) * q ^ 14) :=
-        mul_le_mul_of_nonneg_left hge (by norm_num)
-      linarith
-  -- D_16 < 0 via D_16 = 1 - (q^2 - 1) q^15
+    have e : (q ^ 2 - 1) * q ^ 14 = q ^ 14 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith
   have hD16_neg : bringDen q qi 16 < 0 := by
     rw [bringDen_succ_cleared hinv 15]
     unfold sweedlerStep
-    have hpow15 : (1109978 : R) ^ 15 ≤ (1000000 * q) ^ 15 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hlo 15
-    have hsq : (1109978 : R) ^ 2 ≤ (1000000 * q) ^ 2 :=
-      pow_le_pow_of_le_nonneg (by norm_num) hlo 2
-    have hpow2 : (1109978 : R) ^ 2 - (1000000 : R) ^ 2 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by
-      linarith
-    have hnn15 : (0 : R) ≤ (1000000 * q) ^ 15 := pow_nonneg_of_nonneg h1m_nn 15
-    have hprod_ge :
-        ((1109978 : R) ^ 2 - (1000000 : R) ^ 2) * (1109978 : R) ^ 15 ≤
-          ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 15 :=
-      le_trans (mul_le_mul_of_nonneg_left hpow15 (by norm_num))
-        (mul_le_mul_of_nonneg_right hpow2 hnn15)
-    have hnum : (1000000 : R) ^ 17 < ((1109978 : R) ^ 2 - (1000000 : R) ^ 2) * (1109978 : R) ^ 15 := by
-      norm_num
-    have hsc : (1000000 : R) ^ 17 * ((q ^ 2 - 1) * q ^ 15) =
-        ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) * (1000000 * q) ^ 15 := by ring
-    rcases lt_or_ge 1 ((q ^ 2 - 1) * q ^ 15) with hok | hle
-    · linarith
-    · have hbad : (1000000 : R) ^ 17 * ((q ^ 2 - 1) * q ^ 15) ≤ (1000000 : R) ^ 17 * 1 :=
-        mul_le_mul_of_nonneg_left hle (by norm_num)
-      linarith
+    have e : (q ^ 2 - 1) * q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith
   -- Monotonicity of D_k: if m <= n then D_n <= D_m
   have hhpos : 0 < q - qi := by
     have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
@@ -377,7 +333,7 @@ theorem f2_n70_ceiling_and_unique_rung_14
         linarith
     · intro hle
       exact lt_of_lt_of_le hD15_pos (hD_anti hle)
-  refine ⟨hw_lo, hw_hi, he871, hD14_pos, hD15_pos, hD16_neg, hceil, ?_, ?_⟩
+  refine ⟨he871, hD14_pos, hD15_pos, hD16_neg, hceil, ?_, ?_⟩
   · intro k
     rw [hceil k]
     constructor
@@ -606,21 +562,19 @@ section ConditionalCapstone
 Explicitly isolates the minimal remaining open physics premises for `F2` (`fake_retirements = 0`):
 1. **`N70` + `F19` Identification (`hEven`, `hPoleSafe`, `hAbove12`):** identifying the `F2` Sweedler
    step count `k_R` with the `N70` Bring resolvent index inside its contraction disk `D_{k_R} > 0`
-   with `F19` even parity (`k_R = 2 k_4C`) and clearing `k_R > 12` (Davidson–Ibarra / E871);
+   with `F19` even parity (`k_R = 2 k_4C`) and clearing `k_R > 12` (a named premise, `hAbove12`;
+   its physical motivation is checked in the probe, not here);
 2. **Dynamic Scale-Identification Premise (`hScaleId`):** imposing `109 L_IR + 44 L_UV = 109 t_F`
    at `L_IR = 14 ΔL_S` (which cannot hold on a discrete integer UV Sweedler rung `k_U ∈ ℕ`, proving
-   `M_U` is dynamically set by continuous gauge-coupling intersection). -/
+   `M_U` is dynamically set by continuous gauge-coupling intersection).
+The window fields are exact: `hw16` is `q > r₁₆` and `h45` is `4 q² < 5` (`q < √5/2`). -/
 structure F2LRRungAndScaleIdPremise
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi dL tF LIR LUV : R) (kR : ℕ) : Prop where
   hinv : q * qi = 1
   hq1 : 1 < q
-  hq_lo : 1109978 ≤ 1000000 * q
-  hq_hi : 1000000 * q ≤ 1109979
-  hdL_lo : 23249 ≤ 100000 * dL
-  hdL_hi : 100000 * dL ≤ 23250
-  htF_lo : 40437 ≤ 10000 * tF
-  htF_hi : 10000 * tF ≤ 40438
+  hw16 : 1 < q ^ 15 * (q ^ 2 - 1)
+  h45 : 4 * q ^ 2 < 5
   hEven : ∃ j : ℕ, kR = 2 * j
   hPoleSafe : 0 < bringDen q qi kR
   hAbove12 : 12 < kR
@@ -629,29 +583,49 @@ structure F2LRRungAndScaleIdPremise
 
 /-- **Theorem 9 (`f2_lr_rung_and_scale_id_capstone`):**
 Unified `§3b-cond` capstone over `F2LRRungAndScaleIdPremise` (`fake_retirements = 0`):
-1. Uniquely locks `k_R = 14` (and `k_4C = 7`) inside `N70`'s Bring contraction disk (`D_14 > 0, D_15 > 0 > D_16`);
-2. Certifies E871 `> 256×` cliff (`256 w⁴ < 1`);
-3. Certifies the exact Part B Diophantine no-go (`∀ kU : ℕ, sweedlerEffCoeff 14 kU * dL ≠ 109 * tF`)
-   and traps the continuous unification scale strictly between integer rungs `22` and `23`:
-   `22 ΔL_S < L_IR + L_UV < 23 ΔL_S`. -/
+1. Uniquely locks `k_R = 14` (and `k_4C = 7`) inside `N70`'s Bring contraction disk (using only
+   `D_16 < 0`, i.e. `q > r₁₆`, plus the premise's evenness, pole safety and `k_R > 12`);
+2. Certifies the quartic Sweedler bound `256 w⁴ < 1` (from `4 q² < 5`).
+(The Part B no-integer-`k_U` straddle rests on numerical values of `ΔL_S` and `t_F` and is
+checked in the probe; Theorem 7 states it under its own hypotheses.) -/
 theorem f2_lr_rung_and_scale_id_capstone
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi dL tF LIR LUV : R} {kR : ℕ}
     (P : F2LRRungAndScaleIdPremise R q qi dL tF LIR LUV kR) :
     kR = 14 ∧
-    256 * sweedlerStep q ^ 4 < 1 ∧
-    (∀ kU : ℕ, sweedlerEffCoeff (R := R) 14 kU * dL ≠ 109 * tF) ∧
-    22 * dL < LIR + LUV ∧
-    LIR + LUV < 23 * dL := by
-  have h14_pack := f2_n70_ceiling_and_unique_rung_14 P.hinv P.hq1 P.hq_lo P.hq_hi
-  have hk14 : kR = 14 := (h14_pack.2.2.2.2.2.2.2.1 kR).mp ⟨P.hEven, P.hPoleSafe, P.hAbove12⟩
-  have hpartB := f2_partB_discrete_sweedler_diophantine_obstruction
-    P.hdL_lo P.hdL_hi P.htF_lo P.htF_hi
-  have hLIR14 : LIR = 14 * dL := by
-    rw [P.hLIR, hk14]
-    norm_num
-  have hloc := hpartB.2.2.2.2 LIR LUV hLIR14 P.hScaleId
-  exact ⟨hk14, h14_pack.2.2.1, hpartB.2.2.2.1, hloc.2.1, hloc.2.2⟩
+    256 * sweedlerStep q ^ 4 < 1 := by
+  have hq1 := P.hq1
+  have hqipos : 0 < qi := inv_pos_of_gt_one P.hinv hq1
+  have hhpos : 0 < q - qi := by
+    have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
+    rw [one_mul, P.hinv] at h1
+    linarith
+  have hD16_neg : bringDen q qi 16 < 0 := by
+    rw [bringDen_succ_cleared P.hinv 15]
+    unfold sweedlerStep
+    have e : (q ^ 2 - 1) * q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith [P.hw16]
+  have hle15 : kR ≤ 15 := by
+    rcases le_or_gt kR 15 with hle | hgt
+    · exact hle
+    · have hpm : q ^ 16 ≤ q ^ kR := pow_mono_of_ge_one (le_of_lt hq1) (by omega)
+      have hmul : (q - qi) * q ^ 16 ≤ (q - qi) * q ^ kR :=
+        mul_le_mul_of_nonneg_left hpm (le_of_lt hhpos)
+      have hps := P.hPoleSafe
+      unfold bringDen at hps hD16_neg
+      linarith
+  have hk14 : kR = 14 := by
+    rcases P.hEven with ⟨j, hj⟩
+    have := P.hAbove12
+    omega
+  have he871 : 256 * sweedlerStep q ^ 4 < 1 := by
+    have hw0 : 0 ≤ 4 * sweedlerStep q := by
+      unfold sweedlerStep; nlinarith
+    have hw1 : 4 * sweedlerStep q < 1 := by unfold sweedlerStep; linarith [P.h45]
+    have h4 : (4 * sweedlerStep q) ^ 4 < 1 := pow_lt_one₀ hw0 hw1 (by norm_num)
+    have hsc : (4 * sweedlerStep q) ^ 4 = 256 * sweedlerStep q ^ 4 := by ring
+    rw [← hsc]; exact h4
+  exact ⟨hk14, he871⟩
 
 end ConditionalCapstone
 

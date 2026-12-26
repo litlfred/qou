@@ -40,9 +40,8 @@ remaining 11 `F26` probes in `docs/audits/external-formula-baseline.json` to est
    Proves that for ANY `0 < G_1 < G_2`, EVERY dimensional micro-to-macro conversion (`r_{g,p}`,
    `alpha_G`, `M_Pl^2`, `M_Ch^2`, `R_NS^2`, `t_Salp`, `rho_c`, `T_dec^6`) strictly separates `G_1`
    from `G_2` — certifying why `F26` cannot be retired by dimensionless algebra alone.
-7. **Constructive Aether-`G_q` 41-Decade Gap & Fefferman Null-Fibre Underdetermination (`Theorem 7`)**:
-   Proves constructively (`0 by_contra`) that on `1109/1000 < q < 1110/1000`, `8000 (q - 1)^4 < q^2`
-   (giving `G_q > 8000` and `G_q > 8 * 10^41 * alpha_G` for `alpha_G < 10^-38`), that `2 G_KK = 1,
+7. **Aether-`G_q` threshold & Fefferman Null-Fibre Underdetermination (`Theorem 7`)**:
+   Proves that for `q > 1`, `T < G_q` exactly when `T (q - 1)^4 < q^2`, that `2 G_KK = 1,
    g_KK = 0, T_KK = 0` obstructs `G_KK + Lambda g_KK = kappa T_KK`, and that adding a fibre source
    fixes only the product `2 kappa T_fib = 1` (`kappa` strictly underdetermined without `T_fib`).
 8. **11-Probe Baseline Census (`Theorem 8`), `§3b-cond` Premise & Non-Vacuity (`Theorem 9`),
@@ -460,11 +459,10 @@ theorem f26_irreducible_micro_macro_scale_obstruction
     rw [hT1, hT2]; exact mul_lt_mul_of_pos_left hG12 hKdec
   exact ⟨hrg, haG, hMPl, hMCh, hR, htS, hrho, hT⟩
 
-/-- **Theorem 7 (Constructive Aether-`G_q` 41-Decade Gap & Fefferman Null-Fibre Underdetermination):**
-1. On QOU's proton-pinned bracket `1109/1000 < q < 1110/1000` (cleared `1109 < 1000 q < 1110`),
-   the aether-unit Newton constant `G_q` satisfying `(q - 1)^4 * G_q = q^2` obeys `8000 < G_q`;
-   for any macroscopic coupling `alpha_G` with `10^38 * alpha_G < 1`, this forces
-   `8 * 10^41 * alpha_G < G_q` (more than 41 orders of magnitude gap!).
+/-- **Theorem 7 (Aether-`G_q` Threshold & Fefferman Null-Fibre Underdetermination):**
+1. For every `q > 1`, the aether-unit Newton constant `G_q` satisfying `(q - 1)^4 * G_q = q^2`
+   is positive, and `T < G_q` exactly when `T * (q - 1)^4 < q^2`, for every `T` (for example a
+   macroscopic coupling `alpha_G`).
 2. **Fefferman Null-Fibre Obstruction (`0 by_contra`):** when `2 * G_KK = 1`, `g_KK = 0`, `T_KK = 0`,
    NO `(kappa, Lambda)` solves `G_KK + Lambda * g_KK = kappa * T_KK`.
 3. **Fibre-Source Underdetermination:** adding a fibre source `T_fib` gives `2 * kappa * T_fib = 1`;
@@ -472,46 +470,19 @@ theorem f26_irreducible_micro_macro_scale_obstruction
    `2 * kappa2 * T2 = 1` are both valid (`T2 < T1`), proving `kappa` stays unfixed until `T_fib`
    is independently derived (`conj:gravitational-coupling-fefferman`). -/
 theorem f26_aether_gq_gap_and_fefferman_fibre_underdetermination
-    (q Gq alphaG GKK Lam kap kap1 kap2 T1 T2 : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
-    (hGq : (q - 1) ^ 4 * Gq = q ^ 2)
-    (haG_pos : 0 < alphaG) (haG_hi : (10 : R) ^ 38 * alphaG < 1)
+    (q Gq GKK Lam kap kap1 kap2 T1 T2 : R)
+    (hq1 : 1 < q) (hGq : (q - 1) ^ 4 * Gq = q ^ 2)
     (hGKK : 2 * GKK = 1)
     (hkap1 : 0 < kap1) (hkap12 : kap1 < kap2) (hT2_pos : 0 < T2)
     (hF1 : 2 * kap1 * T1 = 1) (hF2 : 2 * kap2 * T2 = 1) :
-    (8000 : R) < Gq ∧
-    (8 : R) * (10 : R) ^ 41 * alphaG < Gq ∧
+    0 < Gq ∧
+    (∀ T : R, T < Gq ↔ T * (q - 1) ^ 4 < q ^ 2) ∧
     GKK + Lam * 0 ≠ kap * 0 ∧
     T2 < T1 := by
-  have hqm1_pos : 0 < q - 1 := by linarith
-  have hqm1_lt : 1000 * (q - 1) < (110 : R) := by linarith
-  have hqm1_0 : 0 < 1000 * (q - 1) := by linarith
-  have hqm1_pow4 : (1000 * (q - 1)) ^ 4 < (110 : R) ^ 4 :=
-    pow_lt_pow_left_strict hqm1_0 hqm1_lt 3
-  have hq_pow2 : (1109 : R) ^ 2 < (1000 * q) ^ 2 :=
-    pow_lt_pow_left_strict (by norm_num) hlo 1
-  have hnum : (8000 : R) * (110 : R) ^ 4 < (1000 : R) ^ 2 * (1109 : R) ^ 2 := by norm_num
-  have h8000_scaled : (8000 : R) * (q - 1) ^ 4 < q ^ 2 := by
-    have hL : (1000 : R) ^ 4 * ((8000 : R) * (q - 1) ^ 4) =
-        (8000 : R) * (1000 * (q - 1)) ^ 4 := by ring
-    have hR : (1000 : R) ^ 4 * q ^ 2 = (1000 : R) ^ 2 * (1000 * q) ^ 2 := by ring
-    have h1 : (8000 : R) * (1000 * (q - 1)) ^ 4 < (8000 : R) * (110 : R) ^ 4 :=
-      mul_lt_mul_of_pos_left hqm1_pow4 (by norm_num)
-    have h2 : (1000 : R) ^ 2 * (1109 : R) ^ 2 < (1000 : R) ^ 2 * (1000 * q) ^ 2 :=
-      mul_lt_mul_of_pos_left hq_pow2 (by norm_num)
-    have h3 : (1000 : R) ^ 4 * ((8000 : R) * (q - 1) ^ 4) < (1000 : R) ^ 4 * q ^ 2 := by
-      linarith
-    exact lt_of_mul_lt_mul_pos_left (by norm_num) h3
-  have hGq_gt : (8000 : R) < Gq := by
-    have h4pos : 0 < (q - 1) ^ 4 := pow_pos_of_pos hqm1_pos 4
-    have hmul : (q - 1) ^ 4 * (8000 : R) < (q - 1) ^ 4 * Gq := by
-      rw [hGq]; linarith
-    exact lt_of_mul_lt_mul_pos_left h4pos hmul
-  have hGap : (8 : R) * (10 : R) ^ 41 * alphaG < Gq := by
-    have h8000a : (8000 : R) * ((10 : R) ^ 38 * alphaG) < (8000 : R) * 1 :=
-      mul_lt_mul_of_pos_left haG_hi (by norm_num)
-    have hEq : (8 : R) * (10 : R) ^ 41 * alphaG = (8000 : R) * ((10 : R) ^ 38 * alphaG) := by ring
-    linarith
+  have h4pos : 0 < (q - 1) ^ 4 := pow_pos_of_pos (by linarith) 4
+  have hThr : ∀ T : R, T < Gq ↔ T * (q - 1) ^ 4 < q ^ 2 := fun T => by
+    rw [← hGq, mul_comm T]; exact (mul_lt_mul_iff_right₀ h4pos).symm
+  have hGq_pos : 0 < Gq := (hThr 0).2 (by rw [zero_mul]; exact pow_pos_of_pos (by linarith) 2)
   have hFeff : GKK + Lam * 0 ≠ kap * 0 := by
     intro heq
     have h0 : GKK = 0 := by
@@ -524,7 +495,7 @@ theorem f26_aether_gq_gap_and_fefferman_fibre_underdetermination
     have h2kap1 : 0 < 2 * kap1 := by linarith
     have h2kap12 : 2 * kap1 < 2 * kap2 := by linarith
     exact lt_of_inv_mul_eq h2kap1 h2kap12 hT2_pos hF1 hF2
-  exact ⟨hGq_gt, hGap, hFeff, hT⟩
+  exact ⟨hGq_pos, hThr, hFeff, hT⟩
 
 end Section3IrreducibleObstructionAndFeffermanGap
 
@@ -552,7 +523,6 @@ structure F26DimensionlessGNCancellationPremise
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   q : R
   Gq : R
-  alphaG : R
   G1 : R
   G2 : R
   s : R
@@ -564,11 +534,8 @@ structure F26DimensionlessGNCancellationPremise
   kap2 : R
   T1 : R
   T2 : R
-  hlo : (1109 : R) < 1000 * q
-  hhi : 1000 * q < (1110 : R)
+  hq1 : 1 < q
   hGq : (q - 1) ^ 4 * Gq = q ^ 2
-  haG_pos : 0 < alphaG
-  haG_hi : (10 : R) ^ 38 * alphaG < 1
   hG1_pos : 0 < G1
   hG12 : G1 < G2
   hs_pos : 0 < s
@@ -584,35 +551,21 @@ structure F26DimensionlessGNCancellationPremise
 
 /-- **Theorem 9 (Constructive Non-Vacuity Witness for `F26DimensionlessGNCancellationPremise`):**
 Zero global instances; constructs a concrete witness in every ordered commutative ring containing
-`q` in `(1109/1000, 1110/1000)` with inverses of `2, 4, (q - 1)^4, 10^39`. -/
+a `q > 1` with inverses of `2, 4, (q - 1)^4`. -/
 theorem f26DimensionlessGNCancellationPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q inv2 inv4 invQm1_4 inv10_39 : R)
-    (hlo : (1109 : R) < 1000 * q) (hhi : 1000 * q < (1110 : R))
+    (q inv2 inv4 invQm1_4 : R) (hq1 : 1 < q)
     (h2 : 2 * inv2 = 1) (h4 : 4 * inv4 = 1)
-    (hq4 : (q - 1) ^ 4 * invQm1_4 = 1)
-    (h39 : (10 : R) ^ 39 * inv10_39 = 1) :
+    (hq4 : (q - 1) ^ 4 * invQm1_4 = 1) :
     Nonempty (F26DimensionlessGNCancellationPremise R) := by
-  have hinv10_39_pos : 0 < inv10_39 := by
-    rcases le_or_gt inv10_39 0 with hle | hgt
-    · have h0 : (10 : R) ^ 39 * inv10_39 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
-      linarith
-    · exact hgt
   have hinv4_pos : 0 < inv4 := by
     rcases le_or_gt inv4 0 with hle | hgt
     · have h0 : (4 : R) * inv4 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
       linarith
     · exact hgt
-  have haG_hi : (10 : R) ^ 38 * inv10_39 < 1 := by
-    have hmul : (10 : R) * ((10 : R) ^ 38 * inv10_39) = 1 := by
-      calc
-        (10 : R) * ((10 : R) ^ 38 * inv10_39) = (10 : R) ^ 39 * inv10_39 := by ring
-        _ = 1 := h39
-    linarith
   refine ⟨{
     q := q
     Gq := q ^ 2 * invQm1_4
-    alphaG := inv10_39
     G1 := 1
     G2 := 2
     s := 2
@@ -624,15 +577,12 @@ theorem f26DimensionlessGNCancellationPremise_nonempty
     kap2 := 2
     T1 := inv2
     T2 := inv4
-    hlo := hlo
-    hhi := hhi
+    hq1 := hq1
     hGq := by
       calc
         (q - 1) ^ 4 * (q ^ 2 * invQm1_4) = ((q - 1) ^ 4 * invQm1_4) * q ^ 2 := by ring
         _ = 1 * q ^ 2 := by rw [hq4]
         _ = q ^ 2 := by ring
-    haG_pos := hinv10_39_pos
-    haG_hi := haG_hi
     hG1_pos := by norm_num
     hG12 := by norm_num
     hs_pos := by norm_num
@@ -649,7 +599,7 @@ theorem f26DimensionlessGNCancellationPremise_nonempty
 
 /-- **Theorem 10 (Master `F26` Dimensionless `G_N`-Cancellation & Fefferman Obstruction Bridge):**
 Unifies all scaling-invariance theorems (TOV compactness, BH Smarr/KSS, stellar Chandrasekhar/Salpeter,
-PPN/inflation) together with the 41-decade aether gap and Fefferman fibre obstruction for any
+PPN/inflation) together with the positive aether constant `G_q` and Fefferman fibre obstruction for any
 witness `P : F26DimensionlessGNCancellationPremise R`. -/
 theorem f26_dimensionless_gn_cancellation_and_fefferman_master_bridge
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -666,8 +616,7 @@ theorem f26_dimensionless_gn_cancellation_and_fefferman_master_bridge
     196 * (P.s_inv ^ 3 * M_Fe) = 169 * (P.s_inv ^ 3 * M_Ch) ∧
     (P.s_inv ^ 2 * t_Salp) * (P.s ^ 2 * L_Edd) = epsMc2 ∧
     (P.lam * P.G1) * (P.lam_inv * M_sun) = P.G1 * M_sun ∧
-    (8000 : R) < P.Gq ∧
-    (8 : R) * (10 : R) ^ 41 * P.alphaG < P.Gq ∧
+    0 < P.Gq ∧
     P.GKK + Lam * 0 ≠ kap * 0 ∧
     P.T2 < P.T1 := by
   have hTOV := f26_tov_eos_compactness_gn_invariance P.G1 P.s P.s_inv r m c 1 1 1 1 1 1 1
@@ -676,8 +625,8 @@ theorem f26_dimensionless_gn_cancellation_and_fefferman_master_bridge
     Mc2 1 1 1 1 1 1 1 P.hlaminv (by ring) (by ring) (by ring) hSmarr
   have hSt := f26_chandrasekhar_eddington_salpeter_cancellation P.s P.s_inv M_Ch M_Fe M_Pl 1 1 1
     t_Salp L_Edd (2 * L_Edd) epsMc2 P.hsinv hFeCO hSalp (by ring)
-  have hObs := f26_aether_gq_gap_and_fefferman_fibre_underdetermination P.q P.Gq P.alphaG P.GKK
-    Lam kap P.kap1 P.kap2 P.T1 P.T2 P.hlo P.hhi P.hGq P.haG_pos P.haG_hi P.hGKK P.hkap1_pos
+  have hObs := f26_aether_gq_gap_and_fefferman_fibre_underdetermination P.q P.Gq P.GKK
+    Lam kap P.kap1 P.kap2 P.T1 P.T2 P.hq1 P.hGq P.hGKK P.hkap1_pos
     P.hkap12 P.hT2_pos P.hF1 P.hF2
   have hmu : (P.lam * P.G1) * (P.lam_inv * M_sun) = P.G1 * M_sun := by
     calc
@@ -685,7 +634,7 @@ theorem f26_dimensionless_gn_cancellation_and_fefferman_master_bridge
       _ = 1 * (P.G1 * M_sun) := by rw [P.hlaminv]
       _ = P.G1 * M_sun := by ring
   exact ⟨hTOV.2.2.1, hTOV.2.2.2.1, hBH.2.2.2.2.1, hSt.1, hSt.2.1, hSt.2.2.2.2.2.1, hmu,
-    hObs.1, hObs.2.1, hObs.2.2.1, hObs.2.2.2⟩
+    hObs.1, hObs.2.2.1, hObs.2.2.2⟩
 
 end Section4CensusPremiseAndMasterCapstone
 

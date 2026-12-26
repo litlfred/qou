@@ -945,6 +945,22 @@
         "evidence": "Steps are short and each display is set out; no noun-chain stalls.",
         "notes": "TWO RIGOR FLAGS. (1) CONTRADICTION WITH THE SAME CHAPTER: Step 1 asserts the Markov trace is non-degenerate because 'every $y_\\lambda(q) \\neq 0$', giving 'a strictly positive linear combination of characters'. Under the canonical convention D that is false at n=3: prop:frobenius-gram-matrix and rem:frobenius-gram-matrix-context in this chapter state y_{(1^3)} = 0 exactly, the (1^3) block lies in the radical, and det G = 0 identically (I reproduced det G = 0 and the null eigenvalue independently). Step 1 and Step 2's isomorphism Phi_tau are therefore convention-C statements; under D they hold on H_n/rad tr_M only. The whole chain (Steps 1-5, both corollaries) inherits this. Fix: state the non-degeneracy hypothesis with its convention, and read Phi_tau on the quotient. Note tau(1) = sum_lambda d_lambda y_lambda = 1 is correct in either convention — it is the STRICT positivity that fails. (2) Broken cross-reference: the final parenthetical '(see / mass-formula-iterative-lp-dual)' is a bare label on its own line with no markdown link, unlike every other reference in the block — link stripped."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c6d9f8e59fc9",
+          "ts": "298d83c6e505"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R13-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0ff3109c843c808763bf548e6a49a54d0c71c10",
+        "evidence": "R13: proof Steps 1-5 explain the Lean: Step 1 = hnd from rad_iff_toTL + toTL_surjective with [k]>0 over ℝ (Lean :341-351); Step 2 = shadow_prices on the constraint family ι⊕κ (frobenius_lp_dual_extraction :251), notes the indefinite trace form is no obstacle; Step 3 = genCone_subset_dualCone and dualCone_eq_genCone via dual_of_lowerBound_functional with target 0 (:231); Step 4 = cost_split/weak_duality/eq_iff_complementary_slackness; Step 5 = bddBelow_iff and price_extraction (orthogonality kills cross terms). Explanatory, opens with the mechanism (Obs_t injective moves the dual from A* to A; Farkas is algebra-free). Scope paragraph explicitly denies that mass-formula coefficients are optimal prices, citing prop:partition-shadow-prices."
+      }
     ]
   }
 }

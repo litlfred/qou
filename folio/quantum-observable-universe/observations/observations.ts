@@ -150,10 +150,14 @@ export default chapter({
         "coulomb-radius-law-l2",
         "edge-share-unknown-mechanism",
         "folded-yukawa-shell-term",
+        "folded-yukawa-well-volume-and-matching",
+        "folded-yukawa-well-volume-and-matching-proof",
         "coulomb-cell-fibre-steps",
         "fcc-site-sum-ball-limit-conjectures",
         "watson-fcc-thomson-blob-coulomb",
         "fcc-discrete-poisson-coulomb",
+        "mirror-coulomb-error-cancellation",
+        "mirror-coulomb-error-cancellation-proof",
       ],
     }),
     section({
@@ -185,7 +189,6 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-ports-beta-leptons-intro",
         "per-nucleon-port-budget",
-        "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "hbar-derivative-reading",
         "np-split-galois-pairing",
@@ -447,6 +450,7 @@ export default chapter({
       blocks: [
         "proton-gravity-tests-intro",
         "proton-radius-puzzle",
+        "charge-radius-routes-scope",
         "proton-radius-data",
         "entropic-gravity",
         "entropic-gravity-data",

@@ -98,7 +98,11 @@ theorem nu_lamz_le {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : 0 ≤ u)
   have hd : (0 : K) < δ ^ 2 * (1 + u) := by positivity
   generalize hX : (1 + δ) * u * (u * (1 + δ) + δ) / (δ ^ 2 * (1 + u)) = X
   have hXe : X * (δ ^ 2 * (1 + u)) = (1 + δ) * u * (u * (1 + δ) + δ) := by
-    rw [← hX]; field_simp
+    rw [← hX]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (u*(δ + 1)*(δ*δ⁻¹ + 1)*(δ*u + δ
+        + u)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) (left_ne_zero_of_mul hd.ne')))
+        + (δ^2*u*δ⁻¹^2*(δ + 1)*(δ*u + δ + u)) * (mul_inv_cancel₀ (right_ne_zero_of_mul hd.ne'))
   have hX0 : 0 ≤ X := by rw [← hX]; positivity
   have hnum : (1 + δ) * u * (u * (1 + δ) + δ) ≤ 4 * u * (u + δ) := by
     have a1 : 0 ≤ u * δ := mul_nonneg hu hδ.le
@@ -127,7 +131,10 @@ theorem nu_lamz_ge {δ u ν : K} (hδ : 0 < δ) (hu : 0 ≤ u) (hνδ : δ ≤ 1
   rw [div_le_iff₀ (by positivity)]
   have hfac : ν * ((1 + δ) * u * (u * (1 + δ) + δ) / (δ ^ 2 * (1 + u))) *
       (12 * δ * (1 + u)) = (12 * ν) * (1 + δ) * u * (u * (1 + δ) + δ) / δ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-12*u*ν*δ⁻¹*(δ + 1)*(δ*u + δ + u)*(δ*u*δ⁻¹*(1 + u)⁻¹ + δ*δ⁻¹*(1
+        + u)⁻¹ - δ*δ⁻¹ - 1)) * (mul_inv_cancel₀ hδ.ne') + (12*δ^2*u*ν*δ⁻¹^3*(δ + 1)*(δ*u + δ
+        + u)) * (mul_inv_cancel₀ h1.ne')
   rw [hfac, le_div_iff₀ hδ]
   have a0 : 0 ≤ u * (u + δ) := by positivity
   have a1 : u * (u + δ) ≤ (1 + δ) * u * (u * (1 + δ) + δ) := by
@@ -209,7 +216,8 @@ theorem dissipation_ge_of_deep {ι : Type*} (S : Finset ι) {δ ν c : K}
   have h2 : c / 12 ≤ u s * (u s + δ) / (12 * δ * (1 + u s)) := by
     have : u s * (u s + δ) / (12 * δ * (1 + u s))
         = (u s * (u s + δ) / (δ * (1 + u s))) / 12 := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · ring
     rw [this]
     exact div_le_div_of_nonneg_right (hc s hs) (by norm_num)
   exact mul_le_mul_of_nonneg_right (h2.trans h1) (sq_nonneg _)

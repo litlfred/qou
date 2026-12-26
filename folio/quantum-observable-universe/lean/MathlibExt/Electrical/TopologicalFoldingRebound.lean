@@ -638,7 +638,8 @@ theorem peak_force_amplification_iff {k_unfold S ΔE_fold E_cm : K}
         have := mul_lt_mul_of_pos_right h1 hE_pos
         simpa using this
       have hexp : S * (1 - ΔE_fold / E_cm) * E_cm = S * E_cm - S * ΔE_fold := by
-        field_simp [hE_ne]
+        try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+        · linear_combination (-ΔE_fold*S) * (mul_inv_cancel₀ hE_ne)
       rw [hexp] at hmul
       have hlin : S * ΔE_fold < (S - 1) * E_cm := by linarith
       rw [div_mul_eq_mul_div, div_lt_iff₀ hS_sub_pos]
@@ -647,7 +648,8 @@ theorem peak_force_amplification_iff {k_unfold S ΔE_fold E_cm : K}
       rw [div_mul_eq_mul_div, div_lt_iff₀ hS_sub_pos] at hcrit
       have hmul : 1 * E_cm < S * (1 - ΔE_fold / E_cm) * E_cm := by
         have hexp : S * (1 - ΔE_fold / E_cm) * E_cm = S * E_cm - S * ΔE_fold := by
-          field_simp [hE_ne]
+          try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+          · linear_combination (-ΔE_fold*S) * (mul_inv_cancel₀ hE_ne)
         rw [hexp]
         linarith
       exact (mul_lt_mul_iff_left₀ hE_pos).1 hmul
