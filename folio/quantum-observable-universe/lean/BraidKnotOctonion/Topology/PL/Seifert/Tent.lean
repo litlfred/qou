@@ -15,7 +15,8 @@ vector `e` is `x ↦ x + tent x • e` (`push`).
 
 * `push_injective` : if `φ i e > -1` for all `i`, the push is injective,
 * `exists_affine` : on a triangle that lies on one side of the planes `φ i + d i = 0` and `φ i + d i = φ j + d j`, the push is affine,
-* `SeifertSurface.exists_push` : each surface has a subdivision whose image under the push is a surface again.
+* `SeifertSurface.exists_push` : each surface has a subdivision whose image under the push is a surface again; the pushes along `θ e`,
+  `0 ≤ θ ≤ 1`, show that the boundaries of the two have the same type.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -136,7 +137,8 @@ variable {L : PolygonalLink ℝ (Fin 3 → ℝ)}
 theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Simple) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Finite) :
     ∃ (K : PolygonalLink ℝ (Fin 3 → ℝ)) (S' : SeifertSurface K) (K' : PolygonalLink ℝ (Fin 3 → ℝ)) (S'' : SeifertSurface K'),
       Refined S S' ∧ (∀ f ∈ S'.pdir, ∀ z ∈ Z, z ∉ openSegment ℝ f.1 f.2) ∧
-      K'.dedges = Prod.map (push φ d e) (push φ d e) '' K.dedges ∧ S''.Simple ∧ (S'.Connected → S''.Connected) ∧ S''.euler = S'.euler := by
+      K'.dedges = Prod.map (push φ d e) (push φ d e) '' K.dedges ∧ S''.Simple ∧ (S'.Connected → S''.Connected) ∧ S''.euler = S'.euler ∧
+      DeltaEquiv K K' := by
   obtain ⟨L₁, S₁, r₁, h1⟩ := exists_oneSides ((Finset.univ.toList.map fun i => (φ i, -d i)) ++
     ((Finset.univ : Finset (ι × ι)).toList.map fun q => (φ q.1 - φ q.2, d q.2 - d q.1))) S hs
   obtain ⟨K, S', r₂, h2, -⟩ := S₁.exists_vertices hZ r₁.simple
@@ -145,9 +147,9 @@ theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Sim
   have h4 : ∀ i j, S'.OneSide (φ i - φ j) (d j - d i) := fun i j =>
     (h1 (φ i - φ j, d j - d i) (List.mem_append_right _ (List.mem_map.2 ⟨(i, j), Finset.mem_toList.2 (Finset.mem_univ _), rfl⟩))).refined r₂
   -- the push is affine on each triangle
-  have h5 : ∀ (t : S'.T) (w : S'.V → ℝ), IsBaryOn (Finset.univ.image (S'.tri t)) w →
+  have h5 : ∀ (e : Fin 3 → ℝ) (t : S'.T) (w : S'.V → ℝ), IsBaryOn (Finset.univ.image (S'.tri t)) w →
       realize (push φ d e ∘ S'.pos) w = push φ d e (realize S'.pos w) := by
-    intro t w hw
+    intro e t w hw
     obtain ⟨ψ, c, h⟩ := exists_affine (fun k => S'.pos (S'.tri t k)) (fun i => h3 i t) fun i j => h4 i j t
     have e1 : ∀ v, w v • (push φ d e ∘ S'.pos) v = w v • S'.pos v + (ψ (w v • S'.pos v) + w v * c) • e := fun v => by
       by_cases hv : v ∈ Finset.univ.image (S'.tri t)
@@ -158,20 +160,44 @@ theorem exists_push (he : ∀ i, -1 < φ i e) (S : SeifertSurface L) (hs : S.Sim
     unfold realize
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_add_distrib, ← Finset.sum_smul, Finset.sum_add_distrib, ← map_sum,
       ← Finset.sum_mul, hw.2.1, one_mul]
-  have hg : ∀ i j, MeetsProperly (push φ d e ∘ S'.pos) (Finset.univ.image (S'.tri i)) (Finset.univ.image (S'.tri j)) := by
-    intro i j w w' hw hw' h
-    rw [h5 i w hw, h5 j w' hw'] at h
+  have hg' : ∀ e, (∀ i, -1 < φ i e) → ∀ i j, MeetsProperly (push φ d e ∘ S'.pos) (Finset.univ.image (S'.tri i)) (Finset.univ.image (S'.tri j)) := by
+    intro e he i j w w' hw hw' h
+    rw [h5 e i w hw, h5 e j w' hw'] at h
     exact S'.meets i j w w' hw hw' (push_injective he h)
+  have hg := hg' e he
   obtain ⟨K', hK'⟩ := (S'.edgeSystem hg).exists_link
   have r := r₁.trans r₂
-  refine ⟨K, S', K', S'.move hg hK', r, h2, ?_, r.simple, id, rfl⟩
-  rw [hK', S'.boundary]
-  ext f
-  constructor
-  · rintro ⟨⟨⟨T, k⟩, hq⟩, rfl⟩
-    exact ⟨_, ⟨T, k, rfl, fun j l h => hq j l ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩, rfl⟩
-  · rintro ⟨_, ⟨T, k, rfl, h⟩, rfl⟩
-    exact ⟨⟨(T, k), fun j l h' => h j l (Prod.ext h'.1 h'.2)⟩, rfl⟩
+  refine ⟨K, S', K', S'.move hg hK', r, h2, ?_, r.simple, id, rfl, ?_⟩
+  · rw [hK', S'.boundary]
+    ext f
+    constructor
+    · rintro ⟨⟨⟨T, k⟩, hq⟩, rfl⟩
+      exact ⟨_, ⟨T, k, rfl, fun j l h => hq j l ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩, rfl⟩
+    · rintro ⟨_, ⟨T, k, rfl, h⟩, rfl⟩
+      exact ⟨⟨(T, k), fun j l h' => h j l (Prod.ext h'.1 h'.2)⟩, rfl⟩
+  · have hθ : ∀ θ : unitInterval, ∀ i, -1 < φ i (θ.1 • e) := fun θ i => by
+      rw [map_smul, smul_eq_mul]
+      rcases le_or_gt 0 (φ i e) with h | h
+      · linarith [mul_nonneg θ.2.1 h]
+      · linarith [mul_le_mul_of_nonpos_right θ.2.2 h.le, he i]
+    have hst : ∀ x, Straight fun θ : unitInterval => push φ d (θ.1 • e) x := fun x =>
+      ⟨x, tent φ d x • e, fun θ => congrArg (x + ·) (smul_comm _ _ _)⟩
+    refine EdgeSystem.deltaEquiv_of_straight
+      (I := {q : S'.T × Fin 3 // S'.Bd q.1 q.2})
+      (fun θ q => push φ d (θ.1 • e) (S'.pos (S'.tri q.1.1 q.1.2))) (fun θ q => push φ d (θ.1 • e) (S'.pos (S'.tri q.1.1 (q.1.2 + 1))))
+      (fun q => hst _) (fun q => hst _) (fun θ => S'.edgeSystem (hg' _ (hθ θ))) ?_ ?_
+    · rw [S'.boundary]
+      have h0 : ∀ x, push φ d ((0 : unitInterval).1 • e) x = x := fun x => by simp [push]
+      simp only [h0]
+      ext f
+      constructor
+      · rintro ⟨T, k, rfl, h⟩
+        exact ⟨⟨(T, k), fun j l h' => h j l (Prod.ext h'.1 h'.2)⟩, rfl⟩
+      · rintro ⟨⟨⟨T, k⟩, hq⟩, rfl⟩
+        exact ⟨T, k, rfl, fun j l h => hq j l ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩
+    · rw [hK']
+      have h1 : ((1 : unitInterval).1 • e) = e := one_smul _ _
+      simp only [h1]; rfl
 
 end SeifertSurface
 
