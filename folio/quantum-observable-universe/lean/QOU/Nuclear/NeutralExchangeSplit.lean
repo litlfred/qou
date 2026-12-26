@@ -54,6 +54,7 @@ theorem nucleon_photon_coulomb (e2 : K) (h2 : (2 : K) ≠ 0) :
   unfold charge
   constructor
   · ring
-  · field_simp; ring
+  · simp only [div_eq_mul_inv]
+    linear_combination e2 * (2 * 2⁻¹ + 1) * mul_inv_cancel₀ h2
 
 end QOU.QBeta.NeutralExchange

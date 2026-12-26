@@ -76,7 +76,8 @@ theorem fOneSided_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   simp only [epsN_eq, epsP_eq, qd2_eq]
   rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   simp only [Ring.inverse_eq_inv']
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
+  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
   rw [e2]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-q⁻¹^4*(q ^ 2 + 1)⁻¹^3*(q^12 - 3*q^10 + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2
