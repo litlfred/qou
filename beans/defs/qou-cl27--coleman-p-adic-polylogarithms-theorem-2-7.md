@@ -24,7 +24,14 @@ independence of log from Laurent series by averaging over roots of unity. No sco
 
 ## Done when
 
-- [ ] Existence
-- [ ] Uniqueness, and Li_n^(p) independent of the branch
-- [ ] C_p as the stated case
+- [x] Existence
+- [x] Uniqueness, and Li_n^(p) independent of the branch
+- [x] C_p as the stated case
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-26: proved on branch `claude/coleman-polylog` (12eba759c7, on top of the qou-bs21 commit 9c5917ac98), not pushed: the PR
+waits for the owner's card. Patch: project files `cited-results/patches/0003-*`. `MathlibExt.ColemanPolylog.coleman_padicComplex`
+states the theorem over C_p, with the existence of a branch; `coleman_polylog` is the version over any complete ultrametric field
+over Q_p with roots of unity, dense value group and residues algebraic over the prime field. A field is needed: Li_0 = z/(1-z) at
+every z != 1. Checks against main 5eab06f5c2: 118 modules compile, axioms propext/Classical.choice/Quot.sound, citation audit
+"proved", 16 ratchets clean, KG-UPDATE PASS, deletion guard OK, no duplicate names, preflight pass. Rebase before the PR.
