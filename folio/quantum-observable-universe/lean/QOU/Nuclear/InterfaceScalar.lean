@@ -39,8 +39,9 @@ Two facts collapse that sector to a single number:
   `tr(W·(a•σ + b•1)) = (a·z + b)·tr(W)` (`interface_scalar`).
 
 Following owner rulings 2026-11-27 (`qou-dk7p`, `owner-rulings.md:225,231`), this module
-is formulated purely over generic commutative rings and strict linear ordered fields
-(`0` transcendental/analytic imports):
+is formulated purely over generic commutative rings and ordered commutative rings, with
+`Ring.inverse` and unit hypotheses where a statement divides; the field statements are
+corollaries in one final `[Field R]` section (`0` transcendental/analytic imports):
 
 * Root-defined convention-C items carry their square root `(x : R) (hx : x ^ 2 = q)` as an
   algebraic parameter (`markov_param_root_eq`, `markov_param_root_le_half`).
@@ -88,68 +89,6 @@ theorem interface_scalar (tr : A → R) (W σ : A) (z a b : R)
 
 end Algebra
 
-section Ordered
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- **Charge independence forces the classical limit.** With `d_pp = 0` (`σ`) and
-`d_nn = −h` (`σ⁻¹`), `z + 0 = z − h` iff `h = 0`. -/
-theorem charge_independence_iff (z h : R) : z + 0 = z + -h ↔ h = 0 := by
-  constructor
-  · intro hyp
-    have : (0 : R) = -h := by linarith
-    linarith
-  · intro hyp; rw [hyp]; ring
-
-/-- Admissible interface offsets `d ∈ [−h, 0]` put `μ = z + d` in `[z − h, z]`. -/
-theorem mu_mem_Icc (z h d : R) (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
-    z - h ≤ z + d ∧ z + d ≤ z := by
-  constructor <;> linarith
-
-/-- **The floor theorem.** A target strictly above `z` is attained by no
-admissible interface element (`d ≤ 0`). -/
-theorem mu_unreachable (z d μ_req : R) (hd_hi : d ≤ 0) (htarget : z < μ_req) :
-    z + d ≠ μ_req := by
-  intro hcontra
-  have : z + d ≤ z := by linarith
-  linarith [hcontra ▸ this]
-
-/-- Stacking crossings (`σ² = h•σ + 1`) gives `h·z + 1 > 1` whenever `h, z > 0`. -/
-theorem stacked_crossing_gt_one (z h : R) (hz : 0 < z) (hh : 0 < h) :
-    1 < h * z + 1 := by nlinarith
-
-/-- **AM-GM on a positive unit.** `2 ≤ x + x⁻¹` for every `x > 0`. -/
-theorem two_le_add_inv (x : R) (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have key : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by
-    rw [eq_div_iff hx.ne']; linear_combination mul_inv_cancel₀ hx.ne'
-  have hnn : 0 ≤ (x - 1) ^ 2 / x := by positivity
-  linarith [key ▸ hnn]
-
-/-- **`(x + x⁻¹)⁻¹ ≤ 1/2` for every `x > 0`** (convention-C Markov parameter with root parameter `x`). -/
-theorem markov_param_le_half (x : R) (hx : 0 < x) : (x + x⁻¹)⁻¹ ≤ 1 / 2 := by
-  have h2 : (2 : R) ≤ x + x⁻¹ := two_le_add_inv x hx
-  rw [inv_eq_one_div]
-  exact one_div_le_one_div_of_le (by norm_num) h2
-
-/-- Root-parameterized convention-C rational form (`owner-rulings.md:231`):
-for `x > 0` satisfying `x ^ 2 = q`, `(x + x⁻¹)⁻¹ = x / (q + 1)` and `(x + x⁻¹)⁻¹ ≤ 1 / 2`. -/
-theorem markov_param_root_eq {q x : R} (hx0 : 0 < x) (hx : x ^ 2 = q) :
-    (x + x⁻¹)⁻¹ = x / (q + 1) ∧ (x + x⁻¹)⁻¹ ≤ 1 / 2 := by
-  refine ⟨?_, markov_param_le_half x hx0⟩
-  have hq : 0 ≤ q := by rw [← hx]; exact sq_nonneg x
-  have hq1 : q + 1 ≠ 0 := by linarith
-  have hxne : x ≠ 0 := ne_of_gt hx0
-  have hsum : x + x⁻¹ = (q + 1) / x := by
-    rw [eq_div_iff hxne]
-    linear_combination hx + mul_inv_cancel₀ hxne
-  rw [hsum, inv_div]
-
-/-- Every admissible interface scalar with `z ≤ 1/2` and `d ≤ 0` is at most `1/2`. -/
-theorem mu_le_half (z d : R) (hz : z ≤ 1 / 2) (hd : d ≤ 0) : z + d ≤ 1 / 2 := by
-  linarith
-
-end Ordered
-
 section OrderedLogComparison
 
 /-- Algebraic specification of a strictly increasing multiplicative-to-additive comparison map
@@ -163,48 +102,7 @@ structure OrderedLogComparison (R : Type*) [CommRing R] [LinearOrder R] [IsStric
   /-- Strict monotonicity on `(0, ∞)`. -/
   log_lt_log : ∀ {x y : R}, 0 < x → x < y → log x < log y
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-theorem OrderedLogComparison.log_one (L : OrderedLogComparison R) : L.log 1 = 0 := by
-  have h := L.log_mul (one_pos (α := R)) (one_pos (α := R))
-  rw [mul_one] at h
-  linarith
-
-theorem OrderedLogComparison.log_inv (L : OrderedLogComparison R) {x : R} (hx : 0 < x) :
-    L.log x⁻¹ = -L.log x := by
-  have h := L.log_mul hx (inv_pos.mpr hx)
-  rw [mul_inv_cancel₀ (ne_of_gt hx), L.log_one] at h
-  linarith
-
-theorem OrderedLogComparison.log_le_log (L : OrderedLogComparison R) {x y : R}
-    (hx : 0 < x) (hxy : x ≤ y) : L.log x ≤ L.log y := by
-  rcases lt_or_eq_of_le hxy with hlt | rfl
-  · exact (L.log_lt_log hx hlt).le
-  · exact le_refl _
-
 end OrderedLogComparison
-
-section EnergyFloor
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- **The convention-C binding floor** over any strict linear ordered field equipped with
-an `OrderedLogComparison`: if `0 < mu ≤ 1/2` and `0 < a`, then `a · L(2) ≤ −a · L(mu)`. -/
-theorem bond_energy_floor (L : OrderedLogComparison R) (a mu : R) (ha : 0 < a) (hmu : 0 < mu)
-    (h : mu ≤ 1 / 2) : a * L.log 2 ≤ -a * L.log mu := by
-  have hlog : L.log mu ≤ L.log (1 / 2) := L.log_le_log hmu h
-  have hhalf : L.log (1 / 2) = -L.log 2 := by
-    rw [one_div]
-    exact L.log_inv (by norm_num : (0 : R) < 2)
-  nlinarith [hlog, hhalf]
-
-/-- Contrapositive upper bound on the energy scale `a` when `-a * L.log mu = B` with `mu ≤ 1/2`. -/
-theorem alpha_upper_bound (L : OrderedLogComparison R) (a mu B : R) (ha : 0 < a) (hmu : 0 < mu)
-    (h : mu ≤ 1 / 2) (hB : -a * L.log mu = B) : a * L.log 2 ≤ B := by
-  rw [← hB]
-  exact bond_energy_floor L a mu ha hmu h
-
-end EnergyFloor
 
 section FunctionalIsTheLog
 
@@ -240,27 +138,6 @@ theorem linearForm_ceiling {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrd
 
 end FunctionalIsTheLog
 
-section WeightsDetermineZ
-
-variable {R : Type*} [Field R]
-
-/-- **The Markov parameter is determined by the `n = 2` weights:** `z = y₂·(q + q⁻¹) − q⁻¹`. -/
-theorem markov_param_determined (q y₂ y₁₁ z : R)
-    (hnorm : y₂ + y₁₁ = 1)
-    (htr : y₂ * q + y₁₁ * (-q⁻¹) = z) :
-    z = y₂ * (q + q⁻¹) - q⁻¹ := by
-  have hy : y₁₁ = 1 - y₂ := by linear_combination hnorm
-  rw [← htr, hy]; ring
-
-/-- **Inverting `markov_param_determined` reproduces the symmetric projector scalar.** -/
-theorem weight_eq_proj_scalar (q y₂ z : R) (hs : q + q⁻¹ ≠ 0)
-    (h : z = y₂ * (q + q⁻¹) - q⁻¹) :
-    y₂ = (z + q⁻¹) / (q + q⁻¹) := by
-  rw [eq_div_iff hs]
-  linear_combination -h
-
-end WeightsDetermineZ
-
 section Mirror
 
 /-- **The mirror splitting sees only `L_nn − L_pp`; the p–n bond cancels.** -/
@@ -275,27 +152,6 @@ theorem binding_indep_of_free_trace {R : Type*} [CommRing R] [LinearOrder R] [Is
   ring
 
 end Mirror
-
-section FlavourTilt
-
-/-- **The flavour tilt is an additive shift on `μ`, of size `h·δ/4`.** -/
-theorem tilt_is_additive_shift {R : Type*} [Field R] (h δ : R) :
-    -(h * (1 / 2 - δ / 4)) = -(h / 2) + h * δ / 4 := by ring
-
-/-- **The logarithmic binding shift induced by `t` depends only on the ratio `t / mu0`.** -/
-theorem tilt_log_shift {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (L : OrderedLogComparison R) (a mu0 t : R) (h0 : 0 < mu0) (ht : 0 < mu0 + t) :
-    -a * L.log (mu0 + t) - -a * L.log mu0 = -a * L.log (1 + t / mu0) := by
-  have hpos : 0 < 1 + t / mu0 := by
-    have hr : 1 + t / mu0 = (mu0 + t) / mu0 := by rw [add_div, div_self h0.ne']
-    rw [hr]
-    exact div_pos ht h0
-  have hfac : mu0 + t = mu0 * (1 + t / mu0) := by
-    linear_combination (-t) * mul_inv_cancel₀ h0.ne'
-  rw [hfac, L.log_mul h0 hpos]
-  ring
-
-end FlavourTilt
 
 section Projectors
 
@@ -325,58 +181,6 @@ theorem proj_mul_eq_zero (σ : A) (q qi s h : R)
     _ = 0 := by rw [key, smul_zero]
 
 end Projectors
-
-section IsospinOrdering
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- **Convention D makes `2z − h` a manifest positive:**
-`2z − h = (q⁴ + 1) / (q(q² + 1))`. -/
-theorem two_z_sub_h_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    2 * (q ^ 3 / (q ^ 2 + 1)) - (q - q⁻¹) = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-  have e0 := mul_inv_cancel₀ hq
-  have e2 := mul_inv_cancel₀ hq2
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
-  · linear_combination (-q*(2*q^2*T - 1)) * e0 + (q⁻¹*(q - 1)*(q + 1)) * e2
-
-/-- **Hence `h < 2z` for every `q > 0` under convention D.** -/
-theorem h_lt_two_z_conventionD (q : R) (hq : 0 < q) :
-    q - q⁻¹ < 2 * (q ^ 3 / (q ^ 2 + 1)) := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hq2 : (0 : R) < q ^ 2 + 1 := by positivity
-  have hid := two_z_sub_h_conventionD q hq0 (ne_of_gt hq2)
-  have hpos : (0 : R) < (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by positivity
-  linarith [hid ▸ hpos]
-
-omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- **The two isospin channels partition the free trace:** `μ₊ + μ₋ = 1`. -/
-theorem mu_sum_eq_one (q z : R) (hs : q + q⁻¹ ≠ 0) :
-    (z + q⁻¹) / (q + q⁻¹) + (q - z) / (q + q⁻¹) = 1 := by
-  rw [← add_div, div_eq_one_iff_eq hs]
-  ring
-
-/-- **Under convention D, `μ₋ < μ₊` for every `q > 0`.** -/
-theorem mu_singlet_lt_mu_triplet (q z : R) (hq : 0 < q)
-    (hz : z = q ^ 3 / (q ^ 2 + 1)) :
-    (q - z) / (q + q⁻¹) < (z + q⁻¹) / (q + q⁻¹) := by
-  have hinv : 0 < q⁻¹ := by positivity
-  have hs : 0 < q + q⁻¹ := by linarith
-  have hnum : q - z < z + q⁻¹ := by
-    have := h_lt_two_z_conventionD q hq
-    rw [hz]; linarith
-  exact (div_lt_div_iff_of_pos_right hs).mpr hnum
-
-/-- **Transport to binding energy:** for any `OrderedLogComparison` and positive scale `α > 0`,
-`μm < μp` with `0 < μm` implies `-α * L.log μp < -α * L.log μm`. -/
-theorem singlet_binds_more (L : OrderedLogComparison R) (α μp μm : R)
-    (hα : 0 < α) (hm : 0 < μm) (hlt : μm < μp) :
-    -α * L.log μp < -α * L.log μm := by
-  have hlog : L.log μm < L.log μp := L.log_lt_log hm hlt
-  nlinarith
-
-end IsospinOrdering
 
 section ChannelSelection
 
@@ -499,99 +303,177 @@ theorem markov_repeat_forces_quadratic
 
 end MarkovRepeat
 
-section MarkovRepeatConventionD
+/-! ## Ring forms
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+The inverse-bearing statements above the field line hold over any commutative ring, with
+`Ring.inverse` and unit hypotheses, and the ordered ones over an ordered commutative ring.
+The field statements are corollaries, gathered in the final `[Field R]` section. -/
 
-/-- The convention-D defect `z² - h·z - 1` in closed form, with `z = q³/(q²+1)` and `h = q - q⁻¹`. -/
-theorem conventionD_markov_defect (q : R) (hq : 0 < q) :
-    (q ^ 3 / (q ^ 2 + 1)) * (q ^ 3 / (q ^ 2 + 1))
-        - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1
-      = -((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) / (q ^ 2 + 1) ^ 2 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  have e0 := mul_inv_cancel₀ hq0
-  have e2 := mul_inv_cancel₀ hden
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
-  · linear_combination (-q^6*T^2 - q^4*T^2 + q^4*T - q^2*T^2 - T^2 + 1) * e0 + (q*q⁻¹*(q^4*T + T
-      + 1)) * e2
+section RingFormsComm
 
-/-- **The convention-D Markov parameter is never a root of `x² - h·x - 1` for `q > 0`.** -/
-theorem conventionD_markov_defect_neg (q : R) (hq : 0 < q) :
-    (q ^ 3 / (q ^ 2 + 1)) * (q ^ 3 / (q ^ 2 + 1))
-        - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1 < 0 := by
-  rw [conventionD_markov_defect q hq]
-  apply div_neg_of_neg_of_pos
-  · have h1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (2 * q - 1)]
-    have h2 : 0 < q ^ 2 + q + 1 := by positivity
-    nlinarith [mul_pos h1 h2]
-  · positivity
+variable {R : Type*} [CommRing R]
 
-/-- **The once-only-occurrence condition is NECESSARY, for every `q > 0`.** -/
-theorem markov_stabilisation_fails_on_repeat
-    {A : Type*} [Ring A] [Algebra R A]
-    (tr : A → R) (σ : A) (q : R) (hq : 0 < q)
-    (hadd : ∀ x y : A, tr (x + y) = tr x + tr y)
-    (hsmul : ∀ (c : R) (x : A), tr (c • x) = c * tr x)
-    (hhecke : σ * σ = (q - q⁻¹) • σ + 1)
-    (hone : tr (1 : A) = 1)
-    (hσ : tr σ = q ^ 3 / (q ^ 2 + 1)) :
-    tr (σ * σ) ≠ (q ^ 3 / (q ^ 2 + 1)) * tr σ := by
-  intro hrepeat
-  have hquad := markov_repeat_forces_quadratic tr σ (q ^ 3 / (q ^ 2 + 1))
-    (q - q⁻¹) hadd hsmul hhecke hone hσ hrepeat
-  have hneg := conventionD_markov_defect_neg q hq
-  linarith [hquad, hneg]
+/-- `Ring.inverse a = b` whenever `a * b = 1`. -/
+theorem ringInverse_eq_of_mul_eq_oneR {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
-/-- **Closed form of the convention-D singlet (`T = 0`) projector weight (`qou-5d6k`).** -/
-theorem mu_singlet_closed_form_conventionD (q : R) (hq : 0 < q) :
-    (q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  have hsum : q + q⁻¹ ≠ 0 := by
-    have : 0 < q + q⁻¹ := by positivity
-    exact ne_of_gt this
-  have es := mul_inv_cancel₀ hsum
-  have e0 := mul_inv_cancel₀ hq0
-  have e2 := mul_inv_cancel₀ hden
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at es ⊢
-  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+/-- `Ring.inverse` is an involution on units. -/
+theorem ringInverse_ringInverseR {a : R} (ha : IsUnit a) : Ring.inverse (Ring.inverse a) = a :=
+  ringInverse_eq_of_mul_eq_oneR (Ring.inverse_mul_cancel a ha)
+
+/-- `q + q⁻¹ = (q² + 1)·q⁻¹` is a unit when `q` and `q² + 1` are. -/
+theorem isUnit_q_add_invR {q : R} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    IsUnit (q + Ring.inverse q) := by
+  have h : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+    linear_combination (-q) * Ring.mul_inverse_cancel q hq
+  rw [h]
+  exact hq2.mul hq.ringInverse
+
+/-- **The Markov parameter is determined by the `n = 2` weights**, over a commutative ring. -/
+theorem markov_param_determinedR (q y₂ y₁₁ z : R)
+    (hnorm : y₂ + y₁₁ = 1)
+    (htr : y₂ * q + y₁₁ * (-Ring.inverse q) = z) :
+    z = y₂ * (q + Ring.inverse q) - Ring.inverse q := by
+  have hy : y₁₁ = 1 - y₂ := by linear_combination hnorm
+  rw [← htr, hy]; ring
+
+/-- **Inverting `markov_param_determinedR`**, over a commutative ring with `q + q⁻¹` a unit. -/
+theorem weight_eq_proj_scalarR (q y₂ z : R) (hs : IsUnit (q + Ring.inverse q))
+    (h : z = y₂ * (q + Ring.inverse q) - Ring.inverse q) :
+    y₂ = (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) := by
+  linear_combination (-y₂) * Ring.mul_inverse_cancel _ hs - Ring.inverse (q + Ring.inverse q) * h
+
+/-- **The flavour tilt is an additive shift on `μ`**, over a commutative ring. -/
+theorem tilt_is_additive_shiftR (h δ : R) :
+    -(h * (Ring.inverse 2 - δ * Ring.inverse 4))
+      = -(h * Ring.inverse 2) + h * δ * Ring.inverse 4 := by ring
+
+/-- **Convention D: `2z − h = (q⁴ + 1)·(q(q² + 1))⁻¹`**, over a commutative ring. -/
+theorem two_z_sub_h_conventionDR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    2 * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) - (q - Ring.inverse q)
+      = (q ^ 4 + 1) * Ring.inverse (q * (q ^ 2 + 1)) := by
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [Ring.mul_inverse_rev]
+  generalize Ring.inverse q = Q at e0 ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
+  linear_combination (-q * (2 * q ^ 2 * T - 1)) * e0 + (Q * (q - 1) * (q + 1)) * e2
+
+/-- **The two isospin channels partition the free trace**, over a commutative ring. -/
+theorem mu_sum_eq_oneR (q z : R) (hs : IsUnit (q + Ring.inverse q)) :
+    (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q)
+      + (q - z) * Ring.inverse (q + Ring.inverse q) = 1 := by
+  linear_combination Ring.mul_inverse_cancel _ hs
+
+/-- The convention-D defect `z² − h·z − 1` in closed form, over a commutative ring. -/
+theorem conventionD_markov_defectR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q ^ 3 * Ring.inverse (q ^ 2 + 1)) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        - (q - Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) - 1
+      = -((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [← Ring.inverse_pow]
+  generalize Ring.inverse q = Q at e0 ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
+  linear_combination (-q^6*T^2 - q^4*T^2 + q^4*T - q^2*T^2 - T^2 + 1) * e0
+    + (q * Q * (q^4*T + T + 1)) * e2
+
+/-- **Convention-D singlet projector weight**, over a commutative ring. -/
+theorem mu_singlet_closed_form_conventionDR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q - q ^ 3 * Ring.inverse (q ^ 2 + 1)) * Ring.inverse (q + Ring.inverse q)
+      = q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have es := Ring.mul_inverse_cancel _ (isUnit_q_add_invR hq hq2)
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [← Ring.inverse_pow]
+  generalize Ring.inverse (q + Ring.inverse q) = S at es ⊢
+  generalize Ring.inverse q = Q at e0 es ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
   have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e0)
   subst hST
-  · linear_combination (-q^2*T) * e2
+  linear_combination (-q^2*T) * e2
 
-/-- **Closed form of the convention-D triplet (`T = 1`) projector weight (`qou-5d6k`).** -/
-theorem mu_triplet_closed_form_conventionD (q : R) (hq : 0 < q) :
-    (q ^ 3 / (q ^ 2 + 1) + q⁻¹) / (q + q⁻¹) = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  have hsum : q + q⁻¹ ≠ 0 := by
-    have : 0 < q + q⁻¹ := by positivity
-    exact ne_of_gt this
-  have es := mul_inv_cancel₀ hsum
-  have e0 := mul_inv_cancel₀ hq0
-  have e2 := mul_inv_cancel₀ hden
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at es ⊢
-  generalize (q + q⁻¹)⁻¹ = S at es ⊢
+/-- **Convention-D triplet projector weight**, over a commutative ring. -/
+theorem mu_triplet_closed_form_conventionDR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q ^ 3 * Ring.inverse (q ^ 2 + 1) + Ring.inverse q) * Ring.inverse (q + Ring.inverse q)
+      = (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) := by
+  have es := Ring.mul_inverse_cancel _ (isUnit_q_add_invR hq hq2)
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  rw [← Ring.inverse_pow]
+  generalize Ring.inverse (q + Ring.inverse q) = S at es ⊢
+  generalize Ring.inverse q = Q at e0 es ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
   have hST : S = q * T := by linear_combination (-S) * e2 + T * (q * es - S * e0)
   subst hST
-  · linear_combination (T^2*(q^2 + 1)) * e0 + (-q*T*q⁻¹) * e2
+  linear_combination (T^2*(q^2 + 1)) * e0 + (-q*T*Q) * e2
 
-/-- **Closed form of the convention-D stacked-crossing trace `h·z + 1` (`qou-5d6k`).** -/
-theorem stacked_crossing_trace_conventionD (q : R) (hq : 0 < q) :
-    (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) + 1 = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hden : q ^ 2 + 1 ≠ 0 := by positivity
-  have e0 := mul_inv_cancel₀ hq0
-  have e2 := mul_inv_cancel₀ hden
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  generalize (q ^ 2 + 1)⁻¹ = T at e2 ⊢
-  · linear_combination (T - 1) * e0 + (-q*q⁻¹) * e2
+/-- **Convention-D stacked-crossing trace `h·z + 1`**, over a commutative ring. -/
+theorem stacked_crossing_trace_conventionDR (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q - Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) + 1
+      = (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) := by
+  have e0 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  generalize Ring.inverse q = Q at e0 ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = T at e2 ⊢
+  linear_combination (T - 1) * e0 + (-q*Q) * e2
+
+end RingFormsComm
+
+section RingFormsOrdered
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- The inverse of a positive unit is positive. -/
+theorem ringInverse_posR {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a :=
+  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel a hu]; exact one_pos) ha.le
+
+/-- **Charge independence forces the classical limit.** With `d_pp = 0` (`σ`) and
+`d_nn = −h` (`σ⁻¹`), `z + 0 = z − h` iff `h = 0`. -/
+theorem charge_independence_iff (z h : R) : z + 0 = z + -h ↔ h = 0 := by
+  constructor
+  · intro hyp
+    have : (0 : R) = -h := by linarith
+    linarith
+  · intro hyp; rw [hyp]; ring
+
+/-- Admissible interface offsets `d ∈ [−h, 0]` put `μ = z + d` in `[z − h, z]`. -/
+theorem mu_mem_Icc (z h d : R) (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
+    z - h ≤ z + d ∧ z + d ≤ z := by
+  constructor <;> linarith
+
+/-- **The floor theorem.** A target strictly above `z` is attained by no
+admissible interface element (`d ≤ 0`). -/
+theorem mu_unreachable (z d μ_req : R) (hd_hi : d ≤ 0) (htarget : z < μ_req) :
+    z + d ≠ μ_req := by
+  intro hcontra
+  have : z + d ≤ z := by linarith
+  linarith [hcontra ▸ this]
+
+/-- Stacking crossings (`σ² = h•σ + 1`) gives `h·z + 1 > 1` whenever `h, z > 0`. -/
+theorem stacked_crossing_gt_one (z h : R) (hz : 0 < z) (hh : 0 < h) :
+    1 < h * z + 1 := by nlinarith
+
+theorem OrderedLogComparison.log_one (L : OrderedLogComparison R) : L.log 1 = 0 := by
+  have h := L.log_mul (one_pos (α := R)) (one_pos (α := R))
+  rw [mul_one] at h
+  linarith
+
+theorem OrderedLogComparison.log_le_log (L : OrderedLogComparison R) {x y : R}
+    (hx : 0 < x) (hxy : x ≤ y) : L.log x ≤ L.log y := by
+  rcases lt_or_eq_of_le hxy with hlt | rfl
+  · exact (L.log_lt_log hx hlt).le
+  · exact le_refl _
+
+/-- **Transport to binding energy:** for any `OrderedLogComparison` and positive scale `α > 0`,
+`μm < μp` with `0 < μm` implies `-α * L.log μp < -α * L.log μm`. -/
+theorem singlet_binds_more (L : OrderedLogComparison R) (α μp μm : R)
+    (hα : 0 < α) (hm : 0 < μm) (hlt : μm < μp) :
+    -α * L.log μp < -α * L.log μm := by
+  have hlog : L.log μm < L.log μp := L.log_lt_log hm hlt
+  nlinarith
 
 /-- **Package: only the log functional is extensive.** Over an ordered field with an
 `OrderedLogComparison`: the log form sends products to sums; the linear form's
@@ -614,6 +496,262 @@ theorem binding_functional_is_the_log_package (L : OrderedLogComparison R) :
    fun a x y ha hx hy => linearForm_not_extensive a x y ha hx hy,
    fun a t_free t_atom ha ht => linearForm_ceiling a t_free t_atom ha ht⟩
 
-end MarkovRepeatConventionD
+/-- **AM-GM on a positive unit**, over an ordered commutative ring: `2 ≤ x + x⁻¹`. -/
+theorem two_le_add_invR (x : R) (hx : 0 < x) (hu : IsUnit x) : 2 ≤ x + Ring.inverse x := by
+  have e := Ring.mul_inverse_cancel x hu
+  have key : x * (x + Ring.inverse x - 2) = (x - 1) ^ 2 := by linear_combination e
+  have h0 : 0 ≤ x * (x + Ring.inverse x - 2) := by rw [key]; positivity
+  have := (mul_nonneg_iff_of_pos_left hx).mp h0
+  linarith
+
+/-- **`(x + x⁻¹)⁻¹ ≤ 2⁻¹`** for a positive unit `x`, over an ordered commutative ring. -/
+theorem markov_param_le_halfR (x : R) (hx : 0 < x) (hu : IsUnit x) (h2 : IsUnit (2 : R))
+    (hs : IsUnit (x + Ring.inverse x)) :
+    Ring.inverse (x + Ring.inverse x) ≤ Ring.inverse 2 := by
+  have h2le := two_le_add_invR x hx hu
+  have hs0 : 0 < x + Ring.inverse x := lt_of_lt_of_le two_pos h2le
+  have p1 := ringInverse_posR hs0 hs
+  have p2 := ringInverse_posR (two_pos : (0 : R) < 2) h2
+  have key : Ring.inverse 2 - Ring.inverse (x + Ring.inverse x)
+      = Ring.inverse 2 * Ring.inverse (x + Ring.inverse x) * ((x + Ring.inverse x) - 2) := by
+    linear_combination (-Ring.inverse (2 : R)) * Ring.mul_inverse_cancel _ hs
+      + Ring.inverse (x + Ring.inverse x) * Ring.mul_inverse_cancel _ h2
+  have : 0 ≤ Ring.inverse 2 * Ring.inverse (x + Ring.inverse x) * ((x + Ring.inverse x) - 2) :=
+    mul_nonneg (mul_nonneg p2.le p1.le) (by linarith)
+  linarith
+
+/-- Every admissible interface scalar with `z ≤ c` and `d ≤ 0` is at most `c`. -/
+theorem mu_leR (z d c : R) (hz : z ≤ c) (hd : d ≤ 0) : z + d ≤ c := by
+  linarith
+
+theorem OrderedLogComparison.log_invR (L : OrderedLogComparison R) {x : R} (hx : 0 < x)
+    (hu : IsUnit x) : L.log (Ring.inverse x) = -L.log x := by
+  have h := L.log_mul hx (ringInverse_posR hx hu)
+  rw [Ring.mul_inverse_cancel x hu, L.log_one] at h
+  linarith
+
+/-- **The convention-C binding floor** over an ordered commutative ring with `2` a unit. -/
+theorem bond_energy_floorR (L : OrderedLogComparison R) (a mu : R) (ha : 0 < a) (hmu : 0 < mu)
+    (h2 : IsUnit (2 : R)) (h : mu ≤ Ring.inverse 2) : a * L.log 2 ≤ -a * L.log mu := by
+  have hlog : L.log mu ≤ L.log (Ring.inverse 2) := L.log_le_log hmu h
+  have hhalf : L.log (Ring.inverse 2) = -L.log 2 := L.log_invR two_pos h2
+  nlinarith [hlog, hhalf]
+
+/-- Upper bound on the energy scale `a`, over an ordered commutative ring. -/
+theorem alpha_upper_boundR (L : OrderedLogComparison R) (a mu B : R) (ha : 0 < a) (hmu : 0 < mu)
+    (h2 : IsUnit (2 : R)) (h : mu ≤ Ring.inverse 2) (hB : -a * L.log mu = B) :
+    a * L.log 2 ≤ B := by
+  rw [← hB]
+  exact bond_energy_floorR L a mu ha hmu h2 h
+
+/-- **The logarithmic tilt shift depends only on `t·mu0⁻¹`**, over an ordered commutative ring. -/
+theorem tilt_log_shiftR (L : OrderedLogComparison R) (a mu0 t : R) (h0 : 0 < mu0)
+    (hu : IsUnit mu0) (ht : 0 < mu0 + t) :
+    -a * L.log (mu0 + t) - -a * L.log mu0 = -a * L.log (1 + t * Ring.inverse mu0) := by
+  have e := Ring.mul_inverse_cancel mu0 hu
+  have hr : 1 + t * Ring.inverse mu0 = (mu0 + t) * Ring.inverse mu0 := by linear_combination -e
+  have hpos : 0 < 1 + t * Ring.inverse mu0 := by
+    rw [hr]; exact mul_pos ht (ringInverse_posR h0 hu)
+  have hfac : mu0 + t = mu0 * (1 + t * Ring.inverse mu0) := by linear_combination (-t) * e
+  rw [hfac, L.log_mul h0 hpos]
+  ring
+
+/-- **`h < 2z` for every positive unit `q`** under convention D, over an ordered commutative ring. -/
+theorem h_lt_two_z_conventionDR (q : R) (hq : 0 < q) (hu : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) :
+    q - Ring.inverse q < 2 * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) := by
+  have hid := two_z_sub_h_conventionDR q hu hq2
+  have hpos : 0 < (q ^ 4 + 1) * Ring.inverse (q * (q ^ 2 + 1)) :=
+    mul_pos (by positivity) (ringInverse_posR (by positivity) (hu.mul hq2))
+  linarith
+
+/-- **Under convention D, `μ₋ < μ₊`**, over an ordered commutative ring. -/
+theorem mu_singlet_lt_mu_tripletR (q z : R) (hq : 0 < q) (hu : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) (hz : z = q ^ 3 * Ring.inverse (q ^ 2 + 1)) :
+    (q - z) * Ring.inverse (q + Ring.inverse q) < (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) := by
+  have hs : 0 < q + Ring.inverse q := by have := ringInverse_posR hq hu; linarith
+  have hnum : q - z < z + Ring.inverse q := by
+    have := h_lt_two_z_conventionDR q hq hu hq2
+    rw [hz]; linarith
+  exact mul_lt_mul_of_pos_right hnum (ringInverse_posR hs (isUnit_q_add_invR hu hq2))
+
+/-- **The convention-D defect is negative**, over an ordered commutative ring. -/
+theorem conventionD_markov_defect_negR (q : R) (hq : 0 < q) (hu : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q ^ 3 * Ring.inverse (q ^ 2 + 1)) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        - (q - Ring.inverse q) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) - 1 < 0 := by
+  rw [conventionD_markov_defectR q hu hq2]
+  have h1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (2 * q - 1)]
+  have h2 : 0 < q ^ 2 + q + 1 := by positivity
+  have hT := ringInverse_posR (show (0 : R) < (q ^ 2 + 1) ^ 2 by positivity) (hq2.pow 2)
+  have := mul_pos (mul_pos h1 h2) hT
+  linarith
+
+/-- **The once-only-occurrence condition is necessary**, over an ordered commutative ring. -/
+theorem markov_stabilisation_fails_on_repeatR
+    {A : Type*} [Ring A] [Algebra R A]
+    (tr : A → R) (σ : A) (q : R) (hq : 0 < q) (hu : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hadd : ∀ x y : A, tr (x + y) = tr x + tr y)
+    (hsmul : ∀ (c : R) (x : A), tr (c • x) = c * tr x)
+    (hhecke : σ * σ = (q - Ring.inverse q) • σ + 1)
+    (hone : tr (1 : A) = 1)
+    (hσ : tr σ = q ^ 3 * Ring.inverse (q ^ 2 + 1)) :
+    tr (σ * σ) ≠ (q ^ 3 * Ring.inverse (q ^ 2 + 1)) * tr σ := by
+  intro hrepeat
+  have hquad := markov_repeat_forces_quadratic tr σ (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+    (q - Ring.inverse q) hadd hsmul hhecke hone hσ hrepeat
+  have hneg := conventionD_markov_defect_negR q hq hu hq2
+  linarith [hquad, hneg]
+
+end RingFormsOrdered
+
+/-! ## Field forms (corollaries of the ring forms) -/
+
+section FieldForm
+
+variable {R : Type*} [Field R]
+
+/-- **AM-GM on a positive unit.** `2 ≤ x + x⁻¹` for every `x > 0`. -/
+theorem two_le_add_inv [LinearOrder R] [IsStrictOrderedRing R] (x : R) (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
+  simpa only [Ring.inverse_eq_inv'] using two_le_add_invR x hx (isUnit_iff_ne_zero.mpr hx.ne')
+
+/-- **`(x + x⁻¹)⁻¹ ≤ 1/2` for every `x > 0`** (convention-C Markov parameter with root parameter `x`). -/
+theorem markov_param_le_half [LinearOrder R] [IsStrictOrderedRing R] (x : R) (hx : 0 < x) : (x + x⁻¹)⁻¹ ≤ 1 / 2 := by
+  have h := markov_param_le_halfR x hx (isUnit_iff_ne_zero.mpr hx.ne') (isUnit_iff_ne_zero.mpr two_ne_zero)
+    (isUnit_iff_ne_zero.mpr (by simp only [Ring.inverse_eq_inv']; positivity))
+  simpa only [Ring.inverse_eq_inv', one_div] using h
+
+/-- Every admissible interface scalar with `z ≤ 1/2` and `d ≤ 0` is at most `1/2`. -/
+theorem mu_le_half [LinearOrder R] [IsStrictOrderedRing R] (z d : R) (hz : z ≤ 1 / 2) (hd : d ≤ 0) : z + d ≤ 1 / 2 :=
+  mu_leR z d (1 / 2) hz hd
+
+theorem OrderedLogComparison.log_inv [LinearOrder R] [IsStrictOrderedRing R] (L : OrderedLogComparison R) {x : R} (hx : 0 < x) :
+    L.log x⁻¹ = -L.log x := by
+  simpa only [Ring.inverse_eq_inv'] using L.log_invR hx (isUnit_iff_ne_zero.mpr hx.ne')
+
+/-- **The convention-C binding floor** over any strict linear ordered field equipped with
+an `OrderedLogComparison`: if `0 < mu ≤ 1/2` and `0 < a`, then `a · L(2) ≤ −a · L(mu)`. -/
+theorem bond_energy_floor [LinearOrder R] [IsStrictOrderedRing R] (L : OrderedLogComparison R) (a mu : R) (ha : 0 < a) (hmu : 0 < mu)
+    (h : mu ≤ 1 / 2) : a * L.log 2 ≤ -a * L.log mu :=
+  bond_energy_floorR L a mu ha hmu (isUnit_iff_ne_zero.mpr two_ne_zero) (by simpa only [Ring.inverse_eq_inv', one_div] using h)
+
+/-- Contrapositive upper bound on the energy scale `a` when `-a * L.log mu = B` with `mu ≤ 1/2`. -/
+theorem alpha_upper_bound [LinearOrder R] [IsStrictOrderedRing R] (L : OrderedLogComparison R) (a mu B : R) (ha : 0 < a) (hmu : 0 < mu)
+    (h : mu ≤ 1 / 2) (hB : -a * L.log mu = B) : a * L.log 2 ≤ B :=
+  alpha_upper_boundR L a mu B ha hmu (isUnit_iff_ne_zero.mpr two_ne_zero)
+    (by simpa only [Ring.inverse_eq_inv', one_div] using h) hB
+
+/-- **The Markov parameter is determined by the `n = 2` weights:** `z = y₂·(q + q⁻¹) − q⁻¹`. -/
+theorem markov_param_determined (q y₂ y₁₁ z : R)
+    (hnorm : y₂ + y₁₁ = 1)
+    (htr : y₂ * q + y₁₁ * (-q⁻¹) = z) :
+    z = y₂ * (q + q⁻¹) - q⁻¹ := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using markov_param_determinedR q y₂ y₁₁ z hnorm (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using htr)
+
+/-- **Inverting `markov_param_determined` reproduces the symmetric projector scalar.** -/
+theorem weight_eq_proj_scalar (q y₂ z : R) (hs : q + q⁻¹ ≠ 0)
+    (h : z = y₂ * (q + q⁻¹) - q⁻¹) :
+    y₂ = (z + q⁻¹) / (q + q⁻¹) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using weight_eq_proj_scalarR q y₂ z (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs))
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h)
+
+/-- **The flavour tilt is an additive shift on `μ`, of size `h·δ/4`.** -/
+theorem tilt_is_additive_shift (h δ : R) :
+    -(h * (1 / 2 - δ / 4)) = -(h / 2) + h * δ / 4 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using tilt_is_additive_shiftR h δ
+
+/-- **The logarithmic binding shift induced by `t` depends only on the ratio `t / mu0`.** -/
+theorem tilt_log_shift [LinearOrder R] [IsStrictOrderedRing R] (L : OrderedLogComparison R) (a mu0 t : R) (h0 : 0 < mu0) (ht : 0 < mu0 + t) :
+    -a * L.log (mu0 + t) - -a * L.log mu0 = -a * L.log (1 + t / mu0) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using tilt_log_shiftR L a mu0 t h0 (isUnit_iff_ne_zero.mpr h0.ne') ht
+
+/-- **Convention D makes `2z − h` a manifest positive:**
+`2z − h = (q⁴ + 1) / (q(q² + 1))`. -/
+theorem two_z_sub_h_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    2 * (q ^ 3 / (q ^ 2 + 1)) - (q - q⁻¹) = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using two_z_sub_h_conventionDR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)
+
+/-- **Hence `h < 2z` for every `q > 0` under convention D.** -/
+theorem h_lt_two_z_conventionD [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    q - q⁻¹ < 2 * (q ^ 3 / (q ^ 2 + 1)) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h_lt_two_z_conventionDR q hq (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **The two isospin channels partition the free trace:** `μ₊ + μ₋ = 1`. -/
+theorem mu_sum_eq_one (q z : R) (hs : q + q⁻¹ ≠ 0) :
+    (z + q⁻¹) / (q + q⁻¹) + (q - z) / (q + q⁻¹) = 1 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_sum_eq_oneR q z (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs))
+
+/-- **Under convention D, `μ₋ < μ₊` for every `q > 0`.** -/
+theorem mu_singlet_lt_mu_triplet [LinearOrder R] [IsStrictOrderedRing R] (q z : R) (hq : 0 < q)
+    (hz : z = q ^ 3 / (q ^ 2 + 1)) :
+    (q - z) / (q + q⁻¹) < (z + q⁻¹) / (q + q⁻¹) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_singlet_lt_mu_tripletR q z hq (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
+
+/-- The convention-D defect `z² - h·z - 1` in closed form, with `z = q³/(q²+1)` and `h = q - q⁻¹`. -/
+theorem conventionD_markov_defect [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    (q ^ 3 / (q ^ 2 + 1)) * (q ^ 3 / (q ^ 2 + 1))
+        - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1
+      = -((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) / (q ^ 2 + 1) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using conventionD_markov_defectR q (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **The convention-D Markov parameter is never a root of `x² - h·x - 1` for `q > 0`.** -/
+theorem conventionD_markov_defect_neg [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    (q ^ 3 / (q ^ 2 + 1)) * (q ^ 3 / (q ^ 2 + 1))
+        - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1 < 0 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using conventionD_markov_defect_negR q hq (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **The once-only-occurrence condition is NECESSARY, for every `q > 0`.** -/
+theorem markov_stabilisation_fails_on_repeat [LinearOrder R] [IsStrictOrderedRing R]
+    {A : Type*} [Ring A] [Algebra R A]
+    (tr : A → R) (σ : A) (q : R) (hq : 0 < q)
+    (hadd : ∀ x y : A, tr (x + y) = tr x + tr y)
+    (hsmul : ∀ (c : R) (x : A), tr (c • x) = c * tr x)
+    (hhecke : σ * σ = (q - q⁻¹) • σ + 1)
+    (hone : tr (1 : A) = 1)
+    (hσ : tr σ = q ^ 3 / (q ^ 2 + 1)) :
+    tr (σ * σ) ≠ (q ^ 3 / (q ^ 2 + 1)) * tr σ := by
+  have h := markov_stabilisation_fails_on_repeatR tr σ q hq (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+    hadd hsmul (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hhecke) hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hσ)
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+
+/-- **Closed form of the convention-D singlet (`T = 0`) projector weight (`qou-5d6k`).** -/
+theorem mu_singlet_closed_form_conventionD [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    (q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_singlet_closed_form_conventionDR q (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **Closed form of the convention-D triplet (`T = 1`) projector weight (`qou-5d6k`).** -/
+theorem mu_triplet_closed_form_conventionD [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    (q ^ 3 / (q ^ 2 + 1) + q⁻¹) / (q + q⁻¹) = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_triplet_closed_form_conventionDR q (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+/-- **Closed form of the convention-D stacked-crossing trace `h·z + 1` (`qou-5d6k`).** -/
+theorem stacked_crossing_trace_conventionD [LinearOrder R] [IsStrictOrderedRing R] (q : R) (hq : 0 < q) :
+    (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) + 1 = (q ^ 4 + 1) / (q ^ 2 + 1) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using stacked_crossing_trace_conventionDR q (isUnit_iff_ne_zero.mpr hq.ne') (isUnit_iff_ne_zero.mpr (by positivity))
+
+end FieldForm
+
+/-! The root-parameterized form carries the square root `x` of `q` as data; it stays a
+field statement (no ring copy, so the half-power count does not grow). -/
+
+section FieldRoot
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- Root-parameterized convention-C rational form (`owner-rulings.md:231`):
+for `x > 0` satisfying `x ^ 2 = q`, `(x + x⁻¹)⁻¹ = x / (q + 1)` and `(x + x⁻¹)⁻¹ ≤ 1 / 2`. -/
+theorem markov_param_root_eq {q x : R} (hx0 : 0 < x) (hx : x ^ 2 = q) :
+    (x + x⁻¹)⁻¹ = x / (q + 1) ∧ (x + x⁻¹)⁻¹ ≤ 1 / 2 := by
+  refine ⟨?_, markov_param_le_half x hx0⟩
+  have hq : 0 ≤ q := by rw [← hx]; exact sq_nonneg x
+  have hq1 : q + 1 ≠ 0 := by linarith
+  have hxne : x ≠ 0 := ne_of_gt hx0
+  have hsum : x + x⁻¹ = (q + 1) / x := by
+    rw [eq_div_iff hxne]
+    linear_combination hx + mul_inv_cancel₀ hxne
+  rw [hsum, inv_div]
+
+end FieldRoot
 
 end QOU.QBeta.InterfaceScalar
