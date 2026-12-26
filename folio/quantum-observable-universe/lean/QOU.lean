@@ -1841,6 +1841,7 @@ import QOU.BraidsAndKnots.GenBraid.BraidLink
 import QOU.BraidsAndKnots.GenBraid.BraidRelation
 import QOU.BraidsAndKnots.GenBraid.BraidedClosure
 import QOU.BraidsAndKnots.GenBraid.ConjMoves
+import QOU.BraidsAndKnots.GenBraid.AnnulusIndexTwo
 import QOU.BraidsAndKnots.GenBraid.AnnulusLinks
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
