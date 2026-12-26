@@ -693,3 +693,56 @@ median 0.49; c1bP's Q_α for A < 150 spans 2.3. G is renormalised in the same wi
 results window-independent. The window stays at ±10 here, and none was chosen by its score. Deriving the window, or
 removing it, is the next premise on this line. It sits next to the pairing strength 3w_tet/√A (qou-r6r0) and to the
 ⁴He double-count question (issue #18788).
+
+## Stage 21: no limit as the LN window widens (outcome N)
+
+Preregistered in `PREREGISTRATION_dn2m_stage21_ln_window.md` (commit 7893f23bc6), on Carl's tap "Fixed point, and derive
+the window" (2026-12-26). LN at its fixed point throughout. G is renormalised in each window by the uniform-ladder sum
+at the Strutinsky spacing, as in production. Windows wider than the spectrum are clipped at its ends
+(`deformed_oscillator_dn2.pairing_corrections` now does this, as production's spherical table always has). mw = 98
+covers every level of production's 98-doublet table. For c1bP, mw = 98 is the widest window run: the full N_max = 26
+spectrum (thousands of levels × up to 20 000 steps per grid point) is out of reach. Witnesses
+`dn2m-stage20-ln-fp-mw{16,20,24,32,40,48,98}.witness.json`; mw 10 is stage 20's `dn2m-stage20-ln-fp`.
+
+Medians (%):
+
+| arm | observable | mw 10 | mw 16 | mw 20 | mw 24 | mw 32 | mw 40 | mw 48 | mw 98 |
+|---|---|---|---|---|---|---|---|---|---|
+| production | B 2548 | 0.557 | 0.558 | 0.558 | 0.558 | 0.558 | 0.558 | 0.558 | 0.559 |
+| production | Q_α 1051 | 17.934 | 18.072 | 18.086 | 18.229 | 18.333 | 18.396 | 18.443 | 18.367 |
+| production | Q_α A < 150 | 31.611 | 30.855 | 30.867 | 30.913 | 30.977 | 30.995 | 31.098 | 31.235 |
+| production | Q_β 1009 two-mass | 11.966 | 12.005 | 12.023 | 11.983 | 12.013 | 12.009 | 11.992 | 12.001 |
+| production | Q_β, 452 domain | 13.927 | 14.263 | 14.235 | 14.227 | 14.212 | 14.201 | 14.193 | 14.187 |
+| c1bP | B 2548 | 0.559 | 0.561 | 0.561 | 0.560 | 0.558 | 0.561 | 0.566 | 0.595 |
+| c1bP | Q_α 1051 | 20.068 | 19.904 | 19.996 | 19.920 | 19.998 | 19.956 | 19.773 | 20.284 |
+| c1bP | Q_α A < 150 | 29.084 | 29.829 | 30.634 | 30.743 | 29.247 | 29.757 | 30.072 | 31.425 |
+| c1bP | Q_β 1009 two-mass | 11.746 | 11.758 | 11.763 | 11.768 | 11.774 | 11.711 | 11.781 | 11.979 |
+| c1bP | Q_β, 452 domain | 13.475 | 13.419 | 13.384 | 13.465 | 13.659 | 13.509 | 13.817 | 14.447 |
+
+Change of c1bP's pairing correction δP between successive windows, over the table for M ≥ 48, in Δ̄ units:
+
+| step | median | 95th percentile | max |
+|---|---|---|---|
+| 16 → 20 | 0.022 | 0.086 | 0.263 |
+| 20 → 24 | 0.017 | 0.047 | 0.096 |
+| 24 → 32 | 0.034 | 0.102 | 0.249 |
+| 32 → 40 | 0.035 | 0.108 | 0.199 |
+| 40 → 48 | 0.040 | 0.113 | 0.201 |
+| 48 → 98 | 0.154 | 0.424 | 0.632 |
+
+Production particle numbers clipped at the bottom (of 94 even M): 14, 18, 22, 30, 38, 46, 94 for mw = 16…98. In the
+scored domain (M ≥ 48): 0, 0, 0, 8, 16, 24, 72.
+
+**Reading: outcome (N).** δP does not converge. Each widening moves it by a median of 0.02–0.04 Δ̄, and that step
+does not shrink. Going from 48 to 98 moves it by 0.15 Δ̄. Production's Q_α median rises from 17.93 % (mw 10) to 18.44 %
+(mw 48), then falls to 18.37 % (all levels). c1bP's B and Q_β domain medians jump at mw 98 (0.566 → 0.595 %,
+13.82 → 14.45 %). So the window does not drop out of this renormalisation, and taking the limit does not remove it.
+Outcome (C) does not explain this: the drift is already there at mw 16–24, where no scored particle number is
+clipped.
+
+**Why, and the next premise.** The reference in δP is a uniform ladder at the Strutinsky spacing d̃ taken at the
+Fermi surface. The real levels' density changes across a wide window. Far from the Fermi surface the discrete and
+reference sums therefore do not cancel, and the mismatch grows with the window. The renormalisation of G uses the same
+uniform ladder. Möller–Nix eq. (24) instead integrates the Strutinsky-smoothed density over the window for both G and
+the smooth reference. Whether that version has a window limit is the next preregistered question. The ±10 window stays
+in production; nothing here is adopted.

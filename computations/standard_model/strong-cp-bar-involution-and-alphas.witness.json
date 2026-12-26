@@ -1,0 +1,276 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:24:02.769379+00:00",
+  "commitSha": "87720b5cf257c43705d5b25ab2002078bf6eac22",
+  "assertions": [
+    {
+      "name": "Exact SymPy Stage-T2 [CommRing R] Strong-CP and N12/N34 polynomial identities",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge (Theorems 1-8)"
+    },
+    {
+      "name": "Max algebraic identity residual across Strong-CP Hermitian/skew-Cayley, NNN leakage, and N12/N34 bridges",
+      "computed": "1.62428277588201550289537571573154786996711606380870117222788e-114",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-108",
+      "source": "QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge"
+    },
+    {
+      "name": "Max 115-dps python-flint (flint.arb) vs 115-dps mpmath cross-certification discrepancy",
+      "computed": "4.97062852647136795994492586990596706012549861135132351855058e-108",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-105",
+      "source": "python-flint 115-dps arb vs mpmath 115-dps independent cross-check"
+    },
+    {
+      "name": "All Strong-CP Dashen-exclusion, weak-CP coexistence, Ellis-Gaillard 16-decade bound, and alpha_s monotonicity checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 110,
+  "computation": "strong-cp-bar-involution-and-alphas",
+  "scriptFile": "strong_cp_bar_involution_and_alphas_probe.py",
+  "scriptHash": "d08cc6b607a8",
+  "scriptCommitSha": "87720b5cf257c43705d5b25ab2002078bf6eac22",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/strong_cp_bar_involution_and_alphas_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/strong_cp_bar_involution_and_alphas_probe.py"
+  },
+  "description": "Certified 115/85-dps proton-pinned python-flint + mpmath + SymPy witness for Non-Circular Strong-CP theta_bar_QCD = 0 Bar-Involution Protection (N26 + N37 / n2EDM Falsifier) and N12 + N34 Colour-Electroweak alpha_s(M_Z) Structural Bridge (fitted_parameters = 0, free_parameters = 0, selected = 'none', fake_retirements = 0).",
+  "parameters": {
+    "flint_dps": 115,
+    "work_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "free_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge"
+  },
+  "data": {
+    "sympy_stage_t2_certificates": {
+      "all_exact_identities_zero": true,
+      "thm1_hermitian_im_det_u": "0",
+      "thm1_hermitian_im_det_d": "0",
+      "thm1_hermitian_im_det_prod": "0",
+      "thm2_skew_cayley_re_residual": "0",
+      "thm2_skew_cayley_im_residual": "0",
+      "thm3_vafa_witten_dashen_barrier_residual": "0",
+      "thm4_coexistence_witness": {
+        "det_Mu": [
+          10,
+          0
+        ],
+        "det_Md": [
+          10,
+          0
+        ],
+        "det_Mu_Md": [
+          100,
+          0
+        ],
+        "relative_cp_plaquette_im": -1
+      },
+      "thm5_ellis_gaillard_integer_cert": {
+        "lhs_10p16_x_81": "810000000000000000",
+        "rhs_denominator_bound": "1139062500000000000",
+        "strictly_less": true
+      },
+      "thm6_n12_n34_identities": {
+        "dim_adj_SU3": 8,
+        "n12_genus_sum_1_2_3": 6,
+        "b0_x3_nf_3_4_5_6": {
+          "3": 27,
+          "4": 25,
+          "5": 23,
+          "6": 21
+        },
+        "b1_cleared_nf_3_4_5_6": {
+          "3": 96,
+          "4": 77,
+          "5": 58,
+          "6": 39
+        },
+        "cascade_residual": "0",
+        "qdim3_minus_3_plus_h2_residual": "0",
+        "type_b_sum_residual": "0"
+      }
+    },
+    "pillar1_strong_cp_bar_involution_and_coexistence": {
+      "substrate_hierarchy_note": "All diagonal and off-diagonal mass-array entries are pure dimensionless algebraic powers of h_0 = q_0 - q_0^(-1) at proton-pinned q_0 (zero measured inputs).",
+      "bring_nn_skew_cayley": {
+        "det_Mu_re_85dps": "0.0001744355154722785145479534036230299336148897689716218478035398748359686869245404345051",
+        "det_Mu_im_abs": "0.0",
+        "det_Md_re_85dps": "0.00001901475725627364579990470821431984965356979722266990053120349354137139796078232473946",
+        "det_Md_im_abs": "0.0",
+        "det_MuMd_re_85dps": "0.000000003316848983578341697516800301671800552459446292573901306331257948788959248858524627661",
+        "det_MuMd_im_abs": "0.0",
+        "diag_product_lower_bound_85dps": "0.00000000006369033035291448372016833464183755369633193356688020069115395998051432500111757195559",
+        "theta_Q_nn_rad": "0.0",
+        "dashen_pi_excluded": true,
+        "relative_cp_phase_plaquette_im_85dps": "-0.00008713801600273339001038562532793654133597783521259004089249065014051752547550219383742",
+        "weak_cp_coexists_with_tree_theta_zero": true
+      },
+      "general_3x3_hermitian_with_nonzero_b13": {
+        "det_Hu_re_85dps": "-0.000007131828429485958406652570592387185931080583489871563658459588304790866481211322938825",
+        "det_Hu_im_abs": "4.0087377243557e-122",
+        "det_Hd_re_85dps": "-0.00001742096299563629676664937033673364177536151410177267909893317300876049855340719353875",
+        "det_Hd_im_abs": "5.1338315668046e-122",
+        "det_HuHd_re_85dps": "0.0000000001242433191613018076443835663169477947594539377804051645348271774054351569068552673845",
+        "det_HuHd_im_abs": "3.3222465634883e-127"
+      },
+      "nnn_k13_leakage_law_certification": {
+        "im_det_perturbed_85dps": "-0.00000006959779764585967499971506292578450218526318220131359005477077703373264084588909921674",
+        "minus_2_P_nnn_85dps": "-0.00000006959779764585967499971506292578450218526318220131359005477077703373264084588909921674",
+        "residual_mp": "3.781828041845e-122",
+        "residual_flint": "0.0"
+      },
+      "max_identity_residual": "5.1338315668046e-122",
+      "max_flint_vs_mpmath_diff": "2.1299441416083e-114"
+    },
+    "pillar2_ellis_gaillard_12power_and_n2edm_margin": {
+      "theorem5_brackets_satisfied_by_q0_hierarchy": true,
+      "q0_substrate_dimensionless_arm": {
+        "r_mu_to_MW": "1.7454240966531e-5",
+        "r_mc_to_MW": "0.0091372330150336",
+        "r_mt_to_MW": "2.2199571655028",
+        "r_md_to_MW": "8.3489027171019e-5",
+        "r_ms_to_MW": "0.00095511633214415",
+        "r_mb_to_MW": "0.043706208532522",
+        "J_CP_substrate": "2.7829675723673e-5",
+        "GIM_12power_85dps": "0.0000000000000000001863167363309390738551440526319471583327892854666942171045997334010863563931993960875",
+        "loop3_prefactor_85dps": "0.0000000006187422056503463504917387741985770897111196322596365526057656509772835299328539622152",
+        "delta_theta_EG_3loop_85dps": "1.152820283869792617861474640082558752550047950852471731210992188302759930058379200352e-28"
+      },
+      "theorem5_worst_case_algebraic_ceiling": {
+        "exact_rational_ceiling_81_over_denom_85dps": "0.00000000000000007111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "corner_GIM_12power_85dps": "0.00000000000000007106093049695681128280134652025310276987654320987654320987654320987654320987654320988",
+        "strictly_below_1e_minus16": true,
+        "delta_theta_EG_ceiling_85dps": "0.00000000000000000000000004399944573513574047941253505412103749056850718290748818529889073616238435078072620197",
+        "suppression_factor_below_theta_1e_minus12": "22727559024714.0"
+      },
+      "max_flint_vs_mpmath_diff": "1.234595309805e-127"
+    },
+    "pillar3_n12_n34_colour_electroweak_and_alphas_bridge": {
+      "colour_junction_and_type_b_scale_bridge": {
+        "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "qDim3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "Lam0_over_mp_85dps": "0.3285468213708231832971637967618413637410376329334292442072333621952432446459286944496",
+        "LamTypeB_over_mp_85dps": "0.348877482768689592899149961532866192191507119063496075895552559476452691541420226655",
+        "LamTypeB_over_Lam0_85dps": "1.061880560320258473113686758630269716458975560628500850979648949555588939947550066239",
+        "lift_diff_over_mp_85dps": "0.02033066139786640960198616477102482845046948613006683168831919728120944689549153220545",
+        "strict_lift_Lam0_lt_LamTypeB": true
+      },
+      "three_threshold_beta_cascade_at_q0_powers": {
+        "L_c_over_ln_q0": 4,
+        "L_b_over_ln_q0": 15,
+        "L_Z_over_ln_q0": 44,
+        "bracket_lower_23_dL_85dps": "105.592808963353746463697155332749265818389212198932114889872606059425313146745369551",
+        "cascade_sum_85dps": "109.5577563354954879317015939717260169064314948704335184134053718996013624546271126764",
+        "bracket_upper_27_dL_85dps": "123.9567757395891806312966606080100076998482056248333522620243636349775415200923903425",
+        "strict_bracketing_holds": true
+      },
+      "nc_discrimination_nf5_1loop": {
+        "a_Nc4_85dps": "0.1077466743494621690436375089612707555687337051713743981302940680031028889069658787707",
+        "a_Nc3_85dps": "0.1514721770112159323976664878269611863514205453124634651946157833294265275097106526255",
+        "a_Nc2_85dps": "0.2549254082546729246668269794618897103558509248295434516131248902108283073488473139109",
+        "strict_ordering_0_lt_a4_lt_a3_lt_a2_lt_aIR": true
+      },
+      "non_circular_2loop_alphas_at_q0_power44_scale": {
+        "selected": "none",
+        "arm_bare_Lam0_2loop_alphas_85dps": "0.123508823515884148739754715287589718900552950707446356441223371610545740139112083703",
+        "arm_TypeB_LamB_2loop_alphas_85dps": "0.1246954265476021499819057635207337035317186936145118156006641493647679893563542319262",
+        "strict_ordering_Lam0_lt_TypeB": true,
+        "continuum_rg_premise_status": "explicit §3b-cond (StrongCpAndAlphaSContinuumBridgePremise, 0 global instances, fake_retirements = 0)"
+      },
+      "max_identity_residual": "1.624282775882e-114",
+      "max_flint_vs_mpmath_diff": "4.9706285264714e-108"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: external experimental datasets carry full published provenance and NEVER enter QOU calculations or pass/fail gates.",
+      "benchmarks": {
+        "neutron_edm_current_bound": {
+          "observable": "|d_n| (90% C.L.)",
+          "upper_bound": "1.8e-26",
+          "unit": "e cm",
+          "citation": "Abel et al. (nEDM Collaboration at PSI), PRL 124, 081803 (2020); PDG 2024",
+          "doi": "10.1103/PhysRevLett.124.081803"
+        },
+        "neutron_edm_n2edm_projected_sensitivity": {
+          "observable": "n2EDM target sensitivity",
+          "value": "5e-28",
+          "unit": "e cm",
+          "citation": "Ayres et al. (n2EDM Collaboration at PSI), Eur. Phys. J. C 81, 512 (2021)",
+          "doi": "10.1140/epjc/s10052-021-09298-z"
+        },
+        "alpha_s_MZ_world_average": {
+          "observable": "alpha_s(M_Z) MS-bar",
+          "value": "0.1180",
+          "uncertainty": "0.0009",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001)",
+          "doi": "10.1103/PhysRevD.110.030001"
+        },
+        "ckm_jarlskog_invariant": {
+          "observable": "J_CKM",
+          "value": "3.12e-5",
+          "uncertainty": "+0.13e-5 / -0.12e-5",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001)",
+          "doi": "10.1103/PhysRevD.110.030001"
+        },
+        "proton_electron_mass_ratio": {
+          "observable": "m_p / m_e",
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (Rev. Mod. Phys. 97, 025002)",
+          "doi": "10.1103/RevModPhys.97.025002"
+        }
+      }
+    },
+    "summary": {
+      "all_passed": true,
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "max_identity_residual": "1.624282775882e-114",
+      "max_flint_vs_mpmath_diff": "4.9706285264714e-108",
+      "elapsed_ms": 177
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Proton-pinned canonical substrate deformation parameter q_0 = q_at(115).",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

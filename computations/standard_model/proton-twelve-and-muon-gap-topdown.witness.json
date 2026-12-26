@@ -1,0 +1,242 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:55:29.537588+00:00",
+  "commitSha": "582057042932c06b7932611ec89c81c1def2eb0c",
+  "assertions": [
+    {
+      "name": "sympy_all_six_proton12_and_muon_gap_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring certification matching ProtonTwelveAndMuonGapTopDownBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "3.9025258052766725448e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual 120-dps python-flint (flint.arb) vs 115-dps mpmath cross-check across all 5 patches and dual-anchor bridge"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e95",
+      "computed": "1.9841509475434120785e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous python-flint Arb ball error radii across all proton-12 and muon-gap quantities"
+    },
+    {
+      "name": "fbor_palindromic_monotonicity_and_elasticity_amplification_all_patches",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonTwelveAndMuonGapTopDownBridge Theorems 1-3 across 5 patches (E_F < 0, E_p < E_mu < 0)"
+    },
+    {
+      "name": "dual_anchor_cstar_amplification_and_frob_exclusion_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonTwelveAndMuonGapTopDownBridge Theorems 4-5 (12 - c*(q_mu) > R_p*delta_mu and 4 h^4 [3]_q > 50x deficit)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 202,
+  "computation": "proton-twelve-and-muon-gap-topdown",
+  "scriptFile": "proton_twelve_and_muon_gap_topdown_probe.py",
+  "scriptHash": "086c08e1875a",
+  "scriptCommitSha": "582057042932c06b7932611ec89c81c1def2eb0c",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton_twelve_and_muon_gap_topdown_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton_twelve_and_muon_gap_topdown_probe.py"
+  },
+  "description": "Dual 120-dps FLINT + 115-dps mpmath + exact SymPy certification of ProtonTwelveAndMuonGapTopDownBridge.lean: F_Bor(q) palindromic factorization, global 19-term positive derivative certificate (E_F < 0, E_p < E_mu < 0), dual-anchor c*(q_mu) amplification of the +211.206 ppb muon-proton gap, and O(h^4)/O(h^2) q-deformed offset exclusion no-go.",
+  "data": {
+    "lean_companion": "QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "working_dps_mpmath": 115,
+      "working_dps_flint": 120,
+      "output_dps": 85,
+      "sympy_defects": {
+        "borromean_f5_factorization_and_palindromic_num": 0,
+        "fbor_quotient_rule_derivative_and_classical_EF_minus3": 0,
+        "fbor_19term_all_positive_shifted_certificate": 0,
+        "frobenius_pure_braid_selection_12_0_0": 0,
+        "exact_proton_muon_elasticity_amplification_identity": 0,
+        "exact_q_window_h_lower_bound_polynomial": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "3.9025258052766725448e-110",
+      "global_max_flint_arb_radius": "1.9841509475434120785e-110"
+    },
+    "proton_twelve_topdown_summary": {
+      "verdict": "UNIFIED_FIVE_WAY_STRUCTURAL_12_WITH_ZERO_VOLUME_BRIDGE_PREMISE_ISOLATED",
+      "five_structural_readings_of_12": [
+        "2 * F_Bor(1) = 2 * [3]_1! * |tr_M(beta_Bor, 1)| = 12 (classical q -> 1 Borromean residue)",
+        "2 * |S_3| = 2 * (-theta_{A_2}(1)) = 2 * s_{(1^3)}(1) = 2 * <C_Frob, V^3>_F|_{h=0} = 12 (Kuperberg A_2 theta web + H_3(q) Frobenius pure-braid selection (12, 0, 0) on (V^3, V^2, Delta_3))",
+        "dim(su(3)) + dim(su(2)) + dim(u(1)) = 8 + 3 + 1 = 12 (SM gauge Lie algebra dimension)",
+        "12 FCC nearest-neighbor / kissing coordination count (N47 d_FCC lattice)",
+        "4 * F_e(1) = 4 * 3 = 12 (ProtonTwelveOrigin electron-word reading)"
+      ],
+      "exact_fbor_palindromic_form": "F_Bor(q) = (-q^16 + 2 q^14 + 5 q^10 + 5 q^6 + 2 q^2 - 1) / (q^10 (q^2 + 1)), with |tr_M(beta_Bor, q)| = 1 - h^4 w_1 (F5 triplet probability weight)",
+      "global_monotonicity_certificate": "-q^{-10} q (N' D - N D') = 2(2 q^18 + q^16 - 4 q^14 + 5 q^12 + 15 q^8 + 10 q^6 + 10 q^4 + 2 q^2 - 5) has 19 strictly positive coefficients in t = q - 1, proving E_F(q) < 0 and E_p < E_mu < 0 globally for all q > 1 with h^2 <= 1",
+      "honest_remaining_obligation": "Per ProtonConstantNoGo, R_p(0; c) = -c proves no homogeneous function of Vol(4_1) alone supplies c = 12; deriving why classical -2*theta_{A_2}(1) = 2*<C_Frob, V^3>_F|_{h=0} = 12 enters additively as the zero-volume counterterm multiplying m_e remains isolated in ProtonTwelveZeroVolumeAndMuonGapPremise (fake_retirements = 0)."
+    },
+    "dual_anchor_muon_proton_gap_audit": {
+      "verdict": "GAP_LOCALIZED_TO_FIGURE_EIGHT_MUON_READOUT_ALL_Q_DEFORMED_12_EXCLUDED",
+      "q_p_proton_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q_mu_muon_anchor_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+      "delta_q_mu_minus_p_ppb_85dps": "11.61406034261978578800469246710268908675002436695433872904412444666828911644296950558",
+      "muon_proton_gap_delta_mu_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527667254258",
+      "c_star_at_q_mu_85dps": "11.99955223541989846348076812489695041929299019307778030901541818716658819669425313311",
+      "deficit_12_minus_c_star_mu_85dps": "0.0004477645801015365192318751030495807070098069222196909845818128334118033057468668886447",
+      "deficit_12_minus_c_star_mu_ppb_85dps": "37313.71500846137660265625858746505891748391018497424871515106945098360881223890738706",
+      "offset_sensitivity_Rp_over_12_85dps": "153.0127227855",
+      "frobenius_4h4q3_over_muon_deficit_ratio_85dps": "51.93967793269820265794967073251308452551705612444039046267590346808209982442960222148",
+      "alpha_vs_muon_cstar_interpretation": "Upstream Form-C c*(q_alpha) = 11.999999864 +/- 8.65e-7 sits 11.3 ppb (0.157 sigma) from exact integer 12 (statistically indistinguishable from 12), whereas c*(q_mu) = 11.999552235 sits 37,314 ppb (9.49 sigma) below 12 (> 3,290x farther from 12). Every O(h^4) Frobenius (51.9x too large) and O(h^2) Kuperberg q-deformation is algebraically excluded, localizing the +211.206 ppb tension exclusively to the figure-eight muon readout."
+    },
+    "five_patch_sweep": [
+      {
+        "patch": "patch_101_100",
+        "q_85dps": "1.01",
+        "h_85dps": "0.01990099009900990099009900990099009900990099009900990099009900990099009900990099009901",
+        "F_Bor_85dps": "5.82459733779749647519511886743074127506165211008583707106144499177217593843188236259",
+        "R_mu_Vol_over_hb2_85dps": "20706.83865396975325768257451230876287378234525223317635674081275645614171062069453963",
+        "R_p_offset12_85dps": "241205.9945962290402844398323631059743822072327751656223374909620580752682063433563058",
+        "E_mu_85dps": "-200.0",
+        "E_F_Bor_85dps": "-2.96356482852470431960069516847974565748417644192410288409672607605399975988645197369",
+        "E_p_85dps": "-202.9736622673633175515080167267494385413371862337991886568227841696109747571682775773",
+        "elasticity_amplification_Ep_over_Emu_85dps": "1.014868311336816587757540083633747192706685931168995943284113920848054873785841387887",
+        "q_deformed_offset_candidates": {
+          "C_exact_classical_12": "12",
+          "C_frobenius_regular_12_minus_4h4q3_85dps": "11.99999811748991780218562539852534983484",
+          "frobenius_shift_4h4q3_85dps": "0.000001882510082197814374601474650165155824174",
+          "C_schur_sign_2_s111_85dps": "11.64919604606736214693005624970476179272",
+          "C_kuperberg_2_abs_thetaA2_85dps": "12.00217833545924928734418388412706577981"
+        }
+      },
+      {
+        "patch": "patch_105_100",
+        "q_85dps": "1.05",
+        "h_85dps": "0.09761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+        "F_Bor_85dps": "5.205324472699655154697742941957606346984275367104434768087744318805892748875223868971",
+        "R_mu_Vol_over_hb2_85dps": "895.1784968533144972687006528701268922005699692417244165594253921769589740597712275244",
+        "R_p_offset12_85dps": "9307.389074210098393286286831991666795146917528238377283131735127496290178959385827143",
+        "E_mu_85dps": "-40.0",
+        "E_F_Bor_85dps": "-2.826942675650238028989893028718860684985703863138967354776815557232498115689175567147",
+        "E_p_85dps": "-42.88215937584512255588921010740776297245572120078623206653043650317017093397988928791",
+        "elasticity_amplification_Ep_over_Emu_85dps": "1.072053984396128063897230252685194074311393030019655801663260912579254273349497232198",
+        "q_deformed_offset_candidates": {
+          "C_exact_classical_12": "12",
+          "C_frobenius_regular_12_minus_4h4q3_85dps": "11.99890680695947456338849695674122885889",
+          "frobenius_shift_4h4q3_85dps": "0.001093193040525436611503043258771141112934",
+          "C_schur_sign_2_s111_85dps": "10.41135860627298277836303218143677035365",
+          "C_kuperberg_2_abs_thetaA2_85dps": "12.05244900658676168880250512903574128064"
+        }
+      },
+      {
+        "patch": "patch_qp_proton_anchor",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "h_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "F_Bor_85dps": "4.469138735767522529389075130852511127991974097486470320951517180499280070923716380439",
+        "R_mu_Vol_over_hb2_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "R_p_offset12_85dps": "1836.152673426",
+        "E_mu_85dps": "-18.1853589123004907822079407113147651274302927373358045295998106016987145339497252751",
+        "E_F_Bor_85dps": "-2.675293693735074180674569049360110649493720772950474654532141515908882381119658400031",
+        "E_p_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+        "elasticity_amplification_Ep_over_Emu_85dps": "1.154609348386115601364862961828995224643571301685988247253067477368226498843615131658",
+        "q_deformed_offset_candidates": {
+          "C_exact_classical_12": "12",
+          "C_frobenius_regular_12_minus_4h4q3_85dps": "11.97674325191985634691279747207486680036",
+          "frobenius_shift_4h4q3_85dps": "0.02325674808014365308720252792513319964344",
+          "C_schur_sign_2_s111_85dps": "8.951147755480134892057381212728862268849",
+          "C_kuperberg_2_abs_thetaA2_85dps": "12.24115855583012692302612153437638611851"
+        }
+      },
+      {
+        "patch": "patch_qmu_muon_anchor",
+        "q_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+        "h_85dps": "0.2090603221503167466308002615019198859801371692258791137037392757061476918164009989203",
+        "F_Bor_85dps": "4.469138596906816352988651020326186977658960336746748490330754723115874164477679470356",
+        "R_mu_Vol_over_hb2_85dps": "206.7682827",
+        "R_p_offset12_85dps": "1836.152225661419898463480768124896950419292990193077780309015418187166588196694253133",
+        "E_mu_85dps": "-18.18535678066773920166281796425554775196852192526488062865763036549130284691243665715",
+        "E_F_Bor_85dps": "-2.675293670707580928821484540062604933968223181700104847302715833592144080599885643311",
+        "E_p_85dps": "-20.99698326840323871908060770187518799509432147943322443691399429353783616945990654964",
+        "elasticity_amplification_Ep_over_Emu_85dps": "1.154609366296538548450592724240631021182695314379350224507994644137125334986429342629",
+        "q_deformed_offset_candidates": {
+          "C_exact_classical_12": "12",
+          "C_frobenius_regular_12_minus_4h4q3_85dps": "11.97674324145294963654625492241025307875",
+          "frobenius_shift_4h4q3_85dps": "0.0232567585470503634537450775897469212454",
+          "C_schur_sign_2_s111_85dps": "8.951147483128430981924642142093900883906",
+          "C_kuperberg_2_abs_thetaA2_85dps": "12.24115860988370831319716911596245261283"
+        }
+      },
+      {
+        "patch": "patch_115_100",
+        "q_85dps": "1.15",
+        "h_85dps": "0.2804347826086956521739130434782608695652173913043478260869565217391304347826086956522",
+        "F_Bor_85dps": "4.069036298777453144892987045377013023113041615299132558747981657569338809785249986722",
+        "R_mu_Vol_over_hb2_85dps": "119.3120243979348372524924780469380513918119208185619088838337194410711255423580194912",
+        "R_p_offset12_85dps": "958.9699163116359152216754452381991983945533243912357723291347409889861410827547758963",
+        "E_mu_85dps": "-13.33333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "E_F_Bor_85dps": "-2.628748832096330255910271643848317642783933582417115390426730829116428435135521387462",
+        "E_p_85dps": "-16.16182251465966977489326325672041563607323395699256483544699075774687449513504473583",
+        "elasticity_amplification_Ep_over_Emu_85dps": "1.212136688599475233116994744254031172705492546774442362658524306831015587135128355187",
+        "q_deformed_offset_candidates": {
+          "C_exact_classical_12": "12",
+          "C_frobenius_regular_12_minus_4h4q3_85dps": "11.92383649340873642809683805796579503772",
+          "frobenius_shift_4h4q3_85dps": "0.07616350659126357190316194203420496228452",
+          "C_schur_sign_2_s111_85dps": "8.176242843382390874148092561527427987412",
+          "C_kuperberg_2_abs_thetaA2_85dps": "12.43504333442919372071998027451302704036"
+        }
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure Stage-T2 algebraic and dual-engine audit with zero measured constants in any derivation or pass/fail assertion; substrate anchor values q_p and q_mu are loaded via qou_substrate.constants strictly for diagnostic evaluation.",
+      "sources": {
+        "CODATA_2022_NIST_mass_ratios": {
+          "citation": "CODATA 2022 (E. Tiesinga et al., NIST / Rev. Mod. Phys. 97, 025002, 2025): m_p/m_e and m_mu/m_e underlying qou_substrate.constants (q_at, q_muon_at)",
+          "role": "Substrate anchor evaluations q_p and q_mu for diagnostic dual-anchor sensitivity audit; zero measured literals enter any derivation or pass/fail assertion"
+        },
+        "CODATA_2022_PDG_2024_alpha": {
+          "citation": "CODATA 2022 & Particle Data Group (PDG 2024, Phys. Rev. D 110, 030001): fine-structure constant alpha^-1 reference for upstream c*(alpha) = 11.999999864 +/- 8.65e-7 (0.157 sigma from exact 12)",
+          "role": "Upstream triangulation context only (not imported into any derivation or assertion)"
+        },
+        "Kuperberg_1996_and_DGLZ_2009": {
+          "citation": "G. Kuperberg, Spiders for rank 2 Lie algebras, Commun. Math. Phys. 180 (1996) 109; T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363",
+          "role": "Exact A_2 theta web and figure-eight knot volume/asymptotics mathematical references"
+        }
+      }
+    }
+  }
+}

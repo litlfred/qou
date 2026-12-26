@@ -219,7 +219,6 @@ theorem normaliser_eq (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUn
         * QBeta.WenzlWeight.schurPrincipal d (q ^ 2) (partitionShape lam)) / Z = 1 := by
     rw [Finset.sum_div]; rw [← h1]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  field_simp at h2
-  exact h2.symm
+  exact ((div_eq_one_iff_eq hZ).1 h2).symm
 
 end QOU.SchurWeyl.JimboGL

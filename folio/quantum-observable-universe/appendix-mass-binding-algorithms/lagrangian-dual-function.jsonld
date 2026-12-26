@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lagrangian-dual-function",
+  "kind": "proposition",
+  "title": "The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lagrangian-dual-function"
+  ],
+  "cites": [
+    "references/rockafellar1970",
+    "references/boyd-vandenberghe-2004"
+  ],
+  "tags": [
+    "lagrangian-dual",
+    "supergradient",
+    "concavity",
+    "ordered-ring"
+  ],
+  "leanRef": "qou:QOU.Optimization.LagrangianCollisionFlow.step_shrinks_distance",
+  "text": "lagrangian-dual-function.md",
+  "provenance": "authored"
+}

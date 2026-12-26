@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
 /-!
-# Active Root `N28` Inhomogeneous Linearized Graviton Dispersion, Tensor Speed `c_T` vs GW170817 & Polarization Modes on `R_t × SU_q(2)`
+# Active Root `N28` Inhomogeneous Linearized Graviton Dispersion, Tensor Speed `c_T` & Polarization Modes on `R_t × SU_q(2)`
 
 Pure Stage-`T2` ring-first formalization (`[CommRing R]` and `[CommRing K] [LinearOrder K]
 [IsStrictOrderedRing K]`, `0 sorry`, `0` custom axioms, `0 [Field]`, `0 ℝ/ℂ/ℚ`, `0 Matrix`,
@@ -52,20 +52,21 @@ product `R_t × SU_q(2)` (`∇_Pal`, `∇_HS`, `∇_BM` connections with Woronow
    - Proves permanent non-tachyonic subluminal group velocity (`0 < c_g² < 1`, `0 < k_Pal < 1`)
      for ALL `H > 0` on `∇_Pal`, whereas `∇_BM` flips tachyonic before `H = 1/2` (`k_BM(1/2) < 0`)
      and `∇_HS` flips tachyonic at `H = 2` (`k_HS(2) < 0`).
-4. **§4. Proton-Patch Bare-`K_V` GW170817 Falsification (`proton_patch_bare_pivotal_gw170817_exclusion`):**
-   - On `1109/1000 ≤ q ≤ 1110/1000`, proves `42/1000 < H < 44/1000` (`0.042 < H < 0.044`), forcing
-     unscreened macroscopic `K_V` speed shift `150 * (c_T - 1) > 1` (`c_T - 1 > 6.66×10⁻³`,
-     exceeding GW170817 `|c_T - 1| < 3×10⁻¹⁵` by `> 2.2 × 10¹²×`)!
-5. **§5. `N64` `A₄*` Lattice UV Dispersion Envelope & Macroscopic Scale-Suppression Closure
-   (`a4_star_uv_dispersion_envelope_and_gw170817_closure`):**
+4. **§4. Bare-`K_V` tensor speed (`bare_pivotal_tensor_speed_exceeds_one`):**
+   - For every `q > 1`, `H > 0` and the unscreened `K_V` speed is `c_T > 1`; the shift `c_T - 1`
+     exceeds `ε ≥ 0` exactly when `3 ε (ε + 2) < H`.
+5. **§5. `N64` `A₄*` Lattice UV Dispersion Envelope & Scale Suppression
+   (`a4_star_uv_dispersion_envelope_and_scale_suppression`):**
    - From `N64`'s universal sharp `A₄*` quartic bounds `7 S₂² ≤ 30 I₄` and `20 I₄ ≤ 13 S₂²` on `W₄`,
      proves the exact subluminal UV speed envelope `-13/120 (ak)² ≤ δc²_{A₄*} ≤ -7/180 (ak)²`
-     (exact directional spread `5/72 (ak)²`), and proves for ANY microscopic scale with `10²¹ a ≤ λ`
-     (both nuclear `N47` `a = λ̄_π/2` and Planck `a = ℓ_Pl` at GW170817 `λ ~ 3×10⁶ m`) that
-     `10⁴² (-δc²_{A₄*}) < 6` and `10⁴⁵ H_eff < 44` (`> 27` orders of magnitude below GW170817!).
+     (exact directional spread `5/72 (ak)²`), and for every scale ratio `N a ≤ λ` the bounds
+     `120 N² (-δc²) ≤ 13 κ²` (with `k λ ≤ κ`) and `N² H_eff ≤ H₀`.
 6. **§6. Concrete `ℤ` Non-Vacuity Witnesses (`nonvacuity_witnesses_int`), Honest `§3b-cond`
    Continuum-Soldering Premise (`N28InhomogeneousGravitonSolderingPremise`, ZERO global instances)
    & Unified Capstone (`n28_linearized_graviton_dispersion_and_ct_capstone`).**
+
+**Evaluation at the input `q₀` (no Lean).** `H` is about 0.0437, so `c_T - 1` is about 0.0073. The GW170817 bound
+is `|c_T - 1| < 3×10⁻¹⁵`, so unscreened macroscopic weighting is excluded.
 
 Honest scope note (`fake_retirements = 0`): `N28` remains honestly OPEN — continuum macroscopic
 soldering onto the central-metric Lichnerowicz operator (eliminating bare macroscopic `O(H₀)`
@@ -521,114 +522,57 @@ theorem woronowicz_isotropic_lichnerowicz_dispersion_hierarchy
 
 end LichnerowiczDispersion
 
-/-! ## §4. Proton-Patch Bare-`K_V` GW170817 Exclusion Theorem -/
+/-! ## §4. Tensor Speed of the Unscreened `K_V` Weighting -/
 
-section ProtonPatchGW170817Exclusion
+section BarePivotalTensorSpeed
 
-/-- **Theorem 4 (Proton-Patch Bare-`K_V` Macroscopic GW170817 Falsification):**
-Over ANY strictly ordered commutative ring `K` on the proton-pinned bracket
-`1109/1000 ≤ q ≤ 1110/1000` (`q * qi = 1`, `H = (q - qi)²`):
-1. `42/1000 < H < 44/1000` (exact cleared `42 < 1000 H < 44`).
-2. For the isotropic pivotal-trace speed `3 * c_T² = 3 + H` (`c_T > 0`):
-   `150 * (c_T - 1) > 1` (`c_T - 1 > 6.66×10⁻³`), which exceeds the LIGO–Virgo–Fermi GW170817
-   constraint `|c_T - 1| < 3 × 10⁻¹⁵` by strictly more than `2.2 × 10¹²×`
-   (cleared: `10¹⁵ * (c_T - 1) > 2200000000000 * 3`)!
-3. The bare double-pivotal `h_+ / h_×` birefringence excess `H/2` exceeds `21/1000` on axes 1 & 3
-   and `H(H + 4)/2 > 84/1000` on axis 2 — proving unconditionally that unscreened macroscopic
-   `K_V` weighting is ruled out by GW170817 by `> 12` orders of magnitude. -/
-theorem proton_patch_bare_pivotal_gw170817_exclusion
+/-- **Theorem 4 (The Unscreened `K_V` Tensor Speed Exceeds One):**
+Over ANY strictly ordered commutative ring `K`, for every `q > 1` with `q * qi = 1` and
+`H = (q - qi)²`, let `c_T > 0` be the isotropic pivotal-trace speed `3 * c_T² = 3 + H`. Then:
+1. `0 < H` and `1 < c_T`;
+2. for every `ε ≥ 0`, `ε < c_T - 1` exactly when `3 * ε * (ε + 2) < H`.
+So a bound `c_T - 1 ≤ ε` from observation excludes the unscreened weighting exactly when
+`3 ε (ε + 2) < H`. The comparison with a measured `ε` is an evaluation, not part of the theorem. -/
+theorem bare_pivotal_tensor_speed_exceeds_one
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (q qi H cT : K)
-    (hq : q * qi = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1110)
+    (hq : q * qi = 1) (hq1 : 1 < q)
     (hH : H = (q - qi) ^ 2)
     (hcT_pos : 0 < cT)
     (hcT_sq : 3 * cT ^ 2 = 3 + H) :
-    (42 < 1000 * H ∧ 1000 * H < 44) ∧
-    (1 < 150 * (cT - 1)) ∧
-    (2200000000000 * 3 < 10 ^ 15 * (cT - 1)) ∧
-    (21 < 500 * H ∧ 84 < 500 * (H * (H + 4))) := by
-  have hq_pos : 0 < q := by linarith
+    0 < H ∧ 1 < cT ∧ ∀ ε : K, 0 ≤ ε → (ε < cT - 1 ↔ 3 * ε * (ε + 2) < H) := by
+  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hqi_pos : 0 < qi := by
     apply pos_of_mul_pos_left hq_pos
     rw [hq]; exact zero_lt_one
-  -- Lower bound on `q - qi`: `207 / 1000 < q - qi`
-  have hh_lo : 207 < 1000 * (q - qi) := by
-    have hqi_ub : 1109 * qi ≤ 1000 := by
-      have h1 : 1109 * qi ≤ (1000 * q) * qi := mul_le_mul_of_nonneg_right hq_lo (le_of_lt hqi_pos)
-      have h2 : (1000 * q) * qi = 1000 := by linear_combination 1000 * hq
+  have hqi_lt : qi < 1 := by
+    have h := mul_lt_mul_of_pos_right hq1 hqi_pos
+    rwa [hq, one_mul] at h
+  have hH_pos : 0 < H := by rw [hH]; exact sq_pos_ring (by linarith)
+  have hiff : ∀ ε : K, 0 ≤ ε → (ε < cT - 1 ↔ 3 * ε * (ε + 2) < H) := by
+    intro ε hε
+    have hsum : 0 < 3 * (cT + 1 + ε) := by linarith
+    have hid : 3 * (cT + 1 + ε) * (cT - 1 - ε) = H - 3 * ε * (ε + 2) := by
+      linear_combination hcT_sq
+    constructor
+    · intro h
+      have := mul_pos hsum (show 0 < cT - 1 - ε by linarith)
       linarith
-    -- 1109 * 1000 * (q - qi) = 1109 * (1000 q) - 1000 * (1109 qi) ≥ 1109^2 - 1000^2 = 229881 > 207 * 1109 = 229563
-    have hbig : 229881 ≤ 1109 * (1000 * (q - qi)) := by
-      have h1 : 1109 * 1109 ≤ 1109 * (1000 * q) := by linarith
-      have h2 : 1000 * (1109 * qi) ≤ 1000 * 1000 := by linarith
+    · intro h
+      have h0 : 0 < cT - 1 - ε :=
+        pos_of_mul_pos_left hsum (by rw [hid]; linarith)
       linarith
-    linarith
-  -- Upper bound on `q - qi`: `10000 * (q - qi) < 2092` (`2092 * 1110 = 2322120 > 2321000`, `2092² = 4376464 < 4400000`)
-  have hh_hi : 10000 * (q - qi) < 2092 := by
-    have hqi_lb : 1000 ≤ 1110 * qi := by
-      have h1 : (1000 * q) * qi ≤ 1110 * qi := mul_le_mul_of_nonneg_right hq_hi (le_of_lt hqi_pos)
-      have h2 : (1000 * q) * qi = 1000 := by linear_combination 1000 * hq
-      linarith
-    have hbig : 1110 * (10000 * (q - qi)) ≤ 2321000 := by
-      have h1 : 1110 * (10000 * q) ≤ 1110 * 11100 := by linarith
-      have h2 : 10000 * 1000 ≤ 10000 * (1110 * qi) := by linarith
-      linarith
-    linarith
-  have hH_lo : 42 < 1000 * H := by
-    have hsq : (207 : K) * 207 < (1000 * (q - qi)) * (1000 * (q - qi)) :=
-      mul_lt_mul hh_lo (le_of_lt hh_lo) (by norm_num) (by linarith)
-    have heq : (1000 * (q - qi)) * (1000 * (q - qi)) = 1000000 * H := by
-      rw [hH]; ring
-    linarith
-  have hH_hi : 1000 * H < 44 := by
-    have hsq2 : (10000 * (q - qi)) * (10000 * (q - qi)) < (2092 : K) * 2092 :=
-      mul_lt_mul hh_hi (le_of_lt hh_hi) (by linarith) (by norm_num)
-    have heq2 : (10000 * (q - qi)) * (10000 * (q - qi)) = 100000000 * H := by
-      rw [hH]; ring
-    linarith
-  have hcT_gt1 : 1 < cT := by
-    have hpos : 0 < 3 * (cT + 1) * (cT - 1) := by
-      have heq : 3 * (cT + 1) * (cT - 1) = H := by linear_combination hcT_sq
-      rw [heq]; linarith
-    have hc1 : 0 < 3 * (cT + 1) := by linarith
-    exact lt_of_mul_pos_sub hc1 hpos
-  have hcT_lt : 10 * cT < 11 := by
-    have hsq_lt : (10 * cT) ^ 2 < (11 : K) ^ 2 := by
-      have h3 : 3 * (10 * cT) ^ 2 = 300 + 100 * H := by linear_combination 100 * hcT_sq
-      have h121 : (11 : K) ^ 2 = 121 := by norm_num
-      linarith
-    have hfac : 0 < (11 + 10 * cT) * (11 - 10 * cT) := by
-      have heq : (11 + 10 * cT) * (11 - 10 * cT) = (11 : K) ^ 2 - (10 * cT) ^ 2 := by ring
-      linarith
-    have hpos_sum : 0 < 11 + 10 * cT := by linarith
-    exact lt_of_mul_pos_sub hpos_sum hfac
-  have hcT_gap : 1 < 150 * (cT - 1) := by
-    have hdiff_pos : 0 < cT - 1 := by linarith
-    have hprod_ub : 10 * (cT + 1) * (cT - 1) < 21 * (cT - 1) := by
-      have h10 : 10 * (cT + 1) < 21 := by linarith
-      exact mul_lt_mul_of_pos_right h10 hdiff_pos
-    have hprod_eq : 30 * (cT + 1) * (cT - 1) = 10 * H := by linear_combination 10 * hcT_sq
-    linarith
-  have hgw : 2200000000000 * 3 < (10 : K) ^ 15 * (cT - 1) := by
-    have h150 : (10 : K) ^ 15 * 1 < (10 : K) ^ 15 * (150 * (cT - 1)) :=
-      mul_lt_mul_of_pos_left hcT_gap (by norm_num)
-    have hassoc : (10 : K) ^ 15 * (150 * (cT - 1)) = 150 * ((10 : K) ^ 15 * (cT - 1)) := by ring
-    linarith
-  have hH_pos : 0 < H := by linarith
-  have hH_sq_pos : 0 < H ^ 2 := sq_pos_ring hH_pos
-  have hbiref2 : 84 < 500 * (H * (H + 4)) := by
-    have heq : 500 * (H * (H + 4)) = 500 * H ^ 2 + 2000 * H := by ring
-    linarith
-  exact ⟨⟨hH_lo, hH_hi⟩, hcT_gap, hgw, by linarith, hbiref2⟩
+  refine ⟨hH_pos, ?_, hiff⟩
+  have h := (hiff 0 le_rfl).2 (by linarith)
+  linarith
 
-end ProtonPatchGW170817Exclusion
+end BarePivotalTensorSpeed
 
 /-! ## §5. `N64` `A₄*` Lattice UV Dispersion Envelope & Macroscopic Scale-Suppression Closure -/
 
 section A4StarUVDispersionAndScaleSuppression
 
-/-- **Theorem 5 (`N64` `A₄*` Lattice UV Graviton Dispersion Envelope & Macroscopic GW170817 Closure):**
+/-- **Theorem 5 (`N64` `A₄*` Lattice UV Graviton Dispersion Envelope & Scale Suppression):**
 Over ANY strictly ordered commutative ring `K`:
 1. Given `N64`'s universal sharp `A₄*` quartic Casimir bounds `7 S₂² ≤ 30 I₄` and `20 I₄ ≤ 13 S₂²`
    on `W₄ = {∑_{i=1}^5 k_i = 0}` (`S₂ = ‖k‖² > 0`), the leading `O(a² k²)` discrete `A₄*` tensor
@@ -636,28 +580,27 @@ Over ANY strictly ordered commutative ring `K`:
    satisfies the exact universal rational envelope:
    `-13 a² S₂ ≤ 120 δc²` and `180 δc² ≤ -7 a² S₂` (i.e. `δc² ∈ [-13/120, -7/180] (ak)²`, exact
    directional spread `5/72 (ak)²`).
-2. For ANY microscopic spacing `a > 0` and GW wavelength `λ > 0` obeying `10²¹ a ≤ λ` (satisfied by
-   BOTH nuclear `N47` `a = λ̄_π/2` and Planck `a = ℓ_Pl` at GW170817 `λ ~ 3×10⁶ m`) with wavenumber
-   `k > 0`, `k λ ≤ 7` (`2π < 7`), `S₂ = k²`:
-   - `10⁴² (-δc²) < 6` (`|δc²| < 6 × 10⁻⁴²`, clearing GW170817 `3 × 10⁻¹⁵` by `> 26` decades!),
-   - For a scale-suppressed effective deformation `λ² H_eff = H₀ a²` with `1000 H₀ < 44`:
-     `10⁴⁵ H_eff < 44` (`H_eff < 4.4 × 10⁻⁴⁴`, clearing GW170817 by `> 28` decades!). -/
-theorem a4_star_uv_dispersion_envelope_and_gw170817_closure
+2. For ANY spacing `a > 0`, wavelength `λ > 0` and scale ratio `N > 0` with `N a ≤ λ`, and
+   wavenumber `k > 0` with `k λ ≤ κ`, `S₂ = k²`:
+   - `120 N² (-δc²) ≤ 13 κ²`;
+   - for a scale-suppressed effective deformation `λ² H_eff = H₀ a²`: `0 < H_eff` and
+     `N² H_eff ≤ H₀`. -/
+theorem a4_star_uv_dispersion_envelope_and_scale_suppression
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (a lam k S2 I4 dc2 H0 Heff : K)
-    (ha : 0 < a) (hlam : 0 < lam) (hk : 0 < k)
+    (a lam k S2 I4 dc2 H0 Heff N κ : K)
+    (ha : 0 < a) (hlam : 0 < lam) (hk : 0 < k) (hN : 0 < N)
     (hS2 : S2 = k ^ 2)
     (hN64_lo : 7 * S2 ^ 2 ≤ 30 * I4)
     (hN64_hi : 20 * I4 ≤ 13 * S2 ^ 2)
     (hdc2 : 6 * S2 * dc2 = -(a ^ 2 * I4))
-    (hscale : 10 ^ 21 * a ≤ lam)
-    (hk_lam : k * lam ≤ 7)
-    (hH0_pos : 0 < H0) (hH0_hi : 1000 * H0 < 44)
+    (hscale : N * a ≤ lam)
+    (hk_lam : k * lam ≤ κ)
+    (hH0_pos : 0 < H0)
     (hHeff : lam ^ 2 * Heff = H0 * a ^ 2) :
     (dc2 < 0 ∧ -13 * a ^ 2 * S2 ≤ 120 * dc2 ∧ 180 * dc2 ≤ -7 * a ^ 2 * S2) ∧
-    (10 ^ 42 * a ^ 2 ≤ lam ^ 2) ∧
-    (10 ^ 42 * (-dc2) < 6) ∧
-    (0 < Heff ∧ 10 ^ 45 * Heff < 44) := by
+    (N ^ 2 * a ^ 2 ≤ lam ^ 2) ∧
+    (120 * (N ^ 2 * (-dc2)) ≤ 13 * κ ^ 2) ∧
+    (0 < Heff ∧ N ^ 2 * Heff ≤ H0) := by
   have ha2 : 0 < a ^ 2 := sq_pos_ring ha
   have hk2 : 0 < k ^ 2 := sq_pos_ring hk
   have hS2_pos : 0 < S2 := by rw [hS2]; exact hk2
@@ -689,49 +632,36 @@ theorem a4_star_uv_dispersion_envelope_and_gw170817_closure
         linear_combination -30 * hdc2
       linarith
     linarith
-  have hscale_sq : 10 ^ 42 * a ^ 2 ≤ lam ^ 2 := by
-    have hmul : (10 ^ 21 * a) * (10 ^ 21 * a) ≤ lam * lam :=
-      mul_le_mul hscale hscale (le_of_lt (mul_pos (by norm_num) ha)) (le_of_lt hlam)
-    have hl : (10 ^ 21 * a) * (10 ^ 21 * a) = 10 ^ 42 * a ^ 2 := by ring
-    have hr : lam * lam = lam ^ 2 := by ring
-    linarith
-  have hak_le : 10 ^ 21 * (a * k) ≤ 7 := by
-    have h1 : (10 ^ 21 * a) * k ≤ lam * k := mul_le_mul_of_nonneg_right hscale (le_of_lt hk)
-    have hl : (10 ^ 21 * a) * k = 10 ^ 21 * (a * k) := by ring
-    have hr : lam * k = k * lam := by ring
-    linarith
-  have hak_sq : 10 ^ 42 * (a ^ 2 * S2) ≤ 49 := by
-    have hpos_ak : 0 ≤ 10 ^ 21 * (a * k) := le_of_lt (mul_pos (by norm_num) (mul_pos ha hk))
-    have hmul : (10 ^ 21 * (a * k)) * (10 ^ 21 * (a * k)) ≤ 7 * 7 :=
-      mul_le_mul hak_le hak_le hpos_ak (by norm_num)
-    have heq : (10 ^ 21 * (a * k)) * (10 ^ 21 * (a * k)) = 10 ^ 42 * (a ^ 2 * S2) := by
-      rw [hS2]; ring
-    linarith
-  have hdc2_gw : 10 ^ 42 * (-dc2) < 6 := by
-    have h1 : 120 * (10 ^ 42 * (-dc2)) ≤ 13 * (10 ^ 42 * (a ^ 2 * S2)) := by
-      have hstep : 120 * (-dc2) ≤ 13 * (a ^ 2 * S2) := by linarith
-      have hmul := mul_le_mul_of_nonneg_left hstep (show (0 : K) ≤ 10 ^ 42 by norm_num)
-      have ha1 : (10 : K) ^ 42 * (120 * (-dc2)) = 120 * (10 ^ 42 * (-dc2)) := by ring
-      have ha2' : (10 : K) ^ 42 * (13 * (a ^ 2 * S2)) = 13 * (10 ^ 42 * (a ^ 2 * S2)) := by ring
-      linarith
-    linarith
+  have hNa : 0 < N * a := mul_pos hN ha
+  have hscale_sq : N ^ 2 * a ^ 2 ≤ lam ^ 2 := by
+    have hmul := mul_le_mul hscale hscale hNa.le hlam.le
+    linarith [show (N * a) * (N * a) = N ^ 2 * a ^ 2 by ring, show lam * lam = lam ^ 2 by ring]
+  have hak_le : N * a * k ≤ κ :=
+    le_trans (mul_le_mul_of_nonneg_right hscale hk.le) (by linarith [mul_comm lam k])
+  have hak_sq : N ^ 2 * (a ^ 2 * S2) ≤ κ ^ 2 := by
+    have hpos_ak : 0 ≤ N * a * k := (mul_pos hNa hk).le
+    have hmul := mul_le_mul hak_le hak_le hpos_ak (le_trans hpos_ak hak_le)
+    rw [hS2]
+    linarith [show (N * a * k) * (N * a * k) = N ^ 2 * (a ^ 2 * k ^ 2) by ring,
+      show κ * κ = κ ^ 2 by ring]
+  have hdc2_N : 120 * (N ^ 2 * (-dc2)) ≤ 13 * κ ^ 2 := by
+    have hstep : 120 * (-dc2) ≤ 13 * (a ^ 2 * S2) := by linarith
+    have hmul := mul_le_mul_of_nonneg_left hstep (sq_pos_ring hN).le
+    linarith [show N ^ 2 * (120 * (-dc2)) = 120 * (N ^ 2 * (-dc2)) by ring,
+      show N ^ 2 * (13 * (a ^ 2 * S2)) = 13 * (N ^ 2 * (a ^ 2 * S2)) by ring]
   have hlam2 : 0 < lam ^ 2 := sq_pos_ring hlam
   have hHeff_pos : 0 < Heff := by
     apply pos_of_mul_pos_left hlam2
     rw [hHeff]; exact mul_pos hH0_pos ha2
-  have hHeff_hi : 10 ^ 45 * Heff < 44 := by
-    apply lt_of_mul_pos_sub hlam2
-    have h1 : 1000 * (H0 * (10 ^ 42 * a ^ 2)) ≤ (1000 * H0) * lam ^ 2 := by
-      have hH0_nn : 0 ≤ 1000 * H0 := le_of_lt (by linarith)
-      have hmul := mul_le_mul_of_nonneg_left hscale_sq hH0_nn
-      have hl : (1000 * H0) * (10 ^ 42 * a ^ 2) = 1000 * (H0 * (10 ^ 42 * a ^ 2)) := by ring
-      linarith
-    have h2 : (1000 * H0) * lam ^ 2 < 44 * lam ^ 2 :=
-      mul_lt_mul_of_pos_right hH0_hi hlam2
-    have heq : lam ^ 2 * (44 - 10 ^ 45 * Heff) = 44 * lam ^ 2 - 1000 * (H0 * (10 ^ 42 * a ^ 2)) := by
-      linear_combination -10 ^ 45 * hHeff
+  have hHeff_hi : N ^ 2 * Heff ≤ H0 := by
+    have h1 := mul_le_mul_of_nonneg_left hscale_sq hH0_pos.le
+    have h2 : 0 ≤ H0 - N ^ 2 * Heff := by
+      apply nonneg_of_mul_pos_nonneg hlam2
+      have heq : lam ^ 2 * (H0 - N ^ 2 * Heff) = H0 * lam ^ 2 - H0 * (N ^ 2 * a ^ 2) := by
+        linear_combination -N ^ 2 * hHeff
+      rw [heq]; linarith
     linarith
-  exact ⟨⟨hdc2_neg, hlo_bound, hhi_bound⟩, hscale_sq, hdc2_gw, hHeff_pos, hHeff_hi⟩
+  exact ⟨⟨hdc2_neg, hlo_bound, hhi_bound⟩, hscale_sq, hdc2_N, hHeff_pos, hHeff_hi⟩
 
 end A4StarUVDispersionAndScaleSuppression
 
@@ -763,22 +693,23 @@ Isolates the irreducible open physical step separating QOU's microscopic `R_t ×
 algebraic structure from macroscopic linearized gravitational-wave propagation:
 1. Continuum soldering maps the quadratic tensor action onto the central-metric Woronowicz-isotropic
    Lichnerowicz operator (`c_bare = 1` at `O(k²)`), avoiding bare macroscopic `O(H₀)` `K_V`
-   anisotropy/birefringence (which Theorem 4 proves is ruled out by GW170817 by `> 2.2 × 10¹²×`),
+   anisotropy/birefringence (by Theorem 4 it makes `c_T > 1` for every `q > 1`),
    leaving only `O((a/λ)²)` UV dispersion and `O(1/(k R_H)²)` IR curvature corrections.
 2. Non-perturbative derivation of the gravitational coupling `κ` (`F26`) remains independently open. -/
 structure N28InhomogeneousGravitonSolderingPremise
     (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (a lam k cBareSq H0 Heff : K) : Prop where
+    (a lam k cBareSq H0 Heff N κ : K) : Prop where
   central_metric_leading_luminality : cBareSq = 1
-  macroscopic_scale_separation : 10 ^ 21 * a ≤ lam
-  wavenumber_wavelength_bound : k * lam ≤ 7
+  scale_ratio_pos : 0 < N
+  macroscopic_scale_separation : N * a ≤ lam
+  wavenumber_wavelength_bound : k * lam ≤ κ
   effective_deformation_suppression : lam ^ 2 * Heff = H0 * a ^ 2
 
 /-- Unified Stage-`T2` capstone certificate packaging the `N28` inhomogeneous graviton dispersion,
-polarization birefringence, bare-`K_V` GW170817 falsification, and `A₄*` scale-suppression theorems. -/
+polarization birefringence, the bare-`K_V` tensor speed, and `A₄*` scale-suppression theorems. -/
 structure N28LinearizedGravitonCtPackage
     (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q qi H kPal kHS kBM omPal2 omHS2 omBM2 omGR2 cgPal2 cT dc2 Heff : K) : Prop where
+    (q qi H kPal kHS kBM omPal2 omHS2 omBM2 omGR2 cgPal2 cT dc2 Heff N κ : K) : Prop where
   pivotal_axis_strict_order :
     sym3SinglePivotalNormSq q qi hPlusAxis1 < sym3SinglePivotalNormSq q qi hPlusAxis2 ∧
     sym3SinglePivotalNormSq q qi hPlusAxis2 < sym3SinglePivotalNormSq q qi hPlusAxis3
@@ -790,19 +721,18 @@ structure N28LinearizedGravitonCtPackage
     0 < kPal ∧ kPal < 1 ∧ kBM < kHS ∧ kHS < kPal ∧
     omBM2 < omHS2 ∧ omHS2 < omPal2 ∧ omPal2 < omGR2 ∧
     0 < cgPal2 ∧ cgPal2 < 1
-  bare_pivotal_gw170817_falsified :
-    42 < 1000 * H ∧ 1000 * H < 44 ∧ 2200000000000 * 3 < 10 ^ 15 * (cT - 1)
-  scale_suppressed_a4star_and_heff_clear_gw170817 :
-    dc2 < 0 ∧ 10 ^ 42 * (-dc2) < 6 ∧ 0 < Heff ∧ 10 ^ 45 * Heff < 44
+  bare_pivotal_tensor_speed :
+    0 < H ∧ 1 < cT
+  scale_suppressed_a4star_and_heff :
+    dc2 < 0 ∧ 120 * (N ^ 2 * (-dc2)) ≤ 13 * κ ^ 2 ∧ 0 < Heff ∧ N ^ 2 * Heff ≤ H
 
 /-- **Theorem 7 (Unified `N28` Inhomogeneous Linearized Graviton Dispersion & `c_T` Capstone):**
 Combines Theorems 1–5 conditionally on `N28InhomogeneousGravitonSolderingPremise` (zero global
 instances, zero fake retirements of `N28`). -/
 theorem n28_linearized_graviton_dispersion_and_ct_capstone
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q qi H a lam k cBareSq S2 I4 kPal kHS kBM omPal2 omHS2 omBM2 omGR2 cgPal2 cT dc2 Heff : K)
-    (hq : q * qi = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1110)
+    (q qi H a lam k cBareSq S2 I4 kPal kHS kBM omPal2 omHS2 omBM2 omGR2 cgPal2 cT dc2 Heff N κ : K)
+    (hq : q * qi = 1) (hq1 : 1 < q)
     (hH : H = (q - qi) ^ 2)
     (ha : 0 < a) (hlam : 0 < lam) (hk : 0 < k)
     (hS2 : S2 = k ^ 2)
@@ -819,19 +749,18 @@ theorem n28_linearized_graviton_dispersion_and_ct_capstone
     (hcg : omPal2 * cgPal2 = k ^ 2)
     (hcT_pos : 0 < cT)
     (hcT_sq : 3 * cT ^ 2 = 3 + H)
-    (hPrem : N28InhomogeneousGravitonSolderingPremise K a lam k cBareSq H Heff) :
+    (hPrem : N28InhomogeneousGravitonSolderingPremise K a lam k cBareSq H Heff N κ) :
     N28LinearizedGravitonCtPackage K q qi H kPal kHS kBM omPal2 omHS2 omBM2 omGR2
-      cgPal2 cT dc2 Heff := by
-  have hq1 : 1 < q := by linarith
+      cgPal2 cT dc2 Heff N κ := by
   have hT2 := pivotal_ordering_and_directional_envelope q qi H 1 0 0 hq hq1 hH (by norm_num)
   have hH_pos : 0 < H := hT2.1.2.2
   have hT3 := woronowicz_isotropic_lichnerowicz_dispersion_hierarchy H a k kPal kHS kBM
     omPal2 omHS2 omBM2 omGR2 cgPal2 hH_pos ha hk hkPal hkHS hkBM homPal homHS homBM homGR hcg
-  have hT4 := proton_patch_bare_pivotal_gw170817_exclusion q qi H cT hq hq_lo hq_hi hH
+  have hT4 := bare_pivotal_tensor_speed_exceeds_one q qi H cT hq hq1 hH
     hcT_pos hcT_sq
-  have hT5 := a4_star_uv_dispersion_envelope_and_gw170817_closure a lam k S2 I4 dc2 H Heff
-    ha hlam hk hS2 hN64_lo hN64_hi hdc2 hPrem.macroscopic_scale_separation
-    hPrem.wavenumber_wavelength_bound hH_pos hT4.1.2 hPrem.effective_deformation_suppression
+  have hT5 := a4_star_uv_dispersion_envelope_and_scale_suppression a lam k S2 I4 dc2 H Heff N κ
+    ha hlam hk hPrem.scale_ratio_pos hS2 hN64_lo hN64_hi hdc2 hPrem.macroscopic_scale_separation
+    hPrem.wavenumber_wavelength_bound hH_pos hPrem.effective_deformation_suppression
   exact {
     pivotal_axis_strict_order := hT2.2.1
     double_pivotal_birefringence_all_axes := ⟨hT2.2.2.1.1, hT2.2.2.1.2.1, hT2.2.2.1.2.2.1⟩
@@ -839,8 +768,8 @@ theorem n28_linearized_graviton_dispersion_and_ct_capstone
       ⟨hT3.2.1.1, hT3.2.1.2.1, hT3.2.1.2.2.2, hT3.2.1.2.2.1,
        hT3.2.2.1.2.1, hT3.2.2.1.2.2.1, hT3.2.2.1.2.2.2,
        hT3.2.2.2.1.1, hT3.2.2.2.1.2⟩
-    bare_pivotal_gw170817_falsified := ⟨hT4.1.1, hT4.1.2, hT4.2.2.1⟩
-    scale_suppressed_a4star_and_heff_clear_gw170817 :=
+    bare_pivotal_tensor_speed := ⟨hT4.1, hT4.2.1⟩
+    scale_suppressed_a4star_and_heff :=
       ⟨hT5.1.1, hT5.2.2.1, hT5.2.2.2.1, hT5.2.2.2.2⟩
   }
 
