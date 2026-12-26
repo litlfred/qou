@@ -2,11 +2,11 @@
 # qou-t0fc
 $schema: bean/1.0.0
 title: 'VS-4 (P2/P3 Manuscript Tables & 119 Isotope Atlas Witnesses): Migrate 440 Unwired Table-Data Blocks and Regenerate Z00..Z118 Isotope Witnesses'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-12-26T01:20:00Z
+updated_at: 2026-12-26T01:25:00Z
 parent: qou-v6so
 ---
 
@@ -49,3 +49,6 @@ The stale printed numbers named in this item are gone: sm-params-gauge-couplings
 
 ## 2026-12-26 slice (thread "Compute fourth-order 1/Z for lithium-like atoms", claimed 12-19 on the coordinator's word)
 Atlas registry calibration rows (lines 113/120/127) printed CODATA-2018 m_e/m_p/m_n labelled "CODATA exact"; they now read the codata-2022 library (PR 19573, corpus-derived). AUTO regions untouched. Remaining: the table-data wiring, per the 12-24 next step (compare each table with its stored result, wire where digits agree, card only the differences). Not started here; claim released.
+
+## 2026-12-26 claimed (thread "Finish library ingests and translations", coordinator 01:09Z)
+Scope: the table-data wiring step. Compare each table that names a stored result with that result; wire where the printed digits agree; card only the differences, old beside new.
