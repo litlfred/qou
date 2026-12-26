@@ -85,7 +85,8 @@ theorem IsUnitary.gnomon_sq {g : SL2C} (h : IsUnitary g) (h0 : quat g 0 ≠ 0) :
   have h1 := h.dot_quat
   simp only [dot] at h1
   simp only [Neumann.gnomon, tail, vec_zero, vec_one, vec_two]
-  field_simp
+  have h2 := pow_ne_zero 2 h0
+  rw [mul_add, mul_add, mul_add, div_pow, div_pow, div_pow, mul_div_cancel₀ _ h2, mul_div_cancel₀ _ h2, mul_div_cancel₀ _ h2]
   linear_combination h1
 
 /-- Two unitary elements with the same quotients agree up to sign. -/
