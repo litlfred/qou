@@ -72,7 +72,8 @@ theorem Uword_balanced (i r : ℕ) : balanced (Uword i r) = true := by
   rw [show i + r = i + r from rfl, balGo_falses]
   simp only [balGo]
   have := balGo_falses i 0 []
-  simpa using this
+  simp only [zero_add, List.append_nil] at this
+  rw [this]; rfl
 
 theorem Uword_length (i r : ℕ) : (Uword i r).length = (i + r + 2) + (i + r + 2) := by
   simp [Uword]; omega

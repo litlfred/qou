@@ -500,7 +500,7 @@ theorem eq_id_of_bot (d : TLDiagram N N) (h : ∀ p < N, N ≤ partner d.w p) : 
       show partner d.w k - N < N
       have := (pinv d (p := k) (by omega)).2.2; have := h k hk; omega) hdec
   have hb : ∀ k < N, partner d.w k = N + N - 1 - k := fun k hk => by
-    have := hex k hk; have := h k hk; simp only at *; omega
+    have := hex k hk; have := h k hk; omega
   refine ext_partner fun p hp => ?_
   rw [partner_id hp]
   by_cases hpN : p < N
@@ -529,7 +529,6 @@ theorem eq_id_of_top (d : TLDiagram N N) (h : ∀ p, N ≤ p → p < N + N → p
   have hex := decr_exact (N := N) (g := fun k => partner d.w (N + k))
     (fun k hk => h (N + k) (by omega) (by omega)) hdec
   have e := hex (N - 1 - p) (by omega)
-  simp only at e
   rw [show N - 1 - (N - 1 - p) = p by omega] at e
   have := (pinv d (p := N + (N - 1 - p)) (by omega)).1
   rw [e] at this; omega

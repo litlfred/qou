@@ -939,7 +939,7 @@ theorem depoissCoeff_poissCoeff {R : Type*} [CommRing R] (b : ℕ → R) (n : �
       simp only [Finset.mem_sigma, Finset.mem_range] at hp
       have hkm : k ≤ m := by omega
       have hmn : m ≤ n := by omega
-      have hch := congrArg (Nat.cast : ℕ → R) (Nat.choose_mul hmn hkm)
+      have hch := congrArg (Nat.cast : ℕ → R) (Nat.choose_mul (n := n) hkm)
       push_cast at hch
       dsimp only
       linear_combination ((-1 : R) ^ (m - k) * b k) * hch
@@ -1012,7 +1012,7 @@ theorem poissCoeff_depoissCoeff {R : Type*} [CommRing R] (p : ℕ → R) (n : �
       have hmk : m ≤ k := by omega
       have hkn : k ≤ n := by omega
       have hsub : n - m - (k - m) = n - k := by omega
-      have hch := congrArg (Nat.cast : ℕ → R) (Nat.choose_mul hkn hmk)
+      have hch := congrArg (Nat.cast : ℕ → R) (Nat.choose_mul (n := n) hmk)
       push_cast at hch
       dsimp only
       rw [hsub]
