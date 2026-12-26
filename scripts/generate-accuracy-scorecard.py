@@ -240,7 +240,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
     ("computations/standard_model/nucleon-cloudy-bag-radii.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag nucleon axial & EM radii: r_A 0.66611 fm +0.008 sigma, M_A 1026.19 MeV +0.009 sigma, r_M^p 0.84983 fm -0.045 sigma, r_E^p & <r_E^2>_n enclosing CODATA/PDG, selected = none, conditional)"),
     ("computations/standard_model/electroweak-f6-f7-running-bridge.witness.json", "§3.3a, §4 (zero-fit two-stage custodial LR running F6 across 4 scalar cells & Bloch-B_3 Form C 1/alpha F7 15.15x collapse -2.383 sigma -> -0.157 sigma, selected = none, conditional)"),
-    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses measured PDG M_Z and m_tau (F22 External input), 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
+    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses the paper's two-stage M_Z (conditional on conj:wz-carrier-fibre-surface-mass) and QOU m_tau; running m_b, m_c typed in, 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
     ("computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json", "§3.3a, §4 (zero-fit 5-loop QED + 1L EW electron g-2 a_e -0.564 sigma / -0.063 ppb vs Fan 2023, muon a_mu^EW -0.007 sigma, & NNLO top width Gamma_t -0.18 sigma, selected = none, conditional)"),
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
@@ -2802,27 +2802,43 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # Left-right stage family (owner card 2026-12-25, "Producer PR, k_R free, no arm picked"): implements P2 as
     # restated in PR #15476 (b-tau at M_U = Lambda_EWB, G_3221 running to M_R(k_R), SM below); k_R free (F2)
     # over {12..16}; GJ arms and Yukawa conventions listed, selected = none. Values only, no PDG comparison.
-    lr_fam = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]["Y_SM"]
+    lr_br_all = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]
+    fp_hq = hqur["alpha_s_threshold_fixed_point"]
 
-    def _lr_br(br: Any, places: int) -> str:
-        if br is None:
-            return "no converged result"
-        return f"[{_fmt_fixed(_m(br[0]), places)},\\;{_fmt_fixed(_m(br[1]), places)}]"
+    def _lr_union(arm_prefix: str, gj_keys: Any, field: str, places: int) -> str:
+        # Union of the k_R in {12..16} brackets over both gauge contents of one matching option (or all
+        # options when arm_prefix is ""), over the given GJ arms; selected = none.
+        vals = [
+            _m(x)
+            for arm_key, arm in lr_br_all.items() if arm_key.startswith(arm_prefix)
+            for gj_key, gj in arm.items() if gj_key in gj_keys and gj[field]
+            for x in gj[field]
+        ]
+        if not vals:
+            return "no result"
+        return f"[{_fmt_fixed(min(vals), places)},\\;{_fmt_fixed(max(vals), places)}]"
 
-    _lr_gj = lr_fam["gj_arms"]
+    _gj_all = ("GJ_classical_3", "GJ_norm_qdim3", "GJ_minus_q_minus4_qdim3", "GJ_minus_q_plus4_qdim3")
+    _as_rng = fp_hq["alpha_s_MZ_star_range_all_fixed_points"]
     lr_clause = (
         "left–right stage implementing the restated P2 ($y_b = y_\\tau$, Georgi–Jarlskog and the premise-B charm lock at "
-        "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$ with $b_{B-L} = 7$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2; "
-        "left–right Yukawa convention $Y_{\\mathrm{SM}}$, $Y_{\\mathrm{BD}}$ in the witness; `selected = none`): "
-        f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_br(lr_fam['mb_msbar_mb_gev'], 3)}\\;\\mathrm{{GeV}}$; "
-        f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_br(_lr_gj['GJ_classical_3']['mc_msbar_mc_gev'], 3)}$, "
-        f"norm $[3]_q$: ${_lr_br(_lr_gj['GJ_norm_qdim3']['mc_msbar_mc_gev'], 3)}$, "
-        f"$-q^{{-4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['mc_msbar_mc_gev'], 3)}$, "
-        f"$-q^{{+4}}[3]_q$: ${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['mc_msbar_mc_gev'], 3)}\\;\\mathrm{{GeV}}$; "
-        f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_br(_lr_gj['GJ_classical_3']['ms_msbar_2gev_mev'], 1)}$, "
-        f"${_lr_br(_lr_gj['GJ_norm_qdim3']['ms_msbar_2gev_mev'], 1)}$, ${_lr_br(_lr_gj['GJ_minus_q_minus4_qdim3']['ms_msbar_2gev_mev'], 1)}$, "
-        f"${_lr_br(_lr_gj['GJ_minus_q_plus4_qdim3']['ms_msbar_2gev_mev'], 1)}\\;\\mathrm{{MeV}}$; "
-        "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage)"
+        "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2) with the "
+        "left–right Yukawa $\\beta$-functions derived from QOU content (complex bidoublet, $\\chi$ doublets, $s = 0$, $y_\\nu = 0$: "
+        "$(c_{\\mathrm{self}}, c_{b\\tau}, c_{ct}) = (5, 4, 2)$ plus the $\\Phi$–$\\tilde\\Phi$ strange term; conventions $Y_{\\mathrm{SM}}$, "
+        "$Y_{\\mathrm{BD}}$ dropped), both gauge contents ($\\chi$; $\\Delta$ at $f = 0$), every arm at its own "
+        "self-consistent $\\alpha_s$ thresholds $m_c(m_c)$, $m_b(m_b)$, `selected = none`: "
+        f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_union('BD1', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-1, one doublet light) and "
+        f"${_lr_union('BD3', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-III, both light); "
+        f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_union('', ('GJ_classical_3',), 'mc_msbar_mc_gev', 3)}$, "
+        f"norm $[3]_q$: ${_lr_union('', ('GJ_norm_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
+        f"$-q^{{-4}}[3]_q$: ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
+        f"$-q^{{+4}}[3]_q$ (edge, $m_c < 1$ GeV): ${_lr_union('', ('GJ_minus_q_plus4_qdim3',), 'mc_msbar_mc_gev', 3)}\\;\\mathrm{{GeV}}$; "
+        f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_union('', ('GJ_classical_3',), 'ms_msbar_2gev_mev', 1)}$, "
+        f"${_lr_union('', ('GJ_norm_qdim3',), 'ms_msbar_2gev_mev', 1)}$, ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'ms_msbar_2gev_mev', 1)}$, "
+        f"${_lr_union('', ('GJ_minus_q_plus4_qdim3',), 'ms_msbar_2gev_mev', 1)}\\;\\mathrm{{MeV}}$; "
+        f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all fixed-point arms; "
+        "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage) shown at the retired "
+        "$\\alpha_s$ threshold seeds $(3/4, 12/5)\\,m_\\tau(q_0)$, kept for downstream witnesses"
     )
     mc_arm = gj_k7["charm_arms"]["c10_eq_qDim3_sq"]
     mc_pred = _m(mc_arm["mc_msbar_mc_gev"])
@@ -2930,7 +2946,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_rel_human((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}`** ($\\Gamma_Z$) | "
             f"`{_fmt_ppq((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}` | "
             f"**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`** ($\\Gamma_Z$); **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`** ($\\Gamma_{{\\ell\\ell}}$) | No | "
-            f"**[Conditional]({gl_rel})** (uses measured PDG $M_Z$ and $m_\\tau$ (row F22, External input), `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (uses the paper's two-stage $M_Z$, conditional on `conj:wz-carrier-fibre-surface-mass`, and QOU $m_\\tau$; running $m_b$, $m_c$ typed in, `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
             f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (both anchored on the measured PDG $M_Z$, F22 External input); "
             f"2L EW + 3L QCD yields $\\Gamma_Z$ **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`**, "
             f"$\\Gamma_{{\\ell\\ell}} = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_MeV']), 3)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`**), "
@@ -6605,14 +6621,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4). Source:
         # tier-2/3 hand check of the measured-literal triage, 2026-12-25 (#39 ... #128).
         # F22: PDG M_Z as the scale of the QOU alpha_s run / on-shell s^2 / Z propagator.
-        "dis-sum-rules-and-crewther-bridge.witness.json": ("F22",),
-        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F22",),
-        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
-        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22",),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22",),
-        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
-        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22",),
+        # Owner tap 2026-12-26 12:56Z ("Swap and cascade", decision
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQMYLLuhL6bd6uvPFKSzk6UfP): the EW precision probe, the qcd-running
+        # anchor and their readers now use the paper's two-stage M_Z/M_W, so dis-sum-rules, qcd-running,
+        # sphaleron, APV, Higgs-BR and hadronic-tau lost their F22 tag. These still type PDG M_Z:
         # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
         "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
@@ -6631,8 +6643,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # cmsg_01CLiYvjTLE97k3bqmy2GDQM1qn5BgjzzzV54huMnUrLMf): rows whose published numbers read the PDG
         # M_Z anchor from another probe's witness (found by scripts/measured-input-ratchet.py, which follows
         # witness files; worklist /mnt/project-files/measured-input-triage-2026-12-26/witness-worklist.md).
-        "hadronic-tau-decay-rtau-bridge.witness.json": ("F22",),
-        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F22",),
     }
     # Measured inputs that no External-input row declares (or that a row declares only in part).
     # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
@@ -6916,7 +6926,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$, two-stage Sweedler $M_{{H_2}}^{{(k_H=2)}}$ running (GeV) | ${_fmt_fixed(mb2_pred, 4)}$ | "
             f"${_fmt_fixed(mb2_exp, 3)} \\pm {_fmt_fixed(mb2_unc, 3)}${_src('pdg2024')} | {_pct(mb2_rel, 2)}{_sig(mb2_pull)} | "
-            f"{_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
+            # Owner card 2026-12-26 21:09:35Z ("UV hook state, flag its mass"): the rung k_H = 2 is
+            # selected against this comparison, not derived; the label says so, the numbers are unchanged.
+            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$, two-pion $G$-parity Miyazawa exchange | ${_fmt_fixed(mm_mu_pred, 5)}$ | "
@@ -6942,7 +6954,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
             f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
-            f"{_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
+            # Owner card 2026-12-26 21:09:35Z: k_H = 2 is a selected rung (label only, numbers unchanged).
+            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
         ),
         # Owner card 2026-12-14 ("Make the counit-skein value the headline deuteron row?" ->
         # "Yes, headline it as conditional"): the counit skein leads, marked conditional on its

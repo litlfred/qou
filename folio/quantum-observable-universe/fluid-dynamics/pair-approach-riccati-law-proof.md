@@ -4,4 +4,4 @@
 
 *(c)* Take $t = \dfrac{d_0^2}{r}\left(1 - \dfrac{\Omega_0}{M}\right)$. Then $d^2(t) = d_0^2\,\Omega_0/M$ and $\Omega(t) = M$.
 
-*(d)* $V(t)^2 = V_0^2d_0^2/d^2(t) \ge d^2(t)^3/d^2(t) = (d^2(t))^2$, and both $V(t)$ and $d^2(t)$ are nonnegative. $\square$
+*(d)* $V(t) = V_0d_0^2/d^2(t) \ge d^2(t)^2/d^2(t) = d^2(t)$, because $d^2(t) > 0$. $\square$

@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO / "computations"))
 _argv = sys.argv[1:]
 sys.argv = sys.argv[:1]
 import mtower_colour_fidelity as MC  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 mp, E, X, F2C, arb = MC.mp, MC.E, MC.X, MC.F2C, MC.arb
 OUT = Path(__file__).resolve().parent / "mtower-rust-kernel-gate.witness.json"
@@ -91,7 +92,7 @@ def main():
            "note": "Acceptance gate for the Rust default (owner, 2026-12-03); compares against qtrace_arb. Python time includes nothing but qtrace itself; "
                    "Rust time includes building and serialising the blocks.",
            "rows": rows}
-    OUT.write_text(json.dumps(out, indent=1, default=_refuse))
+    atomic_write_json(OUT, out, indent=1, ensure_ascii=True, default=_refuse)
     log(f"traces {len(rows)}, all inside {ok}, max dev/rad {mp.nstr(worst, 4)}, arb {t_arb:.0f}s, rust {t_rust:.0f}s")
     return 0 if ok else 1
 

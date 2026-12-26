@@ -14,4 +14,4 @@ $$
   = \operatorname{tr}\bigl((M \otimes 1)\rho_{\mathfrak p}(x)\bigr).
 $$
 
-**Part 3.** The flavour weights are scalars on the weight spaces, so $K_c \otimes K_{\mathfrak p} = q\,(K_c \otimes 1)$ and $K_c \otimes K_{\mathfrak n} = q^{-1}(K_c \otimes 1)$. Part 2 with $M = K_c$ gives $\tau_{\mathfrak p}(x) = q\,T$ and $\tau_{\mathfrak n}(x) = q^{-1} T$ for the same $T$, hence $q^2 \tau_{\mathfrak n}(x) = \tau_{\mathfrak p}(x)$. $\square$
+**Part 3.** The flavour weights are scalars on the weight spaces, so $K_c \otimes K_{\mathfrak p} = q^{-1}(K_c \otimes 1)$ and $K_c \otimes K_{\mathfrak n} = q\,(K_c \otimes 1)$. Part 2 with $M = K_c$ gives $\tau_{\mathfrak p}(x) = q^{-1} T$ and $\tau_{\mathfrak n}(x) = q\,T$ for the same $T$, hence $\tau_{\mathfrak n}(x) = q^2\,\tau_{\mathfrak p}(x)$. $\square$
