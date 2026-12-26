@@ -77,6 +77,106 @@ theorem concrete_ribbon_twist_inv (t ti : R) (ht : t * ti = 1) :
       = (ti ^ 8) • (1 : Module.End R (Fin 3 → R)) :=
   ribbon_twist_inv (endUnits R (Fin 3 × Fin 3)) (endUnits R (Fin 3)) t ti ht _
 
+set_option maxHeartbeats 1600000 in
+/-- **`prop:uqsl3-colour-ribbon-twist`, on the concrete colour triple.** Over a commutative ring
+`R` with `t * ti = 1`, `q = t³`, `qi = ti³`, on `W = R³` (`Module.End R (Fin 3 → R)`), `W ⊗ W` and
+`W ⊗ W ⊗ W` with their elementary units:
+1. the generators satisfy `K_i K_i⁻¹ = 1`, `K_i E_j = q^{a_ij} E_j K_i`,
+   `K_i F_j = q^{-a_ij} F_j K_i`, `K₁K₂ = K₂K₁`,
+   `(q - qi)[E_i, F_j] = δ_ij (K_i - K_i⁻¹)` and the four quantum Serre relations;
+2. `Ř₀` commutes with the coproducts of `K₁, K₂, E₁, E₂, F₁, F₂`;
+3. `(Ř - t²)(Ř + ti⁴) = 0` (Hecke relation), and `Ř₁Ř₂Ř₁ = Ř₂Ř₁Ř₂` on `W ⊗ W ⊗ W`;
+4. `K₁²K₂² = K_{2ρ}` and `(q - qi)(q² + 1 + qi²) = q³ - qi³` (`dim_q W = [3]_q`);
+5. `(id ⊗ tr_q)(Ř) = t⁸ · 1` for the concrete quantum partial trace `ptr2`. -/
+theorem colour_ribbon_twist (t ti : R) (ht : t * ti = 1) :
+    -- 1. generator relations on `W`
+    (K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K1 (endUnits R (Fin 3)) (ti ^ 3) (t ^ 3) = 1 ∧
+      K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K2 (endUnits R (Fin 3)) (ti ^ 3) (t ^ 3) = 1) ∧
+    (K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * E1 (endUnits R (Fin 3)) =
+        ((t ^ 3) ^ 2) • (E1 (endUnits R (Fin 3)) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * E2 (endUnits R (Fin 3)) =
+        (ti ^ 3) • (E2 (endUnits R (Fin 3)) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * E1 (endUnits R (Fin 3)) =
+        (ti ^ 3) • (E1 (endUnits R (Fin 3)) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * E2 (endUnits R (Fin 3)) =
+        ((t ^ 3) ^ 2) • (E2 (endUnits R (Fin 3)) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3))) ∧
+    (K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * F1 (endUnits R (Fin 3)) =
+        ((ti ^ 3) ^ 2) • (F1 (endUnits R (Fin 3)) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * F2 (endUnits R (Fin 3)) =
+        (t ^ 3) • (F2 (endUnits R (Fin 3)) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * F1 (endUnits R (Fin 3)) =
+        (t ^ 3) • (F1 (endUnits R (Fin 3)) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * F2 (endUnits R (Fin 3)) =
+        ((ti ^ 3) ^ 2) • (F2 (endUnits R (Fin 3)) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+      K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) =
+        K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+    ((t ^ 3 - ti ^ 3) • (E1 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) -
+          F1 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3))) =
+        K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) - K1 (endUnits R (Fin 3)) (ti ^ 3) (t ^ 3) ∧
+      (t ^ 3 - ti ^ 3) • (E2 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) -
+          F2 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3))) =
+        K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) - K2 (endUnits R (Fin 3)) (ti ^ 3) (t ^ 3) ∧
+      E1 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) =
+        F2 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) ∧
+      E2 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) =
+        F1 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3))) ∧
+    (E1 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3)) -
+          (t ^ 3 + ti ^ 3) • (E1 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3)) *
+            E1 (endUnits R (Fin 3))) +
+          E2 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) = 0 ∧
+      E2 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) -
+          (t ^ 3 + ti ^ 3) • (E2 (endUnits R (Fin 3)) * E1 (endUnits R (Fin 3)) *
+            E2 (endUnits R (Fin 3))) +
+          E1 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3)) * E2 (endUnits R (Fin 3)) = 0 ∧
+      F1 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) -
+          (t ^ 3 + ti ^ 3) • (F1 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) *
+            F1 (endUnits R (Fin 3))) +
+          F2 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) = 0 ∧
+      F2 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) -
+          (t ^ 3 + ti ^ 3) • (F2 (endUnits R (Fin 3)) * F1 (endUnits R (Fin 3)) *
+            F2 (endUnits R (Fin 3))) +
+          F1 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) * F2 (endUnits R (Fin 3)) = 0) ∧
+    -- 2. `Ř₀` commutes with the coproducts on `W ⊗ W`
+    (braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dK1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dK1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+      braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dK2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dK2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+      braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dE1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dE1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+      braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dE2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dE2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+      braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dF1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dF1 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+      braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * dF2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        dF2 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) * braid0 (endUnits R (Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3)) ∧
+    -- 3. Hecke and braid relations
+    (braid (endUnits R (Fin 3 × Fin 3)) t ti - (t ^ 2) • (1 : Module.End R (Fin 3 × Fin 3 → R))) *
+        (braid (endUnits R (Fin 3 × Fin 3)) t ti + (ti ^ 4) • (1 : Module.End R (Fin 3 × Fin 3 → R))) = 0 ∧
+    braid1 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) *
+          braid2 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) *
+          braid1 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) =
+        braid2 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) *
+          braid1 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) *
+          braid2 (endUnits R (Fin 3 × Fin 3 × Fin 3)) (t ^ 3) (ti ^ 3) ∧
+    -- 4. `K_{2ρ}` and the quantum dimension
+    K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K1 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) *
+        (K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) * K2 (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3)) =
+      K2rho (endUnits R (Fin 3)) (t ^ 3) (ti ^ 3) ∧
+    (t ^ 3 - ti ^ 3) * qdim (t ^ 3) (ti ^ 3) = (t ^ 3) ^ 3 - (ti ^ 3) ^ 3 ∧
+    -- 5. the ribbon twist
+    (ptr2 R (rhoWeights (t ^ 3) (ti ^ 3))).toFun (braid (endUnits R (Fin 3 × Fin 3)) t ti)
+      = (t ^ 8) • (1 : Module.End R (Fin 3 → R)) := by
+  have hq := cube_root_pair t ti ht
+  exact ⟨⟨K1_mul_K1inv _ _ _ hq, K2_mul_K2inv _ _ _ hq⟩,
+    ⟨K1_E1 _ _ _ hq, K1_E2 _ _ _, K2_E1 _ _ _ hq, K2_E2 _ _ _ hq⟩,
+    ⟨K1_F1 _ _ _ hq, K1_F2 _ _ _ hq, K2_F1 _ _ _, K2_F2 _ _ _ hq, K1_K2 _ _ _⟩,
+    ⟨E1F1_comm _ _ _, E2F2_comm _ _ _, E1F2_comm _, E2F1_comm _⟩,
+    ⟨serre_E _ _ _, serre_E21 _ _ _, serre_F _ _ _, serre_F21 _ _ _⟩,
+    ⟨braid0_comm_dK1 _ _ _, braid0_comm_dK2 _ _ _, braid0_comm_dE1 _ _ _ hq,
+      braid0_comm_dE2 _ _ _ hq, braid0_comm_dF1 _ _ _ hq, braid0_comm_dF2 _ _ _ hq⟩,
+    braid_hecke_eigen _ t ti ht, braid0_braid_relation _ _ _ hq,
+    K2rho_eq _ _ _ hq, qdim_is_q3 _ _ hq, concrete_ribbon_twist R t ti ht⟩
+
 end concrete
 
 end QOU.EightfoldWay.UqSl3
