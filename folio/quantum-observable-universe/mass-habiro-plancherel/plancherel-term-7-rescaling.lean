@@ -27,10 +27,12 @@ The identity of the conjecture at one `x` is then `residueIdentity α D w P`:
   identity.
 * `no_alpha_of_one_sign`: so there is no constant `α` for which the identity holds at every
   rescaling `c · P` of such a `P`.
-* `refuted_n5`: at `n = 5` with the grading `a(λ) = Σ_i C(λ_i, 2)` the partitions `(5)` and `(4,1)`
+* `two_deep_n5`: at `n = 5` with the grading `a(λ) = Σ_i C(λ_i, 2)` the partitions `(5)` and `(4,1)`
   are two distinct deep blocks, so the identity fails for every positive weight and every one-signed
-  `P`; at `x = 1` the deep block values of the symmetrising trace are the Molien weights
-  themselves, `P_λ = τ(e_λ) = w_λ > 0`.
+  `P` (item 4 of `plancherel_term_7_rescaling`). At `x = 1` the deep block values of the
+  symmetrising trace are the Molien weights themselves, `P_λ = τ(e_λ) = w_λ > 0`; that step is not
+  formalised here and rests on `QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight` and
+  `molienWeight_pos` (`prop:molien-weight-probability`).
 
 Base ring: `ℝ`, because the statement is about `Real.log` and signs (§7c); the ring-valued part
 `τ(E_{≥4} x)` is `deep-block-trace-mass.lean`, over a commutative ring.

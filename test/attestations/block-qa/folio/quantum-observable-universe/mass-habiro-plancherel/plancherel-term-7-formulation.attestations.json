@@ -308,6 +308,20 @@
         "reviewed_at": "2026-12-11T21:03:20.895Z",
         "reviewed_sha": "ea7bd5d59e6d2db88a38d8b39c66b5a609c05644",
         "evidence": "Conjecture, tracking qou-j4cz (bean exists). Split is clean: positivity/normalisation and the strata recomposition moved to prop:molien-weight-probability (linked .md:18, uses[] updated); the extraction identity stays conjectural with an unspecified constant alpha, and m_e*8G is now labelled a proposed physical normalisation outside the formal statement (.md:20-27), so no measured value sits in the claim. Proof block now says q>1 (the proved range) and states that the extraction identity is not proved."
+      },
+      {
+        "field_hash": {
+          "md": "869c2049f3f5",
+          "ts": "5a62d70d3fdb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R15-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
+        "evidence": "Restatement under definition B checked: m^{>=4}_tau(x)=log|tau(E_{>=4}x)|, one grading a(lambda) for Phi_k and E_k, block value tau(e_lambda x) for the symmetrising trace, alpha = 1/W_{>=4} forced by rescaling (prop item 1); counterexample remark correct (n>=5: (n),(n-1,1) deep since C(n-1,2)>=6; n=4 only (4), trivial). m_e 8G removed from the statement (kept in authorNotes only). lean.ref -> plancherel_term_7_rescaling; old .lean byte-identical in fsh-guts retired-blocks/mass-habiro-plancherel-2026-12-26 (blob b804a1f9). FAIL only for a reviewer fix (needs re-review): R15 marked in the remark that tau(e_lambda)=w_lambda>0 at x=1 comes from prop:molien-weight-probability and is not evaluated by the formal statement; also corrected the ts status note that claimed x = 1 at n = 5 is in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [

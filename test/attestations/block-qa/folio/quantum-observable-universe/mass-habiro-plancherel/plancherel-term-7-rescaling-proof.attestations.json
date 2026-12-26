@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling-proof",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "185bd5b0a08d",
+          "ts": "613522ebe4bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R15-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
+        "evidence": "plancherel-term-7-rescaling-proof.md explains each Lean step rather than copying: item 1 increments log|c| vs alpha W log|c| (alpha_forced, linear_combination), item 2 multiply by W/alpha (residueIdentity_iff), item 3 each P_lambda strictly below the sum because a second positive term exists, log strictly increasing, weighted sum over nonempty D, negative case via -P; the no-alpha step uses c=1,2 exactly as no_alpha_of_one_sign; item 4 the two binomial counts (two_deep_n5)."
+      }
+    ]
+  }
+}

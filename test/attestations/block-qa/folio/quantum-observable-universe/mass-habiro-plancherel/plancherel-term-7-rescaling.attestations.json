@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "23d3630e99ab",
+          "ts": "787c27167bcf",
+          "lean": "30b696e28db0",
+          "lean_statement": "b6fd3439d255"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R15-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "30b215eb95118e020833681e98b35f54018b60eb",
+        "evidence": "Lean is faithful: plancherel_term_7_rescaling (plancherel-term-7-rescaling.lean) items 1-4 = alpha_forced (c!=0, |c|!=1, nonzero P and sum), residueIdentity_iff, no_alpha_of_one_sign (two distinct deep blocks, w>0, one-signed P; strict inequality weightedLog_lt_of_pos/_neg, each P_i < sum), two_deep_n5 (a((5))=10, a((4,1))=6). Axioms standard, compiles. FAIL only for a reviewer fix (needs re-review): the x = 1 step tau(e_lambda) = w_lambda > 0 was not marked as outside the formal statement; R15 added in plancherel-term-7-rescaling.md (paragraph after item 4) that it rests on prop:molien-weight-probability (Ocneanu weight at z=0 = Molien weight; positivity for q>1), and fixed the .lean docstring (refuted_n5 -> two_deep_n5, x=1 step marked not formalised; resting on ocneanuWeight_zero_eq_molienWeight, molienWeight_pos)."
+      }
+    ]
+  }
+}
