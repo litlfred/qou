@@ -33,6 +33,9 @@ for par in (1, -1):
 PK_M = np.array([p[0] for p in INP["pair_list"]])
 PK_DB = np.array(INP["pk_db"])
 # Only particle numbers whose window lies inside the spectrum are meaningful; the scored domain is M >= 49 (A1).
+if os.environ.get("DN2M_S20_ASSERT_INSIDE") == "1":
+    # c1bP rows at the fixed point (PREREGISTRATION_dn2m_c1bp_rows_fixed_point.md): no window may reach the spectrum edge
+    assert (PK_M // 2 - dho._LN_MW >= 0).all(), int(PK_M.min())
 OK = PK_M >= 2  # stage 21: windows wider than the spectrum are clipped inside pairing_corrections
 
 
