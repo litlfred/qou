@@ -84,17 +84,12 @@ def weightTraceFunctional (q : R) :
 /-- **The β-decay functional** (`def:decay-functional-weight-trace`), with the down quark on the line
 `K = q` (label of 2026-12-05): `K^{⊗3}` is `q` on the neutron weight space `udd` and `q⁻¹` on the
 proton weight space `uud`. `epsP` and `epsN` are named after the earlier label: `epsP` is the
-component of weight `q`, `epsN` that of weight `q⁻¹`. -/
-def decayFunctional (q : R) :
-    Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R :=
-  fun Mp Mn => q * Matrix.trace Mn * Ring.inverse (qd2 q ^ 3)
-    - Ring.inverse q * Matrix.trace Mp * Ring.inverse (qd2 q ^ 3)
+component `q · tr / [2]³` and `epsN` the component `q⁻¹ · tr / [2]³`. -/
+def decayFunctional (q : R) := fun Mp Mn => epsP q Mn - epsN q Mp
 
 /-- Exchanging the two labels changes the sign and exchanges the two elements. -/
-theorem decayFunctional_eq_neg (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) :
-    decayFunctional q Mp Mn = -weightTraceFunctional q Mn Mp := by
-  unfold decayFunctional weightTraceFunctional epsN epsP
-  ring
+theorem decayFunctional_eq_neg (q : R) : ∀ Mp Mn,
+    decayFunctional q Mp Mn = -weightTraceFunctional q Mn Mp := fun _ _ => (neg_sub _ _).symm
 
 /-- On the γγ base `V³` the functional is `−(q² − 1)P(q)/(q⁴(q² + 1)³)`. The matrices `V3A` act on the
 `(2,1)` weight space, two strands on the line `K = q`, which is the neutron `udd` under this label;
