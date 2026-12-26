@@ -38,3 +38,5 @@ Left open:
 
 ## Diagram (2026-12-26)
 Commit 305e215d3fecfece431eb8c8bc7318ca404d11b1 (same branch and bundle): `BraidKnotOctonion/WhiteheadChain{Kernels,Diagram,Components,Link}.lean`. `framedValue_eq_chainJones`: the coloured state sum of the diagram of any composition of twists, belts and clasps, with framing zero on every component, is `[N] * chainJones`. `isCompLabel_chain` and `selfWrithe_chainCode` prove the source's remark on the framing factor of the clasp. Standard axioms only.
+
+Last commit f362cc34e0d16bf54878a6d7dc94434aaba4a983: one proof step without `field_simp`, and two older docstrings now point to `WhiteheadChainLink`. No statement changed.
