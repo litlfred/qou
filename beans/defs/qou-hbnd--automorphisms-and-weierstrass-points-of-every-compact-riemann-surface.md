@@ -51,3 +51,6 @@ Read at 0d3b02c54d against `library/s40879-023-00706-0` (journal version). Readi
 **One gap between the title and the Lean:** the bound 2g + 2 is stated for the points of a function field over an algebraically closed field of characteristic 0 (`weierstrassSet k F`), not for `{p : X.X | IsWeierstrass (genus X) p}` of a `CompactRiemannSurface`. The other bounds have such a version. The step is already inside the proof of `transitive_weierstrass` (`hset`), so it can be split off as a lemma and used twice.
 
 Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+## After the second reading (2026-12-26)
+Commit cf143c100701583254e767ac31a4787ce5ac33d2: `RiemannSurfaceField.le_ncard_weierstrass`, at least `2 g + 2` Weierstrass points on every compact Riemann surface of genus `g >= 2`, as the reader asked. The step inside `transitive_weierstrass` is now the lemma `weierstrassSet_eq`. Compiles, standard axioms only.
