@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mu-tau-plaquettes-opposite",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mu-tau-plaquettes-opposite",
+  "kind": "proposition",
+  "title": "If two columns of a three-by-three complex matrix are orthogonal, swapping the mu and tau rows flips the sign of the Jarlskog plaquette",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mu-tau-reflection-from-conjugation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mu-tau-plaquettes-opposite"
+  ],
+  "tags": [
+    "pmns",
+    "jarlskog",
+    "mu-tau",
+    "unitarity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.F10OctantLeptogenesisSymmetryBridge.pmns_mu_tau_exchange_flips_octant_and_jarlskog",
+  "text": "mu-tau-plaquettes-opposite.md",
+  "provenance": "authored"
+}

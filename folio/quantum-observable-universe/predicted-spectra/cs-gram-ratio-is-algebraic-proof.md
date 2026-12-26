@@ -1,0 +1,1 @@
+Every entry is $p$ times a rational expression, so $G = p\,A$ (`gram_eq_smul`) and $\det G = p^2 \det A$; the factor $p^2$ cancels in the ratio when $p$ is a unit (`kappa_p_free`). The classical determinant is a rational evaluation (`detA_classical`), and the two give the formula (`kappa_eq`). $\square$

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-macdowell-mansouri-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:macdowell-mansouri-decomposition",
+  "kind": "proposition",
+  "title": "The quadratic curvature density of the shifted curvature splits into an Euler term, a Palatini term and twenty-four times the coframe determinant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-macdowell-mansouri-decomposition"
+  ],
+  "tags": [
+    "gravity",
+    "macdowell-mansouri",
+    "palatini",
+    "curvature-forms"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges.macdowell_mansouri_quadratic_palatini_and_cartan_solder_equivalence",
+  "text": "macdowell-mansouri-decomposition.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binary-quadratic-copositivity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binary-quadratic-copositivity",
+  "kind": "proposition",
+  "title": "A binary quadratic form with positive last coefficient is positive definite when its discriminant is negative, fails strict copositivity when the discriminant is not negative and the middle coefficient is negative, and is strictly copositive when the other two coefficients are positive",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-binary-quadratic-copositivity"
+  ],
+  "tags": [
+    "quadratic-forms",
+    "copositivity",
+    "scalar-potential"
+  ],
+  "leanRef": "qou:QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure.f4_f6_portal_copositivity_dichotomy",
+  "text": "binary-quadratic-copositivity.md",
+  "provenance": "authored"
+}

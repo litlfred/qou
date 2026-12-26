@@ -1,0 +1,3 @@
+*Let $k$ be a commutative ring, $n \ge 1$, and $t_{ij} = (i\,j) \in k[S_n]$ for $i \ne j$. Then $t_{ij} = t_{ji}$; $t_{ij}$ commutes with $t_{ab}$ whenever $\{i, j\} \cap \{a, b\} = \varnothing$; and $t_{ij}$ commutes with $t_{il} + t_{jl}$ for distinct $i, j, l$.*
+
+These are the relations of the Drinfeld–Kohno Lie algebra $\mathfrak t_n$. For a place-permutation representation such as $V^{\otimes n}$, with $t_{ij} = P_{ij}$ as in the Knizhnik–Zamolodchikov connection for $\mathfrak{gl}_N$, the image of $k[S_n]$ in $\mathrm{End}(V^{\otimes n})$ is a quotient, so the $P_{ij}$ satisfy them too (not formalised).

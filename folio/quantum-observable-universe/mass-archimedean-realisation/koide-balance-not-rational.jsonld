@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-koide-balance-not-rational",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:koide-balance-not-rational",
+  "kind": "proposition",
+  "title": "No nonzero triple of root masses whose squares are rational, or rational in the deformation parameter and the volume, satisfies Koide's balance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-lepton-equipartition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-koide-balance-not-rational"
+  ],
+  "tags": [
+    "koide",
+    "diophantine",
+    "irrationality",
+    "leptons"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.KoideRationalNoGo.koide_masses_not_rational",
+  "text": "koide-balance-not-rational.md",
+  "provenance": "authored"
+}

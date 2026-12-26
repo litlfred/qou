@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/conjugate-weight-sectors-all-strands",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/conjugate-weight-sectors-all-strands"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aa1286ff7252",
+          "ts": "a9124f9d1e2d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "254fda31339fb9674747f41c7a4de49904d23395",
+        "evidence": "Independent review agent compared statement and proof with the Lean theorem statements (2026-12-26, bean qou-oz1r clusters F-M and mined bundles); all findings fixed; refs checked with #check."
+      }
+    ]
+  }
+}

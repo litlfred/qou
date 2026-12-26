@@ -1,0 +1,1 @@
+On a one-dimensional block a word acts by the product of its letters' scalars, so the trivial block gives $q^e$ (`symWord_eq`) and the sign block gives $(-q^{-1})^e$ (`altWord_eq`); their difference is the formula (`tau_eq`). Under $q \mapsto q^{-1}$, $q^{-e} - (-q)^e = -(-1)^e\big(q^e - (-q^{-1})^e\big)$ (`tau_bar`). $\square$

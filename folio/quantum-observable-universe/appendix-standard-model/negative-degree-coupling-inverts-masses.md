@@ -1,0 +1,3 @@
+*In the setting of the [power-counting cut](#prop:power-counting-cut-is-finiteness), let $R$ be commutative without zero divisors, and suppose every nonzero element of $R_0$ is a unit. If $a \in R_d$ and $b \in R_{-e}$ are nonzero with $d, e > 0$, then $a$ and $b$ are units. Consequently, if some nonzero $a \in R_d$, $d > 0$, is not a unit, then $R_{-e} = 0$ for every $e > 0$, and the cut holds.*
+
+So, when dimensionless couplings are numbers, a single non-invertible mass scale among the couplings already forces the cut; as a reading, the cut forbids exactly an inverse scale $1/M$ (the converse direction is not formalised).

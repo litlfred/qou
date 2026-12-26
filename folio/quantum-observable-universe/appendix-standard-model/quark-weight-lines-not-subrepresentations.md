@@ -1,0 +1,3 @@
+*Let $V = R^2$ over a nontrivial commutative ring, with weight vectors $v_+ = e_1$, $v_- = e_2$, raising operator $E$ ($E v_- = v_+$, $E v_+ = 0$) and lowering operator $F$ ($F v_+ = v_-$, $F v_- = 0$). Then $F v_+$ is not a multiple of $v_+$, and $E v_-$ is not a multiple of $v_-$: neither weight line is stable under the quantum-group action.*
+
+As a reading of the definitions of the [quark](#def:quark) and the [labelled mass trace](#def:labelled-mass-trace), which label a quark strand by $W \boxtimes V$ with no further object, the weak isospin $T_3 = \pm\frac12$ is a weight state of $V$, not a sub-object that could label a strand of a ribbon category.

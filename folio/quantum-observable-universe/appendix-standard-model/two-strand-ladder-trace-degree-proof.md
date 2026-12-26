@@ -1,0 +1,1 @@
+The recursion follows from $T \cdot (A + BT) = B + (A + zB)T$ (`powT_eq`). By induction $B_{k+1}$ is monic of degree $k$ (`B_monic`). So $a z B_{k+1}$ has degree $k + 1$ and leading coefficient $a \ne 0$, and $c B_k$ has degree at most $k - 1$, which gives the claim (`zTrace_natDegree`). $\square$

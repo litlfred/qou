@@ -1,0 +1,1 @@
+Apply $*$ to $\sum_j M_{ij} v_j = \omega v_i$ and use $\overline{M_{ij}} = M_{ij}$ (`conj_eigenvector`). Part 2: $*$ is additive and multiplicative and fixes $n_i$ (`tau_entry_eq_star_mu_entry`). Part 3 follows by substituting part 2 and using $\bar{\bar x} = x$ and commutativity (`mu_tau_moduli_equal`). $\square$

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-centre-three-strand-hecke",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:centre-three-strand-hecke",
+  "kind": "proposition",
+  "title": "An element of the three-strand Hecke algebra commutes with both generators exactly when its coefficients satisfy three linear relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-three-hook-idempotent"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-centre-three-strand-hecke"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "centre",
+    "three-strands"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N69CentralProjectionNonCircularBridge.h3_mem_center_iff",
+  "text": "centre-three-strand-hecke.md",
+  "provenance": "authored"
+}

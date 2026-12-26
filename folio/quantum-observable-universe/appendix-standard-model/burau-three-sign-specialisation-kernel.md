@@ -1,0 +1,1 @@
+*Let $\beta \colon B_3 \to \mathrm{GL}_2(\mathbb Z)$ be the homomorphism with $\sigma_1 \mapsto \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\sigma_2 \mapsto \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$, the reduced Burau representation at $t = -1$. Let $\Delta = \sigma_1\sigma_2\sigma_1$. Then $\beta(g) = 1$ if and only if $g = \Delta^{4k}$ for some $k \in \mathbb Z$.*

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/q-weighted-determinant-block-sum",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/q-weighted-determinant-block-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db1184a99744",
+          "ts": "64c0fc360f73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3218c475e1fed6bab9748e7846008c431f9b4d38",
+        "evidence": "Independent review agent compared statement and proof with the Lean theorem statements (2026-12-26, bean qou-oz1r mined F-M bundles); all findings fixed; refs checked with #check."
+      }
+    ]
+  }
+}
