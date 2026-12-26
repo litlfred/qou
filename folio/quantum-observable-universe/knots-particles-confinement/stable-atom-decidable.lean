@@ -410,4 +410,48 @@ end LPFromWord
 #guard_msgs in
 #eval decideStableLP (R := ℚ) (fun v w : Fin 2 => if v = w then 1 else -1) ![1, 2]
 
+/-! ## The LP check with the known Gram matrix
+
+The Gram matrix is not free data. In the primitive basis it is the convention-D Markov Gram
+matrix `gram3` / `gram4` (`HeckeWedderburnData`), diagonal with the Ocneanu weights
+`w_λ(2, z_D)`. Here `G` is that matrix and `x` the computed primitive coordinates of the word,
+so the LP check takes only the word. -/
+
+section LPKnownGram
+
+open QOU.Core.HeckeWedderburnData
+
+/-- The LP check on a word of `H_3(2)`, with the computed convention-D Gram matrix. -/
+def decideStableLP3 (l : List (Fin 2)) : Bool :=
+  decideStableLP gram3 (datum3 exampleKnot l).coeff
+
+/-- The LP check on a word of `H_4(2)`, with the computed convention-D Gram matrix. -/
+def decideStableLP4 (l : List (Fin 3)) : Bool :=
+  decideStableLP gram4 (datum4 exampleKnot l).coeff
+
+/-- Because the Gram matrix is diagonal, the check reads `w_λ · x_{(λ,T)} ≥ 0` on every
+    primitive operator. -/
+theorem decideStableLP3_iff (l : List (Fin 2)) :
+    decideStableLP3 l = true ↔
+      ∀ p : Prim3, 0 ≤ ocneanuQ 2 (zD 2) (shapes3 p.1) * (datum3 exampleKnot l).coeff p := by
+  simp [decideStableLP3, decideStableLP_iff, StableLP, gram3]
+
+theorem decideStableLP4_iff (l : List (Fin 3)) :
+    decideStableLP4 l = true ↔
+      ∀ p : Prim4, 0 ≤ ocneanuQ 2 (zD 2) (shapes4 p.1) * (datum4 exampleKnot l).coeff p := by
+  simp [decideStableLP4, decideStableLP_iff, StableLP, gram4]
+
+end LPKnownGram
+
+-- `σ₀σ₁σ₀` in `H_3(2)`: the weights are `17/25, 4/25, 0` on `(3), (2,1), (1,1,1)`. The
+-- `(1,1,1)` coordinate is killed by its zero weight (`w111`), but a `(2,1)` coordinate is
+-- also negative and its weight is positive, so the word still fails.
+/-- info: false -/
+#guard_msgs in
+#eval decideStableLP3 [0, 1, 0]
+
+/-- info: true -/
+#guard_msgs in
+#eval decideStableLP3 []
+
 end QOU.BraidKnot.StableAtomDecidable
