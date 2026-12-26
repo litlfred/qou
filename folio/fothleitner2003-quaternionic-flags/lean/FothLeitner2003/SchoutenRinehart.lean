@@ -106,9 +106,9 @@ theorem hom_ind {C : ℕ → B → Prop} (alg : ∀ a, C 0 (algebraMap A B a))
 lemma tw_one_hom {n : ℕ} {w : B} (hw : w ∈ (⋀[A]^n M)) : tw 1 w = (-1 : A) ^ n • w := by
   refine hom_ind (C := fun n w => tw 1 w = (-1 : A) ^ n • w) (fun a => ?_) (fun n x y hx hy => ?_)
     (fun n u x _ hx => ?_) hw
-  · dsimp only; rw [AlgHom.commutes, pow_zero, one_smul]
-  · dsimp only at hx hy ⊢; rw [map_add, hx, hy, smul_add]
-  · dsimp only at hx ⊢
+  · (try dsimp only); rw [AlgHom.commutes, pow_zero, one_smul]
+  · (try dsimp only at hx hy ⊢); rw [map_add, hx, hy, smul_add]
+  · (try dsimp only at hx ⊢)
     rw [map_mul, hx, tw_one_ι, pow_succ, mul_neg_one, neg_smul, neg_mul, mul_smul_comm]
 
 lemma tw_hom (m : ℕ) {n : ℕ} {w : B} (hw : w ∈ (⋀[A]^n M)) :
@@ -180,9 +180,9 @@ lemma cl_low (d : Module.Dual A M) {n : ℕ} {w : B} (hw : w ∈ (⋀[A]^n M)) :
     cl d w ∈ (low n : Submodule A B) := by
   refine hom_ind (C := fun n w => cl d w ∈ (low n : Submodule A B)) (fun a => ?_)
     (fun n x y hx hy => ?_) (fun n u x hx ih => ?_) hw
-  · dsimp only; rw [cl_alg]; exact Submodule.zero_mem _
-  · dsimp only; rw [map_add]; exact Submodule.add_mem _ hx hy
-  · dsimp only; rw [cl_mul]
+  · (try dsimp only); rw [cl_alg]; exact Submodule.zero_mem _
+  · (try dsimp only); rw [map_add]; exact Submodule.add_mem _ hx hy
+  · (try dsimp only); rw [cl_mul]
     exact Submodule.sub_mem _ (Submodule.smul_mem _ _ hx) (ι_mul_low u ih)
 
 lemma sgn_sq (n : ℕ) : (-1 : A) ^ n * (-1) ^ n = 1 := by
@@ -286,9 +286,9 @@ lemma lieD_ι (x y : L) : lieD K x (ι A y) = ι A ⁅x, y⁆ := (lieData K x).d
 lemma lieD_mem (x : L) {n : ℕ} {w : B} (hw : w ∈ (⋀[A]^n L)) : lieD K x w ∈ (⋀[A]^n L) := by
   refine hom_ind (C := fun n w => lieD K x w ∈ (⋀[A]^n L)) (fun a => ?_)
     (fun n x y hx hy => ?_) (fun n u w hw ih => ?_) hw
-  · dsimp only; rw [lieD_alg]; exact alg_mem _
-  · dsimp only; rw [map_add]; exact Submodule.add_mem _ hx hy
-  · dsimp only; rw [lieD_mul, lieD_ι]
+  · (try dsimp only); rw [lieD_alg]; exact alg_mem _
+  · (try dsimp only); rw [map_add]; exact Submodule.add_mem _ hx hy
+  · (try dsimp only); rw [lieD_mul, lieD_ι]
     exact Submodule.add_mem _ (ι_mul_mem u ih) (ι_mul_mem _ hw)
 
 /-- Dependence on the vector field: `L_{f y} P = f L_y P - y ∧ (df ⌋ P)`. -/
@@ -367,14 +367,14 @@ lemma br_tder {p : ℕ} {P : B} (hP : P ∈ (⋀[A]^p L)) : IsTDer (tw (p + 1)) 
 lemma br_alg (P : B) (f : A) : br K P (algebraMap A B f) = cl (dif K f) P := by
   refine hom_cases (C := fun P => br K P (algebraMap A B f) = cl (dif K f) P) (fun P Q hP hQ => ?_)
     (fun p P hP => ?_) P
-  · dsimp only at hP hQ ⊢; rw [map_add, AddMonoidHom.add_apply, hP, hQ, map_add]
-  · dsimp only; rw [br_hom K hP, brP_alg]
+  · (try dsimp only at hP hQ ⊢); rw [map_add, AddMonoidHom.add_apply, hP, hQ, map_add]
+  · (try dsimp only); rw [br_hom K hP, brP_alg]
 
 lemma br_ι (P : B) (y : L) : br K P (ι A y) = tw 1 (lieD K y P) := by
   refine hom_cases (C := fun P => br K P (ι A y) = tw 1 (lieD K y P)) (fun P Q hP hQ => ?_)
     (fun p P hP => ?_) P
-  · dsimp only at hP hQ ⊢; rw [map_add, AddMonoidHom.add_apply, hP, hQ, map_add, map_add]
-  · dsimp only; rw [br_hom K hP, brP_ι]
+  · (try dsimp only at hP hQ ⊢); rw [map_add, AddMonoidHom.add_apply, hP, hQ, map_add, map_add]
+  · (try dsimp only); rw [br_hom K hP, brP_ι]
 
 /-- `[f, Q] = df ⌋ Q`. -/
 lemma alg_br (f : A) (Q : B) : br K (algebraMap A B f) Q = cl (dif K f) Q := by
@@ -420,12 +420,12 @@ lemma br_smul_neg_one (n : ℕ) (P Q : B) : br K ((-1 : A) ^ n • P) Q = (-1 : 
 lemma br_comm {p : ℕ} {P : B} (hP : P ∈ (⋀[A]^p L)) (Q : B) : br K P Q = br K (tw p Q) P := by
   refine hom_cases (C := fun Q => br K P Q = br K (tw p Q) P) (fun Q R hQ hR => ?_)
     (fun q Q hQ => ?_) Q
-  · dsimp only at hQ hR ⊢; rw [map_add, hQ, hR, map_add, map_add, AddMonoidHom.add_apply]
+  · (try dsimp only at hQ hR ⊢); rw [map_add, hQ, hR, map_add, map_add, AddMonoidHom.add_apply]
   refine hom_ind (C := fun _ Q => br K P Q = br K (tw p Q) P) (fun f => ?_) (fun _ Q R hQ hR => ?_)
     (fun q u S hS ih => ?_) hQ
-  · dsimp only; rw [AlgHom.commutes, br_alg, alg_br]
-  · dsimp only at hQ hR ⊢; rw [map_add, hQ, hR, map_add, map_add, AddMonoidHom.add_apply]
-  · dsimp only at ih ⊢
+  · (try dsimp only); rw [AlgHom.commutes, br_alg, alg_br]
+  · (try dsimp only at hQ hR ⊢); rw [map_add, hQ, hR, map_add, map_add, AddMonoidHom.add_apply]
+  · (try dsimp only at ih ⊢)
     have hS' : tw p S ∈ (⋀[A]^q L) := by rw [tw_hom p hS]; exact Submodule.smul_mem _ _ hS
     have hL := lieD_mem K u hP
     rw [br_tder K hP, ih, map_mul, tw_ι, tw_ι, smul_mul_assoc, smul_mul_assoc, br_smul_neg_one,
@@ -438,9 +438,9 @@ theorem br_mem {p q : ℕ} {P Q : B} (hP : P ∈ (⋀[A]^p L)) (hQ : Q ∈ (⋀[
     br K P Q ∈ (low (p + q) : Submodule A B) := by
   refine hom_ind (C := fun q Q => br K P Q ∈ (low (p + q) : Submodule A B)) (fun f => ?_)
     (fun _ Q R hQ hR => ?_) (fun q u S hS ih => ?_) hQ
-  · dsimp only; rw [br_alg]; exact cl_low _ hP
-  · dsimp only; rw [map_add]; exact Submodule.add_mem _ hQ hR
-  · dsimp only
+  · (try dsimp only); rw [br_alg]; exact cl_low _ hP
+  · (try dsimp only); rw [map_add]; exact Submodule.add_mem _ hQ hR
+  · (try dsimp only)
     rw [br_tder K hP, br_ι, tw_ι, smul_mul_assoc, tw_one_hom (lieD_mem K u hP), smul_mul_assoc]
     exact Submodule.add_mem _ (Submodule.smul_mem _ _ (ι_mul_low u ih))
       (Submodule.smul_mem _ _ (mem_mul (lieD_mem K u hP) hS))
@@ -486,8 +486,8 @@ lemma tw_br (m : ℕ) {q : ℕ} {Q : B} (hQ : Q ∈ (⋀[A]^q L)) (x : B) :
     tw m (br K Q x) = (-1 : A) ^ (m * (q + 1)) • br K Q (tw m x) := by
   refine hom_cases (C := fun x => tw m (br K Q x) = (-1 : A) ^ (m * (q + 1)) • br K Q (tw m x))
     (fun x y hx hy => ?_) (fun n x hx => ?_) x
-  · dsimp only at hx hy ⊢; rw [map_add, map_add, hx, hy, map_add, map_add, smul_add]
-  · dsimp only
+  · (try dsimp only at hx hy ⊢); rw [map_add, map_add, hx, hy, map_add, map_add, smul_add]
+  · (try dsimp only)
     rw [tw_low m (br_mem K hQ hx), tw_hom m hx, br_sign_smul, smul_smul, ← pow_add]
     congr 2; ring
 
@@ -627,21 +627,21 @@ lemma br_smul_right (k : K) (P Q : B) : br K P (k • Q) = k • br K P Q := by
     rw [← Algebra.smul_def, algebraMap_smul]
   refine hom_cases (C := fun P => br K P (k • Q) = k • br K P Q) (fun P P' hP hP' => ?_)
     (fun p P hP => ?_) P
-  · dsimp only at hP hP' ⊢
+  · (try dsimp only at hP hP' ⊢)
     rw [map_add, AddMonoidHom.add_apply, AddMonoidHom.add_apply, hP, hP', smul_add]
-  · dsimp only
+  · (try dsimp only)
     rw [hs, br_tder K hP, AlgHom.commutes, br_alg, hk, hs, cl, map_zero, LinearMap.zero_apply,
       zero_mul, add_zero]
 
 lemma br_smul_left (k : K) (P Q : B) : br K (k • P) Q = k • br K P Q := by
   refine hom_cases (C := fun P => br K (k • P) Q = k • br K P Q) (fun P P' hP hP' => ?_)
     (fun p P hP => ?_) P
-  · dsimp only at hP hP' ⊢
+  · (try dsimp only at hP hP' ⊢)
     rw [smul_add, map_add, map_add, AddMonoidHom.add_apply, AddMonoidHom.add_apply, hP, hP',
       smul_add]
   · have hP' : k • P ∈ (⋀[A]^p L) := by
       rw [← algebraMap_smul A k P]; exact Submodule.smul_mem _ _ hP
-    dsimp only
+    (try dsimp only)
     rw [br_comm K hP, br_comm K hP', br_smul_right]
 
 /-- **The Schouten bracket** of a Lie–Rinehart algebra, as a `K`-bilinear map. -/
@@ -717,7 +717,7 @@ theorem IsSchoutenBracket.unique {S S' : B →ₗ[K] B →ₗ[K] B} (h : IsSchou
     step (vec_mem x) (fun f => by rw [ha, ha']) fun y => by rw [h.lie, h'.lie]
   refine LinearMap.ext fun P => LinearMap.ext fun Q => ?_
   refine hom_cases (C := fun P => S P Q = S' P Q) (fun P P' hP hP' => ?_) (fun p P hP => ?_) P
-  · dsimp only at hP hP' ⊢
+  · (try dsimp only at hP hP' ⊢)
     rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, hP, hP']
   · refine step hP (fun f => ?_) (fun x => ?_) Q
     · rw [hsymm h hP, hsymm h' hP, fn]

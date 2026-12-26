@@ -256,7 +256,12 @@ theorem linearIndependent_T (t : (LaurentPolynomial ℤ)ˣ) (ht : (t : LaurentPo
     (Finsupp.basisSingleOne (R := ℤ) (ι := ℤ)).linearIndependent
   have h3 := h2.comp (fun k : ℤ => 2 * k) fun a b hab => by simpa using hab
   simp only [h1]
-  convert h3 using 1
+  have h4 := h3.map' (AddMonoidAlgebra.coeffLinearEquiv (R := ℤ) (S := ℤ) (M := ℤ)).symm.toLinearMap
+    (LinearEquiv.ker _)
+  refine (show ((AddMonoidAlgebra.coeffLinearEquiv (R := ℤ) (S := ℤ) (M := ℤ)).symm.toLinearMap ∘
+      (⇑Finsupp.basisSingleOne ∘ fun k : ℤ => 2 * k)) = fun k : ℤ => LaurentPolynomial.T (2 * k) from ?_) ▸ h4
+  funext k
+  rfl
 
 /-- **Aiston-Morton, Theorem 5.7.** The sum `M` of the Murphy elements is central in the Hecke algebra on
 `n + 1` strings, and `M e_λ = m_λ e_λ` with `m_λ = ∑ s^{j-i} [j-i]`, where

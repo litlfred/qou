@@ -204,7 +204,7 @@ theorem aux_function (g : ℕ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (
       rw [hfs] at hf0 ⊢
       refine one_le_ord_frobSum hQ1 w (fun z => by rw [← hQ]; exact residue_pow_card w (hS₂ w hw) z)
         (A := 0) (B := 0) le_rfl rfl rfl J _ y ?_ ?_ hf0
-      · intro j hj; simpa using (pow_mem_L (huL j hj) q₀).2
+      · intro j hj; exact (pow_mem_L (huL j hj) q₀).2
       · intro j hj; exact (hyL j hj).2
     rw [hfh, ord_pow] at h1 ⊢
     exact le_of_one_le_mul hq₀1 h1

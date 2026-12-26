@@ -263,7 +263,7 @@ theorem mem_of_mul_ptot_mem [IsDomain K] (hm : 2 ≤ m) (x : Fin 4)
         rw [SetLike.mem_coe, Ideal.mem_comap, solveZero_pSq_zero, hφt]
         exact Ideal.subset_span (Set.mem_insert _ _)
       | succ j =>
-        rw [SetLike.mem_coe, Ideal.mem_comap, solveZero_pSq_succ, map_C,
+        erw [SetLike.mem_coe, Ideal.mem_comap, solveZero_pSq_succ, map_C,
           Ideal.Quotient.eq_zero_iff_mem.2 (mem_seqIdeal (pSqSeq m) ⊥
             (p := (pSq m j, (2, (0, 0)))) (List.mem_map.2 ⟨j, List.mem_finRange j, rfl⟩)),
           map_zero]

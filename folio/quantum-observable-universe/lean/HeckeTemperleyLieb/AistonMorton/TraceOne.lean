@@ -153,7 +153,7 @@ theorem tau_eLam (h : Specht.nOf lam = n + 1) : tau K q n (eLam K q h) = 1 := by
         have h5 := rowF_mono h h2.le
         rw [hv', hv'] at h4
         have h6 := hs _ _ (le_antisymm h5 h4) (by
-          rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply]; exact hi)
+          simp only [Perm.inv_def, hw, Equiv.apply_symm_apply]; exact hi)
         exact h2.ne h6
       · exact h2.ne (v⁻¹.injective h3)
   have hterm : ∀ v ∈ blockPerms (rowF h), ∀ c ∈ blockPerms (rowF (nOf_transpose h)),
