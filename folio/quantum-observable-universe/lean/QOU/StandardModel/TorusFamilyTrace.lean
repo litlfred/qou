@@ -15,9 +15,9 @@ in the power of `q` that `τ` reads. Nothing here selects `m = 1`.
 
 namespace QOU.AlphaEM.TorusFamily
 
-open Matrix QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
+open QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `m` full twists, written as `electron²` repeated. -/
 def fullTwists : ℕ → List Letter
@@ -44,7 +44,7 @@ theorem altWord_append (q : K) (a b : List Letter) :
   simp [altWord, List.map_append, List.prod_append]
 
 /-- **Full twists act as `1` on the hook block.** -/
-theorem hookWord_fullTwists (q : K) (hq : q ≠ 0) (m : ℕ) :
+theorem hookWord_fullTwists (q : K) (hq : IsUnit q) (m : ℕ) :
     hookWord q (fullTwists m) = 1 := by
   induction m with
   | zero => simp [fullTwists, hookWord]
@@ -61,7 +61,7 @@ theorem symWord_fullTwists (q : K) (m : ℕ) : symWord q (fullTwists m) = (q ^ 6
     ring
 
 theorem altWord_fullTwists (q : K) (m : ℕ) :
-    altWord q (fullTwists m) = ((q⁻¹) ^ 6) ^ m := by
+    altWord q (fullTwists m) = ((Ring.inverse q) ^ 6) ^ m := by
   induction m with
   | zero => simp [fullTwists, altWord]
   | succ m ih =>
@@ -70,14 +70,14 @@ theorem altWord_fullTwists (q : K) (m : ℕ) :
     ring
 
 /-- **The hook trace of `T(3, 3m+2)` does not depend on `m`.** -/
-theorem torusWord_hook_trace (q : K) (hq : q ≠ 0) (m : ℕ) :
+theorem torusWord_hook_trace (q : K) (hq : IsUnit q) (m : ℕ) :
     (hookWord q (torusWord m)).trace = (hookWord q (electron ++ [(1, true)])).trace := by
   rw [torusWord, List.append_assoc, hookWord_append, hookWord_fullTwists q hq, one_mul]
 
 /-- **`τ` on `T(3, 3m+2)` is `q^(6m+4) − q^-(6m+4)`.** -/
 theorem torusWord_tau (q : K) (m : ℕ) :
     symWord q (torusWord m) - altWord q (torusWord m)
-      = (q ^ 6) ^ m * q ^ 4 - ((q⁻¹) ^ 6) ^ m * (q⁻¹) ^ 4 := by
+      = (q ^ 6) ^ m * q ^ 4 - ((Ring.inverse q) ^ 6) ^ m * (Ring.inverse q) ^ 4 := by
   rw [torusWord, List.append_assoc, symWord_append, altWord_append,
     symWord_fullTwists, altWord_fullTwists]
   simp [symWord, altWord, electron, symLetter, altLetter]

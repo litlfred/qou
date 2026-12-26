@@ -233,7 +233,7 @@ def main() -> int:
                      source=f"at theta_mu = 0 the curve forces theta_p = "
                             f"{mp.nstr(tp_forced, 8)}, not 0 — A-free refutation "
                             f"of the Rademacher route")
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print("  witness -> computations/probes/qbeta-qnnq-afree-theta-constraint.witness.json")
     return 0 if c0_ok else 1
 

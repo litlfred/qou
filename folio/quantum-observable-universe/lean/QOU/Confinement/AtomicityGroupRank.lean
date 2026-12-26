@@ -103,7 +103,11 @@ must actually *prove* that the group's maximal-torus dimension equals the Lie-al
 generic-`ad`-nullity — the whole content of the theorem. Establishing that in general
 requires the maximal-torus / Lie-functor theory Mathlib lacks.
 
-**OPEN PREMISE — no canonical instance is provided.** Per the anti-laundering rule
+**Instances (Dec 19 2026):** `RankGroupLieEnd` proves this class, over `Module.End`, for
+`SL(V)` and for the isometry group of a nondegenerate `±`-symmetric form with a hyperbolic
+basis (`Sp₂ₗ`, split `SO₂ₗ`), in characteristic zero (rank datum = dimension of the Lie
+algebra of the torus diagonal in a chosen basis). For other groups it stays an
+**OPEN PREMISE — no general instance is provided.** Per the anti-laundering rule
 (`AGENTS.md §"Axiomatization is NOT a Proof"`), writing this class does **not** prove
 `rank G = rank Lie(G)`; the theorem remains mathematically open in this corpus. Any
 downstream result depending on it is a *rigorous conditional* (proved modulo this class),
@@ -142,7 +146,7 @@ itself — `LieAlgebra.rank K 𝔤 ≤ 1` — is discharged sorry-free by
 as an explicit hypothesis to keep this file decoupled from that in-flight branch. The
 **group-rank premise** `RankGroupEqRankLie K 𝔤 G` is **OPEN** — no instance exists; this
 is a conditional result, not a closure of atomicity on the group side. -/
-theorem atomicity_group_rank_le_one {K G : Type*} [Field K]
+theorem atomicity_group_rank_le_one {K G : Type*} [CommRing K] [IsDomain K]
     [AlgebraicGroupRank G] (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra K 𝔤]
     [Module.Finite K 𝔤] [Module.Free K 𝔤]
     [RankGroupEqRankLie K 𝔤 G]
@@ -167,7 +171,7 @@ theorem groupRank_eq_of_lieRank_eq {R L G : Type*} [CommRing R] [Nontrivial R] [
 value `LieAlgebra.rank K 𝔤 = 1` (discharged sorry-free by
 `QOU.Atomicity.sl2_rank_eq_one`, PR #4285, threaded here as a hypothesis). The
 group-rank premise `RankGroupEqRankLie K 𝔤 G` is **OPEN**; only this implication is proved. -/
-theorem atomicity_group_rank_eq_one {K G : Type*} [Field K]
+theorem atomicity_group_rank_eq_one {K G : Type*} [CommRing K] [IsDomain K]
     [AlgebraicGroupRank G] (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra K 𝔤]
     [Module.Finite K 𝔤] [Module.Free K 𝔤]
     [RankGroupEqRankLie K 𝔤 G]

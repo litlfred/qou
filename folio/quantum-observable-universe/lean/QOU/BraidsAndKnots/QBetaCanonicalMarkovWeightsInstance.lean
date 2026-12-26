@@ -48,9 +48,9 @@ noncomputable instance CanonicalMarkovWeightsH3.canonicalInstance :
   y111 := fun _ => 0
   sum_dim_normalised := by
     intro q _hq
-    have hd : (q ^ 2 + 1) ≠ 0 := by positivity
+    have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
     unfold canonical_y3 canonical_y21
-    field_simp
+    rw [add_zero, ← mul_div_assoc, ← add_div, div_eq_iff hd]
     ring
 
 /-- **The `(1³)` block carries zero weight** at the canonical instance. -/
@@ -78,9 +78,9 @@ theorem delta_tau_M_canonical_at_canonical_eq (q : ℝ) :
 /-- **The two nonzero canonical weights sum with their dimensions to one.** -/
 theorem canonical_two_block_normalisation {q : ℝ} (_hq : 0 < q) :
     canonical_y3 q + 2 * canonical_y21 q = 1 := by
-  have hd : (q ^ 2 + 1) ≠ 0 := by positivity
+  have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
   unfold canonical_y3 canonical_y21
-  field_simp
+  rw [← mul_div_assoc, ← add_div, div_eq_iff hd]
   ring
 
 end QOU.BraidKnot

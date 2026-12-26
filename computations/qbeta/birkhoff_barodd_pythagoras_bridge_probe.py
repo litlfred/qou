@@ -30,6 +30,13 @@ s = B·D⁻¹/A need the branching compute (bean qou-jqof). μ₃/c₃ never inv
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import datetime as _dt
 import os
 import sys
@@ -70,7 +77,7 @@ Q0 = mp.mpf(Q0_STR)
 # re-typed as an independent float literal so the two cannot drift apart.
 H_LIT = Q0 - 1
 HBAR_Q = 1 - 1 / Q0              # ℏ_q = 1 − q⁻¹
-MU3_STR, C3_STR = "0.4708", "0.297"
+MU3_STR, C3_STR = "0.4708", c3_cluster_mev_str()
 MU3 = mp.mpf(MU3_STR)            # AME residual 3-body moment (#4320)
 C3_SINGLE = mp.mpf(C3_STR)       # single-trace Borromean H₉ deficit (#4364)
 R_STAR = MU3 / C3_SINGLE         # ≈ 1.5852, the missing A=3 magnitude factor
@@ -106,12 +113,12 @@ def main() -> None:
         fs, s = mp.mpf(_fs), mp.mpf(_s)
         factor_c = fs - s * E
         mod_sq = (factor_c * mp.conj(factor_c)).real
-        quad = fs * fs + s * s
+        sum_sq = fs * fs + s * s
         checks.append({
             "name": f"affine_modulus_quadrature[fs={_fs},s={_s}]",
             "modulus_squared": fmt(mod_sq),
-            "fs2_plus_s2": fmt(quad),
-            "passed": approx(mod_sq, quad),
+            "fs2_plus_s2": fmt(sum_sq),
+            "passed": approx(mod_sq, sum_sq),
         })
 
     # (3) Reframing: the transverse slope s that the modulus reading requires, per fs.

@@ -1,0 +1,208 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T05:21:04.570324+00:00",
+  "commitSha": "2cebc2a16461406525806b7e36098c0bd121775c",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_8_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge (exact SymPy ring check)"
+    },
+    {
+      "name": "gr_2x_doubling_vieta_paczynski_shapiro_and_mercury_locks",
+      "computed": "2.9569166e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "GR 2x deflection/Shapiro doubling, y_+y_-=-1, mu_+-mu_-=1, 5 mu_tot(1)^2=9, c*dt=b*alpha*L, midpoint R_E"
+    },
+    {
+      "name": "ppn_ordering_einstein_ring_straddling_and_flux_amplification",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "alpha_GR>alpha_Newt, dt_GR>dt_Newt, dphi_ell>dphi_circ, -1<y_-<0<1<y_+, mu_tot>1 for all u>0"
+    },
+    {
+      "name": "upstream_q0_and_18974_T_sun_alpha_sun_exact_85dps",
+      "computed": "8.3597266e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-83",
+      "source": "Exact 85-dps consistency with heavy-quark q0 and #18974 T_sun & solar_light_deflection_arcsec"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_observables",
+      "computed": "2.6512929e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 33 observables (max_rad=3.0898e-115)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 90,
+  "computation": "gr-lensing-einstein-ring-shapiro-and-mercury-bridge",
+  "scriptFile": "gr_lensing_einstein_ring_shapiro_and_mercury_probe.py",
+  "scriptHash": "c95fd5189cc4",
+  "scriptCommitSha": "2cebc2a16461406525806b7e36098c0bd121775c",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py"
+  },
+  "description": "Wave-41 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge: exact GR 2x solar-limb light deflection, Paczynski microlensing (y_+y_- = -1, mu_+ - mu_- = 1, 5 mu_tot(1)^2 = 9) & Einstein rings, Cassini/Viking Shapiro radar time delay, and Mercury 42.98\"/cy perihelion advance.",
+  "auditOnly": "docs/audits/2026-12-25-wave41-gr-lensing-einstein-ring-shapiro-and-mercury.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge",
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 33,
+      "max_flint_vs_mpmath_rel_diff": "2.6512929e-111",
+      "max_flint_rel_radius": "3.0897958e-115"
+    },
+    "sympy_stage_t2_defects": {
+      "light_deflection_gr_doubling": 0,
+      "lens_vieta_sum_prod_sep": 0,
+      "paczynski_mag_diff_one": 0,
+      "paczynski_flux_gap_four": 0,
+      "einstein_ring_u1_5mutot2_eq_9": 0,
+      "mercury_eccentricity_enhancement": 0,
+      "shapiro_doubling_and_deflection_link": 0,
+      "einstein_radius_midpoint_sos": 0
+    },
+    "qou_zero_fit_anchors_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "G_N_from_18974_SI": "0.000000000066743",
+      "GM_sun_IAU2015_m3_s2": "132712440000000000000.0",
+      "T_sun_s": "0.00000492549094764126697819722949849837900627290469589839967300337250237885081991351382807",
+      "r_g_sun_m": "1476.625038050124729627979840144936351306151517583123756236077284777766534517187657934",
+      "r_s_sun_m": "2953.250076100249459255959680289872702612303035166247512472154569555533069034375315868",
+      "T_sun_18974_rel_diff": "8.0519669e-86"
+    },
+    "pillar1_solar_light_deflection_85dps": {
+      "alpha_GR_IAU2015_limb_arcsec": "1.751190325559984248770977830146513531172057617071122443295997011413964778563352232021",
+      "alpha_Newt_IAU2015_limb_arcsec": "0.8755951627799921243854889150732567655860288085355612216479985057069823892816761160104",
+      "alpha_GR_photospheric_limb_arcsec": "1.750460652440525067702078013237157809216225066734263256370098881938957882220325217053",
+      "alpha_GR_over_Newt_exact": "2",
+      "alpha_18974_rel_diff": "8.3597266e-86",
+      "vlbi_GR_pull_sigma": "0.666667",
+      "vlbi_Newtonian_exclusion_sigma": "8332.67"
+    },
+    "pillar2_gravitational_lensing_and_einstein_rings_85dps": {
+      "paczynski_curve": {
+        "u_0p1": {
+          "u": "0.1",
+          "y_plus": "1.051249219725039286384860607416130271074322565645796864054445556380995699623708845227",
+          "y_minus": "-0.9512492197250392863848606074161302710743225656457968640544455563809956996237088452266",
+          "mu_plus": "5.518730502861169490358029478569630535808948521067460590397594933480801387141283737919",
+          "mu_minus_abs": "4.518730502861169490358029478569630535808948521067460590397594933480801387141283737919",
+          "mu_total": "10.03746100572233898071605895713926107161789704213492118079518986696160277428256747584",
+          "delta_mag": "-2.504059677775994295429597396016177853475651157681276489674202766480215861139514918178"
+        },
+        "u_0p5": {
+          "u": "0.5",
+          "y_plus": "1.280776406404415137455352463993519256286799806343405108599658393273738586584405398397",
+          "y_minus": "-0.780776406404415137455352463993519256286799806343405108599658393273738586584405398397",
+          "mu_plus": "1.591410312663498380835079079522549800774258618481252467929050063466311444618782186538",
+          "mu_minus_abs": "0.591410312663498380835079079522549800774258618481252467929050063466311444618782186538",
+          "mu_total": "2.182820625326996761670158159045099601548517236962504935858100126932622889237564373076",
+          "delta_mag": "-0.8475451218754697757999271483651552584911850979221713274238675985952781860969078829702"
+        },
+        "u_1p0": {
+          "u": "1.0",
+          "y_plus": "1.618033988749894848204586834365638117720309179805762862135448622705260462818902449707",
+          "y_minus": "-0.6180339887498948482045868343656381177203091798057628621354486227052604628189024497072",
+          "mu_plus": "1.170820393249936908922752100619382870632185507883457717281269173623156277691341469824",
+          "mu_minus_abs": "0.1708203932499369089227521006193828706321855078834577172812691736231562776913414698243",
+          "mu_total": "1.341640786499873817845504201238765741264371015766915434562538347246312555382682939649",
+          "delta_mag": "-0.3190906313791325872547433765434045564605595123043753387126984271719581185521834444661"
+        },
+        "u_2p0": {
+          "u": "2.0",
+          "y_plus": "2.41421356237309504880168872420969807856967187537694807317667973799073247846210703885",
+          "y_minus": "-0.4142135623730950488016887242096980785696718753769480731766797379907324784621070388504",
+          "mu_plus": "1.030330085889910643300633271578636779463626953266355527441254901746524679423290139569",
+          "mu_minus_abs": "0.0303300858899106433006332715786367794636269532663555274412549017465246794232901395689",
+          "mu_total": "1.060660171779821286601266543157273558927253906532711054882509803493049358846580279138",
+          "delta_mag": "-0.06394065305922661118604890292093942261961010499383263216056112153641717218006089703144"
+        }
+      },
+      "u1_5mutot2_eq_9_rel_res": "2.9569166e-111",
+      "bulge_microlens_1Msun_4kpc_8kpc": {
+        "theta_E_mas": "1.008950771639179683072524510927012250395430620779823243032066878181801652749144940326",
+        "R_E_AU": "4.035803086556718732290098043708049001581722483119292972128267512727206610996579761305",
+        "R_E_midpoint_max_rel_res": "0.0"
+      },
+      "galaxy_lens_2p5e11Msun_1Gpc_2Gpc": {
+        "theta_E_arcsec": "1.008950771639179683072524510927012250395430620779823243032066878181801652749144940326",
+        "R_E_kpc": "4.891531376566975312256120711709094320717501605526738029684984259563707449250936500301"
+      }
+    },
+    "pillar3_shapiro_radar_time_delay_85dps": {
+      "cassini_2002_b_1p6Rsun_L": "13.33553238020418173116568680501861501590560840696969940729111121874068647179774245725",
+      "cassini_2002_RT_GR_us": "262.7361760826907827220168844816821443926999225620608051380678884390028484484727169893",
+      "cassini_2002_RT_Newt_us": "131.3680880413453913610084422408410721963499612810304025690339442195014242242363584947",
+      "shapiro_deflection_link_rel_res": "0.0",
+      "viking_1976_mars_b_1Rsun_L": "12.54899732268319606941178418589593244606189266161375722426749576891644600832511217217",
+      "viking_1976_mars_RT_GR_us": "247.2398908594023103257436122646866440755397803482575530674306606416680423399219054169"
+    },
+    "pillar4_mercury_perihelion_advance_85dps": {
+      "a_Mercury_AU": "0.387098310",
+      "e_Mercury": "0.20563175",
+      "P_Mercury_Kepler_days": "87.96913870107708570495452323489011830145472336276440553775365721483052050060911016127",
+      "orbits_per_Julian_century": "415.2024282528617209237997981939316605381283154488935004951139267952563246562008600759",
+      "dphi_circular_arcsec_per_cy": "41.1632523846442648140276653500539402193600927876390829823254243685119719469552859308",
+      "dphi_GR_elliptic_arcsec_per_cy": "42.98066471765713196738381063763838531754442398192033522327215070691894900415569447352",
+      "eccentricity_enhancement_factor": "1.044151329832499904268316127806846855553047799319014868900179114889097558056705782806",
+      "messenger_pull_sigma": "0.849686",
+      "rel_diff_vs_18974_element_set": "1.23135e-6"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published VLBI (Lambert & Le Poncin-Lafitte 2011), Cassini (Bertotti et al. 2003), MESSENGER (Park et al. 2017), and Einstein-ring observations recorded strictly for zero-fit comparison; NEVER asserted.",
+      "VLBI_PPN_gamma": "0.99992 +/- 0.00012 (Newtonian gamma=0 excluded > 8,300 sigma)",
+      "Cassini_2003_PPN_gamma_minus_1": "(2.1 +/- 2.3) x 10^-5",
+      "MESSENGER_Mercury_Park2017": "42.9799 +/- 0.0009 arcsec/century",
+      "Einstein_ring_benchmarks": "Galactic bulge microlensing ~1 mas; galaxy-scale B1938+666 / JWST ~1 arcsec"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

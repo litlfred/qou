@@ -1,5 +1,5 @@
-import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
-import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport.FlatTransportEqOfEndpoints
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport.GaugeLocal
 
 /-!
 # `FlatCocycle`, step 1 of 6: `IsFlatOn.mono'`

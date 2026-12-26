@@ -1,4 +1,4 @@
-**Confinement.** Because gluons attract each other, the field between two quarks does not spread out like the electric field; it forms a narrow tube whose energy grows with length. Pulling two quarks apart costs ever more energy, until the tube snaps and a new quark–antiquark pair forms at the break. So quarks are never seen alone. Only colourless combinations are free particles:
+**Confinement.** Because gluons interact with each other, the field between two quarks does not spread out like the electric field; it forms a narrow tube whose energy grows with length. Pulling two quarks apart costs ever more energy, until the tube snaps and a new quark–antiquark pair forms at the break. So quarks are never seen alone. Only colourless combinations are free particles:
 
 - a quark and an antiquark of the opposite colour: a *meson*, such as the pion;
 - three quarks, one of each colour: a *baryon*, such as the proton ($uud$) and the neutron ($udd$).

@@ -1,0 +1,114 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-h1-mod-two",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-h1-mod-two"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c4b96b5a024f",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Lean h1Equiv2_equivariant uses tgt σ = sgnR σ • stdR σ with stdR = projR·permR·inclR, the matrix in the basis f_j = e_j − e_4; the statement never fixes that identification of R^4 with {Σx_i=0}",
+        "notes": "Sentence: 'where std is the standard 4-dimensional representation of S_5 on {x ∈ R^5 : Σ x_i = 0} acting on each row.' std(σ) acting on a row in R^4 is undefined without a basis, and prop:bring-h1-theta-model needs exactly this basis to say the action reduces to its ρ. Fix: '... where std(σ) is the 4×4 matrix of the standard representation on {x ∈ R^5 : Σx_i = 0} in the basis e_j − e_4 (j = 0,…,3); equivalently std(σ)x extends x ∈ R^4 to (x_0,…,x_3, −Σx_i), permutes the five coordinates by σ and keeps the first four.' Minor: 'the same statement' in the 30-unit sentence: in BringH1Standard.h1Equiv the cycles have integer coefficients, not 0/1, so say 'the analogous statement'. Narrative proof follows the Lean route (pair_edge_even, pair_d0_cycle, pair_face_cocycle, rI_cert, zy, resS/resA + closure_S_A) correctly."
+      },
+      {
+        "field_hash": {
+          "md": "606dde0d7419",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Statement matches h1Equiv2/h1Equiv2_equivariant (C1/Z1/B1, tgt = sgnR·stdR on rows, stdR = projR·permR·inclR); narrative follows pair_edge_even, pair_d0_cycle, pair_face_cocycle, rI_cert, zR2/periods_zy, resS/resA_cert + closure_S_A.",
+        "notes": "Context sentence 'When 30 is a unit in R the analogous statement, with integer cycles, is proved by averaging, which divides by 2, 4 and 5 ...' claims a proof that no paper block states and that the text does not cite. Fix: cite it, e.g. '... is proved by averaging (Lean: QOU.BringsSurface.BringH1Standard.h1Equiv, Phi_equivariant), which divides ...', or mark it as a remark on the Lean development."
+      },
+      {
+        "field_hash": {
+          "md": "41b7c5605365",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Statement matches h1Equiv2 (periods over 8 0/1 cycles, iso to Fin 2 x Fin 4 -> R) and h1Equiv2_equivariant (tgt = sgnR * stdR row-wise, stdR = projR*permR*inclR = basis e_j - e_4). C1/Z1/B1 descriptions match mem_C1, faceSum, d0 on C0. Context paragraph cites h1Equiv/Phi_equivariant (inv30 hypotheses, averaging by 2,4,5) correctly. Proof follows Lean route: pair_edge_even, pair_d0_cycle, pair_face_cocycle; rI_cert injectivity with prim; zy/periods_zy right inverse; resS/resA certs on S, A + closure_S_A.",
+        "notes": "Minor, non-blocking: 'eight 1-cycles' are cycles mod 2 (boundary even), as the proof says; the statement could say 'mod-2 cycles'. 'rank 2g for genus 4' is not in Lean but follows from V-E+F=30-60+24=-6."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c4b96b5a024f",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Checked: edge-parity pairing (Σ over edge reps, (r(g)−r(gA))z(g), even); cycle vs δf (regroup by vertex, boundary even); face function vs cocycle (each w(d)z(d) counted 5 times, 5=1); injectivity gives z(g)+prim(g)−prim(gA)=0, so z=δ(prim); surjectivity by period matrix I; equivariance on S,A, closed under products/inverses"
+      },
+      {
+        "field_hash": {
+          "md": "606dde0d7419",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "All three pairing facts are correct (edge-pair sum with 2=0; vertex-orbit sum; face shift gives 5·Σwz = Σwz). Descent, injectivity via r_g certificate (z(g) = prim(gA) - prim(g) = δ prim), surjectivity via identity period matrix, generator equivariance plus closure are sound and justified."
+      },
+      {
+        "field_hash": {
+          "md": "41b7c5605365",
+          "ts": "39cfec1087fe",
+          "lean": "450d6cef4275",
+          "lean_statement": "da23e026717c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "916b818cd27e7b2c927c255dee0b3cd37b7f87f6",
+        "evidence": "Each step checked: edge-even pairing vanishes (z odd, -1=1); even-boundary chain kills d0 f (sum per vertex); face function kills cocycle (5-fold count, 5=1); injectivity certificate gives z(g)=prim(gA)-prim(g)=d0 prim; 8 cocycles with identity period matrix give right inverse; equivariance on generators S,A extends since both sides are homomorphisms (tgt_mul, map_mul). Finite facts are decide +kernel."
+      }
+    ]
+  }
+}

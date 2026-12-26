@@ -553,6 +553,37 @@ def main() -> int:
         "q0_local_ambient_patch": q0_85_str,
         "section1_symbolic_radial_dirac_reduction": sym_res,
         "section2_d3_fcc_yukawa_dirac_crossover": num_res,
+        "comparison_boundary_experimental": {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Empirical nuclear spin-orbit splitting and magic-number benchmarks strictly isolated at the "
+                "post-prediction comparison boundary; never fitted into QOU D_3 FCC Yukawa Dirac spin-orbit derivations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "spin_orbit_benchmark_mass_numbers": {
+                    "value": [5, 17, 41, 79, 91, 133],
+                    "uncertainty": None,
+                    "unit": "mass_number_A",
+                    "citation": "ENSDF/NNDC & AME2020 single-particle-plus-core spin-orbit doublets (5He, 17O, 41Ca, 79Ni, 91Zr, 133Sn)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "light_5He_to_heavy_spin_orbit_suppression_benchmark": {
+                    "value": "0.5",
+                    "uncertainty": "0.1",
+                    "unit": "ratio",
+                    "citation": "ENSDF/NNDC empirical p_{3/2}-p_{1/2} (5He) vs heavy closed-shell spin-orbit crossover benchmark",
+                    "role": "experimental_comparison_target_only",
+                },
+                "codata2022_calibration_anchors": {
+                    "value": "Cal_e (m_e), Cal_q (m_p/m_e), Cal_pi (m_pi_pm)",
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "CODATA 2022 / PDG 2024 (ambient patch calibration benchmarks only)",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     }
 
     r5_l1 = mp.mpf(num_res["light_5He_crossover_ratio_vs_133Sn_L1"])

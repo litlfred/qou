@@ -532,9 +532,9 @@ def spolySavings (m _k : ℕ) : ℕ := m * (m - 1) / 2
     also cited `degree_filtered_reduction_correct`, deleted 2026-09-06, and
     `normal_form_unique`; neither is used.)
 
-    Reference: [leitner2005, §3] + [bergman1978, §5]. -/
+    Reference: [leitner2005, §3] + [bergman1978, Theorem 1.2]. -/
 -- Ref: [leitner2005] §3, Proposition 3.8
--- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978)
+-- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978), Theorem 1.2
 theorem jet_stratified_correct
     {G : Type u} {k : Type v} [CommRing k] [DecidableEq G]
     (cfg : JetReductionConfig G k)

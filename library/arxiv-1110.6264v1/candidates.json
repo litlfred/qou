@@ -1,0 +1,86 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1110.6264v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "022c2b35f1baf3d554fa4fa752863aa4f9ef308a12446c5d82f8ad967bb45742",
+    "file": "arxiv-1110.6264v1.pdf"
+  },
+  "provenance": {
+    "title": "Exact canonical occupation numbers in a Fermi gas with finite level spacing and a q-analog of Fermi-Dirac distribution",
+    "authors": "Vyacheslavs Kashcheyevs",
+    "document_number": "arXiv:1110.6264v1",
+    "url": "https://arxiv.org/abs/1110.6264"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "nuclear",
+    "rationale": "Canonical (fixed n) occupation numbers from generating functions and cumulants: a recursion for Z_n and an explicit formula for occupations through the one-body partition function at n temperatures. For an equidistant spectrum the answer is in q-polynomials (q = e^{-beta delta}) and a Rogers-Ramanujan partial theta function: a q-analogue of Fermi-Dirac. A ready-made q-series reading of shell filling at fixed particle number."
+  },
+  "summary": {
+    "candidates": 3,
+    "by_kind": {
+      "result": 3
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Recursion for the canonical partition function and a closed formula for occupation numbers in terms of Z_1 at the temperatures beta, 2beta, ..., n beta.",
+      "section_file": null,
+      "section_title": "Sec. 2",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "Symmetric-function identity; algebraic.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "For equidistant non-degenerate levels Z_n is a q-binomial-type product and the occupations are q-polynomials with a partial theta function: a q-deformed Fermi-Dirac law.",
+      "section_file": null,
+      "section_title": "Sec. 3",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "The equidistant Z_n is the Gaussian-binomial generating function for strict partitions; Lean-able over a commutative ring in q.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The deviation from Fermi-Dirac reads as a particle-hole gap in the chemical potential, with extra correlations when temperature is comparable to the spacing.",
+      "section_file": null,
+      "section_title": "Sec. 4",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Interpretation.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

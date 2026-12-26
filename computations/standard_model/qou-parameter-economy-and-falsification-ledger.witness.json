@@ -1,0 +1,312 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:13:14.586889+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "assertions": [
+    {
+      "name": "all_15_upstream_falsification_witnesses_verified",
+      "computed": "15",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "0",
+      "source": "15/15 upstream witnesses: allPassed=True, 100% assertions pass, SHA match, high-precision engine"
+    },
+    {
+      "name": "accuracy_headlines_overdetermination_above_290",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "accuracy-headlines.witness.json headline count >= 290 (>22x over 3 calibrations + 10 N-roots)"
+    },
+    {
+      "name": "sympy_exact_7_falsification_identities",
+      "computed": "7",
+      "expected": "7",
+      "passed": true,
+      "tolerance": "0",
+      "source": "7 exact SymPy cleared polynomial separation identities for Top-12 experimental tests"
+    },
+    {
+      "name": "all_12_experimental_falsification_margins_certified",
+      "computed": "12",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 12 sharp binary experimental falsification margins certified in 115-dps flint.arb"
+    },
+    {
+      "name": "max_algebraic_residual_below_1e_18",
+      "computed": "4.8302033e-20",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-18",
+      "source": "Cross-witness consistency residual (Higgs diphoton boost vs upstream 20-digit witness)"
+    },
+    {
+      "name": "max_flint_arb_ball_radius_below_1e_80",
+      "computed": "3.1700041e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "python-flint 115-dps rigorous arb ball radius across all 12 falsification margins"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 228,
+  "computation": "qou-parameter-economy-and-falsification-ledger",
+  "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
+  "scriptHash": "b0fe3d0c9125",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_parameter_economy_and_falsification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_parameter_economy_and_falsification_probe.py"
+  },
+  "description": "115/85-dps certified python-flint (arb) + SymPy cross-audit witness for QOU Parameter Economy (292 headlines from 1 continuous calibration q_0 + 2 unit scales + 10 discrete N-roots) and Top-12 decisive binary experimental falsification predictions across 15 upstream witnesses.",
+  "auditOnly": "docs/audits/2026-12-24-master-qou-parameter-economy-and-falsification-ledger.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateWeakCurrentAndG2Bridge.lean",
+    "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-weak-current-and-g2-bridge.witness.json",
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "upstream_witnesses_verified": 15,
+    "upstream_witnesses_total": 15,
+    "upstream_certified_assertions_total": 164,
+    "accuracy_headlines_count": 359,
+    "upstream_witness_audit": [
+      {
+        "test": "01_hyperk_proton_decay",
+        "witness_file": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 20,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "02_desi_neutrino_mass_sum",
+        "witness_file": "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 4,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "03_cmbs4_tensor_ratio",
+        "witness_file": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 21,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "04_jlab_moller_weak_running",
+        "witness_file": "computations/standard_model/apv-cesium-moller-and-weak-running-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 6,
+        "sha_match_and_hex40": true,
+        "engine": "mpmath",
+        "audit_ok": true
+      },
+      {
+        "test": "05_superheavy_z126_vs_z120",
+        "witness_file": "computations/nuclear/superheavy-magic-and-charge-radii.witness.json",
+        "allPassed": true,
+        "assertions_count": 5,
+        "sha_match_and_hex40": true,
+        "engine": "python+mpmath",
+        "audit_ok": true
+      },
+      {
+        "test": "06a_nc3_qcd_r_ratio",
+        "witness_file": "computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 3,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "06b_nc3_hadronic_tau",
+        "witness_file": "computations/standard_model/hadronic-tau-decay-rtau-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 4,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "06c_nc3_w_boson_decays",
+        "witness_file": "computations/standard_model/top-helicity-and-w-boson-decays-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 11,
+        "sha_match_and_hex40": true,
+        "engine": "mpmath",
+        "audit_ok": true
+      },
+      {
+        "test": "06d_nc3_pseudoscalar_hlbl",
+        "witness_file": "computations/standard_model/pseudoscalar-hlbl-and-muon-g2-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 11,
+        "sha_match_and_hex40": true,
+        "engine": "flint.arb",
+        "audit_ok": true
+      },
+      {
+        "test": "07_hllhc_higgs_diphoton_yt_sign",
+        "witness_file": "computations/standard_model/higgs-branching-ratios-and-loop-interference-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 12,
+        "sha_match_and_hex40": true,
+        "engine": "mpmath",
+        "audit_ok": true
+      },
+      {
+        "test": "08_zpole_asymmetries_wwz",
+        "witness_file": "computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 12,
+        "sha_match_and_hex40": true,
+        "engine": "mpmath",
+        "audit_ok": true
+      },
+      {
+        "test": "09a_n28_hs_vs_bm_selection",
+        "witness_file": "computations/standard_model/n28-selection-elimination-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 20,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "09b_gr_pulsar_n28_bounds",
+        "witness_file": "computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 20,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      },
+      {
+        "test": "10_lhcb_doubly_heavy_tbb",
+        "witness_file": "computations/standard_model/doubly-heavy-baryons-bc-tetraquarks-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 10,
+        "sha_match_and_hex40": true,
+        "engine": "flint.arb",
+        "audit_ok": true
+      },
+      {
+        "test": "11_dune_long_baseline_cp",
+        "witness_file": "computations/standard_model/long-baseline-neutrino-cp-bridge.witness.json",
+        "allPassed": true,
+        "assertions_count": 5,
+        "sha_match_and_hex40": true,
+        "engine": "python-flint",
+        "audit_ok": true
+      }
+    ],
+    "sympy_exact_checks": {
+      "f03_cmbs4_chaotic_ratio_gap": true,
+      "f04_moller_amplification_identity": true,
+      "f06_w_had_nc3_above_two_thirds": true,
+      "f06_w_had_nc1_below_half": true,
+      "f07_higgs_diphoton_yt_flip_boost": true,
+      "f08_zpole_Al_below_one": true,
+      "f11_golden_c5_sine_sq_bound": true
+    },
+    "top_12_falsification_margins": {
+      "01_proton_decay_1110_over_1101_ratio": "839.76219720358795212",
+      "02_neutrino_sum_NO_meV": "59.271195826460507932",
+      "03_starobinsky_r_N55": "0.0039669421487603305785",
+      "03_chaotic_over_starobinsky_ratio_N55": "36.666666666666666667",
+      "04_moller_amplification_Q0": "20.949799056299182913",
+      "05_superheavy_z120_margin_hw": "0.12371130179761878755",
+      "05_superheavy_gap126_over_gap114": "4.0606855945116965638",
+      "06_w_br_had_nc3": "0.67520940999438575160",
+      "06_w_br_had_nc1": "0.40932172249309347962",
+      "07_higgs_diphoton_yt_flip_boost": "2.4495092554513261252",
+      "08_zpole_Al_pred": "0.14690153249106039591",
+      "09_n28_div2_ratio": "20.670039728169981415",
+      "09_n28_dR_from_GR_BM_over_HS": "6.9081356903692161396",
+      "09_n28_ricci_BM_over_HS": "4.0000000000000000000",
+      "10_tbb_diquark_B_bb_MeV": "278.17013685755858421",
+      "10_tbb_binding_MeV": "-212.82659852422525088",
+      "11_bring_golden_s5_sq": "0.90450849718747371205",
+      "11_dune_delta_A_CP": "0.82571885257500000000",
+      "12_alpha_formC_collapse_factor": "15.146931806866000000",
+      "12_alpha_formC_sigma": "0.15734472929186529135",
+      "checks": {
+        "01_hyperk_proton_decay_ratio_gt_800": true,
+        "02_desi_neutrino_sum_below_72meV": true,
+        "03_cmbs4_starobinsky_vs_chaotic": true,
+        "04_moller_amplification_gt_20": true,
+        "05_superheavy_z126_vs_z120": true,
+        "06_nc3_vs_nc1_w_hadronic_br": true,
+        "07_higgs_diphoton_yt_flip_gt_2x": true,
+        "08_zpole_Al_sensitivity": true,
+        "09_n28_div2_and_curvature_ratio": true,
+        "10_tbb_deep_binding_gt_200MeV": true,
+        "11_dune_golden_c5_and_cp_asymmetry": true,
+        "12_alpha_formC_15x_collapse": true
+      },
+      "all_12_ok": true
+    },
+    "max_algebraic_residual": "4.8302033e-20",
+    "max_flint_arb_radius": "3.1700041e-101",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "fundamental_constants": {
+          "citation": "CODATA 2022 (NIST) & PDG 2024"
+        },
+        "neutrino_and_flavour": {
+          "citation": "NuFIT 6.0 / HFLAV 2024 / FLAG 2024 / PDG 2024"
+        },
+        "cosmology_and_astrophysics": {
+          "citation": "Planck 2018 / DESI 2024 / LIGO/Virgo/KAGRA / NICER"
+        },
+        "nuclear_masses_and_decays": {
+          "citation": "AME2020 / NUBASE2020 / ENSDF"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

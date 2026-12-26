@@ -199,10 +199,10 @@ def main():
                       X_lead * (1 + hbar_q**3 + c4 * hbar_q**4 + c5 * hbar_q**5)))
 
     print(f"  {'Formula':>35s}  {'X value':>20s}  {'err vs target (ppm)':>20s}")
-    truncation_err_ppm = {}
+    order_err_ppm = {}
     for name, X_val in tests:
         err_ppm = (X_val - X_tgt) / X_tgt * 1e6
-        truncation_err_ppm[name] = err_ppm
+        order_err_ppm[name] = err_ppm
         print(f"  {name:>35s}  {mp.nstr(X_val, 15):>20s}  {mp.nstr(err_ppm, 10):>20s}")
 
     # ── 4b. Does the tower actually CONVERGE at q₀? ─────────────
@@ -261,7 +261,7 @@ def main():
                   "polynomial in ℏ_q over that span.",
     })
     w.add_data("truncation_err_ppm",
-               {k: mp.nstr(v, 12) for k, v in truncation_err_ppm.items()})
+               {k: mp.nstr(v, 12) for k, v in order_err_ppm.items()})
     w.add_data("tower_term_magnitudes",
                {nm: mp.nstr(abs(t), 12) for nm, t in tower_terms})
     w.add_data("tower_term_ratios", [mp.nstr(r, 12) for r in term_ratios])
@@ -291,8 +291,8 @@ def main():
             "reconstruction actually produces decreasing terms, which is the "
             "alarm worth having. The ℏ³ term itself is genuine and is the "
             "module's one real result: it improves the residual from "
-            f"{mp.nstr(truncation_err_ppm['X_leading only'], 8)} ppm to "
-            f"{mp.nstr(truncation_err_ppm['× (1 + ℏ³)'], 8)} ppm. The 2×2 "
+            f"{mp.nstr(order_err_ppm['X_leading only'], 8)} ppm to "
+            f"{mp.nstr(order_err_ppm['× (1 + ℏ³)'], 8)} ppm. The 2×2 "
             "ℏ⁴/ℏ⁵ solve is well conditioned (cond ≈ 300), so the ~1e6 "
             "coefficients are real, not numerical noise; see "
             "`two_term_fit.caveat`. computed = -1 means the 2×2 solve raised "

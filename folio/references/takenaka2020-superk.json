@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takenaka2020-superk",
+  "type": "article-journal",
+  "title": "Search for proton decay via p -> e+ pi0 and p -> mu+ pi0 with an enlarged fiducial volume in Super-Kamiokande I-IV",
+  "author": [
+    {
+      "family": "Takenaka",
+      "given": "A."
+    },
+    {
+      "literal": "Super-Kamiokande Collaboration"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "102",
+  "issue": "11",
+  "page": "112011",
+  "DOI": "10.1103/PhysRevD.102.112011",
+  "URL": "https://doi.org/10.1103/PhysRevD.102.112011"
+}

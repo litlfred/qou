@@ -6,8 +6,8 @@
   "auditOnly": true,
   "computation": {
     "script": "computations/alpha_em/alpha_em_channel_swap_involution_probe.py",
-    "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-    "scriptHash": "2019b026a628"
+    "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+    "scriptHash": "f011d907fd26"
   },
   "controls": [
     {
@@ -68,11 +68,11 @@
   "scope": "(a) scope-limited \u2014 refutes the literal bar-swap; identifies q\u21a6\u2212q\u207b\u00b9 as the channel-swap; unification stays open (fibre-level)",
   "antiLaundering": "exact \u211a(q) algebra, machine-checked; no CODATA read; no convention tuned to 8\u03c0; correspondence stated open",
   "scriptFile": "alpha_em_channel_swap_involution_probe.py",
-  "scriptHash": "2019b026a628",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "f011d907fd26",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "computedAt": "2026-11-20T15:01:06.037631+00:00",
+  "computedAt": "2026-12-20T21:33:02.386519+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",

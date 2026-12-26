@@ -5,9 +5,9 @@
     "docId": "disssubmission",
     "dir": "library/disssubmission",
     "pdf": "library/disssubmission/DissSubmission.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 181,
-    "sections": 121
+    "sections": 52
   },
   "type": "article",
   "title": "Tannakian categories of perverse sheaves on abelian varieties",

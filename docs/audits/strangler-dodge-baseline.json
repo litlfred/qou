@@ -1,0 +1,3200 @@
+{
+ "schema": "strangler-dodge/v1",
+ "owner": "2026-12-13 add QA to check for open audit dodging",
+ "note": "drain-only; never raise. Lower with --shrink.",
+ "totals": {
+  "alias": 26,
+  "export": 0,
+  "open-hide": 734,
+  "location": 943
+ },
+ "files": {
+  "lean/BraidKnotOctonion/BondChiralitySixStrand/Core.lean": {
+   "open-hide": 4
+  },
+  "lean/BraidKnotOctonion/ClosureUnseen.lean": {
+   "open-hide": 2
+  },
+  "lean/BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
+   "open-hide": 3
+  },
+  "lean/BraidKnotOctonion/ColourTwistMarkov.lean": {
+   "open-hide": 117
+  },
+  "lean/BraidKnotOctonion/JimboImageTower.lean": {
+   "alias": 1
+  },
+  "lean/BraidKnotOctonion/KirbyLinkingMatrix.lean": {
+   "open-hide": 3
+  },
+  "lean/BraidKnotOctonion/KirbyModularChainSurgery.lean": {
+   "open-hide": 7
+  },
+  "lean/BraidKnotOctonion/KirbyPlumbingTree.lean": {
+   "open-hide": 2
+  },
+  "lean/BraidKnotOctonion/KohnoUqCommute.lean": {
+   "open-hide": 24
+  },
+  "lean/BraidKnotOctonion/QSchurDividedPower.lean": {
+   "open-hide": 2
+  },
+  "lean/BraidKnotOctonion/QSchurMoves.lean": {
+   "open-hide": 1
+  },
+  "lean/BraidKnotOctonion/QSchurUpperBound.lean": {
+   "open-hide": 4
+  },
+  "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
+   "open-hide": 3
+  },
+  "lean/BraidKnotOctonion/QuantumGLGenericField.lean": {
+   "open-hide": 3
+  },
+  "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
+   "open-hide": 1
+  },
+  "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
+   "open-hide": 10
+  },
+  "lean/BraidKnotOctonion/TLKernelThresholdThree.lean": {
+   "alias": 1
+  },
+  "lean/BraidKnotOctonion/TensorSchurWeyl.lean": {
+   "open-hide": 1
+  },
+  "lean/BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean": {
+   "alias": 1
+  },
+  "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
+   "open-hide": 8
+  },
+  "lean/HeckeTemperleyLieb/Bialternant.lean": {
+   "open-hide": 5
+  },
+  "lean/MathlibExt/BlockSchurDirichlet.lean": {
+   "open-hide": 4
+  },
+  "lean/MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean": {
+   "open-hide": 17
+  },
+  "lean/MathlibExt/RegTraceMatrix.lean": {
+   "open-hide": 2
+  },
+  "lean/MathlibExt/RepresentationTheory/SymFiveStandard.lean": {
+   "open-hide": 16
+  },
+  "lean/QCalculus/GaroufalidisWheelerSlash.lean": {
+   "open-hide": 22
+  },
+  "lean/QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean": {
+   "alias": 1
+  },
+  "lean/QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
+   "alias": 1
+  },
+  "lean/QOU/BraidsAndKnots/GLnResidues.lean": {
+   "alias": 1,
+   "open-hide": 15
+  },
+  "lean/QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
+   "alias": 1
+  },
+  "lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean": {
+   "alias": 1
+  },
+  "lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
+   "open-hide": 11
+  },
+  "lean/QOU/BringsSurface/BringBraidIcosahedral.lean": {
+   "alias": 1
+  },
+  "lean/QOU/BringsSurface/BringChiralityBits.lean": {
+   "alias": 2
+  },
+  "lean/QOU/BringsSurface/GlobalSymmetrizer.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/BringsSurface/GluedSphereKnotsTransfer.lean": {
+   "open-hide": 5
+  },
+  "lean/QOU/BringsSurface/HermitianSquarePositivity.lean": {
+   "open-hide": 9
+  },
+  "lean/QOU/BringsSurface/PatchLocality.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/BringsSurface/SeminormalHermitian.lean": {
+   "open-hide": 13
+  },
+  "lean/QOU/BringsSurface/TraceRelaxation.lean": {
+   "open-hide": 7
+  },
+  "lean/QOU/Confinement/BorromeanUnique.lean": {
+   "open-hide": 8
+  },
+  "lean/QOU/Confinement/CartanEnergyTransport.lean": {
+   "open-hide": 20
+  },
+  "lean/QOU/Confinement/CollisionSDPStructure.lean": {
+   "open-hide": 55
+  },
+  "lean/QOU/Confinement/LeptonStrandPremise.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/Confinement/PimsnerPopaGap.lean": {
+   "open-hide": 5
+  },
+  "lean/QOU/Confinement/QBetaChiralityReduction.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/Confinement/RightLineTraceObstruction.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Core/AlphaEmT35Linchpin.lean": {
+   "open-hide": 20
+  },
+  "lean/QOU/Core/FeffermanFibreSourceObstruction.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Core/FormalPeriods.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Core/KohnoAssemblyGL.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Core/KohnoThm128Tq.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Core/MatrixPolynomialConj.lean": {
+   "open-hide": 5
+  },
+  "lean/QOU/Core/MobiusDivisionRing.lean": {
+   "open-hide": 14
+  },
+  "lean/QOU/Core/NSymSlotDerivation.lean": {
+   "open-hide": 14
+  },
+  "lean/QOU/Core/SDPStrongDuality.lean": {
+   "open-hide": 10
+  },
+  "lean/QOU/FluidDynamics/KMOThreeDRGauge.lean": {
+   "open-hide": 16
+  },
+  "lean/QOU/FluidDynamics/q_ns_lagrange_square.lean": {
+   "open-hide": 11
+  },
+  "lean/QOU/GrobnerShirshov/FlagPanelQuadratic.lean": {
+   "open-hide": 5
+  },
+  "lean/QOU/MassTheory/Backing/BorromeanH4CategoricalDerivation.lean": {
+   "open-hide": 6
+  },
+  "lean/QOU/MassTheory/Backing/Gen3MesonPhiHeckeSeifert.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/MassTheory/Backing/WedderburnAsNoncommFourier.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/MassTheory/BridgeADeligneTrivialCover.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/MassTheory/DiagonalInsertionExpansionCommRing.lean": {
+   "open-hide": 6
+  },
+  "lean/QOU/MassTheory/GermConnectionGaugeCovariance.lean": {
+   "alias": 1
+  },
+  "lean/QOU/MassTheory/KohnoComparison.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/MassTheory/MTower/ContactSpectralFunctional.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/MassTheory/MTower/GluedModes.lean": {
+   "open-hide": 10
+  },
+  "lean/QOU/MassTheory/MTower/HalfRatioState.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/MassTheory/MTower/LogDetSubmodular.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
+   "open-hide": 8
+  },
+  "lean/QOU/MassTheory/RaLDeterminant.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/MassTheory/RaLSymplectic.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/MassTheory/TensorPictureGenerator.lean": {
+   "open-hide": 13
+  },
+  "lean/QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/MassTheory/TransferMatrix.lean": {
+   "alias": 1
+  },
+  "lean/QOU/MassTheory/confinement_categorical.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/Nuclear/BlockSectorRestriction.lean": {
+   "open-hide": 5
+  },
+  "lean/QOU/Nuclear/ColourFactorDeligne.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
+   "open-hide": 26
+  },
+  "lean/QOU/Nuclear/NPHookProjection.lean": {
+   "open-hide": 4
+  },
+  "lean/QOU/Nuclear/NucleonFlavourTypedLetters.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Nuclear/NucleonSpectralVariety.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Nuclear/NucleonSplitFullTower.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/Nuclear/NucleusFlavourTerm.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Nuclear/PairMonodromySymmetry.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Nuclear/SpectralDualityTransfer.lean": {
+   "alias": 2
+  },
+  "lean/QOU/Nuclear/SpectralDualityTransferThree.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
+   "open-hide": 13
+  },
+  "lean/QOU/Nuclear/WeakVertexTwoTerm.lean": {
+   "open-hide": 11
+  },
+  "lean/QOU/Observations/BraidNielsenThurston.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Observations/ConnectorObstructions.lean": {
+   "open-hide": 8
+  },
+  "lean/QOU/Observations/CrystalPhotonCollision.lean": {
+   "open-hide": 14
+  },
+  "lean/QOU/Observations/RingMassLinkingThreeStrand.lean": {
+   "alias": 1
+  },
+  "lean/QOU/StandardModel/AntiparticleDualWeightTrace.lean": {
+   "alias": 1
+  },
+  "lean/QOU/StandardModel/CSGramKappaAlgebraic.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/StandardModel/ColourBridge.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/StandardModel/ColourLeviGl3Action.lean": {
+   "open-hide": 10
+  },
+  "lean/QOU/StandardModel/OpenStrandTraceUniqueness.lean": {
+   "open-hide": 3
+  },
+  "lean/QOU/StandardModel/QuarkWordMassDeterminant.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/StandardModel/SpinorMinkowski.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Transcendental/Audit/OldVolumeCarriersRefuted/NotIrrationalVol41.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Audit/OldVolumeCarriersRefuted/NotSingleVolumeIrrational.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/BraidClosureUnknotReal/ClosureCompDeltaEquivUnknot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/BraidClosureUnknotReal/ClosureLinkCompDeltaEquivUnknot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CatalanValueBounds.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechCofinalCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechDominantCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechEdgeSubdiv/Homeo.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechEdgeSubdiv/HomeoSymmApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegH2EqOneIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegH2Injective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegH2Surjective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegSGCocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegSOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/DegSRel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/RelOfDegSEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover/ValsCocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4Cover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/CoordZeroOutsideFace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/DegChernTangentCocycleGenus4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/DegSChernClassTangent4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/Genus4TangentKummerTrivialIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/Genus4TangentNthRootExistsIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/Genus4TangentSpinSqrtExists.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/OneSubCoordNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/ValsChernClassTangent4Deg1.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/ValsChernClassTangent4Deg2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf/ValsChernClassTangent4Face.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/DegCechEqOneIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/DegFaceCocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/DegH2EqOneIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/DegH2Injective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/DegH2Surjective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron/ValOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveTetrahedron.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues/ClassEqOneIffNval.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues/NvalCocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues/NvalOfNval.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues/NvalPull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues/RelIffNval.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechPLComplex/ConnFamilyStar.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechPLComplex/StarsCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSameNerve.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison/StarH2EquivSimplicialH2One.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/CechClassOneEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/HemiComputesCechOfGood.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/IsCoverDirectedIsOpenCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/SphereEquivCechClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison/SphereEquivEqOneIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereComparison.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/CoversCore.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/CoversSplit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/ExistsRound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/ReachCore.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/ReachSplit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/ReachSplit0.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/ReachSplit1.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/Split0Fam.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine/Split1Fam.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSplit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSubdivCover/FamSubdiv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSubdivCover/FamSubdivEqSplit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSubdivCover/NstarSomeNe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/CechSubdivCover/ReachSubdiv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/DegreeOneClosureComponents.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/FigureEightQuarticCoefficient/A₄Re.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoNinthPower/FiveTwoShapeImGtRe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoNinthPower/ZzArgEqAngle3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoShapeBounds/FiveTwoShapeRe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/Genus4KappaZeroIsEuler.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcave.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/KeystoneLRAmplitudeReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/LogSineSharpConstant.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/M004VolumeMaximum/RegularPointIsMax.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/ManifoldVolumePositive/VolNeZeroOfRealises.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/ManifoldVolumePositive/VolPosOfRealises.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/ManifoldVolumePositive/VolPosOfRealisesPrime.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/ManifoldVolumePositive.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/PLIsotopy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/SurfaceKummer/CechMuEquivTangent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/SurfaceKummer/EulerNumberTangent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/SurfaceKummer/TangentNthRootExistsIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/SurfaceKummer.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/Topology/PL/ThinTriangle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/UnknotReal/UnknotEqSingle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadLemma1RootOfUnityKashaev.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/CovLnFNonposIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/KernelValueNonposOfLegs.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltNormZeroEqTiltNormZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltOmegaZeroEqTiltOmegaZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltZeroEqTiltZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltedMeanThetaZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltedMeanZeroEqTiltedMeanZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltedMeanZeroOfLeTwenty.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal/TiltedMeanZeroOfSecondMomentKernelEqZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/RowsMatchFormal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/OrbitLoop.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/ConfigurationSpace/Unordered.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/LadderConventionLocalisation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/DeltaTauMCanonicalExplicitVanishAtOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/DeltaTauMSurrogateTaylorCoeff4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/DeltaTauMSurrogateTaylorCoeff5.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/DeltaTauMSurrogateTaylorCoeff6.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/DeltaTauMSurrogateTaylorCoeff7.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD0.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD1.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD5.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD6.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HD7.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF0.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF1.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF5.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF6.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HF7.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN1.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN5.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN6.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/QBetaPerBlockChiClosedFormsReal/Taylor47HN7.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/SmallHbar.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/WignerSU4FromSpinIsospinReal/WignerSU4FromSpinIsospinRealRefutable.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/WignerSU4FromSpinIsospinReal/WignerSU4FromSpinIsospinRealSatisfiable.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/YoungDiagramPincerRemainderBounds/CovLnFNegOfLeFourteen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/YoungDiagramPincerRemainderBounds/KernelPincerLegsOfLeFourteen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BraidsAndKnots/YoungDiagramPincerRemainderBounds/LegA3StrictOfLeFourteen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Bridges/Liouville/NavierStokesDichotomy/SingularIffIsAlgebraic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Bridges/Liouville/NavierStokesDichotomy/SingularIffRational.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/BringSurfaceExists.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence/KappaTailAnnihilated.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Reduced.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5Reductions.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/WeilZeta/CastelnuovoSeveriBound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/WeilZeta/EigenvalueFunctionalEquation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/WeilZeta/EigenvalueNormSqMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/WeilZeta/EigenvalueNormSqOfIsWeilZeta.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/Zeta5ResidueMonodromyReal/GaussSum5Reduced.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/Zeta5ResidueMonodromyReal/Zeta5Reductions.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/BringsSurface/Zeta5ResidueMonodromyReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/CartanConstField.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/CeDAltToCE.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/ContDiffCurryLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/DirDerivApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/LieDerivAltToCE.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/LieSmoothApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/ToCEApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/LieDerivativeExtDeriv/ToCECurryLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/CartanSmoothField.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/CeDAltToCEv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/CeDAltToCEvApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/CeDAltToCEvConst.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ContDiffApplyFields.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ContDiffCurryLeftField.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ContDiffCurryLeftGen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ContDiffExtDeriv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/Definitions.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/FunLinearToCEv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/SVFLieFnApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ToCEvApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Calculus/SmoothVectorFields/ToCEvCurryLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Confinement/BondRuleGeneralN.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/BlochDefectJet.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/BlochDefectJetTaylor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/CategoricalHamiltonianLegendreReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/HasseControl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/JacobiThetaLocatedCut.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/PolylogBernoulliCoeff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Core/SeminormedBridge.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/CurveZeta/EulerProductCurve.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Electrical/ElectricalNilpotent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DSSTailMatching/AdvGradIffLambGrad.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DSSTailMatching/LambGradOfAdvGrad.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/BiotSavart.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Cross.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Basic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Conv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Coord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Cutoff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Energy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Group.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Identities.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Infinite.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Integrable.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Main/BiotSavartH3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Main/BiotSavartIntegrals.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Main.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Maxwell.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/NotUnique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Translate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Unique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/AngularForm/DangClosed.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/AngularForm/Dot4MulDet4.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/AngularForm/Dot4SelfNe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/AngularForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/ConeKernel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/Deformation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/DeformationInvariance.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/ExistsPoint.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/HalfSpaceForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/HalfSpaceFormula.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/LinkEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/LinkingIntegrals.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/SphereAlgebra.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/SphereFormulas.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/StereoCone.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/StereoFormula.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/SingularGroup/Flow.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/SingularGroup/Flux.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/SmoothIntegral.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Conv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Coord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Cutoff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Group.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Identities.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Integrable.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Integrated.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Kernel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Main.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Maxwell.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Operators.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Translate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Sphere/Unique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/VectorCalculus.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/FiniteRankFlow.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/FiniteRankQNavierStokes.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/GaugeFieldFluidDynamics/SolutionViscosityPos.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/DeTurckGluck.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/AdjugateJacInvFun.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/EqSumE.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HasCompactSupportPushVF.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/PushVFDotPullPot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/LambCalculusArchimedean/Sl2Lamb.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/LambCalculusArchimedean.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/Sphere3/DeTurckGluck.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/AreaCount.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/CompositionLaw.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/CurveApproximation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/EndClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkHomology.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopDegrees.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopFunctionals.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopInvariant.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/LoopLift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/MilnorMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PairClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PairCompare.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/Parity.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathGoursat.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathGroup.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/Cast.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/Congr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/ExistsPathHom.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/ExistsPotential.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/Refl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom/Symm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PathHom.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PeriodicCurve.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PeriodicSmooth.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginMilnor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/RingKnot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/Shift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereAverage.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeInteger.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/StandardLoop.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/StereoInverse.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusDegree.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/TorusSlices.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/TubeLoops.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/TubeOfCurve.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/TripleLinking/Twist.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/levi_growth_trichotomy/GrowthExponentMarginal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/q_ns_wellposedness/NonemptyQNsWellposednessContext.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FluidDynamics/q_turbulence_spectrum/NonemptyQTurbulenceCascadeModel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/FrechetShohat.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Angled/CompleteIffBijective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Angled/CompleteOfEquations.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Angled/GluingEquations.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Approximation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/BraidClosure.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CentralIsometry/EqOneOfFixed.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CentralIsometry/EqOneOfPow.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CentralIsometry/ExistsIsometryEquiv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CentralIsometry/NotHyperbolicOfCentral.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CentralIsometry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Cocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Cone.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/ConjH.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/IsomApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/IsomMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient/IsomOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/CyclicQuotient.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Degenerate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Edges.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/FanDisk.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/FanIntegral.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/FourVertex.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Gaussian/PtSmul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Generators.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Geometry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Height.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Invariance.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Inversion/CoordsInvH.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Inversion/MeasurableInv3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Inversion.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Isometry/ExistsSqEqSmulH.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Isometry/VolImageIsometry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Isometry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Lorentz.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/MaxVolume.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Milnor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Moebius.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/RegularTetrahedron.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Shape.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Smearing/Action.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Straightening.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/ThickThin/Commute.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/TopologicalGluing.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Triangle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Theorem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume/Congruence/FormEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume/TriangleTerm/BlochDZeroPrime.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/HyperbolicVolume/Unknot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/BraidWords/BraidRepWord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/CommutatorMemCl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/Corners.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/ExtRProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/ExtUCoe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/ExtUGate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/ExtUMemGrp.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/GateCoe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/GateMem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/IsClosedCl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/NormExtRLe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/ProjSq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower/StarProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ClosedTower.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/FullTwist/TwistMem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/BraidRepSigma.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/ClLeClosure.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/GateBraid.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/GateComm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/OffDiagLinear.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/ProjBraid.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/JonesRepresentation/SineAmpZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/MatrixUnits/StarMemCspan.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/MatrixUnits.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/RegisterCompile/Inv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/RegisterCompile/RestrictsUGate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/RegisterCompile/RestrictsUWord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/SpecialUnitary/MemSU.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ThreeStrands/ExistsOffdiagonalTangent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/InformationTheory/BraidDensity/ThreeStrands/GatePow.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/AeMorse.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/BridgeTheorem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/Count.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/Flatten.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/LowerBound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Knot/MilnorSmooth/UnitTangent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/LiftingDescent/HeckeDirectLimitAlgebraGeneric.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent/DeltaB3One.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/AmplitudeVarianceReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/BarReflectionGridSelectionReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/BlochGroupComplex/BlochDFiveTermSolution.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/BridgeAStokesNBody/NbodyMonodromyConjJimbo.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8MotivicPeriodMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8PeriodConjecture/Fig8ExtensionNonSplit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8PeriodConjecture/Fig8ExtensionPeriodConjectureIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8PeriodConjecture.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8SmallStatements/Fig8PeriodConjectureIffForallNoRelationDeg.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8SmallStatements/IrrationalVolOfLinIndep.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8SmallStatements/Mono.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/Fig8SmallStatements.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/FormCThermalInsertion.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/FormCTwoLoopIndependence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HadronicMassData/MassSumRule.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HadronicMassData/PairSkeinDenomHypothesisFalse.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HadronicMassData/Row4BindingFromSkein.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HbarDerivativeCarrier.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicIsometryAffine/DHHorizTranslation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicManifoldVolume.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeMeasure/HypVolumeComplEqZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/ImpliesSingleIrrational.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/InfinitelyManyNonzero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/PairwiseDistinct.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/Vol41NeVol52.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/Vol41NeVolB3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/Vol41NeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/Vol52NeVolB3.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/VolB3NeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/ConditionsIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/DevActFree.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/DevDevAct.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/DevIsLocalHomeomorph.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/DevProjDevSec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/DevProjIsLocalHomeomorph.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/ExistsDevSecEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/ExistsInjOn.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/ExistsSheet.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped/VtxNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingDeveloped.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingQuotient/BorromeanIsHyperbolic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingQuotient/FigureEightIsHyperbolic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingQuotient/FiveTwoIsHyperbolic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealGluingQuotient.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealPoincareGlobalStep/PlacedPresentationInjective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealPoincareGlobalStep/PoincareInstance.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealTetSimplex/IsHyperbolicOfHomeomorph.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/IdealTetSimplex.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/JetOrderColumnExtensionAndAlgDep.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/JetOrderIndependence/NotBoundOfMonodromyNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/JetOrderIndependence/NotBoundOfPhysicalNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/JetOrderIndependence/NotBoundOfShadowNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/JetOrderIndependence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZMonodromyTower/LocalMonodromyEq.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KZPullbackGeneratorsKZ/KzGen3Eq.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KashaevCarrierBridge.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KashaevCarrierFacts.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/IdealGluingPresentation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KnotComplementPoincare.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KnotComplementVolume/FigureEightT₁DisjointT₂.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssembly/ConjOfIsPreconnectedHecke.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {
+   "alias": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoThm128TypeAProof.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoTypeAFull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoUqTypeAProof.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoTwoPoint/KzExchangeShadowInvolution.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/KohnoTwoPoint/KzExchangeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/MassEndomorphism.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/NZVolumeInteriorMax.lean": {
+   "open-hide": 6
+  },
+  "lean/QOU/Transcendental/MassTheory/QWalkBesselAlgebra.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RamakrishnanRigidityFails.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RingMassLinkingNumber/NotConstThree.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RingMassLinkingNumber/UAtOneEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RingMassLinkingNumber/UAtOneEven.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RingMassLinkingNumber/UAtOneHopf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/RingMassLinkingNumber/UAtOneOdd.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/TowerHeightAttack/GeomDecompRelation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotHyperbolicVolumeIndependence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotSingleVolumeIrrational.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/VolumeTranscendental/VolTranscendentalImpIrrational.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MassTheory/ZagierCaseCDifferentialEquation/IsCompactSQ.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/BorelQuillenStatement.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/BorelRankStatement.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/BringPoincareHopf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/BringSurfaceEuler.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechCircleClassesH2/ExistsIsChernClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification/CechH1ClassTransitionEqOfEquivariantHom.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification/ToOneCocycleTransitionCocycleSection.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CircleComplement.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CommensurableFinite/PlaceMapApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverHomology/CompareProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverHomology/QuasiIsoCompare.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverHomology/QuasiIsoIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverHomology.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/EdgeClassLiftNull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/EdgeClassNull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/EdgeClassTuple.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/ExistsIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/ExistsPaths.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/IndexMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/IndexPointOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/TupleClassComp.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/TupleClassEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/TupleClassNull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/TupleEqLift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/VertTupleOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected/VertTupleZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCoverSimplyConnected.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/CommLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/DeckLabel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/DeckLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/DeckRight.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/ExistsIsOpen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/IsCoveringMapProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/IsCoveringMapProj2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/IsQuotientMapProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering/ProjEqIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeCovering.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/CylSectionZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/EdgeNull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/EdgeNull2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/EndSectionEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/LoopNull.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/SimplyConnectedSpace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/SimplyConnectedSpace2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected/SimplyConnectedSpaceOfFibers.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ConeSimplyConnected.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ContactManifold.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringAction/ContinuousConstSMulRealization.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringAction/ExistsIsOpenLabel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringAction/IsOpenImageOfMulAction.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringAction.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringDeck/OrbitClassEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringDeck.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringHomotopyGroup/Contract.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringHomotopyGroup/ScaleMem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringHomotopyGroup/ScaleOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringHomotopyGroup/ScaleZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/CoveringHomotopyGroup.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DiscreteLinearGroup/ExtVec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DiscreteLinearGroup/ExtendVec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DiscreteLinearGroup/SumCoord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DiscreteLinearGroup/VecSingle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderCovering/ExistsPointPrime.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderCovering/IsOpenOfPreimageMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderCovering/MapEqIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderCovering/MapInclApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderCovering.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/CylEqIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/CylZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/CylZeroApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/DescFunIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/DownLe.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/DownOneRight.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/DownZeroLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/DownZeroRight.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/ExistsPoint.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightCyl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightInr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightSlide.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HomExt.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/InclDesc.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/InclInjective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/InclNeInr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsClosedEmbeddingIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsClosedIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsClosedImageInr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsOpenIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsOpenImageCyl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsOpenLower.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/IsOpenUpper.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/MemRangeIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/MemRangeInr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/SlideIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/SlideInr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/SlideZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/ToEndsIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/EdgeClassComp.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/EdgeClassMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/EqConj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/EqEqToHom.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/ExistsExtension.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/MapClassAlongMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/PointOfVert.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/PointOfVertices.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/PushVertices.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/SimplexSectionMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/SimplexSectionVertex.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/VertMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/VertexSectionCongr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/VertexSectionEdge.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EdgeLoops.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/EulerInclusionExclusion.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ExcisionGluing/IsGluingSmall.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ExcisionGluing/SubMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ExcisionGluing.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ExponentialGrowthRate.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FibreEuler.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FibreEulerBase.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FibreEulerStep.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/CoordNormSq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/ExtendColumns.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/GsColumns.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/GsVecEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/LinearIndependentColumns.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant/RadiusColumnsPos.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameDeterminant.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameNorm/InnerStdVecRight.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameNorm/NormStdVec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FrameNorm/SumSmulStdVec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FreeQuotientCovering.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/FundamentalSet.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GaussianThetaSum.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramCoordinates/GramStarMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramCoordinates/LenStarMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramCoordinates.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramSchmidtRCLike/InnerEqDot.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramSchmidtRCLike.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramTriangular/InnerStdVec.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramTriangular/LinearIndependentFrame.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/GramTriangular.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/HadamardFactorization/WeierstrassFactorGenusZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmCompression.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmDetFinite.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/HilbertSchmidt/FredholmDetZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/HilbertSchmidt/HadamardDet.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ImplicitScalar.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/IndiscreteSeparation/SumCoordsPush.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/InjectionStrongLaw.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LatticeGreenDecay/TiltZeroLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleGenerated.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/ConjMonodromyOfClosure.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/ExtPt.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/GaugeAlongEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/GaugeEqAlong.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/GaugeLocal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/IsCoveringMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/LiftMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/LiftOneEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/LiftProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/LiftZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportEqOfHomotopic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportOfSubset.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportQComp.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportQMk.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportRefl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportSymm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/LocalCocycleTransport/TransportTrans.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/ManifoldFormBundle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/ComponentMixedFrame.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/ComponentMixedLin.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/GsMixedFrame.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/MixedLinMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/MixedLinOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/NormAtPlaceDotGs.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces/VecAtMixedLin.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MixedPlaces.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/MobiusEnergy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/NumberFieldPlaces/NormComponent.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/NumberFieldReductionTheory/SiegelCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/NumberFieldReductionTheory/SiegelFinite.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathClass/MapClassCongr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathClass/PathClassCongr.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathClass/PathClassRefl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathClass/PathClassTrans.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathClass.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathGeneration/ContractibleSpace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathGeneration/PathClosedAll.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathGeneration/Square.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PathGeneration.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlaceCoordinates/FramesNormEqOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlacesModulus/CoeToRealPoints.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlacesModulus/DetExtend.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlacesModulus/DetToLinearMapExtend.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusCovering/BijectiveCoverProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusCovering/IsCoveringMapCoverProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusCovering/MkProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusCovering.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/ActDeckIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/BasePtEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/ClassOfSurjective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/KOneEquivClassOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/LiftEdgeOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/LiftEdgeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/MapClassOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/MapEdgePath.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/PiOneEquivApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/PiOneEquivClassOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/ProjBasePt.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/ProjIncl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup/ProjLiftPath.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusFundamentalGroup.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusHomology/CompareNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PlusHomology.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Polylog/DilogBridge/PolylogTwoEqCLiTwoPrime.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PullbackSmooth/ContDiffOnCompContinuousLinearMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/PullbackSmooth.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/QExponential.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/BglCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/BijOnKHurewicz.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/CompareEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/ExistsUniqueCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HmapNerveToBijective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HmapNerveToBijective2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HmapToCoverBijective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HmapToCoverPoint.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HomologyEquivNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HomologyEquivNerveTo.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HurewiczCover.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HurewiczPiNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/HurewiczPiTmul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/KHurewiczNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/KHurewiczPiTensor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/NerveToNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/NerveToProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/PiTensorCoverProjBijective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus/ToCoverProj.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RationalPlus.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/EqBary.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/EqOfInterior.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/ExistsMinCoord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/ExistsPoint.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/HomotopyFunMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/HomotopyFunMem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/HomotopyFunOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/HomotopyFunTotal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/HomotopyFunZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/InteriorBary.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/IsClosedIffAttach.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/IsOpenPunctured.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/MapMemPunctured.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/MemRangeIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/MinCoordEqZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/NotInteriorRadialOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/PreHomotopyMem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialBoundary.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RetractHomotopic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/ScaleNeZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/SumEqOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/ToPuncturedRetract.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationAttach.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationComparison/QuasiIsoCompare.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationComparison/QuasiIsoCompareClosure.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationComparison.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationFinite/ConstHom.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationFinite/Homotopic.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationFinite/QuasiIsoCompareOfIsEmpty.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationFinite/QuasiIsoCompareStdSimplex.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationFinite.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationHomology/ExistsInterior.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationHomology/IsOpenOpenCell.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationHomology/PuncturedUnion.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationHomology/RelIsoOfIso.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationHomology.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/ChooseFormEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/ExistsFace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/ExistsIsNormalForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/ExistsNormalForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/FaceUnique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/Interior.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/IsNormalFormMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/IsNormalFormSelf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/NormalFormPointOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/NormalFormUnique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/PointOfEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/Push.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/PushApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/PushMonoApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/PushNeZeroIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm/Unique.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationNormalForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPaths/PathGenerated.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPaths/PathGeneratedOfFinite.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPaths/Refl.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPaths.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPoints/DescFunPointOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPoints/DescTopPointOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPoints/IsOpenIff.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPoints/OfSing.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationPoints.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationTopology/CellPointOf.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationTopology/FiniteCell.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationTopology/IsClosedOfFaces.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationTopology/IsClosedSingleton.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RealizationTopology.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RiemannHurwitzHolomorphic/Glue.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/RiemannHurwitzHolomorphic/PiecesEuler.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SchlafliBessel.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SiegelBump/NormLeAbsReAddAbsIm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SiegelRadii/LenAtPt.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SiegelRadii/PlaceInversePt.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SimplexConstant.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SimplexImageClosed.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularAffine.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularChainsBridge.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/ArcClassTrans.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/ArcHomBijective.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/ArcHomNaturality.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/ExistsCubeIso.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/LoopIsoNatural.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi/LoopMapConst.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPi.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularPoint.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SingularSubspace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SmallChains/ExistsLift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SmallChains/MapMemSmallRange.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SmallChains/SdIterAffine.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SmallChains/SingleMemSmallRange.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SmallChains.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SphereChart.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/StirlingRobbins.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/AffineMap2.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/AffineMapVertices.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/ChainsMapGen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/ChainsMapToSing.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/CombApply.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/CombComb.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/CombToTopMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/CombVertices.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/CombVerticesLeft.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/GenEq.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/HomExtCoord.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/SdDegAffine.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/SdDegAffineSingle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/SdDegBd.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/SdDegGen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision/SdDegMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/Subdivision.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/SurfaceEulerNumber.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/TrapezoidRule.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/TriangleCircle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/WatsonFCC.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate/WeierstrassFactorROne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate/WeierstrassFactorRZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/BoostFactorNZNormalization.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/DeltaLambdaBindingAssemblyReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/FccLatticeGreen.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/FlavourCellUnitPole.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/MichelInvariantCritical/FderivEqZeroOfOrbitSumZero.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/MichelInvariantCritical/FderivOrbitSum.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/MichelInvariantCritical.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/PhiBProdStripBound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Nuclear/WindingGFTransform.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/BetheLogSpectralChart.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/ConnectorVol41ChainReal/M004MaxEqVOL41.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/CoulombRadialIntegralReal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/LambPrefactorFromLadder.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/MappingTorusHomeomorph.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/QCltEsseenKolmogorov.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/QCltFMN.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Observations/QCltMarkovJonesRoot.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean": {
+   "open-hide": 2
+  },
+  "lean/QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEightModular/MonodromyTheorem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/MonodromyHolds.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal/Theorem15Holds.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo/PullUnitsMul.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo/PullUnitsOne.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneTwo.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/HadamardAssembly.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/QCalculus/ModularDoubleShiftCocycle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Realisation/BoseFromQSymmetric.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Representations/SU2Group.lean": {
+   "open-hide": 1
+  },
+  "lean/QOU/Transcendental/Representations/SU2Irreducibles.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/SimplexGluing/SigmaPieces.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/SimplexGluing/TwoBridgeCovering.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/SimplexShift.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine/Defs.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/StieltjesCompactDeterminacy.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AiryAsymptotics.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AiryRayIntegral.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AirySaddle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AirySolution.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AiryTurnedRay.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AiryWave.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/AllTetrahedra.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/CoefficientBounds.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/DelambreAnalogies.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/EdgeMove.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/EdgeSpace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatAngles.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatCase.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatFaces.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatLimit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatPhase.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatSigns.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatSlope.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/FlatTurning.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/HyperbolicRecurrence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesAsymptotics.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesEdge.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesLegendreLimit.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesPhase.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesPoints.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesRecurrence.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/IsoscelesTransport.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LabelSpace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LabelSpread.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LaplaceHeine.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LegendreBoundaryValue.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LegendreCoefficients.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LegendreHalfSum.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LightCone/VecZeroPos.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LightCone.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/LightConeIntegral.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/MiddleCoefficient.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OrthantGaussian.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OrthantGaussianPair.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OrthantGaussianSymmetry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OscillatingCase.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OscillatingSolution.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/OscillationBound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/PhaseAsymptotics.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/PhaseFlat.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/PhaseIncrements.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/PhaseOfTetrahedron.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/PhaseSymmetry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/Schlafli.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/ShiftTaylor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/ShortEdgeCoefficient.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/SlowOscillation.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TetrahedronPoints/DetCoshes.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TetrahedronPoints/GramPos.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TetrahedronPoints.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TetrahedronSpace.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TetrahedronVolume.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/ThreeTermComparison.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/ThreeTermStability.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/Transport.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningAiry.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningAmplitude.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningEnd.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningFamily.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningFar.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningLocal.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningProfile.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningResidual.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningTaylor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningTheorem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningWave.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningWindow.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/TurningWronskian.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/UniformTaylor.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/VertexCoefficients.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/VertexMoves.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/VertexRelations.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/VertexTriangle/Swap02Mem.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/TaylorWoodward/VertexTriangle.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Topology/CirclePowCovering/FiberCard.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Topology/CirclePowCovering/IsCoveringMap.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/GammaRohrlichLang.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/MertensForm.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/PadicZetaKummer/PadicZetaNatCast.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/PadicZetaKummer/UniformContinuousPadicZeta.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/PadicZetaKummer.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/SpectralLinearIndependence/NotMertensEpsZeroBound.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/SpectralLinearIndependence/RhLiMertens.lean": {
+   "location": 1
+  },
+  "lean/QOU/Transcendental/Zeta/WeilPositivity/RhOfWeilPositivity.lean": {
+   "location": 1
+  },
+  "lean/ToricConicOpt/SDPDuality.lean": {
+   "open-hide": 3
+  },
+  "mass-endomorphism/hecke-branching-trace-decomposition.lean": {
+   "open-hide": 3
+  },
+  "nuclear-interactions/lp-confined.lean": {
+   "alias": 1
+  },
+  "nuclear-interactions/lp-stable.lean": {
+   "alias": 1
+  },
+  "quantum-observable-universes/pawlowski-leitner-inner-product.lean": {
+   "open-hide": 1
+  },
+  "quantum-observable-universes/qou-exists-axiom-4.lean": {
+   "open-hide": 1
+  }
+ }
+}

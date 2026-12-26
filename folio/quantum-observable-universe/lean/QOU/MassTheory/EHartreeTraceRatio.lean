@@ -89,7 +89,8 @@ theorem qbracket_four_div_two (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) :
   have hb2 : qbracket q 2 ≠ 0 := by unfold qbracket; exact div_ne_zero hd2 hd
   rw [div_eq_iff hb2]
   unfold qbracket
-  field_simp
+  rw [← mul_div_assoc]
+  congr 1
   ring
 
 /-- **Trace-ratio factorisation (round 20).**

@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
-from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 
@@ -55,7 +55,7 @@ def main() -> int:
 
     anchors = {"proton": q_at(50), "muon": q_muon_at(50)}
     t_p = mp.log(anchors["proton"])
-    dq = float(mp.fabs(anchors["proton"] - anchors["muon"]))  # separation magnitude
+    dq = mp.fabs(anchors["proton"] - anchors["muon"])  # separation magnitude
     # proton feasibility floor computed from current inputs (not hard-coded)
     me = mp.mpf(str(C.M_E_MEV))
     Qcod = mp.mpf(str(C.Q_BETA_MEV))
@@ -93,14 +93,35 @@ def main() -> int:
     wb.add_data("gluing_polynomial", str(g))
     wb.add_data("discriminant_factors", [(str(f), int(k)) for f, k in factors])
 
-    # ---- exact roots of each factor over Q[m] via CRootOf cuts ----
+    # ---- exact roots of each factor over Q[m] (certified Arb/CRootOf) ----
     from exact_algebraic import all_roots_mp
     disc_pts = []
     for fac, _ in factors:
         poly = sp.Poly(fac, m)
         coeffs = [sp.Rational(c) for c in poly.all_coeffs()]
-        for r in all_roots_mp(coeffs):
-            disc_pts.append(mp.mpc(r))
+        try:
+            import flint
+            from math import lcm
+            work_dps = mp.mp.dps + 20
+            old_dps = flint.ctx.dps
+            flint.ctx.dps = work_dps
+            try:
+                denom_lcm = 1
+                for c in coeffs:
+                    denom_lcm = lcm(denom_lcm, int(c.q))
+                # flint.fmpz_poly takes ascending-degree integer coefficients
+                asc = [int(c * denom_lcm) for c in reversed(coeffs)]
+                roots_a = flint.fmpz_poly(asc).complex_roots()
+                for ra, _mult in roots_a:
+                    disc_pts.append(mp.mpc(
+                        ra.real.str(work_dps, radius=False),
+                        ra.imag.str(work_dps, radius=False),
+                    ))
+            finally:
+                flint.ctx.dps = old_dps
+        except ImportError:
+            for r in all_roots_mp(coeffs):
+                disc_pts.append(mp.mpc(r))
     # dedupe
     uniq = []
     for r in disc_pts:
@@ -134,21 +155,21 @@ def main() -> int:
         d = min(mp.fabs(r - mc) for r in uniq)
         dists[name] = d
         print(f"    locus → {name}: {mp.nstr(d, 8)}")
-    print(f"    (anchor separation scale: |Δq| = {dq:.3e})")
+    print(f"    (anchor separation scale: |Δq| = {float(dq):.3e})")
     wb.add_data("distances", {
         "to_complete_m1": mp.nstr(d_complete, 15),
         "to_real_axis": mp.nstr(d_realaxis, 15),
         **{k: mp.nstr(v, 15) for k, v in dists.items()},
-        "anchor_separation_dq": dq})
+        "anchor_separation_dq": fmt(dq)})
 
     # ---- verdict assertions (one-sided) ----
     min_all = min([d_complete, d_realaxis] + list(dists.values()))
-    graze = float(min_all) < 1e-6
+    graze = min_all < mp.mpf("1e-6")
     wb.add_assertion("locus_is_O1_far_from_canonical_paths",
-                     computed=1.0 if not graze else 0.0, expected=1.0,
-                     tolerance=0.1,
+                     computed=1 if not graze else 0, expected=1,
+                     tolerance=0,
                      source=f"min distance {mp.nstr(min_all, 6)} >> anchor "
-                            f"separation {dq:.1e} => no branch-point graze")
+                            f"separation {float(dq):.1e} => no branch-point graze")
     # Was `computed=d_complete, expected=d_complete` -- the distance as its own
     # expectation, so it passed even if the complete structure sat ON the
     # locus, which is the one outcome the name excludes (bean qou-3e5m). The
@@ -160,9 +181,9 @@ def main() -> int:
     # and "does not graze the locus" are the same bar, and reusing it keeps the
     # two assertions consistent. The distance itself stays in the verdict text.
     wb.add_assertion("complete_structure_not_on_locus",
-                     computed=1.0 if float(d_complete) >= 1e-6 else 0.0,
-                     expected=1.0,
-                     tolerance=0.1,
+                     computed=1 if d_complete >= mp.mpf("1e-6") else 0,
+                     expected=1,
+                     tolerance=0,
                      source=f"exact-locus distance from m=1 is "
                             f"{mp.nstr(d_complete, 6)}, at or above the 1e-6 "
                             f"graze bar this probe uses for the other paths")

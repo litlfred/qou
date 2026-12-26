@@ -16,11 +16,11 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation for the categorical action | [sec:categorical-action-notation](#sec:categorical-action-notation) | [Quantum Observable Universes](#chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | [Quantum Observable Universes](#chap:qou) |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
-| Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
+| Bar-involution | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
-| The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [Bring's Surface](#chap:brings-surface) |
+| The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [$q$-Geometry](#chap:q-geometry) |
 | Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Mechanics of the Aether](#chap:mechanics-of-the-aether) |
@@ -31,8 +31,8 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Particle notation | [sec:particle-knot-notation](#sec:particle-knot-notation) | [Particles](#chap:particles-defined) |
-| Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Particles](#chap:particles-defined) |
-| Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
+| Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Particles](#chap:particles-defined) |
+| Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower](#chap:mass-habiro-plancherel) |
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 

@@ -44,12 +44,14 @@ variable {q z : K} {s : A}
 theorem trace_Pp (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
     τ (Pp q s) = (q + q⁻¹)⁻¹ * (z + q⁻¹) := by
   unfold Pp
+  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_add, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- Trace of the `(−q⁻¹)`-line projector. -/
 theorem trace_Pm (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
     τ (Pm q s) = (q + q⁻¹)⁻¹ * (q - z) := by
   unfold Pm
+  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_sub, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- **Convention D weighs the lines `[3]_q : 1`.** -/
@@ -57,8 +59,11 @@ theorem zD_line_ratio (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K
     (hz : τ s = q ^ 3 / (q ^ 2 + 1)) :
     τ (Pp q s) = (q ^ 2 + 1 + q⁻¹ ^ 2) * τ (Pm q s) := by
   rw [trace_Pp τ h1 hz, trace_Pm τ h1 hz]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q + q⁻¹)⁻¹*(q^6*q⁻¹*(q ^ 2 + 1)⁻¹ + q^5*(q ^ 2 + 1)⁻¹
+      + q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹ + 2*q^3*(q ^ 2 + 1)⁻¹ - q^3
+      + q^2*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 - q^2*q⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ hq)
+      + (q^2*q⁻¹^2*(q + q⁻¹)⁻¹*(q^3 + q*q⁻¹^2 + q - q⁻¹)) * (mul_inv_cancel₀ hq1)
 
 /-- The `(−q⁻¹)`-line keeps a nonzero weight under convention D. -/
 theorem zD_trace_Pm (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
@@ -68,10 +73,10 @@ theorem zD_trace_Pm (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K) 
   have h2 : q + q⁻¹ ≠ 0 := by
     intro h
     apply hq1
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
     rw [← this, h, mul_zero]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq1)
 
 /-- `[3]_q = q² + 1 + q⁻²` is invariant under `q ↦ q⁻¹`. -/
 theorem three_bar_invariant (q : K) :

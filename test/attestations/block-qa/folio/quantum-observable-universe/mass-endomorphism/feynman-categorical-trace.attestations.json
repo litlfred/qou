@@ -168,6 +168,23 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "6e29676faffe",
+          "ts": "a0fbc8c5dfae"
+        },
+        "result": "fail",
+        "evidence": "Claims in the md vs eigenbasisAmplitude_conventionD (x an arbitrary element of Hecke R q q^-1 n, T a MarkovTraceFamily at z=q^3/(q^2+1)): (1) setting: a quantum observable universe (C,A,tau) with C = Rep(SU_q(2)), V fundamental, a closed cycle rho: 1 -> A with braid representative beta in B_n. Not in the declaration, which has no QOU, cycle, braid group or braid representation, only a Hecke element x. (2) A_eig(rho(beta)) = sum over l(lambda)<=2 of w_lambda tr_{S_lambda}(rho_n(beta)) = tr_M(rho(beta)): covered by conjuncts 1 and 2 if x is specialised to rho(beta). (3) w_lambda = [lambda1-lambda2+1]_q/[2]_q^n: conjunct 4 (y q m k). The middle form dim_q(V_lambda)/dim_q(V^{tensor n}) is not stated, since the declaration has no quantum dimensions. (4) tr_M(x sigma_n) = z tr_M(x): this is the tr_markov field of MarkovTraceFamily, so it is assumed by the declaration, not concluded. (5) tr_M(x sigma_n^{-1}) = (z-h) tr_M(x), h = q - q^-1: not stated anywhere in the declaration. (6) the sum has floor(n/2)+1 terms: not stated (conjunct 2 filters to rowLen 2 = 0 but counts nothing). (7) the categorical mass at a single brane level is m(rho)|single = |tr_M(rho(beta))| = |A_eig(rho(beta))|: only the second equality |A_eig(x)| = |T.tr n x| is there (conjunct 5). The definition or identification of the categorical mass with |tr_M| is absent. The core Hecke-algebra identity agrees, but the statement makes several substantive claims (inverse Markov rule, term count, mass identification, braid/QOU setting) that the cited declaration does not contain.",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-19",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_tree": "040b032dd03fd919d398789568d2dbf7b30b75c7",
+        "notes": "Independent statement/Lean agreement review on PR 15707 head; the reviewer did not write the block or the Lean."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
         "reviewed_at": "2026-07-08T01:05:41.000Z",
@@ -264,6 +281,56 @@
         },
         "reviewed_at": "2026-12-09T13:53:13.359Z",
         "notes": "Re-verified after clarifying two-row Schur-Weyl sector decomposition vs irreducible d_lambda-dimensional Hecke module blocks; equations and Lean correspondence to abs_amplitude_eq_abs_markovTrace unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6e29676faffe",
+          "ts": "cbd5af44314e",
+          "lean": "af8caf9bd70c",
+          "lean_statement": "56b9f0c2cc34"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-bra-ket-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:56:02.000Z",
+        "reviewed_sha": "2ed43414a0eda0d7e49c74b1ad8db10dd0170487",
+        "evidence": "md: for the SU_q(2) QOU, q real not a root of unity, tr_M the Markov trace at z=q^3/(q^2+1), beta a braid representative: A_eig(rho(beta)) = sum over two-row lambda of w_lambda tr_{S_lambda} = tr_M(rho(beta)) with w_lambda = [lambda1-lambda2+1]_q/[2]_q^n; tr_M(x sigma)=z tr_M(x), tr_M(x sigma^-1)=(z-h) tr_M(x); the sum has floor(n/2)+1 terms; single-level categorical mass m = |tr_M(rho(beta))| = |A_eig(rho(beta))|. Lean abs_amplitude_eq_abs_markovTrace: same hypotheses as markov_identification_of_markovTrace, conclusion |amplitudeEigenbasis(...)| = |T.tr n x| for any Hecke element x. The final |tr_M| = |A_eig| matches the Lean conclusion (specialised to x = rho(beta)); the (z-h) inverse rule is consistent with the Lean Hecke quadratic relation sigma^2=(q-q^-1)sigma+1 and tr_markov. Warn: the md's main display asserts the un-absolute equality A_eig = tr_M and the two-row restriction, which are stronger than the cited declaration (they are markov_identification_of_markovTrace and markovTrace_eq_two_row_sum, not this ref); the term count, the closed weight formula and the identification of the categorical mass with |tr_M| have no counterpart in the cited Lean declaration.",
+        "notes": "Independent statement/Lean agreement review on PR 15707 head; the reviewer did not write the block."
+      },
+      {
+        "field_hash": {
+          "md": "e49a771876c8",
+          "ts": "cbd5af44314e",
+          "lean": "af8caf9bd70c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer-notr",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-22T18:33:30.565Z",
+        "reviewed_sha": "51b5a154bcb09c6f22a842877d3cb247ce1eca6e",
+        "evidence": "Under the statement's hypotheses (q real, not a root of unity, q^2+1 != 0, any Markov trace T at z = q^3/(q^2+1)), abs_amplitude_eq_abs_markovTrace proves |Ocneanu-weighted sum of seminormal block traces| = |T.tr n x| via markov_identification_of_markovTrace (the unsigned identity), and markovTrace_eq_two_row_sum in the same file gives the restriction to two-row shapes, exactly the narrative's three steps; the two-row weight is ocneanuWeight at convention D (identified with the Schur principal specialisation by ocneanuWeight_conventionD_eq_schurPrincipal), and the inverse-generator rule is the one-line quadratic-relation consequence the proof derives.",
+        "notes": "font-only change \\mathbf{Rep} -> \\mathrm{Rep}; re-reviewed"
+      },
+      {
+        "field_hash": {
+          "md": "cea0234c7613",
+          "ts": "efdf9b74c9c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.300466Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Text changed in b4b50b7ff01 (readings moved to rem:feynman-weight-and-mass-readings); statement now = Hecke-tower identity. FeynmanEigenbasisAmplitude.lean:111 eigenbasisAmplitude_conventionD: for real q, q!=0, NotRootOfUnity, q^2+1!=0, any MarkovTraceFamily at z=q^3/(q^2+1): amplitude = T.tr, two-row restriction, three-row weights vanish, sigma and sigma^-1 rules ((z-(q-q^-1))), and count (n+1)/2+1 with Diag n = n+1 boxes, matching floor(n/2)+1 for B_n. Proof's three steps (Markov uniqueness, three-row vanishing, quadratic relation) match. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [

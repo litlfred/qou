@@ -1,17 +1,11 @@
-Let $K_1, \ldots, K_n$ be prime knot types in the representation category $\mathbf{C}$. Let $\mathcal{L}$ be a link encoding their internal entanglement. A **:defterm[hadron]{#hadron}** is a composite
+Let $K_1, \ldots, K_n$, $n \ge 2$, be knot types, the constituents. A **:defterm[hadron]{#hadron}** with these constituents is a link
 
 $$
   \mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}
 $$
 
-satisfying the **stability condition**:
+with $n$ components, the $i$-th of type $K_i$, that is **non-split**: no $2$-sphere in $S^3 \setminus \mathfrak{H}_p$ separates its components into two nonempty groups. The subscript $p$ specifies the localization point, and $\mathcal{L}$ records how the constituents are linked; the operator $\oplus$ denotes linking.
 
-$$
-  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) < 0.
-$$
+Non-splitness is the confinement condition: no constituent, and no group of constituents, can be pulled free of the rest. A hadron is **:defterm[crossing-stable]{#crossing-stable-hadron}** if, in addition, its :refterm[crossing energy]{#crossing-energy} is negative, $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) < 0$.
 
-The subscript $p$ specifies the localization point. The operator $\oplus$ denotes linking.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. Categorical identities hold over an abstract coefficient ring; only their archimedean realisation is specialised here.
-
-**Scope.** The stability condition is not met by the Borromean braid model of the nucleons. The word $(\sigma_0\sigma_1^{-1})^3$ of :ref[def:categorical-proton] has three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0$ for $q > 1$, and the same holds for the neutron. Whether the stability condition should be replaced by a confinement criterion, so that the Borromean nucleons are hadrons in the sense of this definition, is open.
+**Examples.** The [meson](#def:categorical-meson) word $\sigma_0^{\pm 2}$ closes to the Hopf link, which is non-split, so a meson is a hadron. The Borromean word $(\sigma_0\sigma_1^{-1})^3$ of the [proton](#def:categorical-proton) and the [neutron](#def:categorical-neutron) closes to the Borromean rings, which are non-split although no two of their components are linked, so the nucleons are hadrons. They are not crossing-stable: the word has three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0$ for $q > 1$.

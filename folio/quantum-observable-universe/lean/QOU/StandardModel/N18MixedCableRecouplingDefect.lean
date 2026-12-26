@@ -2,7 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MathlibExt.QuantumSixJ.SpinHalfHook
+import MathlibExt.QuantumSixJ.SpinHalfHookTrace
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -32,6 +32,16 @@ and the cleared change of basis is `F = [[-1, u₃], [1, 1]]` with `u₃ = δ² 
    matrix units has equal diagonal weights, so extensivity through the cable is derived for it.
 7. **Generators fail** (`generator_site_defect`): two crossings glued through the cable have
    defect `-(δ² - 2) δ²`.
+
+8. **Bridges to `SpinHalfHook`** (section `Bridge`): the weights are `IsTLPair.mul_compl_mul`
+   (`isTLPair_recoupling_weights`); `F` is `hookF` up to a sign gauge (`recoupling_eq_hookF_gauge`);
+   the glued trace and the defect are traces of endomorphisms of the hook module
+   (`MathlibExt.QuantumSixJ.trace_piece_mul_eq_gluedTrace`,
+   `MathlibExt.QuantumSixJ.mixed_cable_defect_trace`, with `glued_trace_eq`); the cleared coefficient is
+   `δ (δ² - 2) = [4]` (`defect_coefficient_qInt_four`).
+9. **Commuting pieces** (`MathlibExt.QuantumSixJ.hook_commutant_scalar`,
+   `MathlibExt.QuantumSixJ.commuting_piece_no_defect`): a piece commuting with both generators is
+   scalar on the hook and has no defect against any piece.
 
 So recoupling forces the transition weights but not extensivity: through a mixed cable the
 normalised trace is multiplicative only on a piece that is scalar on the hook. `0 sorry`, no
@@ -167,5 +177,72 @@ theorem glued_trace_eq_hookF (δ a₀ a₁ b₀ b₁ : R) :
   ring
 
 end Cleared
+
+/-! ## Bridges to `MathlibExt.QuantumSixJ.SpinHalfHook`
+
+The cleared statements above are stated on bare coefficient pairs. The lemmas below tie them to the
+hook module `R × R` of `SpinHalfHook` (generators `hookE₁ δ`, `hookE₂ δ`, associator `hookF δ`), so
+the weights, the glued trace and the defect are read off genuine endomorphisms and their trace. -/
+
+section Bridge
+
+open MathlibExt.QuantumSixJ
+
+variable {R : Type*} [CommRing R]
+
+/-- **The forced weights, from `IsTLPair`.** The recoupling weight `tl_recoupling_weights` is
+`IsTLPair.mul_compl_mul` with `[3] = δ² - 1` written out. -/
+theorem isTLPair_recoupling_weights {A : Type*} [Ring A] [Algebra R A] {δ : R} {e₁ e₂ : A}
+    (h : IsTLPair δ e₁ e₂) :
+    e₁ * (δ • (1 : A) - e₂) * e₁ = (δ ^ 2 - 1) • e₁ := by
+  rw [h.mul_compl_mul, qInt_three]
+
+/-- **`F` is `hookF` up to gauge.** The cleared matrix `F = [[-1, u₃], [1, 1]]` of this file is
+`diag(-1, 1) · hookF · diag(1, -1)`: the two differ only by the sign of one basis vector on each
+side, which leaves every squared weight `F i j * F j i` unchanged. -/
+theorem recoupling_eq_hookF_gauge (δ : R) (x : R × R) :
+    recoupling (qInt δ 3) x =
+      (-(∑ j, hookF δ 0 j * ![x.1, -x.2] j), ∑ j, hookF δ 1 j * ![x.1, -x.2] j) := by
+  simp only [recoupling, hookF, Fin.sum_univ_two]
+  ext <;> simp
+  ring
+
+/-- **The defect coefficient is `[4] / [2]`.** Cleared: `δ (δ² - 2) = [4]`. The defect vanishes
+identically exactly where `[4] = [2](δ² - 2)` loses its second factor. -/
+theorem defect_coefficient_qInt_four (δ : R) : δ * (δ ^ 2 - 2) = qInt δ 4 :=
+  (qInt_four δ).symm
+
+/-! The trace statements on the hook module (`piece₁`, `piece₂`, `trace_prod_eq`, `trace_piece₁`,
+`trace_piece₂`, `trace_piece_mul_eq_gluedTrace`, `mixed_cable_defect_trace`, `hook_commutant_scalar`,
+`commuting_piece_no_defect`) live in `MathlibExt.QuantumSixJ.SpinHalfHookTrace`, under the same
+names in namespace `MathlibExt.QuantumSixJ`: they concern the hook module alone. There
+`trace_piece_mul_eq_gluedTrace` gives the trace of the product of the two pieces as
+`a₀ (b₀ + (δ² - 1) b₁) + a₁ ((δ² - 1) b₀ + b₁)`, which is `gluedTrace (δ² - 1)` by `glued_trace_eq`
+above, so `mixed_cable_defect_trace` there is `mixed_cable_defect` read on the hook module. -/
+
+end Bridge
+
+/-!
+## Note: the reaction coefficient is not the frame coaction
+
+The convolution action `act_X : A ⊗ X → X` of the frame coaction is natural in `X`
+(`prop:transcription-naturality-tannakian-comparison`, statement 2), so for each `a` its transcription
+commutes with the image of every morphism of `C`, in particular with the crossings and the
+Temperley–Lieb generators on three strands. On the hook module it is therefore a scalar
+(`hook_commutant_scalar`), and it passes through the `(2,1)` cable with zero defect
+(`commuting_piece_no_defect`). The reaction coefficient `β` of `reaction_defect` is the coefficient
+of one crossing `σ` in a two-strand piece `α + β σ`: it commutes with one generator, not with both.
+So `β` is not the frame coaction, and a piece with nonzero defect is never a frame-coaction piece.
+The step from naturality of `act_X` to commuting with `hookE₁`, `hookE₂` is stated here in prose; it
+is not formalised in Lean.
+
+## Note: one-row colours and the hook block
+
+`HeckeTemperleyLieb.KaroubiTLDecomp` shows that every simple object of the Karoubi envelope of
+Temperley–Lieb is a Jones–Wenzl projector, a one-row colour, with `End = R`. A cable carrying a
+projector is therefore scalar. An uncoloured three-strand cable is not simple: it is
+`S 3 ⊕ S 1 ⊕ S 1`, and the hook `(2,1)` block is the `2 × 2` matrix algebra of the repeated summand
+`S 1`. The two statements concern different cables and do not conflict.
+-/
 
 end QOU.StandardModel.N18Recoupling

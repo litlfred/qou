@@ -1,0 +1,508 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T17:50:37.013497+00:00",
+  "commitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "SymPy exact polynomial verification matching Lean TritiumAndMirrorBetaGTBridge"
+    },
+    {
+      "name": "tritium_f_sommerfeld_arb_certified_1e_98",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.acb.integral certifies tritium attractive Sommerfeld phase space to < 1e-98"
+    },
+    {
+      "name": "tritium_pathway_a1_f_collapse_vs_R2_gt_500000x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Pathway A1 collapses pre-swarm R2 tritium phase-space error by 735938.0x (4697x R2 suppression -> +0.64% A1)"
+    },
+    {
+      "name": "tritium_qou_D_and_DMEC_arms_bracket_exp_ft_1129p6s",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Zero-fit Cloudy Bag D+MEC (1111 s) and D-only (1147 s) arms bracket experimental ft(3H) = 1129.6(3.0) s"
+    },
+    {
+      "name": "tritium_D_plus_MEC_CloudyBag_ft_within_2pct_exp",
+      "computed": "1108.81506",
+      "expected": "1129.6",
+      "passed": true,
+      "tolerance": "23.0",
+      "unit": "s",
+      "source": "Zero-fit Cloudy Bag + Hall-Post D-state + Delta(1232) MEC vs 1129.6(3.0) s"
+    },
+    {
+      "name": "tritium_D_only_PDG_gA_ft_within_1pct_exp",
+      "computed": "1130.21093",
+      "expected": "1129.6",
+      "passed": true,
+      "tolerance": "12.0",
+      "unit": "s",
+      "source": "Zero-fit Hall-Post D-state + PDG g_A vs 1129.6(3.0) s"
+    },
+    {
+      "name": "tritium_D_only_CloudyBag_Thalf_within_0p5pct_12p32yr",
+      "computed": "12.342124",
+      "expected": "12.32",
+      "passed": true,
+      "tolerance": "0.06",
+      "unit": "yr",
+      "source": "Hall-Post D-state + Cloudy Bag g_A half-life with AME-Q_beta phase space (12.345 yr, +0.20%) vs 12.32(2) yr"
+    },
+    {
+      "name": "tritium_D_plus_MEC_CloudyBag_Thalf_within_3p5pct_12p32yr",
+      "computed": "11.957563",
+      "expected": "12.32",
+      "passed": true,
+      "tolerance": "0.40",
+      "unit": "yr",
+      "source": "Zero-fit Hall-Post D-state + Delta(1232) MEC + Cloudy Bag g_A half-life (11.960 yr, -2.92%) vs 12.32(2) yr"
+    },
+    {
+      "name": "tritium_PathwayA1_end_to_end_Thalf_within_4pct_12p32yr",
+      "computed": "11.88175",
+      "expected": "12.32",
+      "passed": true,
+      "tolerance": "0.50",
+      "unit": "yr",
+      "source": "End-to-end Pathway A1 Q_beta(3H)=18.627 keV + Cloudy Bag g_A + D-state + MEC (11.884 yr) vs 12.32(2) yr"
+    },
+    {
+      "name": "d_shell_spin_orbit_partner_sum_exact_2",
+      "computed": "2.0",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-80",
+      "unit": "dimensionless",
+      "source": "17F (7/5) + 39Ca (3/5) = 2 (universal Schmidt spin-orbit partner sum law)"
+    },
+    {
+      "name": "j_half_mirror_reciprocity_exact_1",
+      "computed": "1.0",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-80",
+      "unit": "dimensionless",
+      "source": "n/3H (3) * 15O (1/3) = 1 (exact same-j mirror reciprocity law)"
+    },
+    {
+      "name": "six_member_mirror_tower_strict_ordering_and_2Ftbar_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Experimental Ft(n) < Ft(3H) < Ft(17F) < Ft(41Sc) < Ft(39Ca) < Ft(15O) < 2*Ft_bar matches Lean Schmidt ordering"
+    },
+    {
+      "name": "all_A_ge_3_mirror_nuclei_strictly_quenched_qGT_lt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Every A >= 3 doubly-magic +- 1 mirror transition exhibits strict GT quenching q_GT < 1"
+    },
+    {
+      "name": "mirror_ft_ratio_weak_coupling_invariance_arb_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "115-dps flint.arb certifies Ft(17F)/Ft(3H) strictly independent of (G_F, V_ud, Delta_R^V)"
+    },
+    {
+      "name": "tritium_qou_eta_GT_D_MEC_within_1p2pct_of_CloudyBag_qGT",
+      "computed": "0.96898557",
+      "expected": "0.95805166",
+      "passed": true,
+      "tolerance": "0.015",
+      "unit": "dimensionless",
+      "source": "Zero-fit QOU Hall-Post D-state + Delta(1232) MEC eta_GT=0.9690 matches Cloudy Bag empirical q_GT(3H)=0.9582 (+1.13%)"
+    },
+    {
+      "name": "tritium_qou_eta_GT_D_only_within_0p1pct_of_PDG_qGT",
+      "computed": "0.95038276",
+      "expected": "0.9506977",
+      "passed": true,
+      "tolerance": "0.001",
+      "unit": "dimensionless",
+      "source": "Zero-fit QOU Hall-Post D-state eta_GT=0.95038 matches PDG g_A empirical q_GT(3H)=0.95082 (-0.046%)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "tritium-and-mirror-beta-gt-bridge",
+  "scriptFile": "tritium_and_mirror_beta_gt_bridge_probe.py",
+  "scriptHash": "8801e2b6de43",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/tritium_and_mirror_beta_gt_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/tritium_and_mirror_beta_gt_bridge_probe.py"
+  },
+  "description": "Tritium (3H -> 3He) & six-member doubly-magic +- 1 T = 1/2 mirror beta-decay Gamow-Teller bridge uniting Pathway A1 Delta m_np, custodial G_F, Bring-curve |V_ud|, retired-F8 Delta_R^V, Cloudy Bag g_A, and Hall-Post D-state + Delta(1232) pion-MEC at 115/85-dps; published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25).",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+    "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+    "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
+    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "measured_inputs": "published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25)"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/standard_model/qou-inner-radiative-correction-delta-rv.witness.json",
+        "computations/standard_model/qou-fcc-delta-c-and-nuclear-weak-structure.witness.json",
+        "computations/standard_model/np-two-sector-pathway-a.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
+        "computations/standard_model/neutron-lifetime-pathway-a-closure.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "Hardy_Towner_2020_Ft_bar_s": "3072.24 +- 1.85",
+        "Tritium_ft_exp_s": "1129.6 +- 3.0",
+        "Tritium_Thalf_exp_yr": "12.32 +- 0.02 (3.8878e8 s)",
+        "Tritium_Q_beta_AME2020_keV": "18.59202",
+        "Severijns2008_NaviliatCuncic2009_mirror_Ft_s": {
+          "15O": "4401.2 +- 10.6",
+          "17F": "2292.1 +- 4.3",
+          "39Ca": "4331.4 +- 17.5",
+          "41Sc": "2852.8 +- 6.4"
+        },
+        "PDG_2024_g_A": "1.2754 +- 0.0013",
+        "PDG_2024_tau_n_bottle_s": "878.4 +- 0.5"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "hall_post_D_state_cancellation_defect": "0",
+        "spin_orbit_partner_sum_eq_2_defect": "0",
+        "same_j_mirror_reciprocity_defect": "0",
+        "mirror_gt_quenching_factorization_defect": "0",
+        "mirror_ft_weak_coupling_cancellation_defect": "0"
+      }
+    },
+    "superallowed_anchor_2Ftbar": {
+      "K_over_hbarc6_GeV_inv4_s": "0.0000008120276182031441500957956786410270090604849202859595824408317673994823314286786500605",
+      "Ft_bar_Stage3A_Weinberg_s": "3069.092314398481574835000835159335699795678936316204513264860032490156767341435447683",
+      "two_Ft_bar_Stage3A_Weinberg_s": "6138.184628796963149670001670318671399591357872632409026529720064980313534682870895366",
+      "Ft_bar_Stage3A_Sector5_s": "3069.058878879812114849344153680323588747062186872758661985349460738480747960731779556",
+      "Ft_bar_Stage3B_Weinberg_s": "3068.694178705931127209911272296056584735295910408352077410553906557491268817899332748",
+      "tau_n_Pathway_A1_s": "878.2608076"
+    },
+    "tritium_phase_space_and_endpoint": {
+      "Delta_B3_3H_minus_3He_keV": "763.7415393",
+      "Q_beta_3H_AME2020_keV": "18.59202",
+      "Q_beta_3H_Pathway_A1_keV": "18.62739332",
+      "Q_beta_3H_pre_swarm_R2_keV": "1.348945839",
+      "f_bare_AME2020": "2.009887941524235738e-6",
+      "f_sommerfeld_AME2020": "0.000002880510764425353273719135684802030101277655959568099056864354791409084698202725152806",
+      "f_sommerfeld_AME2020_arb_rad": "[1.002695944035845592806001170706451559679016872288402449520480474563117086909090143557396102391779807111591366997618e-107 +/- 2.96e-222]",
+      "f_sommerfeld_Pathway_A1": "0.000002898890044768511591594054477358254611921171343521754875904114270986059730617007295298",
+      "f_sommerfeld_pre_swarm_R2": "0.0000000006133054805881279205930682837455654644593459773062638524688627674356175501292655834524",
+      "dirac_over_sommerfeld_Z2_factor": "1.001907582",
+      "sirlin_outer_delta_R_prime_pct": "1.8158329",
+      "f_rad_AME2020": "0.000002938410613940871190309750478583978105283097577075298008363300152608004883333052991613",
+      "f_rad_Pathway_A1": "0.000002957159327920318896233063996403715922576373695780083669873248764705811678276679658867",
+      "f_rad_R2": "0.0000000006256332578252940931739499223834233338136639166500409171209874764081840197439926952577",
+      "R2_phase_space_suppression_factor": "4696.6982",
+      "Pathway_A1_f_rel_err_pct": "0.6380563",
+      "Pathway_A1_vs_R2_f_collapse_factor": "735937.92"
+    },
+    "tritium_comparative_ft_and_halflife_arms": {
+      "bare_SU4_CloudyBag_gA_AME_f": {
+        "arm": "bare_SU4_CloudyBag_gA_AME_f",
+        "note": "Bare Wigner SU(4) |M_GT|^2 = 3 + Cloudy Bag g_A (no D-state, no MEC)",
+        "eta_GT": "1.0",
+        "M_GT_sq": "3.0",
+        "B_eff": "5.830808372",
+        "ft_pred_s": "1052.715890682977714988571898007772212143469490814208210098039633221634668658713913122",
+        "ft_short_s": "1052.71589",
+        "ft_rel_err_pct_vs_1129p6": "-6.8063128",
+        "T_half_pred_s": "358260307.7",
+        "T_half_pred_yr": "11.352584",
+        "T_half_rel_err_pct_vs_12p32yr": "-7.8501189"
+      },
+      "qou_D_only_CloudyBag_gA_AME_f": {
+        "arm": "qou_D_only_CloudyBag_gA_AME_f",
+        "note": "Published arm: Hall-Post D-state only (-4.962%) + Cloudy Bag g_A (0 MEC) with AME-Q_beta phase space f (measured Q_beta, F25/F30 External input)",
+        "eta_GT": "0.9503827564",
+        "M_GT_sq": "2.709682151",
+        "B_eff": "5.363318406",
+        "ft_pred_s": "1144.475148342138875997287983661888151021187666122353847659870046909644081913895576752",
+        "ft_short_s": "1144.47515",
+        "ft_rel_err_pct_vs_1129p6": "1.316851",
+        "T_half_pred_s": "389487821.4",
+        "T_half_pred_yr": "12.342124",
+        "T_half_rel_err_pct_vs_12p32yr": "0.18206219"
+      },
+      "qou_D_plus_Delta1232_MEC_hq_CloudyBag_AME_f": {
+        "arm": "qou_D_plus_Delta1232_MEC_hq_CloudyBag_AME_f",
+        "note": "Zero-fit Hall-Post D-state + Delta(1232) pion-MEC (hbar_q) + Cloudy Bag g_A + AME Q_beta",
+        "eta_GT": "0.9689855729",
+        "M_GT_sq": "2.816799121",
+        "B_eff": "5.535805593",
+        "ft_pred_s": "1108.815063304159914794852920270673922438752101823980850571117463354203627902747540441",
+        "ft_short_s": "1108.81506",
+        "ft_rel_err_pct_vs_1129p6": "-1.8400263",
+        "T_half_pred_s": "377351980.0",
+        "T_half_pred_yr": "11.957563",
+        "T_half_rel_err_pct_vs_12p32yr": "-2.9394568"
+      },
+      "qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f": {
+        "arm": "qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f",
+        "note": "End-to-end Pathway A1 Q_beta(3H)=18.627 keV + D-state + Delta(1232) MEC + Cloudy Bag g_A",
+        "eta_GT": "0.9689855729",
+        "M_GT_sq": "2.816799121",
+        "B_eff": "5.535805593",
+        "ft_pred_s": "1108.815063304159914794852920270673922438752101823980850571117463354203627902747540441",
+        "ft_short_s": "1108.81506",
+        "ft_rel_err_pct_vs_1129p6": "-1.8400263",
+        "T_half_pred_s": "374959527.1",
+        "T_half_pred_yr": "11.88175",
+        "T_half_rel_err_pct_vs_12p32yr": "-3.5548312"
+      },
+      "qou_D_plus_Delta1232_MEC_q9_CloudyBag_AME_f": {
+        "arm": "qou_D_plus_Delta1232_MEC_q9_CloudyBag_AME_f",
+        "note": "Zero-fit Hall-Post D-state + Delta(1232) MEC (q9 bare dipole) + Cloudy Bag g_A",
+        "eta_GT": "0.9683043046",
+        "M_GT_sq": "2.812839679",
+        "B_eff": "5.529429823",
+        "ft_pred_s": "1110.093594597039546116858222723699225875108777732163526829239155391594049753203425209",
+        "ft_short_s": "1110.09359",
+        "ft_rel_err_pct_vs_1129p6": "-1.7268418",
+        "T_half_pred_s": "377787089.8",
+        "T_half_pred_yr": "11.97135",
+        "T_half_rel_err_pct_vs_12p32yr": "-2.82754"
+      },
+      "qou_D_only_PDG_gA_AME_f": {
+        "arm": "qou_D_only_PDG_gA_AME_f",
+        "note": "Zero-fit Hall-Post D-state only + PDG g_A=1.2754 (0 MEC)",
+        "eta_GT": "0.9503827564",
+        "M_GT_sq": "2.709682151",
+        "B_eff": "5.431008043",
+        "ft_pred_s": "1130.210925919656728553210514678706162048437465556934895442500308343443269905530750199",
+        "ft_short_s": "1130.21093",
+        "ft_rel_err_pct_vs_1129p6": "0.054083385",
+        "T_half_pred_s": "384633420.7",
+        "T_half_pred_yr": "12.188298",
+        "T_half_rel_err_pct_vs_12p32yr": "-1.0665619"
+      },
+      "qou_D_plus_Delta1232_MEC_hq_PDG_gA_AME_f": {
+        "arm": "qou_D_plus_Delta1232_MEC_hq_PDG_gA_AME_f",
+        "note": "Zero-fit Hall-Post D-state + Delta(1232) MEC + PDG g_A=1.2754",
+        "eta_GT": "0.9689855729",
+        "M_GT_sq": "2.816799121",
+        "B_eff": "5.606171081",
+        "ft_pred_s": "1094.897843770954849166159959653363652014029427712468943328465022205812347373046316335",
+        "ft_short_s": "1094.89784",
+        "ft_rel_err_pct_vs_1129p6": "-3.0720747",
+        "T_half_pred_s": "372615671.4",
+        "T_half_pred_yr": "11.807478",
+        "T_half_rel_err_pct_vs_12p32yr": "-4.1577058"
+      },
+      "pre_swarm_R2_endpoint_D_MEC_CloudyBag": {
+        "arm": "pre_swarm_R2_endpoint_D_MEC_CloudyBag",
+        "note": "Pre-swarm R2 Q_beta(3H)=1.349 keV (-92.7%) -> T_{1/2} explodes by 4697x!",
+        "eta_GT": "0.9689855729",
+        "M_GT_sq": "2.816799121",
+        "B_eff": "5.535805593",
+        "ft_pred_s": "1108.815063304159914794852920270673922438752101823980850571117463354203627902747540441",
+        "ft_short_s": "1108.81506",
+        "ft_rel_err_pct_vs_1129p6": "-1.8400263",
+        "T_half_pred_s": "1.772308376e+12",
+        "T_half_pred_yr": "56161.063",
+        "T_half_rel_err_pct_vs_12p32yr": "455764.08"
+      }
+    },
+    "six_member_mirror_beta_tower": {
+      "d_shell_partner_sum_17F_plus_39Ca": "2.0",
+      "j_half_reciprocity_n_times_15O": "1.0",
+      "tower_strictly_ordered_below_2Ftbar": true,
+      "all_A_ge_3_quenched": true,
+      "nuclei": [
+        {
+          "nucleus": "n -> p",
+          "A": 1,
+          "orbital": "1s_{1/2}",
+          "ell": 0,
+          "coupling": "aligned",
+          "M_GT_schmidt_exact": "3",
+          "M_GT_schmidt_sq": "3.0",
+          "fA_over_fV": "1.0",
+          "delta_C_FCC_QOU_pct": "0",
+          "Ft_Schmidt_CloudyBag_s": "1057.3255",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "1057.3255",
+          "Ft_Schmidt_PDG_gA_s": "1043.92041",
+          "Ft_exp_s": "1044.08613",
+          "Ft_exp_unc_s": "0.6",
+          "M_GT_exp_sq_PDG_gA": "2.9994262",
+          "q_GT_quenching_CloudyBag": "1.0076304",
+          "q_GT_quenching_PDG_gA": "0.99990437",
+          "Ft_ratio_to_2Ftbar": "0.17009689",
+          "source": "PDG 2024 bottle tau_n=878.4(5) s, f_R=1.71482"
+        },
+        {
+          "nucleus": "3H -> 3He",
+          "A": 3,
+          "orbital": "1s_{1/2} hole (4He - 1)",
+          "ell": 0,
+          "coupling": "aligned",
+          "M_GT_schmidt_exact": "3",
+          "M_GT_schmidt_sq": "3.0",
+          "fA_over_fV": "1.00529",
+          "delta_C_FCC_QOU_pct": "0.007489884747",
+          "Ft_Schmidt_CloudyBag_s": "1052.71589",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "1052.72941",
+          "Ft_Schmidt_PDG_gA_s": "1039.35728",
+          "Ft_exp_s": "1129.6",
+          "Ft_exp_unc_s": "3.0",
+          "M_GT_exp_sq_PDG_gA": "2.7114784",
+          "q_GT_quenching_CloudyBag": "0.95805166",
+          "q_GT_quenching_PDG_gA": "0.9506977",
+          "Ft_ratio_to_2Ftbar": "0.18402835",
+          "source": "Simpson (1987) / Akulov-Mamyrin (2005) / Severijns et al. (2008)"
+        },
+        {
+          "nucleus": "17F -> 17O",
+          "A": 17,
+          "orbital": "1d_{5/2} particle (16O + 1)",
+          "ell": 2,
+          "coupling": "aligned",
+          "M_GT_schmidt_exact": "7/5",
+          "M_GT_schmidt_sq": "1.4",
+          "fA_over_fV": "1.0103",
+          "delta_C_FCC_QOU_pct": "0.1023453035",
+          "Ft_Schmidt_CloudyBag_s": "1879.64283",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "1880.2321",
+          "Ft_Schmidt_PDG_gA_s": "1859.62798",
+          "Ft_exp_s": "2292.1",
+          "Ft_exp_unc_s": "4.3",
+          "M_GT_exp_sq_PDG_gA": "1.0210384",
+          "q_GT_quenching_CloudyBag": "0.86085945",
+          "q_GT_quenching_PDG_gA": "0.85399835",
+          "Ft_ratio_to_2Ftbar": "0.37341659",
+          "source": "Severijns, Tandecki, Phalet & Towner (2008) PRC 78, 055501 Table II"
+        },
+        {
+          "nucleus": "41Sc -> 41Ca",
+          "A": 41,
+          "orbital": "1f_{7/2} particle (40Ca + 1)",
+          "ell": 3,
+          "coupling": "aligned",
+          "M_GT_schmidt_exact": "9/7",
+          "M_GT_schmidt_sq": "1.285714286",
+          "fA_over_fV": "1.0243",
+          "delta_C_FCC_QOU_pct": "0.5838514132",
+          "Ft_Schmidt_CloudyBag_s": "1974.01231",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "1977.72577",
+          "Ft_Schmidt_PDG_gA_s": "1953.45354",
+          "Ft_exp_s": "2852.8",
+          "Ft_exp_unc_s": "6.4",
+          "M_GT_exp_sq_PDG_gA": "0.69118594",
+          "q_GT_quenching_CloudyBag": "0.74074057",
+          "q_GT_quenching_PDG_gA": "0.73320466",
+          "Ft_ratio_to_2Ftbar": "0.46476282",
+          "source": "Severijns, Tandecki, Phalet & Towner (2008) PRC 78, 055501 Table II"
+        },
+        {
+          "nucleus": "39Ca -> 39K",
+          "A": 39,
+          "orbital": "1d_{3/2} hole (40Ca - 1)",
+          "ell": 2,
+          "coupling": "anti-aligned",
+          "M_GT_schmidt_exact": "3/5",
+          "M_GT_schmidt_sq": "0.6",
+          "fA_over_fV": "1.0256",
+          "delta_C_FCC_QOU_pct": "0.4546374389",
+          "Ft_Schmidt_CloudyBag_s": "3091.22368",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "3098.31753",
+          "Ft_Schmidt_PDG_gA_s": "3067.6009",
+          "Ft_exp_s": "4331.4",
+          "Ft_exp_unc_s": "17.5",
+          "M_GT_exp_sq_PDG_gA": "0.25003871",
+          "q_GT_quenching_CloudyBag": "0.65407072",
+          "q_GT_quenching_PDG_gA": "0.6455472",
+          "Ft_ratio_to_2Ftbar": "0.70564837",
+          "source": "Severijns, Tandecki, Phalet & Towner (2008) PRC 78, 055501 Table II"
+        },
+        {
+          "nucleus": "15O -> 15N",
+          "A": 15,
+          "orbital": "1p_{1/2} hole (16O - 1)",
+          "ell": 1,
+          "coupling": "anti-aligned",
+          "M_GT_schmidt_exact": "1/3",
+          "M_GT_schmidt_sq": "0.3333333333",
+          "fA_over_fV": "1.0102",
+          "delta_C_FCC_QOU_pct": "0.06289388438",
+          "Ft_Schmidt_CloudyBag_s": "3987.44445",
+          "Ft_Schmidt_CloudyBag_FCC_dC_s": "3989.07425",
+          "Ft_Schmidt_PDG_gA_s": "3965.88719",
+          "Ft_exp_s": "4401.2",
+          "Ft_exp_unc_s": "10.6",
+          "M_GT_exp_sq_PDG_gA": "0.24017328",
+          "q_GT_quenching_CloudyBag": "0.85607449",
+          "q_GT_quenching_PDG_gA": "0.84883439",
+          "Ft_ratio_to_2Ftbar": "0.71701981",
+          "source": "Severijns, Tandecki, Phalet & Towner (2008) PRC 78, 055501 Table II"
+        }
+      ]
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 115,
+      "f_sommerfeld_3H_AME_mid": "[2.880510764425353273719135684802030101277655959568099056864354791409084698202725152805827811836750904620240491686084e-6 +/- 2.50e-121]",
+      "f_sommerfeld_3H_AME_rad": "[1.002695944035845592806001170706451559679016872288402449520480474563117086909090143557396102391779807111591366997618e-107 +/- 2.96e-222]",
+      "mirror_ratio_Ft17F_over_Ft3H_mid": "[1.695181543548441037675944727583104135140766102329166099422050641302792340164710316814975079551838459129352094196886 +/- 6.49e-116]",
+      "mirror_ratio_Ft17F_over_Ft3H_rad": "[3.700890265732199928690981072265731771536098415774578842865626519469598703198850423132151050920658356434115774332635e-115 +/- 2.46e-230]",
+      "mirror_ratio_weak_coupling_invariance_diff": "[+/- 7.30e-115]"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}

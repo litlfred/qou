@@ -197,6 +197,69 @@
         "reviewed_at": "2026-12-11T19:52:20.456Z",
         "reviewed_sha": "3d9f1eaab854df1b48891d401098580cc790b504",
         "evidence": "r2 at 3d9f1eaab854: hypotheses (R),(N),(L) and the kernel reductions in mobius-energy.md:23-27 map to hRconst/hR, hN, hlim, hFH of QOU.BraidsAndKnots.mobius_energy (lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:54); conclusion lim E_cat = E/4 + c with c independent of curve matches. Proof cites (L) at the integration step (mobius-energy-proof.md:54,74). Compiles; axioms [propext, Classical.choice, Quot.sound]."
+      },
+      {
+        "field_hash": {
+          "md": "7455789fdfcf",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.mobius_energy has hypotheses hlim = (L), hFH = the two kernel reductions, hR and hRconst = (R), hN = (N), and concludes E_cat tends to E/4 + c with one c for every curve, as stated. The narrative uses the same hypotheses in the same order; q is still introduced as the aether parameter after the deletion.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e60512be09c7",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "b6b57dc3c59e",
+          "ts": "4de795687494",
+          "lean": "a17e62a4ffdd",
+          "lean_statement": "dcaf80641c1d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Core conditional limit matches; statement overclaims Mobius invariance of E_cat (proof says it is not used) and 'every const realised' (a different declaration).",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "b6b57dc3c59e",
+          "ts": "4de795687494"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:06:20.672077Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Lean QOU.BraidsAndKnots.mobius_energy (lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58) compiles, axioms [propext, Classical.choice, Quot.sound]; hypotheses hlim/hFH/hR+hRconst/hN match (L)/kernel lemma/(R)/(N) and conclusion lim = E/4 + c with one c, matching the boxed limit and the proof. Disagreement: mobius-energy.md paragraph 'The additive constant is not determined...' asserts that shifting E_cat preserves 'the Mobius invariance of E_cat' (never established; the proof says invariance at q != 1 is not used) and that every real const is realised / no single value holds (only QOU.MassTheory classicalLimitConst_surjective / no_universal_classicalLimitConst, not the lean.ref). Unproved trailing claim inside the statement -> standing rule case (3): move that paragraph to a remark (or drop 'both the Mobius invariance of E_cat and')."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1031,6 +1094,24 @@
         "reviewed_at": "2026-08-15T21:19:25.908Z",
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no non-speakable-syntax construction present in context."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7455789fdfcf",
+          "ts": "4de795687494"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidsAndKnots.mobius_energy has hypotheses hlim = (L), hFH = the two kernel reductions, hR and hRconst = (R), hN = (N), and concludes E_cat tends to E/4 + c with one c for every curve, as stated. The narrative uses the same hypotheses in the same order; q is still introduced as the aether parameter after the deletion.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae73965b",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

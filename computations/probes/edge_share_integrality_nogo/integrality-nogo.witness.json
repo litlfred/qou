@@ -96,5 +96,10 @@
  "jump_factor": "(q - 1)*(2*q**2 + q + 1)/(2*(q**2 + 1))",
  "all_predictions_hold": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read"
+ "q0AnchorReason": "exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:50.209417+00:00",
+ "scriptFile": "integrality_nogo_probe.py",
+ "scriptHash": "dfbc965ddbfd",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

@@ -35,18 +35,17 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
        `κ_S = (q² - 1)⁴` satisfies `0 < κ_S < 1 / 256 < 1 / 30` and `κ_S⁻¹ > 256 > 100`
        (`sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths`), avoiding the `α₂ > 1 / 30`
        contradiction of `su2_coupling_not_selfConsistent`.
-     * Conversely, on the rational substrate bracket `1109 / 1000 < q < 1111 / 1000`,
-       `ewDressedTreeComplexity q < 280 < 300 < ((q² - 1)⁴)⁻¹`
-       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket`), proving rigorously
-       that `(q² - 1)⁻⁴` does **not** equal the Bring–Schwinger tree product at tree level, while
+     * For every `q > 1`, `ewDressedTreeComplexity q < ((q² - 1)⁴)⁻¹` exactly when
+       `ewDressedTreeComplexity q * (q² - 1)⁴ < 1`, with equality exactly at product `1`
+       (`ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff`). Separately,
        inserting `κ_S` into the 1-loop Habiro slot shifts `N_v` by the exact bounded difference of
        `EwVevGaps.loopShift_identity` (`ewVev_sweedler_loop_shift_eq`).
 
 2. **Section 2 — Electroweak Symmetry Breaking `su(2)_L ⊕ u(1)_Y → u(1)_EM`, Goldstone Rank `3`,
    and Tree-Level Higgs Scalar Potential Stability (`λ_H > 0`, `m_H² = 2 λ_H v²`):**
    - Formalizes the infinitesimal `su(2)_L ⊕ u(1)_Y` gauge orbit map `ewVacuumOrbit v0` around a
-     neutral Higgs doublet VEV `(0, v0)` (`Y = +1`), proving that for `v0 ≠ 0` its kernel is the
-     1-dimensional electromagnetic line `θ₁ = 0, θ₂ = 0, θ₃ = θ_Y` (`Q = T₃ + Y / 2`) and its
+     neutral Higgs doublet VEV `(0, v0)` (`Y = +1/2`), proving that for `v0 ≠ 0` its kernel is the
+     1-dimensional electromagnetic line `θ₁ = 0, θ₂ = 0, θ₃ = θ_Y` (`Q = T₃ + Y`) and its
      Goldstone image `(W⁺_L, W⁻_L, Z_L)` has exact dimension `3`
      (`ewVacuumOrbit_kernel_iff_photon`, `ewVacuumOrbit_rank_three_goldstones`).
    - Diagonalizes the quadratic gauge-boson mass form into two `W±` modes (`g₂² v² / 4`), one `Z`
@@ -82,7 +81,8 @@ Formalizes the mathematical core of Standard Model Package 3 (`qou-ewsb`, `Q-Gap
 namespace QOU.StandardModel.EWSweedlerRG
 
 open QOU.QBeta.SweedlerWeakDegreeCount (singlePassageAmp multiChannelAmp multiChannelRate
-  singlePassageAmp_eq sweedler_weak_degree_ladder)
+  singlePassageAmp_eq sweedler_weak_degree_ladder multiChannelAmpR multiChannelRateR
+  sweedler_weak_degree_ladderR)
 open QOU.LiftingDescent (Sweedler)
 open QOU.QInteger (qIntBal)
 
@@ -106,14 +106,14 @@ weak decay rate `Γ / m⁵ = gF_dimless²` so that the dimensionless Fermi coupl
 amplitude (equivalently the 2-vertex `W`-exchange squared rate `multiChannelRate 2 q = (q² - 1)⁴`),
 the cleared Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` (`G_F = 1 / (√2 v²)`) is equivalent to
 `2 · ((v / m) · (q² - 1)²)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelAmp 4 q) :
-    gF_dimless = multiChannelRate 2 q ∧
-    gF_dimless ^ 2 = multiChannelRate 4 q ∧
+theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelAmpR 4 q) :
+    gF_dimless = multiChannelRateR 2 q ∧
+    gF_dimless ^ 2 = multiChannelRateR 4 q ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 2) ^ 4 = 1) := by
-  have hl := sweedler_weak_degree_ladder q hq
+  have hl := sweedler_weak_degree_ladderR q hq
   rcases hl with ⟨_, _, hr2, ha4, hr4⟩
   refine ⟨?_, ?_, ?_⟩
   · rw [hgF, ha4, hr2]
@@ -125,13 +125,13 @@ theorem fermi_vev_scaling_of_fourHopSquaredRate {K : Type*} [Field K]
 Under `#9204`'s direct identification `gF_dimless = multiChannelRate 4 q = (q² - 1)⁸`, the cleared
 Fermi relation `2 · gF_dimless² · (v / m)⁴ = 1` is equivalent to
 `2 · ((v / m) · (q² - 1)⁴)⁴ = 1`. -/
-theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [Field K]
-    (q gF_dimless v_over_m : K) (hq : q ≠ 0)
-    (hgF : gF_dimless = multiChannelRate 4 q) :
+theorem fermi_vev_scaling_of_fourHopDirectNorm {K : Type*} [CommRing K]
+    (q gF_dimless v_over_m : K) (hq : IsUnit q)
+    (hgF : gF_dimless = multiChannelRateR 4 q) :
     gF_dimless = (q ^ 2 - 1) ^ 8 ∧
     (2 * gF_dimless ^ 2 * v_over_m ^ 4 = 1 ↔
       2 * (v_over_m * (q ^ 2 - 1) ^ 4) ^ 4 = 1) := by
-  have hr4 := (sweedler_weak_degree_ladder q hq).2.2.2.2
+  have hr4 := (sweedler_weak_degree_ladderR q hq).2.2.2.2
   refine ⟨hgF.trans hr4, ?_⟩
   rw [hgF, hr4]
   constructor <;> intro h <;> linear_combination h
@@ -194,114 +194,31 @@ theorem sweedler_fourHop_escapes_su2_wall_of_sq_lt_five_fourths
     linarith
   exact ⟨hu4_pos, hu4_lt, by linarith, h_gt256, h_inv_mul⟩
 
-/-- **Honest tree-level non-coincidence (`ewDressedTreeComplexity q < 287 < 300 < (q² - 1)⁻⁴`):**
-For every real `q` in the pure rational bracket `1109 / 1000 < q < 1111 / 1000`, the dressed
-Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` lies strictly below
-`287`, whereas `((q² - 1)⁴)⁻¹` lies strictly above `300`. Thus `(q² - 1)⁻⁴` does **not** coincide
-with `ewDressedTreeComplexity q` at tree level. -/
-theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
-    (q : ℝ) (hq_lo : (1109 / 1000 : ℝ) < q) (hq_hi : q < (1111 / 1000 : ℝ)) :
-    ewDressedTreeComplexity q < 287 ∧
-    300 < ((q ^ 2 - 1) ^ 4)⁻¹ ∧
-    ewDressedTreeComplexity q ≠ ((q ^ 2 - 1) ^ 4)⁻¹ := by
-  have hq_pos : 0 < q := by linarith
-  have hqi_lo : (1000 / 1111 : ℝ) < q⁻¹ := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ (by norm_num) hq_pos]
-    linarith
-  have hqi_hi : q⁻¹ < (1000 / 1109 : ℝ) := by
-    rw [inv_eq_one_div, div_lt_div_iff₀ hq_pos (by norm_num)]
-    linarith
-  have hh_lo : (207 / 1000 : ℝ) < q - q⁻¹ := by linarith
-  have hh_pos : 0 < q - q⁻¹ := by linarith
-  have hqi_pos : 0 < q⁻¹ := inv_pos.mpr hq_pos
-  have hq2_eq : qIntBal q 2 = q + q⁻¹ := by
-    rw [QOU.QInteger.qIntBal_def]
-    have hne : q - q⁻¹ ≠ 0 := hh_pos.ne'
-    have hmul : q ^ 2 - (q⁻¹) ^ 2 = (q - q⁻¹) * (q + q⁻¹) := by ring
-    rw [hmul, mul_div_cancel_left₀ _ hne]
-  have hq2_half : qIntBal q 2 / 2 < (101 / 100 : ℝ) := by
-    rw [hq2_eq]; linarith
-  have hq2_pos : 0 < qIntBal q 2 / 2 := by
-    rw [hq2_eq]; linarith
-  have hb4 : qIntBal q 4 < (42 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 4 < (1111 / 1000 : ℝ) ^ 4 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 4 < (q⁻¹) ^ 4 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb4_pos : 0 < qIntBal q 4 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 4 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 4 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb6 : qIntBal q 6 < (66 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 6 < (1111 / 1000 : ℝ) ^ 6 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 6 < (q⁻¹) ^ 6 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb6_pos : 0 < qIntBal q 6 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 6 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 6 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have hb8 : qIntBal q 8 < (92 / 10 : ℝ) := by
-    rw [QOU.QInteger.qIntBal_def]
-    refine (div_lt_iff₀ hh_pos).mpr ?_
-    have hp1 : q ^ 8 < (1111 / 1000 : ℝ) ^ 8 := pow_lt_pow_left₀ hq_hi hq_pos.le (by decide)
-    have hp2 : (1000 / 1111 : ℝ) ^ 8 < (q⁻¹) ^ 8 :=
-      pow_lt_pow_left₀ hqi_lo (by norm_num) (by decide)
-    linarith
-  have hb8_pos : 0 < qIntBal q 8 := by
-    rw [QOU.QInteger.qIntBal_def]
-    apply div_pos _ hh_pos
-    have : (q⁻¹) ^ 8 < 1 := pow_lt_one₀ hqi_pos.le (by linarith) (by decide)
-    have : (1 : ℝ) < q ^ 8 := one_lt_pow₀ (by linarith) (by decide)
-    linarith
-  have htree_lt : ewDressedTreeComplexity q < 287 := by
-    unfold ewDressedTreeComplexity ewBareCrossingComplexity
-    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-    have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
-      mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
-    have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
-      mul_lt_mul'' hm1 hb6 (mul_pos hq_pos hb4_pos).le hb6_pos.le
-    have hm3 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) :=
-      mul_lt_mul'' hm2 hb8 (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos).le hb8_pos.le
-    have hm4 : q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 * (qIntBal q 2 / 2) <
-        (1111 / 1000) * (42 / 10) * (66 / 10) * (92 / 10) * (101 / 100) :=
-      mul_lt_mul'' hm3 hq2_half
-        (mul_pos (mul_pos (mul_pos hq_pos hb4_pos) hb6_pos) hb8_pos).le hq2_pos.le
-    linarith
-  have hu_pos : 0 < q ^ 2 - 1 := by nlinarith
-  have hu_hi : q ^ 2 - 1 < (6 / 25 : ℝ) := by nlinarith
-  have hu4_pos : 0 < (q ^ 2 - 1) ^ 4 := pow_pos hu_pos 4
-  have hu4_hi : (q ^ 2 - 1) ^ 4 < (6 / 25 : ℝ) ^ 4 :=
-    pow_lt_pow_left₀ hu_hi hu_pos.le (by decide)
-  have h_inv_pos : 0 < ((q ^ 2 - 1) ^ 4)⁻¹ := inv_pos.mpr hu4_pos
-  have h_gt300 : 300 < ((q ^ 2 - 1) ^ 4)⁻¹ := by
-    have hmul : (q ^ 2 - 1) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ < (6 / 25 : ℝ) ^ 4 * ((q ^ 2 - 1) ^ 4)⁻¹ :=
-      mul_lt_mul_of_pos_right hu4_hi h_inv_pos
-    rw [mul_inv_cancel₀ hu4_pos.ne'] at hmul
-    linarith
-  exact ⟨htree_lt, h_gt300, by linarith⟩
+/-- **When the dressed tree lies below the Sweedler inverse.** For every real `q > 1`, the dressed
+Bring–Schwinger tree complexity `q · ([2]_q / 2) · [4]_q · [6]_q · [8]_q` is less than
+`((q² - 1)⁴)⁻¹` exactly when its product with `(q² - 1)⁴` is less than `1`, and the two are equal
+exactly when that product is `1`. -/
+theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff (q : ℝ) (hq : 1 < q) :
+    (ewDressedTreeComplexity q < ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 < 1) ∧
+    (ewDressedTreeComplexity q = ((q ^ 2 - 1) ^ 4)⁻¹ ↔
+      ewDressedTreeComplexity q * (q ^ 2 - 1) ^ 4 = 1) := by
+  have hu : 0 < (q ^ 2 - 1) ^ 4 :=
+    pow_pos (sub_pos.mpr (one_lt_pow₀ hq (by decide))) 4
+  rw [← one_div]
+  exact ⟨lt_div_iff₀ hu, eq_div_iff hu.ne'⟩
 
 /-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
-(`IsElectroweakVevFixedPointP p q α_v`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
+(`IsElectroweakVevFixedPointP p q α_v`, loop sign `σ = ewLoopSign`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
 inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
 theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
-    (ewFixedPointConstP p q - (q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
-      -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
+    (ewFixedPointConstP p q + ewLoopSign * ((q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4))) - (1 / α_v) =
+      ewLoopSign * ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
         (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
   rw [one_div, ← Ring.inverse_eq_inv', hfp]
-  exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) ((q ^ 2 - 1) ^ 4) α_v
+  ring
 
 end SweedlerBridge
 
@@ -310,7 +227,7 @@ end SweedlerBridge
 section CategoricalHiggsAndStability
 
 /-- Infinitesimal real-4D `su(2)_L ⊕ u(1)_Y` gauge variation `(θ₁, θ₂, θ₃, θ_Y) ↦ δΦ` around a
-neutral Higgs doublet vacuum `⟨Φ⟩ = (0, v0)` of hypercharge `Y = +1` (`Q = T₃ + Y / 2`):
+neutral Higgs doublet vacuum `⟨Φ⟩ = (0, v0)` of hypercharge `Y = +1/2` (`Q = T₃ + Y`):
 `δΦ = ((1/2) v0 θ₂, (1/2) v0 θ₁, 0, (1/2) v0 (θ_Y - θ₃))` in `(Re φ⁺, Im φ⁺, Re φ⁰, Im φ⁰)`. -/
 def ewVacuumOrbit {K : Type*} [Field K] (v0 : K) :
     (K × K × K × K) →ₗ[K] (K × K × K × K) where
@@ -324,7 +241,7 @@ def ewVacuumOrbit {K : Type*} [Field K] (v0 : K) :
 
 /-- **Unbroken `u(1)_EM` photon stabilizer:** For any nonzero VEV `v0 ≠ 0` over a characteristic-zero
 field, `(θ₁, θ₂, θ₃, θ_Y)` annihilates the vacuum iff `θ₁ = 0 ∧ θ₂ = 0 ∧ θ₃ = θ_Y` (the exact
-1-parameter electromagnetic subgroup generated by `Q = T₃ + Y / 2`). -/
+1-parameter electromagnetic subgroup generated by `Q = T₃ + Y`). -/
 theorem ewVacuumOrbit_kernel_iff_photon {K : Type*} [Field K] [CharZero K]
     (v0 : K) (hv : v0 ≠ 0) (θ : K × K × K × K) :
     ewVacuumOrbit v0 θ = 0 ↔ θ.1 = 0 ∧ θ.2.1 = 0 ∧ θ.2.2.1 = θ.2.2.2 := by
@@ -346,7 +263,15 @@ theorem ewVacuumOrbit_goldstone_three_space {K : Type*} [Field K] [CharZero K]
     ∃ θ : K × K × K × K, ewVacuumOrbit v0 θ = (g₁, g₂, 0, g₃) := by
   refine ⟨fun _ => rfl, ?_⟩
   refine ⟨(2 * g₂ / v0, 2 * g₁ / v0, 0, 2 * g₃ / v0), ?_⟩
-  ext <;> simp [ewVacuumOrbit] <;> field_simp
+  ext <;> simp [ewVacuumOrbit] <;>
+    first
+    | ring1
+    | linear_combination (norm := ring1) g₁ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) g₂ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) g₃ * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₁) * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₂) * mul_inv_cancel₀ hv
+    | linear_combination (norm := ring1) (-g₃) * mul_inv_cancel₀ hv
 
 /-- Quadratic gauge-boson mass form `(v² / 4) · (g₂² (W₁² + W₂²) + (g₂ W₃ - g_Y B)²)` after EWSB,
 and orthogonal Weinberg rotation `(Z, A) = ((g₂ W₃ - g_Y B), (g_Y W₃ + g₂ B))`:
@@ -372,9 +297,12 @@ theorem ew_tree_weinberg_cos_sin_identities {K : Type*} [Field K] [CharZero K]
     g2 ^ 2 / (g2 ^ 2 + gY ^ 2) + gY ^ 2 / (g2 ^ 2 + gY ^ 2) = 1 ∧
     1 / (g2 ^ 2 * gY ^ 2 / (g2 ^ 2 + gY ^ 2)) = 1 / g2 ^ 2 + 1 / gY ^ 2 := by
   refine ⟨?_, ?_, ?_⟩
-  · field_simp
-  · field_simp
-  · field_simp; ring
+  · rw [div_eq_div_iff (by simp [hsum, hv]) hsum]; ring
+  · try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (1) * (mul_inv_cancel₀ hsum)
+  · rw [one_div_div, div_add_div _ _ (pow_ne_zero 2 hg2) (pow_ne_zero 2 hgY),
+      div_eq_div_iff (by simp [hg2, hgY]) (by simp [hg2, hgY])]
+    ring
 
 /-- Renormalizable tree-level Higgs potential `V(Φ†Φ) = -μ² (Φ†Φ) + λ_H (Φ†Φ)²` written in terms
 of `phiSq = Φ†Φ`. -/
@@ -521,9 +449,9 @@ end CategoricalHiggsAndStability
 
 section SMBetaFunctions
 
-/-- Quantum-number record `(dim3, dim2, yHalf)` for a chiral Weyl or complex scalar multiplet of
-`SU(3)_c × SU(2)_L × U(1)_Y`, with electric charge `Q = T₃ + yHalf` and canonical `SU(5)` /
-split-bundle `F = V₂ ⊕ W₃*` normalization `C₂^(1) = (3 / 5) yHalf²`. -/
+/-- Quantum-number record `(dim3, dim2, hypercharge)` for a chiral Weyl or complex scalar multiplet of
+`SU(3)_c × SU(2)_L × U(1)_Y`, with electric charge `Q = T₃ + hypercharge` and canonical `SU(5)` /
+split-bundle `F = V₂ ⊕ W₃*` normalization `C₂^(1) = (3 / 5) hypercharge²`. -/
 structure SMMultiplet (K : Type*) where
   dim3 : K
   dim2 : K
@@ -531,14 +459,14 @@ structure SMMultiplet (K : Type*) where
   c2_su2 : K
   s2_su3_per_su2 : K
   s2_su2_per_su3 : K
-  yHalf : K
+  hypercharge : K
 
 section FieldCharZero
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- Canonical `U(1)₁` quadratic Casimir `(3 / 5) · (Y / 2)²` and Dynkin index on a multiplet. -/
-def c2U1 (m : SMMultiplet K) : K := (3 / 5 : K) * m.yHalf ^ 2
+/-- Canonical `U(1)₁` quadratic Casimir `(3 / 5) · Y²` (`Q = T₃ + Y`) and Dynkin index on a multiplet. -/
+def c2U1 (m : SMMultiplet K) : K := (3 / 5 : K) * m.hypercharge ^ 2
 def s2U1 (m : SMMultiplet K) : K := m.dim3 * m.dim2 * c2U1 m
 def s2SU2 (m : SMMultiplet K) : K := m.dim3 * m.s2_su2_per_su3
 def s2SU3 (m : SMMultiplet K) : K := m.dim2 * m.s2_su3_per_su2
@@ -697,7 +625,8 @@ theorem weinberg_uv_three_eighths (invAUV : K) (hUV : invAUV ≠ 0) :
   unfold sinSqThetaWOf invAlphaEMOf
   have hden : (5 / 3 : K) * invAUV + invAUV = (8 / 3 : K) * invAUV := by ring
   rw [hden]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (3*8⁻¹) * (mul_inv_cancel₀ hUV)
 
 /-- **All-orders Weinberg shift identity (holds at any loop order):**
 `3 / 8 - sin²θ_W = (5 / 8) · (α₁⁻¹ - α₂⁻¹) / α_EM⁻¹`. -/
@@ -706,9 +635,8 @@ theorem weinberg_universal_shift_from_three_eighths (invA1 invA2 : K)
     (3 / 8 : K) - sinSqThetaWOf invA1 invA2 =
       (5 / 8 : K) * ((invA1 - invA2) / invAlphaEMOf invA1 invA2) := by
   unfold sinSqThetaWOf
-  field_simp
-  unfold invAlphaEMOf
-  ring
+  unfold invAlphaEMOf at hEM ⊢
+  linear_combination (-3 / 8 : K) * mul_inv_cancel₀ hEM
 
 /-- 1-loop evolved inverse couplings `α_i⁻¹(t) = α_i⁻¹(0) + b_i · t` (`t = ln(μ_UV / μ) / (2π)`). -/
 def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t

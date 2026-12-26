@@ -86,6 +86,13 @@ section Nat
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
+/-- The operator norm of the sup norm, as a normed ring structure on `EndL L`. -/
+abbrev normedRingEndL (L : Type) [Fintype L] [DecidableEq L] : NormedRing (EndL L) := inferInstance
+
+/-- `EndL L` with that norm is a normed algebra. -/
+abbrev normedAlgebraEndL (L : Type) [Fintype L] [DecidableEq L] :
+    @NormedAlgebra ℂ (EndL L) _ (normedRingEndL L).toSeminormedRing := inferInstance
+
 variable (Ψ : Associator.{0}) {c : ℂ} (hc : Transcendental ℚ c)
 include Ψ hc
 

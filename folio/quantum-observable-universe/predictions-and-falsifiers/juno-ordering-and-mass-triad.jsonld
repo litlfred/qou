@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-juno-ordering-and-mass-triad",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:juno-ordering-and-mass-triad",
+  "kind": "prose",
+  "title": "Reactor neutrino mass ordering, sub-percent solar mixing, and the neutrino mass triad",
+  "text": "juno-ordering-and-mass-triad.md",
+  "provenance": "authored"
+}

@@ -11,7 +11,12 @@ from pathlib import Path
 ROOT = Path.cwd()
 spec = importlib.util.spec_from_file_location("eat", ROOT/"computations/probes/local_hamiltonian/exact_atom_trace.py")
 E = importlib.util.module_from_spec(spec); sys.argv=["x"]; spec.loader.exec_module(E)
-mp = E.mp; mp.mp.dps = 60
+for _p in (ROOT / "computations" / "substrate", ROOT / "computations"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from _precision import set_compute_dps  # noqa: E402
+mp = E.mp
+set_compute_dps(max(60, mp.mp.dps))
 # E1.1 two-row weights positive (exact check via sympy)
 from sympy import symbols, simplify, Poly, expand as sympy_expand
 q = symbols('q', positive=True)

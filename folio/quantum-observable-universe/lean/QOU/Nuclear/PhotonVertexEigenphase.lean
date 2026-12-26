@@ -103,8 +103,8 @@ theorem qInt_three_eq (q qi : R) (hq : q * qi = 1) :
     (q - qi) ^ 2 + 3 = q ^ 2 + 1 + qi ^ 2 := by
   linear_combination (-2 : R) * hq
 
-/-- Ordered-field slice: for `0 < h² < 1` the block of `V³` lies strictly inside `(-2, 2)`. -/
-theorem vertex_cube_elliptic {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Ordered-ring slice: for `0 < h² < 1` the block of `V³` lies strictly inside `(-2, 2)`. -/
+theorem vertex_cube_elliptic {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {h : K} (B : HeckeBlock h) (hh : h ≠ 0) (hsmall : h ^ 2 < 1) :
     -2 < (vertex B ^ 3).trace ∧ (vertex B ^ 3).trace < 2 := by
   have key := two_sub_trace_vertex_cube B
@@ -175,44 +175,70 @@ theorem trace_pow_eq_chebyshev {K : Type*} [Field K] [CharZero K]
 
 /-- Coupled Chebyshev–Pell identities for `(M ^ n).trace` and `pellU M.trace n`:
 `tr(Mⁿ)² + (4 − tr(M)²) · pellU(tr M, n)² = 4`, equivalent after dividing by `4` to
-`1 − Tₙ(x)² = (1 − x²) U_{n−1}(x)²` at `x = tr(M) / 2`. -/
-theorem trace_pow_pell_identities {K : Type*} [Field K] [CharZero K]
+`1 − Tₙ(x)² = (1 − x²) U_{n−1}(x)²` at `x = tr(M) / 2`.
+
+Over any commutative ring, with no hypothesis on `2`: the first two identities hold because both
+sides satisfy the recurrence `s_{n+2} = t s_{n+1} − s_n` with the same two first terms, and the
+third is `4` times Cassini's identity `U_{n+1}² − t U_{n+1} U_n + U_n² = 1`. -/
+theorem trace_pow_pell_identities {K : Type*} [CommRing K]
     (M : Matrix (Fin 2) (Fin 2) K) (hM : M.det = 1) (n : ℕ) :
     2 * (M ^ (n + 1)).trace = M.trace * (M ^ n).trace - (4 - M.trace ^ 2) * pellU M.trace n ∧
     2 * pellU M.trace (n + 1) = (M ^ n).trace + M.trace * pellU M.trace n ∧
     (M ^ n).trace ^ 2 + (4 - M.trace ^ 2) * pellU M.trace n ^ 2 = 4 := by
-  induction n with
-  | zero =>
-    have htr0 : (M ^ 0).trace = 2 := by norm_num [Matrix.trace_one]
-    simp only [zero_add, pow_one, pellU, htr0]
-    exact ⟨by ring, by ring, by ring⟩
-  | succ m ih =>
-    rcases ih with ⟨h1, h2, h3⟩
-    have hrec := trace_pow_add_two M hM m
-    have h2ne : (2 : K) ≠ 0 := two_ne_zero
-    have h4ne : (4 : K) ≠ 0 := by norm_num
-    refine ⟨?_, ?_, ?_⟩
-    · apply mul_left_cancel₀ h2ne
-      calc 2 * (2 * (M ^ (m + 2)).trace)
-          = 4 * (M.trace * (M ^ (m + 1)).trace - (M ^ m).trace) := by rw [hrec]; ring
-        _ = 2 * (M.trace * (M ^ (m + 1)).trace - (4 - M.trace ^ 2) * pellU M.trace (m + 1)) := by
-            linear_combination M.trace * h1 + (4 - M.trace ^ 2) * h2
-    · apply mul_left_cancel₀ h2ne
-      change 2 * (2 * (M.trace * pellU M.trace (m + 1) - pellU M.trace m)) =
-        2 * ((M ^ (m + 1)).trace + M.trace * pellU M.trace (m + 1))
-      linear_combination M.trace * h2 - h1
-    · apply mul_left_cancel₀ h4ne
-      calc 4 * ((M ^ (m + 1)).trace ^ 2 + (4 - M.trace ^ 2) * pellU M.trace (m + 1) ^ 2)
-          = (2 * (M ^ (m + 1)).trace) ^ 2 +
-              (4 - M.trace ^ 2) * (2 * pellU M.trace (m + 1)) ^ 2 := by ring
-        _ = (M.trace * (M ^ m).trace - (4 - M.trace ^ 2) * pellU M.trace m) ^ 2 +
-              (4 - M.trace ^ 2) * ((M ^ m).trace + M.trace * pellU M.trace m) ^ 2 := by rw [h1, h2]
-        _ = 4 * ((M ^ m).trace ^ 2 + (4 - M.trace ^ 2) * pellU M.trace m ^ 2) := by ring
-        _ = 4 * 4 := by rw [h3]
+  have a0 : (M ^ 0).trace = 2 := by norm_num [Matrix.trace_one]
+  have a1 : (M ^ 1).trace = M.trace := by rw [pow_one]
+  have a2 : (M ^ 2).trace = M.trace * M.trace - 2 := by rw [trace_pow_add_two M hM 0, a1, a0]
+  have p0 : pellU M.trace 0 = 0 := rfl
+  have p1 : pellU M.trace 1 = 1 := rfl
+  have p2 : pellU M.trace 2 = M.trace * 1 - 0 := rfl
+  -- the first two identities, by two-step induction
+  have two : ∀ m,
+      (2 * (M ^ (m + 1)).trace = M.trace * (M ^ m).trace - (4 - M.trace ^ 2) * pellU M.trace m) ∧
+      (2 * (M ^ (m + 2)).trace =
+        M.trace * (M ^ (m + 1)).trace - (4 - M.trace ^ 2) * pellU M.trace (m + 1)) ∧
+      (2 * pellU M.trace (m + 1) = (M ^ m).trace + M.trace * pellU M.trace m) ∧
+      (2 * pellU M.trace (m + 2) = (M ^ (m + 1)).trace + M.trace * pellU M.trace (m + 1)) := by
+    intro m
+    induction m with
+    | zero =>
+      simp only [zero_add]
+      rw [a0, a1, a2, p0, p1, p2]
+      exact ⟨by ring, by ring, by ring, by ring⟩
+    | succ m ih =>
+      obtain ⟨h1, h2, h3, h4⟩ := ih
+      have e2 : (M ^ (m + 2)).trace = M.trace * (M ^ (m + 1)).trace - (M ^ m).trace :=
+        trace_pow_add_two M hM m
+      have e3 : (M ^ (m + 3)).trace = M.trace * (M ^ (m + 2)).trace - (M ^ (m + 1)).trace :=
+        trace_pow_add_two M hM (m + 1)
+      have v2 : pellU M.trace (m + 2) = M.trace * pellU M.trace (m + 1) - pellU M.trace m := rfl
+      have v3 : pellU M.trace (m + 3) = M.trace * pellU M.trace (m + 2) - pellU M.trace (m + 1) :=
+        rfl
+      refine ⟨h2, ?_, h4, ?_⟩
+      · show 2 * (M ^ (m + 3)).trace =
+          M.trace * (M ^ (m + 2)).trace - (4 - M.trace ^ 2) * pellU M.trace (m + 2)
+        rw [e3]
+        linear_combination M.trace * h2 - h1 - M.trace * e2 + (4 - M.trace ^ 2) * v2
+      · show 2 * pellU M.trace (m + 3) = (M ^ (m + 2)).trace + M.trace * pellU M.trace (m + 2)
+        rw [v3]
+        linear_combination M.trace * h4 - h3 - e2 - M.trace * v2
+  -- Cassini's identity for `pellU`
+  have cas : ∀ m, pellU M.trace (m + 1) ^ 2 - M.trace * pellU M.trace (m + 1) * pellU M.trace m +
+      pellU M.trace m ^ 2 = 1 := by
+    intro m
+    induction m with
+    | zero => rw [p0, p1]; ring
+    | succ m ih =>
+      have v : pellU M.trace (m + 2) = M.trace * pellU M.trace (m + 1) - pellU M.trace m := rfl
+      show pellU M.trace (m + 2) ^ 2 - M.trace * pellU M.trace (m + 2) * pellU M.trace (m + 1) +
+        pellU M.trace (m + 1) ^ 2 = 1
+      rw [v]; linear_combination ih
+  refine ⟨(two n).1, (two n).2.2.1, ?_⟩
+  linear_combination (-(M ^ n).trace - 2 * pellU M.trace (n + 1) + M.trace * pellU M.trace n) *
+    (two n).2.2.1 + 4 * cas n
 
-/-- Over any strict linear ordered field, a 2×2 matrix of determinant one with `|tr M| ≤ 2`
+/-- Over any strict linear ordered commutative ring, a 2×2 matrix of determinant one with `|tr M| ≤ 2`
 has `|tr Mⁿ| ≤ 2` for every `n : ℕ`. -/
-theorem abs_trace_pow_le_two {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem abs_trace_pow_le_two {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (M : Matrix (Fin 2) (Fin 2) K) (hM : M.det = 1)
     (ht : |M.trace| ≤ 2) (n : ℕ) : |(M ^ n).trace| ≤ 2 := by
   obtain ⟨h1, h2⟩ := abs_le.mp ht

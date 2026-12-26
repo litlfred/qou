@@ -62,14 +62,14 @@ namespace MathlibExt
 
 open LinearMap Matrix
 
-variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {K : Type*} [CommRing K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- **Reading a square matrix by its columns**: `colEquiv K ι X j` is column `j` of `X`.
 
 This is the identification under which left multiplication becomes block-diagonal. -/
-def colEquiv (K : Type*) [Field K] (ι : Type*) : Matrix ι ι K ≃ₗ[K] (ι → (ι → K)) where
+def colEquiv (K : Type*) [CommRing K] (ι : Type*) : Matrix ι ι K ≃ₗ[K] (ι → (ι → K)) where
   toFun X := fun j i => X i j
-  invFun v := Matrix.of fun i j => v j i
+  invFun v := of fun i j => v j i
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -88,8 +88,8 @@ theorem colEquiv_lmul (M : Matrix ι ι K) :
       = (colEquiv K ι).conj (Algebra.lmul K (Matrix ι ι K) M) := by
   refine LinearMap.ext fun v => ?_
   funext j i
-  simp [piDiag_apply, LinearEquiv.conj_apply, colEquiv, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply]
+  simp [piDiag_apply, LinearEquiv.conj_apply, colEquiv, mulVec, dotProduct,
+    mul_apply]
 
 /-- **The trace of left multiplication on a matrix algebra**: `card ι` copies of the ordinary
 matrix trace, one per column. -/
@@ -135,31 +135,31 @@ theorem card_mul_trace_one_eq_finrank_matrix :
 /-- **The matrix-unit Gram entries**: `tr(E_ij · E_kl) = δ_{jk} δ_{il}`, so the regular trace
 form pairs `E_ij` with `E_ji` and nothing else. -/
 theorem regTraceForm_single (i j k l : ι) :
-    regTraceForm K (Matrix ι ι K) (Matrix.single i j 1) (Matrix.single k l 1)
+    regTraceForm K (Matrix ι ι K) (single i j 1) (single k l 1)
       = (Fintype.card ι : K) * (if (j, i) = (k, l) then 1 else 0) := by
   rw [regTraceForm_matrix]
   congr 1
   rcases eq_or_ne j k with rfl | hjk
   · rcases eq_or_ne i l with rfl | hil
     · simp
-    · simp [Matrix.trace_single_eq_of_ne _ _ _ hil, Prod.ext_iff, hil]
+    · simp [trace_single_eq_of_ne _ _ _ hil, Prod.ext_iff, hil]
   · simp [Prod.ext_iff, hjk]
 
 /-- **The Gram matrix of a block, in the matrix-unit basis, is `d •` the identity with its
 rows permuted by the transpose involution.** -/
-theorem regTraceGram_stdBasis_eq (K : Type*) [Field K] (ι : Type*) [Fintype ι] [DecidableEq ι] :
+theorem regTraceGram_stdBasis_eq (K : Type*) [CommRing K] (ι : Type*) [Fintype ι] [DecidableEq ι] :
     BilinForm.toMatrix (Matrix.stdBasis K ι ι) (regTraceBilin K (Matrix ι ι K))
       = (((Fintype.card ι : K) • (1 : Matrix (ι × ι) (ι × ι) K)).submatrix
           ⇑(Equiv.prodComm ι ι) _root_.id) := by
   -- `K` over itself, without reaching `Module.instFiniteDimensionalOfIsReflexive` (Zorn).
   letI : Module.Free K K := Module.Free.self K
-  letI : FiniteDimensional K K := Module.Finite.self K
+  letI : Module.Finite K K := Module.Finite.self K
   ext p q
   obtain ⟨i, j⟩ := p
   obtain ⟨k, l⟩ := q
-  rw [BilinForm.toMatrix_apply, Matrix.stdBasis_eq_single, Matrix.stdBasis_eq_single,
+  rw [BilinForm.toMatrix_apply, stdBasis_eq_single, stdBasis_eq_single,
     regTraceBilin_apply, regTraceForm_single]
-  simp [Matrix.submatrix_apply, Matrix.one_apply, Equiv.prodComm]
+  simp [submatrix_apply, one_apply, Equiv.prodComm]
 
 /-- **The block Gram determinant is `± d^(d²)`, sorry-free.**
 
@@ -169,7 +169,7 @@ This is where the integer constant of the Gram determinant comes from.
 `d^(d²)` is derived here, from `tr(E_ij · E_kl) = δ_{jk} δ_{il}` and nothing else.
 
 The sign is the signature of the transpose involution on `ι × ι`. -/
-theorem regTraceGram_stdBasis_det (K : Type*) [Field K] (ι : Type*) [Fintype ι] [DecidableEq ι] :
+theorem regTraceGram_stdBasis_det (K : Type*) [CommRing K] (ι : Type*) [Fintype ι] [DecidableEq ι] :
     (BilinForm.toMatrix (Matrix.stdBasis K ι ι) (regTraceBilin K (Matrix ι ι K))).det
       = Equiv.Perm.sign (Equiv.prodComm ι ι)
           * (Fintype.card ι : K) ^ (Fintype.card ι * Fintype.card ι) := by
@@ -181,16 +181,55 @@ theorem regTraceGram_stdBasis_det (K : Type*) [Field K] (ι : Type*) [Fintype ι
 `d^(d²) = 0` in `K` iff `d = 0` in `K`, so this is the sharp form of the obstruction that
 `docs/audits/2026-08-30-tw-gram-determinant-measured.md` states — and the reason the
 determinant route can never certify semisimplicity when `char K ∣ d`. -/
-theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [Field K] (ι : Type*) [Fintype ι]
-    [DecidableEq ι] [Nonempty ι] :
+theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [CommRing K] [IsReduced K] (ι : Type*)
+    [Fintype ι] [DecidableEq ι] [Nonempty ι] :
     (BilinForm.toMatrix (Matrix.stdBasis K ι ι) (regTraceBilin K (Matrix ι ι K))).det ≠ 0
       ↔ (Fintype.card ι : K) ≠ 0 := by
-  rw [regTraceGram_stdBasis_det]
-  constructor
-  · intro h hd
-    exact h (by rw [hd, zero_pow (by positivity), mul_zero])
-  · intro hd
-    refine mul_ne_zero ?_ (pow_ne_zero _ hd)
+  rw [regTraceGram_stdBasis_det, ne_eq, ne_eq, not_iff_not]
+  have hu : IsUnit ((Equiv.Perm.sign (Equiv.prodComm ι ι) : ℤ) : K) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.prodComm ι ι)) with h | h <;> simp [h]
+  rw [hu.mul_right_eq_zero]
+  exact IsReduced.pow_eq_zero_iff (by positivity)
+
+/-! ### Nondegeneracy, read off the entries -/
+
+/-- **The regular trace form of a matrix algebra is nondegenerate as soon as the block size is
+not a zero divisor of `K`**, over any commutative ring `K`: pairing `x` with the matrix unit
+`E_ji` returns `d · x_ij`. -/
+theorem regTraceBilin_nondegenerate_matrix (h : (Fintype.card ι : K) ∈ nonZeroDivisors K) :
+    (regTraceBilin K (Matrix ι ι K)).Nondegenerate := by
+  intro x hx
+  ext i j
+  have := hx (single j i 1)
+  rw [regTraceBilin_apply, regTraceForm_matrix, trace_mul_single, MulOpposite.op_one,
+      one_smul] at this
+  exact (mul_left_mem_nonZeroDivisors_eq_zero_iff h).mp this
+
+variable {A : Type*} [Ring A] [Algebra K A] {J : ι → Type*} [∀ i, Fintype (J i)]
+  [∀ i, DecidableEq (J i)]
+
+/-- **The assembled statement**, over any commutative ring `K`: an algebra isomorphic to a
+finite product of matrix algebras whose sizes are not zero divisors has nondegenerate regular
+trace form.  This is the shape `QOU.SchurWeyl.heckeWedderburn` supplies. -/
+theorem regTraceBilin_nondegenerate_of_algEquiv_pi_matrix
+    (h : ∀ i, (Fintype.card (J i) : K) ∈ nonZeroDivisors K)
+    (e : A ≃ₐ[K] (∀ i, Matrix (J i) (J i) K)) :
+    (regTraceBilin K A).Nondegenerate :=
+  regTraceBilin_nondegenerate_congr e
+    (regTraceBilin_nondegenerate_pi fun i => regTraceBilin_nondegenerate_matrix (h i))
+
+/-- **Gram determinant nonzero, in any basis**, over a characteristic-zero domain.  This is the
+non-vanishing half of Geck–Pfeiffer 7.2.6, obtained without computing the Schur-element
+product.  (An empty block carries only the element `0`, so its size needs no hypothesis.) -/
+theorem regTraceGram_det_ne_zero_of_algEquiv_pi_matrix [IsDomain K] [CharZero K]
+    (e : A ≃ₐ[K] (∀ i, Matrix (J i) (J i) K))
+    {κ : Type*} [Fintype κ] [DecidableEq κ] (b : Module.Basis κ K A) :
+    (BilinForm.toMatrix b (regTraceBilin K A)).det ≠ 0 := by
+  refine (BilinForm.nondegenerate_iff_det_ne_zero b).mp (regTraceBilin_nondegenerate_congr e
+    (regTraceBilin_nondegenerate_pi fun i => ?_))
+  rcases isEmpty_or_nonempty (J i) with hJ | hJ
+  · exact fun x _ => Subsingleton.elim x 0
+  · exact regTraceBilin_nondegenerate_matrix
+      (mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast Fintype.card_ne_zero))
 
 end MathlibExt

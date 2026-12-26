@@ -91,7 +91,6 @@ from qou_substrate.codata import codata as _codata  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps(60)
-mp.mp.dps = 60
 
 # Load canonical census constructors from qbeta_delta_candidate_census_probe.py
 _CEN = os.path.join(ROOT, "computations", "qbeta", "qbeta_delta_candidate_census_probe.py")
@@ -100,7 +99,6 @@ assert _spec is not None and _spec.loader is not None
 _census = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_census)
 set_compute_dps(60)
-mp.mp.dps = 60
 
 h_sym = _census.h
 ZERO, ONE = _census.ZERO, _census.ONE

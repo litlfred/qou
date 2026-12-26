@@ -27,7 +27,7 @@ formalizes five coupled structural results for two-baryon `(3 + 3)` strand confi
    `q = 1` (`deltaNu_at_one_vanishes`, closing the `q = 1` static-charge obstruction), but
    its two-body product `Δν_A ⊗ Δν_B` takes the nonzero value `((q⁻¹ - q)^2) / 4 ≠ 0` on
    `|nn⟩` whenever `q² ≠ 1` and equates `|pp⟩` with `|nn⟩` (`pureDeltaNu_nn_ne_zero_and_pp_eq_nn`).
-   Adding hypercharge via `Q_EM = T₃ + Y / 2` (and its `q`-deformed modular counterpart
+   Adding the strong hypercharge `Y_s = B` via `Q_EM = T₃ + Y_s / 2` (and its `q`-deformed modular counterpart
    `qModGMN`) yields `(+1, 0, -1, 0)` on `(p, n, p̄, n̄)`, vanishes on `(n, n)` and `(p, n)`,
    separates `|pp⟩` (`+1`) from `|nn⟩` (`0`), is `C`-odd on single bodies, and makes `Q_A Q_B`
    `CPT`-even (`gmn_charge_properties`, `qModGMN_properties`).
@@ -411,7 +411,7 @@ def BaryonState.twoT3 : BaryonState → ℤ
   | .antiproton => -1
   | .antineutron => 1
 
-/-- Baryon hypercharge `Y = B ∈ {+1, -1}` on the nucleon/antinucleon quartet. -/
+/-- Baryon (strong) hypercharge `Y_s = B ∈ {+1, -1}` on the nucleon/antinucleon quartet. -/
 def BaryonState.hypercharge : BaryonState → ℤ
   | .proton => 1
   | .neutron => 1

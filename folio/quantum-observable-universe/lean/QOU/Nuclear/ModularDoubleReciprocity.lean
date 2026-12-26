@@ -88,6 +88,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.QBeta.ModularDoubleReciprocity
 
@@ -114,7 +115,7 @@ module docstring. -/
 theorem modular_reciprocity {K : Type*} [Field K] (c y : K) (hy : y ≠ 0) :
     logQ c y * logQDual c y = c ^ 2 := by
   unfold logQ logQDual
-  field_simp
+  linear_combination c ^ 2 * mul_inv_cancel₀ hy
 
 /-- The dual through the reciprocity: `log q~ = c^2 / log q`.
 
@@ -138,13 +139,15 @@ theorem self_dual_iff_y_eq_one {c y : ℝ} (hc : 0 < c) (hy : 0 < y) :
   constructor
   · intro h
     have hcy : c * y = c / y := by linarith
-    -- `field_simp` reduces this to `y ^ 2 = 1`; with `0 < y` that forces `y = 1`
-    field_simp at hcy
-    have hfac : (y - 1) * (y + 1) = 0 := by nlinarith [hcy]
+    -- multiplying by `y` gives `c (y ^ 2 - 1) = 0`; with `0 < y` that forces `y = 1`
+    have h2 : c * (y ^ 2 - 1) = 0 := by linear_combination y * hcy + c * mul_inv_cancel₀ hy.ne'
+    have hfac : (y - 1) * (y + 1) = 0 := by
+      have := (mul_eq_zero.mp h2).resolve_left hc.ne'
+      linear_combination this
     rcases mul_eq_zero.mp hfac with h1 | h2
     · linarith
     · linarith
-  · intro h; rw [h]; field_simp
+  · intro h; rw [h]; simp
 
 /-- **Near `1` is the worst place to sit.** For `0 < y < 1` the dual's log is
 strictly the more negative, so `|q~| < |q|`; by `logQDual_eq_div` the gap widens

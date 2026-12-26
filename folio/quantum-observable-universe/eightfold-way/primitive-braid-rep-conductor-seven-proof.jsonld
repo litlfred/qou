@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-primitive-braid-rep-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:primitive-braid-rep-conductor-seven",
+  "kind": "proof",
+  "title": "Proof: a primitive complex three-dimensional braid representation has conductor seven",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
+  ],
+  "text": "primitive-braid-rep-conductor-seven-proof.md",
+  "provenance": "authored"
+}

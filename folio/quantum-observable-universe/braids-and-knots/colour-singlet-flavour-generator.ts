@@ -14,6 +14,7 @@ export default proposition({
   ],
   proofs: ["prf:colour-singlet-flavour-generator"],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Restated over any commutative ring in which q and q² + 1 are units. The Lean bundle colour_singlet_flavour_generator no longer needs a field. Issue #18680." },
     {
       kind: "note",
       date: "2026-12-11",

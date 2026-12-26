@@ -1,8 +1,8 @@
 {
   "engine": "python3/mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:36:44.253308+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T07:04:43.469866+00:00",
+  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "assertions": [
     {
       "name": "scalar = [2]_q^2/4",
@@ -21,8 +21,8 @@
   "durationMs": 0,
   "computation": "interface-quadratic-identity",
   "scriptFile": "interface_quadratic_identity.py",
-  "scriptHash": "b00cb8dbd2fd",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "a8a5eef8068b",
+  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -50,13 +48,13 @@
   "scalar_value": "1.010926552133130497350504833919347077442053490178376527258987699213823",
   "equals_two_q_sq_over_4": true,
   "deuteron_5_crossings": {
-    "scalar_factor": 1.021972493807779,
+    "scalar_factor": "1.02197249380777901332290570375162914878356813652272931255632",
     "linear_eigenvalues": [
-      1.0054484333535612,
-      -1.0054484333535612
+      "1.00544843335356114987624598904593140794462037424206645838197",
+      "-1.00544843335356114987624598904593140794462037424206645838197"
     ],
-    "R_extremal_predicted": 1.0275406428294633,
-    "R_extremal_observed": 1.005,
-    "match_pct": 2.2428500327824326
+    "R_extremal_predicted": "1.02754064282946338220837469454670493042248185341170081481467",
+    "R_extremal_observed": "1.00500000000000000000000000000000000000000000000000000000000",
+    "match_pct": "2.24285003278242609038554174594078909676436352355231988205715"
   }
 }

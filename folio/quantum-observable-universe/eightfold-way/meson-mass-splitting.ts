@@ -23,7 +23,7 @@ export default remark({
   // (a,b,c) and (a',b',c') both satisfy GMO, so the relation cannot select
   // between mechanisms.
   lean: {
-    ref: "qou:QOU.EightfoldWay.GellMannOkuboIdentity.gmo_cannot_discriminate",
+    ref: "qou:QOU.Eightfold.GellMannOkuboIdentity.gmo_cannot_discriminate",
   },
   uses: [
     "prop:a2-from-three-strands",
@@ -40,6 +40,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Flavour hypercharge Y renamed Y_s in the mass formula and quantum Casimir d_q(I, Y_s)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is proved over any commutative ring in\n`QOU/EightfoldWay/GellMannOkuboIdentity.lean`\n, together with the sharper consequence\n`gmo_cannot_discriminate`: two arbitrarily" },
     {
       kind: "note",

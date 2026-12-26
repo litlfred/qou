@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "606df5584084",
+          "ts": "e32c3c14c0eb",
+          "lean": "1a5bc302a87a",
+          "lean_statement": "e93b8e3ca527"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:02.195Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "evidence": "Every narrative step maps to a Lean lemma. complex-chirality-rotation.md:9 discloses mirror-equals-f(q^-1) as a stated hypothesis. Lean is sorry-free with standard axioms and is non-vacuous.",
+        "notes": "Step1 -> eval2_invert (lean:25-30), checked on C_mul_T terms and extended by additivity, as the narrative says. Step2 -> map_eval2 (lean:33-40), same term-wise check. Step3 -> eval_invert_unit_circle (lean:45-54): h1 is map_eval2 with starRingEnd; h2 is RingHom.ext_int, so the involution fixes Z; h3 uses hz to give star z = z^-1; then eval2_invert. Step4 -> mirror_same_modulus (lean:58-62): star_star and mul_comm, matching 'wbar * conj(wbar) = wbar w = w wbar'. Nits, not blocking: proof md:3 heads Step 1 'the mirror is evaluation at the inverse', but the step proves only that substitution commutes with evaluation; mirror = invert is the hypothesis disclosed at statement md:9, not restated in the proof. Statement md:1 says 'an involution', but the Lean needs a ring involution (StarRing); the narrative at proof md:7 says so. Axioms: eval_invert_unit_circle, mirror_same_modulus, eval2_invert and map_eval2 all [propext, Classical.choice, Quot.sound]. EXIT 0. Numeric example md:14 (3/5) checks and is not a measured value."
+      },
+      {
+        "field_hash": {
+          "md": "2819d0267e9a",
+          "ts": "e32c3c14c0eb",
+          "lean": "1a5bc302a87a",
+          "lean_statement": "e93b8e3ca527"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:58.974Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "notes": "Step1 (substitute q^-1 = evaluate at z^-1, now stated as identity not mirror claim) -> eval2_invert; Step2 (ring map commutes with evaluation) -> map_eval2; Step3 (involution fixes Z, conj value) -> eval_invert_unit_circle with RingHom.ext_int; Step4 (equal modulus) -> mirror_same_modulus. Statement now says involutive ring automorphism of a commutative ring = Lean CommRing+StarRing. Mirror f(q)->f(q^-1) is an openly stated hypothesis. delta=3/5 at q=2 is an illustrative computation, not measured. verify-lean-direct EXIT 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:47:58.974Z"
+}

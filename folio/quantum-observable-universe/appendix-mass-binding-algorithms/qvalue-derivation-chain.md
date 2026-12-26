@@ -1,5 +1,5 @@
-The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
-**MAE $\approx 4.4\%$ across six NNDC \cite{nndc2024} benchmarks, zero fitting.**
+The $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ Q-value is predicted strictly from the :refterm[aether deformation parameter]{#aether-parameter} $q$, using zero fitting parameters. The calculation operates within the $2 \times 2$ standard irreducible representation of $H_3(q)$. While the regular representation is $6 \times 6$, the traced-volume computation strictly isolates the $2 \times 2$ standard block. 
+Against six NNDC \cite{nndc2024} benchmarks the bare term misses by $62$–$145\%$ and the combined value by $40$–$145\%$, with ${}^{137}\mathrm{Cs}$ at $-100\%$; nothing is fitted (Step 3).
 
 The derivation chain is:
 
@@ -7,11 +7,11 @@ $$
   q \xrightarrow{\text{Hecke}}
   \hat{V}_i(q) \xrightarrow{\text{ratio}}
   \log_q \frac{\hat{V}_i^{\mathrm{dau}}}{\hat{V}_i^{\mathrm{par}}}
-  \xrightarrow{\kappa_q}
+  \xrightarrow{\hbar_q m_e/3}
   \mathcal{Q}(q)
 $$
 
-The model output of the chain is the ring element $\hat{V}_i^{\mathrm{dau}}/\hat{V}_i^{\mathrm{par}} \in \mathbb{Q}(q)$ for each generator. The logarithm $\log_q$, the absolute value and the scale $\kappa_q$ in Steps 2 and 3 are the comparison with measured Q-values, applied after evaluation ([mass identity](#def:mass-identity), comparison paragraph).
+The model output of the chain is the ring element $\hat{V}_i^{\mathrm{dau}}/\hat{V}_i^{\mathrm{par}} \in \mathbb{Q}(q)$ for each generator. The logarithm $\log_q$, the absolute value and the scale $\hbar_q m_e/3$ in Steps 2 and 3 are the comparison with measured Q-values, applied after evaluation ([mass identity](#def:mass-identity), comparison paragraph).
 
 **Step 1.** The traced volume $\hat{V}_i(q)$ for each generator $\sigma_i$ is exact in $\mathbb{Q}(q)$:
 
@@ -23,26 +23,24 @@ $$
 
 where $z = q^{3}/(q^{2}+1)$ is the Markov parameter and $T(c,d) = \begin{psmallmatrix} c(q-q^{-1})+d & c \\ c & d \end{psmallmatrix}$ is the :refterm[transfer matrix]{#transfer-matrix-operator}; the readout is the second row of $M_i$ (zero-based indices), as in [the skein transfer matrix](#prop:skein-polynomial-transfer-matrix).
 
-**Step 2.** Classify each generator's log-ratio as unbinding ($u$), rebinding ($r$), or unchanged ($uc$), then $q$-weight:
+**Step 2.** The product $P = \prod_i \hat{V}_i$ over the generators gives the bare $Q$-value:
 
 $$
-  \mathcal{Q}_{\mathrm{raw}}
-  = \bigl| q \cdot \Sigma_u + q^{-1} \cdot \Sigma_r + \Sigma_{uc} \bigr|
-    \times \kappa_q
+  \mathcal{Q}_{\mathrm{bare}}
+  = \Bigl| \log_q \frac{P_{\mathrm{dau}}}{P_{\mathrm{par}}} \Bigr|\,\hbar_q\,\frac{m_e}{3}
+  = \Bigl| \ln \frac{P_{\mathrm{dau}}}{P_{\mathrm{par}}} \Bigr|\,\frac{\hbar_q}{\ln q}\,\frac{m_e}{3},
 $$
 
-where $\kappa_q = \ln(q) \times m_e / 3$.
+with $\hbar_q/\ln q \approx {{ qou.computations.spectral-decomposition-qvalue-d.data.hbar_q_over_ln_q | precision: 6 }}$ at $q_0$. This is the transfer-matrix $Q$-value that the accuracy scorecard scores. The scale $m_e/3$ is chosen, not derived.
 
-The $q$-weighting of Step 2 makes this chain a separate model from the transfer-matrix Q-value $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3$ that the accuracy scorecard scores. Its channel weights $q$ and $q^{-1}$, and the split of a generator between them, are chosen rather than derived, and the model is not adopted. With unit weights it reduces to $|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3$, the deprecated normalisation. In every form the scale constant ($\kappa_q$ here) is chosen, not derived.
-
-**Step 3.** Apply shell and pairing corrections (all from $q$):
+**Step 3.** Apply the shell rule:
 
 $$
-  \mathcal{Q}
-  = \mathcal{Q}_{\mathrm{raw}}
-    \times F_{\mathrm{shell}}(q)
-    \times F_{I_{10}}(Z, N; q)
+  \mathcal{Q} = \mathcal{Q}_{\mathrm{bare}} \times F,
 $$
 
-- $F_{\mathrm{shell}} \approx 0.5904$ for shell $\geq 5$: the Rosso–Jones weighted average over the two degree-$2$ torus knots $\tau(2,9)$ and $\tau(3,4)$, using the canonical inner product on $R(H_r(q))$ ([canonical inner product](#prop:rj-canonical-inner-product)). The weights are the quantum dimensions $d_\lambda(q)$, forced by Schur orthogonality — no fitting freedom.
-- $F_{I_{10}} = (1 - \delta_{\mathrm{pp}}/Z)(1 - \delta_{\mathrm{nn}}/N)$ for odd-odd $\to$ even-even at shell $\geq 5$.
+- $F = 1$ when the converting neutron sits in shell $\leq 4$;
+- $F = F_{\mathrm{deg2}} \approx {{ qou.computations.spectral-decomposition-qvalue-d.data.rosso_jones.F_deg2_D | precision: 6 }}$ in a degree-$2$ shell: the Rosso–Jones weighted average over the torus knots $\tau(2,9)$ and $\tau(3,4)$, using the canonical inner product on $R(H_r(q))$ ([canonical inner product](#prop:rj-canonical-inner-product)), with the quantum dimensions $d_\lambda(q)$ as weights;
+- $F = 0$ when $N$ is magic and the converting neutron sits in shell $\geq 5$: the Pauli factor is the $(1^3)$-isotypic trace, and its Markov weight $y_{(1^3)}$ vanishes at $z = q^3/(q^2+1)$.
+
+The ${}^{90}\mathrm{Sr}$ case gives $\mathcal{Q}_{\mathrm{bare}} \approx {{ qou.computations.spectral-decomposition-qvalue-d.data.qvalues.3.Q_bare_D_MeV | precision: 4 }}\,\mathrm{MeV}$ ($\delta = {{ qou.computations.spectral-decomposition-qvalue-d.data.qvalues.3.Q_bare_D_err_pct | precision: 3 }}\%$) and $\mathcal{Q} \approx {{ qou.computations.spectral-decomposition-qvalue-d.data.qvalues.3.Q_combined_D_MeV | precision: 4 }}\,\mathrm{MeV}$ ($\delta = {{ qou.computations.spectral-decomposition-qvalue-d.data.qvalues.3.Q_combined_D_err_pct | precision: 3 }}\%$) against $\mathcal{Q}_{\mathrm{exp}} = {{ qou.computations.spectral-decomposition-qvalue-d.data.qvalues.3.Q_exp_MeV | precision: 6 }}\,\mathrm{MeV}$. The full table is in [the observations chapter](#tbl:qvalue-observation-table-data).

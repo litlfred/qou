@@ -55,6 +55,13 @@ three-walls, borromean_h9_magnitude_lift_probe.py:188) carry the pun — flagged
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -89,7 +96,7 @@ BCAT = mp.mpf(
         )["data"]["B_D_pred_MeV"]
     )
 )  # categorical deuteron, master formula m_e·|Σ y_λ χ^λ sgn f^λ|
-C3_MEV = mp.mpf("0.297")         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
+C3_MEV = mp.mpf(c3_cluster_mev_str())         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
 MU3 = mp.mpf("0.4708")           # dimensionless 3-body simplex coefficient (AME ratio units)
 
 

@@ -66,7 +66,7 @@ extracts.
 
 ## What it excludes
 
-`typed_transferable_refuted` — the collapse is falsifiable with two nuclei and no
+`typed_transferable_alpha_le` — the collapse is falsifiable with two nuclei and no
 fit. Along `N = Z` the collapse gives `2·B = k·Z·(L_pp + L_nn)`, so
 
     B(⁴He)/B(²H) = 2·k₄/k₂ = 2·k₄ ≤ 2·(4−1) = 6,
@@ -105,17 +105,16 @@ It does **not** exclude:
   `PairwiseCumulantVanishing`, and it is orthogonal: this file is about
   which *arguments* the assembly may depend on, that one about which *function*.
 * any magnitude claim. Nothing here is fitted; `L_pp`, `L_pn`, `L_nn` and `k`
-  are free throughout, and the two numerical facts entering
-  `typed_transferable_refuted` and `chi_b3_measured_pos` are AME2020 values used
-  as *targets*, never as inputs to a solve.
+  are free throughout, and the AME2020 values quoted in this header are
+  comparison targets that no theorem below contains.
 
 Base ring: generic `CommRing` for the classification (pure counting and ring
-identities, AGENTS.md §7c); the two empirical corollaries are over `ℚ`, where the
+identities, AGENTS.md §7c); the two ordering corollaries are over `ℚ`, where the
 content is an ordering fact.
 
 Bean `qou-edt7` (negative half), `qou-brng` (the amplitude question it narrows).
 
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/bk-coordination-multiplicity.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/bk-coordination-multiplicity.md
 -/
 import Mathlib.Tactic
 set_option linter.unusedSectionVars false
@@ -337,31 +336,19 @@ theorem B2S_collapse (S : Finset V) (k : R)
 
 end Consequences
 
-/-! ## The two empirical kills
+/-! ## The two consequences that can be compared with data
 
-Both are ordering facts over `ℚ`; nothing is fitted, and the AME2020 values enter
-only as comparison targets. -/
+Both are ordering facts over `ℚ`, and no measured value enters either. -/
 
-section Empirical
+section Consequences₂
 
-/-- **The regular branch is refuted by two nuclei.** Along `N = Z` the collapse
-gives `2·B(A) = k_A · Z · (L_pp + L_nn)`, so with `k₂ = 1` (the only graph on two
-sites carrying a bond),
-
-    B(⁴He)/B(²H) = 2·k₄  ≤  2·(4 − 1) = 6,
-
-by the simple-graph degree bound `k ≤ A − 1`. AME2020 gives `12.7196…`. Stated
-as: no admissible `k₄` reproduces the ratio. -/
-theorem typed_transferable_refuted (k₄ : ℚ) (hk : k₄ ≤ 3) :
-    2 * k₄ < 282956624 / 22245660 := by
-  have : (282956624 : ℚ) / 22245660 > 12 := by norm_num
-  linarith
-
-/-- The measured ratio, for the record: `B(⁴He)/B(²H) = 28.2956624/2.224566`
-exceeds the largest value the regular branch can reach by more than a factor
-two. -/
-theorem measured_ratio_exceeds_bound : (6 : ℚ) < 282956624 / 22245660 := by
-  norm_num
+/-- **The regular branch is bounded by six deuterons.** Along `N = Z` the collapse gives
+`2·B(A) = k_A · Z · s` with `s = L_pp + L_nn`. For `A = 2` the only graph carrying a bond has
+`k = 1`, and for `A = 4` the simple-graph degree bound gives `k ≤ 3`. Hence `B(⁴He) ≤ 6·B(²H)`
+for every choice of the typed bond scalars. The measured ratio is compared with `6` in the header. -/
+theorem typed_transferable_alpha_le (s k₄ B₂ B₄ : ℚ) (hs : 0 ≤ s) (hk : k₄ ≤ 3)
+    (h₂ : 2 * B₂ = s) (h₄ : 2 * B₄ = k₄ * (2 * s)) : B₄ ≤ 6 * B₂ := by
+  nlinarith [mul_le_mul_of_nonneg_right hk hs]
 
 /-- **The complete-graph branch saturates only under an exact sign
 cancellation.** For the complete graph on `A` sites the typed sum is
@@ -390,15 +377,9 @@ theorem complete_b3_eq (Lpp Lpn Lnn : ℚ) (hsat : Lpp + Lnn + 2 * Lpn = 0) :
   linarith
 
 /-- **So the saturating complete-graph branch has a negative three-body
-cumulant** whenever the deuteron binds. `b₂ = L_pn = 2.224566 MeV > 0` gives
-`b₃ = −4.449132 MeV`, against the measured `b₃ = +1.426222 MeV`. -/
+cumulant** whenever the deuteron binds. -/
 theorem complete_b3_neg (Lpn : ℚ) (hb2 : 0 < Lpn) : -2 * Lpn < 0 := by linarith
 
-/-- The measured three-body cumulant is positive (AME2020 Ursell inversion,
-`he4_body_order_shortfall_location_probe.py`), which is what
-`complete_b3_neg` contradicts. -/
-theorem chi_b3_measured_pos : (0 : ℚ) < 1426222 / 1000000 := by norm_num
-
-end Empirical
+end Consequences₂
 
 end QOU.Mass.TypedBondSiteInvariance

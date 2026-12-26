@@ -1,7 +1,7 @@
-The [aether parameter](#def:aether-parameter) is an element of $\mathrm{End}(\mathbf{1}) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
+The [aether deformation parameter](#def:aether-parameter) is an element of $\mathrm{End}(\mathbf{1}) \cong k^\times$, giving the fibre coordinate on a $\mathbb{G}_m$-family, and lies outside the torsion subgroup of $\mathbb{G}_m$.
 
 **The multiplicative group scheme.**
-The aether parameter is a section $q \colon M \to \mathbb{G}_m(k)$ where $\mathbb{G}_m(k) = k^\times$. The $\mathbb{G}_m$-family of operators
+The aether deformation parameter is a section $q \colon M \to \mathbb{G}_m(k)$ where $\mathbb{G}_m(k) = k^\times$. The $\mathbb{G}_m$-family of operators
 
 $$
   d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d
@@ -18,7 +18,7 @@ $$
   \mathbb{G}_m[\mathrm{tors}] = \mu_\infty = \bigcup_{n \geq 1} \mu_n.
 $$
 
-The axiom on the [aether parameter](#def:aether-parameter) requires:
+The axiom on the [aether deformation parameter](#def:aether-parameter) requires:
 
 $$
   q(p) \notin \mu_\infty(k)
@@ -70,4 +70,4 @@ The specialisation map factors through the Kummer sequence, so the obstruction p
 
 On the Descartes universe ($\chi_{\mathrm{eu}}(M_0) = -6$), the [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler) would imply that the Kummer reduction is non-zero at every level $n \nmid 6$ (in particular whenever $\gcd(n, 6) = 1$).
 
-*Scope.* On a closed surface $H^2(\mathcal{S}, \mathbb{G}_m) = 0$, so the class cannot live there. The Kummer obstruction is the image of the :refterm[Reeb bundle]{#reeb-bundle}'s class $[\xi] \in H^1(\mathcal{S}, \mathbb{G}_m)$ under the connecting map to $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$, namely $\chi(A) \bmod n$ ([QU-to-QOU](#thm:qu-to-qou), item 3). It is non-zero for $n \nmid 6$. It is a global surface class and does not by itself determine classical Navier--Stokes regularity.
+*Scope.* On a closed surface $H^2(\mathcal{S}, \mathbb{G}_m) = 0$, so the class cannot live there. The Kummer obstruction is the image of the :refterm[Reeb bundle]{#reeb-bundle}'s class $[\xi] \in H^1(\mathcal{S}, \mathbb{G}_m)$ under the connecting map to $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$, namely its Euler number modulo $n$ ([structural properties of a QOU](#thm:qu-to-qou), item 3). When $\xi$ is the unit tangent bundle, this is $\chi(A) \bmod n$. For $\chi(A) = -6$ it is non-zero for $n \nmid 6$. It is a global surface class and does not by itself determine classical Navier--Stokes regularity.

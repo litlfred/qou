@@ -1,0 +1,27 @@
+{
+ "url": "https://arxiv.org/e-print/2404.11550v3",
+ "content_type": "application/gzip",
+ "sha256": "b62677acffee3031349283de064d629605612ead1af2650854986fbf5acb12c4",
+ "bytes": 60511,
+ "fetched": "2026-12-23T22:32:31+00:00",
+ "files": [
+  {
+   "path": "files/jheppub.sty",
+   "role": "sty",
+   "sha256": "e73b2ddb75c396b8a366be04b661b69492d85c74326555dc6ff0b6d6fae7467d",
+   "bytes": 11816
+  },
+  {
+   "path": "files/localP2-biblio.bib",
+   "role": "bib",
+   "sha256": "b707841e7175dcacd578681125cd85bdbaf587ff86cdc2095a4c9f84726fec94",
+   "bytes": 80882
+  },
+  {
+   "path": "files/modular-res-arxiv-v2.tex",
+   "role": "tex",
+   "sha256": "e9bb7c46403bde2d1492891a796c184693a6cd5945c95998847c458694177d90",
+   "bytes": 109682
+  }
+ ]
+}

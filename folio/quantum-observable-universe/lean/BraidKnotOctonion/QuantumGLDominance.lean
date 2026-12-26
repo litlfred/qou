@@ -85,27 +85,34 @@ theorem Kp_Fpow {x : 𝕜} {v : M} (hv : ρ.Kp v = x • v) :
 noncomputable def coefC (q x : 𝕜) (k : ℕ) : 𝕜 :=
   (q ^ k - (q ^ k)⁻¹) * (x * q / q ^ k - q ^ k / (x * q)) / (q - q⁻¹) ^ 2
 
-theorem coefC_one (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) (x : 𝕜) (hx : x ≠ 0) :
+theorem coefC_one (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) (x : 𝕜) (_hx : x ≠ 0) :
     coefC q x 1 = (q - q⁻¹)⁻¹ * (x - x⁻¹) := by
   unfold coefC
-  have hq2' : q ^ 2 - 1 ≠ 0 := by
-    intro h; apply hq2; field_simp; linear_combination h
-  field_simp
+  simp only [div_eq_mul_inv, pow_one, mul_inv, ← inv_pow]
+  set u := (q - q⁻¹)⁻¹
+  linear_combination (q⁻¹ * x⁻¹ * u ^ 2 - q⁻¹ * u ^ 2 * x - x⁻¹ * q * u ^ 2 + q * u ^ 2 * x)
+      * mul_inv_cancel₀ hq
+    + (-x⁻¹ * u + u * x) * mul_inv_cancel₀ hq2
 
-theorem coefC_succ (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) (x : 𝕜) (hx : x ≠ 0) (k : ℕ) :
+theorem coefC_succ (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) (x : 𝕜) (_hx : x ≠ 0) (k : ℕ) :
     coefC q x (k + 2) = coefC q x (k + 1)
       + (q - q⁻¹)⁻¹ * (x * q⁻¹ ^ (2 * (k + 1)) - (x * q⁻¹ ^ (2 * (k + 1)))⁻¹) := by
   unfold coefC
-  have hq2' : q ^ 2 - 1 ≠ 0 := by
-    intro h; apply hq2; field_simp; linear_combination h
   have e : q⁻¹ ^ (2 * (k + 1)) = ((q ^ (k + 1)) ^ 2)⁻¹ := by
     rw [inv_pow, ← pow_mul, mul_comm]
   rw [pow_succ q (k + 1), e]
   generalize q ^ (k + 1) = a
   by_cases ha : a = 0
   · subst ha; simp
-  · field_simp
-    ring
+  · have e1 := mul_inv_cancel₀ ha
+    have e2 := mul_inv_cancel₀ hq
+    have e4 := mul_inv_cancel₀ hq2
+    simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow]
+    set u := (q - q⁻¹)⁻¹
+    linear_combination (q⁻¹ ^ 2 * x⁻¹ * q * u ^ 2 - q⁻¹ * x⁻¹ * u ^ 2 + q⁻¹ * q ^ 2 * u ^ 2 * x
+        - q * u ^ 2 * x) * e1
+      + (-a⁻¹ ^ 2 * q⁻¹ * u ^ 2 * x + q⁻¹ * x⁻¹ * u ^ 2 - x⁻¹ * a ^ 2 * q * u ^ 2 + q * u ^ 2 * x) * e2
+      + (a⁻¹ ^ 2 * u * x - x⁻¹ * a ^ 2 * u) * e4
 
 /-- **`E F^{k+1} v = C(k+1) F^k v`** for a highest-weight vector `v`. -/
 theorem E_Fpow_succ (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) {x : 𝕜} (hx : x ≠ 0) {v : M}
@@ -184,7 +191,7 @@ theorem sq_eq_pow_of_highest (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     rw [ha, ← pow_mul]; exact hgen _ (by omega)
   have haa : a - a⁻¹ ≠ 0 := by
     intro h; apply ha2
-    have : a * (a - a⁻¹) = a ^ 2 - 1 := by field_simp
+    have : a * (a - a⁻¹) = a ^ 2 - 1 := by linear_combination -(mul_inv_cancel₀ ha0)
     rw [h, mul_zero] at this; linear_combination -this
   have hq2sq : (q - q⁻¹) ^ 2 ≠ 0 := pow_ne_zero _ hq2
   unfold coefC at hC
@@ -194,7 +201,9 @@ theorem sq_eq_pow_of_highest (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     · exact absurd h haa
     · exact h
   have h3 : x ^ 2 * q ^ 2 = a ^ 2 := by
-    field_simp at h2; linear_combination h2
+    simp only [div_eq_mul_inv, mul_inv] at h2
+    linear_combination x * q * a * h2 - x ^ 2 * q ^ 2 * mul_inv_cancel₀ ha0
+      + a ^ 2 * mul_inv_cancel₀ hx + a ^ 2 * x * x⁻¹ * mul_inv_cancel₀ hq
   rw [ha, ← pow_mul, show (M + 1) * 2 = 2 * M + 2 by ring, pow_add] at h3
   exact mul_right_cancel₀ (pow_ne_zero 2 hq) h3
 

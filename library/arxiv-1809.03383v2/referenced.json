@@ -1,0 +1,185 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "How perturbative are heavy sea quarks?",
+    "version": "v2",
+    "document_number": "arXiv:1809.03383v2",
+    "date": "2019-04-08",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1809.03383v2.pdf",
+    "sha256": "4e2f3fa653224a74243380ec050274c567a0ceba9841e74066c9d48d53e702ce",
+    "bytes": 1244676,
+    "mtime": "2026-12-18T15:43:53Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 The effective theory: decQCD",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "3 Mass-dependence in the leading order effective theory",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "3.1 Non-perturbative matching and mass-dependence",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "3.2 Perturbation theory",
+      "page": 7
+    },
+    {
+      "level": 3,
+      "title": "3.2.1 Matching of couplings",
+      "page": 7
+    },
+    {
+      "level": 3,
+      "title": "3.2.2 Mass scaling function M",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "3.3 Accuracy of perturbation theory",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "4 Non-perturbative investigation for Nf=2  N=0",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "4.1 Low energy observables",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "4.2 Fixing the RGI parameters of the theory and details of the simulations",
+      "page": 15
+    },
+    {
+      "level": 3,
+      "title": "4.2.1 Discretization",
+      "page": 15
+    },
+    {
+      "level": 3,
+      "title": "4.2.2 O(a) improvement and finite size effects",
+      "page": 15
+    },
+    {
+      "level": 3,
+      "title": "4.2.3 Quark masses",
+      "page": 16
+    },
+    {
+      "level": 3,
+      "title": "4.2.4 Hadronic scales on the lattice",
+      "page": 16
+    },
+    {
+      "level": 3,
+      "title": "4.2.5 Simulation algorithms",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "4.2.6 Autocorrelation times and error analysis",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "5 Non-perturbative mass dependence",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "title": "5.1 Test of the factorization formula",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "title": "5.2 The mass-scaling function M",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "6 How big are the effects of charm loops?",
+      "page": 24
+    },
+    {
+      "level": 2,
+      "title": "6.1 Non-perturbative effects on M and P0,2",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "title": "6.2 Power corrections",
+      "page": 27
+    },
+    {
+      "level": 2,
+      "title": "6.3 Heavy quark content of the nucleon",
+      "page": 28
+    },
+    {
+      "level": 2,
+      "title": "6.4 From the model to QCD",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "7 Conclusions",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "A Expansion of the matching condition and the mass scaling function",
+      "page": 30
+    },
+    {
+      "level": 1,
+      "title": "B Asymptotic expression for P(M/)",
+      "page": 31
+    },
+    {
+      "level": 1,
+      "title": "C Simulation parameters",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "C.1 Mass corrections",
+      "page": 32
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1809.03383"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the abs page 2026-12-18) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

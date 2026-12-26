@@ -6,7 +6,7 @@ import HeckeTemperleyLieb.SytRowSuperstandard
 /-!
 # `QOU.SchurWeyl.QJucysMurphyEigen` — the `q`-Jucys–Murphy eigenvalue (bean `qou-t8qh`)
 
-Ram (1997) Thm 4.1: on the seminormal representation the Jucys–Murphy element `L_k` acts
+Ram (1997) Thm 3.22: on the seminormal representation the Jucys–Murphy element `L_k` acts
 **diagonally**, with eigenvalue `q^{2·cellContent}` at the cell holding the corresponding value.
 
 This is the one input still missing from `QJucysMurphy.barSymJMSum_block_eigenvalue` — the last
@@ -242,7 +242,7 @@ theorem genMat_conj_jmDiagValR_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParamete
       rw [genMat_of_not_admissible q k hk hkn hb hadm, mul_zero]
     · intro h; exact absurd (Finset.mem_univ T) h
 
-/-- **Ram (1997) Thm 4.1 over a commutative ring**: `L_k` acts on the seminormal representation
+/-- **Ram (1997) Thm 3.22 over a commutative ring**: `L_k` acts on the seminormal representation
 as the diagonal matrix of `q^{2·content}` at the cell holding `k+1`. -/
 theorem seminormalRepOf_qJM (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q)
     (n : ℕ) (hN : μ.cells.card = n + 1) :
@@ -387,7 +387,7 @@ parameters of a size-`2` orbit by the `q^{2·content}` of their own cells makes 
   `a(d)·q^{2c} + a(-d)·q^{2(c+d)} = 0`.
 
 This is exactly the off-diagonal of `S · D · S` on that orbit, so it is what keeps the conjugate
-of a diagonal matrix diagonal — the inductive step of Ram's Theorem 4.1. -/
+of a diagonal matrix diagonal — the inductive step of Ram's Theorem 3.22. -/
 theorem seminormalParam_weighted_cancel (q : K) (hq : q ≠ 0) {d : ℤ}
     (hd : q ^ (2 * d) ≠ 1) (c : ℤ) :
     seminormalParam q d * q ^ (2 * c) + seminormalParam q (-d) * q ^ (2 * (c + d)) = 0 := by
@@ -506,7 +506,7 @@ theorem genMat_conj_jmDiagVal (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.Gener
   exact genMat_conj_jmDiagValR_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn
 
-/-- **Ram (1997) Thm 4.1, for this construction.**  The `q`-Jucys–Murphy element `L_k` acts on
+/-- **Ram (1997) Thm 3.22, for this construction.**  The `q`-Jucys–Murphy element `L_k` acts on
 the seminormal representation as the diagonal matrix reading `q^{2·content}` at the cell holding
 value `k+1`.
 
@@ -520,6 +520,21 @@ theorem seminormalRep_qJM (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericPa
     simp only [jmDiagVal, jmDiagValR, GenericParameter.rzpow_eq_zpow]
   rw [e]
   exact seminormalRepOf_qJM q q⁻¹ _ _ n hN k hk
+
+/-- **Ram (1997) Thm 3.22, module form.**  The tableau basis vector `δ_T` of
+`StandardYoungTableau μ → K` is an eigenvector of the `q`-Jucys–Murphy element `L_k`, with
+eigenvalue `q^{2·c}` for `c` the content of the cell of `T` holding `k+1`. -/
+theorem seminormalRepEnd_qJM_single (q : K) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) (T : StandardYoungTableau μ) :
+    seminormalRepEnd q hq0 hq2 n hN (qJM K q q⁻¹ n k) (Pi.single T 1)
+      = q ^ (2 * cellContent (cellOf T (k + 1))) • Pi.single T 1 := by
+  change LinearMap.toMatrixAlgEquiv'.symm (seminormalRep q hq0 hq2 n hN _) _ = _
+  rw [seminormalRep_qJM q hq0 hq2 n hN k hk]
+  funext T'
+  by_cases h : T' = T
+  · subst h; simp [jmDiagVal]
+  · simp [jmDiagVal, Pi.single_apply, h]
 
 /-- The inverse eigenvalue matrix: diagonal with `q^{-2·content}`. -/
 noncomputable def jmDiagValInv (q : K) (v : ℕ) :
@@ -577,7 +592,7 @@ For every `λ ⊢ N` with `N ≥ 1` the seminormal representation `ρ_λ : H_{N-
 sends the central bar-symmetrised Murphy sum `Θ = Σ_k (L_k + L_k⁻¹)` to the scalar matrix
 `(Σ_{c∈λ} (q^{2c} + q^{−2c}))·1 = cellContentCoshSum λ q · 1`.
 
-The two ingredients: `seminormalRep_qJM` (Ram (1997) Thm 4.1 — `L_k` is diagonal with entry
+The two ingredients: `seminormalRep_qJM` (Ram (1997) Thm 3.22 — `L_k` is diagonal with entry
 `q^{2·content}` at the cell holding `k+1`) and `sum_cellOf_range` (summing over `k` sweeps every
 cell once, so the diagonal is constant).
 
@@ -585,7 +600,7 @@ cell once, so the diagonal is constant).
 `[ram1997]` presupposes, and what `seminormalRep` takes.  It is **weaker** than the `0 < q ∧ q ≠ 1`
 the `sorry`'d version asked for: negative `q` is admitted here.
 
-Refs: [ram1997] Theorem 4.1; [hoefsmit1974]; [murphy1992]. -/
+Refs: [ram1997] (3.20), Theorem 3.22; [hoefsmit1974]; [murphy1992]. -/
 theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
     (hNpos : 0 < N) (lam : Partition N) :
     ∃ ρ : Hecke K q q⁻¹ (N - 1) →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K,

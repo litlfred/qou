@@ -23,7 +23,6 @@ Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -170,8 +169,15 @@ def _cheb_rank(n: int, k: int) -> int:
     return u_prev1
 
 
+def _int_fact(n: int) -> int:
+    acc = 1
+    for i in range(2, n + 1):
+        acc *= i
+    return acc
+
+
 def _catalan(k: int) -> int:
-    return math.comb(2 * k, k) // (k + 1)
+    return _int_fact(2 * k) // (_int_fact(k) * _int_fact(k + 1))
 
 
 def main() -> int:
@@ -464,14 +470,17 @@ def main() -> int:
     d_dim = 4
     kuhn_lower_bounds_d4: dict[str, str] = {}
     for k_face in range(1, d_dim + 1):
-        denom = (math.factorial(k_face) ** 2) * (d_dim ** k_face)
+        denom = (_int_fact(k_face) ** 2) * (d_dim ** k_face)
         kuhn_lower_bounds_d4[f"k_{k_face}_exact_fraction"] = f"1/{denom}"
         kuhn_lower_bounds_d4[f"k_{k_face}_85dps"] = _f85(one / mp.mpf(denom))
 
     # Homothetic refinement invariance test for a 4D Kuhn 3-face with block lengths m = (1, 2, 1)
     block_m = (1, 2, 1)
     k_test = len(block_m)
-    g_gram = mp.mpf(math.prod(block_m))
+    prod_m = 1
+    for bm in block_m:
+        prod_m *= bm
+    g_gram = mp.mpf(prod_m)
     d_sq = mp.mpf(sum(block_m))
     scale_a = one / mp.mpf(137)
     lhs_scaled = (mp.mpf(d_dim) ** k_test) * ((scale_a ** (2 * k_test)) * g_gram) - (
@@ -555,6 +564,25 @@ def main() -> int:
         expected="1",
         tolerance="0",
         source="ConstituentStrandFibreGrowthAndFatComplex.kuhn_simplex_uniform_cms_fatness_over_ring & geometric_product_cell_not_uniformly_fat_commRing",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: N26/N46/N67 theorems are pure Stage-T2 algebraic certificates evaluated at the CODATA 2022 proton-pin q_0 local ambient patch; no external experimental parameters enter any derivation.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "proton_electron_mass_ratio_Cal_q_anchor": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
     )
 
     out_path = wb.save({"q0Anchor": "proton"})

@@ -1,0 +1,398 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T09:50:16.890104+00:00",
+  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 5 Stage-T2 SymPy identities matching Lean N47TwoYukawaFCCEquilibriumAttack vanish identically"
+    },
+    {
+      "name": "fcc_first_four_shells_exact_12_6_24_12",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exact theta-series FCC coordination shells z_1..z_4 = [12, 6, 24, 12] (sum = 54)"
+    },
+    {
+      "name": "n47_cleared_fcc_density_law_729_n2_lam6_eq_128_arb_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "110-dps flint.arb certifies 729 n_FCC^2 bar_lambda_pi^6 = 128 to < 1e-95"
+    },
+    {
+      "name": "all_two_yukawa_pair_equilibria_certified_convex_and_bound_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "All 5 two-Yukawa pair equilibria satisfy stationarity, convexity, and binding identities to < 1e-95 (max 0)"
+    },
+    {
+      "name": "qou_rmf_omega_plus_OPE_pi_pair_within_4pct_of_3over2",
+      "computed": "1.4462835",
+      "expected": "1.5",
+      "passed": true,
+      "tolerance": "0.06",
+      "unit": "bar_lambda_pi",
+      "source": "Zero-fit QOU RMF omega + Cloudy Bag 1S0 OPE pi equilibrium r_*/bar_lambda_pi = 1.4463 (-3.58% vs 3/2)"
+    },
+    {
+      "name": "qou_omega_pi_bracket_strictly_encloses_3over2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Zero-fit omega-pi bracket [F20-dressed RMF 1.4179, QOU chiral-VMD 1.556] strictly encloses N47 = 1.5"
+    },
+    {
+      "name": "f20_mec_dressing_shifts_equilibrium_strictly_inward",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Positive F20 MEC enhancement (delta_G_MEC = 0.1329) strictly lowers r_* from 1.4463 to 1.4179 bar_lambda_pi"
+    },
+    {
+      "name": "static_walecka_sigma_omega_pair_far_below_3over2_honest_obstruction",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Honest obstruction: static non-relativistic Walecka sigma+omega pair sits at 0.436 bar_lambda_pi (< 0.5), proving relativistic scalar suppression is essential"
+    },
+    {
+      "name": "fcc_madelung_sum_contracts_static_minimum_vs_pair",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Multi-shell FCC Madelung pion coherence contracts static equilibrium from 1.4463 to 1.0944 bar_lambda_pi"
+    },
+    {
+      "name": "fermi_kinetic_balance_expands_fcc_minimum_toward_3over2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Fermi-gas kinetic repulsion expands FCC minimum from 1.0944 to 1.3156 bar_lambda_pi (strictly convex)"
+    },
+    {
+      "name": "nn_shell_3x_ope_plus_fermi_bound_within_6pct_of_3over2",
+      "computed": "1.4170363",
+      "expected": "1.5",
+      "passed": true,
+      "tolerance": "0.10",
+      "unit": "bar_lambda_pi",
+      "source": "NN-shell (z_1=12) 3x OPE + Fermi kinetic bound minimum at u_* = 1.4146 (-5.69% vs 3/2, E = -4.62 MeV)"
+    },
+    {
+      "name": "fcc_omega_tail_at_shell_400_lt_1e_70",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exponential FCC convergence: omega Yukawa factor at m=400 is [8.690e-74 +/- 2.77e-78] < 1e-70"
+    },
+    {
+      "name": "empirical_saturation_bracket_strictly_encloses_3over2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Empirical nuclear saturation n_0 in [0.148, 0.160] fm^-3 maps to d/bar_lambda_pi in [1.4624, 1.5009], strictly enclosing 3/2"
+    },
+    {
+      "name": "wave7_single_yukawa_u3_no_go_consistent",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Upstream Wave-7 (#18984) single-Yukawa u=3 no-go (1 + 3 - 9 = -5 < 0) verified consistent"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "n47-two-yukawa-fcc-equilibrium-attack",
+  "scriptFile": "n47_two_yukawa_fcc_equilibrium_attack_probe.py",
+  "scriptHash": "0dfda7d6ff71",
+  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n47_two_yukawa_fcc_equilibrium_attack_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n47_two_yukawa_fcc_equilibrium_attack_probe.py"
+  },
+  "description": "Hard-Root Attack #2 on N47 (d = (3/2) bar_lambda_pi): QOU-pinned two-Yukawa (omega-pi and omega-sigma) equilibrium on the D_3 ~= Q(A_3) FCC lattice, Fermi kinetic balance, empirical saturation enclosure, and F20/#18975 link at 110/85-dps.",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "m_pi_pm_MeV": "139.57039",
+    "bar_lambda_pi_fm": "1.413816931079023752035761",
+    "d_N47_exact_fm": "2.120725396618535628053641",
+    "C_S_sq_QOU_RMF": "363.5886051755301417031357",
+    "C_V_sq_QOU_RMF": "277.826063694187278797375",
+    "g_A_cloudy_bag": "1.2656207792",
+    "delta_G_MEC_F20": "0.132862561449762",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "verdict": "N47_IRREDUCIBLE_ROOT_NARROWED_TO_4PCT_PHYSICAL_BRACKET",
+      "verdict_explanation": "Zero-fit QOU omega-pi two-Yukawa equilibrium naturally lands at u_* = 1.4463 (-3.58% from 3/2) and brackets 3/2 on [1.4179, 1.556] (F20-dressed RMF to QOU chiral-VMD), while empirical RMF/Skyrme saturation densities [0.148, 0.160] fm^-3 map on FCC to [1.4624, 1.5009] (FSU 0.148 fm^-3 = +0.06% from 3/2). However, deriving the exact rational 3/2 without circularity cannot use #18928/#18975's (C_S^2, C_V^2) because those continuum couplings were solved at N47's rho0_FCC = 0.14827 fm^-3, and static non-relativistic sigma+omega without Lorentz scalar suppression sits at the short-range core minimum 0.436 bar_lambda_pi. Hence N47 stays an honest irreducible root, tightly coupled to #18975 RMF and F20 3N-MEC.",
+      "substrate_continuum_provenance": {
+        "wave": "Strangler F29 Wave 13",
+        "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+        "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+        "laws_certified": [
+          "two_yukawa_equilibrium_curvature_identity",
+          "two_yukawa_equilibrium_binding_identity",
+          "two_yukawa_equilibrium_stable_and_bound"
+        ],
+        "note": "Stage-T2 Lean proof that for any two-Yukawa potential with m_omega > m_sigma > 0 and positive couplings, every stationary point V'(r_0) = 0 is strictly convex (V''(r_0) > 0, hence unique) and strictly bound (V(r_0) < 0), derived from QOU chiral-VMD and RMF couplings with zero external parameter fits."
+      },
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/nuclear/rmf-magic-numbers-n43.witness.json",
+        "computations/nuclear/boguta-bodmer-unified-rmf.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/standard_model/few-nucleon-pion-mec-and-f20.witness.json",
+        "computations/standard_model/ntable-wave7-bring-n70-and-n47-variational.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "PDG_2024_m_omega_MeV": "782.66",
+        "PDG_2024_m_rho_MeV": "775.26",
+        "PDG_2024_f_pi_MeV": "92.21",
+        "Empirical_saturation_n0_fm_inv3": "[0.148, 0.160]",
+        "FSU_RMF_n0_fm_inv3": "0.148"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "two_yukawa_curvature_identity_defect": "0",
+        "two_yukawa_binding_identity_defect": "0",
+        "coupling_ratio_growth_numerator_defect": "0",
+        "n47_cleared_fcc_density_law_defect": "0",
+        "rmf_coupling_ratio_scaling_defect": "0"
+      }
+    },
+    "fcc_lattice_and_n47_geometry": {
+      "first_4_coordination_shells": [
+        12,
+        6,
+        24,
+        12
+      ],
+      "first_4_coordination_sum": 54,
+      "total_shells_generated": 368,
+      "bar_lambda_pi_fm": "1.41381693108",
+      "d_N47_fm": "2.12072539662",
+      "rho0_FCC_fm_inv3": "0.148272867289",
+      "rho0_FCC_upstream_diff": "[2.007e-86 +/- 2.71e-90]",
+      "n47_cleared_729_n2_lam6_minus_128": "[+/- 5.13e-108]",
+      "T_F_at_N47_MeV": "21.01383392",
+      "B_sat_QOU_L10_MeV": "16.62488135",
+      "alpha_omega_QOU_RMF": "15.36248053",
+      "alpha_omega_chiral_VMD": "25.31286829",
+      "f_piNN_sq_over_4pi_QOU_CB": "0.07300756735"
+    },
+    "two_yukawa_2body_pair_arms": {
+      "qou_rmf_omega_plus_1S0_OPE_pi": {
+        "note": "Zero-fit QOU #18928/#18975 RMF omega + #18924 Cloudy Bag 1S0 OPE pion",
+        "alpha_omega": "15.36248053",
+        "alpha_attr": "0.07300756735",
+        "ratio_Cw_over_Cs": "210.4231259",
+        "m_attr_MeV": "139.57039",
+        "r_star_fm_85dps": "2.044780140053425960311286284364791306863710276876793429601408579305772280389170528202",
+        "r_star_fm": "2.044780140",
+        "u_star_r_over_lam_pi_85dps": "1.446283528725923292372740727741564925951231741722530333594696663476939786094404643496",
+        "u_star_r_over_lam_pi": "1.446283529",
+        "rel_err_vs_3over2_pct": "-3.58110",
+        "V_star_MeV": "-1.2133804",
+        "curv_num_positive": true,
+        "stat_resid": "[+/- 4.73e-106]"
+      },
+      "qou_rmf_omega_plus_F20_MEC_OPE_pi": {
+        "note": "Zero-fit QOU RMF omega + #18931 F20 MEC-dressed OPE pion (1 + delta_G_MEC)",
+        "alpha_omega": "15.36248053",
+        "alpha_attr": "0.08270753976",
+        "ratio_Cw_over_Cs": "185.7446199",
+        "m_attr_MeV": "139.57039",
+        "r_star_fm_85dps": "2.004676274828100531627456027009313904903417084227313026623233712085655846429032306684",
+        "r_star_fm": "2.004676275",
+        "u_star_r_over_lam_pi_85dps": "1.417917858218131172169807322708650791022051106066394344291297824129778560350026519201",
+        "u_star_r_over_lam_pi": "1.417917858",
+        "rel_err_vs_3over2_pct": "-5.47214",
+        "V_star_MeV": "-1.4392724",
+        "curv_num_positive": true,
+        "stat_resid": "[+/- 1.32e-105]"
+      },
+      "sakurai_ksrf_vmd_omega_plus_OPE_pi": {
+        "note": "QOU chiral-VMD g_omega^2 = 9 g_rho^2 (PRL 16, 255 (1966)) + QOU Cloudy Bag 1S0 OPE pion",
+        "alpha_omega": "25.31286829",
+        "alpha_attr": "0.07300756735",
+        "ratio_Cw_over_Cs": "346.7156791",
+        "m_attr_MeV": "139.57039",
+        "r_star_fm_85dps": "2.204799456411796199576180440273466108789392316179308449126742611147806278276390648498",
+        "r_star_fm": "2.204799456",
+        "u_star_r_over_lam_pi_85dps": "1.559466015680753892347345861263622488825506476937293389519723835276869772639682969955",
+        "u_star_r_over_lam_pi": "1.559466016",
+        "rel_err_vs_3over2_pct": "3.96440",
+        "V_star_MeV": "-1.0129632",
+        "curv_num_positive": true,
+        "stat_resid": "[+/- 1.27e-105]"
+      },
+      "qou_rmf_omega_plus_walecka_sigma_520": {
+        "note": "QOU #18928/#18975 Walecka QHD-I omega + sigma (m_sigma = 520 MeV) static pair",
+        "alpha_omega": "15.36248053",
+        "alpha_attr": "8.874809385",
+        "ratio_Cw_over_Cs": "1.731020901",
+        "m_attr_MeV": "520.00000",
+        "r_star_fm_85dps": "0.6166279614698506761080061434179593397408407011211494227037643802570111341494069700826",
+        "r_star_fm": "0.6166279615",
+        "u_star_r_over_lam_pi_85dps": "0.4361441343040366590339781828093921795661077429718019410325652663492216329284408800824",
+        "u_star_r_over_lam_pi": "0.4361441343",
+        "rel_err_vs_3over2_pct": "-70.9237",
+        "V_star_MeV": "-133.21827",
+        "curv_num_positive": true,
+        "stat_resid": "[+/- 1.76e-100]"
+      },
+      "qou_rmf_omega_plus_walecka_sigma_550": {
+        "note": "QOU #18928/#18975 Walecka QHD-I omega + sigma (m_sigma = 550 MeV) static pair",
+        "alpha_omega": "15.36248053",
+        "alpha_attr": "9.928364789",
+        "ratio_Cw_over_Cs": "1.547332402",
+        "m_attr_MeV": "550.00000",
+        "r_star_fm_85dps": "0.5654479405535273155481410666889176106447548828343724723990681895128960421277674391426",
+        "r_star_fm": "0.5654479406",
+        "u_star_r_over_lam_pi_85dps": "0.3999442418064536680495429525019538532041432630850530614293234979013026151758822430460",
+        "u_star_r_over_lam_pi": "0.3999442418",
+        "rel_err_vs_3over2_pct": "-73.3371",
+        "V_star_MeV": "-147.30553",
+        "curv_num_positive": true,
+        "stat_resid": "[+/- 6.42e-100]"
+      }
+    },
+    "fcc_madelung_and_fermi_kinetic_arms": {
+      "qou_omega_1S0_OPE_FCC_static_400": {
+        "d_star_fm_85dps": "1.546854094090163995071586548181532417825432546574870802795691770170368252935414658319",
+        "d_star_fm": "1.546854094",
+        "u_star": "1.094097871",
+        "E_FCC_MeV": "-31.960632",
+        "dE_resid": "[+/- 9.50e-103]",
+        "ddE_positive": true,
+        "d_star_20shells_fm": "1.593311488",
+        "diff_400_vs_20_fm": "[0.0464574 +/- 5.99e-9]"
+      },
+      "sakurai_ksrf_omega_OPE_FCC_static_400": {
+        "d_star_fm": "1.770284904",
+        "u_star": "1.252131634",
+        "E_FCC_MeV": "-21.791372"
+      },
+      "qou_omega_1S0_OPE_FCC_plus_Fermi_kinetic": {
+        "d_star_fm_85dps": "1.860339244612387505673923695294673643438654545346723916731379211798590324206639288595",
+        "d_star_fm": "1.860339245",
+        "u_star": "1.315827533",
+        "rho_fm_inv3": "0.21965372",
+        "E_tot_MeV": "2.0213951",
+        "ddE_positive": true
+      },
+      "qou_omega_3x_OPE_NN_shell_plus_Fermi_kinetic": {
+        "d_star_fm_85dps": "2.003429949792126935946125169923219581825801043257158534309185638345494661350605269780",
+        "d_star_fm": "2.003429950",
+        "u_star": "1.417036326",
+        "rho_fm_inv3": "0.17587030",
+        "E_tot_MeV": "-4.6188770",
+        "ddE_positive": true
+      },
+      "fcc_shell_convergence_at_dN47": {
+        "E_FCC_20shells_MeV": "-17.88904268",
+        "E_FCC_400shells_MeV": "-18.11929232",
+        "omega_exp_tail_at_m400": "[8.690e-74 +/- 2.77e-78]"
+      }
+    },
+    "empirical_saturation_density_comparison": {
+      "QOU_N47_exact_3over2": {
+        "description": "Exact N47 d = (3/2) bar_lambda_pi",
+        "n0_fm_inv3": "0.14827287",
+        "d_FCC_fm": "2.1207254",
+        "u_d_over_lam_pi": "1.5000000",
+        "rel_diff_vs_3over2_pct": "0e-107"
+      },
+      "FSU_RMF_Horowitz_Piekarewicz": {
+        "description": "FSUGold / FSU2R RMF saturation",
+        "n0_fm_inv3": "0.14800000",
+        "d_FCC_fm": "2.1220279",
+        "u_d_over_lam_pi": "1.5009213",
+        "rel_diff_vs_3over2_pct": "0.061419"
+      },
+      "PREX2_DD_ME2": {
+        "description": "DD-ME2 / PREX-II RMF saturation",
+        "n0_fm_inv3": "0.15200000",
+        "d_FCC_fm": "2.1032479",
+        "u_d_over_lam_pi": "1.4876381",
+        "rel_diff_vs_3over2_pct": "-0.82413"
+      },
+      "SLy4_Skyrme_empirical": {
+        "description": "SLy4 / empirical nuclear matter",
+        "n0_fm_inv3": "0.15500000",
+        "d_FCC_fm": "2.0895901",
+        "u_d_over_lam_pi": "1.4779778",
+        "rel_diff_vs_3over2_pct": "-1.4681"
+      },
+      "Bethe_Weizsacker_canonical": {
+        "description": "Canonical 0.160 fm^-3 benchmark",
+        "n0_fm_inv3": "0.16000000",
+        "d_FCC_fm": "2.0675928",
+        "u_d_over_lam_pi": "1.4624190",
+        "rel_diff_vs_3over2_pct": "-2.5054"
+      }
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 110,
+      "max_two_yukawa_pair_identity_resid": "0",
+      "n47_density_law_resid": "[+/- 5.13e-108]",
+      "fcc_400_stationarity_resid": "[+/- 9.50e-103]"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}

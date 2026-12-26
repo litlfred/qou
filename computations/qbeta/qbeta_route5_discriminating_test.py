@@ -19,7 +19,7 @@ reproduces by accident"*. **It is neither rigid evidence nor novel.**
 So the supergolden root is **exactly the point where `z_D = 1`**, which is
 immediate from `alpha = (z-1)h/2`. And the corpus already records it: the Lean
 of `centered_hecke_variance_positive` states `z < 1  <=>  q^3 < q^2 + 1  <=>
-q < psi`, naming psi by value. `predicted-spectra/spectrahedral-phase-collapse`
+q < psi`, naming psi by value. `mass-theory/spectrahedral-phase-collapse`
 independently carries psi as the convention-C Gram degeneracy at `u = 1/psi`.
 
 **Consequence, and it is the important part.** Since `alpha = (z-1)h/2`
@@ -330,8 +330,9 @@ def main() -> int:
         "tier 2 (D5 non-circular, D6 fewer than 9 free parameters), which are "
         "checks on the DEFINITION and are read, not run.")
     w.set_content_block("prop:q-beta-cos-resummation")
+    import mpmath as mp  # noqa: E402
     w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_parameter("q0_value", str(q_at()))
+    w.add_parameter("q0_value", mp.nstr(q_at(85), 85))
     w.add_parameter("convention", "D (canonical, owner ruling 2026-08-15)")
     w.add_parameter("nf_builder", "single-wrap (owner ruling 2026-08-30)")
     w.add_data("assertions_passed", npass)

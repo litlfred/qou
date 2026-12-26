@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "du-parshall-scott1998",
+  "type": "article-journal",
+  "title": "Quantum Weyl Reciprocity and Tilting Modules",
+  "author": [
+    {
+      "family": "Du",
+      "given": "Jie"
+    },
+    {
+      "family": "Parshall",
+      "given": "Brian J."
+    },
+    {
+      "family": "Scott",
+      "given": "Leonard L."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "volume": "195",
+  "issue": "2",
+  "page": "321-352",
+  "DOI": "10.1007/s002200050392"
+}

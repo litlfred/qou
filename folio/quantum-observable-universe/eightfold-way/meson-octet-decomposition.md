@@ -1,17 +1,21 @@
-*The tensor product of the fundamental triplet and its conjugate
+*Let $V$ be free of rank $3$ over a commutative ring $R$. The tensor product of the fundamental triplet and its conjugate
 splits canonically as $V \otimes V^* = \operatorname{im} c \oplus \ker e$,
-the image of coevaluation and the kernel of evaluation, of dimensions $1$
-and $8 = (\dim V)^2 - 1$ at $\dim V = 3$: the flavor singlet and the octet.
-That the octet is irreducible, so that the splitting is
+the image of coevaluation and the kernel of evaluation, of ranks $1$
+and $8 = (\operatorname{rk} V)^2 - 1$, whenever the scalar $e \circ c$ is a unit: the flavor singlet and the octet.
+The octet is irreducible, so the splitting is
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
-into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$
-representation theory \cite{fulton-harris1991}, a cited input.*
+into irreducibles, in each of these settings:*
 
-> **Scope.** The part proved in full generality is the idempotent algebra of the
-> splitting, valid in any $k$-linear category, together with $[3]_q \neq 0$
-> for real $q \neq 0$ and the count $9 = 8 + 1$. The dimension
-> $\dim \ker e = 8$ (by rank--nullity, since $e$ is onto) and the weight
-> table below follow from the narrative argument of the proof.
+1. *$\mathrm{SL}(V)$ over $R$, when $3$ is a unit of $R$: the stable submodules of $\ker e$ are exactly the $I(V \otimes V^*) \cap \ker e$, for $I$ an ideal of $R$. Over a field these are $0$ and $\ker e$.*
+2. *$\mathrm{SU}(3)$ over $\mathbb{C}$: the only stable complex subspaces of $\ker e$ are $0$ and $\ker e$.*
+3. *$U_q(\mathfrak{sl}_3)$ over $R$, when $q$ and $[3]_q = q^2 + 1 + q^{-2}$ are units of $R$: the submodules of $V \otimes V^*$ are exactly the $I \cdot \ker e \oplus J \cdot \operatorname{im} c$, for $I$ and $J$ ideals of $R$. So for every real $q \neq 0$ the only submodules of $\ker e$ are $0$ and $\ker e$.*
+
+> **Scope.** The idempotent algebra of the splitting is valid in any linear
+> category over a commutative ring. Items 1 to 3 hold for $V$ of any rank
+> $n \ge 1$, with $3$ replaced by $n$, $8$ by $n^2 - 1$ and $[3]_q$ by
+> $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}$. No condition is put on the order of $q$.
+> The weight table below follows from the narrative argument of the proof.
+> The decomposition under $\mathrm{SU}(3)$ is classical \cite{fulton-harris1991}.
 
 A meson is a quark--antiquark bound state.  In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental
@@ -26,15 +30,15 @@ $$
 
 The $\mathbf{8}$ (adjoint representation) has weights forming a
 regular hexagon with double multiplicity at the origin, sitting in the
-$(I_3, Y)$ plane.  Weights are recorded in the quark-count coordinates
+$(I_3, Y_s)$ plane.  Weights are recorded in the quark-count coordinates
 $(\lambda_1, \lambda_2) = (n_u - n_s,\; n_d - n_s)$ used for the
 $\mathbf{3}$ in [the $A_2$ proposition](#prop:a2-from-three-strands), so
 that the charge formulas
 $I_3 = \tfrac{1}{2}(\lambda_1 - \lambda_2)$ and
-$Y = \tfrac{1}{3}(\lambda_1 + \lambda_2)$
+$Y_s = \tfrac{1}{3}(\lambda_1 + \lambda_2)$
 of that proposition apply verbatim to every row below:
 
-| Weight | $I_3$ | $Y$ | Meson identification |
+| Weight | $I_3$ | $Y_s$ | Meson identification |
 |---|---|---|---|
 | $(1, -1)$ | $+1$ | $0$ | $\pi^+\ (u\bar{d})$ |
 | $(-1, 1)$ | $-1$ | $0$ | $\pi^-\ (d\bar{u})$ |
@@ -71,9 +75,11 @@ acts on $V^{\otimes 3}$ by Schur--Weyl duality, which is the baryon side.
 The idempotent algebra holds in any $k$-linear category: given
 $c\colon U \to W$ and $e\colon W \to U$ with $e \circ c = d \cdot 1_U$ and
 $d \neq 0$, the maps $p$ and $1 - p$ are complementary idempotents,
-$p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet is not
-proved irreducible here, and
-$U_q(\mathfrak{sl}_3)$ is not constructed.
+$p \circ c = c$, $e \circ p = e$, and $e \circ (1 - p) = 0$.  The octet carries the
+action of $U_q(\mathfrak{sl}_3)$ on $V \otimes V^* = \operatorname{End}(V)$ given by the
+coproduct $\Delta(E_i) = E_i \otimes K_i + 1 \otimes E_i$,
+$\Delta(F_i) = F_i \otimes 1 + K_i^{-1} \otimes F_i$ and the antipode, with the generators in the
+vector representation. By item 3 it is irreducible.
 
 **Conditional on $N = 3$.**
 This decomposition requires a three-dimensional fundamental

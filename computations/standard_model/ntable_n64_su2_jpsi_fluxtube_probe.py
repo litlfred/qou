@@ -555,6 +555,38 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "J_psi_mass_MeV": {
+                        "value": "3096.900",
+                        "uncertainty": "0.006",
+                        "unit": "MeV",
+                        "citation": "PDG 2024",
+                    },
+                    "eta_c_mass_MeV": {
+                        "value": "2983.9",
+                        "uncertainty": "0.4",
+                        "unit": "MeV",
+                        "citation": "PDG 2024",
+                    },
+                    "charmonium_1S_hyperfine_MeV": {
+                        "value": "113.0",
+                        "uncertainty": "0.4",
+                        "unit": "MeV",
+                        "citation": "PDG 2024",
+                    },
+                    "m_p_over_m_e": {
+                        "value": "1836.152673426",
+                        "uncertainty": "0.000000032",
+                        "citation": "CODATA 2022",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_85_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

@@ -34,7 +34,7 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 
 /-- **The face of a developed tetrahedron opposite its cusp is a hemisphere through the
 shadows of the other three vertices.** -/
-theorem placed_bottom_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_bottom_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (i : Fin n) (G' : SL2C) {m : Fin 4} {μ : ℂ}
     (hm : linSL G' (D.vtx (i, m)) = (μ, 0)) (F : HermForm ℝ)
     (hF : F = pullSL (tetForms
@@ -46,7 +46,7 @@ theorem placed_bottom_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : 
         m) (G' * D.g i)⁻¹) :
     Horiz F.β ∧ 0 < F.A ∧
       ∀ a, a ≠ m → qb F (shadow (linSL G' (D.vtx (i, a))), 1) = 0 := by
-  obtain ⟨-, -, hdet⟩ := D.placed_link_data hC
+  obtain ⟨-, -, hdet⟩ := D.placed_vertex_data hC
   -- `|e^{iθ}| = 1`
   have hn : ∀ x : ℝ, Complex.normSq (Complex.exp (x * Complex.I)) = 1 := fun x => by
     rw [Complex.normSq_apply, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]

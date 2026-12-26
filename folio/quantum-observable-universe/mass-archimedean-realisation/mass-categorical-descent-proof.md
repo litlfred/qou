@@ -1,0 +1,11 @@
+The idea is that a trace cannot see commutators, and every readout used for mass is built from traces.
+
+For item 1, a trace sends $ab-ba$ to $\tau(ab)-\tau(ba)=0$, so it vanishes on the span $[A,A]$; conversely, a map that vanishes on $[A,A]$ gives $\tau(ab)-\tau(ba)=\tau(ab-ba)=0$. A map that vanishes on $[A,A]$ is the same thing as a map out of the quotient $A/[A,A]$, and the induced map is unique because the quotient map is onto. A map out of the quotient, composed with the quotient map, sends $ab$ and $ba$ to the same class, so it is a trace.
+
+Item 2 follows at once: adding $c\in[A,A]$ changes no trace value, so it changes no function of the trace values. For a unit $u$, the difference $uxu^{-1}-x$ is itself a commutator, $(ux)u^{-1}-u^{-1}(ux)$, so conjugation is a special case.
+
+For item 3, the splitting writes every $x$ as $\pi_Z x+(x-\pi_Z x)$ with the second summand in $[A,A]$. Additivity of $\Phi$ gives $\Phi(x)=B^{\mathrm{desc}}(x)+B^{\mathrm{trans}}(x)$; nothing about $\Phi$ beyond additivity is used, so the split is derived rather than assumed. If $\Phi$ is a trace, item 1 kills the second summand. Conversely, if $B^{\mathrm{trans}}$ vanishes everywhere, apply it to a commutator $c=ab-ba$: $\pi_Z$ kills $c$, so $B^{\mathrm{trans}}(c)=\Phi(c)$, and $\Phi(ab)=\Phi(ba)$. A trace readout depends only on $\pi_Z x$ by item 2, since $x$ and $\pi_Z x$ differ by an element of $[A,A]$.
+
+For item 4, a Markov trace satisfies $\mathrm{tr}(ab)=\mathrm{tr}(ba)$ by definition, and a ring homomorphism $\varphi$ to a commutative ring gives $\varphi(ab)=\varphi(a)\varphi(b)=\varphi(b)\varphi(a)=\varphi(ba)$. A crossing $\sigma_i$ has the negative crossing as its two-sided inverse. If $x-W_{\mathrm{atom}}\in[A,A]$, item 2 gives $F(\mathrm{tr}_z(x))=F(\mathrm{tr}_z(W_{\mathrm{atom}}))$, and the factorisation of the atom-word trace into bond factors $z+d_k$ and nucleon factors $P_p$, $P_n$ finishes the proof.
+
+The splitting hypothesis of item 3 holds for a finite product of matrix algebras with invertible block sizes ([Centre–cocentre splitting](#thm:centre-cocentre-descent), item 6), and so for $H_n(q)$ when $q^{2k} - 1$ is a unit for $1 \leq k \leq n$, where it is such a product by [the semisimplicity criterion](#prop:hecke-semisimple-criterion) (ii), and the block dimensions are invertible; items 1, 2 and 4 need no splitting.

@@ -22,7 +22,14 @@ ratchet's baseline JSON, which is the other way a regression hides.
     python3 scripts/strangler-ratchet-diff.py               # vs merge-base with origin/main
     python3 scripts/strangler-ratchet-diff.py --base <ref>
     python3 scripts/strangler-ratchet-diff.py --base HEAD --warn   # commit hook: this commit's delta
+    python3 scripts/strangler-ratchet-diff.py --jobs 1      # serial, as before 2026-12-26
     python3 scripts/strangler-ratchet-diff.py --selftest
+
+The ratchets run in a pool of `--jobs` worker processes (default 4; 2026-12-26).
+Head and base runs of every ratchet are independent jobs, started longest first;
+the findings are assembled in the registry order afterwards, so the output and
+the verdict are the same text as a serial run. A ratchet that fails (exit other
+than 0/1, timeout) fails the whole run exactly as before.
 
 Exit 0 clean, 1 growth found, 3 base unavailable (UNKNOWN, never PASS).
 Skill: skills/local/strangler-guard.md.
@@ -30,6 +37,7 @@ Skill: skills/local/strangler-guard.md.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import io
 import json
 import os
@@ -62,7 +70,11 @@ def ratchets() -> dict:
 # result-completeness ratchet reads every folio block (.ts/.md/.lean/.qa.json)
 # and the block-QA attestation store (2026-12-15).
 TREE = ["folio", "scripts", "docs/audits", "test/results/block-qa",
-        "test/attestations/block-qa"]
+        "test/attestations/block-qa",
+        # nonexact-compute-audit.py scans python under computations/, qou-mass/,
+        # tools/ and rust under crates/. Without them the base had no python
+        # files, so every head finding read as NEW on every PR (2026-12-25).
+        "computations", "qou-mass", "tools", "crates"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
@@ -103,7 +115,8 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
     if not p.exists():
         return None
     r = subprocess.run([sys.executable, str(p), "--check"], cwd=root,
-                       capture_output=True, text=True, timeout=600)
+                       capture_output=True, text=True,
+                       timeout=int(os.environ.get("STRANGLER_RATCHET_TIMEOUT", "1800")))
     if r.returncode not in (0, 1):
         # The ratchet itself failed (traceback, missing tool). Its silence is
         # not "no findings": an empty base would make every head finding new.
@@ -159,7 +172,7 @@ def _prune_stale_base_caches(
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
     tmp_dir = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
-    cache_name = f"strangler-ratchet-base-v4-{sha[:12]}"
+    cache_name = f"strangler-ratchet-base-v5-{sha[:12]}"
     cache = tmp_dir / cache_name
     if (cache / ".done").exists():
         return cache
@@ -213,10 +226,26 @@ def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
     return None
 
 
-def _entry_growth(rel: str, k: str, hv, bv) -> list[str]:
+def _entry_growth(rel: str, k: str, hv, bv, rename_lookup=None) -> list[str]:
     if isinstance(hv, dict) and isinstance(bv, dict):
-        return [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
-                for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+        # A scoped baseline ({"paper": {path: n}, ...}) nests path keys one
+        # level down: follow a git rename there too, or a moved file's
+        # re-keyed entry reads as growth from 0.
+        dropped = set(bv) - set(hv)
+        out = []
+        for c, n in hv.items():
+            if not isinstance(n, int):
+                continue
+            prev = bv.get(c)
+            if prev is None and rename_lookup is not None:
+                old_c = rename_lookup(c, dropped)
+                if old_c is not None:
+                    dropped.remove(old_c)
+                    prev = bv[old_c]
+            prev = prev if isinstance(prev, int) else 0
+            if n > prev:
+                out.append(f"{rel}: {k} {c} raised {prev} -> {n}")
+        return out
     if isinstance(hv, int) and isinstance(bv, int) and hv > bv:
         return [f"{rel}: {k} raised {bv} -> {hv}"]
     return []
@@ -243,11 +272,11 @@ def baseline_growth(base_root: Path, rel: str, rename_lookup=_git_renamed_from) 
             old_k = rename_lookup(k, dropped)
             if old_k is not None:
                 dropped.remove(old_k)
-                out += _entry_growth(rel, k, he[k], be[old_k])
+                out += _entry_growth(rel, k, he[k], be[old_k], rename_lookup)
             else:
                 out.append(f"{rel}: baseline gained {k}")
         for k in sorted(set(he) & set(be)):
-            out += _entry_growth(rel, k, he[k], be[k])
+            out += _entry_growth(rel, k, he[k], be[k], rename_lookup)
         return out
     if isinstance(he, list) and isinstance(be, list):
         return [f"{rel}: baseline gained {k}" for k in sorted(set(map(str, he)) - set(map(str, be)))]
@@ -284,13 +313,19 @@ def selftest() -> int:
     assert _entry_growth("b.json", "QOU/N.lean", {"stage": 4}, {"stage": 3}) == [
         "b.json: QOU/N.lean stage raised 3 -> 4"
     ]
+    moved = {"f/new/x.ts": "f/old/x.ts"}
+    assert new_findings("g", {("f/new/x.ts", "agreement:stale"): 1},
+                        {("f/old/x.ts", "agreement:stale"): 1}, moved) == []
+    assert new_findings("g", {("f/new/x.ts", "agreement:stale"): 1}, {}, moved) == [
+        "g: f/new/x.ts  agreement:stale"
+    ]
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
     with tempfile.TemporaryDirectory() as td:
         tdp = Path(td)
-        stale_dir = tdp / "strangler-ratchet-base-v4-000000000000"
-        fresh_dir = tdp / "strangler-ratchet-base-v4-111111111111"
-        keep_dir = tdp / "strangler-ratchet-base-v4-222222222222"
+        stale_dir = tdp / "strangler-ratchet-base-v5-000000000000"
+        fresh_dir = tdp / "strangler-ratchet-base-v5-111111111111"
+        keep_dir = tdp / "strangler-ratchet-base-v5-222222222222"
         for d in (stale_dir, fresh_dir, keep_dir):
             d.mkdir()
             (d / ".done").write_text("ok")
@@ -315,6 +350,8 @@ def main() -> int:
     ap.add_argument("--warn", action="store_true", help="report, always exit 0")
     ap.add_argument("--quiet", action="store_true", help="print nothing when clean (hook)")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("-j", "--jobs", type=int, default=4,
+                    help="ratchet processes at once (default 4; 1 = serial, as before 2026-12-26)")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -328,7 +365,7 @@ def main() -> int:
     bad = []
     rs = ratchets()
     try:
-        bad = check_all(rs, broot)
+        bad = check_all(rs, broot, sha, jobs=max(1, a.jobs))
     except RuntimeError as e:
         print(f"strangler-ratchet-diff: UNKNOWN — {e}")
         return 0 if a.warn else 3
@@ -339,21 +376,88 @@ def main() -> int:
     return report(bad, sha, rs, a)
 
 
-def check_all(rs: dict, broot: Path) -> list:
+def renames_since(sha: str | None) -> dict:
+    """{new path: old path} for files git sees as renamed between `sha` and
+    HEAD. A ratchet prints a finding under the file's current path, so a block
+    moved to another chapter would otherwise read as a new crossing even when
+    the base carried the same finding under the old path."""
+    if not sha:
+        return {}
+    r = git("diff", "-M", "--name-status", "--diff-filter=R", sha, "HEAD")
+    out = {}
+    for line in r.stdout.splitlines() if r.returncode == 0 else []:
+        parts = line.split("\t")
+        if len(parts) == 3 and parts[0].startswith("R"):
+            out[parts[2]] = parts[1]
+    return out
+
+
+def new_findings(gid: str, head: dict, base: dict, renamed: dict) -> list:
     bad = []
+    for key, n in sorted(head.items()):
+        prev = base.get(key)
+        if prev is None and key[0] in renamed:
+            prev = base.get((renamed[key[0]], key[1]))
+        prev = prev or 0
+        if n > prev:
+            bad.append(f"{gid}: {key[0]}  {key[1]}" + (f"  ({prev} -> {n})" if n > 1 else ""))
+    return bad
+
+
+# Rough serial seconds per tree (measured 2026-12-26): longest jobs start first,
+# so the wall time is about the longest single job, not the sum.
+WEIGHT = {"transcendental-per-theorem": 341, "proved-result-axiom": 74,
+          "transcendental-boundary": 60, "half-power": 37, "divided-power": 31,
+          "nonexact-compute": 28, "coev-routing": 23, "local-classical": 23,
+          "pre-transcription": 22, "base-ring": 21, "matrix-use": 20, "strangler-dodge": 19,
+          "result-completeness": 7, "mathlibext-namespace": 3, "saddle-exactness": 3}
+
+
+def _base_findings(broot: Path, gid: str, script: str) -> dict:
+    memo = broot / f".findings-{gid}.json"
+    if memo.exists():
+        return {tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}
+    b = (run_ratchet(broot, script) or ({}, ""))[0]  # absent at base: all new
+    memo.write_text(json.dumps({"\t".join(k): v for k, v in b.items()}))
+    return b
+
+
+def _run_pool(jobs: dict, workers: int) -> dict:
+    """{(gid, side): callable} -> {(gid, side): result}, longest job first.
+    The work is in subprocesses, so threads are enough. The first failure is
+    re-raised after the pool drains, as the serial loop would have raised it."""
+    if workers <= 1:
+        return {k: jobs[k]() for k in jobs}  # registry order, as before
+    reg = list(jobs)
+    order = sorted(reg, key=lambda k: -WEIGHT.get(k[0], 1))
+    out, err = {}, {}
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(jobs[k]): k for k in order}
+        for f in cf.as_completed(futs):
+            try:
+                out[futs[f]] = f.result()
+            except Exception as e:  # noqa: BLE001 - re-raised below
+                err[futs[f]] = e
+    if err:
+        raise err[min(err, key=reg.index)]  # the one a serial run hits first
+    return out
+
+
+def check_all(rs: dict, broot: Path, sha: str | None = None, jobs: int = 1) -> list:
+    renamed = renames_since(sha)
+    work = {}
     for gid, script in rs.items():
-        h = run_ratchet(ROOT, script)
+        if not (ROOT / script).exists():
+            continue  # absent at head: not run at all, as before
+        work[(gid, "head")] = (lambda s=script: run_ratchet(ROOT, s))
+        work[(gid, "base")] = (lambda g=gid, s=script: _base_findings(broot, g, s))
+    res = _run_pool(work, jobs)
+    bad = []
+    for gid in rs:
+        h = res.get((gid, "head"))
         if h is None:
             continue
-        memo = broot / f".findings-{gid}.json"
-        if memo.exists():
-            b = ({tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}, "")
-        else:
-            b = run_ratchet(broot, script) or ({}, "")  # absent at base: all new
-            memo.write_text(json.dumps({"\t".join(k): v for k, v in b[0].items()}))
-        for key, n in sorted(h[0].items()):
-            if n > b[0].get(key, 0):
-                bad.append(f"{gid}: {key[0]}  {key[1]}" + (f"  ({b[0].get(key, 0)} -> {n})" if n > 1 else ""))
+        bad += new_findings(gid, h[0], res[(gid, "base")], renamed)
     return bad
 
 

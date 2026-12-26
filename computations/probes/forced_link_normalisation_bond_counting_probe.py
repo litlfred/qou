@@ -63,16 +63,16 @@ from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from codata_constants import ame_binding_mev  # noqa: E402
 
-mp.mp.dps = 50
-Q, H, Z_D, TOL = ct.Q, ct.H, ct.Z_D, ct.TOL
-Z_INV = Z_D - H                                  # MarkovTrace.markovParam_inv_eq_sub
-M_E = mp.mpf(str(M_E_MEV))
-import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-E0 = _qbeta_e0.tower_summed_scaled(M_E, Q)  # ruled tower E_0 (owner ruling 2026-11-25, card B, qou-of4i)
-NU = 1 / Q ** 2
-MU = (Q ** 2 + 1) / Q
-W_NORM = Q / (Q ** 2 + 1)
-EPS_BOND = E0 * mp.log((Q ** 2 + 1) / Q)         # the derived bond energy
+with mp.workdps(max(50, mp.mp.dps)):
+    Q, H, Z_D, TOL = ct.Q, ct.H, ct.Z_D, ct.TOL
+    Z_INV = Z_D - H                                  # MarkovTrace.markovParam_inv_eq_sub
+    M_E = mp.mpf(str(M_E_MEV))
+    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
+    E0 = _qbeta_e0.tower_summed_scaled(M_E, Q)  # ruled tower E_0 (owner ruling 2026-11-25, card B, qou-of4i)
+    NU = 1 / Q ** 2
+    MU = (Q ** 2 + 1) / Q
+    W_NORM = Q / (Q ** 2 + 1)
+    EPS_BOND = E0 * mp.log((Q ** 2 + 1) / Q)         # the derived bond energy
 ROOT = Path(__file__).resolve().parents[2]
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -94,6 +94,11 @@ def branch_weights(L):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
     print(f"  q0 = {mp.nstr(Q, 20)}   z = {mp.nstr(Z_D, 15)}   z' = z − h = {mp.nstr(Z_INV, 15)}"
           f"   1/(q³+q) = {mp.nstr(1 / (Q ** 3 + Q), 15)}")

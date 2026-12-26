@@ -102,12 +102,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-HBAR_Q = (Q0 - 1)/Q0
-DELTA_LEADING = (Q0 - 1)**2 * (1 - Q0**-4)/3
-#: CODATA (m_n - m_p)/M_N, as recorded by the 2026-06-29 audit
-DELTA_CODATA = mp.mpf("0.0013774699")
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    HBAR_Q = (Q0 - 1)/Q0
+    DELTA_LEADING = (Q0 - 1)**2 * (1 - Q0**-4)/3
+    #: CODATA (m_n - m_p)/M_N, as recorded by the 2026-06-29 audit
+    DELTA_CODATA = mp.mpf("0.0013774699")
 
 
 def _head_sha() -> str:
@@ -119,6 +119,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
