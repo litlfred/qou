@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T18:55:42Z
+updated_at: 2026-12-26T01:10:19Z
 parent: qou-ncxf
 ---
 
@@ -123,3 +123,4 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-22 pass 20 done: PR #17198 (issue #17197), cumulative 405/864, Lean G16 A2 T0 W2. Verified: P02 genus wording, P14 Hahn-Exton/GK names swapped, P08 endothermic, P10 J2J3 vector, P04 conditional. Next: pass 21 from offset 430.
 - 2026-12-22 (illustrations thread): pass 21 claimed, offset 420.
 - 2026-12-22 pass 21 done: PR #17287 (issue #17286), cumulative 425/881, Lean G11 A2 T5 W2. Verified: P08 t=0 specialisation, P04 conjugate-pair choice, P07 depth vs weight, P16 one-line proof. Next: pass 22 from offset 470.
+- 2026-12-26 (proof-sketches thread): pass 22 claimed, offset 470.
