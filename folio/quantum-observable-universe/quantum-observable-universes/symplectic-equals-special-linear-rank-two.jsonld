@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-symplectic-equals-special-linear-rank-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:symplectic-equals-special-linear-rank-two",
+  "kind": "proposition",
+  "title": "In rank two, symplectic means determinant one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-symplectic-equals-special-linear-rank-two"
+  ],
+  "tags": [
+    "gauge-groups",
+    "lie-algebras",
+    "symplectic"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.inSp2_iff_inSl2",
+  "text": "symplectic-equals-special-linear-rank-two.md",
+  "provenance": "authored"
+}
