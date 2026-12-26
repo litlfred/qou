@@ -222,7 +222,8 @@ def famMass (q : R) (k : ℕ) : R :=
 theorem bInv_sq (q : R) (hq : q ≠ 0) : bInv q ^ 2 = (q⁻¹ - q) • bInv q + 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [bInv, sq, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [bInv, sq, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
 
 /-- **Recurrence on `σ₀ σ₁^{−k}`**: `m_{k+2} = −q(q² − 1) m_{k+1} + q⁴ m_k` for `k ≥ 1`.
 Its characteristic roots are `−q³` and `q`. -/
@@ -239,8 +240,8 @@ theorem famMass_recurrence (q : R) (hq : q ≠ 0) (k : ℕ) (hk : 1 ≤ k) :
   rw [htr]
   simp only [show j + 1 + 2 - 1 = j + 2 from rfl, show j + 1 + 1 - 1 = j + 1 from rfl,
     show j + 1 - 1 = j from rfl]
-  field_simp
-  ring
+  linear_combination (q ^ (2 * j) * (r21a q * bInv q ^ (j + 1 + 1)).trace * q ^ 3 * (q + q⁻¹)) *
+    mul_inv_cancel₀ hq
 
 /-- Characteristic polynomial check: `x = −q³` and `x = q` solve `x² + q(q² − 1)x − q⁴ = 0`. -/
 theorem famMass_char_roots (q : R) :

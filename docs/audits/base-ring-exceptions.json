@@ -2756,19 +2756,16 @@
   },
   "QOU/Observations/ConditionalRowConjectures.lean": {
    "field-class": 2,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The conjecture class SeifertIsGramJacobian states gramJac = q^8/(alexT29*alexT35), a quotient by Alexander values, and its consequence is cleared by field_simp. Tried CommRing: fails."
   },
   "QOU/Observations/ConnectorStokesJacobian.lean": {
    "field-class": 12,
-   "field-tactic": 3,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Pure ordered-field algebra on Taylor polynomials and the Stokes-connector Jacobian: terms E/x^2 - 1/(1-E^-1)^2 - 1/12 with rational coefficients 1/24, 1/12, 1/1152 and nonnegative-numerator arguments. Tried CommRing: 79 errors."
   },
   "QOU/Observations/ElectronMassChartWeight.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "w_e(q) = 3 + 4q^2(q^2-1)/((q^4+1)(q^2+1)) and the bar identity w_e(q^-1) = 6 - w_e(q) divide by q^4+1 and q^2+1 and are proved with field_simp. Tried CommRing: 22 errors."
   },
@@ -2779,37 +2776,33 @@
   },
   "QOU/Observations/ElectronWeightAdditivity.lean": {
    "field-class": 5,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tauE is defined over a CommRing; the theorems tauE_eq_div, tauE_eq_trace and tauE_eq_framing_mul_y3 identify it with q^3(q^4+1)/(q^2+1)^2 and the Markov trace, which divides by q^2+1 and is cleared with field_simp. Tried CommRing: 18 errors."
   },
   "QOU/Observations/LeptonLinkLadderReadings.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Lepton mass readings mE, mMu, mTau are quotients (q^2+1)(q^4+1)/q^6 etc. with the nonvanishing hypotheses q ne 0, q^2+1 ne 0, proved by field_simp. Tried CommRing: 25 errors."
   },
   "QOU/Observations/LeptonMassGrowthBound.lean": {
    "field-class": 1,
-   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The Hecke 2-dimensional representation inverse bInv and mass bounds use q^-1 and division with field_simp, over a field R (the Laurent-ring part of the file is already ring-generic). Tried CommRing: fails."
   },
   "QOU/Observations/LeptonUniversalityLadder.lean": {
    "field-class": 2,
-   "field-tactic": 3,
+   "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The two-dimensional Hecke representation (eigenvalues q, -q^-1) and the identity q + q^-1 = (q^2+1)/q are proved with field_simp over a field R; the braid-algebra part (delta swap lemmas) is already generic."
   },
   "QOU/Observations/MassReadingForced.lean": {
    "field-class": 1,
-   "field-tactic": 4,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "The mass reading is forced from the 2x2 Hecke matrices r21b and its inverse !![-q,0;1,q^-1], with q ne 0 and field_simp; quotients (q^2+1)(q^4+1)/q^6. Tried CommRing: 34 errors."
   },
   "QOU/Observations/MesonElectronMassCoincidence.lean": {
    "field-class": 1,
-   "field-tactic": 7,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
@@ -2825,7 +2818,6 @@
   },
   "QOU/Observations/QCltMarkovJonesFaithful.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
@@ -2851,7 +2843,7 @@
   },
   "QOU/Observations/RingMassLinkingNumber.lean": {
    "field-class": 1,
-   "field-tactic": 10,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tr_D on H2(q): ([3] q^n + (-q^-1)^n)/[2]^2, forced Ocneanu weights ocneanu_weights_forced; division by (q+q^-1)^2 and q^2+1 with field_simp. Tried CommRing: 38 errors."
   },

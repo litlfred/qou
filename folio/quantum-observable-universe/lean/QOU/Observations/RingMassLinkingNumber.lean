@@ -40,37 +40,43 @@ theorem ocneanu_weights_forced (q a b : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
     (hsum : a + b = 1) (hz : a * q - b * q⁻¹ = q ^ 3 / (q ^ 2 + 1)) :
     a = qInt3 q / (q + q⁻¹) ^ 2 ∧ b = 1 / (q + q⁻¹) ^ 2 := by
   have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact div_ne_zero h2 hq
   have hb : b = 1 - a := by linear_combination hsum
   subst hb
   have ha : a * (q ^ 2 + 1) ^ 2 = q ^ 4 + q ^ 2 + 1 := by
-    field_simp at hz
-    linear_combination hz
+    rw [eq_div_iff h2] at hz
+    linear_combination q * hz + (1 - a) * (q ^ 2 + 1) * mul_inv_cancel₀ hq
   have ha' : a = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
     rw [eq_div_iff (pow_ne_zero 2 h2)]; exact ha
   constructor
-  · rw [ha']; unfold qInt3; field_simp
-  · rw [ha']; field_simp; ring
+  · rw [ha']; unfold qInt3 <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (2*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 + 2*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^3*q⁻¹*(q + q⁻¹)⁻¹^2 + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q + q⁻¹)⁻¹^2 + q*q⁻¹^3*(q + q⁻¹)⁻¹^2 - q*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q*q⁻¹*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q + q⁻¹)⁻¹^2 - (q ^ 2 + 1)⁻¹^2 + (q + q⁻¹)⁻¹^2) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^2*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^6*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + 2*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^4*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2 + q^2*(q + q⁻¹)⁻¹^2 + 2*q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q + q⁻¹)⁻¹^2 - (q ^ 2 + 1)⁻¹^2 + (q + q⁻¹)⁻¹^2)) * (mul_inv_cancel₀ h2) + (-q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^4*(q^2 + 1)^2*(q^2 - q + 1)*(q^2 + q + 1)*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹ + 1)) * (mul_inv_cancel₀ hs))
+  · rw [ha'] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) ((q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2*(2*q^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq) + (-(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^6*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + 2*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^4*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^2*q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2 + 2*q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - (q ^ 2 + 1)⁻¹^2 - (q + q⁻¹)⁻¹^2 + 1)) * (mul_inv_cancel₀ h2) + ((q ^ 2 + 1)⁻¹^2*(q^2 + 1)^2*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹ + 1)*(q^4*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹^2 - 1)) * (mul_inv_cancel₀ hs))
 
 /-- The convention-D trace of `σ₁ⁿ` on two strands. -/
 def trace2 (q : R) (n : ℕ) : R := (qInt3 q * q ^ n + (-q⁻¹) ^ n) / (q + q⁻¹) ^ 2
 
 theorem trace2_zero (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : trace2 q 0 = 1 := by
   have hs : (q + q⁻¹) ^ 2 ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact pow_ne_zero 2 (div_ne_zero h2 hq)
   unfold trace2 qInt3
   rw [div_eq_one_iff_eq hs]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2) * (mul_inv_cancel₀ hq)
 
 /-- `tr_D(σ₁) = z_D = q³/(q²+1)`. -/
 theorem trace2_one (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     trace2 q 1 = q ^ 3 / (q ^ 2 + 1) := by
+  have hs : q + q⁻¹ ≠ 0 := by
+    intro h; apply h2; linear_combination q * h - mul_inv_cancel₀ hq
   unfold trace2 qInt3
-  field_simp
-  ring
+  rw [div_eq_div_iff (pow_ne_zero 2 hs) h2]
+  linear_combination (q⁻¹ - 2 * q ^ 3 - q) * mul_inv_cancel₀ hq
 
 /-- The framing-corrected ring mass of the closure of `σ₁ⁿ` (`def:mass-identity`, two strands,
 writhe `n`). -/
@@ -80,7 +86,8 @@ def ringMass2 (q : R) (n : ℕ) : R := (q + q⁻¹) ^ 2 * q⁻¹ ^ (2 * n) * tra
 theorem ringMass2_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
     ringMass2 q n = qInt3 q * q⁻¹ ^ n + (-1) ^ n * q⁻¹ ^ (3 * n) := by
   have hs : (q + q⁻¹) ^ 2 ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact pow_ne_zero 2 (div_ne_zero h2 hq)
   unfold ringMass2 trace2
   rw [mul_div_assoc', mul_comm ((q + q⁻¹) ^ 2), mul_assoc, mul_div_assoc, mul_div_cancel_left₀ _ hs]
@@ -88,8 +95,7 @@ theorem ringMass2_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (n : ℕ) :
   simp only [inv_pow]
   have e2 : q ^ (2 * n) = q ^ n * q ^ n := by ring
   have e3 : q ^ (3 * n) = q ^ n * q ^ n * q ^ n := by ring
-  rw [e2, e3]
-  field_simp
+  rw [e2, e3] <;> field_simp <;> ring
 
 /-- **Hopf link (`n = 2`): the two-strand ring mass is the electron's `[4]/q³`.** -/
 theorem ringMass2_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
@@ -98,8 +104,8 @@ theorem ringMass2_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
   unfold qInt3 qInt4
   simp only [Ring.inverse_eq_inv]
   simp only [inv_pow]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹^2*(q^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- `m(1) = 3 + (−1)ⁿ`. -/
 theorem ringMass2_at_one (n : ℕ) :

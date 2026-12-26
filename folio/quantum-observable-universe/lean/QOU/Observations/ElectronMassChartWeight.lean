@@ -40,8 +40,15 @@ theorem q_mul_dTauE (q : R) (h4 : q ^ 4 + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     q * dTauE q = tauE q * wE q := by
   unfold dTauE tauE wE
   simp only [Ring.inverse_eq_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*q^5*(q ^ 2 + 1)⁻¹^2*(q^8*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - q^6*(q ^ 4
+      + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^4*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2
+      + 1)⁻¹^2 - q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2 + q^2 - (q ^ 4
+      + 1)⁻¹*(q ^ 2 + 1)⁻¹^2 + (q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - (q ^ 2
+      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (4*q^5*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹^2*(q^4
+      + 1)*(q^6*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹
+      + q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^2*(q ^ 2 + 1)⁻¹ - q^2 - (q ^ 4 + 1)⁻¹*(q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ h2)
 
 /-- **`w_e(1) = 3`**: the writhe. -/
 theorem wE_one [CharZero R] : wE (1 : R) = 3 := by
@@ -54,12 +61,17 @@ theorem wE_bar (q : R) (hq : q ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠
   have key : 4 * q⁻¹ ^ 2 * (q⁻¹ ^ 2 - 1) / ((q⁻¹ ^ 4 + 1) * (q⁻¹ ^ 2 + 1)) =
       -(4 * q ^ 2 * (q ^ 2 - 1) / ((q ^ 4 + 1) * (q ^ 2 + 1))) := by
     have e1 : 4 * q⁻¹ ^ 2 * (q⁻¹ ^ 2 - 1) = 4 * (1 - q ^ 2) / q ^ 4 := by
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (4*q⁻¹^2*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
     have e2 : (q⁻¹ ^ 4 + 1) * (q⁻¹ ^ 2 + 1) = (q ^ 4 + 1) * (q ^ 2 + 1) / q ^ 6 := by
-      field_simp; ring
+      rw [eq_div_iff (pow_ne_zero 6 hq)]
+      linear_combination ((q * q⁻¹) ^ 5 + (q * q⁻¹) ^ 4 + (q * q⁻¹) ^ 3 + (q * q⁻¹) ^ 2 + q * q⁻¹ + 1 +
+        q ^ 2 * ((q * q⁻¹) ^ 3 + (q * q⁻¹) ^ 2 + q * q⁻¹ + 1) + q ^ 4 * (q * q⁻¹ + 1)) *
+        mul_inv_cancel₀ hq
     rw [e1, e2, div_div_eq_mul_div]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-4*q^2*(q ^ 4 + 1)⁻¹*(q ^ 2 + 1)⁻¹*(q - 1)*(q + 1)*(q*q⁻¹
+        + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
   unfold wE
   rw [key]
   ring

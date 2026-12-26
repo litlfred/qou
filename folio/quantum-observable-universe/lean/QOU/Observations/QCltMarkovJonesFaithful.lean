@@ -35,7 +35,8 @@ protected theorem two_le_delta {q δ : K} (hq : 0 < q) (hδ : δ = q + q⁻¹) :
   have hmul : 2 * q ≤ q ^ 2 + 1 := by linarith
   have hdiv : 2 ≤ (q ^ 2 + 1) / q := (le_div_iff₀ hq).mpr hmul
   have heq : (q ^ 2 + 1) / q = q + q⁻¹ := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q) * (mul_inv_cancel₀ hq.ne')
   rwa [hδ, ← heq]
 
 protected theorem delta_ne_zero {q δ : K} (hq : 0 < q) (hδ : δ = q + q⁻¹) : δ ≠ 0 := by

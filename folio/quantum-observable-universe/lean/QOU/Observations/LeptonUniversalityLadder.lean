@@ -184,7 +184,8 @@ def ladderMass (q : R) (k : ℕ) : R :=
 theorem ladderMass_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
     ladderMass q k = qInt4 q / q ^ 3 * q⁻¹ ^ (6 * k) := by
   have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
     rw [this]; exact div_ne_zero h2 hq
   unfold ladderMass
   rw [trace_rho_ladder q hq, mul_zero, add_zero]
@@ -200,9 +201,7 @@ theorem ladderMass_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
   simp only [Ring.inverse_eq_inv]
   field_simp
   have : q ^ (6 * k) = (q⁻¹ ^ (6 * k))⁻¹ := by rw [inv_pow, inv_inv]
-  rw [this]
-  field_simp
-  ring
+  rw [this] <;> field_simp <;> ring
 
 /-- The electron row: `m(Δ) = [4]/q³`. -/
 theorem ladderMass_zero (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
