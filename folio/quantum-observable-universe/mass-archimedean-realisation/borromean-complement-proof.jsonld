@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borromean-complement",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borromean-complement",
+  "kind": "proof",
+  "title": "Proof that the complement of the Borromean rings is two regular ideal octahedra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement",
+    "papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
+  ],
+  "text": "borromean-complement-proof.md",
+  "provenance": "authored"
+}
