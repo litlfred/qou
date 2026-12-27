@@ -497,6 +497,11 @@
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Cuts an edge of a simplex at its midpoint and scales a simplex to the standard one, which divides by 2 and by the number of vertices."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Sphere.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 5)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. A sphere that bounds a polyhedral body is carried onto the boundary of a simplex by the cone extension of ConeExtension.lean, which divides by the gauge."
+  },
   "BraidKnotOctonion/Topology/PL/Schoenflies/Surgery.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
