@@ -56,14 +56,11 @@ ex 0T4O 3T2O 3T2O 3T2O 3T2O cusps 2: 0-8:0 1-2:0 3-15:1 4-11:0 5-12:2 6-7:0 9-14
 x0
 nT=3 nO=1 mode=1 nodes=21802765 labelled solutions=0
 x0
-cusp 0 [(1, 0.0, 'unrecognized'), (2, 1.01494161, 'contains neg'), (3, 2.44257492, 'all tetrahed'), (4, 3.08772655, 'all tetrahed'), (5, 3.4171419, 'all tetrahed'), (6, 3.60526645, 'all tetrahed'), (7, 3.72205736, 'all tetrahed')]
-cusp 1 [(1, 0.0, 'unrecognized'), (2, 1.01494161, 'contains neg'), (3, 2.44257492, 'all tetrahed'), (4, 3.08772655, 'all tetrahed'), (5, 3.4171419, 'all tetrahed'), (6, 3.60526645, 'all tetrahed'), (7, 3.72205736, 'all tetrahed')]
-V^n/n {1: 0, 2: 1.0149416064096535, 3: 2.4425749178059175, 4: 3.0877265522895487, 5: 3.417141896596571, 6: 3.60526644653211, 7: 3.72205735818079} limit 4vt 4.0597664256
-t 0.3 -4.2352e-22 0.0
-t 1 -1.2705e-21 2.1176e-22
-t 3 -4.2352e-22 -4.6322e-23
-c 1 gap at a contact 4.3368087e-19
-c 1.0055 gap at a contact 0.22198895
-c 2 gap at a contact 24.082439
-c 10 gap at a contact 51.414975
-c 1000000.0 gap at a contact 59.99991
+V with its axis: 4.0597664256 [m203(0,0)(0,0), 6^2_2(0,0)(0,0), L6a2(0,0)(0,0), otet04_00001(0,0)(0,0)]
+four regular ideal tetrahedra: 4.0597664256
+2 filled axis 1.0149416064  V^n over n 1.01494160641
+3 filled axis 2.4425749178  V^n over n 2.44257491781
+4 filled axis 3.08772655229  V^n over n 3.0877265523
+5 filled axis 3.41714189660  V^n over n 3.4171418966
+6 filled axis 3.60526644653  V^n over n 3.605266447
+7 filled axis 3.72205735818  V^n over n 3.722057358
