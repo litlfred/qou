@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-09-06T13:34:53Z
-updated_at: 2026-12-27T18:05:00Z
+updated_at: 2026-12-27T19:05:00Z
 ---
 
 ## What this takes over, and from whom
@@ -502,3 +502,7 @@ blocks — not trace-multiplicativity over them.
 ## 2026-12-27 — 13a sweep (qou-7sin)
 
 Stays completed: c3 at A=4 and the trace-multiplicativity Lean statement had no tracker. New tracker qou-cznf carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.
+
+## 2026-12-27T19:05:00Z — 13a sweep correction (qou-7sin)
+
+Correction: the earlier 13a note on this bean was wrong. Its residue is settled (c3(4He) = 1329/256 in this bean; the disjoint-block trace law is proved in DisjointBlockTraceLaw.lean). Tracker qou-cznf is scrapped. Stays completed with no open residue.

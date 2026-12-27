@@ -2,11 +2,11 @@
 # qou-zm8z
 $schema: bean/1.0.0
 title: 'W2b: the spanning decomposition H_{n+1} = H_n + H_n sigma_n H_n as a content-bearing 3b class (W2''s undelivered third deliverable)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T14:05:48Z
-updated_at: 2026-12-27T18:05:00Z
+updated_at: 2026-12-27T19:05:00Z
 ---
 
 ## Built 2026-08-26 — PR #5827
@@ -174,3 +174,7 @@ guard --selftest PASS; lean_freshness --selftest PASS.
 ## 2026-12-27 — 13a sweep (qou-7sin)
 
 Reopened to todo: its own 'Still NOT closed' section: spanning has one concrete instance (H2 in H3) only. AGENTS.md 13a: a bean whose subject is still open stays open. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.
+
+## 2026-12-27T19:05:00Z — 13a sweep correction (qou-7sin)
+
+Re-closed: my reopen was wrong. The spanning decomposition H_{n+1} = H_n + H_n g_n H_n is proved for every braided tower (`towerSpan_of_braided`, #7153) and instantiated on the genuine Iwahori-Hecke tower as `towerSpan_heckeColimit` (BraidKnotOctonion/HeckeColimitMarkovTrace.lean). The subject is closed.

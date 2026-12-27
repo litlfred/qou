@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: critical
 created_at: 2026-08-04T00:07:01Z
-updated_at: 2026-12-27T18:05:00Z
+updated_at: 2026-12-27T19:05:00Z
 parent: qou-8lxd
 ---
 
@@ -110,3 +110,7 @@ corpus's own definition of mass as a categorical trace); anything about colour.
 ## 2026-12-27 — 13a sweep (qou-7sin)
 
 Stays completed: question answered (N=2 is locked in, not derived); why the mass channel is N=2 had no tracker. New tracker qou-fq5p carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.
+
+## 2026-12-27T19:05:00Z — 13a sweep correction (qou-7sin)
+
+Correction: the earlier 13a note was wrong. This bean's last section answers it (N is the fibre's quantum dimension; Descartes fixes dim V = 2). Tracker qou-fq5p is scrapped. Stays completed.
