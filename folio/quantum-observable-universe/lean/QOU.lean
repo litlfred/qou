@@ -7867,6 +7867,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.GeneralPosition.VolumeBadVect
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.AxisStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.AxisTube
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.Conformal
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DeepHoroball
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DiagPow
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.FormBound
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.GlobalLog
@@ -7875,6 +7876,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.HoroTubeMargin
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealCone
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealCoord
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealHoroball
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealNbhds
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealSection
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealTube
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.NbhdSpace
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.NormalForm
