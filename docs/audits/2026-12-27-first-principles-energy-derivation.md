@@ -1154,6 +1154,24 @@ The quark crossing is X = colour × spin × isospin, with spin and isospin cross
 - *Not included:* the places of the quarks. Two touching nucleons sit on different corners, and then a swap also moves quarks. How much of the gain survives there is not known.
 - *Not derived:* the step from a weight to an energy, and therefore the size of the pull.
 
+### 5.46 Strand orders for nucleons on neighbouring corners
+
+By hand, with the numbers of `strand_orders_q.py`. One nucleon per corner, so touching nucleons sit on different corners x and y. *Assumed:* places are swapped plainly, without a power of q.
+
+- **If every quark stays on its own nucleon's corner, the strand-order sum gives no pull.** Swapping one or two quarks puts a quark of one nucleon on the other's corner. That state is orthogonal to the first one, so its term is 0. Only the term with no swap is left, and the value is 1 for every pair.
+- **If a quark is spread over neighbouring corners** with overlap s between a quark at x and one at y, a term with k swapped quarks carries s^(2k). For k = 1 and small s the gain is s² times:
+
+| q | Favoured pair | Other pair | Ratio |
+|---|---|---|---|
+| 1 | 0.111 | 0.111 | 1 |
+| 1.1 | 0.157 | 0.049 | 0.31 |
+| 1.3 | 0.262 | 0.005 | 0.02 |
+
+- The favoured pair is the deuteron when spin crosses with colour, and two neutrons when isospin does. The ratio at q = 1.1 and 1.3 agrees with the one-quark contact of the alpha and beta thread (0.3117 and 0.0178).
+- **So the separation is much stronger on neighbouring corners than at one place** (0.31 against 0.87 at q = 1.1). There is no pull without a spread of the quarks.
+- **Missing:** the overlap s. It is the same unknown as the strand step t and the cost D_c of §5.15. The step from weight to energy is missing too.
+- *Comparison with §5.17:* there the pull came from the energy of strand steps and had the ratio 0.325/0.436 = 0.75 at q = 1.1. The two mechanisms are different and should not be added without a derivation.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
