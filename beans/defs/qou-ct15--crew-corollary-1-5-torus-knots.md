@@ -2,7 +2,7 @@
 # qou-ct15
 $schema: bean/1.0.0
 title: 'Crew et al., Corollary 1.5: the Costin-Garoufalidis conjecture for torus knots'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -34,3 +34,4 @@ Plan, for every T(s,t) with 1 < s < t coprime (the source has T(2,2u+1) and T(3,
 ## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+- 2026-12-27. Pull request #20757 merged. The audit lists the claim as proved.
