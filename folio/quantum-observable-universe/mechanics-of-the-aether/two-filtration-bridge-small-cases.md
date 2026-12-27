@@ -22,7 +22,7 @@ conditional on two named hypotheses and does not give the depth values.
 
 **Self-conjugate $\lambda = (2, 2)$, $n = 4$ (figure-8 row)**
 
-The figure-8 knot $4_1$ is amphichiral, so $\mathrm{CS}(4_1) = 0 \pmod{\pi^2 \mathbb{Z}}$. Its volume is non-trivial: $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \in \mathcal{P}_2 / \mathcal{P}_1$. Pairing of $e_{(2, 2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ via Markov trace produces $\mathrm{Vol}(4_1) \neq 0$. This agrees with the predicted value $d_{\mathrm{II}}((2, 2)) = 2$.
+The figure-8 knot $4_1$ is amphichiral, and $\mathrm{CS}(4_1) = 0 \pmod{\pi^2 \mathbb{Z}}$ [by its ideal triangulation](#prop:figure-eight-chern-simons-zero). Its volume is non-trivial: $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \in \mathcal{P}_2 / \mathcal{P}_1$. Pairing of $e_{(2, 2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ via Markov trace produces $\mathrm{Vol}(4_1) \neq 0$. This agrees with the predicted value $d_{\mathrm{II}}((2, 2)) = 2$.
 
 **Chiral pair $(3) + (1, 1, 1)$, $n = 3$ (trefoil row)**
 
