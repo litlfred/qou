@@ -1,9 +1,9 @@
 | Layer | Status | Discharger |
 |---|---|---|
 | **Inclusion** $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$, all $n$ | **theorem** | regulator definition |
-| **Soft sharpness**, all $n$, Bring-natural $F$ | conjectural; at $n = 2$ the non-vanishing $D(z_K) \neq 0$ is classical, and its reading as the depth-2 regulator rests on the depth-2 identification | [Non-vanishing of the depth-2 Borel regulator for non-real shape parameters](#conj:b1-soft-sharpness-theorem) (Borel + Bloch–Wigner) |
-| **Strong sharpness, depth 2**, any $F$ | **conjecture**: the Bloch–Suslin and Borel steps are theorems, the archimedean step is open | [Depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#conj:depth-2-identification-bloch-suslin) (Bloch–Suslin) |
-| **figure-8 row** | trace evaluation: **theorem**; period class: **conditional** on the depth-2 identification | [The trace evaluation at the figure-8 row](#prop:b1-figure-8-row-theorem); [its depth reading](#rem:b1-figure-8-row-depth-reading) |
+| **Soft sharpness**, all $n$, Bring-natural $F$ | conjectural; at $n = 2$ the limit $D(z_K) \neq 0$ is a **theorem**, and its independence of the depth-one periods is open | [The depth-two limit at a non-real shape parameter is not zero](#prop:b1-soft-sharpness-theorem) |
+| **Strong sharpness, depth 2**, any $F$ | **theorem** for the classes modulo products: the primitive part is $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$; for the real periods open | [Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#prop:depth-2-identification-bloch-suslin) |
+| **figure-8 row** | trace evaluation and class: **theorem**; independence of the depth-one periods: open | [The trace evaluation at the figure-8 row](#prop:b1-figure-8-row-theorem); [its depth reading](#rem:b1-figure-8-row-depth-reading) |
 | **7 torus-knot rows** | **theorem** on the depth of the periods, from cited inputs | [Period depths at the torus-knot rows](#prop:b1-torus-knot-rows-theorem) (+ Kashaev–Tirkkonen) |
 | **Borromean row** | **theorem** | [The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings](#conj:b1-hyperbolic-rows-theorem) (+ van der Veen 2008) |
 | **Whitehead row** | **theorem** | [The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings](#conj:b1-hyperbolic-rows-theorem) (+ Murakami 2002) |

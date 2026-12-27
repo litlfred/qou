@@ -5,21 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
+  "@id": "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:depth-2-identification-bloch-suslin",
-  "kind": "conjecture",
-  "title": "Depth-2 identification of $G^{(2)}(\\mathcal{H}_q)$ with $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$ via Bloch--Suslin",
+  "label": "prop:depth-2-identification-bloch-suslin",
+  "kind": "proposition",
+  "title": "Dilogarithms modulo products and $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
+    "papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model"
   ],
   "cites": [
     "references/bloch2000",
-    "references/suslin1991",
-    "references/gangl2016-weight4"
+    "references/suslin1991"
   ],
   "tags": [
     "bloch-suslin",
@@ -28,7 +27,7 @@
     "keystone-discharge",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.Depth2IdentificationBlochSuslin.depth_2_identification",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin",
   "text": "depth-2-identification-bloch-suslin.md",
   "provenance": "authored"
 }
