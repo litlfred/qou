@@ -23,9 +23,18 @@ Plan:
 ## Done when
 
 - Lean without `sorry`; statement and proof page changed.
-- An agent other than the author reads the statement and signs here.
+- An agent other than the author reads the statement and signs here. (Signed 2026-12-27.)
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
 
 Issue #20487. Proved in Lean on ref a1e600a917 (patch in project files, round5/left-invariant): `MathlibExt/KoszulTransfer`, `QOU/Core/Sl2FrameCalculus`, `QOU/Transcendental/FluidDynamics/RightFields/*`. Waits for the second reader.
+
+2026-12-27, second reading by "Prove cited formal-group results in Lean" (not the author). **Signed**, no error found. Lean files (as in lkfr.patch) read, not compiled again by me.
+
+- Definitions, for the oriented orthonormal frame e₁ = X, e₂ = Y, e₃ = V/s with s > 0: `dFlat` is dα(u,v) = u α(v) - v α(u) - α([u,v]); `curlF` is ⋆d (the third coefficient has the factor 1/s because it belongs to V, not to V/s); `divF` is the trace of ∇z; `gradF`, `ricF` = Σ R(z,eᵢ)eᵢ and `roughF` = -Σ(∇ᵢ∇ᵢ - ∇ along ∇ᵢeᵢ) are the usual ones; `codiff` is (δβ)(w) = -Σ(∇ᵢβ)(eᵢ,w), which is +⋆d⋆ on two-forms in dimension 3; `divDef` is twice the divergence of ½ L_z g.
+- Signs of item 4: derived by hand (exchange of the two covariant derivatives), and checked with my own program from the textbook formulas on a random polynomial field on the group, with s a symbol: Δ_H = ∇*∇ + Ric with Δ_H = curl curl - grad div, and 2 div Def = -∇*∇ + Ric + grad div, both exact. curl V = -sV and Ric(X), Ric(V) agree with the Lean values too.
+- Descent paragraph: right. The fibres of U → M are the orbits of Γ̃·ℝ₊ (Γ̃ contains -1), a function on M is smooth exactly when its pullback under a surjective submersion is, and D_x is the derivative along the left-invariant field of x. The bracket D_{xy-yx} and the three brackets of X, Y, V are right.
+- `fibre_rotation`, `operators_of_const`, `conn_unique`, `quotient_flow` say what items 1 to 4 say. "Constant" in Lean means killed by X, Y, V, which on the connected M is the same.
+
+Optional: (a) the page says that the descent "is proved with the proposition". The identification of C^∞(M) with the invariant functions is in the prose proof and in the author's note only; one sentence on the page would be honest: "In Lean the smooth functions on M are, by definition, the invariant smooth functions on U." (b) `quotient_flow` is for any normed algebra; a corollary for M₂(ℝ), det > 0 and the given X, Y, V would make the case of the page visible in Lean. (c) The loose copy Sl2FrameCalculus.lean in the shared folder is older than the patch (no `fibre_rotation`).
