@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:quantum-universe-model</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:quantum-universe-model",
+  "kind": "definition",
+  "title": "Model of a Quantum Universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+  ],
+  "cites": [
+    "references/lawvere1963",
+    "references/lack2004",
+    "references/cooper-long1997",
+    "references/bigelow1999",
+    "references/milne2013"
+  ],
+  "tags": [
+    "category-theory",
+    "quantum",
+    "transcription-functor"
+  ],
+  "defines": [
+    "quantum-universe-model"
+  ],
+  "leanRef": "qou:QOU.Core.FunctorialModels.QUModel",
+  "text": "quantum-universe-model.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-quantum-universe-model/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:quantum-universe-model</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-quantum-universe-model</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe-model">en/quantum-observable-universe/#def:quantum-universe-model</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition I.1.20</span> <strong>Model of a Quantum Universe.</strong> Given a commutative counting ring <code class="language-math math-inline">R</code>, a <strong><dfn class="defterm" id="term-quantum-universe-model">model of a quantum universe</dfn></strong> over <code class="language-math math-inline">R</code> is a triple <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> equipping a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> <code class="language-math math-inline">(\mathbf{C}, A)</code> with a strong monoidal <strong>transcription functor</strong> (<span class="cite" data-keys="lawvere1963">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1963/">Lawvere 1963</a>]</span>, <span class="cite" data-keys="lack2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lack2004/">Lack 2004</a>]</span>)</p>
+<pre><code class="language-math math-display">  \tau \colon \mathbf{C} \xrightarrow{\ \tau_{\mathcal{D}}\ } \mathcal{D}_R \xrightarrow{\ F\ } R\text{-}\mathbf{Mod}</code></pre>
+<p>factoring through an <code class="language-math math-inline">R</code>-linear balanced braided monoidal category <code class="language-math math-inline">\mathcal{D}_R</code> equipped with a faithful <code class="language-math math-inline">R</code>-linear strong monoidal fibre functor <code class="language-math math-inline">F \colon \mathcal{D}_R \to R\text{-}\mathbf{Mod}</code>, such that on the transcribed target <code class="language-math math-inline">\mathcal{D}_R</code>:</p>
+<ol>
+<li><strong>(Unit simplicity)</strong> Scalar multiplication identifies the counting ring with the transcribed vacuum endomorphisms: <code class="language-math math-inline">R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathcal{D}_R}(\mathbf{1}_R)</code>, <code class="language-math math-inline">r \mapsto r \cdot \mathrm{id}_{\mathbf{1}_R}</code>.</li>
+<li><strong>(Universal first-order calculus)</strong> The transcribed multiplication <code class="language-math math-inline">\tau_{\mathcal{D}}(\mu) \colon \tau_{\mathcal{D}}(A) \otimes \tau_{\mathcal{D}}(A) \to \tau_{\mathcal{D}}(A)</code> admits a kernel <code class="language-math math-inline">\Omega^1(\tau_{\mathcal{D}} A) = \ker \tau_{\mathcal{D}}(\mu)</code> in <code class="language-math math-inline">\mathcal{D}_R</code>.</li>
+<li><strong>(Causal chirality descent)</strong> The transcribed vacuum endomorphisms <code class="language-math math-inline">\mathrm{End}_{\mathcal{D}_R}(\mathbf{1}_a)</code> form a presheaf of commutative rings on the causal prefixes of axiom (4) of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> whose underlying monoid presheaf is the image of axiom (4), and whose restrictions send the loop value <code class="language-math math-inline">\delta_b</code> to <code class="language-math math-inline">\delta_a</code>; and chirality roots glue: if <code class="language-math math-inline">u_a</code> and <code class="language-math math-inline">u_b</code> solve <code class="language-math math-inline">u^2 + \delta u + 1 = 0</code> and agree on <code class="language-math math-inline">a \wedge b</code>, there is exactly one root on <code class="language-math math-inline">a \vee b</code> restricting to both. Each root is a unit of axiom (4) whose inverse is its partner root <code class="language-math math-inline">-u - \delta</code> (<a href="../../../../../en/quantum-observable-universe/#prop:chirality-pullback">chirality pullback</a>), so this condition refines axiom (4) to the <code class="language-math math-inline">\mathbb Z/2</code>-torsor of roots, the étale double cover <code class="language-math math-inline">\mathrm{Spec}\, R[q]/(q^2 + \delta q + 1)</code> where <code class="language-math math-inline">\delta^2 - 4</code> is a unit; it is the descent property of that torsor (<span class="cite" data-keys="milne2013">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milne2013/">Milne 2013</a>]</span>), and ring gluing implies it (<a href="../../../../../en/quantum-observable-universe/#prop:causal-chirality-sheaf">causal chirality sheaf</a>).</li>
+</ol>
+<p>Rigidity and inner-product structures are not required here. Duals for arbitrary objects are imposed in <a href="../../../../../en/quantum-observable-universe/#chap:qou">Quantum Observable Universes</a>, on models of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>, where they carry antiparticles and allow braid strands to close into links, and positive-definite unitarity emerges there as a theorem rather than an axiom.</p>
+<p><strong>On the transcription functor and its observable quotient.</strong> Global faithfulness of <code class="language-math math-inline">\tau</code> on raw <code class="language-math math-inline">\mathbf{C}</code> is not assumed: any strong monoidal functor <code class="language-math math-inline">\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}</code> factors canonically as <code class="language-math math-inline">\mathbf{C} \twoheadrightarrow \mathbf{C}_\tau \hookrightarrow R\text{-}\mathbf{Mod}</code> through its faithful <strong>observable quotient</strong> <code class="language-math math-inline">\mathbf{C}_\tau</code> modulo <code class="language-math math-inline">\ker \tau</code>, accommodating unfaithful finite-rank braid representations at four or more strands (<span class="cite" data-keys="cooper-long1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cooper-long1997/">Cooper and Long 1997</a>]</span>, <span class="cite" data-keys="bigelow1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bigelow1999/">Bigelow 1999</a>]</span>). Moreover, <code class="language-math math-inline">\tau</code> is strong monoidal rather than braided into <code class="language-math math-inline">(R\text{-}\mathbf{Mod}, \mathrm{flip})</code>: because <code class="language-math math-inline">R\text{-}\mathbf{Mod}</code> carries only the symmetric flip, the non-trivial braiding of <code class="language-math math-inline">\mathbf{C}</code> survives on the transcribed algebra <code class="language-math math-inline">\tau(A)</code> and on the endomorphism algebras <code class="language-math math-inline">\mathrm{End}_R(\tau(X^{\otimes n}))</code>.</p>
+<p><strong>On the counting ring.</strong> A model <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> requires of <code class="language-math math-inline">R</code> only that it be a commutative ring, with no field assumption and no distinguished parameter carried as primitive data. Along any ring homomorphism <code class="language-math math-inline">\varphi \colon R \to S</code>, scalar extension defines specialization morphisms <code class="language-math math-inline">(R, \tau) \to (S, \tau')</code> between models.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universe-model.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/quantum-universe-model.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:quantum-universe-model</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Model of a Quantum Universe</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-universe</dd>
+<dt>cites</dt><dd><ul><li>references/lawvere1963</li><li>references/lack2004</li><li>references/cooper-long1997</li><li>references/bigelow1999</li><li>references/milne2013</li></ul></dd>
+<dt>tags</dt><dd><ul><li>category-theory</li><li>quantum</li><li>transcription-functor</li></ul></dd>
+<dt>defines</dt><dd>quantum-universe-model</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.FunctorialModels.QUModel</dd>
+<dt>text</dt><dd>quantum-universe-model.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

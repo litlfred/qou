@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-quantum-brings-surface.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/categorical-wick-rotation",
+    "sha": "91eee7efac499397c523d8c54083ffc00a8fec61",
+    "pr": "claude/categorical-wick-rotation",
+    "run": "52035904334"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-quantum-brings-surface",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-quantum-brings-surface",
+      "path": "simulators/quantum_brings_surface.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
