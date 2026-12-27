@@ -6,5 +6,5 @@ export default definition({
   tags: ["kaon", "meson", "hopf-link", "strange"],
   defines: ["kaon"],
   lean: { ref: "qou:QOU.StandardModel.Particles.kaonPlus", validation: "not_checked" },
-  uses: ["def:pion", "def:strange-quark"],
+  uses: ["def:categorical-meson", "def:pion", "def:strange-quark", "def:antiparticle"],
 });

@@ -202385,5 +202385,381 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3420",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass.",
+    "decides": "Define W as the charge-changing triplet, keeping σ₀⁴ for its mass?",
+    "statement": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass. Merging was approved by a second tap on 2026-12-27. No prediction changes.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:w-definition-thread",
+        "name": "Find the right definition of W thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Triplet, and σ₀⁴ for mass",
+        "chosen": true
+      },
+      {
+        "label": "Triplet only",
+        "chosen": false
+      },
+      {
+        "label": "Keep σ₀⁴ only",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2399",
+        "quote": "Triplet, and σ₀⁴ for mass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBp3BVAsMhi7ETbrGFW1tgQ"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2399",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "w-definition-thread",
+          "displayName": "Find the right definition of W thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3391",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "What a generation does to a quark strand is left as a missing postulate.",
+    "decides": "Choose how a quark's generation acts on its strand?",
+    "statement": "What a generation does to a quark strand is left as a missing postulate: no rule is chosen, and no term that separates the kaon from the pion is added by hand.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Leave it as a missing postulate",
+        "chosen": true
+      },
+      {
+        "label": "A factor on the strand",
+        "chosen": false
+      },
+      {
+        "label": "A different object on the strand",
+        "chosen": false
+      },
+      {
+        "label": "A different braid word",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2418",
+        "quote": "Leave it as a missing postulate"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDdGM6EXT6x3N391r5or1V4"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "What a generation does to a quark strand is left as a missing postulate.",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2418",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3392",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The generations of quarks are read as full twists, as for leptons.",
+    "decides": "Which level did you mean for the generations?",
+    "statement": "The generations of quarks are read as full twists, as for leptons (N5). The answer sets what is studied next and adopts nothing.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Full twists, as for leptons",
+        "chosen": true
+      },
+      {
+        "label": "Strands in the braid tower",
+        "chosen": false
+      },
+      {
+        "label": "Differentials in the brane tower",
+        "chosen": false
+      },
+      {
+        "label": "None: test strand colours",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2419",
+        "quote": "Full twists, as for leptons"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJL3wyS8SNqbwXTuKgXpLs5"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The generations of quarks are read as full twists, as for leptons.",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2419",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3393",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "A meson is a quark strand and an antiquark strand in the colour singlet; σ₀² is only its mass word.",
+    "decides": "Define the pion and kaon as colourless quark pairs?",
+    "statement": "A meson is a quark strand and an antiquark strand in the colour singlet. The pions are the mesons of generation 1 in the isospin triplet, and K⁺ is an up quark and an anti-strange quark. σ₀^{±2} is kept only as the mass word. A draft pull request is opened; merging needs its own answer. No number changes.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Quark pair, σ₀² for mass",
+        "chosen": true
+      },
+      {
+        "label": "Same, in the flavour octet",
+        "chosen": false
+      },
+      {
+        "label": "Keep σ₀² as the definition",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2420",
+        "quote": "Quark pair, σ₀² for mass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgS6MLpCHbqtW9voK1wuSH9e"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "A meson is a quark strand and an antiquark strand in the colour singlet; σ₀² is only its mass word.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2420",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]

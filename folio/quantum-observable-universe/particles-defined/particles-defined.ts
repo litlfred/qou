@@ -147,6 +147,8 @@ export default chapter({
       label: "sec:particles-defined-weak-higgs",
       blocks: [
         "pd-weak-bosons-guide",
+        "weak-triplet-vertex",
+        "weak-triplet-vertex-proof",
         "w-boson",
         "z-boson",
         "pd-higgs-guide",
@@ -168,6 +170,8 @@ export default chapter({
         "annular-particle-label",
         "pion",
         "kaon",
+        "meson-pair-state",
+        "meson-pair-state-proof",
         "pd-baryons-guide",
         "borromean-baryon",
         "categorical-proton",
