@@ -2,6 +2,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnCoeff
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftEventually
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnForm.ExistsHalf
 
 /-!
 # The 2-form near a curve is a function of the point
@@ -16,12 +17,6 @@ namespace QOU.HyperbolicVolume.Neumann
 open Filter Topology Set
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm QOU.Core.SphereForm
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
-
-theorem exists_half (w : ℂ) : ∃ u : Circle, (u : ℂ) ^ 2 * ‖w‖ = w := by
-  refine ⟨Circle.exp (Complex.arg w / 2), ?_⟩
-  rw [Circle.coe_exp, ← Complex.exp_nat_mul, mul_comm]
-  refine Eq.trans ?_ (Complex.norm_mul_exp_arg_mul_I w)
-  congr 2; push_cast; ring
 
 /-- **The 2-form near a curve.** The section `t` is the smooth frame `b`, turned by half the angle around the first axis; `τ` is smooth. -/
 theorem exists_turnForm {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd : ∀ t, ψ (-t) = -ψ t) {k : SL2C} (hk : IsUnitary k) {O : Set (Fin 3 → ℝ)}

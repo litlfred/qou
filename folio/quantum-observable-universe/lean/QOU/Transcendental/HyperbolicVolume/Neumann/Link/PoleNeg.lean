@@ -1,4 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleChart
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleNeg.DivNegField
 
 /-!
 # The negative of a field with a pole
@@ -11,9 +12,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open MeasureTheory Set Filter Topology
-
-theorem div_neg_field (V : (Fin 3 → ℝ) → Fin 3 → ℂ) (y : Fin 3 → ℝ) : div (fun q i => -V q i) y = -div V y := by
-  simp only [div, fderiv_fun_neg, ContinuousLinearMap.neg_apply, Finset.sum_neg_distrib]
 
 /-- The negative field has the negative residue. -/
 theorem PoleChart.neg {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {Λ : Set (Fin 3 → ℝ)} {c : ℝ → Fin 3 → ℝ} {ρ : ℝ → ℂ} {x₀ : ℝ} (P : PoleChart W Λ c ρ x₀) :

@@ -2,6 +2,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisIntegrable
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.CylinderIntegral.DerivCutoffEqZero
 
 /-!
 # An integral in cylindrical coordinates
@@ -17,27 +18,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open MeasureTheory Set Filter Topology Function
-
-/-- A smooth function that is `0` for `s ≤ 1` and `1` for `s ≥ 2`. -/
-noncomputable def cutoff (s : ℝ) : ℝ := Real.smoothTransition (s - 1)
-
-theorem contDiff_cutoff : ContDiff ℝ 2 cutoff := (Real.smoothTransition.contDiff (n := 2)).comp (contDiff_id.sub contDiff_const)
-
-theorem cutoff_of_le {s : ℝ} (h : s ≤ 1) : cutoff s = 0 := Real.smoothTransition.zero_of_nonpos (by linarith)
-
-theorem cutoff_of_ge {s : ℝ} (h : 2 ≤ s) : cutoff s = 1 := Real.smoothTransition.one_of_one_le (by linarith)
-
-theorem deriv_cutoff_nonneg (s : ℝ) : 0 ≤ deriv cutoff s :=
-  (Real.smoothTransition.monotone.comp fun _ _ h => sub_le_sub_right h 1).deriv_nonneg
-
-theorem continuous_deriv_cutoff : Continuous (deriv cutoff) := contDiff_cutoff.continuous_deriv (by norm_num)
-
-theorem deriv_cutoff_eq_zero {s : ℝ} (h : s < 1 ∨ 2 < s) : deriv cutoff s = 0 := by
-  rcases h with h | h
-  · have : cutoff =ᶠ[𝓝 s] fun _ => 0 := by filter_upwards [Iio_mem_nhds h] with t ht using cutoff_of_le (le_of_lt ht)
-    rw [this.deriv_eq, deriv_const]
-  · have : cutoff =ᶠ[𝓝 s] fun _ => 1 := by filter_upwards [Ioi_mem_nhds h] with t ht using cutoff_of_ge (le_of_lt ht)
-    rw [this.deriv_eq, deriv_const]
 
 /-- The angle around the first axis. -/
 noncomputable def axisArg (y : Fin 3 → ℝ) : ℝ := Complex.arg ⟨y 1, y 2⟩

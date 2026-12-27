@@ -2,6 +2,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.CylinderIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.IntegralDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinThreeApply
 import Mathlib.MeasureTheory.Function.Jacobian
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisResidue.IntegralAxisScale
 
 /-!
 # The divergence theorem for a vector field with a pole along an axis
@@ -22,42 +23,6 @@ namespace QOU.HyperbolicVolume.Neumann
 
 open MeasureTheory Set Filter Topology Function
 open QOU.Archimedean.HyperbolicManifoldVolume
-
-theorem ae_axisSq_ne : ∀ᵐ y : Fin 3 → ℝ, axisSq y ≠ 0 := by
-  filter_upwards [Measure.ae_eval_ne (μ := fun _ : Fin 3 => (volume : Measure ℝ)) 1 0] with y hy h
-  exact hy (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm (by rw [axisSq] at h; nlinarith [sq_nonneg (y 2)]) (sq_nonneg _)))
-
-/-- The scaling of the two coordinates transverse to the axis. -/
-noncomputable def axisScale (ε : ℝ) : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
-  ContinuousLinearMap.pi ![ContinuousLinearMap.proj 0, ε • ContinuousLinearMap.proj 1, ε • ContinuousLinearMap.proj 2]
-
-theorem axisScale_apply (ε : ℝ) (y : Fin 3 → ℝ) : axisScale ε y = ![y 0, ε * y 1, ε * y 2] := by
-  funext i; fin_cases i <;> rfl
-
-theorem axisSq_scale (ε : ℝ) (y : Fin 3 → ℝ) : axisSq (axisScale ε y) = ε ^ 2 * axisSq y := by
-  rw [axisScale_apply]; simp [axisSq]; ring
-
-theorem integral_axisScale {ε : ℝ} (hε : 0 < ε) (F : (Fin 3 → ℝ) → ℂ) :
-    ∫ y, F y = ∫ y, ((ε ^ 2 : ℝ) : ℂ) * F (axisScale ε y) := by
-  have hdet : (axisScale ε).det = ε ^ 2 := by
-    rw [det_fin_three_apply]
-    simp [axisScale_apply]; ring
-  have hinj : Injective (axisScale ε) := fun y z h => by
-    rw [axisScale_apply, axisScale_apply] at h
-    have h0 := congrFun h 0
-    have h1 := congrFun h 1
-    have h2 := congrFun h 2
-    simp [hε.ne'] at h0 h1 h2
-    funext i; fin_cases i <;> assumption
-  have hsurj : axisScale ε '' univ = univ := eq_univ_of_forall fun y => ⟨![y 0, ε⁻¹ * y 1, ε⁻¹ * y 2], trivial, by
-    rw [axisScale_apply]; funext i; fin_cases i <;> simp [hε.ne']⟩
-  have := integral_image_eq_integral_abs_det_fderiv_smul (μ := volume) MeasurableSet.univ
-    (fun x _ => (axisScale ε).hasFDerivAt.hasFDerivWithinAt) hinj.injOn F
-  rw [hsurj, setIntegral_univ, setIntegral_univ] at this
-  rw [this]
-  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-  show |(axisScale ε).det| • F (axisScale ε y) = _
-  rw [hdet, abs_of_pos (by positivity), Complex.real_smul]
 
 /-- **The divergence theorem with a pole along the axis.** -/
 theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (hV : ∀ i, ContDiffOn ℝ 1 (fun q => V q i) {y | axisSq y ≠ 0})

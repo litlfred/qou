@@ -4,6 +4,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.InvariantBump
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.Motion.ContDiffAtMotionEntry
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.Motion.ContDiffAtConj
 
 /-!
 # A small motion of `ℍ³/Γ` in a ball
@@ -23,20 +25,6 @@ open QOU.Core.SlTwoEntries
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
-
-/-- The matrix of the motion near `p`, where `u x` is the image of a smooth map `x ↦ g x`. -/
-theorem contDiffAt_motion_entry (k : SL2C) {u g : (Fin 3 → ℝ) → Fin 3 → ℝ} {p : Fin 3 → ℝ} (hu : ContDiffAt ℝ 2 u p) (hg : ContDiffAt ℝ 2 g p)
-    (hup : u p ∈ upperHalfSpace) (hgp : g p ∈ upperHalfSpace) (i j : Fin 2) :
-    ContDiffAt ℝ 2 (fun x => (k⁻¹ * (pointFrame (u x) * (pointFrame (g x))⁻¹) * k) i j) p := by
-  have c2 : ∀ i k, ContDiffAt ℝ 2 (fun x => pointFrame (g x) i k) p := fun i k =>
-    ContDiffAt.comp (g := fun x => pointFrame x i k) p (contDiffAt_pointFrame hgp i k) hg
-  have c3 : ∀ i k, ContDiffAt ℝ 2 (fun x => pointFrame (u x) i k) p := fun i k =>
-    ContDiffAt.comp (g := fun x => pointFrame x i k) p (contDiffAt_pointFrame hup i k) hu
-  have c4 : ∀ i k, ContDiffAt ℝ 2 (fun x => (pointFrame (u x) * (pointFrame (g x))⁻¹) i k) p := contDiffAt_mul_entry c3 (contDiffAt_inv_entry c2)
-  have c0 : ∀ (l : SL2C) (i j : Fin 2), ContDiffAt ℝ 2 (fun _ : Fin 3 → ℝ => l i j) p := fun _ _ _ => contDiffAt_const
-  have c5 : ∀ i j, ContDiffAt ℝ 2 (fun x => (k⁻¹ * (pointFrame (u x) * (pointFrame (g x))⁻¹)) i j) p :=
-    contDiffAt_mul_entry (f := fun _ => k⁻¹) (c0 k⁻¹) c4
-  exact contDiffAt_mul_entry (g := fun _ => k) c5 (c0 k) i j
 
 /-- **A small motion of `ℍ³/Γ` in a ball.** -/
 theorem exists_motion {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume) {q : Fin 3 → ℝ} {r ρ : ℝ}
@@ -114,19 +102,8 @@ theorem exists_motion {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → �
   have hGs : ∀ p ∈ upperHalfSpace, ContDiffAt ℝ 2 G p ∧ 0 < (fderiv ℝ G p).det := fun p hp => by
     rcases hcase p hp with ⟨γ, hγ, h1⟩ | ⟨-, h1⟩
     · have e : G =ᶠ[𝓝 p] fun x => γ⁻¹ • F (γ • x) := h1.mono fun x hx => hG γ x hx
-      have c1 := contDiffAt_smul γ hp
-      have c2 : ContDiffAt ℝ 2 F (γ • p) := hFs.contDiffAt
-      have hU := hB (hFB _ hγ)
-      have c3 := contDiffAt_smul γ⁻¹ hU
-      have c4 : ContDiffAt ℝ 2 (fun x => F (γ • x)) p := c2.comp p c1
-      refine ⟨(ContDiffAt.comp (g := fun x => γ⁻¹ • x) p c3 c4).congr_of_eventuallyEq e, ?_⟩
-      have d1 : fderiv ℝ (fun x => F (γ • x)) p = (fderiv ℝ F (γ • p)).comp (fderiv ℝ (fun x => γ • x) p) :=
-        fderiv_comp p (c2.differentiableAt (by norm_num)) (c1.differentiableAt (by norm_num))
-      have d2 : fderiv ℝ (fun x => γ⁻¹ • F (γ • x)) p = (fderiv ℝ (fun x => γ⁻¹ • x) (F (γ • p))).comp (fderiv ℝ (fun x => F (γ • x)) p) :=
-        fderiv_comp (g := fun x => γ⁻¹ • x) p (c3.differentiableAt (by norm_num)) (c4.differentiableAt (by norm_num))
-      have hm : ∀ L M : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), (L.comp M).det = L.det * M.det := fun L M => LinearMap.det_comp _ _
-      rw [e.fderiv_eq, d2, d1, hm, hm]
-      exact mul_pos (det_fderiv_smul_pos (γ⁻¹ : Γ) hU) (mul_pos (hFd _) (det_fderiv_smul_pos γ hp))
+      obtain ⟨c1, c2⟩ := contDiffAt_conj γ hp hFs.contDiffAt (hB (hFB _ hγ)) (hFd _)
+      exact ⟨c1.congr_of_eventuallyEq e, by rwa [e.fderiv_eq]⟩
     · have e : G =ᶠ[𝓝 p] fun x => x := h1.mono fun x hx => g3 x hx
       refine ⟨contDiffAt_id.congr_of_eventuallyEq e, ?_⟩
       rw [e.fderiv_eq, fderiv_id']

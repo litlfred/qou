@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.Pi
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisIntegrable.InvAxisLe
 
 /-!
 # The inverse of the distance to an axis of `ℝ³` is locally integrable
@@ -12,23 +13,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open MeasureTheory Set
-
-/-- The square of the distance to the first axis. -/
-def axisSq (y : Fin 3 → ℝ) : ℝ := y 1 ^ 2 + y 2 ^ 2
-
-theorem axisSq_nonneg (y : Fin 3 → ℝ) : 0 ≤ axisSq y := add_nonneg (sq_nonneg _) (sq_nonneg _)
-
-theorem continuous_axisSq : Continuous axisSq := ((continuous_apply 1).pow 2).add ((continuous_apply 2).pow 2)
-
-/-- `1/ρ ≤ |y₁|^(-1/2) |y₂|^(-1/2)`. -/
-theorem inv_axis_le {y : Fin 3 → ℝ} (h1 : y 1 ≠ 0) (h2 : y 2 ≠ 0) :
-    (Real.sqrt (axisSq y))⁻¹ ≤ |y 1| ^ (-(1 / 2) : ℝ) * |y 2| ^ (-(1 / 2) : ℝ) := by
-  have a1 := abs_pos.2 h1
-  have a2 := abs_pos.2 h2
-  rw [← Real.mul_rpow a1.le a2.le, Real.rpow_neg (by positivity), ← Real.sqrt_eq_rpow]
-  refine inv_anti₀ (Real.sqrt_pos.2 (by positivity)) (Real.sqrt_le_sqrt ?_)
-  rw [axisSq, ← sq_abs (y 1), ← sq_abs (y 2)]
-  nlinarith [sq_nonneg (|y 1| - |y 2|)]
 
 /-- **The inverse of the distance to the axis is integrable over a cube.** -/
 theorem integrableOn_inv_axis (M : ℝ) :

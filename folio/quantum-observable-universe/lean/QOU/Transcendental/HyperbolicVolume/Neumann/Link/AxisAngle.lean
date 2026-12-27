@@ -1,6 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisIntegrable
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.ImDivAxisCoord
 
 /-!
 # A smooth choice of half of the angle around an axis
@@ -16,28 +17,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open Set Filter Topology
-
-/-- The derivative of the angle around the first axis. -/
-noncomputable def angleForm (y : Fin 3 → ℝ) : Fin 3 → ℝ := ![0, -y 2 / axisSq y, y 1 / axisSq y]
-
-/-- The transverse coordinate. -/
-noncomputable def axisCoord : (Fin 3 → ℝ) →L[ℝ] ℂ :=
-  Complex.ofRealCLM.comp (ContinuousLinearMap.proj 1) + Complex.I • Complex.ofRealCLM.comp (ContinuousLinearMap.proj 2)
-
-theorem axisCoord_apply (y : Fin 3 → ℝ) : axisCoord y = y 1 + Complex.I * y 2 := rfl
-
-theorem norm_axisCoord (y : Fin 3 → ℝ) : ‖axisCoord y‖ = √(axisSq y) := by
-  rw [axisCoord_apply, Complex.norm_def, Complex.normSq_apply]
-  congr 1; simp [axisSq]; ring
-
-theorem axisCoord_ne {y : Fin 3 → ℝ} (h : axisSq y ≠ 0) : axisCoord y ≠ 0 :=
-  norm_pos_iff.1 (by rw [norm_axisCoord]; exact Real.sqrt_pos.2 ((axisSq_nonneg y).lt_of_ne' h))
-
-theorem im_div_axisCoord {y : Fin 3 → ℝ} (k : Fin 3) : (axisCoord (Pi.single k 1) / axisCoord y).im = angleForm y k := by
-  have h1 : Complex.normSq (axisCoord y) = axisSq y := by
-    rw [axisCoord_apply, Complex.normSq_apply]; simp [axisSq]; ring
-  rw [Complex.div_im, h1, axisCoord_apply, axisCoord_apply]
-  fin_cases k <;> simp [angleForm]; ring
 
 /-- **A smooth half of the angle.** -/
 theorem exists_halfAngle {y₀ : Fin 3 → ℝ} (h0 : axisSq y₀ ≠ 0) {e₀ : Circle} (he : (e₀ : ℂ) ^ 2 * ‖axisCoord y₀‖ = axisCoord y₀) :

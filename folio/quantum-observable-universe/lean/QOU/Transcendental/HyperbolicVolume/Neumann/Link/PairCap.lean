@@ -1,6 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PathAlong
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleFieldSwap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PairCap.TurnSectionEventuallyNearLink
 
 /-!
 # The part of the manifold where the difference of two sections is close to a regular value
@@ -19,104 +20,8 @@ open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume Q
 attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C}
-
-/-- The first coordinate of a unitary element is less than `1`, except for `±1`. -/
-theorem IsUnitary.abs_quat_lt {g : SL2C} (h : IsUnitary g) (h1 : ¬ SameFrame g 1) : |quat g 0| < 1 := by
-  have h2 := h.dot_quat
-  simp only [dot] at h2
-  by_contra hc
-  have h3 : 1 ≤ quat g 0 ^ 2 := by rw [← sq_abs]; exact one_le_pow₀ (not_lt.1 hc)
-  have h4 : quat g 1 = 0 ∧ quat g 2 = 0 ∧ quat g 3 = 0 := by
-    refine ⟨?_, ?_, ?_⟩ <;> refine pow_eq_zero_iff (two_ne_zero) |>.1 ?_ <;>
-      nlinarith [sq_nonneg (quat g 1), sq_nonneg (quat g 2), sq_nonneg (quat g 3)]
-  have h5 : quat g 0 ^ 2 = 1 := by rw [h4.1, h4.2.1, h4.2.2] at h2; linear_combination h2
-  have h6 : ∀ {g : SL2C}, IsUnitary g → quat g 0 = 1 → quat g 1 = 0 → quat g 2 = 0 → quat g 3 = 0 → g = 1 := fun {g} hg a b c d =>
-    hg.ext_quat IsUnitary.one (by rw [quat_one]; funext i; fin_cases i <;> [exact a; exact b; exact c; exact d])
-  rcases sq_eq_sq_iff_eq_or_eq_neg.1 (h5.trans (one_pow 2).symm) with h7 | h7
-  · exact h1 (Or.inl (h6 h h7 h4.1 h4.2.1 h4.2.2))
-  · refine h1 (Or.inr ?_)
-    rw [← neg_neg g]
-    exact congrArg _ (h6 h.neg (by simp [quat_neg, h7]) (by simp [quat_neg, h4.1]) (by simp [quat_neg, h4.2.1]) (by simp [quat_neg, h4.2.2]))
-
-theorem IsUnitary.norm_sq {g : SL2C} (h : IsUnitary g) : ‖g 0 0‖ ^ 2 + ‖g 0 1‖ ^ 2 = 1 := by
-  have h2 := h.dot_quat
-  have e : dot (quat g) (quat g) = (g 0 0).re * (g 0 0).re + (g 0 0).im * (g 0 0).im + (g 0 1).re * (g 0 1).re + (g 0 1).im * (g 0 1).im := rfl
-  rw [e] at h2
-  rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.normSq_apply]
-  linear_combination h2
-
-theorem quat_inv_mul {k w : SL2C} (hk : IsUnitary k) (hw : IsUnitary w) : quat (k⁻¹ * w⁻¹) 0 = quat (k * w) 0 := by
-  have h1 := (quat_conj hk (hk.mul hw).inv).1
-  have h2 := hk.dot_quat
-  simp only [dot] at h2
-  rw [show k⁻¹ * ((k * w)⁻¹ * k) = k⁻¹ * w⁻¹ by group] at h1
-  rw [h1]
-  have h3 : quat (k * w)⁻¹ 0 = quat (k * w) 0 := by
-    show ((k * w)⁻¹ 0 0).re = _
-    rw [(inv_entries (k * w)).1, (hk.mul hw).2]; simp [quat]
-  rw [h3]; linear_combination quat (k * w) 0 * h2
-
-/-- A periodic path in the rotation group that avoids the torus of rotations stays away from it. -/
-theorem eventually_norm_lt {G : ℝ → SL2C} (hG : ∀ a b, ContDiff ℝ 2 fun x => G x a b) (hu : ∀ x, IsUnitary (G x))
-    (hp : ∀ x, SameFrame (G (x + 1)) (G x)) {k : SL2C} (hk : IsUnitary k) (h0 : ∀ x, (k * G x) 0 1 ≠ 0) :
-    ∀ᶠ t in 𝓝[<] (1 : ℝ), ∀ x, ‖(k * G x) 0 0‖ < t := by
-  have hc : Continuous fun x => ‖(k * G x) 0 0‖ := (contDiff_mul_left k hG 0 0).continuous.norm
-  obtain ⟨y, -, hy⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.2 (zero_le_one (α := ℝ))) hc.continuousOn
-  have h1 : ‖(k * G y) 0 0‖ < 1 := by
-    have h2 := (hk.mul (hu y)).norm_sq
-    have h3 : 0 < ‖(k * G y) 0 1‖ := norm_pos_iff.2 (h0 y)
-    nlinarith [norm_nonneg ((k * G y) 0 0)]
-  have hper : Function.Periodic (fun x => ‖(k * G x) 0 0‖) 1 := fun x => by
-    rcases (hp x).mul_left k with e | e
-    · simp only [e]
-    · simp only [e]; rw [show (-(k * G x)) 0 0 = -((k * G x) 0 0) by simp, norm_neg]
-  filter_upwards [Ioo_mem_nhdsLT h1] with t ht x
-  obtain ⟨z, hz, e⟩ := hper.exists_mem_Ico₀ one_pos x
-  exact (e.trans_le (hy ⟨hz.1, hz.2.le⟩)).trans_lt ht.1
-
 variable (S S' : TurnSection Γ)
-
-/-- The path of the curve `j` that compares it with the other section. -/
-structure TurnSection.IsPath (j : Fin S.r) (G : ℝ → SL2C) : Prop where
-  smooth : ∀ a b, ContDiff ℝ 2 fun x => G x a b
-  same : ∀ x, SameFrame (G x) ((S'.s (S.E j x • origin))⁻¹ * S.E j x)
-  unitary : ∀ x, IsUnitary (G x)
-  periodic : ∀ x, SameFrame (G (x + 1)) (G x)
-
 variable {S S'}
-
-theorem TurnSection.unitary_diff {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) : IsUnitary ((S'.s p)⁻¹ * S.s p) :=
-  isUnitary_inv_mul (S'.base p hp) (S.base p hp)
-
-theorem TurnSection.diff_smul (γ : Γ) {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) (h : p ∉ S.link) (h' : p ∉ S'.link) :
-    SameFrame ((S'.s (γ • p))⁻¹ * S.s (γ • p)) ((S'.s p)⁻¹ * S.s p) := by
-  have h3 := (S'.equivariant γ γ.2 p ⟨hp, h'⟩).inv_mul (S.equivariant γ γ.2 p ⟨hp, h⟩)
-  rwa [mul_inv_rev, mul_assoc, inv_mul_cancel_left] at h3
-
-/-- Near a point of a curve of `S` the difference is not close to `±k⁻¹`. -/
-theorem TurnSection.eventually_near_link [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume)
-    (hd : Disjoint S.link S'.link) (k : SL2C) {t : ℝ} {G : Fin S.r → ℝ → SL2C} (hG : ∀ j, S.IsPath S' j (G j))
-    (ht : ∀ j x, ‖(k * G j x) 0 0‖ < t) {p : Fin 3 → ℝ} (hp : p ∈ S.link) :
-    ∀ᶠ q in 𝓝 p, q ∉ S.link → |quat (k * ((S'.s q)⁻¹ * S.s q)) 0| < t := by
-  obtain ⟨j, x, γ, hγ, rfl⟩ := (S.mem_link p).1 hp
-  let c := S.E j x • origin
-  have hc : c ∈ upperHalfSpace := TurnSection.point_mem _
-  have hpU : γ • c ∈ upperHalfSpace := (mobiusSMul_mem_iff γ _).2 hc
-  have h1 := S.eventually_quat_lt S' hd k j x (t := t) (by
-    have h2 := ht j x
-    rcases ((hG j).same x).mul_left k with e | e
-    · rwa [e] at h2
-    · rwa [e, show (-(k * ((S'.s (S.E j x • origin))⁻¹ * S.E j x))) 0 0 = -((k * ((S'.s (S.E j x • origin))⁻¹ * S.E j x)) 0 0) by simp,
-        norm_neg] at h2)
-  let γ' : Γ := (⟨γ, hγ⟩ : Γ)⁻¹
-  have h2 : Tendsto (fun q => γ' • q) (𝓝 (γ • c)) (𝓝 c) := by
-    have h3 := (contDiffAt_smul γ' hpU).continuousAt.tendsto
-    have h4 : γ' • (γ • c) = c := inv_smul_smul γ c
-    rwa [h4] at h3
-  have hpL' : γ • c ∉ S'.link := fun h => Set.disjoint_left.1 hd hp h
-  filter_upwards [h2.eventually h1, (S'.isOpen_compl_link h).mem_nhds ⟨hpU, hpL'⟩] with q h3 h4 h5
-  have h6 := h3 fun h => h5 ((S.smul_mem_link γ' q).1 h)
-  rwa [abs_quat_eq ((TurnSection.diff_smul (S := S) (S' := S') γ' h4.1 h5 h4.2).mul_left k)] at h6
 
 /-- **The cap.** -/
 theorem TurnSection.exists_cap [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume) (hd : Disjoint S.link S'.link)

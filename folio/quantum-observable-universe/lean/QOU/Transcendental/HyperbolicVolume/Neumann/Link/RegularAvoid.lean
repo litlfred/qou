@@ -1,6 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnLimit
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
 import QOU.Transcendental.HyperbolicVolume.Neumann.RegularValue
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.RotationHalfCircleNeg
 
 /-!
 # A regular value that is not on the tori around finitely many curves
@@ -15,73 +16,6 @@ namespace QOU.HyperbolicVolume.Neumann
 open Filter Topology Set
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm QOU.Core.SphereForm
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
-
-/-- The density of a map that does not depend on the third coordinate is zero. -/
-theorem density_eq_zero_of_const {β : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (hβ : ∀ i j, DifferentiableAt ℝ (fun q => β q i j) p)
-    (h : ∀ t : ℝ, β (p + t • (Pi.single 2 1 : Fin 3 → ℝ)) = β p) : density β p = 0 := by
-  have h1 : ∀ i j, partialDeriv β p 2 i j = 0 := fun i j => by
-    have h2 : HasDerivAt (fun t : ℝ => p + t • (Pi.single 2 1 : Fin 3 → ℝ)) (Pi.single 2 1) 0 := by
-      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single 2 1 : Fin 3 → ℝ)).const_add p
-    have h3 : HasFDerivAt (fun q => β q i j) (fderiv ℝ (fun q => β q i j) p) (p + (0 : ℝ) • (Pi.single 2 1 : Fin 3 → ℝ)) := by
-      rw [zero_smul, add_zero]; exact (hβ i j).hasFDerivAt
-    exact (h3.comp_hasDerivAt (0 : ℝ) h2).unique ((hasDerivAt_const (0 : ℝ) (β p i j)).congr_of_eventuallyEq
-      (Eventually.of_forall fun t => congrArg (fun g : SL2C => g i j) (h t)))
-  simp [density, formH, formE, formF, h1]
-
-/-- A unitary element whose second entry is zero is a rotation. -/
-theorem IsUnitary.exists_rotation {g : SL2C} (h : IsUnitary g) (h0 : g 0 1 = 0) : ∃ θ : ℝ, g = rotation (halfCircle θ) := by
-  have h1 : ‖g 0 0‖ = 1 := by
-    have h2 := sl_det g
-    rw [h0, zero_mul, sub_zero, h.2] at h2
-    have h3 : ((‖g 0 0‖ ^ 2 : ℝ) : ℂ) = 1 := by
-      refine Eq.trans ?_ h2
-      push_cast; exact (Complex.mul_conj' _).symm
-    have h4 : ‖g 0 0‖ ^ 2 = 1 := by exact_mod_cast h3
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h4
-  have h2 : (halfCircle (2 * Complex.arg (g 0 0)) : ℂ) = g 0 0 := by
-    rw [coe_halfCircle, halfTurn]
-    have := Complex.norm_mul_exp_arg_mul_I (g 0 0)
-    rw [h1, Complex.ofReal_one, one_mul] at this
-    refine Eq.trans ?_ this
-    congr 3; ring
-  refine ⟨2 * Complex.arg (g 0 0), ?_⟩
-  obtain ⟨e1, e2, e3, e4⟩ := rotation_entries (halfCircle (2 * Complex.arg (g 0 0)))
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j
-  · exact (h2.symm.trans e1.symm)
-  · exact h0.trans e2.symm
-  · exact (h.1.trans (by rw [h0, star_zero, neg_zero])).trans e3.symm
-  · exact (h.2.trans (congrArg star h2.symm)).trans e4.symm
-
-theorem contDiff_halfCircle : ContDiff ℝ 2 fun θ => (halfCircle θ : ℂ) := by
-  simp only [coe_halfCircle, halfTurn]
-  exact ((Complex.ofRealCLM.contDiff.comp (contDiff_id.div_const 2)).mul contDiff_const).cexp
-
-theorem contDiff_rotation (i j : Fin 2) : ContDiff ℝ 2 fun θ => rotation (halfCircle θ) i j := by
-  have h4 : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
-  have e := fun θ => rotation_entries (halfCircle θ)
-  rcases h4 i with rfl | rfl <;> rcases h4 j with rfl | rfl
-  · simp only [fun θ => (e θ).1]; exact contDiff_halfCircle
-  · simp only [fun θ => (e θ).2.1]; exact contDiff_const
-  · simp only [fun θ => (e θ).2.2.1]; exact contDiff_const
-  · simp only [fun θ => (e θ).2.2.2]; exact Complex.conjCLE.contDiff.comp contDiff_halfCircle
-
-/-- The inverse of a rotation. -/
-theorem rotation_halfCircle_neg (θ : ℝ) : rotation (halfCircle (-θ)) = (rotation (halfCircle θ))⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  obtain ⟨a1, a2, a3, a4⟩ := rotation_entries (halfCircle (-θ))
-  have h3 : (halfCircle (-θ) : ℂ) * halfCircle θ = 1 := by
-    rw [coe_halfCircle, coe_halfCircle, halfTurn, halfTurn, ← Complex.exp_add]
-    rw [show ((-θ / 2 : ℝ) : ℂ) * Complex.I + ((θ / 2 : ℝ) : ℂ) * Complex.I = 0 by push_cast; ring, Complex.exp_zero]
-  have h4 := fun i => mul_rotation_entry (rotation (halfCircle (-θ))) (halfCircle θ) i
-  apply Subtype.ext
-  ext i j
-  fin_cases i <;> fin_cases j
-  · exact ((h4 0).1.trans (by rw [a1, h3])).trans (by simp)
-  · exact ((h4 0).2.trans (by rw [a2, zero_mul])).trans (by simp)
-  · exact ((h4 1).1.trans (by rw [a3, zero_mul])).trans (by simp)
-  · exact ((h4 1).2.trans (by rw [a4, ← star_mul', h3, star_one])).trans (by simp)
 
 /-- **A regular value away from the tori.** -/
 theorem exists_regular_avoid {Ω : Set (Fin 3 → ℝ)} (hΩ : IsOpen Ω) {u : (Fin 3 → ℝ) → SL2C} (hlift : ∀ p ∈ Ω, ∃ β, IsLift u p β)

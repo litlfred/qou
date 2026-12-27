@@ -3,6 +3,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnBound
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnChart
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnResidue
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleOfTurn.LogDerivMulLeft
 
 /-!
 # The 2-form has a pole along a curve around which the section turns
@@ -19,14 +20,6 @@ open QOU.Core.PoincareOrigin QOU.Core.SlTwoEntries QOU.Core.SlTwoForm QOU.Core.S
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
 
 attribute [local instance] mobiusAction
-
-theorem isUnitary_inv_mul {g h : SL2C} {p : Fin 3 → ℝ} (hg : g • origin = p) (hh : h • origin = p) : IsUnitary (g⁻¹ * h) :=
-  isUnitary_of_smul_origin (by rw [mul_smul, hh, ← hg, inv_smul_smul])
-
-theorem logDeriv_mul_left (k : SL2C) {g : (Fin 3 → ℝ) → SL2C} {y : Fin 3 → ℝ} (hg : ∀ i j, DifferentiableAt ℝ (fun q => g q i j) y)
-    (hkg : ∀ i j, DifferentiableAt ℝ (fun q => (k * g q) i j) y) (m i : Fin 3) : logDeriv (fun q => k * g q) y m i = logDeriv g y m i := by
-  rw [logDeriv_of_comp (β' := fun q => k * g q) (β := g) (φ := fun q => q) k (hasFDerivAt_id y) hkg hg (Eventually.of_forall fun q => rfl) m]
-  fin_cases m <;> simp
 
 /-- **The pole.** The field `W` compares the section `s`, which turns around the curve, with a section `σ` that is smooth there. -/
 theorem exists_poleChart {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (hodd : ∀ t, ψ (-t) = -ψ t) {k : SL2C} (hk : IsUnitary k)

@@ -1,5 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.InvariantBump
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleChart
+import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 
 /-!
 # The integral of the divergence of a field with small support on `ℍ³/Γ`
@@ -17,27 +18,6 @@ open MeasureTheory Set Metric Filter Topology Function
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
-
-/-- The integral over the line of a function that is supported in one period. -/
-theorem integral_indicator_eq_period {g : ℝ → ℂ} (hg : Periodic g 1) {T : Set ℝ} {x₀ : ℝ} (hT : ∀ x ∈ T, |x - x₀| < 1 / 2)
-    (h : ∀ x, |x - x₀| ≤ 1 / 2 → g x ≠ 0 → x ∈ T) : ∫ x, T.indicator g x = ∫ x in (0 : ℝ)..1, g x := by
-  have h1 : T.indicator g = (Ioc (x₀ - 1 / 2) (x₀ - 1 / 2 + 1)).indicator g := by
-    funext x
-    by_cases hx : x ∈ T
-    · have := abs_lt.1 (hT x hx)
-      rw [indicator_of_mem hx, indicator_of_mem (show x ∈ Ioc _ _ from ⟨by linarith, by linarith⟩)]
-    · rw [indicator_of_notMem hx]
-      by_cases hx' : x ∈ Ioc (x₀ - 1 / 2) (x₀ - 1 / 2 + 1)
-      · rw [indicator_of_mem hx']
-        by_contra h2
-        exact hx (h x (abs_le.2 ⟨by linarith [hx'.1], by linarith [hx'.2]⟩) (Ne.symm h2))
-      · rw [indicator_of_notMem hx']
-  rw [h1, integral_indicator measurableSet_Ioc, ← intervalIntegral.integral_of_le (by linarith), hg.intervalIntegral_add_eq _ 0, zero_add]
-
-theorem axisSq_eq_zero {y : Fin 3 → ℝ} (h : axisSq y = 0) : y = ![y 0, 0, 0] := by
-  have h1 : y 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm (by rw [axisSq] at h; nlinarith [sq_nonneg (y 2)]) (sq_nonneg _))
-  have h2 : y 2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm (by rw [axisSq] at h; nlinarith [sq_nonneg (y 1)]) (sq_nonneg _))
-  funext i; fin_cases i <;> simp [h1, h2]
 
 /-- **One term of the partition of unity.** -/
 theorem setIntegral_div_bump {Γ : Subgroup SL2C} {ι : Type*} [Fintype ι] {c : ι → ℝ → Fin 3 → ℝ}
