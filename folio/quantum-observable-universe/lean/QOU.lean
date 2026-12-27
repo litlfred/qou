@@ -7845,6 +7845,7 @@ import QOU.Core.GluingFaceSum
 import QOU.Core.GluingFlags
 import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
+import QOU.Core.VectorAction
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqNonneg
@@ -8146,6 +8147,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldDisjoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.CurlTurnPotential
