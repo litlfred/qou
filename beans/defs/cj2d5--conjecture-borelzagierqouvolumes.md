@@ -41,3 +41,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' to audit the carrier.
 
 ## 2026-12-27, owner answer
 Owner chose "Correct and retire, merge when green". Issue #20542. The class is in fsh-guts at `retired-lean/borel-zagier-qou-volumes-2026-12-27/`. The commit is ready and all merge checks pass; the pull request opens from `claude/project-thread-9aspad` after #20510 lands. The patch and the pull request text are in the project files, `bloch-group-drafts/cj2d5/`.
+
+Pull request #20609 opened 2026-12-27 at e271f83b1d and handed to the merge queue. The conjecture itself (QOUVolumesLinIndep) stays open.
