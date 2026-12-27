@@ -508,6 +508,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Witten 2011 ───────────────────────────────────────────────
   { id: "witten2011" },
 
+  // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
+  { id: "baranovsky-ginzburg1996" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
