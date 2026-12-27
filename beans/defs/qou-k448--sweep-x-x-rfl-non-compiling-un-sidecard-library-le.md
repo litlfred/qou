@@ -2,13 +2,13 @@
 # qou-k448
 $schema: bean/1.0.0
 title: 'Sweep: ''X = X := rfl'' + non-compiling un-sidecar''d library Lean files'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T08:35:57Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:30:00Z
 parent: qou-5vkl
 ---
 
@@ -104,3 +104,6 @@ Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl bea
 
 ## 2026-12-27 (thread "Drain stability beans, slice 3 of 5"; no change made)
 Still a multi-hour compile sweep with no scheduled build behind it: `lean-axiom-guard.yml`, `lean-orphan-gate.yml` and `lake-cache-refresh.yml` are all dispatch-only on main 801f7d798f. It belongs with the next lean-direct cache refresh, which reseeds the same tree. Claim released.
+
+## 2026-12-27 15:30Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5" on the coordinator's assignment; waits on lake-cache-refresh run 52125081979. Session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
