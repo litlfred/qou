@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:05:00Z
+updated_at: 2026-12-27T19:20:00Z
 parent: qou-1qhv
 ---
 
@@ -37,3 +37,6 @@ Claimed: keys s back through p (71 dangling keys at origin/main 18:30Z), working
 
 ## 2026-12-27 batch 4 (PR #20804 @ fca84fb8f3)
 9 new s-entries (symanzik1983, sylvester1852, swan1971, super-kamiokande2020, sugahara-toki1994, stone2014, stephens-simon1972, snyder-tingley2009, seiberg-witten1994) and 7 retargets to existing entries (pasquier-saleur1990, pimsner-popa-1986, ram1991, ram1997, reshetikhin1991 x2, rolfsen). Dangling 415 -> 399. Skipped so far: sumino2009 (PLB 671 paper not found), sobiczewski-litvinov2014 (the PRC 89 024311 title not verified; their PRC 90 017302 is a different paper).
+
+## 2026-12-27 batch 5 (PR #20804 @ 1199e45a9b)
+9 new (prex2-2021, reinhard2022, riley2019, riley2021, roca-maza2013, shlomo1978, schwinger1951, savran2013, sanchez2006); rocamaza2013 PRC 88 site -> roca-maza2013. Dangling 399 -> 390. Not yet found: schwinger1980 (PRA 22 1827), scheerbaum1976, rocamaza2013 PRC 87 034301 site, riley2021-nicer (cites two papers).
