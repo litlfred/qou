@@ -26,3 +26,5 @@ Lean: `QOU/Core/FiveTwoFourTetrahedra.lean`, `QOU/Transcendental/MassTheory/Five
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+Issue #20490. Proved in Lean, page written, on ref e235f021d1 (patch: project files, round5/four-tetrahedra/ff52.patch). Waits for the second reader.
