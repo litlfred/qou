@@ -29,7 +29,7 @@ theorem closed_volume_le {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpa
     (Γ' : Subgroup SL2) (hΓ' : ∀ x y, p' x = p' y ↔ ∃ γ ∈ Γ', smulH γ x = y) {μ μ' : Measure M}
     (hμ : Descends p H3.vol μ) (hμ' : Descends p' H3.vol μ') : μ univ ≤ μ' univ := by
   haveI : PreconnectedSpace M := ⟨by rw [← hs.range_eq]; exact isPreconnected_range p.continuous⟩
-  haveI : Nonempty M := ⟨p (Classical.arbitrary H3)⟩
+  haveI : Nonempty M := (inferInstance : Nonempty H3).map p
   have hcov := (Hyperbolic.quot hc hs Γ hΓ).cover
   have hcov' := (Hyperbolic.quot hc' hs' Γ' hΓ').cover
   obtain ⟨o, ho, -⟩ := hcov.exists_orientation (k := ℝ) Hyperbolic.full
