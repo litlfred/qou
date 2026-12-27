@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T17:47:07Z
+updated_at: 2026-12-27T17:55:00Z
 parent: qou-5vkl
 ---
 
@@ -463,3 +463,6 @@ Slice 4 takes the producer groups computations/probes/shell_coulomb_attribution/
 
 ## 2026-12-27 17:50Z group claimed (thread "Drain stability beans, slice 3 of 5")
 Slice 3 takes the producer group computations/qbeta/ (29 reds on 17:30Z count). Measure-only first: re-run each, classify honest red / stale / bug. Plain bugs go to a PR; value changes go to the owner.
+
+## 2026-12-27 17:55Z — producer group claimed: a-K LP-dual probes (thread "Drain swarm handover epics")
+Helping slice 1 at the coordinator's request. This thread takes the a-K / LP-dual group only: `computations/probes/ak_lp_dual_face/ak-lp-dual-face.witness.json`, `computations/probes/ak-lp-dual-quotient-probe.witness.json`, `computations/audits/canonical-a-k-magnitude-audit.witness.json` (and any other `*a-k*` / `ak_lp*` red witness). Triage each as defect / wrong tolerance / preregistered negative; fixes ride on PR #20828 or a follow-up. Slice 1 keeps every other group.
