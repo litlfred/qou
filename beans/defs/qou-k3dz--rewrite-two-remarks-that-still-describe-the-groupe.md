@@ -1,7 +1,7 @@
 ---
 # qou-k3dz
 title: Rewrite two remarks that still describe the grouped nucleon word
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-27T13:55:10Z
@@ -15,3 +15,5 @@ Found by qou-72du (2026-12-27): rem:torus-chain-pages-on-bring and rem:canonical
 
 ## 2026-12-27 13:56Z claimed
 Claimed by 'Build knot-theory Lean layer'.
+
+2026-12-27: both remarks were restated for the live canonical word; merged as #20791.
