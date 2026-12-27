@@ -291,7 +291,7 @@ The owner skipped the choice between the readings, so both are worked out. q is 
 
 **Against measured values, for comparison only.** Nuclei with equal closed shells are 4, 16, 40, 56 and 100, and two neutrons do not bind. A gives 4 and 16 only as multiples of four. B gives only 4. Both bind two neutrons as well as a proton and a neutron, because the pull does not depend on the labels. Energy per nucleon levels off in nature, as in A and not in B.
 
-**So the first missing piece is the same in both readings: a pull that depends on isospin and spin.** Neither reading derives the ratio of pull to hop.
+**So the first missing piece is the same in both readings: a pull that depends on isospin and spin** (§5.36: the ruled bond depends on isospin). Neither reading derives the ratio of pull to hop.
 
 ### 5.11 What can tell a proton-neutron pair from a neutron pair
 
@@ -300,7 +300,7 @@ The owner skipped the choice between the readings, so both are worked out. q is 
 Two nucleons in their lowest state are symmetric in space. By exclusion they are then either spin 1, isospin 0 (proton-neutron only) or spin 0, isospin 1 (all three pairs). A pull has to separate these two.
 
 - **An exchange that carries both spin and isospin does not separate them.** The operators P (swap of all labels) and (σ·σ)(τ·τ) take the same value on both, -1 and -3.
-- **An exchange that carries isospin only** lowers the energy with T(T+1) and favours isospin 1. That is the wrong way round.
+- **An exchange that carries isospin only** favours isospin 1 if it pulls equal isospins together, which is the wrong way round. With the opposite sign it favours isospin 0. *Corrected at 15:15 UTC:* this section first gave only the first sign. The bond ruled on 7 December has the second (§5.36).
 - **An exchange that carries spin only** and pulls equal spins together lowers the energy with S(S+1) and favours spin 1. That is the right way round.
 
 Write the bond energy as -b - 2c S₁·S₂ + K(1 + P), with c ≥ 0 the strength of the spin-only exchange. The spin 1 pair has -(b + c/2), the spin 0 pair -(b - 3c/2).
@@ -849,6 +849,26 @@ which does not vanish at rest (`turning_mass.py`). So the shape, the isospin and
 **The missing statement.** *What does it cost to change a field from one place to the next?* The changing q and the turning angle both wait for it. The action's tr(𝒟²) gives no positive answer for q (§5.30).
 
 **Lean.** The statement of §5.34 that braid words with vacuum pairs see no direction is checked in Lean (`BraidWordsNoDirection.lean`, in the project files and not in this pull request; no `sorry`, standard axioms). It has two parts. What a word leaves on the nucleons commutes with the symmetry. On a three-state block with raising and lowering steps, only multiples of the identity do that. That total spin 1 of the quantum group is such a block is standard and is not part of the file.
+
+### 5.36 The ruled bond already separates the deuteron from two neutrons
+
+*Pointed out by the thread on nucleon graphs.* By the ruling of 2026-12-07 the bond between two nucleons is e = q - σ, with each nucleon an isospin doublet (`2026-12-27-bond-moves-proton.md`). §5.10 and §5.11 used a pull that ignores isospin and missed this.
+
+**What it does.** e is [2] = q + 1/q on the isospin 0 combination of a proton and a neutron, and 0 on isospin 1. So with energy -g e on each contact and g > 0:
+
+- **Two neutrons are never bound by it,** for any g and any number of neutrons.
+- **The deuteron is bound on the face-centred lattice once g[2] passes 7.80 K** (§5.19), so once g passes 3.88 K at q = 1.1.
+- **Four touching nucleons** with isospin 0 have a total pull of 6g at q = 1, three times that of the deuteron at rest (computed). So the limit of 3 in §5.11 applies to nucleons that cannot move into empty places. With empty places the ratio of binding energies can be larger (§5.20).
+
+This does not use the open choice of §5.18, a direction in space, or a loop direction.
+
+**How it relates to the missing number λ.** Near u = 1 the transfer matrix of §5.31 is R(u) = h + λ(σ + σ⁻¹), and σ + σ⁻¹ = [2] - 2e. Over a contact of duration τ this is an energy -g e with
+
+> **g = -2λ/(hτ),** up to a constant that is the same for every pair.
+
+So the strength g of the ruled bond and the number λ of the channel route are one unknown, if the bond acts for one contact at a time and on isospin alone. The ruled sign, g > 0, then fixes the sign of λ. It does not fix its size.
+
+**What is still open.** The size of g against the hop K, whether the bond needs contact or has a range, and what spin does. The sheets of the covering are no longer read as proton and neutron, by the same thread, so the two-contact threshold of §5.21 is not needed for that graph.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
