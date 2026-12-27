@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-03T13:30:00Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:20:00Z
 parent: qou-s028
 ---
 
@@ -30,3 +30,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 ## 2026-12-27T14:15:00Z item 1 done, item 2 needs the owner (thread "Drain swarm handover epics")
 
 Item 1 is done on main 801f7d798f: computations/chi-helium-4-h12-at-q0-50dps.witness.json, the file aK_via_lp_dual*.py read for He-4, records dps 80 (producer chi_at_q0_via_hoefsmit_mpfr.py, 2026-11-28, proton pin). The file name still says 50dps; the -muon, -binding, -free and qinv variants are still at 50 dps but are not read by the a-K LP. Item 2 (re-pose the a-K LP on the two-row quotient) is a modelling choice and waits on an owner ruling; bean stays open for it.
+
+## 2026-12-27T15:20Z — quotient arm done (thread "Drain swarm handover epics")
+Owner card 14:45Z chose "Add a quotient arm, keep both". PR #20828 (issue #20826): two-row quotient arm in aK_via_lp_dual_full.py, full arm unchanged, 30 assertions pass, all 5 pre-registered predictions hold. y0* > 0 on the quotient for all six atoms, but a_K there equals 1 + Σu/min|c| and is set by the smallest block (13.98 to 17734), far from closed forms; reported only. Open: whether a non-trivial objective on the quotient gives a binding scale (scope a negative for this LP). Bean stays in-progress until #20828 merges.
