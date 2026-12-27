@@ -59,6 +59,19 @@ theorem qIntSym_mul_stepTwo (q qinv : R) (n : ℕ) :
     qIntSym q qinv n * stepTwo q qinv = q ^ n - qinv ^ n := by
   unfold qIntSym stepTwo; exact geom_sum₂_mul q qinv n
 
+/-- `[n]_q` is unchanged when `q` and `q⁻¹` are exchanged. -/
+theorem qIntSym_swap (q qinv : R) (n : ℕ) : qIntSym qinv q n = qIntSym q qinv n :=
+  geom_sum₂_comm qinv q n
+
+/-- `[n + 1]_q = q [n]_q + q⁻ⁿ`. -/
+theorem qIntSym_succ (q qinv : R) (n : ℕ) :
+    qIntSym q qinv (n + 1) = q * qIntSym q qinv n + qinv ^ n := by
+  rw [qIntSym, qIntSym, Finset.sum_range_succ', Finset.mul_sum]
+  congr 1
+  · refine Finset.sum_congr rfl fun i hi => ?_
+    rw [pow_succ', mul_assoc]; congr 3; omega
+  · simp
+
 /-- `[2]_q = q + q⁻¹`. -/
 theorem qIntSym_two (q qinv : R) : qIntSym q qinv 2 = q + qinv := by
   simp [qIntSym, Finset.sum_range_succ]; ring
