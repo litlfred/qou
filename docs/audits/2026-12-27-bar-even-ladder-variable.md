@@ -30,6 +30,9 @@ The reason is one line: the involution sends `u` to `q² u`, so `u` is not bar-e
 
 ## 3. The places that cite the claim
 
+The first four rows below have since left main: on 2026-12-27 the pages built on the fitted `c_3` were
+moved to the bin. The verdicts record what their statements used, and are no reason to restore them.
+
 | Place | Uses bar-evenness as a hypothesis? | Verdict |
 |---|---|---|
 | `conj:q-beta-radius-of-convergence-gate` | no | Stands as stated: a conjecture about the pole of `Σ c_k u^k`. |
