@@ -5806,7 +5806,6 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
-import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
