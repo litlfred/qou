@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T22:12:46Z
+updated_at: 2026-12-27T22:35:16Z
 parent: qou-1qhv
 ---
 
@@ -110,3 +110,6 @@ CLAIM: thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKFRJBW
 
 ## 2026-12-27 22:40Z result: a and 0-9 range (slice 3 thread)
 PR #21032 now adds 78 keys. This batch: 27 keys, 22 from Crossref and 5 arXiv. Dangling at main+#21032 is 379. Left in my range: aczel1966 (book, no record found). The backlog thread confirms it has stopped g-c at 185 and left books plus the bad citations guichon1988, cirigliano-et-al2023 and conj:pentagon-uv-commutation. Claim on a/0-9 released.
+
+## 2026-12-27 23:05Z result: leftover backlog (slice 3 thread)
+PR #21032 now adds 199 keys in total (49 first, then 150). The last batch has 121 keys: 116 checked against Crossref by DOI and 5 against the arXiv API. Dangling Lean refs at main plus #21032: 258. About 212 of those are added by #20804, and the other 46 are listed in the #21032 body. Bad Lean citations are left for the author, Lean unchanged: cirigliano-et-al2023, bradendisneyhogg2024, grimus-luhn2008, habeggermasbaum2000 (pages), villars1947, plus the non-keys conj:pentagon-uv-commutation and `fothleitner2003,`. Next: a draft PR with citation-comment fixes for author review (coordinator ask 22:34Z).
