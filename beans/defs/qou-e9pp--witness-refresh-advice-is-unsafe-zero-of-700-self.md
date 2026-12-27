@@ -2,7 +2,7 @@
 # qou-e9pp
 $schema: bean/1.0.0
 title: 'Witness-refresh advice is unsafe: ZERO of ~700 self-stale witnesses are safe to re-run'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -186,3 +186,5 @@ Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of th
 decided 531; substantive 43 (8.1 %); cosmetic 0; cosmetic_env_differs 0; cosmetic_import_cone_drift 4; cosmetic_import_infra_only 0; cosmetic_strips_provenance 0; rewritten 484 (91.1 %); unresolvable 0; unparseable 0.
 Headline unchanged across six runs: cosmetic = 0, no self-stale witness is safe to refresh.
 Caveat: rewritten jumped 55 % -> 91 % because this clone is shallow, so most commitSha values cannot resolve; that split is a property of the checkout, not the corpus. Do not compare substantive % to runs 4-5 without a full-history clone. Witness not written (--witness not passed). Bean stays open as the standing re-measure record.
+
+Claim released after the sixth run (thread "Drain stability beans, slice 2 of 5").
