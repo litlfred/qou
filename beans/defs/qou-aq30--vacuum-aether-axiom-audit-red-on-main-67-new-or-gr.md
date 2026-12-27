@@ -43,3 +43,5 @@ The rest is read. Merged into the same local branch and bundle (`claude/field-st
 After the merge of #20311, repeat the text and Lean agreement review of the 23 pages listed as `agreement:stale`.
 
 `bond-sum-trace-isospin` (c) is done in litlfred/qou#20320 (2026-12-27): the mean over a commutative ring, `mean_bond_sum` and `four_mul_content`.
+
+2026-12-27 00:55Z: the owner accepted the two remarks (DR-2903); the reasons are in litlfred/qou#20085. With #20085, #20311, #20310 and #20320 merged onto main of about 01:00Z, three later findings remain: `QOU/QuantumGroup/PodlesStrongGrading.lean` (21 -> 37), `QOU/StandardModel/HeckeH3Model.lean` (49 -> 61, 4 excepted), `maps-between-strands-basis.md` (0 -> 2). Not read yet.
