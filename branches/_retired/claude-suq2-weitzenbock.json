@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-suq2-weitzenbock",
+  "branch": "claude/suq2-weitzenbock",
+  "pr": 20920,
+  "prClosedAt": "2026-12-27T19:32:43Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T19:52:47Z",
+    "commit": "7a427dd6cf662eb802ad6433e2efa0a262218586",
+    "base": "22d6bc20f4c48a63b524b4e1441a92ad6c92b8dd",
+    "builder": "agent"
+  }
+}

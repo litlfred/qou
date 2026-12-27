@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-dense-matter-volume-mass",
+  "branch": "claude/dense-matter-volume-mass",
+  "pr": 20938,
+  "prClosedAt": "2026-12-27T19:11:18Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T19:52:23Z",
+    "commit": "0889075f72554de3f1bf8c6842603ce163564872",
+    "base": "22d6bc20f4c48a63b524b4e1441a92ad6c92b8dd",
+    "builder": "agent"
+  }
+}
