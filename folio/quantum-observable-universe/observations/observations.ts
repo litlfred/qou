@@ -201,6 +201,8 @@ export default chapter({
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "muon-lepton-relation",
+        "sign-of-q-from-lepton-relation",
+        "sign-of-q-from-lepton-relation-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
