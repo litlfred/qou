@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jucys-murphy-sum-is-casimir",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jucys-murphy-sum-is-casimir",
+  "kind": "proposition",
+  "title": "The sum of the Jucys–Murphy elements is the isospin Casimir",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-row-content-spin-casimir",
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra",
+    "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jucys-murphy-sum-is-casimir"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "casimir",
+    "schur-weyl",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Nuclear.JimboEveryN.jm_casimir_every_n",
+  "text": "jucys-murphy-sum-is-casimir.md",
+  "provenance": "authored"
+}

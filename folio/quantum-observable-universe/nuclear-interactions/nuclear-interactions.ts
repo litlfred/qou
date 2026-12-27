@@ -236,6 +236,24 @@ export default chapter({
     }),
 
     section({
+      title: "The Isospin Casimir on n Strands",
+      label: "sec:casimir-on-n-strands",
+      blocks: [
+        "intro-casimir-on-n-strands",
+        "jucys-murphy-sum-is-casimir",
+        "jucys-murphy-sum-is-casimir-proof",
+        "casimir-quadratic-one-more-strand",
+        "casimir-quadratic-one-more-strand-proof",
+        "casimir-polynomial-n-strands",
+        "casimir-polynomial-n-strands-proof",
+        "lowering-inverse-opposite-weights",
+        "lowering-inverse-opposite-weights-proof",
+        "bond-sum-trace-isospin",
+        "bond-sum-trace-isospin-proof",
+      ],
+    }),
+
+    section({
       title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
       label: "sec:kirchhoff-port-few-body-bbn",
       blocks: [
@@ -517,6 +535,24 @@ export default chapter({
     }),
 
     section({
+      title: "Level Filling, Isovector Pairs, and Isospin Counting",
+      label: "sec:level-filling-pairs-isospin",
+      blocks: [
+        "intro-level-filling-pairs-isospin",
+        "level-filling-symmetry-energy",
+        "level-filling-symmetry-energy-proof",
+        "wigner-term-range-active-orbitals",
+        "wigner-term-range-active-orbitals-proof",
+        "isovector-pairing-isospin-energy",
+        "isovector-pairing-isospin-energy-proof",
+        "most-frequent-isospin",
+        "most-frequent-isospin-proof",
+        "log-count-of-isospin-states",
+        "log-count-of-isospin-states-proof",
+      ],
+    }),
+
+    section({
       title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [
@@ -566,6 +602,24 @@ export default chapter({
         "unified-2548-nuclide-topological-atlas-weld",
         "unified-2548-nuclide-topological-atlas-weld-proof",
         "unified-2548-nuclide-topological-atlas-weld-conjecture",
+      ],
+    }),
+
+    section({
+      title: "Counting Cells and Shells of the FCC Lattice",
+      label: "sec:fcc-cells-and-shells",
+      blocks: [
+        "intro-fcc-cells-and-shells",
+        "fcc-up-tetrahedra-count",
+        "fcc-up-tetrahedra-count-proof",
+        "fcc-octahedral-holes",
+        "fcc-octahedral-holes-proof",
+        "closed-layer-edge-classes",
+        "closed-layer-edge-classes-proof",
+        "closed-shell-mean-index",
+        "closed-shell-mean-index-proof",
+        "uniform-ball-against-separated-charges",
+        "uniform-ball-against-separated-charges-proof",
       ],
     }),
 

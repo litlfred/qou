@@ -597,6 +597,11 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
    "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize HDiv K K ?m.7467."
   },
+  "MathlibExt/CartanCriterion.lean": {
+   "field-class": 7,
+   "pr": "Cartan's criterion (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMUHcmFuYzRH4XighYf1vcGn, Carl 2026-12-26)",
+   "reason": "Cartan's criterion is a statement over a field of characteristic zero: it uses eigenvalues over the algebraic closure, Jordan-Chevalley decomposition (perfect field), Engel's theorem and Mathlib's Killing form, radical and IsKilling, all stated over a field. The Q-linear functional argument needs K to be a Q-vector space."
+  },
   "MathlibExt/CategoryTheory/Linear/Regular.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
@@ -809,6 +814,11 @@
    "field-class": 1,
    "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: the pairing, the solution space and its description as a dual module are over any commutative ring; only the finiteness and the lower bound for the dimension are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
+  },
+  "MathlibExt/LieRegularCartanAbelian.lean": {
+   "field-class": 1,
+   "pr": "Lie side of maximal tori (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMFNWnLYZBR3MtySia115vP3, Carl 2026-12-26)",
+   "reason": "Cartan subalgebras, regular elements, Engel subalgebras and the Killing-form results it uses (exists_isRegular, engel_isBot_of_isMin, IsKilling.instIsLieAbelianOfIsCartanSubalgebra) are stated over a field in Mathlib."
   },
   "MathlibExt/LiftedIntertwiner.lean": {
    "field-class": 2,
@@ -2819,9 +2829,9 @@
    "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 8,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize StrongRankCondition F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "field-class": 6,
+   "pr": "base-ring BringPrym triage 2026-12-26",
+   "reason": "Hand-reviewed 2026-12-26. The ring-level results (Hadamard decomposition, Klein-four vanishing, S4/A5/S5 pairing obstruction) are restated over a CommRing with 2 invertible; their field forms sit in one FieldForm section. The other five binders state Module.finrank or FiniteDimensional facts (finrank_bringStdSubmodule, s5_protects_fourth_lepton_s4_unlocks_pairing, h0K_a4_unlocks_pairing_and_s4_sign_equivariance, the conjecture class BringKummerGenerationClosureHypothesis and its theorem), so they stay over a field by statement."
   },
   "QOU/StandardModel/ColourContentMesonProbe.lean": {
    "field-class": 5,
