@@ -39,6 +39,21 @@
         },
         "reviewed_tree": "fee2da2b9a5de3bae92550cba17e7b334a9257f3",
         "evidence": "Compared statement, proof and Lean again after this change, which only links the paper's own proof of quantum Schur-Weyl duality in an explanatory sentence outside the statement.  Lean uqSU4_casimir_from_full_twist gives items 1, 2 and 3: the classical Casimir is a full-twist Casimir, it is the only one on diagrams with at most four rows when q is not a root of unity, and differences are twice the content differences."
+      },
+      {
+        "field_hash": {
+          "md": "956d8fd63cbe",
+          "ts": "f4c6caa6922e",
+          "lean": "9fa3cf40022e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "972524350a5be20057df545d2f4eee254350e385",
+        "evidence": "Compared statement, proof and Lean again; only the closing scope sentence is reworded. uqSU4_casimir_from_full_twist gives items 1, 2 and 3: existence, uniqueness on diagrams with at most four rows when q is not a root of unity, and the difference formula."
       }
     ],
     "proof-substantive": [
