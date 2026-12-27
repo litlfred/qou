@@ -1,3 +1,4 @@
+import MathlibExt.PolynomialLtTwoPow
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
@@ -549,30 +550,6 @@ theorem n46_one_level_lt_two_pow_iff_rank_two {n : ℤ} {d : ℕ → ℤ}
     rw [eq_succ_of_two h 2]
     norm_num
 
-theorem exists_affine_lt_two_pow (a b : ℕ) : ∃ t : ℕ, a + b * t < 2 ^ t := by
-  set s := a + 2 * b + 1 with hs
-  refine ⟨2 * s, ?_⟩
-  have h1 : s < 2 ^ s := Nat.lt_two_pow_self
-  have h2 : 2 ^ (2 * s) = 2 ^ s * 2 ^ s := by rw [two_mul, pow_add]
-  rw [h2]
-  have h3 : (s + 1) * (s + 1) ≤ 2 ^ s * 2 ^ s := Nat.mul_le_mul h1 h1
-  nlinarith
-
-theorem exists_poly_lt_two_pow (C m : ℕ) : ∃ k : ℕ, C * (k + 1) ^ m < 2 ^ k := by
-  obtain ⟨t, ht⟩ := exists_affine_lt_two_pow (C + 1) m
-  have hpos : 0 < 2 ^ t := Nat.pos_of_ne_zero (by positivity)
-  refine ⟨2 ^ t - 1, ?_⟩
-  have hk : 2 ^ t - 1 + 1 = 2 ^ t := Nat.sub_add_cancel hpos
-  rw [hk, ← pow_mul]
-  have hC : C < 2 ^ C := Nat.lt_two_pow_self
-  have hle : C + t * m ≤ 2 ^ t - 1 := by
-    have : C + t * m < 2 ^ t := by nlinarith
-    omega
-  calc C * 2 ^ (t * m) < 2 ^ C * 2 ^ (t * m) :=
-        Nat.mul_lt_mul_of_pos_right hC (by positivity)
-    _ = 2 ^ (C + t * m) := by rw [pow_add]
-    _ ≤ 2 ^ (2 ^ t - 1) := Nat.pow_le_pow_right (by norm_num) hle
-
 /-- Concrete Catalan numbers `Cat_k = (2k choose k) / (k + 1)` defined via
 `Nat.succ_dvd_centralBinom`. -/
 def catalanNum (k : ℕ) : ℕ :=
@@ -631,7 +608,7 @@ theorem n46_kesten_catalan_iff_rank_two {n : ℕ} (hn : 2 ≤ n) :
   · rintro ⟨C, m, hbound⟩
     by_contra hne
     have h3 : 3 ≤ n := by omega
-    obtain ⟨k, hk⟩ := exists_poly_lt_two_pow C m
+    obtain ⟨k, hk⟩ := MathlibExt.PolynomialLtTwoPow.exists_poly_lt_two_pow C m
     have h89 : 2 ^ k * 4 ^ k ≤ n ^ (2 * k) := by
       calc 2 ^ k * 4 ^ k = (2 * 4) ^ k := (Nat.mul_pow 2 4 k).symm
         _ ≤ 9 ^ k := Nat.pow_le_pow_left (by norm_num) k
