@@ -3633,10 +3633,12 @@ import QOU.LiftingDescent.FineLayers
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
+import QOU.LiftingDescent.JetLevelTrace
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MagicLadder
+import QOU.LiftingDescent.MassEqualityRigidity
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
 import QOU.LiftingDescent.NoncommJet
 import QOU.LiftingDescent.OneParameter
