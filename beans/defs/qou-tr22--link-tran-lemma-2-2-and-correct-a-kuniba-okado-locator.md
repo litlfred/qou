@@ -2,7 +2,7 @@
 # qou-tr22
 $schema: bean/1.0.0
 title: 'Link Tran Lemma 2.2 to its Lean proof, and correct the locator Kuniba-Okado Theorem 5'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,8 +18,10 @@ parent: qou-nalu
 Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ.
 
 ## Done when
-- [ ] The audit lists Lemma 2.2 as proved and no longer lists Theorem 5 under arXiv:1208.1586.
+- [x] The audit lists Lemma 2.2 as proved and no longer lists Theorem 5 under arXiv:1208.1586.
 
 2026-12-27: done in the same local commit as qou-yk72 (4aeb1c9a9a), Lemmas 2.2 and 2.3 both; the audit lists both as proved and no longer lists arxiv-1208.1586v4#theorem:5.
 
 2026-12-27: in PR #20336.
+
+2026-12-27: closed. PR #20336 merged to main as 37e7747196. The cited-result audit on main f3e3eb75fd lists arxiv-1404.0331v1#lemma:2.2 as proved and lists nothing under arXiv:1208.1586.
