@@ -309,7 +309,7 @@ At b = 1.25 c and K = 2c the computed five-nucleon state is no better than heliu
 
 **But bonds that don't cross then fail on helium-4.** Four different nucleons, all touching, have three pairs of each kind (as in `2026-12-27-spin-isospin-pair-ratio.md`), so B(⁴He)/B(²H) = 3 + 3V₀₁/V₁₀, with V₁₀ and V₀₁ the pulls of the two pairs. If two neutrons do not bind then V₀₁ ≤ 0, and **the ratio is at most 3**. The measured ratio is 12.7 (comparison only). The reason is that trading places costs a lone pair nothing, so any pull at all binds it.
 
-**What is needed instead.** A pair must pay for staying close, and that requires empty places to move into. Reading A with only the nucleons as corners has none. §5.6(a) reached the same conclusion for the pressure: the empty places must carry the field. With them, a pair needs a minimum pull. A small spin preference can then put the deuteron just above the threshold and two neutrons just below it, and helium-4 can be many times more bound than the deuteron.
+**What is needed instead.** A pair must pay for staying close, and that requires empty places to move into. Reading A with only the nucleons as corners has none. §5.6(a) reached the same conclusion for the pressure: the empty places must carry the field. Then a sum over pairs is no longer capped at 3 (§5.13). The other way out is an energy that is not a sum over pairs, such as triangle and tetrahedron terms.
 
 **Open.** Whether the q-ILP has an exchange that carries spin only, and with which sign. The paper's braid weights carry no spin and order the pairs the wrong way at A = 2 (`bond-log-ratio-is-a-free-energy`).
 
@@ -331,6 +331,26 @@ At b = 1.25 c and K = 2c the computed five-nucleon state is no better than heliu
 **Larger neutron groups** (by hand). If every neutron pair carries the shift δχ < 0, then det(I + L(δχ)) < 1 for any graph on which the matrix stays positive, so neutrons alone never bind. But in a group of three or more, some pairs have spin 1, and the conjecture says nothing about those.
 
 **So it would be a separate assumption.** The size of the couplings is natural here; the spin rule is what a derivation has to supply.
+
+### 5.13 Empty places, and whether a crossing can carry spin
+
+**Spin on a crossing: not in the paper.** The frame coaction and the twist belong to the SU(2) that acts on each strand. In the paper's nucleon that SU(2) is isospin: its weights tell proton from neutron (`np-split-galois-pairing`). Spin appears only as a second, separate factor added to each strand (`constituent-magnetic-moment`), with no braiding of its own. So the twist can give a pull that depends on isospin, not one that depends on spin alone. A braiding on the spin factor would be a new statement.
+
+**Empty places** (exact numerics on the 30 corners of {5,4}, `helium_exact.py`; not in Lean). Two or four nucleons, any number on a corner that exclusion allows. K is the energy of a hop. A pair on the same corner is pulled by v if it has spin 1 and isospin 0, and by x·v if it has spin 0 and isospin 1. Helium-4 is computed with its full spin and isospin state.
+
+| x (weaker pull / stronger pull) | Helium-4 over deuteron | at v/K |
+|---|---|---|
+| 0 | largest value found 4.8 | 7 |
+| 0.5 | 4.9, 13.0, 15.4, 14.1 | 3, 4, 5, 6 |
+| 0.75 | 11.9, 21.7, 22.2 | 3, 4, 5 |
+| 1 | 22.4, 30.7, 29.1 | 3, 4, 5 |
+
+- **The cap of 3 is gone,** even for a sum over pairs. The deuteron is spread over the surface and weakly bound, while helium-4 sits on one corner.
+- **The spin 0 pair must still be pulled,** at something like half the strength or more, for a ratio near the measured 12.7 (comparison only; no value of v or x is adopted). With no pull on it the ratio stays below 5.
+- **Range.** With the pull taken from the graph at q = 1.1, almost even over the whole surface, and no pull on the spin 0 pair, the ratio stays at 3 (`empty_places.py`, an upper bound on the energy of helium-4). A pull that hardly falls off cannot make helium-4 compact.
+- **Two neutrons.** On a closed surface they cannot get far apart, so any pull lowers their energy a little. Whether they bind has to be decided where there is unlimited room. That is not computed here.
+
+**So the requirements are now:** empty places; a pull that falls off within a few corners; and a pull on the spin 0 pair of about half to three quarters of the other. The q-ILP supplies none of the three yet.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
