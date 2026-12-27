@@ -1871,6 +1871,7 @@ import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.CompactQuantum.FusionAmenable
 import MathlibExt.CorepresentationDirection
 import MathlibExt.ChannelExclusion
 import MathlibExt.CoveringCompHomeomorph
@@ -10710,6 +10711,7 @@ import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolCommute
 import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolScalar
 import QOU.Transcendental.MathlibExt.Kesten.Banica
 import QOU.Transcendental.MathlibExt.Kesten.CompactQuantumGroup
+import QOU.Transcendental.MathlibExt.Kesten.FusionInvariance
 import QOU.Transcendental.MathlibExt.Kesten.Group
 import QOU.Transcendental.MathlibExt.Kesten.HalfLine
 import QOU.Transcendental.MathlibExt.Kesten.Mean
