@@ -6,7 +6,7 @@ import Mathlib.RingTheory.PowerSeries.Trunc
 /-!
 # A rational solution of a first-order `q`-difference equation with polynomial kernel is a monomial
 
-Let `K` be a field and `q ∈ K` non-zero and not a root of unity. Let `G` be a power series with
+Let `K` be an integral domain and `q ∈ K` non-zero and not a root of unity. Let `G` be a power series with
 `G(qx) = R(x) G(x)` for a polynomial `R`. If `G` is rational, then at most one coefficient of `G` is
 non-zero.
 
@@ -14,7 +14,7 @@ non-zero.
 * `const_rel_monomial`: the statement for a sequence whose terms satisfy, from some index on, a linear
   relation with constant coefficients that are not all zero.
 * `periods_monomial`: the statement for the periods `φ (M ^ n v₀)` of an endomorphism of a
-  finite-dimensional space.
+  finitely generated module.
 -/
 
 set_option autoImplicit false
@@ -23,7 +23,7 @@ namespace QCalculus.PolynomialKernel
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The substitution `x ↦ q x` on polynomials. -/
 noncomputable def dil (q : K) : K[X] →+* K[X] := compRingHom (C q * X)
@@ -134,8 +134,8 @@ theorem const_rel_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n �
   exact rational_solution_monomial hq hroot hQ hP h (by rwa [PowerSeries.coeff_mk])
     (by rwa [PowerSeries.coeff_mk])
 
-/-- **`prop:binding-series-one-body-order`.** Let `M` be an endomorphism of a finite-dimensional
-space and let `B n = m * φ (M ^ n v₀)` for all large `n`. If the generating series of `B` satisfies
+/-- **`prop:binding-series-one-body-order`.** Let `M` be an endomorphism of a finitely
+generated module and let `B n = m * φ (M ^ n v₀)` for all large `n`. If the generating series of `B` satisfies
 `G(qx) = R(x) G(x)` with a polynomial `R`, then at most one `B n` is non-zero. -/
 theorem periods_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1) {W : Type*}
     [AddCommGroup W] [Module K W] [Module.Finite K W] (M : Module.End K W) (φ : W →ₗ[K] K) (v₀ : W)
