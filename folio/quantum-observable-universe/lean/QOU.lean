@@ -1870,6 +1870,13 @@ import MathlibExt.TannakaMonoidal
 import MathlibExt.TannakaUniversal
 import MathlibExt.TapeBlocks
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.SlTwoTripleComplement
+import MathlibExt.SlTwoTripleDimensionSix
+import MathlibExt.SlTwoTripleExists
+import MathlibExt.SlTwoTripleMorozov
+import MathlibExt.SlTwoTripleRoot
+import MathlibExt.SlTwoTripleSum
+import MathlibExt.SlTwoTripleWeightTwo
 import MathlibExt.TensorEigenvalueSum
 import MathlibExt.TensorSquareScalar
 import MathlibExt.Tetrahedron.KunibaOkadoTriad
@@ -1887,6 +1894,9 @@ import MathlibExt.ThreeSymmetricAdapted
 import MathlibExt.ThreeSymmetricLeftInvariant
 import MathlibExt.ThreeSymmetricCircle
 import MathlibExt.ThreeSymmetricComplex
+import MathlibExt.ThreeSymmetricComplexify
+import MathlibExt.ThreeSymmetricDerivation
+import MathlibExt.ThreeSymmetricNoCompact
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
 import MathlibExt.ThreeSymmetricSchur
