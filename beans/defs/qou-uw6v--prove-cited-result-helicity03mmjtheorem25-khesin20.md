@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T17:40:00Z
+updated_at: 2026-12-27T17:20:00Z
 parent: qou-5vkl
 ---
 
@@ -95,3 +95,7 @@ Next honest step: prove `ShortPathsTheorem` on closed M first (the proof of Theo
 `ShortPathsTheorem` is stated for an ARBITRARY linking form `K`, and `IsLinkingForm` asks only: measurability, integrability on products of continuous fields, and "the double integral of K over two closed piecewise C¹ curves is their linking number". The proved `khesin_metric` does not use a given `K`; it builds its own kernel (`exists_mid_limit`, path system `midPath`).
 Route: N(T,p) = ∫ K over the box (linking clause). Split off the short-path strips; `IsShortPaths.small` kills them in L¹. The rest is a two-parameter orbit average of f(x,y) = K(x,y)(ξx, ξy), which converges in L¹ by the mean ergodic theorem for the product flow. So a limit `lam_K` exists.
 Gap: the clause ∫ lam_K = helicity. For the built kernel it is proved. For an arbitrary `K`, the obvious transfer compares K with the built kernel along `midPath`-closed orbits (both integrate to the same integer). That needs `midPath` to be short for `K`, i.e. `IsShortPaths ν K g midPath`. That does not follow from `IsLinkingForm` alone: K may have any integrable singularity. Possible repairs, none chosen: add `HasInverseSquareBound` to `ShortPathsTheorem` (as `GeodesicsAreShort` already has), or prove the helicity identity for every `IsLinkingForm` by another route. Changing the statement is a math change and needs litlfred's card. Not started in Lean.
+
+
+## 2026-12-27T17:20Z statement changed (thread "Drain stability beans, slice 5 of 5")
+Owner chose "Add the 1/r2 bound" (card 17:00Z). Commit 3baa0a8ec7 on PR 20814: both statements take IsMetric G and HasInverseSquareBound G K (and K'). Next: the closed case, as planned in the 17:40Z note.
