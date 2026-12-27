@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmul
-import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.ImageSmul
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.GoodSmul
 
 /-!
 # The term of a straight triangle as an invariant function of the three vertices
@@ -19,15 +19,6 @@ attribute [local instance] mobiusAction
 
 variable {u : (Fin 3 → ℝ) → SL2C} {A : Type*}
 
-/-- The straight triangle with the vertices `a` lies in the open set `U`, where `β` is a smooth choice of the sign of the frame, and in the sets of
-definition of the logarithms of its vertices. -/
-structure LabelSystem.Good (L : LabelSystem u A) (W U : Set (Fin 3 → ℝ)) (β : (Fin 3 → ℝ) → SL2C) (a : Fin 3 → A) : Prop where
-  sheet : IsSheet u U β
-  sub : U ⊆ W
-  rad_pos : ∀ r ∈ corner ℝ 2, 0 < rad (L.pos ∘ a) r
-  mem : ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∈ U
-  memN : ∀ i, ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∈ L.N (a i)
-
 /-- **The term as an invariant function.** The group `Γ` acts on the labelled points; positions, linear forms and logarithms are compatible with
 the action, and the frame is invariant on the invariant set `W`. -/
 theorem LabelSystem.exists_term (L : LabelSystem u A) {Γ : Type*} [Group Γ] [MulAction Γ A] (φ : Γ →* SL2) {W : Set (Fin 3 → ℝ)}
@@ -39,27 +30,7 @@ theorem LabelSystem.exists_term (L : LabelSystem u A) {Γ : Type*} [Group Γ] [M
   have hinv : ∀ g, toSL2C (φ g⁻¹) = (toSL2C (φ g))⁻¹ := fun g => by
     have h2 : toSL2C 1 = 1 := Subtype.ext (by ext i j; fin_cases i <;> fin_cases j <;> rfl)
     exact eq_inv_of_mul_eq_one_left (by rw [← toSL2C_mul, ← map_mul, inv_mul_cancel, map_one, h2])
-  -- the image of a good triangle is good
-  have hgood : ∀ (g : Γ) a U β, L.Good W U β a → ∃ U' β', L.Good W U' β' (g • a) := fun g a U β h => by
-    choose w hw e using fun i => hpos g (a i)
-    have him := straightPt_smul_mem (φ g) (v := L.pos ∘ a) (v' := L.pos ∘ (g • a)) hw e h.rad_pos
-    have hs := (IsSheet.smul (G := toSL2C (φ g⁻¹)) (fun p _ hU => by
-      have h1 := (hWg g _ (h.sub hU)).2
-      rw [hinv, smul_inv_smul] at h1
-      rw [hinv]
-      rcases h1 with h1 | h1
-      · exact Or.inl (by rw [h1, inv_mul_cancel_left])
-      · exact Or.inr (by rw [h1, mul_neg, neg_neg, inv_mul_cancel_left])) h.sheet).2
-    refine ⟨_, _, hs, fun p hp => ?_, fun r hr => (him r hr).1, fun r hr => ?_, fun i r hr => ?_⟩
-    · have h1 := (hWg g _ (h.sub hp.2)).1
-      simp only [hinv, smul_inv_smul] at h1
-      exact h1
-    · obtain ⟨h1, q, hq, h2⟩ := him r hr
-      refine ⟨Real.sqrt_pos.2 h1, ?_⟩
-      show toSL2C (φ g⁻¹) • _ ∈ U
-      rw [h2, hinv, inv_smul_smul]; exact h.mem q hq
-    · obtain ⟨-, q, hq, h2⟩ := him r hr
-      rw [h2]; exact (hl g (a i) _ (h.memN i q hq)).1
+  have hgood : ∀ (g : Γ) a U β, L.Good W U β a → ∃ U' β', L.Good W U' β' (g • a) := fun g a U β h => h.exists_smul φ hWg hpos (fun g a p hp => (hl g a p hp).1) g
   have key : ∀ (g : Γ) a U U' β β', L.Good W U β a → L.Good W U' β' (g • a) → L.triTerm β' (g • a) = L.triTerm β a := fun g a U U' β β' h h' => by
     choose w hw e using fun i => hpos g (a i)
     exact L.triTerm_smul (φ g) hw e (ε := 1) (one_pow 2) (fun i j => (hx g (a i) j).trans (one_mul _).symm) (fun i j => hc g _ _)
