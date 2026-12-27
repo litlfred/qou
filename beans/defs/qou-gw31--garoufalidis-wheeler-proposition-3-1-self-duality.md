@@ -2,14 +2,14 @@
 # qou-gw31
 $schema: bean/1.0.0
 title: 'Garoufalidis-Wheeler Proposition 3.1: self-duality of the generalised q-hypergeometric module'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T02:55:00Z
-updated_at: 2026-12-27T02:55:00Z
+updated_at: 2026-12-27T07:10:00Z
 parent: qou-sfms
 ---
 
@@ -29,3 +29,5 @@ Claim modularqholonomicmodules#proposition:3.1 (also Beukers-Jouhet, Thm 1.3). O
 2026-12-27: owner card tap 03:51:11Z, "Open it, merge when checks pass". PR https://github.com/litlfred/qou/pull/20416 opened at 459c06807a (DR-3380).
 
 2026-12-27: PR https://github.com/litlfred/qou/pull/20416, main merged in, new head a51b098b07, GitHub preflight passes, labelled ready-to-merge.
+
+2026-12-27: PR #20416 merged (272eff99d9); audit on main 9e9172ede1 lists the claim as proved (`garoufalidis_wheeler_proposition_3_1`). Closed.

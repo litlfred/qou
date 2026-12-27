@@ -23,3 +23,5 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 
 - [ ] A Lean theorem states the result with no `sorry` and no new axioms.
 - [ ] The cited-result audit lists the claim as proved.
+
+2026-12-27: proved in Lean, `MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5`, axioms propext, Classical.choice, Quot.sound. It includes Lemma 3.1 (both parts), existence of the summations and of tensor products, and meromorphy in the direction. Repository checks and an owner card are next.

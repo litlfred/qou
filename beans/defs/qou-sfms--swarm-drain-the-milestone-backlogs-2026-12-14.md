@@ -823,3 +823,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-27: ring-level Specht form proved in PR #20376 (exists_rep_equiv_cellModule, no Field); supersedes field PR #20369.
 
 2026-12-27: R5-N1: PR https://github.com/litlfred/qou/pull/20458 (Rozansky Prop. 1.1) and PR https://github.com/litlfred/qou/pull/20459 (claim ids on five Morton and Hadji-Morton theorems already proved on main; comments only) are open.
+
+2026-12-27: PRs #20375, #20416, #20458 and #20459 merged; beans qou-fm12, qou-gw31, qou-rz11 closed. Brundan Theorem 1.1 (qou-bos1): 16 ratchets clean, preflight pass, owner card open. Ramis-Sauloy Theorem 3.5 (qou-rs35): proved in Lean out of tree, axioms propext, Classical.choice, Quot.sound; repository checks next.

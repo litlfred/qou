@@ -2,14 +2,14 @@
 # qou-fm12
 $schema: bean/1.0.0
 title: 'Feray-Meliot Theorems 1 and 2: law of large numbers and central limit theorem for the rows of q-Plancherel diagrams'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T03:10:00Z
-updated_at: 2026-12-27T03:10:00Z
+updated_at: 2026-12-27T07:10:00Z
 parent: qou-sfms
 ---
 
@@ -29,3 +29,5 @@ On main: `QOU.QPlancherelRowLaw.prob_row_le` gives the rate behind Theorem 1. Th
 2026-12-27 02:55Z: owner card tap 02:48:54Z "Open it, merge when checks pass". PR #20375 opened at head 97b86e5cc3 (DR-3379). KG-UPDATE pass; strangler ratchets and paper preflight still running.
 
 2026-12-27 03:05Z: PR #20375: 16 strangler ratchets clean, paper preflight pass, KG-UPDATE pass; labelled ready-to-merge.
+
+2026-12-27: PR #20375 merged (418f456c96); audit on main 9e9172ede1 lists `arxiv-1001.2180v2#theorem:1` and `#theorem:2` as proved. Closed.
