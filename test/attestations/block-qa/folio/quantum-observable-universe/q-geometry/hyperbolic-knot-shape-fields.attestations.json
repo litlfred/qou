@@ -403,8 +403,8 @@
       },
       {
         "field_hash": {
-          "md": "b4dffe0b1178",
-          "ts": "8fecb131aad3",
+          "md": "d3341b57b914",
+          "ts": "494bfab4db12",
           "lean": "fdbed983c470",
           "lean_statement": "95c159017c79"
         },
@@ -414,8 +414,8 @@
           "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "5ba28752ec050ea054153a2ae51b57a94f72f94a",
-        "evidence": "The italic statement and its Lean reference are unchanged; only the introduction now links the Neumann-Reid theorem, which is proved in the linked proposition. The edge and cusp identities of the bundle hyperbolic_knot_shape_fields still match the table."
+        "reviewed_tree": "1e9af53c46ee204a1f47a8138c831e4ad76e940f",
+        "evidence": "Only the introduction changed (a citation became a link). Statement compared again with hyperbolic_knot_shape_fields: four knots, every root of the tabulated polynomial, edge equations and both cusp equations; the exponent rows of 4_1, 5_2, 6_1, 7_2 in the table equal those in the Lean statement."
       }
     ]
   }
