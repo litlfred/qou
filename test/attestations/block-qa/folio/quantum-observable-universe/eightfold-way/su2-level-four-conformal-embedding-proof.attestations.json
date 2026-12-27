@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "02c0f3099df4eb79d0adf06da401c8e9598b15e7",
         "evidence": "Read again after the corrections of the second reading: K != 0 added to the last sentence of item 2 (as Nontrivial K in isIso_one_of_isSumOf), 'over the complex numbers' for the hypothesis at real q, 'up to sign' for the twist square. All else as compared before: items 1 to 3 = isIso_one_generic, isIso_one_of_isSumOf, TwistedCommAlgebra.isIso_one; level-four arithmetic = su2_level_four_conformal_embedding."
+      },
+      {
+        "field_hash": {
+          "md": "3b932dd1ee7a",
+          "ts": "33810eaa04cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b7b2c9b5ed5ca8da6113a1115a3223b211d27069",
+        "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording without the Lean list and this branch's statement about real q; text and Lean agree."
       }
     ]
   }
