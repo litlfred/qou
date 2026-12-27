@@ -33,3 +33,5 @@ Read at 24ffd05864: statement, proof, closing remarks, the changed sentence of t
 Suggestion, not a condition: write "at x = 1" (that is u = 0) in the last sentence, because the cited equation has the parameter x.
 
 2026-12-27: second reading signed at 24ffd05864, no condition.
+
+2026-12-27: opened as PR #21023 (owner card 21:39Z), head 8516f5f107eec00a107aa49d15c10b66159bd321; only "at x = 1" and the index changed since the reading.
