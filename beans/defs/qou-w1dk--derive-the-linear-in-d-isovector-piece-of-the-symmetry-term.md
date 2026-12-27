@@ -9,7 +9,7 @@ tags:
     - symmetry-energy
     - derive-not-fit
 created_at: 2026-12-11T01:22:14Z
-updated_at: 2026-12-27T07:54:11Z
+updated_at: 2026-12-27T07:59:03Z
 parent: qou-8d6i
 ---
 
@@ -37,3 +37,11 @@ Route 2 (Pauli structure on lattice degeneracies, equal spacing) is NEGATIVE: no
 
 ## 2026-12-27 07:58Z claimed (route 1)
 Claimed by 'Derive shell closures and magic numbers': odd-L channels beyond the s-wave contact. Route 1 had no update since 12-12.
+
+
+
+## 2026-12-27 07:59Z route 1 result (correction: route 1 was not idle)
+The four preregistered route-1 steps were merged in PR 13716 (RESULTS_w1dk_route1_*). They stopped at the odd-channel strengths and the localisation length of a nucleon.
+New, proved in Lean over a commutative ring, for any four channel strengths: for filled levels, to first order, the part linear in |N−Z| comes only from pairs in one level, or within reach of the exchange part. A contact force between waves gives none. So D(D+4) does not follow from the channel strengths alone; it also needs how much more two nucleons overlap in one level than in two. For a long-range force the shape is D(D+4) exactly when V00 = V01. Standing waves on a line with equal even strengths also give it, but that is special to a line. The mechanism is known in the literature (Myers; Jensen, Hansen and Jonson, as reported in arXiv:0905.4095).
+prop:wigner-coefficient-from-channel-split is correct under its contact counting, but that counting fails for a contact force between filled waves, where the linear term cancels.
+The label 'Reading (virial)' stays, and this bean stays open. The energy formula is a definition in Lean, checked in exact arithmetic, not derived from the states. No data used; nothing scored. Local in batch 2 at 887e4007b0; note and bundle in /mnt/project-files/linear-isospin-term-2026-12-27/.
