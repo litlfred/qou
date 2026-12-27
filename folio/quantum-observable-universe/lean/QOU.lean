@@ -172,7 +172,6 @@ import BraidKnotOctonion.Model.GLnTrace
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.MortonMurphyPowerSums
 import BraidKnotOctonion.MurphyBranching
-import BraidKnotOctonion.MurphyBranchingStatements
 import BraidKnotOctonion.MurphyCrystal
 import BraidKnotOctonion.MurphyLemma314
 import BraidKnotOctonion.MurphyLemma312

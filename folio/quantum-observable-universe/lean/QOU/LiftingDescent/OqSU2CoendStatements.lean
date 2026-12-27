@@ -24,7 +24,7 @@ isomorphism of algebras. (2) This isomorphism takes the coproduct of the coend t
 theorem oq_su2_coend {R : Type*} [CommRing R] :
     (∀ {n : Type*} [Fintype n] [DecidableEq n] (D : IntertwinerData R n),
       Intertwines D (coendMat D) ∧
-      (∀ {B : Type*} [Ring B] [Algebra R B] (M : Matrix n n B), Intertwines D M →
+      (∀ {B : Type*} [Ring B] [Algebra R B] (M : n → n → B), Intertwines D M →
         ∃! φ : Coend D →ₐ[R] B, ∀ i j, φ (coendMat D i j) = M i j) ∧
       ∀ i j, Coalgebra.comul (R := R) (coendMat D i j) = ∑ k, coendMat D i k ⊗ₜ[R] coendMat D k j ∧
         Coalgebra.counit (R := R) (coendMat D i j) = if i = j then 1 else 0) ∧
