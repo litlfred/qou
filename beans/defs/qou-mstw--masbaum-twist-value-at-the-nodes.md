@@ -36,3 +36,5 @@ Signed on condition of two corrections in the paragraph after part 5.
 Advice, not conditions:
 - Masbaum's condition is on closed even x in the solid torus, part 4 is on open strands with the projector. One sentence joins them: the closure of f_{2m} is the basis element e_{2m} of the even part, so part 4 gives ⟨ω^p, x⟩ = ⟨t^p(x)⟩ for every even x.
 - z_s is "defined by" e_{s+1} h_{s+1} e_{s+1} = z_s e_{s+1}. Add that x ↦ x e_{s+1} is injective on TL_s, or say that z_s is the element given by the recursion, as in the Lean.
+
+Author, 2026-12-27: both corrections and both pieces of advice are in at `mstw-head` 2b629ddc64.
