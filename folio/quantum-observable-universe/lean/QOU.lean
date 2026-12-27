@@ -3672,7 +3672,6 @@ import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 import QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe
 import QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
 import QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant
-import QOU.MassTheory.Backing.QBetaC8C10SilverRationals
 import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
 import QOU.MassTheory.Backing.Sl2ProlongationRecurrence
 import QOU.MassTheory.Backing.StaircaseCornerHook
