@@ -32,4 +32,4 @@ $$
 
 Then $g(x^{-1}) = -g(x)$ and $g(1-x) = 1 - g(x)$, and $g$ satisfies the five-term relation at the pairs of distinct residues other than $0$, $1$ and $\infty$. If a residue is $0$, $1$ or $\infty$, or if $x$ and $y$ have the same residue, the five-term relation follows from these two symmetries and $3 = 0$. So $[x] \mapsto g(x \bmod \mathfrak{p})$ is well defined on $\mathcal{P}$. It sends $\sigma(y)$ to $1$ and $2\sigma(y)$ to $2 \neq 0$. By item 1 the difference has order $3$. $\square$
 
-**Remark (not part of the proved statement).** Every regulator into a torsion-free group takes the same value on both classes; for the Bloch–Wigner function this gives $D(2[\theta] + 2[\varepsilon]) = D(3[y]) = \mathrm{Vol}(5_2)$. The difference of order $3$ is invisible to the volume.
+**Remark (not part of the proved statement).** Every regulator into a torsion-free group takes the same value on both classes; for the Bloch–Wigner function this gives $D(2[\theta] + 2[\varepsilon]) = D(3[y])$, which is [the volume of the complement of $5_2$](#thm:five-two-complement). The difference of order $3$ is invisible to the volume.

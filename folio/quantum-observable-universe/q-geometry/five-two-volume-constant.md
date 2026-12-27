@@ -42,14 +42,13 @@ from the cubic, with no numerical input. Evaluated to 79 digits, $\mathrm{V}_{5_
 SnapPy's recorded volume $2.82812208833\ldots$; that agreement checks the definition and is not part
 of the proposition.
 
-The proposition does not say that $T$ triangulates $S^3 \setminus 5_2$. Let $\Gamma$ be the image of
+That three tetrahedra of shape $y_1$ triangulate $S^3 \setminus 5_2$ is [the next theorem](#thm:five-two-complement). Let $\Gamma$ be the image of
 Riley's parabolic representation of the $5_2$ knot group at the root $u = 1 - y_1$ of
 $u^3 - u^2 + 2u - 1$ \cite{riley1972}. In Riley's coordinates three placed ideal tetrahedra of shape
 $y_1$ form an explicit ideal triangulation, and its face pairings, which generate $\Gamma$, its edge
 cycles and its cusp condition are proved. By Poincaré's polyhedron theorem \cite{ratcliffe}, which is
 proved here for ideal tetrahedra, the tetrahedra tile $\mathbb{H}^3$ under $\Gamma$, so the volume of
 $\mathbb{H}^3/\Gamma$ is $\mathrm{V}_{5_2}$. This is proved too. The group $\Gamma$ is isomorphic to the knot group, since
-[the representation is injective](#prop:ideal-gluing-presentation). That $\Gamma$ is the holonomy of the
-complete hyperbolic structure on $S^3 \setminus 5_2$, so that $\mathrm{V}_{5_2}$ is its hyperbolic
-volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978,mostow1968}, with the
-volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.
+[the representation is injective](#prop:ideal-gluing-presentation). The quotient $\mathbb{H}^3/\Gamma$ is
+[the complement $S^3 \setminus 5_2$](#thm:five-two-complement) with its complete hyperbolic structure, so $\mathrm{V}_{5_2}$ is its hyperbolic
+volume. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.
