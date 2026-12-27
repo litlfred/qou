@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-27T06:17:14Z
+updated_at: 2026-12-27T06:23:26Z
 parent: qou-zfe5
 ---
 
@@ -27,3 +27,13 @@ See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thre
 
 ## 2026-12-27 06:19Z claimed
 Claimed by 'Derive shell closures and magic numbers': derive the missing QOU input named in the preregistration from the postulates, prove the structural part in Lean, then run the preregistered comparison outside the proofs.
+
+
+
+## 2026-12-27 06:23Z the trace route does not give dispersion
+Proved over a commutative ring: a neutral pair with word σⁿ changes the trace of an outside strand by exactly h²(1+hz−z²)gₙ(h), with no first-order term. Under a stated trace condition on the links, the second-order effect between a neutral body and any other body is proportional to the product of their strand counts. That the exact braid meets this count is checked on eight cases of up to six strands, not proved.
+Fails on two points:
+(a) The trace rises for q > 1 and n ≥ 0, so Φ₁ rises and the bodies repel.
+(b) Only the number of charged strands counts, so neon equals methane, against a measured ratio of 0.16.
+Preregistered check: the alkane ratios (4n+1)/5 are within 8%, but the neon control fails, so by the rule fixed beforehand this is not evidence. The C₆ ratios miss the 10% bar from propane on. The test was not blind: the rough alkane values were known.
+Remaining: the Coulomb route, which gives α(H) = 9/2 a₀³. It needs (i) additivity of the second-order energy over independent parts, which is algebra and is now being taken, and (ii) the size and gap of a C–H and a C–C bond, which the corpus does not have. (ii) is the real blocker for zf5b, zfe5 and zfe6. One owner card covers four proofs; no PR yet.
