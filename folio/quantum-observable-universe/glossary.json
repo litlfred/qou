@@ -675,7 +675,7 @@
       "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-meson",
       "kind": "definition",
-      "lean": "qou:QOU.Torsion.CategoricalMeson"
+      "lean": "qou:QOU.StandardModel.Particles.MesonPairState.state"
     },
     {
       "slug": "categorical-module-connection",

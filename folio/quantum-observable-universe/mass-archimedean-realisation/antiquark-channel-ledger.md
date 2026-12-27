@@ -10,9 +10,9 @@ Step 2 of the [derived atom](#def:derived-atom) disposes of the antiquarks in si
 
 Channel C is the "annihilate" of step 2; channel A is its "form antinucleons". Channel B is the one step 2 omits.
 
-**What separates A from B.** The Borromean rings of channel A are hyperbolic. The Hopf link of channel B is not: its complement is a thickened torus, with $\mathrm{Vol} = 0$. If mass is read from volume, as in the [topological mass formula](#conj:topological-mass-formula), channel B gets the value $0$. That is the same fact as [the pion's missing mass scale](#rem:pion-mass-hyperbolic-threshold), and it is why $m_\pi$ enters as $\mathrm{Cal}_\pi$ and not as a derivation. A mass scale that is missing on one side does not decide a competition, so the volume does not select channel A.
+**What separates A from B.** The Borromean rings of channel A are hyperbolic. The mass word of a charged [meson](#def:categorical-meson) in channel B closes to the Hopf link, which is not: its complement is a thickened torus, with $\mathrm{Vol} = 0$. If mass is read from volume, as in the [topological mass formula](#conj:topological-mass-formula), channel B gets the value $0$. That is the same fact as [the pion's missing mass scale](#rem:pion-mass-hyperbolic-threshold), and it is why $m_\pi$ enters as $\mathrm{Cal}_\pi$ and not as a derivation. A mass scale that is missing on one side does not decide a competition, so the volume does not select channel A.
 
-**Mesons are bound.** The [categorical meson](#def:categorical-meson) is the Hopf link. Its two components are linked, which is the binding, and its :refterm[Hecke normal form]{#hecke-normal-form} is $\mathbf{1} + h\sigma_0$.
+**Mesons are bound.** The two components of that Hopf link are linked, which is the binding, and the word has the :refterm[Hecke normal form]{#hecke-normal-form} $\mathbf{1} + h\sigma_0$.
 
 **A caution about the trace.** The channels cannot be ranked by their Markov trace either, even though their words lie in the same $H_3(q)$ at the same $q_0$. Under convention D the trace is $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$; the pion has $\mathrm{tr}_M(\pi^+) = 1 + h z_D \approx 1.128$, while $\mathrm{tr}_M(\mathfrak{p}) = z_D^2 - \tfrac{h}{2} z_D \approx 0.311$. No result in this paper says that the selected channel has the larger or the smaller trace.
 
