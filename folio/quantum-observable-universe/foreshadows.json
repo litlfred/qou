@@ -252,15 +252,6 @@
         "prf:topological-mass"
       ]
     },
-    "conj:topological-mass-formula": {
-      "derived": [
-        "rem:topological-mass-formula-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:topological-mass-formula-context"
-      ]
-    },
     "cor:spectral-decomposition-qvalue": {
       "derived": [
         "rem:spectral-decomposition-qvalue-interpretation"
@@ -1436,11 +1427,11 @@
     },
     "prose:chapter-overview": {
       "derived": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",
@@ -1453,11 +1444,11 @@
       ],
       "declared": [],
       "effective": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",
