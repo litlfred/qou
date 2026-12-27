@@ -50,6 +50,8 @@ This δ is not the paper's q(p), which is real and at least 1 and gives two sepa
 
 ## 3. Reading the sheets as proton and neutron
 
+**What the paper already has.** [`np-split-galois-pairing`](../../folio/quantum-observable-universe/observations/np-split-galois-pairing.md) computes the traces of the proton word on the two nucleon weight sectors as q⁻¹t and q t, with t unchanged by q ↔ q⁻¹. So the two sectors are t times the two roots of x² - [2]x + 1, and the involution of the quadratic extension swaps them. That is a reason to match sheets with nucleon sectors: following a contact exchanges the roots, and so exchanges the sectors. It is not a derivation. There the loop value [2] is constant; here δ must vary over the surface, and no rule says that a nucleon at a place on the sheet q is in the sector with trace q t.
+
 - **Two neutrons** share no contact, in any arrangement, and neither does any group of neutrons.
 - **Light nuclei** have at most 1, 2 and 4 contacts for (Z, N) = (1,1), (1,2) and (2,2), under each rule tried for how many nucleons a site holds (computed).
 - **FCC with one nucleon per site** keeps at most 4 contacts per nucleon of 6. Every contact lies in the same number of tetrahedra, and a tetrahedron has at most 4 unlike pairs of 6 (by hand).
@@ -64,7 +66,7 @@ A ball of FCC drawn on a fixed surface has at least a constant times A^(4/3) cro
 
 ## Open
 
-1. A reason in the model to read the sheets as proton and neutron.
+1. A rule that puts the nucleon on the sheet q in the weight sector with trace q t (§3 gives the match, not the rule).
 2. A rule for spin, and what replaces isospin symmetry.
 3. Whether triangle and tetrahedron energies belong to the FCC sites.
 4. How nucleons move.
