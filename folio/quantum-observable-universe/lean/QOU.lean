@@ -3488,6 +3488,7 @@ import QOU.EightfoldWay.GmoEpsilonFromRungLaw
 import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
+import QOU.EightfoldWay.HookBlockOfThreeStrands
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.HyperbolicVolumeFormType
 import QOU.EightfoldWay.HyperchargeUniqueness
