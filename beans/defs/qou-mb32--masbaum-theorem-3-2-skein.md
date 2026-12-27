@@ -16,3 +16,5 @@ Claim agt-v3-n1-p17-p#theorem:3.2, rung `partial`: missing "the skein theory tha
 Plan: closures of Temperley-Lieb elements in the solid torus; twist eigenvalues and Hopf pairing (Masbaum (2)-(4)) from the
 Kauffman relation and the Jones-Wenzl idempotents of `HeckeTemperleyLieb/RTL/JonesWenzl.lean`; then (24) and (33) for the powers of omega.
 Held by the thread "Prove cited quantum-group results in Lean" (issue #17388).
+
+2026-12-27: Proved: masbaum_theorem_3_2_skein, twist_closure, hopf_closure, and a model (annularClosure); standard axioms only. Branch claude/cited-results-masbaum-3-2 (local) and patch in project files; checks running, then a decision card.
