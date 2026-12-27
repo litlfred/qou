@@ -75,6 +75,7 @@ export default chapter({
         "q-gl-obstruction-calc",
         "q-gl-obstruction-calc-proof",
         "q-gl-kummer-filtration",
+        "q-gl-kummer-filtration-proof",
         "normalised-linear-equivalence",
         "normalised-linear-equivalence-proof",
         "fibre-functor-not-normalisation",
