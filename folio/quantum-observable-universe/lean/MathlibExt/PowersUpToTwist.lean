@@ -85,6 +85,21 @@ theorem forall_imp_iff (h : TwistDegree σ t D) {m n : ℕ} (hm : m ≠ 0) (hn :
     exact (h.isPowerUpToTwist_iff hm k hd).mpr
       ((Int.natCast_dvd_natCast.mpr hmn).trans ((h.isPowerUpToTwist_iff hn k hd).mp hu))
 
+/-- The degree is unique, and it decides which elements are equivalent to an `n`-th power. -/
+theorem degree_and_levels (h : TwistDegree σ t D) :
+    (∀ u, ∃! k : ℤ, ∃ d ∈ D, u = t ^ k * d) ∧
+    (∀ n : ℕ, n ≠ 0 → ∀ (k : ℤ), ∀ d ∈ D, IsPowerUpToTwist σ n (t ^ k * d) ↔ (n : ℤ) ∣ k) ∧
+    ∀ m n : ℕ, m ≠ 0 → n ≠ 0 →
+      ((∀ u, IsPowerUpToTwist σ n u → IsPowerUpToTwist σ m u) ↔ m ∣ n) := by
+  refine ⟨fun u => ?_, fun n hn k d hd => h.isPowerUpToTwist_iff hn k hd,
+    fun m n hm hn => h.forall_imp_iff hm hn⟩
+  obtain ⟨k, d, hd, rfl⟩ := h.exists_eq u
+  refine ⟨k, ⟨d, hd, rfl⟩, fun j ⟨c, hc, e⟩ => sub_eq_zero.mp (h.eq_zero _ ?_)⟩
+  have e1 : t ^ (j - k) = d * c⁻¹ := by
+    rw [zpow_sub, eq_mul_inv_iff_mul_eq, mul_right_comm, ← e, mul_right_comm, mul_inv_cancel, one_mul]
+  rw [e1]
+  exact D.mul_mem hd (D.inv_mem hc)
+
 end TwistDegree
 
 end MathlibExt.PowersUpToTwist

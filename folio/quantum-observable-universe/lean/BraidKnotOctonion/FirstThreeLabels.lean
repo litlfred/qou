@@ -8,7 +8,7 @@ import BraidKnotOctonion.GelfandZetlinTrace
 # The first three labels of a standard tableau
 
 Content block:
-[`conj:jet-convergence-classical-limit`](../../mass-archimedean-realisation/jet-convergence-classical-limit.md).
+[`prop:jet-convergence-classical-limit`](../../mass-archimedean-realisation/jet-convergence-classical-limit.md).
 
 The labels `1, 2, 3` of a standard tableau of `μ` form a tableau of one of the shapes `(3)`,
 `(2, 1)`, `(1, 1, 1)`. The number of tableaux of `μ` that extend a given tableau of `ν ⊢ 3` is the

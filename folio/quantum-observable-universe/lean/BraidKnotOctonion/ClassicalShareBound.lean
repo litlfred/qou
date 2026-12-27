@@ -10,15 +10,16 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 # The share of the standard channel is at most one half in the limit
 
 Content block:
-[`conj:jet-convergence-classical-limit`](../../mass-archimedean-realisation/jet-convergence-classical-limit.md).
+[`prop:jet-convergence-classical-limit`](../../mass-archimedean-realisation/jet-convergence-classical-limit.md).
 
 Give each diagram `λ ⊢ n` a weight that is not negative. The share of a channel `ν ⊢ 3` is the
 weighted number of times `S^ν` occurs in the restrictions of the `S^λ` to `S_3`, divided by the same
 number for all three channels. By `FirstThreeLabels.hook_le` the share of `(2, 1)` is at most
 `(n - 1) / (2 n - 5)`, whatever the weights are.
 
-The conjecture states that for the weights `d_q(λ)²` this share tends to `[2]_q / (2 + [2]_q)`. That
-number is larger than `1/2` if `q > 1`, so the statement is false (`not_converges`).
+The share of `(2, 1)` among the `q`-dimensions of the three channels is `[2]_q / (2 + [2]_q)`. That
+number is larger than `1/2` if `q > 1`, so it is not the limit (`not_converges`).
+`standard_channel_bound` is the statement of the block.
 -/
 
 set_option autoImplicit false
@@ -57,7 +58,7 @@ theorem share_le {m : ℕ} (w : PartitionIndex (m + 3) → R) (hw : ∀ i, 0 ≤
   have h := hookSum_le w hw
   linear_combination h + (2 * (m : R) + 1) * hs
 
-/-- **The stated limit is wrong.** Let `t > 2` and let `L` be the number with `L (2 + t) = t`. For no
+/-- Let `t > 2` and let `L` be the number with `L (2 + t) = t`. For no
 family of weights does the share of the standard channel converge to `L`. -/
 theorem not_converges_of_two_lt [Archimedean R] (w : ∀ m, PartitionIndex (m + 3) → R)
     (hw : ∀ m i, 0 ≤ w m i) {s : ℕ → R} (hZ : ∀ m, 0 < hookSum (w m) + sideSum (w m))
@@ -79,9 +80,8 @@ theorem not_converges_of_two_lt [Archimedean R] (w : ∀ m, PartitionIndex (m + 
   push_cast at h1
   nlinarith [mul_lt_mul_of_pos_left h1 (show 0 < 2 * k + 1 by linarith)]
 
-/-- **The conjecture is false for every `q > 1`.** The limit `d_q(2,1) / Σ_ν d_q(ν)` that it states
-for the share of the standard channel is not the limit for the weights `d_q(λ)²`, nor for any other
-weights that are not negative. -/
+/-- For `q > 1` the number `d_q(2,1) / Σ_ν d_q(ν)` is not the limit of the share of the standard
+channel, for the weights `d_q(λ)²` or for any other weights that are not negative. -/
 theorem not_converges [Archimedean R] (q : Rˣ) (hq : 1 < (q : R))
     (w : ∀ m, PartitionIndex (m + 3) → R) (hw : ∀ m i, 0 ≤ w m i) {s : ℕ → R}
     (hZ : ∀ m, 0 < hookSum (w m) + sideSum (w m))
@@ -91,5 +91,17 @@ theorem not_converges [Archimedean R] (q : Rˣ) (hq : 1 < (q : R))
   refine not_converges_of_two_lt w hw hZ hs (std_channel_strictly_enhanced_of_one_lt q hq).1 ?_
   simp only [dq3] at hL
   linear_combination hL
+
+-- Ref: [feray-meliot2012] (the coherent weights, for which the share is constant)
+/-- **A bound for the standard channel.** For `n = m + 3` the share `s` of `(2, 1)` satisfies
+`(2 n - 5) s ≤ n - 1`. So it does not tend to `[2]_q / (2 + [2]_q)` if `q > 1`. -/
+theorem standard_channel_bound [Archimedean R] (w : ∀ m, PartitionIndex (m + 3) → R)
+    (hw : ∀ m i, 0 ≤ w m i) {s : ℕ → R} (hZ : ∀ m, 0 < hookSum (w m) + sideSum (w m))
+    (hs : ∀ m, s m * (hookSum (w m) + sideSum (w m)) = hookSum (w m)) :
+    (∀ m : ℕ, (2 * m + 1) * s m ≤ m + 2) ∧
+      ∀ (q : Rˣ) (L : R), 1 < (q : R) →
+        L * (dq3 q .triv + dq3 q .std + dq3 q .sign) = dq3 q .std → ¬ SeqOrderConverges s L :=
+  ⟨fun m => share_le (w m) (hw m) (hZ m) (hs m),
+    fun q _ hq hL => not_converges q hq w hw hZ hs hL⟩
 
 end QOU.BraidKnot.ClassicalShare

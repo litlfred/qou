@@ -5,24 +5,23 @@ import Mathlib.Algebra.Order.Ring.Archimedean
 /-!
 # The spectral normal form is a theorem for the archimedean leading exponent
 
-Content block: [`conj:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md).
+Content block: [`prop:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md).
 
 `SpectralNormalForm K Γ` says that the order of `K` and a leading exponent `Ow` agree: a non-zero
 `x` is infinitesimal exactly when `Ow x < 0`, and it is not finite exactly when `0 < Ow x`.
-The class takes `Ow` as an arbitrary `OmegaOrder`. This file settles it.
 
+* `spectral_exponents` is the statement of the block; it collects the results below.
 * `archimedeanOw` is the leading exponent that the order of `K` itself defines: the archimedean
   class of `x`, with the sign reversed so that large elements have a large exponent.
   `archimedeanOmegaOrder` proves the axioms of `OmegaOrder` for it, for every `SurrealBase K`.
-* `spectralNormalForm_archimedean` proves `SpectralNormalForm` for this exponent. So the first
-  part of the conjecture, and the sign statement in its third part, hold for every `K`, with no
-  extra hypothesis.
+* `spectralNormalForm_archimedean` proves `SpectralNormalForm` for this exponent.
 * `not_spectralNormalForm_trivial` shows that the choice of exponent matters: for the trivial
   exponent (`0` on every non-zero element), which also satisfies `OmegaOrder`, the class is empty.
-* `exists_nsmul_archimedeanOw_eq` corrects the remaining parts. The eigenvalues of a matrix whose
+* `exists_nsmul_archimedeanOw_eq` treats eigenvalues. The eigenvalues of a matrix whose
   entries are rational in an infinitesimal `e` are roots of its characteristic polynomial. Each
   non-zero one has an exponent that is a rational multiple of the exponent of `e`, with
-  denominator at most the degree. The transfinite exponents of parts 2 to 4 do not occur.
+  denominator at most the degree. So there are no transfinite
+  exponents.
 * `two_nsmul_archimedeanOw_eq` and `archimedeanOw_ne_zsmul_of_sq` show that the denominator is
   needed: if `x ^ 2 = e`, as for the eigenvalues of `[[0, 1], [e, 0]]`, then the exponent of `x`
   is half that of `e`, and it is not an integer multiple of it. So an eigenvalue need not be a
@@ -222,5 +221,25 @@ theorem archimedeanOw_ne_zsmul_of_sq {x : K} (hx : x ≠ 0) (he : e ≠ 0) (hinf
   exact (nsmul_pos (isInfinitesimal_iff.mp hinf) (Int.natAbs_ne_zero.mpr hne)).ne' h5
 
 end Exponents
+
+-- Ref: [gonshor1986] (exponents in the normal form)
+/-- **Exponents of eigenvalues.** Signs of exponents detect infinitesimal and infinite elements.
+Let `e ≠ 0` be infinitesimal. The exponent of a non-zero root of a polynomial of degree `N`, with
+coefficients rational in `e`, is `m / n` times the exponent of `e` with `1 ≤ n ≤ N`. If `x ^ 2 = e`,
+then it is half the exponent of `e` and not an integer multiple of it. -/
+theorem spectral_exponents (K : Type u) [SurrealBase K] :
+    (∀ x : K, x ≠ 0 → (IsInfinitesimal x ↔ archimedeanOw x < 0) ∧
+      (¬ IsFinite x ↔ 0 < archimedeanOw x)) ∧
+    ∀ (e : K) (he : e ≠ 0), IsInfinitesimal e →
+      (∀ p : K[X], p ≠ 0 →
+        (∀ i, ∃ r s : ℝ[X], aeval e s ≠ 0 ∧ p.coeff i * aeval e s = aeval e r) →
+        ∀ (x : K) (hx : x ≠ 0), p.IsRoot x → ∃ (n : ℕ) (m : ℤ), 0 < n ∧ n ≤ p.natDegree ∧
+          n • classUnit x hx = m • classUnit e he) ∧
+      ∀ (x : K) (hx : x ≠ 0), x ^ 2 = e → 2 • classUnit x hx = classUnit e he ∧
+        ∀ m : ℤ, classUnit x hx ≠ m • classUnit e he :=
+  ⟨fun _ hx => ⟨isInfinitesimal_iff.trans (archimedeanOw_neg_iff hx).symm,
+      (not_congr isFinite_iff).trans (not_le.trans (archimedeanOw_pos_iff hx).symm)⟩,
+    fun _ he hinf => ⟨fun _ hp hrat _ hx hroot => exists_nsmul_archimedeanOw_eq he hinf hp hrat hx hroot,
+      fun _ hx h => ⟨two_nsmul_archimedeanOw_eq hx he h, archimedeanOw_ne_zsmul_of_sq hx he hinf h⟩⟩⟩
 
 end QOU.AppendixSurreals

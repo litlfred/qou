@@ -422,7 +422,10 @@ export default chapter({
       blocks: [
         "light-isotope-mass-formula-wigner-pairing-intro",
         "jet-filtered-knot-factor",
+        "jet-filtered-knot-factor-proof",
         "jet-convergence-classical-limit",
+        "jet-convergence-classical-limit-proof",
+        "classical-share-limit",
         "wigner-np-pairing",
         "wigner-np-pairing-comparison",
         "derived-mass-formula-light-isotopes",

@@ -6,22 +6,18 @@ import HeckeTemperleyLieb.JonesThreeBraidKnot
 # The pairs of three nucleons do not determine a link
 
 Content block:
-[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md).
+[`prop:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md).
 
-The conjecture says that the knot factor `a(Z, N)` is the Jones polynomial of the nuclear quotient
-braid, and it specifies this braid by its crossings: one for each of the `A (A - 1) / 2` pairs of
-nucleons. For `A = 3` these are the pairs `01`, `12` and `02`. The crossing of the strands `0` and
-`2` is the band `σ₁ σ₀ σ₁⁻¹`.
+Suppose that the knot factor `a(Z, N)` were the Jones polynomial of a braid that has one crossing for
+each of the `A (A - 1) / 2` pairs of nucleons. For `A = 3` these are the pairs `01`, `12` and `02`.
+The crossing of the strands `0` and `2` is the band `σ₁ σ₀ σ₁⁻¹`.
 
 * `trace_ordered` and `trace_banded` compute the trace of the reduced Burau matrix for the two
   orders `01, 12, 02` and `01, 02, 12`: it is `-(x ^ 3 + 1)` for the first and `0` for the second.
 * `jones_sub_eq` computes the difference of the two Jones polynomials, at every unit `√t = s`.
 * `jones_ordered_ne_banded`: the Jones polynomials with integer coefficients are different.
 * `no_factor_of_pairs`: so no function of the number of nucleons, or of `(Z, N)`, is the Jones
-  polynomial of the closure for both orders. The statement of the conjecture is not well posed
-  until a rule selects the word.
-* `nonempty_jet_filtered_knot_factor` records that the Lean class for the conjecture has an
-  instance over every type with an element: take both tables constant. So it carries no content.
+  polynomial of the closure for both orders.
 -/
 
 namespace QOU.BraidKnot.PairOrderJones
@@ -106,9 +102,15 @@ theorem no_factor_of_pairs {V : BraidClosure → ℤ[T;T⁻¹]} (hV : IsJones sq
   rintro ⟨a, ha⟩
   exact jones_ordered_ne_banded hV ((ha 1 2 rfl).1.symm.trans (ha 1 2 rfl).2)
 
-/-- The class `jet_filtered_knot_factor` carries no content: both of its tables can be constant. -/
-theorem nonempty_jet_filtered_knot_factor (R : Type*) [Nonempty R] :
-    Nonempty (jet_filtered_knot_factor R) :=
-  ‹Nonempty R›.elim fun r => ⟨⟨fun _ _ => r, fun _ _ => r, fun _ _ => rfl⟩⟩
+-- Ref: [jones1987] (the Jones polynomial of a closed braid on three strands)
+/-- **The pairs of nucleons do not determine a link.** The Jones polynomials at `√t = s` of the two
+orders differ by `s ^ 3 - s ^ 9`, and no function of `(Z, N)` gives the polynomial for both. -/
+theorem pairs_do_not_determine_link :
+    (∀ {R : Type*} [CommRing R] {s : Rˣ} {V : BraidClosure → R}, IsJones s V →
+      V (close ⟨2, ordered⟩) - V (close ⟨2, banded⟩) = (s : R) ^ 3 - (s : R) ^ 9) ∧
+    ∀ {V : BraidClosure → ℤ[T;T⁻¹]}, IsJones sqrtT V →
+      ¬ ∃ a : ℕ → ℕ → ℤ[T;T⁻¹], ∀ Z N, Z + N = 3 →
+        a Z N = V (close ⟨2, ordered⟩) ∧ a Z N = V (close ⟨2, banded⟩) :=
+  ⟨fun hV => jones_sub_eq hV, fun hV => no_factor_of_pairs hV⟩
 
 end QOU.BraidKnot.PairOrderJones
