@@ -130,6 +130,7 @@ import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
+import BraidKnotOctonion.MassLogSlopeNotVolume
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.LevelOneKLRHecke
@@ -5777,6 +5778,7 @@ import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.StandardModel.Particles.Gluon
 import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.Particles.MesonPairState
+import QOU.StandardModel.Particles.NuclearIsospin
 import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
@@ -5789,6 +5791,7 @@ import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
+import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
@@ -7459,6 +7462,8 @@ import QOU.Transcendental.FccMadelung.MadelungAssembly
 import QOU.Transcendental.FccMadelung.SurfaceFarField
 import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
+import QOU.Transcendental.FigureEightComplement.HyperbolicStructure
+import QOU.Transcendental.FigureEightComplement.Tetrahedra
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
 import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
@@ -7974,6 +7979,7 @@ import QOU.Transcendental.HyperbolicVolume.Height.VolAbove
 import QOU.Transcendental.HyperbolicVolume.Height.VolAboveFan
 import QOU.Transcendental.HyperbolicVolume.Height.VolAbovePrime
 import QOU.Transcendental.HyperbolicVolume.Height.VolAboveSphere
+import QOU.Transcendental.HyperbolicVolume.IdealTetrahedronVolume
 import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
@@ -8189,6 +8195,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LocalInverse
 import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
+import QOU.Core.FigureEightComplement
 import QOU.Core.GluingDirections
 import QOU.Core.GluingEdgeFun
 import QOU.Core.GluingEdgePotential
@@ -10124,7 +10131,6 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IntegralDxR
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IsCompactSQ
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.SetIntegralSQEq
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ZagierCOde
-import QOU.Transcendental.MassTheory.eos_borromean_cfl
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal

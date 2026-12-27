@@ -1,0 +1,6 @@
+A=5 B3 n=3 V/K=8 E/K=-11.5730 steps 40 [1s]
+A=5 B3 n=3 V/K=12 E/K=-34.3246 steps 35 [1s]
+A=5 B3 n=4 V/K=8 E/K=-5.5146 steps 25 [25s]
+A=5 B3 n=4 V/K=12 E/K=-30.6933 steps 35 [54s]
+A=5 B3 n=4 V/K=7 E/K=-1.2717 steps 25 [78s]
+A=5 B3 n=4 V/K=20 E/K=-84.8456 steps 40 [106s]
