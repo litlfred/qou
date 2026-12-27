@@ -2,7 +2,7 @@
 # qou-lc6p
 $schema: bean/1.0.0
 title: 'Six producer claims no longer hold on main (sweep 2026-12-26): find the cause, then fix or restate'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -42,3 +42,4 @@ Done when each is fixed (if a recent merge is in error) or its claim is restated
 ## 2026-12-26 14:40Z
 
 Owner tapped "Restate all three as drafted" (14:17:34Z). The restatement is PR #19972; the fixes are PR #19897. Close this bean when both merge.
+- 2026-12-27: #19897 and #19972 merged; closing.
