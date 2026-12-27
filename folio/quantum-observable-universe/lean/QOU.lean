@@ -8243,6 +8243,13 @@ import QOU.Transcendental.MassTheory.DilogPartBOffResonance.RegSumLimit
 import QOU.Transcendental.MassTheory.DilogPartBOffResonance.RegSumSplit
 import QOU.Transcendental.MassTheory.DilogPartBWP1Refutation
 import QOU.Transcendental.MassTheory.DilogPartBWindowMeasure
+import QOU.Transcendental.MassTheory.DilogLimitError
+import QOU.Transcendental.MassTheory.DilogLimitError.Combined
+import QOU.Transcendental.MassTheory.DilogLimitError.InfiniteProduct
+import QOU.Transcendental.MassTheory.DilogLimitError.MulCoshSubSinhLe
+import QOU.Transcendental.MassTheory.DilogLimitError.OneStep
+import QOU.Transcendental.MassTheory.DilogLimitError.PartialProduct
+import QOU.Transcendental.MassTheory.DilogLimitError.TrapezoidExpBounds
 import QOU.Transcendental.MassTheory.DilogarithmLimitTheorem
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral.DirichletLEqDoubleIntegral
