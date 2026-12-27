@@ -22,6 +22,9 @@ import Mathlib.Tactic.Ring
 **A crossing contains one triplet exchange.** With `e = q - σ` and `X = (q + q⁻¹) e - 1`, both
 crossings are a scalar minus the same `X` (`crossing_exchange`, `crossing_inv_exchange`).
 
+**The two strands.** `cross` is the crossing on the states of two strands. The triplet is the kernel
+of `q - σ` (`triplet_iff`) and the singlet is the eigenvector for `-q⁻¹` (`cross_cup`).
+
 **The vertex.** `vertex q` maps two strands and a third to one strand. It commutes with the raising
 and lowering operators of the isospin quantum group (`vertex_raise`, `vertex_lower`), conserves
 charge (`vertex_neutral`) and vanishes on the singlet of the first two strands (`vertex_cup`), so
@@ -133,6 +136,73 @@ def lower3 (q qi : R) (f : V3 R) : V3 R := fun i j k =>
 /-- The singlet `q·ud - du` of two strands, and beside a third strand. -/
 def cup (q : R) : V2 R := fun i j => q * b2 0 1 i j - b2 1 0 i j
 def cup3 (q : R) (v : V1 R) : V3 R := fun i j k => cup q i j * v k
+
+/-- The crossing of two strands: `uu ↦ q uu`, `ud ↦ du`, `du ↦ ud + (q - q⁻¹) du`, `dd ↦ q dd`. -/
+def cross (q qi : R) (f : V2 R) : V2 R :=
+  ![![q * f 0 0, f 1 0], ![f 0 1 + (q - qi) * f 1 0, q * f 1 1]]
+
+/-- The crossing satisfies the Hecke relation and commutes with raising and lowering. -/
+theorem cross_hecke (q qi : R) (hq : q * qi = 1) (f : V2 R) :
+    cross q qi (cross q qi f) = (q - qi) • cross q qi f + f := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross]
+  · linear_combination f 0 0 * hq
+  · ring
+  · ring
+  · linear_combination f 1 1 * hq
+
+theorem cross_raise (q qi : R) (hq : q * qi = 1) (f : V2 R) :
+    cross q qi (raise2 q qi f) = raise2 q qi (cross q qi f) := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross, raise2, raise, ki]
+  · linear_combination f 0 1 * hq
+  · linear_combination -f 1 1 * hq
+
+theorem cross_lower (q qi : R) (hq : q * qi = 1) (f : V2 R) :
+    cross q qi (lower2 q qi f) = lower2 q qi (cross q qi f) := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross, lower2, lower, kk]
+  all_goals first
+    | ring1
+    | linear_combination -f 0 0 * hq
+    | linear_combination f 0 1 * hq
+
+/-- The **triplet** is the kernel of `q - σ`: the combinations of `uu`, `ud + q·du` and `dd`. -/
+theorem triplet_iff (q qi : R) (hq : q * qi = 1) (f : V2 R) :
+    cross q qi f = q • f ↔ f 1 0 = q * f 0 1 := by
+  constructor
+  · intro h
+    simpa [cross] using congrFun (congrFun h 0) 1
+  · intro h
+    funext i j
+    fin_cases i <;> fin_cases j <;> simp [cross]
+    · exact h
+    · linear_combination -qi * h - f 0 1 * hq
+
+/-- The singlet is the eigenvector of the crossing for `-q⁻¹`. -/
+theorem cross_cup (q qi : R) (hq : q * qi = 1) : cross q qi (cup q) = -qi • cup q := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross, cup, b2]
+  linear_combination -hq
+
+theorem cross_smul (q qi c : R) (f : V2 R) : cross q qi (c • f) = c • cross q qi f := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross] <;> ring
+
+/-- The word `σ⁴` on the triplet and on the singlet of two strands. -/
+theorem cross_word (q qi : R) (hq : q * qi = 1) :
+    (∀ f, cross q qi f = q • f → (cross q qi)^[4] f = q ^ 4 • f) ∧
+      (cross q qi)^[4] (cup q) = qi ^ 4 • cup q := by
+  constructor
+  · intro f h
+    simp only [Function.iterate_succ, Function.iterate_zero, Function.comp, id, h, cross_smul,
+      smul_smul]
+    congr 1
+    ring
+  · simp only [Function.iterate_succ, Function.iterate_zero, Function.comp, id, cross_cup q qi hq,
+      cross_smul, smul_smul]
+    congr 1
+    ring
 
 /-- The vertex: two strands in the triplet are absorbed by a third. -/
 def vertex (q : R) : V3 R →+ V1 R where
@@ -295,12 +365,21 @@ theorem weak_triplet_vertex {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algeb
       (q + qi) • (σ - (q - qi) • 1) = qi ^ 2 • (1 : A) - exchange q qi σ) ∧
     ((∀ k, Commute k σ → Commute k (σ ^ 4)) ∧
       σ ^ 4 * (σ + qi • 1) = q ^ 4 • (σ + qi • 1) ∧
-      σ ^ 4 * (q • 1 - σ) = qi ^ 4 • (q • 1 - σ) ∧ (q ^ 2 = 1 → σ ^ 4 = 1)) := by
+      σ ^ 4 * (q • 1 - σ) = qi ^ 4 • (q • 1 - σ) ∧ (q ^ 2 = 1 → σ ^ 4 = 1)) ∧
+    ((∀ f : V2 R, cross q qi (cross q qi f) = (q - qi) • cross q qi f + f) ∧
+      (∀ f : V2 R, cross q qi f = q • f ↔ f 1 0 = q * f 0 1) ∧
+      cross q qi (cup q) = -qi • cup q ∧
+      (∀ f : V2 R, cross q qi (raise2 q qi f) = raise2 q qi (cross q qi f)) ∧
+      (∀ f : V2 R, cross q qi (lower2 q qi f) = lower2 q qi (cross q qi f)) ∧
+      (∀ f : V2 R, cross q qi f = q • f → (cross q qi)^[4] f = q ^ 4 • f) ∧
+      (cross q qi)^[4] (cup q) = qi ^ 4 • cup q) := by
   refine ⟨⟨vertex_smul q, vertex_raise q qi hq, vertex_lower q qi hq, vertex_neutral q, vertex_cup q,
     absorb_plus q, absorb_minus q⟩, vertex_unique q qi hq, no_singlet_vertex q qi,
     ⟨crossing_exchange q qi hq σ, crossing_inv_exchange q qi hq σ⟩,
-    charge_commutes_word σ, word_on_triplet q qi hq σ hecke, word_on_singlet q qi hq σ hecke,
-    fun h => word_at_one q qi ?_ σ hecke⟩
+    ⟨charge_commutes_word σ, word_on_triplet q qi hq σ hecke, word_on_singlet q qi hq σ hecke,
+      fun h => word_at_one q qi ?_ σ hecke⟩,
+    cross_hecke q qi hq, triplet_iff q qi hq, cross_cup q qi hq, cross_raise q qi hq,
+    cross_lower q qi hq, cross_word q qi hq⟩
   linear_combination -q * hq + qi * h
 
 end QOU.StandardModel.WeakTripletVertex

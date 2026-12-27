@@ -16,7 +16,9 @@ doublet is the first strand of the bidoublet, and its vacuum is the singlet `cup
 * `massForm_eq_triplet`: the mass form on the vacuum is `-q` times the invariant form of the
   triplet.
 * `mass_split`: with hypercharge the mass form has the weights `g²`, `g² + g'²` and `0` on the
-  charged pair, the `Z` and the photon. So `M_W² (g² + g'²) = M_Z² g²`, for every `q`.
+  charged pair, the `Z` and the photon. `mass_relation` deduces `M_W² (g² + g'²) = M_Z² g²` when
+  `g² + g'²` is a unit and `q² + 1` is not a zero divisor.
+* `invForm_invariant`: the form is invariant under raising and lowering.
 * `weight_defect`: another weighting of the two strand states breaks the triplet symmetry. The
   weights of the singlet are the only ones that keep it, up to scale, when `q² - 1` is regular.
 * `double_crossing_exponents`, `volume_form_exponent`: the double crossing of two strands of scale
@@ -104,6 +106,34 @@ theorem massForm_eq_triplet (q : R) (A B : Triplet R) :
   simp [closed, leftStrand, b1, invForm]
   ring
 
+/-- Raising a triplet, and lowering it. -/
+def Triplet.up (q qi : R) (A : Triplet R) : Triplet R := ⟨(q + qi) * A.a0, A.am, 0⟩
+def Triplet.down (q qi : R) (A : Triplet R) : Triplet R := ⟨0, A.ap, (q + qi) * A.a0⟩
+
+theorem state_up (q qi : R) (A : Triplet R) :
+    raise2 q qi (A.state q) = (A.up q qi).state q := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [raise2, raise, ki, Triplet.state, Triplet.up, b2]
+  all_goals ring
+
+theorem state_down (q qi : R) (A : Triplet R) :
+    lower2 q qi (A.state q) = (A.down q qi).state q := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [lower2, lower, kk, Triplet.state, Triplet.down, b2]
+  all_goals ring
+
+/-- **`invForm` is invariant** under raising and lowering, with the coproducts of
+`WeakTripletVertex`. -/
+theorem invForm_invariant (q qi : R) (hq : q * qi = 1) (A B : Triplet R) :
+    invForm q (A.up q qi) B + invForm q ⟨qi ^ 2 * A.ap, A.a0, q ^ 2 * A.am⟩ (B.up q qi) = 0 ∧
+      invForm q (A.down q qi) ⟨q ^ 2 * B.ap, B.a0, qi ^ 2 * B.am⟩
+        + invForm q A (B.down q qi) = 0 := by
+  constructor
+  · simp [invForm, Triplet.up]
+    linear_combination (q * A.a0 * B.am + q * A.am * B.a0) * hq
+  · simp [invForm, Triplet.down]
+    linear_combination (q * A.a0 * B.ap + q * A.ap * B.a0) * hq
+
 /-- The kinetic form of the triplet and the hypercharge field, with the neutral members
 normalised alike. -/
 def kinetic (q : R) (A : Triplet R) (b : R) : R :=
@@ -126,6 +156,34 @@ theorem mass_split (q g g' ap am Z P : R) :
   · rw [massForm, massForm_eq_triplet]
     simp [invForm]
     ring
+
+/-- **The weights are determined,** when `g² + g'²` is a unit and `q² + 1` is not a zero divisor. If
+the mass form is `-q` times the charged, `Z` and photon parts of the kinetic form with weights
+`mW`, `mZ`, `mP`, then `mW (g² + g'²) = mZ g²` and `mP = 0`. -/
+theorem mass_relation (q qi g g' mW mZ mP : R) (hq : q * qi = 1) (hr : IsRegular (q ^ 2 + 1))
+    (hN : IsUnit (g ^ 2 + g' ^ 2))
+    (h : ∀ ap am Z P : R,
+      massForm q ⟨g * ap, g * (g * Z + g' * P) - g' * (g * P - g' * Z), g * am⟩
+        = -q * (mW * ((q ^ 2 + 1) * (ap * am))
+          + mZ * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * Z ^ 2)
+          + mP * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * P ^ 2))) :
+    mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2 ∧ mP = 0 := by
+  obtain ⟨n, hn⟩ := hN.exists_right_inv
+  have a := (h 1 1 0 0).symm.trans (mass_split q g g' 1 1 0 0).2
+  have b := (h 0 0 1 0).symm.trans (mass_split q g g' 0 0 1 0).2
+  have c := (h 0 0 0 1).symm.trans (mass_split q g g' 0 0 0 1).2
+  have hW : mW = g ^ 2 := hr.left (by
+    simp only
+    linear_combination -qi * a - (q ^ 2 + 1) * (mW - g ^ 2) * hq)
+  have hZ : mZ = g ^ 2 + g' ^ 2 := hr.left (by
+    simp only
+    linear_combination qi ^ 2 * n * b
+      - (q ^ 2 + 1) * (mZ - (g ^ 2 + g' ^ 2)) * ((q * qi + 1) * hq + q ^ 2 * qi ^ 2 * hn))
+  have hP : mP = 0 := hr.left (by
+    simp only
+    linear_combination qi ^ 2 * n * c
+      - (q ^ 2 + 1) * mP * ((q * qi + 1) * hq + q ^ 2 * qi ^ 2 * hn))
+  exact ⟨by rw [hW, hZ]; ring, hP⟩
 
 /-- **The photon is massless:** the gauge word kills the vacuum when `g a₀ = g' b` and there is no
 charged part. -/
@@ -185,10 +243,21 @@ theorem weak_mixing_bidoublet (q qi g g' : R) (hq : q * qi = 1) :
         = -q * (g ^ 2 * ((q ^ 2 + 1) * (ap * am))
           + (g ^ 2 + g' ^ 2) * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * Z ^ 2)
           + 0 * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * P ^ 2))) ∧
+    (IsRegular (q ^ 2 + 1) → IsUnit (g ^ 2 + g' ^ 2) → ∀ mW mZ mP : R, (∀ ap am Z P : R,
+      massForm q ⟨g * ap, g * (g * Z + g' * P) - g' * (g * P - g' * Z), g * am⟩
+        = -q * (mW * ((q ^ 2 + 1) * (ap * am))
+          + mZ * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * Z ^ 2)
+          + mP * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * P ^ 2))) →
+      mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2 ∧ mP = 0) ∧
+    (∀ A B : Triplet R,
+      invForm q (A.up q qi) B + invForm q ⟨qi ^ 2 * A.ap, A.a0, q ^ 2 * A.am⟩ (B.up q qi) = 0 ∧
+      invForm q (A.down q qi) ⟨q ^ 2 * B.ap, B.a0, qi ^ 2 * B.am⟩
+        + invForm q A (B.down q qi) = 0) ∧
     (∀ l : R, ((l * q) ^ 2 = l ^ 2 * q * q ∧ (-(l * qi)) ^ 2 = l ^ 2 * q * qi ^ 3) ∧
       (l ^ 5 * q = 1 → (l ^ 2 * q) ^ 5 = q ^ 3)) :=
   ⟨left_eq_right_on_cup q, massForm_eq_triplet q, fun hr wu wd => weights_forced q wu wd hr,
     ⟨photon_kills_vacuum q g g', gaugeWord_on_cup q g g'⟩, mass_split q g g',
+    fun hr hN mW mZ mP => mass_relation q qi g g' mW mZ mP hq hr hN, invForm_invariant q qi hq,
     fun l => ⟨double_crossing_exponents q qi l hq, volume_form_exponent q l⟩⟩
 
 end QOU.StandardModel.WeakMixingBidoublet
