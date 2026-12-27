@@ -86,3 +86,5 @@ Plan for the two open cases (not proved yet):
 - All cases joined, and uniqueness for dim h = 2, 3, 4, 8: branch nk16 (ThreeSymmetricClassification: IsNearlyKahlerPair.classification, .unique).
 - The Lie algebras named, su(3), so(3)^3, sp(2), g2: branch nk17 (ThreeSymmetricIdentification: IsNearlyKahlerPair.lieAlgebra). It contains nk15 and nk16. The owner is asked on one card whether to open and merge it.
 - Still missing: the manifold part (a homogeneous space G/H gives such a pair, isometry groups, coverings). Theorem 1 and Lemma 5.1 stay cited.
+
+2026-12-27 (8): all of this is on main: PRs #20585, #20693, #20750, #20829, #20847 (DR-3601 to DR-3606). Only the manifold part is left.
