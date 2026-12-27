@@ -83,19 +83,12 @@ theorem prod_bonds_bot_coeff (s : Finset ι) (d : ι → R) :
   simp
 
 
-/-! ## Discharging the assumed field of `QOU.Mass.BodyOrderJetGrading`
+/-! ## The body index and the grade index in the bond-product model
 
-The content block `conj:bond-order-eq-jet-degree` carries a structure
-`QOU.Mass.BodyOrderJetGrading` whose theorem `bodyorder_eq_jet_total` sums a
-**hypothesis field**, `body_eq_graded : ∀ n, bodyTerm n = gradedTerm n`. The
-interesting claim -- that the `n`-body term IS the degree-`n` graded component
--- is assumed there, not derived. What follows derives it, in the bond-product
-model.
-
-The structure lives in a content-block sibling under `mass-theory/`, not in the
-Lake library, so it cannot be imported here; `BondGrading` below mirrors its
-fields verbatim and is checked against them by hand. That is a limitation of
-the content-sibling layout, not a modelling choice.
+In the bond-product model the `n`-body term is a graded component, and this section
+proves it. It is a statement about the product of bond scalars, not about the Markov
+trace: for the trace, the cluster terms are not the traces on the graded pieces
+(`HeckeTemperleyLieb.ClusterTermNotLevelTerm.clusterTerm_ne_tr_mul_idempotent`).
 
 **The index runs backwards, and saying so is the whole point.** An `m`-body
 term sits at grade `|s| - m`, so a witness must re-index; matching

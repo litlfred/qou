@@ -706,6 +706,7 @@ import HeckeTemperleyLieb.ChannelRangeGrowthClass
 import HeckeTemperleyLieb.ClaspEntry
 import HeckeTemperleyLieb.ClosedBraidLinearInvariant
 import HeckeTemperleyLieb.ClosureTrace
+import HeckeTemperleyLieb.ClusterTermNotLevelTerm
 import HeckeTemperleyLieb.ColorCurveQIntegerForm
 import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.ConwayDegreeBound
