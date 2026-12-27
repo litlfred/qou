@@ -3,12 +3,14 @@ import QOU.StandardModel.Particles.Composites
 set_option autoImplicit false
 
 /-!
-# `QOU.StandardModel.Particles.NuclearIsospin` — nuclear isospin beside weak isospin
+# `QOU.StandardModel.Particles.NuclearIsospin` — flavour weight beside weak isospin
 
 `def:nuclear-isospin`: the up and the down quark are the two weights `I₃ = ±1/2` of a module `F`
 kept distinct from the weak doublet `V`. A left-handed quark has `T₃ = I₃`; a right-handed quark
 has `T₃ = 0` and keeps its `I₃`. The charge `Q = I₃ + B/2` with `B = 1/3` is the electroweak
-charge `T₃ + Y` for both handednesses.
+charge `T₃ + Y` for both handednesses. Every quark carries a weight of `F`; it is called nuclear
+isospin only in the first generation, and the heavier quarks have nuclear isospin `0`
+(`nuclearTwoI3`). The charge depends on the weight alone (`charge_eq_electroweak`).
 
 All values are integers: weights are doubled, charge and hypercharge are taken six times. That `F`
 is a separate label is a choice of the model (named choice N71). Nothing here derives it, and
@@ -23,7 +25,7 @@ inductive Hand
   | right
   deriving DecidableEq
 
-/-- **Up or down quark** with a handedness: a weight of `F` (`true` for up, `false` for down). -/
+/-- **Up-type or down-type quark** with a handedness: a weight of `F` (`true` for up, `false` for down). -/
 structure LightQuark where
   /-- `true` for the weight `I₃ = +1/2` (up), `false` for `I₃ = -1/2` (down). -/
   up : Bool
@@ -75,5 +77,25 @@ theorem twoI3_eq_weight (h : Hand) :
       (LightQuark.mk false h).twoI3 = downQuark.weight := ⟨rfl, rfl⟩
 
 end LightQuark
+
+/-- Twice the nuclear isospin of a quark of any generation: its flavour weight in the first
+generation, `0` in the other two. -/
+def nuclearTwoI3 (x : Quark) : ℤ := if x.generation = 0 then x.weight else 0
+
+/-- The up and the down quark have nuclear isospin `±1/2`; the four heavier quarks have `0`. -/
+theorem nuclearTwoI3_values :
+    nuclearTwoI3 upQuark = 1 ∧ nuclearTwoI3 downQuark = -1 ∧ nuclearTwoI3 strangeQuark = 0 ∧
+      nuclearTwoI3 charmQuark = 0 ∧ nuclearTwoI3 bottomQuark = 0 ∧ nuclearTwoI3 topQuark = 0 := by
+  decide
+
+/-- The weight line of a quark of any generation, with a handedness. -/
+def line (x : Quark) (h : Hand) : LightQuark := ⟨decide (x.weight = 1), h⟩
+
+/-- For a quark of any generation and either handedness, `f + B/2` read from its flavour weight
+is the electroweak charge `T₃ + Y` of its weight line. -/
+theorem charge_eq_electroweak (x : Quark) (h : Hand) :
+    3 * x.weight + 1 = 3 * (line x h).twoT3 + (line x h).sixY := by
+  rw [← LightQuark.sixQ_eq_electroweak]
+  rcases x.weight_unit with hw | hw <;> simp [line, LightQuark.sixQ, LightQuark.twoI3, hw]
 
 end QOU.StandardModel.Particles.NuclearIsospin
