@@ -1,0 +1,31 @@
+-- Retired 2026-12-27 from folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorOrderLawGeneral.lean (origin/main 130cfc5564a), superseded by milnor_exact_order
+/-! ### 5. The exact order law across ALL A — OPEN conjecture (no instance) -/
+
+/-- **(CONJECTURE, primary — OPEN.)**  The exact Milnor order law for the actual
+Brunnian trace-deficit family `D : ℕ → ℝ → ℝ` (`D A h = 1 − τ_A(h)`): at **every**
+order `A ≥ 2` the proved lower bound `order(D_A) ≥ 2(A−1)` is **TIGHT**, i.e. there
+is a cofactor with `D_A h = h^{2(A−1)}·cofactor h` whose value at `h = 0` (the
+leading coefficient) is **nonzero**.  Equivalent to the length-`A` Milnor
+μ̄-invariant of the `A`-component Brunnian link being nonzero.
+
+This carrier has **NO instance** — the honest open state — confirmed only at A=3
+(PROVED, `borromean_tight_slice`) and A=4 (MEASURED, #4378).  The field is
+content-bearing (a parameter-quantified equality in the shape of the claim), not an
+empty marker; fabricating an instance would launder two points into a universal
+law. -/
+class MilnorExactOrderConjecture (D : ℕ → ℝ → ℝ) : Prop where
+  /-- At every order `A ≥ 2` the deficit factors as `h^{2(A−1)}` times a cofactor
+  with nonzero leading value — the lower bound is tight. -/
+  tight : ∀ (A : ℕ), 2 ≤ A → ∃ (cofactor : ℝ → ℝ) (r : ℝ),
+            r ≠ 0 ∧ cofactor 0 = r ∧ ∀ h, D A h = h ^ (2 * (A - 1)) * cofactor h
+
+/-- **(CONDITIONAL on the conjecture.)**  If the exact-order conjecture holds for a
+deficit family `D`, then at every order `A ≥ 2` the order is **exactly** `2(A−1)`
+(the lower bound is achieved).  Fully verified modulo the single open class instance
+`MilnorExactOrderConjecture D` (§3b-cond conditional result). -/
+theorem exact_order_of_conjecture {D : ℕ → ℝ → ℝ} [hD : MilnorExactOrderConjecture D]
+    {A : ℕ} (hA : 2 ≤ A) :
+    ∃ (cofactor : ℝ → ℝ) (r : ℝ),
+      r ≠ 0 ∧ cofactor 0 = r ∧ ∀ h, D A h = h ^ (2 * (A - 1)) * cofactor h :=
+  hD.tight A hA
+
