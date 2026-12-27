@@ -18,6 +18,20 @@ Plan: the regularisation as a linear functional on Laurent polynomials in x = q^
 
 ## Done when
 - [x] Lean.
-- [ ] Page (written); second reading; owner card.
+- [ ] Page (written); second reading (signed 2026-12-27, on one condition); owner card.
 
 2026-12-27: `habiro_transients` compiled, standard axioms. Head 61a6205564 on claude/project-thread-g0novz, issue #20989, stacked on PR #20990. Finding on the page: in this evaluation both sides of the display are 0, for every function of the colour. Card and second reading asked.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at 61a6205564: statement, proof, both Lean files, and the blocks the proof rests on. `habiro_transients` recompiled from source; axioms propext, Classical.choice, Quot.sound. A separate exact-arithmetic check (k = 0..3, N = 1..5, five choices of the M_i with up to three factors) agrees with the channel rule, N < M included, and every regularised term is 0.
+
+1. **Character of A_n: right.** Multiplication is split, so A_{n+1} = A_n + ker(A_n ⊗ A_n → A_n) has the character of A_n ⊗ A_n, and induction gives A^{⊗ 2^n}. This is formal for the infinite A. The transient has no regularised sum of its own on the page: its value is the difference of two regularised levels.
+2. **Channel sum for N < M: right.** The additional j run from M-N-1 down to -(M-N-1) and cancel for an odd function.
+3. **The new paragraph: true, and not too strong.** It could be a little stronger. "Consistent" may be read as evidence; what is shown is 0 = 0, so it says nothing about the display in an evaluation where the base trace is not 0.
+
+**Condition.** `rem:descended-level-zero-commutative-model`, which the proof cites, still speaks of the proposition as a conjecture: it "remains open there", it "fails at the unknot" for commutative A, and "the conjecture holds because every trace vanishes". The two pages now contradict each other on status. The remark should say that the display fails for commutative A with one-sided differentials and a non-zero dimension, and that for the regularised Peter–Weyl algebra it is proved in the stated evaluation, as 0 = 0.
+
+The same remark takes the trace of a closure as Σ_N J_L(N; q) J_L(N; q^{-1}), so V_N^* is braided too; the proposition lets V_N^* enter only as the multiplicity [N]. The two agree for the unknot and differ for a knot. One sentence should say which is used. The result does not depend on it: with both factors braided each term is again a product of two odd functions of N.
+
+Suggestions, not conditions: (a) name in the statement the ring condition (2 and 1 - q^{m/2}, m ≠ 0, invertible), as the proof does; (b) say that the regularised trace of the transient is defined by additivity, as the difference of the levels; (c) `ident:mass-endomorphism-tower` calls its non-zero first term "the base-level regular-representation trace", which is 0 in this evaluation, so a reader needs a word that the two are different evaluations.
