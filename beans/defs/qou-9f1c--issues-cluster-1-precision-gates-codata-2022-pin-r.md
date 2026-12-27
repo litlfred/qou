@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T17:30:00Z
+updated_at: 2026-12-27T20:52:47Z
 parent: qou-xip2
 ---
 
@@ -83,3 +83,7 @@ Full precision-gates.sh on main 801f7d798f: RED on q0-anchor refill (2 NEW), nev
 ## 2026-12-27T17:30:00Z — thread "Drain stability epic, fourth sibling"
 
 Re-measured on main 29edf2a17e and fixed three reds on PR #20804: docstring-label gate 1 → 0 (re-pointed five citations of the conjecture retired by PR 20769), reference-literal ratchet 3 NEW → 1 (AME literals in spin_isospin_pair_ratio), mpf json encoder 2 NEW → 1 (wigner_contact_count_oddodd). Left: bond-motion probes (PR #20543 retires them); complex_q0_alpha_test:71 is a false positive (the literal is Re q_c, not q0).
+
+## 2026-12-27T20:52:47Z — thread "Drain stability epic, fourth sibling"
+
+Full precision-gates.sh on the branch merged with main (eb953bd225): RED on never-raises-dps (1 NEW), raw-float64 (7 NEW), mpf json encoder (1 NEW), docstring label carriers (1 dead), and witness shape guard (a side effect of the run). Fixed the docstring-label red on PR #20804 (e1c5de6f85): prop:geom-universality, retired by PR #20903, re-pointed to the retired-label records §E. Every other red is the bond-motion and pair-word probes, which PR #20543 retires; that PR is ready-to-merge and clean. When #20543 merges, the blocking gates should be green apart from run side effects; re-measure then.
