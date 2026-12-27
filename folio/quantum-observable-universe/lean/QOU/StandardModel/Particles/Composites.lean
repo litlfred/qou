@@ -55,7 +55,8 @@ ruled"). The `T_{3,4}` row of dictionary Table 4 stays a force carrier; this dec
 the quark's strand weight and generation only. -/
 def topQuark : Quark := ⟨1, Or.inl rfl, 2, true⟩
 
-/-- The antiquark: same strand weight and generation, reversed crossings. -/
+/-- The antiquark: reversed crossings, same generation. The field `weight` keeps the weight of
+the quark; the weight of the antiquark itself is its negative (`MesonPairState.chargeWeight`). -/
 def Quark.anti (x : Quark) : Quark := { x with matter := !x.matter }
 
 theorem Quark.anti_anti (x : Quark) : x.anti.anti = x := by
