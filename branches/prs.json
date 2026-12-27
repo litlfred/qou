@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:56:37Z",
- "generatedBy": "preview-index.yml run 52163014608",
+ "generatedAt": "2026-12-27T19:58:48Z",
+ "generatedBy": "preview-index.yml run 52163026627",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -39,6 +39,58 @@
  },
  "prs": [
   {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "501e09726c875e12da41cfabeca29c6507c73854",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T19:58:33Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 20983,
+   "title": "Row F37: when the fall-off of a bond is exponential, with proof and Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cddcbc57ab162e8e53cebd615b48ea662c9908c5",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T19:57:52Z",
+   "createdAt": "2026-12-27T19:43:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 20988,
+   "title": "Prove that crossings do not multiply the mass, and retire the crossing expansion",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "c2637bd11e3165e82368eb2bfc133cead2b6b7c0",
+   "branch": "claude/crossing-graded-mass-refuted",
+   "updatedAt": "2026-12-27T19:56:48Z",
+   "createdAt": "2026-12-27T19:56:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
    "number": 20986,
    "title": "Sync wording with the dense-matter retirement and the corrected Murakami\u2013Yokota limit",
    "stage": "merge",
@@ -51,23 +103,6 @@
    "createdAt": "2026-12-27T19:55:42Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e86ea8d5cfb5a33aaeccd1bcd45691d856260280",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T19:55:13Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
   },
   {
    "number": 20955,
@@ -115,21 +150,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 20983,
-   "title": "Row F37: when the fall-off of a bond is exponential, with proof and Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "cddcbc57ab162e8e53cebd615b48ea662c9908c5",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T19:49:07Z",
-   "createdAt": "2026-12-27T19:43:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {
