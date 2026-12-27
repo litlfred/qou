@@ -1,4 +1,4 @@
-Write a point of $\mathbb{R}^6$ as $x = (\alpha_1, \beta_1, \gamma_1, \alpha_2, \beta_2, \gamma_2)$, the three dihedral angles of each of the two ideal tetrahedra of the standard two-tetrahedron triangulation of the figure-eight knot complement (census manifold $\mathrm{m004}$) \cite{thurston1978}, with SnapPy's labelling of the angles, measured in units of $\pi$. Let $A \subset \mathbb{R}^6$ be the affine set cut out by the two tetrahedron equations and the two edge equations
+Write a point of $\mathbb{R}^6$ as $x = (\alpha_1, \beta_1, \gamma_1, \alpha_2, \beta_2, \gamma_2)$, the three dihedral angles of each of the two ideal tetrahedra of [the two-tetrahedron triangulation of the figure-eight knot complement](#thm:figure-eight-complement) (census manifold $\mathrm{m004}$), with SnapPy's labelling of the angles, measured in units of $\pi$. Let $A \subset \mathbb{R}^6$ be the affine set cut out by the two tetrahedron equations and the two edge equations
 $$
   \alpha_1 + \beta_1 + \gamma_1 = 1, \qquad \alpha_2 + \beta_2 + \gamma_2 = 1, \qquad
   2\alpha_1 + \beta_1 + \alpha_2 + 2\gamma_2 = 2, \qquad \beta_1 + 2\gamma_1 + \alpha_2 + 2\beta_2 = 2,

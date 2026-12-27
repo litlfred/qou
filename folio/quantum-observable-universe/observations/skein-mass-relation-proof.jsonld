@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that the mass functional obeys no skein relation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "cites": [
     "references/thurston1978"

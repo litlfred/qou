@@ -13,11 +13,13 @@
   "label": "prop:m004-angle-structure-symmetric-optimum",
   "kind": "proposition",
   "title": "The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-m004-angle-structure-symmetric-optimum"
   ],
   "cites": [
-    "references/thurston1978",
     "references/rivin1994",
     "references/futer-gueritaud-angled",
     "references/garoufalidis2012"

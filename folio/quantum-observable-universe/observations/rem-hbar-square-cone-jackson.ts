@@ -4,9 +4,8 @@ export default remark({
   label: "rem:hbar-square-cone-jackson",
   title: "The factor $1/\\hbar_q^2$ as a double Jackson sum of angular momentum over the connector's cone",
   interprets: "conj:muon-lepton-relation",
-  uses: ["conj:muon-lepton-relation", "rem:vol41-from-connector", "rem:cal2-carrier-stokes-relation", "def:aether-parameter", "prop:cone-sum-figure-eight-volume"],
+  uses: ["conj:muon-lepton-relation", "rem:vol41-from-connector", "rem:cal2-carrier-stokes-relation", "def:aether-parameter", "prop:cone-sum-figure-eight-volume", "thm:figure-eight-complement"],
   lean: { ref: "qou:QOU.MassTheory.ConeJacksonVolume.cone_double_telescope" },
-  cites: ["thurston1978"],
   tags: ["cal-q", "muon", "jackson-derivative", "angular-momentum", "punctured-torus-bundle", "open-derivation"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "The facts about $D$ that were cited are now proved in prop:cone-sum-figure-eight-volume." },

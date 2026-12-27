@@ -7325,6 +7325,8 @@ import QOU.Transcendental.FccMadelung.MadelungAssembly
 import QOU.Transcendental.FccMadelung.SurfaceFarField
 import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
+import QOU.Transcendental.FigureEightComplement.HyperbolicStructure
+import QOU.Transcendental.FigureEightComplement.Tetrahedra
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
 import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
@@ -8053,6 +8055,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LocalInverse
 import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
+import QOU.Core.FigureEightComplement
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqNonneg

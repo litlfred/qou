@@ -108,6 +108,22 @@
         },
         "reviewed_tree": "49effed3605a29059780389478f3b0467f2a3289",
         "evidence": "Statement and Lean unchanged; the last line of the proof separates the proved volume of the quotient by Riley's group from the cited decomposition of the knot complement."
+      },
+      {
+        "field_hash": {
+          "md": "43cad75a48d5",
+          "ts": "0d6e1e9c1fdc",
+          "lean": "f3f0981227db",
+          "lean_statement": "336c9b4bd80a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
+        "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
       }
     ]
   }

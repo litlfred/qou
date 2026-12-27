@@ -13,6 +13,7 @@ export default proposition({
     "thm:rivin-concavity-one-tetrahedron",
     "lem:five-two-angles-exceed-two-ninths-pi",
     "prop:figure-eight-ideal-triangulation",
+    "thm:figure-eight-complement",
   ],
   cites: ["rivin1994", "thurston1978", "riley1972", "ratcliffe"],
   authorNotes: [

@@ -15,7 +15,8 @@
   "title": "Huygens's tautochrone, division-free Abel fractional inversion via Temperley–Lieb Catalan series, and the shared $X = 1/16$ period bridge",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines",
-    "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks"
+    "papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-huygens-abel-catalan-period-bridge"

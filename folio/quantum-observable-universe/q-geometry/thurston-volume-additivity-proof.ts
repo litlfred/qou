@@ -9,6 +9,7 @@ export default proof({
     "prop:torus-links-not-hyperbolic",
     "prop:torus-link-simplicial-volume-zero",
     "thm:ideal-tetrahedron-volume",
+    "thm:figure-eight-complement",
   ],
   cites: ["thurston1978", "francaviglia2003"],
   authorNotes: [

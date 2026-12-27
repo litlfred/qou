@@ -18,12 +18,10 @@
     "papers/quantum-observable-universe/blocks/rem-vol41-from-connector",
     "papers/quantum-observable-universe/blocks/rem-cal2-carrier-stokes-relation",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume"
+    "papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
-  "cites": [
-    "references/thurston1978"
-  ],
   "tags": [
     "cal-q",
     "muon",
