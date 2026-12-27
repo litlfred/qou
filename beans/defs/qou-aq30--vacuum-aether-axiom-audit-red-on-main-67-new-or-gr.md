@@ -41,3 +41,5 @@ The rest is read. Merged into the same local branch and bundle (`claude/field-st
 - `nuclear-interactions/bond-sum-trace-isospin.md` (c): "over a field of characteristic zero" can become a commutative ring in which 2, n(n-1) and f are units; (b) then divides. Needs Lean for the divided form.
 - `mechanics-of-the-aether/oq-su2-little-q-jacobi-basis.md` and `nuclear-interactions/casimir-polynomial-n-strands.md`: the statement is over a ring already; "field" is only an example of the condition on q. A reviewed exception or a small rewording, on a card.
 After the merge of #20311, repeat the text and Lean agreement review of the 23 pages listed as `agreement:stale`.
+
+`bond-sum-trace-isospin` (c) is done in litlfred/qou#20320 (2026-12-27): the mean over a commutative ring, `mean_bond_sum` and `four_mul_content`.
