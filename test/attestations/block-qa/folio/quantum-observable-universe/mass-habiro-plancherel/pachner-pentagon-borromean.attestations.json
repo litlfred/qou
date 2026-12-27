@@ -70,6 +70,22 @@
         "reviewed_at": "2026-11-17T18:13:33.931Z",
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "evidence": "Re-read 2026-11-17. Conjecture block; its Lean is a conjecture carrier, not a proof, so statement-to-Lean equivalence does not apply."
+      },
+      {
+        "field_hash": {
+          "md": "5eafb90ebb4e",
+          "ts": "40051bc178b9",
+          "lean": "05f90c6a3cbf",
+          "lean_statement": "d550658e3a14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c8a3dac72f325c11be6a019352561f049d9442f7",
+        "evidence": "Step 2 and step 3 reworded after the second reading: segments occur twice on each cut-open part; statement and Lean unchanged."
       }
     ],
     "proof-statement-integrity": [

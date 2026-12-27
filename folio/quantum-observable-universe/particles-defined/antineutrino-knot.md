@@ -15,6 +15,6 @@ $$
   \quad=\quad e^- +  \nu_e^{\sigma}.
 $$
 
-The electron $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)) carries the :refterm[crossing energy]{#crossing-energy} of its $3$ positive crossings. The antineutrino $T_{1,0}^{\sigma}$ has vacuum volume scale $0$ and exits as a massless particle.
+The electron $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)) carries the :refterm[crossing energy]{#crossing-energy} of its $3$ positive crossings. The antineutrino $T_{1,0}^{\sigma}$ exits as a massless particle: like the [neutrino](#def:neutrino-knot), it carries no tree-level ring mass.
 
 The $L_0^{\pm}$ smoothing produces one charged lepton word ($e^-$ or $e^+$) and one (anti)neutrino ($T_{1,0}$ or $T_{1,0}^{\sigma}$). By creating exactly one lepton-antilepton pair, each smoothing conserves :refterm[lepton number]{#lepton-number-categorical}.

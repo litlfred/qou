@@ -1,13 +1,5 @@
-**Physical content.**
-*Any vortex on the self-dual Frobenius algebra inherits a tower residual. The residual equals the trace of the quantum-co-dimension element scaled by the :refterm[electron]{#electron-knot} mass $m_e$:*
-
-$$
-  \Delta m_{\text{vortex}}
-  \;=\;
-  m_e \cdot \tau\bigl(C_{\dim_q}^{(A)}\bigr).
-$$
-
-*Whether a :refterm[proton]{#categorical-proton} tower residual equals this quantity is the comparison recorded in [proton tower residual vs $m_e\sum_\lambda 1/\dim_q\lambda$](#conj:partition-sum-proton-residual); no derivation of the residual is claimed. The quantity is not the Markov trace of the Frobenius Casimir of $H_3(q)$ ([Frobenius Casimir of $H_3(q)$](#prop:h3-frobenius-casimir-markov-trace)).*
+**What the trace is not.**
+The trace $\tau(C_{\dim_q})$, scaled by the :refterm[electron]{#electron-knot} mass, is not the tower residual of the :refterm[proton]{#categorical-proton}: [the two have opposite signs](#prop:proton-residual-not-partition-sum). It is also not the Markov trace of the Frobenius Casimir of $H_3(q)$ ([Frobenius Casimir of $H_3(q)$](#prop:h3-frobenius-casimir-markov-trace)).
 
 **Scope of the theorem.**
 The identity is a consequence of semisimplicity, not an independent constraint. The element $C_{\dim_q}$ is constructed so that its trace is $\sum_\lambda 1/\dim_q(\lambda)$; once the central idempotents $p_\lambda$ exist with $\tau(p_\lambda)$ and $\dim_q(\lambda)$ invertible, linearity of $\tau$ over that basis gives the identity with nothing further to check. The word *universal* in the title records that the argument uses no property of $A$ beyond being a semisimple Frobenius algebra with a trace; it does not record a discovery about $A$.

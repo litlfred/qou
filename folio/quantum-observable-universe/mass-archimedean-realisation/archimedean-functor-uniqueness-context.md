@@ -83,9 +83,10 @@ transcendental continuum required for geometric measurement. See
    $D_n$ at $n \geq 3$ is open in the literature (Goncharov 1995
    conjectures); the QOU framework can take it as input where
    needed.
-3. **Suslin's theorem as a cited input.** The result of
-   \cite{suslin1991} is used as a cited input and is not proved
-   here.
+3. **Torsion in the Bloch group.** [Suslin's theorem](#thm:suslin-bloch-group)
+   is proved here with rational coefficients. The integral
+   statement \cite{suslin1991}, which also sees torsion, is not
+   proved here.
 
 **Witness**
 
