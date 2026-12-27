@@ -45,17 +45,17 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 5,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/4662703da07bf057e50b84f9211a17de7cb3f190/folio/quantum-observable-universe/lifting-and-descent"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/d55b8d1c4586832ace5f59a2927ad37a4bcb9845/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/4662703da07bf057e50b84f9211a17de7cb3f190/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/d55b8d1c4586832ace5f59a2927ad37a4bcb9845/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     }
    ]
   }

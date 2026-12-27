@@ -105,7 +105,7 @@ exact involution, and the <code class="language-math math-inline">\zeta_4</code>
 <span class="cite" data-keys="whipple1917">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/whipple1917/">Whipple 1917</a>]</span>;</p>
 <ul>
 <li>the constant's full Gamma structure is a symbolic-exact structural
-identity, grid-verified (not one-point): solving the two shift
+identity, verified on a grid of points: solving the two shift
 recurrences forces
 <code class="language-math math-inline">C(\nu,\mu) = \sqrt{2/\pi}\;e^{-i\pi\nu}/\Gamma(\nu+\mu+\tfrac{1}{2})</code>,
 which matches the direct <code class="language-math math-inline">60</code>-digit compute to <code class="language-math math-inline">\sim 10^{-40}</code> across a
@@ -116,19 +116,18 @@ Hoefsmit mixing structure
 <li>the exchange holds <em>at the physical forced windings themselves</em>: at
 <code class="language-math math-inline">(\mu, \nu) = (\tfrac{1}{2}, d - \tfrac{1}{2})</code> for axial distances <code class="language-math math-inline">d \in \{2, 3, 4\}</code>
 (the Hopf case is <code class="language-math math-inline">d = 2</code>) the same <code class="language-math math-inline">\Gamma</code>-constant identity is exact to
-<code class="language-math math-inline">\sim 10^{-50}</code> — not only at the generic grid points, which deliberately
-avoided the <code class="language-math math-inline">\mu = \tfrac{1}{2}</code> order — and the order-ladder factor reproduces
+<code class="language-math math-inline">\sim 10^{-50}</code>. The generic grid points avoided the order <code class="language-math math-inline">\mu = \tfrac{1}{2}</code>,
+so this is a separate check. The order-ladder factor reproduces
 the mixing numerator <code class="language-math math-inline">d^2 - 1</code> at each <code class="language-math math-inline">d</code>. This
 is numerical evidence for the modeling layer, not a proof.</li>
 </ul>
 <p><strong>Open</strong> is the identification itself: that the channel rotation of the
-Ismail–Masson pair <span class="cite" data-keys="ismail-masson1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ismail-masson1994/">Ismail and Masson 1994</a>]</span> — the map carrying the bar-even
-recurrence to the bar-odd one — descends to the toroidal family <em>as</em> the
+Ismail–Masson pair <span class="cite" data-keys="ismail-masson1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ismail-masson1994/">Ismail and Masson 1994</a>]</span>, the map carrying the bar-even
+recurrence to the bar-odd one, descends to the toroidal family <em>as</em> the
 Whipple exchange, i.e. that the two winding oscillations of a bound vortex
 pair are swapped by the aether bar involution. This is stated as
 a primary conjecture: the rotation swaps the two winding
-gradings and is involutive on ladder data. No proof is given; the
-conjecture is open.</p>
+gradings and is involutive on ladder data.</p>
 <p>Two consequences are <em>derived from</em> the conjecture (conditional on it):</p>
 <ul>
 <li>the along-loop winding is restored after a double
@@ -140,8 +139,7 @@ involution);</li>
 coordinate swap: <code class="language-math math-inline">(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =
 \mathrm{swap}(\mu(x), \nu(x))</code>. This is the exact discrete shadow of the
 Whipple degree–order exchange <code class="language-math math-inline">(\mu, \nu) \mapsto (\nu, \mu)</code>, and a
-genuine consequence of the two swap components of the conjecture (not a
-restatement).</li>
+consequence of the two swap components of the conjecture.</li>
 </ul>
 <p>The archimedean <em>amplitude</em> of that exchange is fixed independently of the
 open identification: the grid-verified constant
@@ -158,9 +156,9 @@ winding function <code class="language-math math-inline">\mathrm{windOf}</code>;
 assumption. This does not close the conjecture: it
 moves the open content off the swap and onto (i) identifying the abstract
 channel flip with the channel-rotation step's <code class="language-math math-inline">\mathrm{oddStep} \leftrightarrow
-\mathrm{evenStep}</code> carry, and (ii) the residual involutivity — the order-2
-Whipple <code class="language-math math-inline">\cosh\eta \leftrightarrow \coth\eta</code> exchange, a <em>different</em> map from
-the order-4 <code class="language-math math-inline">\zeta_4</code> recurrence rotation, hence genuinely open.</p>
+\mathrm{evenStep}</code> carry, and (ii) the residual involutivity: the order-2
+Whipple <code class="language-math math-inline">\cosh\eta \leftrightarrow \coth\eta</code> exchange, which is a different map from
+the order-4 <code class="language-math math-inline">\zeta_4</code> recurrence rotation and remains open.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

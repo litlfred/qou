@@ -100,11 +100,9 @@ property <span class="cite" data-keys="kawauchi1996">[<a href="https://litlfred.
 pairwise linking numbers vanish because each pair has crossings of total sign
 <code class="language-math math-inline">0</code>. The value <code class="language-math math-inline">\mu_{123} = \pm 1</code> and its relation to Pontryagin's
 <code class="language-math math-inline">\nu</code>-invariant are cited <span class="cite" data-keys="dgkmsv2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dgkmsv2009/">DeTurck et al. 2009</a>]</span> and are not used here.</p>
-<p>The Lean theorem <code>QOU.KnotTheory.Brunnian.borromean_brunnian</code> checks this
-argument. It follows each strand through the word with Artin's
-strand-forgetting map, finds by computation that the two remaining crossings
-are <code class="language-math math-inline">\sigma_0\sigma_0^{-1}</code> (strands <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code>) or <code class="language-math math-inline">\sigma_0^{-1}\sigma_0</code>
-(strand <code class="language-math math-inline">1</code>), and closes them to <code class="language-math math-inline">U_2</code> by one Reidemeister II move in its
+<p>The count can be checked by following each strand through the word with
+Artin's strand-forgetting map. The two remaining crossings are <code class="language-math math-inline">\sigma_0\sigma_0^{-1}</code> (strands <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code>) or <code class="language-math math-inline">\sigma_0^{-1}\sigma_0</code>
+(strand <code class="language-math math-inline">1</code>), and one Reidemeister II move closes them to <code class="language-math math-inline">U_2</code> in the
 closed-braid equivalence, the Reidemeister and Markov moves, which by Markov's
 theorem give equivalence of the closed links. Following the strand matters:
 a strand changes column as it passes through the word, and deleting a fixed
