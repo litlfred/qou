@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:14:40Z",
- "generatedBy": "preview-index.yml run 52179269755",
+ "generatedAt": "2026-12-27T22:17:59Z",
+ "generatedBy": "preview-index.yml run 52179900981",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,55 @@
   }
  },
  "prs": [
+  {
+   "number": 21033,
+   "title": "Separated supports: the exact count of words after one inductive step",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "9b8376debc7be4b3f13e77aa2e2bab5e4e33c0f7",
+   "branch": "claude/separated-support-count",
+   "updatedAt": "2026-12-27T22:17:23Z",
+   "createdAt": "2026-12-27T22:02:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21012,
+   "title": "Complete the Lean proofs of four pages; semidefinite weak duality over ordered rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "80b7c0b52a55f69a4549d30861fada9197f3cb42",
+   "branch": "claude/four-pages-complete-lean-g0novz",
+   "updatedAt": "2026-12-27T22:17:15Z",
+   "createdAt": "2026-12-27T21:05:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "61e0c4df10546aef931ad24014415b1b7e96c202",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T22:16:52Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
   {
    "number": 21037,
    "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
@@ -163,21 +212,6 @@
    }
   },
   {
-   "number": 21033,
-   "title": "Separated supports: the exact count of words after one inductive step",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "3e4b20ddb41fd17c0cf60161c36b4099942ad212",
-   "branch": "claude/separated-support-count",
-   "updatedAt": "2026-12-27T22:02:35Z",
-   "createdAt": "2026-12-27T22:02:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21004,
    "title": "Prove that CS(4\u2081) = 0 and that the Chern-Simons invariant changes sign with the orientation",
    "stage": "merge",
@@ -272,23 +306,6 @@
    "thread": {}
   },
   {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e76d41c94b4acd2c16d4a01d3a84a011931715ae",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T21:45:35Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
    "number": 21026,
    "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
    "stage": "draft",
@@ -355,18 +372,6 @@
    "branch": "claude/defsync-crossing-expansion-2026-12-27",
    "updatedAt": "2026-12-27T21:21:51Z",
    "createdAt": "2026-12-27T21:20:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21012,
-   "title": "Complete the Lean proofs of four pages; semidefinite weak duality over ordered rings",
-   "stage": "draft",
-   "labels": [],
-   "head": "80b7c0b52a55f69a4549d30861fada9197f3cb42",
-   "branch": "claude/four-pages-complete-lean-g0novz",
-   "updatedAt": "2026-12-27T21:05:35Z",
-   "createdAt": "2026-12-27T21:05:33Z",
    "author": "litlfred",
    "thread": {}
   },
