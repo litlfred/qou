@@ -43,3 +43,5 @@ Read at 76a4b1a4e9, as the difference to 87c12f2922: the page, its proof page, t
 Advice, not a condition: the number of hyperplanes of each kind is in the proof of `prop:nilpotent-fixed-flag-count` and not in its statement. The link could point to the proof.
 
 **Condition met at 2172d8e429:** the proof says "in degree n(λ)"; the link to the count of hyperplanes points to its proof.
+
+**Condition settled, read at 2172d8e429.** The text says "placed in degree n(λ)", and the link goes to the proof with the count of hyperplanes.

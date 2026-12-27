@@ -41,3 +41,5 @@ Read at fbbc555202: the page, its proof page, the Lean file, and the nine pages 
 Advice, not conditions: `confinement-nf-partial-proof` can name its field, since its proof divides. `lp-dual-stability-proof` and `confinement-nf-partial-proof-proof` link to `prop:ordered-ring-farkas` in the text but do not list it under `uses`.
 
 **Condition met at 14596c6431:** step 5 moves the dual constraint by σ and uses no duality theorem, as `LPData.dfeas_transfer` and `LPData.dual_var_invariant` do. The field of `confinement-nf-partial-proof` is named and the two missing dependencies are listed.
+
+**Condition settled, read at 14596c6431.** Step 5 carries the dual constraint over by the involution, with the same y₀ and the prices permuted. It uses no duality theorem and holds over every ordered commutative ring and for every n_target.
