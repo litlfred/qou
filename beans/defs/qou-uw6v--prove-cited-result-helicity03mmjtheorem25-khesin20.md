@@ -2,14 +2,14 @@
 # qou-uw6v
 $schema: bean/1.0.0
 title: Prove cited result helicity03mmj#theorem:2.5 (khesin2003) in Lean
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T03:16:07Z
+updated_at: 2026-12-27T05:09:29Z
 parent: qou-5vkl
 ---
 
@@ -71,3 +71,7 @@ The three Khesin differences are fixed and signed off by the second reader. The 
 
 ## 2026-12-27T03:16:07Z draft PR 20393
 The proof is in draft PR 20393 (branch `claude/khesin-suitable-paths-179835`). litlfred allowed 41 per-theorem entries ("Allow the 41 files"); they are drained in qou-k41h. Open: manifolds with boundary.
+
+
+## 2026-12-27T05:09:29Z PR 20393 merged
+On main as merge commit 55f7ae51fb: `MathlibExt.KhesinClosed.khesin_theorem_2_5`. Closed simply connected 3-manifolds are done. Left, and unclaimed: compact simply connected 3-manifolds with boundary (`KhesinCorrected.ShortPathsTheoremCompact`).
