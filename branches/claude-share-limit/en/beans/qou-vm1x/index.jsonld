@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vm1x",
+  "dcterms:title": "Verma slot: braided exterior cube vanishes at every depth at λ = −1 (conjecture V / V′)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-27T04:15:00Z",
+  "dcterms:modified": "2026-12-27T04:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nyo9/",
+    "dcterms:identifier": "qou-nyo9",
+    "dcterms:title": "Mass-tower binding: piece-local B gives 3H/2H = 2 and 4He/2H = 3 by construction (bond count)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vm1x--verma-slot-exterior-cube-every-depth-at-lambda-minus-one.md"
+  },
+  "dcterms:description": "Owner thread \"Narrow the mass tower's unknowns\" (N18 level premise). Audit:\ndocs/audits/2026-12-27-verma-exterior-cube-every-depth.md (PR 20405).\n\nProved: for each depth n, Λ³_σ M(λ) = 0 at depth n for all but finitely many t = q^λ. The proof\nspecialises to t = q^ℓ, ℓ ≥ n, where the cube matches that of V_ℓ, and then cites\nBerenstein–Zwicknagl Thm 2.35. Exceptions are real: at depth 5 and q = 2 the quartic factor has roots\nλ ≈ −0.38 and λ ≈ 4.38.\n\nOpen:\n- (V): the depth-n block determinant det_n has no zero at t = q⁻¹, for every n.\n- (V′): no zero for 0 < t ≤ q⁻¹ (every real λ ≤ −1).\n\nEvidence: λ = −1 exact to depth 40 (q = 2, mod p). Every integer λ from −1 to −8 vanishes to depth\n15 (preregistered). Real roots at depths 3 and 5 all lie above λ = −1. The sign scan on (0, 1/2] is\nclean at depths 3, 5 and 7.\n\nTried:\n- Degenerations q = 1, t → ∞ and the crystal limit all lose rank.\n- Positivity (2026-12-27). For real q > 1 the braiding is self-adjoint for the tensor Shapovalov form,\n  so S²/Λ² are orthogonal complements and Λ³ = 0 ⟺ (Λ² ⊗ M) ∩ (M ⊗ Λ²) = 0, two orthogonal\n  projections on a definite space. But the Shapovalov form of M(λ) is definite up to the sign\n  (−1)^depth for every real λ < 0, and λ ≈ −0.38 is exceptional. So positivity alone cannot give V′.\n  It would need a quantitative bound on the angle between the two projections that holds exactly\n  for λ ≤ −1.\n\nNext routes:\n1. A closed product formula for det_n. The symbolic computation at depth 7 did not finish in 40 min\n   with sympy, so it needs a faster exact method (interpolation in t mod p).\n2. The angle bound above.\n3. A t → 0 limit plus control of the roots on (0, q⁻¹]."
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lattice-jacobi-window-identity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lattice-jacobi-window-identity",
+  "kind": "proposition",
+  "title": "A window identity for shifted solutions of a lattice equation",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lattice-jacobi-window-identity"
+  ],
+  "tags": [
+    "q-bessel",
+    "difference-equation",
+    "casoratian"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QHankel.qhankel_window",
+  "text": "lattice-jacobi-window-identity.md",
+  "provenance": "authored"
+}
