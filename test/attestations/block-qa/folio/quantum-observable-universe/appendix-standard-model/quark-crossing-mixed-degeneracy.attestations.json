@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/quark-crossing-mixed-degeneracy",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/quark-crossing-mixed-degeneracy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "69a14c05ec44",
+          "ts": "99b8a191242a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "aa135d6e2498c846f3b2c91a0810d9f223b2e179",
+        "evidence": "Independent review agent read prop:quark-crossing-mixed-degeneracy and prf:quark-crossing-mixed-degeneracy against the cited Lean on 2026-12-27; no errors; 8 minor findings across the batch (eigenvalue identification marked as standard, inverse uniqueness step made explicit, norm identity moved under the ordered-ring hypothesis, channel summand names, minuscule action marked as encoded, Premise B identification and compact-form reading labelled as readings, titles) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

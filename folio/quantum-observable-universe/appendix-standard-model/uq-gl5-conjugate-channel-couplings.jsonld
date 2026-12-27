@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uq-gl5-conjugate-channel-couplings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uq-gl5-conjugate-channel-couplings",
+  "kind": "proposition",
+  "title": "Georgi Jarlskog double ratios of the four minuscule quantum gl five channels: g in the vertex and rigid dual channels and its bar image in the leg reversed and fixed leg dual channels, for every q",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-uq-gl5-conjugate-channel-couplings"
+  ],
+  "tags": [
+    "georgi-jarlskog",
+    "quantum-group",
+    "yukawa",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge.uq_gl5_channel_C_double_ratio",
+  "text": "uq-gl5-conjugate-channel-couplings.md",
+  "provenance": "authored"
+}

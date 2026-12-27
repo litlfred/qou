@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quark-crossing-mixed-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quark-crossing-mixed-degeneracy",
+  "kind": "proposition",
+  "title": "Mixed eigenvalues of a product of two Hecke crossings coincide exactly for equal strand parameters, and then both are minus one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quark-crossing-mixed-degeneracy"
+  ],
+  "tags": [
+    "quark",
+    "braiding",
+    "hecke-algebra",
+    "eigenvalues"
+  ],
+  "leanRef": "qou:QOU.StandardModel.JointVolumeCartanF8Bridge.quark_mixed_degeneracy_iff_eq",
+  "text": "quark-crossing-mixed-degeneracy.md",
+  "provenance": "authored"
+}
