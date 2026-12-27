@@ -1,3 +1,4 @@
+import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.SlTwoEntries
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
@@ -16,7 +17,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open Set Metric
-open QOU.Core.SlTwoEntries QOU.Core.MobiusDivisionRing
+open QOU.Core.SlTwoEntries QOU.Core.QuaternionPoincare
 
 /-- **Finitely many elements of a discrete group have bounded entries.** -/
 theorem finite_of_isolated {Γ : Subgroup SL2C} {ε : ℝ} (hε : 0 < ε) (h : ∀ γ ∈ Γ, (∀ i j, ‖γ i j - (1 : SL2C) i j‖ < ε) → γ = 1) (R : ℝ) :
