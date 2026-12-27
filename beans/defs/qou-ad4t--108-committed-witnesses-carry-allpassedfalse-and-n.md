@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T19:11:44Z
+updated_at: 2026-12-27T19:13:14Z
 parent: qou-5vkl
 ---
 
@@ -534,3 +534,10 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
 2026-12-27 19:3xZ slice 4 (PR #20785 af99f7885d): audits group done. 16 re-run: q0-anchor-consistency and q0-hardcoded-pin now GREEN (the latter: contradiction sweep now excludes computations/audits/ like its off-pin sweep; 14 AUDIT_SELF). Draining: fitted-labelled 8->5, witness-provenance 85->46. 8 closure gates red by design (content-block-label, float64-leak, guarded-off, hardcoded-literal, i1, i2, validation-as-input, lean-ref 1324/1327; lean-ref producer >15 min, not refreshed). Flag: braid-encoding tr_M routes 0.629 vs closed form still disagree; canonical-a-k "differs" assertion mis-encoded (abs(dI-1)=1+-0.5, value 0.49); hardcoded-q0-literal-families and muon-pin-three-values findings resolved (red now stale in meaning; bin candidates). Table /mnt/project-files/ad4t-slice4-2026-12-27/audits.md.
 
 2026-12-27 19:15Z slice 4 (PR #20785 ab33bc6d9f, bc2d77efbc): braid-encoding-audit GREEN (assertion now recomputes tr_M(p,q0) on canonical_word_for(1,0) via pyhecke_native MPFR chars x Wenzl y; agrees with assembly chain 6.3e-51; option-b 1.8843 is the all-positive word, kept as caveat). canonical-a-k-magnitude-audit GREEN ("differs" now dI != 1 in mpf; dI 0.5082). pair_word_two_nucleon_states on exact route (mpmath, proton pin; its retired q0 input is gone); raw-float64 ratchet NEW 1 -> 0. Content block markov-trace-axiomatic-closed-form.md still quotes 1.88432 (all-positive word) as tr_M(p): owner call.
+- 2026-12-27 20:05Z (slice 3), commits behind the 6 real top-level moves (bisected; report section "Commit behind each"):
+  - vol-density and binding-observe-last: the 2026-09-05 word-ordering ruling (qou-92u9, qou-k54t).
+  - b3-charge-decomposition-a3: inputs regenerated under qou-sdx0.
+  - delta-lambda-z4N-phase4: input phase3 regenerated in PR 16096.
+  - li2q: CODATA 2018 to 2022 reference.
+  - atom-vhyp: never reproduced on main; computed on a branch.
+  Card raised to the owner on which to refresh.
