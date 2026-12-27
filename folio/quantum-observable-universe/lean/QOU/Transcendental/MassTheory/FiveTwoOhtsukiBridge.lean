@@ -165,7 +165,6 @@ closing `8₁₁` would be an overstatement.
 
 Archimedean (ℝ, ℂ).
 
--- Ref: [leitner2026] prop:qbeta-c8-c10-silver-rationals
 -- Ref: [ohtsuki2016] doi:10.4171/QT/83
 
 Archimedean step: T3 `exists_isOhtsukiShape`. The remaining 14 statement(s) of this file are one per module in the `FiveTwoOhtsukiBridge/` chain; import `QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt` for all of them.
