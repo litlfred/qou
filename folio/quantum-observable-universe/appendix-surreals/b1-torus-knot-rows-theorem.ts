@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
     validation: "leanok",
   },
-  uses: ["rem:b1-figure-8-row-depth-reading", "prop:torus-links-not-hyperbolic"],
+  uses: ["rem:b1-figure-8-row-depth-reading", "prop:torus-links-not-hyperbolic", "thm:complex-volume-rogers"],
   cites: ["kashaev-tirkkonen2014", "neumann2004", "dubois-kashaev2007"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "The volume is no longer a hypothesis: Lean now uses the volume of the link z^p = w^q and the proof that it is 0 (prop:torus-links-not-hyperbolic, issue #18411). The Chern--Simons values and the Kashaev growth remain cited hypotheses." },
