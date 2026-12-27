@@ -9,7 +9,7 @@ Archimedean step: T2 sign_mul_self_pos
 -/
 
 set_option autoImplicit false
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed

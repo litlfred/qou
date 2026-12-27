@@ -12,7 +12,7 @@ Archimedean step: T2 the change of variables formula
 set_option autoImplicit false
 
 open MeasureTheory Filter Topology Set
-open scoped Manifold ContDiff Matrix ENNReal
+open scoped Manifold ContDiff ENNReal
 open MathlibExt.KhesinCorrected MathlibExt.ArnoldSphere QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.KhesinClosed

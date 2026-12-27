@@ -10,7 +10,6 @@ Archimedean step: T2 exists_local_angle
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Matrix
 open MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed

@@ -12,7 +12,7 @@ Archimedean step: T2 integral_fluxDens change of variables formula
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Manifold ContDiff ENNReal Matrix
+open scoped Manifold ContDiff ENNReal
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
   QOU.FluidDynamics.KhesinHelicityR3
 

@@ -12,7 +12,7 @@ Archimedean step: T2 exists_inChart_ball
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Manifold ContDiff ENNReal Matrix
+open scoped Manifold ContDiff ENNReal
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
   QOU.FluidDynamics.KhesinHelicityR3
 

@@ -13,7 +13,7 @@ Archimedean step: T1 curl_toR3
 
 set_option autoImplicit false
 open Filter Topology Set
-open scoped Manifold ContDiff Matrix
+open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.ArnoldSphere QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.KhesinClosed

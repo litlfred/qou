@@ -13,7 +13,6 @@ Archimedean step: T2 integral_line_parts theorem and partial integration on line
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Matrix
 open MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed

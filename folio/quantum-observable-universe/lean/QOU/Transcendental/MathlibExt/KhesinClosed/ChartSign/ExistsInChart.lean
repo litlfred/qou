@@ -23,11 +23,16 @@ section
 variable [IsManifold I ∞ M]
 
 variable (I) in
-/-- The chart `k` lies in the domain of the chart at `x₀`, and differs from it by a `C²` map. -/
+/-- The chart `k` lies in the domain of the chart at `x₀`, and differs from it by a smooth map. -/
 structure InChart (k : OpenPartialHomeomorph M R3) (x₀ : M) : Prop where
   mem : ∀ z, k.symm z ∈ (extChartAt I x₀).source
-  smooth : ContDiff ℝ 2 fun z => extChartAt I x₀ (k.symm z)
+  smooth_top : ContDiff ℝ ∞ fun z => extChartAt I x₀ (k.symm z)
   nhds : ∀ z, (extChartAt I x₀).target ∈ 𝓝 (extChartAt I x₀ (k.symm z))
+
+omit [IsManifold I ∞ M] in
+lemma InChart.smooth {k : OpenPartialHomeomorph M R3} {x₀ : M} (h : InChart I k x₀) :
+    ContDiff ℝ 2 fun z => extChartAt I x₀ (k.symm z) :=
+  h.smooth_top.of_le (WithTop.coe_le_coe.2 le_top)
 
 /-- Small charts onto `ℝ³` around an interior point, inside the chart at the point. -/
 theorem exists_inChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior (range I)) {O : Set M}
@@ -88,7 +93,7 @@ theorem exists_inChart {x₀ : M} (hx : extChartAt I x₀ x₀ ∈ interior (ran
     rwa [mem_preimage, φ.left_inv hx.1] at h5
   · have h6 : (fun z => φ (k.symm z)) = fun z => B (toR3.symm z) := funext fun z =>
       φ.right_inv (hrO (hBm _)).1
-    change ContDiff ℝ 2 fun z => φ (k.symm z)
+    change ContDiff ℝ ∞ fun z => φ (k.symm z)
     rw [h6]
     exact OpenPartialHomeomorph.contDiff_univBall.comp toR3.symm.contDiff
   · change φ.target ∈ 𝓝 (φ (φ.symm (B (toR3.symm z))))

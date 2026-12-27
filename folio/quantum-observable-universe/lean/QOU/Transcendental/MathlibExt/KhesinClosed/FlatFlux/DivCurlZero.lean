@@ -13,7 +13,7 @@ Archimedean step: T2 div_curl_zero
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Matrix ENNReal
+open scoped ENNReal
 open MathlibExt.AsymptoticLinking MathlibExt.GaussLinking QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.KhesinClosed
