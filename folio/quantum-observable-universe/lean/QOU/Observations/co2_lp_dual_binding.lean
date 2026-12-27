@@ -4,8 +4,9 @@ import Mathlib.Tactic.NormNum
 /-!
 # QOU.Molecular.co2_lp_dual_binding
 
-**Conjecture (conditional on [`conj:q-integer-mass-formula`])**
-([`conj:co2-lp-dual-binding`](../../../quantum-observable-universe/molecular-construction/co2-lp-dual-binding.md)):
+**Conditional form.** The paper's statement `prop:co2-lp-dual-binding` is
+`QOU.Molecular.SelectionStatements.co2_bond_orders_and_tie`, which needs no selection hypothesis. This file
+keeps the consequences of an assumed selection:
 *The LP dual of the CO₂ molecular braid selects the symmetric linear
 arrangement O=C=O with two double bonds `(k₁, k₂) = (2, 2)` as the
 ground state, subject to carbon valence `k₁ + k₂ ≤ 4`; the molecule
