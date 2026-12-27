@@ -6,11 +6,11 @@ wired. AME values are used only for comparison.
 
 ## Literature
 
-The T = 0 pn pair term in the double difference is the Wigner/congruence energy. Its size and
-A-dependence in the data are discussed by Jänecke (Nucl. Phys. 73 (1965)), Satuła et al.
-(Phys. Lett. B 407 (1997) 103) and Vogel (Nucl. Phys. A 662 (2000) 148). Satuła et al. read the
-measured fall as roughly 1/A in the Wigner term with a large surface correction. The surface
-correction is the reading tested here, with the surface counted on production's own cluster.
+The T = 0 pn pair term in the double difference is the Wigner (congruence) energy. Satuła,
+Dean, Gary, Mizutori and Nazarewicz, "On the origin of the Wigner energy", Phys. Lett. B 407
+(1997) 103, discuss its size and fall with A. A slower-than-1/A fall is the shape this audit
+tests, with the sharing set counted on production's own cluster. Citation details are from memory
+and not checked against the library (arxiv.org is not reachable here).
 
 ## Question
 
