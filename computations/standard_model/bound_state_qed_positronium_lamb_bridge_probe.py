@@ -513,6 +513,15 @@ def main() -> None:
             "muonic_hydrogen_CREMA2013": {
                 "exp_meV": "202.3706(23)",
                 "CREMA_inside_QOU_CB_bracket": (E_muH_hq <= E_muH_CREMA <= E_muH_GT),
+                # Owner ruling 2026-12-27 (card "How should the muonic-hydrogen Lamb row be scored?",
+                # option 1 "Report the bracket"): the row is scored as the bracket of the two Cloudy Bag
+                # f_pi readings, not as their midpoint (bean qou-mhrp).
+                "scored_as": "bracket of the two Cloudy Bag f_pi readings (owner ruling 2026-12-27)",
+                "bracket_lo_meV_hbar_q": fmt_arb(E_muH_hq, 10),
+                "bracket_hi_meV_GT": fmt_arb(E_muH_GT, 10),
+                "bracket_lo_pull_sigma": fmt_arb((E_muH_hq - E_muH_CREMA) / E_muH_CREMA_unc, 10),
+                "bracket_hi_pull_sigma": fmt_arb((E_muH_GT - E_muH_CREMA) / E_muH_CREMA_unc, 10),
+                "bracket_half_width_rel_pct": fmt_arb((E_muH_GT - E_muH_hq) / (arb(2) * E_muH_CREMA) * arb(100), 10),
                 "mid_diff_meV": fmt_arb(E_muH_mid - E_muH_CREMA, 10),
                 "mid_rel_pct": fmt_arb((E_muH_mid - E_muH_CREMA) / E_muH_CREMA * arb(100), 10),
                 "collapse_vs_old_CODATA14_factor": fmt_arb(abs(E_muH_codata14 - E_muH_CREMA) / abs(E_muH_mid - E_muH_CREMA), 10),

@@ -225,7 +225,7 @@
     "mucap_Lambda_S_sigma": "0.36917200000000000000",
     "muon_three_pin_route1_alpha_sigma": "3520.5100000000000000",
     "muon_three_pin_route2b_alpha_sigma": "520.14300000000000000",
-    "muonic_H_lamb_shift_mid_rel_pct": "0.0024324057200000000000",
+    "muonic_H_lamb_shift_bracket_half_width_rel_pct": "0.016740159460000000000",
     "muonium_HFS_LAMPF_sigma": "0.021120000000000000000",
     "mw_plancherel_pred_GeV": "80.355161799285167992",
     "mw_plancherel_vs_sirlin1L_diff_MeV": "7.0702259914665000000",

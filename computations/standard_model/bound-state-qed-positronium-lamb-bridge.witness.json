@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T16:49:25.790605+00:00",
-  "commitSha": "01245d22fc137f1555ce518a2307f30692f58aff",
+  "computedAt": "2026-12-27T18:08:28.144427+00:00",
+  "commitSha": "7d8dc1c8675a80c4fd5fea7fcac6b5627c4ff5ba",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 13,
   "computation": "bound-state-qed-positronium-lamb-bridge",
   "scriptFile": "bound_state_qed_positronium_lamb_bridge_probe.py",
-  "scriptHash": "86e258a5696d",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptHash": "afe48d731553",
+  "scriptCommitSha": "5b8af105f3069a25331b265ef8a5ffedd8432d39",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -278,6 +278,12 @@
       "muonic_hydrogen_CREMA2013": {
         "exp_meV": "202.3706(23)",
         "CREMA_inside_QOU_CB_bracket": true,
+        "scored_as": "bracket of the two Cloudy Bag f_pi readings (owner ruling 2026-12-27)",
+        "bracket_lo_meV_hbar_q": "202.3317228",
+        "bracket_hi_meV_GT": "202.3994772",
+        "bracket_lo_pull_sigma": "-16.90311148",
+        "bracket_hi_pull_sigma": "12.55528951",
+        "bracket_half_width_rel_pct": "0.01674015946",
         "mid_diff_meV": "-0.004922474050",
         "mid_rel_pct": "-0.002432405720",
         "collapse_vs_old_CODATA14_factor": "62.37098442"

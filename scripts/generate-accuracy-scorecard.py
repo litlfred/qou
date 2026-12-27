@@ -4169,9 +4169,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     )
     charge_rows.append(
         f"| Bound-state QED: muonic/electronic H Lamb shifts & positronium ($o\\text{{-}}\\mathrm{{Ps}}, p\\text{{-}}\\mathrm{{Ps}}$) | "
-        f"`202.3657 meV` ($\\mu\\mathrm{{H}}$); `1057.845 MHz` (H) | "
+        f"`[{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_lo_meV_hbar_q']), 4)}, {_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_hi_meV_GT']), 4)}] meV` ($\\mu\\mathrm{{H}}$, bracket); `1057.845 MHz` (H) | "
         f"`202.3706(23) meV` (CREMA); `1057.845(9) MHz`; `o-Ps 7.0401(7) μs⁻¹` | "
-        f"**`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['mid_rel_pct']), 4, signed=True)}%`** ($\\mu\\mathrm{{H}}$) | `{_fmt_ppq(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['mid_rel_pct']) / HUNDRED)}` | "
+        f"**`±{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_half_width_rel_pct']), 4)}%`** ($\\mu\\mathrm{{H}}$ bracket half-width; ends `{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_lo_pull_sigma']), 1, signed=True)}σ` / `{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_hi_pull_sigma']), 1, signed=True)}σ`, CREMA inside) | `{_fmt_ppq(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['bracket_half_width_rel_pct']) / HUNDRED)}` | "
         f"**`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['electronic_hydrogen_2S2P_PDG2024']['mid_pull_sigma']), 5, signed=True)}σ`** (H); **`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['positronium']['oPs_pull_sigma']), 3, signed=True)}σ`** ($o\\text{{-}}\\mathrm{{Ps}}$) | "
         f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.BoundStateQEDPositroniumLambBridge`, [witness](computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json)): "
         f"Cloudy Bag $r_E^p$ bracket strictly encloses CREMA-2013 muonic-H Lamb shift (`{_fmt_fixed(_m(bsql['comparison_boundary_experimental']['muonic_hydrogen_CREMA2013']['collapse_vs_old_CODATA14_factor']), 1)}x` collapse vs CODATA-14), "
@@ -7173,7 +7173,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "tau_tau_4loop_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["tau_PDG2024"]["tau_tau_pull_4L_pert_sigma"]))),
         "sin2_thetaW_0_pull_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["low_energy_weak_charges_PDG2024"]["sin2_thetaW_0_pull_sigma"]))),
         "Q_W_proton_pull_sigma": _hv(abs(_m(wrtl["comparison_boundary_experimental"]["low_energy_weak_charges_PDG2024"]["Q_W_proton_pull_sigma"]))),
-        "muonic_H_lamb_shift_mid_rel_pct": _hv(abs(_m(bsql["comparison_boundary_experimental"]["muonic_hydrogen_CREMA2013"]["mid_rel_pct"]))),
+        "muonic_H_lamb_shift_bracket_half_width_rel_pct": _hv(abs(_m(bsql["comparison_boundary_experimental"]["muonic_hydrogen_CREMA2013"]["bracket_half_width_rel_pct"]))),
         "electronic_H_lamb_shift_mid_sigma": _hv(abs(_m(bsql["comparison_boundary_experimental"]["electronic_hydrogen_2S2P_PDG2024"]["mid_pull_sigma"]))),
         "oPs_decay_rate_pull_sigma": _hv(abs(_m(bsql["comparison_boundary_experimental"]["positronium"]["oPs_pull_sigma"]))),
         "alpha_recoil_cs2018_exclusion_sigma": _hv(abs(_m(qmar["comparison_boundary_experimental"]["alpha_inv_four_experiments"]["Parker_2018_Berkeley_Cs_recoil"]["pull_sigma"]))),
