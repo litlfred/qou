@@ -43,9 +43,8 @@ def Rcz (P z : K) : K :=
     ((P - 1) ^ 2 * (P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1))
 
 /-- **`Rcz` is `Rc` at `z = P^{s+1}`.** -/
-theorem Rcz_pow_eq_Rc (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (s : ℕ) :
+theorem Rcz_pow_eq_Rc (q : Kˣ) (h1 : (q : K) * q - 1 ≠ 0) (s : ℕ) :
     Rcz ((q : K) * q) (((q : K) * q) ^ (s + 1)) = Rc q s := by
-  have h1 : (q : K) * q - 1 ≠ 0 := sub_ne_zero.mpr (by simpa using hp 0)
   have hq0 : (q : K) ≠ 0 := q.ne_zero
   have hz : ((q : K) * q) ^ (s + 1) ≠ 0 := pow_ne_zero _ (mul_ne_zero hq0 hq0)
   have hqq : (((q⁻¹ : Kˣ) : K)) * (q : K) = 1 := by simp
@@ -64,9 +63,16 @@ theorem Rcz_pow_eq_Rc (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1
       (((q : K) * q) ^ (s + 1) - 1) / ((q : K) * q - 1) := by
     rw [eq_div_iff h1, pow_sub_one_eq]
   unfold Rc
-  rw [hkap, ← nf_eq_nfc hp (s + 1), hj]
+  rw [hkap, ← nf_eq_nfc h1 (s + 1), hj]
   unfold nf Rcz
-  field_simp
+  generalize ((q : K) * q) ^ (s + 1) = Z at hz ⊢
+  generalize (q : K) * q = x at h1 ⊢
+  rw [div_div, div_pow, mul_pow, div_mul_div_comm,
+    show (x - 1) ^ 2 * Z ^ 2 * ((x * Z ^ 2 - 1) * (x ^ 2 * Z ^ 2 - 1) ^ 2 * (x ^ 3 * Z ^ 2 - 1)) =
+      Z ^ 2 * ((x - 1) ^ 2 * (x * Z ^ 2 - 1) * (x ^ 2 * Z ^ 2 - 1) ^ 2 * (x ^ 3 * Z ^ 2 - 1)) by ring,
+    show (Z - 1) ^ 2 * (x ^ 2 * Z ^ 2 * (x * Z - 1) ^ 4) =
+      Z ^ 2 * ((Z - 1) ^ 2 * x ^ 2 * (x * Z - 1) ^ 4) by ring,
+    mul_div_mul_left _ _ (pow_ne_zero 2 hz)]
 
 section Ordered
 

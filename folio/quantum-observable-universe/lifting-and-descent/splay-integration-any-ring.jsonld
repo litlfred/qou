@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-splay-integration-any-ring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:splay-integration-any-ring",
+  "kind": "proposition",
+  "title": "Integration of a skewed-Poisson splay over any commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cartier-divided-power-bialgebra",
+    "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-splay-integration-any-ring"
+  ],
+  "tags": [
+    "formal-group",
+    "pbw-basis",
+    "poisson",
+    "distributions",
+    "grobner-shirshov"
+  ],
+  "leanRef": "qou:FormalGroups.PBW.formalGroup_of_splay",
+  "text": "splay-integration-any-ring.md",
+  "provenance": "authored"
+}

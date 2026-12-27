@@ -21,26 +21,26 @@ evidence for any particular dynamics, QOU's included.
 
 ## Why it collapses — the invariant
 
-The Gell-Mann–Okubo mass operator is *quadratic* in the hypercharge:
+The Gell-Mann–Okubo mass operator is *quadratic* in the strong hypercharge `Y_s = B + S`:
 
-    m(I, Y)  =  a  +  b·Y  +  c·( I(I+1) − Y²/4 ).
+    m(I, Y_s)  =  a  +  b·Y_s  +  c·( I(I+1) − Y_s²/4 ).
 
 On the decuplet, and **only** because of the decuplet's own weight structure,
 the isospin is an affine function of the hypercharge:
 
-    2 I  =  Y + 2        (Δ, Σ*, Ξ*, Ω  at  Y = 1, 0, −1, −2).
+    2 I  =  Y_s + 2        (Δ, Σ*, Ξ*, Ω  at  Y_s = 1, 0, −1, −2).
 
 Substituting collapses the quadratic term to a *linear* one,
 
-    I(I+1) − Y²/4  =  (3Y + 4)/2,
+    I(I+1) − Y_s²/4  =  (3Y_s + 4)/2,
 
-so `m` is affine in `Y`.  Consecutive decuplet states step by `ΔY = −1`, hence
+so `m` is affine in `Y_s`.  Consecutive decuplet states step by `ΔY_s = −1`, hence
 the mass steps are equal.  `casimir_collapses_of_isospin_affine` is that step;
 `equal_spacing` is the consequence.
 
 **The property is special to the decuplet, not generic.**  On the baryon octet
 the isospin is not even a *function* of the hypercharge — `Σ` and `Λ` share
-`Y = 0` with `I = 1` and `I = 0` — so the collapse has nothing to act on.
+`Y_s = 0` with `I = 1` and `I = 0` — so the collapse has nothing to act on.
 `octet_isospin_not_function_of_hypercharge` records the contrast, so the
 argument above cannot be misread as applying to every multiplet.
 
@@ -73,38 +73,38 @@ variable {R : Type*} [CommRing R]
 /-- The first-order `SU(3)`-breaking mass operator, quadrupled to stay
 division-free:
 
-    4 m(I, Y)  =  4a  +  4b·Y  +  c·( 4I(I+1) − Y² ).
+    4 m(I, Y_s)  =  4a  +  4b·Y_s  +  c·( 4I(I+1) − Y_s² ).
 
 Identical in form to `GellMannOkuboIdentity.massSqQuadrupled`; the decuplet is
 conventionally fitted with masses rather than masses-squared, but the identity
 below is insensitive to that choice — it uses only the shape of the operator. -/
-def massQuadrupled (a b c fourCasimir Y : R) : R :=
-  4 * a + 4 * b * Y + c * (fourCasimir - Y ^ 2)
+def massQuadrupled (a b c fourCasimir Ys : R) : R :=
+  4 * a + 4 * b * Ys + c * (fourCasimir - Ys ^ 2)
 
-/-- `Δ(1232)`: `Y = +1`, `I = 3/2`, so `4·I(I+1) = 15`. -/
+/-- `Δ(1232)`: `Y_s = +1`, `I = 3/2`, so `4·I(I+1) = 15`. -/
 def deltaMass (a b c : R) : R := massQuadrupled a b c 15 1
 
-/-- `Σ*(1385)`: `Y = 0`, `I = 1`, so `4·I(I+1) = 8`. -/
+/-- `Σ*(1385)`: `Y_s = 0`, `I = 1`, so `4·I(I+1) = 8`. -/
 def sigmaStarMass (a b c : R) : R := massQuadrupled a b c 8 0
 
-/-- `Ξ*(1530)`: `Y = −1`, `I = 1/2`, so `4·I(I+1) = 3`. -/
+/-- `Ξ*(1530)`: `Y_s = −1`, `I = 1/2`, so `4·I(I+1) = 3`. -/
 def xiStarMass (a b c : R) : R := massQuadrupled a b c 3 (-1)
 
-/-- `Ω⁻(1672)`: `Y = −2`, `I = 0`, so `4·I(I+1) = 0`. -/
+/-- `Ω⁻(1672)`: `Y_s = −2`, `I = 0`, so `4·I(I+1) = 0`. -/
 def omegaMass (a b c : R) : R := massQuadrupled a b c 0 (-2)
 
 /-! ### The structural cause -/
 
-/-- **The decuplet's Casimir term is affine in `Y`.**  Whenever the isospin is
+/-- **The decuplet's Casimir term is affine in `Y_s`.**  Whenever the isospin is
 affine in the hypercharge in the decuplet's pattern — encoded division-free as
-`fourCasimir = (Y + 2)(Y + 4)`, which is `4·I(I+1)` at `2I = Y + 2` — the
-quadratic combination `4I(I+1) − Y²` collapses to `6Y + 8`.
+`fourCasimir = (Y_s + 2)(Y_s + 4)`, which is `4·I(I+1)` at `2I = Y_s + 2` — the
+quadratic combination `4I(I+1) − Y_s²` collapses to `6Y_s + 8`.
 
-This is the whole mechanism: the `Y²` cancels, so the breaking operator becomes
-affine in `Y` and equal steps in `Y` give equal steps in mass. -/
-theorem casimir_collapses_of_isospin_affine (Y fourCasimir : R)
-    (h : fourCasimir = (Y + 2) * (Y + 4)) :
-    fourCasimir - Y ^ 2 = 6 * Y + 8 := by
+This is the whole mechanism: the `Y_s²` cancels, so the breaking operator becomes
+affine in `Y_s` and equal steps in `Y_s` give equal steps in mass. -/
+theorem casimir_collapses_of_isospin_affine (Ys fourCasimir : R)
+    (h : fourCasimir = (Ys + 2) * (Ys + 4)) :
+    fourCasimir - Ys ^ 2 = 6 * Ys + 8 := by
   subst h; ring
 
 /-- The four decuplet states do satisfy that pattern. -/
@@ -145,7 +145,7 @@ theorem equal_spacing (a b c : R) :
 /-- **The `Ω` mass is not an independent prediction.**  It is determined by two
 of the lighter states alone: `m(Ω) = 2 m(Ξ*) − m(Σ*)`, identically in
 `a, b, c`.  So Gell-Mann's extrapolation extracts no dynamical information —
-it reads off a value already fixed by the ansatz's affine `Y`-dependence. -/
+it reads off a value already fixed by the ansatz's affine `Y_s`-dependence. -/
 theorem omega_eq_two_xi_minus_sigma (a b c : R) :
     omegaMass a b c = 2 * xiStarMass a b c - sigmaStarMass a b c := by
   unfold omegaMass xiStarMass sigmaStarMass massQuadrupled; ring
@@ -177,30 +177,30 @@ Without this, `casimir_collapses_of_isospin_affine` could be misread as a
 generic fact about `SU(3)` multiplets.  It is not: it needs the isospin to be a
 function of the hypercharge at all, which fails on the baryon octet. -/
 
-/-- The baryon octet as `(Y, 4·I(I+1))` pairs: `N(Y=1, I=1/2)`, `Σ(Y=0, I=1)`,
-`Λ(Y=0, I=0)`, `Ξ(Y=−1, I=1/2)`.  This list is *data* — the octet weight
+/-- The baryon octet as `(Y_s, 4·I(I+1))` pairs: `N(Y_s=1, I=1/2)`, `Σ(Y_s=0, I=1)`,
+`Λ(Y_s=0, I=0)`, `Ξ(Y_s=−1, I=1/2)`.  This list is *data* — the octet weight
 diagram, imported, not derived here — and it is the only input to the theorem
 below. -/
 def octetStates : List (ℤ × ℤ) := [(1, 3), (0, 8), (0, 0), (-1, 3)]
 
-/-- The decuplet as `(Y, 4·I(I+1))` pairs, same convention. -/
+/-- The decuplet as `(Y_s, 4·I(I+1))` pairs, same convention. -/
 def decupletStates : List (ℤ × ℤ) := [(1, 15), (0, 8), (-1, 3), (-2, 0)]
 
 /-- **On the baryon octet the Casimir is not a function of the hypercharge.**
-Two distinct octet states share `Y = 0` while carrying different `4·I(I+1)` —
-`Σ` at `8` and `Λ` at `0`.  Hence no substitution `fourCasimir = g(Y)` exists
+Two distinct octet states share `Y_s = 0` while carrying different `4·I(I+1)` —
+`Σ` at `8` and `Λ` at `0`.  Hence no substitution `fourCasimir = g(Y_s)` exists
 for the octet, and `casimir_collapses_of_isospin_affine` has nothing to act on:
 the decuplet's collapse to an affine mass operator has **no octet counterpart**.
 
 This is what stops the equal-spacing argument from being read as a generic fact
 about `SU(3)` multiplets. The claim is derived from `octetStates`, not asserted. -/
 theorem octet_casimir_not_function_of_hypercharge :
-    ∃ Y k₁ k₂ : ℤ, k₁ ≠ k₂ ∧ (Y, k₁) ∈ octetStates ∧ (Y, k₂) ∈ octetStates :=
+    ∃ Ys k₁ k₂ : ℤ, k₁ ≠ k₂ ∧ (Ys, k₁) ∈ octetStates ∧ (Ys, k₂) ∈ octetStates :=
   ⟨0, 8, 0, by decide, by decide, by decide⟩
 
 /-- **On the decuplet it *is* a function of the hypercharge**, and specifically
 the affine one `casimir_collapses_of_isospin_affine` needs: every state
-satisfies `4·I(I+1) = (Y + 2)(Y + 4)`.
+satisfies `4·I(I+1) = (Y_s + 2)(Y_s + 4)`.
 
 Together with the previous theorem this is the contrast in full — the collapse
 holds on the decuplet and fails on the octet, both derived from the state

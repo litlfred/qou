@@ -39,14 +39,15 @@ namespace QOU.EightfoldWay
 namespace MesonTwelveDimChannels
 
 open QOU.QInteger (qIntBal qIntBal_def)
-open MesonThreeByFourCharacterization (qIntBal_small_laurent)
+open MesonThreeByFourCharacterization (qIntBal_small_laurentR)
 
 /-- Twice the classical dimension of the `sl₃` irrep of highest weight `(a, b)`. -/
 def sl3DimTwice (a b : ℕ) : ℕ := (a + 1) * (b + 1) * (a + b + 2)
 
-/-- Quantum dimension of the `U_q(sl₃)` irrep of highest weight `(a, b)`. -/
-noncomputable def qDimSl3 {K : Type*} [Field K] (q : K) (a b : ℕ) : K :=
-  qIntBal q (a + 1) * qIntBal q (b + 1) * qIntBal q (a + b + 2) / qIntBal q 2
+/-- Quantum dimension of the `U_q(sl₃)` irrep of highest weight `(a, b)`, with the division by
+`[2]_q` read as `Ring.inverse`. -/
+noncomputable def qDimSl3 {K : Type*} [CommRing K] (q : K) (a b : ℕ) : K :=
+  qIntBal q (a + 1) * qIntBal q (b + 1) * qIntBal q (a + b + 2) * Ring.inverse (qIntBal q 2)
 
 /-- **Classification.** `n · dim W_(a,b) = 12` has exactly five solutions. -/
 theorem classical_dim_twelve_channels (n a b : ℕ) (h : n * sl3DimTwice a b = 24) :
@@ -78,28 +79,71 @@ theorem classical_dim_twelve_channels (n a b : ℕ) (h : n * sl3DimTwice a b = 2
     nlinarith
   interval_cases a <;> interval_cases b <;> omega
 
-/-- **Every coloured classical-dimension-12 channel has `dim_q = [3]_q [4]_q`.** -/
-theorem twelve_channel_qdim {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0)
+section RingForms
+
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+/-- **Every coloured classical-dimension-12 channel has `dim_q = [3]_q [4]_q`**, over any
+commutative ring in which `q − q⁻¹` and `q + q⁻¹` are units. -/
+theorem twelve_channel_qdimR (q : K)
+    (hqdiff : IsUnit (q - ri q)) (hqsum : IsUnit (q + ri q))
     (n a b : ℕ) (h : n * sl3DimTwice a b = 24) (hcol : ¬ (a = 0 ∧ b = 0)) :
     qIntBal q n * qDimSl3 q a b = qIntBal q 3 * qIntBal q 4 := by
-  obtain ⟨hb1, hb2, hb3, hb4, -⟩ := qIntBal_small_laurent q hq hqdiff
-  have hq2 : qIntBal q 2 ≠ 0 := by rw [hb2]; exact hqsum
+  obtain ⟨hb1, hb2, -, -, -⟩ := qIntBal_small_laurentR q hqdiff
+  have e2 := Ring.mul_inverse_cancel _ (hb2 ▸ hqsum : IsUnit (qIntBal q 2))
   rcases classical_dim_twelve_channels n a b h with
     ⟨rfl, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ | ⟨rfl, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ | ⟨-, rfl, rfl⟩
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
-  · simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
+  · simp only [qDimSl3, Nat.reduceAdd, hb1]
+    linear_combination qIntBal q 3 * qIntBal q 4 * e2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1]
+    linear_combination qIntBal q 3 * qIntBal q 4 * e2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1]
+    linear_combination qIntBal q 3 * qIntBal q 4 * e2
+  · simp only [qDimSl3, Nat.reduceAdd, hb1]
+    linear_combination qIntBal q 3 * qIntBal q 4 * e2
   · exact absurd ⟨rfl, rfl⟩ hcol
 
-/-- The colourless channel `V₁₂` has `dim_q = [12]_q`. -/
-theorem colourless_channel_qdim {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
+/-- The colourless channel `V₁₂` has `dim_q = [12]_q`, over any commutative ring in which
+`q − q⁻¹` and `q + q⁻¹` are units. -/
+theorem colourless_channel_qdimR (q : K)
+    (hqdiff : IsUnit (q - ri q)) (hqsum : IsUnit (q + ri q)) :
     qIntBal q 12 * qDimSl3 q 0 0 = qIntBal q 12 := by
-  obtain ⟨hb1, hb2, -, -, -⟩ := qIntBal_small_laurent q hq hqdiff
-  have hq2 : qIntBal q 2 ≠ 0 := by rw [hb2]; exact hqsum
-  simp only [qDimSl3, Nat.reduceAdd, hb1]; field_simp [hq2]; try ring
+  obtain ⟨hb1, hb2, -, -, -⟩ := qIntBal_small_laurentR q hqdiff
+  have e2 := Ring.mul_inverse_cancel _ (hb2 ▸ hqsum : IsUnit (qIntBal q 2))
+  simp only [qDimSl3, Nat.reduceAdd, hb1]
+  linear_combination qIntBal q 12 * e2
+
+end RingForms
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+theorem qDimSl3_eq_div (q : K) (a b : ℕ) :
+    qDimSl3 q a b = qIntBal q (a + 1) * qIntBal q (b + 1) * qIntBal q (a + b + 2) / qIntBal q 2 := by
+  rw [qDimSl3, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+private theorem isUnit_sub_add_inv {q : K} (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
+    IsUnit (q - Ring.inverse q) ∧ IsUnit (q + Ring.inverse q) := by
+  rw [Ring.inverse_eq_inv']; exact ⟨hqdiff.isUnit, hqsum.isUnit⟩
+
+/-- **Every coloured classical-dimension-12 channel has `dim_q = [3]_q [4]_q`.** -/
+theorem twelve_channel_qdim (q : K)
+    (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0)
+    (n a b : ℕ) (h : n * sl3DimTwice a b = 24) (hcol : ¬ (a = 0 ∧ b = 0)) :
+    qIntBal q n * qDimSl3 q a b = qIntBal q 3 * qIntBal q 4 :=
+  twelve_channel_qdimR q (isUnit_sub_add_inv hqdiff hqsum).1 (isUnit_sub_add_inv hqdiff hqsum).2
+    n a b h hcol
+
+/-- The colourless channel `V₁₂` has `dim_q = [12]_q`. -/
+theorem colourless_channel_qdim (q : K)
+    (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
+    qIntBal q 12 * qDimSl3 q 0 0 = qIntBal q 12 :=
+  colourless_channel_qdimR q (isUnit_sub_add_inv hqdiff hqsum).1 (isUnit_sub_add_inv hqdiff hqsum).2
+
+end FieldForms
 
 /-- `[12]_q ≠ [3]_q [4]_q` as Laurent polynomials: they differ at `q = 2` over `ℚ`. -/
 theorem qInt12_ne_qInt34_at_two :

@@ -112,8 +112,8 @@ over any strict ordered field `K` (zero `ℝ` dependency). -/
 theorem unknot_series_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) : 0 ≤ q + q⁻¹ - 2 := by
   have h : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2 - q) * (mul_inv_cancel₀ hq.ne')
   rw [h]
   positivity
 

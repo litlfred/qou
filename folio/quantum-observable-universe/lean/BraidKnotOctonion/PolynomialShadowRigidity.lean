@@ -162,7 +162,7 @@ theorem mul_eq_of_ratio_agree_on_rootsOfUnity {n₁ d₁ n₂ d₂ : Polynomial 
   have h₁ := hd₁ z hz
   have h₂ := hd₂ z hz
   have hz' := h z hz
-  field_simp at hz'
+  rw [div_eq_div_iff h₁ h₂] at hz'
   simp only [Polynomial.eval_mul]
   linear_combination hz'
 
@@ -173,7 +173,7 @@ theorem ratio_eval_eq_of_mul_eq {n₁ d₁ n₂ d₂ : Polynomial ℂ}
     n₁.eval x / d₁.eval x = n₂.eval x / d₂.eval x := by
   have := congrArg (Polynomial.eval x) hmul
   simp only [Polynomial.eval_mul] at this
-  field_simp
+  rw [div_eq_div_iff h₁ h₂]
   linear_combination this
 
 end QOU.BraidKnot.Keystone

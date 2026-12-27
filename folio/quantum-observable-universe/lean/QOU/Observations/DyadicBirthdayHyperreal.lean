@@ -88,7 +88,7 @@ theorem dyExp_add_le {r s : ℝ} (hr : IsDyadic r) (hs : IsDyadic s) :
 theorem avg_spec {r s : ℝ} (hr : IsDyadic r) (hs : IsDyadic s) :
     ∃ n : ℤ, ((r + s) / 2) * 2 ^ (max (dyExp r) (dyExp s) + 1) = n := by
   obtain ⟨n, hn⟩ := add_spec hr hs
-  exact ⟨n, by rw [pow_succ, ← hn]; field_simp⟩
+  exact ⟨n, by rw [pow_succ, ← hn]; ring⟩
 
 theorem isDyadic_avg {r s : ℝ} (hr : IsDyadic r) (hs : IsDyadic s) :
     IsDyadic ((r + s) / 2) :=

@@ -44,7 +44,7 @@ Electric charge on `L` is `± h + yL` with `2 h = 1` (`Q = T₃ + Y`). `Q̄` of
    blind to it: there is nothing to see.
 6. `quark_hypercharge_of_electron_negative`: with the convention `Qℓ = −1` (the electron is
    matter, positive crossings, owner ruling 2026-12-03; its charge is `−1` by the usual sign
-   convention), `6 yQ = 1`, so `Y = 2 yQ` satisfies `3 Y = 1`, the coefficient `6 Q̄ = 1` and
+   convention), `6 yQ = 1`, so the quark-doublet hypercharge is `Y_Q = yQ = 1/6` (`Q = T₃ + Y`), the coefficient `6 Q̄ = 1` and
    `3 (1 + 2 Q̄) = 4`.
 
 7. `neutral_lepton_iff_neutral_vLine`: the neutral-lepton input is the same as electric charge
@@ -169,8 +169,8 @@ theorem sign_flip_negates_charges (yV yW h : K) :
   refine ⟨by simp [yQ_eq]; ring, by simp [chargedLepton, yL_eq]; ring, ?_⟩
   intro i; fin_cases i <;> simp [leptonCharge, yL_eq] <;> ring
 
-/-- **The quark hypercharge `Y = 1/3`** under the sign convention `Qℓ = −1`: `6 yQ = 1`, so with
-`Y = 2 yQ`, `3 Y = 1`, the box coefficient `6 Q̄ = 1`, and `3 (1 + 2 Q̄) = 4`. -/
+/-- **The quark hypercharge `Y_Q = yQ = 1/6`** (`Q = T₃ + Y`) under the sign convention `Qℓ = −1`:
+`6 yQ = 1`, hence `3 (2 yQ) = 1`, the box coefficient `6 Q̄ = 1`, and `3 (1 + 2 Q̄) = 4`. -/
 theorem quark_hypercharge_of_electron_negative {yV yW h : K} [hin : HyperchargeInputs yV yW h]
     (he : chargedLepton yV yW = -1) :
     6 * yQ yV yW = 1 ∧ 3 * (2 * yQ yV yW) = 1 ∧ 3 * (1 + 2 * yQ yV yW) = 4 := by

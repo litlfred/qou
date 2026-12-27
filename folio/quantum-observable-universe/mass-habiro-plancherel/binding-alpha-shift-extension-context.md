@@ -2,18 +2,19 @@
 
 The binding-endomorphism analogy closes the deuteron via
 $B = m_e \cdot \mathrm{Vol}(\mathcal{B}_3) \cdot \Delta\mathrm{tr}$
-to **+0.19 %**, but undershoots $A \ge 3$ by 44–72 %.  Diagnosis:
+to a reported **+0.19 %**, but undershoots $A \ge 3$ by a reported 44–72 % (neither figure is reproduced by a script in the repository).  Proposed diagnosis:
 $\Delta\mathrm{tr}$ is the **linear truncation** of $\log(\mathrm{tr}) \sim \mathrm{Vol}$;
 the extensive observable lives in the **per-rep q-Reeb rotation
 phase** on the column-rich irrep of an aether-fixed force-carrier
 torus knot.
 
 The α_shift universal chain proves
-$\alpha_{\text{shift}}(T_{p, k}) = k \cdot (p - 1)$ — the
-**pole order of σ** on the column-rich irrep, equivalently the
-boundary holonomy of the Yekutieli non-abelian Stokes integral
-around the column cycle.  This is the **same boundary holonomy**
-that the per-rep q-Reeb rotation phase records.
+$\alpha_{\text{shift}}(T_{p, k}) = k \cdot (p - 1)$, the
+**pole order at $q = 0$** of the $(1^p)$ character of the braid
+$\beta_{p,k}$.  Reading it as the boundary holonomy of the Yekutieli
+non-abelian Stokes integral, and as the per-rep q-Reeb rotation phase,
+is Hypothesis 1 below, not a proved equivalence.  The parent remark is
+retired as a knot-selection route (owner ruling 2026-09-05).
 
 **The unification**
 
@@ -37,32 +38,32 @@ The candidate `(p, k)` values are hypothesised; the rigorous
 identification from the aether's
 Hecke-Wedderburn block structure on $H_{3A}(q)$ is open.
 
+With the deuteron calibration $\rho_0 \approx 1.451$ below, the ${}^4$He
+assignment gives $B = m_e \cdot 1.451 \cdot 8 \approx 5.93$ MeV against the
+measured $28.30$ MeV, a miss of $-79\%$
+([doubly-magic binding formula](#conj:magic-A-binding-formula)).
+
 The deuteron candidate $T(2, 3)$ is motivated by the following rationale:
 
 1. *Smallest non-trivial torus knot.*  $T(2, 3)$ is the trefoil —
    the minimum-pole-order column-rich irrep, matching the deuteron's
    role as the lightest $A \ge 2$ nucleus.
 2. *$\mathcal{B}_3$-braid-closure consistency.*  The
-   binding-endomorphism analogy closes the deuteron via
+   binding-endomorphism analogy is reported to close the deuteron via
    $B = m_e \cdot \mathrm{Vol}(\mathcal{B}_3) \cdot \Delta\mathrm{tr}$
-   to $+0.19\,\%$.  $T(2, 3)$ is the canonical boundary torus knot
-   of $\mathcal{B}_3$ (the trefoil is the $(2, 3)$-cable of the
-   core circle in $\mathcal{B}_3$'s Seifert fibre structure).
-3. *Calibration consistency.*  The
-   deuteron's full
-   Markov-weighted q-Reeb phase aggregation gives
-   $\rho_{\mathrm{full}}(D) = 14.6673$ MeV/rad.  With
-   $\alpha_{\mathrm{shift}} = 3$ and $m_e \approx 0.511$ MeV, the
-   abstract aether coupling $\rho_0$ of the binding factorisation
-   reads $\rho_0 = B(D) / (m_e \cdot 3) \approx 1.451$ — a
-   dimensionless ratio (its $\mathrm{rad}^{-1}$ unit arises only
-   when the result is re-multiplied by the $14.6673$ MeV/rad
-   phase-scale measurement to recover $B(D)$).  Note that
-   $\rho_0$ (the *aether coupling*) and $\rho_{\mathrm{full}}(D)$
-   (the *measured aggregation*) are **distinct quantities** — one is
-   the aether-universal coupling, the other the per-deuteron
-   phase-weighted aggregation — bridged by the $\alpha_{\mathrm{shift}} = 3$
-   normalisation.
+   to $+0.19\,\%$.  No structural link between $T(2, 3)$ and
+   $\mathcal{B}_3$ is established: $\mathcal{B}_3$ is hyperbolic, so its
+   complement carries no Seifert fibration.
+3. *Calibration, not evidence.*  With $\alpha_{\mathrm{shift}} = 3$
+   and $m_e \approx 0.511$ MeV, the aether coupling of the binding
+   factorisation is fixed from the measured deuteron binding,
+   $\rho_0 = B(D) / (m_e \cdot 3) \approx 1.451$, a dimensionless
+   ratio.  Because $\rho_0$ is calibrated after $T(2, 3)$ is chosen, it
+   cannot motivate that choice.  It is distinct from the deuteron's full
+   Markov-weighted q-Reeb phase aggregation,
+   $\rho_{\mathrm{full}}(D) = 14.9402$ MeV/rad
+   (`binding-rotation-phase-lead.witness.json`); no relation between the
+   two is established.
 
 This is the $A\ge3$ analogue of:
 - [`meson-color-tube-uniqueness`](#rem:meson-color-tube-uniqueness)
@@ -100,15 +101,15 @@ the open question below.
 What is open is to identify the specific $(p_A, k_A)$ for each light
 nucleus A.  The candidate hypotheses in the table above are
 informed by:
-- the deuteron's $\rho_0 \approx 14.7$ MeV/rad calibration from
-  the formal derivation;
-- the mirror pair (T/$^3$He) $\rho \approx 18.5$ MeV/rad — ~25 % rise from the
-  deuteron, suggesting a per-λ jump in pole order;
-- the q-Hamiltonian rotational-scale canonical evaluation
-  (the formal derivation) confirms $\mu_0 \approx 1.63$ MeV
-  is derived from the universal-ilp construction, narrowing the
-  open question to the **per-A force-carrier knot choice**, not the
-  scale.
+- the deuteron's phase aggregation $\rho_{\mathrm{full}}(D) \approx 14.94$ MeV/rad
+  (not the dimensionless $\rho_0 \approx 1.451$);
+- the mirror pair, $\rho_{\mathrm{full}}(T) \approx 77.2$ and
+  $\rho_{\mathrm{full}}({}^3\mathrm{He}) \approx 56.6$ MeV/rad, several times
+  the deuteron value (same witness);
+- the scale is not the open question: the crossing-count unit
+  $\mu_\times = m_e/(3E_\times) \approx 1.63$ MeV is defined from the
+  calibration input $m_e$, not derived, and does not enter $B(A)$; the
+  open question is the **per-A force-carrier knot choice**.
 
 Closing it — proving why specifically T(2, 5) carries A=3 mirror
 binding etc. — requires the per-nucleus minimisation argument on

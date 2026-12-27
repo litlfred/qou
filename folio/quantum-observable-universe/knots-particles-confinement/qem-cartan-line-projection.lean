@@ -11,7 +11,7 @@ Packages the four statements of `thm:qem-cartan-line-projection` from
 `MathlibExt.Electrical.CartanMaxwellContinuumLimit` over arbitrary commutative rings and fields of
 characteristic `≠ 2, 3`:
 1. `T_3` trace-zero and `T_3² = (1/4) I_2` on the 2D doublet carrier `K²`;
-2. Gell-Mann–Nishijima charge readout `Q_EM = T_3 + Y / 2`, Kirchhoff generation neutrality
+2. Gell-Mann–Nishijima charge readout `Q_EM = T_3 + Y`, Kirchhoff generation neutrality
    `Tr_gen(Q_EM) = 0`, Cartan orthogonality `Tr_gen(T_3 Y) = 0`, chiral anomaly cancellation, and
    `Tr_gen(T_3²) / Tr_gen(Q_EM²) = 3 / 8`;
 3. Exact colour commutation `[Q_EW ⊗ I_3, I_EW ⊗ X_c] = 0` and vanishing photon–gluon trace mixing
@@ -26,7 +26,7 @@ namespace QOU.QuantumNetworks
 
 open MathlibExt.Electrical
 
-/-- **Abelian `Q_EM = T_3 + Y / 2` Cartan-line projection from `SU_q(2) × H_4(q)`
+/-- **Abelian `Q_EM = T_3 + Y` Cartan-line projection from `SU_q(2) × H_4(q)`
 (`thm:qem-cartan-line-projection`).** -/
 theorem qem_cartan_line_projection :
     (∀ (K : Type*) [Field K],

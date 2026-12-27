@@ -119,8 +119,13 @@ theorem quadratic_of_exponents [IsAlgClosed k] {x z : E} (hx : Transcendental k 
         (inv_mem (pow_mem (mem_adjoin_simple_self k z) 5))))
   · have hz5 := pow_ne_zero 5 hz
     rw [map_add, map_mul]
-    field_simp
-    linear_combination h
+    simp only [← inv_pow]
+    have e := mul_inv_cancel₀ hz
+    generalize algebraMap k E a = A at *
+    generalize algebraMap k E b = B at *
+    generalize algebraMap k E c = C at *
+    · linear_combination (-(x - B)*(x - C)*(z^4*z⁻¹^4 + z^3*z⁻¹^3 + z^2*z⁻¹^2 + z*z⁻¹ + 1)) * e
+        + (z⁻¹^5) * h
   · rw [Set.pair_comm]; exact hgen
 
 /-- The exponents `2, 1, -1, -2` with `c₀ + c₁ = 2 c₂` give Bring's curve. -/
@@ -150,8 +155,11 @@ theorem isBringModel_of_exponents [IsAlgClosed k] {x z : E} (hx : Transcendental
     generalize algebraMap k E (b - c) = D at *
     generalize algebraMap k E r = R at *
     generalize algebraMap k E c = K at *
-    field_simp
-    linear_combination (-(z ^ 5 * (x - K) ^ 2 * (x - K - D))) * hr5 - D ^ 2 * h
+    simp only [div_eq_mul_inv, mul_pow, ← inv_pow]
+    have eD := mul_inv_cancel₀ hd'
+    · linear_combination (-D⁻¹^3*(D - K + x)) * hr5 + (-R^5*D⁻¹^3) * h + (-D^2*D⁻¹^2
+        + D*K*D⁻¹^2 - D*x*D⁻¹^2 - D*D⁻¹ - R^5*K^2*z^5*D⁻¹^2
+        + 2*R^5*K*x*z^5*D⁻¹^2 - R^5*x^2*z^5*D⁻¹^2 + K*D⁻¹ - x*D⁻¹ - 1) * eD
   · set w := (x - algebraMap k E c) / algebraMap k E (b - c) with hw
     set t := -(algebraMap k E r * z) with ht
     refine adjoin_pair_eq_top hgen ?_ ?_

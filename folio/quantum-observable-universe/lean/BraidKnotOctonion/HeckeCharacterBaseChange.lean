@@ -10,8 +10,8 @@ on which the Jucys–Murphy elements act by the contents of the standard tableau
 by `exists_split_quantum_integers`. Its diagonal matrix units are given by one formula in the
 Jucys–Murphy elements, so a ring map `φ : R → S` carries them to those of `H_{n+1}(S, φ q)`, and
 `χ_λ(φ x) = φ (χ_λ x)` (`blockChar_heckeMap`). In particular the characters do not depend on the
-splitting; over a field of characteristic `0`, with `q` not a root of unity, they are the characters of the seminormal
-representations (`blockChar_eq_character`).
+splitting; when the blocks are separated (`hsep`), they are the characters of the seminormal
+representations (`blockChar_eq_character_of_sep`, over any commutative ring).
 
 An identity between characters that holds over the fractions of `ℤ[t^{±1}, [1]⁻¹, …, [n+1]⁻¹]`
 therefore holds over `R`: it descends along an injective map, `exists_univ_hom` sends `t` to `q`, and
@@ -101,34 +101,29 @@ theorem blockChar_eq (hqi : q * qi = 1)
       (Finsupp.ext fun w => heckeMap_repr (RingHom.id R) q qi n x w)
   rwa [h1] at h
 
-/-- **The block characters are the characters of the seminormal representations**, over a field of
-characteristic `0` with `q` not a root of unity. -/
-theorem blockChar_eq_character {K : Type*} [Field K] [CharZero K] {q qi : K} (hqi : q * qi = 1)
-    (hu : GenericParameter.GenericUnits q) {e : Hecke K q qi n ≃ₐ[K] ∀ lam : Nat.Partition (n + 1),
-      Module.End K (StandardYoungTableau (partitionShape lam) → K)} (he : ByContents e)
-    (lam : Nat.Partition (n + 1)) (x : Hecke K q qi n) :
+/-- **The block characters are the characters of the seminormal representations**, over a
+commutative ring: `q · qi = 1`, every `1 − q^m` (`m ≠ 0`) a unit, the blocks separated by unit
+differences of the content power sums (`hsep`), and `[1]_q, …, [n+1]_q` units (`hN`). The field
+form is `blockChar_eq_character` (in `HeckeCharacterPairQuantumIntegers`). -/
+theorem blockChar_eq_character_of_sep {q qi : R} (hqi : q * qi = 1)
+    (hu : GenericParameter.GenericUnits q)
+    (hsep : ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+    (hN : ∀ k, 1 ≤ k → k ≤ n + 1 → IsUnit (∑ i ∈ range k, q ^ (2 * i)))
+    {e : Hecke R q qi n ≃ₐ[R] ∀ lam : Nat.Partition (n + 1),
+      Module.End R (StandardYoungTableau (partitionShape lam) → R)} (he : ByContents e)
+    (lam : Nat.Partition (n + 1)) (x : Hecke R q qi n) :
     blockChar e lam x = HeckeFrobenius.character qi hqi hu n (partitionShape_card_succ lam) x := by
-  obtain ⟨e₀, he₀, hσ⟩ := exists_split q qi hqi hu n fun lam lam' h => by
-    obtain ⟨m, hm⟩ := contentPowSum_separates q (left_ne_zero_of_mul_eq_one hqi)
-      (GenericParameter.notRootOfUnity_iff_genericUnits.2 hu) n lam lam' h
-    refine ⟨m, isUnit_iff_ne_zero.2 (sub_ne_zero.2 ?_)⟩
-    simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using hm
-  have hN : ∀ k, 1 ≤ k → k ≤ n + 1 → IsUnit (∑ i ∈ range k, q ^ (2 * i)) := fun k h1 _ => by
-    refine isUnit_iff_ne_zero.2 fun h0 =>
-      GenericParameter.notRootOfUnity_iff_genericUnits.2 hu (2 * k) (by omega) ?_
-    have h2 := mul_geom_sum (q ^ 2) k
-    simp only [← pow_mul] at h2
-    rw [h0, mul_zero] at h2
-    exact (sub_eq_zero.1 h2.symm)
+  obtain ⟨e₀, he₀, hσ⟩ := exists_split q qi hqi hu n hsep
   rw [blockChar_eq hqi hN he₀ he, blockChar_apply, HeckeFrobenius.character]
-  have h : ((Pi.evalAlgHom K _ lam).comp e₀.toAlgHom : Hecke K q qi n →ₐ[K] _)
+  have h : ((Pi.evalAlgHom R _ lam).comp e₀.toAlgHom : Hecke R q qi n →ₐ[R] _)
       = SeminormalRep.seminormalRepEndOf q qi hqi hu n (partitionShape_card_succ lam) := by
     refine Hecke.hom_ext _ _ _ _ fun i => ?_
-    refine (Pi.basisFun K (StandardYoungTableau (partitionShape lam))).ext fun t => funext fun s => ?_
+    refine (Pi.basisFun R (StandardYoungTableau (partitionShape lam))).ext fun t => funext fun s => ?_
     rw [Pi.basisFun_apply]
     refine (hσ lam i s t).trans ?_
     simp [SeminormalRep.seminormalRepEndOf]
-  exact congrArg (LinearMap.trace K _) (AlgHom.congr_fun h x)
+  exact congrArg (LinearMap.trace R _) (AlgHom.congr_fun h x)
 
 /-- `ℤ[t^{±1}, [1]⁻¹, …, [n+1]⁻¹]` maps to every ring in which `q` and the `[k]_q` are units. -/
 theorem exists_univ_hom (q qi : R) (hqi : q * qi = 1) (n : ℕ)

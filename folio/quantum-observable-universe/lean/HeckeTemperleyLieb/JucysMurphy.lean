@@ -440,15 +440,15 @@ content — pure `Module.End` algebra. -/
 
 /-- **The 2×2 seminormal block, eigenvalue-swap half.** If `S² = 1`, `S·A·S = B − S`
 (the Jucys–Murphy recursion, abstractly), and `v` is an `A`-eigenvector with value `ca`
-and a `B`-eigenvector with value `cb ≠ ca`, then `w = S v − (cb − ca)⁻¹ • v` is an
+and a `B`-eigenvector with value `cb`, and `r·(cb − ca) = 1`, then `w = S v − r • v` is an
 `A`-eigenvector with value `cb` and a `B`-eigenvector with value `ca` (the swapped pair).
-Sorry-free. -/
-theorem end_conj_shift_eigenvector_pair {k : Type} [Field k] {V : Type*}
+Over any commutative ring. Sorry-free. -/
+theorem end_conj_shift_eigenvector_pairOf {k : Type} [CommRing k] {V : Type*}
     [AddCommGroup V] [Module k V]
     (S A B : Module.End k V) (hS2 : S * S = 1) (hconj : S * A * S = B - S)
-    {v : V} {ca cb : k} (hA : A v = ca • v) (hB : B v = cb • v) (hne : cb - ca ≠ 0) :
-    A (S v - (cb - ca)⁻¹ • v) = cb • (S v - (cb - ca)⁻¹ • v)
-      ∧ B (S v - (cb - ca)⁻¹ • v) = ca • (S v - (cb - ca)⁻¹ • v) := by
+    {v : V} {ca cb : k} (hA : A v = ca • v) (hB : B v = cb • v) (r : k) (hr : r * (cb - ca) = 1) :
+    A (S v - r • v) = cb • (S v - r • v)
+      ∧ B (S v - r • v) = ca • (S v - r • v) := by
   have hAS : A * S = S * B - 1 := by
     calc A * S = (S * S) * (A * S) := by rw [hS2, one_mul]
       _ = S * (S * A * S) := by noncomm_ring
@@ -468,12 +468,12 @@ theorem end_conj_shift_eigenvector_pair {k : Type} [Field k] {V : Type*}
     simp only [Module.End.mul_apply, LinearMap.add_apply, Module.End.one_apply] at h
     rw [h, hA, map_smul]
   constructor
-  · have hsc : cb * (cb - ca)⁻¹ = (cb - ca)⁻¹ * ca + 1 := by
-      linear_combination mul_inv_cancel₀ hne
+  · have hsc : cb * r = r * ca + 1 := by
+      linear_combination hr
     rw [map_sub, map_smul, hA, hASv, smul_sub, smul_smul, smul_smul, hsc, add_smul, one_smul]
     abel
-  · have hsc : ca * (cb - ca)⁻¹ = (cb - ca)⁻¹ * cb - 1 := by
-      linear_combination -(mul_inv_cancel₀ hne)
+  · have hsc : ca * r = r * cb - 1 := by
+      linear_combination -hr
     rw [map_sub, map_smul, hB, hBSv, smul_sub, smul_smul, smul_smul, hsc, sub_smul, one_smul]
     abel
 
@@ -495,39 +495,71 @@ theorem end_conj_fix_eigenvector {k : Type} [CommRing k] {V : Type*}
     rw [h, hC, map_smul]
   rw [map_sub, map_smul, hC, hCSv, smul_sub, smul_smul, smul_smul, mul_comm r c]
 
+/-- **The 2×2 seminormal block, non-vanishing half, over a commutative ring.** If `S² = 1`,
+`v ≠ 0`, scalars act without zero divisors on `V`, and `r · r ≠ 1`, then `S v − r • v ≠ 0`:
+from `w = 0` the vector `v` would be an `S`-eigenvector with eigenvalue `r`, forcing `r² = 1`
+by the involution.  Sorry-free. -/
+theorem end_involution_eigenvector_neOf {k : Type} [CommRing k] {V : Type*}
+    [AddCommGroup V] [Module k V] [NoZeroSMulDivisors k V]
+    (S : Module.End k V) (hS2 : S * S = 1) {v : V} (hv : v ≠ 0)
+    {r : k} (hrr : r * r ≠ 1) :
+    S v - r • v ≠ 0 := by
+  intro hw
+  have hSv : S v = r • v := by rwa [sub_eq_zero] at hw
+  have hSS : S (S v) = v := by
+    have h := congrArg (fun f : Module.End k V => f v) hS2
+    simpa only [Module.End.mul_apply, Module.End.one_apply] using h
+  have hv2 : (r * r) • v = v := by
+    calc (r * r) • v = r • r • v := by rw [mul_smul]
+      _ = r • S v := by rw [← hSv]
+      _ = S (r • v) := (map_smul S _ v).symm
+      _ = S (S v) := by rw [← hSv]
+      _ = v := hSS
+  have hz : (r * r - 1) • v = 0 := by
+    rw [sub_smul, one_smul, hv2, sub_self]
+  rcases smul_eq_zero.mp hz with h | h
+  · exact hrr (sub_eq_zero.mp h)
+  · exact hv h
+
+/-! ### Field forms of the 2×2 block
+
+Each declaration here is the field statement of the ring lemma just above, proved from it:
+`end_conj_shift_eigenvector_pair` from `end_conj_shift_eigenvector_pairOf` at
+`r = (cb − ca)⁻¹`, and `end_involution_eigenvector_ne` from `end_involution_eigenvector_neOf`. -/
+
+section FieldForms
+
+variable {k : Type} [Field k]
+
+/-- **The 2×2 seminormal block, eigenvalue-swap half.** If `S² = 1`, `S·A·S = B − S`
+(the Jucys–Murphy recursion, abstractly), and `v` is an `A`-eigenvector with value `ca`
+and a `B`-eigenvector with value `cb ≠ ca`, then `w = S v − (cb − ca)⁻¹ • v` is an
+`A`-eigenvector with value `cb` and a `B`-eigenvector with value `ca` (the swapped pair).
+Sorry-free. -/
+theorem end_conj_shift_eigenvector_pair {V : Type*}
+    [AddCommGroup V] [Module k V]
+    (S A B : Module.End k V) (hS2 : S * S = 1) (hconj : S * A * S = B - S)
+    {v : V} {ca cb : k} (hA : A v = ca • v) (hB : B v = cb • v) (hne : cb - ca ≠ 0) :
+    A (S v - (cb - ca)⁻¹ • v) = cb • (S v - (cb - ca)⁻¹ • v)
+      ∧ B (S v - (cb - ca)⁻¹ • v) = ca • (S v - (cb - ca)⁻¹ • v) :=
+  end_conj_shift_eigenvector_pairOf S A B hS2 hconj hA hB _ (inv_mul_cancel₀ hne)
+
 /-- **The 2×2 seminormal block, non-vanishing half.** If `S² = 1`, `v ≠ 0`, and
 `(cb − ca)² ≠ 1`, then `w = S v − (cb − ca)⁻¹ • v ≠ 0`: from `w = 0` the vector `v`
 would be an `S`-eigenvector with eigenvalue `r = (cb − ca)⁻¹`, forcing `r² = 1` by the
 involution — i.e. `(cb − ca)² = 1` (with the degenerate `cb = ca` giving `r = 0`,
 `r² = 0 ≠ 1`, also excluded).  Sorry-free. -/
-theorem end_involution_eigenvector_ne {k : Type} [Field k] {V : Type*}
+theorem end_involution_eigenvector_ne {V : Type*}
     [AddCommGroup V] [Module k V]
     (S : Module.End k V) (hS2 : S * S = 1) {v : V} (hv : v ≠ 0)
     {ca cb : k} (hsq : (cb - ca) ^ 2 ≠ 1) :
-    S v - (cb - ca)⁻¹ • v ≠ 0 := by
-  intro hw
-  have hSv : S v = (cb - ca)⁻¹ • v := by rwa [sub_eq_zero] at hw
-  have hSS : S (S v) = v := by
-    have h := congrArg (fun f : Module.End k V => f v) hS2
-    simpa only [Module.End.mul_apply, Module.End.one_apply] using h
-  have hv2 : ((cb - ca)⁻¹ * (cb - ca)⁻¹) • v = v := by
-    calc ((cb - ca)⁻¹ * (cb - ca)⁻¹) • v = (cb - ca)⁻¹ • (cb - ca)⁻¹ • v := by rw [mul_smul]
-      _ = (cb - ca)⁻¹ • S v := by rw [← hSv]
-      _ = S ((cb - ca)⁻¹ • v) := (map_smul S _ v).symm
-      _ = S (S v) := by rw [← hSv]
-      _ = v := hSS
-  have hz : ((cb - ca)⁻¹ * (cb - ca)⁻¹ - 1) • v = 0 := by
-    rw [sub_smul, one_smul, hv2, sub_self]
-  have hrr : (cb - ca)⁻¹ * (cb - ca)⁻¹ = 1 := by
-    rcases smul_eq_zero.mp hz with h | h
-    · exact sub_eq_zero.mp h
-    · exact absurd h hv
-  apply hsq
-  have hinv : ((cb - ca) * (cb - ca))⁻¹ = 1 := by
-    rw [mul_inv]
-    exact hrr
-  rw [sq]
-  exact inv_eq_one.mp hinv
+    S v - (cb - ca)⁻¹ • v ≠ 0 :=
+  end_involution_eigenvector_neOf S hS2 hv (r := (cb - ca)⁻¹) (by
+    rw [← mul_inv, ← sq]
+    intro h
+    exact hsq (inv_eq_one.mp h))
+
+end FieldForms
 
 /-! ## 4d. The Specht submodule is a subrepresentation (sorry-free)
 
@@ -738,11 +770,13 @@ with the content tuple of `T'`.
 This is the classical induction step of Young's seminormal form, machine-checked end-to-end:
 * the JM recursion `s·X_a·s = X_b − s` / `s·X_m·s = X_m` (`conj_jucysMurphy_self` /
   `conj_jucysMurphy_other`) is pushed through `asAlgebraHom` to `Module.End`;
-* the eigenvalue swap is `end_conj_shift_eigenvector_pair`, the fixed operators are
-  `end_conj_fix_eigenvector`, non-vanishing is `end_involution_eigenvector_ne`
-  (using `d ≠ 0`, `d² ≠ 1` cast into `k` by `CharZero`);
+* the eigenvalue swap is `end_conj_shift_eigenvector_pairOf`, the fixed operators are
+  `end_conj_fix_eigenvector`, non-vanishing is `end_involution_eigenvector_neOf`
+  (the gap `d ≠ 0` is a unit because `k` is a `ℚ`-algebra, and `d² ≠ 1` is cast into `k`
+  by `CharZero`);
 * membership is the subrepresentation property `rep_mem_spechtSubmodule`. -/
-theorem seminormalVector_data_step {k : Type} [Field k] [CharZero k] (μ : YoungDiagram)
+theorem seminormalVector_data_step {k : Type} [CommRing k] [IsDomain k] [CharZero k]
+    [Algebra ℚ k] (μ : YoungDiagram)
     {T T' : QOU.BraidKnot.StandardYoungTableau μ}
     (hstep : AdjacentSwapStep μ T T')
     (h : ∃ v : Specht.Mtab (k := k) μ,
@@ -790,18 +824,24 @@ theorem seminormalVector_data_step {k : Type} [Field k] [CharZero k] (μ : Young
           - cellContent ((tableauCellEquiv μ T a : ℕ × ℕ)) : ℤ) : k) := by
     push_cast
     ring
-  have hnek : ((cellContent ((tableauCellEquiv μ T b : ℕ × ℕ)) : ℤ) : k)
-      - ((cellContent ((tableauCellEquiv μ T a : ℕ × ℕ)) : ℤ) : k) ≠ 0 := by
-    rw [hcast]
-    exact_mod_cast hne
   have hsqk : (((cellContent ((tableauCellEquiv μ T b : ℕ × ℕ)) : ℤ) : k)
       - ((cellContent ((tableauCellEquiv μ T a : ℕ × ℕ)) : ℤ) : k)) ^ 2 ≠ 1 := by
     rw [hcast]
     exact_mod_cast hsq
+  -- the content gap is a unit (`k` is a `ℚ`-algebra); `r` is its inverse
+  set g : k := ((cellContent ((tableauCellEquiv μ T b : ℕ × ℕ)) : ℤ) : k)
+      - ((cellContent ((tableauCellEquiv μ T a : ℕ × ℕ)) : ℤ) : k) with hg
+  have hgu : IsUnit g := by
+    rw [hcast, ← map_intCast (algebraMap ℚ k)]
+    exact (Ne.isUnit (by exact_mod_cast hne)).map (algebraMap ℚ k)
+  have hr : Ring.inverse g * g = 1 := Ring.inverse_mul_cancel g hgu
+  have hrr : Ring.inverse g * Ring.inverse g ≠ 1 := by
+    intro h1
+    apply hsqk
+    linear_combination (-(g ^ 2)) * h1 + (Ring.inverse g * g + 1) * hr
   -- the transported vector
   refine ⟨((Specht.Mtab.rep (k := k) μ).asAlgebraHom (single (Equiv.swap a b) (1 : k))) v
-      - (((cellContent ((tableauCellEquiv μ T b : ℕ × ℕ)) : ℤ) : k)
-          - ((cellContent ((tableauCellEquiv μ T a : ℕ × ℕ)) : ℤ) : k))⁻¹ • v, ?_, ?_, ?_⟩
+      - Ring.inverse g • v, ?_, ?_, ?_⟩
   · -- membership: ρ(s)·v ∈ S^λ (subrepresentation) and S^λ is a submodule
     refine sub_mem ?_ (Submodule.smul_mem _ _ hmem)
     have hSv_eq : ((Specht.Mtab.rep (k := k) μ).asAlgebraHom (single (Equiv.swap a b) (1 : k))) v
@@ -810,10 +850,10 @@ theorem seminormalVector_data_step {k : Type} [Field k] [CharZero k] (μ : Young
     rw [hSv_eq]
     exact rep_mem_spechtSubmodule _ hmem
   · -- non-vanishing
-    exact end_involution_eigenvector_ne _ hS2 hnz hsqk
+    exact end_involution_eigenvector_neOf _ hS2 hnz hrr
   · -- the swapped eigen equations
     intro s
-    have hblock := end_conj_shift_eigenvector_pair _ _ _ hS2 hconjE (heigk a) (heigk b) hnek
+    have hblock := end_conj_shift_eigenvector_pairOf _ _ _ hS2 hconjE (heigk a) (heigk b) _ hr
     rcases eq_or_ne s a with rfl | hsa
     · rw [hca', ← Int.cast_smul_eq_zsmul k]
       exact hblock.1

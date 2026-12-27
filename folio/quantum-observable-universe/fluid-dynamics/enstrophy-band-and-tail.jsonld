@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-enstrophy-band-and-tail",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:enstrophy-band-and-tail",
+  "kind": "proposition",
+  "title": "The enstrophy of a finite mode system: a fixed band and a tail",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-regularity-breakdown"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-enstrophy-band-and-tail"
+  ],
+  "tags": [
+    "enstrophy",
+    "energy-inequality",
+    "spectral-tail"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.LowModeUniformity.uniformity_reduction",
+  "text": "enstrophy-band-and-tail.md",
+  "provenance": "authored"
+}

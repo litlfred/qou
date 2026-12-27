@@ -17,23 +17,24 @@ window.
 namespace QOU.Mass.HeckePairTraces
 
 open QOU.Mass.BondCubicTL6 QOU.Mass.YoungTL6 QOU.Mass.PairCharsTL6 QOU.Mass.HoefsmitOrth42
+open QOU.KernelOperator
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `σ_k⁻¹` on `(4,2)`, at `qi = q⁻¹`. -/
-noncomputable abbrev youngInv (k : Fin 5) (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable abbrev youngInv (k : Fin 5) (q : K) : Module.End K (Fin 9 → K) :=
   youngInvField k q q⁻¹
 
 /-- Two-nucleon prefix `(σ₁σ₂⁻¹)³(σ₄σ₅⁻¹)³` on `(4,2)`, at `qi = q⁻¹`. -/
-noncomputable abbrev heckePrefix (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable abbrev heckePrefix (q : K) : Module.End K (Fin 9 → K) :=
   heckePrefixField q q⁻¹
 
 /-- Bond `σ₃σ₄⁻¹σ₂σ₃⁻¹` on `(4,2)`, at `qi = q⁻¹`. -/
-noncomputable abbrev heckeBond (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable abbrev heckeBond (q : K) : Module.End K (Fin 9 → K) :=
   heckeBondField q q⁻¹
 
 /-- Temperley–Lieb generator `E_{k+1}` on `(4,2)`, at `qi = q⁻¹`. -/
-noncomputable abbrev tlE (k : Fin 5) (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable abbrev tlE (k : Fin 5) (q : K) : Module.End K (Fin 9 → K) :=
   tlEField k q q⁻¹
 
 theorem tlE_sq (q : K) (k : Fin 5) : tlE k q * tlE k q = (q + q⁻¹) • tlE k q :=
@@ -67,30 +68,30 @@ theorem young42_quadratic (k : Fin 5) : young42 k q * youngInv k q = 1 := by
   rw [young42_eq]; exact young42Field_quadratic q q⁻¹ h1 h2 h3 k
 
 theorem pair_trace_eq (m : ℕ) :
-    Matrix.trace (heckePrefix q * heckeBond q ^ m) =
-      Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ m) :=
+    LinearMap.trace K _ (heckePrefix q * heckeBond q ^ m) =
+      LinearMap.trace K _ (pairPrefix q q⁻¹ * kop (bondS6D2 q q⁻¹) ^ m) :=
   pair_trace_eq_field q q⁻¹ (real_units q hq).1 (real_units q hq).2.1 (real_units q hq).2.2 m
 
 theorem hecke_pair_trace_one :
-    Matrix.trace (heckePrefix q * heckeBond q ^ 1) =
+    LinearMap.trace K _ (heckePrefix q * heckeBond q ^ 1) =
       QOU.Mass.PairOddFails.chi42_1 ((q - q⁻¹) ^ 2) :=
   hecke_pair_trace_one_field q q⁻¹ (real_units q hq).1 (real_units q hq).2.1
     (real_units q hq).2.2
 
 theorem hecke_pair_trace_two :
-    Matrix.trace (heckePrefix q * heckeBond q ^ 2) =
+    LinearMap.trace K _ (heckePrefix q * heckeBond q ^ 2) =
       QOU.Mass.PairOddFails.chi42_2 ((q - q⁻¹) ^ 2) :=
   hecke_pair_trace_two_field q q⁻¹ (real_units q hq).1 (real_units q hq).2.1
     (real_units q hq).2.2
 
 theorem hecke_pair_trace_three :
-    Matrix.trace (heckePrefix q * heckeBond q ^ 3) =
+    LinearMap.trace K _ (heckePrefix q * heckeBond q ^ 3) =
       QOU.Mass.PairOddFails.chi42_3 ((q - q⁻¹) ^ 2) :=
   hecke_pair_trace_three_field q q⁻¹ (real_units q hq).1 (real_units q hq).2.1
     (real_units q hq).2.2
 
 theorem hecke_pair_odd_fail [Archimedean K] :
-    ∃ K : ℕ, ∀ k ≥ K, Even k → Matrix.trace (heckePrefix q * heckeBond q ^ (k + 1)) < 0 := by
+    ∃ K : ℕ, ∀ k ≥ K, Even k → LinearMap.trace _ _ (heckePrefix q * heckeBond q ^ (k + 1)) < 0 := by
   obtain ⟨-, h2, h3⟩ := real_units q hq
   have hq0 : q ≠ 0 := by positivity
   have hx : 0 < (q - q⁻¹) ^ 2 := by
@@ -110,13 +111,13 @@ end Ordered
 
 variable [QOU.Core.EuclideanSqrt K]
 
-noncomputable def orthInv (k : Fin 5) (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable def orthInv (k : Fin 5) (q : K) : Module.End K (Fin 9 → K) :=
   orth42 k q - (q - q⁻¹) • 1
 
-noncomputable def orthPrefix (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable def orthPrefix (q : K) : Module.End K (Fin 9 → K) :=
   (orth42 0 q * orthInv 1 q) ^ 3 * (orth42 3 q * orthInv 4 q) ^ 3
 
-noncomputable def orthBond (q : K) : Matrix (Fin 9) (Fin 9) K :=
+noncomputable def orthBond (q : K) : Module.End K (Fin 9 → K) :=
   orth42 2 q * orthInv 3 q * orth42 1 q * orthInv 2 q
 
 section Orth
@@ -134,11 +135,11 @@ theorem orth_sigma (k : Fin 5) : hoefsmitD q * young42 k q = orth42 k q * hoefsm
 
 theorem orth_sigmaInv (k : Fin 5) : hoefsmitD q * youngInv k q = orthInv k q * hoefsmitD q := by
   change hoefsmitD q * (young42Field k q - (q - q⁻¹) • 1) = orthInv k q * hoefsmitD q
-  rw [← young42_eq, orthInv, mul_sub, orth_sigma q hq k, sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+  rw [← young42_eq, orthInv, mul_sub, orth_sigma q hq k, sub_mul, mul_smul_comm, smul_mul_assoc,
     mul_one, one_mul]
 
 theorem orth_trace_eq (m : ℕ) :
-    Matrix.trace (orthPrefix q * orthBond q ^ m) = Matrix.trace (heckePrefix q * heckeBond q ^ m) := by
+    LinearMap.trace K _ (orthPrefix q * orthBond q ^ m) = LinearMap.trace K _ (heckePrefix q * heckeBond q ^ m) := by
   have s : ∀ k, hoefsmitD q * young42Field k q = orth42 k q * hoefsmitD q := fun k => by
     rw [← young42_eq]; exact orth_sigma q hq k
   have si := orth_sigmaInv q hq
@@ -151,24 +152,24 @@ theorem orth_trace_eq (m : ℕ) :
     (by rw [one_smul]; exact hoefsmitD_inv_mul q hq) (intertwine_mul hP (intertwine_pow hBd m))).symm
 
 theorem orth_pair_trace_eq_tl (m : ℕ) :
-    Matrix.trace (orthPrefix q * orthBond q ^ m) =
-      Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ m) := by
+    LinearMap.trace K _ (orthPrefix q * orthBond q ^ m) =
+      LinearMap.trace K _ (pairPrefix q q⁻¹ * kop (bondS6D2 q q⁻¹) ^ m) := by
   rw [orth_trace_eq q hq, pair_trace_eq q hq]
 
 theorem orth_pair_trace_one :
-    Matrix.trace (orthPrefix q * orthBond q ^ 1) = QOU.Mass.PairOddFails.chi42_1 ((q - q⁻¹) ^ 2) := by
+    LinearMap.trace K _ (orthPrefix q * orthBond q ^ 1) = QOU.Mass.PairOddFails.chi42_1 ((q - q⁻¹) ^ 2) := by
   rw [orth_trace_eq q hq]; exact hecke_pair_trace_one q hq
 
 theorem orth_pair_trace_two :
-    Matrix.trace (orthPrefix q * orthBond q ^ 2) = QOU.Mass.PairOddFails.chi42_2 ((q - q⁻¹) ^ 2) := by
+    LinearMap.trace K _ (orthPrefix q * orthBond q ^ 2) = QOU.Mass.PairOddFails.chi42_2 ((q - q⁻¹) ^ 2) := by
   rw [orth_trace_eq q hq]; exact hecke_pair_trace_two q hq
 
 theorem orth_pair_trace_three :
-    Matrix.trace (orthPrefix q * orthBond q ^ 3) = QOU.Mass.PairOddFails.chi42_3 ((q - q⁻¹) ^ 2) := by
+    LinearMap.trace K _ (orthPrefix q * orthBond q ^ 3) = QOU.Mass.PairOddFails.chi42_3 ((q - q⁻¹) ^ 2) := by
   rw [orth_trace_eq q hq]; exact hecke_pair_trace_three q hq
 
 theorem orth_pair_odd_fail [Archimedean K] :
-    ∃ K : ℕ, ∀ k ≥ K, Even k → Matrix.trace (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
+    ∃ K : ℕ, ∀ k ≥ K, Even k → LinearMap.trace _ _ (orthPrefix q * orthBond q ^ (k + 1)) < 0 := by
   obtain ⟨K, hK⟩ := hecke_pair_odd_fail q hq
   exact ⟨K, fun k hk he => (orth_trace_eq q hq _).symm ▸ hK k hk he⟩
 

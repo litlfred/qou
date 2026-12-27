@@ -20,7 +20,7 @@ The `Real.sqrt 19` / `Real.sqrt 3` wrapper lives behind
 
 namespace QOU.Mass.PairOddWindow
 
-open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6
+open QOU.Mass.PairOddFails QOU.Mass.PairCharsTL6 QOU.Mass.BondCubicTL6 QOU.KernelOperator
 
 /-- The degree-11 polynomial `pNu` from the discriminant of the `ν`-mode, over `[CommRing R]`. -/
 def pNu {R : Type*} [CommRing R] (x : R) : R :=
@@ -84,18 +84,18 @@ theorem all_odd_fail {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRi
 `2 ≤ 3 (q - q⁻¹)²`, every odd pair `m = k + 1` (`Even k`) has `tr(P · B^{k+1}) < 0` on `(4,2)`. -/
 theorem pair42_all_odd_fail_ordRing {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (q : Kˣ) (hlo : 2 ≤ 3 * ((q : K) - ↑q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 := by
+    LinearMap.trace K _ (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (k + 1)) < 0 := by
   have hqq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have hc : QOU.Mass.BondRecurrence.BondCubic (((q : K) - ↑q⁻¹) ^ 2)
-      (bondS6D2 (q : K) ↑q⁻¹) :=
-    bondS6D2_cubic (q : K) ↑q⁻¹ hqq
-  have ht := bondRec_of_cubic hc (Matrix.traceLinearMap (Fin 9) K K) (pairPrefix (q : K) ↑q⁻¹)
+      (kop (bondS6D2 (q : K) ↑q⁻¹)) :=
+    bondS6D2E_cubic (q : K) ↑q⁻¹ hqq
+  have ht := bondRec_of_cubic hc (LinearMap.trace K (Fin 9 → K)) (pairPrefix (q : K) ↑q⁻¹)
   have h := all_odd_fail_ordRing (x := ((q : K) - ↑q⁻¹) ^ 2) hlo ht
-    (by simpa only [Matrix.traceLinearMap_apply, zero_add] using
+    (by simpa only [zero_add] using
       pair42_trace_one (q : K) ↑q⁻¹ hqq)
-    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_two (q : K) ↑q⁻¹ hqq)
-    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_three (q : K) ↑q⁻¹ hqq) he
-  simpa only [Matrix.traceLinearMap_apply] using h
+    (by simpa only [] using pair42_trace_two (q : K) ↑q⁻¹ hqq)
+    (by simpa only [] using pair42_trace_three (q : K) ↑q⁻¹ hqq) he
+  simpa only [] using h
 
 /-- Over any strict ordered commutative ring `K` with `3` a unit, for a unit `q` with
 `2 · 3⁻¹ ≤ (q - q⁻¹)²` (over a field: `2/3 ≤ (q - q⁻¹)²`), every odd pair `m = k + 1`
@@ -103,7 +103,7 @@ theorem pair42_all_odd_fail_ordRing {K : Type*} [CommRing K] [LinearOrder K]
 theorem pair42_all_odd_fail_ordField {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (h3 : IsUnit (3 : K)) (q : Kˣ)
     (hlo : 2 * Ring.inverse 3 ≤ ((q : K) - ↑q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 :=
+    LinearMap.trace K _ (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (k + 1)) < 0 :=
   pair42_all_odd_fail_ordRing q (two_le_three_mul_of_inverse h3 hlo) he
 
 /-- Algebraic pair-edge window version (`s19 ≥ 0`, `s19² = 19` implies `2/3 < (s19 - 3)/2`),
@@ -112,7 +112,7 @@ theorem pair42_all_odd_fail_algebraic_window {K : Type*} [CommRing K] [LinearOrd
     [IsStrictOrderedRing K] (h2 : IsUnit (2 : K)) (q : Kˣ) (s19 : K) (hs0 : 0 ≤ s19)
     (hs19 : s19 ^ 2 = 19) (hlo : (s19 - 3) * Ring.inverse 2 ≤ ((q : K) - ↑q⁻¹) ^ 2)
     {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 := by
+    LinearMap.trace K _ (pairPrefix (q : K) ↑q⁻¹ * kop (bondS6D2 (q : K) ↑q⁻¹) ^ (k + 1)) < 0 := by
   have hs_bound : (87 : K) ≤ 20 * s19 := by
     by_contra hlt
     push_neg at hlt

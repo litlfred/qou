@@ -9,6 +9,7 @@ export default identification({
   },
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3",
+    "conj:per-generation-z5-charge",
     "def:gauge-action-groupoid",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",

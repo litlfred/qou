@@ -524,8 +524,18 @@ theorem sortedV1_zCt_eq {t : ℝ} (ht : 1 < t) :
   have hK : K t ≠ 0 := ne_of_gt (K_pos ht)
   have ht1 : (t:ℝ) ^ 2 + 1 ≠ 0 := by positivity
   unfold sortedV1 vhat cPlus cMinus zCt Anum Bnum K
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv]
+  have e0 := mul_inv_cancel₀ hne
+  have eP := mul_inv_cancel₀ ht1
+  have eS := mul_inv_cancel₀ h
+  have eU := mul_inv_cancel₀ (show (t:ℝ) ^ 4 + 1 ≠ 0 by positivity)
+  linear_combination ((t ^ 2 + 1)⁻¹*(t ^ 2 + t⁻¹ ^ 2)⁻¹*(t ^ 4 + 1)⁻¹*t*(t^2 + t⁻¹^2)*(t^4 + 1)*(t*t⁻¹ +
+    1)*(t^3 + t - 1)*(t^8*t⁻¹^4 + t^6*t⁻¹^2 - t^4*t⁻¹^4 + t^4 - t^2*t⁻¹^2 + t⁻¹^4)) * e0 +
+    ((t ^ 2 + t⁻¹ ^ 2)⁻¹*(t ^ 4 + 1)⁻¹*(t - t⁻¹)*(t + t⁻¹)*(t^2 + t⁻¹^2)*(t^4 + 1)*(t^4 +
+    t⁻¹^4)) * eP + (-(t ^ 2 + 1)⁻¹*(t ^ 4 + 1)⁻¹*t⁻¹^6*(t^4 + 1)*(t^7 - t^6 + t^5 - t^4 +
+    t^2 - t + 1)*(t^7 + t^6 + t^5 - t^3 - t^2 - t - 1)) * eS + ((t ^ 2 + t⁻¹ ^ 2)⁻¹*(t^2 +
+    t⁻¹^2)*(-(t ^ 2 + 1)⁻¹*t^5 + (t ^ 2 + 1)⁻¹*t^3*t⁻¹^2 - (t ^ 2 + 1)⁻¹*t*t⁻¹^4 + t^6 -
+    t^4*t⁻¹^2 + t^2*t⁻¹^4 - t⁻¹^6)) * eU
 
 /-- The sign hypothesis `hU` under convention C, in the committed
 polynomial form. -/

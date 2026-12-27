@@ -188,9 +188,15 @@ theorem interfaceFactorR_eq (q t : K) : interfaceFactorR q t = interfaceFactor q
 `f = z_D(q) − h(q)/2 = (q⁴+1) / (2q(q²+1))` over every ordered field `K`. -/
 theorem interfaceFactor_half {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     interfaceFactor q (1 / 2) = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
+  have et : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
   unfold interfaceFactor zD hq QStep.stepTwo
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, one_mul]
+  generalize (2 : K)⁻¹ = t at et ⊢
+  generalize q⁻¹ = v at ev ⊢
+  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
+  linear_combination (-a*q^3) * et + (-2*a*q^3*t + q*t) * ev + (q^2*t*v - t*v) * ea
 
 theorem IsLogCut.map_inv {L : K → K} (hL : IsLogCut L) {x : K} (hx : 0 < x) :
     L x⁻¹ = -L x := by

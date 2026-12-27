@@ -13,7 +13,7 @@ Bean `qou-q3dc` (q-NS Part A, `conj:regularity-breakdown`).
 ## Results (sorry-free)
 
 * `haarState_cartan_nonpos`: `h(X a · X a) ≤ 0` for the Cartan field and self-adjoint `a`.
-* `haarState_field_pair_nonpos`: `h(X_{s0,sp,sm} a · X_{s0,sm,sp} a) ≤ 0` when `s² = q⁻¹`;
+* `haarState_field_pair_nonpos`: `h(X_{s0,sp,sm} a · X_{s0,sm,sp} a) ≤ 0` at the parameter `q = s⁻²`;
   in particular `h(X₊ a · X₋ a) ≤ 0` (`haarState_plusMinus_nonpos`).
 
 ## Not established here
@@ -41,15 +41,20 @@ theorem haarState_cartan_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : K
   rw [haarState, zeroWeight_cartan_eq_neg_square q _ s cinv a ha, ← haarState]
   exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq1 _)
 
-theorem haarState_field_pair_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s0 sp sm : K)
-    (s : Kˣ) (hs : s ^ 2 = q⁻¹) (a : OqSU2 K q) (ha : compactStar q a = a) :
-    haarState q (field q s0 sp sm a * field q s0 sm sp a) ≤ 0 := by
-  rw [haarState, zeroWeight_field_pair_eq_neg_square q _ s0 sp sm s hs a ha, ← haarState]
-  exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq1 _)
+/-- At the parameter `q = s⁻²` (bean `qou-ewqp`), which is positive automatically. -/
+theorem haarState_field_pair_nonpos (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1) (s0 sp sm : K)
+    (a : OqSU2 K (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
+    haarState (s ^ 2)⁻¹ (field (s ^ 2)⁻¹ s0 sp sm a * field (s ^ 2)⁻¹ s0 sm sp a) ≤ 0 := by
+  have hq0 : 0 < (((s ^ 2)⁻¹ : Kˣ) : K) := by
+    rw [Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
+    exact inv_pos.2 (pow_two_pos_of_ne_zero s.ne_zero)
+  rw [haarState, zeroWeight_field_pair_eq_neg_square _ s0 sp sm s a ha, ← haarState]
+  exact neg_nonpos.2 (haarState_star_mul_self_nonneg (s ^ 2)⁻¹ hq0 hq1 _)
 
-theorem haarState_plusMinus_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ)
-    (hs : s ^ 2 = q⁻¹) (a : OqSU2 K q) (ha : compactStar q a = a) :
-    haarState q (fieldPlus q a * fieldMinus q a) ≤ 0 :=
-  haarState_field_pair_nonpos q hq0 hq1 0 1 0 s hs a ha
+/-- `h(X₊ a · X₋ a) ≤ 0` at the parameter `q = s⁻²`. -/
+theorem haarState_plusMinus_nonpos (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+    (a : OqSU2 K (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
+    haarState (s ^ 2)⁻¹ (fieldPlus (s ^ 2)⁻¹ a * fieldMinus (s ^ 2)⁻¹ a) ≤ 0 :=
+  haarState_field_pair_nonpos s hq1 0 1 0 a ha
 
 end QOU.AlgebraicSubstrate.OqSU2

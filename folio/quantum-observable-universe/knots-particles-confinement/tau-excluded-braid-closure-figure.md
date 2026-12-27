@@ -1,4 +1,4 @@
-Each excluded candidate is shown with the reason it is excluded; the ruled tau word is $\sigma_0^6\sigma_1^{-1}$, whose closure is the torus link $T(2,6)$ with linking number $3$. Two tests decide: the linking number of the closure must equal the generation, $3$, and the word must pass the joint six-strand rule $J$ described with the [two current candidates](#fig:tau-candidates-braid-closure).
+Each excluded candidate is shown with the reason it is excluded; the adopted tau word is $\sigma_0^6\sigma_1^{-1}$, whose closure is the torus link $T(2,6)$ with linking number $3$. Two tests decide: the linking number of the closure must equal the generation, $3$, and the word must pass the joint six-strand rule $J$ described with the [two current candidates](#fig:tau-candidates-braid-closure).
 
 | word | closure | writhe | linking number | $\operatorname{tr}\rho(x\,(e^-)^{-1})$ | why set aside |
 |---|---|---|---|---|---|

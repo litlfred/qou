@@ -1,30 +1,19 @@
-Under the hypotheses of the
-[$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands),
-the Tannakian rigidity of the fibre functor $\tau$ pins the
-correspondence: it forces $\tau$ to determine the equivalence
-$\mathbb{L}_q$ uniquely up to natural isomorphism:
+Assume the [$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands), and let $\mathbb{L}_q$ be linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. There is an object $\mathcal{P}_q$ of $\mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))$, constructed from the automorphic side alone, with
 
 $$
-  \mathbb{L}_q(\mathcal{M})(\mathcal{L}_q)
+  \mathbb{L}_q(\mathcal{P}_q) \simeq \mathcal{O}_{\mathrm{LocSys}_{\check{G}_q}(X)}.
+$$
+
+At $q = 1$ the corresponding object is the vacuum Poincaré sheaf, which normalises the Langlands functor by its first Whittaker coefficient \cite{gaitsgory-raskin2024-glc1}.
+
+**What follows.** Given $\mathcal{P}_q$, the equivalence is determined by its values:
+
+$$
+  \mathrm{Hom}\bigl(\mathcal{E},\, \mathbb{L}_q(\mathcal{M})\bigr)
   \simeq
-  \mathrm{Hom}_{\mathrm{Rep}(\check{G}_q)}
-  \big(\tau(-),
-  \mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)\big).
+  \mathrm{Hom}\bigl(\mathcal{E} \cdot \mathcal{P}_q,\, \mathcal{M}\bigr),
 $$
 
-where $\mathrm{Hecke}_q(\mathcal{M}, \mathcal{L}_q)$ is the tensor
-functor $V_\lambda^{(q)} \mapsto
-\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
-\mathcal{L}_q(V_\lambda^{(q)})_x^*$ encoding all Hecke eigenvalue
-data simultaneously. Evaluated at a single dominant weight
-$\lambda$, the right-hand side is the [Hom-set](#quantum-observable-universe:rem:glossary-hom-set) into
-$\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
-\mathcal{L}_q(V_\lambda^{(q)})_x^*$ — the Hecke eigenvalue datum at
-that one $\lambda$; letting $\lambda$ range over all dominant
-weights assembles these single-weight data into the equivalence
-above.
+where $\mathcal{E} \cdot \mathcal{P}_q$ is the Hecke action of $\mathcal{E} \in \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. On underlying ordinary categories, two equivalences with the same normalisation are isomorphic by exactly one isomorphism that respects it ([uniqueness](#prop:normalised-linear-equivalence)).
 
-This uniqueness is the Tannakian rigidity of $\tau$
-([fibre-functor rigidity](#quantum-observable-universe:rem:fibre-functor-rigidity)): any two
-equivalences compatible with the Hecke eigensheaf structure and the
-fibre functor are connected by a unique natural isomorphism.
+**The fibre functor is not enough.** Compatibility with the Hecke action and with the fibre functor $\tau$ does not determine $\mathbb{L}_q$. Already for a torus, the tensor product with a character of non-zero weight respects both and is [not isomorphic to the identity](#prop:fibre-functor-not-normalisation).

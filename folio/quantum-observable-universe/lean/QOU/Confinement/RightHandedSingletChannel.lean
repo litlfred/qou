@@ -37,8 +37,8 @@ identification is cited, not imported, so this file depends on Mathlib only).
    insertion `−h·P_L` (`WeakVertexLeftProjector.weakVertex_sub_letter`) annihilates the line.
 4. **Charges of the four channels** (`channel_charges`, `channel_hypercharges`, integer tables,
    `6Q` and `6Y`): with the Standard-Model charges as input labels, the singlet of
-   (matter) ⊗ (Higgs) has `Q = Q(matter up) + Q(Higgs down)`. Lepton ⊗ `Φ̃` → `Q = −1, Y = −2`
-   (`e_R`); quark ⊗ `Φ̃` → `−1/3, −2/3` (`d_R`); quark ⊗ `Φ` → `2/3, 4/3` (`u_R`); lepton ⊗ `Φ` →
+   (matter) ⊗ (Higgs) has `Q = Q(matter up) + Q(Higgs down)`. Lepton ⊗ `Φ̃` → `Q = −1, Y = −1`
+   (`e_R`); quark ⊗ `Φ̃` → `−1/3, −1/3` (`d_R`); quark ⊗ `Φ` → `2/3, 2/3` (`u_R`); lepton ⊗ `Φ` →
    `0, 0` (`ν_R`). These are the right-handed rows of battery B2
    (`HyperchargeBatteryReduction.lean`). Per `hypercharge_determined_of_isospin_zero`, `Y` adds no
    information beyond `Q` on a `T³ = 0` object.
@@ -261,11 +261,11 @@ theorem channel_charges :
     singletSixQ lepton higgsConj = -6 ∧ singletSixQ quark higgsConj = -2 ∧
     singletSixQ quark higgs = 4 ∧ singletSixQ lepton higgs = 0 := by decide
 
-/-- `6Y = 2·6Q − 2·6T³` (cleared Gell-Mann–Nishijima); on the singlet `T³ = 0`. These are the
-right-handed rows `{−2, −2/3, +4/3, 0}` of battery B2 (`HyperchargeBatteryReduction`). -/
+/-- `6Y = 6Q − 6T³` (`Q = T³ + Y`); on the singlet `T³ = 0`, so `6Y = 6Q`. These are the
+right-handed rows `{−1, −1/3, +2/3, 0}` of battery B2 (`HyperchargeBatteryReduction`). -/
 theorem channel_hypercharges :
-    2 * singletSixQ lepton higgsConj = -12 ∧ 2 * singletSixQ quark higgsConj = -4 ∧
-    2 * singletSixQ quark higgs = 8 ∧ 2 * singletSixQ lepton higgs = 0 := by decide
+    singletSixQ lepton higgsConj - 0 = -6 ∧ singletSixQ quark higgsConj - 0 = -2 ∧
+    singletSixQ quark higgs - 0 = 4 ∧ singletSixQ lepton higgs - 0 = 0 := by decide
 
 /-- `e_R` channel and `e_L` differ in isospin: `2T³ = 0` against `−1`; same charge `6Q = −6`. -/
 theorem eR_ne_eL_isospin :

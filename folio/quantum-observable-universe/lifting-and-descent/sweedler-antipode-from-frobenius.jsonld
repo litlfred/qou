@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sweedler-antipode-from-frobenius",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sweedler-antipode-from-frobenius",
+  "kind": "proposition",
+  "title": "The antipode of Sweedler's algebra is built from its integral and Frobenius form",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sweedler-hopf-algebra",
+    "papers/quantum-observable-universe/blocks/prop-sweedler-frobenius-nakayama"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sweedler-antipode-from-frobenius"
+  ],
+  "cites": [
+    "references/collins-duncan2019-hopf-frobenius",
+    "references/larson-sweedler1969"
+  ],
+  "tags": [
+    "hopf-algebra",
+    "frobenius-algebra",
+    "antipode",
+    "integral",
+    "sweedler-algebra"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.antipode_eq_frobenius",
+  "text": "sweedler-antipode-from-frobenius.md",
+  "provenance": "authored"
+}

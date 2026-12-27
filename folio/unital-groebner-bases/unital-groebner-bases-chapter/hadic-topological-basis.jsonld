@@ -21,7 +21,7 @@
     "completion",
     "topological-basis"
   ],
-  "leanRef": "ugb:AdicCompletion.equivOfForallBijective",
+  "leanRef": "ugb:AdicCompletion.map_bijective_of_forall",
   "text": "hadic-topological-basis.md",
   "meta": {
     "formalStatus": "proved"

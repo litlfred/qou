@@ -15,7 +15,8 @@
   "title": "Symmetric braid labellings of Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/def-braid-group"
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/prop-bring-braid-labellings-tubes"
   ],
   "cites": [
     "references/ivanov1992",

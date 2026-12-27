@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-formal-q-exponential-psi",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:formal-q-exponential-psi",
+  "kind": "proof",
+  "title": "Proof: the formal $q$-exponential $\\Psi_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-formal-q-exponential-psi"
+  ],
+  "text": "formal-q-exponential-psi-proof.md",
+  "provenance": "authored"
+}

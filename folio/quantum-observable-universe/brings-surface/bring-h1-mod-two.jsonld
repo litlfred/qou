@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-h1-mod-two",
+  "kind": "proposition",
+  "title": "First cohomology of the Bring map over a ring with 2 = 0",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-h1-mod-two"
+  ],
+  "cites": [
+    "references/edge1978",
+    "references/braden-disney-hogg-2022"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "cellular-cohomology",
+    "characteristic-two",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringH1ModTwo.h1Equiv2_equivariant",
+  "text": "bring-h1-mod-two.md",
+  "provenance": "authored"
+}

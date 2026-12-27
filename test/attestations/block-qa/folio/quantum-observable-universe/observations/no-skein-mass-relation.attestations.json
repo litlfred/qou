@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/no-skein-mass-relation",
+    "path": "folio/quantum-observable-universe/observations/no-skein-mass-relation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7bc627294d48",
+          "ts": "d8ce2f6a73de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "83529c949d64e856a99e1ac3a206ea6912c032ad",
+        "evidence": "Fresh independent referee (subagent, files only), 2026-12-26, recorded on owner card tap 08:15Z ('Referee it, record, mark ready'). Statement matches QOU.Experimental.no_skein_relation_volume (any field, m ≠ 0, (a,b) ≠ (0,0)); the skein triple of 4_1, the zero volumes and Vol(4_1) > 0 are cited inputs and presented as such; the narrative explains the two instances and the case split as in the Lean; no measured value. Referee's polish applied (hbar_q ≠ 0 stated, Vol(4_1) cited)."
+      }
+    ]
+  }
+}

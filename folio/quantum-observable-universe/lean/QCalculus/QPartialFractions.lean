@@ -158,6 +158,221 @@ theorem prod_div_prod_eqR (a b : ι → R) (ha : ∀ i, IsUnit (a i))
 
 end RingCore
 
+section RingTail
+
+/-! ### The `q`-Pochhammer residue tail over a commutative ring
+
+`q`, the poles `a i` and the numerators `b i` are units; `⁻¹` is `Ring.inverse`. Over a field these
+are the statements below with `/`, which are corollaries. -/
+
+variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι] {n : ℕ}
+
+local notation "ri" => Ring.inverse
+
+private theorem ri_eq' {a b : R} (h : a * b = 1) : ri a = b :=
+  Ring.inverse_unit ⟨a, b, h, by rw [mul_comm]; exact h⟩
+
+private theorem ri_prod {α : Type*} (s : Finset α) (f : α → R) :
+    ri (∏ i ∈ s, f i) = ∏ i ∈ s, ri (f i) :=
+  map_prod (MonoidWithZero.inverse (M := R)) f s
+
+/-- `q · q² ⋯ q^m` -/
+def powProd (q : R) (m : ℕ) : R := ∏ s ∈ range m, q ^ (s + 1)
+
+/-- The product `q · q² ⋯ q^m` is a unit when `q` is. -/
+theorem powProd_isUnit {q : R} (hq : IsUnit q) (m : ℕ) : IsUnit (powProd q m) :=
+  Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one fun _ _ => hq.pow _
+
+/-- The product of the factors `1 − y q^{l−m}`, `l < m`, as a finite `q`-Pochhammer symbol. -/
+theorem head_prodR {q : R} (hq : IsUnit q) {y : R} (hy : IsUnit y) (m : ℕ) :
+    ∏ l ∈ range m, (1 - y * q ^ l * ri (q ^ m)) =
+      (-y) ^ m * ri (powProd q m) * cPoch q (q * ri y) m := by
+  rw [← prod_range_reflect]
+  have : (-y) ^ m * ri (powProd q m) = ∏ s ∈ range m, (-y * ri (q ^ (s + 1))) := by
+    rw [prod_mul_distrib, prod_const, card_range, powProd, ri_prod]
+  rw [this, cPoch, ← prod_mul_distrib]
+  refine prod_congr rfl fun s hs => ?_
+  have hs' := mem_range.1 hs
+  have h1 : q ^ m = q ^ (m - 1 - s) * q ^ (s + 1) := by rw [← pow_add]; congr 1; omega
+  have e1 : q ^ (m - 1 - s) * ri (q ^ (m - 1 - s)) = 1 := Ring.mul_inverse_cancel _ (hq.pow _)
+  have e2 : q ^ (s + 1) * ri (q ^ (s + 1)) = 1 := Ring.mul_inverse_cancel _ (hq.pow _)
+  have e3 : y * ri y = 1 := Ring.mul_inverse_cancel _ hy
+  rw [h1, Ring.mul_inverse_rev]
+  linear_combination (-(y * ri (q ^ (s + 1)))) * e1 - (ri (q ^ (s + 1)) * q ^ (s + 1)) * e3 - e2
+
+/-- `∏_{l<N} (1 − y q^{l−m})` for `m ≤ N`. -/
+theorem shifted_prodR {q : R} (hq : IsUnit q) {y : R} (hy : IsUnit y) {m N : ℕ} (h : m ≤ N) :
+    ∏ l ∈ range N, (1 - y * q ^ l * ri (q ^ m)) =
+      (-y) ^ m * ri (powProd q m) * cPoch q (q * ri y) m * cPoch q y (N - m) := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
+  rw [prod_range_add, head_prodR hq hy, Nat.add_sub_cancel_left, cPoch, cPoch]
+  congr 1
+  refine prod_congr rfl fun l _ => ?_
+  have e : q ^ m * ri (q ^ m) = 1 := Ring.mul_inverse_cancel _ (hq.pow _)
+  rw [pow_add]; linear_combination (-(y * q ^ l)) * e
+
+/-- The product `∏_{l<N, l≠m} (1 − q^{l−m})` as two finite `q`-Pochhammer symbols. -/
+theorem shifted_prod_eraseR {q : R} (hq : IsUnit q) {m N : ℕ} (h : m < N) :
+    ∏ l ∈ (range N).erase m, (1 - q ^ l * ri (q ^ m)) =
+      (-1) ^ m * ri (powProd q m) * cPoch q q m * cPoch q q (N - m - 1) := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt h
+  have e : (range (m + k + 1)).erase m = range m ∪ (range k).image (fun l => m + 1 + l) := by
+    ext x; simp only [mem_erase, mem_range, mem_union, mem_image]
+    constructor
+    · rintro ⟨h1, h2⟩
+      rcases lt_or_gt_of_ne h1 with h3 | h3
+      · exact Or.inl h3
+      · exact Or.inr ⟨x - (m + 1), by omega, by omega⟩
+    · rintro (h1 | ⟨l, h1, rfl⟩) <;> omega
+  have hd : Disjoint (range m) ((range k).image (fun l => m + 1 + l)) := by
+    rw [disjoint_left]; intro x h1 h2
+    obtain ⟨l, _, rfl⟩ := mem_image.1 h2
+    have := mem_range.1 h1; omega
+  rw [e, prod_union hd, prod_image (fun x _ y _ h => by simpa using h)]
+  have h1 := head_prodR hq isUnit_one m
+  simp only [one_mul, Ring.inverse_one, mul_one] at h1
+  rw [h1, show m + k + 1 - m - 1 = k by omega]
+  congr 1
+  refine prod_congr rfl fun l _ => ?_
+  have e : q ^ m * ri (q ^ m) = 1 := Ring.mul_inverse_cancel _ (hq.pow _)
+  rw [show m + 1 + l = m + (l + 1) by ring, pow_add]
+  linear_combination (-(q ^ (l + 1))) * e
+
+private theorem ri_ri {a : R} (ha : IsUnit a) : ri (ri a) = a :=
+  ri_eq' (Ring.inverse_mul_cancel _ ha)
+
+/-- the residue of the finite quotient at the pole `(j, m)`, as a power times bounded factors -/
+theorem residue_eqR {q : R} (hq : IsUnit q) (a b : ι → R) (ha : ∀ i, IsUnit (a i))
+    (hb : ∀ i, IsUnit (b i)) (j : ι) {m N : ℕ} (h : m < N) :
+    (∏ i, ∏ l ∈ range N, (1 - b i * ri (a j) * q ^ l * ri (q ^ m))) *
+      ri ((∏ i ∈ univ.erase j, ∏ l ∈ range N, (1 - a i * ri (a j) * q ^ l * ri (q ^ m))) *
+        ∏ l ∈ (range N).erase m, (1 - q ^ l * ri (q ^ m))) =
+      (∏ i, b i * ri (a i)) ^ m *
+        ((∏ i, cPoch q (q * a j * ri (b i)) m) * ri (∏ i, cPoch q (q * a j * ri (a i)) m)) *
+        ((∏ i, cPoch q (b i * ri (a j)) (N - m)) *
+          ri ((∏ i ∈ univ.erase j, cPoch q (a i * ri (a j)) (N - m)) * cPoch q q (N - m - 1))) := by
+  have hw := powProd_isUnit hq m
+  have hj : a j * ri (a j) = 1 := Ring.mul_inverse_cancel _ (ha j)
+  have hc : ∀ c : R, IsUnit c → q * ri (c * ri (a j)) = q * a j * ri c := fun c hc => by
+    rw [Ring.mul_inverse_rev, ri_ri (ha j), mul_assoc]
+  obtain ⟨D, hD⟩ : ∃ D : R → R, ∀ c, D c = (-(c * ri (a j))) ^ m * ri (powProd q m) :=
+    ⟨_, fun _ => rfl⟩
+  have h1 : ∀ i, ∏ l ∈ range N, (1 - b i * ri (a j) * q ^ l * ri (q ^ m)) =
+      D (b i) * cPoch q (q * a j * ri (b i)) m * cPoch q (b i * ri (a j)) (N - m) := by
+    intro i; rw [hD, shifted_prodR hq ((hb i).mul (ha j).ringInverse) h.le, hc _ (hb i)]
+  have h2 : ∀ i, ∏ l ∈ range N, (1 - a i * ri (a j) * q ^ l * ri (q ^ m)) =
+      D (a i) * cPoch q (q * a j * ri (a i)) m * cPoch q (a i * ri (a j)) (N - m) := by
+    intro i; rw [hD, shifted_prodR hq ((ha i).mul (ha j).ringInverse) h.le, hc _ (ha i)]
+  have h3 : (-1 : R) ^ m * ri (powProd q m) * cPoch q q m =
+      D (a j) * cPoch q (q * a j * ri (a j)) m := by
+    rw [hD, mul_assoc q, hj, mul_one]
+  have e1 : (∏ i, D (b i)) = (∏ i, b i * ri (a i)) ^ m * ∏ i, D (a i) := by
+    rw [← prod_pow, ← prod_mul_distrib]
+    refine prod_congr rfl fun i _ => ?_
+    have hi : a i * ri (a i) = 1 := Ring.mul_inverse_cancel _ (ha i)
+    rw [hD, hD, ← mul_assoc, ← mul_pow]; congr 2
+    linear_combination (b i * ri (a j)) * hi
+  have hz : IsUnit (∏ i, D (a i)) :=
+    Finset.prod_induction _ IsUnit (fun _ _ => IsUnit.mul) isUnit_one fun i _ => by
+      rw [hD]; exact (((ha i).mul (ha j).ringInverse).neg.pow _).mul hw.ringInverse
+  generalize (∏ i, b i * ri (a i)) = r at e1 ⊢
+  rw [prod_congr rfl fun i _ => h1 i, prod_congr rfl fun i _ => h2 i, shifted_prod_eraseR hq h, h3]
+  simp only [prod_mul_distrib]
+  rw [← mul_prod_erase univ (fun i => cPoch q (q * a j * ri (a i)) m) (mem_univ j), e1]
+  rw [← mul_prod_erase univ (fun i => D (a i)) (mem_univ j)] at hz ⊢
+  generalize D (a j) = A at hz ⊢
+  generalize ∏ i ∈ univ.erase j, D (a i) = B at hz ⊢
+  generalize cPoch q (q * a j * ri (a j)) m = c1
+  generalize ∏ i ∈ univ.erase j, cPoch q (q * a j * ri (a i)) m = c2
+  have hAB : A * B * ri (A * B) = 1 := Ring.mul_inverse_cancel _ hz
+  simp only [Ring.mul_inverse_rev] at hAB ⊢
+  linear_combination (r ^ m * (∏ i, cPoch q (q * a j * ri (b i)) m) *
+    (∏ i, cPoch q (b i * ri (a j)) (N - m)) * ri (cPoch q q (N - m - 1)) * ri c1 *
+    ri (∏ i ∈ univ.erase j, cPoch q (a i * ri (a j)) (N - m)) * ri c2) * hAB
+
+/-- the coefficients of `θ`, for a unit `q` of a commutative ring: `(−1)^i q^{tri i}` -/
+def thetaCoeffU (q : Rˣ) (i : ℤ) : R := (((-1 : Rˣ) ^ i * q ^ tri i : Rˣ) : R)
+
+/-- The recursion `θ_{i−1} = −q^{−i} θ_i` of the theta coefficients, over a commutative ring. -/
+theorem thetaCoeffU_sub_one (q : Rˣ) (i : ℤ) :
+    thetaCoeffU q (i - 1) = -(((q ^ (-i) : Rˣ) : R) * thetaCoeffU q i) := by
+  unfold thetaCoeffU
+  rw [tri_sub_one, sub_eq_add_neg (tri i), zpow_add, zpow_sub_one, inv_neg_one]
+  simp only [Units.val_mul, Units.val_neg, Units.val_one]
+  ring
+
+/-- A product without one index, written with a conditional. -/
+theorem prod_erase_ite {α M : Type*} [CommMonoid M] [DecidableEq α] (s : Finset α) (a : α) (g : α → M) :
+    ∏ x ∈ s.erase a, g x = ∏ x ∈ s, if x = a then 1 else g x := by
+  rw [← prod_erase s (f := fun x => if x = a then 1 else g x) (a := a) (if_pos rfl)]
+  exact prod_congr rfl fun x hx => by rw [if_neg (mem_erase.1 hx).1]
+
+/-- finite partial fractions in the `q`-Pochhammer form, over a commutative ring: `q`, the poles,
+the numerators, the differences of distinct poles `a_i qⁿ` and the denominators are units. -/
+theorem finite_partialFractionsR {q : R} (hq : IsUnit q) (a b : ι → R) (ha : ∀ i, IsUnit (a i))
+    (hb : ∀ i, IsUnit (b i))
+    (hd : ∀ i j (n m : ℕ), ¬(i = j ∧ n = m) → IsUnit (a i * q ^ n - a j * q ^ m)) (N : ℕ) {x : R}
+    (hx : ∀ i (m : ℕ), IsUnit (1 - a i * q ^ m * x)) :
+    ∏ i, cPoch q (b i * x) N * ri (cPoch q (a i * x) N) = (∏ i, b i * ri (a i)) ^ N +
+      ∑ j, ∑ m ∈ range N, (∏ i, b i * ri (a i)) ^ m *
+        ((∏ i, cPoch q (q * a j * ri (b i)) m) * ri (∏ i, cPoch q (q * a j * ri (a i)) m)) *
+        ((∏ i, cPoch q (b i * ri (a j)) (N - m)) *
+          ri ((∏ i ∈ univ.erase j, cPoch q (a i * ri (a j)) (N - m)) * cPoch q q (N - m - 1))) *
+        ri (1 - a j * q ^ m * x) := by
+  have h := prod_div_prod_eqR (ι := ι × Fin N) (fun p => a p.1 * q ^ (p.2 : ℕ))
+    (fun p => b p.1 * q ^ (p.2 : ℕ)) (fun p => (ha _).mul (hq.pow _))
+    (fun p p' hne => hd _ _ _ _ fun e => hne (Prod.ext e.1 (Fin.ext e.2))) (x := x)
+    (fun p => hx _ _)
+  rw [Fintype.prod_prod_type, Fintype.prod_prod_type, Fintype.sum_prod_type] at h
+  have e1 : ∏ i, cPoch q (b i * x) N * ri (cPoch q (a i * x) N) =
+      ∏ i, ∏ l : Fin N, (1 - b i * q ^ (l : ℕ) * x) * ri (1 - a i * q ^ (l : ℕ) * x) := by
+    refine prod_congr rfl fun i _ => ?_
+    rw [Fin.prod_univ_eq_prod_range (fun l => (1 - b i * q ^ l * x) * ri (1 - a i * q ^ l * x)) N,
+      prod_mul_distrib, ← ri_prod]
+    unfold cPoch
+    congr 1 <;> [skip; congr 1] <;> exact prod_congr rfl fun l _ => by ring
+  have e2 : ∏ i, ∏ l : Fin N, b i * q ^ (l : ℕ) * ri (a i * q ^ (l : ℕ)) = (∏ i, b i * ri (a i)) ^ N := by
+    rw [← prod_pow]
+    refine prod_congr rfl fun i _ => ?_
+    have : ∀ l : Fin N, b i * q ^ (l : ℕ) * ri (a i * q ^ (l : ℕ)) = b i * ri (a i) := fun l => by
+      have e : q ^ (l : ℕ) * ri (q ^ (l : ℕ)) = 1 := Ring.mul_inverse_cancel _ (hq.pow _)
+      rw [Ring.mul_inverse_rev]; linear_combination (b i * ri (a i)) * e
+    rw [prod_congr rfl fun l _ => this l, prod_const, card_univ, Fintype.card_fin]
+  rw [e1, h, e2]
+  congr 1
+  refine sum_congr rfl fun j _ => ?_
+  rw [← Fin.sum_univ_eq_sum_range]
+  refine sum_congr rfl fun m _ => ?_
+  congr 1
+  rw [← residue_eqR hq a b ha hb j m.2]
+  have t1 : ∀ (c : ι → R) i (l : ℕ), 1 - c i * q ^ l * ri (a j * q ^ (m : ℕ)) =
+      1 - c i * ri (a j) * q ^ l * ri (q ^ (m : ℕ)) := by
+    intro c i l; rw [Ring.mul_inverse_rev]; ring
+  congr 1
+  · rw [Fintype.prod_prod_type]
+    refine prod_congr rfl fun i _ => ?_
+    rw [← Fin.prod_univ_eq_prod_range (fun l => 1 - b i * ri (a j) * q ^ l * ri (q ^ (m : ℕ))) N]
+    exact prod_congr rfl fun l _ => t1 b i l
+  · congr 1
+    rw [prod_erase_ite, Fintype.prod_prod_type, ← mul_prod_erase univ _ (mem_univ j), mul_comm]
+    congr 1
+    · refine prod_congr rfl fun i hi => ?_
+      rw [← Fin.prod_univ_eq_prod_range (fun l => 1 - a i * ri (a j) * q ^ l * ri (q ^ (m : ℕ))) N]
+      refine prod_congr rfl fun l _ => ?_
+      rw [if_neg (fun e => (mem_erase.1 hi).1 (congrArg Prod.fst e))]; exact t1 a i l
+    · rw [prod_erase_ite, ← Fin.prod_univ_eq_prod_range
+        (fun l => if l = (m : ℕ) then 1 else 1 - q ^ l * ri (q ^ (m : ℕ))) N]
+      refine prod_congr rfl fun l _ => ?_
+      have : ((j, l) = (j, m)) ↔ ((l : ℕ) = (m : ℕ)) := by
+        rw [Prod.mk.injEq, Fin.ext_iff]; simp
+      simp only [this]
+      split_ifs
+      · rfl
+      · have hj : a j * ri (a j) = 1 := Ring.mul_inverse_cancel _ (ha j)
+        rw [t1]; linear_combination (-(q ^ (l : ℕ) * ri (q ^ (m : ℕ)))) * hj
+
+end RingTail
+
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι] {n : ℕ}
 
 omit [DecidableEq ι] in
@@ -196,9 +411,6 @@ theorem prod_div_prod_eq (a b : ι → K) (ha : ∀ i, a i ≠ 0) (hinj : Functi
     (x := x) (fun i => isUnit_iff_ne_zero.mpr (hx i))
   simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using h
 
-/-- `q · q² ⋯ q^m` -/
-def powProd (q : K) (m : ℕ) : K := ∏ s ∈ range m, q ^ (s + 1)
-
 /-- The product `q · q² ⋯ q^m` is nonzero. -/
 theorem powProd_ne_zero {q : K} (hq : q ≠ 0) (m : ℕ) : powProd q m ≠ 0 :=
   prod_ne_zero_iff.2 fun _ _ => pow_ne_zero _ hq
@@ -206,55 +418,19 @@ theorem powProd_ne_zero {q : K} (hq : q ≠ 0) (m : ℕ) : powProd q m ≠ 0 :=
 /-- The product of the factors `1 − y q^{l−m}`, `l < m`, as a finite `q`-Pochhammer symbol. -/
 theorem head_prod {q : K} (hq : q ≠ 0) {y : K} (hy : y ≠ 0) (m : ℕ) :
     ∏ l ∈ range m, (1 - y * q ^ l / q ^ m) = (-y) ^ m / powProd q m * cPoch q (q / y) m := by
-  rw [← prod_range_reflect]
-  have : (-y) ^ m / powProd q m = ∏ s ∈ range m, (-y / q ^ (s + 1)) := by
-    rw [prod_div_distrib, prod_const, card_range, powProd]
-  rw [this, cPoch, ← prod_mul_distrib]
-  refine prod_congr rfl fun s hs => ?_
-  have hs' := mem_range.1 hs
-  have h1 : q ^ m = q ^ (m - 1 - s) * q ^ (s + 1) := by rw [← pow_add]; congr 1; omega
-  have h2 := pow_ne_zero (m - 1 - s) hq
-  have h3 := pow_ne_zero (s + 1) hq
-  have e0 : y * q ^ (m - 1 - s) / q ^ m = y / q ^ (s + 1) := by
-    rw [h1, mul_comm y, mul_div_mul_left _ _ h2]
-  have e1 : y / q ^ (s + 1) * (q / y * q ^ s) = 1 := by
-    rw [div_mul_eq_mul_div, div_eq_one_iff_eq h3, ← mul_assoc, mul_div_cancel₀ q hy, pow_succ']
-  rw [e0, neg_div]; linear_combination -e1
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using head_prodR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hy) m
 
 /-- `∏_{l<N} (1 − y q^{l−m})` for `m ≤ N`. -/
 theorem shifted_prod {q : K} (hq : q ≠ 0) {y : K} (hy : y ≠ 0) {m N : ℕ} (h : m ≤ N) :
     ∏ l ∈ range N, (1 - y * q ^ l / q ^ m) =
       (-y) ^ m / powProd q m * cPoch q (q / y) m * cPoch q y (N - m) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
-  rw [prod_range_add, head_prod hq hy, Nat.add_sub_cancel_left, cPoch, cPoch]
-  congr 1
-  refine prod_congr rfl fun l _ => ?_
-  rw [pow_add, mul_left_comm, mul_div_cancel_left₀ _ (pow_ne_zero m hq)]
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using shifted_prodR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hy) h
 
 /-- The product `∏_{l<N, l≠m} (1 − q^{l−m})` as two finite `q`-Pochhammer symbols. -/
 theorem shifted_prod_erase {q : K} (hq : q ≠ 0) {m N : ℕ} (h : m < N) :
     ∏ l ∈ (range N).erase m, (1 - q ^ l / q ^ m) =
       (-1) ^ m / powProd q m * cPoch q q m * cPoch q q (N - m - 1) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt h
-  have e : (range (m + k + 1)).erase m = range m ∪ (range k).image (fun l => m + 1 + l) := by
-    ext x; simp only [mem_erase, mem_range, mem_union, mem_image]
-    constructor
-    · rintro ⟨h1, h2⟩
-      rcases lt_or_gt_of_ne h1 with h3 | h3
-      · exact Or.inl h3
-      · exact Or.inr ⟨x - (m + 1), by omega, by omega⟩
-    · rintro (h1 | ⟨l, h1, rfl⟩) <;> omega
-  have hd : Disjoint (range m) ((range k).image (fun l => m + 1 + l)) := by
-    rw [disjoint_left]; intro x h1 h2
-    obtain ⟨l, _, rfl⟩ := mem_image.1 h2
-    have := mem_range.1 h1; omega
-  rw [e, prod_union hd, prod_image (fun x _ y _ h => by simpa using h)]
-  have h1 := head_prod hq (one_ne_zero (α := K)) m
-  simp only [one_mul, div_one] at h1
-  rw [h1, show m + k + 1 - m - 1 = k by omega]
-  congr 1
-  refine prod_congr rfl fun l _ => ?_
-  rw [show m + 1 + l = m + (l + 1) by ring, pow_add, mul_div_cancel_left₀ _ (pow_ne_zero m hq), pow_succ']
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using shifted_prod_eraseR (isUnit_iff_ne_zero.mpr hq) h
 
 /-- the residue of the finite quotient at the pole `(j, m)`, as a power times bounded factors -/
 theorem residue_eq {q : K} (hq : q ≠ 0) (a b : ι → K) (ha : ∀ i, a i ≠ 0) (hb : ∀ i, b i ≠ 0)
@@ -265,44 +441,8 @@ theorem residue_eq {q : K} (hq : q ≠ 0) (a b : ι → K) (ha : ∀ i, a i ≠ 
       (∏ i, b i / a i) ^ m * ((∏ i, cPoch q (q * a j / b i) m) / ∏ i, cPoch q (q * a j / a i) m) *
         ((∏ i, cPoch q (b i / a j) (N - m)) /
           ((∏ i ∈ univ.erase j, cPoch q (a i / a j) (N - m)) * cPoch q q (N - m - 1))) := by
-  have hw := powProd_ne_zero hq m
-  have h1 : ∀ i, ∏ l ∈ range N, (1 - b i / a j * q ^ l / q ^ m) =
-      (-(b i / a j)) ^ m / powProd q m * cPoch q (q * a j / b i) m * cPoch q (b i / a j) (N - m) := by
-    intro i; rw [shifted_prod hq (div_ne_zero (hb i) (ha j)) h.le, div_div_eq_mul_div]
-  have h2 : ∀ i, ∏ l ∈ range N, (1 - a i / a j * q ^ l / q ^ m) =
-      (-(a i / a j)) ^ m / powProd q m * cPoch q (q * a j / a i) m * cPoch q (a i / a j) (N - m) := by
-    intro i; rw [shifted_prod hq (div_ne_zero (ha i) (ha j)) h.le, div_div_eq_mul_div]
-  have h3 : (-1 : K) ^ m / powProd q m * cPoch q q m =
-      (-(a j / a j)) ^ m / powProd q m * cPoch q (q * a j / a j) m := by
-    rw [div_self (ha j), mul_div_cancel_right₀ _ (ha j)]
-  rw [prod_congr rfl fun i _ => h1 i, prod_congr rfl fun i _ => h2 i, shifted_prod_erase hq h, h3]
-  simp only [prod_mul_distrib]
-  rw [← mul_prod_erase univ (fun i => cPoch q (q * a j / a i) m) (mem_univ j)]
-  have e1 : (∏ i, (-(b i / a j)) ^ m / powProd q m) =
-      (∏ i, b i / a i) ^ m * ∏ i, (-(a i / a j)) ^ m / powProd q m := by
-    rw [← prod_pow, ← prod_mul_distrib]
-    refine prod_congr rfl fun i _ => ?_
-    rw [← mul_div_assoc, ← mul_pow]; congr 2
-    rw [mul_neg, div_mul_div_cancel₀ (ha i)]
-  have hz : ∏ i, (-(a i / a j)) ^ m / powProd q m ≠ 0 := prod_ne_zero_iff.2 fun i _ =>
-    div_ne_zero (pow_ne_zero _ (neg_ne_zero.2 (div_ne_zero (ha i) (ha j)))) hw
-  rw [e1]
-  rw [← mul_prod_erase univ (fun i => (-(a i / a j)) ^ m / powProd q m) (mem_univ j)] at hz ⊢
-  generalize (-(a j / a j)) ^ m / powProd q m = A at hz ⊢
-  generalize ∏ i ∈ univ.erase j, (-(a i / a j)) ^ m / powProd q m = B at hz ⊢
-  generalize cPoch q (q * a j / a j) m = c1
-  generalize ∏ i ∈ univ.erase j, cPoch q (q * a j / a i) m = c2
-  rw [show ∀ r c d e f g k l : K, r * (A * B) * c * d / (B * c2 * f * (A * c1 * k)) =
-    (A * B) * (r * c * d) / ((A * B) * (c2 * f * (c1 * k))) from fun r c d e f g k l => by congr 1 <;> ring,
-    mul_div_mul_left _ _ hz]
-  simp only [div_eq_mul_inv, mul_inv]; ring
-  all_goals exact 0
-
-/-- A product without one index, written with a conditional. -/
-theorem prod_erase_ite {α M : Type*} [CommMonoid M] [DecidableEq α] (s : Finset α) (a : α) (g : α → M) :
-    ∏ x ∈ s.erase a, g x = ∏ x ∈ s, if x = a then 1 else g x := by
-  rw [← prod_erase s (f := fun x => if x = a then 1 else g x) (a := a) (if_pos rfl)]
-  exact prod_congr rfl fun x hx => by rw [if_neg (mem_erase.1 hx).1]
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    residue_eqR (isUnit_iff_ne_zero.mpr hq) a b (fun i => isUnit_iff_ne_zero.mpr (ha i)) (fun i => isUnit_iff_ne_zero.mpr (hb i)) j h
 
 /-- finite partial fractions in the `q`-Pochhammer form -/
 theorem finite_partialFractions {q : K} (hq : q ≠ 0) (a b : ι → K) (ha : ∀ i, a i ≠ 0)
@@ -314,51 +454,10 @@ theorem finite_partialFractions {q : K} (hq : q ≠ 0) (a b : ι → K) (ha : �
         ((∏ i, cPoch q (b i / a j) (N - m)) /
           ((∏ i ∈ univ.erase j, cPoch q (a i / a j) (N - m)) * cPoch q q (N - m - 1))) /
         (1 - a j * q ^ m * x) := by
-  have h := prod_div_prod_eq (ι := ι × Fin N) (fun p => a p.1 * q ^ (p.2 : ℕ)) (fun p => b p.1 * q ^ (p.2 : ℕ))
-    (fun p => mul_ne_zero (ha _) (pow_ne_zero _ hq))
-    (fun p p' e => by
-      obtain ⟨h1, h2⟩ := hinj _ _ _ _ e
-      exact Prod.ext h1 (Fin.ext h2)) (x := x) (fun p => hx _ _)
-  rw [Fintype.prod_prod_type, Fintype.prod_prod_type, Fintype.sum_prod_type] at h
-  have e1 : ∏ i, cPoch q (b i * x) N / cPoch q (a i * x) N =
-      ∏ i, ∏ l : Fin N, (1 - b i * q ^ (l : ℕ) * x) / (1 - a i * q ^ (l : ℕ) * x) := by
-    refine prod_congr rfl fun i _ => ?_
-    rw [Fin.prod_univ_eq_prod_range (fun l => (1 - b i * q ^ l * x) / (1 - a i * q ^ l * x)) N, prod_div_distrib]
-    unfold cPoch
-    congr 1 <;> exact prod_congr rfl fun l _ => by ring
-  have e2 : ∏ i, ∏ l : Fin N, b i * q ^ (l : ℕ) / (a i * q ^ (l : ℕ)) = (∏ i, b i / a i) ^ N := by
-    rw [← prod_pow]
-    refine prod_congr rfl fun i _ => ?_
-    rw [prod_congr rfl fun (l : Fin N) _ => mul_div_mul_right (b i) (a i) (pow_ne_zero (l : ℕ) hq), prod_const,
-      card_univ, Fintype.card_fin]
-  rw [e1, h, e2]
-  congr 1
-  refine sum_congr rfl fun j _ => ?_
-  rw [← Fin.sum_univ_eq_sum_range]
-  refine sum_congr rfl fun m _ => ?_
-  congr 1
-  rw [← residue_eq hq a b ha hb j m.2]
-  have t1 : ∀ (c : ι → K) i (l : ℕ), 1 - c i * q ^ l / (a j * q ^ (m : ℕ)) = 1 - c i / a j * q ^ l / q ^ (m : ℕ) := by
-    intro c i l; congr 1; rw [div_mul_eq_mul_div, div_div]
-  congr 1
-  · rw [Fintype.prod_prod_type]
-    refine prod_congr rfl fun i _ => ?_
-    rw [← Fin.prod_univ_eq_prod_range (fun l => 1 - b i / a j * q ^ l / q ^ (m : ℕ)) N]
-    exact prod_congr rfl fun l _ => t1 b i l
-  · rw [prod_erase_ite, Fintype.prod_prod_type, ← mul_prod_erase univ _ (mem_univ j), mul_comm]
-    congr 1
-    · refine prod_congr rfl fun i hi => ?_
-      rw [← Fin.prod_univ_eq_prod_range (fun l => 1 - a i / a j * q ^ l / q ^ (m : ℕ)) N]
-      refine prod_congr rfl fun l _ => ?_
-      rw [if_neg (fun e => (mem_erase.1 hi).1 (congrArg Prod.fst e))]; exact t1 a i l
-    · rw [prod_erase_ite, ← Fin.prod_univ_eq_prod_range (fun l => if l = (m : ℕ) then 1 else 1 - q ^ l / q ^ (m : ℕ)) N]
-      refine prod_congr rfl fun l _ => ?_
-      have : ((j, l) = (j, m)) ↔ ((l : ℕ) = (m : ℕ)) := by
-        rw [Prod.mk.injEq, Fin.ext_iff]; simp
-      simp only [this]
-      split_ifs
-      · rfl
-      · rw [t1, div_self (ha j), one_mul]
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
+    finite_partialFractionsR (isUnit_iff_ne_zero.mpr hq) a b (fun i => isUnit_iff_ne_zero.mpr (ha i)) (fun i => isUnit_iff_ne_zero.mpr (hb i))
+      (fun i j n m hne => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun e => hne (hinj _ _ _ _ e))) N
+      (x := x) (fun i m => isUnit_iff_ne_zero.mpr (hx i m))
 
 /-- A finite `q`-Pochhammer symbol with nonzero factors is nonzero. -/
 theorem cPoch_ne_zero {q y : K} (h : ∀ n : ℕ, 1 - y * q ^ n ≠ 0) (N : ℕ) : cPoch q y N ≠ 0 :=
@@ -374,6 +473,11 @@ def residueFin (q : K) (a b : ι → K) (j : ι) (k : ℕ) : K :=
 
 /-- the coefficients of `θ` -/
 def thetaCoeff (q : K) (i : ℤ) : K := (-1) ^ i * q ^ tri i
+
+/-- Over a field, `thetaCoeff` is the unit form `thetaCoeffU` at a unit `q`. -/
+theorem thetaCoeff_eq_thetaCoeffU (q : Kˣ) (i : ℤ) : thetaCoeff (q : K) i = thetaCoeffU q i := by
+  simp only [thetaCoeff, thetaCoeffU, Units.val_mul, Units.val_zpow_eq_zpow_val, Units.val_neg,
+    Units.val_one]
 
 /-- The recursion `θ_{i−1} = −q^{−i} θ_i` of the theta coefficients. -/
 theorem thetaCoeff_sub_one {q : K} (hq0 : q ≠ 0) (i : ℤ) : thetaCoeff q (i - 1) = -(q ^ (-i) * thetaCoeff q i) := by

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-obstruction-class-forces-complex-type",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:obstruction-class-forces-complex-type",
+  "kind": "proposition",
+  "title": "A non-trivial obstruction class forbids self-duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
+  ],
+  "tags": [
+    "eightfold-way",
+    "flavour",
+    "knot",
+    "obstruction",
+    "complex-type"
+  ],
+  "leanRef": "qou:QOU.Eightfold.not_selfDual_of_obs_ne_zero",
+  "text": "obstruction-class-forces-complex-type.md",
+  "provenance": "authored"
+}

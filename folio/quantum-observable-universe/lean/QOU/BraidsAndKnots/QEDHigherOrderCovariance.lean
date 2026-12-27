@@ -119,8 +119,8 @@ theorem defect3_uniform (q x y : R) (hq : q ≠ 0) :
     defect3 q x y x y x y = (x * y * (x * (q - q⁻¹) + y)) • (A₁ q - A₂ q) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [defect3, loc, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;>
-    field_simp <;> ring
+    simp [defect3, loc, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (x^2*y) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-x^2*(q*x - x*q⁻¹ + y)) * (mul_inv_cancel₀ hq))
 
 theorem sigma_diff_00 (q : R) : (A₁ q - A₂ q) 0 0 = q := by simp [A₁, A₂]
 
@@ -260,7 +260,9 @@ theorem facU_borromean (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)
     (h01 : u 0 1 ≠ 0) (h02 : u 0 2 ≠ 0) (h12 : u 1 2 ≠ 0) :
     facU u borWord [0, 1, 2] = 1 := by
   simp [facU, borWord, pairAt, swapAt, hu 1 0, hu 2 0, hu 2 1]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ h01) + ((u 0 1)*(u 0 1)⁻¹) * (mul_inv_cancel₀ h02)
+      + ((u 0 1)*(u 0 2)*(u 0 1)⁻¹*(u 0 2)⁻¹) * (mul_inv_cancel₀ h12)
 
 /-- **All orders:** the trace of the rescaled `V³` equals the trace of `V³`. -/
 theorem trace_defWordU_borromean (q : R) (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)
@@ -376,7 +378,8 @@ theorem degreeZero_values (k₁ k₂ : R) (h3 : (3 : R) ≠ 0) :
     (k₁ * ((2/3)^2 + (2/3)^2 + (-1/3)^2) + k₂ * ((2/3)*(2/3) + (2/3)*(-1/3) + (2/3)*(-1/3)) = k₁)
     ∧ (k₁ * ((2/3)^2 + (-1/3)^2 + (-1/3)^2) + k₂ * ((2/3)*(-1/3) + (2/3)*(-1/3) + (-1/3)*(-1/3))
         = (2/3) * k₁ - (1/3) * k₂) := by
-  constructor <;> field_simp <;> ring
+  constructor <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (k₁*(3*3⁻¹ + 1)) * (mul_inv_cancel₀ h3)) | (linear_combination (norm := ring1) (3⁻¹*(2*k₁ - k₂)) * (mul_inv_cancel₀ h3))
 
 /-- A scalar insertion `(1 + a)` on the `F_Bor` term of the substrate identity
 `m_p = 2 m_μ T [3]!/q³ − 12 m_e` shifts the proton by exactly `a · 2 m_μ T [3]!/q³`: the whole
@@ -506,6 +509,7 @@ different charges of `uud`.
 /-- `X = σ₀σ₁⁻¹` on the proton weight space. -/
 def photonX (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂Inv q
 
+set_option maxHeartbeats 800000 in
 /-- **`γ(0,0,qh)·γ(0,0,−q⁻¹h) = V³`** on the proton weight space. -/
 theorem photon_product_eq_borWord (q : R) (hq : q ≠ 0) :
     (1 + (q * (q - q⁻¹)) • photonX q) * (1 + (-(q⁻¹ * (q - q⁻¹))) • photonX q)
@@ -513,7 +517,7 @@ theorem photon_product_eq_borWord (q : R) (hq : q ≠ 0) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [photonX, wordL, gen, borWord, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.one_apply] <;>
-    field_simp <;> ring
+      Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^6 + 4*q^5*q⁻¹ - 6*q^4*q⁻¹^2 + q^4 + 4*q^3*q⁻¹^3 - 3*q^3*q⁻¹ - q^2*q⁻¹^4 + 3*q^2*q⁻¹^2 - q*q⁻¹^3 - 1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q*(q - q⁻¹)^2*(q^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q*q⁻¹*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q⁻¹*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q⁻¹*(q - q⁻¹)^2*(q*q⁻¹ - q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) ((q - q⁻¹)^2*(q - q⁻¹ - 1)*(q - q⁻¹ + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q^4*q⁻¹^2 + 4*q^3*q⁻¹^3 - q^3*q⁻¹ - 6*q^2*q⁻¹^4 + 3*q^2*q⁻¹^2 + 4*q*q⁻¹^5 - 3*q*q⁻¹^3 - q⁻¹^6 + q⁻¹^4 - 1) * (mul_inv_cancel₀ hq))
 
 end QOU.BraidsAndKnots.QEDHigherOrderCovariance

@@ -302,6 +302,19 @@ theorem fst_toJet_X (g : A) (m : M) (hg : g * g = 1) (hm : MulOpposite.op g • 
 
 end Jet
 
+/-- **The antipode laws for Sweedler's algebra**, stated for the coproduct and counit of
+`instBialgebra` and the antipode `antipode k`: `μ ∘ (S ⊗ id) ∘ Δ = η ∘ ε` and
+`μ ∘ (id ⊗ S) ∘ Δ = η ∘ ε`. These are the axioms that `instHopfAlgebra` records. -/
+theorem antipode_laws :
+    LinearMap.mul' k (Sweedler k) ∘ₗ (antipode k).rTensor (Sweedler k) ∘ₗ
+        Coalgebra.comul (R := k) (A := Sweedler k) =
+      Algebra.linearMap k (Sweedler k) ∘ₗ Coalgebra.counit (R := k) (A := Sweedler k) ∧
+    LinearMap.mul' k (Sweedler k) ∘ₗ (antipode k).lTensor (Sweedler k) ∘ₗ
+        Coalgebra.comul (R := k) (A := Sweedler k) =
+      Algebra.linearMap k (Sweedler k) ∘ₗ Coalgebra.counit (R := k) (A := Sweedler k) :=
+  ⟨HopfAlgebra.mul_antipode_rTensor_comul (R := k) (A := Sweedler k),
+    HopfAlgebra.mul_antipode_lTensor_comul (R := k) (A := Sweedler k)⟩
+
 end Sweedler
 
 end QOU.LiftingDescent

@@ -1,0 +1,115 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "54ef14a1595e",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Compared each italic item (T),(C5),(C2),(S),(W) with BringLengthSpectrum.lean. (C2) matches trace_ne_one_mod_two + nrd_eq_coeffs (integer coords in basis e,i,j,k, trace = x_e, finite ZMod 2 decide). (S) matches systole_trace_min (ordered comm ring, r^2=5, r>0, 2phi=1+r; Lean conclusion is even (m,n) equality). (W) matches systole/second_witness_nrd and _congr (both witnesses are 1 + sqrt5*mu with mu in O, nrd(2gamma)=4). First sentence of (C5) matches trace_congr_five. Narrative proof follows the Lean steps and explains each (polynomial identity / finite check / sqrt5 bounds) adequately.",
+        "notes": "Statement stronger than Lean in three places: (1) (T) says the quantity 'equals (r-1)/8' in any commutative ring; Lean proves 16*lambda = 2(r-1) (8 need not be invertible). (2) (T) says the quantity is positive at r>0 and negative at -r; takeuchi_signs proves only 0<r-1 and -r-1<0 (sign of lambda follows only after combining with takeuchi_lambda_eq at r and -r and cancelling 16, not stated in Lean). (3) (C5) second sentence (every gamma = +-1 mod sqrt5 O of norm one has trace = +-2 mod 5) needs nrd(mu) in Z[phi] for mu in O, which is not proved in Lean; trace_congr_five has arbitrary ring coordinates. Minor: proof (W) says 2*(+-1) though both witnesses are = +1; proof's final systole sentence uses |t'|<2 and the C5->S hypothesis link without saying where they come from (cited compactness at the conjugate place)."
+      },
+      {
+        "field_hash": {
+          "md": "79305b9dcc8d",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Compared italic items T, C5, C2, S, W with takeuchi_lambda_eq/takeuchi_signs, trace_congr_five, nrd_eq_coeffs+trace_ne_one_mod_two(_zmod), systole_trace_min, systole_witness_nrd/second_witness_nrd/systole_witness_congr/second_witness_congr in BringLengthSpectrum.lean: hypotheses (CommRing; ordered ring with r^2=5, r>0, 2phi=1+r; 5|n; m%5 in {2,3}), formulas and conclusions agree; nothing claimed beyond Lean. Clark-Voight identification, integrality of nrd, ramification at conjugate place and length formula are framed as cited context. Narrative steps (16-lambda arithmetic, nrd expansion, 2^8 finite check, squeeze with 2.236<sqrt5<2.2361, explicit witnesses) follow the Lean linear_combination/decide/nlinarith steps and explain the mechanism.",
+        "notes": "Minor, non-blocking: (T) second sentence should restate r^2=5 (Lean takeuchi_signs takes hr); 'opposite signs of the quantity at +-r' is a corollary of takeuchi_lambda_eq applied at r and -r plus takeuchi_signs, not one theorem. Context: length should be 2 arccosh(|t|/2) (second witness has negative trace)."
+      },
+      {
+        "field_hash": {
+          "md": "0364603c0430",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Each italic item is at or below its Lean theorem: (T)=takeuchi_lambda_eq (16*lambda at c2=0 = 2(r-1), CommRing) + takeuchi_signs; (C5)=trace_congr_five; (C2)=nrd_eq_coeffs + trace_ne_one_mod_two (+ _zmod decide over (ZMod 2)^8; trace coord x_e, 'trace = 1 mod 2' = m0 odd, n0 even); (S)=systole_trace_min (Lean gives m=2,n=5 / m=3,n=5 / t>20, matching); (W)=systole_witness_nrd, second_witness_nrd, systole_witness_congr, second_witness_congr (2gamma = 2 + r*twiceCoords mu, mu in Z[phi]-span of e,i,j,k). Systole, |t'|<2, integrality of nrd and the Clark-Voight identification are in the plain cited paragraph and flagged 'cited' in the proof. Narrative proof follows the Lean step by step: (T) expansion r^2+2r-7, (C5) expand nrd and multiply by s (matches linear_combination s*h ...), (C2) split into 1 and phi parts then a finite 2^8 check, (S) n>0 from t-t'=n r, n=5 squeezes m into (1,6), n>=10 gives >20, sqrt5 bounds 2.236/2.2361 = hslo/hshi; (W) nrd(2gamma)=4 via phi^2=phi+1 and 2gamma = 2 + sqrt5*mu. Opens with a mechanism paragraph. Lean sorry-free, no axioms; olean srcsha matches the source sha256 (63d05b81).",
+        "notes": "Minor, non-blocking: (C2) narrative does not say the coordinates are doubled (nrd(2x)=4(nrdA+nrdB*phi)) nor that norm one gives nrdA=1, nrdB=0 by Z-independence of 1, phi (not in Lean, standard); nrd(2gamma)=4 => nrd gamma=1 uses cancelling 4 (torsion-free), not in Lean. The final paragraph of the (W) step assembles the systole conclusion from cited facts; it is framed as cited, fine."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "54ef14a1595e",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "BringLengthSpectrum.lean is sorry-free and proves real content: a polynomial identity for Takeuchi's quantity, the norm/trace congruence identity, an explicit 2^8 finite check mod 2 linked to integer coordinates via nrd_eq_coeffs, an ordered-ring trace-minimality theorem with sqrt5 bounds derived from r^2=5, and explicit norm-one congruence witnesses. Hypotheses are satisfiable (e.g. R=K=R reals with r=sqrt5); no True/Nonempty kernels."
+      },
+      {
+        "field_hash": {
+          "md": "79305b9dcc8d",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "Lean proves non-vacuous polynomial identities (linear_combination with explicit certificates), a 2^8 decide check over ZMod 2 lifted to Z, and an ordered-ring case analysis (nlinarith/omega) pinning the two smallest admissible traces; no sorry, no axiom, no Prop placeholders."
+      },
+      {
+        "field_hash": {
+          "md": "0364603c0430",
+          "ts": "fb97f3170db3",
+          "lean": "63d05b81e4f5",
+          "lean_statement": "d7baa1f09ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6197e76c628424d6677e0ecb699ab50f2a027fd7",
+        "evidence": "All Lean theorems are non-vacuous, sorry-free, axiom-free statements with real content: polynomial identities closed by linear_combination with explicit certificates (takeuchi_lambda_eq, trace_congr_five, nrd_eq_coeffs, both witness nrd/congr theorems), a decide finite check over (ZMod 2)^8 lifted to Z (trace_ne_one_mod_two), and an ordered-ring case analysis with explicit sqrt5 bounds and omega (systole_trace_min). No True/Nonempty kernels, no hypothesis assuming the conclusion. Narrative proof explains why each part holds and how (C5)+(S)+(W) combine with the cited facts, rather than listing Lean names. olean built from current source.",
+        "notes": "Substance limit stated honestly in the block: the arithmetic-group identification, the trace-length formula and |t'|<2 are cited, not formalised; geodesic counts 20/30 are probe-only and not claimed."
+      }
+    ]
+  }
+}

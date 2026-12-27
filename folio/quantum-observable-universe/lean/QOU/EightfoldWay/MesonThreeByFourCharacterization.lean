@@ -2,7 +2,6 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -57,80 +56,96 @@ open QOU.QBeta.BorromeanFlavourPivotalUnification (rho21_sigma0_eq rho21_sigma1_
 
 section QuantumDimensionCharacterization
 
-/-- Quantum `U_q(sl₃)` symmetric diquark `Sym²_q(W₃*)` (`6̄`) Weyl quantum dimension `[3]_q [4]_q / [2]_q`. -/
-noncomputable def qDimSym2W3 {K : Type*} [Field K] (q : K) : K :=
-  (qIntBal q 3 * qIntBal q 4) / qIntBal q 2
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+private theorem qIntBal_unfold (q : K) (n : ℕ) :
+    qIntBal q n = (q ^ n - ri q ^ n) * ri (q - ri q) := rfl
+
+/-- `q − q⁻¹` a unit forces `q` a unit: otherwise `q⁻¹ = 0` and `q − q⁻¹ = q`. -/
+private theorem isUnit_of_isUnit_sub_inv {q : K} (h : IsUnit (q - ri q)) : IsUnit q := by
+  by_contra hq
+  rw [Ring.inverse_non_unit q hq, sub_zero] at h
+  exact hq h
+
+/-- Quantum `U_q(sl₃)` symmetric diquark `Sym²_q(W₃*)` (`6̄`) Weyl quantum dimension
+`[3]_q [4]_q / [2]_q`, with the division read as `Ring.inverse`. -/
+noncomputable def qDimSym2W3 (q : K) : K :=
+  qIntBal q 3 * qIntBal q 4 * ri (qIntBal q 2)
 
 /-- Quantum `U_q(sl₃)` antisymmetric diquark `Λ²_q(W₃*)` (`3`) Weyl quantum dimension `[3]_q`. -/
-noncomputable def qDimAlt2W3 {K : Type*} [Field K] (q : K) : K :=
+noncomputable def qDimAlt2W3 (q : K) : K :=
   qIntBal q 3
 
-/-- Explicit Laurent expansions of `qIntBal q n` for `n = 1, 2, 3, 4, 6` when `q ≠ 0` and `q - q⁻¹ ≠ 0`. -/
-theorem qIntBal_small_laurent {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+/-- Explicit Laurent expansions of `qIntBal q n` for `n = 1, 2, 3, 4, 6` over any commutative
+ring, when `q − q⁻¹` is a unit (`⁻¹` read as `Ring.inverse`). -/
+theorem qIntBal_small_laurentR (q : K) (hqdiff : IsUnit (q - ri q)) :
     qIntBal q 1 = 1 ∧
-    qIntBal q 2 = q + q⁻¹ ∧
-    qIntBal q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 ∧
-    qIntBal q 4 = q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 ∧
-    qIntBal q 6 = q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5 := by
+    qIntBal q 2 = q + ri q ∧
+    qIntBal q 3 = q ^ 2 + 1 + ri q ^ 2 ∧
+    qIntBal q 4 = q ^ 3 + q + ri q + ri q ^ 3 ∧
+    qIntBal q 6 = q ^ 5 + q ^ 3 + q + ri q + ri q ^ 3 + ri q ^ 5 := by
+  have e := Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_inv hqdiff)
+  have eD := Ring.mul_inverse_cancel _ hqdiff
+  simp only [qIntBal_unfold]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [qIntBal_def, div_eq_iff hqdiff]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
+  · linear_combination eD
+  · linear_combination (q + ri q) * eD
+  · linear_combination (q ^ 2 + q * ri q + ri q ^ 2) * eD + e
+  · linear_combination (q + ri q) * (q ^ 2 + ri q ^ 2) * eD + (q + ri q) * e
+  · linear_combination (q + ri q) * (q ^ 2 - q * ri q + ri q ^ 2) * (q ^ 2 + q * ri q + ri q ^ 2) * eD
+      + (q + ri q) * (q ^ 2 + ri q ^ 2 + 1) * e
 
-/-- **Split-Bundle `F = V₂ ⊕ W₃*` Diquark/Meson Decompositions and `V₂ ⊗ Sym²_q(W₃*)` Product**:
-For any field `K` and `q : K` with `q ≠ 0`, `q - q⁻¹ ≠ 0`, and `q + q⁻¹ ≠ 0`:
-1. `dim_q(Λ²_q W₃*) + dim_q(Sym²_q W₃*) = [3]_q²`,
-2. `[2]_q [4]_q + 1 = [3]_q²` (`W₃ ⊗ W₃* = 8 ⊕ 1`),
-3. `[2]_q * dim_q(Sym²_q W₃*) = [3]_q [4]_q` and `[3]_q [4]_q = [2]_q + [4]_q + [6]_q`. -/
-theorem splitBundle_sym2_w3_tensor_v2_eq_3x4 {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
+/-- **Split-Bundle `F = V₂ ⊕ W₃*` Diquark/Meson Decompositions and `V₂ ⊗ Sym²_q(W₃*)` Product**
+over any commutative ring, when `q − q⁻¹` and `q + q⁻¹` are units. -/
+theorem splitBundle_sym2_w3_tensor_v2_eq_3x4R (q : K)
+    (hqdiff : IsUnit (q - ri q)) (hqsum : IsUnit (q + ri q)) :
     qDimAlt2W3 q + qDimSym2W3 q = (qIntBal q 3) ^ 2 ∧
     qIntBal q 2 * qIntBal q 4 + 1 = (qIntBal q 3) ^ 2 ∧
     qIntBal q 2 * qDimSym2W3 q = qIntBal q 3 * qIntBal q 4 ∧
     qIntBal q 3 * qIntBal q 4 = qIntBal q 2 + qIntBal q 4 + qIntBal q 6 := by
-  obtain ⟨_, hb2, hb3, hb4, hb6⟩ := qIntBal_small_laurent q hq hqdiff
-  have hb2_ne : qIntBal q 2 ≠ 0 := by rw [hb2]; exact hqsum
+  obtain ⟨_, hb2, hb3, hb4, hb6⟩ := qIntBal_small_laurentR q hqdiff
+  have e := Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_inv hqdiff)
+  have eS := Ring.mul_inverse_cancel _ hqsum
+  have hb2u : IsUnit (qIntBal q 2) := hb2 ▸ hqsum
   refine ⟨?_, ?_, ?_, ?_⟩
   · unfold qDimAlt2W3 qDimSym2W3
     rw [hb2, hb3, hb4]
-    apply mul_left_cancel₀ hqsum
-    rw [mul_add, mul_div_cancel₀ _ hqsum]
-    field_simp [hq]
-    ring
+    linear_combination (q ^ 2 + 1 + ri q ^ 2) * (q ^ 2 + ri q ^ 2) * eS
+      - (q ^ 2 + 1 + ri q ^ 2) * (q + ri q) * ri (q + ri q) * e
   · rw [hb2, hb3, hb4]
-    field_simp [hq]
-    ring
+    linear_combination ((q - ri q) ^ 2) * e
   · unfold qDimSym2W3
-    exact mul_div_cancel₀ _ hb2_ne
+    linear_combination (qIntBal q 3 * qIntBal q 4) * Ring.mul_inverse_cancel _ hb2u
   · rw [hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
+    linear_combination ((q + ri q) * (q * ri q + 2)) * e
 
-/-- **Exact Cyclotomic Curvature-Gap Identities Across All `a · b = 12` Factorizations**:
-Over any field `K` with `q ≠ 0` and `q - q⁻¹ ≠ 0`, the gaps among `[3]_q [4]_q`, `[2]_q [6]_q`,
-and `[1]_q [12]_q` factor explicitly into products of `(q + q⁻¹ - 2)` and lower quantum integers:
-1. `[2]_q [6]_q - [3]_q [4]_q = (q + q⁻¹ - 2) * [2]_q * [3]_q * ([2]_q + [3]_q)`,
-2. `[1]_q [12]_q - [2]_q [6]_q = (q + q⁻¹ - 2) * [6]_q * ([2]_q + [3]_q) * ([3]_q + [4]_q)`. -/
-theorem twelve_factorizations_cyclotomic_gaps {K : Type*} [Field K] (q : K)
-    (hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+/-- **Exact Cyclotomic Curvature-Gap Identities Across All `a · b = 12` Factorizations**
+over any commutative ring, when `q − q⁻¹` is a unit. -/
+theorem twelve_factorizations_cyclotomic_gapsR (q : K) (hqdiff : IsUnit (q - ri q)) :
     qIntBal q 2 * qIntBal q 6 - qIntBal q 3 * qIntBal q 4 =
-      (q + q⁻¹ - 2) * qIntBal q 2 * qIntBal q 3 * (qIntBal q 2 + qIntBal q 3) ∧
+      (q + ri q - 2) * qIntBal q 2 * qIntBal q 3 * (qIntBal q 2 + qIntBal q 3) ∧
     qIntBal q 1 * qIntBal q 12 - qIntBal q 2 * qIntBal q 6 =
-      (q + q⁻¹ - 2) * qIntBal q 6 * (qIntBal q 2 + qIntBal q 3) * (qIntBal q 3 + qIntBal q 4) := by
-  obtain ⟨hb1, hb2, hb3, hb4, hb6⟩ := qIntBal_small_laurent q hq hqdiff
+      (q + ri q - 2) * qIntBal q 6 * (qIntBal q 2 + qIntBal q 3) *
+        (qIntBal q 3 + qIntBal q 4) := by
+  obtain ⟨hb1, hb2, hb3, hb4, hb6⟩ := qIntBal_small_laurentR q hqdiff
+  have e := Ring.mul_inverse_cancel q (isUnit_of_isUnit_sub_inv hqdiff)
   refine ⟨?_, ?_⟩
   · rw [hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
-  · apply mul_left_cancel₀ hqdiff
-    have hb12 : (q - q⁻¹) * qIntBal q 12 = q ^ 12 - q⁻¹ ^ 12 := by
-      rw [qIntBal_def, mul_div_cancel₀ _ hqdiff]
+    linear_combination (-(q + ri q)*(q^3 + 2*q^2*ri q + q^2 + 2*q*ri q^2 + 2*q + ri q^3 + ri q^2
+        + 2*ri q + 1)) * e
+  · apply hqdiff.mul_left_cancel
+    have hb12 : (q - ri q) * qIntBal q 12 = q ^ 12 - ri q ^ 12 := by
+      rw [qIntBal_unfold]
+      linear_combination (q ^ 12 - ri q ^ 12) * Ring.mul_inverse_cancel _ hqdiff
     rw [hb1, one_mul, mul_sub, hb12, hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
+    linear_combination (-(q - ri q)*(q + ri q)*(3*q^7 + q^6*ri q^2 - 2*q^6*ri q + 4*q^6 - q^5*ri q^3
+        + 3*q^5*ri q^2 - 2*q^5*ri q + 5*q^5 + 2*q^4*ri q^4 + 8*q^4*ri q^2 - 2*q^4*ri q
+        + 7*q^4 - q^3*ri q^5 - 6*q^3*ri q^3 + 3*q^3*ri q^2 - 3*q^3*ri q + 5*q^3 + q^2*ri q^6
+        + 3*q^2*ri q^5 + 8*q^2*ri q^4 + 3*q^2*ri q^3 + 10*q^2*ri q^2 + q^2*ri q
+        + 6*q^2 - 2*q*ri q^6 - 2*q*ri q^5 - 2*q*ri q^4 - 3*q*ri q^3 + q*ri q^2 + 2*q + 3*ri q^7
+        + 4*ri q^6 + 5*ri q^5 + 7*ri q^4 + 5*ri q^3 + 6*ri q^2 + 2*ri q + 2)) * e
 
 end QuantumDimensionCharacterization
 
@@ -163,7 +178,7 @@ theorem involutive_odd_clasp_eq_sq {A : Type*} [Monoid A]
 Directly on the imported `2 × 2` representation `claspHecke21`, setting `q = 1` collapses
 the pion clasp `(3, 3)` and kaon clasp `(3, 5)` to the **identical** matrix `!![0, 1; -1, -1]`
 of trace `-1`, proving their classical trace ratio is `(-1) / (-1) = 1 ≠ 12`. -/
-theorem claspHecke21_pion_eq_kaon_at_one {K : Type*} [Field K] :
+theorem claspHecke21_pion_eq_kaon_at_one {K : Type*} [CommRing K] :
     claspHecke21 (1 : K) 3 3 = claspHecke21 (1 : K) 3 5 ∧
     (claspHecke21 (1 : K) 3 3).trace = -1 :=
   QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.claspHecke21_pion_eq_kaon_at_one_commRing
@@ -174,28 +189,98 @@ end HeckeClassicalCollapseObstruction
 
 section ChiralAndDashenIdentities
 
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+/-- **Isospin-Symmetric Gell-Mann–Oakes–Renner Quark-Ratio Equivalence** over any commutative
+ring in which `2` is a unit: `(1 + r_sd) / 2 = R₀ ↔ r_sd = 2 * R₀ - 1`. -/
+theorem gmor_isospin_quark_ratio_iffR (h2 : IsUnit (2 : K)) (r_sd R₀ : K) :
+    (1 + r_sd) * ri 2 = R₀ ↔ r_sd = 2 * R₀ - 1 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  constructor
+  · intro h; linear_combination 2 * h - (1 + r_sd) * e2
+  · intro h; linear_combination R₀ * e2 + ri 2 * h
+
+/-- **Exact Dashen Equal-EM Ratio Shift Identity** over any commutative ring, when
+`m₀_sq + dEM` is a unit. -/
+theorem dashen_equal_em_shift_identityR
+    (R₀ m₀_sq dEM : K) (hden : IsUnit (m₀_sq + dEM)) :
+    (R₀ * m₀_sq + dEM) * ri (m₀_sq + dEM) - R₀ =
+      -((R₀ - 1) * dEM) * ri (m₀_sq + dEM) := by
+  linear_combination R₀ * Ring.mul_inverse_cancel _ hden
+
+end ChiralAndDashenIdentities
+
+/-! ## The field forms of Sections 1 and 3 -/
+
+section FieldForms
+
+variable {K : Type*} [Field K]
+
+theorem qDimSym2W3_eq_div (q : K) : qDimSym2W3 q = (qIntBal q 3 * qIntBal q 4) / qIntBal q 2 := by
+  rw [qDimSym2W3, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+private theorem isUnit_sub_inv {q : K} (h : q - q⁻¹ ≠ 0) : IsUnit (q - Ring.inverse q) := by
+  rw [Ring.inverse_eq_inv']; exact h.isUnit
+
+/-- Explicit Laurent expansions of `qIntBal q n` for `n = 1, 2, 3, 4, 6` when `q ≠ 0` and `q - q⁻¹ ≠ 0`. -/
+theorem qIntBal_small_laurent (q : K)
+    (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+    qIntBal q 1 = 1 ∧
+    qIntBal q 2 = q + q⁻¹ ∧
+    qIntBal q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 ∧
+    qIntBal q 4 = q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 ∧
+    qIntBal q 6 = q ^ 5 + q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 + q⁻¹ ^ 5 := by
+  simpa only [Ring.inverse_eq_inv'] using qIntBal_small_laurentR q (isUnit_sub_inv hqdiff)
+
+/-- **Split-Bundle `F = V₂ ⊕ W₃*` Diquark/Meson Decompositions and `V₂ ⊗ Sym²_q(W₃*)` Product**:
+For any field `K` and `q : K` with `q ≠ 0`, `q - q⁻¹ ≠ 0`, and `q + q⁻¹ ≠ 0`:
+1. `dim_q(Λ²_q W₃*) + dim_q(Sym²_q W₃*) = [3]_q²`,
+2. `[2]_q [4]_q + 1 = [3]_q²` (`W₃ ⊗ W₃* = 8 ⊕ 1`),
+3. `[2]_q * dim_q(Sym²_q W₃*) = [3]_q [4]_q` and `[3]_q [4]_q = [2]_q + [4]_q + [6]_q`. -/
+theorem splitBundle_sym2_w3_tensor_v2_eq_3x4 (q : K)
+    (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) (hqsum : q + q⁻¹ ≠ 0) :
+    qDimAlt2W3 q + qDimSym2W3 q = (qIntBal q 3) ^ 2 ∧
+    qIntBal q 2 * qIntBal q 4 + 1 = (qIntBal q 3) ^ 2 ∧
+    qIntBal q 2 * qDimSym2W3 q = qIntBal q 3 * qIntBal q 4 ∧
+    qIntBal q 3 * qIntBal q 4 = qIntBal q 2 + qIntBal q 4 + qIntBal q 6 :=
+  splitBundle_sym2_w3_tensor_v2_eq_3x4R q (isUnit_sub_inv hqdiff)
+    (by rw [Ring.inverse_eq_inv']; exact hqsum.isUnit)
+
+/-- **Exact Cyclotomic Curvature-Gap Identities Across All `a · b = 12` Factorizations**:
+Over any field `K` with `q ≠ 0` and `q - q⁻¹ ≠ 0`, the gaps among `[3]_q [4]_q`, `[2]_q [6]_q`,
+and `[1]_q [12]_q` factor explicitly into products of `(q + q⁻¹ - 2)` and lower quantum integers:
+1. `[2]_q [6]_q - [3]_q [4]_q = (q + q⁻¹ - 2) * [2]_q * [3]_q * ([2]_q + [3]_q)`,
+2. `[1]_q [12]_q - [2]_q [6]_q = (q + q⁻¹ - 2) * [6]_q * ([2]_q + [3]_q) * ([3]_q + [4]_q)`. -/
+theorem twelve_factorizations_cyclotomic_gaps (q : K)
+    (_hq : q ≠ 0) (hqdiff : q - q⁻¹ ≠ 0) :
+    qIntBal q 2 * qIntBal q 6 - qIntBal q 3 * qIntBal q 4 =
+      (q + q⁻¹ - 2) * qIntBal q 2 * qIntBal q 3 * (qIntBal q 2 + qIntBal q 3) ∧
+    qIntBal q 1 * qIntBal q 12 - qIntBal q 2 * qIntBal q 6 =
+      (q + q⁻¹ - 2) * qIntBal q 6 * (qIntBal q 2 + qIntBal q 3) * (qIntBal q 3 + qIntBal q 4) := by
+  simpa only [Ring.inverse_eq_inv'] using twelve_factorizations_cyclotomic_gapsR q (isUnit_sub_inv hqdiff)
+
 /-- **Isospin-Symmetric Gell-Mann–Oakes–Renner Quark-Ratio Equivalence**:
 Over any field `K` with `2 ≠ 0`, `(1 + r_sd) / 2 = R₀ ↔ r_sd = 2 * R₀ - 1`. Specializing
 `R₀ = qIntBal q 3 * qIntBal q 4` gives `m_s / m_d = 2 * [3]_q * [4]_q - 1`. -/
-theorem gmor_isospin_quark_ratio_iff {K : Type*} [Field K]
+theorem gmor_isospin_quark_ratio_iff
     (h2 : (2 : K) ≠ 0) (r_sd R₀ : K) :
     (1 + r_sd) / 2 = R₀ ↔ r_sd = 2 * R₀ - 1 := by
-  rw [div_eq_iff h2]
-  constructor
-  · intro h; linear_combination h
-  · intro h; linear_combination h
+  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
+    gmor_isospin_quark_ratio_iffR h2.isUnit r_sd R₀
 
 /-- **Exact Dashen Equal-EM Ratio Shift Identity (`[Field K]`)**:
 Adding an equal electromagnetic mass-squared shift `dEM` to both numerator `R₀ * m₀_sq` and
 denominator `m₀_sq` (`m₀_sq + dEM ≠ 0`) shifts the ratio by `-(R₀ - 1) * dEM / (m₀_sq + dEM)`. -/
-theorem dashen_equal_em_shift_identity {K : Type*} [Field K]
+theorem dashen_equal_em_shift_identity
     (R₀ m₀_sq dEM : K) (hden : m₀_sq + dEM ≠ 0) :
     (R₀ * m₀_sq + dEM) / (m₀_sq + dEM) - R₀ =
       -((R₀ - 1) * dEM) / (m₀_sq + dEM) := by
-  field_simp [hden]
-  ring
+  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using
+    dashen_equal_em_shift_identityR R₀ m₀_sq dEM hden.isUnit
 
-end ChiralAndDashenIdentities
+end FieldForms
 
 end MesonThreeByFourCharacterization
 end QOU.EightfoldWay

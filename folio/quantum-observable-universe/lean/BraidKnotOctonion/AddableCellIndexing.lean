@@ -59,7 +59,6 @@ noncomputable def addableRowSet (μ : YoungDiagram) : Finset (ℕ × ℕ) :=
 
 theorem mem_addableRowSet {μ : YoungDiagram} (c : ℕ × ℕ) :
     c ∈ addableRowSet μ ↔ IsAddableCell μ c := by
-  classical
   rw [addableRowSet, Finset.mem_image]
   constructor
   · rintro ⟨a, ha, rfl⟩
@@ -77,7 +76,6 @@ theorem sum_addable_eq_sum_range {M : Type*} [AddCommMonoid M] (μ : YoungDiagra
     (∑ s : {s : ℕ × ℕ // IsAddableCell μ s}, G s.1)
       = ∑ a ∈ Finset.range (μ.colLen 0 + 1),
           (if IsAddableCell μ (a, μ.rowLen a) then G (a, μ.rowLen a) else 0) := by
-  classical
   rw [← Finset.sum_subtype (addableRowSet μ) mem_addableRowSet G, addableRowSet,
     Finset.sum_image (fun a _ b _ h => congrArg Prod.fst h), Finset.sum_filter]
 
@@ -104,7 +102,6 @@ theorem sum_addable_wenzlWeight (Q : F) (hQ0 : Q ≠ 0)
     (hbr : levelBracket r Q ≠ 0) (hQ1 : Q ≠ 1) (hrμ : μ.colLen 0 ≤ r) :
     (∑ s : {s : ℕ × ℕ // IsAddableCell μ s}, wenzlWeight r Q (addCellOrSelf μ s.1))
       = wenzlWeight r Q μ := by
-  classical
   rw [sum_addable_eq_sum_range μ (fun c => wenzlWeight r Q (addCellOrSelf μ c))]
   have hrange : (∑ a ∈ Finset.range (μ.colLen 0 + 1),
       (if IsAddableCell μ (a, μ.rowLen a) then
