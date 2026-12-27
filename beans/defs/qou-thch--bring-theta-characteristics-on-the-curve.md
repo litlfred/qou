@@ -27,7 +27,7 @@ Follow-up to qou-brw5, qou-hcth and qou-bh2f. Cited: `s40879-023-00706-0#corolla
 
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass.
 - [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Result, 2026-12-27
@@ -46,3 +46,5 @@ Read against sections 5.2 and 5.3 of the source: `SurfaceBringThetaOrbits.lean` 
 - `bring_theta_count` gives the totals only and rightly has no citation line. The function-field versions agree with their text.
 
 I read the statements and definitions. I did not compile the files or run the checks.
+
+2026-12-27 02:06 UTC: the owner approved the merge and the nine field entries on a card. Pull request #20344, head 522865d9f7, labelled ready-to-merge.
