@@ -2,7 +2,7 @@
 # qou-xeb1
 $schema: bean/1.0.0
 title: 'Exact symbolic error bounds across the paper'
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-12-23T13:38:26Z
@@ -26,7 +26,7 @@ Thirteen O(.) terms in closed form, three explicit two-sided bounds, the isospin
 - [x] jet-convergence-classical-limit: O(1/sqrt k) is stronger than the proved q = 1 rate it cites
 - [x] fcc-missing-bond-quadrupole-stiffness: constants in the cited expansion
 - [x] diophantine-birthday: O(log n), constants ineffective in general
-- [ ] conj:casimir-epsilon-vacuum text, once PRs 13530 and 13512 settle (Lean is in CasimirGapBounds)
+- [x] conj:casimir-epsilon-vacuum text, once PRs 13530 and 13512 settle (Lean is in CasimirGapBounds)
 
 ## State 2026-12-26 (same thread, session https://claude.ai/code/session_01Qmmkt7aMbtG5aLD7EbsJCr)
 
@@ -35,3 +35,4 @@ Left out on purpose: rem:universal-braid-branching-comparison and rem:hecke-conv
 - 2026-12-26: the Hoefsmit trace weights are corrected in PR #20168 (owner card tap 21:39:34Z), separate from the branch with the five estimates.
 - 2026-12-26: PR #20278 carries all five exact forms and retires conj:diophantine-birthday (owner taps 23:21:55Z and 23:21:47Z). Close this bean when it merges.
 - 2026-12-27: PR #20278 merged 02:49Z; the five items are ticked. The last two texts (conj:casimir-epsilon-vacuum, rem notation-collisions) are free now that #13530, #13512 and #16074 are closed; wording ready on local branch `claude/casimir-gap-exact-error`, waiting for the owner's card.
+- 2026-12-27: PR #20382 merged 04:09Z (plate mode sum and notation list; owner tap 03:01:54Z); issue #20381 closed. Nothing left in this epic.
