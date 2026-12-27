@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - mass-theory
 created_at: 2026-12-11T20:47:31Z
-updated_at: 2026-12-27T11:21:12Z
+updated_at: 2026-12-27T11:44:09Z
 parent: b9cj
 ---
 
@@ -27,3 +27,8 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 Claimed by 'Drain the exposition backlog lane' (from the 10:55Z free list).
 
 2026-12-27, result (branch claude/alpha-k-closure, waiting for the owner's card). `prop:markov-prefactor-resummation`, Lean `markov_prefactor_resummation` over commutative rings, no sorry: the Markov trace of k distinct generators is z^k on every number of strands and in every order, so on the cycle-type words alpha_k = z^k and the series is 1/(1 - z x), z = q^3/(q^2+1). The geometric closure 1/(1-x) holds only if q^3 = q^2 + 1; the symmetric dilogarithm closure never holds. With the other representative on H_3 (r_1 = sigma_1 - sigma_2, alpha_1 = 0) both fail too. So both closures are refuted. That the mass tower uses these representatives stays open in conj:alpha-k-derivation-procedure. Proposed: retire conj:alpha-k-categorical-closure to the bin.
+
+
+
+## 2026-12-27 11:44Z
+The owner approved it; it is litlfred/qou#20616.

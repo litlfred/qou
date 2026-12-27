@@ -5,24 +5,8 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-12-27T07:34:02Z
+updated_at: 2026-12-27T11:44:09Z
 parent: qou-ncxf
-targets:
-    - 'conj:topological-mass'
-    - 'prop:topological-mass-upper-bound'
-    - 'conj:hecke-mass-trace'
-    - 'conj:topological-mass-formula'
-    - 'def:three-calibration-discipline'
-    - 'conj:wigner-axiom'
-    - 'conj:three-calibration-inputs'
-    - 'conj:calibration-cohomology-alignment'
-    - 'prop:sl2-prolongation-recurrence'
-    - 'prop:electron-period-base'
-    - 'def:archimedean-condition'
-    - 'rem:three-euler-characteristics'
-    - 'prop:confined-knot-binding'
-    - 'prop:crystal-r-matrix-sub-lemma'
-    - 'conj:quantum-dilogarithm-binding-energy'
 ---
 
 Follow-ups to the split of `thm:topological-mass` into `conj:topological-mass` and `prop:topological-mass-upper-bound` (owner "Y", 2026-11-20; bean qou-27ys; PR on branch `claude/topological-mass-split-2026-11-20`).
@@ -123,3 +107,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-27 07:34Z
 qou-mfv6 refutes conj:quantum-dilogarithm-binding-energy, so dependents of this item should not rely on it. None of tm3c's own items were done.
+
+
+
+## 2026-12-27 11:44Z first part claimed
+'Drain the exposition backlog lane' claims the first part only: conj:quantum-dilogarithm, that the transient trace at a blow-up centre is Φ_q(z_i). It looks refutable, because the trace is linear in the cycle and Φ_q(z_i) is not. The other parts stay free. Note that qou-mfv6 already refutes conj:quantum-dilogarithm-binding-energy, and that Φ_q there is a Markov-trace log, not a dilogarithm.
