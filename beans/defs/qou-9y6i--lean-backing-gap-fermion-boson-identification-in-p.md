@@ -1,14 +1,13 @@
 ---
 # qou-9y6i
-$schema: bean/1.0.0
 title: 'Lean backing gap: fermion/boson identification in prop:fermion-boson-knot-link'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T04:30:00Z
+updated_at: 2026-12-27T00:51:25Z
 parent: qou-j79y
 ---
 
@@ -27,3 +26,8 @@ Lean backing gap for prop:fermion-boson-knot-link. Belongs to the Lean foundatio
 ## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
 
 No change. The topological half is on main (t2_knot_iff_odd_link_iff_even); the weight identification now lives in conj:fermion-boson-weight, an open conjecture, so per the 2026-09-06 directive this bean stays open until that conjecture closes.
+
+
+
+## 2026-12-27 00:52Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations', which is attacking conj:fermion-boson-weight.
