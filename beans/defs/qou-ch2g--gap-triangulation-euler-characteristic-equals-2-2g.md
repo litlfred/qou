@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-12-27T11:05:00Z
-updated_at: 2026-12-27T11:20:00Z
+updated_at: 2026-12-27T11:45:00Z
 parent: qou-6qbv
 ---
 
@@ -24,3 +24,5 @@ Split out of qou-0nr6 on 2026-12-27 (thread "Prove Radó triangulation in Lean";
 No axiom or class may stand in for it.
 
 2026-12-27 claimed (thread "Prove Radó triangulation in Lean"; coordinator relay of owner "keep draining"). Literature and corpus check first.
+
+2026-12-27 algebraic half: PR 20569 (issue 20568), tools/lean-rado/Rado/SimplicialHomology.lean: mod-2 chain complex, d1 o d2 = 0, eulerChar_eq_betti (#V-#E+#F = b0-b1+b2), sorry-free, standard axioms. STILL OPEN: simplicial vs singular homology comparison (Betti numbers depend only on the space). Keep open.

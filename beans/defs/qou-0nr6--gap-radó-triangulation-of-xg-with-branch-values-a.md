@@ -2,14 +2,14 @@
 # qou-0nr6
 $schema: bean/1.0.0
 title: 'GAP: Radó triangulation of X/G with branch values as vertices (yslf step 1)'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:08Z
-updated_at: 2026-12-27T11:05:00Z
+updated_at: 2026-12-27T11:45:00Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -42,3 +42,5 @@ Extension beyond this bean (topological surfaces, no complex structure). Literat
 PR #20552: `Triangulation.exists_vertices` (any finite set of points made vertices, by stellar subdivision; finiteness kept), `exists_triangulation_vertices`, `exists_finite_triangulation_vertices`, and `exists_finiteTriangulation_hasVertices`, the exact field of qou's `BranchTriangulable` class (PR #20427), for compact connected Riemann surfaces. Axioms propext / Classical.choice / Quot.sound.
 
 Item 2 (Euler characteristic = 2 - 2g) is split to qou-ch2g. When #20552 merges, this bean's scope is complete; it stays open until then. The topological extension is not in this bean's scope (literature note above).
+
+2026-12-27 PR 20552 merged 11:05Z (given points as vertices). Radó for Riemann surfaces is complete in tools/lean-rado (compact 19785, non-compact 20048, prescribed vertices 20552). The 2 - 2g item lives in qou-ch2g; topological surfaces without complex structure are not needed downstream (backup route). Completed.
