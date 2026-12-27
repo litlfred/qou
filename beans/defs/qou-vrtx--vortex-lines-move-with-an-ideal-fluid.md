@@ -1,5 +1,5 @@
 ---
-# qou-hlkv
+# qou-vrtx
 title: "Vortex lines move with an ideal barotropic fluid: Cauchy, Helmholtz and Kelvin, from the Euler equation"
 status: in-progress
 type: task
@@ -7,8 +7,8 @@ priority: normal
 tags:
     - cited-result
     - stabilization
-created_at: 2026-12-27T14:10:00Z
-updated_at: 2026-12-27T14:10:00Z
+created_at: 2026-12-27T12:40:00Z
+updated_at: 2026-12-27T12:40:00Z
 parent: qou-5vkl
 targets:
     - 'conj:helicity-conservation'
