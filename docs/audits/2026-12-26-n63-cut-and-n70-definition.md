@@ -34,7 +34,9 @@ Lean: `QOU/PreTranscription/T2LatticeWeightCut.lean`, block `thm:lattice-weight-
 
 The [Bring resolvent](../../folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.md) is a definition. No residue on Bring's surface is claimed. Lean: `T2BringResolventResidue`: `any_value_is_residue` (any ring element is a residue) and `no_finite_pole_set` (one differential with finitely many poles cannot give the formula for every torus knot). The results proved for the formula stay in the row.
 
-What this leaves chosen: the colour-tube weight of the proton-neutron averaging is the value at n = 10. It is a chosen weight, not derived.
+The text used to name the value at n = 10 as the colour-tube weight of the proton-neutron averaging. That is corrected (owner tap 2026-12-27). Over a commutative ring, one weight F for all nine quark pairs has average F; F = 1 only when h = 0, and F is unchanged under q -> 1/q only when h(q^n + q^-n) = 0. For q > 1 in an ordered ring neither holds, for any n. The binding code never used F: `pn_interface_offset` in `tools/pyhecke/python/pyhecke/constants.py` uses the coefficient 1/2 - delta/4. Lean: `resolvent_not_average_weight`, `pn_averaging_split_bar_iff`.
+
+What this leaves chosen: the coefficient 1/2 - delta/4. It is unchanged under q -> 1/q only when delta h^2 = 0, and whether it must be unchanged is itself an assumption.
 
 ## Literature
 

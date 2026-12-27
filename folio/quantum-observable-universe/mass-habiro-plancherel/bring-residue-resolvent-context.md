@@ -8,4 +8,4 @@ The [Bring resolvent](#def:bring-resolvent) $F_n(q) = 1/(1 - h_q\,q^n)$ is a def
 
 **What is open.** No differential on Bring's surface with $F_n$ as a residue is constructed. One differential cannot serve every torus knot: a finite set of poles carries only finitely many values, while the values $F_{k(p-1)}$ for coprime $p, k \ge 2$ are pairwise different for different exponents whenever $h_q(q^a - q^b) = 0$ only for $a = b$.
 
-**Use.** The Bring colour-tube weight $1/(1 - h_q\,q^{10})$ of the [p-n averaging](#prop:pn-averaging-uniqueness) is $F_{10}$, as a chosen weight. The meson ratio $m_K^2/m_\pi^2 = [3]_q\,[4]_q$ of the [meson color-tube remark](#rem:meson-color-tube-uniqueness) does not contain $F_n$.
+**Use.** The resolvent [is not a normalised colour weight](#prop:bring-resolvent-not-average-weight) for $q > 1$, for any $n$, and does not enter the [p-n averaging](#prop:pn-averaging-uniqueness). The meson ratio $m_K^2/m_\pi^2 = [3]_q\,[4]_q$ of the [meson color-tube remark](#rem:meson-color-tube-uniqueness) does not contain $F_n$.
