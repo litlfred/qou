@@ -1,7 +1,7 @@
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Averages and double sums along the orbits of maps
@@ -30,6 +30,9 @@ lemma orbitSum_eq (φ ψ : Ω → Ω) (Λ : Ω → ℝ) {T : ℝ × ℝ} (h1 : 1
   have a1 : (⌊T.1⌋₊ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.floor_pos.2 h1).ne'
   have a2 : (⌊T.2⌋₊ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.floor_pos.2 h2).ne'
   simp only [orbitSum, bav, ← Finset.mul_sum]
-  field_simp
+  generalize ∑ i ∈ Finset.range ⌊T.1⌋₊, ∑ j ∈ Finset.range ⌊T.2⌋₊, Λ (ψ^[j] (φ^[i] x)) = S
+  have i1 := mul_inv_cancel₀ a1
+  have i2 := mul_inv_cancel₀ a2
+  linear_combination -(S * (⌊T.2⌋₊ * (⌊T.2⌋₊ : ℝ)⁻¹)) * i1 - S * i2
 
 end MathlibExt.KhesinClosed

@@ -4,7 +4,6 @@ import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Order.Interval.Set.UnorderedInterval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.ENat.Basic
@@ -94,7 +93,10 @@ lemma angle_upper {K c d σ N e : ℝ} (hc : 0 < c) (hd : 0 < d) (hK : 0 ≤ K)
   calc N / e ^ 2 ≤ (2 * K * d + 4 * K ^ 2 * σ ^ 2) / ((2 * d + c * |σ|) / 4) ^ 2 :=
         div_le_div₀ (by positivity) hN (by positivity) h2
     _ = (16 * K / c) * (2 * d * c / (2 * d + c * |σ|) ^ 2) +
-          64 * K ^ 2 * (σ ^ 2 / (2 * d + c * |σ|) ^ 2) := by field_simp; ring
+          64 * K ^ 2 * (σ ^ 2 / (2 * d + c * |σ|) ^ 2) := by
+        have hi := mul_inv_cancel₀ hc.ne'
+        generalize 2 * d + c * |σ| = u
+        linear_combination -(32 * K * d * u⁻¹ ^ 2) * hi
     _ ≤ _ := by
         have h3 : σ ^ 2 / (2 * d + c * |σ|) ^ 2 ≤ (c ^ 2)⁻¹ := by
           rw [div_le_iff₀ (by positivity), inv_mul_eq_div, le_div_iff₀ (by positivity),
@@ -226,10 +228,13 @@ lemma slope_spec {c K : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) (hK : 1 ≤ K) : 1 ≤
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
   refine ⟨?_, ?_, ?_, ?_, h5, ?_⟩
   · rw [slope, le_div_iff₀ hc]; linarith
-  · have : c ^ 2 * slope c K ^ 2 = 9 * K ^ 2 := by rw [slope]; field_simp; norm_num
+  · have : c ^ 2 * slope c K ^ 2 = 9 * K ^ 2 := by
+      rw [slope]; linear_combination 9 * K ^ 2 * (c * c⁻¹ + 1) * mul_inv_cancel₀ hc.ne'
     rw [this]; nlinarith [sq_nonneg K]
   · have : 2 * (shortTime c K * (3 * K) * slope c K) = 1 := by
-      rw [slope, shortTime]; field_simp; norm_num
+      rw [slope, shortTime]
+      linear_combination (K * K⁻¹) ^ 2 * mul_inv_cancel₀ hc.ne' +
+        (K * K⁻¹ + 1) * mul_inv_cancel₀ hK0.ne'
     exact this.le
   · rw [shortTime]; positivity
   · rw [shortTime, mul_div_assoc', div_le_one (by positivity)]
