@@ -7,7 +7,7 @@ type: task
 parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-19T15:37:46Z
+updated_at: 2026-12-27T11:00:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -70,3 +70,6 @@ Preregistered, scope (a): 0.675 of the light-band +28.8 % is already in producti
 
 ## 2026-12-19 route average derived (PR 15928 b3760cbf40, computations/probes/route_average_center/)
 The strand-route average is the q = 1 case of the centre expectation E_Z of the cell algebra (exact to 4e-62); E_Z is lift-free, so the lift question is closed. E_Z cells: 4He 8.5036 bonds 25.11 MeV (-11.2 %), 6Li 10.1989 bonds 30.12 MeV (-5.9 %). P2 (between lifts) missed for 6Li by 0.003. Lean RouteAverageCentre (TL3 JW). Open: light-nucleus level, triangle overshoot in the bulk. Do not close.
+
+## 2026-12-27 — re-measured on current production (thread "Close the binding-energy accuracy gap", bean qou-k0za)
+²⁰⁸Pb from `computations/probes/heavy_overbinding_macroscopic/binding-mass-residuals.csv`: vol 3070.09, surf −559.11, sym −190.58, shell +16.33, pair +0.71, so the strong part is **2337.4 MeV**. Coulomb −674.39; B_pred 1663.06 against AME 1636.43 (**+26.6 overbound**). Against this bean's comparison figure (Coulomb ≈ 868, a textbook value for comparison only, never wired), the strong part needs about 2504, so it is short by about **167 MeV, not 735**. The gap has shrunk about 4.4×, and it now shows as the Coulomb/bulk cancellation of heavy_overbinding T8–T9 (production Coulomb about 14 % weak, a bulk underbinding of about 0.43 MeV per nucleon). The title's numbers are stale. The open object is unchanged: a derived bulk and surface pair (bulk_coefficients_derived §18, a_vol∞ 2.1 % weak, a_surf^W 4.8 % low). The routes closed in qou-k0za (2026-12-26/27) apply here too.
