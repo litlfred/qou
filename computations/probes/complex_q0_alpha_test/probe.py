@@ -68,6 +68,9 @@ def g(x, y):
 
 
 # The box: centred on the earlier run's q_c, half-widths r.
+# reference-literal-intentional: X0 is Re(q_c), the real part of the complex
+# point this probe certifies, not q0. It sits 1e-7 from q0 by construction, so
+# the audit reads it as a divergent q0; routing it to Q_MP would move the box.
 X0, Y0 = Fraction('1.1099784885775101918162658580993237620911422619654'), \
     Fraction('0.00014637880511407027364249269132928527625431659613041')
 r = Fraction(1, 10**35)
