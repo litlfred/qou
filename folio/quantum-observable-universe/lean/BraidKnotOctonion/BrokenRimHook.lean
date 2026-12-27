@@ -26,7 +26,7 @@ polynomials in `a, b, x` over the integers, where `a − b` and the Vandermonde 
 
 -- Ref: [halverson1995] T. Halverson, *A q-rational Murnaghan–Nakayama rule*, J. Combin. Theory Ser. A
 -- 71 (1995), 1–18, Theorem 3.3.
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991).
 -/
 

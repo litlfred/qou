@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Lie.Weights.RootSystem
+import MathlibExt.CartanCriterion
 
 /-!
 # Roots of a rank-one Lie algebra
@@ -11,6 +12,8 @@ one), and `H` a splitting Cartan subalgebra of dimension one. Then the non-zero 
 * `eq_or_eq_neg_of_finrank_eq_one`: two non-zero roots are equal or opposite.
 * `exists_root_of_finrank_eq_one`: a non-zero root exists.
 * `roots_eq_pair_of_finrank_eq_one`: the non-zero roots are `{α, -α}`, with `α ≠ -α`.
+* `roots_eq_pair_of_isSemisimple`: the same for a semisimple Lie algebra, through Cartan's
+  criterion (`LieAlgebra.CartanCriterion.isKilling_of_isSemisimple`).
 
 This is the Lie-algebra half of "rank one means one fundamental weight": the root system
 (`LieAlgebra.IsKilling.rootSystem`) is `A₁`.
@@ -79,3 +82,21 @@ theorem roots_eq_pair_of_finrank_eq_one (hH : finrank K H = 1) :
   simpa using (mul_eq_zero.mp h2).resolve_left two_ne_zero
 
 end LieAlgebra.IsKilling
+
+namespace LieAlgebra
+
+/-- **A semisimple Lie algebra of rank one in characteristic zero has roots `±α`**, for any
+splitting Cartan subalgebra of dimension one. -/
+theorem roots_eq_pair_of_isSemisimple {K L : Type*} [Field K] [CharZero K] [LieRing L]
+    [LieAlgebra K L] [FiniteDimensional K L] [IsSemisimple K L] {H : LieSubalgebra K L}
+    [H.IsCartanSubalgebra] [IsTriangularizable K H L] (hH : finrank K H = 1) :
+    ∃ α : Weight K H L, α.IsNonZero ∧ ∀ β : Weight K H L, β.IsNonZero →
+      (β : H → K) = α ∨ (β : H → K) = -(α : H → K) := by
+  haveI := CartanCriterion.isKilling_of_isSemisimple K L
+  obtain ⟨α, hα, -, h⟩ := IsKilling.roots_eq_pair_of_finrank_eq_one hH
+  refine ⟨α, hα, fun β hβ => ?_⟩
+  rcases h β hβ with rfl | rfl
+  · exact .inl rfl
+  · exact .inr rfl
+
+end LieAlgebra
