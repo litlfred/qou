@@ -84,7 +84,7 @@ parameters beyond `(Cal_e, Cal_q, Cal_pi)` (`selected = "none"`):
      opposite-bit sign-inversion refutation witness.
 
 -- Ref: [birman1974] Ch. 1-3
--- Ref: [rolfsen1976] Ch. 3 (Borromean rings 6^3_2)
+-- Ref: [rolfsen] Ch. 3 (Borromean rings 6^3_2)
 -- Ref: [kassel-turaev2008] Ch. 1, 3 (Artin B_3, reduced Burau & SL_2(Z) representation)
 -- Ref: [jones1987] (Hecke Markov trace & bar involution)
 -/
