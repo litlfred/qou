@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.Ring.GeomSum
 import MathlibExt.ColourCubicHomogeneous
+import MathlibExt.QStep
 
 /-!
 # Homogeneous-coordinate lemmas
@@ -20,11 +21,13 @@ affine chart, restated in homogeneous coordinates where the chart bookkeeping
    (`rem:affine-chart-origin-of-i-and-q`). The ordering is the content:
    `chart_glue_trivial` shows `(y x⁻¹)(x y⁻¹) = 1` in any group, so the glue
    coefficient is fixed by the homogeneous relation, not by the affine charts.
-4. `qIntHom` — the binary form `h_{n-1}(z,w)`; symmetry, homogeneity, and the
+4. `qIntSym` — the binary form `h_{n-1}(z,w)`; symmetry, homogeneity, and the
    telescoping identity, with no `q ≠ 0` hypotheses.
 -/
 
 namespace HomogeneousCoordinates
+
+open QStep (qIntSym)
 
 section Bring
 variable {R : Type*} [CommRing R]
@@ -154,23 +157,14 @@ end QuantumPlane
 section QInt
 variable {R : Type*} [CommRing R]
 
-/-- The binary form `h_{n-1}(z,w) = ∑_{i<n} zⁱ w^{n-1-i}`. -/
-def qIntHom (z w : R) (n : ℕ) : R :=
-  ∑ i ∈ Finset.range n, z ^ i * w ^ (n - 1 - i)
-
 /-- Bar symmetry is the swap of the two homogeneous coordinates. -/
-theorem qIntHom_symm (z w : R) (n : ℕ) : qIntHom z w n = qIntHom w z n := by
-  unfold qIntHom
-  rw [← Finset.sum_range_reflect]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi := Finset.mem_range.mp hi
-  rw [mul_comm]
-  congr 2; omega
+theorem qIntHom_symm (z w : R) (n : ℕ) : qIntSym z w n = qIntSym w z n := by
+  rw [← QStep.qIntSym_swap]
 
 /-- Homogeneity of degree `n - 1`. -/
 theorem qIntHom_smul (c z w : R) (n : ℕ) :
-    qIntHom (c * z) (c * w) n = c ^ (n - 1) * qIntHom z w n := by
-  unfold qIntHom
+    qIntSym (c * z) (c * w) n = c ^ (n - 1) * qIntSym z w n := by
+  unfold qIntSym
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi := Finset.mem_range.mp hi
@@ -179,19 +173,18 @@ theorem qIntHom_smul (c z w : R) (n : ℕ) :
 
 /-- Telescoping: `(z − w) · h_{n-1}(z,w) = zⁿ − wⁿ`. -/
 theorem sub_mul_qIntHom (z w : R) (n : ℕ) :
-    (z - w) * qIntHom z w n = z ^ n - w ^ n := by
-  unfold qIntHom
-  rw [← Commute.geom_sum₂_mul (Commute.all z w) n, mul_comm]
+    (z - w) * qIntSym z w n = z ^ n - w ^ n := by
+  rw [mul_comm]; exact QStep.qIntSym_mul_stepTwo z w n
 
 /-- The geometric convention is the chart `w = 1`. -/
 theorem qIntHom_one (Q : R) (n : ℕ) :
-    qIntHom Q 1 n = ∑ i ∈ Finset.range n, Q ^ i := by
-  simp [qIntHom]
+    qIntSym Q 1 n = ∑ i ∈ Finset.range n, Q ^ i := by
+  simp [qIntSym]
 
 /-- The balanced-to-geometric twist, for every `n`, from homogeneity alone:
 `h(q, q⁻¹) = q⁻¹^(n-1) · h(q², 1)` for a unit `q`. -/
 theorem qIntHom_twist (q : Rˣ) (n : ℕ) :
-    qIntHom (q : R) (↑q⁻¹) n = (↑q⁻¹ : R) ^ (n - 1) * qIntHom ((q : R) ^ 2) 1 n := by
+    qIntSym (q : R) (↑q⁻¹) n = (↑q⁻¹ : R) ^ (n - 1) * qIntSym ((q : R) ^ 2) 1 n := by
   rw [← qIntHom_smul]
   congr 1
   · rw [sq, ← mul_assoc, Units.inv_mul, one_mul]

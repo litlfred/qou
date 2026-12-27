@@ -11,6 +11,6 @@ From ten strands on non-trivial ones exist, and from thirty strands on there are
 - *Pseudo-Anosov in the image.* Its centraliser is $\mathbb{Z}^2$ \cite{gonzalez-meneses-wiest2004}, which leaves no room for a non-abelian $G$. The abelian case is ruled out for $n \le 9$ because $H_1(\mathcal{B};\mathbb{Q})$ restricted to $A_5$ is twice the four-dimensional irreducible representation, which needs an orbit of at least five tubes of at least two strands each.
 - *Reducible image.* The normaliser permutes the outermost tubes. For $n \le 9$ there are at most four of them, and the triangle group $\Delta(2,5,5)$ has no non-trivial homomorphism to a group of order prime to $5$, such as $S_4$. So every $b_\delta$ can be chosen to fix each tube. Collapsing the tubes \cite{paris-rolfsen2000} and restricting to each tube gives equivariant homomorphisms to smaller braid groups, and induction on $n$ finishes.
 
-The braid-group facts in this argument are taken from the literature. Only the group-theoretic steps are formalised.
+The braid-group facts in this argument are taken from the literature.
 
 If (b) has a negative answer, the least $n$ admitting an $A_5$-equivariant homomorphism with non-commutative image is $30$, three strands for each pair of the five points on which $A_5$ acts.

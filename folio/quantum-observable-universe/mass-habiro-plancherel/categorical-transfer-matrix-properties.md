@@ -35,7 +35,7 @@ $$
 The ordering matches the constituent list of
 $\mathfrak{H} = [K_1, \ldots, K_n]$; identical knot types occupy
 distinct points on $\mathcal{S}_p$.  The constraint $z_i \neq z_j$
-is the source of OPE singularities $(z_i - z_j)^{-k}$ — it is
+is the source of OPE singularities $(z_i - z_j)^{-k}$, and it is
 what distinguishes two copies of the same knot within a single
 fibre.
 
@@ -43,7 +43,7 @@ These insertion points are **not free** after the first crossing:
 the link $\mathcal{L}$ encoding the internal entanglement
 imposes algebraic relations among them.  Concretely, each
 Hopf link between $K_i$ and $K_j$ constrains the pair
-$(z_i, z_j)$ via the OPE singularity --- the Hecke relation
+$(z_i, z_j)$ via the OPE singularity: the Hecke relation
 $(T - q)(T + q^{-1}) = 0$ evaluated at the collision
 $z_i \to z_j$.
 
@@ -72,7 +72,7 @@ the two sources of structure in the Reeb flow:
    $I_k \subset \mathcal{O}(\mathrm{Conf}_n(\mathcal{S}_p))$.  The
    ideals are nested: $I_1 \subset I_2 \subset \cdots \subset I_m$,
    so relations from earlier crossings are **never forgotten**.
-   The quotient $\mathcal{O}_n / I_k$ shrinks monotonically --- the
+   The quotient $\mathcal{O}_n / I_k$ shrinks monotonically: the
    insertion points become more constrained with each interaction.
 
 The two directions are complementary: jet prolongation **opens** new
@@ -102,7 +102,7 @@ A braiding operation on $\mathfrak{H}$ can be described at two levels:
 **Categorification.**
 Under the Brundan–Kleshchev isomorphism
 \cite{brundankleshchev2009}, the diagonalisation of $T$ via the
-Gröbner–Shirshov filtration $J^\bullet(q)$ structurally categorifies
+Gröbner–Shirshov filtration $J^\bullet(q)$ categorifies
 to the identification of a **Lusztig canonical-basis vector** in the
 KLR module category $\mathcal{K}_n$
 ([the crystal of simple modules](#prop:hecke-simple-modules-restricted)): the

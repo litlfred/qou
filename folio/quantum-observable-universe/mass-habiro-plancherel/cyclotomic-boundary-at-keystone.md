@@ -30,8 +30,8 @@ body order $n=6$ that is *neither* a calibration *nor* the quintic order.
 A000085; the Frobenius–Schur identity, proved for all $n$ by RSK:
 involutions $\leftrightarrow$ SYT). So $S(n)$ is the $q$-deformed involution
 number — a Rogers–Szegő / $q$-Hermite moment — and the recurrence above is
-the $q$-lift of $I(n)=I(n-1)+(n-1)I(n-2)$, with $D(n)$ its deviation. Prior
-analysis of this $q$-involution kernel establishes the tail's structure: a
+the $q$-lift of $I(n)=I(n-1)+(n-1)I(n-2)$, with $D(n)$ its deviation. Analysis
+of this $q$-involution kernel gives the tail's structure: a
 $(q-1)^2$ double root times a bar-even cofactor that is cyclotomic through
 $n=5$ and acquires a genuine non-cyclotomic, **non-$q$-holonomic** factor
 from $n=6$ — the same non-holonomicity that obstructs any fixed-order closed
@@ -113,8 +113,8 @@ $(p, a)$ with $\varphi(m) > \deg P_n$ per $n$ refutes the factorisation (for exa
 $p = 47$, $a = 28$, $m = 23$, $\varphi(23) = 22 > 14$). This uses no analysis and no
 discriminant. The polynomials $P_2, \dots, P_9$ follow directly from the hook-length expansion above, and
 $P_{10}, \dots, P_{20}$ are evaluated explicitly by exact integer arithmetic.
-The earlier $n = 6$ route (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
-= -44208 < 0$) remains proved.
+A second route for $n = 6$ (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
+= -44208 < 0$) is also proved.
 
 **Two infinite families.** Write $n = T_j + r$ with
 $T_j = j(j+1)/2$ and $1 \le r \le j+1$.

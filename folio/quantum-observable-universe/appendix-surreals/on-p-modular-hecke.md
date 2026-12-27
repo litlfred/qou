@@ -118,8 +118,7 @@ Hecke algebra near roots of unity. Specifically:
 
 In QOU specifically, the **golden-ratio point** at
 $q_{\mathrm{gold}} = 1/\varphi^2$
-([golden-ratio degeneration](#rem:golden-ratio-degeneration), if
-present) is the $p = 5$ case: the Descartes elliptic curve reaches
+([golden-ratio degeneration](#rem:golden-ratio-degeneration)) is the $p = 5$ case: the Descartes elliptic curve reaches
 $j = 1728$ there (it stays smooth), and Hecke fusion becomes 5-ary.
 
 **Implications for QOU**
@@ -188,6 +187,5 @@ require $p$-ary fusion data not captured by nim-arithmetic,
 suggesting a different combinatorial replacement is needed.
 
 **Provability assessment**: Layer 1 already established. Layer 2
-for $p = 2, n = 3$ is feasible by hand — a matter of weeks.
-General Layer 2 requires Kazhdan–Lusztig cell theory, a
-substantial multi-year project.
+for $p = 2, n = 3$ is feasible by hand.
+General Layer 2 requires Kazhdan–Lusztig cell theory.

@@ -13,6 +13,7 @@ sys.path.insert(0, str(HERE.parent / "bulk_volume_term"))
 import bulk_volume as V  # noqa: E402
 import mpmath as mp  # noqa: E402
 import surface_exact as S  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 W = V.weights()
 BULK = (2 * W["like"] + 4 * W["pair"]) / W["n2"] + (8 * W["face"] + 2 * W["tet"] + 6 * W["hinge"] + W["oct"]) / 4
@@ -183,7 +184,7 @@ def main():
         if w_ not in tab or r < tab[w_][1]:
             tab[w_] = (A, r, q)
     out["best_integer_shapes"] = [[A, s(r, 6), list(q)] for A, r, q in tab.values()]
-    print(json.dumps({k: x for k, x in out.items() if k != "cuts"}, indent=1))
+    print(json.dumps({k: x for k, x in out.items() if k != "cuts"}, indent=1, default=_mpf_strict_json_default))
     (HERE / "edge.out.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
 
 

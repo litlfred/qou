@@ -46,6 +46,7 @@ import certify_c3_lower as C3L  # noqa: E402
 import energy_small as ES  # noqa: E402
 import gap_small as GS  # noqa: E402
 from certify_c5_expect import sqrt_up  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 MU = C3.MU
 LIMIT = MU / 2
@@ -160,8 +161,8 @@ def _write_witness(rows, wp, wq):
                           {"name": "W_perp_R2_below_mu_over_2", "passed": wq <= LIMIT}]}
     out["allPassed"] = ok
     WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: exact rational H2+ H_pos bound on 0 < R <= 3/5 in atomic units"), indent=1) + "\n")
-    print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "allPassed")}))
+        reason="reads no value of q0: exact rational H2+ H_pos bound on 0 < R <= 3/5 in atomic units"), indent=1, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps({k: out[k] for k in ("W_par_max", "W_perp_R2_max", "allPassed")}, default=_mpf_strict_json_default))
     return ok
 
 
@@ -180,7 +181,7 @@ if __name__ == "__main__":
             row, wp, wq = _eval_cell((gw["cells"][idx], c2))
             cache[str(idx)] = {"row": row, "wp": f"{wp.numerator}/{wp.denominator}",
                                "wq": f"{wq.numerator}/{wq.denominator}"}
-            cache_path.write_text(json.dumps(cache, indent=1) + "\n")
+            cache_path.write_text(json.dumps(cache, indent=1, default=_mpf_strict_json_default) + "\n")
         print(f"chunk {start}..{min(end, len(gw['cells']))} done")
         sys.exit(0)
     elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":

@@ -12,9 +12,8 @@ $y_\lambda = s_{\lambda, r}(Q) / \sum_\mu d_\mu s_{\mu, r}(Q)$ with
 $Q = q^2$ and $r = 2$ ($X = Q^2 = q^4$), in
 $O(p(n) \cdot \max\text{hooks})$ time.  The recipe is detailed in
 [the partition-to-$y_\lambda(q)$ rational recipe](#prop:y-lambda-recipe-from-partition).
-The 4-step linear-system algorithm below remains valid as an
-alternative derivation, and was historically the first method used in
-this paper.*
+The 4-step linear-system algorithm below is an alternative
+derivation.*
 
 **Algorithm (per-$n$ $y_\lambda$ extraction).**
 
@@ -159,5 +158,3 @@ representatives $r_k \in H_n(R, q)$, then (ii) computing the
 Markov pairing $\langle \mathrm{tr}_M, r_k \rangle$ via the
 witnessed $y_\lambda$.  Step (i) is the open work; step (ii) is
 mechanical once (i) is fixed.*
-
-Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the :refterm[Quantum Observable Universe]{#quantum-observable-universe}.

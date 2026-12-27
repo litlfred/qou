@@ -48,8 +48,8 @@ exact, because the trace is a finite sum over the Wedderburn
 blocks, so no higher analytic content (asymptotic at roots of unity, volume conjecture,
 Reeb-density integral on the cover, etc.) is needed. $\nu_{\mathrm{SDP}} \in \mathbb{Z}_{>0}$
 is read off as the multiplicity of $T_w$'s SDP solution in the
-Wedderburn decomposition (renamed from $\rho$ to
-disambiguate from the categorical density $\rho_K$ of
+Wedderburn decomposition (written $\nu_{\mathrm{SDP}}$ to
+distinguish it from the categorical density $\rho_K$ of
 [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../knots-particles-confinement/atomic-mass-gb-nf.md) and the Hoefsmit
 irrep $\rho_\lambda$).
 
