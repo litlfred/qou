@@ -82,3 +82,5 @@ and their compatibility with the gluing data) and `torsors_isGerbe` (stack, loca
 via the trivial torsor lifted by `Torsor.uliftT`, locally connected). Sorry-free; axioms
 propext, Classical.choice, Quot.sound. KG check PASS. Remaining: strangler rerun result,
 then merge on the owner's tap via the merge steward. Bean stays in-progress until merge.
+
+- 2026-12-27: PR #19790 merged (FibredGerbe: torsors form a fibred groupoid and a prestack; descent started). Descent and the full stack remain open; bean stays open.
