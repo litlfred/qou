@@ -32,7 +32,8 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `x + x⁻¹ ≥ 2` for every positive `x` in any strict linear ordered field. -/
 theorem two_le_add_inv {x : K} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
-  have h : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by field_simp; ring
+  have h : x + x⁻¹ - 2 = (x - 1) ^ 2 / x := by
+    rw [div_eq_mul_inv]; linear_combination (2 - x) * mul_inv_cancel₀ hx.ne'
   have h3 : 0 ≤ x + x⁻¹ - 2 := by
     rw [h]; exact div_nonneg (sq_nonneg _) hx.le
   linarith

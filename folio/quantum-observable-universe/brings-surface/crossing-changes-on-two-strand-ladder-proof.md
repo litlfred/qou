@@ -1,0 +1,3 @@
+*Item 1.* Both words begin with $\sigma_0\sigma_0$ when $g \geq 1$. Changing the second letter gives $\sigma_0\sigma_0^{-1}$, which cancels, so one step takes $\beta_g$ to $\beta_{g-1}$ and $\kappa_g$ to $\kappa_{g-1}$. Repeating this $g$ times gives the chain, and since steps can be reversed it also runs upwards.
+
+*Item 2.* Let $E(w)$ be the exponent sum of $\sigma_0$ in a word $w$. Inserting or deleting a cancelling pair does not change $E$. Replacing a letter by its inverse changes $E$ by $\pm 2$ if the letter is $\sigma_0^{\pm1}$ and not at all otherwise. So each step changes $E$ by at most $2$. As $E(\beta_g) = 2g$ and $E(\beta_0) = 0$, at least $g$ steps are needed. For the closure of $\beta_g$ the number $E/2$ is the linking number of its two components.

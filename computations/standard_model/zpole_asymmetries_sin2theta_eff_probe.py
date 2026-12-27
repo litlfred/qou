@@ -50,6 +50,13 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 105
 OUT_DPS = 85
 FLINT_DPS = 110
@@ -208,7 +215,7 @@ def main() -> None:
         q3 = _qbal_arb(3, q0)
 
         m_p = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_p_GeV"])
-        M_Z = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
+        M_Z = flint.arb(_QOU_MZ_STR)
         f22_w = json.loads((HERE / "qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text())["data"]
         alpha_MZ = flint.arb(1) / flint.arb(f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["alpha_inv_MZ_QOU"])
         da_had5 = flint.arb(f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"])

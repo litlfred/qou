@@ -51,6 +51,7 @@ sys.path[:0] = [str(_HERE), str(_HERE / "probes"), str(_HERE / "substrate")]
 import _path_bridge  # noqa: E402,F401
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 DPS = 60
 SOURCE = "phi-nuc-exact-dp"
@@ -162,7 +163,7 @@ def rebuild() -> dict:
         new[key] = {"A": Z + N, "N": N, "Z": Z, "ordering": o,
                     "source": SOURCE, "tied": tied}
     with open(CACHE_FILE, "w") as fh:
-        json.dump(new, fh, indent=2, sort_keys=True)
+        json.dump(new, fh, indent=2, sort_keys=True, default=_mpf_strict_json_default)
         fh.write("\n")
     print(f"rebuild: {len(new)} entries, {moved} orderings changed")
     return new

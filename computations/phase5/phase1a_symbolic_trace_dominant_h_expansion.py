@@ -260,7 +260,7 @@ def main():
 
     # Reading-A comparison
     reading_a_c2 = mp.mpf("-0.91628187612727")
-    minus_G = mp.mpf("-0.915965594177219")
+    minus_G = -mp.catalan  # Catalan's constant G, exact to the working precision
     family_a_c2 = mp.mpf("0.75")
     print(f"  c₂ implied (Reading-A): {mp.nstr(reading_a_c2, 15)}")
     print(f"  −G (Catalan):           {mp.nstr(minus_G, 15)}")
@@ -296,7 +296,7 @@ def main():
     w.add_data("h2_coefficient_sum", str(mp.nstr(total_h2, 20)))
     w.add_data("comparison", {
         "reading_a_implied_c2": "-0.91628187612727",
-        "catalan_minus_G": "-0.915965594177219",
+        "catalan_minus_G": mp.nstr(minus_G, 15),
         "family_a_c2": "0.75",
         "sum_5_dominant_c2": str(mp.nstr(total_h2, 20)),
     })

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "migdal1975",
+  "type": "article-journal",
+  "title": "Recursion equations in gauge field theories",
+  "author": [
+    {
+      "family": "Migdal",
+      "given": "Alexander A."
+    }
+  ],
+  "container-title": "Soviet Physics JETP",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "volume": "42",
+  "page": "413-418",
+  "URL": "https://ncatlab.org/nlab/files/Migdal-RecursionInGauge.pdf"
+}

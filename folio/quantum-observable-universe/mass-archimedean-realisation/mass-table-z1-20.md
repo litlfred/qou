@@ -27,16 +27,16 @@ formula above at the proton-pin $q_{0}$ with zero fitted parameters: the
 three coefficients are fixed by $m_{e}$, Catalan's constant and $q_{0}$
 through the formula's own definitions.
 
-**Two-row Markov parameter, and what it costs**
+**Two-row Markov parameter**
 
 The table above is evaluated at the canonical two-row Markov parameter
 $z = q^{3}/(q^{2}+1)$, which is fixed structurally by Temperley–Lieb factorisation rather than fitted to composite nuclear masses.
 
 **Agreement with AME2020.** Across $Z = 1..20$, the mean relative discrepancy
 $\lvert\Delta\rvert/\mathfrak{m}$ is $0.1827\%$ and
-the maximum is $0.3214\%$ (compared with $0.1787\%$ mean before replacing legacy recorded nucleon base masses with CODATA 2022 \cite{codata2022} values, and $0.0746\%$ mean / $0.1909\%$ maximum on an earlier baseline evaluated at the half-argument weight $\sqrt{q}/(q+1)$). Replacing the legacy recorded nucleon base masses with the exact CODATA values makes agreement slightly **worse** ($0.1787\% \to 0.1827\%$), indicating that the earlier input offset had absorbed a small part of the residual.
+the maximum is $0.3214\%$, with CODATA 2022 \cite{codata2022} nucleon base masses.
 
-**What is derived, and what is not**
+**Derived and underived parts**
 
 The invariants $\Phi_{2}$ and $\Phi_{3}$ are derived directly from the strand content and the per-crossing
 values,

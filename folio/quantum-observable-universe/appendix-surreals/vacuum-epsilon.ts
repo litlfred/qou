@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:vacuum-epsilon",
   title:
-    "Infinitesimal vacuum: $\\mathrm{Geom}(\\bigcirc) = \\varepsilon$",
+    "Infinitesimal vacuum: $E(\\bigcirc) = \\varepsilon$",
   lean: { ref: "qou:QOU.AppendixSurreals.VacuumEpsilon'", validation: "stub" },
   tags: [
     "tier:P",

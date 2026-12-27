@@ -222,8 +222,9 @@ theorem IsBring.weierstrass_points {k : Type*} [Field k] [IsAlgClosed k] {F : Ty
     refine ⟨z j / bringLin (algebraMap k F ζ) (algebraMap k[X] F X) t j, div_ne_zero hj hj',
       fun a => ?_⟩
     have := hr a j
-    field_simp at this ⊢
-    exact this
+    rw [div_eq_div_iff hj hj'] at this
+    rw [div_mul_eq_mul_div, eq_div_iff hj']
+    linear_combination this
   have hinj : Function.Injective (pord : Place (chart₁ k F) (chart₂ k F) → F → ℤ) :=
       fun p q e => place_unique fun x _ => congrFun e x
   have hW : ∀ ν ∈ curvePoints k F, IsWeierstrassPoint k 4 ν ↔

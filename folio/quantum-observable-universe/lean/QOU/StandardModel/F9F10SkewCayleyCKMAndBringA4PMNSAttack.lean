@@ -97,12 +97,6 @@ private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 <
     exact False.elim (not_lt_of_ge h1 hq2)
   · exact hpos
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 end Helpers
 
 /-! ## §1. Attack on `F9` — Cleared `3×3` Real & Complex Skew-Cayley Unitarity & `det = 1` -/
@@ -299,9 +293,9 @@ theorem f9_parameter_compression_and_jarlskog_scaling
     exact add_pos_of_nonneg_of_pos (add_nonneg (add_nonneg hnn1 hnn2) (sq_nonneg _))
       (show (0 : R) < 47 by norm_num)
   have hdiff_pos : 0 < v * q2 - 2 * h :=
-    pos_of_mul_pos_left (mul_pos (show (0 : R) < 64 by norm_num) (sq_pos_of_pos hvpos)) hsos_pos
+    pos_of_mul_pos_right hsos_pos (le_of_lt (mul_pos (show (0 : R) < 64 by norm_num) (sq_pos_of_pos hvpos)))
   have hstep_pos : 0 < a_d * c_u - a_u * c_d := by
-    apply pos_of_mul_pos_left (mul_pos (mul_pos (show (0 : R) < 2 by norm_num) (pow_pos hq2pos 3)) hq3pos)
+    refine pos_of_mul_pos_right ?_ (le_of_lt (mul_pos (mul_pos (show (0 : R) < 2 by norm_num) (pow_pos hq2pos 3)) hq3pos))
     rw [hstep_id]
     exact mul_pos (sq_pos_of_pos hhpos) hdiff_pos
   have hJ_id : q2 ^ 5 * q3 ^ 2 * (8 * a_u * a_d * c_u * c_d) = 4 * v * h ^ 5 := by
@@ -313,7 +307,7 @@ theorem f9_parameter_compression_and_jarlskog_scaling
       _ = 4 * h * (v * h) * h * h ^ 2 := by rw [hcu, hq23_au, had', hcd']
       _ = 4 * v * h ^ 5 := by ring
   have hJ_pos : 0 < 8 * a_u * a_d * c_u * c_d := by
-    apply pos_of_mul_pos_left (mul_pos (pow_pos hq2pos 5) (sq_pos_of_pos hq3pos))
+    refine pos_of_mul_pos_right ?_ (le_of_lt (mul_pos (pow_pos hq2pos 5) (sq_pos_of_pos hq3pos)))
     rw [hJ_id]
     exact mul_pos (mul_pos (show (0 : R) < 4 by norm_num) hvpos) (pow_pos hhpos 5)
   exact ⟨⟨hstep_id, hsos, hstep_pos⟩, ⟨hJ_id, hJ_pos⟩, ⟨by ring, one_ne_zero⟩⟩
@@ -410,10 +404,10 @@ theorem f10_tm1_tm2_and_charged_lepton_tbm_sum_rules
   have htm1_eq : 3 * (1 - s13_sq) * s12_tm1 = 1 - 3 * s13_sq := by linear_combination -htm1
   have htm1_lt : 3 * s12_tm1 < 1 := by
     have h1 : (1 - s13_sq) * (1 - 3 * s12_tm1) = 2 * s13_sq := by linear_combination -htm1_eq
-    exact sub_pos.mp (pos_of_mul_pos_left hc13 (by rw [h1]; exact mul_pos (show (0 : R) < 2 by norm_num) hs13_pos))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [h1]; exact mul_pos (show (0 : R) < 2 by norm_num) hs13_pos) hc13.le)
   have htm2_gt : 1 < 3 * s12_tm2 := by
     have h1 : (1 - s13_sq) * (3 * s12_tm2 - 1) = s13_sq := by linear_combination htm2
-    exact sub_pos.mp (pos_of_mul_pos_left hc13 (by rw [h1]; exact hs13_pos))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [h1]; exact hs13_pos) hc13.le)
   have hcl_dev : (1 - s13_sq) * (3 * s12_cl - 1) = s13_sq - 2 * ce_se_cosphi := by
     linear_combination hcl12
   have hcl_iff : 3 * s12_cl < 1 ↔ s13_sq < 2 * ce_se_cosphi := by
@@ -427,10 +421,10 @@ theorem f10_tm1_tm2_and_charged_lepton_tbm_sum_rules
     · intro hlt
       have heq : (1 - s13_sq) * (1 - 3 * s12_cl) = 2 * ce_se_cosphi - s13_sq := by
         linear_combination -hcl_dev
-      exact sub_pos.mp (pos_of_mul_pos_left hc13 (by rw [heq]; exact sub_pos.mpr hlt))
+      exact sub_pos.mp (pos_of_mul_pos_right (by rw [heq]; exact sub_pos.mpr hlt) hc13.le)
   have hcl23_lt : 2 * s23_cl < 1 := by
     have h1 : (1 - s13_sq) * (1 - 2 * s23_cl) = s13_sq := by linear_combination -hcl23
-    exact sub_pos.mp (pos_of_mul_pos_left hc13 (by rw [h1]; exact hs13_pos))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [h1]; exact hs13_pos) hc13.le)
   exact ⟨⟨htm1_eq, htm1_lt⟩, htm2_gt, ⟨hcl_dev, hcl_iff, hcl23_lt⟩⟩
 
 /-- **Theorem 6 (`F10` Bring `C₅` Pentagonal Golden Phase & `H₅(q)` Jucys–Murphy Upper-Octant Lock):**

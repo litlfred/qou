@@ -60,8 +60,8 @@ theorem sup_ge_energy_loss {Ω : ℝ → ℝ} {T ν E₀ E_T M : ℝ} (hT : 0 < 
   rw [div_le_iff₀ (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left hle (by positivity : (0 : ℝ) ≤ 2 * ν)]
 
-/-- `2 ν_q = (q − 1)/q`. -/
-theorem two_nuQ (q : ℝ) (hq : q ≠ 0) : 2 * QOU.FluidDynamics.DEC.nuQ q = (q - 1) / q := by
+/-- `2 ν_q = (q − 1)/q`, with `ν_q = (1 − q⁻¹)·2⁻¹`. -/
+theorem two_nuQ (q : ℝ) (hq : q ≠ 0) : 2 * QOU.FluidDynamics.DEC.nuQ q⁻¹ 2⁻¹ = (q - 1) / q := by
   unfold QOU.FluidDynamics.DEC.nuQ
   field_simp
 

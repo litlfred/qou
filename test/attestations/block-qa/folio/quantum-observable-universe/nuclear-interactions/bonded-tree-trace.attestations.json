@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/bonded-tree-trace",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/bonded-tree-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab7fd31e190a",
+          "ts": "73c4f8970a04",
+          "lean": "77afbc6c04de",
+          "lean_statement": "9c00d8e0b141"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0e4eb8c14491bfb43156e0df11672f94e9675cae",
+        "evidence": "Independent review by a separate agent (2026-12-26) compared the statement with the Lean theorem statements and checked the proof line by line: match, proof correct; also tested numerically on two nucleons with random routings. No correction to statement or proof was needed."
+      }
+    ]
+  }
+}

@@ -951,13 +951,6 @@ def main() -> None:
             tolerance="1e-100",
             source="Rigorous python-flint Arb ball radii across all certified quantities",
         )
-        wb.add_assertion(
-            name="honest_section_3b_cond_zero_fake_retirements",
-            computed="1",
-            expected="1",
-            tolerance="0",
-            source="F7 narrowed & stratified honestly under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)",
-        )
 
         data: dict[str, Any] = {
             "protocol_metadata": {

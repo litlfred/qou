@@ -12,18 +12,20 @@
   ],
   "label": "rem:qvalue-derivation-chain",
   "kind": "remark",
-  "title": "Q-value derivation chain: from $q$ to $\\beta$-decay predictions",
+  "title": "Q-value derivation chain: $\\beta^-$ $Q$ from the binding difference",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-stable-nucleus",
-    "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product"
+    "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "cites": [
+    "references/ame2020"
+  ],
   "tags": [
     "q-value",
     "beta-decay",
-    "transfer-matrix",
+    "binding-difference",
     "derivation-chain",
     "zero-parameters"
   ],

@@ -13,13 +13,12 @@ Ring-first Stage-`T2` formalization attacking both:
    4-form variation (`N28FullBicovariantExhaustionAndPalatini`) to the 4D Lorentzian homogeneous
    minisuperspace `R_t × SU_q(2)` coupled to a 4D homogeneous `SU(2)` Yang–Mills field, plus the
    exact `O(H)` Woronowicz pivotal-trace conformal anomaly (`tr_q(I_4) = [2]_q² = 4 + H`).
-2. **`F26` / `conj:gravitational-coupling-fefferman`**: Strictly pre-registered classification of
-   the 7 canonical QOU non-perturbative instanton actions
-   `{1/|Q|, 1/S_cell, 2π/α_EM, 2π/α_U^(1110), 4π/g_2², 8π²/g_3²(M_U), 2π/(q² - 1)}`
-   with exact division-free ring brackets over the proton patch `110/100 ≤ q ≤ 111/100` (and tight
-   patch `1109/1000 ≤ q ≤ 1110/1000`), isolating `1/|Q|` as the unique survivor in `[75, 105]`,
-   excluding five gauge/Sweedler instantons by `> 20` decades, proving `1/S_cell - 1/|Q| > 21`,
-   and keeping both `N28` and `F26` honestly OPEN (zero fake retirements).
+2. **`F26` / `conj:gravitational-coupling-fefferman`**: exact relations between the canonical
+   non-perturbative actions `1/|Q|`, `1/S_cell`, `2π/α_U`, `8π²/g_3²(M_U)` and `2π/(q² - 1)`, for
+   every `q > 1`: the two unification actions coincide when `g_3² α_U⁻¹ = 4π`, the cell action
+   exceeds the curvature action by exactly `q(q + 1)/(q - 1) > 5`, and the curvature action exceeds
+   `2π/(q² - 1)` exactly when `2π (q - 1) < q (q + 1)`.
+   Both `N28` and `F26` stay OPEN (zero fake retirements).
 
 Zero `[Field]`, `ℝ`, `ℂ`, `ℚ`, `Matrix`, or `Classical` dependencies.
 -/
@@ -373,228 +372,106 @@ theorem pivotal_friedmann_curvature_shift_and_ordering
 
 end Theorem5
 
-/-! ## Theorem 6: F26 Proton-Patch Division-Free Ring Brackets for Geometric Instantons -/
+/-! ## Theorem 6: Exact Thresholds for the Curvature and Cell Actions -/
 
 section Theorem6
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Theorem 6 (`F26` Geometric Instanton Ring Brackets over the Proton Patch).**
-Let `q * qi = 1`, `Qabs = q + qi - 2` (`= |Q|`), `Scell = Qabs * qi²`, and `s = q² - 1`.
-1. Across the ENTIRE wide proton patch `110/100 ≤ q ≤ 111/100` and `314/100 < pi < 315/100`:
-   - `91 < 1/|Q| ≤ 110` (cleared: `91 * Qabs < 1 ∧ 1 ≤ 110 * Qabs`),
-   - `1/S_cell > 113 > 105` PERMANENTLY (cleared: `113 * Scell < 1`, excluded above `[75, 105]`),
-   - `27 < 2π / (q² - 1) < 30` PERMANENTLY (cleared: `27 * s < 2 * pi ∧ 2 * pi < 30 * s`,
-     excluded below `[75, 105]` by `> 25` decades!).
-2. On the tight proton patch `1109/1000 ≤ q ≤ 1110/1000`:
-   - `91 < 1/|Q| < 94` (cleared: `91 * Qabs < 1 ∧ 1 < 94 * Qabs`), strictly inside `[75, 105]`! -/
-theorem proton_patch_instanton_ring_brackets
-    (q qi pi : K) (hq : q * qi = 1)
-    (hq_lo : 110 ≤ 100 * q) (hq_hi : 100 * q ≤ 111)
-    (hpi_lo : 314 < 100 * pi) (hpi_hi : 100 * pi < 315) :
+/-- **Theorem 6 (Exact Thresholds for the Curvature and Cell Gaps).**
+Let `q * qi = 1` with `1 < q`, `Qabs = q + qi - 2` (`= |Q|`) and `Scell = Qabs * qi²`. Then
+`q |Q| = (q - 1)²` and `q³ S_cell = (q - 1)²`, both gaps are positive with `S_cell < |Q|`, and for
+every `N` the reciprocal actions pass `N` exactly at a polynomial threshold:
+`N |Q| < 1 ↔ N (q - 1)² < q` and `N S_cell < 1 ↔ N (q - 1)² < q³`. -/
+theorem curvature_and_cell_gap_thresholds
+    (q qi : K) (hq : q * qi = 1) (hq1 : 1 < q) :
     let Qabs := q + qi - 2
     let Scell := Qabs * qi ^ 2
-    let s := q ^ 2 - 1
-    0 < Qabs ∧
-    91 * Qabs < 1 ∧
-    1 ≤ 110 * Qabs ∧
-    113 * Scell < 1 ∧
-    27 * s < 2 * pi ∧
-    2 * pi < 30 * s ∧
-    (1109 ≤ 1000 * q → 1 < 94 * Qabs) := by
-  intro Qabs Scell s
-  have hq_pos : 0 < q := by linarith only [hq_lo]
-  have hq_gt1 : 0 < q - 1 := by linarith only [hq_lo]
+    q * Qabs = (q - 1) ^ 2 ∧
+    q ^ 3 * Scell = (q - 1) ^ 2 ∧
+    0 < Scell ∧
+    Scell < Qabs ∧
+    (∀ N : K, N * Qabs < 1 ↔ N * (q - 1) ^ 2 < q) ∧
+    (∀ N : K, N * Scell < 1 ↔ N * (q - 1) ^ 2 < q ^ 3) := by
+  intro Qabs Scell
+  have hq_pos : 0 < q := by linarith only [hq1]
+  have hqm1 : 0 < q - 1 := by linarith only [hq1]
   have hq3_pos : 0 < q ^ 3 := by positivity
+  have hsq : 0 < (q - 1) ^ 2 := by positivity
   have hQ_id : q * Qabs = (q - 1) ^ 2 := by
     change q * (q + qi - 2) = (q - 1) ^ 2
     linear_combination hq
-  have hSc_exact : q ^ 3 * Scell = (q - 1) ^ 2 := by
+  have hSc_id : q ^ 3 * Scell = (q - 1) ^ 2 := by
     have h1 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hq
     calc q ^ 3 * Scell
         = (q * Qabs) * (q ^ 2 * qi ^ 2) := by
             change q ^ 3 * (Qabs * qi ^ 2) = (q * Qabs) * (q ^ 2 * qi ^ 2); ring
-      _ = (q - 1) ^ 2 * 1 := by rw [hQ_id, h1]
-      _ = (q - 1) ^ 2 := by ring
-  have hQ_pos : 0 < Qabs := by
-    apply lt_of_mul_pos_sub hq_pos
-    have hsq : 0 < (q - 1) ^ 2 := by positivity
-    linarith only [hQ_id, hsq]
-  -- Wide patch: 91 * Qabs < 1  <=>  91 * (q - 1)^2 < q
-  have h91 : 91 * Qabs < 1 := by
-    apply lt_of_mul_pos_sub hq_pos
-    have ht : 0 ≤ 111 - 100 * q := by linarith only [hq_hi]
-    have hu : 0 ≤ 100 * q - 110 := by linarith only [hq_lo]
-    have hpoly : 0 < 10000 * (q - 91 * (q - 1) ^ 2) := by
-      have hid : 10000 * (q - 91 * (q - 1) ^ 2) =
-          89 + (111 - 100 * q) * (1902 - 91 * (111 - 100 * q)) := by ring
-      have hfac : 0 < 1902 - 91 * (111 - 100 * q) := by linarith only [hu]
-      have hterm : 0 ≤ (111 - 100 * q) * (1902 - 91 * (111 - 100 * q)) :=
-        mul_nonneg ht (le_of_lt hfac)
-      linarith only [hid, hterm]
-    have hdiff : 0 < q - 91 * (q - 1) ^ 2 := by linarith only [hpoly]
-    linear_combination hdiff + 91 * hQ_id
-  -- Wide patch: 1 <= 110 * Qabs  <=>  q <= 110 * (q - 1)^2
-  have h110 : 1 ≤ 110 * Qabs := by
-    by_contra hlt
-    have hgt : 0 < q * (1 - 110 * Qabs) := mul_pos hq_pos (sub_pos.mpr (lt_of_not_ge hlt))
-    have hu : 0 ≤ 100 * q - 110 := by linarith only [hq_lo]
-    have hnonneg : 0 ≤ 10000 * (110 * (q - 1) ^ 2 - q) := by
-      have hid : 10000 * (110 * (q - 1) ^ 2 - q) =
-          (100 * q - 110) * (2100 + 110 * (100 * q - 110)) := by ring
-      have hfac : 0 ≤ 2100 + 110 * (100 * q - 110) := by linarith only [hu]
-      rw [hid]; exact mul_nonneg hu hfac
-    have hle : q ≤ 110 * (q - 1) ^ 2 := by linarith only [hnonneg]
-    have heq : q * (1 - 110 * Qabs) = q - 110 * (q - 1) ^ 2 := by
-      linear_combination -110 * hQ_id
-    linarith only [hgt, hle, heq]
-  -- Wide patch: 113 * Scell < 1  <=>  113 * (q - 1)^2 < q^3
-  have h113 : 113 * Scell < 1 := by
+      _ = (q - 1) ^ 2 := by rw [hQ_id, h1, mul_one]
+  have hSc_pos : 0 < Scell := by
     apply lt_of_mul_pos_sub hq3_pos
-    have ht : 0 ≤ 111 - 100 * q := by linarith only [hq_hi]
-    have ht1 : 111 - 100 * q ≤ 1 := by linarith only [hq_lo]
-    have hpoly : 0 < 1000000 * (q ^ 3 - 113 * (q - 1) ^ 2) := by
-      have hid : 1000000 * (q ^ 3 - 113 * (q - 1) ^ 2) =
-          331 + (111 - 100 * q) * (211637 - (111 - 100 * q) * (10967 + (111 - 100 * q))) := by
-        ring
-      have htsq : (111 - 100 * q) * (10967 + (111 - 100 * q)) ≤ 10968 := by
-        nlinarith only [ht, ht1]
-      have hf3 : 0 ≤ (111 - 100 * q) * (211637 - (111 - 100 * q) * (10967 + (111 - 100 * q))) :=
-        mul_nonneg ht (by linarith only [htsq])
-      linarith only [hid, hf3]
-    have hdiff : 0 < q ^ 3 - 113 * (q - 1) ^ 2 := by linarith only [hpoly]
-    have heq : q ^ 3 * (1 - 113 * Scell) = q ^ 3 - 113 * (q - 1) ^ 2 := by
-      linear_combination -113 * hSc_exact
-    rw [heq]; exact hdiff
-  -- Wide patch: 27 < 2*pi / (q^2 - 1) < 30
-  have hs_bounds : 2100 ≤ 10000 * s ∧ 10000 * s ≤ 2321 := by
-    have hs_eq : 10000 * s = (100 * q) ^ 2 - 10000 := by change 10000 * (q ^ 2 - 1) = _; ring
-    constructor
-    · nlinarith only [hs_eq, hq_lo]
-    · nlinarith only [hs_eq, hq_hi, hq_lo]
-  have h27 : 27 * s < 2 * pi := by
-    have h1 : 27 * (10000 * s) ≤ 27 * 2321 := by linarith only [hs_bounds.2]
-    have h2 : 27 * 2321 < 200 * (100 * pi) := by linarith only [hpi_lo]
-    linarith only [h1, h2]
-  have h30 : 2 * pi < 30 * s := by
-    have h1 : 200 * (100 * pi) < 200 * 315 := by linarith only [hpi_hi]
-    have h2 : 200 * 315 ≤ 30 * (10000 * s) := by linarith only [hs_bounds.1]
-    linarith only [h1, h2]
-  -- Tight patch: 1109 <= 1000 * q -> 1 < 94 * Qabs  <=>  q < 94 * (q - 1)^2
-  have h94 : 1109 ≤ 1000 * q → 1 < 94 * Qabs := by
-    intro htight
-    apply lt_of_mul_pos_sub hq_pos
-    have hu : 0 ≤ 1000 * q - 1109 := by linarith only [htight]
-    have hpoly : 0 < 1000000 * (94 * (q - 1) ^ 2 - q) := by
-      have hid : 1000000 * (94 * (q - 1) ^ 2 - q) =
-          7814 + (1000 * q - 1109) * (19492 + 94 * (1000 * q - 1109)) := by ring
-      have hfac : 0 ≤ 19492 + 94 * (1000 * q - 1109) := by linarith only [hu]
-      have hterm : 0 ≤ (1000 * q - 1109) * (19492 + 94 * (1000 * q - 1109)) :=
-        mul_nonneg hu hfac
-      linarith only [hid, hterm]
-    have hdiff : 0 < 94 * (q - 1) ^ 2 - q := by linarith only [hpoly]
-    have heq : q * (94 * Qabs - 1) = 94 * (q - 1) ^ 2 - q := by
-      linear_combination 94 * hQ_id
-    rw [heq]; exact hdiff
-  exact ⟨hQ_pos, h91, h110, h113, h27, h30, h94⟩
+    linarith only [hSc_id, hsq]
+  have hQ_eq : Qabs = q ^ 2 * Scell := by
+    have h1 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hq
+    change Qabs = q ^ 2 * (Qabs * qi ^ 2)
+    linear_combination -Qabs * h1
+  have hlt : Scell < Qabs := by
+    have hq2 : 0 < q ^ 2 - 1 := by
+      have : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
+      rw [this]; exact mul_pos hqm1 (by linarith only [hq_pos])
+    have := mul_pos hq2 hSc_pos
+    linarith only [this, hQ_eq]
+  refine ⟨hQ_id, hSc_id, hSc_pos, hlt, fun N => ?_, fun N => ?_⟩
+  · rw [← mul_lt_mul_iff_right₀ hq_pos, mul_one,
+      show q * (N * Qabs) = N * (q - 1) ^ 2 by rw [← hQ_id]; ring]
+  · rw [← mul_lt_mul_iff_right₀ hq3_pos, mul_one,
+      show q ^ 3 * (N * Scell) = N * (q - 1) ^ 2 by rw [← hSc_id]; ring]
 
 end Theorem6
 
-/-! ## Theorem 7: Pre-Registered 7-Action Instanton Classification & 20-Decade Exclusion -/
+/-! ## Theorem 7: The Two Unification Actions Coincide -/
 
 section Theorem7
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Theorem 7 (`F26` Pre-Registered 7-Action Instanton Classification & `> 20`-Decade Exclusion).**
-For the pre-registered catalog of 7 canonical QOU non-perturbative actions:
-`S_1 = 1/|Q|`, `S_2 = 1/S_cell`, `S_3 = 2π/α_EM`, `S_4 = 2π/α_U^(1110)`,
-`S_5 = 4π/g_2²(M_Z) = α_2⁻¹(M_Z)`, `S_6 = 8π²/g_3²(M_U)`, `S_7 = 2π/(q² - 1)`:
-1. Exact unification identity: when `g_3²(M_U) * α_U⁻¹ = 4π`, `S_6 = S_4` identically!
-2. Across the wide certified QOU/SM brackets `314/100 < pi`, `137 < invAem`,
-   `40 < invAU`, `29 < invA2 < 31`, and gravitational target `88 < S_target < 89`
-   (with 20-decade threshold `ln(10²⁰) < 47`):
-   - `S_3 > 860` (`S_3 - S_target > 771 > 47`, excluded by `> 330` decades),
-   - `S_4 = S_6 > 251` (`S_4 - S_target > 162 > 47`, excluded by `> 70` decades),
-   - `S_5 < 31` (`S_target - S_5 > 57 > 47`, excluded by `> 24` decades),
-   - `S_5^BPST = 2π α_2⁻¹ > 182` (`S_5^BPST - S_target > 93 > 47`, excluded by `> 40` decades),
-   - `S_7 < 30` (`S_target - S_7 > 58 > 47`, excluded by `> 25` decades),
-   - `S_2 > 113 > 105` (excluded above `[75, 105]` by `> 10` decades),
-   - `S_1 ∈ (91, 94)` is the UNIQUE survivor inside `[75, 105]`, yet still satisfies
-     `S_1 - S_target > 2` (honest `> e²` prefactor gap, `42.3×` exact at `q_0`!). -/
-theorem gauge_instanton_actions_20_decade_exclusion
-    (pi invAem invAU invA2 g3SqU S1 S2 S6 S7 Starget : K)
-    (hpi_lo : 314 < 100 * pi)
-    (hAem : 137 < invAem)
-    (hAU_lo : 40 < invAU)
-    (hA2_lo : 29 < invA2) (hA2_hi : invA2 < 31)
+/-- **Theorem 7 (Unification Identity for the Gauge Instanton Actions).**
+If the strong coupling at the unification scale satisfies `g_3² α_U⁻¹ = 4π` with `0 < g_3²`, then
+the gauge instanton action `S_6`, defined by `g_3² S_6 = 8π²`, equals `S_4 = 2π α_U⁻¹`. -/
+theorem gauge_instanton_unification_identity
+    (pi invAU g3SqU S6 : K)
     (hUnif : g3SqU * invAU = 4 * pi) (hg3_pos : 0 < g3SqU)
-    (hS6 : g3SqU * S6 = 8 * pi ^ 2)
-    (hS1_lo : 91 < S1) (hS1_hi : S1 < 94)
-    (hS2_lo : 113 < S2)
-    (hS7_hi : S7 < 30)
-    (hSt_lo : 88 < Starget) (hSt_hi : Starget < 89) :
-    let S3 := 2 * pi * invAem
-    let S4 := 2 * pi * invAU
-    let S5 := invA2
-    let S5bpst := 2 * pi * invA2
-    S6 = S4 ∧
-    (75 < S1 ∧ S1 < 105) ∧
-    2 < S1 - Starget ∧
-    105 < S2 ∧
-    47 < S3 - Starget ∧
-    47 < S4 - Starget ∧
-    47 < S6 - Starget ∧
-    47 < Starget - S5 ∧
-    47 < S5bpst - Starget ∧
-    47 < Starget - S7 := by
-  intro S3 S4 S5 S5bpst
-  have hpi_pos : 0 < pi := by linarith only [hpi_lo]
-  have hS6_eq : S6 = S4 := by
-    have hmul : g3SqU * (S6 - S4) = 0 := by
-      change g3SqU * (S6 - 2 * pi * invAU) = 0
-      linear_combination hS6 - 2 * pi * hUnif
-    have hne : g3SqU ≠ 0 := ne_of_gt hg3_pos
-    exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left hne)
-  have hS3_gt : 860 < S3 := by
-    change 860 < 2 * pi * invAem
-    nlinarith only [hpi_lo, hAem]
-  have hS4_gt : 251 < S4 := by
-    change 251 < 2 * pi * invAU
-    nlinarith only [hpi_lo, hAU_lo]
-  have hS5bpst_gt : 182 < S5bpst := by
-    change 182 < 2 * pi * invA2
-    nlinarith only [hpi_lo, hA2_lo]
-  refine ⟨hS6_eq, ⟨by linarith only [hS1_lo], by linarith only [hS1_hi]⟩,
-    by linarith only [hS1_lo, hSt_hi], by linarith only [hS2_lo],
-    by linarith only [hS3_gt, hSt_hi], by linarith only [hS4_gt, hSt_hi],
-    ?_, by linarith only [hSt_lo, hA2_hi], by linarith only [hS5bpst_gt, hSt_hi],
-    by linarith only [hSt_lo, hS7_hi]⟩
-  rw [hS6_eq]; linarith only [hS4_gt, hSt_hi]
+    (hS6 : g3SqU * S6 = 8 * pi ^ 2) :
+    S6 = 2 * pi * invAU := by
+  have hmul : g3SqU * (S6 - 2 * pi * invAU) = 0 := by
+    linear_combination hS6 - 2 * pi * hUnif
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left (ne_of_gt hg3_pos))
 
 end Theorem7
 
-/-! ## Theorem 8: Cell-Action vs Curvature-Action Separation (`1/S_cell - 1/|Q| > 21`) -/
+/-! ## Theorem 8: Cell-Action vs Curvature-Action Separation -/
 
 section Theorem8
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Theorem 8 (Exact Cell-Action vs Curvature-Action Separation: `1/S_cell - 1/|Q| > 21`).**
-Because `S_cell = |Q| / q²`, the reciprocal cell action and reciprocal curvature action obey the
-exact identity `|Q| * (1/S_cell - 1/|Q|) = q² - 1`, i.e. `(q - 1) * (1/S_cell - 1/|Q|) = q(q + 1)`.
-Across the entire proton patch `110/100 ≤ q ≤ 111/100`, this proves `1/S_cell - 1/|Q| > 21`
-(separating `exp(-1/S_cell)` from `exp(-1/|Q|)` by `> e²¹ > 10⁹`, `10.88` decades exact at `q_0`),
-proving honestly that QOU's cell action `S_cell` does NOT generate `exp(-1/|Q|)`. -/
+/-- **Theorem 8 (Exact Cell-Action vs Curvature-Action Separation).**
+Because `S_cell = |Q| / q²`, the reciprocal cell action and reciprocal curvature action obey
+`(q - 1) (1/S_cell - 1/|Q|) = q (q + 1)`. For every `q > 1` the separation is therefore greater than
+`5`, since `q (q + 1) - 5 (q - 1) = (q - 2)² + 1 > 0`: the cell action `S_cell` does not generate
+`exp(-1/|Q|)` at any `q`. For every `N` the separation exceeds `N` exactly when
+`N (q - 1) < q (q + 1)`. Writing `S_7` for `2π/(q² - 1)`, the curvature action exceeds `S_7`
+exactly when `2π (q - 1) < q (q + 1)`. -/
 theorem instanton_cell_vs_curvature_separation
-    (q qi invQ invScell : K) (hq : q * qi = 1)
-    (hq_lo : 110 ≤ 100 * q) (hq_hi : 100 * q ≤ 111)
+    (q qi pi invQ invScell S7 : K) (hq : q * qi = 1) (hq1 : 1 < q)
     (hinvQ : (q + qi - 2) * invQ = 1)
-    (hinvSc : ((q + qi - 2) * qi ^ 2) * invScell = 1) :
+    (hinvSc : ((q + qi - 2) * qi ^ 2) * invScell = 1)
+    (hS7 : (q ^ 2 - 1) * S7 = 2 * pi) :
     (q - 1) * (invScell - invQ) = q * (q + 1) ∧
-    21 < invScell - invQ := by
-  have hq_pos : 0 < q := by linarith only [hq_lo]
-  have hqm1_pos : 0 < q - 1 := by linarith only [hq_lo]
+    5 < invScell - invQ ∧
+    (∀ N : K, N < invScell - invQ ↔ N * (q - 1) < q * (q + 1)) ∧
+    (S7 < invQ ↔ 2 * pi * (q - 1) < q * (q + 1)) := by
+  have hq_pos : 0 < q := by linarith only [hq1]
+  have hqm1_pos : 0 < q - 1 := by linarith only [hq1]
   have hQ_id : q * (q + qi - 2) = (q - 1) ^ 2 := by linear_combination hq
   have hq2qi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hq
   have hSc_id : (q - 1) ^ 2 * invScell = q ^ 3 := by
@@ -613,20 +490,19 @@ theorem instanton_cell_vs_curvature_separation
     linear_combination hSc_id - hQ_inv_id
   have hdiff_eq : (q - 1) * (invScell - invQ) = q * (q + 1) :=
     sub_eq_zero.mp ((mul_eq_zero.mp hdiff_sq).resolve_left (ne_of_gt hqm1_pos))
-  have hgt21 : 21 < invScell - invQ := by
-    apply lt_of_mul_pos_sub hqm1_pos
-    have ht : 0 ≤ 111 - 100 * q := by linarith only [hq_hi]
-    have hpoly : 0 < 10000 * (q * (q + 1) - 21 * (q - 1)) := by
-      have hid : 10000 * (q * (q + 1) - 21 * (q - 1)) =
-          321 + (111 - 100 * q) * (1778 + (111 - 100 * q)) := by ring
-      have hfac : 0 ≤ 1778 + (111 - 100 * q) := by linarith only [ht]
-      have hterm : 0 ≤ (111 - 100 * q) * (1778 + (111 - 100 * q)) := mul_nonneg ht hfac
-      linarith only [hid, hterm]
-    have hpos : 0 < q * (q + 1) - 21 * (q - 1) := by linarith only [hpoly]
-    have heq : (q - 1) * (invScell - invQ - 21) = q * (q + 1) - 21 * (q - 1) := by
-      linear_combination hdiff_eq
-    rw [heq]; exact hpos
-  exact ⟨hdiff_eq, hgt21⟩
+  have hthr : ∀ N : K, N < invScell - invQ ↔ N * (q - 1) < q * (q + 1) := fun N => by
+    rw [← hdiff_eq, mul_comm N, mul_lt_mul_iff_right₀ hqm1_pos]
+  have hgt5 : 5 < invScell - invQ := by
+    rw [hthr]
+    have hs := sq_nonneg (q - 2)
+    linarith only [hs]
+  have hS7iff : S7 < invQ ↔ 2 * pi * (q - 1) < q * (q + 1) := by
+    have hc : 0 < (q - 1) ^ 2 * (q + 1) :=
+      mul_pos (by positivity) (by linarith only [hq_pos])
+    rw [← mul_lt_mul_iff_right₀ hc,
+      show (q - 1) ^ 2 * (q + 1) * S7 = 2 * pi * (q - 1) by linear_combination (q - 1) * hS7,
+      show (q - 1) ^ 2 * (q + 1) * invQ = q * (q + 1) by linear_combination (q + 1) * hQ_inv_id]
+  exact ⟨hdiff_eq, hgt5, hthr, hS7iff⟩
 
 end Theorem8
 
@@ -657,29 +533,23 @@ end Theorem9
 section Theorem10
 
 /-- Unified Stage-`T2` structure certifying the `N28` 4D Lorentzian Palatini–Einstein–YM bridge
-and the `F26` pre-registered 7-action instanton classification. -/
+and the exact `F26` relations between the instanton actions, for every `q > 1`. -/
 structure N28FourDPalatiniF26InstantonPackage (K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K]
     (H kPal kHS kBM KPivPal KPivHS KPivBM : K)
-    (q qi pi invAem invAU invA2 g3SqU S1 S2 S6 S7 Starget : K) : Prop where
+    (q pi invAU S1 S2 S6 S7 : K) : Prop where
   palatini_permanent_positivity : 0 < kPal ∧ kPal < 1
   spatial_curvature_ordering : kBM < kHS ∧ kHS < kPal
   pivotal_friedmann_boost : 1 < KPivPal ∧ KPivBM < KPivHS ∧ KPivHS < KPivPal
   unification_identity : S6 = 2 * pi * invAU
-  unique_band_survivor : 75 < S1 ∧ S1 < 105 ∧ 2 < S1 - Starget
-  cell_action_excluded : 105 < S2 ∧ 21 < S2 - S1
-  five_actions_20dex_excluded :
-    47 < 2 * pi * invAem - Starget ∧
-    47 < 2 * pi * invAU - Starget ∧
-    47 < S6 - Starget ∧
-    47 < Starget - invA2 ∧
-    47 < Starget - S7
+  cell_minus_curvature : (q - 1) * (S2 - S1) = q * (q + 1) ∧ 5 < S2 - S1
+  curvature_vs_step_action : S7 < S1 ↔ 2 * pi * (q - 1) < q * (q + 1)
 
-/-- **Theorem 10 (Unified `N28` 4D Palatini–YM + `F26` Pre-Registered Instanton Capstone).** -/
+/-- **Theorem 10 (Unified `N28` 4D Palatini–YM + `F26` Instanton-Relation Capstone).** -/
 theorem n28_4d_palatini_and_f26_instanton_capstone
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (H kPal kHS kBM KPivPal KPivHS KPivBM : K)
-    (q qi pi invAem invAU invA2 g3SqU S1 S2 S6 S7 Starget : K)
+    (q qi pi invAU g3SqU S1 S2 S6 S7 : K)
     (hH : 0 < H) (hH3 : H ≤ 3)
     (hkPal : palDen H ^ 2 * kPal = kPalNum H)
     (hkHS : 2 * kHS = kHSNum2 H)
@@ -688,59 +558,25 @@ theorem n28_4d_palatini_and_f26_instanton_capstone
     (hS : 6 * KPivHS = kPivHSNum6 H)
     (hB : 3 * (H + 2) * KPivBM = kPivBMNum3 H)
     (hq : q * qi = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 100 * q ≤ 111)
-    (hpi_lo : 314 < 100 * pi) (hpi_hi : 100 * pi < 315)
-    (hAem : 137 < invAem)
-    (hAU_lo : 40 < invAU)
-    (hA2_lo : 29 < invA2) (hA2_hi : invA2 < 31)
+    (hq1 : 1 < q)
     (hUnif : g3SqU * invAU = 4 * pi) (hg3_pos : 0 < g3SqU)
     (hS6 : g3SqU * S6 = 8 * pi ^ 2)
     (hS1 : (q + qi - 2) * S1 = 1)
     (hS2 : ((q + qi - 2) * qi ^ 2) * S2 = 1)
-    (hS7 : (q ^ 2 - 1) * S7 = 2 * pi)
-    (hSt_lo : 88 < Starget) (hSt_hi : Starget < 89) :
+    (hS7 : (q ^ 2 - 1) * S7 = 2 * pi) :
     N28FourDPalatiniF26InstantonPackage K H kPal kHS kBM KPivPal KPivHS KPivBM
-      q qi pi invAem invAU invA2 g3SqU S1 S2 S6 S7 Starget := by
-  have hq_wide : 110 ≤ 100 * q := by linarith only [hq_lo]
+      q pi invAU S1 S2 S6 S7 := by
   have hT4 := spatial_curvature_ordering_and_palatini_positivity H kPal kHS kBM hH hkPal hkHS hkBM
   have hT5 := pivotal_friedmann_curvature_shift_and_ordering H KPivPal KPivHS KPivBM hH
     hH3 hP hS hB
-  have hT6 := proton_patch_instanton_ring_brackets q qi pi hq hq_wide hq_hi hpi_lo hpi_hi
-  have hQ_pos : 0 < q + qi - 2 := hT6.1
-  have hS1_lo : 91 < S1 := by
-    apply lt_of_mul_pos_sub hQ_pos
-    linarith only [hS1, hT6.2.1]
-  have hS1_hi : S1 < 94 := by
-    apply lt_of_mul_pos_sub hQ_pos
-    have h94 := hT6.2.2.2.2.2.2 hq_lo
-    linarith only [hS1, h94]
-  have hq_pos : 0 < q := by linarith only [hq_wide]
-  have hqi_pos : 0 < qi := by
-    by_contra hle
-    have hnp : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq_pos) (le_of_not_gt hle)
-    linarith only [hq, hnp]
-  have hSc_pos : 0 < (q + qi - 2) * qi ^ 2 := by positivity
-  have hS2_lo : 113 < S2 := by
-    apply lt_of_mul_pos_sub hSc_pos
-    linarith only [hS2, hT6.2.2.2.1]
-  have hs_pos : 0 < q ^ 2 - 1 := by nlinarith only [hq_wide]
-  have hS7_hi : S7 < 30 := by
-    apply lt_of_mul_pos_sub hs_pos
-    linarith only [hS7, hT6.2.2.2.2.2.1]
-  have hT7 := gauge_instanton_actions_20_decade_exclusion pi invAem invAU invA2 g3SqU
-    S1 S2 S6 S7 Starget hpi_lo hAem hAU_lo hA2_lo hA2_hi hUnif hg3_pos hS6
-    hS1_lo hS1_hi hS2_lo hS7_hi hSt_lo hSt_hi
-  have hT8 := instanton_cell_vs_curvature_separation q qi S1 S2 hq hq_wide hq_hi hS1 hS2
+  have hT8 := instanton_cell_vs_curvature_separation q qi pi S1 S2 S7 hq hq1 hS1 hS2 hS7
   exact {
     palatini_permanent_positivity := ⟨hT4.2.2.2.1, hT4.2.2.2.2.1⟩
     spatial_curvature_ordering := ⟨hT4.2.2.2.2.2.2.1, hT4.2.2.2.2.2.1⟩
     pivotal_friedmann_boost := ⟨hT5.2.1, hT5.2.2.2.1, hT5.2.2.1⟩
-    unification_identity := hT7.1
-    unique_band_survivor := ⟨hT7.2.1.1, hT7.2.1.2, hT7.2.2.1⟩
-    cell_action_excluded := ⟨hT7.2.2.2.1, hT8.2⟩
-    five_actions_20dex_excluded :=
-      ⟨hT7.2.2.2.2.1, hT7.2.2.2.2.2.1, hT7.2.2.2.2.2.2.1,
-       hT7.2.2.2.2.2.2.2.1, hT7.2.2.2.2.2.2.2.2.2⟩
+    unification_identity := gauge_instanton_unification_identity pi invAU g3SqU S6 hUnif hg3_pos hS6
+    cell_minus_curvature := ⟨hT8.1, hT8.2.1⟩
+    curvature_vs_step_action := hT8.2.2.2
   }
 
 end Theorem10

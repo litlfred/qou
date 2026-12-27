@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-blind-slope-is-not-beta-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-blind-slope-is-not-beta-zero",
+  "kind": "proposition",
+  "title": "A slope that does not see the number of flavours is not the one-loop beta coefficient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-flavour-blind-slope-is-not-beta-zero"
+  ],
+  "cites": [
+    "references/gross-wilczek1973",
+    "references/politzer1973"
+  ],
+  "tags": [
+    "standard-model",
+    "renormalisation-group",
+    "beta-function",
+    "jucys-murphy",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind",
+  "text": "flavour-blind-slope-is-not-beta-zero.md",
+  "provenance": "authored"
+}

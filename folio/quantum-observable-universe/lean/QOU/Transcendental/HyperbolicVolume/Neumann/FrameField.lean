@@ -169,7 +169,7 @@ def FrameField.IsDensity {Γ : Subgroup SL2C} (S : FrameField Γ) (κ : (Fin 3 �
 def IsComplexVolume (Γ : Subgroup SL2C) (V : ℂ) : Prop :=
   ∃ (S : FrameField Γ) (κ : (Fin 3 → ℝ) → ℂ) (D : Set (Fin 3 → ℝ)), S.IsDensity κ ∧
     D ⊆ upperHalfSpace ∧ IsFundamentalDomain Γ D hypVolume ∧ IntegrableOn κ D ∧
-    V = Complex.I * ∫ p in D, κ p - Real.pi / 2 * ∑ j, (S.curve j).torsion
+    V = Complex.I * (∫ p in D, κ p) - Real.pi / 2 * ∑ j, (S.curve j).torsion
 
 /-- **`x` is a value of the Chern–Simons invariant** `CS(ℍ³/Γ)`, in the normalisation in which it is
 defined modulo `π²`. -/

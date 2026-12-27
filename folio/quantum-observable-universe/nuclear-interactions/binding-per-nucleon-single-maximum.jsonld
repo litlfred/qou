@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binding-per-nucleon-single-maximum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binding-per-nucleon-single-maximum",
+  "kind": "proposition",
+  "title": "Volume, surface and Coulomb energy give the binding per nucleon exactly one maximum",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-binding-per-nucleon-single-maximum"
+  ],
+  "cites": [
+    "references/weizsacker1935",
+    "references/bethe1936"
+  ],
+  "tags": [
+    "binding-energy",
+    "liquid-drop",
+    "saturation"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaClusterFccSaturationAndPeak.virial_saturation_unique_peak_and_turnover",
+  "text": "binding-per-nucleon-single-maximum.md",
+  "provenance": "authored"
+}

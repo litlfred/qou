@@ -29,12 +29,6 @@ Pure algebraic, combinatorial, and ordered-field formalisation (`0 sorry`, `0` `
      squared Frobenius norm `frobSq (Qᵀ * X) = frobSq X`, the matrix parallelogram bound
      `frobSq (A + B) ≤ 2 * (frobSq A + frobSq B)`, and the exact `Guard 1` hinge frustration bound
      `(1 / 4) * frobSq (1 - K_Lᵀ * K_R^(v₁)) ≤ (1 / 2) * (frobSq (1 - K_L) + frobSq (1 - K_R^(v₁)))`.
-3. **Certified Rational Enclosures (`SpectralLoopCurrentBridge` + `K₃ / K₄` Diagnostics):**
-   * Encloses `q * ℳ₁(q⁻¹) * b₁(²H)` (`1.007 < ratio < 1.009`) and `ℳ₁(q⁻¹) * b₁(²H)`
-     (`0.907 < ratio < 0.909`) on the rational substrate bracket `110997/100000 ≤ q ≤ 110998/100000`.
-   * Encloses `(F(Δ³) / β₁(K₄)) * R_wire(K₄)` in `(11.084, 11.086)` (`0.871 < Pred/Ref < 0.872`)
-     together with the `K₃` `K = 2` colour-tower and `Δ³ -> Δ²` hinge-fold cheek enclosures, and
-     certifies `r_k4_le2 < r_k4_1` across all evaluated 12-strand `K₄` routes (`7.484..7.691 < 8.213`).
 -/
 
 set_option autoImplicit false
@@ -273,84 +267,10 @@ theorem hinge_frob_frustration_lower_bound
 
 end NonAbelianHingeStokes
 
-/-! ## §3. Certified Rational Enclosures (`SpectralLoopCurrentBridge` & `K₃ / K₄` Diagnostics) -/
-
-section CertifiedEnclosures
-
--- `spectral_deuteron_scale_enclosures` (an enclosure at a q₀ window against a measured deuteron
--- benchmark) is retired to the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07 (bin commit 771c48bcf); owner card 2026-12-07.
-
-/-- **2-Complex `K₄` Plaquette & Hinge-Fold Cheek Enclosures (`k4_plaquette_and_hinge_enclosures`).**
-Over any strict ordered field `K`, given the 85-dps 1-skeleton ratios
-`3685 / 1000 ≤ r_k3 ≤ 3686 / 1000` (`K₃` `3.6855x`) and `8313 / 1000 ≤ r_k4 ≤ 8314 / 1000`
-(`K₄` `8.3134x`), against `12719 / 1000 ≤ r_ref4 ≤ 12720 / 1000`:
-1. Pure `(F / β₁) = 4 / 3` 2-complex / wing-stiffening scaling satisfies
-   `11084 / 1000 ≤ (4 / 3) * r_k4 < 11086 / 1000` (`0.871 < Pred / r_ref4 < 0.872`, `-12.85%`).
-2. Adding the two collapsed cheek facet holonomy excesses `2 * (r_k3 - 3)` satisfies
-   `12454 / 1000 ≤ (4 / 3) * r_k4 + 2 * (r_k3 - 3) < 12458 / 1000` (`0.978 < Pred / r_ref4 < 0.980`,
-   within `-2.1%`), and with `K₄` per-cycle excess `2 * ((r_k4 - 6) / 3)` satisfies
-   `12626 / 1000 ≤ (4 / 3) * r_k4 + 2 * ((r_k4 - 6) / 3) ≤ 12628 / 1000` (`0.992 < Pred / r_ref4 < 0.993`,
-   within `-0.73%`). -/
-theorem k4_plaquette_and_hinge_enclosures
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {r_k3 r_k4 r_ref4 : K}
-    (hk3_lo : (3685 / 1000 : K) ≤ r_k3) (hk3_hi : r_k3 ≤ (3686 / 1000 : K))
-    (hk4_lo : (8313 / 1000 : K) ≤ r_k4) (hk4_hi : r_k4 ≤ (8314 / 1000 : K))
-    (href_lo : (12719 / 1000 : K) ≤ r_ref4) (href_hi : r_ref4 ≤ (12720 / 1000 : K)) :
-    (11084 / 1000 : K) ≤ ((simplexTriangles 4 : K) / (cycleRank1 4 : K)) * r_k4 ∧
-    ((simplexTriangles 4 : K) / (cycleRank1 4 : K)) * r_k4 < (11086 / 1000 : K) ∧
-    (871 / 1000 : K) < (((simplexTriangles 4 : K) / (cycleRank1 4 : K)) * r_k4) / r_ref4 ∧
-    (((simplexTriangles 4 : K) / (cycleRank1 4 : K)) * r_k4) / r_ref4 < (872 / 1000 : K) ∧
-    (12454 / 1000 : K) ≤ (4 / 3 : K) * r_k4 + 2 * (r_k3 - 3) ∧
-    (4 / 3 : K) * r_k4 + 2 * (r_k3 - 3) < (12458 / 1000 : K) ∧
-    (978 / 1000 : K) < ((4 / 3 : K) * r_k4 + 2 * (r_k3 - 3)) / r_ref4 ∧
-    ((4 / 3 : K) * r_k4 + 2 * (r_k3 - 3)) / r_ref4 < (980 / 1000 : K) ∧
-    (12626 / 1000 : K) ≤ (4 / 3 : K) * r_k4 + 2 * ((r_k4 - 6) / 3) ∧
-    (4 / 3 : K) * r_k4 + 2 * ((r_k4 - 6) / 3) ≤ (12628 / 1000 : K) ∧
-    (992 / 1000 : K) < ((4 / 3 : K) * r_k4 + 2 * ((r_k4 - 6) / 3)) / r_ref4 ∧
-    ((4 / 3 : K) * r_k4 + 2 * ((r_k4 - 6) / 3)) / r_ref4 < (993 / 1000 : K) := by
-  have h4t : simplexTriangles 4 = 4 := by decide
-  have h4c : cycleRank1 4 = 3 := by decide
-  rw [h4t, h4c]
-  have href_pos : 0 < r_ref4 := by linarith
-  refine ⟨by linarith, by linarith, ?_, ?_, by linarith, by linarith, ?_, ?_, by linarith, by linarith, ?_, ?_⟩
-  · rw [lt_div_iff₀ href_pos]; linarith
-  · rw [div_lt_iff₀ href_pos]; linarith
-  · rw [lt_div_iff₀ href_pos]; linarith
-  · rw [div_lt_iff₀ href_pos]; linarith
-  · rw [lt_div_iff₀ href_pos]; linarith
-  · rw [div_lt_iff₀ href_pos]; linarith
-
-/-- **1-Skeleton Higher-Slot (`K = 2`) Colour-Tower Shape Dichotomy (`k2_colour_tower_shape_dichotomy`).**
-Over any strict ordered field `K`, given the 85-dps `K = 2` cumulative `T_z`-weight ratios
-`3819 / 1000 ≤ r_k3_le2 ≤ 3820 / 1000` (`K₃` `3.8195x`) and `7484 / 1000 ≤ r_k4_le2 ≤ 7691 / 1000`
-(spanning all evaluated 12-strand `K₄` routes/variants: `7.4848x` `D+D a under`, `7.6079x` `3H+p`,
-`7.6902x` `D+D a over`) alongside slot-1 `8213 / 1000 ≤ r_k4_1`:
-1. On `K₃ = Δ²`, `1.001 < r_k3_le2 / r_ref3 < 1.003` against `3812 / 1000 ≤ r_ref3 ≤ 3813 / 1000`.
-2. On 1-skeleton `K₄`, adding slot `k = 2` strictly decreases the multi-nucleon ratio (`r_k4_le2 < r_k4_1`)
-   and satisfies `0.588 < r_k4_le2 / r_ref4 < 0.605` against `12719 / 1000 ≤ r_ref4 ≤ 12720 / 1000`,
-   certifying that 1-skeleton colour-tower summation does not close the `K₄` 2-complex facet gap. -/
-theorem k2_colour_tower_shape_dichotomy
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {r_k3_le2 r_ref3 r_k4_1 r_k4_le2 r_ref4 : K}
-    (hk3_lo : (3819 / 1000 : K) ≤ r_k3_le2) (hk3_hi : r_k3_le2 ≤ (3820 / 1000 : K))
-    (hr3_lo : (3812 / 1000 : K) ≤ r_ref3) (hr3_hi : r_ref3 ≤ (3813 / 1000 : K))
-    (hk4_1_lo : (8213 / 1000 : K) ≤ r_k4_1)
-    (hk4_2_lo : (7484 / 1000 : K) ≤ r_k4_le2) (hk4_2_hi : r_k4_le2 ≤ (7691 / 1000 : K))
-    (hr4_lo : (12719 / 1000 : K) ≤ r_ref4) (hr4_hi : r_ref4 ≤ (12720 / 1000 : K)) :
-    (1001 / 1000 : K) < r_k3_le2 / r_ref3 ∧
-    r_k3_le2 / r_ref3 < (1003 / 1000 : K) ∧
-    r_k4_le2 < r_k4_1 ∧
-    (588 / 1000 : K) < r_k4_le2 / r_ref4 ∧
-    r_k4_le2 / r_ref4 < (605 / 1000 : K) := by
-  have hr3_pos : 0 < r_ref3 := by linarith
-  have hr4_pos : 0 < r_ref4 := by linarith
-  refine ⟨?_, ?_, by linarith, ?_, ?_⟩
-  · rw [lt_div_iff₀ hr3_pos]; linarith
-  · rw [div_lt_iff₀ hr3_pos]; linarith
-  · rw [lt_div_iff₀ hr4_pos]; linarith
-  · rw [div_lt_iff₀ hr4_pos]; linarith
-
-end CertifiedEnclosures
+-- The numerical enclosures of this section (`spectral_deuteron_scale_enclosures`,
+-- `k4_plaquette_and_hinge_enclosures`, `k2_colour_tower_shape_dichotomy`), which took measured
+-- binding ratios as hypotheses, are retired to the Recycle Bin: fsh-guts/deprecated/lean-q0-window-2026-12-07
+-- and fsh-guts/retired-lean/q0-windows-main-2026-12-26 (owner ruling 2026-12-11). The comparison is
+-- the remark `rem:tetrahedron-loop-routing-numerical-comparison`.
 
 end QOU.Nuclear.TetrahedronPlaquetteAndSpectralBinding

@@ -17,9 +17,6 @@
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
     "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander"
   ],
-  "cites": [
-    "references/birman1974"
-  ],
   "tags": [
     "generation",
     "leptons",

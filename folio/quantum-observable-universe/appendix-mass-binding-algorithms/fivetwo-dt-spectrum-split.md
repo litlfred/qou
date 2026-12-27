@@ -22,7 +22,7 @@ $$
 so the DT spectrum $\{3,4\}$ is **split across chirality**: the $4$ lives in
 $S^{+}$, the $3$ in $S^{-}$, and the bar-odd part of the pair is $1 \neq 0$.
 
-**Why $4_1$ cannot show this**
+**Failure of $4_1$ to show this**
 
 For the figure-eight the Stokes block is $2 \times 2$, with $q \to 0$ form
 
@@ -50,7 +50,7 @@ odd difference vanishes (for $4_1$ the readings are $3, 3, 6, 0$), does not occu
 > the other is the conflation that produced a retracted claim elsewhere in this
 > lane.
 
-**What the exclusion is worth**
+**Value of the exclusion**
 
 The statement is universally quantified over $g$, so it is a **structural
 exclusion**, not a failed search: it is not that no symmetric scalar has been

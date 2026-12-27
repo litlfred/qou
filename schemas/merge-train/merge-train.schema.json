@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://litlfred.github.io/qou/schemas/merge-train/merge-train.schema.json",
+  "title": "qou-merge-train/v1",
+  "description": "The active merge manager's merge train: the PRs it will merge, in order, across repositories, with what each waits on. Written by the merge manager and passed to scripts/preview-index-publish.sh --train; the Drafts board (branches/) shows it and branches/index.jsonld records it in the knowledge graph.",
+  "type": "object",
+  "required": ["$schema", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"const": "qou-merge-train/v1"},
+    "note": {"type": "string", "description": "One line about the train as a whole, shown above it."},
+    "entries": {
+      "type": "array",
+      "description": "Merge order: the first entry merges first.",
+      "items": {
+        "type": "object",
+        "required": ["repo", "pr"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {"type": "string", "pattern": "^[\\w.-]+/[\\w.-]+$", "description": "owner/name"},
+          "pr": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "description": "Optional; looked up on GitHub when omitted and reachable."},
+          "dependsOn": {
+            "type": "array",
+            "description": "PRs that must merge first, as owner/name#number.",
+            "items": {"type": "string", "pattern": "^[\\w.-]+/[\\w.-]+#[0-9]+$"}
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {"enum": ["owner-tap", "red-gate", "repin", "conflict", "waiting", "other"]},
+                "note": {"type": "string"}
+              }
+            }
+          },
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}

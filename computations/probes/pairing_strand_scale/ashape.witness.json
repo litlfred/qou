@@ -66,5 +66,10 @@
   }
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-26T15:38:30.675987+00:00",
+ "scriptFile": "ashape_probe.py",
+ "scriptHash": "312a97605c1b",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

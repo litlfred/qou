@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-braid-generators-generate",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-braid-generators-generate",
+  "kind": "proposition",
+  "title": "The braid generators generate the Iwahori–Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-braid-generators-generate"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "braid-group",
+    "generators"
+  ],
+  "leanRef": "qou:QOU.HeckeBraidSurjection.adjoin_σ_eq_top",
+  "text": "hecke-braid-generators-generate.md",
+  "provenance": "authored"
+}

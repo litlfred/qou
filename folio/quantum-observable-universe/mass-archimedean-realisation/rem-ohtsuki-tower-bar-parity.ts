@@ -4,15 +4,14 @@ export default remark({
   interprets: "rem:im-q-physical-role",
   label: "rem:ohtsuki-tower-bar-parity",
   title:
-    "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\mathrm{Re}\\,\\mathfrak{V}$ (mass), odd rungs are $\\mathrm{Im}\\,\\mathfrak{V}$ (the bar-odd $S$)",
-  uses: ["rem:im-q-physical-role", "rem:c3-s-imq-decay-projection"],
+    "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\mathrm{Re}\\,\\mathfrak{V}$ (mass), odd rungs are $\\mathrm{Im}\\,\\mathfrak{V}$ (the bar-odd part)",
+  uses: ["rem:im-q-physical-role"],
   cites: ["andersen-mistegard2020"],
   tags: [
     "im-q",
     "ohtsuki-tower",
     "complex-volume",
     "bar-parity",
-    "c3-bar-odd",
     "q-beta",
     "candidate-iii",
     "deuteron-binding",

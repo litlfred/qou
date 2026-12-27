@@ -3,6 +3,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.RingInverse
 
 /-!
 # QOU.Observations.RydbergScaleDegrees — the two degree inputs are one ratio
@@ -57,10 +58,6 @@ theorem isMinValue_unique {F : Type*} [CommRing F] [LinearOrder F] (a b : ℕ) (
   obtain ⟨⟨s, hs, hsm⟩, hle⟩ := h
   obtain ⟨⟨s', hs', hsm'⟩, hle'⟩ := h'
   exact le_antisymm (hsm' ▸ hle s' hs') (hsm ▸ hle' s hs)
-
-private theorem inverse_eq_of_mul_eq_one {F : Type*} [CommRing F] {a b : F} (h : a * b = 1) :
-    Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
 
 private theorem inverse_pos_of_pos {F : Type*} [CommRing F] [LinearOrder F]
     [IsStrictOrderedRing F] {x : F} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x :=
@@ -172,7 +169,7 @@ theorem rydberg_doubled_degree {F : Type*} [CommRing F] [LinearOrder F] [IsStric
     have eκ := Ring.mul_inverse_cancel _ hκu
     have e2 := Ring.mul_inverse_cancel _ h2
     have hi : Ring.inverse (2 * K * Ring.inverse κ) =
-        κ * (Ring.inverse 2 * Ring.inverse K) := inverse_eq_of_mul_eq_one (by
+        κ * (Ring.inverse 2 * Ring.inverse K) := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by
       linear_combination (K * Ring.inverse K * (κ * Ring.inverse κ)) * e2 +
         (κ * Ring.inverse κ) * eK + eκ)
     rw [pow_one, ← Ring.inverse_pow, hi,
@@ -207,7 +204,7 @@ theorem virial_at_min {F : Type*} [CommRing F] (K κ : F) (hK : IsUnit K) (hκ :
   have eκ := Ring.mul_inverse_cancel _ hκ
   have e2 := Ring.mul_inverse_cancel _ h2
   have hi : Ring.inverse (2 * K * Ring.inverse κ) = κ * (Ring.inverse 2 * Ring.inverse K) :=
-    inverse_eq_of_mul_eq_one (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by
       linear_combination (K * Ring.inverse K * (κ * Ring.inverse κ)) * e2 +
         (κ * Ring.inverse κ) * eK + eκ)
   rw [← Ring.inverse_pow, hi]

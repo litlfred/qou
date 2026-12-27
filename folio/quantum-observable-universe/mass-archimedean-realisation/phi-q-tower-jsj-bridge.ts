@@ -12,7 +12,7 @@ export default remark({
   uses: [
     "rem:phi-q-tower-algebraic-stratification",
     "conj:kashaev-volume-conjecture",
-    "conj:quantum-dilogarithm",
+    "def:quantum-dilogarithm-disambiguation",
     "prop:gb-spectral-sequence",
   ],
   cites: ["kashaev1997", "murakami-murakami2001", "thurston1978", "neumann-zagier1985", "zagier1986"],

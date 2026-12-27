@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-bar-involution",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-bar-involution"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8cc388fe0ab8",
+          "ts": "66e9372a8bbe",
+          "lean": "718c5f99b737",
+          "lean_statement": "f625ea297a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      }
+    ]
+  }
+}

@@ -27,6 +27,8 @@ open Finset TensorProduct Coalgebra UniformSpace
 
 namespace MathlibExt.CompactQuantumGroup
 
+open PositiveHaarAlgebra
+
 universe u v w
 
 variable {A : Type u} [Ring A] [StarRing A] [Bialgebra ℂ A] [StarModule ℂ A]
@@ -103,7 +105,7 @@ noncomputable def gns : G.GNS := by
     | smul c a _ ha =>
       obtain ⟨C, h0, hC⟩ := ha
       refine ⟨‖c‖ ^ 2 * C, by positivity, fun x => ?_⟩
-      rw [smul_mul_assoc, nsq_smul, mul_assoc]
+      rw [smul_mul_assoc, nsq_smul, normSq_eq, mul_assoc]
       exact mul_le_mul_of_nonneg_left (hC x) (sq_nonneg _)
   let v : A →ₗ[ℂ] Completion G.Pre :=
     { toFun := fun x => (G.toPre x : Completion G.Pre)
@@ -168,7 +170,7 @@ def GNS.Amenable : Prop :=
     (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (a : A), ‖π a‖ ≤ ‖V.lam a‖
 
 /-- `Re χ(u) = (χ(u) + χ(u)*) / 2`. -/
-noncomputable def reChar {ι : Type w} [Fintype ι] (u : Corep A ι) : A :=
+noncomputable def reChar {ι : Type w} [Fintype ι] (u : Corep ℂ A ι) : A :=
   (2⁻¹ : ℂ) • (u.character + star u.character)
 
 end MathlibExt.CompactQuantumGroup

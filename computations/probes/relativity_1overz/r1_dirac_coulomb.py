@@ -21,10 +21,12 @@ constant cancels and the dilogarithm term vanishes; both are asserted. The resul
 is a rational combination of 1, ln 2, ln 3 and ln 5. No fixed-precision arithmetic.
 """
 import json
+from pathlib import Path
 import sys
 from functools import lru_cache
 
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import atomic_write_json  # writes the witness itself (I14 scriptFile)
 import sympy as sp
 from sympy import Rational as Q, S
 from sympy.physics.wigner import wigner_3j
@@ -282,12 +284,12 @@ if __name__ == "__main__":
            "arithmetic": "exact (sympy); R1_coulomb is a closed form in 1, ln 2, ln 3, ln 5; the display string is for reading only",
            "lithium_like": run("1s2", [(2, 0), (2, 1)]),
            "sodium_like": run("ne", [(3, 0), (3, 1), (3, 2)])}
-    json.dump(
+    atomic_write_json(
+        Path(__file__).resolve().parent / "r1_coulomb.witness.json",
         q0_stamped(
             res,
             "independent",
             reason="reads no value of q0: exact symbolic Dirac-Coulomb alpha^2 Z^3 centroid coefficients",
         ),
-        sys.stdout,
         indent=1,
     )

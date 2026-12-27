@@ -152,7 +152,8 @@ def _main() -> int:
 
     # ---- 4. calibration against committed corpus numbers --------------------
     from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
-    me = +_CODATA_M_E; Qexp = mp.mpf("0.7823334093099085")
+    from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME  # noqa: E402  (m_n(AME) - m_p - m_e, CODATA 2022)
+    me = +_CODATA_M_E; Qexp = +_Q_AME
     qn = num(q); E0 = _qbeta_e0.order_zero_scaled(me, qn)
     errs = {}
     for nm, tr in (("S", TR_S), ("L", TR_L)):

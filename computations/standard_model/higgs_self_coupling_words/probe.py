@@ -10,6 +10,7 @@ numbers appear in the comparison block of main(), never in a word.
 import json
 import os
 from itertools import permutations
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 # ---------- Laurent polynomials in q: dict exponent -> int ----------
 
@@ -267,8 +268,8 @@ def main():
                                  "readings": cmp}}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe.out.json")
     with open(path, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
-    print(json.dumps({k: out[k] for k in ("Q2_per_extra_Higgs_leg", "Q2_universal", "Q3_comparison")}, indent=1))
+        json.dump(out, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+    print(json.dumps({k: out[k] for k in ("Q2_per_extra_Higgs_leg", "Q2_universal", "Q3_comparison")}, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

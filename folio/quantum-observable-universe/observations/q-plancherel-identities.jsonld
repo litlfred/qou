@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-plancherel-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-plancherel-identities",
+  "kind": "proposition",
+  "title": "The $q$-Plancherel measure: conjugation, fake-degree form and total mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-plancherel-identities"
+  ],
+  "cites": [
+    "references/feray-meliot2012"
+  ],
+  "tags": [
+    "q-plancherel",
+    "fake-degree",
+    "molien",
+    "hook-lengths",
+    "lean"
+  ],
+  "leanRef": "qou:QOU.QPlancherelSymmetry.qPlancherel_identities",
+  "text": "q-plancherel-identities.md",
+  "provenance": "authored"
+}

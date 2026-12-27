@@ -74,18 +74,237 @@ Ref: [jones1987] https://www.jstor.org/stable/1971403
 Ref: [turaev1988] https://doi.org/10.1007/BF01393746
 Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
-import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import HeckeTemperleyLieb.OcneanuWeight
 import BraidKnotOctonion.FibreDimensionForcesTL
 
+set_option linter.unusedSimpArgs false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+
 namespace QOU.Braiding.ColourTwist
 
-open Matrix
+/-! ## Operators from kernels
+
+A coordinate kernel `M : m → n → R` gives the operator `kop M : (n → R) →ₗ[R] (m → R)`;
+`ent X i j` reads an entry back. `X ⊗ₑ Y` is the tensor product of operators on product index
+types (the operator form of the Kronecker product), `kre e X` the operator `X` read through
+a bijection `e` of index types, `diagonal d` the diagonal operator and `trace` the trace. -/
+
+section Kernel
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type*} [CommRing R]
+variable {m n p m' n' : Type*} [Fintype n] [Fintype p] [Fintype n']
+
+/-- The operator with kernel `M`: `(kop M v) a = Σ_b M a b · v b`. -/
+def kop (M : m → n → R) : (n → R) →ₗ[R] (m → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+theorem kop_apply (M : m → n → R) (v : n → R) (a : m) : kop M v a = ∑ b, M a b * v b := by
+  simp [kop, LinearMap.sum_apply]
+
+variable [DecidableEq n] [DecidableEq p] [DecidableEq n']
+
+/-- The `(i, j)` entry of an operator on coordinate spaces: the `i`-th coordinate of `X eⱼ`. -/
+def ent (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) : R := X (Pi.single j 1) i
+
+theorem ent_kop (M : m → n → R) (i : m) (j : n) : ent (kop M) i j = M i j := by
+  simp [ent, kop_apply, Pi.single_apply]
+
+theorem single_eq_smul (k : n) (c : R) :
+    (Pi.single k c : n → R) = c • (Pi.single k (1 : R) : n → R) := by
+  ext i; simp [Pi.single_apply]
+
+/-- Every operator is the operator of its entries. -/
+theorem apply_eq_sum (X : (n → R) →ₗ[R] (m → R)) (v : n → R) (i : m) :
+    X v i = ∑ k, ent X i k * v k := by
+  conv_lhs => rw [← Finset.univ_sum_single v, map_sum]
+  rw [Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [single_eq_smul, LinearMap.map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ent]
+
+/-- Two operators with the same entries are equal. -/
+theorem ext_ent {X Y : (n → R) →ₗ[R] (m → R)} (h : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  LinearMap.ext fun v => funext fun i => by rw [apply_eq_sum, apply_eq_sum]; simp only [h]
+
+theorem ent_comp (X : (n → R) →ₗ[R] (m → R)) (Y : (p → R) →ₗ[R] (n → R)) (i : m) (j : p) :
+    ent (X ∘ₗ Y) i j = ∑ k, ent X i k * ent Y k j := by
+  rw [ent, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+theorem ent_add (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X + Y) i j = ent X i j + ent Y i j := rfl
+
+theorem ent_sub (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X - Y) i j = ent X i j - ent Y i j := rfl
+
+theorem ent_neg (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (-X) i j = -ent X i j := rfl
+
+theorem ent_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (c • X) i j = c * ent X i j := rfl
+
+theorem ent_zero (i : m) (j : n) : ent (0 : (n → R) →ₗ[R] (m → R)) i j = 0 := rfl
+
+theorem ent_one (i j : n) : ent (1 : Module.End R (n → R)) i j = if i = j then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
+    ent (X * Y) i j = ∑ k, ent X i k * ent Y k j :=
+  ent_comp X Y i j
+
+/-- The trace is the sum of the diagonal entries. -/
+theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ i, ent X i i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R n), LinearMap.toMatrix_eq_toMatrix']
+  change ∑ i, LinearMap.toMatrix' X i i = _
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
+    funext j; simp [Pi.single_apply]
+  rw [LinearMap.toMatrix'_apply, ent, hs]
+
+/-! ### Tensor product of operators -/
+
+/-- The tensor product `X ⊗ₑ Y` of operators on product index types:
+`ent (X ⊗ₑ Y) (a, a') (b, b') = ent X a b * ent Y a' b'`. -/
+def ktens (X : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) :
+    (n × n' → R) →ₗ[R] (m × m' → R) :=
+  kop fun a b => ent X a.1 b.1 * ent Y a.2 b.2
+
+@[inherit_doc] scoped infixl:100 " ⊗ₑ " => ktens
+
+theorem ent_ktens (X : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) (a : m × m')
+    (b : n × n') : ent (X ⊗ₑ Y) a b = ent X a.1 b.1 * ent Y a.2 b.2 := by
+  rw [ktens, ent_kop]
+
+variable {p' : Type*} [Fintype p'] [DecidableEq p']
+
+theorem comp_ktens_comp (X : (n → R) →ₗ[R] (m → R)) (X' : (p → R) →ₗ[R] (n → R))
+    (Y : (n' → R) →ₗ[R] (m' → R)) (Y' : (p' → R) →ₗ[R] (n' → R)) :
+    (X ∘ₗ X') ⊗ₑ (Y ∘ₗ Y') = (X ⊗ₑ Y) ∘ₗ (X' ⊗ₑ Y') := by
+  refine ext_ent fun a b => ?_
+  rw [ent_comp, Fintype.sum_prod_type]
+  simp only [ent_ktens, ent_comp, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun k' _ => ?_
+  ring
+
+theorem mul_ktens_mul (X X' : Module.End R (n → R)) (Y Y' : Module.End R (n' → R)) :
+    (X * X') ⊗ₑ (Y * Y') = (X ⊗ₑ Y) * (X' ⊗ₑ Y') :=
+  comp_ktens_comp X X' Y Y'
+
+theorem one_ktens_one :
+    (1 : Module.End R (n → R)) ⊗ₑ (1 : Module.End R (n' → R)) = 1 := by
+  refine ext_ent fun a b => ?_
+  simp only [ent_ktens, ent_one, Prod.ext_iff]
+  by_cases h1 : a.1 = b.1 <;> by_cases h2 : a.2 = b.2 <;> simp [h1, h2]
+
+theorem id_ktens_id :
+    (LinearMap.id : (n → R) →ₗ[R] (n → R)) ⊗ₑ (LinearMap.id : (n' → R) →ₗ[R] (n' → R)) =
+      LinearMap.id :=
+  one_ktens_one
+
+theorem add_ktens (X X' : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) :
+    (X + X') ⊗ₑ Y = X ⊗ₑ Y + X' ⊗ₑ Y :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_add, add_mul]
+
+theorem ktens_add (X : (n → R) →ₗ[R] (m → R)) (Y Y' : (n' → R) →ₗ[R] (m' → R)) :
+    X ⊗ₑ (Y + Y') = X ⊗ₑ Y + X ⊗ₑ Y' :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_add, mul_add]
+
+theorem sub_ktens (X X' : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) :
+    (X - X') ⊗ₑ Y = X ⊗ₑ Y - X' ⊗ₑ Y :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_sub, sub_mul]
+
+theorem ktens_sub (X : (n → R) →ₗ[R] (m → R)) (Y Y' : (n' → R) →ₗ[R] (m' → R)) :
+    X ⊗ₑ (Y - Y') = X ⊗ₑ Y - X ⊗ₑ Y' :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_sub, mul_sub]
+
+theorem smul_ktens (c : R) (X : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) :
+    (c • X) ⊗ₑ Y = c • (X ⊗ₑ Y) :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_smul, mul_assoc]
+
+theorem ktens_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (Y : (n' → R) →ₗ[R] (m' → R)) :
+    X ⊗ₑ (c • Y) = c • (X ⊗ₑ Y) :=
+  ext_ent fun a b => by simp only [ent_ktens, ent_smul]; ring
+
+/-! ### Re-indexing, diagonal operators, trace -/
+
+variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- `X` read through the bijection `e : ι ≃ κ`: `ent (kre e X) i j = ent X (e i) (e j)`. -/
+def kre (e : ι ≃ κ) (X : Module.End R (κ → R)) : Module.End R (ι → R) :=
+  kop fun i j => ent X (e i) (e j)
+
+theorem ent_kre (e : ι ≃ κ) (X : Module.End R (κ → R)) (i j : ι) :
+    ent (kre e X) i j = ent X (e i) (e j) := by
+  rw [kre, ent_kop]
+
+theorem kre_mul (e : ι ≃ κ) (X Y : Module.End R (κ → R)) :
+    kre e (X * Y) = kre e X * kre e Y := by
+  refine ext_ent fun i j => ?_
+  rw [ent_kre, ent_mul, ent_mul]
+  simp only [ent_kre]
+  exact (e.sum_comp (fun k => ent X (e i) k * ent Y k (e j))).symm
+
+theorem kre_one (e : ι ≃ κ) : kre e (1 : Module.End R (κ → R)) = 1 := by
+  refine ext_ent fun i j => ?_
+  simp only [ent_kre, ent_one, e.apply_eq_iff_eq]
+
+theorem kre_add (e : ι ≃ κ) (X Y : Module.End R (κ → R)) :
+    kre e (X + Y) = kre e X + kre e Y :=
+  ext_ent fun i j => by simp only [ent_kre, ent_add]
+
+theorem kre_smul (e : ι ≃ κ) (c : R) (X : Module.End R (κ → R)) :
+    kre e (c • X) = c • kre e X :=
+  ext_ent fun i j => by simp only [ent_kre, ent_smul]
+
+/-- The diagonal operator with entries `d`. -/
+def diagonal (d : ι → R) : Module.End R (ι → R) := kop fun i j => if i = j then d i else 0
+
+theorem ent_diagonal (d : ι → R) (i j : ι) :
+    ent (diagonal d) i j = if i = j then d i else 0 := by
+  rw [diagonal, ent_kop]
+
+theorem ent_diagonal_mul (d : ι → R) (X : Module.End R (ι → R)) (i j : ι) :
+    ent (diagonal d * X) i j = d i * ent X i j := by
+  rw [ent_mul]
+  simp only [ent_diagonal, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+
+theorem ent_mul_diagonal (d : ι → R) (X : Module.End R (ι → R)) (i j : ι) :
+    ent (X * diagonal d) i j = ent X i j * d j := by
+  rw [ent_mul]
+  simp only [ent_diagonal, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+theorem diagonal_mul_diagonal (d e : ι → R) :
+    diagonal d * diagonal e = diagonal (fun i => d i * e i) := by
+  refine ext_ent fun i j => ?_
+  rw [ent_diagonal_mul, ent_diagonal, ent_diagonal]
+  split_ifs <;> simp_all
+
+theorem smul_diagonal (c : R) (d : ι → R) :
+    c • diagonal d = diagonal (fun i => c * d i) := by
+  refine ext_ent fun i j => ?_
+  rw [ent_smul, ent_diagonal, ent_diagonal]
+  split_ifs <;> simp
+
+/-- The trace of an operator on `ι → R`. -/
+noncomputable def trace (X : Module.End R (ι → R)) : R := LinearMap.trace R (ι → R) X
+
+theorem trace_eq (X : Module.End R (ι → R)) : trace X = ∑ i, ent X i i := trace_eq_sum X
+
+theorem trace_mul_comm (X Y : Module.End R (ι → R)) : trace (X * Y) = trace (Y * X) :=
+  LinearMap.trace_mul_comm R X Y
+
+theorem trace_diagonal (d : ι → R) : trace (diagonal d) = ∑ i, d i := by
+  rw [trace_eq]
+  simp only [ent_diagonal, if_true]
+
+end Kernel
+
 section RingPart
 
 variable {R : Type*} [CommRing R]
@@ -94,9 +313,10 @@ local notation "ri" => Ring.inverse
 
 /-! ### The Jimbo R-matrix on `R³ ⊗ R³` -/
 
-/-- The Jimbo `U_q(gl₃)` R-matrix (upper convention). Column `(a, b)` is the image of
-`e_a ⊗ e_b`: `q·e_a⊗e_a` if `a = b`; otherwise `e_b⊗e_a`, plus `(q − q⁻¹)·e_a⊗e_b` when `a < b`. -/
-noncomputable def jimboR (q : R) : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R := fun cd ab =>
+/-- The Jimbo `U_q(gl₃)` R-matrix (upper convention), as an operator on `R³ ⊗ R³`. Column
+`(a, b)` is the image of `e_a ⊗ e_b`: `q·e_a⊗e_a` if `a = b`; otherwise `e_b⊗e_a`, plus
+`(q − q⁻¹)·e_a⊗e_b` when `a < b`. -/
+noncomputable def jimboR (q : R) : Module.End R (Fin 3 × Fin 3 → R) := kop fun cd ab =>
   if ab.1 = ab.2 then (if cd.1 = ab.1 ∧ cd.2 = ab.2 then q else 0)
   else (if cd.1 = ab.2 ∧ cd.2 = ab.1 then 1 else 0) +
     (if cd.1 = ab.1 ∧ cd.2 = ab.2 ∧ ab.1 < ab.2 then q - (ri q) else 0)
@@ -105,50 +325,55 @@ set_option maxHeartbeats 2000000 in
 /-- **Hecke relation** `(Ř − q)(Ř + q⁻¹) = 0`. (81 entries, each a finite sum; the heartbeat
 budget is raised for the case split only.) -/
 theorem jimboR_hecke (q : R) (hq : IsUnit q) :
-    (jimboR q - q • (1 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R)) *
-      (jimboR q + (ri q) • (1 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R)) = 0 := by
-  ext ⟨c, d⟩ ⟨a, b⟩
-  simp only [mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, sub_apply, add_apply,
-    smul_apply, one_apply, zero_apply, smul_eq_mul]
+    (jimboR q - q • (1 : Module.End R (Fin 3 × Fin 3 → R))) *
+      (jimboR q + (ri q) • (1 : Module.End R (Fin 3 × Fin 3 → R))) = 0 := by
+  refine ext_ent fun cd ab => ?_
+  obtain ⟨c, d⟩ := cd
+  obtain ⟨a, b⟩ := ab
+  simp only [ent_mul, Fintype.sum_prod_type, Fin.sum_univ_three, ent_sub, ent_add,
+    ent_smul, ent_one, ent_zero, jimboR, ent_kop]
   have e := Ring.mul_inverse_cancel q hq
   fin_cases c <;> fin_cases d <;> fin_cases a <;> fin_cases b <;>
-    simp [jimboR] <;> first | ring1 |
-      linear_combination (norm := ring1) (-1) * e
+    simp <;> first
+      | ring1
+      | (linear_combination (norm := ring1) (-1) * e)
 
 /-- The entries `Ř_{(c,b),(a,b)}` that a partial trace over the second factor sees: zero unless
 `c = a`. -/
 theorem jimboR_diag_col (q : R) (a b c : Fin 3) :
-    jimboR q (c, b) (a, b) =
+    ent (jimboR q) (c, b) (a, b) =
       if c = a then (if a = b then q else if a < b then q - (ri q) else 0) else 0 := by
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [jimboR]
+  rw [jimboR, ent_kop]
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp
 
 /-! ### The partial trace `P = tr₂((1 ⊗ K) Ř)` -/
 
 /-- `P_{ac} = Σ_b k_b · Ř_{(a,b),(c,b)}`. -/
-noncomputable def twistPartialTrace (q : R) (k : Fin 3 → R) : Matrix (Fin 3) (Fin 3) R :=
-  fun a c => ∑ b, k b * jimboR q (a, b) (c, b)
+noncomputable def twistPartialTrace (q : R) (k : Fin 3 → R) : Module.End R (Fin 3 → R) :=
+  kop fun a c => ∑ b, k b * ent (jimboR q) (a, b) (c, b)
 
 /-- `P` is diagonal, `P_aa = q·k_a + (q − q⁻¹)·Σ_{b > a} k_b`. -/
 theorem twistPartialTrace_eq_diagonal (q : R) (k : Fin 3 → R) :
     twistPartialTrace q k =
       diagonal (fun a => q * k a + (q - (ri q)) * ∑ b, if a < b then k b else 0) := by
-  ext a c
+  refine ext_ent fun a c => ?_
+  rw [twistPartialTrace, ent_kop, ent_diagonal]
   fin_cases a <;> fin_cases c <;>
-    simp [twistPartialTrace, jimboR, Fin.sum_univ_three, diagonal] <;> ring
+    simp [jimboR, ent_kop, Fin.sum_univ_three] <;> ring
 
 /-- The Markov condition `P·K = s·K` is the pointwise condition `P_aa·k_a = s·k_a`. -/
 theorem markov_cond_iff (q : R) (k : Fin 3 → R) (s : R) :
     twistPartialTrace q k * diagonal k = s • diagonal k ↔
       ∀ a, (q * k a + (q - (ri q)) * ∑ b, if a < b then k b else 0) * k a = s * k a := by
-  rw [twistPartialTrace_eq_diagonal, diagonal_mul_diagonal, ← diagonal_smul]
+  rw [twistPartialTrace_eq_diagonal, diagonal_mul_diagonal, smul_diagonal]
   constructor
   · intro h a
-    have := congrFun (congrFun h a) a
-    simpa only [diagonal_apply_eq, Pi.smul_apply, smul_eq_mul] using this
+    have := congrArg (fun T => ent T a a) h
+    simpa only [ent_diagonal, if_true] using this
   · intro h
     congr 1
     funext a
-    simpa only [Pi.smul_apply, smul_eq_mul] using h a
+    exact h a
 
 /-- The three pointwise Markov equations, written out. -/
 theorem markov_cond_explicit {q : R} {k : Fin 3 → R} {s : R}
@@ -179,14 +404,13 @@ theorem markov_of_explicit {q : R} {k : Fin 3 → R} {s : R}
 
 /-- The diagonal entries of `(x ⊗ 1)·(1 ⊗ Ř)` on `(β × R³) × R³`. -/
 theorem kron_mul_diag_entry {β : Type*} [Fintype β] [DecidableEq β] (q : R)
-    (x : Matrix (β × Fin 3) (β × Fin 3) R) (u : β) (a b : Fin 3) :
-    (kroneckerMap (· * ·) x (1 : Matrix (Fin 3) (Fin 3) R) *
-        reindex (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (kroneckerMap (· * ·) (1 : Matrix β β R) (jimboR q))) ((u, a), b) ((u, a), b) =
-      x (u, a) (u, a) * (if a = b then q else if a < b then q - (ri q) else 0) := by
-  simp only [mul_apply, kroneckerMap_apply, reindex_apply, submatrix_apply,
-    Equiv.symm_symm, Equiv.prodAssoc_apply, Fintype.sum_prod_type, one_apply]
+    (x : Module.End R (β × Fin 3 → R)) (u : β) (a b : Fin 3) :
+    ent (ktens x (1 : Module.End R (Fin 3 → R)) *
+        kre (Equiv.prodAssoc β (Fin 3) (Fin 3))
+          (ktens (1 : Module.End R (β → R)) (jimboR q))) ((u, a), b) ((u, a), b) =
+      ent x (u, a) (u, a) * (if a = b then q else if a < b then q - (ri q) else 0) := by
+  simp only [ent_mul, ent_ktens, ent_kre, Equiv.prodAssoc_apply, Fintype.sum_prod_type,
+    ent_one]
   simp only [mul_ite, ite_mul, mul_one, mul_zero, one_mul, zero_mul]
   simp only [Finset.sum_ite_irrel, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.sum_const_zero,
     Finset.mem_univ, if_true, jimboR_diag_col, mul_ite, mul_zero]
@@ -199,14 +423,13 @@ s·tr_n(K^{⊗n} x)`. -/
 theorem twisted_trace_markov {β : Type*} [Fintype β] [DecidableEq β]
     (q : R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
-    (w : β → R) (x : Matrix (β × Fin 3) (β × Fin 3) R) :
+    (w : β → R) (x : Module.End R (β × Fin 3 → R)) :
     trace (diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) *
-        (kroneckerMap (· * ·) x (1 : Matrix (Fin 3) (Fin 3) R) *
-          reindex (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-            (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-            (kroneckerMap (· * ·) (1 : Matrix β β R) (jimboR q)))) =
+        (ktens x (1 : Module.End R (Fin 3 → R)) *
+          kre (Equiv.prodAssoc β (Fin 3) (Fin 3))
+            (ktens (1 : Module.End R (β → R)) (jimboR q)))) =
       s * trace (diagonal (fun p : β × Fin 3 => w p.1 * k p.2) * x) := by
-  simp only [trace, diag, diagonal_mul, kron_mul_diag_entry, Fintype.sum_prod_type]
+  simp only [trace_eq, ent_diagonal_mul, kron_mul_diag_entry, Fintype.sum_prod_type]
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun u _ => ?_)
   rw [Finset.mul_sum]
@@ -216,7 +439,7 @@ theorem twisted_trace_markov {β : Type*} [Fintype β] [DecidableEq β]
   fin_cases a <;>
     simp only [Fin.isValue, Fin.reduceLT, if_true, if_false, lt_self_iff_false, Fin.zero_eta,
       Fin.mk_one, Fin.reduceFinMk, Fin.reduceEq] at h ⊢ <;>
-    linear_combination (w u * x _ _) * h
+    linear_combination (w u * ent x _ _) * h
 
 /-- **Normalised Markov step.** With `c = tr K` (quotients read with `Ring.inverse`; over a
 field one takes `c ≠ 0`) and `τ_m(y) = tr(diag(w ⊗ K) y)/c^m`,
@@ -224,17 +447,15 @@ field one takes `c ≠ 0`) and `τ_m(y) = tr(diag(w ⊗ K) y)/c^m`,
 theorem twisted_trace_markov_normalised {β : Type*} [Fintype β] [DecidableEq β]
     (q : R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
-    (w : β → R) (x : Matrix (β × Fin 3) (β × Fin 3) R) (m : ℕ) :
+    (w : β → R) (x : Module.End R (β × Fin 3 → R)) (m : ℕ) :
     trace (diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) *
-        (kroneckerMap (· * ·) x (1 : Matrix (Fin 3) (Fin 3) R) *
-          reindex (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-            (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-            (kroneckerMap (· * ·) (1 : Matrix β β R) (jimboR q)))) * ri ((∑ a, k a) ^ (m + 1)) =
+        (ktens x (1 : Module.End R (Fin 3 → R)) *
+          kre (Equiv.prodAssoc β (Fin 3) (Fin 3))
+            (ktens (1 : Module.End R (β → R)) (jimboR q)))) * ri ((∑ a, k a) ^ (m + 1)) =
       (s * ri (∑ a, k a)) * (trace (diagonal (fun p : β × Fin 3 => w p.1 * k p.2) * x) *
         ri ((∑ a, k a) ^ m)) := by
   rw [twisted_trace_markov q k s hM w x, ← Ring.inverse_pow, ← Ring.inverse_pow]
   ring
-
 /-! ### The three twists and their parameters -/
 
 /-- Rank-1 twist `(0, 0, 1)`. -/
@@ -277,21 +498,21 @@ theorem twistPivotal_markov (q : R) (hq : IsUnit q) :
 /-! ### Colour invariance: the invariant twist is the pivotal one, hence invertible -/
 
 /-- Fundamental-representation generators of `U_q(gl₃)` (as in the probe). -/
-noncomputable def E₁ : Matrix (Fin 3) (Fin 3) R := single 0 1 1
-noncomputable def E₂ : Matrix (Fin 3) (Fin 3) R := single 1 2 1
-noncomputable def F₁ : Matrix (Fin 3) (Fin 3) R := single 1 0 1
-noncomputable def F₂ : Matrix (Fin 3) (Fin 3) R := single 2 1 1
-noncomputable def K₁ (q : R) : Matrix (Fin 3) (Fin 3) R := diagonal ![q, (ri q), 1]
-noncomputable def K₁i (q : R) : Matrix (Fin 3) (Fin 3) R := diagonal ![(ri q), q, 1]
-noncomputable def K₂ (q : R) : Matrix (Fin 3) (Fin 3) R := diagonal ![1, q, (ri q)]
-noncomputable def K₂i (q : R) : Matrix (Fin 3) (Fin 3) R := diagonal ![1, (ri q), q]
+noncomputable def E₁ : Module.End R (Fin 3 → R) := kop ![![0, 1, 0], ![0, 0, 0], ![0, 0, 0]]
+noncomputable def E₂ : Module.End R (Fin 3 → R) := kop ![![0, 0, 0], ![0, 0, 1], ![0, 0, 0]]
+noncomputable def F₁ : Module.End R (Fin 3 → R) := kop ![![0, 0, 0], ![1, 0, 0], ![0, 0, 0]]
+noncomputable def F₂ : Module.End R (Fin 3 → R) := kop ![![0, 0, 0], ![0, 0, 0], ![0, 1, 0]]
+noncomputable def K₁ (q : R) : Module.End R (Fin 3 → R) := diagonal ![q, (ri q), 1]
+noncomputable def K₁i (q : R) : Module.End R (Fin 3 → R) := diagonal ![(ri q), q, 1]
+noncomputable def K₂ (q : R) : Module.End R (Fin 3 → R) := diagonal ![1, q, (ri q)]
+noncomputable def K₂i (q : R) : Module.End R (Fin 3 → R) := diagonal ![1, (ri q), q]
 
 /-- Adjoint actions (coproduct variant B of the probe: `ΔE = E⊗1 + K⊗E`, `ΔF = F⊗K⁻¹ + 1⊗F`,
 antipode `S(E) = −K⁻¹E`, `S(F) = −FK`). -/
-noncomputable def adE (E K Ki : Matrix (Fin 3) (Fin 3) R) (y : Matrix (Fin 3) (Fin 3) R) :
-    Matrix (Fin 3) (Fin 3) R := E * y - K * y * (Ki * E)
-noncomputable def adF (F K : Matrix (Fin 3) (Fin 3) R) (y : Matrix (Fin 3) (Fin 3) R) :
-    Matrix (Fin 3) (Fin 3) R := F * y * K - y * (F * K)
+noncomputable def adE (E K Ki : Module.End R (Fin 3 → R)) (y : Module.End R (Fin 3 → R)) :
+    Module.End R (Fin 3 → R) := E * y - K * y * (Ki * E)
+noncomputable def adF (F K : Module.End R (Fin 3 → R)) (y : Module.End R (Fin 3 → R)) :
+    Module.End R (Fin 3 → R) := F * y * K - y * (F * K)
 
 /-- **An `E₁,E₂`-invariant diagonal functional is a multiple of the pivotal twist.** If
 `tr(diag(m)·ad_{E_i}(y)) = 0` for all `y` and `i = 1, 2`, then `m = m₂·(q⁻⁴, q⁻², 1)`. -/
@@ -301,15 +522,15 @@ theorem invariant_twist_eq (q : R) (m : Fin 3 → R)
     m 0 = (ri q) ^ 4 * m 2 ∧ m 1 = (ri q) ^ 2 * m 2 := by
   have a := h1 F₁
   have b := h2 F₂
-  simp [adE, E₁, E₂, F₁, F₂, K₁, K₁i, K₂, K₂i, trace, mul_apply, Fin.sum_univ_three,
-    diagonal, single] at a b
+  simp [adE, E₁, E₂, F₁, F₂, K₁, K₁i, K₂, K₂i, trace_eq, ent_diagonal_mul, ent_mul, ent_sub,
+    ent_kop, ent_diagonal, Fin.sum_univ_three] at a b
   refine ⟨?_, ?_⟩
   · linear_combination a + (ri q) ^ 2 * b
   · linear_combination b
 
 /-- **Existence:** the pivotal twist `(q⁻⁴, q⁻², 1)` is invariant under `E₁, E₂, F₁, F₂` and
 under conjugation by `K₁, K₂`. -/
-theorem pivotal_twist_invariant (q : R) (hq : IsUnit q) (y : Matrix (Fin 3) (Fin 3) R) :
+theorem pivotal_twist_invariant (q : R) (hq : IsUnit q) (y : Module.End R (Fin 3 → R)) :
     trace (diagonal (twistPivotal q) * adE E₁ (K₁ q) (K₁i q) y) = 0 ∧
     trace (diagonal (twistPivotal q) * adE E₂ (K₂ q) (K₂i q) y) = 0 ∧
     trace (diagonal (twistPivotal q) * adF F₁ (K₁ q) y) = 0 ∧
@@ -319,48 +540,51 @@ theorem pivotal_twist_invariant (q : R) (hq : IsUnit q) (y : Matrix (Fin 3) (Fin
   have e := Ring.mul_inverse_cancel q hq
   obtain ⟨t0, t1, t2⟩ := twistPivotal_apply q
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [adE, adF, E₁, E₂, F₁, F₂, K₁, K₁i, K₂, K₂i, trace, mul_apply, Fin.sum_univ_three,
-      diagonal, single, t0, t1, t2] <;> first | ring1 |
-      linear_combination (norm := ring1) (-1) * e |
-      linear_combination (norm := ring1) (-(ri q) ^ 3*y 0 1) * e |
-      linear_combination (norm := ring1) (-(ri q)*y 1 2) * e |
-      linear_combination (norm := ring1) ((ri q) ^ 2*((ri q) ^ 2*y 0 0 + y 1 1)) * e |
-      linear_combination (norm := ring1) ((ri q) ^ 2*y 1 1 + y 2 2) * e
+    simp [adE, adF, E₁, E₂, F₁, F₂, K₁, K₁i, K₂, K₂i, trace_eq, ent_diagonal_mul, ent_mul,
+      ent_sub, ent_kop, ent_diagonal, Fin.sum_univ_three, t0, t1, t2] <;> first
+      | ring1
+      | (linear_combination (norm := ring1) (-1) * e)
+      | (linear_combination (norm := ring1) (-(ri q) ^ 3*ent y 0 1) * e)
+      | (linear_combination (norm := ring1) (-(ri q)*ent y 1 2) * e)
+      | (linear_combination (norm := ring1) ((ri q) ^ 2*((ri q) ^ 2*ent y 0 0 + ent y 1 1)) * e)
+      | (linear_combination (norm := ring1) ((ri q) ^ 2*ent y 1 1 + ent y 2 2) * e)
+      | (linear_combination (norm := ring1) (1 - (ri q) ^ 3 * ent y 0 1) * e)
+      | (linear_combination (norm := ring1) (1 - ri q * ent y 1 2) * e)
+      | (linear_combination (norm := ring1) (1 + (ri q) ^ 2 * ent y 1 1 + (ri q) ^ 4 * ent y 0 0) * e)
+      | (linear_combination (norm := ring1) (1 + ent y 2 2 + (ri q) ^ 2 * ent y 1 1) * e)
 
 
 /-! ### The braid relation on `(R³)^⊗3` -/
 
 /-- Row action of `Ř`: `Σ_{a,b} Ř_{(c,d),(a,b)} g a b`. -/
 theorem jimboR_row_sum (q : R) (c d : Fin 3) (g : Fin 3 → Fin 3 → R) :
-    ∑ a, ∑ b, jimboR q (c, d) (a, b) * g a b =
+    ∑ a, ∑ b, ent (jimboR q) (c, d) (a, b) * g a b =
       if c = d then q * g c c else g d c + (if c < d then (q - (ri q)) * g c d else 0) := by
-  fin_cases c <;> fin_cases d <;> simp [jimboR, Fin.sum_univ_three] <;> ring
+  fin_cases c <;> fin_cases d <;> simp [jimboR, ent_kop, Fin.sum_univ_three] <;> ring
 
 /-- `σ₁ = Ř ⊗ 1` on `((R³ ⊗ R³) ⊗ R³)`. -/
-noncomputable def sig1 (q : R) : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R :=
-  kroneckerMap (· * ·) (jimboR q) (1 : Matrix (Fin 3) (Fin 3) R)
+noncomputable def sig1 (q : R) : Module.End R ((Fin 3 × Fin 3) × Fin 3 → R) :=
+  ktens (jimboR q) (1 : Module.End R (Fin 3 → R))
 
-/-- `σ₂ = 1 ⊗ Ř`, reindexed to `((R³ ⊗ R³) ⊗ R³)` exactly as in `twisted_trace_markov`. -/
-noncomputable def sig2 (q : R) : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R :=
-  reindex (Equiv.prodAssoc (Fin 3) (Fin 3) (Fin 3)).symm
-    (Equiv.prodAssoc (Fin 3) (Fin 3) (Fin 3)).symm
-    (kroneckerMap (· * ·) (1 : Matrix (Fin 3) (Fin 3) R) (jimboR q))
+/-- `σ₂ = 1 ⊗ Ř`, re-associated to `((R³ ⊗ R³) ⊗ R³)` exactly as in `twisted_trace_markov`. -/
+noncomputable def sig2 (q : R) : Module.End R ((Fin 3 × Fin 3) × Fin 3 → R) :=
+  kre (Equiv.prodAssoc (Fin 3) (Fin 3) (Fin 3))
+    (ktens (1 : Module.End R (Fin 3 → R)) (jimboR q))
 
 theorem sig1_mulVec (q : R) (v : (Fin 3 × Fin 3) × Fin 3 → R) (a b c : Fin 3) :
-    (sig1 q *ᵥ v) ((a, b), c) =
+    sig1 q v ((a, b), c) =
       if a = b then q * v ((a, a), c)
       else v ((b, a), c) + (if a < b then (q - (ri q)) * v ((a, b), c) else 0) := by
-  rw [← jimboR_row_sum q a b (fun a' b' => v ((a', b'), c))]
-  simp only [sig1, mulVec, dotProduct, kroneckerMap_apply, Fintype.sum_prod_type, one_apply,
-    mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  rw [← jimboR_row_sum q a b (fun a' b' => v ((a', b'), c)), apply_eq_sum]
+  simp only [sig1, ent_ktens, Fintype.sum_prod_type, ent_one, mul_ite, mul_one, mul_zero,
+    ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
 theorem sig2_mulVec (q : R) (v : (Fin 3 × Fin 3) × Fin 3 → R) (a b c : Fin 3) :
-    (sig2 q *ᵥ v) ((a, b), c) =
+    sig2 q v ((a, b), c) =
       if b = c then q * v ((a, b), b)
       else v ((a, c), b) + (if b < c then (q - (ri q)) * v ((a, b), c) else 0) := by
-  rw [← jimboR_row_sum q b c (fun b' c' => v ((a, b'), c'))]
-  simp only [sig2, mulVec, dotProduct, reindex_apply, submatrix_apply, Equiv.symm_symm,
-    Equiv.prodAssoc_apply, kroneckerMap_apply, Fintype.sum_prod_type, one_apply,
+  rw [← jimboR_row_sum q b c (fun b' c' => v ((a, b'), c')), apply_eq_sum]
+  simp only [sig2, ent_kre, Equiv.prodAssoc_apply, ent_ktens, Fintype.sum_prod_type, ent_one,
     ite_mul, one_mul, zero_mul]
   rw [Finset.sum_eq_single a (fun x _ hx => by simp [Ne.symm hx]) (by simp)]
   simp
@@ -373,22 +597,21 @@ coordinates), then 27 coordinate checks. -/
 theorem sig_braid (q : R) (hq : IsUnit q) :
     sig1 q * sig2 q * sig1 q = sig2 q * sig1 q * sig2 q := by
   have e := Ring.mul_inverse_cancel q hq
-  have h : ∀ v, sig1 q *ᵥ (sig2 q *ᵥ (sig1 q *ᵥ v)) = sig2 q *ᵥ (sig1 q *ᵥ (sig2 q *ᵥ v)) := by
+  have h : ∀ v, sig1 q (sig2 q (sig1 q v)) = sig2 q (sig1 q (sig2 q v)) := by
     intro v
     funext ⟨⟨a, b⟩, c⟩
     fin_cases a <;> fin_cases b <;> fin_cases c <;>
-      simp [-Matrix.mulVec_mulVec, sig1_mulVec, sig2_mulVec] <;>
-      first | ring1 |
-        linear_combination (norm := ring1) (-v ((0, 0), 1)*((ri q) - q)) * e |
-        linear_combination (norm := ring1) (-v ((0, 0), 2)*((ri q) - q)) * e |
-        linear_combination (norm := ring1) (v ((0, 1), 1)*((ri q) - q)) * e |
-        linear_combination (norm := ring1) (v ((0, 2), 2)*((ri q) - q)) * e |
-        linear_combination (norm := ring1) (-v ((1, 1), 2)*((ri q) - q)) * e |
-        linear_combination (norm := ring1) (v ((1, 2), 2)*((ri q) - q)) * e
-  apply (Matrix.toLin' (R := R)).injective
-  apply LinearMap.ext
-  intro v
-  simpa only [Matrix.toLin'_apply, Matrix.mulVec_mulVec, Matrix.mul_assoc] using h v
+      simp [sig1_mulVec, sig2_mulVec] <;>
+      first
+        | ring1
+        | (linear_combination (norm := ring1) (-v ((0, 0), 1)*((ri q) - q)) * e)
+        | (linear_combination (norm := ring1) (-v ((0, 0), 2)*((ri q) - q)) * e)
+        | (linear_combination (norm := ring1) (v ((0, 1), 1)*((ri q) - q)) * e)
+        | (linear_combination (norm := ring1) (v ((0, 2), 2)*((ri q) - q)) * e)
+        | (linear_combination (norm := ring1) (-v ((1, 1), 2)*((ri q) - q)) * e)
+        | (linear_combination (norm := ring1) (v ((1, 2), 2)*((ri q) - q)) * e)
+  refine LinearMap.ext fun v => ?_
+  simpa only [Module.End.mul_apply] using h v
 
 
 /-- Quadratic form of the Hecke relation: `Ř² = (q − q⁻¹)·Ř + 1`. -/
@@ -396,39 +619,40 @@ theorem jimboR_sq (q : R) (hq : IsUnit q) :
     jimboR q * jimboR q = (q - (ri q)) • jimboR q + 1 := by
   have h := jimboR_hecke q hq
   have hqi : q * (ri q) = 1 := Ring.mul_inverse_cancel q hq
-  have e : (jimboR q - q • (1 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R)) *
+  have e : (jimboR q - q • (1 : Module.End R (Fin 3 × Fin 3 → R))) *
       (jimboR q + (ri q) • 1) = jimboR q * jimboR q - ((q - (ri q)) • jimboR q + 1) := by
-    rw [sub_mul, mul_add, mul_add, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul,
-      Matrix.one_mul, Matrix.smul_mul, Matrix.one_mul, smul_smul, hqi, one_smul, sub_smul]
-    abel
+    rw [sub_mul, mul_add, mul_add, mul_smul_comm, mul_one, smul_mul_assoc,
+      one_mul, smul_mul_assoc, one_mul, smul_smul, hqi, one_smul]
+    module
   rw [e, sub_eq_zero] at h
   exact h
 
 /-- **`σ₁` satisfies the Hecke relation** on `(R³)^⊗3`. -/
 theorem sig1_sq (q : R) (hq : IsUnit q) : sig1 q * sig1 q = (q - (ri q)) • sig1 q + 1 := by
-  rw [sig1, ← mul_kronecker_mul, jimboR_sq q hq, Matrix.mul_one, add_kronecker,
-    smul_kronecker, one_kronecker_one]
+  rw [sig1, ← mul_ktens_mul, jimboR_sq q hq, mul_one, add_ktens, smul_ktens, one_ktens_one]
 
 /-- **`σ₂` satisfies the Hecke relation** on `(R³)^⊗3`. -/
 theorem sig2_sq (q : R) (hq : IsUnit q) : sig2 q * sig2 q = (q - (ri q)) • sig2 q + 1 := by
-  rw [sig2, reindex_apply, submatrix_mul_equiv, ← mul_kronecker_mul, jimboR_sq q hq,
-    Matrix.mul_one, kronecker_add, kronecker_smul, one_kronecker_one]
-  simp [submatrix_add, submatrix_smul, submatrix_one_equiv]
+  rw [sig2, ← kre_mul, ← mul_ktens_mul, jimboR_sq q hq, mul_one, ktens_add, ktens_smul,
+    one_ktens_one, kre_add, kre_smul, kre_one]
 
 /-! ### Weight preservation: `K ⊗ K` commutes with `Ř`, hence the trace property -/
 
 /-- Entrywise: `Ř` maps `e_a ⊗ e_b` into the span of `e_a ⊗ e_b` and `e_b ⊗ e_a`, so for every
 diagonal weight `k`, `k_c k_d · Ř_{(c,d),(a,b)} = Ř_{(c,d),(a,b)} · k_a k_b`. -/
 theorem jimboR_weight (q : R) (k : Fin 3 → R) (c d a b : Fin 3) :
-    k c * k d * jimboR q (c, d) (a, b) = jimboR q (c, d) (a, b) * (k a * k b) := by
-  fin_cases c <;> fin_cases d <;> fin_cases a <;> fin_cases b <;> simp [jimboR] <;> ring
+    k c * k d * ent (jimboR q) (c, d) (a, b) = ent (jimboR q) (c, d) (a, b) * (k a * k b) := by
+  rw [jimboR, ent_kop]
+  fin_cases c <;> fin_cases d <;> fin_cases a <;> fin_cases b <;> simp <;> ring
 
 /-- **`[K ⊗ K, Ř] = 0`** for every diagonal `K = diag(k)` (no Markov condition needed). -/
 theorem twist_two_comm (q : R) (k : Fin 3 → R) :
     diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * jimboR q =
       jimboR q * diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) := by
-  ext ⟨c, d⟩ ⟨a, b⟩
-  rw [diagonal_mul, mul_diagonal]
+  refine ext_ent fun cd ab => ?_
+  obtain ⟨c, d⟩ := cd
+  obtain ⟨a, b⟩ := ab
+  rw [ent_diagonal_mul, ent_mul_diagonal]
   exact jimboR_weight q k c d a b
 
 /-- **Inductive step, last generator.** For every finite `β` and weight `w`, the twist
@@ -436,17 +660,16 @@ theorem twist_two_comm (q : R) (k : Fin 3 → R) :
 theorem twist_comm_last {β : Type*} [Fintype β] [DecidableEq β] (q : R) (k : Fin 3 → R)
     (w : β → R) :
     diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) *
-        reindex (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (kroneckerMap (· * ·) (1 : Matrix β β R) (jimboR q)) =
-      reindex (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (Equiv.prodAssoc β (Fin 3) (Fin 3)).symm
-          (kroneckerMap (· * ·) (1 : Matrix β β R) (jimboR q)) *
+        kre (Equiv.prodAssoc β (Fin 3) (Fin 3))
+          (ktens (1 : Module.End R (β → R)) (jimboR q)) =
+      kre (Equiv.prodAssoc β (Fin 3) (Fin 3))
+          (ktens (1 : Module.End R (β → R)) (jimboR q)) *
         diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) := by
-  ext ⟨⟨u, a⟩, b⟩ ⟨⟨u', a'⟩, b'⟩
-  rw [diagonal_mul, mul_diagonal]
-  simp only [reindex_apply, submatrix_apply, Equiv.symm_symm, Equiv.prodAssoc_apply,
-    kroneckerMap_apply, one_apply]
+  refine ext_ent fun i j => ?_
+  obtain ⟨⟨u, a⟩, b⟩ := i
+  obtain ⟨⟨u', a'⟩, b'⟩ := j
+  rw [ent_diagonal_mul, ent_mul_diagonal]
+  simp only [ent_kre, Equiv.prodAssoc_apply, ent_ktens, ent_one]
   by_cases hu : u = u'
   · subst hu
     have := jimboR_weight q k a b a' b'
@@ -457,18 +680,20 @@ theorem twist_comm_last {β : Type*} [Fintype β] [DecidableEq β] (q : R) (k : 
 /-- **Inductive step, earlier generators.** If `diag(w ⊗ K)` commutes with `x`, then
 `diag(w ⊗ K ⊗ K)` commutes with `x ⊗ 1`. -/
 theorem twist_comm_extend {β : Type*} [Fintype β] [DecidableEq β] (k : Fin 3 → R)
-    (w : β → R) (x : Matrix (β × Fin 3) (β × Fin 3) R)
+    (w : β → R) (x : Module.End R (β × Fin 3 → R))
     (hx : diagonal (fun p : β × Fin 3 => w p.1 * k p.2) * x =
       x * diagonal (fun p : β × Fin 3 => w p.1 * k p.2)) :
     diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) *
-        kroneckerMap (· * ·) x (1 : Matrix (Fin 3) (Fin 3) R) =
-      kroneckerMap (· * ·) x (1 : Matrix (Fin 3) (Fin 3) R) *
+        ktens x (1 : Module.End R (Fin 3 → R)) =
+      ktens x (1 : Module.End R (Fin 3 → R)) *
         diagonal (fun p : (β × Fin 3) × Fin 3 => w p.1.1 * k p.1.2 * k p.2) := by
-  ext ⟨i, b⟩ ⟨j, b'⟩
-  rw [diagonal_mul, mul_diagonal]
-  have h := congrFun (congrFun hx i) j
-  rw [diagonal_mul, mul_diagonal] at h
-  simp only [kroneckerMap_apply, one_apply]
+  refine ext_ent fun ib jb => ?_
+  obtain ⟨i, b⟩ := ib
+  obtain ⟨j, b'⟩ := jb
+  rw [ent_diagonal_mul, ent_mul_diagonal]
+  have h := congrArg (fun T => ent T i j) hx
+  simp only [ent_diagonal_mul, ent_mul_diagonal] at h
+  simp only [ent_ktens, ent_one]
   by_cases hb : b = b'
   · subst hb
     simp only [if_true, mul_one]
@@ -476,13 +701,14 @@ theorem twist_comm_extend {β : Type*} [Fintype β] [DecidableEq β] (k : Fin 3 
   · simp [hb]
 
 /-- **Trace property from commutation.** If `D` commutes with `y`, then
-`tr(D·x·y) = tr(D·y·x)` for every `x` (cyclicity of the matrix trace). -/
-theorem trace_twist_swap {ι : Type*} [Fintype ι] (D x y : Matrix ι ι R) (h : D * y = y * D) :
+`tr(D·x·y) = tr(D·y·x)` for every `x` (cyclicity of the trace). -/
+theorem trace_twist_swap {ι : Type*} [Fintype ι] [DecidableEq ι] (D x y : Module.End R (ι → R))
+    (h : D * y = y * D) :
     trace (D * (x * y)) = trace (D * (y * x)) := by
-  rw [← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc, ← h, Matrix.mul_assoc]
+  rw [← mul_assoc, trace_mul_comm, ← mul_assoc, ← h, mul_assoc]
 
-/-- The three-strand twist `K^{⊗3}` as a diagonal matrix on `((R³ ⊗ R³) ⊗ R³)`. -/
-noncomputable def twist3 (k : Fin 3 → R) : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R :=
+/-- The three-strand twist `K^{⊗3}` as a diagonal operator on `((R³ ⊗ R³) ⊗ R³)`. -/
+noncomputable def twist3 (k : Fin 3 → R) : Module.End R ((Fin 3 × Fin 3) × Fin 3 → R) :=
   diagonal (fun p => k p.1.1 * k p.1.2 * k p.2)
 
 theorem twist3_comm_sig1 (q : R) (k : Fin 3 → R) : twist3 k * sig1 q = sig1 q * twist3 k :=
@@ -496,7 +722,7 @@ subalgebra generated by `σ₁ = Ř ⊗ 1` and `σ₂ = 1 ⊗ Ř` commutes with 
 `K`), so `x ↦ tr(K^{⊗3} x)` satisfies `tr(K^{⊗3}xy) = tr(K^{⊗3}yx)` for all `x` and all `y` in
 that subalgebra (in particular for all `x, y` in it). -/
 theorem twisted_trace_comm_H3 (q : R) (k : Fin 3 → R)
-    (x y : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R)
+    (x y : Module.End R ((Fin 3 × Fin 3) × Fin 3 → R))
     (hy : y ∈ Algebra.adjoin R {sig1 q, sig2 q}) :
     trace (twist3 k * (x * y)) = trace (twist3 k * (y * x)) := by
   apply trace_twist_swap
@@ -526,8 +752,8 @@ theorem trace_twist2_R (q : R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k) :
     trace (diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * jimboR q) = s * ∑ a, k a := by
   obtain ⟨e0, e1, e2⟩ := markov_cond_explicit hM
-  simp only [trace, diag, diagonal_mul, Fintype.sum_prod_type, Fin.sum_univ_three]
-  simp [jimboR]
+  simp only [trace_eq, ent_diagonal_mul, Fintype.sum_prod_type, Fin.sum_univ_three]
+  simp [jimboR, ent_kop]
   linear_combination e0 + e1 + e2
 
 /-- `tr(K^{⊗3}) = (tr K)³`. -/
@@ -542,7 +768,7 @@ theorem trace_twist3_sig1 (q : R) (k : Fin 3 → R) (s : R)
   have h2 := trace_twist2_R q k s hM
   have : trace (twist3 k * sig1 q) =
       trace (diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * jimboR q) * ∑ a, k a := by
-    simp only [twist3, sig1, trace, diag, diagonal_mul, kroneckerMap_apply, one_apply_eq,
+    simp only [twist3, sig1, trace_eq, ent_diagonal_mul, ent_ktens, ent_one, if_true,
       mul_one, Fintype.sum_prod_type, Finset.sum_mul]
     refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
     rw [Finset.mul_sum]
@@ -555,7 +781,7 @@ theorem trace_twist3_sig2 (q : R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k) :
     trace (twist3 k * sig2 q) = s * (∑ a, k a) ^ 2 := by
   have h := twisted_trace_markov (β := Fin 3) q k s hM k 1
-  rw [one_kronecker_one, Matrix.one_mul, Matrix.mul_one] at h
+  rw [one_ktens_one, one_mul, mul_one] at h
   rw [twist3, sig2, h, ← trace_twist2 k]
 
 /-- `tr(K^{⊗3} σ₁σ₂) = s² · tr K` (the Markov step at `x = Ř`, then `trace_twist2_R`). -/
@@ -771,12 +997,12 @@ theorem rank_two_trace_isUnit (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) 
   isUnit_of_mul_isUnit_right (z_of_rank_two q hq k s hM hk ▸ hs.mul h2)
 
 /-- The normalised twisted functional on `H₂`'s image: `τ₂(x) = tr(K^{⊗2} x)/(tr K)²`. -/
-noncomputable def tau2 (k : Fin 3 → R) (x : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R) : R :=
+noncomputable def tau2 (k : Fin 3 → R) (x : Module.End R (Fin 3 × Fin 3 → R)) : R :=
   trace (diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * x) * ri (∑ a, k a) ^ 2
 
 /-- The normalised twisted functional on `H₃`'s image: `τ₃(x) = tr(K^{⊗3} x)/(tr K)³`. -/
 noncomputable def tau3 (k : Fin 3 → R)
-    (x : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R) : R :=
+    (x : Module.End R ((Fin 3 × Fin 3) × Fin 3 → R)) : R :=
   trace (twist3 k * x) * ri (∑ a, k a) ^ 3
 
 /-- **Values of the rank-2 twisted functional on the class representatives of `H₂` and `H₃`.**
@@ -794,9 +1020,9 @@ theorem rank_two_twisted_values (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)
   set c := ∑ a, k a
   set i := ri c
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [tau2, Matrix.mul_one, trace_twist2]; linear_combination (c * i + 1) * e
+  · rw [tau2, mul_one, trace_twist2]; linear_combination (c * i + 1) * e
   · rw [tau2, trace_twist2_R q k s hM]; linear_combination (s * i) * e
-  · rw [tau3, Matrix.mul_one, trace_twist3_one]
+  · rw [tau3, mul_one, trace_twist3_one]
     linear_combination (c ^ 2 * i ^ 2 + c * i + 1) * e
   · rw [tau3, trace_twist3_sig1 q k s hM]; linear_combination (s * i * (c * i + 1)) * e
   · rw [tau3, trace_twist3_sig2 q k s hM]; linear_combination (s * i * (c * i + 1)) * e

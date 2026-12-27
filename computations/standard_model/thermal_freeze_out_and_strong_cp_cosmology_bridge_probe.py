@@ -7,7 +7,7 @@ zero float64, zero math-module usage, zero global-precision mutation, zero fitte
 `QOU/StandardModel/ThermalFreezeOutAndStrongCPCosmologyBridge.lean`, uniting:
   - Pillar 1 (Cowsik-McClelland Closure Limit vs QOU #18987 / #19004): exact active-neutrino
     closure sum `Sigma m_nu^closure = m_conv * Omega_c h^2 = 11.165 eV` vs QOU normal-ordering
-    `59.27 meV` (`0.531%` of CDM, `188.4x` deficit),
+    `47.63 meV` with running included (`0.427%` of CDM, `234.4x` deficit),
   - Pillar 2 (Boltzmann Thermal Freeze-Out, Lee-Weinberg 1977 & Griest-Kamionkowski 1990):
     exact 105-dps solution of Kolb-Turner `x_f = ln[(3 sqrt(5) / (4 sqrt(2) pi^3)) (g / sqrt(g_*)) M_Pl m <sigma v> x_f^{-1/2}]`
     using QOU `#18946` `G_F` and `#18974` `M_Pl`, certifying the canonical WIMP miracle

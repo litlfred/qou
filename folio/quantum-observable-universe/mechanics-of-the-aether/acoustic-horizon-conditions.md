@@ -1,4 +1,4 @@
-The [acoustic metric](#rem:madelung-fluid) $g_{\mathrm{ac}}$ manifests horizons wherever the flow speed matches the local sound speed: $|v| = c_s$.
+The [acoustic metric](#rem:madelung-fluid) $g_{\mathrm{ac}}$ has horizons wherever the flow speed matches the local sound speed: $|v| = c_s$.
 
 *Acoustic metric.* Perturbations $\delta\psi$ in the :refterm[brane]{#brane} fluid propagate along the acoustic geometry
 
@@ -14,7 +14,7 @@ $$
 
 where $c_s^2 = \partial p / \partial\rho\big|_{Q_q}$ sets the local sound speed, which depends on the [Madelung quantum potential](#rem:madelung-fluid) $Q_q$.
 
-*Sound speed in the brane fluid.* Extracting the equation of state $p = p(\rho, q)$ from the [q-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) dictates the sound speed:
+*Sound speed in the brane fluid.* Extracting the equation of state $p = p(\rho, q)$ from the [q-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) gives the sound speed:
 
 $$
   c_s^2

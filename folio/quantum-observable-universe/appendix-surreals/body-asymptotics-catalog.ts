@@ -7,7 +7,7 @@ export default remark({
   interprets: "rem:conway-normal-form",
   uses: [
     "rem:hecke-convergence-bound",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
     "prop:jet-tower-convergence",
     "rem:unified-iterative-correction",
     "conj:feynman-classical-limit",
@@ -15,6 +15,7 @@ export default remark({
     "def:surreal-blowup-calculus",
     "rem:calculus-up-to-epsilon",
     "prop:universal-braid-branching",
+    "rem:mass-endomorphism-jet-tower",
   ],
   tags: [
     "surreal-numbers",

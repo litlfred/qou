@@ -136,88 +136,39 @@ theorem sym2_third_order_recurrence {R : Type*} [CommRing R]
   rw [hu3, hv3, hu m, hv m]
   ring
 
-/-- **3rd-order `q`-difference recurrence for the symmetric square of the binding kernel `𝒦`.**
-Over a field `K`, if `b₁, b₂ : ℕ → K` both satisfy the proved normalized binding recursion
-`[m+2]_q b_{m+2} = b_{m+1} + b_m` (`QDifferenceConfluentObstruction.qint`), then `w_m = b₁_m b₂_m`
-satisfies `[m+2]_q [m+3]_q^2 w_{m+3} = (1 + [m+2]_q)([m+2]_q w_{m+2} + w_{m+1}) - w_m`. -/
-theorem binding_sym2_third_order {K : Type*} [Field K] (q : K) (b₁ b₂ : ℕ → K)
+/-- **3rd-order `q`-difference recurrence for the symmetric square of the binding kernel `𝒦`,
+over any commutative ring.**  If `b₁, b₂ : ℕ → K` both satisfy the normalized binding recursion
+`[m+2]_q b_{m+2} = b_{m+1} + b_m`, then `w_m = b₁_m b₂_m` satisfies
+`[m+2]_q [m+3]_q^2 w_{m+3} = (1 + [m+2]_q)([m+2]_q w_{m+2} + w_{m+1}) - w_m`.  The identity is a
+polynomial consequence of the two recursions at `m` and `m + 1`: no `q`-integer need be invertible. -/
+theorem binding_sym2_third_order_ring {K : Type*} [CommRing K] (q : K) (b₁ b₂ : ℕ → K)
     (hb₁ : ∀ m, qint q (m + 2) * b₁ (m + 2) = b₁ (m + 1) + b₁ m)
-    (hb₂ : ∀ m, qint q (m + 2) * b₂ (m + 2) = b₂ (m + 1) + b₂ m)
-    (hq : ∀ k, 2 ≤ k → qint q k ≠ 0) (m : ℕ) :
+    (hb₂ : ∀ m, qint q (m + 2) * b₂ (m + 2) = b₂ (m + 1) + b₂ m) (m : ℕ) :
     qint q (m + 2) * qint q (m + 3) ^ 2 * (b₁ (m + 3) * b₂ (m + 3)) =
       (1 + qint q (m + 2)) * (qint q (m + 2) * (b₁ (m + 2) * b₂ (m + 2)) + b₁ (m + 1) * b₂ (m + 1))
         - b₁ m * b₂ m := by
-  have hq2 : qint q (m + 2) ≠ 0 := hq (m + 2) (by omega)
-  have hq3 : qint q (m + 3) ≠ 0 := hq (m + 3) (by omega)
-  have u2 : b₁ (m + 2) = (b₁ (m + 1) + b₁ m) / qint q (m + 2) := by
-    rw [eq_div_iff hq2]; linear_combination hb₁ m
-  have v2 : b₂ (m + 2) = (b₂ (m + 1) + b₂ m) / qint q (m + 2) := by
-    rw [eq_div_iff hq2]; linear_combination hb₂ m
-  have u3 : b₁ (m + 3) = (b₁ (m + 2) + b₁ (m + 1)) / qint q (m + 3) := by
-    rw [eq_div_iff hq3]; linear_combination hb₁ (m + 1)
-  have v3 : b₂ (m + 3) = (b₂ (m + 2) + b₂ (m + 1)) / qint q (m + 3) := by
-    rw [eq_div_iff hq3]; linear_combination hb₂ (m + 1)
-  rw [u3, v3, u2, v2]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try have eq2 := mul_inv_cancel₀ hq2
-  all_goals try have eqs := mul_inv_cancel₀ hs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-  all_goals try subst hST
-  · linear_combination ((qint q (m + 2))^2*(qint q (m + 2))⁻¹^2*((qint q (m + 3))*(qint q (m
-      + 3))⁻¹ + 1)*((qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2
-      + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m
-      + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m
-      + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m
-      + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1)) + (qint q (m
-      + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ m)*(b₂ (m
-      + 1))*(qint q (m + 2))⁻¹^2 + (qint q (m + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 + (b₁ (m
-      + 1))*(b₂ (m + 1)) - (b₁ m)*(b₂ m))) * (mul_inv_cancel₀ hq3) + (-(qint q (m + 2))^3*(b₁ (m
-      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))^3*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹^3 - (qint q (m
-      + 2))^3*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))^3*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^3 - (qint q (m
-      + 2))^3*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))^3*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^3 - (qint q (m
-      + 2))^3*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))^3*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^3 - (qint q (m + 2))^2*(b₁ (m
-      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
-      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
-      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
-      + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m
-      + 1))*(qint q (m + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
-      + 2))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹ - (qint q (m
-      + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
-      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m
-      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m
-      + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m
-      + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
-      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
-      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m
-      + 2))⁻¹^3 + (qint q (m + 2))^2*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 - (qint q (m
-      + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^3*(qint q (m
-      + 3))⁻¹^2 - (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m
-      + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^3
-      + (qint q (m + 2))^2*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m + 2))*(b₁ (m
-      + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m
-      + 3))⁻¹^2 - 2*(qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m
-      + 2))⁻¹*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
-      + 3))^2*(qint q (m + 3))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m
-      + 2))⁻¹^2 + (qint q (m + 2))*(b₁ (m + 1))*(b₂ (m + 1))*(qint q (m + 2))⁻¹ + (qint q (m
-      + 2))*(b₁ (m + 1))*(b₂ (m + 1)) - (qint q (m + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m
-      + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m + 2))*(b₁ (m
-      + 1))*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2 + (qint q (m
-      + 2))*(b₁ (m + 1))*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m + 2))*(b₁ m)*(b₂ (m
-      + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2 - (qint q (m
-      + 2))*(b₁ m)*(b₂ (m + 1))*(qint q (m + 3))^2*(qint q (m + 2))⁻¹*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))*(b₁ m)*(b₂ (m + 1))*(qint q (m + 2))⁻¹^2 - (qint q (m
-      + 2))*(b₁ m)*(b₂ m)*(qint q (m + 3))^2*(qint q (m + 2))⁻¹^2*(qint q (m + 3))⁻¹^2
-      + (qint q (m + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹^2 - (qint q (m
-      + 2))*(b₁ m)*(b₂ m)*(qint q (m + 2))⁻¹ + (b₁ (m + 1))*(b₂ (m + 1)) - (b₁ m)*(b₂ m)) * eq2
+  have e1 := hb₁ (m + 1)
+  have e2 := hb₂ (m + 1)
+  have f1 := hb₁ m
+  have f2 := hb₂ m
+  linear_combination qint q (m + 2) * qint q (m + 3) * b₂ (m + 3) * e1
+    + qint q (m + 2) * (b₁ (m + 2) + b₁ (m + 1)) * e2
+    + (b₂ (m + 1) - qint q (m + 2) * b₂ (m + 2)) * f1 - b₁ m * f2
+
+/-- **3rd-order `q`-difference recurrence for the symmetric square of the binding kernel `𝒦`.**
+Over a commutative ring `K`, if `b₁, b₂ : ℕ → K` both satisfy the proved normalized binding
+recursion `[m+2]_q b_{m+2} = b_{m+1} + b_m` (`QDifferenceConfluentObstruction.qint`), then
+`w_m = b₁_m b₂_m` satisfies `[m+2]_q [m+3]_q^2 w_{m+3} = (1 + [m+2]_q)([m+2]_q w_{m+2} + w_{m+1}) - w_m`.
+The nonvanishing hypothesis `hq` is kept for the original interface; the identity does not use it
+(`binding_sym2_third_order_ring`). -/
+theorem binding_sym2_third_order {K : Type*} [CommRing K] (q : K) (b₁ b₂ : ℕ → K)
+    (hb₁ : ∀ m, qint q (m + 2) * b₁ (m + 2) = b₁ (m + 1) + b₁ m)
+    (hb₂ : ∀ m, qint q (m + 2) * b₂ (m + 2) = b₂ (m + 1) + b₂ m)
+    (_hq : ∀ k, 2 ≤ k → qint q k ≠ 0) (m : ℕ) :
+    qint q (m + 2) * qint q (m + 3) ^ 2 * (b₁ (m + 3) * b₂ (m + 3)) =
+      (1 + qint q (m + 2)) * (qint q (m + 2) * (b₁ (m + 2) * b₂ (m + 2)) + b₁ (m + 1) * b₂ (m + 1))
+        - b₁ m * b₂ m :=
+  binding_sym2_third_order_ring q b₁ b₂ hb₁ hb₂ m
 
 end TensorSquareRecursion
 
@@ -287,8 +238,9 @@ theorem extGgm_ore_factorization {K : Type*} [CommRing K] (q : K) :
   · simp [extGgmA2, ggmA1, ggmA2]; ring
   · simp [extGgmA1, ggmA0, ggmA1]; ring
 
-/-- **The order-3 extended GGM operator has exact `w`-adic valuation quadruple `(1, 0, 0, 1)`.** -/
-theorem extGgm_valuations {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
+/-- **The order-3 extended GGM operator has exact `w`-adic valuation quadruple `(1, 0, 0, 1)`**,
+over any integral domain. -/
+theorem extGgm_valuations {K : Type*} [CommRing K] [IsDomain K] (q : K) (hq : q ≠ 0) :
     ((extGgmA0 q).natTrailingDegree, (extGgmA1 q).natTrailingDegree,
       (extGgmA2 q).natTrailingDegree, (extGgmA3 q).natTrailingDegree) = (1, 0, 0, 1) := by
   have h0 : (extGgmA0 q).natTrailingDegree = 1 := by

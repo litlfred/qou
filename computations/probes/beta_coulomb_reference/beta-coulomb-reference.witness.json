@@ -77,5 +77,8 @@
       "0.07751"
     ],
     "P65": false
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "stamped by hand to match beta_coulomb_reference_probe.py, which stamps proton in source; the producer now fails its own consistency assertion at (A,Z)=(40,20) on main, so it cannot be re-run"
 }

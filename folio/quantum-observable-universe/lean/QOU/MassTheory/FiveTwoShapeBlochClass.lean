@@ -1,4 +1,5 @@
 import QOU.MassTheory.TriangulationBlochClass
+import QOU.Core.RingInverse
 
 /-!
 # The `5₂` shape class in the Bloch group, before any regulator
@@ -119,12 +120,6 @@ theorem two_smul_cls_mem_blochGroup_of_pow {z : F} (S T U : Fˣ) (m n : ℤ)
     two_smul_wedge_of_left hS', two_smul_wedge_of_right _ hT']
   simp
 
-/-- `Ring.inverse` of `a` is `b` when `a * b = 1`. -/
-theorem inverse_eq_of_mul_eq_one {a b : F} (hab : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [hab, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
-
 /-! ## The unit `ε`, a root of `w³ + w² − 1` -/
 
 section Eps
@@ -170,13 +165,13 @@ theorem admissible_eps_sq : Admissible ε (ε ^ 2) := by
 arguments are `ε, ε², ε, ε³, ε²`. -/
 theorem cls_eps_cube_eq_two_smul : cls (ε ^ 3) = (2 : ℕ) • cls ε := by
   have h5 := three_eq_two (admissible_eps_sq h)
-  have i1 : Ring.inverse ε = ε + ε ^ 2 := inverse_eq_of_mul_eq_one (by linear_combination h)
+  have i1 : Ring.inverse ε = ε + ε ^ 2 := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination h)
   have i2 : Ring.inverse (ε ^ 2) = (ε + ε ^ 2) ^ 2 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (1 + ε ^ 2 + ε ^ 3) * h)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (1 + ε ^ 2 + ε ^ 3) * h)
   have i3 : Ring.inverse (1 - (ε + ε ^ 2) ^ 2) = -(ε + ε ^ 2) :=
-    inverse_eq_of_mul_eq_one (by linear_combination (1 + ε + 2 * ε ^ 2 + ε ^ 3) * h)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (1 + ε + 2 * ε ^ 2 + ε ^ 3) * h)
   have i4 : Ring.inverse (1 - ε ^ 2) = (ε + ε ^ 2) ^ 3 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (1 + ε ^ 2 - 2 * ε ^ 4 - ε ^ 5) * h)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (1 + ε ^ 2 - 2 * ε ^ 4 - ε ^ 5) * h)
   rw [i1, i2, i3, i4] at h5
   have a3 : ε ^ 2 * (ε + ε ^ 2) = ε := by linear_combination ε * h
   have a4 : (1 - (ε + ε ^ 2)) * -(ε + ε ^ 2) = ε ^ 3 := by linear_combination ε * h

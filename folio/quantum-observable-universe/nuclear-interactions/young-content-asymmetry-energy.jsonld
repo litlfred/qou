@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-young-content-asymmetry-energy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:young-content-asymmetry-energy",
+  "kind": "proposition",
+  "title": "The content sum of a two- or four-row Young shape grows with $(N - Z)^2$ and a linear Wigner term",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-young-content-asymmetry-energy"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "young-diagram",
+    "asymmetry-energy",
+    "wigner-cusp"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TetrahedralAlphaSimplexCoordination.four_mul_quark_fourRow_spinPaired_content_diff_eq",
+  "text": "young-content-asymmetry-energy.md",
+  "provenance": "authored"
+}

@@ -12,7 +12,7 @@
   ],
   "label": "rem:self-dual-higgs-real-volume-reading",
   "kind": "remark",
-  "title": "Reading: the self-dual Higgs knot has no decay face",
+  "title": "Reading: the mass-mechanism knot $4_1$ has no decay face",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume"
   ],

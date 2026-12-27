@@ -134,4 +134,30 @@ theorem gmor_n40_hypotheses_consistent :
   refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
   norm_num [three, four, core]
 
+/-- **`prop:strange-ratio-from-kaon-pion-core`, all three items.** Under leading-order GMOR
+(`hP`, `hPp`, `hKp`, `hK0`, with the electromagnetic shifts removed) and the N40 core
+`r = [3]_q [4]_q`:
+
+1. on the isospin-averaged kaon, `K0 + Kp = 2 r P0` gives `B (2 m_s − (2r − 1)(m_u + m_d)) = 0`,
+   and, if `B` is a non-zero-divisor, `2 m_s = (2r − 1)(m_u + m_d)`;
+2. on the charged pair, `Kp = r Pp` gives `B (2 m_s − (2r − 1)(m_u + m_d) − (m_d − m_u)) = 0`;
+3. the hypotheses of item 1 with the retired postulate `2 m_s = 3 [3]_q² (m_u + m_d)` give
+   `B (m_u + m_d)(3 [3]_q² − 2r + 1) = 0`, and at `q = qinv = 1` the last factor is `4`. -/
+theorem strange_ratio_from_kaon_pion_core (B mu md ms P0 Pp Kp K0 q qinv : R)
+    (hP : P0 = B * (mu + md)) (hPp : Pp = B * (mu + md))
+    (hKp : Kp = B * (mu + ms)) (hK0 : K0 = B * (md + ms)) :
+    ((K0 + Kp = 2 * core q qinv * P0) →
+        B * (2 * ms - (2 * core q qinv - 1) * (mu + md)) = 0 ∧
+          (IsLeftRegular B → 2 * ms = (2 * core q qinv - 1) * (mu + md))) ∧
+      ((Kp = core q qinv * Pp) →
+        B * (2 * ms - (2 * core q qinv - 1) * (mu + md) - (md - mu)) = 0) ∧
+      ((K0 + Kp = 2 * core q qinv * P0) → 2 * ms = 3 * three q qinv ^ 2 * (mu + md) →
+        B * (mu + md) * (3 * three q qinv ^ 2 - 2 * core q qinv + 1) = 0) ∧
+      3 * three (1 : ℤ) 1 ^ 2 - 2 * core (1 : ℤ) 1 + 1 = 4 := by
+  refine ⟨fun hN => ⟨gmor_n40_strange_law B mu md ms P0 Kp K0 (core q qinv) hP hKp hK0 hN,
+      fun hB => gmor_n40_strange_law_of_regular B mu md ms P0 Kp K0 q qinv hB hP hKp hK0 hN⟩,
+    fun hN => gmor_n40charged_strange_law B mu md ms Pp Kp (core q qinv) hPp hKp hN,
+    fun hN hS => n40_p7_incompatible_q B mu md ms P0 Kp K0 q qinv hP hKp hK0 hN hS, ?_⟩
+  linear_combination obstruction_at_one
+
 end QOU.StandardModel.StrangeRatioFromKaonPionCore

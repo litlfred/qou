@@ -56,8 +56,9 @@ theorem addX_mul {x₁ x₂ y₁ y₂ : L} (hx : x₁ ≠ x₂) :
       = (y₁ - y₂) ^ 2 + V.a₁ * (x₁ - x₂) * (y₁ - y₂) - (V.a₂ + x₁ + x₂) * (x₁ - x₂) ^ 2 := by
   have : x₁ - x₂ ≠ 0 := sub_ne_zero.2 hx
   rw [slope_of_X_ne hx, addX]
-  field_simp
-  ring
+  simp only [div_eq_mul_inv]
+  linear_combination ((y₁ - y₂) ^ 2 * ((x₁ - x₂) * (x₁ - x₂)⁻¹ + 1) + V.a₁ * (y₁ - y₂) * (x₁ - x₂)) *
+    mul_inv_cancel₀ this
 
 /-- `(X : Z)` are projective coordinates of `x(P)`. -/
 def XRel : V.Point → L → L → Prop

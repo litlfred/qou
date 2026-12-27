@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/jones-trace-form-nondegenerate",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/jones-trace-form-nondegenerate"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bfae05ccf3b4",
+          "ts": "f3c21a6df183",
+          "lean": "3166ab5c3be8",
+          "lean_statement": "7dfbc427b8f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AetherTLCellMarkovTower` (`aetherMarkovTower`, `aether_tau_jw`, `nondegenerate_of_isUnit`, `not_nondegenerate_of_isUnit`, `aether_nondegenerate`, `aether_not_nondegenerate`, `aether_nondegenerate_iff_zmod`, `zmod3_not_nondegenerate`). Lean level n is M = n + 1 strands; the r of (c) is Lean's r + 1."
+      }
+    ]
+  }
+}

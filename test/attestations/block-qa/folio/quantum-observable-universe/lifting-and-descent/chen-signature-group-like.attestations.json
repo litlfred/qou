@@ -22,6 +22,23 @@
         "reviewed_at": "2026-12-26T09:32:41.517024Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "ChenMultiplicativeIntegralBridge.lean: chenSigMul (221) = deconcatenation sum, shuffles/shuffleEval (287-294) = shuffle pairing with multiplicity, shuffleEval_chenSigMul (451) = part 1, shuffleEval_wordProd = part 2, IsShuffleGroupLike.chenSigMul (549) = part 3, isShuffleGroupLike_segmentSig over any Q-algebra (covers char-0 fields) = part 4. Proof explains each part (prefix/suffix bijection; commutativity; regrouping; binomial/factorial cancellation). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "af2642882e43",
+          "ts": "fddbafd1d768",
+          "lean": "050e1e1d8805",
+          "lean_statement": "2ea10b746e08"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLike.chenSigMul) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
       }
     ]
   }

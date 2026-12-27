@@ -45,7 +45,7 @@ open QOU.Machinery.H4
 
 universe u
 
-variable (K : Type u) [Field K] (q : K)
+variable (K : Type u) [CommRing K] [Inv K] (q : K)
 
 /-- The `j`-th normal-form basis vector, as an algebra element. -/
 def b (j : Fin 24) : H4A K (q - q⁻¹) := ⟨e₄ j⟩

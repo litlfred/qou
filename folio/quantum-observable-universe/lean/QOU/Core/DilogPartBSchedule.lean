@@ -47,4 +47,6 @@ theorem qSeqBC_le_two (m : ℕ) : qSeqBC m ≤ 2 := by
 theorem epsBC_eq_sq (m : ℕ) : epsBC m = (qSeqBC m - 1) ^ 2 := by
   rw [qSeqBC_sub_one]; unfold epsBC; rw [div_pow, one_pow]
 
+theorem epsBC_pos (m : ℕ) : 0 < epsBC m := by unfold epsBC; positivity
+
 end QOU.Archimedean

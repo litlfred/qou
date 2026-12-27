@@ -1,11 +1,11 @@
-The figure-eight knot $4_1$ (the Higgs mass-scale motif) is amphichiral: it is isotopic to its mirror image, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Consequently:
+The figure-eight knot $4_1$ (the Higgs mass mechanism) is amphichiral: it is isotopic to its mirror image. Indeed $4_1$ is the closure of $(\sigma_0\sigma_1^{-1})^2$, and its mirror image is the closure of $(\sigma_0^{-1}\sigma_1)^2$. Conjugation by $\Delta = \sigma_0\sigma_1\sigma_0$ exchanges $\sigma_0$ and $\sigma_1$ and turns this into $(\sigma_1^{-1}\sigma_0)^2$, which is conjugate to $(\sigma_0\sigma_1^{-1})^2$ by $\sigma_1$; and conjugate braids have [isotopic closures](#prop:markov-theorem). Edward Witten analysed this symmetry in complex Chern--Simons theory \cite[§5.3]{witten2011}. The symmetry shows in three of its invariants:
 
 1. Its colored Jones polynomials are fixed by the :refterm[bar-involution]{#bar-involution} $q \mapsto q^{-1}$:
    $$
      J_N(4_1; q) = J_N(4_1; q^{-1}) \qquad (\forall N).
    $$
    This is an identity of Laurent polynomials, so it holds over any commutative ring with a bar-involution.
-2. Its Chern--Simons invariant satisfies $2\,\mathrm{CS}(4_1) \equiv 0 \pmod{\pi^2}$. With the computed value $\mathrm{CS}(4_1) = 0$ of Walter D. Neumann and Don Zagier \cite{neumann-zagier1985,neumann2004}, its complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ is real:
+2. Its Chern--Simons invariant is $0$ modulo $\pi^2$, [as its ideal triangulation shows](#prop:figure-eight-chern-simons-zero). So its complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ is real:
    $$
      \mathrm{CS}(4_1) = 0,
      \qquad

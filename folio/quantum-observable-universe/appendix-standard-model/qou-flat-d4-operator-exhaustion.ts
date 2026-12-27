@@ -40,6 +40,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-26",
+      body: "Statement reworded on the owner tap 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\": H₂ is a non-carrier Hecke (2,1)-hook state in the UV, the electroweak doublet is the T(2,8) carrier of N12. No mathematical change. Former wording: \"flat-modulus, single-doublet, mass-dimension\".",
+    },
+    {
+      kind: "status",
       date: "2026-12-09",
       body:
         "Proved by decidable finite exhaustion (`0` `sorry`, `0` custom axioms, `0` `Classical.choice`, `0` `ℝ/ℂ`) in `QOU/StandardModel/StandardModelCompletenessAndObstructions.lean` (`qou_vs_physics_sm_operator_set_comparison`, combining `even_exterior_k5_weyl_count_16`, `anomaly_cancellation_cleared_identities`, the `30`/`27`/`25` set-theoretic operator census, and `exhaustive_matter_higgs_singlets_d4_and_d5`), with sibling witness `qou-flat-d4-operator-exhaustion.lean` and 85-dps computation `computations/standard_model/sm-completeness-and-obstructions.witness.json` (bean qou-w8a4).",

@@ -68,7 +68,7 @@ S^{+}(0) = \begin{pmatrix} 1 & 4 & 0 \\ 0 & 1 & 0 \\ -3 & -9 & 1 \end{pmatrix},
 S^{-}(0) = \begin{pmatrix} 1 & 0 & 3 \\ -4 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}.
 $$
 
-**What the statement does**
+**Content of the statement**
 
 **Unimodularity.** Stokes matrices are transition data between asymptotic
 sectors: they change the basis, and they do not change the volume. The
@@ -90,7 +90,7 @@ inversion relation hold there too.
 **The order of the columns.** The columns of $W_m$ are numbered $k = 0, 1, 2$, as
 in the source. With the columns in the order $2, 1, 0$ the determinant is $-2$.
 
-**What is not claimed**
+**Non-claims**
 
 That these $q$-series are the Stokes matrices of the resummed perturbative
 series of $5_2$ is a conjecture of the source \cite{garoufalidis-gu-marino2023peacock},

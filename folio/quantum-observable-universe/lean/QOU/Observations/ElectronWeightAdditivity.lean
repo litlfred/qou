@@ -48,11 +48,18 @@ theorem tauE_eq_trace {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 
 theorem tauE_eq_framing_mul_y3 {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) : tauE q = q ^ 3 * y3 q := by
   have hs : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
+    intro h; apply hq2; linear_combination q * h - mul_inv_cancel₀ hq
   rw [tauE_eq_div]
   unfold y3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q^3*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2*(2*q^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq) + (q^3*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^6*(q ^ 2
+      + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + 2*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q^4*q⁻¹^2*(q ^ 2
+      + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2
+      + 2*q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹^2 - (q ^ 2
+      + 1)⁻¹^2 - 2*(q + q⁻¹)⁻¹^2 + 1)) * (mul_inv_cancel₀ hq2) + (-q^3*(q ^ 2 + 1)⁻¹^2*(q^2
+      + 1)^2*(q*(q + q⁻¹)⁻¹ + q⁻¹*(q + q⁻¹)⁻¹ + 1)*(q^4*(q ^ 2 + 1)⁻¹^2 + (q ^ 2
+      + 1)⁻¹^2 - 1)) * (mul_inv_cancel₀ hs)
 
 /-- Classical value `τ_e(1) = 1/2` (`2^{c−n}`, `c = 2`, `n = 3`), in any commutative ring
 where `2` is invertible. -/

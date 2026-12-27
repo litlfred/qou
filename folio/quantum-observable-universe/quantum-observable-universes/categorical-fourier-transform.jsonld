@@ -15,7 +15,7 @@
   "title": "Categorical Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-laplace",
-    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual",
     "papers/quantum-observable-universe/blocks/def-q-exponential",
     "papers/quantum-observable-universe/blocks/def-categorical-trace"
   ],
@@ -30,8 +30,7 @@
   "defines": [
     "categorical-fourier"
   ],
-  "leanRef": "qou:QOU.CategoricalFourier",
+  "leanRef": "qou:QOU.Core.MomentTransformUnique.fourier",
   "text": "categorical-fourier-transform.md",
-  "leanSource": "categorical-fourier-transform.lean",
   "provenance": "authored"
 }

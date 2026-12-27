@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.TendstoLogMulLogOneSubZero
+import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 
 /-!
 # `FiveTwoAbelFiveTerm`, step 10 of 16: `tendsto_rogersL_zero`

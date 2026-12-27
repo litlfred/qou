@@ -12,7 +12,7 @@
   ],
   "label": "def:q-harmonic-form",
   "kind": "definition",
-  "title": "Particle ($q$-harmonic form)",
+  "title": "Particle (eigenform of the $q$-Laplacian)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
   ],
@@ -23,7 +23,7 @@
   "defines": [
     "q-harmonic-form"
   ],
-  "leanRef": "qou:QOU.QHarmonicForm",
+  "leanRef": "qou:QOU.QEigenform",
   "text": "q-harmonic-form.md",
   "leanSource": "q-harmonic-form.lean",
   "provenance": "authored"

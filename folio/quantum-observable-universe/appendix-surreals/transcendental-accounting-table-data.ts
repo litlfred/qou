@@ -2,7 +2,7 @@ import { table } from "../../schema/builders";
 export default table({
   label: "tbl:transcendental-accounting-table-data",
   title: "Transcendental period accounting by depth",
-  uses: ["rem:transcendental-accounting"],
+  uses: ["rem:transcendental-accounting", "thm:complex-volume-rogers"],
   cites: ["neumann2004"],
   tags: ["extracted-table"],
   authorNotes: [

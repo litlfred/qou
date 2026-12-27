@@ -62,12 +62,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    linarith
-  · exact hpos
-
 private lemma eq_of_pos_mul_eq {a x y : R} (ha : 0 < a) (h : a * x = a * y) : x = y := by
   rcases lt_trichotomy x y with hxy | rfl | hyx
   · have : a * x < a * y := mul_lt_mul_of_pos_left hxy ha
@@ -149,7 +143,7 @@ theorem saturation_incompressibility_stability_iff
   refine ⟨hKeq, ⟨?_, ?_⟩⟩
   · intro hKpos
     rw [hK] at hKpos
-    exact pos_of_pos_mul_pos h9n hKpos
+    exact pos_of_mul_pos_right hKpos h9n.le
   · intro hdmu
     rw [hK]
     exact mul_pos h9n hdmu
@@ -303,7 +297,7 @@ theorem symmetry_energy_expansion_and_hp_softening
     (z < 1 → 0 < Lpot) := by
   have h6Ef : 0 < 6 * Ef_star := by nlinarith only [hEf]
   have hkF2 : 0 < kF ^ 2 := by nlinarith only [hkF]
-  have hSkin_pos : 0 < Skin := pos_of_pos_mul_pos h6Ef (by linarith)
+  have hSkin_pos : 0 < Skin := pos_of_mul_pos_right (by linarith) h6Ef.le
   have hSkin_lt : Skin < S0 := by linarith
   have hden1 : 0 < 1 + z := by linarith
   have hden2 : 0 < 1 + 2 * zeta_f := by linarith
@@ -317,13 +311,13 @@ theorem symmetry_energy_expansion_and_hp_softening
       _ = 6 * z * Srho := by ring
   have hL_lt : Lpot < 3 * Srho := by
     have hsub : 0 < 3 * Srho - Lpot := by
-      apply pos_of_pos_mul_pos hden
+      refine pos_of_mul_pos_right ?_ hden.le
       rw [hgap]
       exact mul_pos (by nlinarith only [hz]) hSrho
     linarith
   have hL_pos : z < 1 → 0 < Lpot := by
     intro hz1
-    apply pos_of_pos_mul_pos hden
+    refine pos_of_mul_pos_right ?_ hden.le
     rw [hLpot]
     have hfac : 0 < (1 + z) * (1 + 2 * zeta_f) - 2 * z := by
       nlinarith only [hz, hz1, hzf]
@@ -368,7 +362,7 @@ theorem droplet_neutron_skin_monotonicity_and_pb_ca_excess
   have hd1 : 0 < 9 * S0 - L1 := by linarith
   have hd2 : 0 < 9 * S0 - L2 := by linarith
   have hprod_d : 0 < (9 * S0 - L1) * (9 * S0 - L2) := mul_pos hd1 hd2
-  have hk1_pos : 0 < k1 := pos_of_pos_mul_pos hd1 (by rw [hk1]; exact mul_pos hA13 hL1)
+  have hk1_pos : 0 < k1 := pos_of_mul_pos_right (by rw [hk1]; exact mul_pos hA13 hL1) hd1.le
   have hk_gap : (9 * S0 - L1) * (9 * S0 - L2) * (k2 - k1) = 9 * S0 * A13 * (L2 - L1) := by
     calc
       (9 * S0 - L1) * (9 * S0 - L2) * (k2 - k1)
@@ -377,7 +371,7 @@ theorem droplet_neutron_skin_monotonicity_and_pb_ca_excess
       _ = 9 * S0 * A13 * (L2 - L1) := by ring
   have hk12 : k1 < k2 := by
     have hsub : 0 < k2 - k1 := by
-      apply pos_of_pos_mul_pos hprod_d
+      refine pos_of_mul_pos_right ?_ hprod_d.le
       rw [hk_gap]
       exact mul_pos (mul_pos (by linarith) hA13) (by linarith)
     linarith
@@ -393,7 +387,7 @@ theorem droplet_neutron_skin_monotonicity_and_pb_ca_excess
       _ = u * (k2 - k1) := by ring
   have hf12 : f1 < f2 := by
     have hsub : 0 < f2 - f1 := by
-      apply pos_of_pos_mul_pos hprod_f
+      refine pos_of_mul_pos_right ?_ hprod_f.le
       rw [hf_gap]
       exact mul_pos hu (by linarith)
     linarith
@@ -427,10 +421,10 @@ theorem boguta_bodmer_vector_incompressibility_softening
           = (1 + 2 * zeta_f) * KV_lin - (1 + 2 * zeta_f) * KV_hls := by ring
       _ = (1 + 2 * zeta_f) * KV_lin - KV_lin := by rw [hsoft]
       _ = 2 * zeta_f * KV_lin := by ring
-  have hpos : 0 < KV_hls := pos_of_pos_mul_pos hden (by linarith)
+  have hpos : 0 < KV_hls := pos_of_mul_pos_right (by linarith) hden.le
   have hlt : KV_hls < KV_lin := by
     have hsub : 0 < KV_lin - KV_hls := by
-      apply pos_of_pos_mul_pos hden
+      refine pos_of_mul_pos_right ?_ hden.le
       rw [hgap]
       exact mul_pos (by linarith) hKV
     linarith

@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Unified curvature-rank mass formula (clarifies six terms + Term 7)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation"
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-unified-curvature-rank-mass-formula-sketch"

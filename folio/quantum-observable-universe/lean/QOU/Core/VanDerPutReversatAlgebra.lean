@@ -13,7 +13,7 @@ Algebraic definitions and theorems extracted from
 pre-transcription Stage `T2` (`[CommRing K]`, `[SMul R M]`, `AddMonoidHom` / `AddEquiv`, zero
 `Module` / `LinearMap` / `Matrix` / `Field`).
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718,
 --   §1.1 (p. 667), Prop. 1.3 (1) (§1.4, p. 670), Cor. 1.5 (p. 671).
 

@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:13:48.888946Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Items checked: item 1 = GmFormalLog.formalLog_mul / formalLog_one / formalLog_pow, item 2 = coeff_formalLog_one_add_X (k != 0; constant coefficient 0), item 3 = GmLogUniversal.lean:182 logOnePlus_subst_mulLaw; [Algebra Q K] is the md's 'every positive integer is a unit'. Proof explains the derivative argument and the distribution induction. But lean.ref names only logOnePlus_subst_mulLaw (item 3); items 1-2 are not stated by it. Needs a bundle theorem. Not compiled here: GmDistPrimitive olean missing from the restored tree."
+      },
+      {
+        "field_hash": {
+          "md": "04d16dde824d",
+          "ts": "ca8f4a6e01cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:59:13.309189Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "folio/quantum-observable-universe/lean/QOU/LiftingDescent/GmLogUniversal.lean:223 gm_formal_logarithm bundles item 1 (formalLog_mul/one/pow, unit constant term as in md), item 2 (coeff 0 = 0 and k*L_k = (-1)^(k+1), natCast_mul_coeff_logOnePlus :213; k is a unit since [Algebra Q K] = md 'every positive integer is a unit', so equivalent to L_k = (-1)^(k+1)/k), item 3 (logOnePlus_subst_mulLaw). Proof explains the derivative argument and the distribution induction. Original fail (ref named item 3 only) resolved. Compiled exit 0 (/tmp/v1/glu.out); axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-enstrophy-step-bounds",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:enstrophy-step-bounds",
+  "kind": "proposition",
+  "title": "Growth bounds for the enstrophy in discrete time",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-enstrophy-band-and-tail"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-enstrophy-step-bounds"
+  ],
+  "tags": [
+    "enstrophy",
+    "gronwall",
+    "riccati",
+    "threshold"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.global_persistence_subthreshold",
+  "text": "enstrophy-step-bounds.md",
+  "provenance": "authored"
+}

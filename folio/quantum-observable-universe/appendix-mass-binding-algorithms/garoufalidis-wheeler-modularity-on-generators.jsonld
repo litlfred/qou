@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-modularity-on-generators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:garoufalidis-wheeler-modularity-on-generators",
+  "kind": "proposition",
+  "title": "Modularity of a pair of fundamental solutions is checked on $S$ and $T$, and a cocycle trivial at $T$ extends from $S$ to every $\\gamma$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-modularity-on-generators"
+  ],
+  "cites": [
+    "references/garoufalidis-wheeler-modular"
+  ],
+  "tags": [
+    "modular-group",
+    "group-cocycle",
+    "slash-action",
+    "q-holonomic",
+    "garoufalidis-wheeler"
+  ],
+  "leanRef": "qou:QCalculus.ModularCocycle.gw_theorem_1_2_a",
+  "text": "garoufalidis-wheeler-modularity-on-generators.md",
+  "provenance": "authored"
+}

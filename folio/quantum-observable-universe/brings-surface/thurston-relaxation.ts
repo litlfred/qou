@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "sec:thurston-relaxation",
   uses: [
-    "conj:algebraic-geometric-dilog-equivalence",
+    "prop:q-product-zeros-not-cusps",
     "def:archimedean-realization-functor",
   ],
   authorNotes: [

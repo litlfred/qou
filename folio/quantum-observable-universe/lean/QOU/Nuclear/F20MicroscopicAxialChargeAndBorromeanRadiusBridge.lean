@@ -28,8 +28,9 @@ Free Factor `F20` isolated in `F20BorromeanNucleonMomentsAndNeutronLifetimeBridg
      `4 (M_p R_Bor) mu_pi < 3 rho < 16 mu_pi`, classical `R_4` (`M_p R_4 = 4`) **strictly violates
      the Kepler FCC non-overlapping bag-wall ceiling** (`eta_bag(R_4) > eta_Kepler`, `+28.90%`
      overpacking on pure-QOU `m_pi / M_p`) while `R_Bor` strictly satisfies it
-     (`eta_bag(R_Bor) < eta_Kepler`, `99.31%` of Kepler), replacing the former CODATA-match
-     selection of `R_Bor` with a non-empirical structural lock conditional on `N47` + MIT cavity geometry.
+     (`eta_bag(R_Bor) < eta_Kepler`, `99.31%` of Kepler). Here `M_p R` is the rms radius (`rho * R_bag = R_rms`). The F20 probe takes
+     `R` as the bag wall instead (`rho = 1`); then `16 mu_pi < 3` and both radii fit, so this result
+     does not select `R_Bor` there (docs/audits/2026-12-26-f20-bag-radius-pressure-balance.md).
 
 2. **Atom 2 — Exact 64-Dim `SU(6)` 1-Pion-Loop `N + Delta(1232)` Axial Quenching No-Go Theorem (`§2` & `§4`):**
    - From the exact 64-dimensional 3-quark `SU(6)` Hilbert space (`norm_N = 25`, `norm_D = 32`,
@@ -378,7 +379,8 @@ theorem n47_kepler_fcc_packing_criterion_iff
 Whenever `4 * mpR_Bor * mu_pi < 3 * rho < 16 * mu_pi` (holding on pure-QOU `m_pi / M_p`,
 `M_p R_Bor = 4 G_q(q₀)`, and MIT `1s_{1/2}` `rho`), `R_Bor` strictly satisfies the Kepler FCC
 non-overlap ceiling (`eta_Bor < eta_K`) while classical `R_4` (`M_p R_4 = 4`) strictly violates it
-(`eta_K < eta_R4`), WITHOUT any CODATA magnetic-moment comparison! -/
+(`eta_K < eta_R4`). The hypothesis `3 * rho < 16 * mu_pi` holds when `R` is the rms radius and fails
+when `R` is the bag wall (`rho = 1`), which is how the F20 probe uses it. -/
 theorem n47_kepler_admits_rBor_and_excludes_r4
     (eta_Bor eta_R4 eta_K rho mpR_Bor mu_pi lpi : R)
     (h_rho : 0 < rho) (h_mpR : 0 < mpR_Bor) (h_mupi : 0 < mu_pi) (h_lpi : 0 < lpi) (h_K : 0 < eta_K)
@@ -497,10 +499,9 @@ end OrderedRingTheorems
 /-- Honest `§3b-cond` open-boundary premise for the two residual atoms of Free Factor `F20`
 (ZERO global instances; `F20` stays OPEN, `fake_retirements = 0`):
 
-1. **Atom 1 (`R_Bor` vs `R_4`):** Upgraded from "Selected by CODATA magnetic-moment match" to
-   **non-empirically conditional on `N47` (`d = (3/2) lbar_pi`) + MIT `1s_{1/2}` cavity profile**:
-   `n47_kepler_admits_rBor_and_excludes_r4` excludes classical `R_4` (`+28.90%` Kepler FCC
-   overpacking) and admits `R_Bor` (`99.31%` of Kepler) using zero CODATA magnetic-moment input.
+1. **Atom 1 (`R_Bor` vs `R_4`):** an open choice, not derived. `n47_kepler_admits_rBor_and_excludes_r4`
+   excludes `R_4` only when `M_p R` is the rms radius; with `R` the bag wall, as in the F20 probe,
+   both radii satisfy the ceiling.
 2. **Atom 2 (Microscopic `g_A` & `tau_n`):**
    - `su6_64dim_one_pion_loop_axial_quenching_nogo` rules out static `N + Delta(1232)` one-pion
      loops as a positive axial shift (`g_A^{1-pion-loop} < g_A^{(0)}` ALWAYS).

@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Comparison of the degree-2 shell factor at the aether deformation parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+    "papers/quantum-observable-universe/blocks/rem-spectral-decomposition-qvalue-interpretation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
   "text": "spectral-decomposition-qvalue-comparison.md",

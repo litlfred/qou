@@ -61,13 +61,19 @@ hypotheses, `0` `Classical` openings, `0` `noncomputable`, `0` empirical decimal
      flip modulo free braid cancellation `BraidCrossingChangeModFree` and the infinite generation
      ladders `torusLinkBraid g = σ₀^{2g} σ₁⁻¹` and `torusKnotBraid g = σ₀^{2g+1} σ₁⁻¹` (`g ∈ ℕ`).
    - Proves constructively by induction (`0` axioms!) that `g` Skein crossing-sign flips + free
-     cancellations descend `β_g = σ₀^{2g} σ₁⁻¹` step-by-step to `β_0 = σ₁⁻¹` (framed unknot) and
+     cancellations descend `β_g = σ₀^{2g} σ₁⁻¹` step-by-step to `β_0 = σ₁⁻¹` (closure: the 2-component unlink) and
      `κ_g = σ₀^{2g+1} σ₁⁻¹` to `κ_0 = σ₀ σ₁⁻¹` through Bring-embeddable (`g ≤ 4`) intermediates,
      with exact linking number `lk(β_g) = g`, Seifert genus `g(κ_g) = g`, and unknotting bound `≤ g`.
    - Proves free-reduction invariance in the Hecke ring `H₃(R, q)` and the exact Conway–Hecke skein
-     jump `eval(u ++ [σ₀] ++ v) - eval(u ++ [σ₀⁻¹] ++ v) = (q - q⁻¹) · eval(u ++ v)`, instantiates
-     a concrete axiom-free braid `TorusBraidGenerationScheme`, and isolates the zero-instance
-     `GeneralBraidUnknottingCompletenessPremise` (`selected = "none"`).
+     jump `eval(u ++ [σ₀] ++ v) - eval(u ++ [σ₀⁻¹] ++ v) = (q - q⁻¹) · eval(u ++ v)`, and shows that
+     every torus-knot state with `g ≤ 4` is reached from `κ_0`
+     (`constructive_torusKnotBraid_generation_completeness`).
+   - Shows that crossing changes and free cancellation never bring all words to one target
+     (`no_single_target_for_free_crossing_changes`, parity of the `σ₀`-exponent sum), and that with
+     the braid relation added every 3-strand word reaches the standard word of its strand
+     permutation in at most `|w| + 1` crossing changes (`crossingChanges_reach_unlinkWord`), with
+     the permutation as complete invariant (`crossingChangesTo_iff_strandPerm_eq`). More than
+     three strands are not treated.
 
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
@@ -558,7 +564,7 @@ def repeatS0 : Nat → List BraidLetter3
   | n + 1 => .s0Pos :: repeatS0 n
 
 /-- **Infinite two-strand generation ladder `β_g = σ₀^{2g} σ₁⁻¹ ∈ B₃` (`g ∈ ℕ`, `qou-fk8s`):**
-at `g = 0`, `β_0 = [σ₁⁻¹]` (framed unknot); for general `g`, `β_g` has strand-(1, 2) linking `g`. -/
+at `g = 0`, `β_0 = [σ₁⁻¹]` (closure: the 2-component unlink); for general `g`, `β_g` has strand-(1, 2) linking `g`. -/
 def torusLinkBraid (g : Nat) : List BraidLetter3 :=
   repeatS0 (2 * g) ++ [.s1Neg]
 
@@ -836,37 +842,246 @@ theorem constructive_torusKnotBraid_generation_completeness
   rw [st.word_eq]
   exact ⟨hBringEmbeddable, (torusKnotBraid_unknots_in_g_steps st.genusIdx).2⟩
 
-/-- Zero-instance premise for arbitrary multi-strand non-torus braid closures (`qou-fk8s`,
-`selected = "none"`): while the infinite two-strand torus ladder unknots constructively without
-axioms (`torusLinkBraid_unknots_in_g_steps`, `torusKnotBraid_unknots_in_g_steps`), general Markov
-equivalence + unknotting-number realisation across arbitrary multi-strand hyperbolic braid closures
-remains an open topological premise with **no global instance**. -/
-class GeneralBraidUnknottingCompletenessPremise
-    (unknottingDepth : List BraidLetter3 → Nat)
-    (markovUnknot : List BraidLetter3) : Prop where
-  general_unknotting_realised : ∀ w : List BraidLetter3,
-    BraidReachableIn BraidCrossingChangeModFree (unknottingDepth w) markovUnknot w
-
-/-- Conditional consequence under `GeneralBraidUnknottingCompletenessPremise`: evaluating at
-`torusLinkBraid g` when `markovUnknot = torusLinkBraid 0` forces `g ≤ unknottingDepth (torusLinkBraid g)`
-(`qou-fk8s`). -/
-theorem generalUnknottingPremise_respects_linking_lower_bound
-    {unknottingDepth : List BraidLetter3 → Nat}
-    [hPrem : GeneralBraidUnknottingCompletenessPremise unknottingDepth (torusLinkBraid 0)]
-    (g : Nat) :
-    g ≤ unknottingDepth (torusLinkBraid g) :=
-  torusLinkBraid_exact_minimum_steps.2.2 _ g
-    (BraidReachableIn.symm (fun _ _ h => braidCrossingChangeModFree_symm h)
-      (hPrem.general_unknotting_realised (torusLinkBraid g)))
-
-/-- Falsifiability refutation (`qou-fk8s`): a constant-zero complexity assignment `unknottingDepth ≡ 0`
-provably fails `GeneralBraidUnknottingCompletenessPremise` against `torusLinkBraid 1`. -/
-theorem not_generalBraidUnknottingCompletenessPremise_of_zero_depth :
-    ¬ GeneralBraidUnknottingCompletenessPremise (fun _ => 0) (torusLinkBraid 0) := by
-  intro hPrem
-  have hle : 1 ≤ (0 : Nat) :=
-    @generalUnknottingPremise_respects_linking_lower_bound (fun _ => 0) hPrem 1
+/-- No single target word is reached from every 3-strand word by crossing changes and free
+cancellation: each such move keeps the parity of the `σ₀`-exponent sum, and the words `[]` and
+`[σ₀]` have different parity. So a completeness statement needs a target that depends on the
+word (`qou-fk8s`). -/
+theorem no_single_target_for_free_crossing_changes
+    (depth : List BraidLetter3 → Nat) (target : List BraidLetter3) :
+    ¬ ∀ w : List BraidLetter3,
+      BraidReachableIn BraidCrossingChangeModFree (depth w) target w := by
+  have hstep : ∀ {w₁ w₂ : List BraidLetter3}, BraidCrossingChangeModFree w₁ w₂ →
+      twiceS0Linking w₁ % 2 = twiceS0Linking w₂ % 2 := by
+    intro w₁ w₂ hmod
+    rcases hmod with ⟨a, b, ha, ⟨u, v, g, rfl, rfl⟩, hb⟩
+    rw [torusLinkBraid_exact_minimum_steps.1 ha, ← torusLinkBraid_exact_minimum_steps.1 hb]
+    cases g <;> simp only [invLetter3, twiceS0Linking_append, twiceS0Linking] <;> omega
+  have hreach : ∀ {n : Nat} {x y : List BraidLetter3},
+      BraidReachableIn BraidCrossingChangeModFree n x y →
+        twiceS0Linking x % 2 = twiceS0Linking y % 2 := by
+    intro n x y hr
+    induction hr with
+    | refl _ => rfl
+    | step _ hbc ih => exact ih.trans (hstep hbc)
+  intro hall
+  have h0 := hreach (hall [])
+  have h1 := hreach (hall [.s0Pos])
+  simp only [twiceS0Linking] at h0 h1
   omega
+
+/-- Equality of 3-strand braids, on words: free cancellation together with the braid relation
+`σ₀σ₁σ₀ = σ₁σ₀σ₁`. -/
+inductive BraidEquiv3 : List BraidLetter3 → List BraidLetter3 → Prop
+  | refl (w : List BraidLetter3) : BraidEquiv3 w w
+  | cancel (u v : List BraidLetter3) (g : BraidLetter3) :
+      BraidEquiv3 (u ++ [g, invLetter3 g] ++ v) (u ++ v)
+  | braid (u v : List BraidLetter3) :
+      BraidEquiv3 (u ++ [.s0Pos, .s1Pos, .s0Pos] ++ v) (u ++ [.s1Pos, .s0Pos, .s1Pos] ++ v)
+  | symm {w₁ w₂ : List BraidLetter3} : BraidEquiv3 w₁ w₂ → BraidEquiv3 w₂ w₁
+  | trans {w₁ w₂ w₃ : List BraidLetter3} :
+      BraidEquiv3 w₁ w₂ → BraidEquiv3 w₂ w₃ → BraidEquiv3 w₁ w₃
+
+/-- `CrossingChangesTo n w w'`: the braid of `w` becomes the braid of `w'` after exactly `n`
+crossing changes, with equalities of braids used freely in between. -/
+inductive CrossingChangesTo : Nat → List BraidLetter3 → List BraidLetter3 → Prop
+  | equiv {w₁ w₂ : List BraidLetter3} : BraidEquiv3 w₁ w₂ → CrossingChangesTo 0 w₁ w₂
+  | step {n : Nat} {w₁ w₂ w₃ w₄ : List BraidLetter3} : CrossingChangesTo n w₁ w₂ →
+      RawCrossingFlip3 w₂ w₃ → BraidEquiv3 w₃ w₄ → CrossingChangesTo (n + 1) w₁ w₄
+
+theorem CrossingChangesTo.trans {m n : Nat} {w₁ w₂ w₃ : List BraidLetter3}
+    (h₁ : CrossingChangesTo m w₁ w₂) (h₂ : CrossingChangesTo n w₂ w₃) :
+    CrossingChangesTo (m + n) w₁ w₃ := by
+  induction h₂ with
+  | equiv h =>
+      cases h₁ with
+      | equiv h' => exact .equiv (h'.trans h)
+      | step hp hf he => exact .step hp hf (he.trans h)
+  | step _ hf he ih => exact .step (ih h₁) hf he
+
+theorem BraidEquiv3.cons (g : BraidLetter3) {w₁ w₂ : List BraidLetter3}
+    (h : BraidEquiv3 w₁ w₂) : BraidEquiv3 (g :: w₁) (g :: w₂) := by
+  induction h with
+  | refl w => exact .refl _
+  | cancel u v x => exact .cancel (g :: u) v x
+  | braid u v => exact .braid (g :: u) v
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+theorem CrossingChangesTo.cons (g : BraidLetter3) {n : Nat} {w₁ w₂ : List BraidLetter3}
+    (h : CrossingChangesTo n w₁ w₂) : CrossingChangesTo n (g :: w₁) (g :: w₂) := by
+  induction h with
+  | equiv h => exact .equiv (h.cons g)
+  | step _ hf he ih =>
+      obtain ⟨u, v, x, rfl, rfl⟩ := hf
+      exact .step ih ⟨g :: u, v, x, rfl, rfl⟩ (he.cons g)
+
+/-- The six permutations of three strands, named by the reduced words `1, σ₀, σ₁, σ₀σ₁, σ₁σ₀,
+σ₀σ₁σ₀`. -/
+inductive StrandPerm3 where
+  | one
+  | s0
+  | s1
+  | s01
+  | s10
+  | s010
+  deriving DecidableEq, Repr
+
+/-- Left multiplication of a permutation by the transposition of a letter. A crossing and its
+inverse give the same transposition. -/
+def letterAct : BraidLetter3 → StrandPerm3 → StrandPerm3
+  | .s0Pos, .one => .s0 | .s0Pos, .s0 => .one | .s0Pos, .s1 => .s01
+  | .s0Pos, .s01 => .s1 | .s0Pos, .s10 => .s010 | .s0Pos, .s010 => .s10
+  | .s0Neg, .one => .s0 | .s0Neg, .s0 => .one | .s0Neg, .s1 => .s01
+  | .s0Neg, .s01 => .s1 | .s0Neg, .s10 => .s010 | .s0Neg, .s010 => .s10
+  | .s1Pos, .one => .s1 | .s1Pos, .s1 => .one | .s1Pos, .s0 => .s10
+  | .s1Pos, .s10 => .s0 | .s1Pos, .s01 => .s010 | .s1Pos, .s010 => .s01
+  | .s1Neg, .one => .s1 | .s1Neg, .s1 => .one | .s1Neg, .s0 => .s10
+  | .s1Neg, .s10 => .s0 | .s1Neg, .s01 => .s010 | .s1Neg, .s010 => .s01
+
+/-- The permutation of the strands of a braid word. -/
+def strandPerm (w : List BraidLetter3) : StrandPerm3 := w.foldr letterAct .one
+
+/-- The reduced positive word of a permutation. -/
+def positiveWord : StrandPerm3 → List BraidLetter3
+  | .one => []
+  | .s0 => [.s0Pos]
+  | .s1 => [.s1Pos]
+  | .s01 => [.s0Pos, .s1Pos]
+  | .s10 => [.s1Pos, .s0Pos]
+  | .s010 => [.s0Pos, .s1Pos, .s0Pos]
+
+/-- The standard word of a permutation: the reduced positive word, except that the longest
+permutation gets `σ₀σ₁σ₀⁻¹`, a conjugate of `σ₁`. Each closure is an unlink with one component for
+each cycle of the permutation (standard; not formalised here). -/
+def unlinkWord : StrandPerm3 → List BraidLetter3
+  | .s010 => [.s0Pos, .s1Pos, .s0Neg]
+  | p => positiveWord p
+
+/-- Crossing changes and equalities of braids keep the permutation of the strands. -/
+theorem crossingChangesTo_strandPerm {n : Nat} {w₁ w₂ : List BraidLetter3}
+    (h : CrossingChangesTo n w₁ w₂) : strandPerm w₁ = strandPerm w₂ := by
+  have hequiv : ∀ {x y : List BraidLetter3}, BraidEquiv3 x y → strandPerm x = strandPerm y := by
+    intro x y hxy
+    induction hxy with
+    | refl _ => rfl
+    | cancel u v g =>
+        simp only [strandPerm, List.foldr_append, List.foldr_cons, List.foldr_nil]
+        generalize List.foldr letterAct .one v = p
+        congr 1
+        cases g <;> cases p <;> rfl
+    | braid u v =>
+        simp only [strandPerm, List.foldr_append, List.foldr_cons, List.foldr_nil]
+        generalize List.foldr letterAct .one v = p
+        congr 1
+        cases p <;> rfl
+    | symm _ ih => exact ih.symm
+    | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  induction h with
+  | equiv h => exact hequiv h
+  | step _ hf he ih =>
+      obtain ⟨u, v, g, rfl, rfl⟩ := hf
+      rw [ih, ← hequiv he]
+      simp only [strandPerm, List.foldr_append, List.foldr_cons, List.foldr_nil]
+      generalize List.foldr letterAct .one v = p
+      congr 1
+      cases g <;> cases p <;> rfl
+
+/-- One letter in front of a reduced positive word costs at most one crossing change. -/
+theorem letter_positiveWord_le_one (g : BraidLetter3) (p : StrandPerm3) :
+    ∃ n ≤ 1, CrossingChangesTo n (g :: positiveWord p) (positiveWord (letterAct g p)) := by
+  have keep : ∀ {x y : List BraidLetter3}, BraidEquiv3 x y → ∃ n ≤ 1, CrossingChangesTo n x y :=
+    fun h => ⟨0, Nat.zero_le _, .equiv h⟩
+  have flip : ∀ (x : BraidLetter3) (v : List BraidLetter3) {y : List BraidLetter3},
+      BraidEquiv3 (invLetter3 x :: v) y → ∃ n ≤ 1, CrossingChangesTo n (x :: v) y :=
+    fun x v _ h => ⟨1, Nat.le_refl _, .step (.equiv (.refl _)) ⟨[], v, x, rfl, rfl⟩ h⟩
+  have hb : BraidEquiv3 [.s0Pos, .s1Pos, .s0Pos] [.s1Pos, .s0Pos, .s1Pos] := .braid [] []
+  cases g <;> cases p
+  -- `σ₀`
+  · exact keep (.refl _)
+  · exact flip _ _ (.cancel [] [] .s0Neg)
+  · exact keep (.refl _)
+  · exact flip _ _ (.cancel [] [.s1Pos] .s0Neg)
+  · exact keep (.refl _)
+  · exact flip _ _ (.cancel [] [.s1Pos, .s0Pos] .s0Neg)
+  -- `σ₀⁻¹`
+  · exact flip _ _ (.refl _)
+  · exact keep (.cancel [] [] .s0Neg)
+  · exact flip _ _ (.refl _)
+  · exact keep (.cancel [] [.s1Pos] .s0Neg)
+  · exact flip _ _ (.refl _)
+  · exact keep (.cancel [] [.s1Pos, .s0Pos] .s0Neg)
+  -- `σ₁`
+  · exact keep (.refl _)
+  · exact keep (.refl _)
+  · exact flip _ _ (.cancel [] [] .s1Neg)
+  · exact keep hb.symm
+  · exact flip _ _ (.cancel [] [.s0Pos] .s1Neg)
+  · exact flip _ _ ((hb.cons .s1Neg).trans (.cancel [] [.s0Pos, .s1Pos] .s1Neg))
+  -- `σ₁⁻¹`
+  · exact flip _ _ (.refl _)
+  · exact flip _ _ (.refl _)
+  · exact keep (.cancel [] [] .s1Neg)
+  · exact flip _ _ hb.symm
+  · exact keep (.cancel [] [.s0Pos] .s1Neg)
+  · exact keep ((hb.cons .s1Neg).trans (.cancel [] [.s0Pos, .s1Pos] .s1Neg))
+
+/-- **Every 3-strand braid is unlinked by crossing changes.** A word `w` reaches the standard word
+of its permutation in at most `|w| + 1` crossing changes. The target depends on `w` only through
+the permutation of the strands (`qou-fk8s`). -/
+theorem crossingChanges_reach_unlinkWord (w : List BraidLetter3) :
+    ∃ n ≤ w.length + 1, CrossingChangesTo n w (unlinkWord (strandPerm w)) := by
+  have hpos : ∃ n ≤ w.length, CrossingChangesTo n w (positiveWord (strandPerm w)) := by
+    induction w with
+    | nil => exact ⟨0, Nat.le_refl _, .equiv (.refl _)⟩
+    | cons g rest ih =>
+        obtain ⟨m, hm, hrest⟩ := ih
+        obtain ⟨k, hk, hg⟩ := letter_positiveWord_le_one g (strandPerm rest)
+        exact ⟨m + k, Nat.add_le_add hm hk, (hrest.cons g).trans hg⟩
+  have hlast : ∀ p : StrandPerm3, ∃ k ≤ 1, CrossingChangesTo k (positiveWord p) (unlinkWord p) := by
+    intro p
+    cases p
+    case s010 =>
+      exact ⟨1, Nat.le_refl _, .step (.equiv (.refl _))
+        ⟨[.s0Pos, .s1Pos], [], .s0Pos, rfl, rfl⟩ (.refl _)⟩
+    all_goals exact ⟨0, Nat.zero_le _, .equiv (.refl _)⟩
+  obtain ⟨m, hm, h₁⟩ := hpos
+  obtain ⟨k, hk, h₂⟩ := hlast (strandPerm w)
+  exact ⟨m + k, Nat.add_le_add hm hk, h₁.trans h₂⟩
+
+/-- The six standard words are pairwise inequivalent under crossing changes: a word reaches the
+standard word of `p` only if its permutation is `p`. With
+`crossingChanges_reach_unlinkWord` this classifies 3-strand braids up to crossing changes. -/
+theorem crossingChanges_reach_unlinkWord_iff (w : List BraidLetter3) (p : StrandPerm3) :
+    (∃ n, CrossingChangesTo n w (unlinkWord p)) ↔ strandPerm w = p := by
+  constructor
+  · rintro ⟨n, h⟩
+    rw [crossingChangesTo_strandPerm h]
+    cases p <;> rfl
+  · rintro rfl
+    obtain ⟨n, _, h⟩ := crossingChanges_reach_unlinkWord w
+    exact ⟨n, h⟩
+
+theorem CrossingChangesTo.symm {n : Nat} {w₁ w₂ : List BraidLetter3}
+    (h : CrossingChangesTo n w₁ w₂) : CrossingChangesTo n w₂ w₁ := by
+  induction h with
+  | equiv h => exact .equiv h.symm
+  | step _ hf he ih =>
+      have hback := (CrossingChangesTo.step (.equiv he.symm) (rawCrossingFlip3_symm hf)
+        (.refl _)).trans ih
+      simpa [Nat.add_comm] using hback
+
+/-- Two 3-strand words are joined by crossing changes exactly when they permute the strands in the
+same way. -/
+theorem crossingChangesTo_iff_strandPerm_eq (w₁ w₂ : List BraidLetter3) :
+    (∃ n, CrossingChangesTo n w₁ w₂) ↔ strandPerm w₁ = strandPerm w₂ := by
+  constructor
+  · rintro ⟨_, h⟩
+    exact crossingChangesTo_strandPerm h
+  · intro h
+    obtain ⟨m, _, h₁⟩ := crossingChanges_reach_unlinkWord w₁
+    obtain ⟨n, _, h₂⟩ := crossingChanges_reach_unlinkWord w₂
+    rw [← h] at h₂
+    exact ⟨m + n, h₁.trans h₂.symm⟩
 
 end ConstructiveBraidUnknotting
 

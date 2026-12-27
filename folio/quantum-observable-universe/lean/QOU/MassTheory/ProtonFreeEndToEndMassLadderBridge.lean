@@ -41,9 +41,7 @@ resurgent-corrected muon pin `q_μ^{η·I_Δ}`).
      for ANY observable with logarithmic sensitivity $|S_{\mathcal{O}}| \le S_{\max}$ and
      pin shift $|\delta q/q| \le B_{\mathrm{num}}/B_{\mathrm{den}}$ satisfying
      $S_{\max} B_{\mathrm{num}} \le T_{\mathrm{num}}$, the relative observable shift is bounded
-     by $T_{\mathrm{num}}/B_{\mathrm{den}}$ (specialized numerically to $|\delta q/q| = 3.53 \times 10^{-12}$,
-     $S_{\max} \le 25 \implies |\delta\mathcal{O}/\mathcal{O}| < 10^{-10} = 0.1\text{ ppb}$
-     across EVERY SM & nuclear observable when switching `Cal_q` from `q_p` to `q_α`).
+     by $T_{\mathrm{num}}/B_{\mathrm{den}}$; the bound is attained (`nonvacuous_proton_free_ladder_int`).
    - `cross_pin_anchor_triangle`: exact signed anchor triangle `(q_α - q_p) + (q_p - q_μ) = q_α - q_μ`.
 4. **Honest `§3b-cond` Zero-Instance Boundary (`ProtonFreeMassLadderOpenPremises`) & `ℤ` Witness:**
    Packages every remaining open microscopic premise without global instances (`fake_retirements = 0`)
@@ -274,12 +272,10 @@ if an observable `O > 0` satisfies the cleared sensitivity bound
 and the pin shift satisfies `deltaQ * B_den ≤ B_num * q_p` with `S_max * B_num ≤ T_num`,
 then `deltaO * B_den ≤ T_num * O_p` (zero divisions!).
 
-Numerical specialization for switching `Cal_q` from `q_p` to `q_α`:
-`deltaQ / q_p = 3.529 × 10⁻¹² < 4 / 10¹²`, `S_max = 25` (exceeding every core algebraic/Bloch/EW
-SM observable sensitivity: `m_p/m_e` `-21.00`, `m_μ/m_e` `-18.19`, `m_τ/m_e` `-16.59`, `v_weak` `-16.10`,
-`m_H` `-15.78`, `M_W` `+7.90`, `1/α` `+6.83`, `N_v` `+4.89`, `M_W/M_Z (N12)` `-2.18`),
-giving `S_max * B_num = 100 ≤ 100` ⇒ **`|δO / O| ≤ 100 / 10¹² = 10⁻¹⁰ = 0.1 ppb`** across all
-core Standard Model observables (and `< 1.01 ppb` even for exponentially RG-amplified QCD `m_p/M_Z`). -/
+Evaluation at the input `q₀` (prose only, not part of the theorem): the pins `q_p` and `q_α` differ
+by a relative shift below `4 × 10⁻¹²`, so an observable whose logarithmic sensitivity is at most `25`
+in absolute value moves by a relative amount of at most `10⁻¹⁰`. For the comparison target
+`m_p/m_e = 1836.152673426` (measured) that is an absolute shift of at most `1.9 × 10⁻⁷`. -/
 theorem cal_q_switch_preservation_bound [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q_p O_p deltaO deltaQ S_max B_num B_den T_num : R}
     (hq_pos : 0 < q_p) (hO_pos : 0 < O_p) (hS_nn : 0 ≤ S_max) (hBden_pos : 0 < B_den)
@@ -346,25 +342,21 @@ theorem ProtonFreeMassLadderOpenPremises.weight0_gives_kuperberg_twelve
   unfold kuperbergThetaA2 qDim2 qDim3
   constructor <;> ring
 
-/-- Concrete non-vacuity witness over `ℤ` certifying that `ProtonFreeMassLadderOpenPremises`,
-the Kuperberg-Frobenius unification `2 θ_{A₂}(1) = -12`, and `cal_q_switch_preservation_bound`
-(`S_max = 25`, `B_num = 4`, `B_den = 10¹²`, `T_num = 100` ⇒ `< 0.1 ppb`) are jointly satisfiable. -/
+/-- Joint satisfiability over `ℤ`: the open-premise bundle has a model with `c₀ = -2`, the
+Kuperberg–Frobenius value is `2 θ_{A₂}(1) = -12`, and the hypotheses of
+`cal_q_switch_preservation_bound` can be met with equality in its conclusion, so that bound is
+sharp as well as non-vacuous. No calibration pin or mass ratio enters. -/
 theorem nonvacuous_proton_free_ladder_int :
-    ∃ P : ProtonFreeMassLadderOpenPremises ℤ,
-      P.weight0_boundary_coupling = -2 ∧
+    (∃ P : ProtonFreeMassLadderOpenPremises ℤ, P.weight0_boundary_coupling = -2) ∧
       (2 : ℤ) * kuperbergThetaA2 1 1 = -12 ∧
-      (∀ deltaO : ℤ,
-        deltaO * (1109978582751 : ℤ) ≤ (25 : ℤ) * (1836152673426 : ℤ) * (4 : ℤ) →
-        deltaO * (1000000000000 : ℤ) ≤ (100 : ℤ) * (1836152673426 : ℤ)) := by
-  refine ⟨⟨1, 1, by norm_num, -2, 0, 0, 0, 1⟩, rfl, ?_, ?_⟩
+      (∃ q_p O_p deltaO deltaQ S_max B_num B_den T_num : ℤ,
+        0 < q_p ∧ 0 < O_p ∧ 0 ≤ S_max ∧ 0 < B_den ∧ 0 < deltaO ∧
+        deltaO * q_p ≤ S_max * O_p * deltaQ ∧ deltaQ * B_den ≤ B_num * q_p ∧
+        S_max * B_num ≤ T_num ∧ deltaO * B_den = T_num * O_p) := by
+  refine ⟨⟨⟨1, 1, by norm_num, -2, 0, 0, 0, 1⟩, rfl⟩, ?_, ⟨2, 3, 3, 1, 2, 1, 2, 2, ?_⟩⟩
   · unfold kuperbergThetaA2 qDim2 qDim3
     norm_num
-  · intro deltaO hsens
-    exact cal_q_switch_preservation_bound (R := ℤ)
-      (q_p := 1109978582751) (O_p := 1836152673426) (deltaO := deltaO)
-      (deltaQ := 4) (S_max := 25) (B_num := 4) (B_den := 1000000000000) (T_num := 100)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      hsens (by norm_num) (by norm_num)
+  · norm_num
 
 end OpenPremisesAndNonVacuity
 

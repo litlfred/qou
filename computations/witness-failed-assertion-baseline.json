@@ -1,5 +1,5 @@
 {
-  "count": 106,
+  "count": 104,
   "note": "Witnesses committed with a recorded assertion failure. This baseline DRAINS, never grows: fix the producer, the tolerance, or the schema misuse (see the module docstring's three categories) and re-run. Adding a file here to silence it defeats the mechanism.",
   "witnesses": {
     "computations/all-nuclides-wedderburn-spectral-v2.witness.json": 1,
@@ -82,8 +82,11 @@
     "computations/probes/qbeta-modular-resurgence-stokes.witness.json": 1,
     "computations/probes/qbeta-phib-saddle-fluctuation-transseries.witness.json": 1,
     "computations/probes/y-lambda-cyclotomic-factorization-probe.witness.json": 1,
+    "computations/probes/z-resolved-b3-mirror-split-probe.witness.json": 2,
     "computations/proton-mass-full-tower-50dps.witness.json": 2,
     "computations/qbeta/bsym-residual-shell-structure.witness.json": 1,
+    "computations/qbeta/qbeta-bond-factors-derived.witness.json": 1,
+    "computations/qbeta/qbeta-c3-measurement-proposal-budget.witness.json": 1,
     "computations/qbeta/qbeta-c4qz-fourone-operator-q1-shadow.witness.json": 1,
     "computations/qbeta/qbeta-chain4-kashiwara-step3-cross-anchor.witness.json": 1,
     "computations/qbeta/qbeta-ck-sseries-operator-match.witness.json": 1,

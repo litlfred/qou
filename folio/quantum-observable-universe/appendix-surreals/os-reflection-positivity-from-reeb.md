@@ -1,62 +1,13 @@
-Recovering an Osterwalder--Schrader Euclidean field theory from the $q$-deformed :refterm[aether]{#aether} requires reflection positivity of the categorical correlation pairings. This conjecture posits that the Reeb $\mathbb{Z}_2$ acting on the [Frobenius pairing](#def:frobenius-hopf-aether) furnishes Osterwalder--Schrader reflection positivity in the archimedean realisation.
+On the :refterm[thermal circle]{#reeb-thermal-circle} the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ is [reflection positive](#prop:thermal-reflection-positivity-haar). That circle carries time only. The conjecture is that it is the time direction of a Euclidean field theory with space.
 
-**Conjecture (OS reflection positivity from the Reeb $\mathbb{Z}_2$).**
-*Let $\theta$ denote the antipodal $\mathbb{Z}_2 \subset U(1)_{\xi}$ inside the Reeb $U(1)$—equivalently, the chart-swap involution $\iota : Z \mapsto Z^{-1}$ on the [contact affine chart](#def:contact-affine-chart) at $\varTheta = \pi$, per [chart-swap $U(1)$ is the Reeb flow](#conj:reeb-u1-chart-swap). Then the [Frobenius pairing](#def:frobenius-hopf-aether) $\langle\,\cdot\,,\,\cdot\,\rangle_F$ on $A$ satisfies reflection positivity under $\theta$:*
+**Conjecture.** *Let $q > 1$ be real, let $\beta = 2\ln q$, and let $L^2(h)$ be the completion of $\mathcal{O}_q(\mathrm{SU}(2))$ for $\langle x, y\rangle = h(x^* y)$. There are Schwinger functions $S_n$ on $(\mathbb{R}/\beta\mathbb{Z}) \times \mathbb{R}^3$, $n \ge 0$, and a linear map $J$ with dense image from finite sequences of test functions with support in the half circle $0 < \tau < \beta/2$ to $L^2(h)$, such that*
 
-$$
-\langle \theta(\phi), \phi \rangle_F \geq 0 \qquad \text{for every state } \phi \in A_+,
-$$
+1. *the $S_n$ are symmetric and invariant under the rotations of the circle and the Euclidean motions of $\mathbb{R}^3$, and $S_2$ is not the product of two one-point functions;*
+2. *$\sum_{m,n} S_{m+n}(\Theta f_m \otimes g_n) = \langle J f, J g \rangle$, with $\Theta$ the reflection $\tau \mapsto -\tau$ combined with complex conjugation and the reversal of the arguments;*
+3. *$J$ takes a translation of $f$ in $\tau$ by $\sigma$ that stays in the half circle to the Reeb step $\varphi_u$ with $u = e^{-\sigma}$, on the domain of that step.*
 
-*with equality if and only if $\phi$ vanishes on the positive-time half of the Reeb decomposition. Under the [archimedean realization](#def:archimedean-realization-functor) $\tau_{\mathrm{arch}}$, this categorical positivity descends to the Osterwalder–Schrader reflection-positivity axiom of the four Euclidean Wightman correlation functions $\tau_{\mathrm{arch}}\bigl(\langle \phi_1 \cdots \phi_n \rangle_F\bigr)$ on the $\varepsilon \to 0$ standard manifold $\mathbb{R}^4$.*
+Condition 2 makes the $S_n$ reflection positive. So the inequality is not what is missing. What is missing is $J$: the positions in space, their covariance, and the symmetry, which is the Euclidean form of locality.
 
-The Osterwalder–Schrader reflection $\theta_{\mathrm{OS}}$ on Euclidean spacetime is reflection in the $\tau = 0$ hyperplane, i.e., $(x_1, x_2, x_3, \tau) \mapsto (x_1, x_2, x_3, -\tau)$. In the categorical contact-geometric formulation, Euclidean time is the Reeb parameter $t$ along $\xi$ ([categorical Reeb derivation](#def:categorical-reeb)), so $\theta_{\mathrm{OS}}$ acts on the contact affine chart as $\phi_t \mapsto \phi_{-t}$. The categorical realisation of this involution is precisely the antipodal $\mathbb{Z}_2$ subgroup at $\varTheta = \pi$ of the chart-swap $U(1)$ family $\rho_\varTheta : z \mapsto e^{i\varTheta} z$. The [chart-swap–Reeb identification](#conj:reeb-u1-chart-swap) shows this coincides with the Reeb flow $U(1)$. No separate OS reflection needs to be constructed: it is already present in the categorical infrastructure as the $\mathbb{Z}_2$ subgroup of the Reeb circle.
+**Why a circle and not a line.** For $u \ne 1$ no Reeb step $\varphi_u$ is a contraction for $h$. On a line, reflection positivity with bounded two-point functions makes the translations contractions \cite{osterwalder1973,osterwalder1975,glimm1981}. So at a fixed $q$ the Reeb parameter cannot be the time coordinate of a theory on $\mathbb{R}^4$. It is the time of a state of finite temperature, with inverse temperature $\beta$. A theory on $\mathbb{R}^4$ would need a limit in which the circle grows without bound against the unit of length, and the Osterwalder–Schrader theorem would then ask for the other axioms as well: temperedness, covariance under all Euclidean motions, symmetry and clustering. No such limit is stated here.
 
-The :refterm[Frobenius pairing]{#frobenius-pairing} is governed by the Nakayama automorphism $\nu \in \mathrm{Aut}(A)$: $\langle a, b \rangle_F = \langle b, \nu(a) \rangle_F$, while the sesquilinear $\ast$-pairing $\langle X, Y \rangle_{\tau,\ast} = \tau(X^\dagger Y)$ is hermitian ($\langle X, Y \rangle_{\tau,\ast} = \overline{\langle Y, X \rangle_{\tau,\ast}}$) on the radical quotient $A / \mathrm{rad}\,\tau$. Under the $\theta$-action on $A$, the antipode $S$ swaps the two factors and inverts the Reeb flow direction. Hermiticity of the $\ast$-twisted Frobenius pairing implies $\theta$-compatibility up to the Reeb-half decomposition. The conjecture is the positivity statement: for any state $\phi$ supported on the positive-time Reeb half, $\langle \theta(\phi), \phi \rangle_F$ evaluates to a non-negative scalar in $\mathrm{End}_{\mathbf{C}}(\mathbf{1})$. Hermiticity alone makes $\langle \theta(\phi), \phi \rangle_F$ real, without forcing the real value to be non-negative. The required structural input is that the antipode-twisted pairing $\langle \theta(\cdot), \cdot \rangle_F$ descends through $\tau_{\mathrm{arch}}$ to a positive-definite inner product on the half-line $L^2(\mathbb{R}_{>0})$.
-
-The Osterwalder–Schrader theorem states that a family of Euclidean correlation functions $\{S_n\}$ on $\mathbb{R}^4$ defines a Wightman QFT on Minkowski space if and only if (OS0) temperedness, (OS1) Euclidean covariance, (OS2) reflection positivity, (OS3) symmetry, and (OS4) cluster decomposition all hold.
-
-In the QOU framework:
-
-| OS axiom | QOU input |
-|----------|-----------|
-| OS0 (temperedness) | $\tau_{\mathrm{arch}}$ images of partial products $\Phi_n$ are tempered by the [archimedean limit theorem](#thm:dilogarithm-archimedean-limit) at every $x \in (0, 1)$. |
-| OS1 (Euclidean covariance) | $S_5$-action on Bring's coordinate ring is the categorical lift of the $\mathrm{SO}(4) / \mathrm{Spin}(4)$ rotation group, and the [$\mathbb{Z}_2 \hookrightarrow U(1)_{\xi}$](#conj:reeb-u1-chart-swap) hierarchy is the Euclidean time translation. |
-| **OS2 (reflection positivity)** | **This conjecture.** |
-| OS3 (symmetry / locality) | Nakayama-covariant braiding and $\ast$-hermiticity on $A / \mathrm{rad}\,\tau$. |
-| OS4 (cluster decomposition) | Exponential clustering posited at rate $\Delta_q \asymp \varepsilon^3$ in the surreal register. |
-
-OS2 is the open structural input isolated by this conjecture: whether the antipode-twisted Frobenius pairing descends under $\tau_{\mathrm{arch}}$ to a reflection-positive Euclidean inner product.
-
-The positivity statement involves three open ingredients:
-
-1. **Categorical positivity of the antipode-twisted pairing.** The Frobenius pairing is constructively non-degenerate, but neither the QOU axioms nor the [Frobenius–Hopf aether definition](#def:frobenius-hopf-aether) currently impose positivity of $\langle \theta(\cdot), \cdot \rangle_F$. The conjecture claims the aether, being a $C^*$-Frobenius–Hopf algebra in the archimedean specialisation ($q = q_0 \in \mathbb{R}_{>1}$), inherits positivity from the $C^*$-norm.
-2. **Stability under $\tau_{\mathrm{arch}}$.** The archimedean realisation functor must commute with the positivity restriction: $\tau_{\mathrm{arch}}\bigl(\langle\theta(\phi),\phi\rangle_F\bigr) = \bigl\langle\theta_{\mathrm{OS}}\tau_{\mathrm{arch}}(\phi),\, \tau_{\mathrm{arch}}(\phi)\bigr\rangle_{L^2(\mathbb{R}^4)}$. Equivalently, the OS reflection on the standard Euclidean correlation functions is the $\tau_{\mathrm{arch}}$-image of the Reeb antipodal $\mathbb{Z}_2$ action. This follows from the [chart-swap–Reeb identification](#conj:reeb-u1-chart-swap) once $\tau_{\mathrm{arch}}$ preserves the $U(1)_{\xi}$-action on contact charts.
-3. **Supporting infrastructure.** A complete proof requires a Frobenius structure on the categorical $C^*$-completion together with the Wightman reconstruction theorem. The conjecture isolates the reflection-positivity inequality needed alongside [crossing-energy positivity](#prop:crossing-energy-gap) and continuum renormalisation for Osterwalder--Schrader reconstruction.
-
-Ingredients (2) and (3) are technical plumbing once the categorical content is settled. The only genuinely new mathematical input needed is a single positivity axiom on the aether Frobenius algebra. A Frobenius algebra $(A, \mu, \eta, \Delta, \varepsilon)$ in a $C^*$-tensor category is positive if its evaluation map $\eta : \mathbf{1} \to A$ admits a state-positive lift—i.e., the composition
-
-$$
-\mathbf{1} \xrightarrow{\;\eta\;} A \xrightarrow{\;\Delta\;} A \otimes A \xrightarrow{\;\mathrm{id}\,\otimes\,*\;} A \otimes A^*
-$$
-
-factors through the positive cone of $A \otimes A^*$. The missing input is exactly this:
-
-> **Axiom (aether $C^*$-Frobenius positivity).** At the archimedean aether value $q = q_0 \in \mathbb{R}_{>1}$, the [Frobenius–Hopf aether](#def:frobenius-hopf-aether) $A$ admits a $C^*$-completion in which the unit map $\eta : \mathbf{1} \to A$ is positive in the categorical sense above. Equivalently, $(A, \mu, \eta, \Delta, \varepsilon)$ is a *positive* Frobenius algebra in the $C^*$-tensor category $\mathbf{C}$ at $q_0$.
-
-Granting the aether $C^*$-Frobenius positivity axiom, along with [Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$](#conj:reeb-u1-chart-swap) and [Archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor), OS axiom (OS2) holds: $\langle\theta(\phi), \phi\rangle_F \geq 0$ for every state $\phi$ in the positive-time Reeb half.
-
-The proof sketch involves three steps:
-
-1. **Categorical reflection = Reeb $\mathbb{Z}_2$.** By [Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$](#conj:reeb-u1-chart-swap), $\theta$ is the antipodal $\mathbb{Z}_2 \subset T_q$ subgroup acting on the contact-affine chart $\mathbb{P}(V)$ via $z \mapsto -z$. On the aether Hopf algebra $A$, the action $\theta_A : A \to A$ factors through the antipode $S$ via the $T_q$-grading: $\theta_A = S \circ (\mathrm{sign}\,\text{of}\,\xi\text{-grading})$.
-2. **Antipode-twisted pairing = state-positive form.** The aether Frobenius pairing factors through the antipode by $\langle a, b \rangle_F = \varepsilon(\mu(a, S(b)))$. Composing with $\theta_A$: $\langle \theta(\phi), \phi \rangle_F = \varepsilon(\mu(\theta(\phi), S(\phi))) = \varepsilon(\mu(S(\phi^*), S(\phi)))$ where $\phi^*$ is the $C^*$-conjugate. By the aether positivity axiom, this evaluates to a non-negative element of $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) = k$.
-3. **Stability under $\tau_{\mathrm{arch}}$.** $\tau_{\mathrm{arch}}$ sends the categorical $C^*$-norm to the standard $L^2$-norm on $\mathbb{R}^4$ by construction. Positivity is preserved.
-
-The status of OS reflection positivity in the QOU framework is equal to the status of this single $C^*$-Frobenius positivity axiom. The axiom is well-formulated inside unitary fusion categories and unitary $C^*$-Frobenius algebras. Verifying that the QOU aether $A$ at $q_0 \in \mathbb{R}_{>1}$ satisfies it requires:
-
-- A choice of $C^*$-norm on $A$ compatible with the $q_0$-deformation.
-- Verification that one of these candidate norms makes the Frobenius pairing positive in the sense above.
-- Compatibility of the chosen norm with the antipode $S$.
-
-The Euclidean reflection-positivity condition in the QOU model reduces to structural positivity of the antipode-twisted Frobenius pairing. The reflection involved is the antipodal $\mathbb{Z}_2$ subgroup of the Reeb $U(1)$, made visible by the [chart-swap–Reeb identification](#conj:reeb-u1-chart-swap).
-
-In the split of the Reeb step into two named specialisations, this antipodal $\mathbb{Z}_2$ acts on the [thermal circle](#def:reeb-thermal-circle), the circle closed by Wick rotation, and not on the [charge circle](#def:reeb-charge-circle) ([five roles of the Reeb $U(1)$](#rem:reeb-u1-five-roles)).
+Formal statements: [the reduction to $J$ and the failure of the contraction property](../lean/QOU/Core/ThermalCircleNotLine.lean).

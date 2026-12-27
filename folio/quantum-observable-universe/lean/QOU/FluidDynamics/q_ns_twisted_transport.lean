@@ -20,7 +20,7 @@ realisation, where the `q`-derivative is a `q`-difference operator. So
 `q_ns_triad_noncomm.lean`, which needs `θ = id`, does not apply to the
 corpus transport.
 
-## What this file proves (any algebra, any linear functional)
+## What this file proves (any algebra over a commutative ring, any linear functional)
 
 * **Exact budget for twisted transport (`twisted_energy_budget`).** If `X` is
   `θ`-twisted and `φ ∘ X = 0`, then along `u̇ = Xu` the quadratic energy
@@ -29,7 +29,7 @@ corpus transport.
   The rate is zero when `θ = id`, which recovers `transport_skew_nc`.
 * **`q`-difference transport (`qDiff`).** For an algebra automorphism `θ` with
   `φ ∘ θ = φ` (for example a torus scaling, under which the Haar state is
-  invariant) and a scalar `c ≠ 0`, the operator `D = (θ − id)/c` is a
+  invariant) and a unit `c` of the base ring, the operator `D = (θ − id)/c` is a
   `θ`-twisted derivation with `φ ∘ D = 0` (`qDiff_leibniz`, `qDiff_div_free`).
 * **It dissipates (`qDiff_energy_budget`).** Along `u̇ = Du`,
   `φ(Du·u) + φ(u·Du) = −c · φ(Du · Du)`.
@@ -87,7 +87,7 @@ No empirical value enters any proof.
 
 namespace QOU.FluidDynamics.ModalTriad
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {A : Type*} [Ring A] [Algebra K A]
 
 /-- **Exact energy budget for a twisted transport.** If
@@ -111,33 +111,33 @@ theorem twisted_energy_budget_id (X : A →ₗ[K] A)
   simpa using this
 
 /-- The `q`-difference operator `D = (θ − id) / c`. -/
-def qDiff (θ : A →ₐ[K] A) (c : K) : A →ₗ[K] A :=
-  c⁻¹ • (θ.toLinearMap - LinearMap.id)
+def qDiff (θ : A →ₐ[K] A) (c : Kˣ) : A →ₗ[K] A :=
+  (↑c⁻¹ : K) • (θ.toLinearMap - LinearMap.id)
 
-theorem qDiff_apply (θ : A →ₐ[K] A) (c : K) (f : A) :
-    qDiff θ c f = c⁻¹ • (θ f - f) := rfl
+theorem qDiff_apply (θ : A →ₐ[K] A) (c : Kˣ) (f : A) :
+    qDiff θ c f = (↑c⁻¹ : K) • (θ f - f) := rfl
 
 /-- `D = (θ − id)/c` is a `θ`-twisted derivation. -/
-theorem qDiff_leibniz (θ : A →ₐ[K] A) (c : K) (f g : A) :
+theorem qDiff_leibniz (θ : A →ₐ[K] A) (c : Kˣ) (f g : A) :
     qDiff θ c (f * g) = qDiff θ c f * θ g + f * qDiff θ c g := by
   simp only [qDiff_apply, map_mul, smul_mul_assoc, mul_smul_comm, ← smul_add]
   congr 1
   noncomm_ring
 
 /-- `D` is divergence-free for a `θ`-invariant functional. -/
-theorem qDiff_div_free (θ : A →ₐ[K] A) (c : K) (φ : A →ₗ[K] K)
+theorem qDiff_div_free (θ : A →ₐ[K] A) (c : Kˣ) (φ : A →ₗ[K] K)
     (hφ : ∀ f, φ (θ f) = φ f) (f : A) : φ (qDiff θ c f) = 0 := by
   rw [qDiff_apply, map_smul, map_sub, hφ, sub_self, smul_zero]
 
 /-- **`q`-difference transport dissipates.** Along `u̇ = D u`,
     `φ(Du·u) + φ(u·Du) = −c · φ(Du·Du)`. -/
-theorem qDiff_energy_budget (θ : A →ₐ[K] A) (c : K) (hc : c ≠ 0)
+theorem qDiff_energy_budget (θ : A →ₐ[K] A) (c : Kˣ)
     (φ : A →ₗ[K] K) (hφ : ∀ f, φ (θ f) = φ f) (u : A) :
-    φ (qDiff θ c u * u) + φ (u * qDiff θ c u) = -c * φ (qDiff θ c u * qDiff θ c u) := by
+    φ (qDiff θ c u * u) + φ (u * qDiff θ c u) = -(c : K) * φ (qDiff θ c u * qDiff θ c u) := by
   rw [twisted_energy_budget (qDiff θ c) θ.toLinearMap (qDiff_leibniz θ c) φ
     (qDiff_div_free θ c φ hφ) u]
-  have hu : u - θ u = -c • qDiff θ c u := by
-    rw [qDiff_apply, smul_smul, neg_mul, mul_inv_cancel₀ hc, neg_smul, one_smul, neg_sub]
+  have hu : u - θ u = -(c : K) • qDiff θ c u := by
+    rw [qDiff_apply, smul_smul, neg_mul, Units.mul_inv, neg_smul, one_smul, neg_sub]
   rw [AlgHom.toLinearMap_apply, hu, mul_smul_comm, map_smul, smul_eq_mul]
 
 /-! ### Non-vacuity -/
@@ -169,23 +169,23 @@ theorem qDiff_energy_budget_ne_zero :
 /-- Reversing the step reverses the operator: `D_{−c} = −D_c`. So the sign of
     the budget term `−c·φ(Du·Du)` is set by the orientation of the transport,
     not by the calculus. -/
-theorem qDiff_neg (θ : A →ₐ[K] A) (c : K) (f : A) :
+theorem qDiff_neg (θ : A →ₐ[K] A) (c : Kˣ) (f : A) :
     qDiff θ (-c) f = -qDiff θ c f := by
-  rw [qDiff_apply, qDiff_apply, inv_neg, neg_smul]
+  rw [qDiff_apply, qDiff_apply, inv_neg, Units.val_neg, neg_smul]
 
 /-- The balanced `q`-difference `(θ − θ⁻¹)/c`, the operator behind balanced
     `q`-integers `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-def qCen (θ : A ≃ₐ[K] A) (c : K) : A →ₗ[K] A :=
-  c⁻¹ • (θ.toLinearMap - θ.symm.toLinearMap)
+def qCen (θ : A ≃ₐ[K] A) (c : Kˣ) : A →ₗ[K] A :=
+  (↑c⁻¹ : K) • (θ.toLinearMap - θ.symm.toLinearMap)
 
-theorem qCen_apply (θ : A ≃ₐ[K] A) (c : K) (f : A) :
-    qCen θ c f = c⁻¹ • (θ f - θ.symm f) := rfl
+theorem qCen_apply (θ : A ≃ₐ[K] A) (c : Kˣ) (f : A) :
+    qCen θ c f = (↑c⁻¹ : K) • (θ f - θ.symm f) := rfl
 
 /-- **The balanced `q`-difference conserves energy.** For a `θ`-invariant
     functional, `φ(Xu·u) + φ(u·Xu) = 0` with `X = (θ − θ⁻¹)/c`, for every
     `u` and every step `c`. The one-sided terms of the two orientations
     cancel exactly. -/
-theorem qCen_energy_conserving (θ : A ≃ₐ[K] A) (c : K) (φ : A →ₗ[K] K)
+theorem qCen_energy_conserving (θ : A ≃ₐ[K] A) (c : Kˣ) (φ : A →ₗ[K] K)
     (hφ : ∀ f, φ (θ f) = φ f) (u : A) :
     φ (qCen θ c u * u) + φ (u * qCen θ c u) = 0 := by
   have h1 : φ (θ.symm u * u) = φ (u * θ u) := by
@@ -218,7 +218,7 @@ theorem theta3D_beta (q : Kˣ) :
   simp [theta3D, torusScaleAlgEquiv, torusScaleAlgHom]
 
 /-- The 3D-calculus `q`-difference is a twisted derivation of `O_q(SU(2))`. -/
-theorem theta3D_qDiff_leibniz (q : Kˣ) (c : K) (f g : OqSU2 K q) :
+theorem theta3D_qDiff_leibniz (q : Kˣ) (c : Kˣ) (f g : OqSU2 K q) :
     qDiff (theta3D q).toAlgHom c (f * g) =
       qDiff (theta3D q).toAlgHom c f * theta3D q g + f * qDiff (theta3D q).toAlgHom c g :=
   qDiff_leibniz _ c f g
@@ -227,12 +227,12 @@ theorem theta3D_qDiff_leibniz (q : Kˣ) (c : K) (f g : OqSU2 K q) :
     invariant under the torus, which is carried as the hypothesis `hφ`): the
     one-sided 3D-calculus transport changes the energy at rate
     `−c·φ(Du·Du)`, and the balanced one conserves it. -/
-theorem theta3D_energy (q : Kˣ) (c : K) (hc : c ≠ 0) (φ : OqSU2 K q →ₗ[K] K)
+theorem theta3D_energy (q : Kˣ) (c : Kˣ) (φ : OqSU2 K q →ₗ[K] K)
     (hφ : ∀ f, φ (theta3D q f) = φ f) (u : OqSU2 K q) :
     φ (qDiff (theta3D q).toAlgHom c u * u) + φ (u * qDiff (theta3D q).toAlgHom c u) =
-        -c * φ (qDiff (theta3D q).toAlgHom c u * qDiff (theta3D q).toAlgHom c u) ∧
+        -(c : K) * φ (qDiff (theta3D q).toAlgHom c u * qDiff (theta3D q).toAlgHom c u) ∧
       φ (qCen (theta3D q) c u * u) + φ (u * qCen (theta3D q) c u) = 0 :=
-  ⟨qDiff_energy_budget _ c hc φ hφ u, qCen_energy_conserving _ c φ hφ u⟩
+  ⟨qDiff_energy_budget _ c φ hφ u, qCen_energy_conserving _ c φ hφ u⟩
 
 /-- `θ₃D`-invariance of every zero-weight functional (in particular of the Haar
     state), discharged by the torus conjugation of the algebraic model. -/
@@ -243,12 +243,12 @@ theorem theta3D_zeroWeight_invariant (q : Kˣ) (lam : ℕ → K) (f : OqSU2 K q)
 /-- **The energy identities for the Haar state, with no invariance hypothesis**: the
     `hφ` of `theta3D_energy` is proved for the algebraically constructed `haarState`
     (indeed for every zero-weight functional). -/
-theorem theta3D_energy_haar (q : Kˣ) (c : K) (hc : c ≠ 0) (u : OqSU2 K q) :
+theorem theta3D_energy_haar (q : Kˣ) (c : Kˣ) (u : OqSU2 K q) :
     haarState q (qDiff (theta3D q).toAlgHom c u * u) +
         haarState q (u * qDiff (theta3D q).toAlgHom c u) =
-        -c * haarState q (qDiff (theta3D q).toAlgHom c u * qDiff (theta3D q).toAlgHom c u) ∧
+        -(c : K) * haarState q (qDiff (theta3D q).toAlgHom c u * qDiff (theta3D q).toAlgHom c u) ∧
       haarState q (qCen (theta3D q) c u * u) + haarState q (u * qCen (theta3D q) c u) = 0 :=
-  theta3D_energy q c hc (haarState q) (theta3D_zeroWeight_invariant q _) u
+  theta3D_energy q c (haarState q) (theta3D_zeroWeight_invariant q _) u
 
 end OqSU2
 

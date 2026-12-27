@@ -15,14 +15,12 @@
   "title": "The $5_2$ volume constant $3\\,D(y_1)$: angle and dilogarithm forms, a three-tetrahedron triangulation, and edge equations equal to the saddle cubic",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
     "papers/quantum-observable-universe/blocks/prop-ideal-tetrahedron-relabelling-invariance",
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
   ],
   "cites": [
-    "references/mostow1968",
-    "references/thurston1978",
-    "references/neumann-zagier1985",
     "references/culler2024",
     "references/ohtsuki2016",
     "references/riley1972",
@@ -35,7 +33,7 @@
     "five-two",
     "bloch-wigner"
   ],
-  "leanRef": "qou:QOU.Knot.FiveTwoVolume.VOL_5_2_two_forms",
+  "leanRef": "qou:QOU.Knot.FiveTwoVolume.five_two_volume_constant",
   "text": "five-two-volume-constant.md",
   "provenance": "authored"
 }

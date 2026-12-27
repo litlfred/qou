@@ -78,7 +78,6 @@ noncomputable def N_v (v m : ℝ) : ℝ := 3 * v / m
     derivation of the `|S_5| / 3` Bring fibre-functor contribution.
 
     Ref: [leitner2026] `def:hecke-mass-element`,
-         `conj:mass-endomorphism`,
          `conj:n-v-bring-action`,
          `conj:n-v-tower-depth-ninety`. -/
 def v_over_m_e_bridge (q v m : ℝ) : Prop :=

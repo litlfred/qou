@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/folded-yukawa-well-volume-and-matching",
+    "path": "folio/quantum-observable-universe/observations/folded-yukawa-well-volume-and-matching"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "98112a72d201",
+          "ts": "cd4b1e5a4da6",
+          "lean": "c8876c86dd14",
+          "lean_statement": "005d4a25e13e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Items 1-4 = foldedYukawa_C1_boundary_and_greens_jump, foldedYukawa_volume_integral_exact, foldedYukawa_central_saturation_and_pair_range_variance; integrals and derivatives are closed forms in Lean and derived in the narrative. Recomputed by an independent review agent."
+      }
+    ]
+  }
+}

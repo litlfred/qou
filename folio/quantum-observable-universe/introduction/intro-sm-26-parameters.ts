@@ -98,6 +98,7 @@ export default table({
   ],
   tags: ["introduction", "standard-model", "lagrangian", "parameters", "summary-table"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 21:09:35Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7), verbatim option \"UV hook state, flag its mass\" on \"How should the paper treat the heavy second doublet H₂?\". Basis: docs/audits/2026-12-26-h2-second-doublet.md (H₂ = the H₃(q) (2,1)-hook idempotent, Lean QOU.StandardModel.Sm36HookIdempotent row28_hook; no carrier word; k_H = 2 selected against data, as in docs/audits/2026-12-17-stage-t2-fit-audit.md). Wording only: no number, statement, label or Lean changed. The \"single-doublet\" slice gains a gloss: 1H is the one electroweak Higgs doublet, carried by T(2,8) under N12; the ultraviolet (2,1)-hook state H₂ is not a carrier and lies outside the slice. Former wording: \"On the flat-modulus, single-doublet, mass-dimension $d \\le 4$ slice,\"." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). The hypercharge coupling was written g_1 (with g_1 = e/cos theta_W); it is g' (the GUT g_1 = sqrt(5/3) g' is a different normalisation)." },
     {
       kind: "status",
@@ -110,6 +111,12 @@ export default table({
       date: "2026-12-18",
       body:
         "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG (15:43Z 2026-12-18), verbatim \"Replace with derived m_s\": rows 25 and 26 state the strange ratio 2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d) as derived from leading-order GMOR and the N40 kaon-pion core (prop:strange-ratio-from-kaon-pion-core), conditional on N40, not as a postulate; the P7 postulate 2 m_s = 3[3]_q^2 (m_u + m_d) is retired. Row 25's NLO-ellipse value moves from 0.46103 (-0.23 sigma) to 0.56818 (+1.68 sigma), and the m_u(2 GeV) span to 1.94-2.30 MeV.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Owner tap (Carl, 2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe), verbatim option \"Free integer, scan 1 to k_R\": k_H is a free named integer scanned over 1..k_R; the 1.691 TeV rung (k_H = 2) is only a display row. Preregistration Amendment 1 in computations/standard_model/PREREGISTRATION_weinberg_three_stage_kH2.md; producer --kH-scan; witness key data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan (k_H = 1..14 at (k_R = 14, Lambda_EWB)): one-loop sin^2 theta_W(M_Z) 0.230087-0.231067, two-loop LL alpha_s(M_Z) 0.11081-0.11579; k_H = 14 is the one-doublet run, k_H = 0 the two-stage N_H = 2 run (code checks S1-S2). Row 14 (sin^2 theta_W) span cell. Old wording: \"three-stage sin^2 theta_W(M_Z) (two doublets above $M_{H_2}$ at the selected rung $k_H = 2$, one below) open, selected = none: one-loop spread 0.2247-0.2443 over the 16 structurally admitted (M_R, M_U) rows\". New: the same spread, stated at the k_H = 2 display row with k_H a free named integer; at the headline pair the k_H scan moves the one-loop value by about 0.001 only.",
     },
   ],
 });

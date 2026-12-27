@@ -159,7 +159,8 @@ theorem jacobi_mul_mem (k m : ℕ) :
 theorem haarState_triple_eq_zero {k m n : ℕ} (h : k + m < n) :
     haarState q ((Pj n) * ((Pj k) * (Pj m))) = 0 := by
   rw [← map_mul]
-  exact TriadRaising.haarState_jacobiPoly_mul_eq_zero_of_mem q hp (j := k + m + 1) (by omega)
+  exact TriadRaising.haarState_jacobiPoly_mul_eq_zero_of_mem q
+    (TriadRaising.jk_isUnit_of_not_root q hp) (j := k + m + 1) (by omega)
     (jacobi_mul_mem q k m)
 
 /-- **Triangle rule, low side.** No coupling into `k` when `k + m < n`. -/
@@ -187,7 +188,7 @@ theorem haarState_pair_jacobi_self_ne_zero {n : ℕ} (hn : 0 < n) :
     have := lam_injective_of_not_root q hp hn
     rwa [lam_zero] at this
   exact mul_ne_zero (neg_ne_zero.mpr (mul_ne_zero hq0 hq0))
-    (mul_ne_zero hl (haarState_jacobiPoly_sq_ne_zero q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) n))
+    (mul_ne_zero hl (haarState_jacobiPoly_sq_isUnit q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) n).ne_zero)
 
 end Triangle
 

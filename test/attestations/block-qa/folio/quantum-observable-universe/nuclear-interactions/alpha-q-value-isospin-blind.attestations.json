@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/alpha-q-value-isospin-blind",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/alpha-q-value-isospin-blind"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b8fa99b6200",
+          "ts": "77779a405bea",
+          "lean": "ec494ddcfd79",
+          "lean_statement": "5309db498ad8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `AlphaQInheritance.qalpha_const_of_affine_isospin` with `alphaSlope_affine_isospin` and `Q_eq` (a); `AlphaStepLabelling.alphaStep_add_isovector` (b)."
+      }
+    ]
+  }
+}

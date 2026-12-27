@@ -26,7 +26,7 @@ The base ring is commutative, `q` a unit with the `1 − q^m`, `m ≠ 0`, units.
 * `pow_mul_ramPoly`: the comparison with Ram's normalisation `(g − q²)(g + 1) = 0`.
 * `frobenius_formula`, `frobenius_formula_blocks`: the theorem.
 
--- Ref: [ram1991-frobenius-formula] A. Ram, *A Frobenius formula for the characters of the Hecke
+-- Ref: [ram1991] A. Ram, *A Frobenius formula for the characters of the Hecke
 -- algebras*, Invent. Math. 106 (1991), Thm. 4.14.
 -/
 

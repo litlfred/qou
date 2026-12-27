@@ -48,6 +48,13 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 FLINT_DPS = 115
 OUT_DPS = 85
@@ -405,7 +412,7 @@ def main() -> int:
         sW_exp = arb(bm["sin2_theta_W_MZ_MSbar"]["value"])
         as_exp = arb(bm["alpha_s_MZ"]["value"])
         as_unc = arb(bm["alpha_s_MZ"]["uncertainty"])
-        M_Z = arb(bm["M_Z_GeV"]["value"])
+        M_Z = arb(_QOU_MZ_STR)
         M_Pl = arb(bm["M_Pl_GeV_ref"]["value"])
         M_DI = arb(bm["davidson_ibarra_M1_floor_GeV"]["value"])
         tau_SK = arb(bm["tau_p_e_pi0_SuperK_2020_yr"]["value"])

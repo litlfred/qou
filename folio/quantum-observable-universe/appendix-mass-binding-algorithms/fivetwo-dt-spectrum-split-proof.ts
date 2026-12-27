@@ -6,4 +6,5 @@ export default proof({
   uses: ["prop:fivetwo-dt-spectrum-split", "rem:fivetwo-bar-odd-arithmetic-home"],
   cites: ["garoufalidis-gu-marino2023peacock"],
   tags: ["five-two", "stokes-matrix", "dt-spectrum", "chirality", "bar-grading"],
+  citedSteps: [{ cite: "garoufalidis-gu-marino2023peacock" }],
 });

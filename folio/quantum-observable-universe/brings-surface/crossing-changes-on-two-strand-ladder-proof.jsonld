@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crossing-changes-on-two-strand-ladder",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crossing-changes-on-two-strand-ladder",
+  "kind": "proof",
+  "title": "Proof: Crossing changes along the two-strand torus ladder",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossing-changes-on-two-strand-ladder"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.torusKnotBraid_unknots_in_g_steps",
+  "text": "crossing-changes-on-two-strand-ladder-proof.md",
+  "provenance": "authored"
+}

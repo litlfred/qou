@@ -30,7 +30,7 @@ theorem blochD_pos {z : ℂ} (hz : 0 < z.im) : 0 < blochD z := by
   unfold tetAngle₁ tetAngle₂ tetAngle₃ at *
   have hc : (1 - 1 / z).arg = π - (z.arg + (1 / (1 - z)).arg) := by linarith
   rw [hc, Lob_pi_sub]
-  have := lob_sum_pos b0 bπ a0 (by linarith)
+  have := lob_add_sub_pos b0 bπ a0 (by linarith)
   linarith
 
 end

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-pochhammer-monodromy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:garoufalidis-wheeler-pochhammer-monodromy",
+  "kind": "proposition",
+  "title": "Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-pochhammer-monodromy"
+  ],
+  "cites": [
+    "references/garoufalidis-wheeler-modular",
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "q-pochhammer",
+    "q-difference-equation",
+    "monodromy",
+    "jacobi-triple-product",
+    "garoufalidis-wheeler"
+  ],
+  "leanRef": "qou:QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy",
+  "text": "garoufalidis-wheeler-pochhammer-monodromy.md",
+  "provenance": "authored"
+}

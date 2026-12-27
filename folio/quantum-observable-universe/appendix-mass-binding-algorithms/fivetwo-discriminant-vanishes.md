@@ -7,7 +7,7 @@ $$
 
 *So two of the three root branches collide on the arc.*
 
-**What this refutes**
+**Refuted claim**
 
 The transport argument had recorded a sub-gap as closed on the grounds that
 
@@ -22,7 +22,7 @@ The dip is narrow — $|\mathrm{disc}'| \approx 87$ near the zero — so refinin
 scan gives $0.068$, then $0.0068$, then $0$. A minimum over samples is a bound on
 the samples, not on the function.
 
-**Why the refutation is short**
+**Brevity of the refutation**
 
 It needs no analysis of the branches at all. Three ingredients:
 

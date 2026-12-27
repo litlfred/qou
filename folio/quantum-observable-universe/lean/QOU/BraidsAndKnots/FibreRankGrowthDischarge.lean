@@ -12,8 +12,8 @@ square count `exteriorSquareDim (rank V) = 1` as the field
 `exterior_rank_eq_one` of `SymplecticSelfDualContext`, and
 `thm:su2-emergence` (`QOU.su2_emergence_rank_forced`) takes
 `exteriorSquareDim N = 1` as the hypothesis `hvol`. Both are the classical
-count `rank Λ²V = C(n, 2)` applied to `Λ²V ≅ 𝟙`, which is the content of
-`conj:fibre-rank-naturality`.
+count `rank Λ²V = C(n, 2)` applied to `Λ²V ≅ 𝟙`. For a quantum observable
+universe the ranks are computed in `thm:channel-ranks`.
 
 Named choice N46 (`conj:fibre-polynomial-growth`): the ranks
 `d k = rank τ(V_k)` of the simple objects, which satisfy the Clebsch–Gordan

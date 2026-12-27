@@ -147,11 +147,10 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Nat.Choose.Basic
-import MathlibExt.CarrierCrossingQuantisation
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.Linarith
 
 namespace QOU.Mass.UrsellChainMismatch
-
-open CarrierCrossingQuantisation
 
 variable {R : Type*} [CommRing R] [CharZero R]
 
@@ -210,11 +209,11 @@ theorem chainAdditive_bRatio_eq_neg_one (b : Rˣ) :
 /-- **So a chain-additive model can never produce a positive `b₃`.** Asking it for
 one is asking the wrong object — which is the reframing, and the reason this is a
 question about the comparison rather than about the physics. -/
-theorem chainAdditive_b3_never_positive (b : Rˣ) :
-    ¬ (1483044 : R) * ((chainBinding (b : R) 3 - 3 * chainBinding (b : R) 2) * (↑b⁻¹ : R)) =
-      950815 := by
+theorem chainAdditive_b3_neg {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (b : Sˣ) :
+    (chainBinding (b : S) 3 - 3 * chainBinding (b : S) 2) * (↑b⁻¹ : S) < 0 := by
   rw [chainAdditive_bRatio_eq_neg_one b]
-  norm_num
+  exact neg_one_lt_zero
 
 /-! ## 3. The generalisation: NO uniform pairwise-bond model can be positive
 
@@ -259,14 +258,10 @@ theorem bondAdditive_nonpositive (n3 : ℕ) (h : n3 ≤ 3) :
   simp only [Nat.cast_one, div_one]
   linarith
 
-/-- **So no uniform pairwise-bond model reproduces the AME `b₃/b₂`.** The
-measured value is strictly positive; every such model is `≤ 0`. -/
-theorem no_uniform_bond_model_reproduces_b3 (n3 : ℕ) (h : n3 ≤ 3) :
-    bRatioOfBondCounts 1 n3 ≠ rMeasured := by
-  have hle : bRatioOfBondCounts 1 n3 ≤ 0 := bondAdditive_nonpositive n3 h
-  have hpos : (0 : ℚ) < rMeasured := by unfold rMeasured; norm_num
-  intro heq
-  rw [heq] at hle
-  linarith
+/-- **So no uniform pairwise-bond model reproduces a positive `b₃/b₂`.** The
+measured value is positive; every such model is `≤ 0`. -/
+theorem no_uniform_bond_model_reproduces_b3 {r : ℚ} (hr : 0 < r) (n3 : ℕ) (h : n3 ≤ 3) :
+    bRatioOfBondCounts 1 n3 ≠ r :=
+  ((bondAdditive_nonpositive n3 h).trans_lt hr).ne
 
 end QOU.Mass.UrsellChainMismatch

@@ -1,8 +1,7 @@
 The :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$ acts on the three embeddings of the $5_2$
 trace field by exchanging the complex-conjugate pair $\xi_1 \leftrightarrow
 \bar{\xi_1}$ and fixing the real embedding $\xi_3$. That single observation
-fixes where a bar-odd datum can live, and it is stated separately from the
-identity it follows from.
+fixes where a bar-odd datum can live.
 
 **The even and odd channels are geometrically distinguishable**
 
@@ -32,7 +31,7 @@ $\xi_1 - \bar{\xi_1} = z\sqrt{-23}$ with $z \in \mathbb{Q}(\xi_3)$ irrational.
 channel is confined to $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$, and both factors are
 read off from the trace field: its real embedding and its discriminant.**
 
-**Why $5_2$ rather than $4_1$**
+**Choice of $5_2$ over $4_1$**
 
 For an amphichiral knot the mirror is the knot itself, so the Jones polynomial
 satisfies $J_{K^{*}}(q) = J_K(q^{-1}) = J_K(q)$ and the bar-odd part vanishes
@@ -42,7 +41,7 @@ empty for a structural reason.
 $5_2$ is chiral. Its bar-odd channel is not forced to vanish, which is why it is
 the knot the odd-channel question has to be asked on.
 
-**What is and is not settled**
+**Settled and open parts**
 
 Settled: the *location*. A bar-odd datum with rational coefficients assembled
 from the conjugate pair lies in $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$. This is a

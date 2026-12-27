@@ -23,7 +23,7 @@
   "defines": [
     "flavor-dressing-functor"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FlavorDressingFunctor",
+  "leanRef": "qou:QOU.FlavorDressing.FlavorDressingFunctor",
   "text": "flavor-dressing-functor.md",
   "leanSource": "flavor-dressing-functor.lean",
   "provenance": "authored"

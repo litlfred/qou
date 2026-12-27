@@ -1,6 +1,6 @@
 This remark collects properties of passive [networks](#def:electrical-network). Passivity is what makes the network behave like a circuit of resistors.
 
-Conversely to the voltage law, on a connected passive network an antisymmetric voltage whose sum around every closed walk along edges is zero is $\varphi(x) - \varphi(y)$ on every edge for some potential $\varphi$.
+The voltage law has a converse. On a connected passive network, an antisymmetric voltage whose sum around every closed walk along edges is zero is $\varphi(x) - \varphi(y)$ on every edge for some potential $\varphi$.
 
 On a Liouville network, $R(a,b)$ is defined for every pair $a, b$, does not depend on the solution $\varphi$ chosen, and equals the energy $\sum_x \varphi(x)(\Delta\varphi)(x)$. It is symmetric, $R(a,a) = 0$, and $R(a,b) > 0$ for $a \ne b$.
 

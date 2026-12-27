@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/quantum-integers-vanish-only-at-roots-of-unity",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/quantum-integers-vanish-only-at-roots-of-unity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b36f3eb2e196",
+          "ts": "867126112a4d",
+          "lean": "fc9fedebbc16",
+          "lean_statement": "77ba71e5d9ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1-4 match the four Section 3 theorems, edge cases included."
+      },
+      {
+        "field_hash": {
+          "md": "91bb4266d388",
+          "ts": "867126112a4d",
+          "lean": "fc9fedebbc16",
+          "lean_statement": "77ba71e5d9ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.real_saddle_clearedQInt_strictly_positive_and_increasing (read from folio/quantum-observable-universe/lean/QOU/EightfoldWay/WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.lean). Lean: for 1 < q in a strictly ordered comm ring, n <= (n)_q, 0 < (m+1)_q < (m+2)_q and (m+1)_q != 0; root_of_unity_clearedQInt_vanishes gives item 1 with the non-zero-divisor hypothesis. The edit removes one Scope sentence about a separate premise structure (HighActionFreezeOutMechanismPremise) that is not part of this declaration; the scope claim 'a sharp cutoff needs an ingredient beyond these identities' stays, and items 1 to 4 are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      }
+    ]
+  }
+}

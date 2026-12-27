@@ -5,17 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-spectral-normal-form",
+  "@id": "papers/quantum-observable-universe/blocks/prop-spectral-normal-form",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:spectral-normal-form",
-  "kind": "conjecture",
-  "title": "Spectral gap closure and singularity formation as $q \\to 1$ read from normal-form exponents",
+  "label": "prop:spectral-normal-form",
+  "kind": "proposition",
+  "title": "Exponents of eigenvalues over an ordered field with infinitesimals",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-conway-normal-form",
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/rem-conway-normal-form"
   ],
   "cites": [
     "references/gonshor1986",
@@ -26,12 +25,9 @@
     "surreal-numbers",
     "spectral-gap",
     "conway-normal-form",
-    "leading-exponent",
-    "singularity",
-    "q-deformation",
-    "open-problem"
+    "leading-exponent"
   ],
-  "leanRef": "qou:QOU.Observations.SpectralNormalForm",
+  "leanRef": "qou:QOU.AppendixSurreals.spectral_exponents",
   "text": "spectral-normal-form.md",
   "provenance": "authored"
 }

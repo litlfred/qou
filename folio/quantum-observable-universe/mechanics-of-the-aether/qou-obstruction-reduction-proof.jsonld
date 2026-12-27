@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction",
+    "papers/quantum-observable-universe/blocks/thm-whitehead-lemmas"
   ],
   "proofSketch": true,
   "text": "qou-obstruction-reduction-proof.md",

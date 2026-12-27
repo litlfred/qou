@@ -37,7 +37,7 @@ theorem energySlope_bondRescale {bpp bpn bnn c : ℝ}
   rw [Real.log_mul (ne_of_gt hc) (ne_of_gt hpp),
       Real.log_mul (ne_of_gt hc) (ne_of_gt hpn),
       Real.log_mul (ne_of_gt hc) (ne_of_gt hnn)]
-  unfold energySlope
+  simp only [energySlope_eq_div]
   ring
 
 

@@ -71,8 +71,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T14:27:02.378122+00:00",
+ "computedAt": "2026-12-26T16:53:52.770837+00:00",
  "scriptFile": "probe_hahn_exton.py",
- "scriptHash": "af16bf867897",
- "commitSha": "52d0a8706c79e9f7f32b44764ea82fa7aa4739ce"
+ "scriptHash": "c8fce876e7e4",
+ "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
 }

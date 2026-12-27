@@ -22,7 +22,7 @@ namespace QOU.FluidDynamics.S3
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 lemma ray_smul {r : ℝ} (hr : 0 < r) (x : S3) : ray (r • x.v) = x := by
-  rw [ray, dif_neg (smul_ne_zero hr.ne' x.v_ne)]
+  rw [ray, dif_neg (smul_ne_zero hr.ne' x.v_ne_zero)]
   refine S3.ext ?_
   change ‖r • x.v‖⁻¹ • r • x.v = x.v
   rw [norm_smul, x.norm_v, mul_one, Real.norm_of_nonneg hr.le, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]

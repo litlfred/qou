@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-enstrophy-near-one-finite-or-infinite",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:enstrophy-near-one-finite-or-infinite",
+  "kind": "proposition",
+  "title": "When the enstrophy is finite at a parameter infinitely close to 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-enstrophy-band-and-tail",
+    "papers/quantum-observable-universe/blocks/conj-regularity-breakdown"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-enstrophy-near-one-finite-or-infinite"
+  ],
+  "tags": [
+    "enstrophy",
+    "infinitesimal",
+    "q-integers",
+    "spectral-decay"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.gevrey_grade_zero",
+  "text": "enstrophy-near-one-finite-or-infinite.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pair-approach-riccati-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-approach-riccati-law",
+  "kind": "proposition",
+  "title": "The approach phase of a vortex pair is an exact Riccati flow",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-townsend-biot-savart-strain",
+    "papers/quantum-observable-universe/blocks/prop-enstrophy-step-bounds",
+    "papers/quantum-observable-universe/blocks/rem-crow-approach-amplification"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pair-approach-riccati-law"
+  ],
+  "tags": [
+    "vortex-pair",
+    "riccati",
+    "biot-savart"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form",
+  "text": "pair-approach-riccati-law.md",
+  "provenance": "authored"
+}

@@ -238,6 +238,45 @@ theorem tr_atomWord_cleared (q : Rˣ) (wp wn : List (ℕ × R × R))
   rw [tr_atomWord_canonical_prod S wp wn hpw hnw h dpn a b]
   exact atomTrace_cleared q a b hz hnn hpn hp hn
 
+/-- **Per-nucleon additivity of the atom trace** (`prop:per-nucleon-shift-additive-linearity`).
+With `Z = a + 1` protons followed by `N = b + 1` neutrons and the convention-D bond
+scalars `d_pp = 0`, `d_nn = −h`:
+
+1. for every additive valuation `v`, the order of the trace is the sum of its factor
+   orders, `Z • v P_p + N • v P_n + a • v z + v (z + d_pn) + b • v (z − h)`, so adding a
+   proton adds `v P_p + v z` and adding a neutron adds `v P_n + v (z − h)`;
+2. at the convention-D Markov parameter the cleared identity holds,
+   `tr W(Z, N) · 12 · 4^(Z+N) · q^(6Z+10N+7) · (q² + 1)^(3Z+N−1) = atomNumerator`;
+3. the numerator is non-zero at `q = 0` and at every square root of `−1`, so the
+   pole order is exactly `6Z + 10N + 7` at `q = 0` (`12Z + 20N + 14` at `u = 0`, `q = u²`)
+   and exactly `3Z + N − 1` at each root of `q² + 1`.
+
+This bundles `AtomTracePoleOrder.v_tr_atomWord_canonical`, `tr_atomWord_cleared` and
+`atomNumerator_ne_zero` into the one declaration the block's `lean.ref` names. -/
+theorem per_nucleon_shift_additive_linearity [IsDomain R] [CharZero R]
+    {Γ : Type*} [LinearOrderedAddCommMonoidWithTop Γ] (v : AddValuation R Γ)
+    (q : Rˣ) (wp wn : List (ℕ × R × R))
+    (hpw : ∀ l ∈ wp, l.1 ≤ 1) (hnw : ∀ l ∈ wn, l.1 ≤ 1) (h dpn : R) (a b : ℕ)
+    (hz : S.z * ((q : R) ^ 2 + 1) = (q : R) ^ 3)
+    (hnn : (S.z - h) * ((q : R) * ((q : R) ^ 2 + 1)) = 1)
+    (hpn : (S.z + dpn) * (12 * (q : R) ^ 5 * ((q : R) ^ 2 + 1)) = Fpn (q : R))
+    (hp : S.tr (wordVal S 0 wp) * (4 * (q : R) ^ 9 * ((q : R) ^ 2 + 1) ^ 2)
+      = ((q : R) ^ 4 + 1) * Gp (q : R))
+    (hn : S.tr (wordVal S 0 wn) * (4 * (q : R) ^ 9) = ((q : R) ^ 4 + 1) * Gn (q : R)) :
+    v (S.tr (atomWord S (fun k => k < a + 1) wp wn (canonicalBond a 0 dpn (-h)) (a + b)))
+        = (a + 1) • v (S.tr (wordVal S 0 wp)) + (b + 1) • v (S.tr (wordVal S 0 wn))
+          + (a • v S.z + v (S.z + dpn) + b • v (S.z - h))
+      ∧ S.tr (atomWord S (fun k => k < a + 1) wp wn (canonicalBond a 0 dpn (-h)) (a + b))
+          * (12 * 4 ^ (a + b + 2) * (q : R) ^ (6 * a + 10 * b + 23)
+              * ((q : R) ^ 2 + 1) ^ (3 * a + b + 3))
+        = atomNumerator a b (q : R)
+      ∧ atomNumerator a b (0 : R) ≠ 0
+      ∧ ∀ i : R, i ^ 2 = -1 → atomNumerator a b i ≠ 0 := by
+  refine ⟨?_, tr_atomWord_cleared S q wp wn hpw hnw h dpn a b hz hnn hpn hp hn,
+    (atomNumerator_ne_zero (i := (0 : R)) a b).1,
+    fun i hi => (atomNumerator_ne_zero (i := i) a b).2 hi⟩
+  rw [v_tr_atomWord_canonical S v wp wn hpw hnw 0 dpn (-h) a b, add_zero, ← sub_eq_add_neg]
+
 end Trace
 
 end QOU.Mass.AtomTracePoleOrderCleared

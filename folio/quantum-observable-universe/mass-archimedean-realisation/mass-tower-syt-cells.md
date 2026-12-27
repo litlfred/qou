@@ -4,7 +4,7 @@ using the Jucys--Murphy (JM) elements and standard Young tableaux
 (SYT). The motivation: empirical probes show the optimal
 $\mathcal{P}_n$ is *all pairs with no distance restriction*
 ([:refterm[descent]{#descent} rate categorical](#sim:descent-rate-canonical evaluation)), which
-is most accordingly expressed in the JM / SYT cell basis.
+is most naturally expressed in the JM / SYT cell basis.
 
 **Jucys--Murphy elements**
 

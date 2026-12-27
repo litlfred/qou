@@ -70,7 +70,7 @@ no perturbative odd phase at the meridian).
 **Scope.** This is a **scope-(a)** magnitude/anchor-behaviour negative on the
 deformation-magnitude channel — NOT a structural exclusion of the meridian
 deformation (whose phase channel remains the open
-`conj:algebraic-geometric-dilog-equivalence`). No `c_k` value is produced;
+`rem:faddeev-function-decay-phase`). No `c_k` value is produced;
 nothing inverts `Q_β`/CODATA; nothing is wired.
 
 Base ring: `sensitivity_sq` is generic `Field R` (§7c-clean, no ordering); the
@@ -97,8 +97,8 @@ theorem sensitivity_sq {R : Type*} [Field R] {q : R} (hq : q ≠ 0)
     (barEven q / barOdd q) ^ 2 = 1 + 4 / (barOdd q) ^ 2 := by
   have hhyp : barEven q ^ 2 - barOdd q ^ 2 = 4 := holonomy_hyperbola hq.isUnit
   have hodd2 : (barOdd q) ^ 2 ≠ 0 := pow_ne_zero 2 hodd
-  field_simp
-  linear_combination hhyp
+  rw [div_pow, div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination ((barOdd q) ^ 2)⁻¹ * hhyp + mul_inv_cancel₀ hodd2
 
 /-- **A large deformation-magnitude amplification forces the compact locus.**
 Over `ℝ`: if the amplification `ρ = |barEven q / barOdd q|` reaches a threshold

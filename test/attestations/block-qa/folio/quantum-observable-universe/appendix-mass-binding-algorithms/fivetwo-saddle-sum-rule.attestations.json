@@ -282,6 +282,21 @@
         },
         "reviewed_tree": "60b48563ee0772344189732e0f0ee13c5a3ba32e",
         "evidence": "Only explanatory text and the title changed; the displayed statement is that of fiveTwo_saddle_sum_rule: t in (0,1), Im a > 0, three cubic equations, and the dilogarithm sum over a, conj a, t."
+      },
+      {
+        "field_hash": {
+          "md": "36cb505daa14",
+          "ts": "1e6a270532d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.627258Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon/FiveTwoSaddleSumRule.lean (rc=0; cone from overlays /tmp/f4/ov,/tmp/v1/ov symlinked into /tmp/r6/ov); #print axioms fiveTwo_saddle_sum_rule = propext, Classical.choice, Quot.sound. Lean :25-33 states exists t:R, a:C with 0<t<1, 0<Im a, t, a, conj a roots of X^3-2X^2+3X-1, and cLiTwoExt a + cLiTwoExt (conj a) + cLiTwoExt t = -pi^2/6 - (log t)^2/2 + (2/3)(arg a - pi)^2 — word for word the .md. Witnesses from SaddleRoots.exists_real_root / ofRealRoot (IVT), so the existential is discharged, not assumed. The proof (Steps 1-6: IVT witnesses, five-term relation with one real argument, anharmonic images A=(1-t)/(1-ta), reflection/inversion, log evaluations with branch windows, gluing relation 2l-3m=2 pi i eps giving the 2/3) explains the chain named in the Lean docstring. No hidden hypothesis; no measured value."
       }
     ]
   }

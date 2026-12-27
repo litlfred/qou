@@ -1,6 +1,6 @@
 **Formal scope**
 
-**What is established:**
+**Established parts:**
 
 - The Taylor coefficients of the surrogate itself at every order
   $0$ to $7$: vanishing at $q = 1$, the first derivative $-5/6$, orders
@@ -8,7 +8,7 @@
   to $7$ by an iterated-Leibniz recurrence on the polynomial identity
   $f \cdot D = N$.
 
-**What is deferred:**
+**Deferred parts:**
 
 - A closed-form recursion for the $c_n$. The canonical surrogate is a
   rational function with a degree-17 numerator and the degree-10

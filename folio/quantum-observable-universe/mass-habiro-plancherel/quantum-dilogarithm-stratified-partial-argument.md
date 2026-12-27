@@ -8,9 +8,8 @@ decomposes directly into vector-space strata
 $Z(A) = \bigoplus_{k \geq 0} Z^{(k)}(A)$, where
 $Z^{(k)}(A) := \bigoplus_{\mathrm{depth}_{\mathrm{GB}}(\lambda) = k} R \cdot e_\lambda$
 (this partition-level grading is definitional and does not rely on the
-word-level filtration of
-[curvature-rank stratification](#conj:curvature-rank-gb-stratification),
-whose relation to partition hook length is examined in Step 3(b) below).
+word-level :refterm[curvature rank]{#curvature-rank}, which
+[gives every standard basis word rank $\infty$](#prop:curvature-rank-no-gb-stratification)).
 The Frobenius pairing
 $\langle a, b \rangle = \int_A a \cdot b$ restricts to $Z(A)$ as a
 non-degenerate bilinear form, and the depth strata $Z^{(k)}(A)$ are
@@ -45,14 +44,10 @@ top of the depth range. The pairing $Z^{(k)} \times Z^{(k)} \to R$ is
 non-degenerate on each stratum separately — each stratum is **self**-dual,
 and there is no Poincaré-type pairing across distinct strata.
 
-*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* By
-[cor: quantum dilogarithm](#conj:quantum-dilogarithm), the level-$i$
-torsion-volume contribution to the mass is
-$\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) = \Phi_q(z_i)$. Since the
-mass functional is centre-valued by
-[categorical mass = Markov trace](#prop:categorical-mass-markov), the
-$\Phi_q(z_i)$-action on $Z(A)$ via the Markov pairing factors through
-$Z(A)$. Decomposing along the depth grading,
+*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* Take
+the scalar $\Phi_q(z_i)$, acting on $Z(A)$ by multiplication. It is not a
+transient trace ([proposition](#prop:transient-trace-not-dilogarithm)).
+Decomposing along the depth grading,
 
 $$
   \Phi_q(z_i) \cdot \mathrm{id}_{Z(A)}
@@ -77,22 +72,22 @@ where
 $\dim_q V_\lambda = [n]_q! \,/\, \prod_{\square \in \lambda} [h(\square)]_q$
 and $[h]_q = (q^h - q^{-h})/(q - q^{-1})$ is the symmetric quantum
 integer
-([Hoefsmit pipeline](#conj:hoefsmit-scattering-pipeline)).
+([Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form)).
 
 (b) The hook lengths $h(\square)$ for $\square \in \lambda$ define
 the partition's max-hook depth in $Z(A)$. Here
 $\mathrm{depth}_{\mathrm{GB}}(\lambda) = \max_{\square \in \lambda} h(\square)$
 (the partition's **maximum hook length**) is a *definition* — the
 supremum of the hook length over the
-cells of $\lambda$ — not a consequence of
-[curvature-rank stratification](#conj:curvature-rank-gb-stratification),
-which is a conjecture stratifying $J^{\,r}/J^{\,r+1}$ by the curvature
-rank $r(T_w)$ of **words** and mentions no partition. The two are
+cells of $\lambda$ — not a consequence of the curvature
+rank $r(T_w)$ of **words**, which is $\infty$ for every standard basis word
+([standard basis words have infinite curvature rank](#prop:curvature-rank-no-gb-stratification))
+and mentions no partition. The two are
 different indexings of depth, and reading $\mathrm{depth}_{\mathrm{GB}}(\lambda)$
 as the minimal number of $R_H, R_{YB}$ rewrites needed to put any element
 of the $\lambda$-isotypic component in NF requires an identification of
-the partition grading with the word filtration that that conjecture does
-not supply.
+the partition grading with a word filtration, and the curvature rank
+supplies none.
 
 (c) Therefore $\dim_q V_\lambda$ has a factor of $[k]_q$ in its
 hook-length expansion exactly when $\lambda$ contains a box with
@@ -188,9 +183,9 @@ orthogonality** of the partition strata $Z^{(k)}(A)$, while leaving two
 independent gaps in Step 3 and the analytic limit: first, Step 3(a)–(c)
 uses the definitional max-hook statistic
 $\mathrm{depth}_{\mathrm{GB}}(\lambda) = \max_{\square \in \lambda} h(\square)$,
-whereas [curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-filters $H_n(R, q)$ by word :refterm[curvature rank]{#curvature-rank} $r(T_w)$ without establishing
-the word-to-partition identification; second, the product expansion
+whereas the word :refterm[curvature rank]{#curvature-rank} $r(T_w)$ is $\infty$ for every
+standard basis word ([standard basis words have infinite curvature rank](#prop:curvature-rank-no-gb-stratification)),
+so no word-to-partition identification is available; second, the product expansion
 $F_n(z) = \prod_k (1 - q^{-k}z)^{-c_k(n)} \cdot u_n(q)$ asserted in **(d)**
 is false for $n \geq 2$ because $F_n(z)$ is a single homogeneous monomial
 in $z$ (see the scope note under (d)), so unique factorisation in

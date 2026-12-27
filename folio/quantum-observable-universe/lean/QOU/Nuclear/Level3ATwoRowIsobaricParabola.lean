@@ -55,8 +55,7 @@ seminormal determinant scaling, and the discrete `Λ_FCC` Pauli exclusion combin
    - `fccModTwoCoset_mem_fourCosets` & `fcc_nearest_neighbor_proper_coloring`: proves that the
      four even-parity `(x, y, z) mod 2` cosets `{(0,0,0), (1,1,0), (0,1,1), (1,0,1)}` biject with
      `(p_↑, p_↓, n_↑, n_↓)`, occupy half of every `2 × 2 × 2` period cube (`[ℤ³ : Λ_FCC] = 2`,
-     fixing saturation cell volume `2 λ̄_π³` and `0.17692 < ρ_0 < 0.17693 fm⁻³` over `ℚ` in
-     `fccSaturationDensityQ_enclosures`), and properly `4`-colour every nearest-neighbour
+     fixing saturation cell volume `2 λ̄_π³`, `fccSaturationDensityQ_mul_cell`), and properly `4`-colour every nearest-neighbour
      contact `Δx² + Δy² + Δz² = 2` (so every unit-cube `K₄` tetrahedron carries a complete Pauli
      Wigner quartet).
    - `three_mul_tetrahedralL1ShellCumul` & `tetrahedralL1ShellCumul_magic_closures`: proves
@@ -64,8 +63,8 @@ seminormal determinant scaling, and the discrete `Λ_FCC` Pauli exclusion combin
      `[2, 8, 20, 40, 70, 112, 168]` for `N = 0..6`.
    - `fccPauliKineticSym_cube_ring` & `fccPauliKineticSym_cube_cleared`: proves over `[CommRing R]`
      and, when `3` is not a zero divisor, the cleared Weyl Fermi kinetic symmetry cube law
-     `384 · (a_sym^kin · m_p)³ = π⁴ · m_π⁶` (`a_sym^kin = (1/6)(3π²/4)^{2/3} m_π² / m_p ≈ 13.14258 MeV`;
-     Archimedean `ℝ` evaluation and rational enclosure live in
+     `384 · (a_sym^kin · m_p)³ = π⁴ · m_π⁶` (`a_sym^kin = (1/6)(3π²/4)^{2/3} m_π² / m_p`;
+     the Archimedean `ℝ` realisation lives in
      `QOU.Transcendental.Nuclear.FccPauliKineticSymReal`).
 
 -- Ref: [ram1997] (3.20), Theorem 3.22
@@ -606,16 +605,10 @@ the conditional `a_grid = λ̄_π` cubic grid-length reading (`0 ℝ`). -/
 def fccSaturationDensityQ (lam_pi : ℚ) : ℚ :=
   1 / (2 * lam_pi ^ 3)
 
-/-- **Certified Rational Enclosure for `Λ_FCC` Saturation Density `ρ_0 = 1 / (2 λ̄_π³)` (`0 ℝ`):**
-at `λ̄_π = (1973269804152 / 10000000000) / (13957039 / 100000) fm`,
-`0.17692 < ρ_0 < 0.17693 fm⁻³`. -/
-theorem fccSaturationDensityQ_enclosures :
-    let m_pi : ℚ := (13957039 : ℚ) / 100000
-    let lam_pi : ℚ := ((1973269804152 : ℚ) / 10000000000) / m_pi
-    (17692 : ℚ) / 100000 < fccSaturationDensityQ lam_pi ∧
-      fccSaturationDensityQ lam_pi < (17693 : ℚ) / 100000 := by
-  intro m_pi lam_pi
-  refine ⟨?_, ?_⟩ <;> { unfold fccSaturationDensityQ; norm_num [lam_pi, m_pi] }
+/-- One baryon per saturation cell: `ρ_0 · 2 λ̄_π³ = 1` for every nonzero grid length. -/
+theorem fccSaturationDensityQ_mul_cell {lam_pi : ℚ} (h : lam_pi ≠ 0) :
+    fccSaturationDensityQ lam_pi * (2 * lam_pi ^ 3) = 1 :=
+  one_div_mul_cancel (mul_ne_zero two_ne_zero (pow_ne_zero 3 h))
 
 /-- **Combined Exchange-Potential + Pauli-Kinetic Symmetry Restoration (`[CommRing R]`):**
 adding `a_kin` to `a_pot` increases cleared isobaric mass curvature from `2 A c_EM + 8 a_pot` to

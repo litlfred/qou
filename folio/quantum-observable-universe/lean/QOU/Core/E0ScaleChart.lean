@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Observations.ElectronWeightAdditivity
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 set_option autoImplicit false
 
@@ -232,10 +233,6 @@ theorem massChart_ne_e0Tower {me : R} {Λ : R → R}
 
 end Ordered
 
-/-- `Ring.inverse a = b` when `a * b = 1`. -/
-private theorem inverse_eq_of_mul_eq_one' {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  simpa using Ring.inverse_unit (Units.mkOfMulEqOne a b h)
-
 /-- **In the mass chart E₀ is the value of the weight `ℏ_q/q²`, not the unit.** -/
 theorem e0_eq_massUnit_mul [LT R] {me : R} {Λ : R → R}
     [h : CalibratedLinearChart me (fun q => hbar q ^ 2) Λ] {q : R} (hq : 1 < q)
@@ -252,12 +249,12 @@ theorem e0_eq_massUnit_mul [LT R] {me : R} {Λ : R → R}
   have hvu := Ring.mul_inverse_cancel _ hq1
   set u := Ring.inverse q
   set v := Ring.inverse (q - 1)
-  rw [inverse_eq_of_mul_eq_one' (a := q * (q - 1)) (b := u * v)
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := q * (q - 1)) (b := u * v)
       (by rw [show q * (q - 1) * (u * v) = (q * u) * ((q - 1) * v) by ring, hqu, hvu, one_mul]),
-    inverse_eq_of_mul_eq_one' (a := ((q - 1) * u) ^ 2) (b := (v * q) ^ 2)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := ((q - 1) * u) ^ 2) (b := (v * q) ^ 2)
       (by rw [show ((q - 1) * u) ^ 2 * (v * q) ^ 2 = ((q - 1) * v) ^ 2 * (q * u) ^ 2 by ring,
         hqu, hvu]; ring),
-    inverse_eq_of_mul_eq_one' (a := q ^ 2) (b := u ^ 2)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (a := q ^ 2) (b := u ^ 2)
       (by rw [show q ^ 2 * u ^ 2 = (q * u) ^ 2 by ring, hqu]; ring)]
   linear_combination (-(me * v * u)) * hvu + (-(me * v * u * ((q - 1) * v) * (1 + q * u))) * hqu
 

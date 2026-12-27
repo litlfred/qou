@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Existence of the cyclotomic residue at each filtration level",
   lean: {
-    ref: "qou:BraidKnotOctonion.ResidueAtRoot",
+    ref: "qou:QOU.BraidKnot.ResidueAtRoot",
     validation: "leanok",
   },
   cites: ["habiro2004cyclotomic"],

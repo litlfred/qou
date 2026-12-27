@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bonded-tree-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bonded-tree-trace",
+  "kind": "proposition",
+  "title": "A nucleus whose bonds form a tree has the same trace for every routing of the bonds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle",
+    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bonded-tree-trace"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "markov-trace",
+    "cup-cap",
+    "tree"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.tr_bondedElement",
+  "text": "bonded-tree-trace.md",
+  "provenance": "authored"
+}

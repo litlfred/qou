@@ -20,13 +20,13 @@
     "papers/speculative-open-problems/blocks/prf-q-gl-classical-limit-sketch"
   ],
   "cites": [
-    "references/frenkel2007"
+    "references/arinkin-gaitsgory2015",
+    "references/gaitsgory-raskin2024-glc1"
   ],
   "tags": [
     "geometric-langlands",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.InformationTheory.q_gl_classical_limit",
   "text": "q-gl-classical-limit.md",
   "provenance": "authored"
 }
