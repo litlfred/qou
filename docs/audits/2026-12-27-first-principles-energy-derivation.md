@@ -334,7 +334,7 @@ At b = 1.25 c and K = 2c the computed five-nucleon state is no better than heliu
 
 ### 5.13 Empty places, and whether a crossing can carry spin
 
-**Spin on a crossing: not in the paper.** The frame coaction and the twist belong to the SU(2) that acts on each strand. In the paper's nucleon that SU(2) is isospin: its weights tell proton from neutron (`np-split-galois-pairing`). Spin appears only as a second, separate factor added to each strand (`constituent-magnetic-moment`), with no braiding of its own. So the twist can give a pull that depends on isospin, not one that depends on spin alone. A braiding on the spin factor would be a new statement.
+**Spin on a crossing: not in the paper.** The frame coaction and the twist belong to the SU(2) that acts on each strand. In the paper's nucleon that SU(2) is isospin: its weights tell proton from neutron (`np-split-galois-pairing`). Spin appears only as a second, separate factor added to each strand (`constituent-magnetic-moment`), with no braiding stated there. (Corrected in §5.17: `nucleon-q-tensor-element` does give spin and isospin the same quantum-group coproduct.) So the twist can give a pull that depends on isospin, not one that depends on spin alone. A braiding on the spin factor would be a new statement.
 
 **Empty places** (exact numerics on the 30 corners of {5,4}, `helium_exact.py`; not in Lean). Two or four nucleons, any number on a corner that exclusion allows. K is the energy of a hop. A pair on the same corner is pulled by v if it has spin 1 and isospin 0, and by x·v if it has spin 0 and isospin 1. Helium-4 is computed with its full spin and isospin state.
 
@@ -403,10 +403,10 @@ So the two pairs that are symmetric in space are pulled, the other two are pushe
 
 > **Any energy that treats spin and isospin alike gives the deuteron and the neutron pair the same pull.** Exchanging the two labels turns one pair into the other and leaves the nucleon as it is.
 
-In the paper the crossing acts on isospin and not on spin (§5.13), so it does break this symmetry. As a test, replace the exchange of isospin labels in item 2 by one crossing, σ = h/2 + (d/2)·(swap), with h = q - 1/q and d = q + 1/q. The pulls become d/6 ∓ 5h/2 for spin 1 and d/6 ∓ 3h/2 for spin 0, in units of 2t²/(3D_c).
+If the crossing acts on isospin and not on spin (§5.13, but see the correction in §5.17), it does break this symmetry. As a test, replace the exchange of isospin labels in item 2 by one crossing, σ = h/2 + (d/2)·(swap), with h = q - 1/q and d = q + 1/q. The pulls become d/6 ∓ 5h/2 for spin 1 and d/6 ∓ 3h/2 for spin 0, in units of 2t²/(3D_c).
 
 - **The size of the difference is then derived,** and it vanishes at q = 1. With the sign that favours the deuteron, the ratio is x = (d + 9h)/(d + 15h): 0.76 at q = 1.1, 0.66 at q = 1.5, and never below 5/8.
-- **The sign is not.** The crossing and its inverse give opposite signs. If both count equally, as the mirror symmetry of the crossing count suggests, the difference cancels.
+- **The sign is not.** The crossing and its inverse give opposite signs. If both count equally, as the mirror symmetry of the crossing count suggests, the difference cancels. (With colour crossing too it does not: see §5.17.)
 - Whether 0.76 is small enough is open. The bound of 0.55 in §5.14 was for a pull on one corner, not between neighbours.
 - **With the paper's own crossings the sign comes out wrong.** The energy of item 2 is (2t²/3D_c) times the sum, over one strand from each nucleon, of (swap of spins)(swap of isospins); this gives back all four entries of the table. The sum of the spin swaps alone is 5 for spin 1 and 3 for spin 0. Put a positive crossing in place of the isospin swap, with q on the symmetric pair and -1/q on the antisymmetric one. The pull becomes d/6 - 5h/2 for spin 1 and d/6 - 3h/2 for spin 0. So for q > 1 the deuteron is pulled less than two neutrons, and it is pushed apart once q passes √(8/7) = 1.069. `up-quark-properties` says that every quark carries positive crossings and that reversing them is parity. If the exchanged strand crosses in that same direction (our assumption, the paper does not say), this crossing cannot be what favours the deuteron.
 
@@ -414,7 +414,7 @@ In the paper the crossing acts on isospin and not on spin (§5.13), so it does b
 
 ### 5.16 A trial: let the crossing act on spin too
 
-This is a trial, not adopted. The paper braids isospin and keeps spin as a plain factor (§5.13). Here item 2 of §5.15 is repeated with the swap of spins, the swap of isospins, or both replaced by a crossing. "Positive" has q on the symmetric pair, "inverse" is its inverse. Pulls are in units of 2t²/(3D_c); a negative number pushes apart. The formulas are exact, from the sums 9, 5 and 3, 3 and 5, and -1/3 over the nine pairs of strands.
+This is a trial, not adopted. It starts from isospin braided and spin a plain factor (§5.13; §5.17 corrects this reading of the paper). Here item 2 of §5.15 is repeated with the swap of spins, the swap of isospins, or both replaced by a crossing. "Positive" has q on the symmetric pair, "inverse" is its inverse. Pulls are in units of 2t²/(3D_c); a negative number pushes apart. The formulas are exact, from the sums 9, 5 and 3, 3 and 5, and -1/3 over the nine pairs of strands.
 
 | Spin | Isospin | Deuteron | Two neutrons | Deuteron, neutrons at q = 1.1 |
 |---|---|---|---|---|
@@ -429,9 +429,36 @@ This is a trial, not adopted. The paper braids isospin and keeps spin as a plain
 - **Positive crossings on spin alone give the right sign.** For q between √(8/7) = 1.069 and √(5/4) = 1.118 the deuteron is pulled and two neutrons are pushed apart. Below that window both are pulled, the deuteron more; above it both are pushed apart.
 - **Opposite crossings on the two also give the right sign,** with a ratio of 0.37 at q = 1.1.
 
-So the sign asks for spin and isospin to be braided **differently**. The paper does braid them differently, but the other way round: isospin is braided and spin is not. The frame coaction acts on every object of a quantum universe (`frame-vs-framing`), so if spin is such an object it carries one too. That gives a place for a crossing on spin, but it does not say that its direction differs from that of isospin.
+So the sign asks for spin and isospin to be braided **differently**. The frame coaction acts on every object of a quantum universe (`frame-vs-framing`), so if spin is such an object it carries one too. That gives a place for a crossing on spin, but it does not say that its direction differs from that of isospin.
 
 **Missing:** a statement about how spin is braided, and in which direction compared with isospin. The windows in q above are not a way to choose q, which is fixed elsewhere.
+
+### 5.17 Inside a nucleon, the Fermi rule makes spin and isospin cross in opposite directions
+
+**Correction.** §5.13 and §5.16 said that the paper leaves spin unbraided. `nucleon-q-tensor-element` gives spin and isospin the same quantum-group module and the same coproduct. A coproduct does not choose between a crossing and its inverse, since both commute with it. So the paper has room for a crossing on spin and does not state its direction.
+
+**The rule.** The colour part of a nucleon takes one number, -1/q, from each crossing of neighbouring strands (`colour-singlet-flavour-generator`). Fermi's rule asks the same of the whole crossing: colour, spin and isospin together must take one number on the nucleon, the same for both neighbouring pairs, and it must go to -1 at q = 1.
+
+> **Statement.** Let spin and isospin each be two-dimensional with crossing eigenvalues q (symmetric pair) and -1/q (antisymmetric pair), or the inverses. For q⁴ ≠ 1 the nucleon meets this rule exactly when spin and isospin cross in opposite directions. If either one is left as a plain swap, it never does (q² ≠ 1).
+
+*Why.* In a nucleon a pair of strands is either symmetric in both spin and isospin or antisymmetric in both, and both cases occur. With the same direction the two cases take q² and 1/q². With one plain swap they take q and 1/q. With opposite directions they take q·(1/q) = 1 and (-1/q)(-q) = 1. A state with this property exists and is unique up to scale: the (2,1) block of the crossing and the same block with inverse crossings are dual to each other, so their product holds exactly one invariant. `fermi_direction.py` checks existence and uniqueness at q = 1.1 and 1.5. This is a hand proof, with no Lean yet.
+
+**What it uses.** (a) Spin is braided by its own two-state crossing; (b) the crossing of a strand is the product of its three parts; (c) the rule asks for a common number, not for exactly -1. The paper's own rule (`colour-singlet-exterior-flavour-symmetric`) asks for exactly -1, with q on the flavour part. Opposite directions give -1/q instead, so (c) is a weaker rule than the paper's. A single four-state crossing on spin and isospin together would meet the paper's rule as it stands, but it does not keep the separate quantum-group actions on spin and isospin.
+
+**The pull between nucleons.** Take the q-deformed nucleons above and replace the swap of a strand between them by the full crossing, colour included. The strands that meet are the neighbouring ones, and the other eight pairs are taken to give the same (assumption). The colour part gives q³/[3] for the crossing and q⁻³/[3] for its inverse, with [3] = q² + 1 + q⁻². The two differ by h, so **the difference between the deuteron and two neutrons does not cancel even if both directions count equally.** This replaces the statement in §5.15 that it cancels. In the same units as before:
+
+| q | Isospin crosses with colour: deuteron, two neutrons | Spin crosses with colour: deuteron, two neutrons |
+|---|---|---|
+| 1 | 0.333, 0.333 | 0.333, 0.333 |
+| 1.05 | 0.331, 0.360 | 0.360, 0.331 |
+| 1.1 | 0.325, 0.436 | 0.436, 0.325 |
+| 1.2 | 0.304, 0.731 | 0.731, 0.304 |
+
+- **Both pairs are pulled in every row.**
+- **The favoured pair is fixed by one yes-or-no question: does spin or isospin cross in the same direction as colour?** The deuteron is favoured exactly when it is spin.
+- The paper writes its flavour crossing in the same direction as colour. If isospin is that flavour, spin is the reversed one and the sign is wrong. On the other hand `up-quark-properties` says that the direction of a crossing marks handedness and that flavour is separate data, which fits spin crossing with colour. The paper does not settle it.
+
+**Free or missing now:** t, D_c, and this one choice.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
