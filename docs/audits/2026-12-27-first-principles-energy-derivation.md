@@ -643,6 +643,32 @@ At q = 1.1 that factor is 0.004. Two nucleons on the face-centred lattice would 
 
 **So the pair pull is conditional on two open statements:** which loops count, and the length of a contact.
 
+### 5.26 The strength of the quantum-pressure pull
+
+§5.6 took the shape of the pull from the paper's quantum pressure, G = (L + m²)⁻¹, and left its strength open. This section asks what fixes it.
+
+**What the paper fixes: the shape, not the source.** In `field-sum-quantum-pressure` and `interacting-quantum-pressure` the source J of a particle is an arbitrary number, with either sign. The second block writes the pair energy as +½ J·G·J, with which equal sources repel. So neither the strength nor the sign of a pull is given there.
+
+**A reading that fixes the source: the field is a local change of log q.** This is a trial and is not adopted. The owner has said that q varies and that q₀ is our local patch. A nucleon of six crossings has weight q⁻⁶ per tick (§5.23). If log q changes by f at its place, the weight changes by e^(-6f). So its source is its crossing count, 6, with nothing free in it. Let the field cost (s/2)·f·(L + m²)f per tick, with a stiffness s. Summing over f gives
+
+> **an energy -36 G(x, y)/(s τ) for two nucleons at x and y.** It is a pull, because a field coupled to the crossing count acts on everything with the same sign.
+
+In units of the crossing cost ε on the face-centred lattice (`varying_q_pull.py`), s times the pull is:
+
+| q | same corner | neighbours |
+|---|---|---|
+| 1.05 | 82 | 20 |
+| 1.1 | 42 | 10 |
+| 1.2 | 21 | 5.0 |
+| 1.5 | 9 | 1.9 |
+
+- **Everything now rests on the stiffness s, and the paper gives no energy for a change of q.** A search of its blocks found none. `computational-spacetime-observer` calls the promotion of q to a local field an open conjecture.
+- **s cannot be near 1.** In endless matter with one nucleon per site, the pull outgrows the rest energy unless s is above 3/(m² log q), which is about 3500 at q = 1.1 (by hand). This is a bound from stability and not a value.
+- The pull is the same for the deuteron and for two neutrons, since both have twelve crossings.
+- It fits the owner's statement that a non-constant q inside a nucleus is not directly observable: here it would show only through the pull. That is our reading of the statement.
+
+**Missing:** the energy that a change of q costs. With it, the strength would follow.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
