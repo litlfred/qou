@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-27T10:37:41Z
+updated_at: 2026-12-27T10:53:50Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-27T10:37:41Z
+- none pushed within 30 min as of 2026-12-27T10:53:50Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -61,10 +61,18 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-27T10:37:41Z from live section files._
+_Generated 2026-12-27T10:53:50Z from live section files._
 
 **Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)) — from `section-bring-theta-reducible-n5.md`
 - **Open:** non-abelian images for 10 ≤ n ≤ 59.
+
+**Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
+  - Work-around: the branch is pushed, and the group-side instances for O(2l+1) and split O(2l) are already done on it (option 2), so the work is ready whichever way the owner answers. The PR body, with the ratchet admits, is at /mnt/project-files/eightfold-t4b/pr-body.md.
+  - Narrowed: the question is now only whether to open the PR (the branch now also carries the Casimir-flatness step for qou-t3cm; it can be split into its own PR if the owner prefers). The math is proved with no sorry, on both the Lie side and the group side, and the ratchet admits (base-ring 9, matrix-use 131, pre-transcription 8, all in the two new files) are written in the body.
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuQZrCfxgiWV8vppSAtQbVAj: admit the matrix/T4 strangler crossings on 15614, 15656 and the type-B branch? The merge steward holds 15614 and 15656 until the owner approves.
+  - Work-around: none for the merge itself. A ring-first restatement can't avoid an admit, because Mathlib's sp/so/sl are matrix Lie algebras and SelfDualToSymplectic on main is matrix-typed. Other work continues meanwhile (bean qou-t3cm).
+  - Narrowed: it is only about admitting the crossings; the proofs are sorry-free and verified.
 
 **Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
@@ -133,6 +141,37 @@ Updated 2026-12-14T10:40Z.
 - **Bean:** qou-60sp stays open.
 - **Siblings:** abelian thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7 (branch u6aw74, cited); n = 4 thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj.
 
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-27 10:47Z) -->
+#### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
+
+Updated 2026-12-19 ~05:10Z.
+
+#### State
+- Adopted from the stalled swarm: PR 15614 (T6 + conductor-7, merged main in) and PR 15656 (T4 SL_n, Sp_2l, SO_2l split; stacked on 15614). Both are Lean-verified and handed to the merge steward. Once 15614 lands, retarget 15656 to main.
+- New: rank so(2l+1) = l (T4 type B), sorry-free, on branch claude/project-thread-jd15qb, stacked on 15656. The PR is NOT open yet: auto mode blocks opening a math PR without the owner's approval. The PR body is ready at /mnt/project-files/eightfold-t4b/pr-body.md.
+- Drained bean qou-t3cm, step 1 (now in-progress): CasimirConnectionFlatness.lean on the same branch (commit 88ea848c0) proves the type-A holonomy relations of the Casimir connection (A1xA1 and A2) and Kohno's lemma on three strands (Ω∧Ω = 0, realised in Λ(R³)⊗U(gl₃)), sorry-free. Commits 88ea848c0..50d9a1cf6. It rides on the same branch, so the owner's PR answer covers it too.
+- Coordinating with thread "Close the eightfold derivations" (it owns E-items: non-trace mass functional, rank-3 generation factor).
+- Beans: qou-atsd-t4, qou-atsd-t6, qou-dm8q.
+
+#### Owner questions
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
+  - Work-around: the branch is pushed, and the group-side instances for O(2l+1) and split O(2l) are already done on it (option 2), so the work is ready whichever way the owner answers. The PR body, with the ratchet admits, is at /mnt/project-files/eightfold-t4b/pr-body.md.
+  - Narrowed: the question is now only whether to open the PR (the branch now also carries the Casimir-flatness step for qou-t3cm; it can be split into its own PR if the owner prefers). The math is proved with no sorry, on both the Lie side and the group side, and the ratchet admits (base-ring 9, matrix-use 131, pre-transcription 8, all in the two new files) are written in the body.
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuQZrCfxgiWV8vppSAtQbVAj: admit the matrix/T4 strangler crossings on 15614, 15656 and the type-B branch? The merge steward holds 15614 and 15656 until the owner approves.
+  - Work-around: none for the merge itself. A ring-first restatement can't avoid an admit, because Mathlib's sp/so/sl are matrix Lie algebras and SelfDualToSymplectic on main is matrix-typed. Other work continues meanwhile (bean qou-t3cm).
+  - Narrowed: it is only about admitting the crossings; the proofs are sorry-free and verified.
+
+#### Update 2026-12-19 (after the owner's 09:41Z answers)
+- Owner chose "Restate over Module.End first" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuQZrCfxgiWV8vppSAtQbVAj) and "Open the PR" for type B (now PR 15860).
+- PR 15614 is restated over Module.End (head 849038b73b): it uses Mathlib's skewAdjointLieSubalgebra of a bilinear form, with no Matrix and no Field. The only strangler crossing left is T3 0->3, which the chosen option names. The matrix version is retired to fsh-guts (retired-lean/confinement). The merge steward has been asked whether the card covers the T3 admit.
+- Next: restate 15656 (sl/sp/so ranks, torus, rank-group = rank-Lie) and 15860 over Module.End. Mathlib's LieAlgebra.rank needs only CommRing with Module.Free and Module.Finite. Mathlib has no lemma that rank is invariant under a LieEquiv, so that lemma is the first piece.
+
+#### Update 2026-12-27
+- Merged: 15614 (T6), 15656 (T4 types A, B over Module.End), 15895 (GMO four orders), 15969, 16010, 16060 (flavour level 4), 19903 (qou-sm5m slice: NeutralLeptonFixesChargesCleared over CommRing + bridge), 20028 (gap map).
+- 15860 closed by owner as superseded by 15656. Local T4 WIP saved at /mnt/project-files/handoff/t4-wip/.
+- qou-sm5m in-progress (this thread). Left: [Field K] in NeutralLeptonFixesCharges, which needs Su3Su2U1Z6GroupAndCommutant (T3 = diag(..,1/2,-1/2), Field) generalised first; 7 importers. Master Theorems II–V not started.
+- Owner card open (2026-12-26 16:08Z): next step on qou-sm5m (finish field / measure MT II / qou-pt02 / stop).
+
 <!-- file:section-haag-duality-e2.md (modified 2026-12-26 02:50Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
 
@@ -162,7 +201,6 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 | `section-doublet-rank.md` | 2026-12-06 19:18Z |
 | `section-e0-energy-scale.md` | 2026-12-12 13:18Z |
 | `section-e4-bring-theta.md` | 2026-12-14 09:58Z |
-| `section-eightfold-su3-gmo.md` | 2026-12-19 10:03Z |
 | `section-fgl-hyperbolic-thread.md` | 2026-12-06 19:18Z |
 | `section-gamma-strangler.md` | 2026-12-06 18:42Z |
 | `section-gibbs-gap-survey.md` | 2026-12-06 19:18Z |
@@ -457,3 +495,4 @@ Status spelling only (2026-12-23): `working` is not a status that the bean tools
 - 2026-12-27T10:05:43Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T10:21:32Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T10:37:41Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-27T10:53:50Z keeper: heartbeat (0 live peer(s) under qou-swrm).
