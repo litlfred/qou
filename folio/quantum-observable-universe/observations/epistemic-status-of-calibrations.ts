@@ -10,7 +10,6 @@ export default remark({
     "conj:three-calibration-inputs",
     "def:three-calibration-discipline",
     "prop:self-dual-higgs-real-volume",
-    "rem:qstar-decay-sector-q0",
     "prop:three-parameters-wedderburn",
   ],
   tags: [

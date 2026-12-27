@@ -568,6 +568,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c31af82292eb",
+          "ts": "c1307d62c154",
+          "lean": "a545908f64ba",
+          "lean_statement": "449580def79b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
+        "notes": "pairs_do_not_determine_link states the difference s^3-s^9 over every commutative ring and that no function of (Z,N) gives both Jones polynomials. The narrative proof computes the same two traces of the reduced Burau matrix, -(x^3+1) and 0, with exponent sum 3."
       }
     ],
     "proof-statement-integrity": [
