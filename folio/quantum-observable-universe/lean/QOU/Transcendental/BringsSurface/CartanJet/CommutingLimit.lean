@@ -31,7 +31,7 @@ theorem tendsto_orderedProd_commuting {ι : Type*} (I : Finset ι) (E : ι → A
     (hE : ∀ i ∈ I, ∀ j ∈ I, Commute (E i) (E j)) {a : ι → ℝ → ℂ}
     (ha : ∀ i ∈ I, ContinuousOn (a i) (Icc 0 1)) :
     Tendsto (eulerOrderedProd fun t => ∑ i ∈ I, a i t • E i) atTop
-      (𝓝 (exp ℂ (∑ i ∈ I, (∫ t in (0 : ℝ)..1, a i t) • E i))) := by
+      (𝓝 (exp (∑ i ∈ I, (∫ t in (0 : ℝ)..1, a i t) • E i))) := by
   let b : ι → ℝ → ℂ := fun i => IccExtend zero_le_one ((Icc (0 : ℝ) 1).restrict (a i))
   have hb : ∀ i ∈ I, Continuous (b i) := fun i hi =>
     (continuousOn_iff_continuous_restrict.mp (ha i hi)).Icc_extend'
@@ -39,7 +39,7 @@ theorem tendsto_orderedProd_commuting {ι : Type*} (I : Finset ι) (E : ι → A
     simp [b, IccExtend_of_mem _ _ ht]
   let F : ι → ℝ → ℂ := fun i t => ∫ s in (0 : ℝ)..t, b i s
   have hU : IsLinearFundSol (fun t => ∑ i ∈ I, a i t • E i)
-      fun t => exp ℂ (∑ i ∈ I, F i t • E i) := by
+      fun t => exp (∑ i ∈ I, F i t • E i) := by
     refine ⟨by simp [F], fun t ht => ?_⟩
     have h := hasDerivWithinAt_exp_sum I E hE F (fun i => b i t) (s := Icc 0 1) (t := t)
       fun i hi => ((hb i hi).integral_hasStrictDerivAt 0 t).hasDerivAt.hasDerivWithinAt

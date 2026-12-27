@@ -29,6 +29,8 @@ open QOU.Atomicity.QuadraticDescentLie QOU.Atomicity.SkewAdjointRankHyperbolic
 
 namespace QOU.Atomicity.RankGroupLieCompactSO
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] (σ : L ≃ₐ[K] L)

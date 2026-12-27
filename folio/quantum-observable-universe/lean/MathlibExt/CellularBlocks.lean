@@ -220,7 +220,7 @@ def Linked : Λ → Λ → Prop :=
   Relation.ReflTransGen fun j k => CommonFactor Aᵐᵒᵖ (D.Cell j) (D.Cell k)
 
 theorem Linked.symm {j k : Λ} (h : D.Linked j k) : D.Linked k j :=
-  Relation.ReflTransGen.symmetric (fun _ _ h => CommonFactor.symm h) h
+  (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ h => CommonFactor.symm h⟩).symm _ _ h
 
 /-- An element of `A` that kills the basis of a cell module kills the cell module. -/
 theorem smul_eq_zero_of_basis {b : Aᵐᵒᵖ} (h : ∀ t : T l, b • D.e t = 0) (x : D.Cell l) :

@@ -22,6 +22,8 @@ open Finset
 
 namespace CasimirRoots
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {k V S E ι : Type*} [CommRing k] [IsDomain k] [AddCommGroup V] [Module k V] [DecidableEq V]
   [CommRing S] [Algebra k S] [Ring E]
 

@@ -21,6 +21,8 @@ a derivation is `S`-linear on `S³` and preserves both parts of the product, so 
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section Octonion
 
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S] [StarRing S] [Star R]

@@ -100,7 +100,7 @@ lemma strip_fan {K : Type} {n : K → K} (hn : Function.Bijective n) (h1 : ∀ k
   have h' := fun k => (h1 k).symm
   set Q := Relation.ReflTransGen (StripAdj n (r, n k₀))
   have sy : ∀ {a b}, Q a b → Q b a := fun h =>
-    Relation.ReflTransGen.symmetric (fun _ _ => StripAdj.symm) h
+    (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ => StripAdj.symm⟩).symm _ _ h
   have one : ∀ {a b}, StripAdj n (r, n k₀) a b → Q a b := fun h => Relation.ReflTransGen.single h
   have hub : ∀ i : K × Fin 4, (∃ k, oriOf n i.1 i.2 k = (r, n k₀)) →
       Q (![(n k₀, 1), (n k₀, 1), (n k₀, 3)] r) i := by
