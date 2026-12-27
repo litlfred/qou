@@ -572,6 +572,7 @@ import BraidKnotOctonion.WedderburnTraceIdentityRing
 import BraidKnotOctonion.WedderburnUnconditional
 import BraidKnotOctonion.WeightModuleBraiding
 import BraidKnotOctonion.WeightModuleChebyshev
+import BraidKnotOctonion.WhiteheadChainLink
 import BraidKnotOctonion.WignerTargetEquivariance
 import BraidKnotOctonion.YoungLatticeCornerCount
 import BraidKnotOctonion.jet_convergence_classical_limit
@@ -6197,6 +6198,8 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal.SegmentSubsetUnionOfMem
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal.SingleDeltaEquivOfPath
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal.UnknotEqSingle
 import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.LimsupVolume
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.NoClasp
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut.VolOctahedronMemWhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLowerRate
