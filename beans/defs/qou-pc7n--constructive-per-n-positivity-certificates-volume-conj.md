@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T16:24:46Z
+updated_at: 2026-12-27T16:26:28Z
 parent: qou-dk7p
 ---
 
@@ -129,3 +129,9 @@ litlfred/qou#20759 (the small-N certificates) is merged. The uniform-in-N part i
 
 ## 2026-12-27 16:25Z claimed: the uniform-in-N part
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).
+
+## 2026-12-27 uniform half: third look, no proof (thread "Clear stalled milestone items, part 1")
+Nothing new is proved. Two observations for the next attempt.
+(1) Three crossings pairs, W(3,3) = Borromean rings, HAS a positive formula for every N if Habiro's cyclotomic formula is granted (cited, not in Lean): the value is the sum over l with (N-1)/2 <= l <= N-1 of |{l}!|^8 / |{2l+1}!'|^2, where {j} = 2 sin(pi j/N) in absolute value and ' leaves out the zero factor {N}. Every sign cancels. It gives 16 at N = 2 and 90 at N = 3, the values of L^m + L^-m - 2 (L + 1/L = 3) and L^m + L^-m - 2 - 2m^2 (L + 1/L = 5) at m = 3. So m = 1, 2, 3 have sums of positive terms, and m >= 4 is the first open case.
+(2) Reflecting the closed word (s1 s2^-1)^m writes the trace on each multiplicity space as tr(S Z S Z*), with S the 6j involution and Z half of the word. S is an involution with both signs, so this is not a sum of squares by itself. The term -2m^2 at N = 3 also shows that the value is not the trace of the m-th power of a single matrix: it carries a negative polynomial part. A proof needs an inequality between the two sign parts of S, uniform in N. This is a heuristic remark, not checked in Lean.
+Claim released.
