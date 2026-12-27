@@ -64,10 +64,41 @@ modulo p = 1000003, and rank can only drop mod p, so it is exact over ℚ at q =
 (`modp.py`, `deep.py`). These runs were not preregistered. They extend a preregistered check and are
 reported as such.
 
+## λ = −1 is not isolated (preregistered scan, 2026-12-27)
+
+Preregistered in `computations/probes/n18_braided_fock_levels/integral_weights/PREREGISTRATION.md`.
+- At q = 2, the deficit is 0 at every depth ≤ 15 for **every integer λ from −1 to −8**. That was
+  exact over ℚ, computed mod p. The preregistered guess that only odd λ would vanish was wrong: the
+  even ones vanish too.
+- The exceptional positive real roots t of the block determinant at q = 2 are all above 1/2 = q⁻¹ at
+  depths 3 and 5. The lowest is t ≈ 0.767, λ ≈ −0.38. An exact sign scan on t ∈ (0, 1/2] found no
+  sign change or zero at depths 3, 5 and 7. That scan was not preregistered.
+
+## The missing statement
+
+Write det_n(t) for the depth-n block determinant: the highest-weight parts of S²_σ ⊗ M and
+M ⊗ S²_σ against the highest-weight space of M^{⊗3}. It is rational in t with coefficients in ℚ(q).
+The slot case needs exactly this:
+
+> **(V)** For real q > 1 and every depth n, det_n has no zero at t = q⁻¹.
+
+The evidence supports a stronger and more natural statement:
+
+> **(V′)** For real q > 1 and every depth n, det_n has no zero with 0 < t ≤ q⁻¹. That is,
+> Λ³_σ M(λ) = 0 for every real λ ≤ −1.
+
+What is proved: (V) and (V′) hold for all but finitely many t at each depth (the theorem above), and
+(V) holds at depths ≤ 40 at q = 2. A proof at every depth needs one of these:
+1. a closed product formula for det_n;
+2. a positivity argument valid exactly for λ ≤ −1. Note that the contravariant form of M(λ) is
+   definite on each weight space up to the sign (−1)^depth for every real λ < 0. The exceptional
+   λ ≈ −0.38 shows that definiteness alone is not enough;
+3. a limit argument at t → 0 together with control of the roots on (0, q⁻¹].
+
 ## Status
 
 - Every depth, all λ outside a finite set per depth: **proved**, citing Berenstein–Zwicknagl 2.35.
-- λ = −1: exact to depth 40. Every depth is open. What is needed is a closed form of det_n(q⁻¹, q), or
+- λ = −1: exact to depth 40. Every depth is open; the missing statement is (V), and the evidence points to (V′) (all real λ ≤ −1). What is needed is a closed form of det_n(q⁻¹, q), or
   a reason the accidental factors never vanish at t = q⁻¹.
 - Consequence for N18: the level premise is not supplied by the slot's own braiding. Now that holds
   at every depth for almost every weight, not only up to a checked depth. N18's register sentence
