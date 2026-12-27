@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T19:13:14Z
+updated_at: 2026-12-27T19:16:24Z
 parent: qou-5vkl
 ---
 
@@ -541,3 +541,4 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
   - li2q: CODATA 2018 to 2022 reference.
   - atom-vhyp: never reproduced on main; computed on a branch.
   Card raised to the owner on which to refresh.
+- 2026-12-27 19:25Z (slice 3): owner tapped "Refresh 5, hold atom-vhyp". The 5 are refreshed on PR 20969 (all stay red); atom-vhyp-bar-trace-test is held.
