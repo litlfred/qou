@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-27T19:34:58Z
+updated_at: 2026-12-27T19:39:58Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -553,3 +553,17 @@ None of the nine scripts calls a bare `requirePaper()` any more. Six moved to fo
 
 ## 2026-12-27 19:40Z claimed
 Claimed by thread "Drain stability beans, slice 4 of 5" (session https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX), on coordinator request: group the violators by the conjecture they need a carrier class for, draft the mechanical classes, one owner card for the rest.
+
+## 2026-12-27 20:05Z measured and grouped (slice 4)
+Audit on the qou working tree: **58 violators**. (The figure 182 / 249 is the item-2 candidate list, which is a different set from the violators.) The 58 hang on only 17 conjectures with no Lean class.
+- **Mechanical (3 conjectures, 10 blocks):**
+  - q-ns-wellposedness: the class `QNsWellposednessContext` exists, but its lean.ref names a theorem in a split-off file that has no class. This is an audit fallback-(c) bug in folio-assistant-sci.
+  - vertex-is-exceptional-divisor: a real `def : Prop`.
+  - shell-filling cost-separation and pairing-gap: real `def : Prop`s.
+  - The draft patch is in /mnt/project-files/prop3b-slice4-2026-12-27/mechanical-carriers.patch. lean-direct exits 0 on both files. With it the audit drops 58 → 48. Not committed: it is a math PR, so it waits for the owner's card.
+- **Not mechanical (48 blocks):**
+  - categorical-reeb-exists (20 blocks): content is open, qou-n2un.
+  - topological-mass / CKRecursion / dilog structures: trivially inhabited, so a wrapper class would be empty.
+  - Conjectures with no Lean (star-homogenized, prolate-fcc, bohr, lichnerowicz).
+  - Three where the ref is already a proved theorem (cosimplicial, photon-ir, four-term). These are owner calls.
+- Full table: /mnt/project-files/prop3b-slice4-2026-12-27/README.md, groups.md.
