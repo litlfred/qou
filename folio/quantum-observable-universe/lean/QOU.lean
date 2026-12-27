@@ -1985,6 +1985,7 @@ import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersPolynomialTransform
 import QCalculus.RogersSzegoInhabited
 import QCalculus.ThomaeJacksonCalculus
+import QCalculus.JacksonGridStatements
 import QCalculus.ThreeTermRecurrence
 import QCalculus.VacuumVolumeScaleNotMass
 import QOU.Algebra.BlockDetProd
@@ -15826,6 +15827,7 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TangentHopf
 import TwistedFrobeniusHopf.TangentHopfNoIntegral
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
+import TwistedFrobeniusHopf.FrobeniusComultiplicationStatements
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
@@ -15897,5 +15899,6 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
-import MathlibExt.LaurentGroupLike
+import QOU.LiftingDescent.ChenSignatureStatements
+import HeckeTemperleyLieb.FlagStatements
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
