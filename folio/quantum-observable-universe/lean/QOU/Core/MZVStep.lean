@@ -103,8 +103,11 @@ theorem halfProd_sq (N : ℕ) : halfProd (1 / 2) N ^ 2 = ((N : ℚ) + 1) * wProd
   | succ N ih =>
     rw [halfProd, prod_range_succ, ← halfProd, wProd, prod_range_succ, ← wProd, mul_pow, ih]
     push_cast
-    field_simp
-    ring
+    have ha : ((N : ℚ) + 1) * ((N : ℚ) + 1)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+    have hb : ((N : ℚ) + 2) * ((N : ℚ) + 2)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+    simp only [div_eq_mul_inv, mul_inv]
+    linear_combination wProd N * (1 + ((N : ℚ) + 1)⁻¹ / 4) * ha -
+      wProd N * (((N : ℚ) + 1)⁻¹ / 4) * hb
 
 theorem wProd_mul_le (N : ℕ) : wProd N * (1 - (N : ℚ) / (4 * ((N : ℚ) + 1))) ≤ 1 := by
   induction N with
@@ -116,7 +119,11 @@ theorem wProd_mul_le (N : ℕ) : wProd N * (1 - (N : ℚ) / (4 * ((N : ℚ) + 1)
     have ha0 : 0 ≤ a := by positivity
     have hS0 : 0 ≤ S := by positivity
     have hsum : ((N + 1 : ℕ) : ℚ) / (4 * (((N + 1 : ℕ) : ℚ) + 1)) = S + a := by
-      rw [hS, ha]; push_cast; field_simp; ring
+      rw [hS, ha]; push_cast
+      have ha' : ((N : ℚ) + 1) * ((N : ℚ) + 1)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+      have hb' : ((N : ℚ) + 2) * ((N : ℚ) + 2)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+      simp only [div_eq_mul_inv, mul_inv]
+      linear_combination ((1 - ((N : ℚ) + 1)⁻¹) * hb' + (((N : ℚ) + 2)⁻¹ - 1) * ha') / 4
     rw [wProd, prod_range_succ, ← wProd, hsum, ← ha]
     have h1 : (1 + a) * (1 - (S + a)) ≤ 1 - S := by nlinarith
     calc wProd N * (1 + a) * (1 - (S + a)) = wProd N * ((1 + a) * (1 - (S + a))) := by ring
@@ -208,8 +215,8 @@ theorem mzvTerm_le (hs : 2 ≤ s) (hl : ∀ t ∈ l, 1 ≤ t) {b n : ℕ} (h1 : 
         gcongr
         exact hM.trans hz
     _ = 2 ^ (l.length + 3) / t ^ 3 := by
-        field_simp
-        ring
+        have htinv : t * t⁻¹ = 1 := mul_inv_cancel₀ ht0.ne'
+        linear_combination (2 ^ (l.length + 3) * t⁻¹ ^ 3) * htinv
 
 /-- **One block.** `Σ_{4ᵇ ≤ n < 4ᵇ⁺¹} (n+1)^{-s} ζ_n(l) ≤ 3 · 2^{k+3} / 2ᵇ`. -/
 theorem block_le (hs : 2 ≤ s) (hl : ∀ t ∈ l, 1 ≤ t) (b : ℕ) :
@@ -227,9 +234,9 @@ theorem block_le (hs : 2 ≤ s) (hl : ∀ t ∈ l, 1 ≤ t) (b : ℕ) :
         have h4 : ∀ c : ℕ, ((4 ^ c : ℕ) : ℚ) = ((2 : ℚ) ^ c) ^ 2 := fun c => by
           rw [← pow_mul, mul_comm, pow_mul]; norm_num
         rw [h4, h4, pow_succ (2 : ℚ) b]
-        have : (0 : ℚ) < 2 ^ b := by positivity
-        field_simp
-        ring
+        have ht : (2 : ℚ) ^ b * ((2 : ℚ) ^ b)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
+        generalize (2 : ℚ) ^ b = t at ht ⊢
+        linear_combination (3 * 2 ^ (l.length + 3) * t⁻¹ * (t * t⁻¹ + 1)) * ht
 
 /-- **The blocks telescope.** -/
 theorem blocks_le (hs : 2 ≤ s) (hl : ∀ t ∈ l, 1 ≤ t) (B : ℕ) : ∀ j : ℕ,
@@ -246,8 +253,6 @@ theorem blocks_le (hs : 2 ≤ s) (hl : ∀ t ∈ l, 1 ≤ t) (B : ℕ) : ∀ j :
         3 * 2 ^ (l.length + 4) * (1 / (2 : ℚ) ^ B - 1 / (2 : ℚ) ^ (B + j)) +
           3 * 2 ^ (l.length + 3) / (2 : ℚ) ^ (B + j) := by
       rw [pow_succ (2 : ℚ) (B + j), pow_succ (2 : ℚ) (l.length + 3)]
-      have : (0 : ℚ) < 2 ^ (B + j) := by positivity
-      field_simp
       ring
     rw [e]
     linarith
