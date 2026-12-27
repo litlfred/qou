@@ -1,8 +1,7 @@
 ---
 # qou-ue9e
-$schema: bean/1.0.0
-title: 'Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)'
-status: todo
+title: Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - nuclear-interactions
     - tracking
 created_at: 2026-12-10T23:59:06Z
-updated_at: 2026-12-15T11:57:52Z
+updated_at: 2026-12-27T06:41:25Z
 parent: qou-v2om
 ---
 
@@ -34,3 +33,8 @@ Refs: PR #13103; folio/quantum-observable-universe/nuclear-interactions/{tritium
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+
+## 2026-12-27 06:43Z claimed
+Claimed by 'Derive shell closures and magic numbers': derive the odd-A offset with Lean, or show that no derivation gives it and bring the route question to the owner on a card.
