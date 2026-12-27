@@ -1,13 +1,13 @@
 ---
 # qou-r75d
 title: 'Conjecture: WhiteheadVolumeConjecture'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:55Z
-updated_at: 2026-12-27T12:15:08Z
+updated_at: 2026-12-27T13:35:00Z
 parent: qou-n4nr
 ---
 
@@ -92,3 +92,6 @@ Claimed by 'Build knot-theory Lean layer': the statement for every presentation 
 
 ## 2026-12-27 12:15Z
 Done: litlfred/qou#20690 (whiteheadLink_volume_conjecture_of_braidLink), with the merge manager. Close when it merges.
+
+## 2026-12-27: completed
+PR #20690 merged: `whiteheadLink_volume_conjecture_of_braidLink` proves the volume limit for every braid whose closure is the Whitehead link (Markov theorem + `markovEquiv_toTot`). With `whiteheadLink_volume_conjecture` (unconditional, 2026-12-22), nothing on this bean is open.
