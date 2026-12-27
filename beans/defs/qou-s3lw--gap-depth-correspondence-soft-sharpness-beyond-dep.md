@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T18:02:32Z
+updated_at: 2026-12-27T20:44:23Z
 parent: qou-uisz
 ---
 
@@ -22,3 +22,6 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 
 ## 2026-12-27T18:02Z
 (a) Proved in Lean, not pushed (bundle /mnt/project-files/bloch-group-drafts/polylog-sign/draft.bundle): `Polylog.polylog_sign`, new prop:single-valued-polylog-sign. Even n: D_n(z) != 0 exactly for z not real. Odd n >= 3: on the unit circle exactly one zero in (0, pi), in [arccos(1/4), pi/2), so D_n != 0 at zeta_6, zeta_5, i; for other shapes at odd n the question is open and false for some non-real z. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgPSmDYchkgrZdT6VN3bpyHK. Figure-8 re-check: prop:b1-figure-8-row-theorem was restated on 2026-12-22 (bean qou-me6g) and claims only the trace evaluation and its limit; the period-class reading is rem:b1-figure-8-row-depth-reading, conditional on the depth-2 identification. (b) stays open (period-conjecture type).
+
+## 2026-12-27T20:44Z
+Part (a) merged in litlfred/qou#20985 (04f0ec68b7): prop:single-valued-polylog-sign. The figure-8 re-check needs no change. Still open: odd n >= 3 at shapes that are not roots of unity, the identification of the depth-n component with D_n for n >= 3, and part (b), of period-conjecture type. No session is working on this bean now.
