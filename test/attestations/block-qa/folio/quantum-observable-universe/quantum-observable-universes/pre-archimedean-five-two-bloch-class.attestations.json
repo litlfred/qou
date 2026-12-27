@@ -38,6 +38,38 @@
         "reviewed_tree": "480d01249944b9cec0968ea13f4f8fc04c129ecd",
         "evidence": "Statement and proof unchanged since the pass of agent:agreement-review-14989; reread against five_two_bloch_class_statement, whose three conjuncts are items 1 to 3. Only the last sentence of the remark (outside the statement) changed: it now gives the comparison proved in FiveTwoTriangulationDifference.five_two_comparison_statement.",
         "notes": "Read by the author of the change, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "5169f925e020",
+          "ts": "55a7de9518fa",
+          "lean": "a7c3558eb179",
+          "lean_statement": "3296165683a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "Statement items 1-3 unchanged and still those of five_two_bloch_class_statement; only the remark changed: the four-tetrahedron triangulation is now proved in prop:five-two-four-ideal-tetrahedra (edge equations = the two rows, second one squared; theta^3-theta+1=0 and theta^2-1=eps checked modulo the cubic)."
+      },
+      {
+        "field_hash": {
+          "md": "255e4da3bd80",
+          "ts": "55a7de9518fa",
+          "lean": "a7c3558eb179",
+          "lean_statement": "3296165683a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "08d05d155607a478a7a513d0c46063335202798e",
+        "evidence": "Items 1-3 unchanged and equal to five_two_bloch_class_statement. Only the remark changed: both triangulations of H^3/Gamma link to prop:five-two-four-ideal-tetrahedra, items 3 and 4, where they are proved; that the quotient is the knot complement stays cited."
       }
     ]
   }
