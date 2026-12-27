@@ -9,7 +9,7 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-27T22:10:00Z
+updated_at: 2026-12-27T22:40:00Z
 parent: qou-5glq
 ---
 
@@ -23,3 +23,7 @@ Witness sweep shard-02, main 8e2a805994. Each prints a REFUSED / BLOCKED / DASHB
 
 ## 2026-12-27 22:10Z claimed
 Claimed by thread "Drain stability beans, slice 4 of 5" (PR #20785). Starting with the DASHBOARD MOVED probe (re-run under the 2026-12-15 re-run ruling), then a card on the other four.
+
+## 2026-12-27 22:40Z progress
+- qbeta_constant_residue_character_doubling_probe: re-run on the live Q_beta cell (0.349879 MeV), 7/7 pass; stale typed muon c_3 replaced by c3_muon_extracted; PR #20785 commit 61e0c4df10.
+- Card raised on the other four (recommend: retire braid_nf_sdp_offset and closed_form_wiring_n4_to_n10 to fsh-guts; keep the two c_k recurrence probes waiting on qou-cds1).
