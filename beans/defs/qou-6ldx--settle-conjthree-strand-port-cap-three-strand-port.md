@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T11:43:01Z
+updated_at: 2026-12-27T11:46:36Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -56,3 +56,5 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/17112 (#17112: P
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: conj:three-strand-port-cap is still a conjecture; what is missing is why the budget is b = 3 (class SaturatedBudgetPlacement). Proving or retiring it changes the binding input, so it needs an owner card.
 
 2026-12-27 11:45Z CLAIM (thread "Derive the unbonded-contact binding weight", session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ): why the budget is b = 3 (class SaturatedBudget...). Corpus and literature first, then a preregistered finite test. Will report DONE or a scope (a) negative here.
+
+2026-12-27 RESULT (claim above): Lean QOU/Nuclear/NeutralBondBudget.lean. If each bond is colour-neutral on its own, using the corpus's 6 ports (3 out, 3 in), an occupied bond uses ≥ 2 ports, so b ≤ 3 with no ⁴He input (card_occupied_le_three). Three bonds force all ports used with one pair per bond (ports_eq_two_of_card_three), i.e. P1 and P2 at the maximum. W6 needs single-strand bonds, neutral only inside cycles (faces), so 3 is the edge budget. Open: saturation for d > 3, the split, and face/edge port sharing. Promoting the block needs an owner card. Audit docs/audits/2026-12-27-neutral-bond-budget.md.
