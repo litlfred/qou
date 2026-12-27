@@ -400,6 +400,22 @@
         },
         "reviewed_tree": "60b48563ee0772344189732e0f0ee13c5a3ba32e",
         "evidence": "Independent reading (project file lane2-reading-2026-12-23/fivetwo-cusp-and-odd/review.md): polynomials, shapes and both cusp exponent rows of the table agree with GeneratedCertified and with cusp41, cusp52, cusp61, cusp72 for all four knots; hyperbolic_knot_shape_fields proves the edge equations and both cusp equations at every root."
+      },
+      {
+        "field_hash": {
+          "md": "b4dffe0b1178",
+          "ts": "8fecb131aad3",
+          "lean": "fdbed983c470",
+          "lean_statement": "95c159017c79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "5ba28752ec050ea054153a2ae51b57a94f72f94a",
+        "evidence": "The italic statement and its Lean reference are unchanged; only the introduction now links the Neumann-Reid theorem, which is proved in the linked proposition. The edge and cusp identities of the bundle hyperbolic_knot_shape_fields still match the table."
       }
     ]
   }
