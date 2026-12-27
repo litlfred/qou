@@ -2,7 +2,7 @@
 # qou-hmwz
 $schema: bean/1.0.0
 title: Link Theorem 7.1 of toledanolaredo2002 to the Lean that carries it, after a second reader compares them
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -53,3 +53,6 @@ R5-N1, 2026-12-24: the mismatch came from the citation key, not from the proof. 
 
 ## 2026-12-27 14:15Z claim
 Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
+
+## 2026-12-27 — completed (thread "Drain stability beans, slice 3 of 5")
+Checked on origin/main 801f7d798f. Nothing cites `arxiv-math-0205185v1#theorem:7.1` any more: `scripts/library-claim-citation-audit.py --json` has no row for it, no `.lean`, `.ts` or `.md` under `folio/` cites `toledanolaredo2002`, and the target block `prop:colour-tube-monodromy-quantum-weyl` now cites `toledano-laredo2000` (Theorem 7.1 of arXiv math/0009181). That theorem is proved in full: `KZHolonomy.toledano_laredo_orbit` (`ToledanoLaredoOrbit.lean:44`), audit rung `proved`, carrying `Cited result: arxiv-math-0009181v3#theorem:7.1` (PR 18606). The bean's premise was a wrong citation key; nothing is left to link.

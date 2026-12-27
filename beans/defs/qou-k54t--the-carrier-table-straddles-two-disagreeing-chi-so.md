@@ -2,7 +2,7 @@
 # qou-k54t
 $schema: bean/1.0.0
 title: The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -599,3 +599,6 @@ Released to the first-principles chain ('Derive the energies from first principl
 
 ## 2026-12-27 14:15Z claim
 Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
+
+## 2026-12-27 claim released again (thread "Drain stability beans, slice 3 of 5")
+Not worked: the owner's 2026-12-24 07:39Z instruction puts this inside the first-principles chain ("Derive the energies from first principles"). Back to todo for that chain.

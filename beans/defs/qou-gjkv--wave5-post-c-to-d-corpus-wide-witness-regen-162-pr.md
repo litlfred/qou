@@ -2,7 +2,7 @@
 # qou-gjkv
 $schema: bean/1.0.0
 title: 'wave5: post-C-to-D corpus-wide witness regen (162 producers)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -307,3 +307,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-27 14:15Z claim
 Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
+
+## 2026-12-27 (thread "Drain stability beans, slice 3 of 5"; no change made)
+Not enacted: regenerating 162 producers' witnesses is a bulk sweep, which waits on the owner under the 2026-09-07 ask-first rule; nothing on main since 12-15 settles it. Claim released.

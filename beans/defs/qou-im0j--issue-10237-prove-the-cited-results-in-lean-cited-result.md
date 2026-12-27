@@ -2,7 +2,7 @@
 # qou-im0j
 $schema: bean/1.0.0
 title: 'Issue #10237: Prove the cited results in Lean (cited-result escalation)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -60,3 +60,6 @@ The issue is still not settled. Running folio-assistant-sci/scripts/cited-result
 
 ## 2026-12-27 14:15Z claim
 Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
+
+## 2026-12-27 re-measure (thread "Drain stability beans, slice 3 of 5")
+`python3 scripts/library-claim-citation-audit.py --json` on origin/main 801f7d798f: proved 307 (was 136 on 12-23), partial 13, stated 8 (was 34), extracted 50 (was 120), not-extracted 90 (was 142), paper-only 357, not-held 1233, unknown-reference 495, defect 0. The eight still only stated: cspaper Thm 1 (Neumann), leitner2005-thesis Def 4.1.1, arXiv 1909.06744 Thm 2.1 (Springer), 2211.08164 Thm 2 (Reyes-Carocca), 1609.05557 Prop 1 and Thm 17 (Gangl), 2302.02540 Lemma 9.2, math/0612655 Thm 1 (Butruille). Umbrella stays open; the proofs belong to the live "Prove cited ... in Lean" threads, so the claim is released back to todo.
