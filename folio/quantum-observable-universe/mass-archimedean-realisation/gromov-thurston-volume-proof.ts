@@ -15,5 +15,4 @@ export default proof({
   lean: {
     ref: "qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume",
   },
-  citedSteps: [{ cite: "milnor1982" }],
 });

@@ -23,7 +23,6 @@ export default proof({
   ],
   citedSteps: [
     { cite: "murakami-murakami2001" },
-    { cite: "thurston1978" },
     { cite: "mostow1968" },
     { cite: "prasad1973" },
     { cite: "neumann-zagier1985" },

@@ -7,5 +7,4 @@ export default proof({
   authorNotes: [
     { kind: "note", date: "2026-12-27", body: "Lean: item 1 `KTheory.BorelRanks.hasIndecomposableRank` with `quillenRankTheorem_fraction`; items 2 and 3 `tendsto_im_Li2qC_add_blochD` and `blochD_inv`; item 4 `QOU.HyperbolicVolume.blochD_pos'` and `blochD_neg_of_im_neg`." },
   ],
-  citedSteps: [{ cite: "milnor1982" }],
 });
