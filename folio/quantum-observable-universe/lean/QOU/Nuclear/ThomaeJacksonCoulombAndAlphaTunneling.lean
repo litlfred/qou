@@ -135,29 +135,33 @@ with suffix `R`, since `Ring.inverse x = x⁻¹` in a field. -/
 
 section ProperTimeJackson
 
-variable {K : Type*} [Field K]
+section Ring
+
+variable {K : Type*} [CommRing K]
 
 /-- Telescoping Fundamental Theorems of `q`-Calculus on `geomGrid t0 r k = t0 * r^k` for both
-forward step `(r - 1) * t_k` and backward step `(1 - r⁻¹) * t_k`. -/
-theorem thomae_jackson_ftc_fwd_and_bwd {t0 r : K} (ht0 : t0 ≠ 0) (hr : r ≠ 0) (hr1 : r ≠ 1)
-    (N : ℕ) (F : K → K) :
-    qIntegralFwd t0 r N (qDerivFwd r F) = F (t0 * r ^ N) - F t0 ∧
-      qIntegralBwd (r * t0) r N (qDerivBwd r F) = F (t0 * r ^ N) - F t0 := by
-  exact ⟨qIntegral_fwd_qDeriv_fwd ht0 hr hr1 N F,
-    qIntegral_bwd_qDeriv_bwd ht0 hr hr1 N F⟩
+forward step `(r - 1) * t_k` and backward step `(1 - r⁻¹) * t_k`, over any commutative ring in
+which `t0`, `r` and `r - 1` are units. -/
+theorem thomae_jackson_ftc_fwd_and_bwd {t0 : K} {r : Kˣ} (ht0 : IsUnit t0)
+    (hr1 : IsUnit ((r : K) - 1)) (N : ℕ) (F : K → K) :
+    qIntegralFwd t0 (r : K) N (qDerivFwd (r : K) F) = F (t0 * (r : K) ^ N) - F t0 ∧
+      qIntegralBwd (r * t0) r N (qDerivBwd r F) = F (t0 * (r : K) ^ N) - F t0 :=
+  ⟨qIntegral_fwd_qDeriv_fwd ht0 hr1 N F, qIntegral_bwd_qDeriv_bwd ht0 hr1 N F⟩
 
 /-- **Backward-to-Forward `q⁻²` Proper-Time Lattice Scaling:**
-On the proper-time lattice `τ_j = τ₀ * (q²)^j` (`q ≠ 0`), each backward Jackson step weight
+On the proper-time lattice `τ_j = τ₀ * (q²)^j` (`q` a unit), each backward Jackson step weight
 equals `q⁻²` times the forward step weight, and every finite backward Thomae–Jackson sum
 satisfies `I_bwd = q⁻² * I_fwd`. -/
-theorem jackson_bwd_eq_q_inv_sq_mul_fwd (τ0 : K) {q : K} (hq : q ≠ 0) (j N : ℕ)
-    (f : K → K) :
-    (1 - (q ^ 2)⁻¹) * (τ0 * (q ^ 2) ^ j) =
-        q⁻¹ ^ 2 * ((q ^ 2 - 1) * (τ0 * (q ^ 2) ^ j)) ∧
-      qIntegralBwd τ0 (q ^ 2) N f = q⁻¹ ^ 2 * qIntegralFwd τ0 (q ^ 2) N f := by
-  refine ⟨?_, qIntegral_bwd_qSq_eq_q_inv_sq_mul_fwd τ0 hq N f⟩
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-τ0*(q*q⁻¹ + 1)*(q^2)^j) * (mul_inv_cancel₀ hq)
+theorem jackson_bwd_eq_q_inv_sq_mul_fwd (τ0 : K) (q : Kˣ) (j N : ℕ) (f : K → K) :
+    (1 - (↑q⁻¹ : K) ^ 2) * (τ0 * ((q : K) ^ 2) ^ j) =
+        (↑q⁻¹ : K) ^ 2 * (((q : K) ^ 2 - 1) * (τ0 * ((q : K) ^ 2) ^ j)) ∧
+      qIntegralBwd τ0 (q ^ 2) N f = (↑q⁻¹ : K) ^ 2 * qIntegralFwd τ0 ((q : K) ^ 2) N f := by
+  refine ⟨?_, qIntegral_bwd_qSq_eq_q_inv_sq_mul_fwd τ0 q N f⟩
+  linear_combination (-τ0 * (q * ↑q⁻¹ + 1) * ((q : K) ^ 2) ^ j) * q.mul_inv
+
+end Ring
+
+variable {K : Type*} [Field K]
 
 theorem geigerNuttallSubbarrier_eq_R (C_GN D_GN Z_d w sqrtZR : K) :
     geigerNuttallSubbarrier C_GN D_GN Z_d w sqrtZR =
