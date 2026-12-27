@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "02c0f3099df4eb79d0adf06da401c8e9598b15e7",
         "evidence": "Read again after the corrections of the second reading: K != 0 added to the last sentence of item 2 (as Nontrivial K in isIso_one_of_isSumOf), 'over the complex numbers' for the hypothesis at real q, 'up to sign' for the twist square. All else as compared before: items 1 to 3 = isIso_one_generic, isIso_one_of_isSumOf, TwistedCommAlgebra.isIso_one; level-four arithmetic = su2_level_four_conformal_embedding."
+      },
+      {
+        "field_hash": {
+          "md": "0d54ab325021",
+          "ts": "c5c4267bdf0c",
+          "lean": "ae054e26404e",
+          "lean_statement": "86a761bf9fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b76772b59d84492717b85c061e5043863ab8685",
+        "evidence": "lean.ref names one theorem that states every item of the page, read conjunct by conjunct against the statement; compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
       }
     ]
   }
