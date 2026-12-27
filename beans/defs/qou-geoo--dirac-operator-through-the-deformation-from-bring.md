@@ -8,7 +8,7 @@ priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -29,3 +29,7 @@ At q = 1 **no Dirac eigenspace of S³ has an A₅-invariant**, because −1 in 2
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. The A₅-invariants at q = 1 are done. Left: whether `PodlesSpinorDirac` is the Dąbrowski–Sitarz operator up to a factor.

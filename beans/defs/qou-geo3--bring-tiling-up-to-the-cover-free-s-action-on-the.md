@@ -2,13 +2,13 @@
 # qou-geo3
 $schema: bean/1.0.0
 title: 'Bring tiling up to the cover: free S₅ action on the unit tangent bundle and the central extension of Δ(2,4,5)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -33,3 +33,7 @@ Milnor's paper is read and cited; freeness is proved in Lean from the stabiliser
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. Closed without reading Milnor 1975: infinite order is proved in Lean, so the citation is not needed.

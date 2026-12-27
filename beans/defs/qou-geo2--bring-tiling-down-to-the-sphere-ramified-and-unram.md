@@ -2,13 +2,13 @@
 # qou-geo2
 $schema: bean/1.0.0
 title: 'Bring tiling down to the sphere: ramified and unramified halves of the 24 pentagon centres (Lean and paper)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -35,3 +35,7 @@ The 12 + 12 split, the 30-over-30 statement and the swap by odd permutations are
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. The dart model `BringMapChain` is S₅ with right multiplication by S and A, which is what `face` and `vert` are built on, so the comparison is with it.

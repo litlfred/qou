@@ -2,13 +2,13 @@
 # qou-geo1
 $schema: bean/1.0.0
 title: 'Bring geometry: one page joining the cover, the cone, the sphere and the Podleś sphere, square by square'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -33,3 +33,7 @@ Each square of the diagram is marked proved, cited, reading, q = 1 only, or does
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. The map of spaces is constructed and the squares are marked in §1 of `docs/audits/2026-12-27-bring-cover-meets-sphere.md`. The steps by hand (the smoothing, its boundary, the Clebsch surface) have had no second reader.

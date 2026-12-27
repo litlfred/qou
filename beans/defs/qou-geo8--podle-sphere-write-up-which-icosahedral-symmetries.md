@@ -2,13 +2,13 @@
 # qou-geo8
 $schema: bean/1.0.0
 title: 'Podleś sphere: write up which icosahedral symmetries are proved impossible at q ≠ 1, with sources read in full'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -37,3 +37,7 @@ Sources read. The table with sphere and range of q is §5 of `/mnt/project-files
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. The table is §5 of `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.

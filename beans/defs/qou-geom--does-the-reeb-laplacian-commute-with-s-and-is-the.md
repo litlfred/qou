@@ -2,13 +2,13 @@
 # qou-geom
 $schema: bean/1.0.0
 title: 'Does the Reeb Laplacian commute with S₅, and is the full twist the Reeb holonomy?'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:55:00Z
+updated_at: 2026-12-27T06:20:00Z
 parent: qou-geoc
 ---
 
@@ -28,3 +28,7 @@ Commutation is proved on UT(Σ₄), or the exact twist is given for the cone.
 ## Pull request, 2026-12-27
 
 [PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
+
+## Merged, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. Commutation on the unit tangent bundle is `rightMul_smul`.
