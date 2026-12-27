@@ -1,0 +1,16 @@
+---
+# qou-cvcl
+title: 'Complex volume as a Rogers dilogarithm for compact hyperbolic manifolds'
+status: in-progress
+type: task
+created_at: 2026-12-27T23:43:05Z
+updated_at: 2026-12-27T23:43:05Z
+parent: qou-rtxm
+---
+
+Closed case of `thm:complex-volume-cusped` (bean qou-cvng): for a compact oriented hyperbolic 3-manifold M, i(Vol + i CS) is a value of the Rogers dilogarithm on the extended Bloch group.
+
+Plan: take S = the free orbit of one ideal point that no element of the group fixes. An integral fundamental cycle of M gives a cycle of ideal tetrahedra with vertices in S (`d_labels_mem_rel`). New point: a translate of an ideal tetrahedron can meet a compact set infinitely often, so `CuspSystem.exists_degree` does not apply. Its count is finite almost everywhere, because the volume of a tetrahedron is finite. Compare the count with the one of the straight cycle through the prism (`Geom.Ideal.vol_push`) to get degree 1 almost everywhere. Then `DevelopedGluing.exists_extendedClass` applies, since it needs only a well-formed gluing and `HasDegree`.
+
+## Done when
+The theorem is proved in Lean for compact M, the block covers every hyperbolic 3-manifold of finite volume, and the citation of neumann2004 is attribution only.
