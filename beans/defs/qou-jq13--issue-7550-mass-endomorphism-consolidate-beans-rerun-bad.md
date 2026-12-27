@@ -2,7 +2,7 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -61,3 +61,6 @@ Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl bea
 
 ## 2026-12-27 result (thread "Drain stability beans, slice 3 of 5")
 Item "regenerate the two stale zf9n witnesses": done in PR #20805, on `delta-lambda-canonical-residual` and `delta-lambda-z-coefficient-and-slope`, re-run on `binding-canonical.witness.json` of 2026-12-22. The 10A−5 near-match now fails for every nucleus (deviations +11.45 to +23.82; before +0.63 to −32.56). Mirror penalties −2.22 (A=3), −3.04 (A=7); sign unchanged. Still open: T5 (Molien vs Plancherel side by side; note the owner's 2026-09-05 ruling makes Molien the canonical Φ_k weight with d_q²/D² a comparison arm, so T5 may only need the comparison run) and T1 step B. Stays in-progress until #20805 merges.
+
+## 2026-12-27 14:44Z PR #20805 merged; claim released
+The two zf9n witness regenerations are on main. T5 and T1 step B are still open, so the bean goes back to todo.
