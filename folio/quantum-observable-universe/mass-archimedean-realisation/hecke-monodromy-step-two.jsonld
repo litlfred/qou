@@ -34,7 +34,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.HeckeMonodromy",
+  "leanRef": "qou:QOU.Mass.HeckeMonodromy",
   "text": "hecke-monodromy-step-two.md",
   "provenance": "authored"
 }

@@ -6,7 +6,7 @@ export default identification({
   title:
     "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
   lean: {
-    ref: "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
+    ref: "qou:QOU.BraidKnot.frobenius_antipode_unifies",
     validation: "leanok",
   },
   uses: [

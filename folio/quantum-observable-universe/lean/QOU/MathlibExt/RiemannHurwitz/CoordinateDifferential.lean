@@ -73,6 +73,17 @@ theorem finrank_L_cotraceDiv {ω₀ : Module.Dual k (RatFunc k)}
   rw [sub_zero, finrank_Ω] at h
   exact h
 
+/-- The divisor of a cotrace has degree `2 g - 2`. -/
+theorem deg_cotraceDiv' {ω₀ : Module.Dual k (RatFunc k)}
+    {W₀ : Divisor (chart₁ k (RatFunc k)) (chart₂ k (RatFunc k))} (hω₀ : ω₀ ≠ 0)
+    (hW₀ : ∀ D, ω₀ ∈ Ω k (RatFunc k) D ↔ D ≤ W₀) :
+    deg k (cotraceDiv k F W₀) = 2 * genus k F - 2 := by
+  have hk := closed_of_isAlgClosed' (k := k) (F := F)
+  obtain ⟨P₀⟩ := nonempty_place₁ k F
+  rw [deg_canonical _ (eulerChar_genus k F hk) (L_zero_eq k F hk) P₀
+    (cotrace_ne_zero (E := F) hω₀) (cotrace_canonical hW₀)]
+  ring
+
 set_option maxHeartbeats 1000000 in
 /-- **The coefficients of the cotrace divisor**: with `Q` the place of the line under `P` and `e`
 the ramification index, `δ(P) = e (W(Q) + 1) - 1` for every `W`. -/
@@ -127,9 +138,9 @@ theorem exists_line_equiv {D D' : Divisor (chart₁ k (RatFunc k)) (chart₂ k (
   omega
 
 set_option maxHeartbeats 1000000 in
-/-- **The canonical divisor of `dx`.** -/
-theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
-    Module.finrank k (L k F δ) = genus k F ∧
+/-- **The canonical divisor of `dx`**, with its degree. -/
+theorem coordinate_divisor_deg : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
+    deg k δ = 2 * genus k F - 2 ∧ Module.finrank k (L k F δ) = genus k F ∧
     (∀ (p : Place (chart₁ k F) (chart₂ k F)) (c : k),
       Near (pord p) 1 (algebraMap k[X] F X - algebraMap k F c) →
         dcoeff δ p = pord p (algebraMap k[X] F X - algebraMap k F c) - 1) ∧
@@ -147,7 +158,7 @@ theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
   have hx : algebraMap k[X] F X = algebraMap (RatFunc k) F RatFunc.X := by
     rw [IsScalarTower.algebraMap_apply k[X] (RatFunc k) F, RatFunc.algebraMap_X]
   have hs1 : algebraMap (RatFunc k) F s ≠ 0 := (_root_.map_ne_zero _).2 hs0
-  refine ⟨cotraceDiv k F K, ?_, fun p c hc => ?_, fun p hp => ?_⟩
+  refine ⟨cotraceDiv k F K, and_assoc.1 ⟨?_, fun p c hc => ?_, fun p hp => ?_⟩⟩
   · have e1 : ∀ p, dcoeff (cotraceDiv k F K) p =
         dcoeff (cotraceDiv k F W₀ + pdiv (chart₁ k F) (chart₂ k F)
           (algebraMap (RatFunc k) F s)⁻¹) p := fun p => by
@@ -158,7 +169,9 @@ theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
     have e2 : cotraceDiv k F K = cotraceDiv k F W₀ + pdiv (chart₁ k F) (chart₂ k F)
           (algebraMap (RatFunc k) F s)⁻¹ :=
       le_antisymm (dcoeff_le.2 fun p => (e1 p).le) (dcoeff_le.2 fun p => (e1 p).ge)
-    rw [e2, finrank_L_pdiv _ (inv_ne_zero hs1), finrank_L_cotraceDiv hω₀ hW₀]
+    rw [e2, finrank_L_pdiv _ (inv_ne_zero hs1), finrank_L_cotraceDiv hω₀ hW₀, deg_add,
+      deg_pdiv k F (inv_ne_zero hs1), deg_cotraceDiv' hω₀ hW₀, add_zero]
+    exact ⟨rfl, rfl⟩
   · obtain ⟨e, Q, he, h1, h2⟩ := exists_coefficients p
     have h3 : algebraMap k[X] F X - algebraMap k F c =
         algebraMap (RatFunc k) F (RatFunc.X - algebraMap k (RatFunc k) c) := by
@@ -205,6 +218,16 @@ theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
         have := ord_inftyPlace_X w
         rwa [RatFunc.algebraMap_X] at this
       rw [h5, h2, hKr, h9]; ring
+
+/-- **The canonical divisor of `dx`.** -/
+theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
+    Module.finrank k (L k F δ) = genus k F ∧
+    (∀ (p : Place (chart₁ k F) (chart₂ k F)) (c : k),
+      Near (pord p) 1 (algebraMap k[X] F X - algebraMap k F c) →
+        dcoeff δ p = pord p (algebraMap k[X] F X - algebraMap k F c) - 1) ∧
+    ∀ p : Place (chart₁ k F) (chart₂ k F), pord p (algebraMap k[X] F X) < 0 →
+      dcoeff δ p = pord p (algebraMap k[X] F X) - 1 :=
+  coordinate_divisor_deg.imp fun _ h => h.2
 
 /-- At every point of a function field there is a nonconstant function whose only pole is there. -/
 theorem exists_one_pole_of_point {k E : Type*} [Field k] [IsAlgClosed k] [Field E] [Algebra k E]
