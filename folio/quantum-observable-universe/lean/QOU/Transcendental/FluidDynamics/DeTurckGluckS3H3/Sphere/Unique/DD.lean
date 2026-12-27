@@ -29,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma D_D {V : S3 → E} (h : CDiff 2 V) (i j : Fin 3) (y : S3) :
     S3.D (fun y => S3.D V y (bas j)) y (bas i) - S3.D (fun y => S3.D V y (bas i)) y (bas j) =
       (2 : ℝ) • S3.D V y (cross (bas i) (bas j)) := by
-  have hat : ContDiffAt ℝ 2 (fun x => V (ray x)) y.v := h.contDiffAt (isOpen_compl_singleton.mem_nhds y.v_ne)
+  have hat : ContDiffAt ℝ 2 (fun x => V (ray x)) y.v := h.contDiffAt (isOpen_compl_singleton.mem_nhds y.v_ne_zero)
   have hd : HasFDerivAt (fderiv ℝ fun x => V (ray x)) (fderiv ℝ (fderiv ℝ fun x => V (ray x)) y.v) y.v :=
     ((hat.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl).hasFDerivAt
   have key : ∀ i j : Fin 3, S3.D (fun y => S3.D V y (bas j)) y (bas i) =
