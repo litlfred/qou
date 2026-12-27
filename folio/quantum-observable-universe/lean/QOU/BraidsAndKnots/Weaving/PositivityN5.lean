@@ -8,7 +8,7 @@ import QOU.BraidsAndKnots.Weaving.PositivityN4
 `ℤ[C₂₀]`, checked by the kernel. At a primitive 20th root of unity `w` (any root of
 `Φ₂₀(w) = w⁸ − w⁶ + w⁴ − w² + 1`, in any commutative ring) each value is `A + B c` with
 `c = w⁴ + w¹⁶`, and `c² + c = 1`. So the value lies in `ℤ[(√5 − 1)/2]`, and its two Galois
-conjugates are the two choices of root `c`. In any ordered field both are positive, because
+conjugates are the two choices of root `c`. In any ordered commutative ring both are positive, because
 `A > B (1 + √5)/2 > 0`: the certificate is `A + B c > 0` whenever `c² + c = 1`, proved without
 square roots.
 
@@ -64,11 +64,11 @@ theorem gEval_stateSum_5_2_eq_figureEight (hw : w ^ 8 - w ^ 6 + w ^ 4 - w ^ 2 + 
   linear_combination (-(c ^ 8 - 3 * c ^ 7 - 7 * c ^ 6 + 24 * c ^ 5 + 12 * c ^ 4 - 50 * c ^ 3
     - 11 * c ^ 2 + 14 * c + 21)) * golden_of_phi20 hw
 
-/-- **The certificate.** If `c² + c = 1` in an ordered field, then `A + B c > 0` as soon as
+/-- **The certificate.** If `c² + c = 1` in an ordered commutative ring, then `A + B c > 0` as soon as
 `A > 0`, `B ≥ 0` and `A² > A B + B²`. The other root is `c' = −1 − c`, and
 `(A + B c)(A + B c') = A² − A B − B²` is the norm from `ℚ(√5)`: a positive norm and a positive
 trace `2A − B` make both conjugates positive. -/
-theorem pos_of_golden {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {c A B : K}
+theorem pos_of_golden {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {c A B : K}
     (hc : c ^ 2 + c = 1) (hA : 0 < A) (hB : 0 ≤ B) (hN : A * B + B ^ 2 < A ^ 2) :
     0 < A + B * c := by
   by_contra h
@@ -79,7 +79,7 @@ theorem pos_of_golden {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing
   have h3 : 0 < A - B - B * c := by linarith
   nlinarith [mul_nonpos_of_nonpos_of_nonneg h h3.le]
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {c : K}
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {c : K}
 
 /-- **`⟨4₁⟩₅` is totally positive**: `48 + 4c > 0` at both roots of `c² + c = 1`. -/
 theorem kashaev_4_1_N5_pos (hc : c ^ 2 + c = 1) : 0 < 48 + 4 * c :=
