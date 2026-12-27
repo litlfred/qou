@@ -44,7 +44,9 @@
       {
         "field_hash": {
           "md": "c860ccf83370",
-          "ts": "d60374c2e631"
+          "ts": "d60374c2e631",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
         },
         "result": "pass",
         "reviewer": {
@@ -52,7 +54,7 @@
           "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "0d77d3eb05fdcbf94c9af9719dff895ebc3d49b5",
+        "reviewed_tree": "8b02578b424be337076d2471a4bb503027193163",
         "evidence": "Items (i)-(iii) are unchanged and match genus_four_large_action_statement. The added sentence on compact Riemann surfaces of genus 4 matches RiemannSurfaceField.card_biholo_genus_four: at most 120 biholomorphic maps, 120 exactly on Bring's curve, and then S5. The proof excludes 252 and 144 by Sylow counts against Riemann-Hurwitz; the counts 126 <= 78, 96 <= 24, 198 <= 38 and 2a + b = 6 with 3 <= a <= b were checked by hand. That 120 maps force Bring's curve is stated as proved in Lean only."
       }
     ],

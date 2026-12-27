@@ -27,7 +27,9 @@
       {
         "field_hash": {
           "md": "da1f550737b6",
-          "ts": "053b4736df0d"
+          "ts": "053b4736df0d",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
         },
         "result": "pass",
         "reviewer": {
@@ -35,7 +37,7 @@
           "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "0d77d3eb05fdcbf94c9af9719dff895ebc3d49b5",
+        "reviewed_tree": "8b02578b424be337076d2471a4bb503027193163",
         "evidence": "Item 1 matches bring_transposition_fixed_point_weierstrass_cubic, item 2 bring_weierstrass_60_constructive_subgroup_orbits, item 3 z2_parity_gap_lower_bound_and_hurwitz_sixty_saturation. The remark that the 60 points are the Weierstrass points matches bring_weierstrass (criterion by coordinates, count 60, transitivity), and the weight 1 is ReyesCaroccaThm2. The action of a transposition on the differentials is marked as not proved on this page."
       }
     ]
