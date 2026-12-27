@@ -603,3 +603,5 @@ Re-measured on main 801f7d798f: census 5 (ratchet --max 11, so green). Left: phi
 
 ## 2026-12-27 15:55Z (thread "Drain stability beans, slice 1 of 5")
 PR https://github.com/litlfred/qou/pull/20783 commit 51d71de739: the four remaining sites fixed; census 1 (witness_reproducibility_check self-test, by design); ratchet --max 6 -> 1 in scripts/precision-gates.sh. Complete when PR 20783 merges.
+
+2026-12-27T15:40:00Z: the 26f2 commit did not land with #20783 (rebase-merged at an earlier head). Re-applied on PR #20831; complete on merge.

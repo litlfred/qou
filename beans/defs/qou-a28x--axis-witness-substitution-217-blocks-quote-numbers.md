@@ -544,3 +544,5 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 16:05Z (thread "Drain stability beans, slice 1 of 5")
 Found before migrating: the q_0 source row and its design note call the PROTON pin 1.10997858275138 (compute default, rulings 2026-08-07 / R2) "the frozen pin the owner ruling retired". Corrected the notes on PR https://github.com/litlfred/qou/pull/20783 (4adb7e1a54). The 137-block migration waits on the owner choice of which pin a bare q_0 quote references (card in the thread). No defining witness for the proton pin exists yet.
+
+2026-12-27T15:40:00Z: owner card 15:07Z chose "Two rows: q0 proton, q0^(mu) muon". constant-sources.json now has q_0 (new witness q0-proton-pin-50-digit) and q_0_mu (q-pinning-50-digit); six bare-q_0 block quotes re-pointed, printed digits unchanged. PR #20831. Ruling in owner-rulings.md. Rest of the axis (217 blocks) stays open.

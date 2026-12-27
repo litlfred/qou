@@ -2,7 +2,7 @@
 # qou-6irj
 $schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -198,3 +198,5 @@ The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-r
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+2026-12-27T15:40:00Z: the two NEW unstamped witnesses (f18 Higgs doublet count, He-4 dropped row) were stamped on main by 62b600b95d; q0_anchor_ratchet --strict exits 0. The wrap_legacy root cause (this bean) is not addressed; released back to todo.

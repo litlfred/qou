@@ -2,7 +2,7 @@
 # qou-1qsw
 $schema: bean/1.0.0
 title: pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -1116,3 +1116,6 @@ Released to the first-principles chain ('Derive the energies from first principl
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 16:10Z claim released (thread "Drain stability beans, slice 1 of 5")
+Released again: the 2026-12-24 note puts this inside the first-principles chain ("Derive the energies from first principles"), per the owner's 07:39Z message that day. Not worked here.

@@ -2,12 +2,12 @@
 # qou-3ir7
 $schema: bean/1.0.0
 title: 'Biane Thm 1: prove Kerov''s product formula for the transition measure agrees with Biane''s eq. (1.1)'
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
 created_at: 2026-12-23T23:46:22Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: '2026-12-27T15:40:00Z'
 parent: qou-5vkl
 ---
 
@@ -24,3 +24,5 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 14:30Z
 Proof on main: `equation_iff_eq_transitionMeasure` (PR #18582, no sorry). PR https://github.com/litlfred/qou/pull/20783 adds the citation to `BianeTheorem1`'s docstring, the last Done-when item. Complete when it merges.
+
+2026-12-27T15:40:00Z (thread "Drain stability beans, slice 1"): completed. Landed on main via PR #20783 (rebase-merged 14:48Z).
