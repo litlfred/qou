@@ -14,4 +14,4 @@ When a double crossing is read as the exchange of the gauge fields, the exponent
 3. **Like pairs.** The two antisymmetric entries of like pairs agree if and only if $5r = 3$. The same holds for the two symmetric ones.
 4. **At this ratio** $2m$ is the sum of the symmetric and the antisymmetric entry, for isospin pairs and for colour pairs, and $8r = 3(1 + r)$.
 5. **All pairs at once.** If $18 \ne 0$ in $R$, no $r$ makes the three antisymmetric entries agree, and no $r$ makes the three symmetric ones agree.
-6. **Hypercharge against all five strands.** For every $r$, the hypercharge parts of the entries of one strand with each of the five strands, itself included, add up to zero.
+6. **Hypercharge against all five strands.** Take a strand of either kind. For every $r$, the hypercharge parts of its entries with the five strands add up to zero.
