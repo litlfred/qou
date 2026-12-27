@@ -5014,6 +5014,7 @@ import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.V23GapOrder
 import QOU.Nuclear.VertexAverageIdentities
+import QOU.Nuclear.VertexFactorNotHilbertSeries
 import QOU.Nuclear.VolumeRatioReciprocity
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
