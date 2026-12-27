@@ -14,7 +14,6 @@
   "kind": "proof",
   "title": "Proof of Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance"
   ],
   "text": "spin-involution-lp-dual-invariance-proof.md",

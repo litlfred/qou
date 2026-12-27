@@ -212,6 +212,22 @@
         },
         "reviewed_tree": "05a2fda1824ef08524988cb9bb536833547fbc6c",
         "evidence": "The only change to the statement page is the attribution sentence after the three parts: it links the proved theorem lp-duality-ordered-ring for parts 1 and 2 and keeps the attribution to Goldman and Tucker. The three parts and the Lean theorem confinement_nf_partial_proof are unchanged and agree."
+      },
+      {
+        "field_hash": {
+          "md": "5e924fd2db8e",
+          "ts": "f2a83091b62d",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
+        "evidence": "The field is now named; the duality items are OrderedRing.strong_duality_of_inv, which asks for inverses of positive elements. Statement unchanged otherwise."
       }
     ],
     "voice-scholarly-default": [

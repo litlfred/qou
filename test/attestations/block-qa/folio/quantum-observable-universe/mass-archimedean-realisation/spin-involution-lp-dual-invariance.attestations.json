@@ -56,6 +56,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "LPData.dual_var_invariant proves, for a K-algebra with symmetric trace tau, involution *, and a K-linear anti-multiplicative involutive tau-invariant *-compatible sigma, sigma-invariant cost and sigma-stable finite constraint family, that if n(sigma(beta)*)=n(beta) then y0 is an optimal LP-dual variable for LP(sigma(beta)*) iff for LP(beta); primal_transfer gives the feasible-set bijection with equal cost. Uses the trace symmetry the narrative proof uses in Step 1."
+      },
+      {
+        "field_hash": {
+          "md": "37cd01e2be20",
+          "ts": "80bb682666d5",
+          "lean": "12241c6569fe",
+          "lean_statement": "be3e98214eea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
+        "evidence": "Read against LPData.dfeas_transfer, primal_transfer and dual_var_invariant: the dual constraint is moved by sigma, y0 kept, prices permuted; statement and Lean agree."
       }
     ],
     "milnor-amalgamated-flow": [
