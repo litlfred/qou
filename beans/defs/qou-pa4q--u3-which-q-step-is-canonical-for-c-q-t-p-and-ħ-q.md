@@ -5,7 +5,7 @@ title: 'U3: which q-step is canonical for c_q, t_P and ħ_q (investigate; downst
 status: in-progress
 type: task
 created_at: 2026-11-30T18:57:54Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-27T17:40:00Z
 parent: qou-s028
 targets:
     - 'def:categorical-hamiltonian'
@@ -42,3 +42,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 
 ## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
 Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: which q-step is physical is a convention; Lean QStepFreedom (PR 18223) shows no statement decides it. Left in-progress under the epic owner for tracking; no new compute run.
+
+## 2026-12-27 17:40Z — owner card answered, done in PR #20828 (commit c7e6968db1)
+Owner chose "Keep the mix, name it" (16:58Z). rem:q-step-convention records c_q forward / ħ_q backward as a convention, citing QStepFreedom.step_eq_normalisedStep. No numbers move. Complete when #20828 merges.

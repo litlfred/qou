@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-27T17:40:00Z
 parent: qou-s028
 targets:
     - 'prop:mass-energy'
@@ -139,3 +139,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 
 ## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
 Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: the class needs an owner definition of inertial mass (route 1 already a scope-(a) negative, PR 9402). Left in-progress under the epic owner for tracking; no new compute run.
+
+## 2026-12-27 17:40Z — owner card answered, done in PR #20828 (commit c7e6968db1)
+Owner chose "Say it is a definition" (16:58Z). def braidInertialMass := holonomyMass replaces the class; rest-energy and mass-shell results are now unconditional corollaries. Conjecture block retired to fsh-guts; routes (incl. clock-Lagrangian negative, PR 9402) kept in rem:braid-inertial-mass-routes. Complete when #20828 merges.
