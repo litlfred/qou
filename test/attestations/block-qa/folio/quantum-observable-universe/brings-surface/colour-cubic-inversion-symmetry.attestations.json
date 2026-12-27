@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/colour-cubic-inversion-symmetry",
+    "path": "folio/quantum-observable-universe/brings-surface/colour-cubic-inversion-symmetry"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1962396f759",
+          "ts": "9ec7752fbcbc",
+          "lean": "17b952c621b9",
+          "lean_statement": "c2efc77cd0ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Item 1 = cubicDisc_pullbackAffineScale_and_branch_locus_invariance (units in Lean, general case argued); items 2-4 = colorCubic_cleared_palindromic_lift_and_reciprocal_quotient; discriminant recomputed with sympy by an independent review agent."
+      }
+    ]
+  }
+}

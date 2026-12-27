@@ -16,7 +16,7 @@ Evaluating [the closed-dihedral half-twist framing and pion-sphere ladder theore
 
 | Parameter-free $3\mathrm{D}$ $\Lambda_{\mathrm{FCC}}$ formulation ($0$ fitted parameters) | $2{,}542$-nuclide binding mean / median / weighted error | $2{,}542$-nuclide rest-mass mean / median error | $1{,}009$ composite $Q_{\beta^-}$ exothermic count | $1{,}009$ composite $Q_{\beta^-}$ median / mean error |
 |---|---:|---:|---:|---:|
-| Three-strand port-capped contact network (corpus Coulomb baseline) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $0.060\%$ / $0.058\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
+| Three-strand port-capped contact network (ball-Coulomb baseline, $c = q_0^2$) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $0.060\%$ / $0.058\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
 | Contact network + $\tfrac{3}{2}\bar\lambda_\pi$-$\Lambda_{\mathrm{FCC}}$ Pauli ladder ($11.67\;\mathrm{MeV}$, no shell) | $10.86\%$ / $9.44\%$ / $9.00\%$ | $0.099\%$ / $0.093\%$ | $1{,}005 / 1{,}009$ ($99.6\%$) | $75.5\%$ / $419.2\%$ |
 | Contact network + pion-sphere Pauli ladder ($8.022\;\mathrm{MeV}$, no shell) | $9.13\%$ / $8.08\%$ / $7.57\%$ | $0.086\%$ / $0.083\%$ | $964 / 1{,}009$ ($95.5\%$) | $46.1\%$ / $236.4\%$ |
 | Discrete five-class half-twist edge share + shell term | $3.24\%$ / $2.58\%$ / $2.21\%$ | $0.034\%$ / $0.030\%$ | $461 / 1{,}009$ ($45.7\%$) | $121.3\%$ / $377.4\%$ |

@@ -25,7 +25,7 @@ loses at least `δ > 0` of energy there, and has enstrophy at most `Ωmax q`. Th
 theorem alpha_ge_one_of_anomaly {q₀ T δ : ℝ} (hT : 0 < T) (hδ : 0 < δ)
     (Ω : ℝ → ℝ → ℝ) (E₀ E_T Ωmax : ℝ → ℝ)
     (hint : ∀ q, 1 < q → q ≤ q₀ → IntervalIntegrable (Ω q) volume 0 T)
-    (hbal : ∀ q, 1 < q → q ≤ q₀ → E_T q + 2 * QOU.FluidDynamics.DEC.nuQ q *
+    (hbal : ∀ q, 1 < q → q ≤ q₀ → E_T q + 2 * QOU.FluidDynamics.DEC.nuQ q⁻¹ 2⁻¹ *
       (∫ t in (0 : ℝ)..T, Ω q t) = E₀ q)
     (hloss : ∀ q, 1 < q → q ≤ q₀ → δ ≤ E₀ q - E_T q)
     (hmax : ∀ q, 1 < q → q ≤ q₀ → ∀ t ∈ Set.Icc (0 : ℝ) T, Ω q t ≤ Ωmax q) :

@@ -195,10 +195,16 @@ at the proton pin (`mp.dps = 30`, $z = 0.61269$, $h = 0.20906$):
 $\ln(L_{pp}/L_{nn}) = 0.41736$, so the un-normalised exact-trace split is
 $E_0 \cdot 0.41736 = 1.747$ MeV, $2.29\times$ AME. A sibling session claimed
 `qou-tbk7` at 18:30 UTC and ran the full test
-(`computations/probes/z_resolved_b3_mirror_split_probe.py`, 17/17, proton pin,
+(`computations/probes/z_resolved_b3_mirror_split_probe.py`, 17/17 on 2026-09-07, proton pin,
 convention D); its un-normalised exact form gives **1.74707** MeV — the same
 number, independently — and its writhe-normalised production chain gives
 **0.76532** MeV against AME **0.76375** ($+0.205\,\%$, $1556\,\sigma_{\exp}$).
+*(Update 2026-12-25, bean `qou-gq09`, owner card "Record false, fix stale
+prose": these figures used the order-0 unit $E_0 = m_e/(q_0(q_0-1))$. With the
+ruled tower-summed unit (#8549; owner rulings 2026-11-25, 2026-12-04) the split
+is **0.77291** MeV, $+1.20\,\%$ ($9096\,\sigma_{\exp}$), and the $^{13}$C/$^{13}$N
+ratio is $0.2574$; the probe's 0.20 % assertion is now recorded false. The
+Z-independence argument below is unchanged.)*
 The sibling then did the thing this roast would have demanded: it checked
 the next mirror pairs. The chain split is the **same constant at every
 mirror pair** ($\alpha \ln(q_0^3(1 + q_0 - q_0^2))$, Z-independent), while AME
@@ -255,7 +261,7 @@ No `completed`/`scrapped` bean carries "Z-resolved".
 **L2 relevance.** None on the dashboard. On binding: $b_3$ cannot move — the
 derived construction has no three-body term and now measures negative on
 every form against a positive target. The A=3 split is not an L2 match
-($1556\,\sigma$) and is not a match at all at $A = 7, 13$.
+($1556\,\sigma$ on 2026-09-07; $9096\,\sigma$ with the ruled tower-summed unit, update above) and is not a match at all at $A = 7, 13$.
 
 **Result worth having.** Now had: the separation the sibling states — the
 A-only $b_3$ mixes the mirror bond difference (framework: predicted, wrong

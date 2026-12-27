@@ -95,7 +95,7 @@ theorem exists_adapted (htriv : TrivialOn ν k) (hres : ResidueIs ν k) :
       refine Submodule.add_mem_sup ⟨V.sub_mem hv (V.smul_mem c hf₀V), ?_⟩
         (Submodule.smul_mem _ c (Submodule.mem_span_singleton_self f₀))
       have he : v - c • f₀ = f₀ * (v / f₀ - algebraMap k K c) := by
-        rw [Algebra.smul_def]; field_simp
+        rw [Algebra.smul_def, div_eq_mul_inv]; linear_combination (-v) * mul_inv_cancel₀ hf₀0
       rcases hc with hc | hc
       · left; rw [he, hc, mul_zero]
       · by_cases h0 : v - c • f₀ = 0

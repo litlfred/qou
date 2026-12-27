@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Catalan's $G$ as the universal-residue prefactor of the unified mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor"
+    "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
   ],
   "proofSketch": true,
   "text": "gravity-spectral-prefactor-proof.md",

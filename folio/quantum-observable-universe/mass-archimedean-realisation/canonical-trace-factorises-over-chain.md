@@ -47,7 +47,7 @@ classical branches for $A \le 4$. The three constants $-\log(z+d)$ reproduce
 the binding arc's bond constants -- measured there in $H_6$ -- to all sixty
 digits.
 
-**What it means for the binding gap**
+**Consequence for the binding gap**
 
 The [linear-chain closed form](#thm:markov-trace-factorization)
 $B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]$, which the proof
@@ -154,7 +154,7 @@ taken as input. The effect of the reordering on the
 absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
 measurements.
 
-**What is proved, what is checked, what is cited**
+**Proved, checked and cited parts**
 
 The factor algebra is proved: the
 affine law $\mathrm{tr}_2(\sigma + d) = z + d$ from the level-2 Wenzl weights;
@@ -165,5 +165,5 @@ $q \ge 1$; and that $-\log$ of a product of positive factors is the sum of the
 $-\log$s. The factorisation of the $H_{3A}$ trace is checked at $A \le 4$ and
 rests on the chain form (verified through $A = 12$) plus the
 [connected-sum multiplicativity](#prop:connected-sum-multiplicativity) of the
-Markov trace, which is classical \cite{birman1974}. Nothing here says which prime closure would carry
+Markov trace. Nothing here says which prime closure would carry
 many-body binding, or that one exists in the framework.

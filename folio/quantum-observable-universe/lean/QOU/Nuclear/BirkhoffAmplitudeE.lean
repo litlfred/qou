@@ -88,8 +88,9 @@ never solved from `r*`/`μ₃`/`c₃`; *deriving* `χ(P)` is the goal, *choosing
 is the forbidden fit and is not done.  The carrier has **no instance**; `q₀`-derivation is
 not routed through.
 
-**Base ring (§7c).**  Part 1: any commutative ring.  Parts 2–3: generic `{K : Type*} [Field K]` (scalar
-inverses genuinely required — the §7c `[Field K]` carve-out).  The lift/carrier reuse A3's
+**Base ring (§7c).**  Parts 1–3 hold over any commutative ring: Parts 2–3 through
+`crossRatioR` and the ring forms of A3 (`Ring.inverse`, unit hypotheses), with the field
+forms as corollaries in one `[Field K]` section.  The carrier class keeps A3's
 `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (the `> 1` ordering is genuinely
 archimedean).  No `ℝ`, no `Real.*`; the numerics live only in the Python witness / audit.
 
@@ -181,81 +182,71 @@ diagonal normalization gauge `P_{ij} ↦ (d_{∞,i})⁻¹ P_{ij} d_{0,j}` the cr
 invariant while a bare entry is free — so a frame-free scalar (`E`, by
 `amplitude_injective`) must be the cross-ratio, never an entry. -/
 
-/-- The frame-free **connection cross-ratio** `χ(P) = P₀₁P₁₀/(P₀₀P₁₁)` (sibling convention;
-    reciprocal of `C1ConnectionPoles`'s `P₀₀P₁₁/(P₀₁P₁₀)`), on entries `(a,b,c,d) =
-    (P₀₀,P₀₁,P₁₀,P₁₁)`. -/
-def crossRatio {K : Type*} [Field K] (a b c d : K) : K := b * c / (a * d)
+/-! #### Ring forms of Parts 2–3 (any commutative ring, `Ring.inverse`, unit hypotheses). -/
 
-/-- **`χ(P)` is invariant under the diagonal normalization gauge (sorry-free).**  Rescaling
-    the two bases, `P_{ij} ↦ (d_{∞,i})⁻¹ P_{ij} d_{0,j}` with `d_∞ = (u,v)`, `d_0 = (s,t)`,
-    sends `(a,b,c,d)` to `(u⁻¹s·a, u⁻¹t·b, v⁻¹s·c, v⁻¹t·d)`; the four gauge scalars cancel. -/
-theorem crossRatio_gauge_invariant {K : Type*} [Field K] (a b c d s t u v : K)
-    (hs : s ≠ 0) (ht : t ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) :
-    crossRatio (u⁻¹ * s * a) (u⁻¹ * t * b) (v⁻¹ * s * c) (v⁻¹ * t * d)
-      = crossRatio a b c d := by
-  unfold crossRatio
-  simp only [div_eq_mul_inv, mul_inv, inv_inv]
-  linear_combination (b * c * a⁻¹ * d⁻¹ * (v * v⁻¹) * (s * s⁻¹) * (t * t⁻¹)) * mul_inv_cancel₀ hu +
-    (b * c * a⁻¹ * d⁻¹ * (s * s⁻¹) * (t * t⁻¹)) * mul_inv_cancel₀ hv +
-    (b * c * a⁻¹ * d⁻¹ * (t * t⁻¹)) * mul_inv_cancel₀ hs + (b * c * a⁻¹ * d⁻¹) * mul_inv_cancel₀ ht
+section RingForm
 
-/-- **A bare entry is gauge-MOVABLE, hence ill-posed as `E` (sorry-free).**  For a base entry
-    `b ≠ 0` and ANY nonzero target `e`, a diagonal gauge (here `s = u = v = 1`, `t = e·b⁻¹`)
-    sends the entry to `e` while leaving `χ(P)` invariant.  A single entry therefore carries
-    no frame-free content: it cannot be the value of the physical scalar `E`.  (Sibling:
-    `entry_not_gauge_invariant`.) -/
-theorem entry_gauge_movable {K : Type*} [Field K] (a b c d : K) (hb : b ≠ 0) (e : K)
-    (he : e ≠ 0) :
-    ∃ s t u v : K, s ≠ 0 ∧ t ≠ 0 ∧ u ≠ 0 ∧ v ≠ 0 ∧
-      u⁻¹ * t * b = e ∧
-      crossRatio (u⁻¹ * s * a) (u⁻¹ * t * b) (v⁻¹ * s * c) (v⁻¹ * t * d) = crossRatio a b c d := by
-  refine ⟨1, e * b⁻¹, 1, 1, one_ne_zero, mul_ne_zero he (inv_ne_zero hb),
-    one_ne_zero, one_ne_zero, ?_, ?_⟩
-  · rw [inv_one, one_mul, mul_assoc, inv_mul_cancel₀ hb, mul_one]
-  · exact crossRatio_gauge_invariant a b c d 1 (e * b⁻¹) 1 1
-      one_ne_zero (mul_ne_zero he (inv_ne_zero hb)) one_ne_zero one_ne_zero
+variable {K : Type*} [CommRing K]
 
-/-- **Distinct bare entries share one cross-ratio (sorry-free).**  Two nonzero entry values
-    `e₁, e₂` are realized by diagonal gauges of the *same* base connection, both leaving
-    `χ(P) = crossRatio a b c d` unchanged.  A bare entry thus fails to be a well-posed
-    functional (many entries ↦ one invariant); the frame-free `E` is the invariant, not the
-    entry. -/
-theorem distinct_entries_share_crossRatio {K : Type*} [Field K] (a b c d : K) (hb : b ≠ 0)
-    (e₁ e₂ : K) (h1 : e₁ ≠ 0) (h2 : e₂ ≠ 0) :
+/-- The connection cross-ratio `χ(P) = P₀₁P₁₀·(P₀₀P₁₁)⁻¹` over a commutative ring. -/
+noncomputable def crossRatioR (a b c d : K) : K := b * c * Ring.inverse (a * d)
+
+/-- **`χ(P)` is gauge invariant** over a commutative ring, for unit gauge scalars. -/
+theorem crossRatio_gauge_invariantR (a b c d s t u v : K)
+    (hs : IsUnit s) (ht : IsUnit t) (hu : IsUnit u) (hv : IsUnit v) :
+    crossRatioR (Ring.inverse u * s * a) (Ring.inverse u * t * b)
+        (Ring.inverse v * s * c) (Ring.inverse v * t * d)
+      = crossRatioR a b c d := by
+  have hk : IsUnit (Ring.inverse u * Ring.inverse v * s * t) :=
+    ((hu.ringInverse.mul hv.ringInverse).mul hs).mul ht
+  have e1 : Ring.inverse u * t * b * (Ring.inverse v * s * c)
+      = Ring.inverse u * Ring.inverse v * s * t * (b * c) := by ring
+  have e2 : Ring.inverse u * s * a * (Ring.inverse v * t * d)
+      = Ring.inverse u * Ring.inverse v * s * t * (a * d) := by ring
+  unfold crossRatioR
+  rw [e1, e2, Ring.mul_inverse_rev]
+  linear_combination (b * c * Ring.inverse (a * d)) * Ring.mul_inverse_cancel _ hk
+
+/-- **A bare entry is gauge-movable** over a commutative ring: a unit entry `b` can be sent
+    to any unit `e` by a unit diagonal gauge that fixes `χ(P)`. -/
+theorem entry_gauge_movableR (a b c d : K) (hb : IsUnit b) (e : K) (he : IsUnit e) :
+    ∃ s t u v : K, IsUnit s ∧ IsUnit t ∧ IsUnit u ∧ IsUnit v ∧
+      Ring.inverse u * t * b = e ∧
+      crossRatioR (Ring.inverse u * s * a) (Ring.inverse u * t * b)
+          (Ring.inverse v * s * c) (Ring.inverse v * t * d) = crossRatioR a b c d := by
+  refine ⟨1, e * Ring.inverse b, 1, 1, isUnit_one, he.mul hb.ringInverse,
+    isUnit_one, isUnit_one, ?_, ?_⟩
+  · rw [Ring.inverse_one, one_mul, mul_assoc, Ring.inverse_mul_cancel _ hb, mul_one]
+  · exact crossRatio_gauge_invariantR a b c d 1 (e * Ring.inverse b) 1 1
+      isUnit_one (he.mul hb.ringInverse) isUnit_one isUnit_one
+
+/-- **Distinct bare entries share one cross-ratio**, over a commutative ring. -/
+theorem distinct_entries_share_crossRatioR (a b c d : K) (hb : IsUnit b)
+    (e₁ e₂ : K) (h1 : IsUnit e₁) (h2 : IsUnit e₂) :
     ∃ (s₁ t₁ u₁ v₁ s₂ t₂ u₂ v₂ : K),
-      (u₁⁻¹ * t₁ * b = e₁) ∧ (u₂⁻¹ * t₂ * b = e₂) ∧
-      crossRatio (u₁⁻¹ * s₁ * a) (u₁⁻¹ * t₁ * b) (v₁⁻¹ * s₁ * c) (v₁⁻¹ * t₁ * d)
-        = crossRatio (u₂⁻¹ * s₂ * a) (u₂⁻¹ * t₂ * b) (v₂⁻¹ * s₂ * c) (v₂⁻¹ * t₂ * d) := by
-  obtain ⟨s₁, t₁, u₁, v₁, _, _, _, _, hb₁, hχ₁⟩ := entry_gauge_movable a b c d hb e₁ h1
-  obtain ⟨s₂, t₂, u₂, v₂, _, _, _, _, hb₂, hχ₂⟩ := entry_gauge_movable a b c d hb e₂ h2
+      (Ring.inverse u₁ * t₁ * b = e₁) ∧ (Ring.inverse u₂ * t₂ * b = e₂) ∧
+      crossRatioR (Ring.inverse u₁ * s₁ * a) (Ring.inverse u₁ * t₁ * b)
+          (Ring.inverse v₁ * s₁ * c) (Ring.inverse v₁ * t₁ * d)
+        = crossRatioR (Ring.inverse u₂ * s₂ * a) (Ring.inverse u₂ * t₂ * b)
+          (Ring.inverse v₂ * s₂ * c) (Ring.inverse v₂ * t₂ * d) := by
+  obtain ⟨s₁, t₁, u₁, v₁, _, _, _, _, hb₁, hχ₁⟩ := entry_gauge_movableR a b c d hb e₁ h1
+  obtain ⟨s₂, t₂, u₂, v₂, _, _, _, _, hb₂, hχ₂⟩ := entry_gauge_movableR a b c d hb e₂ h2
   exact ⟨s₁, t₁, u₁, v₁, s₂, t₂, u₂, v₂, hb₁, hb₂, by rw [hχ₁, hχ₂]⟩
 
-/-! ### Part 3 — the bridge to the A=3 keystone: deriving `χ(P)` PINS the lift; only its value is open. -/
+/-- **The lift is injective in the cross-ratio value**, over a commutative ring. -/
+theorem lift_injective_in_crossRatioR (A B D Csa χ₁ χ₂ : K)
+    (hA : IsUnit A) (hB : IsUnit B) (hD : IsUnit D)
+    (hfac : evenFaceCorrectionR A (crossTermR B (Csa + χ₁) D)
+          = evenFaceCorrectionR A (crossTermR B (Csa + χ₂) D)) : χ₁ = χ₂ :=
+  amplitude_injectiveR A B D Csa χ₁ χ₂ hA hB hD hfac
 
-/-- **The lift is a well-defined, injective function of the connection cross-ratio
-    (sorry-free).**  If the frame-free amplitude is the cross-ratio value, `E = χval`, then the
-    even-face lift factor `evenFaceCorrection A (crossTerm B (Csa + E) D)` is determined by
-    `χval`; and by `A3AntiSelfAdjointLift.amplitude_injective` distinct factors force distinct
-    cross-ratio values.  So — opposite to a gauge-blind entry — DERIVING `χ(P)` pins the A=3
-    lift with no residual ambiguity.  What remains open is the cross-ratio's *value*, not its
-    role.  (This is the corrected bridge: `E = χ(P)`, well-posed, converging with
-    `BirkhoffAmplitudeWellPosed`.) -/
-theorem lift_injective_in_crossRatio {K : Type*} [Field K] (A B D Csa χ₁ χ₂ : K)
-    (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0)
-    (hfac : evenFaceCorrection A (crossTerm B (Csa + χ₁) D)
-          = evenFaceCorrection A (crossTerm B (Csa + χ₂) D)) : χ₁ = χ₂ :=
-  amplitude_injective A B D Csa χ₁ χ₂ hA hB hD hfac
+/-- **Every target factor is reached by some cross-ratio value**, over a commutative ring. -/
+theorem lift_reachable_by_crossRatioR (A B D Csa r : K)
+    (hA : IsUnit A) (hB : IsUnit B) (hD : IsUnit D) :
+    ∃ χval : K, evenFaceCorrectionR A (crossTermR B (Csa + χval) D) = r :=
+  amplitude_surjectiveR A B D Csa r hA hB hD
 
-/-- **A derived cross-ratio value reaches the lift only by derivation, never by fit
-    (sorry-free).**  `A3AntiSelfAdjointLift.amplitude_surjective` at the cross-ratio level:
-    every target factor `r` is hit by some cross-ratio value `E = χval`.  Combined with
-    `lift_injective_in_crossRatio`, the map `χval ↦ factor` is a bijection — so the lift is
-    pinned exactly when `χ(P)` is *derived* (bean `qou-wgnx`); *choosing* `χval` to land `r*`
-    is the forbidden fit (witness `χval = (factor_sa − r)·A·D·B⁻¹`, anchor-inverted). -/
-theorem lift_reachable_by_crossRatio {K : Type*} [Field K] (A B D Csa r : K)
-    (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0) :
-    ∃ χval : K, evenFaceCorrection A (crossTerm B (Csa + χval) D) = r :=
-  amplitude_surjective A B D Csa r hA hB hD
+end RingForm
 
 /-! ### Part 4 — the OPEN successor, as an honest §3b dependent conjecture (no instance).
 
@@ -282,8 +273,13 @@ cross-ratio `χ(P)`, its value the open datum. -/
 
     **No instance is supplied.**  Deriving `χ(P)`'s value from the analytic construction is the
     open successor; discharging this by *choosing* `E = χ(P)` to hit `κ`
-    (`lift_reachable_by_crossRatio`) is the forbidden fit and is not done. -/
-class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [Field K] [LinearOrder K]
+    (`lift_reachable_by_crossRatio`) is the forbidden fit and is not done.
+
+    **Base ring (Carl's card, Dec 26).**  Stated over a strictly ordered commutative ring
+    with the ring forms (`evenFaceCorrectionR`, `crossTermR`, `crossRatioR`); over a field this is a
+    STRONGER conjecture than the old field statement, which is recovered exactly by
+    `birkhoffCrossRatioSuppliesAmplitude_iff_fieldForm`. -/
+class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (σ : K →+* K)
     (q A B D Csa : K) (P00 P01 P10 P11 E κ : K) : Prop where
   /-- The DETERMINED `0`-side Fuchsian exponent: a root of C1's indicial equation
@@ -297,7 +293,7 @@ class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [Field K] [LinearOrder K]
   /-- **Well-posed frame-free identity:** `E` is the cross-ratio of the connection matrix, the
       unique gauge invariant (`crossRatio_gauge_invariant` + `entry_gauge_movable`), never an
       entry (from `amplitude_injective`; sibling `AmplitudeIsGaugeInvariantCrossRatio`). -/
-  amplitude_is_crossRatio : E = crossRatio P00 P01 P10 P11
+  amplitude_is_crossRatio : E = crossRatioR P00 P01 P10 P11
   /-- **Bar-odd consistency:** the cross-ratio is bar-odd under the involution `σ`
       (`σ E = −E`), matching `DTIndexAmplitudeE.amplitude_barOdd`. -/
   bar_odd : σ E = -E
@@ -305,6 +301,111 @@ class BirkhoffCrossRatioSuppliesAmplitude {K : Type*} [Field K] [LinearOrder K]
   amplitude_nonzero : E ≠ 0
   /-- ...and drives the even-face correction to the physical lift `κ > 1` (unreachable by the
       self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
-  gives_lift : evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ
+  gives_lift : evenFaceCorrectionR A (crossTermR B (Csa + E) D) = κ ∧ 1 < κ
+
+/-! #### Field forms (corollaries of the ring forms). -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- The frame-free **connection cross-ratio** `χ(P) = P₀₁P₁₀/(P₀₀P₁₁)` (sibling convention;
+    reciprocal of `C1ConnectionPoles`'s `P₀₀P₁₁/(P₀₁P₁₀)`), on entries `(a,b,c,d) =
+    (P₀₀,P₀₁,P₁₀,P₁₁)`. -/
+def crossRatio (a b c d : K) : K := b * c / (a * d)
+
+theorem crossRatio_eq_R (a b c d : K) : crossRatio a b c d = crossRatioR a b c d := by
+  simp only [crossRatio, crossRatioR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **`χ(P)` is invariant under the diagonal normalization gauge (sorry-free).**  Rescaling
+    the two bases, `P_{ij} ↦ (d_{∞,i})⁻¹ P_{ij} d_{0,j}` with `d_∞ = (u,v)`, `d_0 = (s,t)`,
+    sends `(a,b,c,d)` to `(u⁻¹s·a, u⁻¹t·b, v⁻¹s·c, v⁻¹t·d)`; the four gauge scalars cancel. -/
+theorem crossRatio_gauge_invariant (a b c d s t u v : K)
+    (hs : s ≠ 0) (ht : t ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) :
+    crossRatio (u⁻¹ * s * a) (u⁻¹ * t * b) (v⁻¹ * s * c) (v⁻¹ * t * d)
+      = crossRatio a b c d := by
+  have h := crossRatio_gauge_invariantR a b c d s t u v (isUnit_iff_ne_zero.mpr hs)
+    (isUnit_iff_ne_zero.mpr ht) (isUnit_iff_ne_zero.mpr hu) (isUnit_iff_ne_zero.mpr hv)
+  simpa only [crossRatio_eq_R, Ring.inverse_eq_inv'] using h
+
+/-- **A bare entry is gauge-MOVABLE, hence ill-posed as `E` (sorry-free).**  For a base entry
+    `b ≠ 0` and ANY nonzero target `e`, a diagonal gauge (here `s = u = v = 1`, `t = e·b⁻¹`)
+    sends the entry to `e` while leaving `χ(P)` invariant.  A single entry therefore carries
+    no frame-free content: it cannot be the value of the physical scalar `E`.  (Sibling:
+    `entry_not_gauge_invariant`.) -/
+theorem entry_gauge_movable (a b c d : K) (hb : b ≠ 0) (e : K)
+    (he : e ≠ 0) :
+    ∃ s t u v : K, s ≠ 0 ∧ t ≠ 0 ∧ u ≠ 0 ∧ v ≠ 0 ∧
+      u⁻¹ * t * b = e ∧
+      crossRatio (u⁻¹ * s * a) (u⁻¹ * t * b) (v⁻¹ * s * c) (v⁻¹ * t * d) = crossRatio a b c d := by
+  obtain ⟨s, t, u, v, hs, ht, hu, hv, h1, h2⟩ :=
+    entry_gauge_movableR a b c d (isUnit_iff_ne_zero.mpr hb) e (isUnit_iff_ne_zero.mpr he)
+  refine ⟨s, t, u, v, hs.ne_zero, ht.ne_zero, hu.ne_zero, hv.ne_zero, ?_, ?_⟩
+  · simpa only [Ring.inverse_eq_inv'] using h1
+  · simpa only [crossRatio_eq_R, Ring.inverse_eq_inv'] using h2
+
+/-- **Distinct bare entries share one cross-ratio (sorry-free).**  Two nonzero entry values
+    `e₁, e₂` are realized by diagonal gauges of the *same* base connection, both leaving
+    `χ(P) = crossRatio a b c d` unchanged.  A bare entry thus fails to be a well-posed
+    functional (many entries ↦ one invariant); the frame-free `E` is the invariant, not the
+    entry. -/
+theorem distinct_entries_share_crossRatio (a b c d : K) (hb : b ≠ 0)
+    (e₁ e₂ : K) (h1 : e₁ ≠ 0) (h2 : e₂ ≠ 0) :
+    ∃ (s₁ t₁ u₁ v₁ s₂ t₂ u₂ v₂ : K),
+      (u₁⁻¹ * t₁ * b = e₁) ∧ (u₂⁻¹ * t₂ * b = e₂) ∧
+      crossRatio (u₁⁻¹ * s₁ * a) (u₁⁻¹ * t₁ * b) (v₁⁻¹ * s₁ * c) (v₁⁻¹ * t₁ * d)
+        = crossRatio (u₂⁻¹ * s₂ * a) (u₂⁻¹ * t₂ * b) (v₂⁻¹ * s₂ * c) (v₂⁻¹ * t₂ * d) := by
+  have h := distinct_entries_share_crossRatioR a b c d (isUnit_iff_ne_zero.mpr hb) e₁ e₂
+    (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2)
+  simpa only [crossRatio_eq_R, Ring.inverse_eq_inv'] using h
+
+/-! ### Part 3 — the bridge to the A=3 keystone: deriving `χ(P)` PINS the lift; only its value is open. -/
+
+/-- **The lift is a well-defined, injective function of the connection cross-ratio
+    (sorry-free).**  If the frame-free amplitude is the cross-ratio value, `E = χval`, then the
+    even-face lift factor `evenFaceCorrection A (crossTerm B (Csa + E) D)` is determined by
+    `χval`; and by `A3AntiSelfAdjointLift.amplitude_injective` distinct factors force distinct
+    cross-ratio values.  So — opposite to a gauge-blind entry — DERIVING `χ(P)` pins the A=3
+    lift with no residual ambiguity.  What remains open is the cross-ratio's *value*, not its
+    role.  (This is the corrected bridge: `E = χ(P)`, well-posed, converging with
+    `BirkhoffAmplitudeWellPosed`.) -/
+theorem lift_injective_in_crossRatio (A B D Csa χ₁ χ₂ : K)
+    (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0)
+    (hfac : evenFaceCorrection A (crossTerm B (Csa + χ₁) D)
+          = evenFaceCorrection A (crossTerm B (Csa + χ₂) D)) : χ₁ = χ₂ := by
+  rw [crossTerm_eq_R, crossTerm_eq_R, evenFaceCorrection_eq_R, evenFaceCorrection_eq_R] at hfac
+  exact lift_injective_in_crossRatioR A B D Csa χ₁ χ₂ (isUnit_iff_ne_zero.mpr hA)
+    (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD) hfac
+
+/-- **A derived cross-ratio value reaches the lift only by derivation, never by fit
+    (sorry-free).**  `A3AntiSelfAdjointLift.amplitude_surjective` at the cross-ratio level:
+    every target factor `r` is hit by some cross-ratio value `E = χval`.  Combined with
+    `lift_injective_in_crossRatio`, the map `χval ↦ factor` is a bijection — so the lift is
+    pinned exactly when `χ(P)` is *derived* (bean `qou-wgnx`); *choosing* `χval` to land `r*`
+    is the forbidden fit (witness `χval = (factor_sa − r)·A·D·B⁻¹`, anchor-inverted). -/
+theorem lift_reachable_by_crossRatio (A B D Csa r : K)
+    (hA : A ≠ 0) (hB : B ≠ 0) (hD : D ≠ 0) :
+    ∃ χval : K, evenFaceCorrection A (crossTerm B (Csa + χval) D) = r := by
+  obtain ⟨χval, h⟩ := lift_reachable_by_crossRatioR A B D Csa r (isUnit_iff_ne_zero.mpr hA)
+    (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD)
+  exact ⟨χval, by rw [crossTerm_eq_R, evenFaceCorrection_eq_R]; exact h⟩
+
+
+/-- **Field form of `BirkhoffCrossRatioSuppliesAmplitude`**: over an ordered field the
+    ring-form conjecture is exactly the original field statement. -/
+theorem birkhoffCrossRatioSuppliesAmplitude_iff_fieldForm [LinearOrder K]
+    [IsStrictOrderedRing K] (σ : K →+* K) (q A B D Csa : K) (P00 P01 P10 P11 E κ : K) :
+    BirkhoffCrossRatioSuppliesAmplitude σ q A B D Csa P00 P01 P10 P11 E κ ↔
+      ((∃ c0 : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0) ∧
+        (∃ c0 cinf : K, c0 ^ 2 + (q - 1) * c0 + (q - 1) = 0 ∧ cinf ≠ 0 ∧ cinf ≠ c0) ∧
+        E = crossRatio P00 P01 P10 P11 ∧ σ E = -E ∧ E ≠ 0 ∧
+        (evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ)) := by
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R, crossRatio_eq_R]
+  exact ⟨fun h => ⟨h.zero_exponent, h.infinity_exponent_open, h.amplitude_is_crossRatio,
+      h.bar_odd, h.amplitude_nonzero, h.gives_lift⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩⟩
+
+end FieldForm
+
 
 end QOU.QBeta.BirkhoffAmplitudeE

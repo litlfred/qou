@@ -104,7 +104,7 @@ noncomputable def addStep (S T : AdelicStep R ℚ) (hreal : T.real = S.real)
       stage := fun n => S.tower.stage n + T.tower.stage n
       compat := fun n => by
         rw [add_sub_add_comm]
-        exact Submodule.add_mem_sup (S.tower.compat n) (T.tower.compat n) }
+        exact add_mem (Ideal.mem_sup_left (S.tower.compat n)) (Ideal.mem_sup_right (T.tower.compat n)) }
   real := S.real
   rate := fun n => S.rate n + T.rate n
   tail n m hnm := by

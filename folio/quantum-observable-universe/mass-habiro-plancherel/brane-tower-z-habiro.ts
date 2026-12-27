@@ -23,6 +23,11 @@ export default conjecture({
     "algebraic-cauchy-limit-half-open",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "**Comparison with measured binding energies leaves Lean (owner card 2026-12-26, \"Clean all, keep comparisons as prose\").** The error percentages of the six probed families and the AME values are now a comment in the Lean sibling and prose in the block; the theorems that compared typed percentages with the 10 % threshold are in fsh-guts retired-lean/q0-windows-main-2026-12-26/.",
+    },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj03 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "caveat",

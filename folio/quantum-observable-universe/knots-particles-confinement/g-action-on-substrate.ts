@@ -5,7 +5,7 @@ export default conjecture({
   renamedFrom: ["conj:g-action-on-substrate"],
   title:
     "Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
-  lean: { ref: "qou:QOU.Core.GActionOnSubstrate", validation: "stub" },
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.GActionOnSubstrate", validation: "stub" },
   uses: [
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:weak-spectral-completeness",

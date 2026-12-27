@@ -70,7 +70,6 @@ open Classical in
 theorem numComp_peel_eq :
     numComp (s.peel a).σ (s.peel a).τ =
       numComp s.σ s.τ + if (s.peel a).comp a (s.pb a) then 0 else 1 := by
-  classical
   have hτ₁ : (s.peel a).τ = swap a (s.τ a) * s.τ := by
     rw [peel_τ, mul_swap_eq_swap_mul, tau_pb, swap_comm]
   have h := Hypermap.numComp_peel s.σ s.τ a
@@ -92,7 +91,6 @@ theorem peel_M_eq : (s.peel a).σ * (s.peel a).τ = (s.σ * s.τ) * swap a (s.pb
 /-- **Genus zero is preserved**, and the uncovered configuration does not occur. -/
 theorem peel_G0 (ha : s.τ a ≠ a) (h : s.G0) :
     (s.peel a).G0 ∧ ((s.peel a).comp a (s.pb a) → ((s.peel a).base .M).SameCycle a (s.pb a)) := by
-  classical
   obtain ⟨g₁, hg₁⟩ := Hypermap.euler (s.peel a).σ (s.peel a).τ
   have hE := numCycles_peel_τ (s := s) ha
   have hκ := numComp_peel_eq (s := s) (a := a)

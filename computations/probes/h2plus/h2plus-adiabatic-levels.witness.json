@@ -58,5 +58,7 @@
     }
   ],
   "durationMs": 187820,
-  "allPassed": false
+  "allPassed": false,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "H2+ Coulomb/relativistic levels in atomic units; the producer h2plus_adiabatic_levels.py read no q0 (checked at b8e5fdb471^). Stamped by hand: the producer was retired to fsh-guts in b8e5fdb471 and this witness is kept as comparison data."
 }

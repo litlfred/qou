@@ -1,0 +1,180 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-26T17:11:43.304941+00:00",
+  "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
+  "assertions": [
+    {
+      "name": "solver_reproduces_f6_cells",
+      "computed": "2.5423728813559322034e-29",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-25",
+      "source": "electroweak-f6-f7-running-bridge.witness.json"
+    },
+    {
+      "name": "couplings_meet_at_MU",
+      "computed": "4.9784122222889133657e-60",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-45",
+      "source": "one-loop running of alpha_3 over both stages"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "proton-lifetime-derived-couplings",
+  "scriptFile": "proton_lifetime_derived_couplings_probe.py",
+  "scriptHash": "358e6f854f32",
+  "scriptCommitSha": "2057fa650357ea365253effb35c6c2506516d36a",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 40,
+    "guard_digits": 20,
+    "truncation_bound": "1e-40"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton_lifetime_derived_couplings_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton_lifetime_derived_couplings_probe.py"
+  },
+  "description": "Proton lifetimes tau(p -> e+ pi0) of three two-stage left-right cells, solved at one loop from the paper's own 1/alpha_EM(M_Z), sin^2 theta_W(M_Z) and alpha_s(M_Z) (two- and four-loop ends).",
+  "contentBlock": "prose:proton-decay-and-rare-fcnc-falsifiers",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "derived_inputs": {
+      "M_Z_GeV": "91.05654181847805930563912661745209272322",
+      "inv_alpha_EM_MZ": "128.5051747449856544461800816992938526914",
+      "sin2_theta_W_MZ_MSbar": "0.2312497163479020398998942270469247161713",
+      "alpha_s_2loop": "0.1149961784904095935957371960665373199488",
+      "alpha_s_4loop": "0.1167295070906165629727299247705386509657"
+    },
+    "cells": {
+      "typeB_2H_triplet_2101": {
+        "published_measured_couplings": {
+          "tau_SU5_1e34_yr": "2.259830052632000433504663592434684460796",
+          "tau_SO10_1e34_yr": "1.391576644218041957234143031168411614770"
+        },
+        "alpha_s_2loop": {
+          "alpha_U_inv": "43.41210055649881869827699722345826939031",
+          "log10_MR_GeV": "10.65009741014144934671594990107380935412",
+          "log10_MU_GeV": "15.49242743758440843028885045101918475930",
+          "tau_over_published": "0.7392473795301881576444556092887982475581",
+          "tau_SU5_1e34_yr": "1.670573444591773504189719807505196208555",
+          "tau_SO10_1e34_yr": "1.028719387653600478616388070678606159511"
+        },
+        "alpha_s_4loop": {
+          "alpha_U_inv": "43.45083863704220457971977092541807383702",
+          "log10_MR_GeV": "10.57962631535929413989163156871726039664",
+          "log10_MU_GeV": "15.55786488273926683662571747392169450553",
+          "tau_over_published": "1.353051415464887527666953714930457148321",
+          "tau_SU5_1e34_yr": "3.057666251423819466949671054152047296050",
+          "tau_SO10_1e34_yr": "1.882874748187099864454628301387311097626"
+        }
+      },
+      "custodial_minimal_triplet_1101": {
+        "published_measured_couplings": {
+          "tau_SU5_1e34_yr": "19.84255358385598049395370551538736870808",
+          "tau_SO10_1e34_yr": "12.21881003696675058411815301563655386747"
+        },
+        "alpha_s_2loop": {
+          "alpha_U_inv": "44.01874690226019034513928718076327578637",
+          "log10_MR_GeV": "10.23625044549076073022262251400524348324",
+          "log10_MU_GeV": "15.72891141738480192542789467220122239981",
+          "tau_over_published": "0.7642891261627520822228597694087178294672",
+          "tau_SU5_1e34_yr": "15.16544793944287195398815520253741693962",
+          "tau_SO10_1e34_yr": "9.338703645901982270797569458682408639150"
+        },
+        "alpha_s_4loop": {
+          "alpha_U_inv": "44.05256586146473357497028009517262887477",
+          "log10_MR_GeV": "10.16913511712680339038993838795138733326",
+          "log10_MU_GeV": "15.79243128172926155062668500578790768461",
+          "tau_over_published": "1.374055282562890541817947286993325629219",
+          "tau_SU5_1e34_yr": "27.26476557143452566287440272415228445983",
+          "tau_SO10_1e34_yr": "16.78932047792663150056292021854973907356"
+        }
+      },
+      "custodial_minimal_doublet_1110": {
+        "published_measured_couplings": {
+          "tau_SU5_1e34_yr": "16663.02639570882676024832604895547709146",
+          "tau_SO10_1e34_yr": "10260.89476385645219929365206734264801241"
+        },
+        "alpha_s_2loop": {
+          "alpha_U_inv": "45.82011889331627997625484648623138326663",
+          "log10_MR_GeV": "10.77493523432800470033031995859188940150",
+          "log10_MU_GeV": "16.43112551711906638646114312675167154326",
+          "tau_over_published": "0.6350308622467142246243184362432022283482",
+          "tau_SU5_1e34_yr": "10581.53601970673499568101653147848761029",
+          "tau_SO10_1e34_yr": "6515.984849314557979995817288621432571591"
+        },
+        "alpha_s_4loop": {
+          "alpha_U_inv": "45.89678094412893504811182421515358821372",
+          "log10_MR_GeV": "10.72063176374280629226954926465689545879",
+          "log10_MU_GeV": "16.51134655321083676200546347006473077682",
+          "tau_over_published": "1.333923753825208438303954428819384271096",
+          "tau_SU5_1e34_yr": "22227.20671985245127667772979933747319268",
+          "tau_SO10_1e34_yr": "13687.25126100882441463009849747049187870"
+        }
+      }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "electroweak-f6-f7-running-bridge.witness.json",
+        "sha256": "056358a8ddd32aeb7e90a7db899a3479001c65b8386ac15c7eac1704a9abe510",
+        "size_bytes": 12012,
+        "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+        "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+        "computedAt": "2026-12-26T13:07:31.117090+00:00"
+      },
+      {
+        "path": "proton-decay-and-seesaw-scale-bridge.witness.json",
+        "sha256": "ac5ec37699ef225651742b80606f66443bb1e51355a0bbbff9f4fe78cbc3519a",
+        "size_bytes": 14481,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+        "computedAt": "2026-12-26T16:38:56.441753+00:00"
+      },
+      {
+        "path": "higgs-quartic-plancherel-rg.witness.json",
+        "sha256": "8bc4505852d0a2b7a462c8c7e30890d6468a62d45f2a92eb6e63e4d80a2dd864",
+        "size_bytes": 23771,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
+        "computedAt": "2026-12-26T16:37:34.475177+00:00"
+      },
+      {
+        "path": "sin2-thetaw-kappa-hat-dgg.witness.json",
+        "sha256": "67f556ccbcf4641c81a9adb71d92a23d73c486784541d409f45c57eee843245a",
+        "size_bytes": 10559,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "ba01481496793649dfa1df36ceb37ab05c386d8a",
+        "computedAt": "2026-12-26T16:37:36.529690+00:00"
+      },
+      {
+        "path": "strong-coupling-upward-rg-audit.witness.json",
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
+        "size_bytes": 24245,
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "Measured inputs: the proton and neutral pion masses, a lattice matrix element and literature renormalisation factors enter through the published lifetimes. The couplings are derived; sin^2 theta_W(M_Z) is conditional on conj:wz-carrier-fibre-surface-mass."
+  ],
+  "q0Anchor": "proton",
+  "work_dps": 60,
+  "out_dps": 40,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

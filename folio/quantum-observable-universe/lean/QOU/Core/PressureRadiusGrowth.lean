@@ -76,4 +76,36 @@ theorem ind_ne_zero {S : Finset V} (hS : S.Nonempty) : ind S ≠ 0 := by
   have := congrFun h i
   simp [ind, hi] at this
 
+/-- Dirichlet energy over ordered pairs, `Σᵢ Σⱼ wᵢⱼ (xᵢ − xⱼ)²`. -/
+def energy (w : V → V → ℝ) (x : V → ℝ) : ℝ := ∑ i, ∑ j, w i j * (x i - x j) ^ 2
+
+/-- Rayleigh quotients of nonzero amplitudes grounded off `S`. -/
+def rayleighSet (w : V → V → ℝ) (S : Finset V) : Set ℝ :=
+  {r | ∃ x : V → ℝ, (∀ i, i ∉ S → x i = 0) ∧ x ≠ 0 ∧ r = energy w x / norm2 x}
+
+theorem energy_nonneg (w : V → V → ℝ) (hw : ∀ i j, 0 ≤ w i j) (x : V → ℝ) :
+    0 ≤ energy w x :=
+  Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+    mul_nonneg (hw i j) (sq_nonneg _)
+
+theorem bddBelow_rayleighSet (w : V → V → ℝ) (hw : ∀ i j, 0 ≤ w i j) (S : Finset V) :
+    BddBelow (rayleighSet w S) := by
+  refine ⟨0, ?_⟩
+  rintro r ⟨x, -, -, rfl⟩
+  exact div_nonneg (energy_nonneg w hw x) (norm2_nonneg x)
+
+theorem rayleighSet_mono (w : V → V → ℝ) {S T : Finset V} (h : S ⊆ T) :
+    rayleighSet w S ⊆ rayleighSet w T := by
+  rintro r ⟨x, hx, hx0, rfl⟩
+  exact ⟨x, fun i hi => hx i (fun hs => hi (h hs)), hx0, rfl⟩
+
+theorem energy_ind (w : V → V → ℝ) (S : Finset V) : energy w (ind S) = boundary w S := by
+  unfold energy boundary ind
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  by_cases hi : i ∈ S <;> by_cases hj : j ∈ S <;> simp [hi, hj]
+
+theorem mem_rayleighSet_ind (w : V → V → ℝ) {S : Finset V} (hS : S.Nonempty) :
+    boundary w S / S.card ∈ rayleighSet w S :=
+  ⟨ind S, fun i hi => by simp [ind, hi], ind_ne_zero hS, by rw [energy_ind, norm2_ind]⟩
+
 end QOU.Nuclear.PressureRadiusGrowth

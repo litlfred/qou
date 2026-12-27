@@ -42,5 +42,12 @@
   ]
  ],
  "E6": false,
- "E6_triplets_fail": true
+ "E6_triplets_fail": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic sympy identities in a formal q; reads no numerical q0",
+ "engine": "python",
+ "computedAt": "2026-12-26T17:08:31.529820+00:00",
+ "scriptFile": "huev_rho_custodial_probe.py",
+ "scriptHash": "e08895781ae6",
+ "commitSha": "98cdbf3e98531fba876eb4d16097317106a9a54d"
 }

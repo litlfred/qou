@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-three-strand-lepton-and-baryon-words-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:three-strand-lepton-and-baryon-words-scope",
+  "kind": "remark",
+  "title": "What writhe and strand permutation say about three-strand words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-linking-does-not-fix-charge",
+    "papers/quantum-observable-universe/blocks/rem-linking-words-particle-reading",
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
+    "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant"
+  ],
+  "tags": [
+    "standard-model",
+    "braid-words",
+    "hypercharge",
+    "leptons",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.writheSignLepton_and_hypercharge_nonfactorisation",
+  "text": "three-strand-lepton-and-baryon-words-scope.md",
+  "provenance": "authored"
+}
