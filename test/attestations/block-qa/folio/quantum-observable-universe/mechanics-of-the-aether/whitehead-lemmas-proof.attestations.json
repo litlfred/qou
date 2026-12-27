@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/whitehead-lemmas-proof",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/whitehead-lemmas-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1160d9c772d",
+          "ts": "f143b3d39a7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2b78ab443e082576b11b6643f7607352ec507c3",
+        "evidence": "Same steps as the Lean: sum_commutator by induction with iota_y, dual families, Cartan criterion, trace of C, extensions, trivial modules in degrees 1 and 2, exists_values, projection modulo W."
+      },
+      {
+        "field_hash": {
+          "md": "55b518e62f8a",
+          "ts": "f143b3d39a7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ab8bb0abc5d6aef22f3d294d2f587504fef058f",
+        "evidence": "Statement, proof and Lean (LieCohomology.whitehead_two and the modules named in authorNotes) agree; the example over the integers is marked as prose only. Read again after the citation change."
+      }
+    ]
+  }
+}

@@ -1490,6 +1490,10 @@ import MathlibExt.LieCohomology.UnitaryFormCount.Product
 import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
+import MathlibExt.LieCohomology.CasimirHomotopy
+import MathlibExt.LieCohomology.ExactSequence
+import MathlibExt.LieCohomology.SemisimpleCasimir
+import MathlibExt.LieCohomology.Whitehead
 import MathlibExt.LieRankBaseChange
 import MathlibExt.CartanCriterion
 import MathlibExt.CartanCriterionDomain
