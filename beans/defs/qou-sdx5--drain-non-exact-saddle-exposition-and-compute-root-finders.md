@@ -2,14 +2,14 @@
 # qou-sdx5
 $schema: bean/1.0.0
 title: 'Drain non-exact saddle exposition (Lean docs, paper) and compute root finders'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-23T11:01:00Z
+updated_at: 2026-12-27T11:10:00Z
 parent: qou-sdx0
 ---
 
@@ -34,3 +34,6 @@ PR #17570 is on main. Ten saddle probes take their roots from the exact polynomi
 
 - **2026-12-23T11:01:00Z (antigravity swarm):** Post-merge Ready PR **`#18256`** (`Refs #17527`, `Refs #12609`, branch `antigravity/sdx8-rootfind-identify-saddle-batch2-2026-12-23`, head `d1555d06931d`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 177 open PRs): drained **19 non-exact hits** (`6 saddle-compute + 1 rootfind + 8 fit + 1 identify + 3 precision`) across 5 probes (`tetraplectic_nahm` `saddle-compute 6->0`, `which_functional` exact Kronecker LP `gap -> 0.0`, `wedderburn_sdp_extreme_point` spectral certificate, `qbeta_residue_followup_pslq_periods` Legendre CF, `regular_rep_modulus_spread` exact H_3(q) Wedderburn-Artin `1+1+2+2` error `6.5e-20 -> 2.3e-41` & `>120s -> 22.6s`). Exhausts 100% of fast/moderate genuinely drainable `rootfind`/`identify`/`fit`/`saddle-compute` targets.
 - **2026-12-23 (Compute Batch 3, PR #18404, Ready):** Drained 11 `compute:rootfinder` hits across 6/6 files (`mu_kashaev_reading_probe`, `qbeta_5two_theorem3_shape_u_probe` [rigorous `flint.acb` Krawczyk ball], `qbeta_ohtsuki_kappa_vs_ck_direct_comparison` [`117s->7s`], `whitehead_saddle`, `qbeta_g3_5two_sector_prony`, `qbeta_substrate_meridian_branchpoint_probe`; `25/67 -> 19/56`, 0 diffs across 6/6 regenerated witnesses, `0` overlaps, `KG-UPDATE: PASS`).
+
+## 2026-12-27 11:10Z claimed (thread "Prove TL normal forms are a basis", session https://claude.ai/code/session_0151ZZJzzBmrxzJFkLCriZmQ)
+On main 3 scopes: Lean 6 files / 26 hits, paper 6 / 6, compute 21 / 60. Working the compute scope; skipping the two files in open PRs (borromean_kashaev_positive_sum_probe in #20017, qbeta_dladder_ecalle_phib_resummation in #15875). Plan: fix at source where an exact form exists, exclude with a checkable reason where the hit is not a saddle location (e.g. discrete argmax proved in Lean).
