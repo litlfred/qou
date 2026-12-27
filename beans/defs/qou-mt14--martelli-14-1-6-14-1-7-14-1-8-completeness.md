@@ -2,7 +2,7 @@
 # qou-mt14
 $schema: bean/1.0.0
 title: 'Martelli, Corollary 14.1.6 and Propositions 14.1.7, 14.1.8: completeness of glued ideal tetrahedra'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,6 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
 - 2026-12-27. Pull request #20818 opened after the owner's card tap at 14:52Z (DR-3390), and handed to the merge thread.
+
+
+2026-12-27: closed. PR #20818 merged into main (merge commit f70490f3bc); Corollary 14.1.6 and Propositions 14.1.7, 14.1.8 are proved in Lean, axioms propext, Classical.choice, Quot.sound.
