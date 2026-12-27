@@ -15,7 +15,8 @@
   "title": "The Wigner axiom: a one-dimensional classical-limit obstruction",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-classical-limit-obstruction",
-    "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic"
+    "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/thm-whitehead-lemmas"
   ],
   "cites": [
     "references/wigner1960",
