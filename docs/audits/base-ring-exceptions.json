@@ -817,7 +817,7 @@
   },
   "MathlibExt/LieRankOneRoots.lean": {
    "field-class": 2,
-   "pr": "Roots of a rank-one Lie algebra (bean qou-atsd-t4b; owner card PENDING)",
+   "pr": "Roots of a rank-one Lie algebra (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQME4hsybwxTP2eNxp1PVwZ6u, Carl 2026-12-27)",
    "reason": "States a property of Mathlib's root system of a Lie algebra with non-degenerate Killing form relative to a splitting Cartan subalgebra (LieAlgebra.IsKilling, Weight, eq_neg_or_eq_of_eq_smul), all stated over a field of characteristic zero."
   },
   "MathlibExt/LieRegularCartanAbelian.lean": {
