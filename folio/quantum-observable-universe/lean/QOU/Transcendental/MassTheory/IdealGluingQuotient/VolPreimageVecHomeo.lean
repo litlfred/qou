@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.IdealGluingQuotient.VecHomeo
+import QOU.Transcendental.MassTheory.IdealGluingQuotient.VolPreimageVecHomeoEq
 
 /-!
 # The space of an ideal gluing: `vol_preimage_vecHomeo`
@@ -21,31 +21,11 @@ namespace QOU.HyperbolicVolume
 half-space. -/
 theorem vol_preimage_vecHomeo {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A) :
     H3.vol ((fun p => (vecHomeo p).1) ⁻¹' A) ≤ hypVolume A := by
-  let m : (Fin 3 → ℝ) → ℂ × ℝ := fun p => (⟨p 0, p 1⟩, p 2)
-  have hm : MeasurePreserving m volume (volume.prod volume) := by
-    have h1 : MeasurePreserving (Prod.map Complex.measurableEquivRealProd.symm (id : ℝ → ℝ))
-        ((volume : Measure (ℝ × ℝ)).prod volume) (volume.prod volume) :=
-      (Complex.volume_preserving_equiv_real_prod.symm _).prod (MeasurePreserving.id _)
-    exact h1.comp (Measure.measurePreserving_swap.comp measurePreserving_splitEquiv)
-  let n : ℂ × ℝ → Fin 3 → ℝ := fun x => ![x.1.re, x.1.im, x.2]
-  have hn : Measurable n := by
-    refine measurable_pi_lambda _ fun i => ?_
-    fin_cases i
-    · exact Complex.measurable_re.comp measurable_fst
-    · exact Complex.measurable_im.comp measurable_fst
-    · exact measurable_snd
-  have hnm : ∀ p, n (m p) = p := fun p => funext fun i => by fin_cases i <;> rfl
-  have hB : MeasurableSet (n ⁻¹' A) := hn hA
-  have hmA : m ⁻¹' (n ⁻¹' A) = A := by ext p; simp only [mem_preimage, hnm]
-  have h1 : H3.vol ((fun p => (vecHomeo p).1) ⁻¹' A) ≤ H3.coordVol (n ⁻¹' A) := by
-    rw [H3.vol, H3.isOpenEmbedding_coords.measurableEmbedding.comap_apply]
-    refine measure_mono ?_
-    rintro _ ⟨p, hp, rfl⟩
-    exact hp
-  refine h1.trans (le_of_eq ?_)
-  rw [H3.coordVol, withDensity_apply _ hB, hypVolume, withDensity_apply _ hA,
-    ← hm.setLIntegral_comp_preimage hB (by fun_prop), hmA]
-  refine lintegral_congr fun p => ?_
-  simp only [m, hypDensity, one_div]
+  have hu : MeasurableSet (upperHalf (R := ℝ)) := measurableSet_lt measurable_const (measurable_pi_apply 2)
+  have e : (fun p => (vecHomeo p).1) ⁻¹' A = (fun p => (vecHomeo p).1) ⁻¹' (A ∩ upperHalf) := by
+    ext p
+    exact ⟨fun h => ⟨h, (vecHomeo p).2⟩, fun h => h.1⟩
+  rw [e, vol_preimage_vecHomeo_eq (hA.inter hu) inter_subset_right]
+  exact measure_mono inter_subset_left
 
 end QOU.HyperbolicVolume

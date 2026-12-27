@@ -1,4 +1,4 @@
-The categorical :refterm[lepton number]{#lepton-number-categorical} possesses several structural properties.
+The categorical :refterm[lepton number]{#lepton-number-categorical} has several structural properties.
 
 Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.
 
@@ -55,7 +55,7 @@ In its two-strand diagram $\nu_e$ is the closure of $\sigma_1$. The braid words 
 mirrors $\sigma_1^{-1}$ and $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ --- distinct braid words
 (the neutrino words close to the unknot, the electron words to the positive and
 negative Hopf links), which is exactly how the mirror acts freely. Both electron
-words have writhe $\pm 3$, as $\sigma_1^{\pm 3}$ did, so the signs below are unchanged.
+words have writhe $\pm 3$.
 The writhes follow from the
 words, and the candidate
 $$
@@ -70,8 +70,7 @@ $u_R$) is not yet represented.
 
 *Markov II.* Stabilisation raises the writhe by $1$ without changing the link,
 so $L$ jumps from $0$ to $1$ on the baryon --- violating conservation clause 3
-above, which requires $\Delta L = 0$ under Markov moves
-.
+above, which requires $\Delta L = 0$ under Markov moves.
 
 *Minimal-level normal forms.* The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
@@ -105,7 +104,7 @@ crossing sum.
 The charged lepton carries $L = \pm 1$. The neutrino carries $L = \mp 1$. Each pair sums to zero.
 
 **The $\chi = -6$ constraint.**
-In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#brings-surface}. The :refterm[torus knot generators]{#torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the two-strand torus-knot model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the smoothing $L_0^{-}$ decomposes into those single-component closures. **This selection does not hold for the three-strand electron braid.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not about lepton number, whose conservation clauses above do not use it.
+In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#brings-surface}. The :refterm[torus knot generators]{#torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the two-strand torus-knot model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the smoothing $L_0^{-}$ decomposes into those single-component closures. **This selection does not hold for the three-strand electron braid.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not lepton number, whose conservation clauses above do not use it.
 
 **Which moves conserve lepton number.**
 In the Standard Model, lepton number conservation is an accidental symmetry. Here, skein smoothings, Hecke reductions and Markov moves conserve it, by the three clauses above. The Skein relation is the operation among them that changes crossing type, and it always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons.
