@@ -2318,6 +2318,7 @@ import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
 import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.BraidsAndKnots.StellarTetrahedron
 import QOU.BraidsAndKnots.StrangeStrandOctet
+import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
@@ -5181,6 +5182,7 @@ import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Observations.TransseriesDerivation
 import QOU.Observations.VacuumRingSqrtQCriterion
 import QOU.Observations.VolumeOrderRule
+import QOU.Observations.WordBraidMatrix
 import QOU.Observations.benzene_threading_emergence
 import QOU.Observations.centered_hecke_variance_positive
 import QOU.Observations.ch4_lp_dual_binding
@@ -14517,6 +14519,7 @@ import QOU.Transcendental.SimplexGluing.AttachTetrahedron
 import QOU.Transcendental.SimplexGluing.BallMap
 import QOU.Transcendental.SimplexGluing.BandMap
 import QOU.Transcendental.SimplexGluing.BridgeSphere
+import QOU.Transcendental.SimplexGluing.CapOrientation
 import QOU.Transcendental.SimplexGluing.ChainDrawing
 import QOU.Transcendental.SimplexGluing.ChartIsotopy
 import QOU.Transcendental.SimplexGluing.ClosedPieces
