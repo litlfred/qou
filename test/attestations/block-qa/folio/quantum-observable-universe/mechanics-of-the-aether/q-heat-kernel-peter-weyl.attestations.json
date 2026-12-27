@@ -191,6 +191,23 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5ceaa0e0d2b1",
+          "ts": "700539ac940c",
+          "lean": "7bb7ebfe8dff",
+          "lean_statement": "cea1f11e2608"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "03c9bcf2edb8882765a2eeac1a3eba678f8c7b9b",
+        "evidence": "unchanged Lean ref",
+        "notes": "The sentence on the heat flow now links the proved proposition; eigenvalue statement and proof unchanged."
       }
     ],
     "proof-statement-integrity": [

@@ -14,6 +14,6 @@ $$
 
 ([quantum gauge group](#def:quantum-gauge-group)). This identity is the KMS condition at unit inverse temperature: the thermal circle is the imaginary-time continuation $t \mapsto -i\tau$ of the Reeb flow, closed by $\sigma_q$ after one unit of $\tau$.
 
-**Reading.** In physical language, $\tau$ is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the $\mathbb{Z}_2$ on this circle. These are readings, not hypotheses of the definition.
+**Reading.** In physical language, $\tau$ is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the reversal $\tau \mapsto -\tau$ of this circle, which inverts the flow and is not one of its steps. These are readings, not hypotheses of the definition.
 
 **Not periodic.** For $q > 1$ in an ordered ground field, $\sigma_q$ is never periodic on a nonzero element of nonzero weight. A step of finite order is periodic, so no such step is the thermal step on these elements.

@@ -20,6 +20,6 @@ The graded-Mikusiński / Goncharov-period-correspondence framework is substantia
 - **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
 - **Numerical witnesses** at depths 2 and 3 are verified to 50 dps.
 - **The depth correspondence** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
-- **The depth-3 unproved surface** has shrunk to a single specific real number plus standard external conjectures.
+- **The depth-3 unproved surface** is a single specific real number plus standard external conjectures.
 
 The remaining work is outsourced to established research areas (Volume Conjecture, Beilinson, motivic cohomology) rather than residing as paper-internal conjectural content.

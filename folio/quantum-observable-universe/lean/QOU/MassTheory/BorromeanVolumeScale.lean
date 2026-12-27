@@ -6,8 +6,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # The Borromean trace is not the Borromean volume at any `q` near `1`
 
-Bean `qou-asae`. The conjecture `conj:binding-scale-catalan` states that `m_e |Vol_q(B)|` at the physical
-`q` is `m_e · 8G`, with `8G` the hyperbolic volume of the complement of the Borromean rings. The definition
+Bean `qou-asae`. The scale of `def:binding-scale-catalan` is `m_e · 8G`, with `8G` the hyperbolic volume of
+the complement of the Borromean rings. It is not `m_e |Vol_q(B)|` for any `q` in `[1/2, 2]`. The definition
 `def:algebraic-quantum-volume` makes `Vol_q(B)` the Markov trace `V` of `B = (σ₀σ₁⁻¹)³`. With `h = q - q⁻¹`,
 
   `V (h² + 4) = 4 + h² - 3 h⁴ - h⁶`     (`trMBorromeanR`).
@@ -89,7 +89,7 @@ theorem abs_trace_le_four (hV : V * (h ^ 2 + 4) = 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6)
   have h6 : 64 * h ^ 6 ≤ 324 * h ^ 2 := by nlinarith
   nlinarith
 
-/-- **The scale of the conjecture is not the volume.** -/
+/-- **The algebraic volume does not give the scale.** -/
 theorem scale_ne {q m v : K} (hq : IsUnit q) (hu : IsUnit ((q - Ring.inverse q) ^ 2 + 4))
     (h1 : 1 ≤ 2 * q) (h2 : q ≤ 2) (hm : m ≠ 0) (hv : 4 < v) :
     m * |trMBorromeanR q| ≠ m * v := by

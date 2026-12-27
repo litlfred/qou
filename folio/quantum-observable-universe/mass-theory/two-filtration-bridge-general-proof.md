@@ -100,4 +100,4 @@ The argument is *structural*, not case-by-case:
 See [Table](#tbl:two-filtration-bridge-general-table-data).
 
 (Self-conjugate partitions of $n$ are in bijection with partitions of
-$n$ into distinct odd parts — a classical result.)
+$n$ into distinct odd parts, a classical result.)

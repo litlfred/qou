@@ -188,6 +188,23 @@
         "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
         "evidence": "Only change, in the commentary after the identity: a back-link 'as in the Rydberg content ladder' is added. Statement unchanged.",
         "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1b4cca981994",
+          "ts": "3cc0fe156551",
+          "lean": "8a9c6b4b7594"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Molecular.shell_capacity_q_self_square (read from folio/quantum-observable-universe/lean/QOU/Observations/ShellCapacitySelfSquare.lean). Lean: sum of 2l+1 over l < n is n^2, doubled is 2n^2, the cleared q-integer self-square identity over any comm ring, and qIntCleared 1 m = m. The edit only rewrites the dashes of the modelling-assumption sentence ('remaining modelling assumption is ... It is recorded as structural input'); the same assumption is still declared as input, not proved.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "proof-rater-strategy-clarity": [

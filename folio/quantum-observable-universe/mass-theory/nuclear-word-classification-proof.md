@@ -17,11 +17,9 @@ signature of the Borromean link. Frobenius positivity
 $G \cdot x \geq 0$ at all six basis channels is consistent with this
 reading but does not establish it.
 
-Assuming the [topological mass formula](#conj:topological-mass-formula),
-which is a conjecture, the binding scale is
-$\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$.  Here $K$ is a
-:refterm[branch link]{#branch-link}: the nuclear word itself has no volume.
-The volume determines the energy scale at which the nuclear braid binds.
+The nuclear word itself has no volume. Its
+:refterm[branch link]{#branch-link} may have one, but no result derives a binding
+energy from the [vacuum volume scale](#def:vacuum-volume-scale) of that link.
 
 Neither identification is proved, which is why the statement is a
 conjecture.
@@ -30,6 +28,5 @@ conjecture.
 volume $\mathrm{Vol}(4_1) \approx 2.030$ is the volume through which
 the ideal calibration pins $q_0$, via $\hbar_q^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$ with
 the measured lepton mass ratio; the computed values use the numerical
-proton pin, about $11.6$ ppb away. The remark that $A = 3$ nuclei then bind
-at the :refterm[aether]{#aether} scale is a statement about that evaluation, not part of
+proton pin, about $11.6$ ppb away. This evaluation fixes $q_0$ and is not part of
 the argument above.

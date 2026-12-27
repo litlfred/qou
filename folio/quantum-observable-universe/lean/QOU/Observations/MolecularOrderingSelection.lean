@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # What an ordering of strands can select
 
-Beans `qou-5mbg` (CH₄), `qou-fycw` (H₂) and `qou-j1of` (CO₂). Three conjectures say that the ordering
+Beans `qou-5mbg` (CH₄), `qou-fycw` (H₂) and `qou-j1of` (CO₂). The question is whether the ordering
 of strands with the least `Φ₁` has the symmetry of the molecule. `Φ₁` is a sum of logarithms, one for
 each pair of neighbouring strands, so it is ordered as the product of the letter values. Everything
 here is about that product, over an ordered commutative ring, and no logarithm is needed.
@@ -20,7 +20,7 @@ different one of the same value, so no ordering is symmetric and none is the onl
 **H₂.** The program asks for an electron linked to both protons (`Linked`). For positive letter
 values, `[p₁, e₂, p₂, e₁]` is then least exactly when the letter between the atoms is at most the
 letter inside an atom (`interleaved_least_iff`). `tr n`, `trInv n` are the Markov traces of `σ ^ n`,
-`σ ^ (-n)`. With the letters of the conjecture, `σ` and `σ ^ 5`, it is least for every `q > 1`, and
+`σ ^ (-n)`. With the letters of the paper, `σ` and `σ ^ 5`, it is least for every `q > 1`, and
 lies below two separate atoms (`interleaved_least`, `interleaved_lt_separated`). Both the constraint
 and the sign are needed (`constraint_needed`, `sign_needed`).
 
@@ -212,7 +212,7 @@ theorem trace_pos (hz : z * (q ^ 2 + 1) = q ^ 3) (hq : 1 < q) : 0 < z := by
   have h0 : 0 < q := zero_lt_one.trans hq
   exact pos_of_mul_pos_left (hz ▸ pow_pos h0 3) (by positivity)
 
-/-- **The interleaved ordering is least** with the letters of the conjecture, `σ` between the atoms
+/-- **The interleaved ordering is least** with the letters of the paper, `σ` between the atoms
 and `σ⁵` inside them, for every `q > 1`. -/
 theorem interleaved_least (hqp : q * p = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) (hq : 1 < q)
     {pp ee : R} (a b c d : Strand) (hn : [a, b, c, d].Nodup) (hl : Linked a b c d) :

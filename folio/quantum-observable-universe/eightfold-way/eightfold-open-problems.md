@@ -1,5 +1,5 @@
-This section collects the open problems identified during the
-construction of this chapter, each stated with a falsifiable test.
+This section collects the open problems of this chapter, each stated
+with a falsifiable test.
 
 **Consolidated ledger.**
 Every structural ingredient the chapter uses, with its tier
@@ -23,7 +23,7 @@ the list cannot silently break the pointers.
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
 | Hypercharge and split-bundle $F = V_2 \oplus W_3^*$ coupling | **derived up to one premise**, given the colour datum $W$ of :refterm[N34]{#named-choice-n34}: single-fibre writhe map falsified ($p$, $n$ share the strong hypercharge $Y_s = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{6}$ at $y_2 = \tfrac12$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; the scale is fixed by one neutral line of $V$, part of :refterm[N12]{#named-choice-n12} (neutral lepton fixes charges), so the weak hypercharge $Y$ (with $Q = T_3 + Y$) is **derived up to that premise**; no second crossing invariant is needed | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge* |
 | Baryon octet weight degeneracy and $H_3(q)$ $S^{(2,1)}$ diquark split | **proved** (exclusion + operator split), **open** (scale): weight-only formulas give $m_\Lambda = m_{\Sigma^0}$ (excluded at $77\;\mathrm{MeV}$), while internal $S^{(2,1)}$ diquark projectors $P_\Lambda, P_{\Sigma^0}$ give $\mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3) = (q - q^{-1})^3(q^2 + q^{-2})[3]_q/[2]_q \neq 0$ ($31.5\;\mathrm{MeV}$ at $q_0$ vs empirical $77.0\;\mathrm{MeV}$) | [baryon octet](#prop:baryon-octet-decomposition) |
-| Ordered 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2)$ on neutral mesons | **proved** (invariants), **open** (absolute mass scale): $\mathrm{SL}_2(\mathbb{Z})$ trace $2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2$ across $\{3,5,7\}^2$, separating $\bar D^0 = (-5,+3)$ from $K^0 = (+3,-5)$ in both $z_2$ and $z_3$ Markov traces | [meson mass splitting](#rem:meson-mass-splitting), [dictionary supplement](#rem:dictionary-flavor-layer) |
+| Ordered three-strand clasp $\beta_{\mathrm{clasp}}(n_1, n_2)$ on neutral mesons | **proved** (invariants), **open** (absolute mass scale): $\mathrm{SL}_2(\mathbb{Z})$ trace $2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2$ across $\{3,5,7\}^2$, separating $\bar D^0 = (-5,+3)$ from $K^0 = (+3,-5)$ in both $z_2$ and $z_3$ Markov traces | [meson mass splitting](#rem:meson-mass-splitting), [dictionary supplement](#rem:dictionary-flavor-layer) |
 | $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3,\mathbb{F}_2)$, order $168$, irreps $\{1,3,\bar 3,6,7,8\}$ | standard; machine-verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
 | $S_4$ bridge: transitive on local Fano lines | verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
 | The $S_4$ bridge selects the Klein quartic | **refuted** (verified by exact computation), and not narrowly: the $S_4$-invariant quartics form a pencil, so *infinitely many* pairwise non-isomorphic genus-3 curves admit $S_4$ (Fermat is the member $t = 0$ of the pencil, $t$ being the pencil parameter, not a partition). The datum has essentially no separating power | [colour from $G_2$](#prop:color-su3-from-g2) |
@@ -56,7 +56,7 @@ Gell-Mann--Nishijima relation.
    single-fibre tower has $\dim V = 2$ (the standard single-fibre
    construction; the :refterm[Descartes condition]{#archimedean-condition} $\chi(\mathcal{A}) = -6$ is
    compatible with but does not uniquely force $N = 2$).  That $N = 2$
-   *cannot* host the decomposition is now proved
+   *cannot* host the decomposition is proved
    (the alternating channel
    $\binom{N}{3}$ vanishes iff $N < 3$, and the decuplet dimension forces
    $N = 3$) --- so the obstruction is settled and only the construction is
@@ -73,16 +73,14 @@ Gell-Mann--Nishijima relation.
    $\mathbf{3} \not\cong \bar{\mathbf{3}}$ (see the ledger).  Whether it yields *flavour*
    $\mathrm{SU}(3)_{\mathrm{f}}$ is untested.
 
-   **What such a construction must supply is now a theorem, and it is one
+   **What such a construction must supply is a theorem, and it is one
    property rather than a list.**  Putting the two halves
    together: a three-dimensional object
-   passing the gate must contain a complex-type irrep
-, and a category all of whose irreps
+   passing the gate must contain a complex-type irrep, and a category all of whose irreps
    are self-dual contains none — which is precisely the single-fibre case,
    since every $\mathrm{SU}(2)$ irrep is self-dual.  So *the property a
    groupoid construction must exhibit is exactly the property one fibre
-   lacks*: **non-self-duality**.  This yields a screening test
-: a candidate whose three-dimensional
+   lacks*: **non-self-duality**.  This yields a screening test: a candidate whose three-dimensional
    object is isomorphic to its own dual is dead, and can be discarded
    before its $\mathrm{Sym}^2$ decomposition is computed.  It does not
    construct anything — Route A stays open — but it replaces "more
@@ -107,22 +105,20 @@ Gell-Mann--Nishijima relation.
    three-dimensional object.  The gate-and-trichotomy argument bounds any
    **candidate**: it says which property a candidate must have, and so
    yields a test that can be applied to an object nobody has built yet.
-   The negative is now over-determined; the screen is what is additive.
+   The negative is over-determined; the screen is what is additive.
 
-   *That the search is confined to the groupoid level is now a theorem,
-   not an extrapolation.*  The parity criterion
- decides the $\mathrm{Sym}^2$ gate for a single
+   *That the search is confined to the groupoid level is a theorem,
+   not an extrapolation.*  The parity criterion decides the $\mathrm{Sym}^2$ gate for a single
    **irreducible** summand, and a three-dimensional $W$ need not be
    irreducible --- $W = V_{1/2} \oplus V_0$ has dimension $3$, sits in the
    tensor category generated by the fibre, and is not an irrep, so that
-   criterion does not reach it.  The multiplicity form
- closes the case: counting
+   criterion does not reach it.  The multiplicity form closes the case: counting
    singlets by Frobenius--Schur type, a passing $W$ must be a sum of
    pairwise *distinct* even-dimensional irreps, hence $\dim W$ is even.
    Since $3$ is odd, **no** three-dimensional object of the single-fibre
    category passes the gate, reducible or not.  Any $N = 3$ must therefore
    come from genuinely multi-fibre structure --- which is what the route
-   above asserts, now with a proved invariant behind it (a structural
+   above asserts, with a proved invariant behind it (a structural
    exclusion, the invariant being the Frobenius--Schur indicator
    $(-1)^{2j}$).  Even dimension is *necessary, not sufficient*:
    $V_{1/2}^{\oplus 2}$ has dimension $4$ and fails the gate too, so the
@@ -132,7 +128,7 @@ Gell-Mann--Nishijima relation.
    $G_2 = \mathrm{Aut}(\mathbb{O})$, which is precisely why the parity
    exclusion leaves it standing.
 
-   The mechanism behind that escape is now proved rather than asserted, and
+   The mechanism behind that escape is proved, and
    it is worth stating because it bounds how far the exclusion reaches.
    The parity argument runs through self-duality: every $\mathrm{SU}(2)$
    irrep satisfies $V^* \cong V$, so the cross terms $V_i \otimes V_j$
@@ -160,8 +156,7 @@ Gell-Mann--Nishijima relation.
    V_{1/2} \oplus V_{1/2}$ has dimensions $21 + 3 + 3$, and under a fibre
    functor of any dimension the spin-$0$ summand the decomposition
    $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$
-   requires is absent from $V^{\otimes 3}$ by parity
-.  Dimension is a
+   requires is absent from $V^{\otimes 3}$ by parity.  Dimension is a
    property of the fibre functor; the multiplet structure is a property of
    the category.  This closes the single-fibre reading of Route A --- the
    question *does the category admit inequivalent fibre functors?* is
@@ -206,11 +201,10 @@ Gell-Mann--Nishijima relation.
    A parameter-free repair using the *canonical* ribbon twist
    ($Q = c(\lambda)/3$, $c$ the content sum) was tested and fails: at
    $n = 3$ it gives the integer charges $\{+1,0,-1\}$, and no
-   $n \le 8$ yields both quark charges
-; a route-specific negative for
+   $n \le 8$ yields both quark charges; a route-specific negative for
    that reading only.
    Whether the twist multisets are forced by the categorical braid
-   words stays open, but it is no longer a route to $Y$.
+   words stays open, but it is not a route to $Y$.
    In the split-bundle framing $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$)
    of the Standard Model appendix and
    [the flavour-charges remark](#rem:flavor-charge-assignments),
@@ -255,7 +249,7 @@ Gell-Mann--Nishijima relation.
    objects** and establishes only that those two differ, not that one
    construction cannot supply both roles. (The $T_1$ comparison is in
    [the Schur--Weyl proposition](#prop:schur-weyl-eightfold), where it
-   is now stated as a proved pass: the octonionic triple is complex type.)
+   is stated as a proved pass: the octonionic triple is complex type.)
 
    The failure is structural, not a repairable gap in the inference.
    It is proved that
@@ -365,7 +359,7 @@ Gell-Mann--Nishijima relation.
    determine the Young symmetriser.  Compatibility with it is what the
    chapter currently establishes.
 
-   **The step between the inputs and the conclusion is now proved.**  If the
+   **The step between the inputs and the conclusion is proved.**  If the
    three-quark wavefunction $\chi(c)\,\varphi(r)$ is alternating under
    simultaneous permutation (Fermi statistics) and the colour factor $\chi$ is
    a nonzero colour singlet, then $\varphi$ is symmetric;
@@ -427,5 +421,5 @@ Gell-Mann--Nishijima relation.
    and the colour singlet at $z_3$.  An exact check at $q = 3/2$ confirms all three for
    $n \le 4$.
    *Open:* an object inside the :refterm[aether]{#aether} carrying this $\mathfrak{gl}_3$ braiding datum, which is
-   what constructing the rank-$3$ object $W_3$ at the $r = 3$ level now
+   what constructing the rank-$3$ object $W_3$ at the $r = 3$ level
    means.

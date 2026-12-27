@@ -12,7 +12,7 @@
   ],
   "label": "rem:bring-systole-torus-skein",
   "kind": "remark",
-  "title": "The skein algebra of Bring's systole torus and the equatorial Podleś sphere",
+  "title": "The skein algebra of Bring's systole torus",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface"
   ],

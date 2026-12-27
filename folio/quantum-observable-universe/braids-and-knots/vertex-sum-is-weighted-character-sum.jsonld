@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-vertex-sum-is-weighted-character-sum"
@@ -29,7 +30,7 @@
     "character",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.partition_unification_H3_sl3_twentyseven_state",
+  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters",
   "text": "vertex-sum-is-weighted-character-sum.md",
   "provenance": "authored"
 }

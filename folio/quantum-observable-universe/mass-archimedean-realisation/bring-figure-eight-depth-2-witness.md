@@ -14,10 +14,9 @@ $$
   2\,\mathrm{Cl}_2\!\left(\tfrac{\pi}{3}\right).
 $$
 
-**canonical witness (50-digit precision)**
+**Witness (50-digit precision)**
 
-Computed via `exact algebraic structures.polylog` at `mp.dps = 50` (formalism
-the canonical formalism):
+Computed at 50-digit working precision:
 
 $$
   2\,\mathrm{Cl}_2(\pi/3)

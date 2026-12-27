@@ -4,7 +4,7 @@ magic-number feature the transition creates or breaks, and the
 resulting residual. Rows are ordered by mass number $A$.
 
 Column legend: **Magic feature** is how the transition acts on the
-closed-shell counts $\mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}$ —
+closed-shell counts $\mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}$:
 creating, breaking, or leaving intact a closure. **Residual** is the
 fractional discrepancy $(Q_{\mathrm{pred}} - Q_{\mathrm{exp}})/Q_{\mathrm{exp}}$
 between the full algorithm (bare chain, shell correction and weak vertex,

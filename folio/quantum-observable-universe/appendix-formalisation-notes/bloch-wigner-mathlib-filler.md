@@ -16,4 +16,4 @@ The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Eve
 
 See [Table 3](#tbl:bloch-wigner-mathlib-filler-table3-data) for remaining blocked components.
 
-This filler assigns every Bloch-Wigner value in the $\alpha_{\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization.
+This filler assigns every Bloch-Wigner value in the $\alpha_{\text{EM}}$ chain an explicit Lean carrier. Each level of the hierarchy $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ has a Lean carrier. The substantive theorems relating the levels are not yet formalised.

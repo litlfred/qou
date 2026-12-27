@@ -12,6 +12,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.QStep
 
 /-!
 # Complete Specht Hook-Length Exclusion of `90` and `[9]_q [10]_q` Across `λ ⊢ 9` and `λ ⊢ 10`
@@ -59,6 +60,8 @@ balanced quantum dimension of any single irreducible Specht module `S_q^λ` of `
 set_option autoImplicit false
 
 namespace QOU.StandardModel.AlphaEmSpechtHookExclusion90
+
+open QStep (qIntSym)
 
 open Finset
 
@@ -318,8 +321,7 @@ theorem qPow_mul_qInvPow {R : Type*} [CommRing R] (q : Rˣ) {N k : ℕ} (hk : k 
     _ = (q : R) ^ (N - k) := by rw [hqu, mul_one]
 
 /-- Division-free balanced quantum integer `[k]_q = ∑_{j < k} q^{k - 1 - j} (q⁻¹)^j` over `[CommRing R]`. -/
-def qIntBalU {R : Type*} [CommRing R] (q : Rˣ) (k : ℕ) : R :=
-  ∑ j ∈ range k, (q : R) ^ (k - 1 - j) * (↑q⁻¹ : R) ^ j
+abbrev qIntBalU {R : Type*} [CommRing R] (q : Rˣ) (k : ℕ) : R := qIntSym (q : R) (↑q⁻¹ : R) k
 
 /-- Division-free balanced quantum factorial `[n]_q! = ∏_{k=1}^n [k]_q` over `[CommRing R]`. -/
 def qFactBalU {R : Type*} [CommRing R] (q : Rˣ) : ℕ → R
@@ -336,7 +338,7 @@ def qBigonTenU {R : Type*} [CommRing R] (q : Rˣ) : R :=
 
 @[simp] theorem qIntBalU_at_one {R : Type*} [CommRing R] (k : ℕ) :
     qIntBalU (1 : Rˣ) k = (k : R) := by
-  simp [qIntBalU]
+  simp [qIntBalU, qIntSym]
 
 @[simp] theorem qFactBalU_at_one {R : Type*} [CommRing R] (n : ℕ) :
     qFactBalU (1 : Rˣ) n = (Nat.factorial n : R) := by
@@ -358,11 +360,11 @@ theorem qHookProdU_at_one {R : Type*} [CommRing R] (lam : List ℕ) :
 theorem qPow_mul_qIntBalU {R : Type*} [CommRing R] (q : Rˣ) {N n : ℕ} (hn : n - 1 ≤ N) :
     (q : R) ^ N * qIntBalU q n = ∑ j ∈ range n, (q : R) ^ (N + n - 1 - 2 * j) := by
   unfold qIntBalU
-  rw [mul_sum]
+  rw [← QStep.qIntSym_swap, qIntSym, mul_sum]
   refine sum_congr rfl fun j hj => ?_
   have hlt : j < n := mem_range.mp hj
   have hjN : j ≤ N := by omega
-  calc (q : R) ^ N * ((q : R) ^ (n - 1 - j) * (↑q⁻¹ : R) ^ j)
+  calc (q : R) ^ N * ((↑q⁻¹ : R) ^ j * (q : R) ^ (n - 1 - j))
       = (q : R) ^ (n - 1 - j) * ((q : R) ^ N * (↑q⁻¹ : R) ^ j) := by ring
     _ = (q : R) ^ (n - 1 - j) * (q : R) ^ (N - j) := by rw [qPow_mul_qInvPow q hjN]
     _ = (q : R) ^ ((n - 1 - j) + (N - j)) := (pow_add _ _ _).symm
@@ -417,9 +419,9 @@ theorem specht_six_four_cleared_qhook_defect {R : Type*} [CommRing R] (q : Rˣ) 
         qIntBalU q 4 ^ 2 * qIntBalU q 3 * qIntBalU q 2) *
         (((q : R) ^ 4 + (↑q⁻¹ : R) ^ 4) - ((q : R) + (↑q⁻¹ : R))) := by
   rw [(qHookProdU_six_four_eq_conj q).2]
-  have h1 : qIntBalU q 1 = 1 := by simp [qIntBalU]
+  have h1 : qIntBalU q 1 = 1 := by simp [qIntBalU, qIntSym]
   have h2 : qIntBalU q 2 = (q : R) + (↑q⁻¹ : R) := by
-    simp only [qIntBalU, sum_range_succ, sum_range_zero]; ring
+    simp only [qIntBalU, qIntSym, sum_range_succ, sum_range_zero]; ring
   have h8 : qIntBalU q 8 = qIntBalU q 4 * ((q : R) ^ 4 + (↑q⁻¹ : R) ^ 4) := by
     apply eq_of_qPow_mul_eq q 7
     rw [qPow_mul_qIntBalU q (by omega)]
@@ -445,7 +447,7 @@ private lemma qIntBalU_pos_ordered
     have hmul : (q : S) * (↑q⁻¹ : S) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le hle
     rw [Units.mul_inv] at hmul
     linarith
-  unfold qIntBalU
+  unfold qIntBalU qIntSym
   apply Finset.sum_pos
   · intro j _
     positivity

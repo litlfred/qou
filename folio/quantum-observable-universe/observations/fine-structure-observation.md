@@ -29,9 +29,9 @@ $$
   = q\,[9]_q\,[10]_q + \frac{2}{3\pi} + \alpha H (1 - h^2 \alpha) + \Delta_2 .
 $$
 
-Since $\alpha$ stands on both sides, this is solved as a fixed point rather than evaluated as a series. The result is $137.035999127$, a residual of $+0.313$ parts per billion — roughly $2.1$ times the CODATA uncertainty, and about $13{,}600$ times closer than the additive form quoted above.
+Since $\alpha$ stands on both sides, this is solved as a fixed point rather than evaluated as a series. The result is $137.035999127$, a residual of $+0.313$ parts per billion, roughly $2.1$ times the CODATA uncertainty, and about $13{,}600$ times closer than the additive form quoted above.
 
-What remains genuinely open is $\Delta_2$, the archimedean two-loop term: a weight-three, $\zeta(3)$-type Bloch-group normalisation in $B_3(\mathbb{C})$ over the ideal hyperbolic tetrahedra of Bring's surface ([α_EM derivation open problems](#rem:alpha-em-derivation-open-problems)). It is distinct from the weight-one $-h^2H\alpha^2$ term already carried in the form. The whole chain is also conditional on three unproved classes, so none of this is a closed derivation; what has changed is only that the self-energy coefficient itself is no longer among the missing pieces.
+What remains open is $\Delta_2$, the archimedean two-loop term: a weight-three, $\zeta(3)$-type Bloch-group normalisation in $B_3(\mathbb{C})$ over the ideal hyperbolic tetrahedra of Bring's surface ([α_EM derivation open problems](#rem:alpha-em-derivation-open-problems)). It is distinct from the weight-one $-h^2H\alpha^2$ term already carried in the form. The whole chain is also conditional on three unproved classes, so none of this is a closed derivation; the self-energy coefficient itself is not among the missing pieces.
 
 **Numerical comparison.**
 See [Table 1](#tbl:fine-structure-observation-table1-data).
@@ -45,7 +45,7 @@ $$
 
 The inversion must be run on the full form above; inverting the additive form alone returns $1.11023$, which is $226\;\mathrm{ppm}$ away and reflects the missing self-energy term rather than any property of the aether.
 
-Against the aether deformation parameter $q_0 = 1.109978582751\ldots$ pinned on the :refterm[proton]{#categorical-proton} ratio, $q_\alpha$ sits $0.245$ parts per billion away; against the muon pin it sits $11.8$ ppb away. The electromagnetic sector therefore agrees with the proton anchor to sub-ppb and identifies the muon as the outlier, which is the same muon–proton aether tension that appears in the mass sector, seen here in a third independent observable ([half-life as $q$-probe](#rem:half-life-as-q-probe)). The agreement is a genuine cross-check rather than a fit: no coefficient was adjusted, only $q$ solved for.
+Against the aether deformation parameter $q_0 = 1.109978582751\ldots$ pinned on the :refterm[proton]{#categorical-proton} ratio, $q_\alpha$ sits $0.245$ parts per billion away; against the muon pin it sits $11.8$ ppb away. The electromagnetic sector therefore agrees with the proton anchor to sub-ppb and identifies the muon as the outlier, which is the same muon–proton aether tension that appears in the mass sector, seen here in a third independent observable ([half-life as $q$-probe](#rem:half-life-as-q-probe)). The agreement is a cross-check rather than a fit: no coefficient was adjusted, only $q$ solved for.
 
 **Sensitivity.**
 The coupling depends steeply on $q$:
@@ -62,4 +62,4 @@ At $q = q_0$, this derivative is approximately $-20$. A $1\%$ shift in $q$ drive
 **Comparison.**
 See [Table 2](#tbl:fine-structure-observation-table2-data).
 
-The aether deformation parameter $q_0$ is overdetermined: the electromagnetic coupling, the mass ratios and the decay rates each determine it independently. They do not converge on an identical value, and the residual spread is informative rather than noise. The electromagnetic and proton-mass determinations agree to sub-ppb, while the muon ratio sits some $11.5$ ppb away — a discrepancy far larger than either determination's own precision, and the reason the experimental pin is taken on the proton.
+The aether deformation parameter $q_0$ is overdetermined: the electromagnetic coupling, the mass ratios and the decay rates each determine it independently. They do not converge on an identical value, and the residual spread is informative rather than noise. The electromagnetic and proton-mass determinations agree to sub-ppb, while the muon ratio sits some $11.5$ ppb away, a discrepancy far larger than either determination's own precision, and the reason the experimental pin is taken on the proton.

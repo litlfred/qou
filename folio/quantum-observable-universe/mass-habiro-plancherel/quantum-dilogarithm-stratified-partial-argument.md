@@ -44,14 +44,10 @@ top of the depth range. The pairing $Z^{(k)} \times Z^{(k)} \to R$ is
 non-degenerate on each stratum separately — each stratum is **self**-dual,
 and there is no Poincaré-type pairing across distinct strata.
 
-*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* By
-[cor: quantum dilogarithm](#conj:quantum-dilogarithm), the level-$i$
-torsion-volume contribution to the mass is
-$\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) = \Phi_q(z_i)$. Since the
-mass functional is centre-valued by
-[categorical mass = Markov trace](#prop:categorical-mass-markov), the
-$\Phi_q(z_i)$-action on $Z(A)$ via the Markov pairing factors through
-$Z(A)$. Decomposing along the depth grading,
+*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* Take
+the scalar $\Phi_q(z_i)$, acting on $Z(A)$ by multiplication. It is not a
+transient trace ([proposition](#prop:transient-trace-not-dilogarithm)).
+Decomposing along the depth grading,
 
 $$
   \Phi_q(z_i) \cdot \mathrm{id}_{Z(A)}

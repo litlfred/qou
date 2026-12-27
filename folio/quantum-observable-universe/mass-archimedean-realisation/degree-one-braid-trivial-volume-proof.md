@@ -18,11 +18,11 @@ A set that meets every orbit is at least as large as a set that is disjoint from
 
 **The support words.** The word $\mathbf{1}$ closes to $U_n$ by definition. For one crossing, the braid relation gives $(\sigma_i\sigma_{i+1})\,\sigma_i\,(\sigma_i\sigma_{i+1})^{-1} = \sigma_{i+1}$, so $\sigma_i^{\pm 1}$ is conjugate to $\sigma_{n-1}^{\pm 1}$. That word is a stabilisation of the trivial braid on $n - 1$ strands, so its closure is $U_{n-1}$. The photon's vertex word $\sigma_0\sigma_1^{-1}$ uses each generator once, so its closure is the unknot.
 
-**Scope.** The lemma establishes only the *archimedean shadow* — the
+**Scope.** The lemma establishes only the *archimedean shadow*: the
 real-valued volume image. It does **not** identify $\gamma$ with the
 gauge boson of any physical theory; that identification is interpretive
 and is discussed in [breit-wheeler-vertex](#rem:breit-wheeler-vertex)
-and the photon-energy section of the manuscript.
+and the photon-energy section of this paper.
 
 **Exclusion.** Every braid word in the support of a degree-one element has
 volume $0$, so a degree-one element cannot reach a hyperbolic closure through any

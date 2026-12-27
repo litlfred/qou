@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
     "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
     "papers/quantum-observable-universe/blocks/prop-categorical-coordinate-ring",
-    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-obstruction"
   ],
   "tags": [
     "existence",

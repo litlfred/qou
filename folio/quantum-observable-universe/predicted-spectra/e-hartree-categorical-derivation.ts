@@ -38,7 +38,7 @@ export default conjecture({
   uses: ["prop:curvature-rank-no-gb-stratification", 
     "prop:em-coupling-projection",
     "prop:alpha-em-shift-multiplicative-chain",
-    "conj:h2-lp-dual-binding",
+    "prop:h2-lp-dual-binding",
     "rem:ilp-covalent-bond",
     "prop:lp-dual-stability",
     "prop:spectral-sequence-collapse",

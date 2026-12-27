@@ -521,7 +521,6 @@ export default chapter({
         "parity-regime-selection",
         "parity-regime-selection-proof",
         "parity-regime-dispatch",
-        "positron-correction",
         "quasi-spin-seniority-energy",
         "quasi-spin-seniority-energy-proof",
         "quasi-spin-pairing-gap",
@@ -584,9 +583,6 @@ export default chapter({
       label: "sec:frobenius-positivity-seniority-qalpha",
       blocks: [
         "frobenius-positivity-seniority-qalpha-intro",
-        "tritium-qvalue-symbolic",
-        "tritium-qvalue-symbolic-proof",
-        "tritium-qvalue-evaluation",
         "frobenius-positivity-filter",
         "frobenius-positivity-filter-proof",
         "frobenius-positivity-filter-context",

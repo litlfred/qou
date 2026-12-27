@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-charge-lengths",
+  "kind": "proposition",
+  "title": "The lengths of weak isospin and hypercharge on the five strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "hypercharge",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringAreaWeakAngle.weak_charge_lengths",
+  "text": "weak-charge-lengths.md",
+  "provenance": "authored"
+}

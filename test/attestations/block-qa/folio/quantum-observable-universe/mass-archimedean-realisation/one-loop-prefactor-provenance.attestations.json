@@ -235,6 +235,22 @@
         "reviewed_at": "2026-12-14T17:04:23.842Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "69094d703cbc",
+          "ts": "7b752c9ddef4",
+          "lean": "0542363fa777",
+          "lean_statement": "49e2def637f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "458fd12a24e92523706b04859b6266981576a849",
+        "notes": "Re-read after the edit of 2026-12-27, which only says that the two saddle formulas of item 3 are hypotheses. Items 1-4 are the four conjuncts of OneLoopPrefactorInvariance.one_loop_prefactor_provenance, and item 3 has the same hypotheses there."
       }
     ]
   }

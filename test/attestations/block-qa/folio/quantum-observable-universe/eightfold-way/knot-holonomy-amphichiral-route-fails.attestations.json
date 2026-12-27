@@ -22,6 +22,20 @@
         "reviewed_at": "2026-12-26T13:09:48.481442Z",
         "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
         "evidence": "Remark claims only classical facts. Checked 4_1 myself (sympy): with w=a^-1 b a b^-1, rho(w)rho(a)-rho(b)rho(w) has entries w^2+w+1 and w(w^2+w+1), so the relation holds iff w^2+w+1=0; rho(ab)=[[1-w,1],[-w,1]], tr=2-w non-real, so conj(rho) not iso rho; trace field Q(sqrt-3). Mirror/Mostow paragraph gives conj(rho_K) ~ rho_K o h_*, correct. riley1972 cited (PLMS 24(2) 217-242)."
+      },
+      {
+        "field_hash": {
+          "md": "4b490636b71a",
+          "ts": "57458001e1bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2187845384841b06c1cfcb2a8595dc4942e99304",
+        "evidence": "Only the closing sentence was rephrased: representations in SL(2,C) are self-dual, so amphichirality adds nothing to the holonomy proposition. The computation for the figure-eight knot is unchanged. Read in full."
       }
     ]
   }
