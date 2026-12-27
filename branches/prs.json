@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:14:41Z",
- "generatedBy": "preview-index.yml run 52157742553",
+ "generatedAt": "2026-12-27T19:18:19Z",
+ "generatedBy": "preview-index.yml run 52158436848",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -45,15 +45,75 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3db9e00ce72b4da69dcc09cf268b0d33859b5f6a",
+   "head": "48e27e86f418d662d461104f0fa7fe8d488411f2",
    "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T19:13:19Z",
+   "updatedAt": "2026-12-27T19:17:13Z",
    "createdAt": "2026-12-27T14:31:43Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
+  },
+  {
+   "number": 20959,
+   "title": "Binding colour-vs-charge probes at canonical precision",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "052d2e2acdc6a11d51339e06216d99f350c7bd3a",
+   "branch": "claude/ad4t-probe-precision-fix-2026-12-27",
+   "updatedAt": "2026-12-27T19:16:50Z",
+   "createdAt": "2026-12-27T18:56:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   }
+  },
+  {
+   "number": 20969,
+   "title": "witness(qou-ad4t): refresh five top-level witnesses whose moves are traced",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ef6d4cd629e3795e412fea7dc6d088a19baade9e",
+   "branch": "claude/ad4t-top-level-refresh-2026-12-27",
+   "updatedAt": "2026-12-27T19:16:49Z",
+   "createdAt": "2026-12-27T19:16:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20957,
+   "title": "Refresh six value-moving probe witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d05fd160b7251eaf70de0c271195782e0b0d0723",
+   "branch": "claude/ad4t-probe-witness-refresh-2026-12-27",
+   "updatedAt": "2026-12-27T19:16:49Z",
+   "createdAt": "2026-12-27T18:54:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   }
+  },
+  {
+   "number": 20967,
+   "title": "Prove that the three quotients of braids by Markov moves are the links in \u211d\u00b3",
+   "stage": "draft",
+   "labels": [],
+   "head": "de95f689d594be3ff80619a81b2db5793b76ac86",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-27T19:14:38Z",
+   "createdAt": "2026-12-27T19:14:36Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 20966,
@@ -293,21 +353,6 @@
    }
   },
   {
-   "number": 20959,
-   "title": "Binding colour-vs-charge probes at canonical precision",
-   "stage": "ready",
-   "labels": [],
-   "head": "052d2e2acdc6a11d51339e06216d99f350c7bd3a",
-   "branch": "claude/ad4t-probe-precision-fix-2026-12-27",
-   "updatedAt": "2026-12-27T18:56:23Z",
-   "createdAt": "2026-12-27T18:56:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
-  },
-  {
    "number": 20886,
    "title": "The curl of a crossing is the twist: pivotal structures are balancing twists",
    "stage": "draft",
@@ -336,21 +381,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 20957,
-   "title": "Refresh six value-moving probe witnesses",
-   "stage": "ready",
-   "labels": [],
-   "head": "d05fd160b7251eaf70de0c271195782e0b0d0723",
-   "branch": "claude/ad4t-probe-witness-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T18:54:30Z",
-   "createdAt": "2026-12-27T18:54:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
   },
   {
    "number": 20955,
