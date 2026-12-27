@@ -504,35 +504,6 @@
         "evidence": "Full-block read in context (agent:q15): prose parses aloud; no stalling noun chains."
       }
     ],
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "611ba2af5cbd",
-          "ts": "9852bb9044a3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "7f2be270a6544298563d38db83196a33f3deccf8",
-        "evidence": "Lean descentProjection_split and obstruction_class_unique compiled with standard axioms (propext, Classical.choice, Quot.sound); the items of the two pages match their conjuncts."
-      },
-      {
-        "field_hash": {
-          "md": "344f305368c3",
-          "ts": "9852bb9044a3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "647388a345ade18f5277e4d28ecf4507e3803984",
-        "evidence": "Read against obstructionClass_wellDefined: item 1 is the first conjunct (existence and uniqueness of the cocycle of a gluing), item 2 the second (equal classes in the colimit over covers for any two covers, local lifts and gluings). Proof compared step by step with exists_represents, rel_of_represents, exists_pull and cechClass_eq."
-      }
-    ]
+    "proof-narrative-lean-equiv": []
   }
 }

@@ -137,7 +137,7 @@
           "version": "v1"
         },
         "reviewed_tree": "7f2be270a6544298563d38db83196a33f3deccf8",
-        "evidence": "Lean descentProjection_split and obstruction_class_unique compiled with standard axioms (propext, Classical.choice, Quot.sound); the items of the two pages match their conjuncts."
+        "evidence": "Lean descentProjection_split compiled with standard axioms (propext, Classical.choice, Quot.sound); the items of the page match its conjuncts."
       }
     ],
     "proof-statement-integrity": [

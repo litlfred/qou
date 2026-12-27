@@ -212,38 +212,6 @@
         "reviewed_at": "2026-12-08T00:06:06.134Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md/-proof.md; Lean QuantumCharClasses.defect_cohomologous (sibling, exit 0 sorry-free): beta = xi' xi^-1 kernel-valued and defect' = (delta beta) * defect, the displayed identity of the proof; refinement-independence is cited (yekutieli2010) and disclosed. Correct. Note: .ts caveat 2026-11-29 (about QuantumCharClasses.unique) is stale."
-      },
-      {
-        "field_hash": {
-          "md": "442a2fb8c9db",
-          "ts": "61db062412e7",
-          "lean": "0bbbba8068c7",
-          "lean_statement": "311d7e326fa0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "7f2be270a6544298563d38db83196a33f3deccf8",
-        "evidence": "Lean descentProjection_split and obstruction_class_unique compiled with standard axioms (propext, Classical.choice, Quot.sound); the items of the two pages match their conjuncts."
-      },
-      {
-        "field_hash": {
-          "md": "847fa979a01e",
-          "ts": "a384f1c987cc",
-          "lean": "0bbbba8068c7",
-          "lean_statement": "311d7e326fa0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-6",
-          "version": "v1"
-        },
-        "reviewed_tree": "647388a345ade18f5277e4d28ecf4507e3803984",
-        "evidence": "Read against obstructionClass_wellDefined: item 1 is the first conjunct (existence and uniqueness of the cocycle of a gluing), item 2 the second (equal classes in the colimit over covers for any two covers, local lifts and gluings). Proof compared step by step with exists_represents, rel_of_represents, exists_pull and cechClass_eq."
       }
     ],
     "proof-rater-strategy-clarity": [
