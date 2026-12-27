@@ -2,7 +2,7 @@ The depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth cor
 
 Let $F$ be a number field with $r_1$ real embeddings and $r_2$ pairs of complex embeddings. By [Borel's rank theorem](#thm:borel-rank-theorem), for $n \geq 2$ the space $K_{2n-1}(F) \otimes \mathbb{Q}$ has dimension $r_2$ if $n$ is even and $r_1 + r_2$ if $n$ is odd. The indecomposable part $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, the quotient by the products of classes of lower positive degree, has the same dimension.
 
-Each Bring-embeddable knot $K$ has a shape parameter $z_K \in \overline{\mathbb{Q}}^\times$ generating a number field $F_K = \mathbb{Q}(z_K)$. For the Bring-natural fields:
+Each hyperbolic Bring-embeddable knot $K$ has a shape parameter $z_K \in \overline{\mathbb{Q}}^\times$ generating a number field $F_K = \mathbb{Q}(z_K)$. For the Bring-natural fields:
 
 1. $\mathbb{Q}(\zeta_6) = \mathbb{Q}(\sqrt{-3})$ and $\mathbb{Q}(i)$ have signature $(r_1, r_2) = (0, 1)$, so $\dim K_3^{\mathrm{ind}} \otimes \mathbb{Q} = \dim K_5^{\mathrm{ind}} \otimes \mathbb{Q} = 1$.
 2. $\mathbb{Q}(\zeta_5)$ has signature $(0, 2)$, so $\dim K_3^{\mathrm{ind}} \otimes \mathbb{Q} = \dim K_5^{\mathrm{ind}} \otimes \mathbb{Q} = 2$.
