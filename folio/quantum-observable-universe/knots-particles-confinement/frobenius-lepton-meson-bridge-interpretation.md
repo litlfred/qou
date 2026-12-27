@@ -1,4 +1,4 @@
-The underlying branching rule $V_{(2,1)} \downarrow V_{(2)} \oplus V_{(1,1)}$ is standard representation theory. The mathematical novelty lies in applying it topologically: mapping the physical entanglement of lepton channels directly to the mass-carrying partition of the :refterm[meson]{#categorical-meson} sector.
+The branching rule $V_{(2,1)} \downarrow V_{(2)} \oplus V_{(1,1)}$ is standard representation theory. The reading here applies it to particles: the lepton channels are matched to the mass-carrying partition of the :refterm[meson]{#categorical-meson} sector.
 
 In this reading the meson sector's sole mass-carrying partition is this entangled lepton spectrum. When $b = 0$, the meson reverts to two independent leptons; when $b \ne 0$, the channels mix, producing Hopf link binding. The branching then supports three readings:
 

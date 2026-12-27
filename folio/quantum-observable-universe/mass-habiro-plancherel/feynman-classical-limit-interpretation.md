@@ -1,4 +1,4 @@
-The :refterm[classical limit]{#classical-limit-functor} reveals how the QOU categorical trace degenerates to the standard quantum-mechanical formalism.
+The :refterm[classical limit]{#classical-limit-functor} shows how the QOU categorical trace degenerates to the standard quantum-mechanical formalism.
 
 **The Hecke degeneration.**
 At $q = 1$, the minimal polynomial of the braiding drops from a quadratic with distinct roots $q \neq -q^{-1}$ to a quadratic with roots $\pm 1$. The eigenspaces $S^2 V$ and $\Lambda^2 V$ merge into the $+1$ and $-1$ eigenspaces of the symmetric group transposition. The Hecke algebra $H_n(R, q)$ becomes $k[S_n]$.

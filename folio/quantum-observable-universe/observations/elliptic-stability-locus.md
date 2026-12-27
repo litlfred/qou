@@ -1,4 +1,4 @@
-The stability curve and the color fibration of :refterm[Bring's surface]{#brings-surface} share the same algebraic origin. The conjecture is that the nuclear degeneracy locus — the curve in the $(p, A)$-plane where adjacent nuclei have equal energy — forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
+The stability curve and the color fibration of :refterm[Bring's surface]{#brings-surface} share the same algebraic origin. The conjecture is that the nuclear degeneracy locus (the curve in the $(p, A)$-plane where adjacent nuclei have equal energy) forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
 
 **The two cubics.**
 
@@ -131,7 +131,7 @@ $$
   \qquad A = Z + N = t^3.
 $$
 
-This curve is rational: $p = t^3/(2 + ct^2)$. For each mass number $A \in \mathbb{N}$, the stable proton number $p$ serves as the exact integer minimiser of the convex quadratic $E(p, A)$ ([integer stability](#prop:integer-stability)). There is no approximation — the integer minimiser of a convex quadratic is determined exactly.
+This curve is rational: $p = t^3/(2 + ct^2)$. For each mass number $A \in \mathbb{N}$, the stable proton number $p$ serves as the exact integer minimiser of the convex quadratic $E(p, A)$ ([integer stability](#prop:integer-stability)). There is no approximation: the integer minimiser of a convex quadratic is determined exactly.
 
 **Pairing lift to genus $1$ (open).**
 
