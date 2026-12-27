@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fixed-occupation-no-hopping</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fixed-occupation-no-hopping",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fixed-occupation-no-hopping",
+  "kind": "proposition",
+  "title": "If one site has a fixed number of nucleons, a hop to it has no component between such states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fixed-occupation-no-hopping"
+  ],
+  "tags": [
+    "bond-network",
+    "fermion",
+    "hopping",
+    "exchange"
+  ],
+  "leanRef": "qou:CAR.hop_compression",
+  "text": "fixed-occupation-no-hopping.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fixed-occupation-no-hopping/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fixed-occupation-no-hopping</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fixed-occupation-no-hopping</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fixed-occupation-no-hopping">en/quantum-observable-universe/#prop:fixed-occupation-no-hopping</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>If one site has a fixed number of nucleons, a hop to it has no component between such states.</strong> <em>Let <code class="language-math math-inline">V</code> be a set of sites and <code class="language-math math-inline">S</code> a finite set of spin–isospin labels. Let <code class="language-math math-inline">a_{xs}, c_{xs}</code> (<code class="language-math math-inline">x \in V</code>, <code class="language-math math-inline">s \in S</code>) be elements of a ring with the anticommutation relations</em></p>
+<pre><code class="language-math math-display">  a_ia_j = -a_ja_i, \qquad c_ic_j = -c_jc_i, \qquad a_ic_j = \delta_{ij} - c_ja_i .</code></pre>
+<p><em>Put <code class="language-math math-inline">n_x = \sum_s c_{xs}a_{xs}</code> and <code class="language-math math-inline">h_{xy} = \sum_s c_{xs}a_{ys}</code>. Let <code class="language-math math-inline">x \ne y</code> be sites.</em></p>
+<p><em>(a) Let <code class="language-math math-inline">P</code> be an element with <code class="language-math math-inline">n_xP = m P = P n_x</code> for an integer <code class="language-math math-inline">m</code>. Then for all labels</em></p>
+<pre><code class="language-math math-display">  P\,c_{xs}a_{yt}\,P = 0, \qquad 2\,P\,c_{xs}c_{xt}\,a_{yu}a_{yv}\,P = 0 .</code></pre>
+<p><em>(b) <code class="language-math math-inline">h_{xy}h_{yx} = n_x - K_{xy}</code> with <code class="language-math math-inline">K_{xy} = \sum_{s,t} c_{xs}a_{xt}\,c_{yt}a_{ys}</code>. If the ring element <code class="language-math math-inline">w</code> satisfies <code class="language-math math-inline">a_{xs}w = a_{ys}w = 0</code> for all <code class="language-math math-inline">s</code>, then</em></p>
+<pre><code class="language-math math-display">  K_{xy}\,c_{xu}c_{yv}\,w = c_{xv}c_{yu}\,w .</code></pre>
+<p>Here <code class="language-math math-inline">c_{xs}</code> creates a nucleon with label <code class="language-math math-inline">s</code> at the site <code class="language-math math-inline">x</code> and <code class="language-math math-inline">a_{xs}</code> removes it. The relations hold for the creation and annihilation operators of the exterior algebra, and there a projection <code class="language-math math-inline">P \ne 0</code> with one nucleon at <code class="language-math math-inline">x</code> and one at <code class="language-math math-inline">y</code> satisfies the hypothesis of (a) with <code class="language-math math-inline">m = 1</code>.</p>
+<p>A bond network that puts exactly one nucleon on each site is in this situation. By (a) an operator that moves one nucleon, or a pair, between two sites contributes nothing to first order: neither a kinetic energy nor, if <code class="language-math math-inline">2</code> can be cancelled, a pair-scattering term. In second order (b) leaves an exchange of the labels of the two sites. That nucleons occupy the sites one by one is a premise of the network, as in <a href="../../../../../en/quantum-observable-universe/#conj:site-packed-charge">the placement of the charge</a>. It is not proved here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fixed-occupation-no-hopping.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fixed-occupation-no-hopping.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fixed-occupation-no-hopping</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>If one site has a fixed number of nucleons, a hop to it has no component between such states</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-site-packed-charge</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fixed-occupation-no-hopping</dd>
+<dt>tags</dt><dd><ul><li>bond-network</li><li>fermion</li><li>hopping</li><li>exchange</li></ul></dd>
+<dt>leanRef</dt><dd>qou:CAR.hop_compression</dd>
+<dt>text</dt><dd>fixed-occupation-no-hopping.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

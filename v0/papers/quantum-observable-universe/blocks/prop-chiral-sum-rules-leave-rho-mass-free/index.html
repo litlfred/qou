@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:chiral-sum-rules-leave-rho-mass-free</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-sum-rules-leave-rho-mass-free",
+  "kind": "proposition",
+  "title": "The chiral sum rules leave the $\\rho$ mass free",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-vector-meson-nonet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chiral-sum-rules-leave-rho-mass-free"
+  ],
+  "cites": [
+    "references/weinberg1967-sum-rules",
+    "references/kawarabayashi-suzuki1966",
+    "references/riazuddin-fayyazuddin1966",
+    "references/golterman-peris2000"
+  ],
+  "tags": [
+    "eightfold-way",
+    "vector-mesons",
+    "mass-formula",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RhoMassUndetermined.rho_mass_not_function_of_decay_constant",
+  "text": "chiral-sum-rules-leave-rho-mass-free.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:chiral-sum-rules-leave-rho-mass-free</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:chiral-sum-rules-leave-rho-mass-free">en/quantum-observable-universe/#prop:chiral-sum-rules-leave-rho-mass-free</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.16</span> <strong>The chiral sum rules leave the <code class="language-math math-inline">\rho</code> mass free.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring. Write <code class="language-math math-inline">f, V, A, M, N, G \in R</code> for the squares <code class="language-math math-inline">f_\pi^2</code>, <code class="language-math math-inline">F_V^2</code>, <code class="language-math math-inline">F_A^2</code>, <code class="language-math math-inline">m_\rho^2</code>, <code class="language-math math-inline">m_{a_1}^2</code> and <code class="language-math math-inline">g_\rho^2</code>: the decay constants of the pion, the <code class="language-math math-inline">\rho</code> and the <code class="language-math math-inline">a_1</code>, the two masses, and the <code class="language-math math-inline">\rho</code> coupling. The</em> chiral relations <em>are the two Weinberg sum rules <span class="cite" data-keys="weinberg1967-sum-rules">[<a href="../../../../../en/folio-assistant-core/bibliography/references/weinberg1967-sum-rules/">Weinberg 1967</a>]</span>, the axial splitting, vector dominance, and the KSRF relation <span class="cite" data-keys="kawarabayashi-suzuki1966 riazuddin-fayyazuddin1966">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kawarabayashi-suzuki1966/">Kawarabayashi and Suzuki 1966</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/riazuddin-fayyazuddin1966/">Riazuddin and Fayyazuddin 1966</a>]</span>:</em></p>
+<pre><code class="language-math math-display">  V = A + f, \qquad M V = N A, \qquad N = 2M, \qquad G V = M, \qquad M = 2 G f .</code></pre>
+<ol>
+<li><em>For every <code class="language-math math-inline">f</code> and every <code class="language-math math-inline">G</code> in <code class="language-math math-inline">R</code>, the chiral relations hold with <code class="language-math math-inline">A = f</code>, <code class="language-math math-inline">V = 2f</code>, <code class="language-math math-inline">M = 2Gf</code> and <code class="language-math math-inline">N = 4Gf</code>.</em></li>
+<li><em>If <code class="language-math math-inline">R</code> is a strictly ordered commutative ring, no function <code class="language-math math-inline">\varphi \colon R \to R</code> satisfies <code class="language-math math-inline">M = \varphi(f)</code> for all solutions with <code class="language-math math-inline">f > 0</code> and <code class="language-math math-inline">G > 0</code>.</em></li>
+</ol>
+<p><em>Now let <code class="language-math math-inline">S, p \in R</code>, where <code class="language-math math-inline">S</code> is a common onset of the continuum in the two channels and <code class="language-math math-inline">p</code> stands for <code class="language-math math-inline">(4\pi)^2</code>. If <code class="language-math math-inline">V = 2f</code>, the first-moment condition <code class="language-math math-inline">2pV = 4S</code> gives <code class="language-math math-inline">4(S - pf) = 0</code>. Suppose the chiral relations hold with <code class="language-math math-inline">A = f</code> and <code class="language-math math-inline">S = pf</code>, and that for some <code class="language-math math-inline">Y \in R</code> the dimension-six moments of the two channels satisfy</em> <span class="cite" data-keys="golterman-peris2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/golterman-peris2000/">Golterman and Peris 2000</a>]</span></p>
+<pre><code class="language-math math-display">  6pVM^2 - 4S^3 = -28\,Y, \qquad 6pAN^2 - 4S^3 = 44\,Y .</code></pre>
+<ol start="3">
+<li><em>Then <code class="language-math math-inline">48\,S\,(25M^2 - 6S^2) = 0</code>.</em></li>
+<li><em>If moreover <code class="language-math math-inline">N = S</code>, that is <code class="language-math math-inline">m_{a_1} = 4\pi f_\pi</code>, then <code class="language-math math-inline">12\,S^3 = 0</code>.</em></li>
+</ol>
+<p>The chiral relations are external physics and enter as hypotheses. Items 1 and 2 say that together they fix the <code class="language-math math-inline">\rho</code> mass only in terms of its coupling: at a given pion decay constant one number, <code class="language-math math-inline">g_\rho</code>, is missing. Item 3 shows what a further premise can do. In an integral domain of characteristic zero with <code class="language-math math-inline">S \neq 0</code>, the moment conditions fix the ratio <code class="language-math math-inline">M^2/S^2 = 6/25</code>, and with it the squared coupling <code class="language-math math-inline">G = g_\rho^2</code> up to sign: <code class="language-math math-inline">50\,G^2 = 3p^2</code>. Item 4 shows that this premise and the relation <code class="language-math math-inline">m_{a_1} = 4\pi f_\pi</code> cannot both hold there, so at most one of them can supply the missing number. Neither is derived here, and neither is adopted.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-sum-rules-leave-rho-mass-free.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-sum-rules-leave-rho-mass-free.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:chiral-sum-rules-leave-rho-mass-free</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The chiral sum rules leave the $\rho$ mass free</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-vector-meson-nonet</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-chiral-sum-rules-leave-rho-mass-free</dd>
+<dt>cites</dt><dd><ul><li>references/weinberg1967-sum-rules</li><li>references/kawarabayashi-suzuki1966</li><li>references/riazuddin-fayyazuddin1966</li><li>references/golterman-peris2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>vector-mesons</li><li>mass-formula</li><li>exclusion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.RhoMassUndetermined.rho_mass_not_function_of_decay_constant</dd>
+<dt>text</dt><dd>chiral-sum-rules-leave-rho-mass-free.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

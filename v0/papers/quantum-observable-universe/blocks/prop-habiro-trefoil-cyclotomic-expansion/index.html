@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:habiro-trefoil-cyclotomic-expansion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:habiro-trefoil-cyclotomic-expansion",
+  "kind": "proposition",
+  "title": "The Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion"
+  ],
+  "cites": [
+    "references/rosso-jones1993",
+    "references/habiro2008"
+  ],
+  "tags": [
+    "habiro-ring",
+    "cyclotomic-expansion",
+    "coloured-jones",
+    "trefoil",
+    "creative-telescoping",
+    "q-difference-equation",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QCalculus.HabiroTrefoilUniversal.cleared",
+  "text": "habiro-trefoil-cyclotomic-expansion.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:habiro-trefoil-cyclotomic-expansion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:habiro-trefoil-cyclotomic-expansion">en/quantum-observable-universe/#prop:habiro-trefoil-cyclotomic-expansion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.10.88</span> <strong>The Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum.</strong> Let <code class="language-math math-inline">A</code> be a commutative ring, <code class="language-math math-inline">u \in A</code> a unit and <code class="language-math math-inline">N \ge 1</code>. Put <code class="language-math math-inline">n = N - 1</code>, <code class="language-math math-inline">v = u^2</code>, <code class="language-math math-inline">q = u^4</code> and <code class="language-math math-inline">T_j = (-1)^{n-j}\, u^{2j(j+1) - n(n+2)}</code> for <code class="language-math math-inline">0 \le j \le n</code>, and write <code class="language-math math-inline">(q^{1+N};q)_m</code>, <code class="language-math math-inline">(q^{1-N};q)_m</code> as in Proposition <a href="../../../../../en/quantum-observable-universe/#prop:habiro-coloured-jones-root-value">prop:habiro-coloured-jones-root-value</a>.</p>
+<ol>
+<li>In <code class="language-math math-inline">A</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  u^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,\bigl(v^{2j+1} - v^{-(2j+1)}\bigr)
+  \;=\;
+  \bigl(v^{N} - v^{-N}\bigr) \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m .</code></pre>
+<ol start="2">
+<li>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">w \in K</code> with <code class="language-math math-inline">w \ne 0</code>, <code class="language-math math-inline">w^4 \ne 1</code> and <code class="language-math math-inline">w^{4N} \ne 1</code>. With <code class="language-math math-inline">u = w</code> as above and <code class="language-math math-inline">[k]_v = (v^k - v^{-k})/(v - v^{-1})</code>, the Rosso–Jones sum</li>
+</ol>
+<pre><code class="language-math math-display">  J_N(w) \;=\; \frac{w^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v}{[N]_v}</code></pre>
+<p>satisfies</p>
+<pre><code class="language-math math-display">  J_N(w) \;=\; \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m , \qquad q = w^4 .</code></pre>
+<p><code class="language-math math-inline">J_N(w)</code> is the twist-eigenvalue formula of Rosso and Jones <span class="cite" data-keys="rosso-jones1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rosso-jones1993/">Rosso and Jones 1993</a>]</span> for the colour-<code class="language-math math-inline">N</code> Jones polynomial of the right-handed trefoil, the closure of <code class="language-math math-inline">\sigma_1^3 \in B_2</code> (three positive crossings), at <code class="language-math math-inline">q = w^4</code>, normalised so that <code class="language-math math-inline">J_1 = 1</code>. Part 2 therefore exhibits, in this normalisation, the cyclotomic coefficients <code class="language-math math-inline">C_m = q^{-m(m+2)}</code> of the trefoil, whose existence for every knot is Habiro's theorem <span class="cite" data-keys="habiro2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2008/">Habiro 2008</a>]</span>. Replacing <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q^{-1}</code> multiplies <code class="language-math math-inline">(q^{1+N};q)_m(q^{1-N};q)_m</code> by <code class="language-math math-inline">q^{-m(m+1)}</code>, so these coefficients are the image of the coefficients <code class="language-math math-inline">q^m</code> of <code class="language-math math-inline">K_{(1,1)}</code> in Proposition <a href="../../../../../en/quantum-observable-universe/#prop:habiro-double-twist-kashaev">prop:habiro-double-twist-kashaev</a> and of <code class="language-math math-inline">K_1</code> in Theorem <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-twist-knots">thm:coloured-jones-twist-knots</a>. That is as it should be: <code class="language-math math-inline">K_1</code> is the left-handed trefoil, the mirror image of the closure of <code class="language-math math-inline">\sigma_1^3</code>, and mirroring a knot replaces <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q^{-1}</code> in its coloured Jones polynomials. Part 1 has no hypothesis on <code class="language-math math-inline">u</code>: it is part 2 with the denominator <code class="language-math math-inline">(v - v^{-1})[N]_v = v^N - v^{-N}</code> multiplied out, and it holds also when <code class="language-math math-inline">q</code> is a root of unity, where both sides are <code class="language-math math-inline">0</code> if <code class="language-math math-inline">v^{2N} = 1</code>. Taking <code class="language-math math-inline">C_m = q^{-m(m+2)}</code> in the Habiro ring, Proposition <a href="../../../../../en/quantum-observable-universe/#prop:habiro-coloured-jones-root-value">prop:habiro-coloured-jones-root-value</a> identifies <code class="language-math math-inline">\mathrm{ev}_\zeta(J_N(C))</code> with the value at <code class="language-math math-inline">\zeta</code> of the single element <code class="language-math math-inline">\sum_m q^{-m(m+2)}(q;q)_m^2</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-trefoil-cyclotomic-expansion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-trefoil-cyclotomic-expansion.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:habiro-trefoil-cyclotomic-expansion</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion</dd>
+<dt>cites</dt><dd><ul><li>references/rosso-jones1993</li><li>references/habiro2008</li></ul></dd>
+<dt>tags</dt><dd><ul><li>habiro-ring</li><li>cyclotomic-expansion</li><li>coloured-jones</li><li>trefoil</li><li>creative-telescoping</li><li>q-difference-equation</li><li>commutative-ring</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QCalculus.HabiroTrefoilUniversal.cleared</dd>
+<dt>text</dt><dd>habiro-trefoil-cyclotomic-expansion.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

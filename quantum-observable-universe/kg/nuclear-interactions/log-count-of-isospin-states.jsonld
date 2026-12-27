@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-log-count-of-isospin-states",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:log-count-of-isospin-states",
+  "kind": "proposition",
+  "title": "Two bounds for the logarithm of the number of states with given $T_z$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-log-count-of-isospin-states"
+  ],
+  "tags": [
+    "isospin",
+    "multiplicity",
+    "binomial"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinCountLogShape.log_like_weight_bounds",
+  "text": "log-count-of-isospin-states.md",
+  "provenance": "authored"
+}

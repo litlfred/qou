@@ -284,6 +284,21 @@
       &quot;reviewed_tree&quot;: &quot;a832bd0cf807cb073626f0a90654afbbd9a06ab3&quot;,
       &quot;evidence&quot;: &quot;Statement and proof read clause by clause against the theorem named in lean.ref&quot;,
       &quot;notes&quot;: &quot;Constant terms, the determinant of two consecutive rows for every m, the halves, det S = 1, inversion and the halved constant terms are conjuncts of the Lean theorem, now stated on 2x2 records. Reviewed by the author of the text, not by an independent reader.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a7f831d2666f&quot;,
+        &quot;ts&quot;: &quot;49f9e4cd3d7b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r6-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:52:55.574947Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Compiled lean/QCalculus/FigureEightStokesDeterminant.lean (rc=0, lean-direct, overlay /tmp/r6/ov); #print axioms figureEight_stokes_all_orders = propext, Classical.choice, Quot.sound. Statement vs Lean :355-365: constant terms W(0)=&lt;0,-2,1,1&gt;, 2S+(0)=&lt;2,6,0,2&gt;, 2S-(0)=&lt;2,0,-6,2&gt; (G R j k indexes m=k-1 per FigureEightStokesQSeries.lean:142-173, so &#39;for every m&gt;=-1&#39; = forall k); Casoratian G0_m G1_{m+1}-G1_m G0_{m+1}=2 forall k (det W_{-1}=2 at k=0, det_wEntries :213); integrality (stokesPlus).smul 2 = ggmClearedStokesPlus (left factor &lt;0,1,1,1&gt;, right &lt;0,-1,1,2&gt;, matching the .md); &#39;2 not a zero divisor&#39; = IsLeftRegular 2, under which det S+-=1, S+^T S- = I and S+(0)=&lt;1,3,0,1&gt;, S-(0)=&lt;1,0,-3,1&gt;. No hidden hypothesis, over any CommRing. Proof steps 1-7 explain the Lean (constant-term homomorphism, three-term recursion making the Casoratian m-independent, G1=G0+2H giving halfGram, N eps N = det(N) eps). Note: authorNote 2026-11-28 caveat &#39;Leading order only&#39; is superseded by the 2026-12-23 status note (not part of the .md).&quot;
     }
   ]
 }</pre></dd>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gravitational-coupling-scale</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gravitational-coupling-scale",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gravitational-coupling-scale",
+  "kind": "proposition",
+  "title": "The gravitational coupling is a scale in contact dimension $3$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gravity-trace-equation-dim3",
+    "papers/quantum-observable-universe/blocks/def-q-yang-mills-levi"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gravitational-coupling-scale"
+  ],
+  "cites": [
+    "references/jerison-lee1987"
+  ],
+  "tags": [
+    "gravity",
+    "newton-constant",
+    "webster-curvature",
+    "trace-equation",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.GravitySpacetime.CouplingScale.coupling_is_scale",
+  "text": "gravitational-coupling-scale.md",
+  "leanSource": "gravitational-coupling-scale.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-gravitational-coupling-scale/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gravitational-coupling-scale</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-gravitational-coupling-scale</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:gravitational-coupling-scale">en/quantum-observable-universe/#prop:gravitational-coupling-scale</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.15.8</span> <strong>The gravitational coupling is a scale in contact dimension <code class="language-math math-inline">3</code>.</strong> Keep the notation of <a href="../../../../../en/quantum-observable-universe/#prop:gravity-trace-equation-dim3">the trace field equation</a>, and give the weight a coefficient <code class="language-math math-inline">c > 0</code>. For a real constant <code class="language-math math-inline">\kappa \neq 0</code>, a contact form <code class="language-math math-inline">\theta</code> on <code class="language-math math-inline">M^3</code> and a connection <code class="language-math math-inline">A</code> let</p>
+<pre><code class="language-math math-display">  \mathcal{A}_{\kappa, c}[A, \theta]
+  \;=\; \kappa^{-1} \int_M R_\theta \; \theta \wedge d\theta
+  \;+\; \int_M \bigl(1 + c\,\lvert f_\theta \rvert\bigr)\, f_\theta^2 \; \theta \wedge d\theta ,</code></pre>
+<p>so that for <code class="language-math math-inline">c = 1</code> the second integral is the reading of the <a href="../../../../../en/quantum-observable-universe/#def:q-yang-mills-levi"><code class="language-math math-inline">q</code>-weighted curvature–Levi functional</a> in contact dimension <code class="language-math math-inline">3</code>, and <code class="language-math math-inline">\mathcal{A}_{\kappa, 1}</code> is the functional of the trace field equation. Fix <code class="language-math math-inline">A</code> and a constant <code class="language-math math-inline">\mu > 0</code>.</p>
+<ol>
+<li>The contact form <code class="language-math math-inline">\theta</code> satisfies <code class="language-math math-inline">R_\theta = \kappa\,\lvert f_\theta\rvert^3</code> if and only if <code class="language-math math-inline">\mu\theta</code> satisfies the same equation with <code class="language-math math-inline">\mu^2\kappa</code> in place of <code class="language-math math-inline">\kappa</code>.</li>
+<li><code class="language-math math-inline">\mathcal{A}_{\mu\kappa,\, \mu c}[A, \mu\theta] = \mathcal{A}_{\kappa, c}[A, \theta]</code>, and <code class="language-math math-inline">\kappa / c</code> is unchanged by <code class="language-math math-inline">(\kappa, c) \mapsto (\mu\kappa, \mu c)</code>.</li>
+</ol>
+<p><strong>Reading.</strong> By (1), any two couplings of the same sign have the same solutions of the trace equation up to rescaling the contact form, so the trace equation cannot single out a value of <code class="language-math math-inline">\kappa</code> unless something else fixes the scale of <code class="language-math math-inline">\theta</code>. By (2), a value of <code class="language-math math-inline">\kappa</code> has a meaning only relative to <code class="language-math math-inline">c</code>: writing the weight with <code class="language-math math-inline">c = 1</code> chooses a unit for <code class="language-math math-inline">\theta</code>, and <code class="language-math math-inline">\kappa</code> is measured in that unit. The <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a> contains neither a contact form nor a metric, so it does not relate this unit to the electron mass. Neither item determines <code class="language-math math-inline">\kappa / c</code>. To obtain Newton's constant one needs a value of <code class="language-math math-inline">\kappa / c</code> and the unit of <code class="language-math math-inline">\theta</code> in terms of a mass; the paper derives neither.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/gravity-spacetime/gravitational-coupling-scale.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/gravity-spacetime/gravitational-coupling-scale.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gravitational-coupling-scale</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The gravitational coupling is a scale in contact dimension $3$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gravity-trace-equation-dim3</li><li>papers/quantum-observable-universe/blocks/def-q-yang-mills-levi</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gravitational-coupling-scale</dd>
+<dt>cites</dt><dd>references/jerison-lee1987</dd>
+<dt>tags</dt><dd><ul><li>gravity</li><li>newton-constant</li><li>webster-curvature</li><li>trace-equation</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.GravitySpacetime.CouplingScale.coupling_is_scale</dd>
+<dt>text</dt><dd>gravitational-coupling-scale.md</dd>
+<dt>leanSource</dt><dd>gravitational-coupling-scale.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

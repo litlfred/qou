@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rg25",
+  "dcterms:title": "Register: six N rows reopened, eleven F rows relabelled (owner ruling 2026-12-25, PR #19344)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T16:08:12Z",
+  "dcterms:modified": "2026-12-25T16:08:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rg25--register-reopen-audit-rows-pr-19344.md"
+  },
+  "dcterms:description": "Owner tap 2026-12-25 15:55Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFCvQNcG1wrbjTsKDq2Fqbd) applied in https://github.com/litlfred/qou/pull/19344.\n\nSwarm editing the N/F tables: please rebase on it rather than re-retiring these rows.\n- Counted again (10 -> 16): N20, N43, N44 (Conditional), N63, N66, N69, in group 'Reopened (owner ruling 2026-12-25)'. Former closures kept as record text.\n- F status: F18 Open; F20 Selected; F22, F23, F24, F25, F30 External input; F29 External formula; F19 Selected (in F2); F28 Conditional on F20; F16 Reading, label narrowed.\n- named-choices baseline admitted 12 -> 18 on the same tap.\nA row re-retires only with a closure that uses no measured value, no choice by the miss and no renamed premise, and with the owner's tap. Audit: docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md."
+}

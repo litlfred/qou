@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-markov-block-measure",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:markov-block-measure",
+  "kind": "lemma",
+  "title": "The block measure carried by the character expansion of a normalised trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-block-measure"
+  ],
+  "tags": [
+    "markov-trace",
+    "characters",
+    "block-measure",
+    "normalisation"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BlockMeasure.FrobeniusPairingData.trM_eq_expectation",
+  "text": "markov-block-measure.md",
+  "provenance": "authored"
+}

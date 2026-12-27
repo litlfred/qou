@@ -24,8 +24,7 @@
   "kind": "definition",
   "title": "Écalle–Borel resummation: the Borel transform $\\mathcal{B}$ and its lateral and median sums",
   "cites": [
-    "references/ecalle1981",
-    "references/arxiv-2302.08363v2"
+    "references/ecalle1981"
   ],
   "tags": [
     "archimedean-bridge",
@@ -76,10 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:ecalle-borel-resummation">en/quantum-observable-universe/#def:ecalle-borel-resummation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition D.57</span> <strong>Écalle–Borel resummation: the Borel transform <code class="language-math math-inline">\mathcal{B}</code> and its lateral and median sums.</strong> <strong>Archimedean specialisation.</strong> A divergent Gevrey-1 asymptotic series acquires a canonical analytic
+<p><span class="fa-block-kind">Definition D.58</span> <strong>Écalle–Borel resummation: the Borel transform <code class="language-math math-inline">\mathcal{B}</code> and its lateral and median sums.</strong> <strong>Archimedean specialisation.</strong> A divergent Gevrey-1 asymptotic series acquires a canonical analytic
 meaning through the Borel transform and its Laplace–Borel sums
 <span class="cite" data-keys="ecalle1981">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ecalle1981/">Écalle 1981</a>]</span>.</p>
-<p><strong>Definition</strong></p>
 <p>Let <code class="language-math math-inline">K</code> be a field of characteristic zero and let</p>
 <pre><code class="language-math math-display">  \tilde f(z) = \sum_{n \geq 0} a_n \, z^{-n-1},
   \qquad a_n \in K,</code></pre>
@@ -116,22 +114,7 @@ and in general the composition of a lateral sum with the half-power
 of the Stokes automorphism <span class="cite" data-keys="ecalle1981">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ecalle1981/">Écalle 1981</a>]</span>. For a series with real
 coefficients whose Stokes ray is the positive real axis, the median
 sum is the unique <strong>real and single-valued</strong> resummation.</p>
-<p><strong>Beyond a single series: trans-series</strong></p>
-<p>The definition above resums one Gevrey-1 series. A trans-series
-<code class="language-math math-inline">\Phi = \sum_{\ell \ge 0} y^{\ell} \varphi_\ell(g)</code> adds a second layer.
-Its lateral resummation <code class="language-math math-inline">s_\pm(\Phi) = \sum_{\ell} y^\ell s_\pm(\varphi_\ell)(g)</code>
-is itself an infinite sum over the non-perturbative sectors, and that sum
-is a potential new source of divergence even when every lateral sum
-<code class="language-math math-inline">s_\pm(\varphi_\ell)</code> exists <span class="cite" data-keys="arxiv-2302.08363v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-2302.08363v2/">Marcos Mariñoa and Reisb</a>, §2, eq. (2.5)]</span>.
-Reorganising by a fixed power <code class="language-math math-inline">g^n</code> gives the partial series
-<code class="language-math math-inline">G_n(y) = \sum_\ell a_{n,\ell}\, y^\ell</code> with <code class="language-math math-inline">\Phi = \sum_n g^n G_n(y)</code>
-<span class="cite" data-keys="arxiv-2302.08363v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-2302.08363v2/">Marcos Mariñoa and Reisb</a>, eqs. (2.6)--(2.7)]</span>; the convergence property
-the source studies is that the <code class="language-math math-inline">G_n</code> converge with a common radius <code class="language-math math-inline">R</code>,
-with <code class="language-math math-inline">a_{n,\ell} \sim \ell^{-b_n} R^{-\ell}</code> expected generically
-<span class="cite" data-keys="arxiv-2302.08363v2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/arxiv-2302.08363v2/">Marcos Mariñoa and Reisb</a>, eq. (2.8)]</span>. That property is proved for
-nonlinear ODEs in the work the source cites, and the source examines
-QFT examples in which it holds; it is not implied by the single-series construction of
-this definition.</p>
+<p>The extension from one series to a trans-series is discussed in <a href="../../../../../en/quantum-observable-universe/#rem:ecalle-borel-transseries">the follow-on remark</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -142,7 +125,7 @@ this definition.</p>
 <dt>label</dt><dd>def:ecalle-borel-resummation</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums</dd>
-<dt>cites</dt><dd><ul><li>references/ecalle1981</li><li>references/arxiv-2302.08363v2</li></ul></dd>
+<dt>cites</dt><dd>references/ecalle1981</dd>
 <dt>tags</dt><dd><ul><li>archimedean-bridge</li><li>resurgence</li><li>borel-transform</li><li>median-resummation</li><li>alien-derivative</li><li>asymptotic-series</li><li>archimedean</li></ul></dd>
 <dt>defines</dt><dd>ecalle-borel-resummation</dd>
 <dt>leanRef</dt><dd>qou:Borel.borelCoeff</dd>

@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2111.04245v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2111.04245v3#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-2111.04245v3#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-2111.04245v3#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Twisted Segre products",
+  "reference": "heueyama2022",
+  "authors": [
+   "Ji-Wei He",
+   "Kenta Ueyama"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2111.04245"
+ }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:s5-genus-four-signature</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-s5-genus-four-signature",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:s5-genus-four-signature",
+  "kind": "proof",
+  "title": "Proof that genus four forces the signature (0; 2, 4, 5)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-s5-genus-four-signature"
+  ],
+  "text": "s5-genus-four-signature-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-s5-genus-four-signature/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:s5-genus-four-signature</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-s5-genus-four-signature</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:s5-genus-four-signature">en/quantum-observable-universe/#prf:s5-genus-four-signature</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that genus four forces the signature (0; 2, 4, 5).</strong> At <code class="language-math math-inline">g = 4</code> the Riemann–Hurwitz count used for <a href="../../../../../en/quantum-observable-universe/#prop:s5-free-hypermap-least-genus-four">the least-genus bound</a> has almost no room, and that is the whole reason the signature is forced. The character statement then follows from the cycle types alone.</p>
+<p>Pass to a voltage hypermap over the orbit set as in that proof; genus and connectedness carry over. Riemann–Hurwitz reads <code class="language-math math-inline">6 = 120(2h - 2) + B</code>, where <code class="language-math math-inline">B</code> is the sum of the branch terms <code class="language-math math-inline">120 - 120/m \in \{60, 80, 90, 96, 100\}</code>. A sum of such terms is <code class="language-math math-inline">0</code> or at least <code class="language-math math-inline">60</code>. If <code class="language-math math-inline">h \ge 1</code>, then <code class="language-math math-inline">B \le 6</code>, so <code class="language-math math-inline">B = 0</code> and <code class="language-math math-inline">6 = 120(2h-2)</code>, which has no solution. So <code class="language-math math-inline">h = 0</code> and <code class="language-math math-inline">B = 246</code>. The only multiset of branch terms with sum <code class="language-math math-inline">246</code> is <code class="language-math math-inline">\{60, 90, 96\}</code>, that is, orders <code class="language-math math-inline">\{2, 4, 5\}</code>. Going around the branch cycles of the planar base gives a list of local monodromies with product <code class="language-math math-inline">1</code>; connectedness upstairs makes them generate <code class="language-math math-inline">S_5</code>. Dropping the trivial entries leaves exactly three elements of orders <code class="language-math math-inline">2</code>, <code class="language-math math-inline">4</code>, <code class="language-math math-inline">5</code>, which is (i) and (ii).</p>
+<p>For (iii), an element of order <code class="language-math math-inline">4</code> in <code class="language-math math-inline">S_5</code> is a <code class="language-math math-inline">4</code>-cycle and is odd. An element of order <code class="language-math math-inline">5</code> is a <code class="language-math math-inline">5</code>-cycle and is even. The product of the three is <code class="language-math math-inline">1</code>, hence even, so the element of order <code class="language-math math-inline">2</code> is odd, which makes it a transposition rather than a double transposition. So the three cycle types are fixed: a transposition, a <code class="language-math math-inline">4</code>-cycle and a <code class="language-math math-inline">5</code>-cycle. The number <code class="language-math math-inline">\mathrm{fix}_x(g)</code> depends only on the conjugacy class of <code class="language-math math-inline">x</code>, so the left side of (iii) equals the value computed for one chosen triple of these types. Both sides are class functions of <code class="language-math math-inline">g</code>, so it suffices to compare that value with <code class="language-math math-inline">2\psi(g)</code> on one representative of each of the six non-trivial conjugacy classes of <code class="language-math math-inline">S_5</code>; this is a finite check.</p>
+<p>For (iv), <code class="language-math math-inline">\psi(g) = \mathrm{sgn}(g)(\#\mathrm{Fix}(g) - 1)</code> is evaluated on all <code class="language-math math-inline">120</code> elements, and the sum of squares is <code class="language-math math-inline">120</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/s5-genus-four-signature-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/s5-genus-four-signature-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:s5-genus-four-signature</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that genus four forces the signature (0; 2, 4, 5)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-s5-genus-four-signature</dd>
+<dt>text</dt><dd>s5-genus-four-signature-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

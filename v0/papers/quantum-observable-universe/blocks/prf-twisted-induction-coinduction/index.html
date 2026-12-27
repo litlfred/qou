@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:twisted-induction-coinduction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-induction-coinduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-induction-coinduction",
+  "kind": "proof",
+  "title": "Proof: twisted equivariant maps correspond to linear maps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule"
+  ],
+  "text": "twisted-induction-coinduction-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-twisted-induction-coinduction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:twisted-induction-coinduction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-twisted-induction-coinduction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:twisted-induction-coinduction">en/quantum-observable-universe/#prf:twisted-induction-coinduction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: twisted equivariant maps correspond to linear maps.</strong> Write <code class="language-math math-inline">\Phi_g(m) = \sum_i f_i \otimes g(e_i m)</code> and <code class="language-math math-inline">g_\Phi = (\lambda \otimes \mathrm{id}_N) \circ \Phi</code>. Both assignments are <code class="language-math math-inline">R</code>-linear. Three things need checking: <code class="language-math math-inline">\Phi_g</code> is twisted equivariant, and the two composites are identities.</p>
+<p><em><code class="language-math math-inline">\Phi_g</code> is twisted equivariant.</em> Fix <code class="language-math math-inline">a</code> and <code class="language-math math-inline">m</code>. Expanding <code class="language-math math-inline">e_i a</code> by the second dual-basis identity gives <code class="language-math math-inline">e_i a = \sum_j \lambda(f_j e_i a)\,e_j</code>, so</p>
+<pre><code class="language-math math-display">  \Phi_g(a m) = \sum_i f_i \otimes g(e_i a m) = \sum_j \Bigl(\sum_i \lambda(f_j e_i a)\,f_i\Bigr) \otimes g(e_j m).</code></pre>
+<p>The twist relation, applied to <code class="language-math math-inline">\nu^{-1}(a)</code> and <code class="language-math math-inline">f_j e_i</code>, gives <code class="language-math math-inline">\lambda(f_j e_i a) = \lambda(\nu^{-1}(a) f_j e_i)</code>, and then the first dual-basis identity collapses the inner sum to <code class="language-math math-inline">\nu^{-1}(a) f_j</code>. What remains is <code class="language-math math-inline">\sum_j \nu^{-1}(a) f_j \otimes g(e_j m) = (\nu^{-1}(a) \otimes 1)\,\Phi_g(m)</code>.</p>
+<p><em>From <code class="language-math math-inline">g</code> and back.</em> <code class="language-math math-inline">g_{\Phi_g}(m) = \sum_i \lambda(f_i)\,g(e_i m) = g\bigl(\bigl(\sum_i \lambda(f_i)\,e_i\bigr) m\bigr) = g(m)</code>, because the second dual-basis identity at <code class="language-math math-inline">a = 1</code> gives <code class="language-math math-inline">\sum_i \lambda(f_i)\,e_i = 1</code>.</p>
+<p><em>From <code class="language-math math-inline">\Phi</code> and back.</em> By twisted equivariance, <code class="language-math math-inline">\Phi(e_i m) = (\nu^{-1}(e_i) \otimes 1)\,\Phi(m)</code>, so <code class="language-math math-inline">\Phi_{g_\Phi}(m) = \sum_i f_i \otimes (\lambda \otimes \mathrm{id})\bigl((\nu^{-1}(e_i) \otimes 1)\,\Phi(m)\bigr)</code>. It suffices to show that <code class="language-math math-inline">\sum_i f_i \otimes (\lambda \otimes \mathrm{id})((\nu^{-1}(e_i) \otimes 1) z) = z</code> for every <code class="language-math math-inline">z \in A \otimes_R N</code>, and by additivity for <code class="language-math math-inline">z = y \otimes n</code>. There the left side is <code class="language-math math-inline">\sum_i \lambda(\nu^{-1}(e_i)\,y)\,f_i \otimes n</code>. The twist relation turns <code class="language-math math-inline">\lambda(\nu^{-1}(e_i)\,y)</code> into <code class="language-math math-inline">\lambda(y\,e_i)</code>, and the first dual-basis identity gives <code class="language-math math-inline">\sum_i \lambda(y e_i)\,f_i = y</code>.</p>
+<p><em>Part 2.</em> If <code class="language-math math-inline">\lambda</code> is symmetric, the identity automorphism satisfies the twist relation, and twisted equivariance with <code class="language-math math-inline">\nu = \mathrm{id}</code> is <code class="language-math math-inline">A</code>-linearity.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/twisted-induction-coinduction-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/twisted-induction-coinduction-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:twisted-induction-coinduction</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: twisted equivariant maps correspond to linear maps</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-twisted-induction-coinduction</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule</li></ul></dd>
+<dt>text</dt><dd>twisted-induction-coinduction-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

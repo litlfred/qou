@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:van-der-put-reversat-irreducible-q-difference-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-van-der-put-reversat-irreducible-q-difference-modules",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:van-der-put-reversat-irreducible-q-difference-modules",
+  "kind": "proposition",
+  "title": "Irreducible $q$-difference modules over $K(\\!(z)\\!)$: the modules $\\mathrm{Res}\\,E(c z^{t/n})$ are irreducible with $\\mathrm{End} = K$, and over an algebraically closed field every irreducible module is one of them",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-van-der-put-reversat-irreducible-q-difference-modules"
+  ],
+  "cites": [
+    "references/vanderput-reversat2007",
+    "references/vanderput2006"
+  ],
+  "tags": [
+    "q-difference-module",
+    "irreducible-module",
+    "newton-polygon",
+    "slope",
+    "van-der-put-reversat"
+  ],
+  "leanRef": "qou:QCalculus.VanDerPutReversat.exists_iso",
+  "text": "van-der-put-reversat-irreducible-q-difference-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-van-der-put-reversat-irreducible-q-difference-modules/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:van-der-put-reversat-irreducible-q-difference-modules</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-van-der-put-reversat-irreducible-q-difference-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:van-der-put-reversat-irreducible-q-difference-modules">en/quantum-observable-universe/#prop:van-der-put-reversat-irreducible-q-difference-modules</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.8.55</span> <strong>Irreducible <code class="language-math math-inline">q</code>-difference modules over <code class="language-math math-inline">K(\!(z)\!)</code>: the modules <code class="language-math math-inline">\mathrm{Res}\,E(c z^{t/n})</code> are irreducible with <code class="language-math math-inline">\mathrm{End} = K</code>, and over an algebraically closed field every irreducible module is one of them.</strong> Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^{\times}</code>, and let <code class="language-math math-inline">\phi</code> be the automorphism <code class="language-math math-inline">\phi(f)(z) = f(qz)</code> of the field <code class="language-math math-inline">K(\!(z)\!)</code> of formal Laurent series, that is <code class="language-math math-inline">\phi\bigl(\sum_m a_m z^m\bigr) = \sum_m q^m a_m z^m</code>. A <em>difference module</em> is a <code class="language-math math-inline">K(\!(z)\!)</code>-module <code class="language-math math-inline">M</code> with an additive bijection <code class="language-math math-inline">\Phi \colon M \to M</code> such that <code class="language-math math-inline">\Phi(f m) = \phi(f)\, \Phi(m)</code>. A morphism of difference modules is a <code class="language-math math-inline">K(\!(z)\!)</code>-linear map commuting with <code class="language-math math-inline">\Phi</code>.</p>
+<p>For <code class="language-math math-inline">n \ge 1</code>, <code class="language-math math-inline">t \in \mathbb{Z}</code> and <code class="language-math math-inline">p, c \in K^{\times}</code> with <code class="language-math math-inline">p^{n} = q</code>, let <code class="language-math math-inline">E_{n,t}(p, c)</code> be the module <code class="language-math math-inline">K(\!(z)\!)^{n}</code> with basis <code class="language-math math-inline">e_0, \ldots, e_{n-1}</code>. Write <code class="language-math math-inline">w^{N} = z^{k} e_i</code> when <code class="language-math math-inline">N = nk + i</code> with <code class="language-math math-inline">0 \le i &#x3C; n</code>, so that <code class="language-math math-inline">w</code> behaves as an <code class="language-math math-inline">n</code>-th root of <code class="language-math math-inline">z</code>. Let <code class="language-math math-inline">\Phi</code> be the <code class="language-math math-inline">\phi</code>-semilinear map with</p>
+<pre><code class="language-math math-display">  \Phi(w^{N}) = c\, p^{N}\, w^{N + t} \qquad (N \in \mathbb{Z}).</code></pre>
+<p>Identifying <code class="language-math math-inline">E_{n,t}(p,c)</code> with <code class="language-math math-inline">K(\!(w)\!)</code>, <code class="language-math math-inline">w^n = z</code>, this is <code class="language-math math-inline">\Phi f(w) = c\, w^{t} f(pw)</code>. It is the module <code class="language-math math-inline">\mathrm{Res}\, E(c z^{t/n})</code> of van der Put and Reversat <span class="cite" data-keys="vanderput-reversat2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vanderput-reversat2007/">van der Put and Reversat 2007</a>]</span>.</p>
+<ol>
+<li><em>(The modules <code class="language-math math-inline">E_{n,t}(p, c)</code>.)</em> Let <code class="language-math math-inline">\gcd(t, n) = 1</code>.
+<ul>
+<li>If <code class="language-math math-inline">q</code> is not a root of unity, <code class="language-math math-inline">E_{n,t}(p, c)</code> is irreducible: every <code class="language-math math-inline">K(\!(z)\!)</code>-submodule <code class="language-math math-inline">W</code> with <code class="language-math math-inline">\Phi(W) \subseteq W</code> is <code class="language-math math-inline">0</code> or everything.</li>
+<li>If <code class="language-math math-inline">q</code> is not a root of unity, every endomorphism of <code class="language-math math-inline">E_{n,t}(p,c)</code> is multiplication by a constant <code class="language-math math-inline">a \in K</code>.</li>
+<li>For any <code class="language-math math-inline">q</code>, there is <code class="language-math math-inline">e</code> such that <code class="language-math math-inline">e, \Phi e, \ldots, \Phi^{n-1} e</code> is a <code class="language-math math-inline">K(\!(z)\!)</code>-basis and <code class="language-math math-inline">\Phi^{n} e = a z^{t} e</code> for some <code class="language-math math-inline">a \in K</code>, <code class="language-math math-inline">a \ne 0</code>.</li>
+</ul>
+</li>
+<li><em>(Classification.)</em> Let <code class="language-math math-inline">K</code> be algebraically closed and <code class="language-math math-inline">q</code> not a root of unity. For each <code class="language-math math-inline">n \ge 1</code> choose <code class="language-math math-inline">p_n \in K^{\times}</code> with <code class="language-math math-inline">p_n^{\,n} = q</code>. Assume also that for every <code class="language-math math-inline">n \ge 1</code>, every nonempty finite set <code class="language-math math-inline">S \subseteq K^{\times}</code> contains some <code class="language-math math-inline">\rho</code> with <code class="language-math math-inline">\rho\, p_n^{\,m} \notin S</code> for all <code class="language-math math-inline">m \ge 1</code>. Let <code class="language-math math-inline">M \ne 0</code> be a difference module of finite dimension over <code class="language-math math-inline">K(\!(z)\!)</code>, irreducible in the sense that every submodule <code class="language-math math-inline">W</code> with <code class="language-math math-inline">m \in W \Leftrightarrow \Phi m \in W</code> is <code class="language-math math-inline">0</code> or <code class="language-math math-inline">M</code>. Then there are <code class="language-math math-inline">n \ge 1</code>, <code class="language-math math-inline">t \in \mathbb{Z}</code> with <code class="language-math math-inline">\gcd(t, n) = 1</code>, and <code class="language-math math-inline">c \in K^{\times}</code> such that</li>
+</ol>
+<pre><code class="language-math math-display">  M \cong E_{n,t}(p_n, c\, p_n^{\,k}) \qquad \text{for every } k \in \mathbb{Z}.</code></pre>
+<ol start="3">
+<li><em>(Invariants.)</em> For any <code class="language-math math-inline">q \in K^{\times}</code>: if <code class="language-math math-inline">E_{n,t}(p, c) \cong E_{n',t'}(p', c')</code> then <code class="language-math math-inline">n = n'</code>. If <code class="language-math math-inline">E_{n,t}(p, c) \cong E_{n,t'}(p, c')</code> with <code class="language-math math-inline">p^n = q</code>, then <code class="language-math math-inline">t = t'</code> and <code class="language-math math-inline">c^{n} = c'^{\,n} q^{N}</code> for some <code class="language-math math-inline">N \in \mathbb{Z}</code>.</li>
+</ol>
+<p>This is Proposition 1.3 (2), (3) of van der Put and Reversat <span class="cite" data-keys="vanderput-reversat2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vanderput-reversat2007/">van der Put and Reversat 2007</a>]</span>; see also the survey <span class="cite" data-keys="vanderput2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vanderput2006/">van der Put 2006</a>]</span>, Theorem 3.4. The rational number <code class="language-math math-inline">t/n</code> is the slope of the module. Part 3 shows that <code class="language-math math-inline">n</code>, <code class="language-math math-inline">t</code> and the class of <code class="language-math math-inline">c^{n}</code> modulo <code class="language-math math-inline">q^{\mathbb{Z}}</code> are invariants. Part 2 shows that <code class="language-math math-inline">c \mapsto c\,p_n^{\,k}</code>, which multiplies <code class="language-math math-inline">c^n</code> by <code class="language-math math-inline">q^k</code>, does not change the module.</p>
+<p><strong>The extra hypothesis in part 2 holds automatically.</strong> It is stated because the formal statement carries it. Since <code class="language-math math-inline">q</code> is not a root of unity, neither is <code class="language-math math-inline">p_n</code>. Start at any <code class="language-math math-inline">\rho_0 \in S</code>. If <code class="language-math math-inline">\rho_0 p_n^{\,m_1} \in S</code> for some <code class="language-math math-inline">m_1 \ge 1</code>, call it <code class="language-math math-inline">\rho_1</code> and repeat. Since <code class="language-math math-inline">S</code> is finite, a chain that never stopped would return to an earlier element: <code class="language-math math-inline">\rho_j = \rho_i</code> for some <code class="language-math math-inline">j > i</code>, while <code class="language-math math-inline">\rho_j = \rho_i\, p_n^{\,m}</code> with <code class="language-math math-inline">m = m_{i+1} + \cdots + m_j \ge 1</code>, so <code class="language-math math-inline">p_n^{\,m} = 1</code>. So the chain stops, at an element with the required property. This argument is not part of the formal proof.</p>
+<p><strong>The two notions of irreducibility.</strong> Part 1 asks for <code class="language-math math-inline">\Phi(W) \subseteq W</code>, part 2 for <code class="language-math math-inline">m \in W \Leftrightarrow \Phi m \in W</code>. For finite-dimensional modules they coincide, and this is immediate: since <code class="language-math math-inline">\Phi</code> is a bijection and <code class="language-math math-inline">\phi</code> an automorphism, <code class="language-math math-inline">\Phi(W)</code> is a subspace of the same dimension as <code class="language-math math-inline">W</code>, so <code class="language-math math-inline">\Phi(W) \subseteq W</code> forces <code class="language-math math-inline">\Phi(W) = W</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/van-der-put-reversat-irreducible-q-difference-modules.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/van-der-put-reversat-irreducible-q-difference-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:van-der-put-reversat-irreducible-q-difference-modules</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Irreducible $q$-difference modules over $K(\!(z)\!)$: the modules $\mathrm{Res}\,E(c z^{t/n})$ are irreducible with $\mathrm{End} = K$, and over an algebraically closed field every irreducible module is one of them</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-van-der-put-reversat-irreducible-q-difference-modules</dd>
+<dt>cites</dt><dd><ul><li>references/vanderput-reversat2007</li><li>references/vanderput2006</li></ul></dd>
+<dt>tags</dt><dd><ul><li>q-difference-module</li><li>irreducible-module</li><li>newton-polygon</li><li>slope</li><li>van-der-put-reversat</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QCalculus.VanDerPutReversat.exists_iso</dd>
+<dt>text</dt><dd>van-der-put-reversat-irreducible-q-difference-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

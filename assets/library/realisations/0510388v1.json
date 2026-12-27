@@ -137,12 +137,22 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 3,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/brings-surface"
+    },
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/fluid-dynamics"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     }
    ]
   }

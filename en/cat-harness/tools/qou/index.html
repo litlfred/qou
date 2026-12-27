@@ -287,9 +287,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>487</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#every-tool"><b>492</b><span>Tool nodes</span></a>
 <a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>16</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>487</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>492</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>0</b><span>reachable over MCP</span></a>
 </div>
 
@@ -314,7 +314,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>487</td>
+      <td>492</td>
     </tr>
   </tbody>
 </table></div>
@@ -329,7 +329,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>487</td>
+      <td>492</td>
     </tr>
   </tbody>
 </table></div>
@@ -342,7 +342,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>16</strong> skills named across <strong>487</strong> tools resolve to a
+<p>Yes — all <strong>16</strong> skills named across <strong>492</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -354,7 +354,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (487)</button><span><span id="tg-shown">487</span> of 487 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="shell">cli (492)</button><span><span id="tg-shown">492</span> of 492 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -383,6 +383,30 @@ tool advertising a capability the graph cannot locate.</p>
       <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
       <td>0 in / 0 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">pass</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-cell-expansion"></a><a href="compute-qa-cell-expansion/"><code class="language-plaintext highlighter-rouge">compute-qa-cell-expansion</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-cell-expansion.jsonld">JSON-LD</a><br />compute-QA: Cell-term expansion complete and current (warn)</td>
+      <td>Run the compute-QA gate <code class="language-plaintext highlighter-rouge">cell-expansion</code> (warn), activity <code class="language-plaintext highlighter-rouge">Task_Staleness</code> of processes/tools/compute-qa.bpmn: <code class="language-plaintext highlighter-rouge">python3 computations/cell_expansion/cell_expansion_qa.py</code>. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-cell-expansion-rerun"></a><a href="compute-qa-cell-expansion-rerun/"><code class="language-plaintext highlighter-rouge">compute-qa-cell-expansion-rerun</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-cell-expansion-rerun.jsonld">JSON-LD</a><br />compute-QA: Cell-term producers reproduce their outputs (advisory)</td>
+      <td>Run the compute-QA gate <code class="language-plaintext highlighter-rouge">cell-expansion-rerun</code> (advisory), activity <code class="language-plaintext highlighter-rouge">Task_Staleness</code> of processes/tools/compute-qa.bpmn: <code class="language-plaintext highlighter-rouge">python3 computations/cell_expansion/cell_expansion_qa.py --rerun</code>. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-external-formula-strangler"></a><a href="compute-qa-external-formula-strangler/"><code class="language-plaintext highlighter-rouge">compute-qa-external-formula-strangler</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-external-formula-strangler.jsonld">JSON-LD</a><br />compute-QA: External-formula, published-fit &amp; external-input strangler ratchet (F22-F30)</td>
+      <td>Run the compute-QA gate <code class="language-plaintext highlighter-rouge">external-formula-strangler</code> (strict), activity <code class="language-plaintext highlighter-rouge">Task_Precision</code> of processes/tools/compute-qa.bpmn: <code class="language-plaintext highlighter-rouge">python3 scripts/external-formula-ratchet.py --check</code>. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
       <td><a id="compute-qa-float64-padding"></a><a href="compute-qa-float64-padding/"><code class="language-plaintext highlighter-rouge">compute-qa-float64-padding</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-float64-padding.jsonld">JSON-LD</a><br />compute-QA: float64-padding ratchet</td>
@@ -431,6 +455,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
       <td>0 in / 0 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">pass</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-measured-literal"></a><a href="compute-qa-measured-literal/"><code class="language-plaintext highlighter-rouge">compute-qa-measured-literal</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-measured-literal.jsonld">JSON-LD</a><br />compute-QA: Measured-literal value/data-flow audit (warn)</td>
+      <td>Run the compute-QA gate <code class="language-plaintext highlighter-rouge">measured-literal</code> (warn), activity <code class="language-plaintext highlighter-rouge">Task_Precision</code> of processes/tools/compute-qa.bpmn: <code class="language-plaintext highlighter-rouge">python3 scripts/measured-literal-audit.py</code>. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
       <td><a id="compute-qa-module-const"></a><a href="compute-qa-module-const/"><code class="language-plaintext highlighter-rouge">compute-qa-module-const</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-module-const.jsonld">JSON-LD</a><br />compute-QA: module-const precision gate</td>
@@ -503,6 +535,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
       <td>0 in / 0 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">pass</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-q0-declared-producer"></a><a href="compute-qa-q0-declared-producer/"><code class="language-plaintext highlighter-rouge">compute-qa-q0-declared-producer</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-q0-declared-producer.jsonld">JSON-LD</a><br />compute-QA: Undeclared-q0-anchor producer ratchet (strict; qou-po7i)</td>
+      <td>Run the compute-QA gate <code class="language-plaintext highlighter-rouge">q0-declared-producer</code> (strict), activity <code class="language-plaintext highlighter-rouge">Task_Staleness</code> of processes/tools/compute-qa.bpmn: <code class="language-plaintext highlighter-rouge">python3 computations/audits/q0_declared_producer_ratchet.py --check</code>. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span> <span class="tg-tag tg-action" data-surface="action">github action</span></td>
+      <td><code class="language-plaintext highlighter-rouge">compute-audit</code></td>
+      <td>0 in / 0 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
       <td><a id="compute-qa-q0-value-drift"></a><a href="compute-qa-q0-value-drift/"><code class="language-plaintext highlighter-rouge">compute-qa-q0-value-drift</code></a> · <a href="https://litlfred.github.io/qou/tools/compute-qa-q0-value-drift.jsonld">JSON-LD</a><br />compute-QA: q0-value drift ratchet</td>
@@ -3242,7 +3282,7 @@ tool advertising a capability the graph cannot locate.</p>
     </tr>
     <tr>
       <td><a id="produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe"></a><a href="produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe/"><code class="language-plaintext highlighter-rouge">produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe</code></a> · <a href="https://litlfred.github.io/qou/tools/produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe.jsonld">JSON-LD</a><br />Produce qbeta-route75-multiknot-gluing-symbolic.witness.json</td>
-      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/qbeta-route75-multiknot-gluing-symbolic.witness.json</code>. Wired from 3 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/gluing-certification-mechanical-reach.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
+      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/qbeta-route75-multiknot-gluing-symbolic.witness.json</code>. Wired from 3 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/q-geometry/gluing-certification-mechanical-reach.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/q-geometry/gluing-equations-do-not-detect-hyperbolicity.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/q-geometry/hyperbolic-knot-shape-fields.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">compute-integration-watcher</code></td>
       <td>0 in / 1 out</td>
@@ -3474,7 +3514,7 @@ tool advertising a capability the graph cannot locate.</p>
     </tr>
     <tr>
       <td><a id="produce-q-pinning-50-digit"></a><a href="produce-q-pinning-50-digit/"><code class="language-plaintext highlighter-rouge">produce-q-pinning-50-digit</code></a> · <a href="https://litlfred.github.io/qou/tools/produce-q-pinning-50-digit.jsonld">JSON-LD</a><br />Produce q-pinning-50-digit.witness.json</td>
-      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/q_pinning_50_digit.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/q-pinning-50-digit.witness.json</code>. Wired from 20 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/information-theory/local-substrate-q.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/mass-comparison-table.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/skein-mass-relation.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
+      <td>Run the computation <code class="language-plaintext highlighter-rouge">computations/q_pinning_50_digit.py</code>, which writes <code class="language-plaintext highlighter-rouge">computations/q-pinning-50-digit.witness.json</code>. Wired from 20 content block(s): <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/information-theory/local-substrate-q.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/mass-comparison-table.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/observations/skein-mass-relation.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts</code>, <code class="language-plaintext highlighter-rouge">folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts</code>. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform’s <code class="language-plaintext highlighter-rouge">witness-parity</code> Tool.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">compute-integration-watcher</code></td>
       <td>0 in / 1 out</td>

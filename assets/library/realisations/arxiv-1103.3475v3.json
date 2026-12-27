@@ -1219,32 +1219,32 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 21,
+   "files": 22,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
-     "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

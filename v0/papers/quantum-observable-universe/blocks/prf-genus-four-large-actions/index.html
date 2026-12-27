@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:genus-four-large-actions</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-genus-four-large-actions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:genus-four-large-actions",
+  "kind": "proof",
+  "title": "Proof of the genus-four classification of large branching data",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
+    "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect",
+    "papers/quantum-observable-universe/blocks/prop-hurwitz-bound-combinatorial-surface"
+  ],
+  "text": "genus-four-large-actions-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-genus-four-large-actions/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:genus-four-large-actions</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-genus-four-large-actions</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:genus-four-large-actions">en/quantum-observable-universe/#prf:genus-four-large-actions</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the genus-four classification of large branching data.</strong> <em>Part (i).</em> Suppose <code class="language-math math-inline">N \ge 120</code> and the equation holds with <code class="language-math math-inline">g = 4</code>. In every case except <code class="language-math math-inline">h = 0</code> with three branch terms, step 2a of the proof of <a href="../../../../../en/quantum-observable-universe/#prop:hurwitz-bound-combinatorial-surface">the Hurwitz bound</a> gives <code class="language-math math-inline">N \le 12(4 - 1) = 36</code>, which contradicts <code class="language-math math-inline">N \ge 120</code>. So <code class="language-math math-inline">h = 0</code> and <code class="language-math math-inline">k = 3</code>. Sort the orders as <code class="language-math math-inline">p \le q \le r</code>. As in step 2b of that proof, the equation becomes</p>
+<pre><code class="language-math math-display">  N\,\delta(p,q,r) \;=\; 6\,pqr ,</code></pre>
+<p>with <code class="language-math math-inline">\delta</code> as in <a href="../../../../../en/quantum-observable-universe/#prop:triangle-signature-defect">the triangle defects</a>. The right side is positive, so <code class="language-math math-inline">\delta > 0</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">(p,q) = (2,3)</code>, then <code class="language-math math-inline">\delta = r - 6</code> and the identity reads <code class="language-math math-inline">N(r - 6) = 36r</code>. Then <code class="language-math math-inline">r \ge 7</code>, and <code class="language-math math-inline">N \ge 120</code> gives <code class="language-math math-inline">120(r - 6) \le 36r</code>, that is <code class="language-math math-inline">84r \le 720</code>, so <code class="language-math math-inline">r \le 8</code>. For <code class="language-math math-inline">r = 7</code> the identity gives <code class="language-math math-inline">N = 252</code>, and for <code class="language-math math-inline">r = 8</code> it gives <code class="language-math math-inline">N = 144</code>.</li>
+<li>Otherwise part (v) of the triangle result gives <code class="language-math math-inline">pqr \le 20\,\delta</code>. Multiplying by <code class="language-math math-inline">N</code> gives <code class="language-math math-inline">N\,pqr \le 20\,N\delta = 120\,pqr</code>, so <code class="language-math math-inline">N \le 120</code>, and hence <code class="language-math math-inline">N = 120</code>. The identity then reads <code class="language-math math-inline">20\,\delta = pqr</code>, and the equality case of part (v) forces <code class="language-math math-inline">(p,q,r) = (2,4,5)</code>.</li>
+</ul>
+<p><em>Part (ii).</em> Bring's regular map has <code class="language-math math-inline">30</code> vertices, <code class="language-math math-inline">60</code> edges and <code class="language-math math-inline">24</code> faces, so <code class="language-math math-inline">V - E + F = -6 = 2 - 2 \cdot 4</code>; the Lean computes this on the barycentric subdivision, which has the same Euler characteristic. The edge reversal <code class="language-math math-inline">A</code> has order <code class="language-math math-inline">2</code>, the vertex rotation <code class="language-math math-inline">S</code> has order <code class="language-math math-inline">4</code>, and their product <code class="language-math math-inline">AS</code> has order <code class="language-math math-inline">5</code>. So <code class="language-math math-inline">a \mapsto A</code>, <code class="language-math math-inline">b \mapsto S</code> respects the three relations and defines a homomorphism from <code class="language-math math-inline">\Delta^+(2,4,5)</code> to <code class="language-math math-inline">S_5</code>. It is onto because <code class="language-math math-inline">S</code> and <code class="language-math math-inline">A</code> generate <code class="language-math math-inline">S_5</code>. The group <code class="language-math math-inline">S_5</code> has <code class="language-math math-inline">5! = 120</code> elements. Finally, with <code class="language-math math-inline">N = 120</code>, <code class="language-math math-inline">h = 0</code> and <code class="language-math math-inline">m = (2,4,5)</code>, the two sides of the equation are <code class="language-math math-inline">8 + 240 = 248</code> and <code class="language-math math-inline">2 + 60 + 90 + 96 = 248</code>; each <code class="language-math math-inline">m_i</code> is at least <code class="language-math math-inline">2</code> and divides <code class="language-math math-inline">120</code>.</p>
+<p><em>Part (iii).</em> Let <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> be the images of <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> in an abelian group. Then <code class="language-math math-inline">u^2 = v^3 = 1</code>, so <code class="language-math math-inline">(uv)^6 = u^6 v^6 = 1</code>, using commutativity. Together with <code class="language-math math-inline">(uv)^7 = 1</code> this gives <code class="language-math math-inline">uv = 1</code>, so <code class="language-math math-inline">v = u^{-1}</code>. Then <code class="language-math math-inline">u^{-3} = v^3 = 1</code>, and <code class="language-math math-inline">u = (u^2)^2\,u^{-3} = 1</code>, so <code class="language-math math-inline">v = 1</code> as well. A homomorphism that kills both generators is trivial.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-four-large-actions-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/genus-four-large-actions-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:genus-four-large-actions</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the genus-four classification of large branching data</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-genus-four-large-actions</li><li>papers/quantum-observable-universe/blocks/prop-triangle-signature-defect</li><li>papers/quantum-observable-universe/blocks/prop-hurwitz-bound-combinatorial-surface</li></ul></dd>
+<dt>text</dt><dd>genus-four-large-actions-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

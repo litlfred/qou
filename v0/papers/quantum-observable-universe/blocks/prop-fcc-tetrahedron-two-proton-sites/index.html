@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fcc-tetrahedron-two-proton-sites</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fcc-tetrahedron-two-proton-sites",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fcc-tetrahedron-two-proton-sites",
+  "kind": "proposition",
+  "title": "With two of the four parity classes of the FCC lattice as proton sites, every nearest-neighbour tetrahedron holds two protons and two neutrons",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-tetrahedron-two-proton-sites"
+  ],
+  "tags": [
+    "fcc-lattice",
+    "alpha-cluster",
+    "quartet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaStepLabelling.tetrahedron_two_protons",
+  "text": "fcc-tetrahedron-two-proton-sites.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fcc-tetrahedron-two-proton-sites/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fcc-tetrahedron-two-proton-sites</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fcc-tetrahedron-two-proton-sites</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fcc-tetrahedron-two-proton-sites">en/quantum-observable-universe/#prop:fcc-tetrahedron-two-proton-sites</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>With two of the four parity classes of the FCC lattice as proton sites, every nearest-neighbour tetrahedron holds two protons and two neutrons.</strong> <em>Let <code class="language-math math-inline">\Lambda</code> be the face-centred cubic lattice, the set of <code class="language-math math-inline">x \in \mathbb{Z}^3</code> with <code class="language-math math-inline">x_1 + x_2 + x_3</code> even, and call two points of <code class="language-math math-inline">\Lambda</code> nearest neighbours if their squared distance is <code class="language-math math-inline">2</code>. The parity class of <code class="language-math math-inline">x</code> is <code class="language-math math-inline">(x_1, x_2, x_3) \bmod 2</code>. Take as proton sites the points of the classes <code class="language-math math-inline">(0,0,0)</code> and <code class="language-math math-inline">(1,1,0)</code>.</em></p>
+<p><em>(a) Nearest neighbours have different parity classes.</em></p>
+<p><em>(b) If four points of <code class="language-math math-inline">\Lambda</code> are pairwise nearest neighbours, then exactly two of them are proton sites.</em></p>
+<p>The points of <code class="language-math math-inline">\Lambda</code> fall into four parity classes, <code class="language-math math-inline">(0,0,0)</code>, <code class="language-math math-inline">(1,1,0)</code>, <code class="language-math math-inline">(1,0,1)</code> and <code class="language-math math-inline">(0,1,1)</code>. By (a) a tetrahedron of nearest neighbours has one corner in each, so (b) holds for any choice of two of the four classes as proton sites. The first example is <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedral-simplicial-network-saturation">the unit-cube tetrahedron</a>, and the statement says that every other one looks the same. So in this labelling each such tetrahedron has the content of an <code class="language-math math-inline">\alpha</code> particle, and each of its triangular faces contains both kinds of nucleon. The statement concerns the labelling only. It does not say which labelling has the lowest energy.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-tetrahedron-two-proton-sites.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-tetrahedron-two-proton-sites.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fcc-tetrahedron-two-proton-sites</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>With two of the four parity classes of the FCC lattice as proton sites, every nearest-neighbour tetrahedron holds two protons and two neutrons</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fcc-tetrahedron-two-proton-sites</dd>
+<dt>tags</dt><dd><ul><li>fcc-lattice</li><li>alpha-cluster</li><li>quartet</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.AlphaStepLabelling.tetrahedron_two_protons</dd>
+<dt>text</dt><dd>fcc-tetrahedron-two-proton-sites.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

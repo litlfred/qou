@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
     "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands"
   ],
+  "leanRef": "qou:QOU.Eightfold.TraceSplitting.proj_idem",
   "text": "meson-octet-decomposition-proof.md",
   "provenance": "authored"
 }

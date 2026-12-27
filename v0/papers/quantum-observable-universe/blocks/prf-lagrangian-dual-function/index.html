@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lagrangian-dual-function</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lagrangian-dual-function",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lagrangian-dual-function",
+  "kind": "proof",
+  "title": "Proof: the Lagrangian dual function of a finite candidate set over an ordered ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function"
+  ],
+  "text": "lagrangian-dual-function-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-lagrangian-dual-function/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lagrangian-dual-function</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lagrangian-dual-function</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lagrangian-dual-function">en/quantum-observable-universe/#prf:lagrangian-dual-function</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the Lagrangian dual function of a finite candidate set over an ordered ring.</strong> Everything rests on one observation: <code class="language-math math-inline">g</code> is the minimum of the finitely many affine functions <code class="language-math math-inline">\ell_i(\mu) = c_i - \mu \cdot x_i</code>, so it lies below each of them and touches one of them at every point.</p>
+<p><em>Part 1.</em> A minimum over a finite set is at most each of its members, which is the inequality, and it is attained by some member because <code class="language-math math-inline">\iota</code> is finite and nonempty; that member is active.</p>
+<p><em>Part 2.</em> Fix <code class="language-math math-inline">i</code>. Because <code class="language-math math-inline">a + b = 1</code> we may write <code class="language-math math-inline">c_i = a c_i + b c_i</code>, and the dot product is linear, so</p>
+<pre><code class="language-math math-display">  \ell_i(a \mu + b \nu) = a\, \ell_i(\mu) + b\, \ell_i(\nu) .</code></pre>
+<p>By part 1, <code class="language-math math-inline">\ell_i(\mu) \ge g(\mu)</code> and <code class="language-math math-inline">\ell_i(\nu) \ge g(\nu)</code>; multiplying by <code class="language-math math-inline">a \ge 0</code> and <code class="language-math math-inline">b \ge 0</code> preserves these inequalities in an ordered ring, so <code class="language-math math-inline">\ell_i(a\mu + b\nu) \ge a\,g(\mu) + b\,g(\nu)</code>. This holds for every <code class="language-math math-inline">i</code>, so it holds for the minimum <code class="language-math math-inline">g(a\mu + b\nu)</code>.</p>
+<p><em>Part 3.</em> Since <code class="language-math math-inline">i</code> is active at <code class="language-math math-inline">\mu</code>, the affine function <code class="language-math math-inline">\ell_i</code> touches <code class="language-math math-inline">g</code> at <code class="language-math math-inline">\mu</code>, and it lies above <code class="language-math math-inline">g</code> everywhere. Its slope is <code class="language-math math-inline">-x_i</code>:</p>
+<pre><code class="language-math math-display">  g(\nu) \le \ell_i(\nu) = c_i - \mu \cdot x_i - (\nu - \mu) \cdot x_i = g(\mu) + (\nu - \mu) \cdot (-x_i) .</code></pre>
+<p>Taking <code class="language-math math-inline">\nu = \mu^\star</code> and moving <code class="language-math math-inline">g(\mu)</code> across gives the first consequence; if <code class="language-math math-inline">g(\mu^\star) - g(\mu) > 0</code>, the right-hand side is at least a positive number, which is the second.</p>
+<p><em>Part 4.</em> Write <code class="language-math math-inline">e = \mu - \mu^\star</code>, so that <code class="language-math math-inline">\mu + s d - \mu^\star = e + s d</code>. Expanding the dot product, which is bilinear and symmetric,</p>
+<pre><code class="language-math math-display">  (e + s d) \cdot (e + s d) = e \cdot e + 2 s\, (e \cdot d) + s^2\, (d \cdot d) .</code></pre>
+<p>It suffices to show <code class="language-math math-inline">2 s (e \cdot d) + s^2 (d \cdot d) = s\,\bigl(2 (e \cdot d) + s (d \cdot d)\bigr) &#x3C; 0</code>, and since <code class="language-math math-inline">s > 0</code> it suffices that the bracket is negative. By the first consequence in part 3, <code class="language-math math-inline">g(\mu^\star) - g(\mu) \le (\mu^\star - \mu) \cdot d = -(e \cdot d)</code>, so <code class="language-math math-inline">2 (e \cdot d) \le -2\,(g(\mu^\star) - g(\mu))</code>. Adding the step hypothesis <code class="language-math math-inline">s (d \cdot d) &#x3C; 2\,(g(\mu^\star) - g(\mu))</code> gives <code class="language-math math-inline">2 (e \cdot d) + s (d \cdot d) &#x3C; 0</code>. Geometrically, part 3 makes <code class="language-math math-inline">d</code> point into the half-space towards <code class="language-math math-inline">\mu^\star</code>, and the bound on <code class="language-math math-inline">s</code> keeps the step short enough not to overshoot.</p>
+<p><em>Part 5.</em> For <code class="language-math math-inline">\nu \in \mathcal{C}_i</code> we have <code class="language-math math-inline">\ell_i(\nu) &#x3C; \ell_j(\nu)</code> for every <code class="language-math math-inline">j \ne i</code>, and trivially <code class="language-math math-inline">\ell_i(\nu) \le \ell_i(\nu)</code>, so <code class="language-math math-inline">\ell_i(\nu)</code> is at most every <code class="language-math math-inline">\ell_j(\nu)</code> and hence at most their minimum <code class="language-math math-inline">g(\nu)</code>. Together with <code class="language-math math-inline">g(\nu) \le \ell_i(\nu)</code> from part 1 this gives equality, so <code class="language-math math-inline">i</code> is active at <code class="language-math math-inline">\nu</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-function-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/lagrangian-dual-function-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lagrangian-dual-function</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the Lagrangian dual function of a finite candidate set over an ordered ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function</dd>
+<dt>text</dt><dd>lagrangian-dual-function-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

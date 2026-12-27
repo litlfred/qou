@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:l6a4-angle-structure-symmetric-point</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-l6a4-angle-structure-symmetric-point",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:l6a4-angle-structure-symmetric-point",
+  "kind": "proof",
+  "title": "Proof: the unique symmetric point of the Borromean-rings angle-structure system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-l6a4-angle-structure-symmetric-point"
+  ],
+  "text": "l6a4-angle-structure-symmetric-point-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-l6a4-angle-structure-symmetric-point/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:l6a4-angle-structure-symmetric-point</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-l6a4-angle-structure-symmetric-point</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:l6a4-angle-structure-symmetric-point">en/quantum-observable-universe/#prf:l6a4-angle-structure-symmetric-point</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the unique symmetric point of the Borromean-rings angle-structure system.</strong> The symmetry first forces a fixed point to take only two values, one on <code class="language-math math-inline">O_A</code> and one on <code class="language-math math-inline">O_B</code>. The sixteen equations then collapse to three, and two of them already determine both values.</p>
+<p><em>Part 1.</em> Substituting <code class="language-math math-inline">x \circ \sigma_k</code> into a defining equation of <code class="language-math math-inline">A</code> replaces each <code class="language-math math-inline">x_i</code> by <code class="language-math math-inline">x_{\sigma_k(i)}</code>. For each generator, the image of the index set of every tetrahedron equation is the index set of another tetrahedron equation, and likewise for the edge equations; for instance <code class="language-math math-inline">\sigma_0</code> maps <code class="language-math math-inline">\{6, 7, 8\}</code> to <code class="language-math math-inline">\{11, 10, 9\}</code> and the edge <code class="language-math math-inline">\{2, 4, 13, 23\}</code> to itself. Since the right-hand sides agree within each family (<code class="language-math math-inline">1</code> for tetrahedra, <code class="language-math math-inline">2</code> for edges), each equation for <code class="language-math math-inline">x \circ \sigma_k</code> is one of the equations for <code class="language-math math-inline">x</code>. So <code class="language-math math-inline">x \circ \sigma_k \in A</code> whenever <code class="language-math math-inline">x \in A</code>. In the Lean proof the equations are written out and each is closed by linear arithmetic.</p>
+<p><em>Part 2.</em> If <code class="language-math math-inline">x</code> is fixed, then <code class="language-math math-inline">x_{\sigma_k(i)} = x_i</code> for every index <code class="language-math math-inline">i</code> and generator <code class="language-math math-inline">k</code>, so <code class="language-math math-inline">x</code> is constant along every step <code class="language-math math-inline">i \mapsto \sigma_k(i)</code>. It suffices to reach every index of <code class="language-math math-inline">O_A</code> from <code class="language-math math-inline">0</code>, and every index of <code class="language-math math-inline">O_B</code> from <code class="language-math math-inline">2</code>, by such steps. For <code class="language-math math-inline">O_A</code>:</p>
+<pre><code class="language-math math-display">\begin{gathered}
+  0 \xrightarrow{\sigma_0} 1,\quad 0 \xrightarrow{\sigma_1} 3,\quad 0 \xrightarrow{\sigma_2} 6,\quad
+  1 \xrightarrow{\sigma_1} 5,\quad 1 \xrightarrow{\sigma_2} 8,\quad 6 \xrightarrow{\sigma_0} 11,\quad 6 \xrightarrow{\sigma_2} 14,\quad 3 \xrightarrow{\sigma_2} 15,\\
+  8 \xrightarrow{\sigma_0} 9,\quad 8 \xrightarrow{\sigma_2} 12,\quad 5 \xrightarrow{\sigma_2} 16,\quad 15 \xrightarrow{\sigma_0} 19,\quad 15 \xrightarrow{\sigma_2} 22,\quad 16 \xrightarrow{\sigma_0} 18,\quad 16 \xrightarrow{\sigma_2} 21 .
+\end{gathered}</code></pre>
+<p>For <code class="language-math math-inline">O_B</code>:</p>
+<pre><code class="language-math math-display">  2 \xrightarrow{\sigma_1} 4,\quad 2 \xrightarrow{\sigma_2} 7,\quad 7 \xrightarrow{\sigma_0} 10,\quad 7 \xrightarrow{\sigma_2} 13,\quad 4 \xrightarrow{\sigma_2} 17,\quad 17 \xrightarrow{\sigma_0} 20,\quad 17 \xrightarrow{\sigma_2} 23 .</code></pre>
+<p>Each arrow is read off the cycle decomposition, and following the arrows back to <code class="language-math math-inline">0</code> or <code class="language-math math-inline">2</code> gives the claim.</p>
+<p><em>Part 3.</em> Let <code class="language-math math-inline">x \in A</code> be fixed, and put <code class="language-math math-inline">a = x_0</code>, <code class="language-math math-inline">b = x_2</code>. By part 2 every coordinate indexed by <code class="language-math math-inline">O_A</code> equals <code class="language-math math-inline">a</code> and every coordinate indexed by <code class="language-math math-inline">O_B</code> equals <code class="language-math math-inline">b</code>. Every index in the first edge equation lies in <code class="language-math math-inline">O_A</code>, so that equation reads <code class="language-math math-inline">8a = 2</code> and <code class="language-math math-inline">a = 1/4</code>. Every index in the second edge equation <code class="language-math math-inline">x_2 + x_4 + x_{13} + x_{23} = 2</code> lies in <code class="language-math math-inline">O_B</code>, so it reads <code class="language-math math-inline">4b = 2</code> and <code class="language-math math-inline">b = 1/2</code>. The other equations add nothing new: the remaining long edge equations also read <code class="language-math math-inline">8a = 2</code>, the remaining short ones <code class="language-math math-inline">4b = 2</code>, and each tetrahedron equation reads <code class="language-math math-inline">2a + b = 1</code>, since each tetrahedron has two indices in <code class="language-math math-inline">O_A</code> and one in <code class="language-math math-inline">O_B</code>. So the system is overdetermined, and the value <code class="language-math math-inline">2 \cdot \tfrac14 + \tfrac12 = 1</code> shows it is consistent at the fixed point.</p>
+<p><em>Part 4.</em> By the count just made, <code class="language-math math-inline">P</code> satisfies every tetrahedron equation, since <code class="language-math math-inline">\tfrac14 + \tfrac14 + \tfrac12 = 1</code>, every long edge equation, since <code class="language-math math-inline">8 \cdot \tfrac14 = 2</code>, and every short one, since <code class="language-math math-inline">4 \cdot \tfrac12 = 2</code>. Each generator maps <code class="language-math math-inline">O_A</code> to <code class="language-math math-inline">O_A</code> and <code class="language-math math-inline">O_B</code> to <code class="language-math math-inline">O_B</code>, as the cycle decompositions show: no cycle mixes the two sets. Since <code class="language-math math-inline">P</code> is constant on each set, <code class="language-math math-inline">P_{\sigma_k(i)} = P_i</code> for every <code class="language-math math-inline">i</code> and <code class="language-math math-inline">k</code>. In the Lean proof this is checked index by index.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/l6a4-angle-structure-symmetric-point-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:l6a4-angle-structure-symmetric-point</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the unique symmetric point of the Borromean-rings angle-structure system</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-l6a4-angle-structure-symmetric-point</dd>
+<dt>text</dt><dd>l6a4-angle-structure-symmetric-point-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

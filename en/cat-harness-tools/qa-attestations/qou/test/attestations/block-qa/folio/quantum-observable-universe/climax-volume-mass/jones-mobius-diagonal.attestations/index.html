@@ -201,6 +201,148 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;62a46c177e54&quot;,
+        &quot;ts&quot;: &quot;b895c54243d5&quot;,
+        &quot;lean&quot;: &quot;7bb05a9c0cab&quot;,
+        &quot;lean_statement&quot;: &quot;6617011098f4&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-2026-12-25&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;039e8cf6bbde7a33b299cd715d81b5a3fba5aefb&quot;,
+      &quot;evidence&quot;: &quot;Lean proves only tr_M = T_reg − E_cat (additive); J_K normalisation and \&quot;converse loses fusion content\&quot; not in Lean&quot;,
+      &quot;notes&quot;: &quot;Minimal fix (statement reword): conclude tr_M = T_reg − E_cat; J_K form as remark citing thm:jones-markov-trace; strictness sentence to a remark. Fresh referee pass 2026-12-25 (PR #19427); source: main-health-2026-12-25/result-completeness-reviews.md.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;da3713ee2839&quot;,
+        &quot;ts&quot;: &quot;df66ca3b68e5&quot;,
+        &quot;lean&quot;: &quot;4bfe0f876d23&quot;,
+        &quot;lean_statement&quot;: &quot;ac56f79c4ad5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R14-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a&quot;,
+      &quot;evidence&quot;: &quot;BraidKnotOctonion/JonesMobiusDiagonal.lean:69 jones_eq_mobius_contact (compiled in private overlay, 252 stale cone modules rebuilt; axioms propext/Classical.choice/Quot.sound). Hypotheses are explicit arguments, no context class: R comm ring, q unit, q+q⁻¹ unit (h2), q−q⁻¹ non-zero-divisor (hu) — exactly the ring hypotheses the statement now names; S any Markov trace family at z=q³/(q²+1) (uniqueness makes it &#39;the&#39; fundamental trace); V with IsJones = J_K; contact_is_markov (C = tr_M) and renormalization (E_cat = T_reg − C) = the statement&#39;s contact hypothesis and Hadamard decomposition. Conclusion V(ŵ) = [2]^m q^{−2e}(T_reg − E_cat), m+1 = n strands, e = signedLength = exponent sum: matches. The contact hypothesis is not the conclusion (the normalisation comes from jones_markov_trace_commRing). Not vacuous.&quot;
+    },
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T01:05:41.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;150027a6d84e5f98eba54dcf37e09e7dbbba2bc0&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5bd11af1420d&quot;,
+        &quot;ts&quot;: &quot;faffaea52f37&quot;,
+        &quot;lean&quot;: &quot;43eb119740f3&quot;,
+        &quot;lean_statement&quot;: &quot;6617011098f4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T00:05:40.408Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
+      &quot;evidence&quot;: &quot;Read .ts/.md/-proof.md; Lean lean/BraidKnotOctonion/JonesMobiusDiagonal.lean (exit 0 sorry-free). markov_eq_mobius_contact derives markovTrace = twoPointReg - mobiusEnergy from class fields contact_is_markov (statement&#39;s contact hypothesis) and renormalization (statement&#39;s decomposition); proof names both as fields of an instance-less class. Markov trace = J_K cited to thm:jones-markov-trace; strictness disclosed as not formalised. Conditional reading and isotopy remark are correct.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;365e64724dc6&quot;,
+        &quot;ts&quot;: &quot;b895c54243d5&quot;,
+        &quot;lean&quot;: &quot;43eb119740f3&quot;,
+        &quot;lean_statement&quot;: &quot;6617011098f4&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T23:10:20.505Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2e7a35721695d1840855af7e0c261a86962e2bea&quot;,
+      &quot;notes&quot;: &quot;RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;62a46c177e54&quot;,
+        &quot;ts&quot;: &quot;b895c54243d5&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r3-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T08:06:37.046588Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1c18ea7db9c3114a406d00f79b09286716c51be9&quot;,
+      &quot;evidence&quot;: &quot;lean/BraidKnotOctonion/JonesMobiusDiagonal.lean compiles (exit 0, no sorry); markov_eq_mobius_contact proves only trM = twoPointReg - mobiusEnergy from class fields contact_is_markov+renormalization (rearrangement). Statement .md last para asserts strictness (&#39;converse map loses the off-diagonal fusion content&#39;) which is neither in the Lean nor proved in -proof.md (only an informal &#39;does not determine&#39; remark). J_K normalisation is cited to thm:jones-markov-trace (ok). Needs case (3): move strictness sentence to a remark. Prior fail (fresh-referee-2026-12-25) stands.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;62a46c177e54&quot;,
+        &quot;ts&quot;: &quot;b895c54243d5&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r3-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T09:32:41.637263Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1c18ea7db9c3114a406d00f79b09286716c51be9&quot;,
+      &quot;evidence&quot;: &quot;Re-confirming with overlay compile: JonesMobiusDiagonal.lean exit 0, verdict unchanged (strictness clause unproved; see previous entry).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e26d70bcda56&quot;,
+        &quot;ts&quot;: &quot;b895c54243d5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix22-review-v4-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T11:56:49.418972Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5&quot;,
+      &quot;evidence&quot;: &quot;Lean folio/quantum-observable-universe/lean/BraidKnotOctonion/JonesMobiusDiagonal.lean:83 markov_eq_mobius_contact recompiled (exit 0), axioms [propext]. Statement jones-mobius-diagonal.md:25 now ends at the self-energy sentence; the strictness clause (r3 fail) is gone from statement and proof and lives in rem:jones-mobius-diagonal-strictness, which says it is not proved. Lean proves tr_M = T_reg - E_cat from the contact hypothesis (contact_is_markov) and the finite-part decomposition (renormalization), both stated as assumptions in the md; the J_K form is that identity times the normalisation of thm:jones-markov-trace, which the statement cites explicitly (md:19-21). Proof is explanatory. Follow-up (non-blocking, Lean docstring only): JonesMobiusDiagonal.lean:71-74 docstring still repeats &#39;the converse map loses the off-diagonal fusion content&#39;; drop it to match the md.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3b40605b477d&quot;,
+        &quot;ts&quot;: &quot;df66ca3b68e5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:merge-referee-jmd-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T17:37:47.519194Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cc1e90d885197bd0a2e95fdcc8b7b27104e93183&quot;,
+      &quot;evidence&quot;: &quot;Statement matches JonesMobiusDiagonal.lean:64-74 jones_eq_mobius_contact: ring R commutative, q unit, [2]_q unit (h2, l.65), q-q^-1 non-zero-divisor (hu, l.66) all stated; contact hypothesis C=tr_M(rho(beta_K)) (l.71) and E_cat=T_reg-C (l.72) are explicit hypotheses as in the .md; conclusion V(bc w)=[2]^m q^(-2 signedLength w)(T_reg-E_cat) (l.73-74) = statement&#39;s J_K=q^(-2e)[2]^(n-1)(T_reg-E_cat) with n=m+1, e=exponent sum; V is any IsJones invariant (stronger than J_K), S any Markov family at z=q^3/(q^2+1) reconciled by uniqueness (l.75-76). Not vacuous: hypotheses on contact/energy are free equalities, S exists via jones_markov_trace_commRing. Narrative proof explains rearrangement (markov_eq_mobius_contact l.51-56, sub_sub_cancel) and the two Jones-Markov parts used (uniqueness, closure formula), says the contact hypothesis is not computed; isotopy remark is a stated consequence, Scope paragraph claims nothing beyond N=2. Strictness claim removed from statement and proof; jones-mobius-diagonal-strictness.md explicitly says &#39;This strictness is not proved here&#39; and names what a proof would need. Lean file unchanged from main (not rebuilt).&quot;
+    }
+  ],
   &quot;voice-scholarly-default&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -253,38 +395,6 @@
         &quot;md&quot;: &quot;6c307fd54d98&quot;,
         &quot;ts&quot;: &quot;e83d16af3a0b&quot;
       }
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T01:05:41.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;150027a6d84e5f98eba54dcf37e09e7dbbba2bc0&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;5bd11af1420d&quot;,
-        &quot;ts&quot;: &quot;faffaea52f37&quot;,
-        &quot;lean&quot;: &quot;43eb119740f3&quot;,
-        &quot;lean_statement&quot;: &quot;6617011098f4&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:independent-agreement-review&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T00:05:40.408Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;57e6581303dbe0058fbddc7315963de74147d313&quot;,
-      &quot;evidence&quot;: &quot;Read .ts/.md/-proof.md; Lean lean/BraidKnotOctonion/JonesMobiusDiagonal.lean (exit 0 sorry-free). markov_eq_mobius_contact derives markovTrace = twoPointReg - mobiusEnergy from class fields contact_is_markov (statement&#39;s contact hypothesis) and renormalization (statement&#39;s decomposition); proof names both as fields of an instance-less class. Markov trace = J_K cited to thm:jones-markov-trace; strictness disclosed as not formalised. Conditional reading and isotopy remark are correct.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

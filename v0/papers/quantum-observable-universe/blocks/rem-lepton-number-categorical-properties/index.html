@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
   "tags": [
@@ -77,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Each smoothing <code class="language-math math-inline">L_0^{\pm}</code> contributes:</p>
 <ul>
 <li>One charged lepton (<code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code>, or <code class="language-math math-inline">e^+</code>, its mirror word with dual strand weights by <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>) with lepton number <code class="language-math math-inline">\pm 1</code>.</li>
-<li>One <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> or antineutrino (<code class="language-math math-inline">K_{0_1}</code> or <code class="language-math math-inline">K_{0_1}^{\sigma}</code>) with lepton number <code class="language-math math-inline">-1</code>.</li>
+<li>One <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a> or antineutrino (<code class="language-math math-inline">\nu_e = \sigma_1</code>, or <code class="language-math math-inline">\nu_e^{\sigma}</code>, its mirror word <code class="language-math math-inline">\sigma_1^{-1}</code> with dual strand weights) with lepton number <code class="language-math math-inline">\mp 1</code>.</li>
 </ul>
 <p>The net lepton number of each <code class="language-math math-inline">L_0^{\pm}</code> pair is zero.</p>
 <p><strong>Conservation.</strong>
@@ -135,7 +136,7 @@ above, which requires <code class="language-math math-inline">\Delta L = 0</code
 <p><em>Minimal-level normal forms.</em> The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
 lowest level of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> tower. That closes the escape rather than opening
-it. The table above assigns <code class="language-math math-inline">\nu_e = K_{0_1} = T_{2,1}</code>, the <strong>unknot</strong>, whose
+it. The neutrino words <code class="language-math math-inline">\sigma_1^{\pm 1}</code> close to <code class="language-math math-inline">K_{0_1} = T_{2,1}</code>, the <strong>unknot</strong>, whose
 braid index is <code class="language-math math-inline">1</code>: its minimal-level normal form is the <em>empty</em> word, and so is
 its mirror's. At the level where the framework says observables live, <code class="language-math math-inline">\nu_e</code>
 and <code class="language-math math-inline">\nu_e^{\sigma}</code> are the <strong>same state</strong>, and no function of the state can
@@ -162,25 +163,25 @@ crossing sum.</p>
 <tbody>
 <tr>
 <td><code class="language-math math-inline">e^-</code></td>
-<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (closure: Hopf link)</td>
+<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (closure: positive Hopf link)</td>
 <td align="center"><code class="language-math math-inline">+1</code></td>
 <td><code class="language-math math-inline">L_0^{-}</code> charged component (<code class="language-math math-inline">\beta^-</code>)</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">e^+</code></td>
-<td><code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> with dual weights (closure: Hopf link)</td>
+<td><code class="language-math math-inline">\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code> with dual weights (closure: negative Hopf link)</td>
 <td align="center"><code class="language-math math-inline">-1</code></td>
 <td><code class="language-math math-inline">L_0^{+}</code> charged component (<code class="language-math math-inline">\beta^+</code>)</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\nu_e</code></td>
-<td><code class="language-math math-inline">K_{0_1}</code> (unknot)</td>
+<td><code class="language-math math-inline">\sigma_1</code> (closure: unknot, framing <code class="language-math math-inline">+1</code>)</td>
 <td align="center"><code class="language-math math-inline">+1</code></td>
 <td><code class="language-math math-inline">L_0^{+}</code> neutral component (<code class="language-math math-inline">\beta^+</code>)</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">\nu_e^{\sigma}</code></td>
-<td><code class="language-math math-inline">K_{0_1}^{\sigma}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-antineutrino-knot">mirror unknot</a>)</td>
+<td><code class="language-math math-inline">\sigma_1^{-1}</code> with dual weights (closure: <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-antineutrino-knot">mirror unknot</a>, framing <code class="language-math math-inline">-1</code>)</td>
 <td align="center"><code class="language-math math-inline">-1</code></td>
 <td><code class="language-math math-inline">L_0^{-}</code> neutral component (<code class="language-math math-inline">\beta^-</code>)</td>
 </tr>
@@ -189,9 +190,9 @@ crossing sum.</p>
 <p>The charged lepton carries <code class="language-math math-inline">L = \pm 1</code>. The neutrino carries <code class="language-math math-inline">L = \mp 1</code>. Each pair sums to zero.</p>
 <p><strong>The <code class="language-math math-inline">\chi = -6</code> constraint.</strong>
 In the Descartes universe, the Euler characteristic <code class="language-math math-inline">\chi_{\mathrm{eu}}(M_0) = -6</code> constrains <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>. The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-torus-knot-generators">torus knot generators</a> <code class="language-math math-inline">T(2, n)</code> with odd <code class="language-math math-inline">n \leq 7</code> exhaust the fermion spectrum. In the two-strand torus-knot model the electron (<code class="language-math math-inline">T_{2,3}</code>) and neutrino (<code class="language-math math-inline">K_{0_1} = T_{2,1}</code>) are the lowest torus knots in this sequence, and the smoothing <code class="language-math math-inline">L_0^{-}</code> decomposes into those single-component closures. <strong>This selection does not hold for the three-strand electron braid.</strong> The closure of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> is the Hopf link, which has two components and is not a <code class="language-math math-inline">T(2,n)</code> with odd <code class="language-math math-inline">n</code>. So the <code class="language-math math-inline">\chi = -6</code> constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not about lepton number, whose conservation clauses above do not use it.</p>
-<p><strong>Structural origin of lepton-number conservation.</strong>
-In the Standard Model, lepton number conservation is an accidental symmetry. Here, it is a structural invariant. The Skein relation is the unique operation that changes crossing type. It always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons. The smoothing is a topological operation on a single crossing. Each smoothing is binary.</p>
-<p>Lepton number violation requires a process that changes crossing type without passing through the Skein relation. Such a process must exist outside the Iwahori–Hecke algebra. In the <code class="language-math math-inline">\chi = -6</code> universe, no such process exists.</p>
+<p><strong>Which moves conserve lepton number.</strong>
+In the Standard Model, lepton number conservation is an accidental symmetry. Here, skein smoothings, Hecke reductions and Markov moves conserve it, by the three clauses above. The Skein relation is the operation among them that changes crossing type, and it always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons.</p>
+<p>A Majorana mass term for the right-handed neutrino <code class="language-math math-inline">\nu^c</code> is not one of these moves, and it changes lepton number by two. The joint volume form of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-named-choice-n34">N34</a> allows it, if that form holds for the strands with every charge that the couplings preserve, and does not fix its size (<a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">one generation from five strands</a>).</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -202,7 +203,7 @@ In the Standard Model, lepton number conservation is an accidental symmetry. Her
 <dt>label</dt><dd>rem:lepton-number-categorical-properties</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Conservation, $\mathbb{Z}$-grading, and the $\chi = -6$ constraint on lepton number</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-lepton-number-categorical</li><li>papers/quantum-observable-universe/blocks/def-beta-decay-skein</li><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-lepton-number-categorical</li><li>papers/quantum-observable-universe/blocks/def-beta-decay-skein</li><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-lepton-number-categorical</dd>
 <dt>tags</dt><dd><ul><li>lepton-number</li><li>skein-relation</li><li>smoothing</li><li>conservation-law</li><li>categorical</li><li>weak-force</li></ul></dd>
 <dt>text</dt><dd>lepton-number-categorical-properties.md</dd>

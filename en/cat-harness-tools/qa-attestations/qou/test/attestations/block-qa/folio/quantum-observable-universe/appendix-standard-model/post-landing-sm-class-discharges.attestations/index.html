@@ -269,6 +269,36 @@
       &quot;reviewed_sha&quot;: &quot;c2d2299f269eae19063a19d2184e2782c41c0862&quot;,
       &quot;evidence&quot;: &quot;Only change in #15037 commit c2d2299f2 for this block: the link text word &#39;conjecture&#39; became &#39;identification&#39; in 2 link(s) whose anchor is #ident:borromean-diquark-quadrupole-split. No other word, statement, proof or Lean change; prior pass stands.&quot;,
       &quot;notes&quot;: &quot;Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18f62a096d03&quot;,
+        &quot;ts&quot;: &quot;8f36e43fbf17&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:rename-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
+      &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
+      &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;18f95a7b802a&quot;,
+        &quot;ts&quot;: &quot;f00383468e25&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r1-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T08:11:15.086270Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1c18ea7db9c3114a406d00f79b09286716c51be9&quot;,
+      &quot;evidence&quot;: &quot;Stale cause 5a316b76e34: item 4 citation rozansky1995,kashaev1997 -&gt; jones1987,wenzl1988 only; statement math unchanged. Re-checked .md items 1-5 against PostLandingSmClassDischarges.lean:906 post_landing_sm_class_discharges_package: hypotheses match (ordered domain, q_half^2=q, 1&lt;q_half, c&gt;0, choose nRank 2 = 1, balance hbal; reducedBurauStep def :329 = B_r incl. [1&lt;=r],[r+1&lt;m]; Wigner E via casimir4 and SU4ExtensionOfIsospinEdgeClasses.restrictsToIsoEdge; item 3 under BorromeanDiquarkQuadrupoleSplitClass instance = the stated identification, hbind B_max&lt;=m_p; item 4 hz, hcyc, htot, hSens dEta*dM=-2dk0; item 5 three refutations). Conclusions match conjunct by conjunct. Proof md explains each item&#39;s mechanism. lean-direct compiles (overlay built MuonN5ConnectorAndFrechet, BorromeanDiquarkQuadrupoleSplit, JucysMurphyFourRowWigner); #print axioms propext, Classical.choice, Quot.sound.&quot;
     }
   ]
 }</pre></dd>

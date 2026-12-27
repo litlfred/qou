@@ -24,7 +24,8 @@
   "kind": "remark",
   "title": "Construction rules for nuclear shells from the torus knot hierarchy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+    "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
   "tags": [
@@ -70,11 +71,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-shell-construction-rules</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:shell-construction-rules">en/quantum-observable-universe/#rem:shell-construction-rules</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.1.100</span> <strong>Construction rules for nuclear shells from the torus knot hierarchy.</strong> The <code class="language-math math-inline">Q</code>-value for any <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)</code> is computed by the following algorithm. The inputs are the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> and the nucleon counts <code class="language-math math-inline">(Z, N)</code>. No external nuclear physics data is used.</p>
-<p><strong>Proven facts used by the algorithm</strong></p>
-<p><strong>(P1)</strong> The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for <code class="language-math math-inline">A \leq 6</code> and proven inductively for all <code class="language-math math-inline">A</code>. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.</p>
+<p><span class="fa-block-kind">Remark III.1.101</span> <strong>Construction rules for nuclear shells from the torus knot hierarchy.</strong> The <code class="language-math math-inline">Q</code>-value for any <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)</code> is computed by the following algorithm. The inputs are the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code> and the nucleon counts <code class="language-math math-inline">(Z, N)</code>. Apart from the observed magic-number set of conjecture (C1), no external nuclear physics data is used.</p>
+<p><strong>Facts used by the algorithm</strong></p>
+<p>(P2), (P3) and (P5) are direct computations; (P1), (P4) and (P6) are stated here without proof, and the spectral decomposition behind the algorithm is not formalised in Lean (<a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">spectral decomposition of the <code class="language-math math-inline">Q</code>-value</a>).</p>
+<p><strong>(P1)</strong> The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for <code class="language-math math-inline">A \leq 6</code>; the inductive step for all <code class="language-math math-inline">A</code> is the chain argument of the <a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">spectral decomposition proof</a>. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.</p>
 <p><strong>(P2)</strong> The transfer matrix at each generator <code class="language-math math-inline">\sigma_i</code> is <code class="language-math math-inline">T(c, d) = \bigl(\begin{smallmatrix} c(q-q^{-1})+d &#x26; c \\ c &#x26; d \end{smallmatrix}\bigr)</code>. The crossing coefficient <code class="language-math math-inline">(c, d)</code> is determined by the nucleon pair type (pp, nn, or mix).</p>
-<p><strong>(P3)</strong> The five embeddable torus knots <code class="language-math math-inline">T_{2,n}</code> for <code class="language-math math-inline">n = 3, 5, 7, 9</code> each reduce to <code class="language-math math-inline">c_n \sigma + d_n</code> in <code class="language-math math-inline">H_2(q)</code> via the Chebyshev recurrence. These are exact polynomials in <code class="language-math math-inline">q</code>.</p>
+<p><strong>(P3)</strong> The torus knots <code class="language-math math-inline">T_{2,n}</code> for <code class="language-math math-inline">n = 3, 5, 7, 9</code> each reduce to <code class="language-math math-inline">c_n \sigma + d_n</code> in <code class="language-math math-inline">H_2(q)</code> via the Chebyshev recurrence. These are exact polynomials in <code class="language-math math-inline">q</code>.</p>
 <p><strong>(P4)</strong> Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of <code class="language-math math-inline">S_{n_s}</code>.</p>
 <p><strong>(P5)</strong> The finiteness bound <code class="language-math math-inline">[n_s - 1]_q! > [2]_q^{n_s - 1}</code> crosses at <code class="language-math math-inline">n_s = 5</code>.</p>
 <p><strong>(P6)</strong> <code class="language-math math-inline">T_{2,9} \cdot T_{2,9}^{-1} = \mathbf{1}</code> (verified). Conjugation by <code class="language-math math-inline">T_{2,9}</code> preserves chirality. All same-sign crossings commute with the crossing reversal involution.</p>
@@ -92,7 +94,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><code class="language-math math-inline">m_{\leq}(X) = \max\{m \in \mathcal{M} : m \leq X\}</code>. This is the largest magic number <code class="language-math math-inline">\leq X</code>.</li>
 <li><code class="language-math math-inline">m_{&#x3C;}(X) = \max\{m \in \mathcal{M} : m &#x3C; X\}</code>. This is the largest magic number strictly below <code class="language-math math-inline">X</code>.</li>
 <li><code class="language-math math-inline">n_{\mathrm{out}}(X) = X - m_{\leq}(X)</code>. This is the nucleon count in the outermost open shell. It is zero if <code class="language-math math-inline">X</code> is magic.</li>
-<li><code class="language-math math-inline">n_{\mathrm{shell}}(X) = m_{\leq}(X) - m_{&#x3C;}(X)</code>. This is the size of the shell containing <code class="language-math math-inline">X</code>, even if not fully occupied.</li>
+<li>For magic <code class="language-math math-inline">X</code>, <code class="language-math math-inline">n_{\mathrm{shell}}(X) = m_{\leq}(X) - m_{&#x3C;}(X) = X - m_{&#x3C;}(X)</code>. This is the size of the shell that closes at <code class="language-math math-inline">X</code>; it is used only when <code class="language-math math-inline">n_{\mathrm{out}}(X) = 0</code>.</li>
 </ul>
 <p><strong>Special case:</strong> If <code class="language-math math-inline">X \in \mathcal{M}</code> (magic), then <code class="language-math math-inline">n_{\mathrm{out}}(X) = 0</code> and the outermost shell is closed. The relevant shell size for the closure is <code class="language-math math-inline">n_{\mathrm{shell}}(X)</code>.</p>
 <p><strong>Step 1: Outer shell occupancies</strong></p>
@@ -103,12 +105,12 @@ addEventListener("DOMContentLoaded", () => {
   n_n^{\mathrm{dau}} = n_{\mathrm{out}}(N - 1)</code></pre>
 <p>If any of these are zero (magic closure), the corresponding shell is closed. The shell size is <code class="language-math math-inline">n_{\mathrm{shell}}(X)</code> instead.</p>
 <p><strong>Step 2: Torus knot traces</strong></p>
-<p>For each outer shell occupancy <code class="language-math math-inline">n_{\mathrm{out}}</code>, compute the Markov trace of <code class="language-math math-inline">T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}</code> in <code class="language-math math-inline">H_2(q)</code>:</p>
+<p>For each outer shell occupancy <code class="language-math math-inline">n_{\mathrm{out}}</code>, compute the Markov trace of <code class="language-math math-inline">T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}</code> in <code class="language-math math-inline">H_2(q)</code>, with <code class="language-math math-inline">\mathrm{tr}(\mathbf{1}) = 1</code> and the canonical Markov parameter <code class="language-math math-inline">\mathrm{tr}(\sigma) = z = q^3/(q^2+1)</code> of the <a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">corollary</a>:</p>
 <pre><code class="language-math math-display">  \tau(n) = \mathrm{tr}_{\mathrm{Markov}}(\sigma^n, 2)</code></pre>
 <p>If <code class="language-math math-inline">n = 0</code> (magic closure), use <code class="language-math math-inline">\tau(n_{\mathrm{shell}})</code> instead. This is the trace of the full closed shell.</p>
 <p>The traces are computed from the Chebyshev recurrence. No numerical reduction is needed.</p>
 <p><strong>Step 3: Bare Skein polynomial ratio</strong></p>
-<p>Compute the Level 0 transfer matrix Skein polynomials <code class="language-math math-inline">P_{\mathrm{par}}(q)</code> and <code class="language-math math-inline">P_{\mathrm{dau}}(q)</code>. Use the naive ordering <code class="language-math math-inline">[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]</code> with bare crossing coefficients:</p>
+<p>Compute the Level 0 transfer matrix Skein polynomials <code class="language-math math-inline">P_{\mathrm{par}}(q)</code> and <code class="language-math math-inline">P_{\mathrm{dau}}(q)</code> at the same <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Use the naive ordering <code class="language-math math-inline">[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]</code> with bare crossing coefficients:</p>
 <pre><code class="language-math math-display">  \text{pp}: (c, d) = (1, 0), \qquad
   \text{nn}: (c, d) = (1, -(q - q^{-1})), \qquad
   \text{mix}: (c, d) = (1, -\tfrac{1}{2}(q - q^{-1}))</code></pre>
@@ -127,10 +129,11 @@ addEventListener("DOMContentLoaded", () => {
     \log_q \tau(n_n^{\mathrm{dau}})
     - \log_q \tau(n_n^{\mathrm{par}})
   }_{\text{neutron shell change}}</code></pre>
-<p>This captures two effects. First, the shell closure gain. When <code class="language-math math-inline">n^{\mathrm{dau}}</code> hits a magic number, <code class="language-math math-inline">\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})</code>. Therefore <code class="language-math math-inline">\Delta > 0</code>. The daughter is more bound, and <code class="language-math math-inline">Q</code> decreases. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, <code class="language-math math-inline">\Delta &#x3C; 0</code>. Therefore <code class="language-math math-inline">Q</code> increases.</p>
+<p>This captures two effects. First, the shell closure gain. When <code class="language-math math-inline">n^{\mathrm{dau}}</code> hits a magic number, <code class="language-math math-inline">\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})</code>. Therefore <code class="language-math math-inline">\Delta > 0</code>: in this reading the daughter is more bound. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, <code class="language-math math-inline">\Delta &#x3C; 0</code>. How either sign moves <code class="language-math math-inline">Q</code> depends on the sign of <code class="language-math math-inline">R_{\mathrm{bare}} + \Delta_{T_{3,5}}</code> in Step 7; in the <code class="language-math math-inline">{}^{60}</code>Co example below, <code class="language-math math-inline">\Delta > 0</code> raises <code class="language-math math-inline">Q</code>.</p>
 <p><strong>Step 5: Weak vertex</strong></p>
-<p>The <code class="language-math math-inline">T_{3,5}</code> weak vertex contributes:</p>
-<pre><code class="language-math math-display">  \Delta_{T_{3,5}} = \log_q \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}, 3) = -3.370</code></pre>
+<p>The <code class="language-math math-inline">T_{3,5}</code> weak vertex contributes <code class="language-math math-inline">\log_q</code> of its Markov trace <code class="language-math math-inline">\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_1\sigma_2)^5)</code> in <code class="language-math math-inline">H_3(q)</code> (<a href="../../../../../en/quantum-observable-universe/#ex:hadron-half-life-verification">hadron half-life verification</a>); at <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">\mathcal{W}(q_0) \approx 1.1875</code>, so</p>
+<pre><code class="language-math math-display">  \Delta_{T_{3,5}} = \log_q \mathcal{W}(q) \approx +1.647 .</code></pre>
+<p>An earlier value <code class="language-math math-inline">-3.370</code>, from a trace of <code class="language-math math-inline">0.7036</code>, came from an engine error and is withdrawn.</p>
 <p><strong>Step 6: Inner shell dressing</strong></p>
 <p>The inner closed shells are shared between parent and daughter. They are conjugated by <code class="language-math math-inline">T_{2,9}</code>:</p>
 <pre><code class="language-math math-display">  \Delta_{\mathrm{inner}} = 0
@@ -146,9 +149,9 @@ addEventListener("DOMContentLoaded", () => {
       + \Delta_{T_{3,5}}
     \bigr|
      \times 
-    \hbar_q \cdot E_{\times}(q) \cdot \mu_0
+    \hbar_q \cdot \frac{m_e}{3}
   }</code></pre>
-<p>Here <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, <code class="language-math math-inline">E_{\times} = \frac{1}{2}(q - q^{-1})</code>, and <code class="language-math math-inline">\mu_0 = m_e / (3 E_{\times})</code>.</p>
+<p>Here <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> and <code class="language-math math-inline">m_e/3 = E_\times \mu_\times</code>, with <code class="language-math math-inline">E_{\times} = \frac{1}{2}(q - q^{-1})</code> and the crossing-count unit <code class="language-math math-inline">\mu_\times = m_e/(3E_\times)</code> (not the half-life unit <code class="language-math math-inline">\mu_0 = E_0</code>). This is the normalisation of the tabulated bare <code class="language-math math-inline">Q</code>-values (<a href="../../../../../en/quantum-observable-universe/#tbl:master-atlas-decays">Table A.3</a>).</p>
 <p><strong>Worked example: <code class="language-math math-inline">{}^{60}\mathrm{Co}</code> (<code class="language-math math-inline">Z = 27, N = 33</code>)</strong></p>
 <p><strong>Step 0:</strong></p>
 <ul>
@@ -157,36 +160,36 @@ addEventListener("DOMContentLoaded", () => {
 </ul>
 <p><strong>Step 1:</strong></p>
 <ul>
-<li><code class="language-math math-inline">n_p^{\mathrm{par}} = 27 - 20 = 7</code> (open, size-8 shell)</li>
-<li><code class="language-math math-inline">n_n^{\mathrm{par}} = 33 - 28 = 5</code> (open, size-22 shell)</li>
+<li><code class="language-math math-inline">n_p^{\mathrm{par}} = 27 - 20 = 7</code> (open, in the shell from <code class="language-math math-inline">20</code> to <code class="language-math math-inline">28</code>)</li>
+<li><code class="language-math math-inline">n_n^{\mathrm{par}} = 33 - 28 = 5</code> (open, in the shell from <code class="language-math math-inline">28</code> to <code class="language-math math-inline">50</code>)</li>
 <li><code class="language-math math-inline">n_p^{\mathrm{dau}} = 28 - 28 = 0</code> (magic)
 Use <code class="language-math math-inline">n_{\mathrm{shell}}(28) = 28 - 20 = 8</code>.</li>
 <li><code class="language-math math-inline">n_n^{\mathrm{dau}} = 32 - 28 = 4</code> (open)</li>
 </ul>
 <p><strong>Step 2:</strong></p>
 <ul>
-<li><code class="language-math math-inline">\tau(7) = \mathrm{tr}(T_{2,7}) \approx 1.299</code>, <code class="language-math math-inline">\log_q = +2.51</code></li>
-<li><code class="language-math math-inline">\tau(5) = \mathrm{tr}(T_{2,5}) \approx 0.993</code>, <code class="language-math math-inline">\log_q = -0.07</code></li>
-<li><code class="language-math math-inline">\tau(8) = \mathrm{tr}(T_{2,8}) \approx 1.736</code>, <code class="language-math math-inline">\log_q = +5.29</code> (for the closed proton shell)</li>
-<li><code class="language-math math-inline">\tau(4) = \mathrm{tr}(T_{2,4}) \approx 1.257</code>, <code class="language-math math-inline">\log_q = +2.19</code></li>
+<li><code class="language-math math-inline">\tau(7) = \mathrm{tr}(T_{2,7}) \approx 1.443</code>, <code class="language-math math-inline">\log_q = +3.52</code></li>
+<li><code class="language-math math-inline">\tau(5) = \mathrm{tr}(T_{2,5}) \approx 1.121</code>, <code class="language-math math-inline">\log_q = +1.10</code></li>
+<li><code class="language-math math-inline">\tau(8) = \mathrm{tr}(T_{2,8}) \approx 1.842</code>, <code class="language-math math-inline">\log_q = +5.85</code> (for the closed proton shell)</li>
+<li><code class="language-math math-inline">\tau(4) = \mathrm{tr}(T_{2,4}) \approx 1.305</code>, <code class="language-math math-inline">\log_q = +2.55</code></li>
 </ul>
 <p><strong>Step 3:</strong>
-<code class="language-math math-inline">R_{\mathrm{bare}} = -32.09</code></p>
+<code class="language-math math-inline">R_{\mathrm{bare}} = +5.068</code> (the bare <code class="language-math math-inline">Q</code>-value of <a href="../../../../../en/quantum-observable-universe/#tbl:master-atlas-decays">Table A.3</a> is <code class="language-math math-inline">|R_{\mathrm{bare}}|\,\hbar_q m_e/3 \approx 0.0855</code> MeV)</p>
 <p><strong>Step 4:</strong></p>
 <pre><code class="language-math math-display">  \Delta_{\mathrm{shell}}
   = (\log_q \tau(8) - \log_q \tau(7))
   + (\log_q \tau(4) - \log_q \tau(5))
-  = (5.29 - 2.51) + (2.19 - (-0.07))
-  \approx 2.78 + 2.26 = +5.04</code></pre>
+  = (5.85 - 3.52) + (2.55 - 1.10)
+  \approx 2.34 + 1.46 = +3.79</code></pre>
 <p><strong>Step 5:</strong>
-<code class="language-math math-inline">\Delta_{T_{3,5}} = -3.37</code></p>
+<code class="language-math math-inline">\Delta_{T_{3,5}} = +1.65</code></p>
 <p><strong>Step 7:</strong></p>
-<pre><code class="language-math math-display">  Q = |{-32.09 + 5.04 + (-3.37)}|
-  \times 0.0991 \times 0.1045 \times 1.630
-  \approx 30.42 \times 0.01688
-  \approx 0.513 \text{ MeV}</code></pre>
-<p>Then <code class="language-math math-inline">\mathcal{Q}_{\mathrm{exp}} \approx 0.318 \pm 0.0001</code> MeV. The error is <code class="language-math math-inline">+61\%</code>.</p>
-<p><strong>Coverage.</strong> The algorithm produces a definite answer for any <code class="language-math math-inline">(Z, N)</code> from <code class="language-math math-inline">q</code> alone. The <code class="language-math math-inline">+61\%</code> error for <code class="language-math math-inline">{}^{60}</code>Co indicates the shell correction (Step 4) is not yet capturing the full structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from <code class="language-math math-inline">q</code> remains the key open problem.</p>
+<pre><code class="language-math math-display">  Q = |{5.068 + 3.79 + 1.65}|
+  \times 0.0991 \times 0.1703
+  \approx 10.51 \times 0.01688
+  \approx 0.177 \text{ MeV}</code></pre>
+<p>The measured ground-state <code class="language-math math-inline">Q</code>-value is <code class="language-math math-inline">\mathcal{Q}_{\mathrm{exp}} = 2.8228</code> MeV <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>, so the error is <code class="language-math math-inline">-94\%</code>. (The value <code class="language-math math-inline">0.318</code> MeV sometimes quoted is the endpoint of the dominant <code class="language-math math-inline">\beta^-</code> branch to an excited level of <code class="language-math math-inline">{}^{60}</code>Ni, not the <code class="language-math math-inline">Q</code>-value.)</p>
+<p><strong>Coverage.</strong> The algorithm produces a definite number from <code class="language-math math-inline">q</code> and the observed magic numbers for any <code class="language-math math-inline">(Z, N)</code>. Where the converting neutron leaves a completely filled shell (parent <code class="language-math math-inline">N</code> magic, as for <code class="language-math math-inline">{}^{14}</code>C and <code class="language-math math-inline">{}^{137}</code>Cs), the fourth case of the <a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">corollary</a> is degenerate, so the number there is not backed by the corollary. The <code class="language-math math-inline">-94\%</code> error for <code class="language-math math-inline">{}^{60}</code>Co shows that the shell correction (Step 4) and the bare term do not capture the structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from <code class="language-math math-inline">q</code> remains the key open problem.</p>
 </div>
 
 </section>
@@ -196,7 +199,7 @@ Use <code class="language-math math-inline">n_{\mathrm{shell}}(28) = 28 - 20 = 8
 <dt>label</dt><dd>rem:shell-construction-rules</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Construction rules for nuclear shells from the torus knot hierarchy</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</li><li>papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</dd>
 <dt>tags</dt><dd><ul><li>shell-construction</li><li>torus-knot</li><li>magic-numbers</li><li>groebner-normal-form</li><li>borromean</li><li>construction-rules</li></ul></dd>
 <dt>text</dt><dd>shell-construction-rules.md</dd>

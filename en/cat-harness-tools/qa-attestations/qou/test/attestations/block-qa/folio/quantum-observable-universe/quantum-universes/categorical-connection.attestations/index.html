@@ -791,6 +791,24 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5c2be0e52250&quot;,
+        &quot;ts&quot;: &quot;7b2a30da71f9&quot;,
+        &quot;lean&quot;: &quot;529a732a60c2&quot;,
+        &quot;lean_statement&quot;: &quot;ca190af04baf&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-pr19381&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3d9be2ec820f4879abbeb40a218a9bed1894903a&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Reviewed lean.ref qou:QOU.LeibnizConnection (lean/QOU/Core/CategoricalConnectionLeibniz.lean, built clean, no sorryAx) against the .md. EQUIVALENT on the core definition: the Leibniz triangle mu &gt;&gt; nabla = nabla(a).b + a.nabla(b) is encoded as IsLeibniz (leibniz_rhs = leibnizSum), leibnizSum = ModuleConnection.leibnizD + leibnizN (braiding beta_{Omega1,A}.hom, same convention as MathlibExt ModuleConnection), and isLeibniz_iff_isDerivation identifies it with the two-sided IsDerivation; non-vacuous (a derivation kills the unit, unit_comp_eq_zero_of_isDerivation) and inhabited by matLeibnizConnection. GAPS (minor): (1) Lean assumes only [Preadditive C], not biadditive tensor (MonoidalPreadditive) as the prose says; the Lean is a harmless generalisation but the module docstring line 11-12 wrongly says [Preadditive C] makes tensor additive in each variable. (2) Omega1 is a free object, not the Omega^1(A) of def:higher-forms; R = End(1) is not formalised. (3) The curvature F = nabla^2 : A -&gt; A (x) Omega^2(A) in the prose has no Lean counterpart in LeibnizConnection. (4) The prose triangle label &#39;nabla (x) 1 + 1 (x) nabla&#39; omits mu and the braiding the Lean makes explicit. (5) leanSource in categorical-connection.jsonld still names the co-located categorical-connection.lean, which defines only QOU.CategoricalConnection.&quot;,
+      &quot;notes&quot;: &quot;Independent review of draft PR 19381 (branch claude/categorical-connection-leibniz-2026-12-25). No Lean or prose edited.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

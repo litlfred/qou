@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1110.6264v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1110.6264v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1110.6264v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1110.6264v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Exact canonical occupation numbers in a Fermi gas with finite level spacing and a q-analog of Fermi-Dirac distribution",
+  "reference": "kashcheyevs2011",
+  "authors": [
+   "Vyacheslavs Kashcheyevs"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1110.6264"
+ }
+}

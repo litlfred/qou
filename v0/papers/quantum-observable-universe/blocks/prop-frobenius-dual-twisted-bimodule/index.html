@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:frobenius-dual-twisted-bimodule</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-dual-twisted-bimodule",
+  "kind": "proposition",
+  "title": "A twisted Frobenius form identifies the algebra, with its right action twisted, with its dual",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-nakayama-twist-properties"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-dual-twisted-bimodule"
+  ],
+  "cites": [
+    "references/nakayama1939",
+    "references/kadison1999"
+  ],
+  "tags": [
+    "frobenius-form",
+    "nakayama-automorphism",
+    "duality",
+    "bimodule"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.frobLinearMap_bijective",
+  "text": "frobenius-dual-twisted-bimodule.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:frobenius-dual-twisted-bimodule</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-dual-twisted-bimodule">en/quantum-observable-universe/#prop:frobenius-dual-twisted-bimodule</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.1.51</span> <strong>A twisted Frobenius form identifies the algebra, with its right action twisted, with its dual.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra, <code class="language-math math-inline">\lambda \colon A \to R</code> an <code class="language-math math-inline">R</code>-linear form and <code class="language-math math-inline">\nu</code> an <code class="language-math math-inline">R</code>-algebra automorphism of <code class="language-math math-inline">A</code> with</p>
+<pre><code class="language-math math-display">  \lambda(ab) = \lambda\bigl(b\,\nu(a)\bigr) \qquad \text{for all } a, b \in A ,</code></pre>
+<p>and let <code class="language-math math-inline">e_1, \dots, e_n, f_1, \dots, f_n \in A</code> be dual bases for <code class="language-math math-inline">\lambda</code>:</p>
+<pre><code class="language-math math-display">  \sum_{i=1}^{n} \lambda(a\,e_i)\,f_i = a
+  \qquad\text{and}\qquad
+  \sum_{i=1}^{n} \lambda(f_i\,a)\,e_i = a
+  \qquad \text{for all } a \in A .</code></pre>
+<p>For <code class="language-math math-inline">a \in A</code> let <code class="language-math math-inline">\lambda_a \in A^{\vee} = \mathrm{Hom}_R(A, R)</code> be the functional <code class="language-math math-inline">x \mapsto \lambda(x a)</code>.</p>
+<ol>
+<li>The map <code class="language-math math-inline">a \mapsto \lambda_a</code> is an <code class="language-math math-inline">R</code>-linear isomorphism <code class="language-math math-inline">A \to A^{\vee}</code>, with inverse <code class="language-math math-inline">\phi \mapsto \sum_i \phi(f_i)\,e_i</code>.</li>
+<li>For all <code class="language-math math-inline">a, b, x \in A</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \lambda_{ba}(x) = \lambda_a(x b)
+  \qquad\text{and}\qquad
+  \lambda_{a\,\nu(b)}(x) = \lambda_a(b x).</code></pre>
+<p>Give <code class="language-math math-inline">A^{\vee}</code> its usual bimodule structure, <code class="language-math math-inline">(b \cdot \phi)(x) = \phi(xb)</code> and <code class="language-math math-inline">(\phi \cdot b)(x) = \phi(bx)</code>, and write <code class="language-math math-inline">{}_1A_\nu</code> for <code class="language-math math-inline">A</code> with left action by multiplication and right action <code class="language-math math-inline">a \cdot b = a\,\nu(b)</code>. Part 2 says that <code class="language-math math-inline">a \mapsto \lambda_a</code> is a map of bimodules <code class="language-math math-inline">{}_1A_\nu \to A^{\vee}</code>, and part 1 that it is invertible. The left action passes through untouched; all of the asymmetry of <code class="language-math math-inline">\lambda</code> sits in the right action, and it disappears when <code class="language-math math-inline">\lambda</code> is symmetric and <code class="language-math math-inline">\nu</code> is the identity.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/frobenius-dual-twisted-bimodule.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/frobenius-dual-twisted-bimodule.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:frobenius-dual-twisted-bimodule</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A twisted Frobenius form identifies the algebra, with its right action twisted, with its dual</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-nakayama-twist-properties</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-frobenius-dual-twisted-bimodule</dd>
+<dt>cites</dt><dd><ul><li>references/nakayama1939</li><li>references/kadison1999</li></ul></dd>
+<dt>tags</dt><dd><ul><li>frobenius-form</li><li>nakayama-automorphism</li><li>duality</li><li>bimodule</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverse.Nakayama.frobLinearMap_bijective</dd>
+<dt>text</dt><dd>frobenius-dual-twisted-bimodule.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

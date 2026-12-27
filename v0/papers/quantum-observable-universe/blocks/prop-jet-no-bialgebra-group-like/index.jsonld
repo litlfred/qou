@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jet-no-bialgebra-group-like",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jet-no-bialgebra-group-like",
+  "kind": "proposition",
+  "title": "Group-like and primitive elements obstruct a bialgebra on the jet object over any ring with 2 ≠ 0",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jet-no-bialgebra-primitive",
+    "papers/quantum-observable-universe/blocks/lem-jet-prolongation-categorical-jet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jet-no-bialgebra-group-like"
+  ],
+  "tags": [
+    "jet-bundle",
+    "bialgebra",
+    "group-like-element",
+    "integral",
+    "counterexample"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.jet_laurent_no_bialgebra",
+  "text": "jet-no-bialgebra-group-like.md",
+  "provenance": "authored"
+}

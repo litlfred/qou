@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:proton-decay-and-rare-fcnc-falsifiers</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-proton-decay-and-rare-fcnc-falsifiers",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:proton-decay-and-rare-fcnc-falsifiers",
+  "kind": "prose",
+  "title": "Proton decay windows, baryon-conserving Pati–Salam transitions, and rare FCNC golden modes",
+  "text": "proton-decay-and-rare-fcnc-falsifiers.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-proton-decay-and-rare-fcnc-falsifiers/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:proton-decay-and-rare-fcnc-falsifiers</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-proton-decay-and-rare-fcnc-falsifiers</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:proton-decay-and-rare-fcnc-falsifiers">en/quantum-observable-universe/#prose:proton-decay-and-rare-fcnc-falsifiers</a>.</p>
+<section class="fa-node-text">
+<p><strong>Proton decay windows, baryon-conserving Pati–Salam transitions, and rare FCNC golden modes.</strong></p>
+<p>Beyond the five headline blind tests above, four additional witness-backed sectors impose crisp experimental bounds across high-energy rare processes, dense nuclear matter, and relativistic gravity.</p>
+<h3><span class="fa-num">III.3.19</span> Proton Lifetime Windows Across Unification Cells</h3>
+<p>Two-stage left–right gauge unification has two unknown scales, and the meeting of three gauge couplings at <code class="language-math math-inline">M_U</code> fixes both, so there is no free threshold. For each candidate Higgs-multiplet cell the three couplings at <code class="language-math math-inline">M_Z</code> then give a lifetime <code class="language-math math-inline">\tau(p \to e^+\pi^0)</code>. It is to be tested against Super-Kamiokande (<code class="language-math math-inline">\tau > 2.4 \times 10^{34}\;\mathrm{yr}</code>, <code class="language-math math-inline">90\%</code> C.L. <span class="cite" data-keys="takenaka2020-superk">[<a href="../../../../../en/folio-assistant-core/bibliography/references/takenaka2020-superk/">Takenaka and Super-Kamiokande Collaboration 2020</a>]</span>) and Hyper-Kamiokande (projected <code class="language-math math-inline">10</code>-year reach <code class="language-math math-inline">\sim 1.0 \times 10^{35}\;\mathrm{yr}</code> <span class="cite" data-keys="abe-hyperk2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abe-hyperk2018/">Abe and Hyper-Kamiokande Proto-Collaboration 2018</a>]</span>).</p>
+<p>The lifetimes use measured inputs, so they are not predictions from <code class="language-math math-inline">q_0</code> alone. The width takes the measured proton and neutral-pion masses, a lattice value <code class="language-math math-inline">0.131\;\mathrm{GeV}^2</code> for the hadronic matrix element <span class="cite" data-keys="aoki2017-proton-decay">[<a href="../../../../../en/folio-assistant-core/bibliography/references/aoki2017-proton-decay/">Aoki et al. 2017</a>]</span> and a renormalisation factor <code class="language-math math-inline">A_R = 1.247 \times 2.2</code> from the literature. The columns headed "measured" also take the three couplings at <code class="language-math math-inline">M_Z</code> from <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>: <code class="language-math math-inline">\alpha^{-1} = 127.951</code>, <code class="language-math math-inline">\sin^2\theta_W = 0.23122</code> and <code class="language-math math-inline">\alpha_s = 0.1180</code>.</p>
+<p>The columns headed "derived" replace those three couplings by the values obtained in this work: <code class="language-math math-inline">\alpha^{-1}(M_Z) = 128.505</code>, <code class="language-math math-inline">\sin^2\theta_W(M_Z) = 0.23125</code> (conditional on the <code class="language-math math-inline">W</code>–<code class="language-math math-inline">Z</code> surface-mass conjecture), and <code class="language-math math-inline">\alpha_s(M_Z) = 0.1150</code> at two loops or <code class="language-math math-inline">0.1167</code> at four loops. Both loop orders are shown and neither is selected. The lifetime grows as <code class="language-math math-inline">M_U^4</code>, so the small difference in <code class="language-math math-inline">\alpha_s</code> moves it by almost a factor of two.</p>
+<table>
+<thead>
+<tr>
+<th>Higgs cell <code class="language-math math-inline">(N_H, N_\Phi, N_\chi, N_\Delta)</code></th>
+<th><code class="language-math math-inline">\log_{10}(M_U/\mathrm{GeV})</code>, measured</th>
+<th><code class="language-math math-inline">\alpha_U^{-1}</code>, measured</th>
+<th><code class="language-math math-inline">\tau</code>, measured</th>
+<th><code class="language-math math-inline">\tau</code>, derived, two loops</th>
+<th><code class="language-math math-inline">\tau</code>, derived, four loops</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two-doublet triplet <code class="language-math math-inline">(2,1,0,1)</code></td>
+<td><code class="language-math math-inline">15.526</code></td>
+<td><code class="language-math math-inline">43.277</code></td>
+<td><code class="language-math math-inline">2.26</code> / <code class="language-math math-inline">1.39</code></td>
+<td><code class="language-math math-inline">1.67</code> / <code class="language-math math-inline">1.03</code></td>
+<td><code class="language-math math-inline">3.06</code> / <code class="language-math math-inline">1.88</code></td>
+<td><strong>Excluded</strong> by Super-Kamiokande in the <code class="language-math math-inline">\mathrm{SO}(10)</code> norm; in the <code class="language-math math-inline">\mathrm{SU}(5)</code> norm the bound lies inside the derived range</td>
+</tr>
+<tr>
+<td>Custodial minimal triplet <code class="language-math math-inline">(1,1,0,1)</code></td>
+<td><code class="language-math math-inline">15.759</code></td>
+<td><code class="language-math math-inline">43.874</code></td>
+<td><code class="language-math math-inline">19.8</code> / <code class="language-math math-inline">12.2</code></td>
+<td><code class="language-math math-inline">15.2</code> / <code class="language-math math-inline">9.34</code></td>
+<td><code class="language-math math-inline">27.3</code> / <code class="language-math math-inline">16.8</code></td>
+<td>Allowed; <strong>the cell nearest the Hyper-Kamiokande reach</strong></td>
+</tr>
+<tr>
+<td>Custodial minimal doublet <code class="language-math math-inline">(1,1,1,0)</code></td>
+<td><code class="language-math math-inline">16.481</code></td>
+<td><code class="language-math math-inline">45.726</code></td>
+<td><code class="language-math math-inline">16660</code> / <code class="language-math math-inline">10260</code></td>
+<td><code class="language-math math-inline">10580</code> / <code class="language-math math-inline">6516</code></td>
+<td><code class="language-math math-inline">22230</code> / <code class="language-math math-inline">13690</code></td>
+<td>Allowed; far beyond the Hyper-Kamiokande reach</td>
+</tr>
+</tbody>
+</table>
+<p>All lifetimes are in units of <code class="language-math math-inline">10^{34}\;\mathrm{yr}</code>, in the <code class="language-math math-inline">\mathrm{SU}(5)</code> / <code class="language-math math-inline">\mathrm{SO}(10)</code> normalisation.</p>
+<p>Simultaneously, Pati–Salam leptoquark exchange <code class="language-math math-inline">X_\mu</code> at <code class="language-math math-inline">M_{4C} = M_Z(q_0^2 - 1)^{-7} \approx 2.51 \times 10^6\;\mathrm{GeV}</code> conserves <code class="language-math math-inline">(3B, L)</code> identically, which forbids <code class="language-math math-inline">\Delta B \ne 0</code> proton decay at <code class="language-math math-inline">M_{4C}</code>, while it predicts lepton-flavour-violating <code class="language-math math-inline">K_L \to \mu e</code> separated by <code class="language-math math-inline">> 256\times</code> from current bounds.</p>
+<p>An observed <code class="language-math math-inline">p \to e^+\pi^0</code> rate at Hyper-Kamiokande would therefore exclude <code class="language-math math-inline">(1,1,1,0)</code>. It would point to <code class="language-math math-inline">(1,1,0,1)</code> if the lifetime is near <code class="language-math math-inline">10^{35}\;\mathrm{yr}</code>, and to <code class="language-math math-inline">(2,1,0,1)</code> in the <code class="language-math math-inline">\mathrm{SU}(5)</code> norm if it is only just above the present bound. A lower limit above <code class="language-math math-inline">2.8 \times 10^{35}\;\mathrm{yr}</code>, which lies beyond the projected <code class="language-math math-inline">10</code>-year reach, would eliminate <code class="language-math math-inline">(1,1,0,1)</code> for every coupling choice in the table and leave only <code class="language-math math-inline">(1,1,1,0)</code>.</p>
+<h3><span class="fa-num">III.3.20</span> Rare Flavour-Changing Neutral-Current Golden Modes</h3>
+<p>The top-loop Inami–Lim functions, evaluated at the derived top mass and with the Bring-curve CKM matrix, fix the short-distance part of four rare branching ratios for LHCb, Belle II, NA62, and KOTO. All four are strictly minimal-flavour-violating, with no new tree-level FCNC parameter.</p>
+<p>The rates also use measured inputs, so they are not predictions from <code class="language-math math-inline">q_0</code> alone. Both <code class="language-math math-inline">B \to \mu^+\mu^-</code> rates take the measured <code class="language-math math-inline">B_s</code>, <code class="language-math math-inline">B_d</code> and muon masses, the <code class="language-math math-inline">B_s</code> and <code class="language-math math-inline">B_d</code> lifetimes and the <code class="language-math math-inline">B_s</code> width difference <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>, and their decay constants are normalised with measured meson masses. Both <code class="language-math math-inline">K \to \pi\nu\bar\nu</code> rates take the hadronic factors <code class="language-math math-inline">\kappa_+</code> and <code class="language-math math-inline">\kappa_L</code> of <span class="cite" data-keys="mescia-smith2007">[<a href="../../../../../en/folio-assistant-core/bibliography/references/mescia-smith2007/">Mescia and Smith 2007</a>]</span>, which are extracted from measured <code class="language-math math-inline">K_{\ell 3}</code> decays. The table lists the resulting rates:</p>
+<table>
+<thead>
+<tr>
+<th>Rare Decay Golden Mode</th>
+<th>Stage 3A (Ribbon-Framed)</th>
+<th>Stage 3B (Asymmetric Hecke)</th>
+<th>Falsification Threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mathrm{BR}(B_s \to \mu^+\mu^-)</code></td>
+<td><code class="language-math math-inline">3.308 \times 10^{-9}</code></td>
+<td><code class="language-math math-inline">3.309 \times 10^{-9}</code></td>
+<td><code class="language-math math-inline">> 5\sigma</code> departure from <code class="language-math math-inline">3.31 \times 10^{-9}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{BR}(B_d \to \mu^+\mu^-)</code></td>
+<td><code class="language-math math-inline">9.110 \times 10^{-11}</code></td>
+<td><code class="language-math math-inline">9.088 \times 10^{-11}</code></td>
+<td>Ratio <code class="language-math math-inline">\mathrm{BR}(B_d)/\mathrm{BR}(B_s)</code> outside <code class="language-math math-inline">[0.025, 0.030]</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{BR}(K^+ \to \pi^+\nu\bar\nu)</code></td>
+<td><code class="language-math math-inline">7.207 \times 10^{-11}</code></td>
+<td><code class="language-math math-inline">7.190 \times 10^{-11}</code></td>
+<td>NA62 final precision departing from <code class="language-math math-inline">7.2 \times 10^{-11}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mathrm{BR}(K_L \to \pi^0\nu\bar\nu)</code></td>
+<td><code class="language-math math-inline">2.782 \times 10^{-11}</code></td>
+<td><code class="language-math math-inline">2.778 \times 10^{-11}</code></td>
+<td>Grossman–Nir saturation fixed at <code class="language-math math-inline">8.919\%</code></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:proton-decay-and-rare-fcnc-falsifiers</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Proton decay windows, baryon-conserving Pati–Salam transitions, and rare FCNC golden modes</dd>
+<dt>text</dt><dd>proton-decay-and-rare-fcnc-falsifiers.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

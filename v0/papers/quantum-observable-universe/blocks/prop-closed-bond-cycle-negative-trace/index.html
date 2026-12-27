@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:closed-bond-cycle-negative-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-closed-bond-cycle-negative-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-bond-cycle-negative-trace",
+  "kind": "proposition",
+  "title": "A bond that closes a cycle can make the trace of a bonded word negative",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle",
+    "papers/quantum-observable-universe/blocks/prop-bonded-tree-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-bond-cycle-negative-trace"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "markov-trace",
+    "cup-cap",
+    "cycle"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.tr_ggE_neg",
+  "text": "closed-bond-cycle-negative-trace.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-closed-bond-cycle-negative-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:closed-bond-cycle-negative-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-closed-bond-cycle-negative-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:closed-bond-cycle-negative-trace">en/quantum-observable-universe/#prop:closed-bond-cycle-negative-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A bond that closes a cycle can make the trace of a bonded word negative.</strong> <em>(a) Let <code class="language-math math-inline">R</code>, <code class="language-math math-inline">q</code>, <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\mathrm{tr}</code> be as in <a href="../../../../../en/quantum-observable-universe/#prop:bonded-tree-trace">the statement on bonded trees</a>, with <code class="language-math math-inline">(q^2+1)\,z = q^3</code>, and put <code class="language-math math-inline">E_i = q - \sigma_i</code>. Then</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  (q^2+1)^2\,\mathrm{tr}(E_0E_1) &#x26;= q^2, &#x26; (q^2+1)\,\mathrm{tr}(E_0E_1E_0) &#x26;= q, \\
+  (q^2+1)^2\,\mathrm{tr}(\sigma_0\sigma_1E_0) &#x26;= -q^3, &#x26; (q^2+1)^2\,\mathrm{tr}(E_0E_1\sigma_0) &#x26;= -q .
+\end{aligned}</code></pre>
+<p><em>If <code class="language-math math-inline">R</code> is an ordered ring and <code class="language-math math-inline">q > 0</code>, then <code class="language-math math-inline">\mathrm{tr}(\sigma_0\sigma_1E_0) &#x3C; 0</code> and <code class="language-math math-inline">\mathrm{tr}(E_0E_1\sigma_0) &#x3C; 0</code>, and <code class="language-math math-inline">q\,\mathrm{tr}(E_0E_1E_0) = (q^2+1)\,\mathrm{tr}(E_0E_1)</code>.</em></p>
+<p><em>(b) Let <code class="language-math math-inline">e_0, e_1</code> be elements of an <code class="language-math math-inline">R</code>-algebra with <code class="language-math math-inline">e_1^2 = (q + q^{-1})\,e_1</code> and <code class="language-math math-inline">e_0e_1e_0 = e_0</code>. Put <code class="language-math math-inline">\sigma = q - e_1</code> and <code class="language-math math-inline">\sigma^{-1} = q^{-1} - e_1</code>. Let <code class="language-math math-inline">\tau</code> be an <code class="language-math math-inline">R</code>-linear functional with <code class="language-math math-inline">\tau(e_0) = (q + q^{-1})\,\tau(e_0e_1)</code>. Then</em></p>
+<pre><code class="language-math math-display">  \tau\bigl(e_0e_1 \cdot \sigma e_0 \sigma^{-1}\bigr) = -q^{-3}\,\tau(e_0e_1), \qquad
+  \tau\bigl(e_0e_1 \cdot \sigma^{-1} e_0 \sigma\bigr) = -q^{3}\,\tau(e_0e_1).</code></pre>
+<p>The words <code class="language-math math-inline">E_0E_1</code> and <code class="language-math math-inline">e_0e_1</code> are trees of two bonds on three strands. In (a) the third letter joins the first two strands a second time. If all three letters are cup–caps, this second bond multiplies the trace by <code class="language-math math-inline">[2]_q</code>, while a bond that extends a tree multiplies it by <code class="language-math math-inline">1/[2]_q</code>. In the two mixed words of (a) one kind of letter forms the tree and the other kind closes it, and the trace is negative. Other mixed words can have a positive trace, for example <code class="language-math math-inline">(q^2+1)\,\mathrm{tr}(E_0\sigma_1E_0) = q^3</code>. In (b) the third bond is a cup–cap between the first and the last strand, so the three bonds form a triangle. The relations in (b) are those of the Temperley–Lieb algebra with its Markov trace. For <code class="language-math math-inline">q > 0</code> the factor is negative, and for <code class="language-math math-inline">q \ne 1</code> it depends on whether the bond passes over or under the middle strand.</p>
+<p>So the trace of a network with cycles is not always a nonnegative weight, and its value needs the routing of the bonds.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/closed-bond-cycle-negative-trace.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/closed-bond-cycle-negative-trace.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:closed-bond-cycle-negative-trace</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A bond that closes a cycle can make the trace of a bonded word negative</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle</li><li>papers/quantum-observable-universe/blocks/prop-bonded-tree-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-closed-bond-cycle-negative-trace</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>markov-trace</li><li>cup-cap</li><li>cycle</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BondWordReadingsTrace.tr_ggE_neg</dd>
+<dt>text</dt><dd>closed-bond-cycle-negative-trace.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

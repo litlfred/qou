@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:raising-coupling-range-near-one</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:raising-coupling-range-near-one",
+  "kind": "proposition",
+  "title": "How far up the spectrum the raising coupling reaches as q tends to 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-raising-coupling-range-near-one"
+  ],
+  "tags": [
+    "triad",
+    "little-q-legendre",
+    "classical-limit",
+    "infinitesimal"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds",
+  "text": "raising-coupling-range-near-one.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:raising-coupling-range-near-one</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:raising-coupling-range-near-one">en/quantum-observable-universe/#prop:raising-coupling-range-near-one</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.16.28</span> <strong>How far up the spectrum the raising coupling reaches as q tends to 1.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">q \in K^\times</code>. For <code class="language-math math-inline">s \ge 0</code>, <code class="language-math math-inline">x = q^2</code> and <code class="language-math math-inline">[n]_x = 1 + \cdots + x^{n-1}</code> put</em></p>
+<pre><code class="language-math math-display">  R_s(q) = q^{-4}x^{-2s}\,[s+1]_x^2\cdot\frac{x^{2s+4}\,[s+2]_x^4}{[2s+3]_x\,[2s+4]_x^2\,[2s+5]_x} .</code></pre>
+<p><em>(a) If <code class="language-math math-inline">x</code> is not a root of unity, <code class="language-math math-inline">R_s(q)</code> is the normalised square <code class="language-math math-inline">h(P_{s+2}\cdot\beta\delta\cdot X_+P_{s+1})^2/\bigl(h(P_{s+2}^2)\,h(P_{s+1}^2)\bigr)</code> of the raising coupling of <a href="../../../../../en/quantum-observable-universe/#prop:little-q-legendre-norm-recurrence">the little <code class="language-math math-inline">q</code>-Legendre modes</a>. At <code class="language-math math-inline">q = 1</code> in characteristic <code class="language-math math-inline">0</code>, <code class="language-math math-inline">R_s(1) = \dfrac{(s+1)^2(s+2)^4}{(2s+3)(2s+4)^2(2s+5)}</code>.</em></p>
+<p><em>Let <code class="language-math math-inline">K</code> moreover be ordered and <code class="language-math math-inline">q > 0</code>. Then:</em></p>
+<p><em>(b) <code class="language-math math-inline">R_s(1) \ge (s+1)^2/16</code>. If <code class="language-math math-inline">q \ge 1</code>, <code class="language-math math-inline">R_s(q)\,x^{10s+14} \ge (s+1)^2/16</code>. If <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">R_s(q)\,x^{2s}\,(x-1)^3(x^2-1)^2(x^3-1) \le x^4</code>.</em></p>
+<p><em>(c) Let <code class="language-math math-inline">x = 1 + \delta</code> with <code class="language-math math-inline">0 &#x3C; \delta \le 1</code> and <code class="language-math math-inline">z = x^{s+1} \ge 2</code>. Then</em></p>
+<pre><code class="language-math math-display">  \frac{1}{16384\,(\delta z)^2} \le R_s(q) \le \frac{256}{(\delta z)^2} .</code></pre>
+<p><em>(d) Call <code class="language-math math-inline">y \in K</code> infinitesimal if <code class="language-math math-inline">n|y| &#x3C; 1</code> for every <code class="language-math math-inline">n \in \mathbb{N}</code>. If <code class="language-math math-inline">q \ge 1</code> and <code class="language-math math-inline">q - 1</code> is infinitesimal, then <code class="language-math math-inline">R_s(q) \ge (s+1)^2/32</code> for every <code class="language-math math-inline">s \in \mathbb{N}</code>, so no <code class="language-math math-inline">R_s(q)</code> is infinitesimal.</em></p>
+<p>At <code class="language-math math-inline">q = 1</code> the normalised coupling grows linearly with <code class="language-math math-inline">s</code>. At fixed <code class="language-math math-inline">q > 1</code> it decays: by (b), <code class="language-math math-inline">R_s(q) = O(q^{-4s})</code>. The two are reconciled by where the decay begins. Write <code class="language-math math-inline">\delta = q^2 - 1</code>. By (b) a mode with <code class="language-math math-inline">x^{10s+14} \le 2</code>, that is <code class="language-math math-inline">s</code> up to about <code class="language-math math-inline">1/(15\,\delta)</code>, still has a coupling of the classical size. By (c) the coupling is of order one when <code class="language-math math-inline">\delta x^{s+1}</code> is, that is for <code class="language-math math-inline">s</code> near <code class="language-math math-inline">\log(1/\delta)/\delta</code>, and it falls exponentially beyond. So the number of modes joined by this coupling grows without bound as <code class="language-math math-inline">q \to 1^+</code>. Part (d) is the same fact when <code class="language-math math-inline">q - 1</code> is infinitesimal: every finite mode stays coupled, and the band has no end at a finite index. In these terms (c) also holds for the closed form of <code class="language-math math-inline">R</code> in <code class="language-math math-inline">x</code> and <code class="language-math math-inline">z</code> given in the proof, with <code class="language-math math-inline">z \ge 2</code> an arbitrary element of <code class="language-math math-inline">K</code> in place of a power, and there <code class="language-math math-inline">R</code> is infinitesimal exactly when <code class="language-math math-inline">\delta z</code> is larger than every integer.</p>
+<p>This is a statement about one family of couplings. It does not say how much energy reaches the end of the band in a flow.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:raising-coupling-range-near-one</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>How far up the spectrum the raising coupling reaches as q tends to 1</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-raising-coupling-range-near-one</dd>
+<dt>tags</dt><dd><ul><li>triad</li><li>little-q-legendre</li><li>classical-limit</li><li>infinitesimal</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds</dd>
+<dt>text</dt><dd>raising-coupling-range-near-one.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

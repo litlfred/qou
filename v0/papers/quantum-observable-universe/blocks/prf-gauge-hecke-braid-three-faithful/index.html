@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gauge-hecke-braid-three-faithful</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gauge-hecke-braid-three-faithful",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gauge-hecke-braid-three-faithful",
+  "kind": "proof",
+  "title": "Proof that the Hecke representation of $B_3$ is faithful",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful"
+  ],
+  "cites": [
+    "references/kassel2008",
+    "references/birman1974"
+  ],
+  "text": "gauge-hecke-braid-three-faithful-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-gauge-hecke-braid-three-faithful/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gauge-hecke-braid-three-faithful</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-gauge-hecke-braid-three-faithful</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:gauge-hecke-braid-three-faithful">en/quantum-observable-universe/#prf:gauge-hecke-braid-three-faithful</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the Hecke representation of <code class="language-math math-inline">B_3</code> is faithful.</strong> <strong>Idea.</strong> Two blocks of <code class="language-math math-inline">H_3(q)</code> together see every braid. The one-dimensional block remembers the exponent sum of a braid. The two-dimensional block, specialised at <code class="language-math math-inline">q = i</code>, becomes <code class="language-math math-inline">i</code> times the classical map <code class="language-math math-inline">B_3 \to SL(2, \mathbb{Z})</code>, whose kernel is the cyclic group generated by <code class="language-math math-inline">\Delta^4</code>. A braid that dies in <code class="language-math math-inline">H_3(q)</code> has exponent sum zero and lies in that kernel, and <code class="language-math math-inline">\Delta^4</code> has exponent sum <code class="language-math math-inline">12</code>, so the braid is trivial.</p>
+<p>Write <code class="language-math math-inline">e(g)</code> for the exponent sum of a braid <code class="language-math math-inline">g</code> and <code class="language-math math-inline">\Delta = \sigma_1\sigma_2\sigma_1</code>.</p>
+<p><strong>Step 1: two representations of <code class="language-math math-inline">H_3(q)</code>.</strong> Sending both generators to <code class="language-math math-inline">q</code> respects the quadratic and braid relations, so it defines an algebra map <code class="language-math math-inline">\rho_1 \colon H_3(q) \to \mathbb{Z}[q, q^{-1}]</code>. The matrices</p>
+<pre><code class="language-math math-display">  \sigma_1 \mapsto \begin{pmatrix} q &#x26; -q^{-1} \\ 0 &#x26; -q^{-1} \end{pmatrix},
+  \qquad
+  \sigma_2 \mapsto \begin{pmatrix} -q^{-1} &#x26; 0 \\ -q &#x26; q \end{pmatrix}</code></pre>
+<p>written in the standard basis of <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]^2</code>, satisfy <code class="language-math math-inline">M^2 = hM + 1</code> and the braid relation, so they define <code class="language-math math-inline">\rho_2 \colon H_3(q) \to \mathrm{End}(\mathbb{Z}[q, q^{-1}]^2)</code>. They are the reduced Burau matrices <span class="cite" data-keys="birman1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span> at <code class="language-math math-inline">t = q^2</code>, multiplied by <code class="language-math math-inline">-q^{-1}</code> so that their eigenvalues are the Hecke eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>.</p>
+<p><strong>Step 2: the one-dimensional block reads the exponent sum.</strong> Each generator goes to <code class="language-math math-inline">q</code> under <code class="language-math math-inline">\rho_1</code>, so a braid <code class="language-math math-inline">g</code> goes to <code class="language-math math-inline">q^{e(g)}</code>. If <code class="language-math math-inline">g \mapsto 1</code> in <code class="language-math math-inline">H_3(q)</code> then <code class="language-math math-inline">q^{e(g)} = 1</code> in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, and since the monomials <code class="language-math math-inline">q^k</code> are distinct, <code class="language-math math-inline">e(g) = 0</code>.</p>
+<p><strong>Step 3: specialise the two-dimensional block at <code class="language-math math-inline">q = i</code>.</strong> Applying the ring map <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}] \to \mathbb{Z}[i]</code>, <code class="language-math math-inline">q \mapsto i</code>, entrywise commutes with <code class="language-math math-inline">\rho_2</code>, and every vector over <code class="language-math math-inline">\mathbb{Z}[i]</code> lifts back (<code class="language-math math-inline">a + bi</code> comes from <code class="language-math math-inline">a + bq</code>), so a braid acting trivially over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> also acts trivially over <code class="language-math math-inline">\mathbb{Z}[i]</code>. The map sends <code class="language-math math-inline">-q^{-1}</code> to <code class="language-math math-inline">i</code> and <code class="language-math math-inline">-q</code> to <code class="language-math math-inline">-i</code>, so the two matrices become</p>
+<pre><code class="language-math math-display">  i \begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}, \qquad i \begin{pmatrix} 1 &#x26; 0 \\ -1 &#x26; 1 \end{pmatrix}.</code></pre>
+<p>The integer matrices here are the images of <code class="language-math math-inline">\sigma_1, \sigma_2</code> under the classical map <code class="language-math math-inline">\beta \colon B_3 \to SL(2, \mathbb{Z})</code> (reduced Burau at <code class="language-math math-inline">t = -1</code>). Since the scalar <code class="language-math math-inline">i</code> is central, a braid <code class="language-math math-inline">g</code> goes to <code class="language-math math-inline">i^{e(g)} \beta(g)</code>. For a braid with <code class="language-math math-inline">g \mapsto 1</code> in <code class="language-math math-inline">H_3(q)</code>, Step 2 gives <code class="language-math math-inline">e(g) = 0</code>, so <code class="language-math math-inline">\beta(g)</code> is the identity.</p>
+<p><strong>Step 4: the kernel of <code class="language-math math-inline">\beta</code>.</strong> The kernel of <code class="language-math math-inline">B_3 \to SL(2, \mathbb{Z})</code> is generated by <code class="language-math math-inline">\Delta^4</code> <span class="cite" data-keys="kassel2008">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kassel2008/">Kassel and Turaev 2008</a>]</span>; the corpus proves this by a normal form for <code class="language-math math-inline">B_3</code> and a sign-pattern ping-pong. So <code class="language-math math-inline">g = \Delta^{4k}</code> for some integer <code class="language-math math-inline">k</code>. Then <code class="language-math math-inline">e(g) = 12k</code>, and <code class="language-math math-inline">e(g) = 0</code> forces <code class="language-math math-inline">k = 0</code>. Hence <code class="language-math math-inline">g = 1</code>, and the map is injective. <code class="language-math math-inline">\square</code></p>
+<p>Neither block alone suffices. In the two-dimensional block the full twist <code class="language-math math-inline">\Delta^2</code> acts as the identity (its content sum on <code class="language-math math-inline">[2,1]</code> is zero), and the one-dimensional block sees only the exponent sum. The argument uses no division: the coefficients stay in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, and the specialisation is a ring map to <code class="language-math math-inline">\mathbb{Z}[i]</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-braid-three-faithful-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-braid-three-faithful-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gauge-hecke-braid-three-faithful</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Hecke representation of $B_3$ is faithful</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful</dd>
+<dt>cites</dt><dd><ul><li>references/kassel2008</li><li>references/birman1974</li></ul></dd>
+<dt>text</dt><dd>gauge-hecke-braid-three-faithful-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

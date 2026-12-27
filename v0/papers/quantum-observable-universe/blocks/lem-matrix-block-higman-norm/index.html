@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lem:matrix-block-higman-norm</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:matrix-block-higman-norm",
+  "kind": "lemma",
+  "title": "The Higman norm on a matrix block is the trace times the identity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-higman-norm-map"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-matrix-block-higman-norm"
+  ],
+  "cites": [
+    "references/higman1955",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "higman-norm",
+    "matrix-units",
+    "trace",
+    "schur-element"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.schurWeightedNorm_eq_trace_smul_one",
+  "text": "matrix-block-higman-norm.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>lem:matrix-block-higman-norm</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-matrix-block-higman-norm</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:matrix-block-higman-norm">en/quantum-observable-universe/#lem:matrix-block-higman-norm</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Lemma I.1.55</span> <strong>The Higman norm on a matrix block is the trace times the identity.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">n \ge 0</code>, and <code class="language-math math-inline">E_{ij}</code> the matrix units of the matrix algebra <code class="language-math math-inline">\mathrm{M}_n(R)</code>.</p>
+<ol>
+<li>For every <code class="language-math math-inline">M \in \mathrm{M}_n(R)</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{i,j=1}^{n} E_{ij}\,M\,E_{ji} = \mathrm{tr}(M)\,\mathbf{1} .</code></pre>
+<ol start="2">
+<li>For a unit <code class="language-math math-inline">u \in R</code> let <code class="language-math math-inline">\tau_u(M) = u\,\mathrm{tr}(M)</code>. Then <code class="language-math math-inline">\tau_u(MN) = \tau_u(NM)</code>, and the families <code class="language-math math-inline">E_{pq}</code> and <code class="language-math math-inline">u^{-1}E_{qp}</code>, indexed by pairs <code class="language-math math-inline">(p, q)</code>, are dual bases for <code class="language-math math-inline">\tau_u</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{p,q} \tau_u\bigl(M\,u^{-1}E_{qp}\bigr)\,E_{pq} = M
+  \qquad\text{and}\qquad
+  \sum_{p,q} \tau_u\bigl(E_{pq}\,M\bigr)\,u^{-1}E_{qp} = M .</code></pre>
+<ol start="3">
+<li>For any <code class="language-math math-inline">c \in R</code>, put <code class="language-math math-inline">N_c(M) = \sum_{i,j} E_{ij}\,M\,(c\,E_{ji})</code>. Then <code class="language-math math-inline">N_c(M) = c\,\mathrm{tr}(M)\,\mathbf{1}</code>, and in particular <code class="language-math math-inline">N_c(\mathbf{1}) = c\,n\,\mathbf{1}</code>. Moreover <code class="language-math math-inline">N_0(M) = 0</code> for every <code class="language-math math-inline">M</code>, and <code class="language-math math-inline">N_c(\mathbf{1}) = 0</code> whenever <code class="language-math math-inline">n = 0</code> in <code class="language-math math-inline">R</code>, whatever <code class="language-math math-inline">c</code> is.</li>
+</ol>
+<p>Part 1 is the <a href="../../../../../en/quantum-observable-universe/#lem:higman-norm-map">Higman norm map</a> for the symmetric form <code class="language-math math-inline">\mathrm{tr}</code> on a matrix algebra, computed: it lands in the centre <code class="language-math math-inline">R\,\mathbf{1}</code> and kills commutators because the trace does. In a split semisimple algebra each Wedderburn block is such a matrix algebra and the symmetrising form restricts on it to a multiple of the trace; part 3 with <code class="language-math math-inline">c</code> playing the role of the Schur element of the block then says how the block's central idempotent is scaled <span class="cite" data-keys="higman1955 geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/higman1955/">Higman 1955</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>. That identification with Schur elements is the standard setting and is not part of the statement here. Part 3 needs no inverse of <code class="language-math math-inline">c</code>, so the formula remains meaningful when <code class="language-math math-inline">c</code> is not a unit, as at a root of unity.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/matrix-block-higman-norm.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/matrix-block-higman-norm.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Lemma</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>lem:matrix-block-higman-norm</dd>
+<dt>kind</dt><dd>lemma</dd>
+<dt>title</dt><dd>The Higman norm on a matrix block is the trace times the identity</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/lem-higman-norm-map</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-matrix-block-higman-norm</dd>
+<dt>cites</dt><dd><ul><li>references/higman1955</li><li>references/geckpfeiffer2000</li></ul></dd>
+<dt>tags</dt><dd><ul><li>higman-norm</li><li>matrix-units</li><li>trace</li><li>schur-element</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.schurWeightedNorm_eq_trace_smul_one</dd>
+<dt>text</dt><dd>matrix-block-higman-norm.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

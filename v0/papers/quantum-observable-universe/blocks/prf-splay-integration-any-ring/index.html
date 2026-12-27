@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:splay-integration-any-ring</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-splay-integration-any-ring",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:splay-integration-any-ring",
+  "kind": "proof",
+  "title": "Proof of splay integration over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-splay-integration-any-ring"
+  ],
+  "text": "splay-integration-any-ring-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-splay-integration-any-ring/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:splay-integration-any-ring</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-splay-integration-any-ring</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:splay-integration-any-ring">en/quantum-observable-universe/#prf:splay-integration-any-ring</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of splay integration over a commutative ring.</strong> <em>Part 1.</em> Present <code class="language-math math-inline">T</code> by generators and relations. Its generators are the letters, and its relations are the multiplication tables of the <code class="language-math math-inline">A_i</code> in their bases. Two letters of the same block multiply by the structure constants of <code class="language-math math-inline">A_i</code>, and <code class="language-math math-inline">1 = b_i(0)</code>. That this is a presentation of the free product is its universal property. A map back from <code class="language-math math-inline">T</code> to the free algebra modulo these relations shows that nothing more is killed, so no normal form for <code class="language-math math-inline">T</code> is needed. The algebra <code class="language-math math-inline">U</code> adds the rewriting rules <code class="language-math math-inline">ac \to ca + \{a, c\}</code> for <code class="language-math math-inline">c</code> in an earlier block than <code class="language-math math-inline">a</code>. Order words by weight first, then by a rank that puts earlier blocks first. By the weight hypotheses, every rewriting rule replaces a word by a combination of smaller words: products inside a block do not raise weight, and the correction <code class="language-math math-inline">\{a, c\}</code> is strictly lighter than <code class="language-math math-inline">ac</code>. The normal words for this system are the increasing words with one letter from each block, and these correspond to multi-indices <code class="language-math math-inline">J</code>. By the diamond lemma for this block-splay rewriting system, the normal words form a basis once every overlap ambiguity resolves. Overlaps inside a block resolve by associativity and commutativity of <code class="language-math math-inline">A_i</code>. Overlaps across blocks resolve because <code class="language-math math-inline">\{\,,\}</code> is a bi-derivation that satisfies the Jacobi identity and vanishes inside blocks.</p>
+<p><em>Part 2.</em> Strong multiplicativity says that the coproduct of <code class="language-math math-inline">T</code> maps the relation <code class="language-math math-inline">ac - ca - \{a, c\}</code> into <code class="language-math math-inline">J \otimes T + T \otimes J</code>, where <code class="language-math math-inline">J</code> is the ideal of relations. The counit kills the relation because it kills brackets and is multiplicative. So <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> descend to <code class="language-math math-inline">U</code>.</p>
+<p><em>Part 3.</em> In <code class="language-math math-inline">U</code>, each <code class="language-math math-inline">b_i(n)</code> keeps its coproduct <code class="language-math math-inline">\sum_{p+q=n} b_i(p) \otimes b_i(q)</code>. The coproduct of <code class="language-math math-inline">U</code> is an algebra map, so the coproduct of an ordered monomial is</p>
+<pre><code class="language-math math-display">  \Delta(\delta^J) = \prod_i \sum_{p + q = J_i} b_i(p) \otimes b_i(q) = \sum_{A + B = J} \delta^A \otimes \delta^B .</code></pre>
+<p>Here the product of the tensors is taken in the increasing order of <code class="language-math math-inline">i</code> on both sides. Together with <code class="language-math math-inline">\delta^0 = 1</code> and part 1, these are the hypotheses of <a href="../../../../../en/quantum-observable-universe/#prop:cartier-divided-power-bialgebra">Cartier duality</a>, which gives <code class="language-math math-inline">G</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/splay-integration-any-ring-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/splay-integration-any-ring-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:splay-integration-any-ring</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of splay integration over a commutative ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-splay-integration-any-ring</dd>
+<dt>text</dt><dd>splay-integration-any-ring-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

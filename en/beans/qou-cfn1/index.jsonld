@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cfn1",
+  "dcterms:title": "Area law for quantum group weights at q ≠ 1 (observables do not commute)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T16:40:00Z",
+  "dcterms:modified": "2026-12-26T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-f2xg/",
+    "dcterms:identifier": "qou-f2xg",
+    "dcterms:title": "EPIC: Confinement: flux tube and ConfinementLayer"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cfn1--area-law-noncommuting-observables.md"
+  },
+  "dcterms:description": "`PeelingAreaBound.CentreModel` asks for a commutative ordered algebra of observables. For a quantum gauge group at q ≠ 1 the link observables do not commute, so the area law does not apply yet.\n\nDone when: a version of `CentreModel` with a positive functional on a noncommutative algebra is stated and the peeling argument is proved for it, or the step that needs commutativity is shown to fail with an example.\n\nOwner thread: \"Prove confinement beyond strong coupling\". Note: docs/audits/2026-12-26-confinement-volume-uniform-area-law.md. Rules: no fitting, no measured values, literature first."
+}

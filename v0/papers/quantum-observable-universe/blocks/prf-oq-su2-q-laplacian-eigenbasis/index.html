@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-q-laplacian-eigenbasis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-q-laplacian-eigenbasis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-q-laplacian-eigenbasis",
+  "kind": "proof",
+  "title": "Proof: A biorthogonal eigenbasis of the q-Laplacian on O_q(SU(2))",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply",
+  "text": "oq-su2-q-laplacian-eigenbasis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-q-laplacian-eigenbasis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-q-laplacian-eigenbasis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-q-laplacian-eigenbasis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-q-laplacian-eigenbasis">en/quantum-observable-universe/#prf:oq-su2-q-laplacian-eigenbasis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: A biorthogonal eigenbasis of the q-Laplacian on O_q(SU(2)).</strong> <em>Eigenvectors.</em> As in <a href="../../../../../en/quantum-observable-universe/#prop:weight-block-ladder-q-laplacian">the ladder result</a>, the Leibniz rule shows that <code class="language-math math-inline">L</code> maps each component <code class="language-math math-inline">f\,K[\zeta]</code> to itself and is lower bidiagonal in the basis <code class="language-math math-inline">f\zeta^k</code>. For <code class="language-math math-inline">f = \alpha^a\beta^m</code>,</p>
+<pre><code class="language-math math-display">  L(f\zeta^{k}) = [a+k]_{q^{-2}}[m+k+1]_{q^2}\,f\zeta^{k} + q\,[k]_{q^{-2}}[m+k]_{q^2}\,f\zeta^{k-1},</code></pre>
+<p>and the other three are alike, with the diagonal entries of the table at <code class="language-math math-inline">n = k</code>. With <code class="language-math math-inline">x = q^2</code> the diagonal entry for <code class="language-math math-inline">\alpha^a\beta^m</code> is <code class="language-math math-inline">x\,(x^{a+k}-1)(x^{m+k+1}-1)/\bigl((x-1)^2x^{a+k}\bigr)</code>. Entries for <code class="language-math math-inline">k &#x3C; n</code> differ by a nonzero multiple of <code class="language-math math-inline">(x^{n-k}-1)(x^{a+m+n+k+1}-1)</code>, so they are pairwise distinct as <code class="language-math math-inline">x</code> is not a root of unity. A lower triangular operator with distinct diagonal has exactly one eigenvector of each degree, up to scale, and these span the component. Each <code class="language-math math-inline">\zeta^k</code> is torus invariant, so the weight is that of <code class="language-math math-inline">f</code>.</p>
+<p><em>Basis.</em> Every ordered monomial <code class="language-math math-inline">\alpha^{a}\beta^b\gamma^c</code> or <code class="language-math math-inline">\delta^{a}\beta^b\gamma^c</code> equals <code class="language-math math-inline">f\zeta^{\min(b,c)}</code> for one <code class="language-math math-inline">f</code>, so the components span, and the <code class="language-math math-inline">f\zeta^k</code> are the ordered monomials, which are <a href="../../../../../en/quantum-observable-universe/#prop:oq-su2-pbw-basis">a basis</a>.</p>
+<p><em>Pairings.</em> <code class="language-math math-inline">h</code> vanishes off weight <code class="language-math math-inline">(0,0)</code>, so only <code class="language-math math-inline">\kappa</code> of weight <code class="language-math math-inline">(-w_1,-w_2)</code> can pair with <code class="language-math math-inline">\iota</code>. Integration by parts gives <code class="language-math math-inline">h(y \cdot Lz) = h\bigl((Ly - Sy)\cdot T^2z\bigr)</code> with <code class="language-math math-inline">S = X_+X_- - q^2X_-X_+</code>. On an eigenvector <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code> act by scalars that depend only on the prefix <code class="language-math math-inline">f</code>, so if both <code class="language-math math-inline">y</code> and <code class="language-math math-inline">z</code> are eigenvectors and <code class="language-math math-inline">h(yz) \neq 0</code>, their eigenvalues satisfy one equation. That equation matches the eigenvalue of degree <code class="language-math math-inline">n</code> on one component with that of degree <code class="language-math math-inline">n</code> on its dual, and by distinctness with no other degree.</p>
+<p><em>Nonvanishing.</em> <code class="language-math math-inline">\alpha^a\delta^a = \prod_{i&#x3C;a}(1 + q^{2i+1}\zeta)</code>, so the pairing of two dual components is, up to a unit, <code class="language-math math-inline">h\bigl((W\,P(q^{2a}\,\cdot)\,Q)(\zeta)\bigr)</code> with <code class="language-math math-inline">W = \zeta^m\prod_{i&#x3C;a}(1+q^{2i+1}\zeta) \ne 0</code>. The form <code class="language-math math-inline">(P,Q) \mapsto h((PQ)(\zeta))</code> on <code class="language-math math-inline">K[\zeta]</code> is nondegenerate: its Gram matrix on <code class="language-math math-inline">1, \dots, \zeta^{N}</code> has entries <code class="language-math math-inline">(-q)^{i+j}(1-q^2)/(1-q^{2(i+j+1)})</code>, up to the factors <code class="language-math math-inline">(-q)^i(-q)^j(1-q^2)</code> a Cauchy matrix <code class="language-math math-inline">1/(1-x_iy_j)</code> with <code class="language-math math-inline">x_i = q^{2i}</code>, <code class="language-math math-inline">y_j = q^{2j+2}</code>, and its determinant is nonzero because the <code class="language-math math-inline">x_i</code> are distinct, the <code class="language-math math-inline">y_j</code> are distinct and no <code class="language-math math-inline">x_iy_j</code> is <code class="language-math math-inline">1</code>. Also <code class="language-math math-inline">K[\zeta]</code> is a domain, so the pairing of dual components is nondegenerate. As <code class="language-math math-inline">v_\iota</code> is orthogonal to all of the dual component except the line of <code class="language-math math-inline">v_{\iota^*}</code>, <code class="language-math math-inline">h(v_\iota v_{\iota^*}) \ne 0</code>. The expansion follows by pairing the given element with <code class="language-math math-inline">v_{\iota^*}</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/oq-su2-q-laplacian-eigenbasis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/oq-su2-q-laplacian-eigenbasis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-q-laplacian-eigenbasis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: A biorthogonal eigenbasis of the q-Laplacian on O_q(SU(2))</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis</li><li>papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply</dd>
+<dt>text</dt><dd>oq-su2-q-laplacian-eigenbasis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

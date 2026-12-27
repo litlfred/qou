@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:jones-trace-form-nondegenerate</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-trace-form-nondegenerate",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-trace-form-nondegenerate",
+  "kind": "proposition",
+  "title": "When the Temperley–Lieb trace form is nondegenerate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-trace-from-link-states"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-trace-form-nondegenerate"
+  ],
+  "cites": [
+    "references/jones1983",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "markov-trace",
+    "jones-wenzl",
+    "root-of-unity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.aether_nondegenerate",
+  "text": "jones-trace-form-nondegenerate.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-jones-trace-form-nondegenerate/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:jones-trace-form-nondegenerate</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-jones-trace-form-nondegenerate</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:jones-trace-form-nondegenerate">en/quantum-observable-universe/#prop:jones-trace-form-nondegenerate</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.12.18</span> <strong>When the Temperley–Lieb trace form is nondegenerate.</strong> <em>Let <code class="language-math math-inline">K, q, t</code> and <code class="language-math math-inline">\mathrm{Tr}_M</code> be as in <a href="../../../../../en/quantum-observable-universe/#prop:jones-trace-from-link-states">Jones's trace from link states</a>, with loop value <code class="language-math math-inline">\delta = [2]</code>, and suppose <code class="language-math math-inline">[2]</code> is a unit. For <code class="language-math math-inline">M \ge 1</code> put <code class="language-math math-inline">\tau_M = [2]^{-M}\,\mathrm{Tr}_M</code>, so that <code class="language-math math-inline">\tau_1(1) = 1</code> and <code class="language-math math-inline">\tau_{M+1}</code> restricts to <code class="language-math math-inline">\tau_M</code> on <code class="language-math math-inline">\mathrm{TL}_M</code>. Call the form <code class="language-math math-inline">(x, y) \mapsto \tau_M(xy)</code> on <code class="language-math math-inline">\mathrm{TL}_M</code> nondegenerate if <code class="language-math math-inline">\tau_M(xy) = 0</code> for all <code class="language-math math-inline">y</code> implies <code class="language-math math-inline">x = 0</code>.</em></p>
+<p><em>(a) If <code class="language-math math-inline">[1], \dots, [M]</code> are units, the Jones–Wenzl projector <code class="language-math math-inline">p_M \in \mathrm{TL}_M</code> has <code class="language-math math-inline">\tau_M(p_M) = [M+1]\,[2]^{-M}</code>.</em></p>
+<p><em>(b) If <code class="language-math math-inline">[1], \dots, [M+1]</code> are units, the form on <code class="language-math math-inline">\mathrm{TL}_M</code> is nondegenerate.</em></p>
+<p><em>(c) If <code class="language-math math-inline">K \neq 0</code> and there is <code class="language-math math-inline">r</code> with <code class="language-math math-inline">1 \le r \le M</code> such that <code class="language-math math-inline">[1], \dots, [r]</code> are units and <code class="language-math math-inline">[r+1] = 0</code>, the form on <code class="language-math math-inline">\mathrm{TL}_M</code> is degenerate.</em></p>
+<p><em>(d) If <code class="language-math math-inline">K = \mathbb{Z}/p_1</code> for a prime <code class="language-math math-inline">p_1</code>, the form on <code class="language-math math-inline">\mathrm{TL}_M</code> is nondegenerate if and only if <code class="language-math math-inline">[3], \dots, [M+1]</code> are all nonzero.</em></p>
+<p>The first vanishing <code class="language-math math-inline">q</code>-integer decides the matter, as over a field <span class="cite" data-keys="jones1983">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1983/">Jones 1983</a>]</span>, <span class="cite" data-keys="wenzl1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>; here units replace nonzero elements. Over a ring the first <code class="language-math math-inline">[n]</code> that is not a unit may be nonzero, and then (b) and (c) do not decide the levels <code class="language-math math-inline">M \ge n - 1</code>. At <code class="language-math math-inline">M = n - 1</code> the argument for (b) still shows that the form is nondegenerate exactly when <code class="language-math math-inline">[n]</code> is not a zero divisor. For example, at <code class="language-math math-inline">q = t = 1</code> over <code class="language-math math-inline">\mathbb{Z}/3</code> the form is nondegenerate on one strand and degenerate on two, where <code class="language-math math-inline">[3] = 3 = 0</code> and the radical contains <code class="language-math math-inline">p_2 = 1 - \tfrac12 e_1</code>. In characteristic zero with <code class="language-math math-inline">q</code> not a root of unity all <code class="language-math math-inline">[n]</code> are nonzero, and no level is degenerate over a field.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/jones-trace-form-nondegenerate.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/jones-trace-form-nondegenerate.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:jones-trace-form-nondegenerate</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>When the Temperley–Lieb trace form is nondegenerate</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-jones-trace-from-link-states</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jones-trace-form-nondegenerate</dd>
+<dt>cites</dt><dd><ul><li>references/jones1983</li><li>references/wenzl1988</li></ul></dd>
+<dt>tags</dt><dd><ul><li>temperley-lieb</li><li>markov-trace</li><li>jones-wenzl</li><li>root-of-unity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.AetherTLCell.aether_nondegenerate</dd>
+<dt>text</dt><dd>jones-trace-form-nondegenerate.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

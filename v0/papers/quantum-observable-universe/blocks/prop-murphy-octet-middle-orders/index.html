@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:murphy-octet-middle-orders</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-murphy-octet-middle-orders",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:murphy-octet-middle-orders",
+  "kind": "proposition",
+  "title": "In every flavour order tested the orientation fixes the Λ–Σ⁰ order, but the octet sign lock fails in two of them",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "mass-formula",
+    "hecke-algebra",
+    "lambda-sigma",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.lambda_order_of_orientation",
+  "text": "murphy-octet-middle-orders.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-murphy-octet-middle-orders/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:murphy-octet-middle-orders</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-murphy-octet-middle-orders</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:murphy-octet-middle-orders">en/quantum-observable-universe/#prop:murphy-octet-middle-orders</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.56</span> <strong>In every flavour order tested the orientation fixes the Λ–Σ⁰ order, but the octet sign lock fails in two of them.</strong> <em>Repeat the construction of <a href="../../../../../en/quantum-observable-universe/#prop:murphy-octet-q-deformed-gmo">the Murphy-operator proposition</a> for three further flavour orders: <code class="language-math math-inline">u &#x3C; s &#x3C; d</code>, <code class="language-math math-inline">d &#x3C; s &#x3C; u</code>, and <code class="language-math math-inline">s &#x3C; u &#x3C; d</code>. In the first two, <code class="language-math math-inline">u</code> and <code class="language-math math-inline">d</code> are not adjacent, and the isospin operators are tables <code class="language-math math-inline">E_\theta</code>, <code class="language-math math-inline">F_\theta</code> on the weight blocks that commute with the braiding (<code>isoEUSD_intertwines_s1</code>, <code>isoFUSD_intertwines_s1</code>, and their analogues for <code class="language-math math-inline">\sigma_2</code> and for <code class="language-math math-inline">d &#x3C; s &#x3C; u</code>). In each order the octet projector comes from the Hecke sums (<code>octetProj6USD_hecke</code> and its analogues). Take <code class="language-math math-inline">w_u = w_d = a</code>, <code class="language-math math-inline">w_s = a + \delta</code>, and write <code class="language-math math-inline">\mathrm{GMO} = 2(\tilde m_N + \tilde m_\Xi) - 3\tilde m_\Lambda - \tilde m_{\Sigma^+}</code>. Over every commutative ring:</em></p>
+<ol>
+<li><em>In the orders <code class="language-math math-inline">u &#x3C; s &#x3C; d</code> and <code class="language-math math-inline">d &#x3C; s &#x3C; u</code>, <code class="language-math math-inline">\tilde m_{\Sigma^0} - \tilde m_\Lambda = -q^4\delta(q^2-1)(q^4+1)(q^4+4q^2+1)</code> for the forward operator, and the negative of this for the reversed one (<code>sigma0_minus_lambdaUSD</code>, <code>sigma0_minus_lambdaRevUSD</code>, <code>sigma0_minus_lambdaDSU</code>, <code>sigma0_minus_lambdaRevDSU</code>). In the order <code class="language-math math-inline">s &#x3C; u &#x3C; d</code> it is <code class="language-math math-inline">-q^4\delta(q^2-1)(q^2+1)^2(q^4+q^2+1)</code> forward and <code class="language-math math-inline">3q^6\delta(q^2-1)(q^2+1)^2</code> reversed (<code>sigma0_minus_lambdaSUD</code>, <code>sigma0_minus_lambdaRevSUD</code>).</em></li>
+<li><em>The octet combination is</em>
+<ul>
+<li><em><code class="language-math math-inline">-q^8\delta(q^2-1)^2(q^2+4)</code> forward and <code class="language-math math-inline">q^6\delta(q^2-1)^2(2q^4+4q^2-1)</code> reversed in the order <code class="language-math math-inline">u &#x3C; s &#x3C; d</code> (<code>gmoUSD</code>, <code>gmoRevUSD</code>);</em></li>
+<li><em><code class="language-math math-inline">-q^4\delta(q^2-1)^2(q^4-4q^2-2)</code> forward and <code class="language-math math-inline">-q^4\delta(q^2-1)^2(4q^2+1)</code> reversed in the order <code class="language-math math-inline">d &#x3C; s &#x3C; u</code> (<code>gmoDSU</code>, <code>gmoRevDSU</code>);</em></li>
+<li><em><code class="language-math math-inline">-q^4\delta(q^2-1)^2(q^2+1)(3q^4+q^2+1)</code> forward and <code class="language-math math-inline">q^4\delta(q^2-1)^2(q^2+1)(3q^2+2)</code> reversed in the order <code class="language-math math-inline">s &#x3C; u &#x3C; d</code> (<code>gmoSUD</code>, <code>gmoRevSUD</code>).</em></li>
+</ul>
+</li>
+</ol>
+<p><em>Over a strictly ordered commutative ring with <code class="language-math math-inline">1 &#x3C; q</code> and <code class="language-math math-inline">0 &#x3C; \delta</code>:</em></p>
+<ol start="3">
+<li><em>In all three orders the forward operator gives <code class="language-math math-inline">\tilde m_{\Sigma^0} &#x3C; \tilde m_\Lambda</code> and the reversed operator gives <code class="language-math math-inline">\tilde m_\Lambda &#x3C; \tilde m_{\Sigma^0}</code> (<code>lambda_order_of_orientation</code>, <code>gmo_lock_fails_SUD</code>).</em></li>
+<li><em>In the orders <code class="language-math math-inline">u &#x3C; s &#x3C; d</code> and <code class="language-math math-inline">s &#x3C; u &#x3C; d</code> the equivalence "<code class="language-math math-inline">0 &#x3C; \mathrm{GMO}</code> if and only if <code class="language-math math-inline">\tilde m_{\Sigma^0} &#x3C; \tilde m_\Lambda</code>" fails in both orientations: forward gives <code class="language-math math-inline">\mathrm{GMO} &#x3C; 0</code> with <code class="language-math math-inline">\Lambda</code> above <code class="language-math math-inline">\Sigma^0</code>, and reversed gives <code class="language-math math-inline">\mathrm{GMO} > 0</code> with <code class="language-math math-inline">\Sigma^0</code> above <code class="language-math math-inline">\Lambda</code> (<code>gmo_lock_fails_USD</code>, <code>gmo_lock_fails_SUD</code>).</em></li>
+<li><em>In the order <code class="language-math math-inline">d &#x3C; s &#x3C; u</code> with the reversed operator, <code class="language-math math-inline">\mathrm{GMO} &#x3C; 0</code> and <code class="language-math math-inline">\Sigma^0</code> lies above <code class="language-math math-inline">\Lambda</code> (<code>gmo_lock_DSU_rev</code>).</em></li>
+</ol>
+<p>So the statement that survives every flavour order tested is that the orientation alone fixes the order of <code class="language-math math-inline">\Lambda</code> and <code class="language-math math-inline">\Sigma^0</code>. The lock between that order and the sign of the octet defect, proved for <code class="language-math math-inline">u &#x3C; d &#x3C; s</code> in <a href="../../../../../en/quantum-observable-universe/#prop:murphy-octet-q-deformed-gmo">the Murphy-operator proposition</a>, depends on the flavour order.</p>
+<blockquote>
+<p><strong>Scope.</strong> All premises of <a href="../../../../../en/quantum-observable-universe/#prop:murphy-octet-q-deformed-gmo">the Murphy-operator proposition</a> carry over: the orientation <code class="language-math math-inline">\chi</code> and the sign of <code class="language-math math-inline">\delta</code> are premises, the weights are isospin-symmetric, and the Murphy operator and the trace readout are definitions. The isospin tables for the orders <code class="language-math math-inline">u &#x3C; s &#x3C; d</code> and <code class="language-math math-inline">d &#x3C; s &#x3C; u</code> are defined in the module; the Lean checks that they commute with the braiding, and their description as restrictions of Lusztig's root vectors <code class="language-math math-inline">E_\theta = E_1E_2 - q^{-1}E_2E_1</code>, <code class="language-math math-inline">F_\theta = F_2F_1 - qF_1F_2</code> is cited, not formalised. No sign is proved for the forward combination in the order <code class="language-math math-inline">d &#x3C; s &#x3C; u</code>, whose factor <code class="language-math math-inline">q^4 - 4q^2 - 2</code> changes sign. No measured mass enters.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/murphy-octet-middle-orders.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:murphy-octet-middle-orders</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>In every flavour order tested the orientation fixes the Λ–Σ⁰ order, but the octet sign lock fails in two of them</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo</dd>
+<dt>cites</dt><dd>references/jimbo1986</dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>baryon</li><li>mass-formula</li><li>hecke-algebra</li><li>lambda-sigma</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.MurphyOctetMiddleOrders.lambda_order_of_orientation</dd>
+<dt>text</dt><dd>murphy-octet-middle-orders.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

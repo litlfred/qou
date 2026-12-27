@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:frobenius-self-duality-forces-lp-dual-extraction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-self-duality-forces-lp-dual-extraction",
+  "kind": "proposition",
+  "title": "Frobenius self-duality of the Markov quotient puts the operator-selection LP dual on $TL_{n+1}$ and makes its optimal prices shadow prices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction"
+  ],
+  "tags": [
+    "frobenius-self-duality",
+    "lp-duality",
+    "shadow-price",
+    "markov-trace",
+    "observation-frame",
+    "structural-justification"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FrobeniusLPDualExtractionTL.tl_frobenius_lp_dual_extraction",
+  "text": "frobenius-self-duality-forces-lp-dual-extraction.md",
+  "leanSource": "frobenius-self-duality-forces-lp-dual-extraction.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:frobenius-self-duality-forces-lp-dual-extraction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:frobenius-self-duality-forces-lp-dual-extraction">en/quantum-observable-universe/#prop:frobenius-self-duality-forces-lp-dual-extraction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.193</span> <strong>Frobenius self-duality of the Markov quotient puts the operator-selection LP dual on <code class="language-math math-inline">TL_{n+1}</code> and makes its optimal prices shadow prices.</strong> <em>Let <code class="language-math math-inline">q</code> be a non-zero real number, <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">\tau</code> the Markov trace with parameter <code class="language-math math-inline">z</code> on the Hecke algebra with <code class="language-math math-inline">n</code> generators, and <code class="language-math math-inline">t</code> the linear functional on <code class="language-math math-inline">A = TL_{n+1}(q+q^{-1})</code> to which <code class="language-math math-inline">\tau</code> descends along <code class="language-math math-inline">\sigma_i \mapsto q - e_i</code> (<a href="../../../../../en/quantum-observable-universe/#prop:markov-quotient-frobenius-self-duality">the Frobenius self-duality of the Markov quotient</a>). Write <code class="language-math math-inline">\mathrm{Obs}_t(a) = t(a\,\cdot\,)</code> for the Observation Frame. Fix a cost operator <code class="language-math math-inline">\Theta \in A</code>, a target <code class="language-math math-inline">N \in \mathbb{R}</code>, finitely many priced constraint operators <code class="language-math math-inline">a_i \in A</code> and finitely many order operators <code class="language-math math-inline">b_j \in A</code>, and consider the <a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection programme</a></em></p>
+<pre><code class="language-math math-display">\min_{x \in A}\ t(\Theta x)\quad\text{subject to}\quad t(x) = N,\qquad t(a_i x) \ge 0\ \text{for all } i,\qquad x \succeq 0,</code></pre>
+<p><em>where <code class="language-math math-inline">x \succeq 0</code> means <code class="language-math math-inline">t(b_j x) \ge 0</code> for all <code class="language-math math-inline">j</code>. Write <code class="language-math math-inline">a \preceq_t c</code> when <code class="language-math math-inline">c - a</code> lies in the <code class="language-math math-inline">t</code>-dual cone <code class="language-math math-inline">\{c' \in A : t(c' x) \ge 0 \text{ whenever } x \succeq 0\}</code>. Then:</em></p>
+<ol>
+<li><em>The <code class="language-math math-inline">t</code>-dual cone is the cone generated by the <code class="language-math math-inline">b_j</code>: <code class="language-math math-inline">a \preceq_t c</code> exactly when <code class="language-math math-inline">c - a = \sum_j v_j b_j</code> with all <code class="language-math math-inline">v_j \ge 0</code>.</em></li>
+<li><em>Suppose the programme has a feasible point and its values are bounded below. Then there are prices <code class="language-math math-inline">u_0 \in \mathbb{R}</code> and <code class="language-math math-inline">u_i \ge 0</code> with</em></li>
+</ol>
+<pre><code class="language-math math-display">u_0 \mathbf{1} + \sum_i u_i a_i \;\preceq_t\; \Theta \quad\text{in } A,</code></pre>
+<p><em>so the dual programme lives in <code class="language-math math-inline">A</code> itself, and for these prices: <code class="language-math math-inline">N u_0</code> is the infimum of the programme; for every perturbation <code class="language-math math-inline">\beta</code>, each <code class="language-math math-inline">x \succeq 0</code> with <code class="language-math math-inline">t(x) = N</code> and <code class="language-math math-inline">t(a_i x) \ge \beta_i</code> has <code class="language-math math-inline">t(\Theta x) \ge N u_0 + \sum_i u_i \beta_i</code>, so the <code class="language-math math-inline">u_i</code> are shadow prices; and at every optimum <code class="language-math math-inline">x</code>, <code class="language-math math-inline">u_i\, t(a_i x) = 0</code> for each <code class="language-math math-inline">i</code> (complementary slackness).</em>
+3. <em>Conversely, a feasible programme is bounded below exactly when such prices exist.</em>
+4. <em>If the <code class="language-math math-inline">a_i</code> are orthogonal idempotents and the order cone is trivial (no <code class="language-math math-inline">b_j</code>), the prices are extracted from <code class="language-math math-inline">\Theta</code> by the trace: <code class="language-math math-inline">u_j\, t(a_j) = t\bigl(a_j(\Theta - u_0 \mathbf{1})\bigr)</code>.</em></p>
+<p><em>So under the self-duality <code class="language-math math-inline">\mathrm{Obs}_t : A \to A^*</code>, the primal variable <code class="language-math math-inline">x</code> and the dual variable <code class="language-math math-inline">u_0 \mathbf{1} + \sum_i u_i a_i</code> are elements of the same algebra, and the optimal dual variables are the shadow prices of the constraints. Strong duality here needs feasibility and boundedness, nothing else.</em></p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-self-duality-forces-lp-dual-extraction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:frobenius-self-duality-forces-lp-dual-extraction</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Frobenius self-duality of the Markov quotient puts the operator-selection LP dual on $TL_{n+1}$ and makes its optimal prices shadow prices</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li><li>papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction</dd>
+<dt>tags</dt><dd><ul><li>frobenius-self-duality</li><li>lp-duality</li><li>shadow-price</li><li>markov-trace</li><li>observation-frame</li><li>structural-justification</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.FrobeniusLPDualExtractionTL.tl_frobenius_lp_dual_extraction</dd>
+<dt>text</dt><dd>frobenius-self-duality-forces-lp-dual-extraction.md</dd>
+<dt>leanSource</dt><dd>frobenius-self-duality-forces-lp-dual-extraction.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

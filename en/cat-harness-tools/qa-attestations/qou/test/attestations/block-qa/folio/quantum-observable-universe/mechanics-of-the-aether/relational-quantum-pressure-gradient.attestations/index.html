@@ -218,6 +218,126 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T14:29:19.797Z&quot;,
       &quot;reviewed_sha&quot;: &quot;7b3b3c30d684204a0b34895d40a5f487c9518911&quot;,
       &quot;evidence&quot;: &quot;QOU/FluidDynamics/RelationalQuantumPressureGradient.lean:458 relational_quantum_pressure_gradient_and_burau_spiroid bundles parts (a)-(g) of prop:relational-quantum-pressure-gradient one-to-one over generic [CommRing K] (and [LinearOrder L] [IsStrictOrderedRing L] for the two ordered-ring discriminant sign clauses in (g), zero Real, zero sorry, zero custom axioms): (a) weightRatio 1-cocycle, scale invariance, subsystem factorization, qp_eq_neg_sum_weightRatio, osmoticCochain 1-coboundary + weightRatio_eq_exp_osmoticCochain; (b) qpGrad 1-coboundary, scale invariance, qpGrad_walk_sum + qpGrad_closed_walk_sum_zero; (c) qpGrad_stationary_force_balance; (d) qpGrad_boxProd_left/right + qpGrad_starMesh; (e) sum_lap_mul_symm, sum_mul_qp_diff_eq_zero, sum_amp_mul_qp_eq_zero; (f) burauS1/S2 quadratic skein at parameter t, burauS2_mul_inv, burau_braid_relation, chiralBurauStep_explicit, det=1, Cayley-Hamilton, V(1,1)^3=1, trace=1-(t+ti), trace shift=2-(t+ti)=-t(1-ti)^2; (g) discriminant factorizations, V(-1,-1)=Arnold cat map, elliptic_spiroid_discriminant_neg and hyperbolic_cat_discriminant_pos. Explanatory proof prf:relational-quantum-pressure-gradient matches step-for-step.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bed5c0619f39&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:39:38.506Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;898bd5ac9fd40d29e99cf54f6809f3807148244d&quot;,
+      &quot;notes&quot;: &quot;Item (f) now fixes hbar_q = 1 - q^{-1}. The Lean proves 2 - (t + ti) = -t (1 - ti)^2, which at t = q, ti = q^{-1} is 2 - [2]_q = -q hbar_q^2 with exactly this hbar_q. Agreement now explicit. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3f143dab7ea5&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-2026-12-25&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;039e8cf6bbde7a33b299cd715d81b5a3fba5aefb&quot;,
+      &quot;notes&quot;: &quot;Fresh referee pass 2026-12-25 (PR #19427): pass. Source: main-health-2026-12-25/result-completeness-reviews.md.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0e61b9141165&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-halfpow2-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;767c59bdd0a50fd6a16b750e9602ce7396b5e473&quot;,
+      &quot;evidence&quot;: &quot;Read statement .md (a)-(g), proof .md, and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-679, sorry-free, CommRing K, ordered L only in (g)). Bundle conjuncts map one-to-one: (a) weightRatio self/inv/cocycle/smul/boxProd/qp expansion, osmoticCochain identities, exp bridge; (b) qpGrad coboundary, smul, walk telescope, closed walk; (c) stationary force balance; (d) boxProd left/right, starMesh via qpGradOn; (e) Laplacian reciprocity, qp reciprocity, zero monopole; (f) quadratic skein, B2*B2inv=I, braid relation, explicit V, det 1, Cayley-Hamilton, V(1,1)^3=1, trace, trace shift = -t(1-ti)^2; (g) both discriminant factorisations, Arnold cat map, elliptic/hyperbolic inequalities. Narrative proof explains each step with the same hypotheses (unit inverses, t*ti=1, symmetry of kappa, ordered-ring signs).&quot;,
+      &quot;notes&quot;: &quot;Re-review after half-power rewrite (849d449c8c): only the setup prose changed, q^{1/2} -&gt; s with s^2=q; sympy confirms (T-s)(T+s^{-1}) = (T-q^{1/2})(T+q^{-1/2}) and t = s^2 = q under s^2=q. Statement, proof and Lean unchanged. The (f) remark &#39;at t=q, tr V = 1-[2]_q = Q_0&#39; is interpretive; Lean proves the general trace identity. Notation note: proof part (g) locally rebinds s := t + t^{-1}, which now collides with the setup&#39;s s (s^2=q); not a logical error but worth a follow-up rename. Lean not rebuilt locally (file unchanged by this branch).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0e61b9141165&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-urename-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;49ce1e35621e1b49fa6c3c2c2bc5fc7a851b3b92&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Read statement .md (setup + (a)-(g)), proof .md/.ts and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-675; sorry-free, CommRing K, ordered L only in (g)). Mathematics and Lean match: every conjunct of (a)-(g) is stated with the same hypotheses (unit inverses, t*ti=1, kappa symmetry, kappa_vv=0/D_v unit/(Delta a)_v=0, strict ordered ring) and proved non-vacuously by the named lemmas; the narrative explains each step. sympy: (1-u)^2-4=(u+1)(u-3), (1+u)^2-4=(u+3)(u-1), V=B1(t)B2^{-1}(ti)=[[1-t,-ti],[1,-ti]], tr V(-t,-ti)=1+(t+ti), both discriminant factorisations in (t,ti), V(-1,-1)=[[2,1],[1,1]] all check; the ordered-ring sign steps (2&lt;=u&lt;3 =&gt; u+1&gt;0, u-3&lt;0; 1&lt;u =&gt; u+3&gt;0, u-1&gt;0) are right.&quot;,
+      &quot;notes&quot;: &quot;FAIL on notation consistency (the criterion&#39;s own requirement), not on the mathematics. (1) The rename in fd63a7121e trades one clash for another: the proof&#39;s part (g) now writes u = t + t^{-1}, but u is already bound in this block as the second amplitude u : W -&gt; K of the product amplitude a (x) u in statement (a) and (d), proof (a) (u_{A&#39;} u_{A&#39;}^{-1} = 1) and proof (d) (Q_{X&#39;}(u)), and in the Lean (u : W -&gt; K in weightRatio_boxProd_*, qpGrad_boxProd_*). Fix: use a letter not used anywhere in the block, e.g. w (zero occurrences in statement and proof), or keep t + t^{-1} written out as the Lean does. (2) Minor: the (f) sentence &#39;At t = q, tr V(q,q^{-1}) = 1 - [2]_q is the boundary quantum pressure Q_0 ... = -q hbar_q^2 is Q_bulk&#39; has no step in the narrative proof and no Lean counterpart beyond a docstring; one sentence substituting t = q, [2]_q = q + q^{-1}, hbar_q = 1 - q^{-1} into the proved identities and citing prop:discrete-quantum-pressure (f) would close it. (3) Minor: Lean docstrings (L28, L385) still write q_{1/2} where the .md now uses s with s^2 = q. Lean file unchanged on this branch; not rebuilt locally.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0e61b9141165&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-pg3-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a2b4f80bfc26b01568ceb26567ca4c8e19a8db16&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Read statement .md (setup + (a)-(g)), proof .md/.ts and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-679; no sorry, CommRing K, ordered L only in (g); Lean file unchanged on this branch, not rebuilt). Faithfulness: every conjunct of (a)-(g) is stated in Lean with the same or weaker hypotheses (unit amplitudes via IsUnit/Ring.inverse, c unit, t*ti=1, kappa symmetric, kappa_vv=0 / sum_C kappa_vC unit / lap a v = 0, strict ordered ring) and is proved non-vacuously by the named lemmas (weightRatio_*, osmoticCochain_*, weightRatio_eq_exp_osmoticCochain, qpGrad_*, qpGrad_starMesh via qpGradOn with starMesh = kappa_XY + kappa_Xv kappa_vY D_v^{-1}, sum_lap_mul_symm, sum_mul_qp_diff_eq_zero, sum_amp_mul_qp_eq_zero, burau*/chiralBurauStep_*, elliptic/hyperbolic discriminant lemmas); the narrative proof explains each step in the same order. sympy: B_i quadratic skein, B2*B2^{-1}=I, braid relation (both sides [[0,-t],[-t^2,0]]), V=[[1-t,-1/t],[1,-1/t]], det 1, Cayley-Hamilton, V(1,1)^2, V(1,1)^3=I, trace shift = 2-(t+1/t) = -t(1-1/t)^2, both discriminant factorisations, V(-1,-1)=[[2,1],[1,1]], -q(1-q^{-1})^2 = 2-(q+q^{-1}) = -(q^{1/2}-q^{-1/2})^2 (matches prop:discrete-quantum-pressure Q_n), (T-s)(T+s^{-1}) roots s, -s^{-1}; symbolic 3-vertex Laplacian reciprocity, qp reciprocity and zero monopole, and 4-vertex star-mesh Laplacian invariance all reduce to 0. The ordered-ring sign steps are right. The s -&gt; t + t^{-1} written out in proof (g) clears the earlier s/u clash.&quot;,
+      &quot;notes&quot;: &quot;FAIL (minor) on notation consistency and one unmatched claim; mathematics correct. (1) V has two meanings: the vertex set V (setup, (a)-(e)) and the chiral transfer matrix V(t, t^{-1}) ((f), (g), proof (f)-(g)). (2) E has two meanings: the additive-to-multiplicative map E : K -&gt; K in (a) and proof (a), and the eigenvalue E in (c) and proof (c) (the Lean keeps them apart as expMap and E). (3) c is a unit scalar c in K^x and, two clauses later in (a), an additive constant c in K (Phi + c). (4) B is a vertex (A, B), the braid group B_3 and the Burau matrices B_i(t); U is the potential U_A and also U_q(sl_2) (subscripted, lesser). Suggested fix: rename the transfer matrix (e.g. M(t, t^{-1}) or T_chi; check T_i is free first), rename the exponential map (e.g. e or exp_q, matching the setup a_A = exp_q(Phi_A)), and use a different letter for the additive constant. (5) The (f) sentence \&quot;At t = q, tr V(q, q^{-1}) = 1 - [2]_q is the boundary quantum pressure Q_0 ... = -q hbar_q^2 is Q_bulk\&quot; has no proof step and no Lean conjunct (only docstrings of trace_chiralBurauStep_eq_boundary_qp / trace_shift_eq_bulk_qp); it holds by substituting t = q, ti = q^{-1}, [2]_q = q + q^{-1} and citing prop:discrete-quantum-pressure, and one sentence in proof (f) (or an explicit conjunct) would close it. (6) Not .md, informational: Lean docstrings L28 and L385 still write q_{1/2} where the .md now uses s with s^2 = q.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;df10193f5b86&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-pg4-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3d85a9fd3dc084eae5cd778c4554583b4a9a63a6&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Reviewed head 4d1b0e2df1. Read statement .md (setup + (a)-(g)), proof .md/.ts and lean.ref QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-679; no sorry/axiom/Real; CommRing K, strict ordered L only in (g); Lean file unchanged on this branch, not rebuilt locally; lean-best-practices-lint --diff clean). FAITHFULNESS: every conjunct of (a)-(g) has a Lean conjunct with the same or weaker hypotheses (IsUnit amplitudes via Ring.inverse, IsUnit c, t*ti=1, kappa symmetric, kappa_vv=0 / IsUnit (sum_C kappa_vC) / lap a v = 0) proved non-vacuously by the named lemmas; the t = q instance in (f) is a specialisation of the proved forall t ti conjuncts and is now explained in proof (f) with the citation to prop:discrete-quantum-pressure (f). EXPLANATION: every part has a reasoned step (cocycle cancellations, telescoping, E cancellation, additivity cancellation, dummy-index exchange + Delta 1 = 0, explicit 2x2 products, the CH diagonal 1 - t t^{-1}, sign arguments). ALGEBRA (sympy): both skein products with the displayed factor matrices, B2 B2^{-1}=I, braid relation (both [[0,-t],[-t^2,0]]), M=[[1-t,-ti],[1,-ti]], det 1, CH (raw diagonal 1-t ti, off-diagonal 0), M(1,1)^2=[[-1,1],[-1,0]], M(1,1)^3=I, tr -1, trace shift 2-(t+ti)=-t(1-ti)^2, -q(1-q^{-1})^2=2-(q+q^{-1}), both discriminant factorisations, M(-1,-1)=[[2,1],[1,1]], Hecke roots s,-s^{-1}; symbolic 4-vertex Laplacian reciprocity, qp reciprocity, zero monopole, and asymmetric-weight star-mesh Q invariance at every vertex including v: all 0. The previous M / exp_q / lambda / Q_0-Q_bulk fixes are confirmed. FAIL (minor) on notation consistency only: (1) B carries three meanings: the vertex B (setup, (a)-(e)), the Burau matrices B_1(t), B_2(t), B_i(t) ((f), proof (f)), and the braid group B_3 (setup, (f)) -- in (f) \&quot;sigma_1 sigma_2^{-1} in B_3. Then (B_i(t) + t I_2)...\&quot; B_3 reads as a third Burau matrix. Fix: rename the Burau matrices (beta_1(t), beta_2(t), beta_2^{-1}(t^{-1}); beta is unused in the block). (2) H is the graph in G square H ((d), proof (d)) and the Hecke algebra H_3 (setup); G and H are also never defined (the setup names only V, W, kappa, mu). Fix: write the product graph as V square W with weights kappa square mu. (3) Lesser: U is the potential U_A ((c)) and the quantum group U_q(sl_2) (setup, (f)); standard notation, but a letter with two meanings; e.g. rename the potential. Points (1) and (4: B, U) were raised by fresh-referee-pg3 and are not yet addressed. (4) Minor, not notation: proof (d) says part (g) of prop:discrete-quantum-pressure gives Q_X&#39; = Q_X \&quot;at every vertex X\&quot;, but that part (g) states it only for X != v, while statement (d) claims all A, B in V; the v case holds (Q_v = 0 and the reduced Laplacian at v equals (Delta a)_v = 0 since kappa_vv = 0; Lean qp_starMesh covers all A) and wants one clause, or restrict (d) to A, B in V \\ {v}.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4cd9f8bae8ce&quot;,
+        &quot;ts&quot;: &quot;f15f278e2f63&quot;,
+        &quot;lean&quot;: &quot;9cf6ddb6ca70&quot;,
+        &quot;lean_statement&quot;: &quot;c3662236c2de&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;fresh-referee-pg5-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;28b36308ba11c4b2d2f9080a1b3c1c78c22863d0&quot;,
+      &quot;evidence&quot;: &quot;Independent review at head 16443aa649. Read statement .md (preamble, (a)-(g)), proof .md, and lean.ref relational_quantum_pressure_gradient_and_burau_spiroid (RelationalQuantumPressureGradient.lean L550-675; sorry-free, [CommRing K], ordered L only in (g); Lean file unchanged on this branch vs main). Every claim maps to a bundle conjunct: (a) weightRatio_self/inv/cocycle/smul/boxProd_left/right, qp_eq_neg_sum_weightRatio, osmoticCochain self/symm/cocycle/add_const, weightRatio_eq_exp_osmoticCochain (epsilon = expMap); (b) qpGrad_self/symm/cocycle/smul/walk_sum/closed_walk_sum_zero; (c) qpGrad_stationary_force_balance (Omega = U); (d) qpGrad_boxProd_left/right, qpGrad_starMesh for all A,B in V incl. v (lapOn_starMesh has no A != v hypothesis, matching proof (d)&#39;s extra step at v); (e) sum_lap_mul_symm, sum_mul_qp_diff_eq_zero, sum_amp_mul_qp_eq_zero; (f) both skein relations, burauS2_mul_inv, braid relation, explicit M, det, Cayley-Hamilton, M(1,1)^3, trace, trace shift = -t(1-ti)^2; (g) both discriminant factorizations, Arnold cat map, elliptic/hyperbolic inequalities. Lean hypotheses are equal or weaker than the narrative&#39;s; none vacuous. Each proof step is explained (opening mechanism paragraph; per-part reasoning, key cancellations shown). sympy: skein products (incl. the displayed factor matrices), beta2*beta2inv=diag(1,t*ti), braid word = [[0,-t],[-t^2,0]], M, det=t*ti, tr=1-t-ti, CH residue diag(1-t*ti), M(1,1)^2,^3, trace shift, both discriminants, M(-1,-1), and 2-[2]_q = -q(1-q^-1)^2 = -(q^(1/2)-q^(-1/2))^2 (agrees with prop:discrete-quantum-pressure (f)) all verified. Notation: s appears only in the Hecke relation (s^2 = q); u only as the W-amplitude; t only the Burau parameter; no genuinely confusing double meaning.&quot;,
+      &quot;notes&quot;: &quot;Cosmetic, not misleading: (1) v names both the walk v_0..v_m in (b) and the eliminated vertex v in (d) (subscripted vs bare, different parts). (2) B is a vertex and B_3 the braid group; Q_0 / Q_bulk (fusion half-line values) sit beside vertex-indexed Q_A. (3) Q&#39; in (d) is not defined explicitly for the vertex v itself (proof (d) supplies it via the reduced Laplacian at v). (4) Proof (f) writes t*t^{-2} for t*(t^{-1})^2. (5) Preamble claim (nabla Q)_{n,n+1}=0 for n&gt;=1 and the t=q identifications at q are context from prop:discrete-quantum-pressure (f), not separately formalised here; the t-identities they rest on are. (6) Preamble&#39;s symmetric vs asymmetric Hecke clause gives t=q both ways; redundant but correct. Lean not rebuilt locally (no .lake in worktree); file unchanged from main.&quot;
     }
   ]
 }</pre></dd>

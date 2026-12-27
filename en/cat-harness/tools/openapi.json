@@ -3212,6 +3212,111 @@
         ]
       }
     },
+    "/tools/compute-qa-cell-expansion": {
+      "post": {
+        "operationId": "compute-qa-cell-expansion",
+        "summary": "compute-QA: Cell-term expansion complete and current (warn)",
+        "description": "Run the compute-QA gate `cell-expansion` (warn), activity `Task_Staleness` of processes/tools/compute-qa.bpmn: `python3 computations/cell_expansion/cell_expansion_qa.py`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/compute-qa-cell-expansion/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-cell-expansion.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate cell-expansion"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/compute-qa-cell-expansion-rerun": {
+      "post": {
+        "operationId": "compute-qa-cell-expansion-rerun",
+        "summary": "compute-QA: Cell-term producers reproduce their outputs (advisory)",
+        "description": "Run the compute-QA gate `cell-expansion-rerun` (advisory), activity `Task_Staleness` of processes/tools/compute-qa.bpmn: `python3 computations/cell_expansion/cell_expansion_qa.py --rerun`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/compute-qa-cell-expansion-rerun/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-cell-expansion-rerun.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate cell-expansion-rerun"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/compute-qa-external-formula-strangler": {
+      "post": {
+        "operationId": "compute-qa-external-formula-strangler",
+        "summary": "compute-QA: External-formula, published-fit & external-input strangler ratchet (F22-F30)",
+        "description": "Run the compute-QA gate `external-formula-strangler` (strict), activity `Task_Precision` of processes/tools/compute-qa.bpmn: `python3 scripts/external-formula-ratchet.py --check`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/compute-qa-external-formula-strangler/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-external-formula-strangler.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate external-formula-strangler"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
     "/tools/compute-qa-float64-padding": {
       "post": {
         "operationId": "compute-qa-float64-padding",
@@ -3407,6 +3512,41 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-lp-dual-wired.jsonld",
         "x-invoke": {
           "shell": "python3 scripts/compute-qa.py --gate lp-dual-wired"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/compute-qa-measured-literal": {
+      "post": {
+        "operationId": "compute-qa-measured-literal",
+        "summary": "compute-QA: Measured-literal value/data-flow audit (warn)",
+        "description": "Run the compute-QA gate `measured-literal` (warn), activity `Task_Precision` of processes/tools/compute-qa.bpmn: `python3 scripts/measured-literal-audit.py`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/compute-qa-measured-literal/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-measured-literal.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate measured-literal"
         },
         "x-install": {
           "none": true
@@ -3722,6 +3862,41 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-q0-anchor-flip.jsonld",
         "x-invoke": {
           "shell": "python3 scripts/compute-qa.py --gate q0-anchor-flip"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-audit"
+        ]
+      }
+    },
+    "/tools/compute-qa-q0-declared-producer": {
+      "post": {
+        "operationId": "compute-qa-q0-declared-producer",
+        "summary": "compute-QA: Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+        "description": "Run the compute-QA gate `q0-declared-producer` (strict), activity `Task_Staleness` of processes/tools/compute-qa.bpmn: `python3 computations/audits/q0_declared_producer_ratchet.py --check`. Writes its verdict to test/results/compute-qa/ (gitignored; published with qa:publish). Needs no setup.",
+        "tags": [
+          "compute-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/compute-qa-q0-declared-producer/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool declares no typed output."
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/compute-qa-q0-declared-producer.jsonld",
+        "x-invoke": {
+          "shell": "python3 scripts/compute-qa.py --gate q0-declared-producer"
         },
         "x-install": {
           "none": true
@@ -29432,7 +29607,7 @@
       "post": {
         "operationId": "produce-probes-qbeta-route75-multiknot-gluing-symbolic-probe",
         "summary": "Produce qbeta-route75-multiknot-gluing-symbolic.witness.json",
-        "description": "Run the computation `computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py`, which writes `computations/qbeta-route75-multiknot-gluing-symbolic.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/gluing-certification-mechanical-reach.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/gluing-equations-do-not-detect-hyperbolicity.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-knot-shape-fields.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/qbeta_route75_multiknot_gluing_symbolic_probe.py`, which writes `computations/qbeta-route75-multiknot-gluing-symbolic.witness.json`. Wired from 3 content block(s): `folio/quantum-observable-universe/q-geometry/gluing-certification-mechanical-reach.ts`, `folio/quantum-observable-universe/q-geometry/gluing-equations-do-not-detect-hyperbolicity.ts`, `folio/quantum-observable-universe/q-geometry/hyperbolic-knot-shape-fields.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -30824,7 +30999,7 @@
       "post": {
         "operationId": "produce-q-pinning-50-digit",
         "summary": "Produce q-pinning-50-digit.witness.json",
-        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 20 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 20 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

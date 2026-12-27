@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bond-sum-trace-isospin</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bond-sum-trace-isospin",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bond-sum-trace-isospin",
+  "kind": "proposition",
+  "title": "The trace of a sum of crossings over a set of bonds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bond-sum-trace-isospin"
+  ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "frobenius",
+    "character-ratio",
+    "isospin",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.FrobeniusCharacterRatio.trace_bond_sum",
+  "text": "bond-sum-trace-isospin.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-bond-sum-trace-isospin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bond-sum-trace-isospin</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bond-sum-trace-isospin</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bond-sum-trace-isospin">en/quantum-observable-universe/#prop:bond-sum-trace-isospin</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The trace of a sum of crossings over a set of bonds.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> a unit such that <code class="language-math math-inline">q^a - 1</code> is a unit for every integer <code class="language-math math-inline">a \ne 0</code>. Let <code class="language-math math-inline">\lambda</code> be a Young shape with <code class="language-math math-inline">n \ge 2</code> boxes, <code class="language-math math-inline">f</code> its number of standard tableaux, <code class="language-math math-inline">c(\lambda)</code> the sum of the contents of its boxes, and <code class="language-math math-inline">S_\lambda</code> its seminormal module over the Hecke algebra <code class="language-math math-inline">H_n(q)</code>, in which <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>. Let <code class="language-math math-inline">r</code> and <code class="language-math math-inline">s</code> be the numbers of standard tableaux with <code class="language-math math-inline">2</code> to the right of <code class="language-math math-inline">1</code> and below <code class="language-math math-inline">1</code>.</em></p>
+<p><em>(a) <code class="language-math math-inline">r + s = f</code> and <code class="language-math math-inline">n(n-1)(r - s) = 2\,c(\lambda)\,f</code>.</em></p>
+<p><em>(b) Let <code class="language-math math-inline">B</code> be a finite set, and for each <code class="language-math math-inline">b \in B</code> let <code class="language-math math-inline">g_b</code> be an invertible element of <code class="language-math math-inline">H_n(q)</code>. Then</em></p>
+<pre><code class="language-math math-display">  2n(n-1)\,\operatorname{tr}_{S_\lambda}\Bigl(\sum_{b \in B} g_b\,\sigma_1\,g_b^{-1}\Bigr)
+  = |B|\,f\,\bigl(n(n-1)(q - q^{-1}) + 2(q + q^{-1})\,c(\lambda)\bigr) .</code></pre>
+<p><em>(c) If <code class="language-math math-inline">\lambda = (a, b)</code> has at most two rows and <code class="language-math math-inline">T = (a - b)/2</code>, then <code class="language-math math-inline">4c(\lambda) = 4T(T+1) + n(n-4)</code>. So over a field of characteristic zero the mean of the operator in (b) over <code class="language-math math-inline">S_\lambda</code> is</em></p>
+<pre><code class="language-math math-display">  \frac{|B|}{2}\,(q - q^{-1}) + \frac{|B|\,(q + q^{-1})}{n(n-1)}\Bigl(T(T+1) + \frac{n(n-4)}{4}\Bigr).</code></pre>
+<p>Part (a) is Frobenius's formula for the character of a transposition [@fulton-harris1991]. Read each <code class="language-math math-inline">b \in B</code> as a bond between two strands, and <code class="language-math math-inline">g_b\sigma_1g_b^{-1}</code> as a crossing of these two strands. Then the mean depends on the bonds only through their number, and it contains the isospin Casimir with the factor <code class="language-math math-inline">|B|(q + q^{-1})/(n(n-1))</code>. If each strand is in at most <code class="language-math math-inline">z</code> bonds, then <code class="language-math math-inline">2|B| \le zn</code>, and this factor is at most <code class="language-math math-inline">z(q + q^{-1})/(2(n-1))</code> for <code class="language-math math-inline">q > 0</code>. So it falls at least as fast as <code class="language-math math-inline">1/n</code>, and like <code class="language-math math-inline">1/n</code> if <code class="language-math math-inline">|B|</code> is proportional to <code class="language-math math-inline">n</code>. If there is one bond for each pair of strands, then <code class="language-math math-inline">|B| = n(n-1)/2</code> and the factor is <code class="language-math math-inline">(q + q^{-1})/2</code>, which does not depend on <code class="language-math math-inline">n</code>. <a href="../../../../../en/quantum-observable-universe/#prop:full-twist-two-row-isospin">The full twist</a>, which also involves all pairs, behaves in the same way: there <code class="language-math math-inline">T(T+1)</code> stands in the exponent of <code class="language-math math-inline">q</code>, with a coefficient that does not depend on <code class="language-math math-inline">n</code>. The result is about the mean over the module. A sum of crossings over some of the pairs is in general not a scalar on <code class="language-math math-inline">S_\lambda</code>, and the proposition does not say that a nuclear energy is such a sum.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-sum-trace-isospin.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-sum-trace-isospin.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bond-sum-trace-isospin</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The trace of a sum of crossings over a set of bonds</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bond-sum-trace-isospin</dd>
+<dt>cites</dt><dd>references/fulton-harris1991</dd>
+<dt>tags</dt><dd><ul><li>frobenius</li><li>character-ratio</li><li>isospin</li><li>hecke-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.FrobeniusCharacterRatio.trace_bond_sum</dd>
+<dt>text</dt><dd>bond-sum-trace-isospin.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/flambaum2006-th229",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Enhanced Effect of Temporal Variation of the Fine Structure Constant and the Strong Interaction in 229Th",
+  "dcterms:creator": [
+    "Flambaum, V. V."
+  ],
+  "dcterms:issued": "2006",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "97",
+  "bibo:issue": "9",
+  "bibo:pages": "092502",
+  "bibo:doi": "10.1103/PhysRevLett.97.092502",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.97.092502"
+}

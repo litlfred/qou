@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:garoufalidis-wheeler-pochhammer-monodromy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-pochhammer-monodromy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garoufalidis-wheeler-pochhammer-monodromy",
+  "kind": "proof",
+  "title": "Proof: the monodromy of the $q$-Pochhammer difference equation is $1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-pochhammer-monodromy",
+    "papers/quantum-observable-universe/blocks/thm-mtower-jacobi-triple-product-rothe"
+  ],
+  "text": "garoufalidis-wheeler-pochhammer-monodromy-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-pochhammer-monodromy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:garoufalidis-wheeler-pochhammer-monodromy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-pochhammer-monodromy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:garoufalidis-wheeler-pochhammer-monodromy">en/quantum-observable-universe/#prf:garoufalidis-wheeler-pochhammer-monodromy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the monodromy of the <code class="language-math math-inline">q</code>-Pochhammer difference equation is <code class="language-math math-inline">1</code>.</strong> The proof has two ingredients. The first is bookkeeping with the one-step shift laws: it shows that <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code> solve the same equation, and that <code class="language-math math-inline">\mathsf{M}(t) = 1</code> is the Jacobi triple product rewritten. The second is the triple product itself. Throughout, <code class="language-math math-inline">a^{-1} = 0</code> for <code class="language-math math-inline">a = 0</code>; this convention still satisfies <code class="language-math math-inline">(ab)^{-1} = a^{-1} b^{-1}</code> and <code class="language-math math-inline">(a^{-1})^{-1} = a</code>, so a factor can always be pulled out of an inverse.</p>
+<p><em>Step 1 (solution at <code class="language-math math-inline">t = 0</code>).</em> For <code class="language-math math-inline">|q| &#x3C; 1</code> the product <code class="language-math math-inline">(x; q)_\infty</code> converges and satisfies <code class="language-math math-inline">(x; q)_\infty = (1 - x)\,(qx; q)_\infty</code>: the factor with <code class="language-math math-inline">i = 0</code> splits off. With <code class="language-math math-inline">x = qt</code> this reads <code class="language-math math-inline">f(t) = (1 - qt)\, f(qt)</code>, so <code class="language-math math-inline">(1 - qt)\, f(qt) - f(t) = 0</code>.</p>
+<p><em>Step 2 (solution at <code class="language-math math-inline">t = \infty</code>).</em> Suppose also <code class="language-math math-inline">qt \neq 1</code>. The factor gained by <code class="language-math math-inline">\Theta</code> under <code class="language-math math-inline">t \mapsto qt</code> cancels against the factor gained by <code class="language-math math-inline">(t^{-1}; q)_\infty</code>, up to the factor <code class="language-math math-inline">1 - qt</code> the equation asks for. The shift law above with <code class="language-math math-inline">x = (qt)^{-1}</code>, together with <code class="language-math math-inline">(qt)^{-1} q = t^{-1}</code>, gives</p>
+<pre><code class="language-math math-display">  \bigl((qt)^{-1}; q\bigr)_\infty = \bigl(1 - (qt)^{-1}\bigr)\, (t^{-1}; q)_\infty = u\, (t^{-1}; q)_\infty, \qquad u := -(qt)^{-1}(1 - qt),</code></pre>
+<p>and <code class="language-math math-inline">u \neq 0</code>, with <code class="language-math math-inline">u^{-1} = -qt\,(1 - qt)^{-1}</code>. Reindexing the theta series gives <code class="language-math math-inline">\Theta(qt, q) = -\Theta(t, q)\,(qt)^{-1}</code>. Write <code class="language-math math-inline">D = (t^{-1}; q)_\infty\,(q; q)_\infty</code>, so that <code class="language-math math-inline">g(t) = \Theta(t, q)\, D^{-1}</code>. The denominator of <code class="language-math math-inline">g(qt)</code> is <code class="language-math math-inline">uD</code>, and <code class="language-math math-inline">(uD)^{-1} = u^{-1} D^{-1}</code> whether or not <code class="language-math math-inline">D = 0</code>. Hence</p>
+<pre><code class="language-math math-display">  g(qt) = -\Theta(t, q)\,(qt)^{-1} \cdot \bigl(-qt\,(1 - qt)^{-1}\bigr)\, D^{-1} = (1 - qt)^{-1}\, g(t),</code></pre>
+<p>that is, <code class="language-math math-inline">(1 - qt)\, g(qt) = g(t)</code>. So <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code> solve the same equation, and <code class="language-math math-inline">\mathsf{M}</code> compares them.</p>
+<p><em>Step 3 (the monodromy is the triple product rewritten).</em> With <code class="language-math math-inline">D</code> as above, <code class="language-math math-inline">g(t)^{-1} = (D^{-1})^{-1}\,\Theta(t, q)^{-1} = D\,\Theta(t, q)^{-1}</code>, so for every <code class="language-math math-inline">t</code></p>
+<pre><code class="language-math math-display">  \mathsf{M}(t) = (qt; q)_\infty\, (t^{-1}; q)_\infty\, (q; q)_\infty\; \Theta(t, q)^{-1}.</code></pre>
+<p>When <code class="language-math math-inline">\Theta(t, q) \neq 0</code>, multiplying by <code class="language-math math-inline">\Theta(t, q)</code> shows that <code class="language-math math-inline">\mathsf{M}(t) = 1</code> exactly when</p>
+<pre><code class="language-math math-display">  \Theta(t, q) = (qt; q)_\infty\, (t^{-1}; q)_\infty\, (q; q)_\infty .</code></pre>
+<p><em>Step 4 (the triple product holds).</em> For <code class="language-math math-inline">t \neq 0</code> and <code class="language-math math-inline">0 &#x3C; |q| &#x3C; 1</code> this identity is the Jacobi triple product. It comes from the finite bilateral Rothe identity of Theorem <a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">thm:mtower-jacobi-triple-product-rothe</a>, part 1 (second display, with <code class="language-math math-inline">p = q</code> and <code class="language-math math-inline">k = r - N</code>):</p>
+<pre><code class="language-math math-display">  \prod_{m=0}^{N-1} (1 - q^{m+1} t)(1 - q^m t^{-1}) = \sum_{k=-N}^{N} (-1)^k q^{k(k+1)/2} \begin{bmatrix} 2N \\ N + k \end{bmatrix}_q t^{k}.</code></pre>
+<p>As <code class="language-math math-inline">N \to \infty</code> the left side tends to <code class="language-math math-inline">(qt; q)_\infty\,(t^{-1}; q)_\infty</code>. On the right, each central weight <code class="language-math math-inline">\begin{bmatrix} 2N \\ N+k \end{bmatrix}_q</code> tends to <code class="language-math math-inline">1/(q;q)_\infty</code>, and all of them are bounded by one constant, because <code class="language-math math-inline">(q;q)_n</code> and its inverse are convergent sequences. The theta series converges absolutely, so dominated convergence for series gives the limit <code class="language-math math-inline">\Theta(t, q)/(q;q)_\infty</code>. Multiplying by <code class="language-math math-inline">(q;q)_\infty</code> gives the triple product. The same identity in formal power series is part 3 of Theorem <a href="../../../../../en/quantum-observable-universe/#thm:mtower-jacobi-triple-product-rothe">thm:mtower-jacobi-triple-product-rothe</a>.</p>
+<p><em>Conclusion.</em> By Step 4 the right-hand condition of Step 3 holds, so <code class="language-math math-inline">\mathsf{M}(t) = 1</code> wherever <code class="language-math math-inline">\Theta(t, q) \neq 0</code>. Moreover the triple product shows that <code class="language-math math-inline">\Theta(t, q) \neq 0</code> forces <code class="language-math math-inline">D \neq 0</code>, so there <code class="language-math math-inline">g</code> is an honest quotient, and <code class="language-math math-inline">f(t) = g(t)</code> whenever <code class="language-math math-inline">g(t) \neq 0</code>: the two solutions coincide.</p>
+<p><em>Finite products.</em> The finite products obey the same shift law exactly, over any commutative ring. The products <code class="language-math math-inline">(qx; q)_k = \prod_{i=1}^{k}(1 - x q^{i})</code> and <code class="language-math math-inline">(x; q)_k = \prod_{i=0}^{k-1}(1 - x q^{i})</code> share the factors <code class="language-math math-inline">0 &#x3C; i &#x3C; k</code>. Multiplying the first by <code class="language-math math-inline">1 - x</code> and the second by <code class="language-math math-inline">1 - x q^{k}</code> supplies the missing end factor, so both sides equal <code class="language-math math-inline">\prod_{i=0}^{k}(1 - x q^{i})</code>:</p>
+<pre><code class="language-math math-display">  (1 - x)\,(qx; q)_k = (1 - x q^{k})\,(x; q)_k .</code></pre>
+<p>With <code class="language-math math-inline">x = qt</code> and <code class="language-math math-inline">f_k(t) = (qt; q)_k</code> this reads <code class="language-math math-inline">(1 - qt)\, f_k(qt) = (1 - q^{k+1} t)\, f_k(t)</code>. So <code class="language-math math-inline">f_k</code> solves the equation of Step 1 up to a remainder divisible by <code class="language-math math-inline">q^{k+1}</code>:</p>
+<pre><code class="language-math math-display">  (1 - qt)\, f_k(qt) - f_k(t) = -\,q^{k+1} t\, f_k(t) .</code></pre>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/garoufalidis-wheeler-pochhammer-monodromy-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/garoufalidis-wheeler-pochhammer-monodromy-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:garoufalidis-wheeler-pochhammer-monodromy</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the monodromy of the $q$-Pochhammer difference equation is $1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-pochhammer-monodromy</li><li>papers/quantum-observable-universe/blocks/thm-mtower-jacobi-triple-product-rothe</li></ul></dd>
+<dt>text</dt><dd>garoufalidis-wheeler-pochhammer-monodromy-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

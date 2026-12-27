@@ -250,7 +250,7 @@
        "label": "prop:q-cell-fcc-deficit-closed-form",
        "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/q-cell-fcc-deficit-closed-form.ts",
+       "path": "folio/quantum-observable-universe/q-geometry/q-cell-fcc-deficit-closed-form.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#prop:q-cell-fcc-deficit-closed-form"
       }
@@ -437,12 +437,12 @@
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
-     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "path": "folio/quantum-observable-universe/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/q-geometry"
     }
    ]
   }

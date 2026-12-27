@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bonded-tree-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bonded-tree-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bonded-tree-trace",
+  "kind": "proof",
+  "title": "Proof: A nucleus whose bonds form a tree has the same trace for every routing of the bonds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bonded-tree-trace"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondedNucleusElement.tr_bondedElement",
+  "text": "bonded-tree-trace-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bonded-tree-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bonded-tree-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bonded-tree-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bonded-tree-trace">en/quantum-observable-universe/#prf:bonded-tree-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: A nucleus whose bonds form a tree has the same trace for every routing of the bonds.</strong> <em>(a)</em> Put <code class="language-math math-inline">E = q - \sigma</code> for one generator <code class="language-math math-inline">\sigma</code>. From <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code> we get <code class="language-math math-inline">E\sigma = q\sigma - \sigma^2 = q^{-1}\sigma - 1 = -q^{-1}E</code>. So <code class="language-math math-inline">E^2 = qE - E\sigma = (q + q^{-1})E</code>, and conjugation by <code class="language-math math-inline">u_k</code> preserves this. Also <code class="language-math math-inline">\mathrm{tr}(B_k) = \mathrm{tr}(E) = q - z</code>.</p>
+<p><em>A reduction.</em> Let <code class="language-math math-inline">S</code> be the algebra generated by <code class="language-math math-inline">\sigma_a, \dots, \sigma_m</code>. By the braid relations and the quadratic relation every element of <code class="language-math math-inline">S</code> is a sum of elements <code class="language-math math-inline">v</code> and <code class="language-math math-inline">v\sigma_m w</code>, where <code class="language-math math-inline">v</code> and <code class="language-math math-inline">w</code> are made of <code class="language-math math-inline">\sigma_a, \dots, \sigma_{m-1}</code>. This is the usual normal form of a Hecke algebra [@jones1987].</p>
+<p><em>Separated factors.</em> Let <code class="language-math math-inline">x</code> be made of <code class="language-math math-inline">\sigma_0, \dots, \sigma_{j-1}</code> and <code class="language-math math-inline">y</code> of <code class="language-math math-inline">\sigma_{j+1}, \dots, \sigma_m</code>. We show</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(x y) = \mathrm{tr}(x)\,\mathrm{tr}(y), \qquad \mathrm{tr}(x\,\sigma_j\,y) = z\,\mathrm{tr}(x)\,\mathrm{tr}(y).</code></pre>
+<p>Let <code class="language-math math-inline">x'</code> be <code class="language-math math-inline">x</code> or <code class="language-math math-inline">x\sigma_j</code>. If <code class="language-math math-inline">y = v\sigma_m w</code> as above, then <code class="language-math math-inline">\mathrm{tr}(x' v \sigma_m w) = \mathrm{tr}(w x' v\,\sigma_m) = z\,\mathrm{tr}(w x' v) = z\,\mathrm{tr}(x' v w)</code>, and in the same way <code class="language-math math-inline">\mathrm{tr}(v\sigma_m w) = z\,\mathrm{tr}(vw)</code>. So both sides reduce to elements <code class="language-math math-inline">y</code> with a smaller top index, and by induction to a scalar <code class="language-math math-inline">y</code>. There the claims are <code class="language-math math-inline">\mathrm{tr}(x') = \mathrm{tr}(x')</code> and <code class="language-math math-inline">\mathrm{tr}(x\sigma_j) = z\,\mathrm{tr}(x)</code>.</p>
+<p><em>Shifts.</em> The same reduction computes <code class="language-math math-inline">\mathrm{tr}(N_k)</code> with relations that do not depend on <code class="language-math math-inline">k</code>. So <code class="language-math math-inline">\mathrm{tr}(N_k) = \mathrm{tr}(N_0)</code>.</p>
+<p><em>(b)</em> Let <code class="language-math math-inline">j = 3n + 2</code>. The element <code class="language-math math-inline">X_n</code> is made of generators with index below <code class="language-math math-inline">j</code>, and <code class="language-math math-inline">N_{n+1}</code> of generators with index above <code class="language-math math-inline">j</code>. By cyclicity</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(X_{n+1}) = \mathrm{tr}\bigl(c\,(q - \sigma_j)\bigr), \qquad c = u_n^{-1}\,X_n N_{n+1}\,u_n .</code></pre>
+<p>Here <code class="language-math math-inline">c</code> is made of generators other than <code class="language-math math-inline">\sigma_j</code>. Those below <code class="language-math math-inline">j</code> commute with those above <code class="language-math math-inline">j</code>, so <code class="language-math math-inline">c</code> is a sum of products <code class="language-math math-inline">xy</code> with <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> as in the step on separated factors. There <code class="language-math math-inline">\mathrm{tr}(xy\,\sigma_j) = \mathrm{tr}(yx\,\sigma_j) = \mathrm{tr}(x\,\sigma_j\,y) = z\,\mathrm{tr}(xy)</code>, so <code class="language-math math-inline">\mathrm{tr}(c\,\sigma_j) = z\,\mathrm{tr}(c)</code>. So <code class="language-math math-inline">\mathrm{tr}(X_{n+1}) = (q - z)\,\mathrm{tr}(c) = (q - z)\,\mathrm{tr}(X_n N_{n+1}) = (q - z)\,\mathrm{tr}(X_n)\,\mathrm{tr}(N_0)</code>. Induction on <code class="language-math math-inline">n</code> gives (b).</p>
+<p><em>(c)</em> If <code class="language-math math-inline">(q^2+1)z = q^3</code>, then <code class="language-math math-inline">(q^2 + 1)(q - z) = q^3 + q - q^3 = q</code>. Multiply (b) by <code class="language-math math-inline">(q^2+1)^n</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bonded-tree-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bonded-tree-trace-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bonded-tree-trace</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: A nucleus whose bonds form a tree has the same trace for every routing of the bonds</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bonded-tree-trace</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BondedNucleusElement.tr_bondedElement</dd>
+<dt>text</dt><dd>bonded-tree-trace-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

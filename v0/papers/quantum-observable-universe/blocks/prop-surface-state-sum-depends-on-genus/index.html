@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:surface-state-sum-depends-on-genus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-surface-state-sum-depends-on-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:surface-state-sum-depends-on-genus",
+  "kind": "proposition",
+  "title": "A channel sum over a cell decomposition of a surface depends only on the genus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-lattice-qcd-from-qou"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-surface-state-sum-depends-on-genus"
+  ],
+  "cites": [
+    "references/migdal1975",
+    "references/rusakov1990",
+    "references/fukuma-hosono-kawai1994"
+  ],
+  "tags": [
+    "brings-surface",
+    "state-sum",
+    "lattice-gauge",
+    "pachner-moves"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.stateSum2D_eq_migdalRusakov2D_and_bring_invariance",
+  "text": "surface-state-sum-depends-on-genus.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-surface-state-sum-depends-on-genus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:surface-state-sum-depends-on-genus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-surface-state-sum-depends-on-genus</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:surface-state-sum-depends-on-genus">en/quantum-observable-universe/#prop:surface-state-sum-depends-on-genus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.9.181</span> <strong>A channel sum over a cell decomposition of a surface depends only on the genus.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">r</code> run over a finite set of channels, each with an invertible <code class="language-math math-inline">d_r \in R</code> and a weight <code class="language-math math-inline">w_r \in R</code>. For a cell decomposition with <code class="language-math math-inline">V</code> vertices, <code class="language-math math-inline">E</code> edges and <code class="language-math math-inline">F</code> faces put</em></p>
+<pre><code class="language-math math-display">  Z(V, E, F) = \sum_r d_r^{\,V}\, d_r^{-E}\, d_r^{\,F}\, w_r .</code></pre>
+<ol>
+<li><em>If <code class="language-math math-inline">V - E + F = 2 - 2g</code> with <code class="language-math math-inline">g \geq 1</code>, then <code class="language-math math-inline">Z(V, E, F) = \sum_r d_r^{\,2 - 2g}\,w_r</code>. In particular the cell structures <code class="language-math math-inline">(30, 60, 24)</code>, <code class="language-math math-inline">(24, 60, 30)</code>, <code class="language-math math-inline">(4, 30, 20)</code> and <code class="language-math math-inline">(1, 8, 1)</code> of genus <code class="language-math math-inline">4</code> all give <code class="language-math math-inline">\sum_r d_r^{-6}\,w_r</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">C_{ijk}</code> be invariant under cyclic rotation of its indices and <code class="language-math math-inline">g_{ab}</code> symmetric, and suppose <code class="language-math math-inline">\sum_{a, a'} C_{ija}\,g_{aa'}\,C_{a'kl} = \sum_{b, b'} C_{jkb}\,g_{bb'}\,C_{ib'l}</code> for all <code class="language-math math-inline">i, j, k, l</code>. Then gluing two triangles along either diagonal of a quadrilateral gives the same value.</em></li>
+</ol>
+<p>The right-hand side of item 1 has the form of the partition function of two-dimensional gauge theory on a closed surface of genus <code class="language-math math-inline">g</code> found by Rusakov <span class="cite" data-keys="rusakov1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rusakov1990/">Rusakov 1990</a>]</span>, with <code class="language-math math-inline">d_r</code> the dimension of the representation <code class="language-math math-inline">r</code>; it rests on the character expansion of Migdal <span class="cite" data-keys="migdal1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/migdal1975/">Migdal 1975</a>]</span>. Item 2 is the associativity argument of Fukuma, Hosono and Kawai <span class="cite" data-keys="fukuma-hosono-kawai1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fukuma-hosono-kawai1994/">Fukuma et al. 1994</a>]</span>. Subdividing a triangle into three adds one vertex, three edges and two faces, so it multiplies the term of <code class="language-math math-inline">r</code> by <code class="language-math math-inline">d_r^{1 - 3 + 2} = 1</code>. If <code class="language-math math-inline">d_r</code> is the quantum integer <code class="language-math math-inline">[n]_q</code>, its value at <code class="language-math math-inline">q = 1</code> is <code class="language-math math-inline">n</code>, the dimension of the <code class="language-math math-inline">n</code>-dimensional representation of <code class="language-math math-inline">\mathrm{SU}(2)</code> (<code>balancedQDim_at_one</code>).</p>
+<blockquote>
+<p><strong>Scope.</strong> This proves the triangulation invariance named in <a href="../../../../../en/quantum-observable-universe/#rem:lattice-qcd-from-qou">the lattice gauge remark</a> for one simple model: finitely many channels, each with one weight <code class="language-math math-inline">w_r</code> for the whole surface. It does not treat holonomies around curves, areas carried by single plaquettes, infinitely many representations or four dimensions, so the correspondence described in that remark stays open.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/surface-state-sum-depends-on-genus.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/surface-state-sum-depends-on-genus.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:surface-state-sum-depends-on-genus</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A channel sum over a cell decomposition of a surface depends only on the genus</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-lattice-qcd-from-qou</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-surface-state-sum-depends-on-genus</dd>
+<dt>cites</dt><dd><ul><li>references/migdal1975</li><li>references/rusakov1990</li><li>references/fukuma-hosono-kawai1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>state-sum</li><li>lattice-gauge</li><li>pachner-moves</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.stateSum2D_eq_migdalRusakov2D_and_bring_invariance</dd>
+<dt>text</dt><dd>surface-state-sum-depends-on-genus.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

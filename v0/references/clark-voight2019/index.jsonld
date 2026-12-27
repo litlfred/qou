@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/clark-voight2019",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Algebraic curves uniformized by congruence subgroups of triangle groups",
+  "dcterms:creator": [
+    "Clark, Pete L.",
+    "Voight, John"
+  ],
+  "dcterms:issued": "2019",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "371",
+  "bibo:issue": "1",
+  "bibo:doi": "10.1090/tran/7139",
+  "dcterms:identifier": "https://doi.org/10.1090/tran/7139"
+}

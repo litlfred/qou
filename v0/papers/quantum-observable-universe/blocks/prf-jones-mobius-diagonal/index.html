@@ -84,30 +84,41 @@ strand closed up by the trace. The contact hypothesis of the statement says
 that this coincidence residue is the fundamental (<code class="language-math math-inline">N = 2</code>) Markov trace of the braid <code class="language-math math-inline">\beta_K</code> whose closure
 is the knot:</p>
 <pre><code class="language-math math-display">  C(\varrho) = \mathrm{tr}_M\bigl(\rho(\beta_K)\bigr).</code></pre>
-<p>By the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov theorem</a> the right-hand side is
-the Jones polynomial <code class="language-math math-inline">J_K(q)</code>, so under the hypothesis <code class="language-math math-inline">C(\varrho) = J_K(q)</code>.</p>
-<p><em>The rearrangement.</em> Substituting <code class="language-math math-inline">C = J_K</code> into
-<code class="language-math math-inline">E_{\mathrm{cat}} = T_{\mathrm{reg}} - C</code> and solving gives
-<code class="language-math math-inline">J_K(q) = T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)</code>: the Jones
-polynomial is the self-energy the renormalization removes. One consequence is
+<p>A raw Markov trace depends on the braid, not only on its closure. With the
+writhe <code class="language-math math-inline">e</code> and strand count <code class="language-math math-inline">n</code> of <code class="language-math math-inline">\beta_K</code>, the normalisation of
+<a href="../../../../../en/quantum-observable-universe/#prop:markov-pair-z2">the Markov pair</a> and the
+<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov theorem</a> turn the right-hand side into
+the Jones polynomial, so under the hypothesis
+<code class="language-math math-inline">q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) = J_K(q)</code>.</p>
+<p><em>The rearrangement.</em> Solving <code class="language-math math-inline">E_{\mathrm{cat}} = T_{\mathrm{reg}} - C</code> for
+<code class="language-math math-inline">C</code> and applying the normalisation gives
+<code class="language-math math-inline">J_K(q) = q^{-2e}\,[2]_q^{\,n-1}\bigl(T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)\bigr)</code>:
+up to that normalisation, the Jones polynomial is the self-energy the
+renormalization removes. One consequence is
 worth stating, because it is a test of the hypothesis rather than a proof of
 it. The left-hand side is an isotopy invariant, while <code class="language-math math-inline">T_{\mathrm{reg}}</code> and
-<code class="language-math math-inline">E_{\mathrm{cat}}</code> each depend on the embedding <code class="language-math math-inline">\varrho</code>. So the hypothesis
-forces the difference <code class="language-math math-inline">T_{\mathrm{reg}} - E_{\mathrm{cat}}</code> to be unchanged
-under isotopy, even though its two terms are not.</p>
-<p><em>Strictness.</em> The map from the two-point data to its diagonal coefficient
-keeps one number and forgets the off-diagonal part of the kernel. That part
-carries the comultiplication's fusion coefficients,
-<code class="language-math math-inline">\Delta(e_\lambda) = \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu</code>, which
-the single trace <code class="language-math math-inline">\mathrm{tr}_M(\rho(\beta_K))</code> does not determine. So the Jones
-data sits inside the Möbius two-point data as its contact term, and the
-converse map loses information.</p>
+<code class="language-math math-inline">E_{\mathrm{cat}}</code> each depend on the embedding <code class="language-math math-inline">\varrho</code>. So, with <code class="language-math math-inline">\beta_K</code> and hence <code class="language-math math-inline">e</code> and <code class="language-math math-inline">n</code> fixed, the hypothesis forces
+<code class="language-math math-inline">q^{-2e}\,[2]_q^{\,n-1}(T_{\mathrm{reg}} - E_{\mathrm{cat}})</code> to be unchanged
+under isotopy, even though <code class="language-math math-inline">T_{\mathrm{reg}}</code> and <code class="language-math math-inline">E_{\mathrm{cat}}</code> are not.</p>
 <p><em>Scope.</em> This is the fundamental (<code class="language-math math-inline">N = 2</code>) case. The <code class="language-math math-inline">N</code>-coloured contacts form
 the coloured Markov traces <code class="language-math math-inline">\mathrm{tr}_M^{(N)}(\rho(\beta_K))</code>; the lemma is the
 first of these and says nothing about their limit.</p>
-<p>Over any additive group, combining the conditional contact hypothesis <code class="language-math math-inline">C = \mathrm{tr}_M(\rho(\beta_K))</code> with the finite-part decomposition <code class="language-math math-inline">E_{\mathrm{cat}} = T_{\mathrm{reg}} - C</code> yields <code class="language-math math-inline">\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}</code>, while the identification of the Markov trace with <code class="language-math math-inline">J_K(q)</code> is the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov theorem</a>. <code class="language-math math-inline">\blacksquare</code></p>
+<p>In the Lean proof the two steps are composed rather than restated. The
+rearrangement is a two-line identity in any additive group: substituting
+<code class="language-math math-inline">C = \mathrm{tr}_M(\rho(\beta_K))</code> into <code class="language-math math-inline">E_{\mathrm{cat}} = T_{\mathrm{reg}} - C</code> and
+cancelling gives <code class="language-math math-inline">\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}</code>. The
+normalisation is the Jones–Markov theorem over the commutative ring <code class="language-math math-inline">R</code>, used in two
+of its parts. Uniqueness: any Markov trace family at <code class="language-math math-inline">z = q^3/(q^2+1)</code> agrees with the
+one the theorem constructs, so it does not matter which family the contact hypothesis
+refers to. The closure formula: when <code class="language-math math-inline">q - q^{-1}</code> is not a zero divisor, every
+invariant with the Jones skein relation and value <code class="language-math math-inline">1</code> on the unknot equals
+<code class="language-math math-inline">[2]_q^{\,n-1} q^{-2e}\,\mathrm{tr}_M</code> on closed braids. Putting the rearranged trace
+into that formula gives
+<code class="language-math math-inline">J_K(q) = [2]_q^{\,n-1} q^{-2e}\bigl(T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)\bigr)</code>.
+The contact hypothesis remains a hypothesis: nothing here computes the Hadamard
+residue of the kernel. <code class="language-math math-inline">\blacksquare</code></p>
 </div>
-<div class="fa-block fa-block-lemma" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/climax-volume-mass/jones-mobius-diagonal-proof.md</a>.</p>

@@ -19,12 +19,17 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 2,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/618d69e70339d8eff6838c1dafd950de7a902936/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/lean/ToricConicOpt"
     }
    ]
   }

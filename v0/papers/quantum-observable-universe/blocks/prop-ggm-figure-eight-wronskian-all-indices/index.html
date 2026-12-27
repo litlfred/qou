@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:ggm-figure-eight-wronskian-all-indices</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ggm-figure-eight-wronskian-all-indices",
+  "kind": "proposition",
+  "title": "The $4_1$ Wronskian for every integer index: the three-term recurrence, $\\det W_m = 2$, the cocycle $W_m J W_\\ell^{\\mathsf T} = 2P_{m,\\ell}$ with $P_{m,\\ell} \\in \\mathrm{SL}(2, \\mathbb{Z}[T^{\\pm 1}])$, and the symmetry $q \\mapsto q^{-1}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ggm-figure-eight-wronskian-all-indices"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock"
+  ],
+  "tags": [
+    "figure-eight",
+    "wronskian",
+    "three-term-recurrence",
+    "casoratian",
+    "laurent-series",
+    "q-series"
+  ],
+  "leanRef": "qou:QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+  "text": "ggm-figure-eight-wronskian-all-indices.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:ggm-figure-eight-wronskian-all-indices</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:ggm-figure-eight-wronskian-all-indices">en/quantum-observable-universe/#prop:ggm-figure-eight-wronskian-all-indices</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition B.27</span> <strong>The <code class="language-math math-inline">4_1</code> Wronskian for every integer index: the three-term recurrence, <code class="language-math math-inline">\det W_m = 2</code>, the cocycle <code class="language-math math-inline">W_m J W_\ell^{\mathsf T} = 2P_{m,\ell}</code> with <code class="language-math math-inline">P_{m,\ell} \in \mathrm{SL}(2, \mathbb{Z}[T^{\pm 1}])</code>, and the symmetry <code class="language-math math-inline">q \mapsto q^{-1}</code>.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">R(\!(q)\!)</code> be the ring of formal Laurent series in <code class="language-math math-inline">q</code> over <code class="language-math math-inline">R</code>, with finitely many negative exponents. For <code class="language-math math-inline">s \in \{q, q^{-1}\}</code> and <code class="language-math math-inline">j \ge 1</code> the element <code class="language-math math-inline">1 - s^{j}</code> is a unit of <code class="language-math math-inline">R(\!(q)\!)</code>. For <code class="language-math math-inline">m \in \mathbb{Z}</code> and <code class="language-math math-inline">n \ge 0</code> put</p>
+<pre><code class="language-math math-display">  t_{m,n}(s) = \frac{(-1)^n\, s^{\,n(n+1)/2 + mn}}{(s;s)_n^{2}}, \qquad
+  (s;s)_n = \prod_{j=1}^{n} (1 - s^{j}), \qquad
+  H_n(s) = \sum_{j=1}^{n} \frac{1 + s^{j}}{1 - s^{j}} .</code></pre>
+<p>Fix any <code class="language-math math-inline">e \in R(\!(q)\!)</code> and put</p>
+<pre><code class="language-math math-display">  G^{0}_{m}(s) = \sum_{n \ge 0} t_{m,n}(s), \qquad
+  G^{1}_{m}(s; e) = \sum_{n \ge 0} t_{m,n}(s)\,\bigl(2m + e + 2H_n(s)\bigr).</code></pre>
+<p>Both sums converge in <code class="language-math math-inline">R(\!(q)\!)</code>: the lowest power of <code class="language-math math-inline">q</code> in <code class="language-math math-inline">t_{m,n}(q)</code> is <code class="language-math math-inline">n(n+1)/2 + mn \ge n - (2m^2 + 1)</code>, and <code class="language-math math-inline">t_{m,n}(q^{-1}) = t_{-m,n}(q)</code>; and <code class="language-math math-inline">G^{1}_{m}(s; e) = (2m + e)\,G^{0}_{m}(s) + \sum_n t_{m,n}(s)\,2H_n(s)</code> with <code class="language-math math-inline">H_n(s)</code> a power series. Write <code class="language-math math-inline">W_m(s; e)</code> for the <code class="language-math math-inline">2 \times 2</code> matrix with rows <code class="language-math math-inline">\bigl(G^{0}_{m}(s), G^{1}_{m}(s;e)\bigr)</code> and <code class="language-math math-inline">\bigl(G^{0}_{m+1}(s), G^{1}_{m+1}(s;e)\bigr)</code>, and <code class="language-math math-inline">J = \begin{pmatrix} 0 &#x26; 1 \\ -1 &#x26; 0 \end{pmatrix}</code> (not the <code class="language-math math-inline">J</code> of Proposition <a href="../../../../../en/quantum-observable-universe/#prop:figure-eight-stokes-leading">prop:figure-eight-stokes-leading</a>). Then:</p>
+<ol>
+<li><em>(Recurrence.)</em> For every <code class="language-math math-inline">m \in \mathbb{Z}</code>, both <code class="language-math math-inline">y_m = G^{0}_{m}(q)</code> and <code class="language-math math-inline">y_m = G^{1}_{m}(q; e)</code> satisfy</li>
+</ol>
+<pre><code class="language-math math-display">  y_{m+1} - (2 - q^{m})\, y_m + y_{m-1} = 0 ,</code></pre>
+<p>and both <code class="language-math math-inline">y_m = G^{0}_{m}(q^{-1})</code> and <code class="language-math math-inline">y_m = G^{1}_{m}(q^{-1}; -e)</code> satisfy the same recurrence with <code class="language-math math-inline">q</code> replaced by <code class="language-math math-inline">q^{-1}</code>.
+2. <em>(Determinant.)</em> For every <code class="language-math math-inline">m \in \mathbb{Z}</code>,</p>
+<pre><code class="language-math math-display">  G^{0}_{m}(q)\, G^{1}_{m+1}(q;e) - G^{1}_{m}(q;e)\, G^{0}_{m+1}(q) = 2 ,</code></pre>
+<p>and the same holds with <code class="language-math math-inline">q, e</code> replaced by <code class="language-math math-inline">q^{-1}, -e</code>. That is, <code class="language-math math-inline">\det W_m(q; e) = \det W_m(q^{-1}; -e) = 2</code>, equivalently <code class="language-math math-inline">W_m J W_m^{\mathsf T} = 2J</code> on both sides.
+3. <em>(Cocycle.)</em> For all <code class="language-math math-inline">m, \ell \in \mathbb{Z}</code> there is a matrix <code class="language-math math-inline">P_{m,\ell}</code> with entries in <code class="language-math math-inline">\mathbb{Z}[T, T^{-1}]</code> and determinant <code class="language-math math-inline">1</code>, independent of <code class="language-math math-inline">R</code> and of <code class="language-math math-inline">e</code>, such that for <code class="language-math math-inline">i, j \in \{0, 1\}</code></p>
+<pre><code class="language-math math-display">  G^{0}_{m+i}(q)\, G^{1}_{\ell+j}(q;e) - G^{1}_{m+i}(q;e)\, G^{0}_{\ell+j}(q) = 2\,(P_{m,\ell})_{ij}(q),</code></pre>
+<pre><code class="language-math math-display">  G^{0}_{m+i}(q^{-1})\, G^{1}_{\ell+j}(q^{-1};-e) - G^{1}_{m+i}(q^{-1};-e)\, G^{0}_{\ell+j}(q^{-1}) = 2\,(P_{m,\ell})_{ij}(q^{-1}).</code></pre>
+<p>In matrix form, <code class="language-math math-inline">W_m(s) J\, W_\ell(s)^{\mathsf T} = 2\, P_{m,\ell}(s)</code> for <code class="language-math math-inline">s = q</code> and <code class="language-math math-inline">s = q^{-1}</code>. Explicitly, let <code class="language-math math-inline">u, v \colon \mathbb{Z} \to \mathbb{Z}[T^{\pm 1}]</code> be the solutions of <code class="language-math math-inline">y_{k+1} = (2 - T^{k})\, y_k - y_{k-1}</code> with <code class="language-math math-inline">(u_0, u_1) = (1, 0)</code> and <code class="language-math math-inline">(v_0, v_1) = (0, 1)</code>; then <code class="language-math math-inline">(P_{m,\ell})_{ij} = u_{m+i} v_{\ell+j} - v_{m+i} u_{\ell+j}</code>.
+4. <em>(Symmetry.)</em> For every <code class="language-math math-inline">m \in \mathbb{Z}</code>,</p>
+<pre><code class="language-math math-display">  G^{0}_{m}(q^{-1}) = G^{0}_{-m}(q), \qquad G^{1}_{m}(q^{-1}; -e) = -\,G^{1}_{-m}(q; e),</code></pre>
+<p>so that</p>
+<pre><code class="language-math math-display">  W_m(q^{-1}; -e) = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix} W_{-m-1}(q; e) \begin{pmatrix} 1 &#x26; 0 \\ 0 &#x26; -1 \end{pmatrix} .</code></pre>
+<p>If <code class="language-math math-inline">4 \ne 0</code> in <code class="language-math math-inline">R</code>, then for no <code class="language-math math-inline">m</code> and no <code class="language-math math-inline">e</code> is <code class="language-math math-inline">W_m(q^{-1}; -e) = W_{-m}(q; e)\,\mathrm{diag}(1, -1)</code>.
+5. <em>(Fundamental solution.)</em> If <code class="language-math math-inline">z \colon \mathbb{Z} \to R(\!(q)\!)</code> satisfies the recurrence of part 1 at <code class="language-math math-inline">s = q</code>, then for every <code class="language-math math-inline">m</code></p>
+<pre><code class="language-math math-display">  2 z_m = \bigl(z_0\, G^{1}_{1} - G^{1}_{0}\, z_1\bigr)\, G^{0}_{m} + \bigl(G^{0}_{0}\, z_1 - z_0\, G^{0}_{1}\bigr)\, G^{1}_{m},</code></pre>
+<p>with <code class="language-math math-inline">G^{0}_{k} = G^{0}_{k}(q)</code> and <code class="language-math math-inline">G^{1}_{k} = G^{1}_{k}(q; e)</code>.</p>
+<p>For <code class="language-math math-inline">m \ge 0</code> and <code class="language-math math-inline">e = E_1(q) = 1 - 4\sum_{n \ge 1} q^n/(1 - q^n)</code> the series <code class="language-math math-inline">G^{0}_{m}(q)</code> and <code class="language-math math-inline">G^{1}_{m}(q; e)</code> are the power series of Proposition <a href="../../../../../en/quantum-observable-universe/#prop:figure-eight-stokes-leading">prop:figure-eight-stokes-leading</a>, and part 2 is the determinant <code class="language-math math-inline">\det W_m(q) = 2</code> stated there. This is Theorem 9 of Garoufalidis, Gu and Mariño <span class="cite" data-keys="garoufalidis-gu-marino2023peacock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-gu-marino2023peacock/">Garoufalidis et al. 2023</a>]</span>, extended to every integer index, with the <code class="language-math math-inline">q \mapsto q^{-1}</code> law (53) of the source corrected; that side carries the constant <code class="language-math math-inline">-e</code>.</p>
+<p><strong>The constant <code class="language-math math-inline">e</code> is free.</strong> In every part <code class="language-math math-inline">e</code> is an arbitrary Laurent series. Changing <code class="language-math math-inline">e</code> adds a multiple of the solution <code class="language-math math-inline">G^{0}</code> to the solution <code class="language-math math-inline">G^{1}</code>, which changes neither the recurrence nor any of the determinants above.</p>
+<p><strong>Two misprints in the source.</strong> The source extends the series to the other side by <code class="language-math math-inline">G^{j}_{m}(q^{-1}) = (-1)^{j} G^{j}_{m}(q)</code>; part 4 shows that the index on the right must be <code class="language-math math-inline">-m</code>. The source prints the matrix symmetry as <code class="language-math math-inline">W_m(q^{-1}) = W_{-m}(q)\,\mathrm{diag}(1, -1)</code>. The rows of <code class="language-math math-inline">W_m</code> carry the indices <code class="language-math math-inline">m</code> and <code class="language-math math-inline">m+1</code>, so the correct law exchanges the rows and uses <code class="language-math math-inline">W_{-m-1}</code>. The printed form cannot hold where <code class="language-math math-inline">4 \ne 0</code>: its two sides have determinants <code class="language-math math-inline">2</code> and <code class="language-math math-inline">-2</code>.</p>
+<p><strong>No division by <code class="language-math math-inline">2</code>.</strong> The matrix identity of part 3 is stated as <code class="language-math math-inline">W_m J W_\ell^{\mathsf T} = 2P_{m,\ell}</code>, not <code class="language-math math-inline">\tfrac12 W_m J W_\ell^{\mathsf T} \in \mathrm{SL}(2)</code>, so it holds over every commutative ring, including those in which <code class="language-math math-inline">2</code> is not invertible. If <code class="language-math math-inline">2</code> is invertible in <code class="language-math math-inline">R</code>, it follows from parts 2 and 5 that the two columns <code class="language-math math-inline">G^{0}(q)</code>, <code class="language-math math-inline">G^{1}(q;e)</code> form a basis of the solutions of the recurrence: part 5 writes every solution in terms of them, and if <code class="language-math math-inline">a\,G^{0}_{m} + b\,G^{1}_{m} = 0</code> for all <code class="language-math math-inline">m</code> then <code class="language-math math-inline">W_0(q;e)</code> kills <code class="language-math math-inline">(a, b)</code>, so <code class="language-math math-inline">a = b = 0</code> because <code class="language-math math-inline">\det W_0 = 2</code> is a unit.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/ggm-figure-eight-wronskian-all-indices.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/ggm-figure-eight-wronskian-all-indices.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:ggm-figure-eight-wronskian-all-indices</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $4_1$ Wronskian for every integer index: the three-term recurrence, $\det W_m = 2$, the cocycle $W_m J W_\ell^{\mathsf T} = 2P_{m,\ell}$ with $P_{m,\ell} \in \mathrm{SL}(2, \mathbb{Z}[T^{\pm 1}])$, and the symmetry $q \mapsto q^{-1}$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-ggm-figure-eight-wronskian-all-indices</dd>
+<dt>cites</dt><dd>references/garoufalidis-gu-marino2023peacock</dd>
+<dt>tags</dt><dd><ul><li>figure-eight</li><li>wronskian</li><li>three-term-recurrence</li><li>casoratian</li><li>laurent-series</li><li>q-series</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QCalculus.GGMFigureEight.AllIndices.cocycle_SL</dd>
+<dt>text</dt><dd>ggm-figure-eight-wronskian-all-indices.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

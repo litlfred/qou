@@ -255,6 +255,36 @@
       },
       &quot;reviewed_tree&quot;: &quot;fc3a35bfc1cc88786fc51ccc511f1ef22e7a5a5f&quot;,
       &quot;evidence&quot;: &quot;Read 2026-12-23 against the Lean: the six bounds for beta, beta 2 = 1 and beta(omega) &lt; omega are the clauses of birthday_axioms_underdetermine; the only change is that the axiom class asks the average bound for finite birthdays, and beta satisfies the unrestricted bound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;06577bf92a95&quot;,
+        &quot;ts&quot;: &quot;58de4868dc0c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r8-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:22:21.484071Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Italic claim and Lean agree (QOU/MassTheory/Backing/BirthdayAxiomsUnderdetermine.lean birthday_axioms_underdetermine: beta satisfies the six BirthdayField axioms, avg bound even without the finiteness premise; beta 2 = 1; beta omega = 1 &lt; omega0; lean exit 0). FAIL on the statement&#39;s description of the corpus: .md line 3 says &#39;The surreal-field axiom system used in this corpus ... constrained by six axioms&#39;, and the Consequences paragraph says theorems from these axioms say nothing about birthdays and the surreal material is weaker than its vocabulary suggests. Since PR 04007ded71f (2026-12-23) QOU/Observations/Basic.lean:130 class SurrealField extends BirthdayField with birthday_natCast and simplicity, which beta fails (beta 2 = 1); the six axioms are BirthdayField only (Basic.lean:72-80 docstring says exactly this). The limit-transfer paragraph&#39;s &#39;honest repair is to weaken the class&#39;s carrier&#39; is also done (SurrealBase). The statement now misdescribes the corpus.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3111476664cd&quot;,
+        &quot;ts&quot;: &quot;05d0eb97c6aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix7-review-y1-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T16:41:04.143895Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c2b4f24805f5b3766d81b9d5c0246add51a725e6&quot;,
+      &quot;evidence&quot;: &quot;/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:9&quot;
     }
   ]
 }</pre></dd>

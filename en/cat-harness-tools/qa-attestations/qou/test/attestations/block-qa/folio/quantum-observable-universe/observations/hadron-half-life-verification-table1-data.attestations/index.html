@@ -392,6 +392,37 @@
       &quot;evidence&quot;: &quot;Full read of the whole block: a rendered markdown data table with no connected prose beyond header/cell text, plus title+kind from the .ts sibling. All ten categories judged over the entire text, not only scanner candidates. Numerics recomputed separately (see anomalies).&quot;,
       &quot;notes&quot;: &quot;Pass. No instance of this construction found on a full read; no fix required and none applied.&quot;
     }
+  ],
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;695c9e99b2eb&quot;,
+        &quot;ts&quot;: &quot;584cecfc8abc&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5&quot;,
+      &quot;evidence&quot;: &quot;hadron-half-life-verification-table1-data.md:4 &#39;| s (weak coupling) | q^{1/2} - q^{-1/2} | Skein amplitude |&#39;; nuclear-interactions/hadron-half-life.md:21 &#39;W_2(q) = t_1 + c_em t_2 is the weak vertex form factor of the mediating torus knot T_{3,5}&#39;; observations/strangelet-double-beta-interpretation.md:1 &#39;The Skein amplitude is the EM/strong ratio.&#39;; observations/hadron-half-life-verification.md:21 &#39;Target: N_v * kappa_cross * mu_0 ~ 246 GeV&#39;; table1-data.md:6 &#39;v | N_v * m_e/3&#39;&quot;,
+      &quot;notes&quot;: &quot;The arithmetic is correct. With v = N_v m_e/3 and G_F = 1/(sqrt2 v^2), G_F^2 m_e^5 = 81 m_e/(2 N_v^4) = 243 m_e/3/(2N_v^4). s = q^1/2 - q^-1/2 = 0.10439 and [2]_q = q + q^-1 = 2.01090 match the witness. m_e is correctly marked as the calibration input Cal_e, not derived. N_v = 3v/m_e matches observations/n-v-leading-order-derivation.md, and N_v is marked open. Mismatch: row 4 labels the Skein amplitude s = q^1/2 - q^-1/2 as the &#39;weak coupling&#39;. The cited ex:hadron-half-life-verification does not use s. The rate in def:hadron-half-life uses the weak vertex form factor W_2(q) = t1 + c_em t2 of T_{3,5}, and elsewhere the paper reads s as the EM/strong ratio (strangelet-double-beta-interpretation.md). No cited source supports calling s the weak coupling. Minor: the cited example states the weak-scale target as N_v * kappa_cross * mu_0 = 246 GeV, while the table writes v = N_v m_e/3. The identification kappa_cross mu_0 = m_e/3 is not stated in the cited block, although the uncited n-v-leading-order-derivation block uses N_v = 3v/m_e.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6baa02517d2&quot;,
+        &quot;ts&quot;: &quot;584cecfc8abc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5&quot;,
+      &quot;notes&quot;: &quot;Table entries check out. m_e is labelled a calibration input Cal_e, not derived from the electron word sigma0 sigma1 sigma0. s = q^{1/2} - q^{-1/2} matches the witness s_skein = 0.10439 at q0; [2]_q = q + q^{-1} matches two_q = 2.01090. N_v := 3v/m_e is marked open and linked to conj:n-v-leading-order-derivation. G_F = 1/(sqrt2 v^2) is the standard relation. G_F^2 m_e^5 = m_e^5/(2 v^4) = 81 m_e/(2 N_v^4) = 243(m_e/3)/(2N_v^4), as the table says. No overclaim.&quot;
+    }
   ]
 }</pre></dd>
 </dl>

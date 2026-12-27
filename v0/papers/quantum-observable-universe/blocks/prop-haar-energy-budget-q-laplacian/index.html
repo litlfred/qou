@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:haar-energy-budget-q-laplacian</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haar-energy-budget-q-laplacian",
+  "kind": "proposition",
+  "title": "The energy budget of the q-Laplacian on O_q(SU(2))",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-haar-energy-budget-q-laplacian"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2"
+  ],
+  "tags": [
+    "energy-budget",
+    "q-laplacian",
+    "quantum-su2",
+    "dissipation"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.HaarBudgetFull.haarState_budget_full",
+  "text": "haar-energy-budget-q-laplacian.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:haar-energy-budget-q-laplacian</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:haar-energy-budget-q-laplacian">en/quantum-observable-universe/#prop:haar-energy-budget-q-laplacian</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.16.20</span> <strong>The energy budget of the q-Laplacian on O_q(SU(2)).</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R^\times</code> with <code class="language-math math-inline">q^n - 1</code> a unit for every <code class="language-math math-inline">n \ge 1</code>, and let <code class="language-math math-inline">X_\pm, X_0</code>, <code class="language-math math-inline">T = \theta_{q^{-1},q}</code> and <code class="language-math math-inline">h</code> be as in <a href="../../../../../en/quantum-observable-universe/#prop:oq-su2-haar-bi-invariance">the invariance of the Haar functional</a>. Put <code class="language-math math-inline">L = X_+ \circ X_-</code> and <code class="language-math math-inline">\sigma = \theta_{q^{-2},1}</code>. For all <code class="language-math math-inline">a, b, f, g, u \in \mathcal{O}_q(\mathrm{SU}(2))</code> and <code class="language-math math-inline">\nu \in R</code>:</em></p>
+<p><em>(a) <code class="language-math math-inline">h(X f \cdot T g) = -h(f \cdot X g)</code> for <code class="language-math math-inline">X \in \{X_+, X_-, X_0\}</code>;</em></p>
+<p><em>(b) <code class="language-math math-inline">h(a \cdot L b) = -q^2\, h\bigl(X_+ a \cdot X_-(T b)\bigr)</code>;</em></p>
+<p><em>(c) the energy rate of the flow <code class="language-math math-inline">\dot u = -\nu L u</code> is</em></p>
+<pre><code class="language-math math-display">  h(\dot u \cdot u) + h(u \cdot \dot u) = \nu q^2 \Bigl( h\bigl(X_+u \cdot X_-(Tu)\bigr) + h\bigl(X_+u \cdot X_-(T\sigma u)\bigr) \Bigr).</code></pre>
+<p><em>(d) Let moreover <code class="language-math math-inline">R</code> be an ordered field with <code class="language-math math-inline">0 &#x3C; q \ne 1</code> and <code class="language-math math-inline">\nu \ge 0</code>. If <code class="language-math math-inline">u^* = u</code> and <code class="language-math math-inline">Tu = \sigma u = u</code>, the rate in (c) is <code class="language-math math-inline">2\nu q^2\, h(X_+u \cdot X_-u) \le 0</code>. In particular <code class="language-math math-inline">h(u \cdot L u) \ge 0</code> for <code class="language-math math-inline">u = P(\beta\gamma)</code> with <code class="language-math math-inline">P</code> a polynomial over <code class="language-math math-inline">R</code>.</em></p>
+<p>So the pair term <code class="language-math math-inline">h(X_+u \cdot X_-u)</code>, in which no Laplacian appears, gives the energy rate of <code class="language-math math-inline">L</code> up to the factor <code class="language-math math-inline">2\nu q^2</code>, and on an eigenvector <code class="language-math math-inline">Lu = \lambda u</code> with <code class="language-math math-inline">u = P(\beta\gamma)</code> the rate is <code class="language-math math-inline">-2\nu\lambda\,h(u^2)</code>. The twist <code class="language-math math-inline">T</code> in (b) is <code class="language-math math-inline">1</code> on polynomials in <code class="language-math math-inline">\beta\gamma</code> and moves the other weight blocks by a power of <code class="language-math math-inline">q</code>.</p>
+<p>The operator <code class="language-math math-inline">L</code> is close to the Casimir of <a href="../../../../../en/quantum-observable-universe/#prop:quantum-peter-weyl-casimir">the Peter–Weyl eigenvalue result</a>. The fields satisfy <code class="language-math math-inline">(1 - q^{-2})(X_+X_- - q^2X_-X_+) = \mathrm{id} - T^2</code>, so on vectors fixed by <code class="language-math math-inline">T</code> one has <code class="language-math math-inline">q\,X_-X_+ = q^{-1}L</code>, and there the Casimir is <code class="language-math math-inline">q^{-1}L</code>. The flow <code class="language-math math-inline">\dot u = -\nu Lu</code> is therefore a model of the viscous term on scalar modes. It is not derived here from the <code class="language-math math-inline">q</code>-Laplacian <code class="language-math math-inline">d_q\delta_q + \delta_qd_q</code> on velocity forms in the <a href="../../../../../en/quantum-observable-universe/#def:q-navier-stokes"><code class="language-math math-inline">q</code>-Navier–Stokes equation</a>, and <code class="language-math math-inline">\nu</code> is any nonnegative scalar.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/haar-energy-budget-q-laplacian.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/haar-energy-budget-q-laplacian.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:haar-energy-budget-q-laplacian</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The energy budget of the q-Laplacian on O_q(SU(2))</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-haar-energy-budget-q-laplacian</dd>
+<dt>cites</dt><dd>references/woronowicz1987-twisted-su2</dd>
+<dt>tags</dt><dd><ul><li>energy-budget</li><li>q-laplacian</li><li>quantum-su2</li><li>dissipation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.HaarBudgetFull.haarState_budget_full</dd>
+<dt>text</dt><dd>haar-energy-budget-q-laplacian.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

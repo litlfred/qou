@@ -63,7 +63,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-torus-hopf-stability</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:torus-hopf-stability">en/quantum-observable-universe/#prf:torus-hopf-stability</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the crossing-count criterion for stability of torus-knot composites.</strong> The idea is that the crossing energy only counts crossings by sign, so the stability condition is a comparison between two crossing counts, weighted by <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the crossing-count criterion for stability of torus-knot composites.</strong> The idea is that the crossing energy only counts crossings by sign, so the crossing-stability condition is a comparison between two crossing counts, weighted by <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>.</p>
 <p>By the <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing-energy definition</a>, each positive crossing of the braid word contributes <code class="language-math math-inline">q</code> and each negative crossing contributes <code class="language-math math-inline">-q^{-1}</code>. Summing over the word of <code class="language-math math-inline">\mathfrak{H}</code> gives</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) = n_+\, q - n_-\, q^{-1}.</code></pre>
 <p>Since <code class="language-math math-inline">q > 0</code>, multiplying by <code class="language-math math-inline">q</code> preserves the sign of an inequality, so</p>
@@ -72,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
   n_+\, q^2 - n_- &#x3C; 0
   \iff
   n_+\, q^2 &#x3C; n_- .</code></pre>
-<p>This is the stated criterion, and it is exactly the <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> stability condition for <code class="language-math math-inline">\mathfrak{H}</code>.</p>
+<p>This is the stated criterion, and it is exactly the crossing-stability condition of a <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> for <code class="language-math math-inline">\mathfrak{H}</code>.</p>
 <p>For <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">q^2 > 1</code>, so <code class="language-math math-inline">n_- > n_+ q^2 \geq n_+</code> whenever <code class="language-math math-inline">n_+ \geq 1</code>; when <code class="language-math math-inline">n_+ = 0</code> the condition reads <code class="language-math math-inline">n_- > 0</code>. In both cases a stable composite has more negative than positive crossings. If every crossing is positive, then <code class="language-math math-inline">n_- = 0</code> and <code class="language-math math-inline">n_+ q^2 &#x3C; 0</code> is impossible, so such a composite, for example positive trefoils linked by a positive Hopf link, is never stable. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">

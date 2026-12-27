@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:plancherel-term-7-rescaling</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plancherel-term-7-rescaling",
+  "kind": "proposition",
+  "title": "Rescaling forces $\\alpha = 1/W_{\\geq 4}$ in the high-tower residue identity, and one-signed deep blocks violate it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-plancherel-term-7-rescaling"
+  ],
+  "tags": [
+    "molien",
+    "trace",
+    "gb-depth",
+    "mass",
+    "counterexample",
+    "lean"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.PlancherelTerm7.plancherel_term_7_rescaling",
+  "text": "plancherel-term-7-rescaling.md",
+  "leanSource": "plancherel-term-7-rescaling.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:plancherel-term-7-rescaling</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:plancherel-term-7-rescaling">en/quantum-observable-universe/#prop:plancherel-term-7-rescaling</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.10.139</span> <strong>Rescaling forces <code class="language-math math-inline">\alpha = 1/W_{\geq 4}</code> in the high-tower residue identity, and one-signed deep blocks violate it.</strong> <em>Let <code class="language-math math-inline">D</code> be a finite set (the deep blocks), <code class="language-math math-inline">w_\lambda > 0</code> for <code class="language-math math-inline">\lambda \in D</code> (their Molien weights), <code class="language-math math-inline">W = \sum_{\lambda\in D} w_\lambda</code>, and <code class="language-math math-inline">P_\lambda \in \mathbb{R}</code> for <code class="language-math math-inline">\lambda \in D</code> (the deep block values <code class="language-math math-inline">\tau(e_\lambda x)</code> of <a href="../../../../../en/quantum-observable-universe/#def:deep-block-trace-mass">the high-tower mass part</a>). For <code class="language-math math-inline">\alpha \in \mathbb{R}</code> say that the <strong>residue identity</strong> holds at <code class="language-math math-inline">P</code> if</em></p>
+<pre><code class="language-math math-display">  \log\Bigl|\sum_{\lambda\in D} P_\lambda\Bigr| \;=\; \alpha \sum_{\lambda\in D} w_\lambda \log|P_\lambda| .</code></pre>
+<p><em>Then:</em></p>
+<ol>
+<li><em>(The constant is forced.) If the <code class="language-math math-inline">P_\lambda</code> and their sum are nonzero and the identity holds at <code class="language-math math-inline">P</code> and at <code class="language-math math-inline">cP</code> for one real <code class="language-math math-inline">c</code> with <code class="language-math math-inline">|c| \neq 0, 1</code>, then <code class="language-math math-inline">\alpha = 1/W</code>.</em></li>
+<li><em>(Exact form.) If <code class="language-math math-inline">\alpha W = 1</code>, the identity at <code class="language-math math-inline">P</code> is equivalent to <code class="language-math math-inline">W\log|\sum_D P_\lambda| = \sum_D w_\lambda\log|P_\lambda|</code>: the logarithm of the deep trace equals the <code class="language-math math-inline">w</code>-weighted mean of the logarithms of the deep block values.</em></li>
+<li><em>(One-signed deep blocks.) If <code class="language-math math-inline">D</code> has two distinct elements and the <code class="language-math math-inline">P_\lambda</code> are all positive or all negative, then <code class="language-math math-inline">\sum_D w_\lambda\log|P_\lambda| &#x3C; W\log|\sum_D P_\lambda|</code>. Hence no <code class="language-math math-inline">\alpha</code> makes the identity hold at every rescaling <code class="language-math math-inline">cP</code>, <code class="language-math math-inline">c \neq 0</code>.</em></li>
+<li><em>(<code class="language-math math-inline">n = 5</code>.) For the partitions of <code class="language-math math-inline">5</code> graded by <code class="language-math math-inline">a(\lambda) = \sum_i\binom{\lambda_i}{2}</code>, the deep set <code class="language-math math-inline">\{a(\lambda)\geq 4\}</code> contains the two distinct partitions <code class="language-math math-inline">(5)</code> and <code class="language-math math-inline">(4,1)</code>, so item 3 applies to every positive weight and every one-signed <code class="language-math math-inline">P</code> on it.</em></li>
+</ol>
+<p><strong>Remark (the high-tower residue identity is false for <code class="language-math math-inline">n \geq 5</code>).</strong> For a knot <code class="language-math math-inline">\mathcal{K}</code>, an element <code class="language-math math-inline">\mathcal{T} \in H_n(q)</code> and <code class="language-math math-inline">x = \rho(\beta_\mathcal{K})\mathcal{T}</code>, take <code class="language-math math-inline">D = \{\lambda \vdash n : a(\lambda)\geq 4\}</code>, <code class="language-math math-inline">w_\lambda</code> the Molien weight, <code class="language-math math-inline">P_\lambda = \tau(e_\lambda x)</code> the deep block values, and the residue functionals <code class="language-math math-inline">\Phi_k(\mathcal{K},\mathcal{T}) = \sum_{a(\lambda) = k} w_\lambda\log|P_\lambda|</code> of <a href="../../../../../en/quantum-observable-universe/#prop:molien-weight-probability">the Molien-weight proposition</a>, graded by <code class="language-math math-inline">a(\lambda)</code>. The <em>high-tower residue identity</em> is the claim that there is a constant <code class="language-math math-inline">\alpha</code>, independent of <code class="language-math math-inline">\mathcal{K}</code> and <code class="language-math math-inline">\mathcal{T}</code>, such that</p>
+<pre><code class="language-math math-display">  \mathfrak{m}^{\geq 4}_\tau(x) \;=\; \alpha \sum_{k \geq 4}\Phi_k(\mathcal{K}, \mathcal{T})</code></pre>
+<p>for every <code class="language-math math-inline">x</code> whose deep block values and deep trace <code class="language-math math-inline">\tau(E_{\geq 4}x)</code> are nonzero. Its left side is <code class="language-math math-inline">\log|\sum_D P_\lambda|</code> and its right side is <code class="language-math math-inline">\alpha\sum_D w_\lambda\log|P_\lambda|</code>, so at each <code class="language-math math-inline">x</code> it is the residue identity above at <code class="language-math math-inline">P</code>. Replacing <code class="language-math math-inline">\mathcal{T}</code> by <code class="language-math math-inline">c\,\mathcal{T}</code> multiplies every <code class="language-math math-inline">P_\lambda</code> by <code class="language-math math-inline">c</code>, so by item 1 the constant can only be <code class="language-math math-inline">\alpha = 1/W_{\geq 4}</code>, the inverse Molien mass of the deep strata, and by item 2 the identity then says that the logarithm of the deep trace is the <code class="language-math math-inline">w</code>-weighted mean of the logarithms of the deep block values. Item 3 says that this fails at every argument whose deep block values have one sign, once two blocks are deep; that is the case for every <code class="language-math math-inline">n \geq 5</code>, since <code class="language-math math-inline">(n)</code> and <code class="language-math math-inline">(n-1,1)</code> are deep. At <code class="language-math math-inline">x = 1</code> the deep block values of the symmetrising trace are the Molien weights, <code class="language-math math-inline">\tau(e_\lambda) = w_\lambda(q) > 0</code> for <code class="language-math math-inline">q > 1</code>; this step is not part of the formal statement, which leaves the <code class="language-math math-inline">P_\lambda</code> arbitrary, and rests on two results: the identification of the symmetrising (Ocneanu <code class="language-math math-inline">z = 0</code>) trace weight with the Molien weight (Lean <code>QOU.SchurWeyl.ocneanuWeight_zero_eq_molienWeight</code>, with <code class="language-math math-inline">\chi_\lambda(e_\lambda) = f^\lambda</code> and the balanced form of the Molien weight), which gives <code class="language-math math-inline">\tau(e_\lambda) = w_\lambda</code>, and <a href="../../../../../en/quantum-observable-universe/#prop:molien-weight-probability">the Molien-weight proposition</a>, which gives <code class="language-math math-inline">w_\lambda > 0</code> for <code class="language-math math-inline">q > 1</code>. So <code class="language-math math-inline">x = 1</code> (that is, <code class="language-math math-inline">\mathcal{T} = \rho(\beta_\mathcal{K})^{-1}</code>, which exists because every braid image is a unit) is a counterexample for every <code class="language-math math-inline">n \geq 5</code> and every knot, and the identity would there read <code class="language-math math-inline">\log W_{\geq 4} = W_{\geq 4}^{-1}\sum_{a(\lambda)\geq 4} w_\lambda\log w_\lambda</code>. In particular, deep blocks with equal values of one sign ("flat" blocks) do not satisfy the identity: they give <code class="language-math math-inline">\log(|D|\,c)</code> on the left and <code class="language-math math-inline">\log c</code> on the right. At <code class="language-math math-inline">n = 4</code> the only deep block is <code class="language-math math-inline">(4)</code>, and the identity holds trivially with <code class="language-math math-inline">\alpha = 1/W_{\geq 4}</code>.</p>
+<p>Item 3 does not use the grading: for any grading it applies as soon as two blocks are deep. With the row grading <code class="language-math math-inline">\mathrm{height}(\lambda) - 1</code> the first such <code class="language-math math-inline">n</code> is <code class="language-math math-inline">6</code>, where <code class="language-math math-inline">(1^6)</code> and <code class="language-math math-inline">(2,1^4)</code> are deep.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-term-7-rescaling.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:plancherel-term-7-rescaling</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Rescaling forces $\alpha = 1/W_{\geq 4}$ in the high-tower residue identity, and one-signed deep blocks violate it</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-deep-block-trace-mass</li><li>papers/quantum-observable-universe/blocks/prop-molien-weight-probability</li><li>papers/quantum-observable-universe/blocks/prop-cell-depth-truncation</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-plancherel-term-7-rescaling</dd>
+<dt>tags</dt><dd><ul><li>molien</li><li>trace</li><li>gb-depth</li><li>mass</li><li>counterexample</li><li>lean</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.WedderburnMass.PlancherelTerm7.plancherel_term_7_rescaling</dd>
+<dt>text</dt><dd>plancherel-term-7-rescaling.md</dd>
+<dt>leanSource</dt><dd>plancherel-term-7-rescaling.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

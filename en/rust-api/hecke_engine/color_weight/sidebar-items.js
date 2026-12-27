@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["GRAM_PN_CONVENTION"],"enum":["InterfaceKind","PnConvention"],"fn":["canonical_interface_kinds","closed_form_ratio","flavor_split_leading","interface_census","interface_factor","pn_interface_factor","pn_offset","pn_offset_from_h"],"mod":["convergence","mpfr"]};

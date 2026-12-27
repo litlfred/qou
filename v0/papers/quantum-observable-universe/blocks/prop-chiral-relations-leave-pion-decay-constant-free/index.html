@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:chiral-relations-leave-pion-decay-constant-free</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chiral-relations-leave-pion-decay-constant-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-relations-leave-pion-decay-constant-free",
+  "kind": "proposition",
+  "title": "The chiral relations leave the pion decay constant free",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chiral-relations-leave-pion-decay-constant-free"
+  ],
+  "cites": [
+    "references/ericson-weise1988",
+    "references/gellmannoakesrenner1968",
+    "references/gasser-leutwyler-1985",
+    "references/weinberg1967-sum-rules",
+    "references/kawarabayashi-suzuki1966",
+    "references/riazuddin-fayyazuddin1966"
+  ],
+  "tags": [
+    "eightfold-way",
+    "pion",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution",
+  "text": "chiral-relations-leave-pion-decay-constant-free.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-chiral-relations-leave-pion-decay-constant-free/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:chiral-relations-leave-pion-decay-constant-free</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-chiral-relations-leave-pion-decay-constant-free</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:chiral-relations-leave-pion-decay-constant-free">en/quantum-observable-universe/#prop:chiral-relations-leave-pion-decay-constant-free</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.17</span> <strong>The chiral relations leave the pion decay constant free.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">p \in R</code> stand for <code class="language-math math-inline">\pi</code>. Fix a</em> background <em>in <code class="language-math math-inline">R</code>: the nucleon mass <code class="language-math math-inline">m_N</code>, the axial coupling <code class="language-math math-inline">g_A</code>, the pion mass <code class="language-math math-inline">m_\pi</code>, the sum <code class="language-math math-inline">m_q</code> of the two light-quark masses, the anomalous part <code class="language-math math-inline">M_0^2</code> of the squared singlet mass, the squared <code class="language-math math-inline">\rho</code> mass <code class="language-math math-inline">M</code>, and the factors <code class="language-math math-inline">W</code> and <code class="language-math math-inline">E</code> of the leptonic and the two-photon width of the pion. The unknowns are the pion decay constant <code class="language-math math-inline">f</code>, the pion–nucleon coupling <code class="language-math math-inline">g</code>, the condensate <code class="language-math math-inline">\Sigma</code>, the pure-glue susceptibility <code class="language-math math-inline">\chi</code>, the widths <code class="language-math math-inline">\Gamma_\ell</code> and <code class="language-math math-inline">\Gamma_\gamma</code>, the isovector pion–nucleon scattering length <code class="language-math math-inline">a</code> in units of <code class="language-math math-inline">1/m_\pi</code>, the squared decay constants <code class="language-math math-inline">V, A</code> of the <code class="language-math math-inline">\rho</code> and the <code class="language-math math-inline">a_1</code>, and the squared <code class="language-math math-inline">\rho</code> coupling <code class="language-math math-inline">G</code>. The</em> leading-order chiral relations <em>are</em></p>
+<pre><code class="language-math math-display">\begin{gathered}
+  f g = g_A m_N, \qquad m_q \Sigma = f^2 m_\pi^2, \qquad 6\chi = f^2 M_0^2, \\
+  8p\,\Gamma_\ell = W f^2, \qquad 64 p^3 f^2\, \Gamma_\gamma = E, \qquad 8p f^2 (m_N + m_\pi)\, a = m_N m_\pi^2, \\
+  V = A + f^2, \qquad M V = 2 M A, \qquad G V = M, \qquad M = 2 G f^2 .
+\end{gathered}</code></pre>
+<ol>
+<li><em>Suppose <code class="language-math math-inline">2</code>, <code class="language-math math-inline">3</code>, <code class="language-math math-inline">p</code>, <code class="language-math math-inline">m_q</code>, <code class="language-math math-inline">m_N + m_\pi</code> and <code class="language-math math-inline">M</code> are units of <code class="language-math math-inline">R</code>. For every unit <code class="language-math math-inline">f \in R^\times</code> the relations have exactly one solution with decay constant <code class="language-math math-inline">f</code>.</em></li>
+<li><em>If <code class="language-math math-inline">R</code> is a strictly ordered commutative ring and <code class="language-math math-inline">p > 0</code>, no function of the background returns <code class="language-math math-inline">f</code> on all solutions with <code class="language-math math-inline">f > 0</code>.</em></li>
+<li><em>In any solution where <code class="language-math math-inline">m_N</code> and <code class="language-math math-inline">g</code> are units, and for any <code class="language-math math-inline">c \in R</code>, one has <code class="language-math math-inline">f = c\, m_N</code> if and only if <code class="language-math math-inline">c\, g = g_A</code>.</em></li>
+<li><em>If <code class="language-math math-inline">6</code> is a unit, two solutions <code class="language-math math-inline">(f, \chi)</code> and <code class="language-math math-inline">(f', \chi')</code> over one background satisfy <code class="language-math math-inline">\chi f'^2 = \chi' f^2</code>.</em></li>
+</ol>
+<p>The relations are external physics and enter as hypotheses: the Goldberger–Treiman relation <span class="cite" data-keys="ericson-weise1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ericson-weise1988/">Ericson and Weise 1988</a>]</span>, the Gell-Mann–Oakes–Renner relation <span class="cite" data-keys="gellmannoakesrenner1968">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gellmannoakesrenner1968/">Gell-Mann et al. 1968</a>]</span>, the Witten–Veneziano relation (Witten, Nucl. Phys. B 156 (1979) 269; Veneziano, Nucl. Phys. B 159 (1979) 213), the leading terms of the chiral expansion for the widths and the scattering length <span class="cite" data-keys="gasser-leutwyler-1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gasser-leutwyler-1985/">Gasser and Leutwyler 1985</a>]</span>, the two Weinberg sum rules <span class="cite" data-keys="weinberg1967-sum-rules">[<a href="../../../../../en/folio-assistant-core/bibliography/references/weinberg1967-sum-rules/">Weinberg 1967</a>]</span> with the axial splitting <code class="language-math math-inline">m_{a_1}^2 = 2 m_\rho^2</code>, vector dominance, and the KSRF relation <span class="cite" data-keys="kawarabayashi-suzuki1966 riazuddin-fayyazuddin1966">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kawarabayashi-suzuki1966/">Kawarabayashi and Suzuki 1966</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/riazuddin-fayyazuddin1966/">Riazuddin and Fayyazuddin 1966</a>]</span>. Under its hypotheses, item 1 says that the solutions with <code class="language-math math-inline">f</code> a unit are parametrised by the unit group <code class="language-math math-inline">R^\times</code>, so exactly one number is missing even when every mass is known. <a href="../../../../../en/quantum-observable-universe/#prop:chiral-sum-rules-leave-rho-mass-free">The sum rules leave the <code class="language-math math-inline">\rho</code> mass free</a> at a given <code class="language-math math-inline">f</code>; here the <code class="language-math math-inline">\rho</code> mass is given and <code class="language-math math-inline">f</code> is free. When <code class="language-math math-inline">g_A</code> and <code class="language-math math-inline">m_N</code> are units, the missing number may be taken to be the pion–nucleon coupling, since <code class="language-math math-inline">f g = g_A m_N</code>; and by item 3 any formula <code class="language-math math-inline">f = c\,m_N</code> is an assumption about that coupling. Item 4 shows that the ratio <code class="language-math math-inline">\chi/f^2</code> is not affected by the freedom. No formula for <code class="language-math math-inline">f</code> is adopted here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-relations-leave-pion-decay-constant-free.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-relations-leave-pion-decay-constant-free.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:chiral-relations-leave-pion-decay-constant-free</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The chiral relations leave the pion decay constant free</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-chiral-relations-leave-pion-decay-constant-free</dd>
+<dt>cites</dt><dd><ul><li>references/ericson-weise1988</li><li>references/gellmannoakesrenner1968</li><li>references/gasser-leutwyler-1985</li><li>references/weinberg1967-sum-rules</li><li>references/kawarabayashi-suzuki1966</li><li>references/riazuddin-fayyazuddin1966</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>pion</li><li>exclusion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution</dd>
+<dt>text</dt><dd>chiral-relations-leave-pion-decay-constant-free.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

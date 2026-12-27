@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:sweedler-frobenius-nakayama</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sweedler-frobenius-nakayama",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sweedler-frobenius-nakayama",
+  "kind": "proof",
+  "title": "Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sweedler-frobenius-nakayama"
+  ],
+  "text": "sweedler-frobenius-nakayama-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-sweedler-frobenius-nakayama/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:sweedler-frobenius-nakayama</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-sweedler-frobenius-nakayama</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:sweedler-frobenius-nakayama">en/quantum-observable-universe/#prf:sweedler-frobenius-nakayama</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist.</strong> The form <code class="language-math math-inline">\lambda</code> is well defined because the coefficients <code class="language-math math-inline">a, b, c, d</code> of an element of <code class="language-math math-inline">H_4</code> are unique: the isomorphism of <a href="../../../../../en/quantum-observable-universe/#prop:sweedler-noncommutative-jet">Sweedler's algebra as a jet</a> sends <code class="language-math math-inline">a + bG + cX + dGX</code> to a pair from which all four coefficients can be read off, and <code class="language-math math-inline">\lambda</code> is defined as the coefficient of <code class="language-math math-inline">g \otimes g</code> in the second entry. (Coefficients in <code class="language-math math-inline">A = k[\mathbb{Z}/2]</code> and in <code class="language-math math-inline">A \otimes_k A</code> are unique because <code class="language-math math-inline">A</code> is free on <code class="language-math math-inline">1, g</code>, so <code class="language-math math-inline">A \otimes_k A</code> is free on the four products of these.)</p>
+<p><em>Part 1.</em> Multiply out <code class="language-math math-inline">xy</code> with the multiplication table of the basis elements: <code class="language-math math-inline">G^2 = 1</code>, <code class="language-math math-inline">X^2 = 0</code>, <code class="language-math math-inline">XG = -GX</code>, <code class="language-math math-inline">G \cdot GX = X</code>, <code class="language-math math-inline">X \cdot GX = 0</code>, <code class="language-math math-inline">GX \cdot G = -X</code>, <code class="language-math math-inline">GX \cdot X = 0</code>, <code class="language-math math-inline">GX \cdot GX = 0</code>. The products that contribute to the coefficient of <code class="language-math math-inline">GX</code> are <code class="language-math math-inline">1 \cdot GX</code>, <code class="language-math math-inline">G \cdot X</code>, <code class="language-math math-inline">X \cdot G = -GX</code> and <code class="language-math math-inline">GX \cdot 1</code>, with coefficients <code class="language-math math-inline">ad'</code>, <code class="language-math math-inline">bc'</code>, <code class="language-math math-inline">-cb'</code> and <code class="language-math math-inline">da'</code>.</p>
+<p><em>Part 2.</em> Take <code class="language-math math-inline">y</code> to be <code class="language-math math-inline">1</code>, <code class="language-math math-inline">G</code>, <code class="language-math math-inline">X</code>, <code class="language-math math-inline">GX</code> in turn. By part 1, <code class="language-math math-inline">\lambda(xy)</code> is then <code class="language-math math-inline">d</code>, <code class="language-math math-inline">-c</code>, <code class="language-math math-inline">b</code>, <code class="language-math math-inline">a</code>. If all four vanish, <code class="language-math math-inline">x = 0</code>. On the other side, taking <code class="language-math math-inline">x</code> to be <code class="language-math math-inline">1</code>, <code class="language-math math-inline">G</code>, <code class="language-math math-inline">X</code>, <code class="language-math math-inline">GX</code> gives <code class="language-math math-inline">d'</code>, <code class="language-math math-inline">c'</code>, <code class="language-math math-inline">-b'</code>, <code class="language-math math-inline">a'</code>, and the same conclusion holds for <code class="language-math math-inline">y</code>.</p>
+<p><em>Part 3.</em> The elements <code class="language-math math-inline">-G</code> and <code class="language-math math-inline">-X</code> satisfy the three defining relations, so <code class="language-math math-inline">\nu</code> is a well-defined algebra map; it fixes <code class="language-math math-inline">1</code> and <code class="language-math math-inline">GX</code> and negates <code class="language-math math-inline">G</code> and <code class="language-math math-inline">X</code>, so <code class="language-math math-inline">\nu \circ \nu</code> is the identity. With <code class="language-math math-inline">\nu(x) = a - bG - cX + dGX</code>, part 1 gives</p>
+<pre><code class="language-math math-display">  \lambda(y\,\nu(x)) = a'd + b'(-c) - c'(-b) + d'a = ad' + bc' - cb' + da' = \lambda(xy).</code></pre>
+<p><em>Part 4.</em> This is part 1 with <code class="language-math math-inline">x = G</code>, <code class="language-math math-inline">y = X</code> and with <code class="language-math math-inline">x = X</code>, <code class="language-math math-inline">y = G</code>.</p>
+<p><em>Part 5.</em> Let <code class="language-math math-inline">\mu</code> be symmetric. From <code class="language-math math-inline">G \cdot GX = X</code> and <code class="language-math math-inline">GX \cdot G = -X</code>, symmetry gives <code class="language-math math-inline">\mu(X) = \mu(G \cdot GX) = \mu(GX \cdot G) = -\mu(X)</code>, so <code class="language-math math-inline">2\mu(X) = 0</code> and <code class="language-math math-inline">\mu(X) = 0</code> because <code class="language-math math-inline">2</code> is a unit. In the same way <code class="language-math math-inline">\mu(GX) = \mu(X \cdot G) = -\mu(GX)</code> gives <code class="language-math math-inline">\mu(GX) = 0</code>. Since <code class="language-math math-inline">X \cdot X = 0</code> and <code class="language-math math-inline">GX \cdot X = 0</code>, the value <code class="language-math math-inline">\mu(yX)</code> vanishes for <code class="language-math math-inline">y</code> equal to each of <code class="language-math math-inline">1, G, X, GX</code>, hence for every <code class="language-math math-inline">y</code>. Finally <code class="language-math math-inline">X \neq 0</code>, because <code class="language-math math-inline">\lambda(GX) = 1 \neq 0</code> in a nontrivial ring while <code class="language-math math-inline">GX = G \cdot X</code> would be <code class="language-math math-inline">0</code> if <code class="language-math math-inline">X</code> were. So <code class="language-math math-inline">X</code> is a nonzero element of the radical of <code class="language-math math-inline">\mu</code>, and <code class="language-math math-inline">\mu</code> is degenerate.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/sweedler-frobenius-nakayama-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/sweedler-frobenius-nakayama-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:sweedler-frobenius-nakayama</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-sweedler-frobenius-nakayama</dd>
+<dt>text</dt><dd>sweedler-frobenius-nakayama-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

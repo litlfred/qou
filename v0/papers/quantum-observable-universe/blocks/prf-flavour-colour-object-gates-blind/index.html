@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:flavour-colour-object-gates-blind</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-flavour-colour-object-gates-blind",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flavour-colour-object-gates-blind",
+  "kind": "proof",
+  "title": "Proof: no object-level gate separates the colour triple from the flavour triple",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind"
+  ],
+  "text": "flavour-colour-object-gates-blind-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-flavour-colour-object-gates-blind/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:flavour-colour-object-gates-blind</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-flavour-colour-object-gates-blind</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:flavour-colour-object-gates-blind">en/quantum-observable-universe/#prf:flavour-colour-object-gates-blind</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: no object-level gate separates the colour triple from the flavour triple.</strong> The argument is that a test can tell two objects apart only through something it reads, and here everything it reads is the same.</p>
+<p>Model a test as a function of the data it is allowed to see: a dimension, a Frobenius–Schur type and a triality class in <code class="language-math math-inline">\mathbb{Z}/3</code>.</p>
+<ul>
+<li><strong>Colour.</strong> The imaginary octonions split as a real line plus <code class="language-math math-inline">\mathbb{C}^3</code>, so the triple has complex dimension <code class="language-math math-inline">(7 - 1)/2 = 3</code>. Its complex type and triality <code class="language-math math-inline">1</code> are inputs from Günaydin–Gürsey.</li>
+<li><strong>Flavour.</strong> The <code class="language-math math-inline">\mathrm{SU}(3)</code> fundamental with Dynkin label <code class="language-math math-inline">(1,0)</code> has dimension <code class="language-math math-inline">(a+1)(b+1)(a+b+2)/2 = 2 \cdot 1 \cdot 3/2 = 3</code> by the Weyl formula. Its complex type and triality <code class="language-math math-inline">1</code> are the standard data of the fundamental, taken as inputs. (They are consistent: a self-dual representation has triality <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">1 \ne 0</code>.)</li>
+</ul>
+<p>The dimensions agree although they are computed differently, and the type and triality agree because they enter with equal values. So the two triples of data are equal, and a function takes equal values on equal arguments. Nothing in this uses that the test returns a yes or no, so it holds for an invariant with values of any kind. The symmetric-square gate and the <code class="language-math math-inline">\mathbb{Z}/3</code> selection rule are such functions, and so is any gate built from <code class="language-math math-inline">\mathrm{Sym}^3</code> or <code class="language-math math-inline">\Lambda^3</code>, because those dimensions, <code class="language-math math-inline">\binom{d+2}{3} = 10</code> and <code class="language-math math-inline">\binom{d}{3} = 1</code> at <code class="language-math math-inline">d = 3</code>, depend on the dimension alone. No gate of this kind can separate the triples, whatever its construction.</p>
+<p>For the separating half, let a gate also read the Young channel of <code class="language-math math-inline">V^{\otimes 3}</code>. Take the gate that asks "is the channel antisymmetric?". It answers yes on colour, whose wavefunction is <code class="language-math math-inline">\varepsilon_{abc}</code>, and no on the decuplet (symmetric). The colour channel also differs from the octet's (mixed), so the separation does not depend on which flavour multiplet is chosen.</p>
+<p>In the Lean, <code>flavour_colour_object_gates_blind</code> bundles both halves: <code>separation_requires_the_channel</code> (no object-data gate separates, and a channel gate does, built from <code>colour_eq_flavour_data</code>, <code>no_object_gate_separates</code> and <code>some_channel_gate_separates</code>) and <code>colourChannel_ne_flavourChannels</code> (colour differs from both flavour channels). <code>no_object_invariant_separates</code> and <code>tensor_cube_gates_also_blind</code> give the arbitrary-valued and tensor-cube forms.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/flavour-colour-object-gates-blind-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/flavour-colour-object-gates-blind-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:flavour-colour-object-gates-blind</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: no object-level gate separates the colour triple from the flavour triple</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-flavour-colour-object-gates-blind</dd>
+<dt>text</dt><dd>flavour-colour-object-gates-blind-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

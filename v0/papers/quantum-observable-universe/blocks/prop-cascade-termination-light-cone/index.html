@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:cascade-termination-light-cone</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cascade-termination-light-cone",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cascade-termination-light-cone",
+  "kind": "proposition",
+  "title": "Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cascade-termination-light-cone"
+  ],
+  "tags": [
+    "potential-function",
+    "termination",
+    "local-search",
+    "light-cone",
+    "synchronous-update"
+  ],
+  "leanRef": "qou:QOU.Optimization.ChainReaction.exists_stable_of_potential",
+  "text": "cascade-termination-light-cone.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-cascade-termination-light-cone/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:cascade-termination-light-cone</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-cascade-termination-light-cone</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:cascade-termination-light-cone">en/quantum-observable-universe/#prop:cascade-termination-light-cone</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition B.10</span> <strong>Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone.</strong> Let <code class="language-math math-inline">S</code> be a set and let <code class="language-math math-inline">\to</code> be a binary relation on <code class="language-math math-inline">S</code>, read as "an improving move". Call <code class="language-math math-inline">s \in S</code> <em>stable</em> if there is no <code class="language-math math-inline">t</code> with <code class="language-math math-inline">s \to t</code>. Let <code class="language-math math-inline">E : S \to \mathbb{N}</code> be a <em>potential</em>: <code class="language-math math-inline">s \to t</code> implies <code class="language-math math-inline">E(t) &#x3C; E(s)</code>.</p>
+<ol>
+<li><em>(Termination.)</em> Every <code class="language-math math-inline">s \in S</code> reaches a stable state: there are <code class="language-math math-inline">s = s_0 \to s_1 \to \cdots \to s_k</code> with <code class="language-math math-inline">k \ge 0</code> and <code class="language-math math-inline">s_k</code> stable.</li>
+<li><em>(Stable starts do not move.)</em> If <code class="language-math math-inline">s</code> is stable and <code class="language-math math-inline">s = s_0 \to \cdots \to s_k</code> ends in a stable state, then <code class="language-math math-inline">s_k = s</code>; indeed <code class="language-math math-inline">k = 0</code>, since a stable state admits no first move.</li>
+<li><em>(No infinite cascade.)</em> If <code class="language-math math-inline">(s_k)_{k \in \mathbb{N}}</code> satisfies <code class="language-math math-inline">s_k \to s_{k+1}</code> for every <code class="language-math math-inline">k</code>, then <code class="language-math math-inline">E(s_k) + k \le E(s_0)</code> for every <code class="language-math math-inline">k</code>. Consequently no such sequence exists.</li>
+<li><em>(Light cone.)</em> Let <code class="language-math math-inline">I</code> and <code class="language-math math-inline">A</code> be sets, let <code class="language-math math-inline">\sim</code> be a binary relation on <code class="language-math math-inline">I</code>, and let <code class="language-math math-inline">F : A^I \to A^I</code> be <em>local</em>: whenever <code class="language-math math-inline">x, y \in A^I</code> agree at every <code class="language-math math-inline">j</code> with <code class="language-math math-inline">i \sim j</code>, then <code class="language-math math-inline">F(x)_i = F(y)_i</code>. For <code class="language-math math-inline">D \subseteq I</code> put <code class="language-math math-inline">R_0(D) = D</code> and <code class="language-math math-inline">R_{t+1}(D) = \{ i : i \sim j \text{ for some } j \in R_t(D) \}</code>. If <code class="language-math math-inline">x, y \in A^I</code> agree outside <code class="language-math math-inline">D</code>, then for every <code class="language-math math-inline">t \in \mathbb{N}</code> and every <code class="language-math math-inline">i \notin R_t(D)</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  F^{t}(x)_i = F^{t}(y)_i .</code></pre>
+<p>Nothing is assumed about <code class="language-math math-inline">S</code>, <code class="language-math math-inline">I</code> or <code class="language-math math-inline">A</code>: no finiteness, order or ring structure. If <code class="language-math math-inline">\to</code> is contained in a strict order on a finite set <code class="language-math math-inline">S</code>, ranking the elements of <code class="language-math math-inline">S</code> gives a potential (standard; not formalised here). In part 4, <code class="language-math math-inline">R_t(D)</code> is the set of indices joined to <code class="language-math math-inline">D</code> by a walk of exactly <code class="language-math math-inline">t</code> steps of <code class="language-math math-inline">\sim</code>; when <code class="language-math math-inline">\sim</code> is reflexive it is the set of indices within <code class="language-math math-inline">t</code> steps of <code class="language-math math-inline">D</code>. The argument of part 3 applied to a finite cascade <code class="language-math math-inline">s_0 \to \cdots \to s_k</code> gives <code class="language-math math-inline">E(s_k) + k \le E(s_0)</code>, so every cascade from <code class="language-math math-inline">s</code> has at most <code class="language-math math-inline">E(s)</code> moves; this remark is an immediate consequence of the same induction and is not a separate formal statement.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/cascade-termination-light-cone.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/cascade-termination-light-cone.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:cascade-termination-light-cone</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-cascade-termination-light-cone</dd>
+<dt>tags</dt><dd><ul><li>potential-function</li><li>termination</li><li>local-search</li><li>light-cone</li><li>synchronous-update</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Optimization.ChainReaction.exists_stable_of_potential</dd>
+<dt>text</dt><dd>cascade-termination-light-cone.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

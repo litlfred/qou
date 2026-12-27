@@ -74,13 +74,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Remark II.8.4</span> <strong>Flavor charge assignments and the hypercharge gap.</strong> The <code class="language-math math-inline">A_2</code> weight lattice of <a href="../../../../../en/quantum-observable-universe/#prop:a2-from-three-strands">the <code class="language-math math-inline">A_2</code>
 proposition</a>
 assigns two quantum numbers to each state: the third component of
-isospin <code class="language-math math-inline">I_3</code> and the hypercharge <code class="language-math math-inline">Y</code>, related to the fundamental
+isospin <code class="language-math math-inline">I_3</code> and the strong hypercharge <code class="language-math math-inline">Y_s = B + S</code>, related to the fundamental
 weights by</p>
 <pre><code class="language-math math-display">  I_3 = \tfrac{1}{2}(\lambda_1 - \lambda_2),
   \qquad
-  Y   = \tfrac{1}{3}(\lambda_1 + \lambda_2).</code></pre>
+  Y_s = \tfrac{1}{3}(\lambda_1 + \lambda_2).</code></pre>
 <p>The electric charge is then the Gell-Mann--Nishijima relation
-<code class="language-math math-inline">Q = I_3 + Y/2</code>.</p>
+<code class="language-math math-inline">Q = I_3 + Y_s/2</code>. (The weak hypercharge <code class="language-math math-inline">Y</code> used elsewhere in the paper is
+normalised by <code class="language-math math-inline">Q = T_3 + Y</code>.)</p>
 <p><strong>Derived quantity: isospin <code class="language-math math-inline">I_3</code>.</strong>
 The writhe-to-isospin map <code class="language-math math-inline">w \mapsto I_3</code> is derived in the framework
 without fitted parameters.  Over the nucleon doublet, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> braid
@@ -91,21 +92,21 @@ the inter-nucleon arc, <code class="language-math math-inline">w(\mathfrak{p}) =
 The nucleon braid word <code class="language-math math-inline">(\sigma_i\sigma_{i+1}^{-1})^3</code> is the same for
 both nucleons and has writhe <code class="language-math math-inline">0</code>, so on the word itself the writhe does not
 separate them; there <code class="language-math math-inline">I_3</code> is the weight of the up and down strand labels.</p>
-<p><strong>Open quantity: hypercharge <code class="language-math math-inline">Y</code>.</strong>
-The proton and neutron share <code class="language-math math-inline">Y = +1</code> while their writhes differ. This
-falsifies every <em>injective</em> map from the writhe to <code class="language-math math-inline">Y</code>, in particular the
-linear map <code class="language-math math-inline">Y = c\,w</code> that a framing phase <code class="language-math math-inline">q^{w c}</code> would give. It does not
+<p><strong>Open quantity: hypercharge.</strong>
+The proton and neutron share <code class="language-math math-inline">Y_s = +1</code> while their writhes differ. This
+falsifies every <em>injective</em> map from the writhe to <code class="language-math math-inline">Y_s</code>, in particular the
+linear map <code class="language-math math-inline">Y_s = c\,w</code> that a framing phase <code class="language-math math-inline">q^{w c}</code> would give. It does not
 falsify every function of the writhe: a non-injective one such as
-<code class="language-math math-inline">Y = w^2/4</code> passes the proton–neutron test. What does force a second
+<code class="language-math math-inline">Y_s = w^2/4</code> passes the proton–neutron test. What does force a second
 invariant is the charge side. The quark charges are not a function of the
 writhe (the anti-up and down crossings share the writhe <code class="language-math math-inline">-1</code> but carry
 <code class="language-math math-inline">-\tfrac{2}{3}</code> and <code class="language-math math-inline">-\tfrac{1}{3}</code>; see <a href="../../../../../en/quantum-observable-universe/#def:coulomb-charge">the Coulomb-charge
 definition</a>), and if both <code class="language-math math-inline">Q</code> and <code class="language-math math-inline">I_3</code> were
-functions of the writhe then so would be <code class="language-math math-inline">Y = 2(Q - I_3)</code>. Since <code class="language-math math-inline">I_3</code> is
+functions of the writhe then so would be <code class="language-math math-inline">Y_s = 2(Q - I_3)</code>. Since <code class="language-math math-inline">I_3</code> is
 read here as the writhe coordinate, a hypercharge independent of the
 writhe requires a charge <code class="language-math math-inline">Q</code> that is not the halved writhe. The framework
 therefore requires a second invariant, independent of the writhe, to
-instantiate <code class="language-math math-inline">Y</code>.</p>
+instantiate <code class="language-math math-inline">Y_s</code>.</p>
 <p>The candidate direction, recorded without endorsement, is the
 <em>ribbon-framing twist</em>.  In the categorical braid representation,
 each strand carries a framing datum whose total <code class="language-math math-inline">T(t)</code> is independent
@@ -126,13 +127,14 @@ derived right-hand side yet.</p>
 Neither the candidate nor any alternative has been wired.  Any hypercharge
 proposal must pass two batteries before instantiating the class:</p>
 <ol>
-<li><strong>Gell-Mann--Nishijima consistency:</strong> <code class="language-math math-inline">Q = I_3 + Y/2</code> must hold
+<li><strong>Gell-Mann--Nishijima consistency:</strong> <code class="language-math math-inline">Q = I_3 + Y_s/2</code> must hold
 against an independently derived <code class="language-math math-inline">Q</code> and <code class="language-math math-inline">I_3</code> on the nucleon doublet,
 without tuning a coupling. No derived <code class="language-math math-inline">Q</code> exists yet, so this battery
 cannot currently be run against anything but the Standard-Model table.</li>
-<li><strong>First-generation spectrum:</strong> The <code class="language-math math-inline">Y</code> values of <code class="language-math math-inline">u, d, e^-,
-\nu_e</code> must reproduce <code class="language-math math-inline">\{+1/3, +1/3, -1, -1\}</code> (left-handed) and
-<code class="language-math math-inline">\{+4/3, -2/3, -2, 0\}</code> (right-handed), satisfying the <code class="language-math math-inline">\mathbb{Z}_6</code>
+<li><strong>First-generation spectrum:</strong> Read in the weak normalisation
+<code class="language-math math-inline">Y = Q - T_3</code>, the values on <code class="language-math math-inline">u, d, e^-,
+\nu_e</code> must reproduce <code class="language-math math-inline">\{+1/6, +1/6, -1/2, -1/2\}</code> (left-handed) and
+<code class="language-math math-inline">\{+2/3, -1/3, -1, 0\}</code> (right-handed), satisfying the <code class="language-math math-inline">\mathbb{Z}_6</code>
 compatibility relations of John C. Baez and John Huerta <span class="cite" data-keys="baez-huerta2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/baez-huerta2010/">Baez and Huerta 2010</a>]</span>.</li>
 </ol>
 <p>A candidate requiring a fitted scale to pass either battery is a fit,
@@ -145,8 +147,9 @@ collapses to a single linear equation per flavour, and the surviving count
 is multiset counting. The following are proved:</p>
 <ol>
 <li><strong>The spectrum battery is exactly <code class="language-math math-inline">T = 3Q</code>.</strong> Both the candidate
-<code class="language-math math-inline">Y_t = 2(Q_{\mathrm{twist}} - I_3)</code> and the target <code class="language-math math-inline">Y = 2(Q - I_3)</code> carry
-the same <code class="language-math math-inline">-2I_3</code>, which cancels. What remains is
+<code class="language-math math-inline">Y_t = 2(Q_{\mathrm{twist}} - I_3)</code> and the target <code class="language-math math-inline">Y_s = 2(Q - I_3)</code> carry
+the same <code class="language-math math-inline">-2I_3</code>, which cancels (in the weak normalisation both carry
+the same <code class="language-math math-inline">-T_3</code>). What remains is
 <code class="language-math math-inline">Q_{\mathrm{twist}} = Q</code> --- the defining equation of
 <code class="language-math math-inline">Q_{\mathrm{twist}}</code>, not a test of it. The battery constrains nothing
 about isospin.</li>
@@ -186,21 +189,21 @@ the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.</p>
 <p><strong>What the hypercharge must supply for a Coulomb term.</strong>
 On the nucleon doublet <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-lepton-number-categorical">lepton number</a> vanishes, so the Gell-Mann--Nishijima
-hypercharge equals the baryon number, <code class="language-math math-inline">Y = B = 1</code> for both proton and
+hypercharge equals the baryon number, <code class="language-math math-inline">Y_s = B = 1</code> for both proton and
 neutron. Per strand this is <code class="language-math math-inline">B = \tfrac{1}{3}</code>, and the strand charge
 <code class="language-math math-inline">Q = T_3 + B/2</code> gives <code class="language-math math-inline">u \mapsto \tfrac{2}{3}</code>, <code class="language-math math-inline">d \mapsto -\tfrac{1}{3}</code>
 and a three-strand block with <code class="language-math math-inline">a</code> up strands the charge <code class="language-math math-inline">a - 1</code>. So on the
-baryon sector the content of <code class="language-math math-inline">Y</code> is a derived reading of <code class="language-math math-inline">B</code>; the
-non-strange identification <code class="language-math math-inline">Y = B</code> with the Milnor triple linking number of
+baryon sector the content of <code class="language-math math-inline">Y_s</code> is a derived reading of <code class="language-math math-inline">B</code>; the
+non-strange identification <code class="language-math math-inline">Y_s = B</code> with the Milnor triple linking number of
 the three colour tubes is a conjecture with no instance, and the lepton
-sector further needs a lepton number for <code class="language-math math-inline">Y = B - L</code>.</p>
+sector further needs a lepton number for the weak hypercharge of the left-handed doublets, <code class="language-math math-inline">2Y = B - L</code>.</p>
 <p>Hypercharge alone does not give a Coulomb pair term. The exchange of the
 unbroken neutral bosons between two particles has charge factor
-<code class="language-math math-inline">g^2\,T_3T_3' + g'^2\,(Y/2)(Y'/2)</code>, with no <code class="language-math math-inline">T_3 \otimes Y</code> cross term. On two
-three-quark blocks (<code class="language-math math-inline">Y = 1</code>, <code class="language-math math-inline">T_3 = \pm\tfrac{1}{2}</code>) it takes the same value
+<code class="language-math math-inline">g^2\,T_3T_3' + g'^2\,YY'</code> (weak hypercharge, <code class="language-math math-inline">Q = T_3 + Y</code>), with no <code class="language-math math-inline">T_3 \otimes Y</code> cross term. On two
+three-quark blocks (<code class="language-math math-inline">Y = \tfrac{1}{2}</code>, <code class="language-math math-inline">T_3 = \pm\tfrac{1}{2}</code>) it takes the same value
 on the proton pair and the neutron pair: it is an isospin coupling with no
 Coulomb part. It splits identically as</p>
-<pre><code class="language-math math-display">  g^2\,T_3T_3' + g'^2\,\tfrac{Y}{2}\tfrac{Y'}{2}
+<pre><code class="language-math math-display">  g^2\,T_3T_3' + g'^2\,YY'
   = e^2\,QQ' + g_Z^2\,(T_3 - s^2 Q)(T_3' - s^2 Q'),</code></pre>
 <p>with <code class="language-math math-inline">e^2 = g^2g'^2/(g^2+g'^2)</code>, <code class="language-math math-inline">s^2 = g'^2/(g^2+g'^2)</code> and
 <code class="language-math math-inline">g_Z^2 = g^2+g'^2</code>. The first term is the Coulomb factor, zero whenever a
@@ -222,12 +225,12 @@ q^5/(q^4+q^2+1)</code>, separated from <code class="language-math math-inline">z
 q^3 / ((q^2+1)(q^4+q^2+1)) \neq 0</code>) inside <code class="language-math math-inline">F = V_2 \oplus W_3^*</code>, then over
 any field of characteristic outside <code class="language-math math-inline">\{2, 3\}</code> the traceless centralizer
 <code class="language-math math-inline">\mathrm{diag}(y_2, y_2, y_3, y_3, y_3)</code> satisfies <code class="language-math math-inline">2 y_2 + 3 y_3 = 0</code> if and
-only if <code class="language-math math-inline">y_3 = -\tfrac{2}{3} y_2</code>.  Fixing the doublet normalisation <code class="language-math math-inline">y_2 = 1</code>
-pins <code class="language-math math-inline">y_3 = -\tfrac{2}{3}</code>, gives the exterior-pair quark doublet in <code class="language-math math-inline">V_2 \otimes
-W_3^*</code> hypercharge <code class="language-math math-inline">y_2 + y_3 = +\tfrac{1}{3}</code>, and yields the Killing traces
-<code class="language-math math-inline">\mathrm{tr}(T_3^2) = \tfrac{1}{2}</code> and <code class="language-math math-inline">\mathrm{tr}((Y_F/2)^2) = \tfrac{5}{6}</code>,
+only if <code class="language-math math-inline">y_3 = -\tfrac{2}{3} y_2</code>.  Fixing the doublet normalisation <code class="language-math math-inline">y_2 = \tfrac12</code> (<code class="language-math math-inline">Q = T_3 + Y</code>)
+pins <code class="language-math math-inline">y_3 = -\tfrac{1}{3}</code>, gives the exterior-pair quark doublet in <code class="language-math math-inline">V_2 \otimes
+W_3^*</code> hypercharge <code class="language-math math-inline">y_2 + y_3 = +\tfrac{1}{6}</code>, and yields the Killing traces
+<code class="language-math math-inline">\mathrm{tr}(T_3^2) = \tfrac{1}{2}</code> and <code class="language-math math-inline">\mathrm{tr}(Y_F^2) = \tfrac{5}{6}</code>,
 hence the unrenormalized Weinberg ratio
-<code class="language-math math-inline">\mathrm{tr}(T_3^2)/(\mathrm{tr}(T_3^2) + \mathrm{tr}((Y_F/2)^2)) = \tfrac{3}{8}</code>.
+<code class="language-math math-inline">\mathrm{tr}(T_3^2)/(\mathrm{tr}(T_3^2) + \mathrm{tr}(Y_F^2)) = \tfrac{3}{8}</code>.
 On single strands, combining the weak-crossing sign <code class="language-math math-inline">s_2 \in \{\pm 1\}</code> with the
 <code class="language-math math-inline">W_3</code> versus <code class="language-math math-inline">W_3^*</code> triality orientation <code class="language-math math-inline">\tau_3 \in \{\pm 1\}</code> via
 <code class="language-math math-inline">Q = \tfrac{1}{2} s_2 + \tfrac{1}{6} \tau_3</code> reproduces

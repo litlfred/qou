@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:s3-symmetric-generation-operators</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-s3-symmetric-generation-operators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s3-symmetric-generation-operators",
+  "kind": "proposition",
+  "title": "Permutation-symmetric generation operators do not split the doublet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-s3-symmetric-generation-operators"
+  ],
+  "tags": [
+    "standard-model",
+    "generations",
+    "pmns",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go",
+  "text": "s3-symmetric-generation-operators.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-s3-symmetric-generation-operators/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:s3-symmetric-generation-operators</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-s3-symmetric-generation-operators</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:s3-symmetric-generation-operators">en/quantum-observable-universe/#prop:s3-symmetric-generation-operators</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.65</span> <strong>Permutation-symmetric generation operators do not split the doublet.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">S_3</code> act on <code class="language-math math-inline">R^3</code> by permuting coordinates, and let <code class="language-math math-inline">J</code> be the <code class="language-math math-inline">3\times 3</code> matrix with all entries <code class="language-math math-inline">1</code>.</em></p>
+<ol>
+<li><em>A <code class="language-math math-inline">3 \times 3</code> matrix <code class="language-math math-inline">M</code> over <code class="language-math math-inline">R</code> commutes with <code class="language-math math-inline">S_3</code> if and only if <code class="language-math math-inline">M = a\cdot 1 + b\,J</code> for some <code class="language-math math-inline">a, b \in R</code>.</em></li>
+<li><em>Such an <code class="language-math math-inline">M</code> satisfies <code class="language-math math-inline">M u = a\,u</code> for every <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u_1 + u_2 + u_3 = 0</code>.</em></li>
+<li><em>Any two such matrices commute, and each equals its transpose.</em></li>
+</ol>
+<p>So a mass operator on three generations that keeps the full permutation symmetry has one eigenvalue on the whole plane <code class="language-math math-inline">u_1 + u_2 + u_3 = 0</code>. It cannot separate two of the three masses. If the charged-lepton and the neutrino operator both keep the same <code class="language-math math-inline">S_3</code>, they are both scalar on that plane and leave the democratic vector <code class="language-math math-inline">(1,1,1)</code> an eigenvector, so they single out no relative rotation. Mixing needs the symmetry to be broken, and broken differently in the two sectors. This is why <a href="../../../../../en/quantum-observable-universe/#thm:bring-a4-seesaw-pmns-weinberg-lock">the seesaw and PMNS theorem</a> works with the residual symmetries of <code class="language-math math-inline">A_4</code> and a charged-lepton rotation instead of a common <code class="language-math math-inline">S_3</code>.</p>
+<blockquote>
+<p><strong>Scope.</strong> The statement is about <code class="language-math math-inline">S_3</code> permuting three generation coordinates. It assumes nothing about where the mass operators come from, and it does not say which breaking occurs.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/s3-symmetric-generation-operators.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/s3-symmetric-generation-operators.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:s3-symmetric-generation-operators</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Permutation-symmetric generation operators do not split the doublet</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-s3-symmetric-generation-operators</dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>generations</li><li>pmns</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go</dd>
+<dt>text</dt><dd>s3-symmetric-generation-operators.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

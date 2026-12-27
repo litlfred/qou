@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-weierstrass-point-orbits</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-weierstrass-point-orbits",
+  "kind": "proof",
+  "title": "Proof: The sixty points of Bring's curve fixed by a transposition, and their orbits",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_transposition_fixed_point_weierstrass_cubic",
+  "text": "bring-weierstrass-point-orbits-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-weierstrass-point-orbits</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-weierstrass-point-orbits">en/quantum-observable-universe/#prf:bring-weierstrass-point-orbits</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: The sixty points of Bring's curve fixed by a transposition, and their orbits.</strong> Newton's identities turn the three power sums into the coefficients of the cubic; the orbit sizes are then a count of permutations, and the last item is a pigeonhole argument.</p>
+<p><em>Item 1.</em> The hypothesis gives <code class="language-math math-inline">a + b + c = -2</code>, <code class="language-math math-inline">a^2 + b^2 + c^2 = -2</code> and <code class="language-math math-inline">a^3 + b^3 + c^3 = -2</code>. Hence <code class="language-math math-inline">2(ab + bc + ca) = (-2)^2 - (-2) = 6</code>. Newton's third identity gives <code class="language-math math-inline">6abc = e^3 - 3e\,p_2 + 2p_3</code> with <code class="language-math math-inline">e = p_2 = p_3 = -2</code>, which is <code class="language-math math-inline">-8 - 12 - 4 = -24</code>. Expanding <code class="language-math math-inline">6(t - a)(t - b)(t - c)</code> with these values gives the claim; the factor <code class="language-math math-inline">6</code> is kept so that nothing is divided (<code>bring_transposition_fixed_point_weierstrass_cubic</code>). The discriminant is <code class="language-math math-inline">18 \cdot 2 \cdot 3 \cdot 4 - 4 \cdot 2^3 \cdot 4 + 2^2 \cdot 3^2 - 4 \cdot 3^3 - 27 \cdot 4^2 = -200</code>.</p>
+<p><em>Item 2.</em> There are <code class="language-math math-inline">\binom{5}{2} = 10</code> pairs of positions for the repeated symbol and <code class="language-math math-inline">3! = 6</code> ways to place the others, so <code class="language-math math-inline">|W| = 60</code> and each pair has six points over it. A permutation fixing a tuple can only exchange the two equal entries, so stabilisers in <code class="language-math math-inline">S_5</code> have order <code class="language-math math-inline">2</code> and are generated by a transposition. The orbit of one tuple then has <code class="language-math math-inline">120/2 = 60</code> elements. A transposition is odd, so stabilisers in <code class="language-math math-inline">A_5</code> are trivial. For <code class="language-math math-inline">S_4</code>, fixing the last position, <code class="language-math math-inline">24</code> tuples have the repeated symbol in that position and form one free orbit; the other <code class="language-math math-inline">36</code> split by the symbol in the last position into three orbits of <code class="language-math math-inline">24/2 = 12</code>. Under <code class="language-math math-inline">S_3 \times S_2</code> the repeated pair lies in the triple of positions, in the pair, or across them. In the first two cases stabilisers have order <code class="language-math math-inline">2</code>, so orbits have size <code class="language-math math-inline">6</code>: the first case gives three orbits, one for each choice of the other symbol in the triple, and the second gives one orbit; the <code class="language-math math-inline">36</code> tuples of the third case split by the symbol that stands in the pair into three free orbits of size <code class="language-math math-inline">12</code>. A <code class="language-math math-inline">5</code>-cycle fixes no tuple. Lean checks all of these by finite enumeration.</p>
+<p><em>Item 3.</em> Sixty weights of at least <code class="language-math math-inline">1</code> already add up to at least <code class="language-math math-inline">60</code>. So the total <code class="language-math math-inline">60</code> forces each of them to be <code class="language-math math-inline">1</code> and <code class="language-math math-inline">w' = 0</code> (<code>z2_parity_gap_lower_bound_and_hurwitz_sixty_saturation</code>).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-weierstrass-point-orbits-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-weierstrass-point-orbits-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-weierstrass-point-orbits</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The sixty points of Bring's curve fixed by a transposition, and their orbits</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_transposition_fixed_point_weierstrass_cubic</dd>
+<dt>text</dt><dd>bring-weierstrass-point-orbits-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

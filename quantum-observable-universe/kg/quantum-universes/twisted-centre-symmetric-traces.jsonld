@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-centre-symmetric-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-centre-symmetric-traces",
+  "kind": "proposition",
+  "title": "Twisted invariants of A ⊗ N are the same as trace maps A → N",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule",
+    "papers/quantum-observable-universe/blocks/lem-higman-norm-map"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-centre-symmetric-traces"
+  ],
+  "cites": [
+    "references/nakayama1939",
+    "references/lorenz2011"
+  ],
+  "tags": [
+    "frobenius-form",
+    "nakayama-automorphism",
+    "trace",
+    "centre"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.twistedCenterTrace_bijective",
+  "text": "twisted-centre-symmetric-traces.md",
+  "provenance": "authored"
+}

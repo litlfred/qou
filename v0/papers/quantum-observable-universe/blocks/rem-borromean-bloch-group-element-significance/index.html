@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:borromean-bloch-group-element-significance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-borromean-bloch-group-element-significance",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-bloch-group-element-significance",
+  "kind": "remark",
+  "title": "Consequences of the Borromean Bloch-group element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element",
+  "text": "borromean-bloch-group-element-significance.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-borromean-bloch-group-element-significance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:borromean-bloch-group-element-significance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-borromean-bloch-group-element-significance</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:borromean-bloch-group-element-significance">en/quantum-observable-universe/#rem:borromean-bloch-group-element-significance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.11.108</span> <strong>Consequences of the Borromean Bloch-group element.</strong> Four candidate routes are open for deriving <code class="language-math math-inline">h^4 = -3/4</code>
+categorically:</p>
+<ol>
+<li><strong>Direct Borromean Markov trace</strong> — already done</li>
+<li><strong>Pachner-Pentagon state-sum</strong> —
+<a href="../../../../../en/quantum-observable-universe/#conj:pachner-pentagon-borromean">Pachner <code class="language-math math-inline">2</code>–<code class="language-math math-inline">3</code> move = Pentagon identity at Borromean ideal-tetrahedron decomposition</a></li>
+<li><strong>K-theoretic / Bloch group regulator</strong> (this conjecture)</li>
+<li><strong>DIM-master Pentagon</strong> — research-grade</li>
+</ol>
+<p>Closing this conjecture ties <code class="language-math math-inline">h^4</code> to the K-theoretic structure of <code class="language-math math-inline">K_3(\mathbb{C})</code>
+— the deepest connection to motivic / arithmetic structure.  It
+also closes the loop:</p>
+<ul>
+<li><code class="language-math math-inline">r_2</code> at order <code class="language-math math-inline">h^0</code> = <code class="language-math math-inline">8G</code> (the bare hyperbolic volume = production
+<code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)</code> in the canonical formalism),</li>
+<li><code class="language-math math-inline">r_2^{(2)}</code> at order <code class="language-math math-inline">h^4</code> = <code class="language-math math-inline">-6G</code> (the Markov-trace coefficient),</li>
+<li><code class="language-math math-inline">r_2^{(k)}</code> at higher orders — the full Markov-trace closed form.</li>
+</ul>
+<p><strong>Structural invariants</strong></p>
+<ul>
+<li><strong>GB filtration level</strong>: N/A — the Bloch group lives at the
+decategorified level (image of <code class="language-math math-inline">K_3(\mathbb{C})</code> in <code class="language-math math-inline">\mathbb{R}</code>);
+no Coxeter length attaches naturally.</li>
+<li><strong>Jet order</strong>: <code class="language-math math-inline">h^4</code> (the main claim is at the next-order
+regulator level beyond the <code class="language-math math-inline">h^0</code> volume).</li>
+<li><strong>Bar-symmetry status</strong>: bar-symmetric.  The Beilinson regulator
+<code class="language-math math-inline">r_2[z] = \mathrm{Im}\,\mathrm{Li}_2(z) + \ldots</code> is bar-symmetric
+under <code class="language-math math-inline">q \mapsto q^{-1}</code> because <code class="language-math math-inline">\mathrm{Li}_2^q</code> is bar-symmetric
+(per <a href="../../../../../en/quantum-observable-universe/#def:bar-involution">the bar involution</a>, Table 2 — Rogers
+q-dilog is bar-symmetric, Faddeev's <code class="language-math math-inline">\Phi_q</code> alone is bar-anti-
+symmetric).</li>
+</ul>
+<p><strong>A topological fact about the Borromean rings (literature).</strong> The Borromean rings are a universal link: every closed orientable <code class="language-math math-inline">3</code>-manifold arises as a cover of <code class="language-math math-inline">\mathbf{S}^3</code> branched along them, a result of Hilden, Lozano and Montesinos recorded in the section on covers and branched covers of <span class="cite" data-keys="kegel2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kegel2024/">Kegel et al.</a>]</span>, where it is used to bound the degrees of such covers by topological volume. Universality is a statement about branched covers of <code class="language-math math-inline">\mathbf{S}^3</code> along <code class="language-math math-inline">\mathcal{B}_3</code>; it says nothing about the class <code class="language-math math-inline">[\mathcal{B}_3]</code> in <code class="language-math math-inline">K_3(\mathbb{C})</code> or about the regulator value above, and no step of this conjecture uses it.</p>
+<p><strong>Open questions</strong></p>
+<ol>
+<li><strong>Compute prototype</strong>: at <code class="language-math math-inline">q = q_0</code>, numerically evaluate both
+sides of the conjectural identity
+<code class="language-math math-inline">r_2^{(2)}[\mathcal{B}_3] = -6G</code>.  The left side requires
+extending the Bloch-Wigner regulator to order <code class="language-math math-inline">h^2</code> via the
+<code class="language-math math-inline">\Phi_q</code> formal expansion; the right side is already in
+<a href="../../../../../en/quantum-observable-universe/#prop:borromean-markov-trace-closed-form">the Borromean Markov-trace closed form</a>.</li>
+<li>With the existence of the extended Bloch class <code class="language-math math-inline">\widehat{\beta}(M_{\mathcal{B}_3}) \in \widehat{\mathcal{B}}(\mathbb{C})</code> and its leading regulator evaluation <code class="language-math math-inline">r_2[\mathcal{B}_3] = 8G</code> established by Walter D. Neumann <span class="cite" data-keys="neumann2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>, §1, §14]</span> for the complete finite-volume hyperbolic Borromean complement, closing the conjecture reduces solely to proving the next-order regulator identity <code class="language-math math-inline">r_2^{(2)}[\mathcal{B}_3] = -6G</code> and its identification with the <code class="language-math math-inline">h^4</code> Markov-trace coefficient <code class="language-math math-inline">-3/4</code>.</li>
+<li><strong>Cross-validation.</strong> The Pachner–Pentagon state-sum
+and the K-theoretic regulator should both give <code class="language-math math-inline">h^4 = -3/4</code> —
+a triple cross-validation of the topological coefficient.</li>
+</ol>
+<p><strong>Cross-references</strong></p>
+<ul>
+<li>The sibling pentagon-validation conjecture:
+<a href="../../../../../en/quantum-observable-universe/#conj:pachner-pentagon-borromean">Pachner <code class="language-math math-inline">2</code>–<code class="language-math math-inline">3</code> move = Pentagon identity at Borromean ideal-tetrahedron decomposition</a></li>
+<li>The quantum Bloch group:
+<a href="../../../../../en/quantum-observable-universe/#def:quantum-bloch-group">Quantum Bloch group and the pentagon identity</a></li>
+<li>The motivic-period framing:
+<a href="../../../../../en/quantum-observable-universe/#rem:vol-as-motivic-period"><code class="language-math math-inline">\mathrm{Vol}(K)</code> as a motivic period: the Bloch--Wigner regulator reading of <code class="language-math math-inline">\tau_{\mathrm{arch}}</code></a></li>
+<li>The volume = regulator identity:
+<a href="../../../../../en/quantum-observable-universe/#prop:vol-through-tau"><code class="language-math math-inline">\mathrm{Vol}(K)</code> factors strictly through the fibre functor <code class="language-math math-inline">\tau</code></a>,
+<a href="../../../../../en/quantum-observable-universe/#conj:binding-scale-catalan">Binding energy scale <code class="language-math math-inline">\alpha = m_e \times 8G</code></a></li>
+<li>The archimedean dilog limit:
+<a href="../../../../../en/quantum-observable-universe/#thm:dilogarithm-archimedean-limit"><code class="language-math math-inline">(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)</code></a></li>
+<li>The Kashaev–Murakami–Murakami volume conjecture (upstream):
+<a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a></li>
+</ul>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-bloch-group-element-significance.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-bloch-group-element-significance.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:borromean-bloch-group-element-significance</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Consequences of the Borromean Bloch-group element</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element</dd>
+<dt>text</dt><dd>borromean-bloch-group-element-significance.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

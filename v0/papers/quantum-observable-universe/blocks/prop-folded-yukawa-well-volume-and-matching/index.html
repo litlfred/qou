@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:folded-yukawa-well-volume-and-matching</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-folded-yukawa-well-volume-and-matching",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:folded-yukawa-well-volume-and-matching",
+  "kind": "proposition",
+  "title": "The folded Yukawa profile is continuously differentiable and keeps the volume of the ball",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-folded-yukawa-well-volume-and-matching"
+  ],
+  "cites": [
+    "references/strutinsky1967"
+  ],
+  "tags": [
+    "nuclear",
+    "shell-model",
+    "yukawa-folding",
+    "strutinsky"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell.foldedYukawa_volume_integral_exact",
+  "text": "folded-yukawa-well-volume-and-matching.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-folded-yukawa-well-volume-and-matching/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:folded-yukawa-well-volume-and-matching</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-folded-yukawa-well-volume-and-matching</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:folded-yukawa-well-volume-and-matching">en/quantum-observable-universe/#prop:folded-yukawa-well-volume-and-matching</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition III.2.44</span> <strong>The folded Yukawa profile is continuously differentiable and keeps the volume of the ball.</strong> <em>Fold a uniform ball of radius <code class="language-math math-inline">\rho</code> with a Yukawa kernel of range <code class="language-math math-inline">a</code>, normalised to total weight one. Put <code class="language-math math-inline">x = \rho/a</code> and <code class="language-math math-inline">u = r/a</code>, and let <code class="language-math math-inline">f(u)</code> be the resulting profile. It satisfies</em></p>
+<pre><code class="language-math math-display">  2u f(u) = 2u - (1 + x)e^{-x}(e^u - e^{-u}) \quad (u \leq x), \qquad
+  2u f(u) = \bigl((x - 1)e^x + (x + 1)e^{-x}\bigr)e^{-u} \quad (u \geq x).</code></pre>
+<ol>
+<li><em>At <code class="language-math math-inline">u = x</code> the two expressions agree, and so do their first derivatives. With <code class="language-math math-inline">L = \frac{d^2}{du^2} - 1</code>, the value of <code class="language-math math-inline">L(2uf)</code> jumps by <code class="language-math math-inline">2x</code> from inside to outside.</em></li>
+<li><em><code class="language-math math-inline">3\int_0^\infty 2u^2 f(u)\,du = 2x^3</code>, the value for the unfolded ball.</em></li>
+<li><em>If <code class="language-math math-inline">x > 0</code>, then <code class="language-math math-inline">0 &#x3C; f(0) &#x3C; 1</code>, where <code class="language-math math-inline">f(0) = 1 - (1 + x)e^{-x}</code>.</em></li>
+<li><em>The mean square radius is <code class="language-math math-inline">\frac35\rho^2 + 6a^2</code>. The excess over the ball is four times smaller for range <code class="language-math math-inline">a/2</code> than for range <code class="language-math math-inline">a</code>.</em></li>
+</ol>
+<p>This is the profile of the well in <a href="../../../../../en/quantum-observable-universe/#conj:folded-yukawa-shell-term">the shell-term conjecture</a>. Folding makes its surface diffuse and leaves the volume of <code class="language-math math-inline">f</code> unchanged. If the depth of the well is prescribed at the centre, the well is <code class="language-math math-inline">f/f(0)</code>, and its volume is larger than that of the ball by the factor <code class="language-math math-inline">1/f(0)</code>, which tends to <code class="language-math math-inline">1</code> for large <code class="language-math math-inline">x</code> by item 3. Item 4 measures what the choice of a pair of strands, with range <code class="language-math math-inline">\bar\lambda_\pi/2</code>, does compared with one strand, with range <code class="language-math math-inline">\bar\lambda_\pi</code>.</p>
+<p><em>The smoothing.</em> The same conjecture subtracts a Strutinsky average <span class="cite" data-keys="strutinsky1967">[<a href="../../../../../en/folio-assistant-core/bibliography/references/strutinsky1967/">Strutinsky 1967</a>]</span>. A standard choice, used in the computation for the conjecture, averages with the weight <code class="language-math math-inline">\pi^{-1/2}e^{-u^2}</code> times the polynomial <code class="language-math math-inline">\frac{15}{8} - \frac52u^2 + \frac12u^4</code>. It integrates <code class="language-math math-inline">1</code> to <code class="language-math math-inline">1</code> and <code class="language-math math-inline">u^2</code> and <code class="language-math math-inline">u^4</code> to <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">u^6</code> to <code class="language-math math-inline">\frac{15}{8}</code>. It therefore leaves every polynomial level density of degree at most five unchanged, and not every one of degree six (<code>strutinsky_laguerre2_moment_exactness_and_sharpness</code>).</p>
+<blockquote>
+<p><strong>Scope.</strong> The proposition concerns the shape of the well only. The Yukawa range, the depth and the single shared well are premises of the conjecture, and so is the spin–orbit coupling <code class="language-math math-inline">C = -(q - 1)</code>, which for <code class="language-math math-inline">q > 1</code> is negative and grows in size with <code class="language-math math-inline">q</code>. If the shell energy <code class="language-math math-inline">\delta B</code> is added to a placement energy that already contains it, it is counted twice, which is why the conjecture uses radial placement.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/folded-yukawa-well-volume-and-matching.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/folded-yukawa-well-volume-and-matching.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:folded-yukawa-well-volume-and-matching</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The folded Yukawa profile is continuously differentiable and keeps the volume of the ball</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-folded-yukawa-well-volume-and-matching</dd>
+<dt>cites</dt><dd>references/strutinsky1967</dd>
+<dt>tags</dt><dd><ul><li>nuclear</li><li>shell-model</li><li>yukawa-folding</li><li>strutinsky</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell.foldedYukawa_volume_integral_exact</dd>
+<dt>text</dt><dd>folded-yukawa-well-volume-and-matching.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

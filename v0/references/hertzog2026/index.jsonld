@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/hertzog2026",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "The anomalous magnetic moment of the muon: status and perspectives",
+  "dcterms:creator": [
+    "Hertzog, David W.",
+    "Hoferichter, Martin"
+  ],
+  "dcterms:issued": "2026",
+  "dcterms:isPartOf": "Annual Review of Nuclear and Particle Science",
+  "bibo:volume": "76",
+  "bibo:pages": "1-27",
+  "bibo:doi": "10.1146/annurev-nucl-102422-040841",
+  "dcterms:identifier": "https://arxiv.org/abs/2512.16980"
+}

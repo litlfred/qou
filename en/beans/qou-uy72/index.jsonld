@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uy72",
+  "dcterms:title": "The noncrossing diagrams are a basis of the maps between strands, over every commutative ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-26T17:29:45Z",
+  "dcterms:modified": "2026-12-26T18:08:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xp08/",
+    "dcterms:identifier": "qou-xp08",
+    "dcterms:title": "Bridge A: derive the braiding from the action (P1 to P3)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uy72--noncrossing-diagrams-basis-of-strand-maps.md"
+  },
+  "dcterms:description": "Issue #20099, branch claude/planar-any-basis, stacked on claude/bridge-a-any-ring (qou-r2xc). Paper: thm:maps-between-strands-basis. Lean of the theorem compiles (MathlibExt/QuantumSL2/ArcDiagrams, PlanarOverRing, StrandBasis). Example (Temperley-Lieb category), block, proof and author note written; independent reading passed and recorded, all checks clean at 6787e15580. Open: the owner's card for the two PRs (qou-r2xc first, then this one).\n\n2026-12-26: PR #20209 open, checks pass, head 3479bdbae5a80e68b029ce8ea560a9800294ca67, labelled ready-to-merge. Owner card tap 22:14:05Z \"Open all, merge when checks pass\". Merge order #20196, #20209, #20249."
+}

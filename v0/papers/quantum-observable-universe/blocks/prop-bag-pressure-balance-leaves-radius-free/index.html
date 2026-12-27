@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bag-pressure-balance-leaves-radius-free</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bag-pressure-balance-leaves-radius-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bag-pressure-balance-leaves-radius-free",
+  "kind": "proposition",
+  "title": "The pressure balance of a bag leaves its radius free",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bag-pressure-balance-leaves-radius-free"
+  ],
+  "cites": [
+    "references/chodos-jaffe-johnson-thorn-weisskopf1974",
+    "references/degrand-jaffe-johnson-kiskis1975",
+    "references/bernotas-simonis2012"
+  ],
+  "tags": [
+    "eightfold-way",
+    "bag-model",
+    "charge-radius",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BagRadiusUndetermined.bag_radius_not_function",
+  "text": "bag-pressure-balance-leaves-radius-free.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-bag-pressure-balance-leaves-radius-free/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bag-pressure-balance-leaves-radius-free</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bag-pressure-balance-leaves-radius-free</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bag-pressure-balance-leaves-radius-free">en/quantum-observable-universe/#prop:bag-pressure-balance-leaves-radius-free</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.69</span> <strong>The pressure balance of a bag leaves its radius free.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring. A</em> balanced bag <em>is a tuple <code class="language-math math-inline">(M, r, x, Z, v)</code> in <code class="language-math math-inline">R</code> with</em></p>
+<pre><code class="language-math math-display">  M r \;=\; (3x - Z) + v\,r^4,
+  \qquad
+  3x - Z \;=\; 3\,v\,r^4 .</code></pre>
+<ol>
+<li><em>Every balanced bag satisfies <code class="language-math math-inline">3\,M r = 4\,(3x - Z)</code>.</em></li>
+</ol>
+<p><em>Suppose from now on that <code class="language-math math-inline">R</code> is a strictly linearly ordered commutative ring, and let <code class="language-math math-inline">(M, r, x, Z, v)</code> be a balanced bag.</em></p>
+<ol start="2">
+<li><em>Let <code class="language-math math-inline">Z = 0</code> and <code class="language-math math-inline">g \le 1</code>. If <code class="language-math math-inline">x > 1</code>, then <code class="language-math math-inline">M r \neq 4g</code>. If <code class="language-math math-inline">\rho \in R</code> satisfies <code class="language-math math-inline">\rho x > 1</code>, then <code class="language-math math-inline">M(\rho r) \neq 4g</code>.</em></li>
+<li><em>For every <code class="language-math math-inline">g \in R</code>, <code class="language-math math-inline">M r = 4g</code> if and only if <code class="language-math math-inline">Z = 3x - 3g</code>.</em></li>
+<li><em>No function <code class="language-math math-inline">\varphi \colon R \times R \to R</code> satisfies <code class="language-math math-inline">r = \varphi(M, x)</code> for all balanced bags with <code class="language-math math-inline">r > 0</code>, <code class="language-math math-inline">v > 0</code> and <code class="language-math math-inline">Z \ge 0</code>.</em></li>
+<li><em>If <code class="language-math math-inline">M > 0</code>, then for every <code class="language-math math-inline">m \in R</code>, <code class="language-math math-inline">4\,m r \le 3</code> if and only if <code class="language-math math-inline">16\,m\,(3x - Z) \le 9M</code>.</em></li>
+</ol>
+<p><strong>The bag model.</strong> The two equations come from the bag model of a nucleon and enter as hypotheses <span class="cite" data-keys="chodos-jaffe-johnson-thorn-weisskopf1974 degrand-jaffe-johnson-kiskis1975">[<a href="../../../../../en/folio-assistant-core/bibliography/references/chodos-jaffe-johnson-thorn-weisskopf1974/">Chodos et al. 1974</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/degrand-jaffe-johnson-kiskis1975/">DeGrand et al. 1975</a>]</span>. Three massless quarks move freely inside a sphere of radius <code class="language-math math-inline">r</code>. In units <code class="language-math math-inline">\hbar = c = 1</code> each contributes the energy <code class="language-math math-inline">x/r</code>, where <code class="language-math math-inline">x</code> is the lowest cavity mode, and the surrounding vacuum presses on the sphere and adds an energy <code class="language-math math-inline">v\,r^3</code> proportional to its volume. All other energies that scale as <code class="language-math math-inline">1/r</code>, such as the zero-point energy, are collected in <code class="language-math math-inline">-Z/r</code>. The first equation is the total energy times <code class="language-math math-inline">r</code>. The second says that this energy is stationary in <code class="language-math math-inline">r</code>.</p>
+<p><strong>What this leaves open.</strong> The lowest mode <code class="language-math math-inline">x_0</code> is the root of <code class="language-math math-inline">\tan x = x/(1 - x)</code> in <code class="language-math math-inline">(\tfrac{\pi}{2}, \pi)</code>, and <code class="language-math math-inline">x_0 > 1</code>. A bag without offset therefore has <code class="language-math math-inline">M r = 4x_0</code>, and item 2 excludes every radius <code class="language-math math-inline">4g/M</code> with <code class="language-math math-inline">g \le 1</code>. With an offset, items 3 and 4 say that choosing the radius and choosing <code class="language-math math-inline">Z</code> are the same choice, and that the mass and the mode do not make it. Knowing the pressure would make it as well, since the two equations also give <code class="language-math math-inline">M = 4\,v\,r^3</code> for <code class="language-math math-inline">r \neq 0</code>; the pressure is not derived here either. The offset is not derived here; its zero-point part is treated as a fitted parameter in <span class="cite" data-keys="bernotas-simonis2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bernotas-simonis2012/">Bernotas and Šimonis 2012</a>]</span>. Item 5 treats a close packing of bags whose centres are <code class="language-math math-inline">\tfrac32</code> units apart, where the unit is the reduced Compton length <code class="language-math math-inline">1/m</code> of a particle of mass <code class="language-math math-inline">m</code>: the bags do not overlap exactly when <code class="language-math math-inline">Z</code> is large enough. This bounds the missing number and does not fix it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bag-pressure-balance-leaves-radius-free.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bag-pressure-balance-leaves-radius-free.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bag-pressure-balance-leaves-radius-free</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The pressure balance of a bag leaves its radius free</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bag-pressure-balance-leaves-radius-free</dd>
+<dt>cites</dt><dd><ul><li>references/chodos-jaffe-johnson-thorn-weisskopf1974</li><li>references/degrand-jaffe-johnson-kiskis1975</li><li>references/bernotas-simonis2012</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>bag-model</li><li>charge-radius</li><li>exclusion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BagRadiusUndetermined.bag_radius_not_function</dd>
+<dt>text</dt><dd>bag-pressure-balance-leaves-radius-free.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

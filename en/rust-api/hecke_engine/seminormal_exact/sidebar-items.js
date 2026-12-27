@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ExactBlock"],"fn":["chi_q_atomic_exact","chi_word_exact","ratio","seminormal_blocks_exact"]};

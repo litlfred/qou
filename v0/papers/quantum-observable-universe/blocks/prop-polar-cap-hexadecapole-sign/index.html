@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:polar-cap-hexadecapole-sign</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-polar-cap-hexadecapole-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:polar-cap-hexadecapole-sign",
+  "kind": "proposition",
+  "title": "The hexadecapole moment of a double polar cap changes sign at $\\cos^2\\theta = 3/7$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-polar-cap-hexadecapole-sign"
+  ],
+  "tags": [
+    "deformation",
+    "hexadecapole",
+    "legendre-polynomial"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha.kramers_polar_cap_p4_sign_transition",
+  "text": "polar-cap-hexadecapole-sign.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-polar-cap-hexadecapole-sign/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:polar-cap-hexadecapole-sign</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-polar-cap-hexadecapole-sign</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:polar-cap-hexadecapole-sign">en/quantum-observable-universe/#prop:polar-cap-hexadecapole-sign</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The hexadecapole moment of a double polar cap changes sign at <code class="language-math math-inline">\cos^2\theta = 3/7</code>.</strong> <em>Let <code class="language-math math-inline">K</code> be an ordered field and let <code class="language-math math-inline">P_4(x) = \tfrac18(35x^4 - 30x^2 + 3)</code> be the fourth Legendre polynomial. Let <code class="language-math math-inline">F(x) = \tfrac18(7x^5 - 10x^3 + 3x)</code>, which has derivative <code class="language-math math-inline">P_4</code>. For <code class="language-math math-inline">a \in K</code>,</em></p>
+<pre><code class="language-math math-display">  F(1) - F(a) = \tfrac18\,a\,(1 - a^2)\,(7a^2 - 3).</code></pre>
+<p><em>So for <code class="language-math math-inline">0 &#x3C; a &#x3C; 1</code> the difference is positive if <code class="language-math math-inline">7a^2 > 3</code> and negative if <code class="language-math math-inline">7a^2 &#x3C; 3</code>.</em></p>
+<p>Over the real numbers the left side is <code class="language-math math-inline">\int_a^1 P_4(x)\,dx</code>. With <code class="language-math math-inline">x = \cos\theta</code>, it is <code class="language-math math-inline">1/(4\pi)</code> times the integral of <code class="language-math math-inline">P_4</code> over the solid angle <code class="language-math math-inline">|\cos\theta| \ge a</code>, that is, over two opposite polar caps. When nucleons fill the orbits of a prolate nucleus from the poles towards the equator, their density is concentrated on such caps in a simple picture, and the result says that the hexadecapole moment is positive while the caps are small and negative once they reach beyond the angle with <code class="language-math math-inline">\cos^2\theta = 3/7</code>. It vanishes again when the caps cover the whole sphere. The quadrupole moment behaves differently: <code class="language-math math-inline">\int_a^1 P_2(x)\,dx = \tfrac12 a(1 - a^2)</code> is positive for all <code class="language-math math-inline">0 &#x3C; a &#x3C; 1</code>. The filling of caps is a picture and not a result about a shell model.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/polar-cap-hexadecapole-sign.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/polar-cap-hexadecapole-sign.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:polar-cap-hexadecapole-sign</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The hexadecapole moment of a double polar cap changes sign at $\cos^2\theta = 3/7$</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-polar-cap-hexadecapole-sign</dd>
+<dt>tags</dt><dd><ul><li>deformation</li><li>hexadecapole</li><li>legendre-polynomial</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha.kramers_polar_cap_p4_sign_transition</dd>
+<dt>text</dt><dd>polar-cap-hexadecapole-sign.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

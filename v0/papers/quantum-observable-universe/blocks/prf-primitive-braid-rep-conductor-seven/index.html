@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:primitive-braid-rep-conductor-seven</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-primitive-braid-rep-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:primitive-braid-rep-conductor-seven",
+  "kind": "proof",
+  "title": "Proof: a primitive non-self-dual three-dimensional braid representation has conductor seven",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
+  ],
+  "cites": [
+    "references/blichfeldt1917",
+    "references/schur1911",
+    "references/atlas1985"
+  ],
+  "text": "primitive-braid-rep-conductor-seven-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-primitive-braid-rep-conductor-seven/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:primitive-braid-rep-conductor-seven</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-primitive-braid-rep-conductor-seven</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:primitive-braid-rep-conductor-seven">en/quantum-observable-universe/#prf:primitive-braid-rep-conductor-seven</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: a primitive non-self-dual three-dimensional braid representation has conductor seven.</strong> The conductor controls the size of the image. Small conductor makes the triangle group finite and
+the image at most <code class="language-math math-inline">60</code> elements, which leaves only the self-dual icosahedral case. Large conductor
+needs an element of order at least <code class="language-math math-inline">6</code>, and of the primitive groups only <code class="language-math math-inline">\mathrm{PSL}(2,7)</code> has
+one, of order <code class="language-math math-inline">7</code>.</p>
+<p><em>Generators.</em> With <code class="language-math math-inline">x = \sigma_1\sigma_2\sigma_1</code> and <code class="language-math math-inline">y = (\sigma_1\sigma_2)^{-1}</code> one has
+<code class="language-math math-inline">x^2 = \Delta^2</code> and <code class="language-math math-inline">y^3 = \Delta^{-2}</code>, both central, and, by the braid relation,
+<code class="language-math math-inline">xy = \sigma_2\sigma_1\sigma_2 \cdot \sigma_2^{-1}\sigma_1^{-1} = \sigma_2</code>. Since <code class="language-math math-inline">\rho</code> is
+irreducible, Schur's lemma makes <code class="language-math math-inline">\rho(\Delta^2)</code> a scalar, so in <code class="language-math math-inline">G</code> the images satisfy
+<code class="language-math math-inline">x^2 = y^3 = 1</code>, and <code class="language-math math-inline">xy</code>, conjugate to <code class="language-math math-inline">\sigma_1</code>, has order <code class="language-math math-inline">N</code>. As <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> generate <code class="language-math math-inline">B_3</code>,
+their images generate <code class="language-math math-inline">G</code>.</p>
+<p><em>Small conductor.</em> If <code class="language-math math-inline">N \le 5</code>, every element of a group generated by <code class="language-math math-inline">x, y</code> with
+<code class="language-math math-inline">x^2 = y^3 = (xy)^N = 1</code> is one of <code class="language-math math-inline">6, 12, 24</code> or <code class="language-math math-inline">60</code> explicit words. This holds in every group, by
+a Knuth--Bendix rewriting certificate for <code class="language-math math-inline">\langle x, y \mid x^2, y^3, (xy)^N\rangle</code>, so
+<code class="language-math math-inline">|G| \le 60</code>. Of Blichfeldt's groups only <code class="language-math math-inline">A_5</code> (order <code class="language-math math-inline">60</code>) and the Hessian group of order <code class="language-math math-inline">36</code> are
+that small, and the Hessian groups are excluded below. So <code class="language-math math-inline">G = A_5</code>. By the cited input, the
+projective representation <code class="language-math math-inline">B_3 \to A_5 \subset \mathrm{PGL}_3</code> comes from a linear representation
+<code class="language-math math-inline">\rho_0</code> of <code class="language-math math-inline">A_5</code> with real character, so <code class="language-math math-inline">\rho_0^{*} \cong \rho_0</code>. The input is classical:
+the Schur multiplier of <code class="language-math math-inline">A_5</code> is <code class="language-math math-inline">\mathbb{Z}/2</code> <span class="cite" data-keys="schur1911">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schur1911/">Schur 1911</a>]</span>, so every projective
+representation lifts to a linear one of the double cover <code class="language-math math-inline">2.A_5 \cong \mathrm{SL}(2,5)</code>; the
+irreducible representations of <code class="language-math math-inline">2.A_5</code> that are not trivial on the centre have dimensions <code class="language-math math-inline">2, 2, 4,
+6</code>, so a three-dimensional one factors through <code class="language-math math-inline">A_5</code>, and the two three-dimensional characters of
+<code class="language-math math-inline">A_5</code> take values in <code class="language-math math-inline">\mathbb{Q}(\sqrt{5}) \subset \mathbb{R}</code> <span class="cite" data-keys="atlas1985">[<a href="../../../../../en/folio-assistant-core/bibliography/references/atlas1985/">Conway et al. 1985</a>]</span>. Two linear representations of
+<code class="language-math math-inline">B_3</code> with the same projectivisation differ by a character: <code class="language-math math-inline">\rho = \lambda \otimes \rho_0</code>. Then
+<code class="language-math math-inline">\rho^{*} \cong \lambda^{-1} \otimes \rho_0 \cong \rho \otimes \lambda^{-2}</code>, and <code class="language-math math-inline">\rho</code> is
+projectively self-dual, against the hypothesis.</p>
+<p><em>Large conductor.</em> So <code class="language-math math-inline">N \ge 6</code>, and <code class="language-math math-inline">G</code> contains an element of order <code class="language-math math-inline">N \ge 6</code>.
+<code class="language-math math-inline">A_6</code> has element orders at most <code class="language-math math-inline">5</code>, checked over its <code class="language-math math-inline">360</code> elements, and <code class="language-math math-inline">A_5 \subset A_6</code> inherits
+this. A Hessian group <code class="language-math math-inline">(\mathbb{Z}/3)^2 \rtimes H</code> maps onto <code class="language-math math-inline">H</code>, which would then be generated by an
+element of order dividing <code class="language-math math-inline">2</code> and one of order dividing <code class="language-math math-inline">3</code>. In <code class="language-math math-inline">\mathbb{Z}/4</code> such elements lie in
+<code class="language-math math-inline">\{0, 2\}</code> and <code class="language-math math-inline">\{0\}</code>; in <code class="language-math math-inline">Q_8</code> and in <code class="language-math math-inline">\mathrm{SL}(2,3)</code> the only involution is the central <code class="language-math math-inline">-1</code>,
+so the two elements commute, while <code class="language-math math-inline">H</code> is not abelian. That leaves <code class="language-math math-inline">G = \mathrm{PSL}(2,7)</code>. Its
+elements, read in <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{Z}/7)</code> up to sign, satisfy <code class="language-math math-inline">g^3 = \pm 1</code>, <code class="language-math math-inline">g^4 = \pm 1</code> or
+<code class="language-math math-inline">g^7 = \pm 1</code>, so <code class="language-math math-inline">N</code> divides <code class="language-math math-inline">3</code>, <code class="language-math math-inline">4</code> or <code class="language-math math-inline">7</code>; with <code class="language-math math-inline">N \ge 6</code> this forces <code class="language-math math-inline">N = 7</code>.</p>
+<p>Blichfeldt's list and the linearity and reality of the projective representations of <code class="language-math math-inline">A_5</code> are cited,
+not formalised. The finite-group steps are checked in Lean and collected in
+<code>PrimitiveBraidRepConductorSeven.primitive_conductor_seven_steps</code>: the spherical bounds
+(<code>T2.card_le</code> to <code>T5.card_le</code>), the Hessian exclusions (<code>zmod4_two_three</code>,
+<code>q8_not_two_three_generated</code>, <code>sl23_unique_involution</code>), the <code class="language-math math-inline">A_6</code> facts (<code>a6_orders_le_five</code>,
+<code>a6_not_two_three_generated</code>), the orders in <code class="language-math math-inline">\mathrm{PSL}(2,7)</code> (<code>psl27_projective_orders</code>, by
+kernel decision over <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{Z}/7)</code>) and the final arithmetic (<code>level_eq_seven</code>).
+The monomial witness of the scope note is <code>MathlibExt.MonomialBraidWitness</code>, with its commutant
+scalar (<code>imprimitive_commutant_scalar</code>) and its failure of projective self-duality
+(<code>imprimitive_not_self_dual</code>).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/primitive-braid-rep-conductor-seven-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:primitive-braid-rep-conductor-seven</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: a primitive non-self-dual three-dimensional braid representation has conductor seven</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven</dd>
+<dt>cites</dt><dd><ul><li>references/blichfeldt1917</li><li>references/schur1911</li><li>references/atlas1985</li></ul></dd>
+<dt>text</dt><dd>primitive-braid-rep-conductor-seven-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

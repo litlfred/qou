@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fivetwo-constants-from-index</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-constants-from-index",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fivetwo-constants-from-index",
+  "kind": "proposition",
+  "title": "The $5_2$ Stokes constants 4 and 3 from the tetrahedron index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fivetwo-constants-from-index"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/garoufalidis-hodgson-rubinstein-segerman2015"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "stokes",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoIndex.stokes52_matches_S0px52",
+  "text": "fivetwo-constants-from-index.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-constants-from-index/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fivetwo-constants-from-index</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-constants-from-index</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-constants-from-index">en/quantum-observable-universe/#prop:fivetwo-constants-from-index</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition B.39</span> <strong>The <code class="language-math math-inline">5_2</code> Stokes constants 4 and 3 from the tetrahedron index.</strong> <em>Let <code class="language-math math-inline">I(m,e)</code> be the <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedron-index-triality">tetrahedron index</a>, with <code class="language-math math-inline">q = t^2</code>. For <code class="language-math math-inline">m, e \in \mathbb{Z}</code> let</em></p>
+<pre><code class="language-math math-display">  J(m,e) = \sum_{a,b \in \mathbb{Z}} (-1)^{b+m}\,t^{-b}\,I(b-m,\,e-a)\,I(b,\,2a-e-b)\,I(b+m,\,-a),
+  \qquad N_{m,s} = \sum_{e \in \mathbb{Z}} t^{se} J(m,e) .</code></pre>
+<p><em>(a) For <code class="language-math math-inline">|m| \le 2</code> and <code class="language-math math-inline">|s| \le 2</code> each power of <code class="language-math math-inline">t</code> receives finitely many non-zero terms in these sums, and <code class="language-math math-inline">N_{m,s}</code> has no term below <code class="language-math math-inline">t^{-15}</code>.</em></p>
+<p><em>(b) Expand the following rational functions in powers of <code class="language-math math-inline">q</code>:</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  R_{12} &#x26;= \frac{2 - 2q - 2q^2 + q^3}{(1-q)^2(1+q)}, &#x26;
+  L_{31} &#x26;= \frac{-1 + q - q^3}{(1-q)^2(1+q)}, \\
+  R_{22} &#x26;= \frac{-1 + 2q - q^2 + 2q^3 - q^4 + q^5}{(1-q)(1-q^3)}, &#x26;
+  L_{32} &#x26;= \frac{1 - 2q + 2q^2 - q^3 + 3q^4 - q^5}{q\,(1-q)(1-q^3)}, \\
+  R_{32} &#x26;= \frac{-q^4}{(1-q^2)(1-q^3)}, &#x26;
+  L_{33} &#x26;= \frac{-q}{(1-q^2)(1-q^3)} .
+\end{aligned}</code></pre>
+<p><em>Then the constant terms are</em></p>
+<pre><code class="language-math math-display">\begin{aligned}
+  [t^0]\bigl(N_{0,0}R_{12} - q^{-1}N_{1,1}R_{22} + q^{-4}N_{2,2}R_{32}\bigr) &#x26;= 4, \\
+  [t^0]\bigl(L_{31}N_{0,0} - q\,L_{32}N_{-1,1} + q^{4}L_{33}N_{-2,2}\bigr) &#x26;= -3 .
+\end{aligned}</code></pre>
+<p>These are the entries <code class="language-math math-inline">S^+(0)_{12} = 4</code> and <code class="language-math math-inline">S^+(0)_{31} = -3</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-stokes-unimodular"><code class="language-math math-inline">5_2</code> Stokes matrix</a>.</p>
+<p><code class="language-math math-inline">J(m,e)</code> is the index [@garoufalidis-hodgson-rubinstein-segerman2015] of a triangulation of the <code class="language-math math-inline">5_2</code> complement by three tetrahedra. By [@garoufalidis-gu-marino2023peacock] the Stokes matrix equals the matrix of index series up to explicit factors on the left and on the right. The six functions above are entries, at fugacity <code class="language-math math-inline">1</code>, of the two factors that solve the equations of the source. The powers <code class="language-math math-inline">q^{-1}</code>, <code class="language-math math-inline">q^{-4}</code>, <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{4}</code> in (b), and the signs of the middle terms, come from conjugating the index matrix by a diagonal matrix. This normalisation is an input, it is not the one printed in the source, and it is not proved here. It is not proved here that the two combinations in (b) equal <code class="language-math math-inline">S^+_{12}(q)</code> and <code class="language-math math-inline">S^+_{31}(q)</code> beyond the constant term. For the figure-eight knot the corresponding identity for <code class="language-math math-inline">S^+_{11}</code> is <a href="../../../../../en/quantum-observable-universe/#prop:figure-eight-index-stokes-entry">proved to all orders</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-constants-from-index.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-constants-from-index.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fivetwo-constants-from-index</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $5_2$ Stokes constants 4 and 3 from the tetrahedron index</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fivetwo-constants-from-index</dd>
+<dt>cites</dt><dd><ul><li>references/garoufalidis-gu-marino2023peacock</li><li>references/garoufalidis-hodgson-rubinstein-segerman2015</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tetrahedron-index</li><li>stokes</li><li>five-two</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.FiveTwoIndex.stokes52_matches_S0px52</dd>
+<dt>text</dt><dd>fivetwo-constants-from-index.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -73,8 +73,9 @@ resulting residual. Rows are ordered by mass number <code class="language-math m
 <p>Column legend: <strong>Magic feature</strong> is how the transition acts on the
 closed-shell counts <code class="language-math math-inline">\mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}</code> —
 creating, breaking, or leaving intact a closure. <strong>Residual</strong> is the
-shell-correction contribution: the fractional discrepancy between the
-leading-order transfer-matrix Q-value prediction and the observed
+fractional discrepancy <code class="language-math math-inline">(Q_{\mathrm{pred}} - Q_{\mathrm{exp}})/Q_{\mathrm{exp}}</code>
+between the full algorithm (bare chain, shell correction and weak vertex,
+at <code class="language-math math-inline">z = q^3/(q^2+1)</code> and <code class="language-math math-inline">q_0</code>) and the observed
 (AME 2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>) Q-value.</p>
 <table>
 <thead>
@@ -91,43 +92,43 @@ leading-order transfer-matrix Q-value prediction and the observed
 <td><code class="language-math math-inline">{}^{3}\mathrm{H}</code></td>
 <td align="center"><code class="language-math math-inline">3</code></td>
 <td>Mirror (superallowed)</td>
-<td>No sub-links</td>
-<td align="center"><strong>1%</strong></td>
+<td>Creates <code class="language-math math-inline">Z = 2</code>, breaks <code class="language-math math-inline">N = 2</code> (terms cancel)</td>
+<td align="center"><strong>+247%</strong></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{14}\mathrm{C}</code></td>
 <td align="center"><code class="language-math math-inline">14</code></td>
-<td>Shell-blocked</td>
+<td>Allowed GT (hindered)</td>
 <td>Breaks <code class="language-math math-inline">n = 8</code></td>
-<td align="center"><strong>17%</strong></td>
+<td align="center"><strong>−39%</strong></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{60}\mathrm{Co}</code></td>
 <td align="center"><code class="language-math math-inline">60</code></td>
 <td>Allowed GT</td>
 <td>Creates <code class="language-math math-inline">Z = 28</code></td>
-<td align="center"><strong>17%</strong></td>
+<td align="center"><strong>−94%</strong></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{90}\mathrm{Sr}</code></td>
 <td align="center"><code class="language-math math-inline">90</code></td>
-<td>Allowed GT</td>
+<td>Unique first-forbidden</td>
 <td>No magic broken</td>
-<td align="center"><strong>11%</strong></td>
+<td align="center"><strong>−98%</strong></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{137}\mathrm{Cs}</code></td>
 <td align="center"><code class="language-math math-inline">137</code></td>
-<td>Allowed GT</td>
-<td>Daughter near <code class="language-math math-inline">n = 82</code></td>
-<td align="center"><strong>9%</strong></td>
+<td>Unique first-forbidden (main branch)</td>
+<td>Breaks <code class="language-math math-inline">N = 82</code></td>
+<td align="center"><strong>−92%</strong></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^{210}\mathrm{Bi}</code></td>
 <td align="center"><code class="language-math math-inline">210</code></td>
-<td>Allowed GT</td>
+<td>First-forbidden</td>
 <td>Creates <code class="language-math math-inline">N = 126</code></td>
-<td align="center"><strong>16%</strong></td>
+<td align="center"><strong>−67%</strong></td>
 </tr>
 </tbody>
 </table>

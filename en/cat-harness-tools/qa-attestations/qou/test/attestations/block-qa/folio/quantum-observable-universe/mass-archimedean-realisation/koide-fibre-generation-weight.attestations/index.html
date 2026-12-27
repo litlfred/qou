@@ -235,6 +235,36 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:12:41.586Z&quot;,
       &quot;reviewed_sha&quot;: &quot;141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: the proof&#39;s opening &#39;We establish the five steps directly over the ground field&#39; became &#39;The five steps hold directly over the ground field&#39; (koide-fibre-generation-weight.md:13). Statement, the five proof steps and the Lean koide_fibre_generation_weight (lean/QOU/MassTheory/Backing/KoideFibreGenerationWeight.lean:76) are unchanged; the earlier pass (agent:independent-review-b2-2026-12-08, with its noted gap that the dimension weights enter the Lean as hypotheses) carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8e6dd84c8506&quot;,
+        &quot;ts&quot;: &quot;50da84be5289&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r5-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:23:57.083279Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Lean lean/QOU/MassTheory/Backing/KoideFibreGenerationWeight.lean koide_fibre_generation_weight (compiles, standard axioms) does not match the statement: (a) hidden hypotheses: IsUnit(12*f(E_i0i0)) (functional nonzero, 2,3 invertible) is not in the statement, and without f != 0 the statement is false (f=0 makes the balance trivial); the sector weights ws=c(n^3-2n), wm=c*2n are assumed (hws,hwm), not derived from the Schur-Weyl decomposition as the statement/step 3 says; matrix index type iota is unrelated to n. (b) claims not in Lean: &#39;identically at every q&#39; (no q in Lean), step 2 pivotal/Plancherel claims, step 4 E_std facts, step 5 q-deformed idempotent weights 4(q^4+q^2+1). (c) the closing paragraph puts a measured-value evaluation (m_tau/m_e ~ 3477.4423, 1.07%) in the statement block.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5583c835c3b6&quot;,
+        &quot;ts&quot;: &quot;2ce7cda410e0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix7-review-y1-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T16:41:03.875382Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c2b4f24805f5b3766d81b9d5c0246add51a725e6&quot;,
+      &quot;evidence&quot;: &quot;/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:3&quot;
     }
   ]
 }</pre></dd>

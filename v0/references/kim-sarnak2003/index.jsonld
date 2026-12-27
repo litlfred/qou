@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kim-sarnak2003",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Functoriality for the exterior square of GL4 and the symmetric fourth of GL2",
+  "dcterms:creator": [
+    "Kim, Henry H."
+  ],
+  "dcterms:issued": "2003",
+  "dcterms:isPartOf": "Journal of the American Mathematical Society",
+  "bibo:volume": "16",
+  "bibo:issue": "1",
+  "bibo:pages": "139-183",
+  "bibo:doi": "10.1090/S0894-0347-02-00410-1"
+}

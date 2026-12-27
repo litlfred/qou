@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:oq-su2-haar-bi-invariance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-haar-bi-invariance",
+  "kind": "proposition",
+  "title": "Invariance and uniqueness of the Haar functional of O_q(SU(2)), and its failure at roots of unity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-oq-su2-haar-bi-invariance"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "quantum-su2",
+    "haar-state",
+    "left-invariant-field",
+    "root-of-unity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.HaarCoproductInvariance.haarState_leftInvOp",
+  "text": "oq-su2-haar-bi-invariance.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:oq-su2-haar-bi-invariance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-oq-su2-haar-bi-invariance</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:oq-su2-haar-bi-invariance">en/quantum-observable-universe/#prop:oq-su2-haar-bi-invariance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.76</span> <strong>Invariance and uniqueness of the Haar functional of O_q(SU(2)), and its failure at roots of unity.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R^\times</code>, with <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, the torus automorphisms <code class="language-math math-inline">\theta_{u,v}</code> and the Haar functional <code class="language-math math-inline">h</code> as in <a href="../../../../../en/quantum-observable-universe/#prop:oq-su2-haar-functional">the Haar functional result</a>, coproduct <code class="language-math math-inline">\Delta</code> and counit <code class="language-math math-inline">\epsilon</code>. Put <code class="language-math math-inline">T = \theta_{q^{-1}, q}</code>. The fields <code class="language-math math-inline">X_+, X_-, X_0</code> are the linear maps with <code class="language-math math-inline">X(fg) = X(f)\,T(g) + f\,X(g)</code> and</em></p>
+<pre><code class="language-math math-display">  X_+(\alpha,\beta,\gamma,\delta) = (0,\alpha,0,\gamma), \qquad X_-(\alpha,\beta,\gamma,\delta) = (\beta,0,\delta,0), \qquad (1 - q^{-1})\,X_0 = \mathrm{id} - T .</code></pre>
+<p><em>Suppose <code class="language-math math-inline">q^n - 1</code> is a unit of <code class="language-math math-inline">R</code> for every <code class="language-math math-inline">n \ge 1</code>. Then:</em></p>
+<p><em>(i) <code class="language-math math-inline">h \circ X_+ = h \circ X_- = h \circ X_0 = 0</code>;</em></p>
+<p><em>(ii) <code class="language-math math-inline">(\mathrm{id} \otimes h)\Delta(x) = h(x)\,1 = (h \otimes \mathrm{id})\Delta(x)</code> for every <code class="language-math math-inline">x</code>;</em></p>
+<p><em>(iii) a linear functional <code class="language-math math-inline">g</code> with <code class="language-math math-inline">g \circ X_\pm = g \circ X_0 = 0</code>, or with <code class="language-math math-inline">(g \otimes \mathrm{id})\Delta(x) = g(x)\,1</code> for all <code class="language-math math-inline">x</code>, is <code class="language-math math-inline">g(1)\,h</code>.</em></p>
+<p><em>Suppose instead that <code class="language-math math-inline">R</code> is a domain, <code class="language-math math-inline">q^{2(N+1)} = 1</code> for some <code class="language-math math-inline">N \ge 0</code> and <code class="language-math math-inline">q^2 \ne 1</code>. Then:</em></p>
+<p><em>(iv) every linear functional <code class="language-math math-inline">g</code> with <code class="language-math math-inline">g(1) \ne 0</code> has some <code class="language-math math-inline">x</code> with <code class="language-math math-inline">g(X_+ x) \ne 0</code>, and it does not satisfy <code class="language-math math-inline">(g \otimes \mathrm{id})\Delta(x) = g(x)\,1</code> for all <code class="language-math math-inline">x</code>.</em></p>
+<p>Under this hypothesis on <code class="language-math math-inline">q</code> the numbers <code class="language-math math-inline">[k+1]_{q^2}</code> are units, so <code class="language-math math-inline">h</code> is defined. Over <code class="language-math math-inline">\mathbb{C}</code> with <code class="language-math math-inline">0 &#x3C; q &#x3C; 1</code>, (ii) and (iii) are Woronowicz's theorem <span class="cite" data-keys="woronowicz1987-twisted-su2">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1987-twisted-su2/">Calculus</a>]</span>, <span class="cite" data-keys="klimyk-schmudgen1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. The ring version locates the obstruction exactly: an invariant functional must satisfy a recursion on the powers of <code class="language-math math-inline">\beta\gamma</code> whose coefficients are the numbers <code class="language-math math-inline">[k+1]_{q^2}</code>, and at a root of unity one of them is zero. The cases <code class="language-math math-inline">q = \pm1</code> are outside both hypotheses. The three fields commute with left translation, <code class="language-math math-inline">(f \otimes \mathrm{id})\Delta \circ X = X \circ (f \otimes \mathrm{id})\Delta</code>, and carry the energy budgets of <a href="../../../../../en/quantum-observable-universe/#prop:haar-energy-budget-q-laplacian">the <code class="language-math math-inline">q</code>-Laplacian budget</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-bi-invariance.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-bi-invariance.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:oq-su2-haar-bi-invariance</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Invariance and uniqueness of the Haar functional of O_q(SU(2)), and its failure at roots of unity</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional</li><li>papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-oq-su2-haar-bi-invariance</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987-twisted-su2</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-su2</li><li>haar-state</li><li>left-invariant-field</li><li>root-of-unity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.HaarCoproductInvariance.haarState_leftInvOp</dd>
+<dt>text</dt><dd>oq-su2-haar-bi-invariance.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

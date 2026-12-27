@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:full-twist-two-row-isospin</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:full-twist-two-row-isospin",
+  "kind": "proposition",
+  "title": "Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-full-twist-two-row-isospin"
+  ],
+  "cites": [
+    "references/ram1997"
+  ],
+  "tags": [
+    "full-twist",
+    "isospin",
+    "jucys-murphy",
+    "two-row"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow",
+  "text": "full-twist-two-row-isospin.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:full-twist-two-row-isospin</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:full-twist-two-row-isospin">en/quantum-observable-universe/#prop:full-twist-two-row-isospin</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Among two-row blocks with the same number of boxes the full twist varies as <code class="language-math math-inline">q^{2T(T+1)}</code> with the isospin <code class="language-math math-inline">T</code>.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and let <code class="language-math math-inline">q \in K</code> be nonzero and not a root of unity. Let <code class="language-math math-inline">\lambda = (m, k)</code>, <code class="language-math math-inline">m \ge k \ge 0</code>, be a shape with at most two rows and <code class="language-math math-inline">n = m + k \ge 1</code> boxes, and put <code class="language-math math-inline">T = (m - k)/2</code>. The product <code class="language-math math-inline">\Phi</code> of the Jucys–Murphy elements of the Hecke algebra <code class="language-math math-inline">H_n(q)</code> acts on the seminormal module of <code class="language-math math-inline">\lambda</code> by a scalar <code class="language-math math-inline">s_\lambda</code> with</em></p>
+<pre><code class="language-math math-display">  s_\lambda = q^{2c(\lambda)}, \qquad 4\,c(\lambda) = 4T(T+1) + n(n-4), \qquad s_\lambda^2 = q^{4T(T+1)}\,q^{n(n-4)},</code></pre>
+<p><em>where <code class="language-math math-inline">c(\lambda)</code> is the content sum. So for two such shapes with the same <code class="language-math math-inline">n</code>, <code class="language-math math-inline">s_\lambda / s_\mu = q^{2T_\lambda(T_\lambda+1) - 2T_\mu(T_\mu+1)}</code>. The exponent is an integer.</em></p>
+<p><em>If <code class="language-math math-inline">K</code> is an ordered field, <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">n \ge 4</code>, then the scalar <code class="language-math math-inline">s_\lambda + s_\lambda^{-1}</code> by which <code class="language-math math-inline">\Phi + \Phi^{-1}</code> acts is strictly increasing in <code class="language-math math-inline">T</code> at fixed <code class="language-math math-inline">n</code>.</em></p>
+<p>Here <code class="language-math math-inline">\Phi</code> is the full twist, whose scalar on every shape appears in <a href="../../../../../en/quantum-observable-universe/#prop:uqsu4-casimir-from-full-twist">the full-twist proposition</a>. By Schur–Weyl duality the shape <code class="language-math math-inline">(m,k)</code> is paired with the representation of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> of spin <code class="language-math math-inline">T</code>, which is a representation of <code class="language-math math-inline">\mathrm{SU}(2)</code> at <code class="language-math math-inline">q = 1</code>. So the full twist contains the isospin Casimir <code class="language-math math-inline">T(T+1)</code>, with a coefficient that does not depend on the number of strands. The last statement is about the combination that is symmetric under <code class="language-math math-inline">q \mapsto q^{-1}</code>. It can fail for few strands: for <code class="language-math math-inline">n = 2</code> the shapes <code class="language-math math-inline">(2)</code> and <code class="language-math math-inline">(1,1)</code> have contents <code class="language-math math-inline">1</code> and <code class="language-math math-inline">-1</code>, and <code class="language-math math-inline">s + s^{-1}</code> takes the same value on both. The proposition does not say that a nuclear energy is given by the full twist.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:full-twist-two-row-isospin</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-full-twist-two-row-isospin</dd>
+<dt>cites</dt><dd>references/ram1997</dd>
+<dt>tags</dt><dd><ul><li>full-twist</li><li>isospin</li><li>jucys-murphy</li><li>two-row</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow</dd>
+<dt>text</dt><dd>full-twist-two-row-isospin.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

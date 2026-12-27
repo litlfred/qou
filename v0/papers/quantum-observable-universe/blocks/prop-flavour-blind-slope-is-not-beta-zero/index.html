@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:flavour-blind-slope-is-not-beta-zero</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-flavour-blind-slope-is-not-beta-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:flavour-blind-slope-is-not-beta-zero",
+  "kind": "proposition",
+  "title": "A slope that does not see the number of flavours is not the one-loop beta coefficient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-flavour-blind-slope-is-not-beta-zero"
+  ],
+  "cites": [
+    "references/gross-wilczek1973",
+    "references/politzer1973"
+  ],
+  "tags": [
+    "standard-model",
+    "renormalisation-group",
+    "beta-function",
+    "jucys-murphy",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind",
+  "text": "flavour-blind-slope-is-not-beta-zero.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-flavour-blind-slope-is-not-beta-zero/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:flavour-blind-slope-is-not-beta-zero</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-flavour-blind-slope-is-not-beta-zero</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:flavour-blind-slope-is-not-beta-zero">en/quantum-observable-universe/#prop:flavour-blind-slope-is-not-beta-zero</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.10</span> <strong>A slope that does not see the number of flavours is not the one-loop beta coefficient.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">6 \neq 0</code>.</em></p>
+<p><em>If <code class="language-math math-inline">s \colon R \times R \to R</code> satisfies <code class="language-math math-inline">s(3, n) = s(3, 0)</code> for all <code class="language-math math-inline">n</code>, then <code class="language-math math-inline">s</code> is not the function <code class="language-math math-inline">(N, n) \mapsto 11N - 2n</code>.</em></p>
+<p>The function <code class="language-math math-inline">11N - 2n</code> is three times the one-loop coefficient of the <code class="language-math math-inline">\mathrm{SU}(N)</code> coupling with <code class="language-math math-inline">n</code> quark flavours <span class="cite" data-keys="gross-wilczek1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gross-wilczek1973/">Gross and Wilczek 1973</a>]</span> <span class="cite" data-keys="politzer1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/politzer1973/">Politzer 1973</a>]</span>; for <code class="language-math math-inline">N = 3</code> it is the polynomial <code class="language-math math-inline">33 - 2N_f</code> of <a href="../../../../../en/quantum-observable-universe/#prop:exact-two-loop-qcd-upward-compression">the two-loop proposition</a>.</p>
+<p>Three natural ways to let a Hecke or Knizhnik–Zamolodchikov quantity vary with a level <code class="language-math math-inline">k</code> or a distance <code class="language-math math-inline">\ell</code> are flavour-blind in this sense, because no flavour count enters their formulas. Each also differs from a logarithmic running in its own way.</p>
+<ul>
+<li><em>Frobenius weight ratio.</em> With <code class="language-math math-inline">F(k) = (N^2 - 1)k/(k + N)</code>, the difference <code class="language-math math-inline">F(k + 1) - F(k)</code> has cleared numerator <code class="language-math math-inline">(N^2 - 1)N</code>. So <code class="language-math math-inline">F</code> approaches a constant like a power of <code class="language-math math-inline">k</code>, not like a logarithm (<code>ocneanu_power_law_and_discrete_step</code>).</li>
+<li><em>Last-strand branching for <code class="language-math math-inline">N = 3</code>.</em> With <code class="language-math math-inline">J(k, q) = \bigl((k + 3)q^8 + (2k + 2)q^4 + 5k - 5\bigr)/(8kq^2)</code>, the difference <code class="language-math math-inline">J(k + 1, q) - J(k, q)</code> has cleared numerator <code class="language-math math-inline">-8q^2(q^2 - 1)(q^2 + 1)(3q^4 + 5)</code>. In a strictly ordered ring with <code class="language-math math-inline">q > 1</code> invertible this numerator is negative at <code class="language-math math-inline">q</code> and positive at <code class="language-math math-inline">q^{-1}</code>. The common denominator is positive for <code class="language-math math-inline">k > 0</code>, so for such <code class="language-math math-inline">k</code> the direction of the change depends on the choice between <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code> (<code>jmSu3_discrete_step_sign_flips_ordered</code>).</li>
+<li><em>Collision exponent.</em> For two particles with quadratic Casimirs <code class="language-math math-inline">c_1, c_2</code> fused in a channel with Casimir <code class="language-math math-inline">c_R</code>, the doubled exponent <code class="language-math math-inline">c_R - c_1 - c_2</code> differs between the adjoint channel, <code class="language-math math-inline">c_R = N</code>, and the singlet, <code class="language-math math-inline">c_R = 0</code>, by <code class="language-math math-inline">N</code>, whatever <code class="language-math math-inline">c_1</code> and <code class="language-math math-inline">c_2</code> are. At separation <code class="language-math math-inline">z = \ell e^{i\theta}</code>, with Knizhnik–Zamolodchikov parameter <code class="language-math math-inline">\kappa = \kappa_1 + i\kappa_2</code>, the logarithm of the ratio of the two channels is taken to be <code class="language-math math-inline">N(\kappa_1 \log \ell - \kappa_2 \theta)</code>. It does not depend on <code class="language-math math-inline">\ell</code> when <code class="language-math math-inline">\kappa_1 = 0</code> (<code>kz_real_patch_q_zero_running_and_no_resonance</code>). In the convention <code class="language-math math-inline">q = e^{i\pi\kappa}</code>, real <code class="language-math math-inline">q > 1</code> corresponds to <code class="language-math math-inline">\kappa_1 = 0</code>; this correspondence is not part of the Lean statement.</li>
+</ul>
+<blockquote>
+<p><strong>Scope.</strong> The statement excludes these three quantities as sources of the one-loop slope, as long as <code class="language-math math-inline">k</code>, <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\ell</code> do not themselves depend on <code class="language-math math-inline">n</code>. It does not show that no quantity of the model can produce it. In the Lean development, the condition that a given slope function equals <code class="language-math math-inline">11N - 2n</code> is a named premise, with no instance; no scale variable is constructed. The formulas for <code class="language-math math-inline">F</code>, <code class="language-math math-inline">J</code> and the Knizhnik–Zamolodchikov logarithm are taken as definitions; that they are the Frobenius weight ratio, the branching ratio and the logarithm of a correlator ratio is not proved in this module.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/flavour-blind-slope-is-not-beta-zero.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/flavour-blind-slope-is-not-beta-zero.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:flavour-blind-slope-is-not-beta-zero</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A slope that does not see the number of flavours is not the one-loop beta coefficient</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-flavour-blind-slope-is-not-beta-zero</dd>
+<dt>cites</dt><dd><ul><li>references/gross-wilczek1973</li><li>references/politzer1973</li></ul></dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>renormalisation-group</li><li>beta-function</li><li>jucys-murphy</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.not_renormalisationScaleVariablePremise_of_nf_blind</dd>
+<dt>text</dt><dd>flavour-blind-slope-is-not-beta-zero.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

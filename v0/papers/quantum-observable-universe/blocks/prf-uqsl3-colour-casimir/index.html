@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:uqsl3-colour-casimir</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-uqsl3-colour-casimir",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:uqsl3-colour-casimir",
+  "kind": "proof",
+  "title": "Proof of the colour quantum Casimir",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-casimir"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.UqSl3Casimir.casX_E1",
+  "text": "uqsl3-colour-casimir-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-uqsl3-colour-casimir/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:uqsl3-colour-casimir</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-uqsl3-colour-casimir</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:uqsl3-colour-casimir">en/quantum-observable-universe/#prf:uqsl3-colour-casimir</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the colour quantum Casimir.</strong> Write <code class="language-math math-inline">h = q - q^{-1}</code>, so that <code class="language-math math-inline">E_i F_i - F_i E_i = (K_i - K_i^{-1})/h</code> in cleared form. The element <code class="language-math math-inline">X</code> has three Cartan terms, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">q^{-2}K_1^{-2}</code> and <code class="language-math math-inline">q^{-4}K_1^{-2}K_2^{-2}</code>, one for each weight <code class="language-math math-inline">\varepsilon_1, \varepsilon_2, \varepsilon_3</code> of the colour triple, and three root terms <code class="language-math math-inline">F_\alpha E_\alpha</code> times a <code class="language-math math-inline">K</code>-monomial, one for each positive root <code class="language-math math-inline">\alpha_1, \alpha_2, \alpha_1 + \alpha_2</code>. Commuting a generator past <code class="language-math math-inline">X</code> produces, from each Cartan term, a <code class="language-math math-inline">K</code>-monomial times the generator; from each root term it produces a commutator <code class="language-math math-inline">[E_i, F_\alpha]</code>, which by the relations is again a <code class="language-math math-inline">K</code>-monomial, or a <code class="language-math math-inline">q</code>-commutator of <code class="language-math math-inline">E_i</code> with <code class="language-math math-inline">E_\alpha</code>, which the Serre relations control. The coefficients of <code class="language-math math-inline">X</code> are chosen so that these contributions cancel in groups.</p>
+<p><em>Part 1, the <code class="language-math math-inline">K_i</code>.</em> Every term of <code class="language-math math-inline">X</code> has weight zero: the <code class="language-math math-inline">K</code>-monomials commute with each <code class="language-math math-inline">K_i</code>, and <code class="language-math math-inline">F_\alpha E_\alpha</code> lowers and then raises by the same root. So <code class="language-math math-inline">X</code> commutes with <code class="language-math math-inline">K_1^{\pm1}</code> and <code class="language-math math-inline">K_2^{\pm1}</code>.</p>
+<p><em>Part 1, <code class="language-math math-inline">XE_1 = q^{-2}E_1X</code>.</em> Compute <code class="language-math math-inline">XE_1 - q^{-2}E_1X</code> term by term; it splits into three groups that vanish separately.</p>
+<ul>
+<li>The terms <code class="language-math math-inline">1</code>, <code class="language-math math-inline">q^{-2}K_1^{-2}</code> and <code class="language-math math-inline">h^2 q^{-1} F_1E_1K_1^{-1}</code>. The first two give <code class="language-math math-inline">(1 - q^{-2})E_1</code> and <code class="language-math math-inline">(q^{-6} - q^{-4})E_1K_1^{-2}</code>, using <code class="language-math math-inline">K_1^{-2}E_1 = q^{-4}E_1K_1^{-2}</code>. In the third, <code class="language-math math-inline">E_1</code> moves past <code class="language-math math-inline">K_1^{-1}</code> at the cost of <code class="language-math math-inline">q^{-2}</code>, and moving it past <code class="language-math math-inline">F_1</code> produces the commutator, <code class="language-math math-inline">E_1F_1 = F_1E_1 + (K_1 - K_1^{-1})/h</code>. The terms <code class="language-math math-inline">F_1E_1^2K_1^{-1}</code> cancel, and what remains is <code class="language-math math-inline">-h q^{-3}(K_1 - K_1^{-1})E_1K_1^{-1} = -(1 - q^{-2})E_1 + (q^{-4} - q^{-6})E_1K_1^{-2}</code>. This is minus the first two.</li>
+<li>The term <code class="language-math math-inline">q^{-4}K_1^{-2}K_2^{-2}</code> alone: <code class="language-math math-inline">K_1^{-2}K_2^{-2}</code> moves past <code class="language-math math-inline">E_1</code> with the factor <code class="language-math math-inline">q^{-4}\cdot q^{2} = q^{-2}</code>, which is the twist, so it contributes nothing.</li>
+<li>The terms <code class="language-math math-inline">h^2q^{-3}F_2E_2K_1^{-2}K_2^{-1}</code> and <code class="language-math math-inline">-h^2q^{-2}F_{12}E_{12}K_1^{-1}K_2^{-1}</code>. In the first, <code class="language-math math-inline">E_1</code> commutes with <code class="language-math math-inline">F_2</code> but not with <code class="language-math math-inline">E_2</code>; the result is <code class="language-math math-inline">-h^2 q^{-5}F_2E_{12}K_1^{-2}K_2^{-1}</code>, which is where <code class="language-math math-inline">E_{12} = E_1E_2 - q^{-1}E_2E_1</code> appears. In the second, two facts are used. The Serre relation <code class="language-math math-inline">E_1^2E_2 - [2]_qE_1E_2E_1 + E_2E_1^2 = 0</code> is exactly <code class="language-math math-inline">E_1E_{12} = q\,E_{12}E_1</code>, and the commutation relations give <code class="language-math math-inline">E_1F_{12} = F_{12}E_1 + F_2K_1^{-1}</code>. With them the <code class="language-math math-inline">F_{12}E_1E_{12}</code> terms cancel and the leftover is <code class="language-math math-inline">+h^2q^{-5}F_2E_{12}K_1^{-2}K_2^{-1}</code>, which cancels the first.</li>
+</ul>
+<p><em>Part 1, <code class="language-math math-inline">XE_2 = E_2X</code>.</em> The same three-group pattern holds with the roles of the two nodes exchanged. The term <code class="language-math math-inline">1</code> commutes with <code class="language-math math-inline">E_2</code>. The terms <code class="language-math math-inline">q^{-2}K_1^{-2}</code>, <code class="language-math math-inline">q^{-4}K_1^{-2}K_2^{-2}</code> and the <code class="language-math math-inline">F_2E_2</code> term cancel through <code class="language-math math-inline">E_2F_2 - F_2E_2 = (K_2 - K_2^{-1})/h</code>. The <code class="language-math math-inline">F_1E_1</code> and <code class="language-math math-inline">F_{12}E_{12}</code> terms cancel through the other Serre relation, which is <code class="language-math math-inline">E_{12}E_2 = q\,E_2E_{12}</code>, and the commutator of <code class="language-math math-inline">E_2</code> with <code class="language-math math-inline">F_{12}</code>, which is a multiple of <code class="language-math math-inline">F_1</code> times a <code class="language-math math-inline">K</code>-monomial.</p>
+<p><em>Part 1, the <code class="language-math math-inline">F_i</code>.</em> The computation is the mirror image. Moving <code class="language-math math-inline">F_i</code> through <code class="language-math math-inline">X</code> uses the same commutators read from the other side, and the Serre relations for the <code class="language-math math-inline">F</code>'s in place of those for the <code class="language-math math-inline">E</code>'s; the twist factors are inverted, so <code class="language-math math-inline">XF_1 = q^2F_1X</code> and <code class="language-math math-inline">XF_2 = F_2X</code>.</p>
+<p><em>Part 2.</em> <code class="language-math math-inline">M</code> twists <code class="language-math math-inline">E_1</code> and <code class="language-math math-inline">F_1</code> by the inverse factors and commutes with the other generators. So <code class="language-math math-inline">(XM)E_1 = X\,q^2E_1M = q^2 \cdot q^{-2}E_1XM</code>, the same for <code class="language-math math-inline">F_1</code> with <code class="language-math math-inline">q^{-2}</code> and <code class="language-math math-inline">q^2</code>, and <code class="language-math math-inline">XM</code> commutes with <code class="language-math math-inline">E_2</code>, <code class="language-math math-inline">F_2</code> and the <code class="language-math math-inline">K_i^{\pm1}</code> because both factors do. Hence <code class="language-math math-inline">XM</code> commutes with all eight generators.</p>
+<p><em>Part 3.</em> On <code class="language-math math-inline">W</code>, <code class="language-math math-inline">E_1 = e_{12}</code>, <code class="language-math math-inline">E_2 = e_{23}</code>, <code class="language-math math-inline">F_1 = e_{21}</code>, <code class="language-math math-inline">F_2 = e_{32}</code>, <code class="language-math math-inline">K_1 = \mathrm{diag}(q, q^{-1}, 1)</code>, <code class="language-math math-inline">K_2 = \mathrm{diag}(1, q, q^{-1})</code>, and these satisfy the defining relations. Every term of <code class="language-math math-inline">X</code> is diagonal. The Cartan terms give <code class="language-math math-inline">\mathrm{diag}(1 + q^{-4} + q^{-6},\ 2 + q^{-4},\ 1 + 2q^{-2})</code>. The root terms are <code class="language-math math-inline">F_1E_1 = e_{22}</code>, <code class="language-math math-inline">F_2E_2 = e_{33}</code>, <code class="language-math math-inline">E_{12} = e_{13}</code> and <code class="language-math math-inline">F_{12} = -q\,e_{31}</code>, so <code class="language-math math-inline">F_{12}E_{12} = -q\,e_{33}</code>; with their <code class="language-math math-inline">K</code>-monomials they add <code class="language-math math-inline">h^2</code> at <code class="language-math math-inline">e_{22}</code> and <code class="language-math math-inline">h^2(q^{-2} + 1)</code> at <code class="language-math math-inline">e_{33}</code>. Since <code class="language-math math-inline">h^2 = q^2 - 2 + q^{-2}</code>, the second and third entries both become <code class="language-math math-inline">q^2 + q^{-2} + q^{-4}</code>, and</p>
+<pre><code class="language-math math-display">X = (1 + q^{-4} + q^{-6})\,e_{11} + (q^2 + q^{-2} + q^{-4})(e_{22} + e_{33}).</code></pre>
+<p>The diagonal <code class="language-math math-inline">M = m\,\mathrm{diag}(q^2, 1, 1)</code> has the companion property (conjugation by it scales <code class="language-math math-inline">e_{12}</code> by <code class="language-math math-inline">q^2</code> and <code class="language-math math-inline">e_{21}</code> by <code class="language-math math-inline">q^{-2}</code>, and fixes <code class="language-math math-inline">e_{23}</code>, <code class="language-math math-inline">e_{32}</code>), and multiplying, <code class="language-math math-inline">q^2(1 + q^{-4} + q^{-6}) = q^2 + q^{-2} + q^{-4}</code>, so <code class="language-math math-inline">XM = m(q^2 + q^{-2} + q^{-4}) \cdot 1</code>. <code class="language-math math-inline">\square</code></p>
+<p>In Lean each identity of part 1 is checked by writing <code class="language-math math-inline">Xg - c_g\,gX</code> as an explicit two-sided combination of the defining relators (<code>casX_E1</code> to <code>casX_K2i</code>, in <code>UqSl3QuantumCasimir</code>), part 2 is <code>casC_comm_E1</code> to <code>casC_comm_K2i</code>, and part 3 is <code>casX_fundamental</code>, <code>fundM_companion</code> and <code>casC_fundamental</code> in <code>UqSl3CasimirFundamental</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/uqsl3-colour-casimir-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:uqsl3-colour-casimir</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the colour quantum Casimir</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-uqsl3-colour-casimir</dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.UqSl3Casimir.casX_E1</dd>
+<dt>text</dt><dd>uqsl3-colour-casimir-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

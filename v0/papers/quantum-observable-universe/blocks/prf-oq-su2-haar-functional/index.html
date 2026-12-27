@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-haar-functional</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-haar-functional",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-haar-functional",
+  "kind": "proof",
+  "title": "Proof of the moments, torus invariance and modularity of the Haar functional",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional"
+  ],
+  "text": "oq-su2-haar-functional-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-haar-functional/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-haar-functional</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-haar-functional</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-haar-functional">en/quantum-observable-universe/#prf:oq-su2-haar-functional</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the moments, torus invariance and modularity of the Haar functional.</strong> The proof never uses that the ordered monomials are linearly independent in <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> (the PBW theorem). Everything is computed in the model module <code class="language-math math-inline">M</code> with basis <code class="language-math math-inline">e(a,b,c)</code>.</p>
+<p><em>The model.</em> Define four <code class="language-math math-inline">R</code>-linear maps of <code class="language-math math-inline">M</code> by the effect of left multiplication on ordered monomials:</p>
+<ul>
+<li><code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\gamma</code> act by <code class="language-math math-inline">e(a,b,c) \mapsto q^{-a} e(a,b+1,c)</code> and <code class="language-math math-inline">e(a,b,c) \mapsto q^{-a} e(a,b,c+1)</code>;</li>
+<li><code class="language-math math-inline">\alpha</code> sends <code class="language-math math-inline">e(a,b,c)</code> to <code class="language-math math-inline">e(a+1,b,c)</code> when <code class="language-math math-inline">a \ge 0</code>, and to <code class="language-math math-inline">e(a+1,b,c) + q^{-2a-1} e(a+1,b+1,c+1)</code> when <code class="language-math math-inline">a &#x3C; 0</code>;</li>
+<li><code class="language-math math-inline">\delta</code> sends <code class="language-math math-inline">e(a,b,c)</code> to <code class="language-math math-inline">e(a-1,b,c)</code> when <code class="language-math math-inline">a \le 0</code>, and to <code class="language-math math-inline">e(a-1,b,c) + q^{1-2a} e(a-1,b+1,c+1)</code> when <code class="language-math math-inline">a > 0</code>.</li>
+</ul>
+<p>The extra terms come from rewriting <code class="language-math math-inline">\alpha\delta^{n}</code> and <code class="language-math math-inline">\delta\alpha^{n}</code> with the determinant relations. A direct check on basis vectors shows that these four maps satisfy the seven defining relations. By the universal property of the presentation they define an algebra map <code class="language-math math-inline">\pi \colon \mathcal{O}_q(\mathrm{SU}(2)) \to \mathrm{End}_R(M)</code>, and <code class="language-math math-inline">h(x) = \Lambda(\pi(x)\,e(0,0,0))</code>, where <code class="language-math math-inline">\Lambda</code> reads <code class="language-math math-inline">\lambda_b</code> off <code class="language-math math-inline">e(0,b,b)</code> and kills every other basis vector.</p>
+<p><em>Part (i).</em> <code class="language-math math-inline">\pi(1)e(0,0,0) = e(0,0,0)</code> and <code class="language-math math-inline">\lambda_0 = 1</code>, so <code class="language-math math-inline">h(1) = 1</code>. Applying <code class="language-math math-inline">\beta\gamma</code> <code class="language-math math-inline">k</code> times to <code class="language-math math-inline">e(0,0,0)</code> gives <code class="language-math math-inline">e(0,k,k)</code>, because <code class="language-math math-inline">a = 0</code> throughout, so <code class="language-math math-inline">h((\beta\gamma)^k) = \lambda_k</code>.</p>
+<p><em>Part (ii).</em> Let <code class="language-math math-inline">D_{u,v}</code> be the diagonal map <code class="language-math math-inline">e(a,b,c) \mapsto u^a v^{b-c} e(a,b,c)</code>. On each generator one checks <code class="language-math math-inline">\pi(\theta_{u,v}(g))\,D_{u,v} = D_{u,v}\,\pi(g)</code>. The set of <code class="language-math math-inline">x</code> satisfying this identity is a subalgebra, and it contains the generators, so it is everything. Since <code class="language-math math-inline">D_{u,v}</code> fixes <code class="language-math math-inline">e(0,0,0)</code>, and <code class="language-math math-inline">\Lambda \circ D_{u,v} = \Lambda</code> because <code class="language-math math-inline">\Lambda</code> only sees vectors with <code class="language-math math-inline">a = 0</code> and <code class="language-math math-inline">b = c</code>, we get <code class="language-math math-inline">h(\theta_{u,v}x) = \Lambda(\pi(\theta_{u,v}x) D_{u,v} e(0,0,0)) = \Lambda(D_{u,v}\pi(x)e(0,0,0)) = h(x)</code>.</p>
+<p><em>Part (iii).</em> There are also four maps <code class="language-math math-inline">r_\alpha, r_\beta, r_\gamma, r_\delta</code> of <code class="language-math math-inline">M</code>, describing right multiplication by the generators, and each commutes with every <code class="language-math math-inline">\pi(y)</code>. Suppose a generator <code class="language-math math-inline">g</code> has a map <code class="language-math math-inline">T</code> of <code class="language-math math-inline">M</code> such that:</p>
+<ol>
+<li><code class="language-math math-inline">T</code> commutes with <code class="language-math math-inline">\pi</code>;</li>
+<li><code class="language-math math-inline">T\,e(0,0,0) = \pi(\sigma(g))\,e(0,0,0)</code>;</li>
+<li><code class="language-math math-inline">\Lambda \circ \pi(g) = \Lambda \circ T</code>.</li>
+</ol>
+<p>Then</p>
+<pre><code class="language-math math-display">  h(gy) = \Lambda(\pi(g)\pi(y)e_0) = \Lambda(T\pi(y)e_0) = \Lambda(\pi(y)Te_0) = \Lambda(\pi(y)\pi(\sigma g)e_0) = h(y\,\sigma(g)).</code></pre>
+<p>Take <code class="language-math math-inline">T = r_\beta</code> for <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">T = r_\gamma</code> for <code class="language-math math-inline">\gamma</code>. Here condition 3 is immediate, because both sides vanish unless the target has <code class="language-math math-inline">a = 0</code> and <code class="language-math math-inline">b = c</code>, and there they agree. Take <code class="language-math math-inline">T = q^{-2}r_\alpha</code> for <code class="language-math math-inline">\alpha</code>. Condition 3 only has content on <code class="language-math math-inline">e(-1,b,b)</code>, which <code class="language-math math-inline">\pi(\alpha)</code> sends to <code class="language-math math-inline">e(0,b,b) + q\,e(0,b+1,b+1)</code> and <code class="language-math math-inline">q^{-2}r_\alpha</code> sends to <code class="language-math math-inline">q^{-2-2b}(e(0,b,b) + q^{-1}e(0,b+1,b+1))</code>. So condition 3 is the recursion</p>
+<pre><code class="language-math math-display">  \lambda_b + q\,\lambda_{b+1} \;=\; q^{-2-2b}\bigl(\lambda_b + q^{-1}\lambda_{b+1}\bigr).</code></pre>
+<p>The case of <code class="language-math math-inline">\delta</code>, with <code class="language-math math-inline">T = q^{2}r_\delta</code>, reduces to the same recursion. The moments satisfy it: using <code class="language-math math-inline">[b+2]_{q^2} = 1 + q^2[b+1]_{q^2} = [b+1]_{q^2} + q^{2(b+1)}</code>, both sides equal <code class="language-math math-inline">(-q)^b\,[b+1]_{q^2}^{-1}[b+2]_{q^2}^{-1}</code>. Finally, the set of <code class="language-math math-inline">x</code> with <code class="language-math math-inline">h(xy) = h(y\,\sigma(x))</code> for all <code class="language-math math-inline">y</code> is a subalgebra. For products, <code class="language-math math-inline">h(x_1x_2y) = h(x_2 y\,\sigma(x_1)) = h(y\,\sigma(x_1)\sigma(x_2))</code>, because <code class="language-math math-inline">\sigma</code> is an algebra map. This subalgebra contains the generators, so it is everything.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-haar-functional</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the moments, torus invariance and modularity of the Haar functional</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional</dd>
+<dt>text</dt><dd>oq-su2-haar-functional-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

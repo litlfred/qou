@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "q-dimension decoration of the basis knots: $\\delta^{\\mathrm{top}}_q(T_{2,k}) = h\\,[k]_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-torus-knot-top-channel-decoration",
-    "papers/quantum-observable-universe/blocks/prop-alpha-em-categorical-trace-ratio"
+    "papers/quantum-observable-universe/blocks/def-torus-knot-top-channel-decoration"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-alpha-basis-knot-delta-q"

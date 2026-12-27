@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:habiro-cyclotomic-series</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:habiro-cyclotomic-series",
+  "kind": "proposition",
+  "title": "Cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-cyclotomic-series"
+  ],
+  "cites": [
+    "references/habiro2004cyclotomic",
+    "references/habiro2000",
+    "references/kashaev1997",
+    "references/zagier2001strange"
+  ],
+  "tags": [
+    "habiro-ring",
+    "cyclotomic-completion",
+    "cyclotomic-expansion",
+    "root-of-unity",
+    "kashaev-invariant",
+    "ring-generic"
+  ],
+  "leanRef": "qou:QCalculus.HabiroSeries.evalRoot_series",
+  "text": "habiro-cyclotomic-series.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:habiro-cyclotomic-series</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:habiro-cyclotomic-series">en/quantum-observable-universe/#prop:habiro-cyclotomic-series</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.10.83</span> <strong>Cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. For <code class="language-math math-inline">n \ge 0</code> write <code class="language-math math-inline">(q;q)_n = \prod_{k=1}^{n} (1 - q^k) \in R[q]</code>, and for an element <code class="language-math math-inline">z</code> of any commutative ring write <code class="language-math math-inline">(z;z)_n = \prod_{k=1}^{n} (1 - z^k)</code>. Let</p>
+<pre><code class="language-math math-display">  \widehat{R[q]} \;=\; \varprojlim_N \, R[q] / \bigl((q;q)_N\bigr)</code></pre>
+<p>be the ring of threads <code class="language-math math-inline">x = (x_N)_{N \ge 0}</code>, <code class="language-math math-inline">x_N \in R[q]/((q;q)_N)</code>, with <code class="language-math math-inline">x_M \equiv x_N</code> modulo <code class="language-math math-inline">(q;q)_N</code> whenever <code class="language-math math-inline">N \le M</code>. For <code class="language-math math-inline">R = \mathbb{Z}</code> this is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-habiro-ring">Habiro ring</a>. A polynomial <code class="language-math math-inline">p \in R[q]</code> is the thread of its classes; in particular <code class="language-math math-inline">q \in \widehat{R[q]}</code>.</p>
+<ol>
+<li><em>(<code class="language-math math-inline">q</code> is a unit.)</em> <code class="language-math math-inline">q</code> is invertible in <code class="language-math math-inline">\widehat{R[q]}</code>. Write <code class="language-math math-inline">q^{-1}</code> for its inverse.</li>
+<li><em>(Cyclotomic series.)</em> For every sequence <code class="language-math math-inline">a_0, a_1, \ldots \in \widehat{R[q]}</code> there is an element</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{n \ge 0} a_n\, (q;q)_n \;\in\; \widehat{R[q]}</code></pre>
+<p>whose level-<code class="language-math math-inline">N</code> component is the finite sum <code class="language-math math-inline">\sum_{n&#x3C;N} (a_n)_N\, (q;q)_n</code>. At level <code class="language-math math-inline">N</code> it agrees with the finite sum <code class="language-math math-inline">\sum_{n&#x3C;M} a_n (q;q)_n \in \widehat{R[q]}</code> for every <code class="language-math math-inline">M \ge N</code>.
+3. <em>(Evaluation.)</em> Let <code class="language-math math-inline">N \ge 1</code>, let <code class="language-math math-inline">S</code> be a commutative <code class="language-math math-inline">R</code>-algebra and let <code class="language-math math-inline">\zeta \in S</code> satisfy <code class="language-math math-inline">\Phi_N(\zeta) = 0</code>, where <code class="language-math math-inline">\Phi_N</code> is the <code class="language-math math-inline">N</code>-th cyclotomic polynomial. Reading the level-<code class="language-math math-inline">N</code> component and substituting <code class="language-math math-inline">q = \zeta</code> is a well-defined ring homomorphism <code class="language-math math-inline">\mathrm{ev}_\zeta : \widehat{R[q]} \to S</code>, with <code class="language-math math-inline">\mathrm{ev}_\zeta(p) = p(\zeta)</code> for <code class="language-math math-inline">p \in R[q]</code>, so <code class="language-math math-inline">\mathrm{ev}_\zeta(q) = \zeta</code>. On a cyclotomic series it is the finite sum</p>
+<pre><code class="language-math math-display">  \mathrm{ev}_\zeta\Bigl(\sum_{n \ge 0} a_n (q;q)_n\Bigr) \;=\; \sum_{n=0}^{N-1} \mathrm{ev}_\zeta(a_n)\, (\zeta;\zeta)_n ,</code></pre>
+<p>and the sum on the right may be cut at any <code class="language-math math-inline">M \ge N</code> instead of <code class="language-math math-inline">N</code> without changing its value.
+4. <em>(Two examples.)</em> For <code class="language-math math-inline">F = \sum_n (q;q)_n</code> and <code class="language-math math-inline">E = \sum_n (q^{-1};q^{-1})_n (q;q)_n</code>, and <code class="language-math math-inline">\zeta</code> as in part 3,</p>
+<pre><code class="language-math math-display">  \mathrm{ev}_\zeta(F) = \sum_{n=0}^{N-1} (\zeta;\zeta)_n, \qquad
+  \mathrm{ev}_\zeta(q^{-1}) = \zeta^{N-1}, \qquad
+  \mathrm{ev}_\zeta(E) = \sum_{n=0}^{N-1} (\zeta^{N-1};\zeta^{N-1})_n\, (\zeta;\zeta)_n .</code></pre>
+<p>No field, no domain and no primitivity of <code class="language-math math-inline">\zeta</code> is assumed: <code class="language-math math-inline">\zeta</code> is any root of <code class="language-math math-inline">\Phi_N</code> in any commutative <code class="language-math math-inline">R</code>-algebra. The series <code class="language-math math-inline">F</code> is the Kontsevich–Zagier series <span class="cite" data-keys="zagier2001strange">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zagier2001strange/">Zagier 2001</a>]</span>, and <code class="language-math math-inline">E</code> is the cyclotomic expansion of the figure-eight knot found by Habiro <span class="cite" data-keys="habiro2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2000/">Habiro 2000</a>]</span>; their values at a primitive complex <code class="language-math math-inline">N</code>-th root of unity are, up to the choice of mirror image, the Kashaev invariants <span class="cite" data-keys="kashaev1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span> of the trefoil and of the figure-eight knot. That identification is cited and is not part of the proposition, which concerns the ring elements and their images only. The ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> is due to Habiro <span class="cite" data-keys="habiro2004cyclotomic">[<a href="../../../../../en/folio-assistant-core/bibliography/references/habiro2004cyclotomic/">Habiro 2004</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-cyclotomic-series.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-cyclotomic-series.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:habiro-cyclotomic-series</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-habiro-ring</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-habiro-cyclotomic-series</dd>
+<dt>cites</dt><dd><ul><li>references/habiro2004cyclotomic</li><li>references/habiro2000</li><li>references/kashaev1997</li><li>references/zagier2001strange</li></ul></dd>
+<dt>tags</dt><dd><ul><li>habiro-ring</li><li>cyclotomic-completion</li><li>cyclotomic-expansion</li><li>root-of-unity</li><li>kashaev-invariant</li><li>ring-generic</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QCalculus.HabiroSeries.evalRoot_series</dd>
+<dt>text</dt><dd>habiro-cyclotomic-series.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

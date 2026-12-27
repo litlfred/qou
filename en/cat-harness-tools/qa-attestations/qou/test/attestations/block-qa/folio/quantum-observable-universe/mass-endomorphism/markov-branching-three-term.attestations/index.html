@@ -410,6 +410,36 @@
         &quot;reviewed_at&quot;: &quot;2026-12-07T19:31:30.689Z&quot;,
         &quot;md&quot;: &quot;90c4d8f78cc5&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;12f5e9c1b9ee&quot;,
+        &quot;ts&quot;: &quot;01f88bfcc385&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:rename-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
+      &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
+      &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;380d7177b600&quot;,
+        &quot;ts&quot;: &quot;01f88bfcc385&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r6-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:52:55.837141Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Compiled lean/QOU/MassTheory/Backing/MarkovBranchingThreeTerm.lean (rc=0); #print axioms markov_branching_three_term = propext, Classical.choice, Quot.sound. Lean :95-110, for q a unit and [2]_q = q+q^{-1} a unit (the one hypothesis the .md names): (i) [m+2]+[m] = [2][m+1] for every integer m; (ii) y(n+1,k)+y(n+1,k+1) = y(n,k) with y = [n-2k+1]/[2]^n; (iii)/(iv) the coherence defect times [2]^{n+1} equals the recursion defect at m=n-2k, so the two are equivalent. This matches the boxed statement and the clearing claim. The proof (X=q^m, Y=q^{-m}, qr=1; the n=2k edge case via [0]=0; where [2]!=0 is used) is the human version of qnum_three_term and clear. The Gain list consists of instances of the recursion, not extra claims.&quot;
     }
   ]
 }</pre></dd>

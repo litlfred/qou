@@ -218,6 +218,40 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T07:50:00.000Z&quot;,
       &quot;reviewed_sha&quot;: &quot;7f7b1363081dff71abbe6411274cb7d8d89c9ac1&quot;,
       &quot;evidence&quot;: &quot;Verified 1-to-1 correspondence between Items 1-4 of thm:bring-a4-seesaw-pmns-weinberg-lock (and prf:bring-a4-seesaw-pmns-weinberg-lock) and the four conjuncts of QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R/C).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f7411c86e967&quot;,
+        &quot;ts&quot;: &quot;1b922f357d91&quot;,
+        &quot;lean&quot;: &quot;e3c21a8d2752&quot;,
+        &quot;lean_statement&quot;: &quot;098a0e064827&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:pmns-s2-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T19:00:53.369Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;cd928ee2283a6448acfbaa18eac04db1799fe5fd&quot;,
+      &quot;evidence&quot;: &quot;Read the .md statement, the narrative proof prf:bring-a4-seesaw-pmns-weinberg-lock and the block Lean thm_bring_a4_seesaw_pmns_weinberg_lock (= bring_a4_seesaw_pmns_package). Items 1-4 match the four conjunct groups exactly: binomial 1+10+5 = 16 and -1-1+2 = 0 with the cleared seesaw implication; P1+P2+P3 = 6I, P3^2 = 6P3, P2P3 = 0 and the magic decomposition with a4MagicMajorana = [[a,b,b],[b,c,a+b-c],[b,a+b-c,c]]; column-3 norm 2D^2, |u_e3|^2 = 4|z|^2, tau-mu split; |u_e2(0,t2)|^2 = D^2 and the cleared Jarlskog. The 2026-12-18 sentence in Item 2 (A4 singles out only P2; full TBM frame is S4) is interpretive, cites Lam 2008, and is backed by BringA4SeesawPMNSAudit.magic_mu_tau_eigen_iff / magic_not_mu_tau_witness; it adds no unformalised claim to the theorem. Lean has no sorry.&quot;,
+      &quot;notes&quot;: &quot;Re-review after the 2026-12-18 TM2 restatement (cites + Item 2 sentence), PR #15465.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4c131454d546&quot;,
+        &quot;ts&quot;: &quot;1b922f357d91&quot;,
+        &quot;lean&quot;: &quot;e3c21a8d2752&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:rename-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
+      &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
+      &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
     }
   ]
 }</pre></dd>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:frib-blind-mass-table</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-frib-blind-mass-table",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:frib-blind-mass-table",
+  "kind": "prose",
+  "title": "Frozen blind mass and drip-line predictions for FRIB and Penning-trap campaigns",
+  "text": "frib-blind-mass-table.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-frib-blind-mass-table/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:frib-blind-mass-table</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-frib-blind-mass-table</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:frib-blind-mass-table">en/quantum-observable-universe/#prose:frib-blind-mass-table</a>.</p>
+<section class="fa-node-text">
+<p><strong>Frozen blind mass and drip-line predictions for FRIB and Penning-trap campaigns.</strong></p>
+<p>The Facility for Rare Isotope Beams (FRIB) and its Low-Energy Beam and Ion Trap (LEBIT) Penning-trap mass spectrometer <span class="cite" data-keys="ringle2013-lebit">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ringle2013-lebit/">Ringle et al. 2013</a>]</span>, together with multi-reflection time-of-flight devices and RIKEN BigRIPS <span class="cite" data-keys="tarasov2018-60ca">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tarasov2018-60ca/">Tarasov et al. 2018</a>]</span>, are actively measuring previously unmeasured, short-lived rare isotopes toward the neutron and proton drip lines and along the rapid neutron-capture (<code class="language-math math-inline">r</code>-process) waiting-point corridors <span class="cite" data-keys="sneden2008-rprocess">[<a href="../../../../../en/folio-assistant-core/bibliography/references/sneden2008-rprocess/">Sneden et al. 2008</a>]</span>. Because the zero-fit closed-<code class="language-math math-inline">T_d</code> tetrahedral-network binding engine reproduces the <code class="language-math math-inline">2{,}542</code> experimentally measured nuclides in AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> to a median binding-energy error of <code class="language-math math-inline">0.434\%</code> (median rest-mass error <code class="language-math math-inline">48.2\;\mathrm{ppm}</code>) with zero fitted nuclear parameters, extending the identical evaluator across unmeasured nuclides furnishes an immediate blind test on a one-to-three-year experimental cycle.</p>
+<h3><span class="fa-num">III.3.7</span> Frozen Blind Catalog Against AME2020</h3>
+<p>Every nuclide listed below is partitioned strictly against AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> into either <strong>absent from AME2020</strong> (neither measured nor systematically extrapolated) or <strong>extrapolated only (<code>#</code>)</strong> (never directly measured in AME2020). Across eleven target isotopic chains (<code class="language-math math-inline">Z = 20</code> through <code class="language-math math-inline">Z = 82</code>), the frozen catalog locks <code class="language-math math-inline">64</code> unmeasured isotopes (<code class="language-math math-inline">33</code> absent from AME2020 and <code class="language-math math-inline">31</code> systematic <code>#</code> extrapolations), evaluated using the self-consistent model atomic mass unit <code class="language-math math-inline">u_{\mathrm{QOU}} = M_{\mathrm{QOU}}({}^{12}\mathrm{C})/12 = 931.8266\;\mathrm{MeV}</code> so that no AME2020 mass enters any prediction.</p>
+<table>
+<thead>
+<tr>
+<th>Nuclide</th>
+<th><code class="language-math math-inline">(Z, N)</code></th>
+<th>AME2020 Blind Class</th>
+<th><code class="language-math math-inline">B_{\mathrm{QOU}}</code> (MeV)</th>
+<th><code class="language-math math-inline">\Delta_{\mathrm{QOU}}</code> (MeV)</th>
+<th><code class="language-math math-inline">S_{2n}</code> (MeV)</th>
+<th><code class="language-math math-inline">S_{2p}</code> (MeV)</th>
+<th>Structural Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^{34}\mathrm{Ca}</code></td>
+<td><code class="language-math math-inline">(20, 14)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>246.896<code class="language-math math-inline"> \vert  0.33421</code></td>
+<td>46.335<code class="language-math math-inline"> \vert  0.3356</code></td>
+<td>Proton <code class="language-math math-inline">2p</code> drip line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{58}\mathrm{Ca}</code></td>
+<td><code class="language-math math-inline">(20, 38)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>456.957<code class="language-math math-inline"> \vert  -24.410</code></td>
+<td>5.915<code class="language-math math-inline"> \vert  47.820</code></td>
+<td>Pre-drip bound Ca</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{60}\mathrm{Ca}</code></td>
+<td><code class="language-math math-inline">(20, 40)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>462.053<code class="language-math math-inline"> \vert  -14.063</code></td>
+<td>5.096<code class="language-math math-inline"> \vert  51.854</code></td>
+<td>Predicted Ca <code class="language-math math-inline">2n</code> drip line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{62}\mathrm{Ca}</code></td>
+<td><code class="language-math math-inline">(20, 42)</code></td>
+<td>Absent</td>
+<td>462.007<code class="language-math math-inline"> \vert  1.4266</code></td>
+<td>-0.04682<code class="language-math math-inline"> \vert  53.133</code></td>
+<td>Predicted <code class="language-math math-inline">2n</code>-unbound</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{78}\mathrm{Ni}</code></td>
+<td><code class="language-math math-inline">(28, 50)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>644.228<code class="language-math math-inline"> \vert  -63.371</code></td>
+<td>8.6848<code class="language-math math-inline"> \vert  40.801</code></td>
+<td>Doubly magic <code class="language-math math-inline">N=50</code> anchor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{80}\mathrm{Ni}</code></td>
+<td><code class="language-math math-inline">(28, 52)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>645.955<code class="language-math math-inline"> \vert  -49.655</code></td>
+<td>1.727<code class="language-math math-inline"> \vert  41.580</code></td>
+<td>Above-<code class="language-math math-inline">N=50</code> shell drop</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{88}\mathrm{Ni}</code></td>
+<td><code class="language-math math-inline">(28, 60)</code></td>
+<td>Absent</td>
+<td>651.109<code class="language-math math-inline"> \vert  6.9637</code></td>
+<td>1.482<code class="language-math math-inline"> \vert  48.947</code></td>
+<td>Predicted Ni <code class="language-math math-inline">2n</code> drip line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{90}\mathrm{Ni}</code></td>
+<td><code class="language-math math-inline">(28, 62)</code></td>
+<td>Absent</td>
+<td>651.103<code class="language-math math-inline"> \vert  22.412</code></td>
+<td>-0.005201<code class="language-math math-inline"> \vert  50.294</code></td>
+<td>Predicted <code class="language-math math-inline">2n</code>-unbound</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{100}\mathrm{Kr}</code></td>
+<td><code class="language-math math-inline">(36, 64)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>815.637<code class="language-math math-inline"> \vert  -71.027</code></td>
+<td>5.303<code class="language-math math-inline"> \vert  35.604</code></td>
+<td>Mid-shell deformed frontier</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{110}\mathrm{Zr}</code></td>
+<td><code class="language-math math-inline">(40, 70)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>902.115<code class="language-math math-inline"> \vert  -83.350</code></td>
+<td>6.971<code class="language-math math-inline"> \vert  34.968</code></td>
+<td><code class="language-math math-inline">N=70</code> deformed subshell</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{134}\mathrm{Cd}</code></td>
+<td><code class="language-math math-inline">(48, 86)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>1087.017<code class="language-math math-inline"> \vert  -89.056</code></td>
+<td>4.375<code class="language-math math-inline"> \vert  34.015</code></td>
+<td>Post-<code class="language-math math-inline">N=82</code> waiting corridor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{138}\mathrm{Sn}</code></td>
+<td><code class="language-math math-inline">(50, 88)</code></td>
+<td><code>#</code> extrapolated</td>
+<td>1123.381<code class="language-math math-inline"> \vert  -96.064</code></td>
+<td>4.863<code class="language-math math-inline"> \vert  32.899</code></td>
+<td>Neutron-rich Sn benchmark</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{174}\mathrm{Sn}</code></td>
+<td><code class="language-math math-inline">(50, 124)</code></td>
+<td>Absent</td>
+<td>1157.225<code class="language-math math-inline"> \vert  148.067</code></td>
+<td>0.2746<code class="language-math math-inline"> \vert  52.438</code></td>
+<td>Predicted Sn <code class="language-math math-inline">2n</code> drip line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{176}\mathrm{Sn}</code></td>
+<td><code class="language-math math-inline">(50, 126)</code></td>
+<td>Absent</td>
+<td>1156.665<code class="language-math math-inline"> \vert  164.071</code></td>
+<td>-0.5603<code class="language-math math-inline"> \vert  53.501</code></td>
+<td>Predicted <code class="language-math math-inline">2n</code>-unbound</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{194}\mathrm{Er}</code></td>
+<td><code class="language-math math-inline">(68, 126)</code></td>
+<td>Absent</td>
+<td>1489.709<code class="language-math math-inline"> \vert  -43.7575</code></td>
+<td>6.752<code class="language-math math-inline"> \vert  28.170</code></td>
+<td><code class="language-math math-inline">N=126</code> <code class="language-math math-inline">r</code>-process peak</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{195}\mathrm{Tm}</code></td>
+<td><code class="language-math math-inline">(69, 126)</code></td>
+<td>Absent</td>
+<td>1502.796<code class="language-math math-inline"> \vert  -49.8880</code></td>
+<td>7.065<code class="language-math math-inline"> \vert  27.431</code></td>
+<td><code class="language-math math-inline">N=126</code> <code class="language-math math-inline">r</code>-process apex</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{196}\mathrm{Yb}</code></td>
+<td><code class="language-math math-inline">(70, 126)</code></td>
+<td>Absent</td>
+<td>1516.400<code class="language-math math-inline"> \vert  -56.5358</code></td>
+<td>7.392<code class="language-math math-inline"> \vert  26.691</code></td>
+<td><code class="language-math math-inline">N=126</code> <code class="language-math math-inline">r</code>-process peak</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{262}\mathrm{Pb}</code></td>
+<td><code class="language-math math-inline">(82, 180)</code></td>
+<td>Absent</td>
+<td>1792.623<code class="language-math math-inline"> \vert  167.681</code></td>
+<td>0.3803<code class="language-math math-inline"> \vert  38.399</code></td>
+<td>Predicted Pb <code class="language-math math-inline">2n</code> drip line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{264}\mathrm{Pb}</code></td>
+<td><code class="language-math math-inline">(82, 182)</code></td>
+<td>Absent</td>
+<td>1792.198<code class="language-math math-inline"> \vert  183.549</code></td>
+<td>-0.4254<code class="language-math math-inline"> \vert  38.490</code></td>
+<td>Predicted <code class="language-math math-inline">2n</code>-unbound</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3><span class="fa-num">III.3.8</span> Quantitative Falsification Criteria</h3>
+<ol>
+<li><strong>Calcium neutron drip line.</strong> Confirmation of a particle-bound <code class="language-math math-inline">{}^{60}\mathrm{Ca}</code> mass excess within <code class="language-math math-inline">0.5\%</code> of <code class="language-math math-inline">B_{\mathrm{QOU}}({}^{60}\mathrm{Ca})</code> and a <code class="language-math math-inline">2n</code>-unbound <code class="language-math math-inline">{}^{62}\mathrm{Ca}</code> (<code class="language-math math-inline">S_{2n} &#x3C; 0</code>) tests the <code class="language-math math-inline">N = 40</code> subshell closure directly; observing a particle-bound <code class="language-math math-inline">{}^{62}\mathrm{Ca}</code> with <code class="language-math math-inline">S_{2n} > 1.0\;\mathrm{MeV}</code> or <code class="language-math math-inline">{}^{70}\mathrm{Ca}</code> refutes the zero-fit two-body canted-isovector channel at extreme neutron excess.</li>
+<li><strong>Systematic drift across unmeasured FRIB chains.</strong> Because the measured AME2020 median binding error is <code class="language-math math-inline">0.434\%</code>, a systematic binding-energy drift exceeding <code class="language-math math-inline">1.5\%</code> across newly measured FRIB/LEBIT isotopes along the neutron-rich Ni, Kr, Zr, Cd, or Sn chains would expose a missing isovector or three-nucleon surface term (such as the already-documented three-nucleon anomaly between <code class="language-math math-inline">{}^{24}\mathrm{O}</code> and <code class="language-math math-inline">{}^{28}\mathrm{O}</code>).</li>
+<li><strong>Magic shell drops at <code class="language-math math-inline">N = 50, 82, 126</code>.</strong> The two-neutron shell gap <code class="language-math math-inline">\Delta_{2n}(Z, N_{\mathrm{mag}}) = S_{2n}(Z, N_{\mathrm{mag}}) - S_{2n}(Z, N_{\mathrm{mag}} + 2)</code> must remain strictly above <code class="language-math math-inline">2.0\;\mathrm{MeV}</code> along the waiting-point nuclei <code class="language-math math-inline">{}^{78}\mathrm{Ni}</code>, <code class="language-math math-inline">{}^{132}\mathrm{Sn}</code>, and <code class="language-math math-inline">{}^{194}\mathrm{Er}</code>–<code class="language-math math-inline">{}^{196}\mathrm{Yb}</code>; quenching of the <code class="language-math math-inline">N = 50</code> or <code class="language-math math-inline">N = 82</code> gap below <code class="language-math math-inline">1.5\;\mathrm{MeV}</code> at FRIB would falsify the relativistic Dirac spin–orbit closure.</li>
+</ol>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/frib-blind-mass-table.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/frib-blind-mass-table.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:frib-blind-mass-table</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Frozen blind mass and drip-line predictions for FRIB and Penning-trap campaigns</dd>
+<dt>text</dt><dd>frib-blind-mass-table.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

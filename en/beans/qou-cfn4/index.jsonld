@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cfn4",
+  "dcterms:title": "SU(3) confinement at weak coupling and in the continuum limit",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T16:40:00Z",
+  "dcterms:modified": "2026-12-26T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-f2xg/",
+    "dcterms:identifier": "qou-f2xg",
+    "dcterms:title": "EPIC: Confinement: flux tube and ConfinementLayer"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cfn4--su3-weak-coupling-confinement.md"
+  },
+  "dcterms:description": "Open problem; this bean records what is known not to work. A fixed decay rate up to the topological point is impossible (`cubical_no_decay`). Triality and positivity alone cannot suffice: Z/3 gauge theory in four dimensions has length-governed decay at weak coupling (Cao, arXiv 2001.05627). An argument must use the non-abelian group.\n\nDone when: a statement at weak coupling is proved, or a precise reduction to a named conjecture is recorded.\n\nOwner thread: \"Prove confinement beyond strong coupling\". Note: docs/audits/2026-12-26-confinement-volume-uniform-area-law.md. Rules: no fitting, no measured values, literature first."
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:predictions-intro</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-predictions-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:predictions-intro",
+  "kind": "prose",
+  "text": "predictions-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-predictions-intro/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:predictions-intro</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-predictions-intro</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:predictions-intro">en/quantum-observable-universe/#sec:predictions-intro</a>.</p>
+<section class="fa-node-text">
+<p>Reproducing known physical constants from published tables establishes consistency, not discovery. Whenever a mathematical framework matches values already printed in CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>, the Particle Data Group review <span class="cite" data-keys="pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>, or the Atomic Mass Evaluation <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>, an external reader rightly asks whether discrete structural choices were consciously or unconsciously steered toward the published figures. Only a pre-registered, zero-fit prediction—committed publicly before the decisive measurement concludes, with no continuous parameters left to adjust and an unambiguous quantitative falsification rule—settles that objection.</p>
+<p>This chapter collects every falsifiable blind prediction derived from the proton-pinned substrate value <code class="language-math math-inline">q_0 \approx 1.1099786</code> and separates it cleanly from the post-dictions audited in the preceding two chapters. Every numerical entry in this chapter is evaluated with zero fitted parameters beyond the three documented calibrations (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">q_0</code>, and <code class="language-math math-inline">m_{\pi^\pm}</code>) and the open named premises catalogued in the introduction, except where the text names a further measured input: the proton lifetimes, the rare-decay rates and one of the two neutron-skin pairs use such inputs and are not predictions from <code class="language-math math-inline">q_0</code> alone. Where a prediction depends on an unproved conditional premise, that premise is stated explicitly alongside the quantitative falsification threshold.</p>
+<h3><span class="fa-num">III.3.2</span> Classification Protocol</h3>
+<p>Each entry in the registry below carries one of three epistemic tags:</p>
+<ul>
+<li><strong>Blind prediction (unmeasured).</strong> The experimental quantity has not been measured at decisive precision at the time of commitment, or the target nuclide is absent or extrapolated only by systematic trends in AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>.</li>
+<li><strong>Active precision test.</strong> Current data provide a weak bound or preliminary hint, and an operating or near-term facility will reduce uncertainties by an order of magnitude or more over the coming decade.</li>
+<li><strong>Post-diction boundary anchor.</strong> An already-measured quantity included strictly to anchor an isotopic chain or sensitivity scale; it is never counted as a blind prediction.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Experimental Frontier</th>
+<th>Target Observable(s)</th>
+<th>Epistemic Status</th>
+<th>Core Zero-Fit Commitment</th>
+<th>Decisive Referees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long-baseline oscillations</td>
+<td><code class="language-math math-inline">(\theta_{23}\text{-octant},\;\delta_{\mathrm{CP}})</code>, <code class="language-math math-inline">\nu_e</code> appearance</td>
+<td>Blind prediction</td>
+<td>Rigid anti-correlated binary pair with <code class="language-math math-inline">\sin\delta_{\mathrm{CP}} &#x3C; 0</code> and <code class="language-math math-inline">+22.5\%</code> appearance split</td>
+<td>DUNE <span class="cite" data-keys="abi-dune2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abi-dune2020/">Abi and DUNE Collaboration 2020</a>]</span>, Hyper-K <span class="cite" data-keys="abe-hyperk2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abe-hyperk2018/">Abe and Hyper-Kamiokande Proto-Collaboration 2018</a>]</span></td>
+</tr>
+<tr>
+<td>Exotic nuclear masses</td>
+<td><code class="language-math math-inline">B(Z,N)</code>, <code class="language-math math-inline">\Delta(Z,N)</code>, <code class="language-math math-inline">S_{2n}</code>, <code class="language-math math-inline">S_{2p}</code>, drip lines</td>
+<td>Blind (<code class="language-math math-inline">64</code> unmeasured isotopes)</td>
+<td>Frozen mass table across <code class="language-math math-inline">Z=20</code>–<code class="language-math math-inline">82</code>; drip lines <code class="language-math math-inline">{}^{60}\mathrm{Ca}</code>, <code class="language-math math-inline">{}^{88}\mathrm{Ni}</code>, <code class="language-math math-inline">{}^{174}\mathrm{Sn}</code>, <code class="language-math math-inline">{}^{262}\mathrm{Pb}</code>; <code class="language-math math-inline">N=126</code> peak</td>
+<td>FRIB / LEBIT <span class="cite" data-keys="ringle2013-lebit">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ringle2013-lebit/">Ringle et al. 2013</a>]</span>, RIKEN <span class="cite" data-keys="tarasov2018-60ca">[<a href="../../../../../en/folio-assistant-core/bibliography/references/tarasov2018-60ca/">Tarasov et al. 2018</a>]</span></td>
+</tr>
+<tr>
+<td>Reactor neutrinos and mass triad</td>
+<td>Mass ordering, <code class="language-math math-inline">r_{\mathrm{inv}}</code>, <code class="language-math math-inline">\sin^2\theta_{12}</code>, <code class="language-math math-inline">\sum m_\nu</code>, <code class="language-math math-inline">\vert m_{\beta\beta}\vert </code></td>
+<td>Blind / active precision test</td>
+<td>Normal ordering; <code class="language-math math-inline">r_{\mathrm{inv}} = 16\tanh^2(\ln q_0) = 0.029907</code>; <code class="language-math math-inline">\sin^2\theta_{12} \in \{0.2991, 0.2963\}</code></td>
+<td>JUNO <span class="cite" data-keys="an-juno2016">[<a href="../../../../../en/folio-assistant-core/bibliography/references/an-juno2016/">An and JUNO Collaboration 2016</a>]</span>, KATRIN <span class="cite" data-keys="aker2022-katrin">[<a href="../../../../../en/folio-assistant-core/bibliography/references/aker2022-katrin/">Aker and KATRIN Collaboration 2022</a>]</span></td>
+</tr>
+<tr>
+<td>Optical nuclear clock</td>
+<td>Coupled <code class="language-math math-inline">\delta\alpha/\alpha</code>, <code class="language-math math-inline">\delta\mu/\mu</code>, <code class="language-math math-inline">\delta X_q/X_q</code> drift</td>
+<td>Blind / active precision test</td>
+<td>Locked ratios <code class="language-math math-inline">R_{\mu/\alpha} = +3.0599</code> and <code class="language-math math-inline">R_{X_q/\alpha} = -3.0293</code></td>
+<td><code class="language-math math-inline">{}^{229}\mathrm{Th}</code> <span class="cite" data-keys="zhang2024-th229 tiedau2024-th229">[<a href="../../../../../en/folio-assistant-core/bibliography/references/zhang2024-th229/">Zhang et al. 2024</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/tiedau2024-th229/">Tiedau et al. 2024</a>]</span>, <code class="language-math math-inline">\mathrm{Yb}^+</code> <span class="cite" data-keys="filzinger2023-yb-clock">[<a href="../../../../../en/folio-assistant-core/bibliography/references/filzinger2023-yb-clock/">Filzinger et al. 2023</a>]</span></td>
+</tr>
+<tr>
+<td>Strong-CP and neutron EDM</td>
+<td><code class="language-math math-inline">\bar\theta_{\mathrm{QCD}}</code>, <code class="language-math math-inline">\vert d_n\vert </code></td>
+<td>Blind (null prediction)</td>
+<td>Tree-level <code class="language-math math-inline">\bar\theta_{\mathrm{QCD}} = 0</code> without an axion; radiative floor <code class="language-math math-inline">\vert d_n\vert  \le 5.4 \times 10^{-31}\;e\cdot\mathrm{cm}</code></td>
+<td>n2EDM at PSI <span class="cite" data-keys="ayres2021-n2edm abel2020-nedm">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ayres2021-n2edm/">Ayres and n2EDM Collaboration 2021</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/abel2020-nedm/">Abel and nEDM Collaboration 2020</a>]</span></td>
+</tr>
+<tr>
+<td>Baryon, flavour, dense matter, gravity</td>
+<td><code class="language-math math-inline">\tau(p\to e^+\pi^0)</code>, <code class="language-math math-inline">K_L\to\mu e</code>, <code class="language-math math-inline">B_{s,d}\to\mu^+\mu^-</code>, <code class="language-math math-inline">\Lambda_{1.4}</code>, <code class="language-math math-inline">\Delta r_{np}</code>, PPN</td>
+<td>Active precision tests</td>
+<td>Cell <code class="language-math math-inline">(1,1,0,1)</code> at <code class="language-math math-inline">0.9</code>–<code class="language-math math-inline">2.7 \times 10^{35}\;\mathrm{yr}</code> with derived couplings, given a lattice matrix element; <code class="language-math math-inline">c_s^2 &#x3C; 1 \to 1/3^+</code>; <code class="language-math math-inline">\gamma_{\mathrm{PPN}} = \beta_{\mathrm{PPN}} = 1</code></td>
+<td>Hyper-K <span class="cite" data-keys="abe-hyperk2018">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abe-hyperk2018/">Abe and Hyper-Kamiokande Proto-Collaboration 2018</a>]</span>, Super-K <span class="cite" data-keys="takenaka2020-superk">[<a href="../../../../../en/folio-assistant-core/bibliography/references/takenaka2020-superk/">Takenaka and Super-Kamiokande Collaboration 2020</a>]</span>, PREX/CREX <span class="cite" data-keys="adhikari2021-prex2 adhikari2022-crex">[<a href="../../../../../en/folio-assistant-core/bibliography/references/adhikari2021-prex2/">Adhikari and PREX Collaboration 2021</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/adhikari2022-crex/">Adhikari and CREX Collaboration 2022</a>]</span>, LIGO <span class="cite" data-keys="abbott2018-gw170817">[<a href="../../../../../en/folio-assistant-core/bibliography/references/abbott2018-gw170817/">Abbott and LIGO Scientific Collaboration and Virgo Collaboration 2018</a>]</span></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/predictions-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predictions-and-falsifiers/predictions-intro.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:predictions-intro</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>text</dt><dd>predictions-intro.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bring-length-spectrum-traces</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-length-spectrum-traces",
+  "kind": "proposition",
+  "title": "The trace conditions behind Bring's length spectrum",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces"
+  ],
+  "cites": [
+    "references/takeuchi1977",
+    "references/clark-voight2019",
+    "references/horie-yamauchi2025"
+  ],
+  "tags": [
+    "brings-surface",
+    "length-spectrum",
+    "quaternion-algebra",
+    "arithmetic-group",
+    "selberg-trace"
+  ],
+  "leanRef": "qou:QOU.BringLengthSpectrum.systole_trace_min",
+  "text": "bring-length-spectrum-traces.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bring-length-spectrum-traces</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bring-length-spectrum-traces">en/quantum-observable-universe/#prop:bring-length-spectrum-traces</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.9.72</span> <strong>The trace conditions behind Bring's length spectrum.</strong> <em>Let <code class="language-math math-inline">\varphi = (1+\sqrt5)/2</code>, let <code class="language-math math-inline">A = (-1, \varphi)_{\mathbb{Q}(\sqrt5)}</code> be the quaternion algebra with <code class="language-math math-inline">i^2 = -1</code>, <code class="language-math math-inline">j^2 = \varphi</code>, <code class="language-math math-inline">k = ij</code>, and let <code class="language-math math-inline">\mathcal{O} = \mathbb{Z}[\varphi]\langle e, i, j, k\rangle</code> with <code class="language-math math-inline">e = (1 + i + \varphi j + \varphi k)/2</code>. Write <code class="language-math math-inline">\mathrm{nrd}(a + bi + cj + dk) = a^2 + b^2 - \varphi c^2 - \varphi d^2</code> for the reduced norm.</em></p>
+<p><em>(T) In any commutative ring, if <code class="language-math math-inline">2c_4^2 = 1</code>, <code class="language-math math-inline">4c_5 = 1 + r</code> and <code class="language-math math-inline">r^2 = 5</code>, then <code class="language-math math-inline">16</code> times Takeuchi's quantity <code class="language-math math-inline">c_2^2 + c_4^2 + c_5^2 + 2c_2c_4c_5 - 1</code> at <code class="language-math math-inline">c_2 = 0</code> equals <code class="language-math math-inline">2(r-1)</code>. In an ordered ring with <code class="language-math math-inline">r^2 = 5</code> and <code class="language-math math-inline">r > 0</code>, <code class="language-math math-inline">r - 1 > 0</code> and <code class="language-math math-inline">-r - 1 &#x3C; 0</code>.</em></p>
+<p><em>(C5) If <code class="language-math math-inline">s^2 = 1</code>, <code class="language-math math-inline">r^2 = 5</code> and <code class="language-math math-inline">\gamma = s + r\mu</code> has <code class="language-math math-inline">\mathrm{nrd}\,\gamma = 1</code>, then <code class="language-math math-inline">\mathrm{tr}\,\gamma = 2s - 5s\,\mathrm{nrd}\,\mu</code>.</em></p>
+<p><em>(C2) An element of <code class="language-math math-inline">\mathcal{O}</code> of reduced norm <code class="language-math math-inline">1</code> never has trace <code class="language-math math-inline">\equiv 1 \pmod 2</code>.</em></p>
+<p><em>(S) Let <code class="language-math math-inline">t = m + n\varphi \in \mathbb{Z}[\varphi]</code> with conjugate <code class="language-math math-inline">t' = m + n(1-\varphi)</code>. If <code class="language-math math-inline">t > 2</code>, <code class="language-math math-inline">|t'| &#x3C; 2</code>, <code class="language-math math-inline">5 \mid n</code> and <code class="language-math math-inline">m \equiv \pm 2 \pmod 5</code>, then <code class="language-math math-inline">t = 2 + 5\varphi</code>, or <code class="language-math math-inline">t = 3 + 5\varphi</code>, or <code class="language-math math-inline">t > 20</code>.</em></p>
+<p><em>(W) There are norm-one elements <code class="language-math math-inline">\gamma</code> of <code class="language-math math-inline">\mathcal{O}</code>, congruent to <code class="language-math math-inline">\pm 1</code> modulo <code class="language-math math-inline">\sqrt5\,\mathcal{O}</code>, with traces <code class="language-math math-inline">\mathrm{tr}\,\gamma = 2 + 5\varphi</code> and <code class="language-math math-inline">-(3 + 5\varphi)</code>, where <code class="language-math math-inline">\mathrm{tr}(a + bi + cj + dk) = 2a</code>.</em></p>
+<p>Takeuchi showed that the triangle group <code class="language-math math-inline">\Delta(2,4,5)</code> is arithmetic [@takeuchi1977]; (T) is the algebraic half of his criterion for that group: applied at <code class="language-math math-inline">r</code> and at the conjugate <code class="language-math math-inline">-r</code>, it gives the quantity opposite signs at the two real places of <code class="language-math math-inline">\mathbb{Q}(\sqrt5)</code>. Clark and Voight identify its even subgroup with the norm-one group of a maximal order in <code class="language-math math-inline">A</code>, and Bring's surface group with the principal congruence subgroup <code class="language-math math-inline">\{\gamma \in \mathcal{O}^1 : \gamma \equiv \pm 1 \bmod \sqrt5\,\mathcal{O}\}</code> [@clark-voight2019], in the form used in [@horie-yamauchi2025, §3]. Since the reduced norm is integral on <code class="language-math math-inline">\mathcal{O}</code>, (C5) gives that every norm-one <code class="language-math math-inline">\gamma \equiv \pm 1 \pmod{\sqrt5\,\mathcal{O}}</code> has trace <code class="language-math math-inline">t = m + n\varphi</code> with <code class="language-math math-inline">5 \mid n</code> and <code class="language-math math-inline">m \equiv \pm 2 \pmod 5</code>; and <code class="language-math math-inline">|t'| &#x3C; 2</code> because <code class="language-math math-inline">A</code> is ramified at the conjugate real place, where norm-one elements lie in a compact group (cited, not proved here). Given that identification, the closed geodesics of Bring's surface are the axes of hyperbolic elements of this group, a geodesic whose element has trace <code class="language-math math-inline">t</code> has length <code class="language-math math-inline">2\operatorname{arccosh}(|t|/2)</code>, and these conditions with (S) and (W) say that the systole is <code class="language-math math-inline">2\operatorname{arccosh}\bigl((2+5\varphi)/2\bigr)</code> and the next length is <code class="language-math math-inline">2\operatorname{arccosh}\bigl((3+5\varphi)/2\bigr)</code>. These are the lengths on the geometric side of Selberg's trace formula for Bring's surface; the Laplace eigenvalues on the spectral side are not determined in closed form by them.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bring-length-spectrum-traces</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The trace conditions behind Bring's length spectrum</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces</dd>
+<dt>cites</dt><dd><ul><li>references/takeuchi1977</li><li>references/clark-voight2019</li><li>references/horie-yamauchi2025</li></ul></dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>length-spectrum</li><li>quaternion-algebra</li><li>arithmetic-group</li><li>selberg-trace</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BringLengthSpectrum.systole_trace_min</dd>
+<dt>text</dt><dd>bring-length-spectrum-traces.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

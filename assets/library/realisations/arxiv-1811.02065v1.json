@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1811.02065v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1811.02065v1#theorem:",
+    "kind": "theorem",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1811.02065v1#proposition:",
+    "kind": "proposition",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "SU_q(3) corepresentations and bivariate q-Krawtchouk polynomials",
+  "reference": "bergeron2018",
+  "authors": [
+   "Geoffroy Bergeron",
+   "Erik Koelink",
+   "Luc Vinet"
+  ],
+  "issued": "2018",
+  "url": "https://arxiv.org/abs/1811.02065"
+ }
+}

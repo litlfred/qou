@@ -78,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-shared-denominator-cusp-holonomy</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy">en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture II.11.118</span> <strong>Shared-denominator cusp holonomy: roots of <code class="language-math math-inline">(x; q)_n</code> enforce Thurston completeness.</strong> <em>Let <code class="language-math math-inline">T_w \in H_n(R, q)</code> be a Hecke normal-form word at GB-depth
+<p><span class="fa-block-kind">Conjecture II.11.104</span> <strong>Shared-denominator cusp holonomy: roots of <code class="language-math math-inline">(x; q)_n</code> enforce Thurston completeness.</strong> <em>Let <code class="language-math math-inline">T_w \in H_n(R, q)</code> be a Hecke normal-form word at GB-depth
 <code class="language-math math-inline">k_\star(T_w) = n</code>, let <code class="language-math math-inline">\Phi_n(x; q) = \prod_{k=0}^{n-1}(1 - x q^k)^{-1}</code>
 be its <code class="language-math math-inline">q</code>-Pochhammer partial product
 (<a href="../../../../../en/quantum-observable-universe/#def:q-pochhammer-partial-product">definition</a>),
@@ -221,126 +221,8 @@ the algebraic denominators. Phrased motivically, the algebraic class
 regulates archimedeanly to the volume of the matched JSJ piece, with
 the regulator's domain of definition pinned by the shared-denominator
 locus.</p>
-<p><strong>Discussion</strong></p>
-<p>Stated conditional on
-(<a href="../../../../../en/quantum-observable-universe/#conj:algebraic-geometric-dilog-equivalence">algebraic-geometric dilog equivalence</a>)
-and
-(<a href="../../../../../en/quantum-observable-universe/#thm:dilogarithm-archimedean-limit">Archimedean limit</a>). The
-shared-denominator statement is a conditional result over a hypothesis
-that is <strong>not known to hold</strong>: the conjecture is open.</p>
-<p>What keeps the hypothesis from being satisfiable by fiat is that the cusp shape
-assignment <code class="language-math math-inline">k \mapsto z_k</code> is one of its parameters. Requiring a geometric
-shape, <code class="language-math math-inline">\mathrm{Im}\, z > 0</code>, excludes real constants such as <code class="language-math math-inline">z = 2</code>,
-but a clause asserting only
-that <em>some</em> geometric shape exists is discharged by <code class="language-math math-inline">z = i</code> for every <code class="language-math math-inline">q</code>,
-<code class="language-math math-inline">x</code> and <code class="language-math math-inline">n</code>, since that existential is unlinked to the root index. Binding
-the shape as a parameter is what makes the conjecture constrain the cusp
-data supplied to it.</p>
-<p>The conjecture then yields one consequence directly: at a root index the
-matched shape has <code class="language-math math-inline">\mathrm{Im}\, z_k > 0</code>, so <code class="language-math math-inline">z_k</code> is not real and in
-particular is not the bare algebraic seed <code class="language-math math-inline">q_0^{-k}</code>. The SnapPy evaluation
-below reaches the same conclusion numerically.</p>
-<p><strong>Empirical scope of the seeding pipeline</strong></p>
-<p>Two numerical evaluations bracket the conjecture's strong form:</p>
-<ul>
-<li>
-<p><strong>Color-tube cubic</strong> (succeeds):
-Newton–Raphson on <code class="language-math math-inline">\Delta(z) = 0</code> from the algebraic seeds
-<code class="language-math math-inline">q_0^{-k} + 0.1i</code> at depths <code class="language-math math-inline">n \leq 3</code> converges to
-machine-precision residual (<code class="language-math math-inline">\lesssim 10^{-13}</code>) in 9–11 iterations,
-empirically supporting the <code class="language-math math-inline">O(1)</code>-steps-per-cusp prediction.</p>
-</li>
-<li>
-<p><strong>SnapPy Thurston gluing system</strong> (bounds the strong form):
-comparing the bare algebraic seeds against SnapPy's
-tetrahedral shape parameters for <code class="language-math math-inline">\mathtt{m004}</code>, <code class="language-math math-inline">\mathtt{m003}</code>,
-and the Borromean rings <code class="language-math math-inline">\mathtt{L6a4}</code> places the bare seeds at
-distance <code class="language-math math-inline">\approx 0.4</code>–<code class="language-math math-inline">0.9</code> from the converged <code class="language-math math-inline">z_k</code>, so the
-pole-to-shape correspondence is not the literal identity
-<code class="language-math math-inline">q_0^{-k} = z_k</code>. Each seed is paired against
-the tetrahedral shape parameters, so what is measured is indexed by
-<strong>tetrahedron</strong>, not by cusp.</p>
-</li>
-</ul>
-<p>The two witnesses together support the conjecture's <em>structural</em>
-content (algebraic poles label the ideal tetrahedra) while bounding its
-<em>canonical</em> form (the bare <code class="language-math math-inline">q_0^{-k}</code> are not literally the shape
-parameters).</p>
-<p><strong>No function of the seed can carry the index</strong></p>
-<p>The identity <code class="language-math math-inline">q_0^{-k} = z_k</code> is excluded twice over, and neither
-exclusion needs the distances above.</p>
-<p><strong>It is already a (conditional) theorem.</strong> Conditional on the hypothesis above, <code class="language-math math-inline">z_k \neq r</code> for every real <code class="language-math math-inline">r</code>,
-because the requirement <code class="language-math math-inline">\mathrm{Im}\, z_k > 0</code> excludes every real shape and the seeds <code class="language-math math-inline">q_0^{-k}</code> are
-real. So the identity fails for a reason internal to the conjecture.</p>
-<p><strong>The stronger statement is that the shapes do not separate the
-indices at all.</strong> An ideal tetrahedron carries three shape parameters —
-the relabelling orbit <code class="language-math math-inline">z \mapsto 1/(1-z) \mapsto 1 - 1/z</code>, which
-leaves the
-tetrahedron unchanged — so two distinct recorded values may be one
-tetrahedron. Reading the committed witness through that orbit:</p>
-<table>
-<thead>
-<tr>
-<th>manifold</th>
-<th><code class="language-math math-inline">n</code> roots <code class="language-math math-inline">q_0^{-k}</code>, pairwise distinct</th>
-<th>distinct recorded values</th>
-<th>tetrahedra up to isometry</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code class="language-math math-inline">\mathtt{m004}</code></td>
-<td>2</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\mathtt{m003}</code></td>
-<td>2</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">\mathtt{L6a4}</code></td>
-<td>8</td>
-<td>2</td>
-<td>1</td>
-</tr>
-</tbody>
-</table>
-<p><code class="language-math math-inline">\mathtt{L6a4}</code>'s two values <code class="language-math math-inline">1 + i</code> and <code class="language-math math-inline">(1+i)/2</code> lie in one orbit, both
-with dihedral angles <code class="language-math math-inline">\{\pi/4, \pi/4, \pi/2\}</code>; <code class="language-math math-inline">\mathtt{m004}</code> and
-<code class="language-math math-inline">\mathtt{m003}</code> are two copies of the regular ideal tetrahedron
-<code class="language-math math-inline">e^{i\pi/3}</code>, the orbit's fixed point. The roots are pairwise distinct
-since <code class="language-math math-inline">q_0 \neq 1</code>. So on each of these triangulations an assignment
-<em>seed value</em> <code class="language-math math-inline">\mapsto</code> <em>shape</em> is <strong>constant up to isometry</strong>, and a
-constant map cannot recover <code class="language-math math-inline">k</code>.</p>
-<p>This excludes every candidate function of the seed value — injective or
-not — on the three triangulations the corpus probes. It is a counting
-argument, and its invariant is the pigeonhole principle on a finite set;
-it does <strong>not</strong> exclude the conjecture.</p>
-<p><strong>What the conjecture asserts is not the shape.</strong> Its displayed
-right-hand side is the pair of holonomies
-<code class="language-math math-inline">\mathrm{Hol}_{\mu_k}, \mathrm{Hol}_{\lambda_k}</code>, each a product of
-shape parameters along a meridian or longitude path. A holonomy is
-path-dependent, hence index-dependent even where the shapes are all
-equal — exactly the property the shapes lack. The quantity that tests
-the conjecture is therefore the gluing residual
-<code class="language-math math-inline">\lvert \mathrm{Hol}_{\mu_k} - 1 \rvert</code> evaluated at the algebraic
-seeds, which neither witness computes.</p>
-<p><strong>Two indexings remain in tension and the resolution is open.</strong> The left
-side has <code class="language-math math-inline">n</code> roots with <code class="language-math math-inline">n</code> the partial-product order; the right side is
-indexed by cusps, and the two counts differ on every manifold probed
-above (2 against 1, 2 against 1, 8 against 3). A companion cardinality
-argument reaches the same conclusion from the ideal vertices of a single
-tetrahedron. Substituting "tetrahedron" for "cusp" is not available as a
-repair, since a holonomy is cusp data; for an ideal triangulation of a
-cusped manifold the tetrahedron-indexed gluing data is the <strong>edge</strong>
-equation, with one edge per tetrahedron, and the cusp-completeness
-conditions are the complementary set. Which of these the conjecture
-intends is not settled here.</p>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.md</a>.</p>

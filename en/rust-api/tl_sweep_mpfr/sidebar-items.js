@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["default_digits","fail","main"],"struct":["Batch","Job"]};

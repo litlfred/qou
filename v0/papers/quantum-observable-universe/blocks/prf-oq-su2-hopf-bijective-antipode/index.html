@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-hopf-bijective-antipode</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-hopf-bijective-antipode",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-hopf-bijective-antipode",
+  "kind": "proof",
+  "title": "Proof: O_q(SU(2)) is a Hopf algebra with bijective antipode over any commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-hopf-bijective-antipode"
+  ],
+  "text": "oq-su2-hopf-bijective-antipode-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-hopf-bijective-antipode/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-hopf-bijective-antipode</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-hopf-bijective-antipode</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-hopf-bijective-antipode">en/quantum-observable-universe/#prf:oq-su2-hopf-bijective-antipode</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: O_q(SU(2)) is a Hopf algebra with bijective antipode over any commutative ring.</strong> Every identity here is between maps that are multiplicative or anti-multiplicative. Each is checked on the four generators and then carried to all of <code class="language-math math-inline">A</code>.</p>
+<p><em>Coassociativity and counit.</em> The maps <code class="language-math math-inline">(\Delta \otimes \mathrm{id})\Delta</code> and <code class="language-math math-inline">(\mathrm{id} \otimes \Delta)\Delta</code>, after the associator, are algebra maps <code class="language-math math-inline">A \to A \otimes A \otimes A</code>. An algebra map out of <code class="language-math math-inline">A</code> is determined by the images of the generators. On <code class="language-math math-inline">u_{ij}</code>, with <code class="language-math math-inline">u</code> the generator matrix, both give <code class="language-math math-inline">\sum_{k,l} u_{ik} \otimes u_{kl} \otimes u_{lj}</code>, so they agree. Likewise <code class="language-math math-inline">(\varepsilon \otimes \mathrm{id})\Delta</code> and <code class="language-math math-inline">(\mathrm{id} \otimes \varepsilon)\Delta</code> are algebra maps that send <code class="language-math math-inline">u_{ij}</code> to <code class="language-math math-inline">\sum_k \delta_{ik}u_{kj} = u_{ij}</code>, so they are the identity. <code class="language-math math-inline">\Delta</code> and <code class="language-math math-inline">\varepsilon</code> exist because the matrix formulas respect the seven relations.</p>
+<p><em>The maps <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code>.</em> For a unit <code class="language-math math-inline">w</code>, the assignment <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta) \mapsto (\delta, w^{-1}\beta, w\gamma, \alpha)</code> respects the relations when read in the opposite algebra. So it defines an anti-multiplicative map <code class="language-math math-inline">S_w</code>, and <code class="language-math math-inline">S = S_{-q}</code>, <code class="language-math math-inline">T = S_{(-q)^{-1}}</code>. When <code class="language-math math-inline">wv = 1</code>, the composite <code class="language-math math-inline">S_w S_v</code> is multiplicative and fixes each generator: <code class="language-math math-inline">\beta \mapsto v^{-1}\beta \mapsto w^{-1}v^{-1}\beta = \beta</code>, and similarly for the others. So <code class="language-math math-inline">S_wS_v = \mathrm{id}</code>, and <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code> are inverse to each other.</p>
+<p><em>The antipode laws.</em> Fix a character <code class="language-math math-inline">\chi</code> (here <code class="language-math math-inline">\chi = \varepsilon</code>) and maps <code class="language-math math-inline">f, g</code> with <code class="language-math math-inline">f</code> anti-multiplicative and <code class="language-math math-inline">g</code> multiplicative. The set of <code class="language-math math-inline">x</code> with <code class="language-math math-inline">\sum f(x_{(1)})\,g(x_{(2)}) = \chi(x)1</code> contains the scalars, because <code class="language-math math-inline">f(1) = g(1) = 1</code> and <code class="language-math math-inline">\chi(1) = 1</code>, and is closed under sums. It is also closed under products: if it holds for <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>, then</p>
+<pre><code class="language-math math-display">  \sum f(x_{(1)}y_{(1)})\,g(x_{(2)}y_{(2)}) = \sum f(y_{(1)})\,f(x_{(1)})\,g(x_{(2)})\,g(y_{(2)}) = \chi(x)\chi(y).</code></pre>
+<p>The same holds with the roles reversed. So each law needs only the four generators. For <code class="language-math math-inline">m(S \otimes \mathrm{id})\Delta</code>:</p>
+<ul>
+<li>on <code class="language-math math-inline">\alpha</code>: <code class="language-math math-inline">S(\alpha)\alpha + S(\beta)\gamma = \delta\alpha - q^{-1}\beta\gamma = 1</code>;</li>
+<li>on <code class="language-math math-inline">\beta</code>: <code class="language-math math-inline">S(\alpha)\beta + S(\beta)\delta = \delta\beta - q^{-1}\beta\delta = 0</code>, because <code class="language-math math-inline">\beta\delta = q\delta\beta</code>;</li>
+<li>on <code class="language-math math-inline">\gamma</code>: <code class="language-math math-inline">S(\gamma)\alpha + S(\delta)\gamma = -q\gamma\alpha + \alpha\gamma = 0</code>;</li>
+<li>on <code class="language-math math-inline">\delta</code>: <code class="language-math math-inline">S(\gamma)\beta + S(\delta)\delta = -q\gamma\beta + \alpha\delta = 1</code>.</li>
+</ul>
+<p>These are the counit values. The right law <code class="language-math math-inline">m(\mathrm{id} \otimes S)\Delta</code> and the two laws for <code class="language-math math-inline">T</code> with the opposite coproduct are checked the same way, each time using a determinant relation (together with <code class="language-math math-inline">\beta\gamma = \gamma\beta</code>) or one <code class="language-math math-inline">q</code>-commutation relation per generator.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-hopf-bijective-antipode</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: O_q(SU(2)) is a Hopf algebra with bijective antipode over any commutative ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-oq-su2-hopf-bijective-antipode</dd>
+<dt>text</dt><dd>oq-su2-hopf-bijective-antipode-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

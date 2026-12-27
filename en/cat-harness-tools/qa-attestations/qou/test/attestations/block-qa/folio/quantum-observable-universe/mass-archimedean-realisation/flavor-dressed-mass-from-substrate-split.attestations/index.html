@@ -348,6 +348,53 @@
       &quot;reviewed_sha&quot;: &quot;a4abc2610901abc003504ba31747b6e109438438&quot;,
       &quot;evidence&quot;: &quot;Only change in #15089: the plain word &#39;conjecture&#39; became &#39;identification&#39; twice in the &#39;What is assumed and what is derived&#39; paragraph (&#39;The conjecture is not proved&#39;, &#39;the strongest reading of the conjecture&#39;), referring to ident:flavor-split-aether-mass. No statement, proof or Lean change; prior pass stands.&quot;,
       &quot;notes&quot;: &quot;Re-review for PR #15089 head a4abc2610. Reviewer did not author #15089. Checked with git word-diff a4abc2610~1..a4abc2610.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;569394e2a282&quot;,
+        &quot;ts&quot;: &quot;2a76ca028d86&quot;,
+        &quot;lean&quot;: &quot;6e5b62bdd933&quot;,
+        &quot;lean_statement&quot;: &quot;c845d415c401&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T11:39:39.176Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;898bd5ac9fd40d29e99cf54f6809f3807148244d&quot;,
+      &quot;notes&quot;: &quot;Statement now says &#39;determined, to first order in Delta m / M_N&#39; and defines Delta m; the CODATA sentence is qualified by the flavour-split identification. Lean proves the exact equalities under the class FlavorSplitSubstrateMass and hypothesis PairSkeinNucleonSplit, in which the narrative says the O-correction is absorbed. Agreement as before; the wording no longer claims more than the hypotheses give. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;50e66a26370d&quot;,
+        &quot;ts&quot;: &quot;2a76ca028d86&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:rename-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
+      &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
+      &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0cf05ff9b50d&quot;,
+        &quot;ts&quot;: &quot;2a76ca028d86&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r7-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:38:38.144905Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Conditional statement (md:1-27) vs folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/FlavorDressedMassFromSubstrateSplit.lean flavor_dressed_mass_from_substrate_split: both assumed inputs are explicit hypotheses - [FlavorSplitSubstrateMass m_p m_n q] (q&gt;1, M_N&gt;0, leading-order nucleon split, EightfoldWay/FlavorSplitSubstrateMass.lean) and PairSkeinNucleonSplit (DressedMassFromSubstrateSplit.lean:62, derived by pairSkeinNucleonSplit_of_nucleonMassD); conclusions = both displays (exact form, O-term absent, as the statement says) plus mu_d = mu_u + M_N s(q). Proof steps 1-4 explain the pair Skein linearity, kappa = 2z-h, division and the factored form. Compiled exit 0; axioms propext, Classical.choice, Quot.sound. Note: the Lean marks the identification as retired/superseded (no instance); the block says &#39;not proved&#39; - consistent with conditional reading.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

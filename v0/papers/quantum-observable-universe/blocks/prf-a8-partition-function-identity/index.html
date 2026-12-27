@@ -61,53 +61,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-a8-partition-function-identity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:a8-partition-function-identity">en/quantum-observable-universe/#prf:a8-partition-function-identity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Habiro coefficient <code class="language-math math-inline">a_8(X)</code> partition-function identity: <code class="language-math math-inline">a_8(X) = \sum_{n=1}^{5} p(n)\,X^{5-n}</code>.</strong> Coefficient-by-coefficient match in descending order of <code class="language-math math-inline">X</code>-power:</p>
-<table>
-<thead>
-<tr>
-<th>Power of <code class="language-math math-inline">X</code></th>
-<th>Coefficient in <code class="language-math math-inline">a_8</code></th>
-<th><code class="language-math math-inline">p(n)</code></th>
-<th><code class="language-math math-inline">n = 5 - k</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code class="language-math math-inline">X^4</code></td>
-<td><code class="language-math math-inline">1</code></td>
-<td><code class="language-math math-inline">p(1) = 1</code> (match)</td>
-<td><code class="language-math math-inline">n = 1</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">X^3</code></td>
-<td><code class="language-math math-inline">2</code></td>
-<td><code class="language-math math-inline">p(2) = 2</code> (match)</td>
-<td><code class="language-math math-inline">n = 2</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">X^2</code></td>
-<td><code class="language-math math-inline">3</code></td>
-<td><code class="language-math math-inline">p(3) = 3</code> (match)</td>
-<td><code class="language-math math-inline">n = 3</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">X^1</code></td>
-<td><code class="language-math math-inline">5</code></td>
-<td><code class="language-math math-inline">p(4) = 5</code> (match)</td>
-<td><code class="language-math math-inline">n = 4</code></td>
-</tr>
-<tr>
-<td><code class="language-math math-inline">X^0</code></td>
-<td><code class="language-math math-inline">7</code></td>
-<td><code class="language-math math-inline">p(5) = 7</code> (match)</td>
-<td><code class="language-math math-inline">n = 5</code></td>
-</tr>
-</tbody>
-</table>
-<p>Each coefficient is the exact value of the integer partition
-function at the corresponding index. The identity is checked in
-<code class="language-math math-inline">\mathbb{Z}[X]</code> by direct polynomial expansion of
-<code class="language-math math-inline">\sum_{n=1}^{5}</code> over <code class="language-math math-inline">\{1, 2, 3, 4, 5\}</code>. ∎</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Habiro coefficient <code class="language-math math-inline">a_8(X)</code> partition-function identity: <code class="language-math math-inline">a_8(X) = \sum_{n=1}^{5} p(n)\,X^{5-n}</code>.</strong> The identity has two halves: the five numbers <code class="language-math math-inline">p(1), \ldots, p(5)</code> have to be counted, and then the sum has to be compared with <code class="language-math math-inline">a_8</code> coefficient by coefficient. The counting is the real content; the comparison is bookkeeping.</p>
+<p><strong>Counting the partitions.</strong> A partition of <code class="language-math math-inline">n</code> is a way of writing <code class="language-math math-inline">n</code> as a sum of positive integers with the order of the summands ignored, that is, a finite multiset of positive integers whose sum is <code class="language-math math-inline">n</code>. This description makes the count finite and mechanical. A partition of <code class="language-math math-inline">n</code> has at most <code class="language-math math-inline">n</code> parts, because each part is at least <code class="language-math math-inline">1</code>, and each part is at most <code class="language-math math-inline">n</code>, because the parts sum to <code class="language-math math-inline">n</code>. So every partition of <code class="language-math math-inline">n</code> is a multiset of some size <code class="language-math math-inline">k \le n</code> drawn from <code class="language-math math-inline">\{1, \ldots, n\}</code>, and conversely such a multiset is a partition of <code class="language-math math-inline">n</code> exactly when its elements sum to <code class="language-math math-inline">n</code>. Counting partitions therefore amounts to listing the multisets of each size <code class="language-math math-inline">k \le n</code> from <code class="language-math math-inline">\{1, \ldots, n\}</code> and keeping those with sum <code class="language-math math-inline">n</code>. Since a partition is determined by its multiset of parts, nothing is counted twice.</p>
+<p>Listed by number of parts, from one part to <code class="language-math math-inline">n</code> parts:</p>
+<ul>
+<li><code class="language-math math-inline">n = 1</code>: <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">p(1) = 1</code>.</li>
+<li><code class="language-math math-inline">n = 2</code>: <code class="language-math math-inline">2</code>; <code class="language-math math-inline">1 + 1</code>. So <code class="language-math math-inline">p(2) = 2</code>.</li>
+<li><code class="language-math math-inline">n = 3</code>: <code class="language-math math-inline">3</code>; <code class="language-math math-inline">2 + 1</code>; <code class="language-math math-inline">1 + 1 + 1</code>. So <code class="language-math math-inline">p(3) = 3</code>.</li>
+<li><code class="language-math math-inline">n = 4</code>: <code class="language-math math-inline">4</code>; <code class="language-math math-inline">3 + 1</code>, <code class="language-math math-inline">2 + 2</code>; <code class="language-math math-inline">2 + 1 + 1</code>; <code class="language-math math-inline">1 + 1 + 1 + 1</code>. So <code class="language-math math-inline">p(4) = 5</code>.</li>
+</ul>
+<p>For <code class="language-math math-inline">n = 5</code>, as a worked example: with one part there is only <code class="language-math math-inline">5</code>. With two parts <code class="language-math math-inline">a \ge b \ge 1</code> and <code class="language-math math-inline">a + b = 5</code>, the larger part is <code class="language-math math-inline">4</code> or <code class="language-math math-inline">3</code>, giving <code class="language-math math-inline">4 + 1</code> and <code class="language-math math-inline">3 + 2</code>. With three parts, the largest part is at most <code class="language-math math-inline">3</code> (otherwise the two remaining parts, each at least <code class="language-math math-inline">1</code>, would push the sum past <code class="language-math math-inline">5</code>), giving <code class="language-math math-inline">3 + 1 + 1</code> and <code class="language-math math-inline">2 + 2 + 1</code>. With four parts the only option is <code class="language-math math-inline">2 + 1 + 1 + 1</code>, and with five parts only <code class="language-math math-inline">1 + 1 + 1 + 1 + 1</code>. That is</p>
+<pre><code class="language-math math-display">  1 + 2 + 2 + 1 + 1 \;=\; 7</code></pre>
+<p>partitions, so <code class="language-math math-inline">p(5) = 7</code>.</p>
+<p><strong>Comparing coefficients.</strong> In <code class="language-math math-inline">\sum_{n=1}^{5} p(n)\,X^{5-n}</code> the index <code class="language-math math-inline">n</code> contributes only to the power <code class="language-math math-inline">X^{5-n}</code>. As <code class="language-math math-inline">n</code> runs over <code class="language-math math-inline">1, \ldots, 5</code> these powers are <code class="language-math math-inline">X^4, X^3, X^2, X^1, X^0</code>, all different, so no two terms combine and the coefficient of <code class="language-math math-inline">X^{5-n}</code> is exactly <code class="language-math math-inline">p(n)</code>. Substituting the counts gives</p>
+<pre><code class="language-math math-display">  \sum_{n=1}^{5} p(n)\,X^{5-n} \;=\; 1\cdot X^4 + 2\,X^3 + 3\,X^2 + 5\,X + 7,</code></pre>
+<p>which is <code class="language-math math-inline">a_8(X)</code> term by term in <code class="language-math math-inline">\mathbb{Z}[X]</code>. ∎</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1d6p34l9aw6.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1d6p34l9aw6","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/unbranched-genus-one-voltage-abelian-holonomy&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0add7d3c72f9&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement matches isComm_hol_of_genusLe_one: any group G, finite E, GenusLe 1 = (exists g&lt;=1, c(s)+c(t)+c(st)+2g=|E|+2k, numCycles counts fixed points), Unbr = all local monodromies of s, t, st trivial, hol = sheets h with (1,e0)-&gt;(h,e0) under closure of lifts. Proof follows isComm_step: restrict to component, tau=1/genus 0 via good list, peel at a, b=tau^-1 a, merge/handle/join cases as in isComm_handle/isComm_join/hol_le_peel_hol.&quot;,
+      &quot;notes&quot;: &quot;Minor: the voltage on a step of sigma*tau (nu1(e)*nu0(tau e)) is not stated; worth one clause.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6844105b3a32&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement matches isComm_hol_of_genusLe_one: Sys (sigma,tau,nu0,nu1), vol M = nu1(e) nu0(tau e), GenusLe 1 as total Euler equation, Unbr = all mon trivial, hol = sheets reachable under closure{lift P, lift T}. Proof follows isComm_step/handle/join/merge route. One context overclaim.&quot;,
+      &quot;notes&quot;: &quot;(1) Context: &#39;Topologically the statement is the classical fact that an unbranched regular cover of a torus has deck group a quotient of pi_1(T^2) = Z^2.&#39; The Lean proves only commutativity (not 2-generation), and also covers genus 0 and disconnected bases, so the lemma is a consequence of, not the same as, that fact. Fix: &#39;Topologically this is the combinatorial form of the consequence, abelian deck group, of the classical fact that ... [@hatcher2002, Prop. 1.39]; the lemma does not record the bound of two generators.&#39; (2) Minor: the proof&#39;s &#39;the base may be taken connected&#39; differs from Lean, which keeps E and makes off-component darts trivial fixed points (restr, hcomp); say so or phrase as &#39;all darts moved by tau lie in the component of e0&#39;. (3) Handle case names the conjugator &#39;g&#39;, clashing with the genus g; rename to v (Lean&#39;s v), and the sheet over b to v&#39; (Lean&#39;s v&#39;).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement matches Sys.isComm_hol_of_genusLe_one: vol M = nu1 e * nu0 (tau e), GenusLe 1 formula with numCycles incl. fixed points and numComp, Unbr = all mon trivial, hol definition. Proof follows isComm_step: restrict, tau=1/G0 base, peel, merge/handle/join as in hol_le_peel_hol, isComm_handle, isComm_join&quot;,
+      &quot;notes&quot;: &quot;Minor: statement does not give the lift formula (g,e) -&gt; (g nu(e), pi e); the sigma-tau voltage convention implies it but saying it would pin the holonomy down. Handle case says the peeled system is &#39;connected&#39;; after the reduction it has isolated fixed darts, so say &#39;of genus zero&#39; (G0 is the global count).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement = isComm_hol_of_genusLe_one (GenusLe 1 total Euler count, Unbr = all mon=1 for P/T/M, hol = orbit sheets; vol M = nu1(e) nu0(tau e)); no overclaim (abelian only, 2-generator bound disclaimed). Narrative follows Lean: restrict (hol_restr/unbr_restr/genusLe_restr), tau=1/genus-0 via good_base/good_of_G0+hol_bot_of_good, isComm_of_reach, peel, merge/handle/join = hol_le_peel_hol+reach_c_b, isComm_handle (prod_two_exc, V=A^-1, peel_rel, isComm_closure), isComm_join (genus_restr_add, mon_one_of_side, unbr_peel_of, hol_le_join).&quot;,
+      &quot;notes&quot;: &quot;Side note (not this criterion): proof .md cites [@farkas-kra1992] but neither .ts lists it in cites.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement = isComm_hol_of_genusLe_one: arbitrary group G, finite E, vol M = nu1(e) nu0(tau e), Unbr = every mon trivial, GenusLe 1 = total Euler formula with numComp, hol = H-orbit sheets over e0 for H = &lt;lift P, lift T&gt;, conclusion IsComm at every e0. Narrative follows the Lean: restrict to component, tau=1 / G0 base via good_base/good_of_G0, measure card E - numCycles tau, peel at a, b = tau^-1 a, three cases merge/handle/join = isComm_step + hol_le_peel_hol/reach_c_b, isComm_handle, isComm_join/hol_le_join.&quot;,
+      &quot;notes&quot;: &quot;Non-blocking: (1) genus-zero paragraph says the list entries &#39;generate the holonomy group&#39;; Good only records hol &lt;= closure (the reverse inclusion is true and easy, and only &lt;= is used). (2) Lean module docstring of VoltageTorus.lean says &#39;genus at most 1 on every component&#39;, but GenusLe 1 is the total genus; the block statement correctly gives the total formula. (3) VoltageTorusPeel.olean.srcsha does not match the current source, so the build is stale for that file; no Lean toolchain in this container to re-check.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement matches Sys.GenusLe 1 (global Euler count, g&lt;=1), Unbr (all P/T/M local monodromies 1), vol M = nu1(e) nu0(tau e), hol = orbit sheets; narrative follows isComm_hol_of_genusLe_one: restrict to component, tau=1/G0 base via good_of_G0+hol_bot_of_good, move base to a (isComm_of_reach), peel, genus_peel trichotomy, merge (unbr_peel_merge, reach_c_b, hol_le_peel_hol), handle (prod_two_exc, V=A^-1, peel_rel, z=c v&#39;^-1, isComm_closure), join (genus_restr_add, mon_one_of_side, unbr_peel_of, hol_le_join).&quot;,
+      &quot;notes&quot;: &quot;Minor order difference only (Lean checks tau=1 and picks a before the genus split); no overclaim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fa9ae6d6c1b1&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Statement matches isComm_hol_of_genusLe_one: GenusLe 1 Euler equation, Unbr = all mon trivial, vol M = nu1(e) nu0(tau e), hol via closure of the two liftPerms. Narrative follows isComm_step: restrict, tau=1/G0 base case, peel, merge (reach_c_b, hol_le_peel_hol), handle (isComm_handle), join (isComm_join, hol_le_join); good_of_G0 cited as an ingredient.&quot;,
+      &quot;notes&quot;: &quot;none&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0add7d3c72f9&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Handle case relation z A^-1 z^-1 A = c B c^-1 A with B=v^-1 A^-1 v checks; merge and join case structure matches Lean.&quot;,
+      &quot;notes&quot;: &quot;(1) Genus-zero paragraph: &#39;each conjugate to the voltage product around that cycle&#39; is wrong for sigma*tau cycles: the entry value there is conjugate to the INVERSE of the voltage product (val M = ymon^-1). Fix: &#39;...each conjugate to the voltage product around that cycle, inverted for the cycles of sigma tau&#39;. (2) Handle case: &#39;So the peeled holonomy lies in the cyclic group generated by A&#39; skips why the entry value V equals A^-1 rather than a conjugate g A^-1 g^-1: the conjugator lies in the peeled holonomy, which is inside &lt;V&gt;, so it commutes with A. Add that sentence. (3) Join case: &#39;On that side the product-one list forces the voltage product round the new cell to be 1, so the peeled system is still unbranched&#39; omits the second new sigma*tau cell; it is trivial because the old cell gives c B c^-1 A = 1 (unbr_peel_of). Fix: &#39;...forces the voltage product round the new cell on that side to be 1; the relation cBc^-1A=1 from the old cell then makes the other new cell trivial too, so the peeled system is unbranched.&#39; (4) Join: &#39;Every element of the old holonomy at a is a product of ...&#39; overstates hol_le_join, which gives &#39;lies in the group generated by the holonomy at a and the c-conjugate of the holonomy at b&#39;; use that wording.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6844105b3a32&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Checked: peel fixes a and lowers |E|-c(tau) by 1; genus bookkeeping of merge/handle/join; V_b = V^{-1}; V = vA^{-1}v^{-1} = A^{-1}; c B c^{-1} A = z A^{-1} z^{-1} A with z = c v&#39;^{-1}, B = v&#39;^{-1}A^{-1}v&#39;; join triviality via cBc^{-1}A=1. All correct. Several load-bearing steps asserted, not justified.&quot;,
+      &quot;notes&quot;: &quot;(1) Base case &#39;A connected planar voltage hypermap has a product-one presentation of its holonomy ...&#39; is the whole genus-0 theorem (Lean good_of_G0, VoltageGenusZero.lean), stated with no proof, no block reference and no citation. Fix: cite it (a block for good_of_G0, or the classical product-one presentation for regular covers of the sphere, e.g. Jones-Singerman) and say it is proved by the same peel induction. (2) &#39;keeps the system unbranched on the cells away from a and b&#39; is too weak for what is used later: handle (&#39;at most two non-trivial entries&#39;), merge (&#39;the peeled system is unbranched&#39;) and join all need the tau_1-cells through a and b to be trivial too. Fix: add &#39;Every cell of tau_1 stays unbranched: a is a fixed point with voltage 1 (the correction makes nu_1(a) = 1), and the tau_1-cycle through b has the same voltage product as the old tau-cycle through a and b (Lean peel_mon_T, peel_nu1_a, ymonT_b).&#39; (3) Merge: &#39;the peeled system is unbranched of genus at most one, and the old holonomy at a is contained in the new one&#39; is asserted. Fix: &#39;the merged cycle of sigma tau_1 has voltage product conjugate to the old one through a, hence 1 (unbr_peel_merge); the old lifted tau is the new one times the lifted swap t, which sends (u,a) to (uc,b), and (c,b) is reachable from (1,a) by going once round the merged cycle (reach_c_b), so t adds no new holonomy (hol_le_peel_hol).&#39; (4) Handle: &#39;The old holonomy at a lies in the group generated by the peeled holonomy and one extra element z = c v^{-1}&#39; is asserted, and &#39;v is the sheet reached over b&#39; is vague. Fix: &#39;choose v&#39; with (v&#39;,b) reachable from (1,a) in the peeled lift; the old group is generated by the peeled group and t, and t carries (1,a) to (c,b), which the peeled group carries to (cv&#39;^{-1}, a); hence the old holonomy lies in &lt;peeled holonomy, cv&#39;^{-1}&gt; (hol_le_closure_of_edge).&#39;&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;All algebra checks (peel voltages, t(u,a)=(uc,b), V = vA^-1v^-1 = A^-1, z A^-1 z^-1 A = c B c^-1 A, join split), but one claim in the handle case is false as stated&quot;,
+      &quot;notes&quot;: &quot;Handle case: &#39;The old lifted group is generated by the peeled one and the lifted transposition t&#39; is false in general (sigma=1, tau=(a b c): H=&lt;(abc)&gt; does not contain t=(a c)); only containment holds, which is what Lean proves (H_le_closure_peel) and what the argument needs. Fix: &#39;Since T = T_1 t, the old lifted group is contained in the group generated by the peeled one and t&#39;. Also add a clause why B is conjugate to A^-1 by v&#39;: the entry over b is v&#39; B^-1 v&#39;^-1 (up to a holonomy element of &lt;A&gt;), which equals V^-1 = A; and say A is in the peeled holonomy (going once round the cycle through a).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;97b3359b0d52&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Checked peel voltages (nu1&#39;(a)=1, b-cycle product kept), Euler counts, handle algebra (V=vA^-1v^-1=A^-1; cBc^-1A=1 verified from cycle splitting; B=v&#39;^-1A^-1v&#39; gives zA^-1z^-1A=1 with z=cv&#39;^-1) and join (unbr_peel_of, hol_le_join): all correct. Two justification sentences are wrong or unsupported.&quot;,
+      &quot;notes&quot;: &quot;(1) Merge: &#39;The sheet (c, b) is already reachable from (1, a) by going once round the merged cycle&#39; is false as worded: once round the merged cycle returns (1,a) to (1,a). Fix: &#39;by walking along the merged cycle from a to b: these steps retrace the old cycle through b from (c,b), whose voltage product is 1, so they end at (c,b)&#39; (reach_c_b / pow_period_peel). (2) Handle: &#39;Choose v&#39; with (v&#39;, b) reachable from (1, a) in the peeled lift&#39; followed by &#39;The product-one entry over b is v&#39;B^{-1}v&#39;^{-1}&#39; only holds for the specific conjugator of that entry, not an arbitrary v&#39;. Fix: &#39;Let v&#39; be the conjugator of the product-one entry over b, so that (v&#39;, b) is reachable from (1, a) in the peeled lift and that entry is v&#39;B^{-1}v&#39;^{-1}&#39; (as Lean does via ymon_of_reach); or note that any other choice differs by a left factor in the peeled holonomy &lt;A&gt;, which commutes with A.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Checked every case by hand: peel lowers |E|-c(tau) by 1; Euler bookkeeping (merge g&#39;=g, handle g&#39;=g-1=0, join g1+g2=1); merge reachability of (c,b) and t-invariance of the orbit; handle V=A^-1, z=c v&#39;^-1, cBc^-1A=1 gives zA^-1z^-1A=1; join A=1 from genus-0 side, then B=1, unbranched, hol_le_join. All correct except one false intermediate claim in the merge case.&quot;,
+      &quot;notes&quot;: &quot;Merge case: &#39;The peel joins them into one cycle, whose voltage product is conjugate to the product of the two old ones, hence 1&#39; is false for nonabelian G. The new product round the merged cycle at a is c B c^-1 A (B, A the old products at b and a, c = nu1(b)^-1), a product of conjugates of the old ones, not a conjugate of their product. Fix: &#39;whose voltage product at a is c B c^-1 A, where A and B are the old products round the cycles through a and b; both are 1, so it is 1.&#39; Conclusion and Lean (peel_mon_M_merge) unaffected.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cf97b2b21e0a&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Verified by hand: peel voltages nu1&#39;(a)=1, nu1&#39;(b)=nu1(b)nu1(a) keep tau-cycle product; merged M1 cycle product at a = c B c^-1 A (vol M1(a)=c volM(b), vol M1(b)=c^-1 volM(a)); old split cycle gives c B1 c^-1 A1 = 1; (c,b) reached by M1-walk from (1,a); gamma^-1(c,b)=(c v&#39;^-1,a) by equivariance; v&#39;B^-1v&#39;^-1=A =&gt; B=v&#39;^-1A^-1v&#39; =&gt; zA^-1z^-1A=1; join: genus-0 side entry forces A=1 (or B=1), relation gives the other.&quot;,
+      &quot;notes&quot;: &quot;No error. The &#39;old holonomy lies in &lt;peeled holonomy, z&gt;&#39; (and join analogue) steps are stated without the orbit-saturation argument (hol_le_closure_of_edge / hol_le_join); standard and acceptable, could optionally add one sentence.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;fa9ae6d6c1b1&quot;,
+        &quot;ts&quot;: &quot;2c11054b8cff&quot;,
+        &quot;lean&quot;: &quot;205d4d4fafa4&quot;,
+        &quot;lean_statement&quot;: &quot;c167aed0414c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;7e1266b0d4c0110a39c6f975974d4daa829c34c8&quot;,
+      &quot;evidence&quot;: &quot;Rechecked the lifted walk: merged product c B c^-1 A (old A,B) and split relation c B c^-1 A = 1 (new A,B) with t:(u,a)-&gt;(uc,b), pw(b)=c^-1; V = A^-1 from v,A in &lt;V&gt;; B = v&#39;^-1 A^-1 v&#39; gives z A^-1 z^-1 A = 1 with z = c v&#39;^-1; join: one side genus 0 forces its cell trivial, relation gives the other.&quot;,
+      &quot;notes&quot;: &quot;Minor, not a fail: the induction is on all systems and base darts, and the restriction step does not raise |E|-c(tau) (numCycles_tau_le_restr). The text says reduce then induct; saying the reduction is redone at each step would be tidier.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

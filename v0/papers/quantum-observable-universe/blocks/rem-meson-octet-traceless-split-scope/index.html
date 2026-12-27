@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:meson-octet-traceless-split-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-octet-traceless-split-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-octet-traceless-split-scope",
+  "kind": "remark",
+  "title": "The octet–singlet split holds when $3$ is invertible",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonOctetTracelessSplit.scalar_coeff_unique",
+  "text": "meson-octet-traceless-split-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-meson-octet-traceless-split-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:meson-octet-traceless-split-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-meson-octet-traceless-split-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:meson-octet-traceless-split-scope">en/quantum-observable-universe/#rem:meson-octet-traceless-split-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.8.6</span> <strong>The octet–singlet split holds when <code class="language-math math-inline">3</code> is invertible.</strong> At <code class="language-math math-inline">q = 1</code> the splitting of the proof is the decomposition of an <code class="language-math math-inline">n \times n</code> matrix over a field <code class="language-math math-inline">K</code>
+into a traceless part and a scalar part, <code class="language-math math-inline">M = (M - \tfrac1n \operatorname{tr}M \cdot 1) + \tfrac1n \operatorname{tr}M \cdot 1</code>. It
+is proved under the hypothesis <code class="language-math math-inline">n \neq 0</code> in <code class="language-math math-inline">K</code>. In characteristic dividing <code class="language-math math-inline">n</code> the identity matrix is itself
+traceless, so the two summands would meet; this failure case is not formalised. For the meson octet <code class="language-math math-inline">n = 3</code>.</p>
+<p>When <code class="language-math math-inline">n \neq 0</code> in <code class="language-math math-inline">K</code>, the first summand is traceless, a matrix that is both traceless and scalar is <code class="language-math math-inline">0</code>, and the
+scalar coefficient of any splitting <code class="language-math math-inline">M = A + c \cdot 1</code> with <code class="language-math math-inline">\operatorname{tr}A = 0</code> is forced to be
+<code class="language-math math-inline">\operatorname{tr}M / n</code>. So the splitting exists and is unique. The count <code class="language-math math-inline">n^2 = (n^2 - 1) + 1</code> is recorded alongside it.</p>
+<p>This is the decomposition as vector spaces. That the traceless part is the adjoint representation, and
+not merely a complement of the right dimension, is the irreducibility statement of the proposition,
+which is proved separately in the proposition's proof, not in this Lean file.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/meson-octet-traceless-split-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/meson-octet-traceless-split-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:meson-octet-traceless-split-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The octet–singlet split holds when $3$ is invertible</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>meson</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.MesonOctetTracelessSplit.scalar_coeff_unique</dd>
+<dt>text</dt><dd>meson-octet-traceless-split-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

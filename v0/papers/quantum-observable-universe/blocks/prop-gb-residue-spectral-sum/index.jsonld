@@ -34,6 +34,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.gb_residue_spectral_sum_decomposition",
   "text": "gb-residue-spectral-sum.md",
-  "leanSource": "gb-residue-spectral-sum.lean",
   "provenance": "authored"
 }

@@ -97,21 +97,20 @@ length filtration</strong> on the NF basis.</p>
   +
   a_5(\beta)\, e^- ,</code></pre>
 <p><em>so the transient part has zero <code class="language-math math-inline">\gamma</code> coefficient, and <code class="language-math math-inline">\Phi_{\mathrm{mass}}(\beta) = a_0\,\gamma + \Phi^{\mathrm{trans}}(\beta)</code>.</em></p>
-<p>For the particles evaluated below the three transient coefficients are positive, <code class="language-math math-inline">a_1, a_3, a_5 > 0</code>, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether parameter, not part of the proposition.</p>
-<p><strong>Vanishing of <code class="language-math math-inline">\gamma</code> (photon masslessness)</strong></p>
+<p>The signs of <code class="language-math math-inline">a_1, a_3, a_5</code> are not determined here. The numerical reading below groups a whole series, so its three group sums are positive but are not the transient coefficients; it is not part of the proposition.</p>
+<p><strong>Vanishing of <code class="language-math math-inline">\gamma</code> in the transient part</strong></p>
 <p>Hypothesis 1 says that the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat\tau_0</code> at the first brane level
 projects onto the <code class="language-math math-inline">H_1(q)</code> content of <code class="language-math math-inline">H_3(R, q)</code>.  Since
 <code class="language-math math-inline">H_1(q) = \mathrm{span}\{\gamma\}</code> (the identity is the
 only degree-0 element), the descended component at level
 0 is <code class="language-math math-inline">\gamma</code>.  The <strong>transient</strong> component at level 0
 therefore has zero <code class="language-math math-inline">\gamma</code> coefficient — it lives in
-<code class="language-math math-inline">\ker(\hat\tau_0) = \mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}</code>.</p>
+the image of <code class="language-math math-inline">\ker(\hat\tau_0)</code>, which hypothesis 1 places inside <code class="language-math math-inline">\mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}</code>.</p>
 <p>The descended part is not zero: it is the multiple <code class="language-math math-inline">a_0\,\gamma</code>
 of the identity. The vanishing is a statement about the transient
 part, the genuinely new content of <code class="language-math math-inline">\Phi_{\mathrm{mass}}</code> at the
 first level.</p>
-<p>This is the <strong>NF statement that the photon is massless</strong>:
-the transient part of the mass endomorphism has zero projection
+<p>In words, the transient part of the mass endomorphism has zero projection
 onto <code class="language-math math-inline">\gamma</code>.</p>
 <p><strong>Degree filtration and cycling</strong></p>
 <p>The NF basis has word lengths (degrees):</p>
@@ -127,7 +126,7 @@ onto <code class="language-math math-inline">\gamma</code>.</p>
 <tr>
 <td align="center"><code class="language-math math-inline">0</code></td>
 <td align="center"><code class="language-math math-inline">\gamma</code></td>
-<td align="center">Descended (killed)</td>
+<td align="center">Descended</td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">1</code></td>
@@ -146,16 +145,13 @@ onto <code class="language-math math-inline">\gamma</code>.</p>
 </tr>
 </tbody>
 </table>
-<p>In the brane-tower reading, which is pending, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> at level <code class="language-math math-inline">n</code> kills elements of degree
-<code class="language-math math-inline">\leq (n-1) \bmod 3</code>, so the transient contribution at level
-<code class="language-math math-inline">n</code> lives in degree <code class="language-math math-inline">(n \bmod 3)</code> elements.  The tower cycles
+<p>In the brane-tower reading, which is pending and not made precise here, the transient contribution at level <code class="language-math math-inline">n</code> is read as landing in the degree listed in the table, degree <code class="language-math math-inline">1</code>, <code class="language-math math-inline">2</code> or <code class="language-math math-inline">3</code> as <code class="language-math math-inline">n \equiv 1, 2, 0 \pmod 3</code>.  The tower cycles
 through degrees <code class="language-math math-inline">1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots</code>,
 accumulating contributions to <code class="language-math math-inline">\sigma_i</code>, then <code class="language-math math-inline">L_\pm</code>, then
 <code class="language-math math-inline">e^-</code>, repeating.</p>
 <p><strong>Explicit NF for the electron</strong></p>
 <p>The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of <code class="language-math math-inline">\Phi^{\mathrm{trans}}</code> alone.</p>
-<p>For the electron (trefoil, <code class="language-math math-inline">\mathrm{Li}_2(q^{-2})/\hbar_q^2</code>
-mass formula), grouping the <code class="language-math math-inline">\mathrm{Li}_2</code> series by
+<p>For the natural-units electron unit <code class="language-math math-inline">\mathrm{Li}_2(q^{-2})/\hbar_q^2</code> (the calibration <code class="language-math math-inline">\mathrm{Cal}_e</code>, not a trefoil volume prediction; see <a href="../../../../../en/quantum-observable-universe/#ex:topological-mass-trefoil">topological mass of the trefoil</a>), grouping the <code class="language-math math-inline">\mathrm{Li}_2</code> series by
 <code class="language-math math-inline">n \bmod 3</code>:</p>
 <pre><code class="language-math math-display">  S_k = \sum_{\substack{n \geq 1 \\ n \equiv k \pmod{3}}}
   \frac{q^{-2n}}{n^2},
@@ -167,35 +163,34 @@ mass formula), grouping the <code class="language-math math-inline">\mathrm{Li}_
 <th align="center">Group</th>
 <th align="center">Contributes to</th>
 <th align="center">Fraction of <code class="language-math math-inline">\mathrm{Li}_2</code></th>
-<th align="center">NF coefficient</th>
+<th align="center">Group sum <code class="language-math math-inline">/\hbar_q^2</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="center"><code class="language-math math-inline">S_1</code> (<code class="language-math math-inline">n = 1, 4, 7, \ldots</code>)</td>
 <td align="center"><code class="language-math math-inline">\sigma_0, \sigma_1</code></td>
-<td align="center"><code class="language-math math-inline">76.9\%</code></td>
-<td align="center"><code class="language-math math-inline">a_1 \approx 86.2</code></td>
+<td align="center"><code class="language-math math-inline">77.0\%</code></td>
+<td align="center"><code class="language-math math-inline">\approx 86.1</code></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">S_2</code> (<code class="language-math math-inline">n = 2, 5, 8, \ldots</code>)</td>
 <td align="center"><code class="language-math math-inline">L_+, L_-</code></td>
 <td align="center"><code class="language-math math-inline">16.7\%</code></td>
-<td align="center"><code class="language-math math-inline">a_3 \approx 37.4</code></td>
+<td align="center"><code class="language-math math-inline">\approx 18.6</code></td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">S_0</code> (<code class="language-math math-inline">n = 3, 6, 9, \ldots</code>)</td>
 <td align="center"><code class="language-math math-inline">e^-</code></td>
 <td align="center"><code class="language-math math-inline">6.4\%</code></td>
-<td align="center"><code class="language-math math-inline">a_5 \approx 13.4</code></td>
+<td align="center"><code class="language-math math-inline">\approx 7.1</code></td>
 </tr>
 </tbody>
 </table>
-<p>The electron mass is mostly carried by the <strong>crossing
-channels</strong> (<code class="language-math math-inline">\sigma_0, \sigma_1</code>), not by the <code class="language-math math-inline">e^-</code>
-channel itself.  The <code class="language-math math-inline">e^-</code> coefficient (<code class="language-math math-inline">\approx 13.4</code>
-including the descended part) is only <code class="language-math math-inline">12\%</code> of the total
-mass element norm.</p>
+<p>In this grouping of the whole series, most of the weight falls
+in the group paired with the crossing channels (<code class="language-math math-inline">\sigma_0, \sigma_1</code>);
+the grouping is not the split of <code class="language-math math-inline">\Phi^{\mathrm{trans}}</code> itself.  The <code class="language-math math-inline">e^-</code> group (<code class="language-math math-inline">\approx 7.1</code>) is about <code class="language-math math-inline">6.4\%</code> of the total
+<code class="language-math math-inline">\mathrm{Li}_2(q^{-2})/\hbar_q^2 \approx 111.9</code>.</p>
 <p><strong>Witness</strong>: computed from <code class="language-math math-inline">\mathrm{Li}_2(q^{-2})</code> grouping
 at <code class="language-math math-inline">q_0 = 1.109978595642739\ldots</code> (muon pin, 16 dps).</p>
 </div>

@@ -559,8 +559,14 @@
    "remark": 23
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/appendix-surreals"
+    }
+   ]
   }
  },
  "source": {

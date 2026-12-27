@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
   ],
   "cites": [
+    "references/mostow1968",
     "references/thurston1978",
     "references/neumann-zagier1985",
     "references/culler2024",
@@ -34,7 +35,7 @@
     "five-two",
     "bloch-wigner"
   ],
-  "leanRef": "qou:QOU.Knot.FiveTwoVolume.VOL_5_2_two_forms",
+  "leanRef": "qou:QOU.Knot.FiveTwoVolume.five_two_volume_constant",
   "text": "five-two-volume-constant.md",
   "provenance": "authored"
 }

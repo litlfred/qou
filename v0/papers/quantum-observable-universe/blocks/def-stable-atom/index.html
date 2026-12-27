@@ -24,7 +24,8 @@
   "kind": "definition",
   "title": "Stable atom (Frobenius positivity of the normal form)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-atom-word"
+    "papers/quantum-observable-universe/blocks/def-atom-word",
+    "papers/quantum-observable-universe/blocks/def-lp-stable"
   ],
   "tags": [
     "stability",
@@ -73,19 +74,14 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-stable-atom</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:stable-atom">en/quantum-observable-universe/#def:stable-atom</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.71</span> <strong>Stable atom (Frobenius positivity of the normal form).</strong> <em>Let <code class="language-math math-inline">K</code> be an atom-word (<a href="../../../../../en/quantum-observable-universe/#def:atom-word">atom</a>) with normal form <code class="language-math math-inline">T_w \in H_{n(K)}(q)</code>. Let <code class="language-math math-inline">\mathrm{G}(q)</code> be the Frobenius Gram matrix of the primitive Wedderburn-block operators <code class="language-math math-inline">\{e_\lambda\}_{\lambda \vdash k,\;k \leq k_{\max}}</code>. Decompose the normal form in the primitive basis:</em></p>
-<pre><code class="language-math math-display">  T_w
-  \;=\;
-  \sum_\lambda x_\lambda \cdot e_\lambda,
-  \qquad
-  x_\lambda \in \mathbb{Z}_{\geq 0}.</code></pre>
-<p><em>The coefficient vector <code class="language-math math-inline">x(K, q) := (x_\lambda)_\lambda</code> is determined by <code class="language-math math-inline">T_w</code>. The atom <code class="language-math math-inline">K</code> is <strong><dfn class="defterm" id="term-stable-atom">stable at <code class="language-math math-inline">q</code></dfn></strong> if and only if this vector is an integer point of the positivity cone:</em></p>
-<pre><code class="language-math math-display">  x(K, q) \in \mathbb{Z}_{\geq 0}^N
-  \quad\text{and}\quad
-  \mathrm{G}(q) \, x(K, q) \;\geq\; 0
-  \;\text{coordinatewise.}</code></pre>
+<p><span class="fa-block-kind">Definition II.1.73</span> <strong>Stable atom (Frobenius positivity of the normal form).</strong> <em>Let <code class="language-math math-inline">K</code> be an atom word (<a href="../../../../../en/quantum-observable-universe/#def:atom-word">atom</a>) and let <code class="language-math math-inline">T_K \in H_{n(K)}(q)</code> be its element. Write it in the normal-form basis,</em></p>
+<pre><code class="language-math math-display">  T_K \;=\; \sum_{w \in S_{n(K)}} x_w \, T_w ,</code></pre>
+<p><em>and let <code class="language-math math-inline">\mathrm{G}(q)</code> be the Gram matrix <code class="language-math math-inline">\mathrm{G}_{vw} = \mathrm{tr}_M(T_v T_w)</code> of the Markov trace. The coefficient vector <code class="language-math math-inline">x(K, q) = (x_w)_w</code> is determined by <code class="language-math math-inline">T_K</code>. The atom <code class="language-math math-inline">K</code> is <strong><dfn class="defterm" id="term-stable-atom">stable at <code class="language-math math-inline">q</code></dfn></strong> if and only if</em></p>
+<pre><code class="language-math math-display">  \mathrm{G}(q) \, x(K, q) \;\geq\; 0
+  \quad\text{coordinatewise,}</code></pre>
+<p><em>that is, if and only if <code class="language-math math-inline">T_K</code> is <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-lp-stable">LP-stable</a> (<a href="../../../../../en/quantum-observable-universe/#def:lp-stable">LP-stable</a>), with the definition read on <code class="language-math math-inline">H_{n(K)}(q)</code> in place of <code class="language-math math-inline">H_3(q)</code>. This is the test that the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-proton-exists">categorical proton</a> satisfies for <code class="language-math math-inline">1 &#x3C; q \le q^*</code>.</em></p>
 </div>
-<div class="fa-block fa-block-theorem" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/stable-atom.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/stable-atom.md</a>.</p>
@@ -94,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:stable-atom</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Stable atom (Frobenius positivity of the normal form)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-atom-word</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atom-word</li><li>papers/quantum-observable-universe/blocks/def-lp-stable</li></ul></dd>
 <dt>tags</dt><dd><ul><li>stability</li><li>ilp</li><li>lp-dual</li><li>atom</li><li>frobenius-positivity</li></ul></dd>
 <dt>defines</dt><dd>stable-atom</dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.StableAtom</dd>

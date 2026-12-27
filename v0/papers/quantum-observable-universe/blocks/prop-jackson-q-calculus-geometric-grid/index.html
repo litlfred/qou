@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:jackson-q-calculus-geometric-grid</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jackson-q-calculus-geometric-grid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jackson-q-calculus-geometric-grid",
+  "kind": "proposition",
+  "title": "Jackson $q$-calculus on a geometric grid: fundamental theorem, $q$-Leibniz rule and the failure of the naive chain rule",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-step"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jackson-q-calculus-geometric-grid"
+  ],
+  "cites": [
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "q-calculus",
+    "jackson-derivative",
+    "jackson-integral",
+    "q-difference",
+    "leibniz-rule"
+  ],
+  "leanRef": "qou:QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd",
+  "text": "jackson-q-calculus-geometric-grid.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-jackson-q-calculus-geometric-grid/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:jackson-q-calculus-geometric-grid</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-jackson-q-calculus-geometric-grid</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:jackson-q-calculus-geometric-grid">en/quantum-observable-universe/#prop:jackson-q-calculus-geometric-grid</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.8</span> <strong>Jackson <code class="language-math math-inline">q</code>-calculus on a geometric grid: fundamental theorem, <code class="language-math math-inline">q</code>-Leibniz rule and the failure of the naive chain rule.</strong> Let <code class="language-math math-inline">K</code> be a field, let <code class="language-math math-inline">r, t_0 \in K</code>, and let <code class="language-math math-inline">t_k = t_0 r^k</code> for <code class="language-math math-inline">k \ge 0</code> be the geometric grid with ratio <code class="language-math math-inline">r</code>. For functions <code class="language-math math-inline">F, G, f \colon K \to K</code>, a point <code class="language-math math-inline">x \in K</code> and <code class="language-math math-inline">N \ge 0</code>, define the forward and backward Jackson derivatives and the forward and backward Thomae–Jackson sums</p>
+<pre><code class="language-math math-display">  D_r^{+}F(x) = \frac{F(rx) - F(x)}{(r-1)\,x}, \qquad
+  D_r^{-}F(x) = \frac{F(x) - F(r^{-1}x)}{(1-r^{-1})\,x},</code></pre>
+<pre><code class="language-math math-display">  I^{+}_{t_0,N}(f) = \sum_{k=0}^{N-1} f(t_k)\,(r-1)\,t_k, \qquad
+  I^{-}_{t_0,N}(f) = \sum_{k=0}^{N-1} f(t_k)\,(1-r^{-1})\,t_k .</code></pre>
+<p>In the names of Definition <a href="../../../../../en/quantum-observable-universe/#def:q-step">def:q-step</a>, with <code class="language-math math-inline">r</code> in place of <code class="language-math math-inline">q</code>, the forward weight <code class="language-math math-inline">(r-1)\,t_k</code> is <code class="language-math math-inline">\Delta_+ t_k</code> and the backward weight <code class="language-math math-inline">(1-r^{-1})\,t_k</code> is <code class="language-math math-inline">\Delta_- t_k</code>; and <code class="language-math math-inline">D_r^{+}</code> is the Jackson derivative <code class="language-math math-inline">D_q</code> of Definition <a href="../../../../../en/quantum-observable-universe/#def:q-exponential">def:q-exponential</a> with <code class="language-math math-inline">r = q</code>.</p>
+<ol>
+<li><em>(Fundamental theorem.)</em> If <code class="language-math math-inline">t_0 \ne 0</code>, <code class="language-math math-inline">r \ne 0</code> and <code class="language-math math-inline">r \ne 1</code>, then for every <code class="language-math math-inline">F</code> and <code class="language-math math-inline">N</code></li>
+</ol>
+<pre><code class="language-math math-display">  I^{+}_{t_0,N}\bigl(D_r^{+}F\bigr) = F(t_N) - F(t_0), \qquad
+  I^{-}_{r t_0,N}\bigl(D_r^{-}F\bigr) = F(t_N) - F(t_0), \qquad
+  I^{-}_{t_0,N+1}\bigl(D_r^{-}F\bigr) = F(t_N) - F(r^{-1}t_0).</code></pre>
+<ol start="2">
+<li><em>(Backward and forward sums.)</em> If <code class="language-math math-inline">r \ne 0</code>, then <code class="language-math math-inline">I^{-}_{t_0,N}(f) = r^{-1}\, I^{+}_{t_0,N}(f)</code> for every <code class="language-math math-inline">f</code> and <code class="language-math math-inline">N</code>. That is, <code class="language-math math-inline">\Delta_- = r^{-1}\Delta_+</code>, the relation <code class="language-math math-inline">\Delta_+ = q\,\Delta_-</code> of Definition <a href="../../../../../en/quantum-observable-universe/#def:q-step">def:q-step</a>.</li>
+<li><em>(<code class="language-math math-inline">q</code>-Leibniz rules.)</em> If <code class="language-math math-inline">r \ne 0</code>, <code class="language-math math-inline">r \ne 1</code> and <code class="language-math math-inline">x \ne 0</code>, then</li>
+</ol>
+<pre><code class="language-math math-display">  D_r^{+}(FG)(x) = D_r^{+}F(x)\,G(x) + F(rx)\,D_r^{+}G(x) = F(x)\,D_r^{+}G(x) + D_r^{+}F(x)\,G(rx),</code></pre>
+<pre><code class="language-math math-display">  D_r^{-}(FG)(x) = D_r^{-}F(x)\,G(x) + F(r^{-1}x)\,D_r^{-}G(x).</code></pre>
+<ol start="4">
+<li><em>(Numerator form over a ring.)</em> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code>, and for <code class="language-math math-inline">f \colon R \to R</code> put <code class="language-math math-inline">\delta_q f(x) = f(qx) - f(x)</code>. Then <code class="language-math math-inline">\delta_q</code> is additive and commutes with multiplication by constants, and for all <code class="language-math math-inline">f, g</code>, <code class="language-math math-inline">x \in R</code> and <code class="language-math math-inline">m, n \ge 0</code></li>
+</ol>
+<pre><code class="language-math math-display">  \delta_q(fg)(x) = \delta_q f(x)\,g(x) + f(qx)\,\delta_q g(x), \qquad
+  \delta_q\bigl(y \mapsto y^n\bigr)(x) = (q^n - 1)\,x^n, \qquad
+  \delta_q\bigl(y \mapsto f(y^m)\bigr)(x) = \bigl(\delta_{q^m} f\bigr)(x^m).</code></pre>
+<ol start="5">
+<li><em>(No naive chain rule.)</em> Over <code class="language-math math-inline">\mathbb{Q}</code>, with <code class="language-math math-inline">q = 2</code> and <code class="language-math math-inline">f(y) = g(y) = y^2</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \delta_2(f \circ g)(1) = 15 \ne 9 = \delta_2 f\bigl(g(1)\bigr)\cdot\delta_2 g(1).</code></pre>
+<p>The sums <code class="language-math math-inline">I^{\pm}</code> are finite Jackson integrals over the grid points <code class="language-math math-inline">t_0, \ldots, t_{N-1}</code>, and part 1 is the discrete form of <code class="language-math math-inline">\int_a^b F' = F(b) - F(a)</code> <span class="cite" data-keys="gasper-rahman-2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gasper-rahman-2004/">Gasper and Rahman 2004</a>, §1.11]</span>. Part 4 is division-free. Over a field, <code class="language-math math-inline">\delta_q f(x) = (q-1)\,x\,D_q^{+}f(x)</code> for <code class="language-math math-inline">q \ne 1</code> and <code class="language-math math-inline">x \ne 0</code>, and dividing the product rule of part 4 by <code class="language-math math-inline">(q-1)x</code> gives the first rule of part 3. The composition rule of part 4 holds because <code class="language-math math-inline">(qx)^m = q^m x^m</code>; it rescales <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q^m</code>. Part 5 shows that the product of the two differences is not the difference of the composite, even for monomials. As an immediate consequence, the same numbers refute the naive chain rule for the Jackson derivative: at <code class="language-math math-inline">q = 2</code>, <code class="language-math math-inline">x = 1</code> and <code class="language-math math-inline">g(1) = 1</code> the denominators <code class="language-math math-inline">(q-1)x</code> equal <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">D_2^{+}(f \circ g)(1) = 15</code> while <code class="language-math math-inline">D_2^{+}f(g(1))\,D_2^{+}g(1) = 9</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/jackson-q-calculus-geometric-grid.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/jackson-q-calculus-geometric-grid.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:jackson-q-calculus-geometric-grid</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Jackson $q$-calculus on a geometric grid: fundamental theorem, $q$-Leibniz rule and the failure of the naive chain rule</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-q-step</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-jackson-q-calculus-geometric-grid</dd>
+<dt>cites</dt><dd>references/gasper-rahman-2004</dd>
+<dt>tags</dt><dd><ul><li>q-calculus</li><li>jackson-derivative</li><li>jackson-integral</li><li>q-difference</li><li>leibniz-rule</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd</dd>
+<dt>text</dt><dd>jackson-q-calculus-geometric-grid.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

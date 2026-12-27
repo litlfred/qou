@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:period-weight-grading</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-period-weight-grading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:period-weight-grading",
+  "kind": "proposition",
+  "title": "The period symbol as a Laurent variable: loop count is minus the period weight",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
+    "papers/quantum-observable-universe/blocks/prop-meson-quotient-genus-reading"
+  ],
+  "cites": [
+    "references/kontsevich-zagier2001"
+  ],
+  "tags": [
+    "appendix-surreals",
+    "periods",
+    "transcendental",
+    "alpha-em",
+    "meson",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PeriodWeightGrading.amplitude_weight",
+  "text": "period-weight-grading.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-period-weight-grading/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:period-weight-grading</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-period-weight-grading</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:period-weight-grading">en/quantum-observable-universe/#prop:period-weight-grading</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition D.2</span> <strong>The period symbol as a Laurent variable: loop count is minus the period weight.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">T</code> be the variable of the Laurent ring <code class="language-math math-inline">R[T, T^{-1}]</code>, standing for the period symbol <code class="language-math math-inline">p</code>. Say <code class="language-math math-inline">f</code> has period weight <code class="language-math math-inline">n \in \mathbb Z</code> if <code class="language-math math-inline">f = c\,T^n</code> for some <code class="language-math math-inline">c \in R</code>. Call <code class="language-math math-inline">c\,T^{-1}</code> a loop norm. Then:</em></p>
+<ol>
+<li><em>Weights add under products (<code>IsPWeight.mul</code>), and constants have weight <code class="language-math math-inline">0</code> (<code>isPWeight_C</code>).</em></li>
+<li><em>Every loop norm has weight <code class="language-math math-inline">-1</code> (<code>loopNorm_weight</code>). In particular the Bring Habiro norm <code class="language-math math-inline">([2]_q\,c_8)\,T^{-1}</code> and the torus norm <code class="language-math math-inline">([2]_q\,c_2)\,T^{-1}</code> have weight <code class="language-math math-inline">-1</code> for any coefficients <code class="language-math math-inline">c_8, c_2</code> (<code>bringHabiro_weight</code>, <code>torusHabiro_weight</code>).</em></li>
+<li><em>A product of <code class="language-math math-inline">L</code> loop norms has weight <code class="language-math math-inline">-L</code> (<code>loop_power_weight</code>). More generally, if <code class="language-math math-inline">m</code> has weight <code class="language-math math-inline">w</code> then <code class="language-math math-inline">t\,m^L</code> has weight <code class="language-math math-inline">Lw</code> for every <code class="language-math math-inline">t \in R</code> (<code>amplitude_weight</code>).</em></li>
+<li><em>Let <code class="language-math math-inline">S</code> be a commutative ring, <code class="language-math math-inline">f : R \to S</code> a ring map and <code class="language-math math-inline">\pi \in S</code> a unit. The realisation <code class="language-math math-inline">T \mapsto \pi</code> sends <code class="language-math math-inline">c\,T^n</code> to <code class="language-math math-inline">f(c)\,\pi^n</code> (<code>realise_pweight</code>). Rescaling <code class="language-math math-inline">\pi \mapsto \lambda\pi</code> multiplies a weight-<code class="language-math math-inline">n</code> element by <code class="language-math math-inline">\lambda^n</code> (<code>realise_rescale</code>) and leaves constants unchanged (<code>realise_rescale_C</code>).</em></li>
+<li><em>With <code class="language-math math-inline">S = R</code>, <code class="language-math math-inline">f = \mathrm{id}</code> and <code class="language-math math-inline">2</code> a unit, the realised torus loop norm <code class="language-math math-inline">([2]_q\,2^{-1})\,T^{-1}</code> is the genus-1 Habiro norm of <a href="../../../../../en/quantum-observable-universe/#prop:meson-quotient-genus-reading">the meson quotient reading</a> at <code class="language-math math-inline">p = \pi</code> (<code>realise_torus_eq_quotientHabiroNorm</code>). If <code class="language-math math-inline">8</code> is a unit, the Laurent loop <code class="language-math math-inline">8^{-1}\,T^{-1}</code> realises to the Betti-route measure <code class="language-math math-inline">(8\pi)^{-1}</code> (<code>realise_bettiLoop_eq_bettiMeasure</code>).</em></li>
+</ol>
+<p>So, once the per-loop measure is a loop norm, an <code class="language-math math-inline">L</code>-loop amplitude has period weight <code class="language-math math-inline">-L</code> and realises with the factor <code class="language-math math-inline">\pi^{-L}</code> for the chosen unit <code class="language-math math-inline">\pi</code>, and the trace coefficient does not affect it (<code>betti_amplitude_weight</code>). This sharpens the bookkeeping of <a href="../../../../../en/quantum-observable-universe/#rem:transcendental-accounting">transcendental accounting</a> at the level of the period symbol.</p>
+<blockquote>
+<p><strong>Scope.</strong> The weight <code class="language-math math-inline">-1</code> per loop is an input, not a consequence of the trace. It is fixed by the Betti-route measure <code class="language-math math-inline">(p\,b_1)^{-1}</code>, a named choice that normalises each loop by one period. The archimedean step is a single evaluation <code class="language-math math-inline">T \mapsto \pi</code> at an arbitrary unit <code class="language-math math-inline">\pi</code> of a target ring. Taking <code class="language-math math-inline">\pi</code> to be the real number <code class="language-math math-inline">\pi</code> is a further choice that is not made in this module. The "formal period" language follows <span class="cite" data-keys="kontsevich-zagier2001">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kontsevich-zagier2001/">Kontsevich and Zagier 2001</a>]</span> and is cited, not formalised. No measured value appears.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/period-weight-grading.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/period-weight-grading.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:period-weight-grading</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The period symbol as a Laurent variable: loop count is minus the period weight</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-transcendental-accounting</li><li>papers/quantum-observable-universe/blocks/prop-meson-quotient-genus-reading</li></ul></dd>
+<dt>cites</dt><dd>references/kontsevich-zagier2001</dd>
+<dt>tags</dt><dd><ul><li>appendix-surreals</li><li>periods</li><li>transcendental</li><li>alpha-em</li><li>meson</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.PeriodWeightGrading.amplitude_weight</dd>
+<dt>text</dt><dd>period-weight-grading.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

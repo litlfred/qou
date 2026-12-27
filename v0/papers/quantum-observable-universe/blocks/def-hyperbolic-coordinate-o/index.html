@@ -22,7 +22,7 @@
   ],
   "label": "def:hyperbolic-coordinate-o",
   "kind": "definition",
-  "title": "The hyperbolic coordinate $o$ of the aether parameter",
+  "title": "The hyperbolic coordinate $o$ of the aether deformation parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group"
@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-hyperbolic-coordinate-o</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:hyperbolic-coordinate-o">en/quantum-observable-universe/#def:hyperbolic-coordinate-o</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.2.4</span> <strong>The hyperbolic coordinate <code class="language-math math-inline">o</code> of the aether parameter.</strong> Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^\times</code> an <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> with <code class="language-math math-inline">q^2 + 1</code> invertible, and write <code class="language-math math-inline">[2] = q + q^{-1}</code> and <code class="language-math math-inline">h = q - q^{-1}</code>. The <strong><dfn class="defterm" id="term-hyperbolic-coordinate">hyperbolic coordinate</dfn></strong> of <code class="language-math math-inline">q</code> is</p>
+<p><span class="fa-block-kind">Definition I.2.4</span> <strong>The hyperbolic coordinate <code class="language-math math-inline">o</code> of the aether deformation parameter.</strong> Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^\times</code> an <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether deformation parameter</a> with <code class="language-math math-inline">q^2 + 1</code> invertible, and write <code class="language-math math-inline">[2] = q + q^{-1}</code> and <code class="language-math math-inline">h = q - q^{-1}</code>. The <strong><dfn class="defterm" id="term-hyperbolic-coordinate">hyperbolic coordinate</dfn></strong> of <code class="language-math math-inline">q</code> is</p>
 <pre><code class="language-math math-display">  o(q) = \frac{q^2 - 1}{q^2 + 1} = \frac{h}{[2]} .</code></pre>
 <p><em>Convention.</em> The coordinate <code class="language-math math-inline">o</code> is a rational function of <code class="language-math math-inline">Q = q^2</code>, namely the Cayley coordinate <code class="language-math math-inline">(Q-1)/(Q+1)</code>; the rapidity it belongs to is <code class="language-math math-inline">\lambda = \ln q</code>, so that <code class="language-math math-inline">o = \tanh\lambda</code> at real <code class="language-math math-inline">q > 1</code>. The coordinate <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> of <a href="../../../../../en/quantum-observable-universe/#prop:aether-parameter-formal-group">the multiplicative formal group</a> uses <code class="language-math math-inline">q</code> itself. A rule written in <code class="language-math math-inline">o</code> therefore tracks <code class="language-math math-inline">Q = q^2</code>, and a rule written in <code class="language-math math-inline">\hbar_q</code> tracks <code class="language-math math-inline">q</code>.</p>
 <p>The following identities hold over <code class="language-math math-inline">K</code> with the stated invertibility hypotheses and no real-only construct.</p>
@@ -88,9 +88,9 @@ addEventListener("DOMContentLoaded", () => {
 5. <em>Bar-odd.</em> <code class="language-math math-inline">o(q^{-1}) = -o(q)</code>.
 6. <em>Relation to <code class="language-math math-inline">\hbar</code>.</em> With <code class="language-math math-inline">s = 1 - q^{-2} = \hbar_{q^2}</code>, one has <code class="language-math math-inline">o = s/(2-s)</code> and <code class="language-math math-inline">s = 2o/(1+o)</code>. After inverting <code class="language-math math-inline">2</code> this change of coordinate carries the multiplicative law <code class="language-math math-inline">s + t - st</code> to the hyperbolic law, so the two formal group laws are isomorphic over <code class="language-math math-inline">K[1/2]</code>.</p>
 <p><strong>Proof.</strong> Each identity is a rational-function identity in <code class="language-math math-inline">q</code> cleared of denominators under the stated hypotheses; for (1), <code class="language-math math-inline">1 + o(q)o(q') = 2(q^2q'^2+1)/((q^2+1)(q'^2+1))</code>. <code class="language-math math-inline">\square</code></p>
-<p>The bar-odd <code class="language-math math-inline">o</code> is a group-like coordinate, whereas <code class="language-math math-inline">[n]_q</code> is bar-even and has no single-valued addition law. The factor <code class="language-math math-inline">z = q(1+o)/2</code> is a group-like factor <code class="language-math math-inline">q</code> times a one-sided weight <code class="language-math math-inline">(1+o)/2</code>; at <code class="language-math math-inline">q = 1</code> the weight is <code class="language-math math-inline">1/2</code>. Reading the one-sided weak-vertex factor as the Doppler factor of the rapidity <code class="language-math math-inline">\ln q</code> is a separate geometric interpretation, not established here.</p>
+<p>Its group-like reading is in <a href="../../../../../en/quantum-observable-universe/#rem:hyperbolic-coordinate-o-reading">a remark</a>.</p>
 </div>
-<div class="fa-block fa-block-definition" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/hyperbolic-coordinate-o.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/hyperbolic-coordinate-o.md</a>.</p>
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:hyperbolic-coordinate-o</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>The hyperbolic coordinate $o$ of the aether parameter</dd>
+<dt>title</dt><dd>The hyperbolic coordinate $o$ of the aether deformation parameter</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group</li></ul></dd>
 <dt>tags</dt><dd><ul><li>deformation</li><li>formal-group</li><li>classical-limit</li><li>bar-odd</li></ul></dd>
 <dt>defines</dt><dd>hyperbolic-coordinate</dd>

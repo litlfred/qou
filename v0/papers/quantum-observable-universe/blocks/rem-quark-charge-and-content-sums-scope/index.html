@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:quark-charge-and-content-sums-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-quark-charge-and-content-sums-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quark-charge-and-content-sums-scope",
+  "kind": "remark",
+  "title": "What charge sums, linking numbers and quark content leave undetermined",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+    "papers/quantum-observable-universe/blocks/prop-light-quark-split-needs-em-coupling"
+  ],
+  "tags": [
+    "standard-model",
+    "light-quarks",
+    "electromagnetic-shift",
+    "meson-content",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.four_simultaneous_intra_nucleon_eem_exclusions",
+  "text": "quark-charge-and-content-sums-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-quark-charge-and-content-sums-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:quark-charge-and-content-sums-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-quark-charge-and-content-sums-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:quark-charge-and-content-sums-scope">en/quantum-observable-universe/#rem:quark-charge-and-content-sums-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.103</span> <strong>What charge sums, linking numbers and quark content leave undetermined.</strong> <a href="../../../../../en/quantum-observable-universe/#prop:light-quark-split-needs-em-coupling">The preceding proposition</a> asks for an independent electromagnetic input. Several simple candidates do not supply it, and related counting arguments stop short of a mass.</p>
+<p><em>Charge sums.</em> Write the electromagnetic shift of a baryon with cleared quark charges <code class="language-math math-inline">a, b, c</code> as <code class="language-math math-inline">A(a^2 + b^2 + c^2) + C(ab + ac + bc)</code>. For proton minus neutron both sums change by <code class="language-math math-inline">3</code>, as in <a href="../../../../../en/quantum-observable-universe/#thm:cottingham-charge-sq-and-jucys-murphy-hyperfine">the charge-square theorem</a>, so this pair sees only <code class="language-math math-inline">A + C</code>. For <code class="language-math math-inline">\Xi^0</code> minus <code class="language-math math-inline">\Sigma^-</code> they change by <code class="language-math math-inline">3</code> and <code class="language-math math-inline">-6</code>, so this pair sees <code class="language-math math-inline">A - 2C</code>. The map <code class="language-math math-inline">(A, C) \mapsto (A + C, A - 2C)</code> has determinant <code class="language-math math-inline">-3</code>. Where <code class="language-math math-inline">3</code> is invertible, any two values are therefore reproduced by exactly one pair <code class="language-math math-inline">(A, C)</code>: fitting <code class="language-math math-inline">A</code> and <code class="language-math math-inline">C</code> to these two splittings tests nothing (<code>four_simultaneous_intra_nucleon_eem_exclusions</code>).</p>
+<p><em>Linking numbers.</em> A linear function of the pairwise linking numbers is zero on a Borromean link, where they all vanish. A function <code class="language-math math-inline">F</code> that is odd in the triple linking number <code class="language-math math-inline">\bar\mu</code> satisfies <code class="language-math math-inline">2F(\bar\mu) = 0</code> on any state with <code class="language-math math-inline">\bar\mu = -\bar\mu</code>. So, where <code class="language-math math-inline">2</code> is not a zero divisor, neither gives a nonzero shift in these cases. The second case does not include the Borromean link itself, for which <code class="language-math math-inline">\bar\mu = \pm 1</code>.</p>
+<p><em>The sign of the up–down weight.</em> Give <code class="language-math math-inline">u</code> the weight <code class="language-math math-inline">q</code> and <code class="language-math math-inline">d</code> the weight <code class="language-math math-inline">q^{-1}</code>, or the other way round. The two weights multiply to <code class="language-math math-inline">1</code> in both cases, and exchanging them reverses the sign of their difference (<code>m6_np_sign_bit_and_pivotal_ratio</code>). The choice between the two is an input.</p>
+<p><em>Quark content.</em> Label a quark by its generation and the sign <code class="language-math math-inline">2T_3</code>, and a meson by the ordered pair of labels of its antiquark and quark, where an antiquark carries the negative of the label of the quark. This separates all <code class="language-math math-inline">36</code> pairs of flavours, while the sum of the labels is <code class="language-math math-inline">(0, 0)</code> for both <code class="language-math math-inline">c\bar c</code> and <code class="language-math math-inline">s\bar s</code>. The content alone does not see spin: a mass that is a sum of terms attached to the constituents is the same for <code class="language-math math-inline">J/\psi</code> and <code class="language-math math-inline">\eta_c</code>. On the hook sector of <a href="../../../../../en/quantum-observable-universe/#thm:cottingham-charge-sq-and-jucys-murphy-hyperfine">the same theorem</a>, the difference <code class="language-math math-inline">J_2 - J_3</code> of Jucys–Murphy elements has eigenvalues <code class="language-math math-inline">\pm(q^2 - q^{-2})</code>. The gap between them, times <code class="language-math math-inline">q - q^{-1}</code>, is <code class="language-math math-inline">2(q - q^{-1})^2(q + q^{-1})</code>, which is positive for <code class="language-math math-inline">q > 1</code> (<code>ordered_content_injective_and_hyperfine_gate</code>), but its size is not compared with a measured splitting here.</p>
+<blockquote>
+<p><strong>Scope.</strong> A derived electromagnetic shift, a map from meson content to a braid, and the pairing of heavy quarks with leptons are not constructed. The three corresponding premise classes in the Lean development hold only unspecified data: two numbers; a strand count of at least three and one number; and one yes-or-no value. They have no instance.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/quark-charge-and-content-sums-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/quark-charge-and-content-sums-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:quark-charge-and-content-sums-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What charge sums, linking numbers and quark content leave undetermined</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine</li><li>papers/quantum-observable-universe/blocks/prop-light-quark-split-needs-em-coupling</li></ul></dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>light-quarks</li><li>electromagnetic-shift</li><li>meson-content</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.four_simultaneous_intra_nucleon_eem_exclusions</dd>
+<dt>text</dt><dd>quark-charge-and-content-sums-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

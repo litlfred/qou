@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qpl2",
+  "dcterms:title": "Prove the Gaussian fluctuations of the q-Plancherel rows, and settle clause 3 of conj:q-plancherel-asymptotic-skeleton",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T22:50:00Z",
+  "dcterms:modified": "2026-12-26T22:50:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qpl2--q-plancherel-gaussian-fluctuations-and-limit-in-lean.md"
+  },
+  "dcterms:description": "Tracks conj:q-plancherel-asymptotic-skeleton. The law of large numbers with rate 4qn/(1-q^2) and the conjugation and fake-degree identities are proved on branch `claude/qplancherel-identities` (thm:q-plancherel-row-law, prop:q-plancherel-identities).\n\n## Task\n\n1. Formalise the central limit theorem of Feray and Meliot (arXiv 1001.2180v2, Theorem 2), still cited in clause 2. A possible start is the growth chain: the row of the next box has conditional law close to (1-q)q^(i-1) once the rows are well separated, which the law of large numbers gives.\n2. Clause 3: define the space K_q and the maps iota_n, and decide whether the limit is a measure on pi_GNS(H_infinity(q)).\n\n## Done when\n\nClause 2 cites nothing, and clause 3 is stated with K_q and iota_n defined, then proved or refuted.\n\n2026-12-26: item 1 is taken. The project thread \"Prove so(N) and sp(N) braid relations\" has finished Lean proofs of the law of large numbers and the central limit theorem of Feray and Meliot, waiting for its pull request. Do not start item 1 here; item 2 is open."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-r2xc",
+  "dcterms:title": "The loop value forces the crossing, over every commutative ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-26T17:30:00Z",
+  "dcterms:modified": "2026-12-26T17:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xp08/",
+    "dcterms:identifier": "qou-xp08",
+    "dcterms:title": "Bridge A: derive the braiding from the action (P1 to P3)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r2xc--crossing-forced-by-loop-value.md"
+  },
+  "dcterms:description": "Issue #20049, branch claude/bridge-a-any-ring. Follow-on of qou-kfcx. If delta^2 - 4 is not a zero divisor and the volume form is an eigenvector of the crossing, the crossing is a + b (cup-cap) with ab = 1 (no domain). Paper: thm:crossing-from-loop-value; for a chiral QOU also twist = a^3 and the endomorphisms of one and two strands. Lean compiles without sorry. Independent reading passed at 0855cec5bb; ratchets, preflight and KG check clean at 4335108cc2. Also repairs QOU/Core/TwistCharacterSign.lean (did not compile on main). Open: the owner's card for the PR.\n\n2026-12-26: PR #20196 open, checks pass, head c78d78c813c5143829026bd2973f383ae5593958, labelled ready-to-merge. Owner card tap 22:14:05Z \"Open all, merge when checks pass\". Merge order #20196, #20209, #20249."
+}

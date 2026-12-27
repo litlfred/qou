@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:chen-signature-group-like</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chen-signature-group-like",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chen-signature-group-like",
+  "kind": "proof",
+  "title": "Proof that Chen signatures are shuffle group-like",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chen-signature-group-like"
+  ],
+  "text": "chen-signature-group-like-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-chen-signature-group-like/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:chen-signature-group-like</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-chen-signature-group-like</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:chen-signature-group-like">en/quantum-observable-universe/#prf:chen-signature-group-like</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that Chen signatures are shuffle group-like.</strong> <em>Part 1.</em> Fix a shuffle <code class="language-math math-inline">w</code> of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> and a cut point <code class="language-math math-inline">k</code>. The first <code class="language-math math-inline">k</code> letters of <code class="language-math math-inline">w</code> are a shuffle of a prefix <code class="language-math math-inline">u_{&#x3C;i}</code> and a prefix <code class="language-math math-inline">v_{&#x3C;j}</code> with <code class="language-math math-inline">i + j = k</code>, and the remaining letters are a shuffle of <code class="language-math math-inline">u_{\ge i}</code> and <code class="language-math math-inline">v_{\ge j}</code>. Conversely, a shuffle of the two prefixes followed by a shuffle of the two suffixes is a shuffle of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>, cut at <code class="language-math math-inline">i + j</code>. These two assignments are inverse bijections between the pairs <code class="language-math math-inline">(w, k)</code> and the quadruples (i, j, a shuffle of the prefixes, a shuffle of the suffixes). Summing <code class="language-math math-inline">F(w_{&#x3C;k})G(w_{\ge k})</code> over both sides gives the identity.</p>
+<p><em>Part 2.</em> Since <code class="language-math math-inline">R</code> is commutative, <code class="language-math math-inline">P_x(w)</code> depends only on the letters of <code class="language-math math-inline">w</code> with multiplicity. Every shuffle of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> has the letters of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code>, so each of the <code class="language-math math-inline">\binom{|u|+|v|}{|u|}</code> shuffles contributes <code class="language-math math-inline">P_x(u)P_x(v)</code>.</p>
+<p><em>Part 3.</em> <code class="language-math math-inline">(S \star T)(\varnothing) = S(\varnothing)T(\varnothing) = 1</code>. By part 1 and group-likeness,</p>
+<pre><code class="language-math math-display">  \langle S \star T, u \mathbin{\sqcup\!\sqcup} v \rangle = \sum_{i,j} S(u_{&#x3C;i})S(v_{&#x3C;j})\,T(u_{\ge i})T(v_{\ge j}) = (S \star T)(u)\,(S \star T)(v),</code></pre>
+<p>where the last step regroups the commuting factors.</p>
+<p><em>Part 4.</em> <code class="language-math math-inline">S_x(\varnothing) = 1</code>. Every shuffle of <code class="language-math math-inline">u</code> and <code class="language-math math-inline">v</code> has length <code class="language-math math-inline">m + n</code>, where <code class="language-math math-inline">m = |u|</code> and <code class="language-math math-inline">n = |v|</code>. So by part 2,</p>
+<pre><code class="language-math math-display">  \langle S_x, u \mathbin{\sqcup\!\sqcup} v \rangle = \frac{1}{(m+n)!}\binom{m+n}{m}P_x(u)P_x(v) = \frac{P_x(u)}{m!}\cdot\frac{P_x(v)}{n!} = S_x(u)\,S_x(v).</code></pre>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/chen-signature-group-like-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/chen-signature-group-like-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:chen-signature-group-like</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that Chen signatures are shuffle group-like</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-chen-signature-group-like</dd>
+<dt>text</dt><dd>chen-signature-group-like-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

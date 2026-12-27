@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:octet-mass-formula-second-order</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octet-mass-formula-second-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octet-mass-formula-second-order",
+  "kind": "proposition",
+  "title": "At second order the octet mass formulas constrain nothing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting",
+    "papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing"
+  ],
+  "cites": [
+    "references/okubo1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "baryon",
+    "mass-formula",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order",
+  "text": "octet-mass-formula-second-order.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-octet-mass-formula-second-order/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:octet-mass-formula-second-order</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-octet-mass-formula-second-order</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:octet-mass-formula-second-order">en/quantum-observable-universe/#prop:octet-mass-formula-second-order</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.10</span> <strong>At second order the octet mass formulas constrain nothing.</strong> <em>Extend the octet mass ansatz <code class="language-math math-inline">m = a + bY + c\,d</code>, with <code class="language-math math-inline">d = I(I+1) - Y^2/4</code>, by the three terms
+quadratic in the breaking, <code class="language-math math-inline">eY^2 + f d^2 + g\,Yd</code>. Then:</em></p>
+<ol>
+<li><em>The meson Gell-Mann–Okubo combination is <code class="language-math math-inline">4e - 3f</code> times a fixed constant, and the baryon one is the
+same multiple of <code class="language-math math-inline">4e - 3f</code>. Neither depends on <code class="language-math math-inline">g</code>.</em></li>
+<li><em>The two second differences of the decuplet are each <code class="language-math math-inline">\tfrac12(4e + 9f + 6g)</code>, so they stay equal to each other.</em></li>
+<li><em>These two constraints are independent: some coefficients give zero Gell-Mann–Okubo deviation and a nonzero
+decuplet deviation, and others give the reverse.</em></li>
+<li><em>Over a field of characteristic <code class="language-math math-inline">0</code>, <code class="language-math math-inline">g</code> is absorbed exactly by the lower-order coefficients, on the octet and on the
+decuplet.</em></li>
+<li><em>Over a field of characteristic <code class="language-math math-inline">0</code>, any three meson-octet masses <code class="language-math math-inline">(m_\pi, m_\eta, m_K)</code> and any four baryon-octet masses
+<code class="language-math math-inline">(m_N, m_\Lambda, m_\Sigma, m_\Xi)</code> are attained. So each Gell-Mann–Okubo combination takes every value.</em></li>
+</ol>
+<p>So at second order neither octet relation is a prediction: the structure space spans every octet spectrum. On the decuplet
+the equality of its two second differences still holds, since there <code class="language-math math-inline">I = 1 + Y/2</code> and every term restricts to a
+quadratic in <code class="language-math math-inline">Y</code>.</p>
+<p>The statement concerns the standard <code class="language-math math-inline">(I, Y)</code> ansatz as given. It derives no value of <code class="language-math math-inline">e</code>, <code class="language-math math-inline">f</code> or <code class="language-math math-inline">g</code>, and it says
+nothing about whether the framework produces such a term. Only a derivation of those coefficients could make the
+octet masses predictions.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/octet-mass-formula-second-order.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/octet-mass-formula-second-order.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:octet-mass-formula-second-order</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>At second order the octet mass formulas constrain nothing</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-meson-mass-splitting</li><li>papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing</li></ul></dd>
+<dt>cites</dt><dd>references/okubo1962</dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>meson</li><li>baryon</li><li>mass-formula</li><li>exclusion</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order</dd>
+<dt>text</dt><dd>octet-mass-formula-second-order.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

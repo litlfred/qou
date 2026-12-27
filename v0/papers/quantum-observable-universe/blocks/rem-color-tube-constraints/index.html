@@ -64,7 +64,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-color-tube-constraints</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:color-tube-constraints">en/quantum-observable-universe/#rem:color-tube-constraints</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark I.8.132</span> <strong>Constraint equations in color tube coordinates.</strong> <strong>Spectral form (canonical).</strong>
+<p><span class="fa-block-kind">Remark I.9.132</span> <strong>Constraint equations in color tube coordinates.</strong> <strong>Spectral form (canonical).</strong>
 In the spectral coordinates — the Lagrange resolvents <code class="language-math math-inline">w_k</code>, <code class="language-math math-inline">k \in \{0,\dots,4\}</code>, of <a href="../../../../../en/quantum-observable-universe/#def:color-tube-coordinates">color tube coordinates</a> — the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> constraints are simply the vanishing of the first three power sums,</p>
 <div class="fa-tex"><a id="eq:spectral-power-sums"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-0.svg" alt="\begin{equation}\label{eq:spectral-power-sums}
   p_1(w) =  p_2(w) =  p_3(w) =  0 .
@@ -73,12 +73,12 @@ In the spectral coordinates — the Lagrange resolvents <code class="language-ma
 <pre><code class="language-math math-display">  p_1(c) = -5z, \qquad p_2(c) = 5z^2, \qquad p_3(c) = -5z^3,</code></pre>
 <p>that is <code class="language-math math-inline">p_m(c) = (-1)^m \, 5 \, z^m</code>. The three shift laws and this transport are proved, as is the corresponding shift for the three-variable <a href="../../../../../en/quantum-observable-universe/#eq:color-tube-cubic">color tube cubic</a> and its Vieta rows.</p>
 <p>The Bring's surface constraints take the following form in color tube coordinates.</p>
-<p><strong>Spacetime recovery.</strong>
+<p><strong>Weak-ratio recovery.</strong>
 Substituting into <code class="language-math math-inline">z = S/D</code> (equation <a href="../../../../../en/quantum-observable-universe/#eq:z-from-SD"><code class="language-math math-inline">z = S/D</code></a>) yields <code class="language-math math-inline">z(\chi_\zeta(c) - z) = p_1(c) + 4z</code>, which rearranges to</p>
 <div class="fa-tex"><a id="eq:spacetime-recovery"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-1.svg" alt="\begin{equation}\label{eq:spacetime-recovery}
   z^2 - (\chi_\zeta(c) - 4)z + p_1(c) =  0.
 \end{equation}" loading="lazy"></div>
-<p>Thus the shifted data <code class="language-math math-inline">(p_1(c), \chi_\zeta(c))</code> determines the spacetime coordinate <code class="language-math math-inline">z</code> implicitly.</p>
+<p>Thus the shifted data <code class="language-math math-inline">(p_1(c), \chi_\zeta(c))</code> determines the weak ratio <code class="language-math math-inline">z</code> implicitly.</p>
 <p><strong>Shifted quadric.</strong>
 Substituting <code class="language-math math-inline">w_k = c_k + z</code> into the quadric gives</p>
 <div class="fa-tex"><a id="eq:shifted-quadric"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/brings-surface/rendered/color-tube-constraints-2.svg" alt="\begin{equation}\label{eq:shifted-quadric}
@@ -107,7 +107,7 @@ Transported to the resolvents <code class="language-math math-inline">w_k</code>
 </thead>
 <tbody>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#eq:spacetime-recovery">spacetime recovery</a></td>
+<td><a href="../../../../../en/quantum-observable-universe/#eq:spacetime-recovery">weak-ratio recovery</a></td>
 <td><code class="language-math math-inline">S - zD = 0</code>, i.e. <code class="language-math math-inline">z = S/D</code></td>
 </tr>
 <tr>
@@ -120,7 +120,7 @@ Transported to the resolvents <code class="language-math math-inline">w_k</code>
 </tr>
 </tbody>
 </table>
-<p>Here <code class="language-math math-inline">H_2</code> and <code class="language-math math-inline">H_3</code> are the spectral Hermitian quadric and cubic — the unshifted counterparts of <code class="language-math math-inline">h_2</code> and <code class="language-math math-inline">h_3</code> of <a href="../../../../../en/quantum-observable-universe/#rem:aggregate-color-quantities">aggregate color quantities</a>, with <code class="language-math math-inline">H_2</code> pairing conjugate resolvents <code class="language-math math-inline">w_k \leftrightarrow w_{5-k}</code> exactly as <code class="language-math math-inline">h_2</code> does. The spacetime-recovery row reproduces <a href="../../../../../en/quantum-observable-universe/#eq:z-from-SD"><code class="language-math math-inline">z = S/D</code></a> identically, so that equation carries no content beyond the definition of <code class="language-math math-inline">z</code>.</p>
+<p>Here <code class="language-math math-inline">H_2</code> and <code class="language-math math-inline">H_3</code> are the spectral Hermitian quadric and cubic — the unshifted counterparts of <code class="language-math math-inline">h_2</code> and <code class="language-math math-inline">h_3</code> of <a href="../../../../../en/quantum-observable-universe/#rem:aggregate-color-quantities">aggregate color quantities</a>, with <code class="language-math math-inline">H_2</code> pairing conjugate resolvents <code class="language-math math-inline">w_k \leftrightarrow w_{5-k}</code> exactly as <code class="language-math math-inline">h_2</code> does. The weak-ratio recovery row reproduces <a href="../../../../../en/quantum-observable-universe/#eq:z-from-SD"><code class="language-math math-inline">z = S/D</code></a> identically, so that equation carries no content beyond the definition of <code class="language-math math-inline">z</code>.</p>
 <p>Each identity is proved. The <code class="language-math math-inline">z</code>-dependence visible in the tube chart is therefore a shift artifact throughout, not structure of the constraints.</p>
 <p><strong>Commutative-limit specialisation.</strong>
 Under the <a href="../../../../../en/quantum-observable-universe/#prop:x5-bring-weight-identification"><code class="language-math math-inline">\mathbb{Z}_5</code>-weight identification</a>, the weight-<code class="language-math math-inline">(-1)</code> Lagrange resolvent <code class="language-math math-inline">w_1</code> on Bring's surface corresponds canonically to the affine coordinate <code class="language-math math-inline">x</code> on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hyperelliptic-quintic">hyperelliptic quintic</a> <code class="language-math math-inline">\mathcal{X}_5 \colon y^2 = x^5 - 1</code>. Restricting the full <code class="language-math math-inline">S_5</code>-symmetric color-tube system to its cyclic <code class="language-math math-inline">\mathbb{Z}_5 \subset S_5</code> residue isolates this single weight channel. Evaluated along <code class="language-math math-inline">w_2 = w_3 = w_4 = 0</code>, the shifted quadric and cubic reduce to the single-variable identity <code class="language-math math-inline">x^5 - 1 = y^2</code> that defines <code class="language-math math-inline">\mathcal{X}_5</code>.</p>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-pbw-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-pbw-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-pbw-basis",
+  "kind": "proof",
+  "title": "Proof: PBW basis of O_q(SU(2)) over any commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis"
+  ],
+  "text": "oq-su2-pbw-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-pbw-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-pbw-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-pbw-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-pbw-basis">en/quantum-observable-universe/#prf:oq-su2-pbw-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: PBW basis of O_q(SU(2)) over any commutative ring.</strong> The proof has two halves. Spanning is a rewriting argument in the algebra. Independence is read off from an explicit action on a free module.</p>
+<p><em>Spanning.</em> Let <code class="language-math math-inline">W</code> be the <code class="language-math math-inline">R</code>-span of the ordered monomials. It contains <code class="language-math math-inline">1 = m(0,0,0)</code>. It suffices to show that <code class="language-math math-inline">W</code> is stable under left multiplication by each generator, because the set of <code class="language-math math-inline">x</code> with <code class="language-math math-inline">xW \subseteq W</code> is then a subalgebra containing the generators, hence everything, and <code class="language-math math-inline">x = x \cdot 1 \in W</code>.</p>
+<ul>
+<li>Multiplying <code class="language-math math-inline">\beta^b\gamma^c</code> on the left by <code class="language-math math-inline">\beta</code> or <code class="language-math math-inline">\gamma</code> gives <code class="language-math math-inline">\beta^{b+1}\gamma^c</code> or <code class="language-math math-inline">\beta^b\gamma^{c+1}</code>, since <code class="language-math math-inline">\beta\gamma = \gamma\beta</code>.</li>
+<li>To pass <code class="language-math math-inline">\beta</code> or <code class="language-math math-inline">\gamma</code> across <code class="language-math math-inline">\alpha^n</code> or <code class="language-math math-inline">\delta^n</code>, use <code class="language-math math-inline">\beta\alpha = q^{-1}\alpha\beta</code>, <code class="language-math math-inline">\gamma\alpha = q^{-1}\alpha\gamma</code>, <code class="language-math math-inline">\beta\delta = q\,\delta\beta</code>, <code class="language-math math-inline">\gamma\delta = q\,\delta\gamma</code>, raised to the <code class="language-math math-inline">n</code>-th power. Each costs only a power of <code class="language-math math-inline">q</code>.</li>
+<li>Left multiplication of <code class="language-math math-inline">\alpha^n\beta^b\gamma^c</code> by <code class="language-math math-inline">\alpha</code>, and of <code class="language-math math-inline">\delta^n\beta^b\gamma^c</code> by <code class="language-math math-inline">\delta</code>, gives an ordered monomial directly.</li>
+<li>The only products that are not already ordered are <code class="language-math math-inline">\alpha\,\delta^{n+1}</code> and <code class="language-math math-inline">\delta\,\alpha^{n+1}</code>. Here the determinant relations give <code class="language-math math-inline">\alpha\delta^{n+1} = \delta^n + r\,\delta^n\beta\gamma</code> and <code class="language-math math-inline">\delta\alpha^{n+1} = \alpha^n + r'\,\alpha^n\beta\gamma</code>, for units <code class="language-math math-inline">r, r'</code> that are powers of <code class="language-math math-inline">q</code>. Both right sides lie in <code class="language-math math-inline">W</code>.</li>
+</ul>
+<p><em>Independence.</em> The action <code class="language-math math-inline">\pi</code> on the free module <code class="language-math math-inline">M</code> with basis <code class="language-math math-inline">e(a,b,c)</code> is defined by the formulas that the rewriting above gives for left multiplication. These four maps satisfy the seven relations on basis vectors, so <code class="language-math math-inline">\pi</code> is an algebra map. Each check is the same rewriting read backwards. For instance, take <code class="language-math math-inline">n \ge 0</code> and the vector <code class="language-math math-inline">e(-n,b,c)</code>. The generator <code class="language-math math-inline">\delta</code> sends it to <code class="language-math math-inline">e(-n-1,b,c)</code>, and <code class="language-math math-inline">\alpha</code> sends that to <code class="language-math math-inline">e(-n,b,c) + q^{2n+1}e(-n,b+1,c+1)</code>, by the formula for <code class="language-math math-inline">\alpha\delta^{n+1}</code>. Passing <code class="language-math math-inline">\beta\gamma</code> across <code class="language-math math-inline">\delta^n</code> costs <code class="language-math math-inline">q^{2n}</code>, so <code class="language-math math-inline">q\beta\gamma</code> sends <code class="language-math math-inline">e(-n,b,c)</code> to <code class="language-math math-inline">q^{2n+1}e(-n,b+1,c+1)</code>. The difference is <code class="language-math math-inline">e(-n,b,c)</code>, which is the relation <code class="language-math math-inline">\alpha\delta - q\beta\gamma = 1</code> on this vector. Applying the ordered monomial <code class="language-math math-inline">m(a,b,c)</code> to <code class="language-math math-inline">e(0,0,0)</code> builds it up one factor at a time: first <code class="language-math math-inline">\gamma^c</code>, then <code class="language-math math-inline">\beta^b</code>, then <code class="language-math math-inline">\alpha^a</code> or <code class="language-math math-inline">\delta^{-a}</code>. No correction terms arise: while <code class="language-math math-inline">\gamma^c</code> and <code class="language-math math-inline">\beta^b</code> act, the first index is <code class="language-math math-inline">0</code>, so their scalar factors <code class="language-math math-inline">q^{-a}</code> equal <code class="language-math math-inline">1</code>, and afterwards every intermediate vector has the sign of <code class="language-math math-inline">a</code> that the next factor needs. So <code class="language-math math-inline">\pi(m(a,b,c))\,e(0,0,0) = e(a,b,c)</code>. The linear map <code class="language-math math-inline">x \mapsto \pi(x)e(0,0,0)</code> therefore sends the ordered monomials to a basis of <code class="language-math math-inline">M</code>, so they are linearly independent.</p>
+<p><em>Faithfulness.</em> Spanning and independence make the ordered monomials a basis, and <code class="language-math math-inline">x \mapsto \pi(x)e(0,0,0)</code> sends this basis to the basis <code class="language-math math-inline">e(a,b,c)</code>. So this map is the coordinate isomorphism. If <code class="language-math math-inline">\pi(x) = \pi(y)</code>, then <code class="language-math math-inline">\pi(x)e(0,0,0) = \pi(y)e(0,0,0)</code>, and hence <code class="language-math math-inline">x = y</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-pbw-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/oq-su2-pbw-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-pbw-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: PBW basis of O_q(SU(2)) over any commutative ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-oq-su2-pbw-basis</dd>
+<dt>text</dt><dd>oq-su2-pbw-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

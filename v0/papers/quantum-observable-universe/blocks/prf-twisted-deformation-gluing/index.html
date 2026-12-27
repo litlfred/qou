@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:twisted-deformation-gluing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-deformation-gluing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-deformation-gluing",
+  "kind": "proof",
+  "title": "Proof that twisted deformations glue when the layers are contractible",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-deformation-gluing"
+  ],
+  "text": "twisted-deformation-gluing-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-twisted-deformation-gluing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:twisted-deformation-gluing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-twisted-deformation-gluing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:twisted-deformation-gluing">en/quantum-observable-universe/#prf:twisted-deformation-gluing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that twisted deformations glue when the layers are contractible.</strong> <em>The layers.</em> Filter each gauge group by the subgroups <code class="language-math math-inline">u \equiv 1 \pmod{\mathfrak{a}^{n+1}}</code>. Since <code class="language-math math-inline">\mathcal{A}_i</code> is flat with reduction <code class="language-math math-inline">\mathcal{O}</code>, the map <code class="language-math math-inline">1 + x \mapsto x</code> identifies the quotient of the <code class="language-math math-inline">n</code>-th step by the <code class="language-math math-inline">(n+1)</code>-st with the additive group of <code class="language-math math-inline">(\mathfrak{a}^{n+1}/\mathfrak{a}^{n+2}) \otimes \mathcal{O}</code>. This quotient is abelian, and conjugation by a gauge element acts trivially on it, because a gauge element is <code class="language-math math-inline">1</code> modulo <code class="language-math math-inline">\mathfrak{a}</code>. The filtration is complete, because <code class="language-math math-inline">\mathcal{A}_i</code> is <code class="language-math math-inline">\mathfrak{a}</code>-adically complete.</p>
+<p><em>Part 1.</em> Changing the gluing maps by a gauge cochain <code class="language-math math-inline">b_{ij}</code>, <code class="language-math math-inline">\psi_{ij} \mapsto \mathrm{Ad}(b_{ij})\psi_{ij}</code>, changes the twist to a new 2-cochain <code class="language-math math-inline">\mathrm{tw}(b)_{ijk}</code>. Suppose the twist lies in the <code class="language-math math-inline">n</code>-th step of the filtration. Then its image in the <code class="language-math math-inline">n</code>-th layer is a Čech 2-cocycle of an abelian sheaf, by the tetrahedron identity. Contractibility makes it the coboundary of a 1-cochain <code class="language-math math-inline">c</code>. Changing the gluing maps by gauge elements that lift <code class="language-math math-inline">c^{-1}</code> moves the twist into the <code class="language-math math-inline">(n+1)</code>-st step. The corrections at step <code class="language-math math-inline">n</code> lie in the <code class="language-math math-inline">n</code>-th step, so their ordered products converge by completeness, and the limiting change <code class="language-math math-inline">b</code> has <code class="language-math math-inline">\mathrm{tw}(b) = 1</code>. With trivial twist, <code class="language-math math-inline">\psi_{ij}\psi_{jk} = \psi_{ik}</code>, so a section of the glued presheaf over <code class="language-math math-inline">T</code> is a family <code class="language-math math-inline">(s_i)</code> with <code class="language-math math-inline">s_i \in \mathcal{A}_i(T \cap U_i)</code> and <code class="language-math math-inline">s_i = \psi_{ij}(s_j)</code> on overlaps. Inside <code class="language-math math-inline">U_k</code>, the map <code class="language-math math-inline">(s_i) \mapsto s_k</code> is an isomorphism, with inverse <code class="language-math math-inline">s \mapsto (\psi_{ik}(s))_i</code>. Gluing of sections of the local sheaves gives gluing of families.</p>
+<p><em>Part 2.</em> Let <code class="language-math math-inline">\theta_i \colon \mathcal{A}_i \to \mathcal{A}'_i</code> and a gauge cochain <code class="language-math math-inline">b</code> give a twisted gauge equivalence between untwisted deformations. Then <code class="language-math math-inline">b</code> satisfies the untwisted condition, so its image in the first non-trivial layer is a Čech 1-cocycle of an abelian sheaf. Contractibility gives a 0-cochain whose coboundary it is. Composing the <code class="language-math math-inline">\theta_i</code> with the corresponding gauge elements moves <code class="language-math math-inline">b</code> one step deeper. Completeness again gives local gauge elements <code class="language-math math-inline">a_i</code> with <code class="language-math math-inline">b_{ij} = a_i\,\psi_{ij}(a_j)^{-1}</code>, so that <code class="language-math math-inline">\mathrm{Ad}(a_i)^{-1}\theta_i</code> intertwines the gluing maps exactly. This is a gauge equivalence.</p>
+<p><em>Part 3.</em> The identity, together with <code class="language-math math-inline">b = 1</code>, is a twisted gauge equivalence. Inverting the <code class="language-math math-inline">\theta_i</code> and transporting <code class="language-math math-inline">b</code> gives the inverse, and composing the <code class="language-math math-inline">\theta_i</code> while multiplying the transported cochains gives the composite. In each case the two compatibility conditions follow from those of the given equivalences. For a refinement <code class="language-math math-inline">W_j \subseteq U_{\rho(j)}</code>, restricting the local algebras, gluing maps, gauge elements and equivalences along these inclusions preserves every identity, since all of them are compatible with restriction.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/twisted-deformation-gluing-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/twisted-deformation-gluing-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:twisted-deformation-gluing</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that twisted deformations glue when the layers are contractible</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-twisted-deformation-gluing</dd>
+<dt>text</dt><dd>twisted-deformation-gluing-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

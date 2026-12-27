@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:nuclear-chamber-graver-enumeration</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nuclear-chamber-graver-enumeration",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nuclear-chamber-graver-enumeration",
+  "kind": "proof",
+  "title": "Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-graver-enumeration",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
+  ],
+  "cites": [
+    "references/graver1975",
+    "references/sturmfels-thomas1997"
+  ],
+  "tags": [
+    "toric-ideal",
+    "groebner-fan",
+    "graver-basis",
+    "nuclear-binding"
+  ],
+  "leanRef": "qou:QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement",
+  "text": "nuclear-chamber-graver-enumeration-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-nuclear-chamber-graver-enumeration/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:nuclear-chamber-graver-enumeration</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-nuclear-chamber-graver-enumeration</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:nuclear-chamber-graver-enumeration">en/quantum-observable-universe/#prf:nuclear-chamber-graver-enumeration</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes.</strong> <strong>Idea.</strong> Every claim reduces to finitely many checks once two facts are in place. First, the listed Graver elements have entries of absolute value at most <code class="language-math math-inline">3</code>, so whether one of them lies conformally below a kernel vector depends only on a coarse range of each coordinate. Second, the Graver elements form a test set: a monomial has a cheaper monomial in its fiber exactly when some Graver binomial of positive cost can be applied to it. With the test set, membership of a binomial in a reduced Gröbner basis becomes a finite question about the <code class="language-math math-inline">56</code> signed Graver elements, and the fan becomes a finite question about the signs of the <code class="language-math math-inline">28</code> linear forms <code class="language-math math-inline">c \mapsto c \cdot g</code>.</p>
+<h2>The Graver basis</h2>
+<p>Write <code class="language-math math-inline">g \sqsubseteq u</code> when <code class="language-math math-inline">g</code> lies conformally below <code class="language-math math-inline">u</code>. Every listed vector <code class="language-math math-inline">g</code> has <code class="language-math math-inline">|g_i| \le 3</code>, so <code class="language-math math-inline">g \sqsubseteq u</code> depends only on which of the seven ranges <code class="language-math math-inline">(-\infty, -3]</code>, <code class="language-math math-inline">\{-2\}</code>, <code class="language-math math-inline">\{-1\}</code>, <code class="language-math math-inline">\{0\}</code>, <code class="language-math math-inline">\{1\}</code>, <code class="language-math math-inline">\{2\}</code>, <code class="language-math math-inline">[3, \infty)</code> contains each coordinate <code class="language-math math-inline">u_i</code>. Splitting the six coordinates of a nonzero kernel vector <code class="language-math math-inline">u</code> into these ranges, one coordinate at a time and only as far as needed, gives <code class="language-math math-inline">252</code> regions. In <code class="language-math math-inline">158</code> of them the two kernel equations <code class="language-math math-inline">u_p + u_d + u_t + 2u_h + 2u_\alpha = 0</code> and <code class="language-math math-inline">u_n + u_d + 2u_t + u_h + 2u_\alpha = 0</code> have no solution; in one, every coordinate is <code class="language-math math-inline">0</code>, which is excluded; and each of the remaining <code class="language-math math-inline">93</code> names a listed vector that lies below every point of the region. So every nonzero kernel vector lies above a listed one.</p>
+<p>Minimality follows from this completeness. No listed vector lies below a different listed one (a finite comparison). If a nonzero kernel vector <code class="language-math math-inline">h</code> lies below a listed <code class="language-math math-inline">g</code>, completeness gives a listed <code class="language-math math-inline">g'</code> below <code class="language-math math-inline">h</code>, hence below <code class="language-math math-inline">g</code>, so <code class="language-math math-inline">g' = g</code>, and <code class="language-math math-inline">g \sqsubseteq h \sqsubseteq g</code> forces <code class="language-math math-inline">h = g</code>. Thus the Graver elements are exactly the <code class="language-math math-inline">56</code> listed vectors, which pair off as <code class="language-math math-inline">\pm</code> the <code class="language-math math-inline">28</code> unsigned ones.</p>
+<h2>Circuits</h2>
+<p>For each of the <code class="language-math math-inline">34</code> signed circuits the kernel vectors supported inside its support form a line: setting one more coordinate of the support to zero, the two kernel equations force the whole vector to zero. For each of the other <code class="language-math math-inline">22</code> Graver elements another Graver element has strictly smaller support. Since every nonzero kernel vector lies above a Graver element with no larger support, inclusion-minimal support among Graver elements is the same as among all nonzero kernel vectors.</p>
+<h2>The Graver test set</h2>
+<p>Suppose <code class="language-math math-inline">x^u</code> has a cheaper monomial <code class="language-math math-inline">x^{u'}</code> in its fiber. Then <code class="language-math math-inline">v = u - u'</code> is a kernel vector with <code class="language-math math-inline">c \cdot v > 0</code>. It lies above a Graver element <code class="language-math math-inline">g</code>. If <code class="language-math math-inline">c \cdot g > 0</code> we stop; otherwise <code class="language-math math-inline">v - g</code> is again a kernel vector of positive cost, it is still conformally below <code class="language-math math-inline">v</code>, and its <code class="language-math math-inline">\ell^1</code> norm is smaller, because subtracting a conformally smaller vector lowers each <code class="language-math math-inline">|v_i|</code> by <code class="language-math math-inline">|g_i|</code>. Repeating, we reach a Graver element <code class="language-math math-inline">g \sqsubseteq v</code> with <code class="language-math math-inline">c \cdot g > 0</code>. Its positive part is below the positive part of <code class="language-math math-inline">v</code>, which is below <code class="language-math math-inline">u</code>, so the step <code class="language-math math-inline">x^u \mapsto x^{u - g}</code> is defined and lowers the cost. Conversely any such step exhibits a cheaper monomial. So <code class="language-math math-inline">x^u</code> lies in the initial ideal exactly when some signed Graver element of positive cost has positive part below <code class="language-math math-inline">u</code>. This needs no genericity of <code class="language-math math-inline">c</code>.</p>
+<p>Two consequences. A cost on none of the <code class="language-math math-inline">28</code> Graver hyperplanes has unique fiber minima: two minima <code class="language-math math-inline">u \ne u'</code> would give a kernel vector <code class="language-math math-inline">u - u'</code> of cost zero, which lies above a Graver element <code class="language-math math-inline">g</code>; if <code class="language-math math-inline">c \cdot g &#x3C; 0</code>, the peeling above applied to <code class="language-math math-inline">u - u' - g</code> yields a Graver element of positive cost below <code class="language-math math-inline">u - u'</code>; either way the test set shows <code class="language-math math-inline">u</code> is not a minimum. And a cost <code class="language-math math-inline">c</code> that is positive on the reduced Gröbner basis of a generic cost <code class="language-math math-inline">c'</code> has the same initial ideal. Every monomial of the initial ideal of <code class="language-math math-inline">c'</code> is divisible by a minimal generator <code class="language-math math-inline">x^u</code>, and the binomial from <code class="language-math math-inline">x^u</code> to the minimum of its fiber lies in the reduced basis of <code class="language-math math-inline">c'</code>, so it lowers the cost <code class="language-math math-inline">c</code> too: the monomial is non-minimal for <code class="language-math math-inline">c</code>. If conversely <code class="language-math math-inline">x^w</code> were non-minimal for <code class="language-math math-inline">c</code> but minimal for <code class="language-math math-inline">c'</code>, the <code class="language-math math-inline">c</code>-minimum of its fiber would also be <code class="language-math math-inline">c'</code>-minimal (otherwise it would be <code class="language-math math-inline">c</code>-non-minimal by the first half), and uniqueness of <code class="language-math math-inline">c'</code>-minima would make it equal to <code class="language-math math-inline">x^w</code>. Hence the two costs have the same reduced Gröbner basis.</p>
+<h2>Reduced Gröbner bases and the universal Gröbner basis</h2>
+<p>Let <code class="language-math math-inline">x^u - x^{u'}</code> be in the reduced Gröbner basis of a generic cost, and let a nonzero kernel vector <code class="language-math math-inline">w</code> lie conformally below <code class="language-math math-inline">g = u - u'</code>. If <code class="language-math math-inline">c \cdot w &#x3C; 0</code>, then <code class="language-math math-inline">-w</code> has positive part below <code class="language-math math-inline">u'</code> and lowers the cost of the fiber minimum <code class="language-math math-inline">x^{u'}</code>, which is impossible. If <code class="language-math math-inline">c \cdot w = 0</code>, then <code class="language-math math-inline">u' + w</code> is a second minimum of the fiber of <code class="language-math math-inline">u'</code>, so <code class="language-math math-inline">w = 0</code> by uniqueness. If <code class="language-math math-inline">c \cdot w > 0</code>, the positive part of <code class="language-math math-inline">w</code> is below <code class="language-math math-inline">u</code>; if it is strictly below in some coordinate <code class="language-math math-inline">i</code>, then <code class="language-math math-inline">x^{u - e_i}</code> already lies in the initial ideal, contradicting minimality of the generator <code class="language-math math-inline">x^u</code>; if it equals <code class="language-math math-inline">u</code>, then <code class="language-math math-inline">g - w \le 0</code> is a kernel vector, and since every column of <code class="language-math math-inline">A_0</code> is nonnegative and nonzero this forces <code class="language-math math-inline">g = w</code>. So reduced Gröbner basis elements are Graver elements. The same minimality argument shows that <code class="language-math math-inline">x^u</code> and <code class="language-math math-inline">x^{u'}</code> share no variable, so the element is <code class="language-math math-inline">x^{g^+} - x^{g^-}</code>, and membership is decided by the test set applied to <code class="language-math math-inline">g^+</code>, to the monomials <code class="language-math math-inline">x^{g^+ - e_i}</code>, and to <code class="language-math math-inline">g^-</code>.</p>
+<p>The binomial <code class="language-math math-inline">x_\alpha - x_p x_n x_d</code> is excluded for every generic cost, as stated: <code class="language-math math-inline">\mathrm{cost}(x_d^2) + \mathrm{cost}(x_p^2 x_n^2) = 2\,\mathrm{cost}(x_p x_n x_d)</code>, so if <code class="language-math math-inline">x_p x_n x_d</code> were a fiber minimum it would tie with <code class="language-math math-inline">x_d^2</code>, contradicting uniqueness; and <code class="language-math math-inline">x_d</code>, <code class="language-math math-inline">x_p x_n</code> share a fiber, so one of them is non-minimal, and both divide a proper divisor of <code class="language-math math-inline">x_p x_n x_d</code> (<code class="language-math math-inline">x_d \mid x_n x_d</code> and <code class="language-math math-inline">x_p x_n</code> itself), so <code class="language-math math-inline">x_p x_n x_d</code> is never a minimal generator. The other <code class="language-math math-inline">54</code> signed Graver binomials each occur in the reduced Gröbner basis of one of the <code class="language-math math-inline">73</code> witness costs below.</p>
+<h2>The <code class="language-math math-inline">73</code> chambers</h2>
+<p>We fix <code class="language-math math-inline">73</code> integer costs, each on none of the Graver hyperplanes (a finite check), so each is generic. For each of them the test set decides, binomial by binomial, which of the <code class="language-math math-inline">56</code> signed Graver binomials form its reduced Gröbner basis; the <code class="language-math math-inline">73</code> resulting sets are pairwise distinct. It remains to see that every cost <code class="language-math math-inline">c</code> off the hyperplanes has one of these <code class="language-math math-inline">73</code> reduced bases. Split on the signs of <code class="language-math math-inline">c \cdot g</code> for the <code class="language-math math-inline">28</code> unsigned Graver elements, one form at a time: along every branch, after at most a few splits, either the signs already fixed make <code class="language-math math-inline">c</code> positive on the whole reduced basis of one of the <code class="language-math math-inline">73</code> witnesses, or the fixed signs are contradictory as linear inequalities in <code class="language-math math-inline">c</code>. This happens after <code class="language-math math-inline">108</code> leaves. In the first case <code class="language-math math-inline">c</code> has the reduced basis of that witness, by the chamber argument of the test-set section. So the reduced Gröbner bases off the Graver hyperplanes take exactly <code class="language-math math-inline">73</code> values. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:nuclear-chamber-graver-enumeration</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-nuclear-chamber-graver-enumeration</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/graver1975</li><li>references/sturmfels-thomas1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>toric-ideal</li><li>groebner-fan</li><li>graver-basis</li><li>nuclear-binding</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement</dd>
+<dt>text</dt><dd>nuclear-chamber-graver-enumeration-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

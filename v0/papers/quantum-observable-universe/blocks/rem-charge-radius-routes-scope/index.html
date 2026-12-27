@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:charge-radius-routes-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-charge-radius-routes-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:charge-radius-routes-scope",
+  "kind": "remark",
+  "title": "Two routes to one second moment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle",
+  "tags": [
+    "proton-radius",
+    "form-factor",
+    "muonic-hydrogen",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.three_route_charge_radius_second_moment_equivalence",
+  "text": "charge-radius-routes-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-charge-radius-routes-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:charge-radius-routes-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-charge-radius-routes-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:charge-radius-routes-scope">en/quantum-observable-universe/#rem:charge-radius-routes-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark III.2.146</span> <strong>Two routes to one second moment.</strong> <a href="../../../../../en/quantum-observable-universe/#rem:proton-radius-puzzle">The proton-radius remark</a> compares radii obtained with different probes. The comparison makes sense only if the routes measure the same quantity, and to leading order they do.</p>
+<p><em>Scattering.</em> Expand the charge form factor as <code class="language-math math-inline">G(u) = G_0 - c_2u + c_4u^2</code> in the squared momentum transfer <code class="language-math math-inline">u</code>, with <code class="language-math math-inline">G_0 = 1</code>. The mean square charge radius is by convention <code class="language-math math-inline">M = 6c_2 = -6\,G'(0)</code>. A measurement at finite <code class="language-math math-inline">u</code> sees <code class="language-math math-inline">(G(0) - G(u))/u = c_2 - c_4u</code>, so an extraction that drops <code class="language-math math-inline">c_4</code> is off by <code class="language-math math-inline">6c_4u</code>.</p>
+<p><em>Atomic levels.</em> The leading shift of an <code class="language-math math-inline">s</code> level due to the finite size of the nucleus is <code class="language-math math-inline">\kappa M</code>, with a factor <code class="language-math math-inline">\kappa</code> that depends on the wave function at the origin. It involves the same <code class="language-math math-inline">M</code> and no other property of the charge distribution.</p>
+<p><em>Dependence on the lepton.</em> That remark reads the discrepancy as a coupling to <code class="language-math math-inline">q</code> that depends on the lepton generation. One way to write this is to replace <code class="language-math math-inline">M</code> by <code class="language-math math-inline">M + \gamma_\ell(1 - q^{-1})</code> with a coefficient <code class="language-math math-inline">\gamma_\ell</code> for each lepton. Two leptons then differ by <code class="language-math math-inline">(\gamma_{\ell_2} - \gamma_{\ell_1})(1 - q^{-1})</code>, which vanishes at <code class="language-math math-inline">q = 1</code> and does not involve <code class="language-math math-inline">M</code>. The coefficients <code class="language-math math-inline">\gamma_\ell</code> are not derived. So the reading allows a difference between muonic and electronic hydrogen that is of first order in <code class="language-math math-inline">q - 1</code>. Its coefficient and its sign are free.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/charge-radius-routes-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/charge-radius-routes-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:charge-radius-routes-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Two routes to one second moment</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle</dd>
+<dt>tags</dt><dd><ul><li>proton-radius</li><li>form-factor</li><li>muonic-hydrogen</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.three_route_charge_radius_second_moment_equivalence</dd>
+<dt>text</dt><dd>charge-radius-routes-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -6070,6 +6070,11 @@
     "note": "arXiv:1304.3481"
   },
   {
+    "id": "arxiv-1110.6264v1",
+    "type": "document",
+    "title": "Exact canonical occupation numbers in a Fermi gas with finite level spacing and a q-analog of Fermi-Dirac distribution"
+  },
+  {
     "id": "bramson-liggett2005",
     "type": "document",
     "title": "Exclusion processes in higher dimensions: stationary measures and convergence"
@@ -7687,6 +7692,11 @@
     "title": "Generalized Fishburn numbers and torus knots"
   },
   {
+    "id": "arxiv-1106.0734v1",
+    "type": "document",
+    "title": "Generating functions for canonical systems of fermions"
+  },
+  {
     "id": "van-meel-frenkel-charbonneau2008",
     "type": "document",
     "title": "Geometrical frustration: a study of 4d hard spheres"
@@ -8849,6 +8859,11 @@
     "URL": "https://arxiv.org/abs/math/0010054",
     "abstract": "We study the special algebraic properties of alternating 3-forms in 6 and 7 dimensions and introduce a diﬀeomorphism-invariant functional on the space of diﬀerential 3-forms on a closed manifold M in these dimensions. Restricting the functional to a de Rham cohomology class in H3(M, R), we ﬁnd that a critical point which is generic in a suitable sense deﬁnes in the 6-dimensional case a complex threefold with trivial canonical bundle and in 7 dimensions a Riemannian manifold with holonomy G2. This approach gives a direct method of showing that an open set in H3(M, R), with a special geometry, is a local moduli space for these structures.",
     "note": "arXiv:math/0010054"
+  },
+  {
+    "id": "arxiv-2611.04022v1",
+    "type": "document",
+    "title": "Hochschild cohomology of Temperley–Lieb algebras: a Kauffman diagram perspective"
   },
   {
     "id": "arxiv-1203.6551v1",
@@ -12574,6 +12589,11 @@
     "note": "arXiv:math/0111205"
   },
   {
+    "id": "arxiv-math-0604279v4",
+    "type": "document",
+    "title": "Multilinear forms and graded algebras"
+  },
+  {
     "id": "arxiv-1609.05557v1",
     "type": "document",
     "title": "Multiple polylogarithms in weight 4"
@@ -15838,6 +15858,11 @@
     "URL": "https://doi.org/10.1103/PhysRevD.111.094513"
   },
   {
+    "id": "arxiv-1811.02065v1",
+    "type": "document",
+    "title": "SU_q(3) corepresentations and bivariate q-Krawtchouk polynomials"
+  },
+  {
     "id": "habbestad-neshveyev2021-subproduct",
     "type": "document",
     "title": "Subproduct systems with quantum group symmetry"
@@ -16227,6 +16252,11 @@
     "title": "The $q$-tetrahedron algebra and its finite-dimensional irreducible modules"
   },
   {
+    "id": "arxiv-2512.16980v1",
+    "type": "document",
+    "title": "The anomalous magnetic moment of the muon: status and perspectives"
+  },
+  {
     "id": "zagier1990-bwr-polylog",
     "type": "document",
     "title": "The Bloch-Wigner-Ramakrishnan polylogarithm function"
@@ -16235,6 +16265,11 @@
     "id": "conway-sloane1991",
     "type": "document",
     "title": "The cell structures of certain lattices"
+  },
+  {
+    "id": "bergman1978",
+    "type": "document",
+    "title": "The diamond lemma for ring theory"
   },
   {
     "id": "arxiv-astro-ph-0203462v1",
@@ -16822,6 +16857,11 @@
     "URL": "https://arxiv.org/abs/1006.3501",
     "abstract": "W e prove that|M |C = τZ(C)(M ) for any closed oriented 3-manifold M and for any spherical fusion category C of non-zero dimension. Here |M |C is the Turaev-Viro-Barrett-W estbury state sum invariant of M derived from C, Z(C) is the Drinfeld-Joyal-Street center of C, and τZ(C)(M ) is the Reshetikhin- Turaev surgery invariant of M derived from Z(C).",
     "note": "arXiv:1006.3501"
+  },
+  {
+    "id": "arxiv-2111.04245v3",
+    "type": "document",
+    "title": "Twisted Segre products"
   },
   {
     "id": "leitner2005-thesis",

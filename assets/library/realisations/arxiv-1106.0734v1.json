@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1106.0734v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1106.0734v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-1106.0734v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Generating functions for canonical systems of fermions",
+  "reference": "pain2011",
+  "authors": [
+   "Jean-Christophe Pain",
+   "Franck Gilleron",
+   "Quentin Porcherot"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1106.0734"
+ }
+}

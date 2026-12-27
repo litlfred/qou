@@ -1,7 +1,27 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 104928,
+ "pages": 107533,
  "unresolved": [
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
   {
    "page": "en/cat-harness/processes/atomic-mass-drift-check.html",
    "href": "../../../cat-harness/auto-docs/index/roles/index.html#a-cat-harness-scenarios-roles-json-build-pipeline"
@@ -17,6 +37,26 @@
   {
    "page": "en/python-api/qou_substrate/particles.html",
    "href": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.borromeanBraidWord3"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "en/quantum-observable-universe/vol-0/index.html",
@@ -135,6 +175,54 @@
    "href": "q"
   },
   {
+   "page": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+   "href": "../../../computations/gb_filtration_jet_tracker.py"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+   "href": "../../RUST_INTEGRATION.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+   "href": "../../../computations/gb_filtration_jet_tracker.py"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+   "href": "../../RUST_INTEGRATION.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/precision_scalar/index.html",
+   "href": "../../computations/precision_scalar.py"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/precision_scalar/index.html",
+   "href": "../../folio-assistant/schemas/precision-scalar.ts"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/precision_scalar/index.html",
+   "href": "../CLARABEL_PRECISION_PLAN.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/rational_round/index.html",
+   "href": "../../docs/audits/exact-sdp-feasibility.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/rational_round/index.html",
+   "href": "../CLARABEL_PRECISION_PLAN.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/sturm_psd/index.html",
+   "href": "../../docs/audits/exact-sdp-feasibility.md"
+  },
+  {
+   "page": "en/rust-api/hecke_engine/sturm_psd/index.html",
+   "href": "../CLARABEL_PRECISION_PLAN.md"
+  },
+  {
+   "page": "en/rust-api/joint_tower_sdp/index.html",
+   "href": "../../RUST_INTEGRATION.md"
+  },
+  {
    "page": "en/simulations/photon-double-slit/index.html",
    "href": "lib/figure-provenance.js"
   },
@@ -147,12 +235,72 @@
    "href": "qou_ring_mesh.html"
   },
   {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
    "page": "index.html",
    "href": "branches/"
   },
   {
    "page": "index.html",
    "href": "decisions/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -249,6 +397,26 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-three-substantive-mathlib-fillers/index.html",
    "href": "../../../../../en/lean/QOU/MassTheory/ThreeSubstantiveMathlibFillers.lean"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   }
  ],
  "selfAddress": [
@@ -1781,6 +1949,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1105.2919v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1106.0734v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1106.0734v1"
+  },
+  {
+   "page": "v0/references/arxiv-1106.0734v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1106.0734v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1106.2975v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1106.2975v1"
   },
@@ -1907,6 +2083,14 @@
   {
    "page": "v0/references/arxiv-1110.6212v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1110.6212v2/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-1110.6264v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1110.6264v1"
+  },
+  {
+   "page": "v0/references/arxiv-1110.6264v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1110.6264v1/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-1111.2828v2/index.html",
@@ -3429,6 +3613,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1810.11563v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1811.02065v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1811.02065v1"
+  },
+  {
+   "page": "v0/references/arxiv-1811.02065v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1811.02065v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1811.05376v4/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1811.05376v4"
   },
@@ -3939,6 +4131,14 @@
   {
    "page": "v0/references/arxiv-2109.04664v4/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2109.04664v4/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2111.04245v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2111.04245v3"
+  },
+  {
+   "page": "v0/references/arxiv-2111.04245v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2111.04245v3/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-2111.04763v2/index.html",
@@ -4709,6 +4909,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2512.02998v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-2512.16980v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2512.16980v1"
+  },
+  {
+   "page": "v0/references/arxiv-2512.16980v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2512.16980v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-2512.17832v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2512.17832v1"
   },
@@ -4899,6 +5107,14 @@
   {
    "page": "v0/references/arxiv-2608.25107v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2608.25107v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2611.04022v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2611.04022v1"
+  },
+  {
+   "page": "v0/references/arxiv-2611.04022v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2611.04022v1/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-alg-geom-9408004v1/index.html",
@@ -6059,6 +6275,14 @@
   {
    "page": "v0/references/arxiv-math-0604094v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0604094v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-math-0604279v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0604279v4"
+  },
+  {
+   "page": "v0/references/arxiv-math-0604279v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0604279v4/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-math-0605242v1/index.html",
@@ -8438,6 +8662,6 @@
   }
  ],
  "content": [],
- "diagrams": 176,
+ "diagrams": 175,
  "inDiagrams": []
 }

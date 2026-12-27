@@ -253,6 +253,53 @@
       &quot;reviewed_sha&quot;: &quot;f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15&quot;,
       &quot;evidence&quot;: &quot;Only change in #14915: the leading bold run-in label (\&quot;Proposition.\&quot; / \&quot;Theorem.\&quot; / \&quot;Proof.\&quot;) is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.&quot;,
       &quot;notes&quot;: &quot;Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;91dbf21c10b6&quot;,
+        &quot;ts&quot;: &quot;604cf926b083&quot;,
+        &quot;lean&quot;: &quot;ac10f89c93ea&quot;,
+        &quot;lean_statement&quot;: &quot;feac09328e5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:s1-independent-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;a2e91f41484d592e8538bda666194421d7a4f535&quot;,
+      &quot;evidence&quot;: &quot;Independent re-review 2026-12-25 on head 5d7d111b8d (S1 thread, not an author). The statement now ends at &#39;The odd part carries the opposite charges (item 2)&#39;, which item 2 proves (y_{S^c} = -y_S). The antiparticle rule and the Majorana conclusion moved to Scope as a labelled third input (&#39;not proved here; under the adopted reading (owner ruling 2026-12-25)&#39;), so nothing in the statement goes beyond the proof and OddExterior.evenExterior_cubic. Items 1-3, proof and Lean agree. Supersedes my earlier fail on the old text.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4be916e7a0a7&quot;,
+        &quot;ts&quot;: &quot;38f41728de00&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-generations-thread-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:03:16.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;566f53f888129b01ad91401e18b56c3795a0f29d&quot;,
+      &quot;notes&quot;: &quot;Independent re-review of PR 19898 (Scope edit only; statement, proof and lean.ref unchanged). First pass at 2bb328aa93 FAILED: the premise &#39;every conserved charge is a grading&#39; was refuted by dirac_not_excluded + three_mul_charge_W (B-L conserved, 3w=-6≠0). At 566f53f888 the premise reads &#39;the only charges that restrict mass terms are gradings&#39;, labelled a choice; B-L not a grading is threeBL_not_grading; joint volume form and id_1≠0 named (majorana_of_volume_form, majorana_of_flavoured). Charges = constant + strand sum (conserved_iff); pair = inverse determinant (majorana_pair, majorana_iff_det); complement negates charges (strandCharge_compl). Text claims only that the mass term is allowed; size not determined. Pass.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;27b0e7a02d56&quot;,
+        &quot;ts&quot;: &quot;40f07dea2850&quot;,
+        &quot;lean&quot;: &quot;ac10f89c93ea&quot;,
+        &quot;lean_statement&quot;: &quot;feac09328e5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-generations-thread-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;c087823038005aadeb4f8f17871f09cfe57d14cf&quot;,
+      &quot;evidence&quot;: &quot;Cold review at 329edc9d96 (PR 20070). Only the Scope changed; statement, proof and lean.ref unchanged and still agree. New Scope checked against LabelledStrandVolume.lean: &#39;with id_1 != 0 the form is a nonzero morphism&#39; = jointVolume_ne_zero; &#39;holds for charged strands exactly when the determinant is neutral&#39; = joint_survives_iff (label 2v+3w = 0); &#39;exactly when the pair is neutral&#39; = pair_iff_joint via majorana_iff_det; &#39;for integer charges the form leaves exactly the multiples of hypercharge&#39; = joint_integer_iff (v = 3k, w = -2k, the hypercharge ratio on V and W). B-L conserved and nonzero on the determinant, so it breaks the form; if exact it forbids the pair (Dirac). The premise is stated as a reading of N34, not proved. Non-blocking nit: &#39;leaves exactly the multiples of hypercharge&#39; is about the strand labels; the constant part of the charge is separate.&quot;
     }
   ]
 }</pre></dd>

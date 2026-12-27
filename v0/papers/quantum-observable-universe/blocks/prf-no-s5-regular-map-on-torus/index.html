@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:no-s5-regular-map-on-torus</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-no-s5-regular-map-on-torus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:no-s5-regular-map-on-torus",
+  "kind": "proof",
+  "title": "Proof that no regular map with automorphism group S5 lies on the torus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-no-s5-regular-map-on-torus",
+    "papers/quantum-observable-universe/blocks/lem-s5-no-euclidean-generating-vector"
+  ],
+  "text": "no-s5-regular-map-on-torus-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-no-s5-regular-map-on-torus/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:no-s5-regular-map-on-torus</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-no-s5-regular-map-on-torus</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:no-s5-regular-map-on-torus">en/quantum-observable-universe/#prf:no-s5-regular-map-on-torus</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that no regular map with automorphism group S5 lies on the torus.</strong> Euler characteristic zero pins down the orders of <code class="language-math math-inline">a</code> and <code class="language-math math-inline">ab</code>, and each surviving pair turns <code class="language-math math-inline">(b, a, (ba)^{-1})</code> into a generating vector of Euclidean signature, which <code class="language-math math-inline">S_5</code> does not have.</p>
+<p><em>Counting.</em> The index of a cyclic subgroup is <code class="language-math math-inline">120</code> divided by the order of its generator. Since <code class="language-math math-inline">b</code> is an involution, <code class="language-math math-inline">E = 60</code>. Write <code class="language-math math-inline">p</code> for the order of <code class="language-math math-inline">a</code> and <code class="language-math math-inline">r</code> for the order of <code class="language-math math-inline">ab</code>, so <code class="language-math math-inline">Vp = Fr = 120</code>. Suppose <code class="language-math math-inline">V + F = E = 60</code>. Then <code class="language-math math-inline">V \le 60</code> with <code class="language-math math-inline">V \mid 120</code> and <code class="language-math math-inline">60 - V \mid 120</code>. Going through the divisors of <code class="language-math math-inline">120</code> up to <code class="language-math math-inline">60</code>, the only solutions are <code class="language-math math-inline">V = 40, F = 20</code>; <code class="language-math math-inline">V = 30, F = 30</code>; and <code class="language-math math-inline">V = 20, F = 40</code>. So <code class="language-math math-inline">(p, r)</code> is <code class="language-math math-inline">(3, 6)</code>, <code class="language-math math-inline">(4, 4)</code> or <code class="language-math math-inline">(6, 3)</code>. (For example <code class="language-math math-inline">V = 24</code> would need <code class="language-math math-inline">F = 36</code>, which does not divide <code class="language-math math-inline">120</code>.)</p>
+<p><em>Generating vectors.</em> The element <code class="language-math math-inline">ba = b\,(ab)\,b^{-1}</code> is conjugate to <code class="language-math math-inline">ab</code>, so it also has order <code class="language-math math-inline">r</code>. The triple <code class="language-math math-inline">(b, a, (ba)^{-1})</code> has product <code class="language-math math-inline">b\,a\,a^{-1}b^{-1} = 1</code> and generates <code class="language-math math-inline">S_5</code>, since it contains <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">(p, r) = (3, 6)</code>, its orders divide <code class="language-math math-inline">(2, 3, 6)</code>.</li>
+<li>If <code class="language-math math-inline">(p, r) = (4, 4)</code>, its orders divide <code class="language-math math-inline">(2, 4, 4)</code>.</li>
+<li>If <code class="language-math math-inline">(p, r) = (6, 3)</code>, use instead the triple <code class="language-math math-inline">(b, ba, a^{-1})</code>. Its product is <code class="language-math math-inline">b \cdot ba \cdot a^{-1} = b^2 = 1</code>, its orders divide <code class="language-math math-inline">(2, 3, 6)</code>, and it generates <code class="language-math math-inline">S_5</code> because <code class="language-math math-inline">a = (a^{-1})^{-1}</code> and <code class="language-math math-inline">b</code> lie in the group it generates.</li>
+</ul>
+<p>Each case is a generating vector of one of the kinds excluded by <a href="../../../../../en/quantum-observable-universe/#lem:s5-no-euclidean-generating-vector">the Euclidean lemma</a>, so none occurs. Hence <code class="language-math math-inline">V + F \ne E</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/no-s5-regular-map-on-torus-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/no-s5-regular-map-on-torus-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:no-s5-regular-map-on-torus</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that no regular map with automorphism group S5 lies on the torus</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-no-s5-regular-map-on-torus</li><li>papers/quantum-observable-universe/blocks/lem-s5-no-euclidean-generating-vector</li></ul></dd>
+<dt>text</dt><dd>no-s5-regular-map-on-torus-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

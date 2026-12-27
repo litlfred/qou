@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-glnk",
+  "dcterms:title": "Move theorems that assume the false HyperbolicVolumeIndependence class onto VolumeTripleAlgebraicallyIndependent",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-26T22:14:50Z",
+  "dcterms:modified": "2026-12-26T22:14:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-stm0/",
+    "dcterms:identifier": "qou-stm0",
+    "dcterms:title": "Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glnk--move-theorems-that-assume-the-false-hyperbolicvolu.md"
+  },
+  "dcterms:description": "HyperbolicVolumeIndependence is false (not_hyperbolicVolumeIndependence on main), so every theorem that takes it as a hypothesis holds vacuously. Restate each one on conj:hyperbolic-volume-transcendence (VolumeTripleAlgebraicallyIndependent), or retire it to fsh-guts. Never delete. Paper text needs an owner card.\n\nClaimed 2026-12-26 22:06Z by 'Prove volume additivity over blocks'. Split from qou-p494.\n\n## Done when\nNo theorem on main takes HyperbolicVolumeIndependence as a hypothesis."
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:coulomb-asymmetry-factors-not-hook-products</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coulomb-asymmetry-factors-not-hook-products",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coulomb-asymmetry-factors-not-hook-products",
+  "kind": "proposition",
+  "title": "The Coulomb and asymmetry factors are not hook products",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-beta-stability"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coulomb-asymmetry-factors-not-hook-products"
+  ],
+  "tags": [
+    "nuclear",
+    "coulomb-energy",
+    "asymmetry-energy",
+    "quantum-integers",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.hook_product_obstruction_for_coulomb_and_asymmetry",
+  "text": "coulomb-asymmetry-factors-not-hook-products.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-coulomb-asymmetry-factors-not-hook-products/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:coulomb-asymmetry-factors-not-hook-products</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-coulomb-asymmetry-factors-not-hook-products</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:coulomb-asymmetry-factors-not-hook-products">en/quantum-observable-universe/#prop:coulomb-asymmetry-factors-not-hook-products</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The Coulomb and asymmetry factors are not hook products.</strong> <em>Let <code class="language-math math-inline">[n]_q</code> be the balanced quantum integers in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> and put <code class="language-math math-inline">C(q) = (q - q^{-1})[6]_q</code> and <code class="language-math math-inline">S(q) = 3[2]_q[7]_q</code>, the factors assigned to <code class="language-math math-inline">a_C</code> and <code class="language-math math-inline">a_A</code> in <a href="../../../../../en/quantum-observable-universe/#prop:beta-stability">the stability-line proposition</a>.</em></p>
+<ol>
+<li><em><code class="language-math math-inline">C(q) = q^6 - q^{-6}</code> and <code class="language-math math-inline">[2]_q[7]_q = [8]_q + [6]_q</code>.</em></li>
+<li><em>Neither <code class="language-math math-inline">C(q)</code> nor <code class="language-math math-inline">S(q)</code> is a product <code class="language-math math-inline">\prod_{x \in \lambda} [h(x)]_q</code> over the hook lengths <code class="language-math math-inline">h(x)</code> of a Young diagram <code class="language-math math-inline">\lambda</code>.</em></li>
+</ol>
+<p>Products of hook quantum integers are the denominators of the <code class="language-math math-inline">q</code>-analogues of the dimensions of Hecke blocks (generic and fake degrees), so they would be the first place to look for a representation-theoretic source of the two coefficients. Item 2 closes that route for a single block. The coefficients stay assigned, not derived, as the scope note of the stability-line proposition says.</p>
+<blockquote>
+<p><strong>Scope.</strong> A sum over several blocks, or a quotient of such products, is not excluded. The asymmetry coefficient also depends on a normalisation. If the energy is written <code class="language-math math-inline">a_A(N - Z)^2/A</code>, the ratio <code class="language-math math-inline">c</code> in the stability line satisfies <code class="language-math math-inline">2a_A c = a_C</code>. If the same coefficient <code class="language-math math-inline">a_A</code> is used with <code class="language-math math-inline">(N - Z)^2/(4A)</code>, the ratio satisfies <code class="language-math math-inline">a_A c' = 2a_C</code>, so <code class="language-math math-inline">a_A(c' - 4c) = 0</code>. A derivation has to fix the normalisation together with the coefficient. The Lean class <code>CoulombAsymmetryQIntegerPremise</code> asks for two functions equal to <code class="language-math math-inline">C</code> and <code class="language-math math-inline">S</code> and a choice between two normalisations. It does not ask where they come from, and no instance is given.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/coulomb-asymmetry-factors-not-hook-products.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/coulomb-asymmetry-factors-not-hook-products.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:coulomb-asymmetry-factors-not-hook-products</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Coulomb and asymmetry factors are not hook products</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-beta-stability</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-coulomb-asymmetry-factors-not-hook-products</dd>
+<dt>tags</dt><dd><ul><li>nuclear</li><li>coulomb-energy</li><li>asymmetry-energy</li><li>quantum-integers</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.hook_product_obstruction_for_coulomb_and_asymmetry</dd>
+<dt>text</dt><dd>coulomb-asymmetry-factors-not-hook-products.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

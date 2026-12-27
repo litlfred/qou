@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:formal-q-exponential-psi</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-formal-q-exponential-psi",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:formal-q-exponential-psi",
+  "kind": "proof",
+  "title": "Proof: the formal $q$-exponential $\\Psi_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-formal-q-exponential-psi"
+  ],
+  "text": "formal-q-exponential-psi-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-formal-q-exponential-psi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:formal-q-exponential-psi</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-formal-q-exponential-psi</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:formal-q-exponential-psi">en/quantum-observable-universe/#prf:formal-q-exponential-psi</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the formal <code class="language-math math-inline">q</code>-exponential <code class="language-math math-inline">\Psi_q</code>.</strong> Write <code class="language-math math-inline">\psi_n = (-q)^n/(q^2;q^2)_n</code> and <code class="language-math math-inline">\psi^{\ast}_n = q^{n^2}/(q^2;q^2)_n</code> for the coefficients, and note <code class="language-math math-inline">(q^2;q^2)_{n+1} = (q^2;q^2)_n\,(1-q^{2(n+1)})</code>. Every part reduces to a one-step recursion between neighbouring coefficients, and the hypothesis that <code class="language-math math-inline">1-q^{2k}</code> is a unit, or at least cancellable, is exactly what lets that recursion be solved.</p>
+<p><em>Part 1.</em> The map <code class="language-math math-inline">f(x) \mapsto f(cx)</code> is a ring endomorphism of <code class="language-math math-inline">A[\![x]\!]</code> that fixes constants. Comparing coefficients of <code class="language-math math-inline">x^{n+1}</code>, the equation <code class="language-math math-inline">f(q^2x) = (1+qx)f(x)</code> reads</p>
+<pre><code class="language-math math-display">  q^{2(n+1)} f_{n+1} = f_{n+1} + q f_n, \qquad\text{that is}\qquad (1-q^{2(n+1)})\, f_{n+1} = -q\, f_n ,</code></pre>
+<p>while the constant terms agree automatically. For <code class="language-math math-inline">f = \Psi_q</code> this is <code class="language-math math-inline">(1-q^{2(n+1)})\psi_{n+1} = (-q)^{n+1}/(q^2;q^2)_n = -q\,\psi_n</code>, so <code class="language-math math-inline">\Psi_q</code> is a solution. If <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code> are two solutions with <code class="language-math math-inline">f_0 = g_0</code>, their difference <code class="language-math math-inline">d</code> is a solution with <code class="language-math math-inline">d_0 = 0</code>, and induction on <code class="language-math math-inline">n</code> gives <code class="language-math math-inline">(1-q^{2(n+1)})\, d_{n+1} = -q\, d_n = 0</code>, hence <code class="language-math math-inline">d_{n+1} = 0</code> as soon as <code class="language-math math-inline">1-q^{2(n+1)}</code> is a non-zero-divisor. Since <code class="language-math math-inline">c\,\Psi_q</code> is a solution for every constant <code class="language-math math-inline">c</code> (the rescaling fixes <code class="language-math math-inline">c</code>), a solution <code class="language-math math-inline">f</code> equals <code class="language-math math-inline">f(0)\,\Psi_q</code>; conversely every <code class="language-math math-inline">f(0)\Psi_q</code> is a solution.</p>
+<p><em>Part 2.</em> The same coefficient comparison shows <code class="language-math math-inline">(1+qx)\,\Psi_q^{\ast}(q^2x) = \Psi_q^{\ast}(x)</code>: at <code class="language-math math-inline">x^{n+1}</code> it asks <code class="language-math math-inline">(1-q^{2(n+1)})\psi^{\ast}_{n+1} = q^{2n+1}\psi^{\ast}_n</code>, which holds because <code class="language-math math-inline">(n+1)^2 = n^2 + 2n + 1</code>. Multiplying this by part 1, the product <code class="language-math math-inline">P = \Psi_q\Psi_q^{\ast}</code> satisfies <code class="language-math math-inline">P(q^2x) = P(x)</code>, so <code class="language-math math-inline">(q^{2(n+1)} - 1) P_{n+1} = 0</code> and <code class="language-math math-inline">P_{n+1} = 0</code> for all <code class="language-math math-inline">n</code>. With <code class="language-math math-inline">P_0 = 1</code> this gives <code class="language-math math-inline">P = 1</code>.</p>
+<p><em>Part 3.</em> The first identity is proved by induction on <code class="language-math math-inline">N</code>, the case <code class="language-math math-inline">N = 0</code> being trivial. Rescaling the difference equation by <code class="language-math math-inline">q^{2N}</code> turns <code class="language-math math-inline">1+qx</code> into <code class="language-math math-inline">1 + q^{2N+1}x</code>, so</p>
+<pre><code class="language-math math-display">  \Psi_q(q^{2N+2}x) = (1+q^{2N+1}x)\,\Psi_q(q^{2N}x) = (1+q^{2N+1}x)\,P_N(x)\,\Psi_q(x) = P_{N+1}(x)\,\Psi_q(x).</code></pre>
+<p>For the congruence, multiply the first identity by <code class="language-math math-inline">\Psi_q^{\ast}</code> and use part 2: <code class="language-math math-inline">P_N - \Psi_q^{\ast} = \bigl(\Psi_q(q^{2N}x) - 1\bigr)\Psi_q^{\ast}</code>. The coefficient of <code class="language-math math-inline">x^n</code> in <code class="language-math math-inline">\Psi_q(q^{2N}x) - 1</code> is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">n = 0</code> and <code class="language-math math-inline">q^{2Nn}\psi_n</code> for <code class="language-math math-inline">n \ge 1</code>, so this series is <code class="language-math math-inline">q^{2N}</code> times a series in <code class="language-math math-inline">A[\![x]\!]</code>, and so is its product with <code class="language-math math-inline">\Psi_q^{\ast}</code>. In <code class="language-math math-inline">A = R[\![q]\!]</code> every <code class="language-math math-inline">1-q^{2k}</code> has constant term <code class="language-math math-inline">1</code> and is a unit, so the hypothesis holds; there, a multiple of <code class="language-math math-inline">q^{2N}</code> has no monomial <code class="language-math math-inline">q^m</code> with <code class="language-math math-inline">m &#x3C; 2N</code> in any <code class="language-math math-inline">x</code>-coefficient, which is the stated agreement of coefficients.</p>
+<p><em>Part 4.</em> If <code class="language-math math-inline">q</code> is a unit, <code class="language-math math-inline">1 - q^{-2k} = -q^{-2k}(1 - q^{2k})</code> is again a unit, so <code class="language-math math-inline">\Psi_{q^{-1}}</code> is defined, and</p>
+<pre><code class="language-math math-display">  (q^{-2};q^{-2})_n = (-1)^n q^{-n(n+1)}\,(q^2;q^2)_n .</code></pre>
+<p>Hence the coefficient of <code class="language-math math-inline">x^n</code> in <code class="language-math math-inline">\Psi_{q^{-1}}</code> is <code class="language-math math-inline">(-1)^n q^{-n} \big/ \bigl((-1)^n q^{-n(n+1)} (q^2;q^2)_n\bigr) = q^{n^2}/(q^2;q^2)_n = \psi^{\ast}_n</code>, and part 2 identifies <code class="language-math math-inline">\Psi_q^{\ast}</code> with <code class="language-math math-inline">\Psi_q^{-1}</code>. The Lean proof runs the same computation as an induction on <code class="language-math math-inline">n</code>, one factor at a time. For the second identity, <code class="language-math math-inline">q^k - q^{-k} = -q^{-k}(1-q^{2k})</code>, so <code class="language-math math-inline">\prod_{k \le n}(q^k - q^{-k}) = (-1)^n q^{-n(n+1)/2} (q^2;q^2)_n</code>, and multiplying by <code class="language-math math-inline">\psi_n</code> leaves <code class="language-math math-inline">q^{n - n(n+1)/2} = q^{-n(n-1)/2}</code>.</p>
+<p><em>Part 5.</em> Let <code class="language-math math-inline">\theta = x\,\tfrac{d}{dx}</code>; it multiplies the coefficient of <code class="language-math math-inline">x^n</code> by <code class="language-math math-inline">n</code>. So <code class="language-math math-inline">\theta</code> commutes with every rescaling <code class="language-math math-inline">f(x) \mapsto f(cx)</code>, and it is a derivation. Put <code class="language-math math-inline">u = (\theta\Psi_q)\,\Psi_q^{\ast}</code>, the candidate for <code class="language-math math-inline">\theta\Psi_q/\Psi_q</code>. Applying <code class="language-math math-inline">\theta</code> to the difference equation gives <code class="language-math math-inline">(\theta\Psi_q)(q^2x) = qx\,\Psi_q(x) + (1+qx)\,(\theta\Psi_q)(x)</code>. Multiply by <code class="language-math math-inline">(1+qx)\,\Psi_q^{\ast}(q^2x)</code> and use <code class="language-math math-inline">(1+qx)\Psi_q^{\ast}(q^2x) = \Psi_q^{\ast}(x)</code> from part 2 together with <code class="language-math math-inline">\Psi_q\Psi_q^{\ast} = 1</code>:</p>
+<pre><code class="language-math math-display">  (1+qx)\,\bigl(u(q^2x) - u(x)\bigr) = qx .</code></pre>
+<p>The series <code class="language-math math-inline">v = u(q^2x) - u(x)</code> has <code class="language-math math-inline">v_0 = 0</code>, and the last equation gives <code class="language-math math-inline">v_1 = q</code> and <code class="language-math math-inline">v_{n+2} = -q\,v_{n+1}</code>, so <code class="language-math math-inline">v_n = -(-q)^n</code> for <code class="language-math math-inline">n \ge 1</code>. On the other hand <code class="language-math math-inline">v_n = (q^{2n}-1)\,u_n</code>, and <code class="language-math math-inline">u_0 = 0</code> because <code class="language-math math-inline">\theta\Psi_q</code> has no constant term. Cancelling the unit <code class="language-math math-inline">1-q^{2n}</code> gives <code class="language-math math-inline">u_n = (-q)^n/(1-q^{2n})</code>, so <code class="language-math math-inline">u = L_q</code> and <code class="language-math math-inline">\theta\Psi_q = u\,\Psi_q = \Psi_q L_q</code>.</p>
+<p>For uniqueness, apply <code class="language-math math-inline">\theta</code> to <code class="language-math math-inline">\Psi_q\Psi_q^{\ast} = 1</code>: <code class="language-math math-inline">\Psi_q\bigl(L_q\Psi_q^{\ast} + \theta\Psi_q^{\ast}\bigr) = 0</code>, and multiplying by <code class="language-math math-inline">\Psi_q^{\ast}</code> gives <code class="language-math math-inline">\theta\Psi_q^{\ast} = -L_q\Psi_q^{\ast}</code>. If <code class="language-math math-inline">f(0) = 1</code> and <code class="language-math math-inline">\theta f = f L_q</code>, then <code class="language-math math-inline">\theta(f\Psi_q^{\ast}) = fL_q\Psi_q^{\ast} - fL_q\Psi_q^{\ast} = 0</code>, so <code class="language-math math-inline">n</code> times the coefficient of <code class="language-math math-inline">x^n</code> in <code class="language-math math-inline">f\Psi_q^{\ast}</code> is <code class="language-math math-inline">0</code>. Without additive torsion that coefficient is <code class="language-math math-inline">0</code> for <code class="language-math math-inline">n \ge 1</code>, so <code class="language-math math-inline">f\Psi_q^{\ast} = 1</code> and <code class="language-math math-inline">f = f\Psi_q^{\ast}\Psi_q = \Psi_q</code>. The torsion hypothesis cannot simply be dropped: over <code class="language-math math-inline">A = \mathbb{F}_p[\![q]\!]</code> one has <code class="language-math math-inline">\theta(x^p) = p\,x^p = 0</code>, so <code class="language-math math-inline">\Psi_q\,(1 + x^p)</code> is a second series with constant term <code class="language-math math-inline">1</code> and the same logarithmic derivative.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/formal-q-exponential-psi-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/formal-q-exponential-psi-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:formal-q-exponential-psi</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the formal $q$-exponential $\Psi_q$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-formal-q-exponential-psi</dd>
+<dt>text</dt><dd>formal-q-exponential-psi-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

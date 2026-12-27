@@ -400,6 +400,36 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T23:26:57.551Z&quot;,
       &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
       &quot;notes&quot;: &quot;Verified 1-to-1 against QOU.LiftingDescent.tm_descended_is_holonomy (QOU/LiftingDescent/tm_descended_is_holonomy.lean:121, sorry-free): derives MI(tau_hat alpha, Sigma) = hol from premises (a)-(d), locality, and blow-up centres off Sigma_0.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d7b465f6ef83&quot;,
+        &quot;ts&quot;: &quot;3e0de3ca9d3a&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r1-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T08:14:12.208524Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;1c18ea7db9c3114a406d00f79b09286716c51be9&quot;,
+      &quot;evidence&quot;: &quot;Stale cause dab7d2a6cc4 rewrote premise (d) as &#39;connection-curvature pair (vanishing fake curvature) for (G,G,Ad,id), so that nonabelian Stokes applies&#39;. Lean lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean tm_descended_is_holonomy (compiles; axioms propext, Quot.sound) does not take that premise: its hd is Stokes&#39; conclusion &#39;MI α Sig0 = hol&#39; for the integrand α itself. The md&#39;s (d) only yields MI∫_{Σ0}(curvature) = Hol; the step to MI∫_{Σ0} α needs α|Σ0 to be the curvature 2-form of ∇_A, which neither the statement nor the proof md states (proof md, final paragraph, silently identifies them). Two more Lean hypotheses are not in the statement: hloc (MI depends only on the integrand&#39;s values on the surface) and hcentre (each centre c_i lies off Σ0; the proof md asserts it as fact). Hidden hypotheses -&gt; standing rule case (2).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;39263ed91ece&quot;,
+        &quot;ts&quot;: &quot;2a95fc5f134f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix22-review-v4-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T11:56:49.374032Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5&quot;,
+      &quot;evidence&quot;: &quot;Lean folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_descended_is_holonomy.lean:112 tm_descended_is_holonomy recompiled from source (exit 0), axioms [propext, Quot.sound]. Statement topological-mass-holonomy.md:1-9 now names every Lean premise: centres p_i off Sigma_0 (hcentre, setup line 1), (a) ha, (b) hb, (c) pointwise vanishing off the centres = hc, (d) alpha on Sigma_0 is the curvature so cited Stokes gives MI int alpha = Hol = hd, (e) locality = hloc. The r1 fail (hidden alpha|Sigma0 = curvature, hloc, hcentre) is resolved. Proof explains the three steps (strip discs, pointwise agreement via (c)+(e)+centres off Sigma_0, Stokes) and does not list Lean names. Not vacuous: conclusion uses all of ha,hb,hc,hd,hloc,hcentre.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

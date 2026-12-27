@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "f3lk",
+  "dcterms:title": "Lean: the witness of prop:hadron-exists (closure of sigma_1^{-2}) is non-split",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T12:00:00Z",
+  "dcterms:modified": "2026-12-26T21:33:42Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/f3lk--hadron-exists-witness-non-split-lean.md"
+  },
+  "dcterms:description": "Tracks the Lean formalisation of rem:hadron-exists-non-split\n(folio/quantum-observable-universe/knots-particles-confinement/hadron-exists-non-split.md).\n\nThe re-review of 2026-12-26 (r3) failed prop:hadron-exists on the sentence\n\"The two constituents have linking number -1, so the link is non-split\": neither the\nnarrative proof nor QOU.HadronExists.hadron_exists_stable proves it. Fix f3\n(branch claude/fix22-f3-2026-12-26) moved the sentence to the remark (owner standing\nrule 2026-12-11, case 3) with the classical argument.\n\nTo formalise:\n1. the linking number of the closure of sigma_1^{-2} is -1 (the combinatorial count\n   QOU.LinkCarrier.linking of the braid closure gives -2 over ordered pairs; this part is small);\n2. a split PL link (MathlibExt SplitSphere.Split of linkInSphere) has linking number 0, and the\n   combinatorial braid count agrees with the geometric linking number of closureLink\n   (the substantial part);\n3. hence the closure is not split, and hopfHadron is a hadron in the sense of def:hadron.\nOnce done, the non-split clause can return to the statement of prop:hadron-exists.\n\n## 2026-12-26 update (Carl tapped \"Accept, but prove non-split first\")\nNon-splitness is now proved in Lean on branch claude/fix22-nonsplit-2026-12-26 (merged into PR #19921):\n`lean/BraidKnotOctonion/Topology/PL/ClosureLinkingNumber.lean` defines `IsSplitLink` (Δ-equivalent to a\nplane-separated link), proves `not_isSplitLink_of_linkNumL_ne_zero`, and computes lk = −1 for the closures of\nσ₁⁻² (B₂) and σ₁⁻³σ₂⁻²σ₃⁻³ (B₄) by `decide +kernel`. `hadron_exists_stable` carries it; the full\ncrossing-stable-hadron statement is restored and the remark retired to fsh-guts.\n\nStill open (narrative only, cited):\n1. Plane form ⇔ sphere form of \"split\": PL Alexander theorem (alexander1924) + PL isotopy = Δ-moves (reidemeister1932).\n2. The components of the B₄ closure have the knot type of the left trefoil.\n\n## 2026-12-26 21:35Z — claimed by the knot-theory Lean layer thread\n\nWorking item 2 first (each component of the B4 hadron closure is Δ-equivalent to the closure of σ₁⁻³ on two strands, the left trefoil), with the GenBraid isotopy tools. Item 1 (sphere form of split) needs the 3-dimensional PL Schönflies theorem (alexander1924) and PL isotopy ⇒ Δ (the converse of DeltaEquiv.plAmbientIsotopic, #8902, claimed under qou-bxeb); assessed after item 2.\n\n\n\n## 2026-12-26 21:35Z claimed\nClaimed by 'Build knot-theory Lean layer'.\n\n## 2026-12-26: item 2 done in PR #20229\nEach component of the hadron closure is proved Δ-equivalent to the left trefoil (`GeomBraid.closureLink_hadronWord_comp_trefoil`), and the prf:hadron-exists narrative now matches it. Item 1 (the sphere form of \"split\", which needs 3D PL Schönflies and PL isotopy ⇒ Δ) is still open."
+}

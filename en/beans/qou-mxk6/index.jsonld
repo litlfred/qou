@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mxk6",
+  "dcterms:title": "Matrix to Module.End drain (Dec 26): files left on Matrix, with reasons",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T12:10:00Z",
+  "dcterms:modified": "2026-12-26T12:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mxk6--matrix-to-end-drain-dec26-files-kept-on-matrix.md"
+  },
+  "dcterms:description": "Thread \"Port the QuantumSl2 R-matrix chain to Module.End\" (Carl: \"Keep draining\", Dec 26).\nRule (skills/local/matrix-to-end.md): port a file only when it can keep the same statements on\n`Module.End` over a commutative ring. The files below stay on `Matrix` for now; each needs Matrix\nitself or an upstream Matrix definition, so a port would change statements or force a large\nupstream port first.\n\n## Need Matrix itself (leave as is)\n\n| File | Reason |\n|---|---|\n| QOU/Confinement/CollisionSDPStructure | positive semidefinite matrices over ℝ (SDP weak duality) |\n| QOU/Transcendental/MassTheory/BridgeAColourSplit | normed ℂ matrix analysis (linfty op norm, fundamental solutions) |\n| QOU/Core/fai_projector_coadjoint_orbit | ℂ unitary group conjugation, spectrum |\n| MathlibExt/WeightedTraceCasimir | product of matrix algebras `∀ i, Matrix (J i) (J i) R` (Wedderburn form) |\n| SDPStrongDuality, HeckeH4Semisimple, HeckeH4BlockMap*, FunctorialQOUModels | Matrix is the object of study |\n| OctonionDerivationsUpperBound | `decide` over ℤ matrices |\n| AnnularBlob | Sylvester determinant via fromBlocks |\n| CellDiracBridge | Mathlib `Mat R` category |\n| TLBlockCatalan | `PosSemidef` feasibility lemma over ℝ |\n\n## Wait on an upstream Matrix definition or an open PR\n\n| File | Blocker |\n|---|---|\n| QOU/Nuclear/PairMonodromySymmetry | upstream BlockSectorRestriction Matrix defs over a field |\n| BorromeanRingColouredTrace, DrinfeldKohnoThree, BridgeADeligneTrivialCover | upstream Matrix defs (NucleonWeightSpaceQTrace, RMatrix/FormalBridgeA, BridgeADeligneGauge) |\n| BondCubicY221Poly, BondCubicY2111Poly | need the operator bond-cubic lemmas of PR 19634 (TLHecke) |\n| ChiralHolonomyChargeSymmetry | its chapter block .lean restates in Matrix |\n| QBetaSixStrandHaarCatalanSynthesis | importer uses `.trace` dot notation |\n\n## In progress\n\n- ColourStructureConstantCommutator + importer Su3StructureConstants (joint port, coordinator 12:00Z)."
+}

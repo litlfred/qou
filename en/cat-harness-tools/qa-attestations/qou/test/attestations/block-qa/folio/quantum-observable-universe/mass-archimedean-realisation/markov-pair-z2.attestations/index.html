@@ -264,6 +264,21 @@
         &quot;reviewed_at&quot;: &quot;2026-12-07T23:38:59.008Z&quot;,
         &quot;md&quot;: &quot;79f457f021be&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;e0f054c1a2da&quot;,
+        &quot;ts&quot;: &quot;4bfb6fd1c98e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r6-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:52:55.728691Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Compiled lean/HeckeTemperleyLieb/MarkovPairZ2.lean (rc=0); #print axioms markov_pair_z2_of_lt = propext, Classical.choice, Quot.sound. Lean :68-76: for any MarkovTrace T and i&lt;j, T.tr (g i * g j) = T.z * T.z, by g_i in H_j (H_mono), the Markov axiom at level j, then the Markov axiom at level i with x=1 and tr 1 = 1. This is the .md statement tr_M(sigma_i sigma_j) = z^2 for all 0&lt;=i&lt;j, adjacent or not. The Lean holds for any Markov parameter z, which is the .md&#39;s own &#39;convention-independent&#39; remark, so it is a generalisation, not a gap. The proof&#39;s two peels are exactly the Lean steps. The Operator-interpretation commentary (Jones normalisation, uniqueness of z, the four closures) is not part of the result and is formalised separately in QBeta/JonesNormalisation.lean, per the 2026-11-20 authorNote.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

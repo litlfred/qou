@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-crossing-stochastic-tick</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-crossing-stochastic-tick",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-crossing-stochastic-tick",
+  "kind": "proof",
+  "title": "Proof: The Hecke crossing as one step of an exclusion process",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-crossing-stochastic-tick"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic",
+  "text": "hecke-crossing-stochastic-tick-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-crossing-stochastic-tick/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-crossing-stochastic-tick</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-crossing-stochastic-tick</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-crossing-stochastic-tick">en/quantum-observable-universe/#prf:hecke-crossing-stochastic-tick</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: The Hecke crossing as one step of an exclusion process.</strong> <em>(a)</em> The column sums and the determinant are read off. By Cayley–Hamilton <code class="language-math math-inline">T^2 = (1 - q^{-2})\,T + q^{-2}</code>; multiply by <code class="language-math math-inline">q^2</code>. On the states with <code class="language-math math-inline">0</code> or <code class="language-math math-inline">2</code> particles <code class="language-math math-inline">\sigma = q</code>, and <code class="language-math math-inline">q^2 = (q - q^{-1})q + 1</code>.</p>
+<p><em>(b)</em> The number of particles is preserved. With <code class="language-math math-inline">0</code> or <code class="language-math math-inline">3</code> particles both sides are <code class="language-math math-inline">q^3</code>. With one particle, in the basis given by its site,</p>
+<pre><code class="language-math math-display">  \sigma_1 = \begin{pmatrix} 0 &#x26; q^{-1} &#x26; 0 \\ q &#x26; q - q^{-1} &#x26; 0 \\ 0 &#x26; 0 &#x26; q \end{pmatrix}, \qquad
+  \sigma_2 = \begin{pmatrix} q &#x26; 0 &#x26; 0 \\ 0 &#x26; 0 &#x26; q^{-1} \\ 0 &#x26; q &#x26; q - q^{-1} \end{pmatrix},</code></pre>
+<p>and both triple products are computed directly. With two particles use the site of the hole as basis; the matrices have the same shape with the two directions exchanged.</p>
+<p><em>(c)</em> <code class="language-math math-inline">T_3</code> fixes the states <code class="language-math math-inline">(a,a)</code>, and on each pair <code class="language-math math-inline">\{(a,b),(b,a)\}</code> with <code class="language-math math-inline">a > b</code> it is the matrix <code class="language-math math-inline">T</code>, so (a) applies. On such a pair <code class="language-math math-inline">PT_3P</code> is <code class="language-math math-inline">T</code> with the two states exchanged, and <code class="language-math math-inline">T + PTP</code> has diagonal entries <code class="language-math math-inline">1 - q^{-2}</code> and off-diagonal entries <code class="language-math math-inline">1 + q^{-2}</code>. On <code class="language-math math-inline">(a,a)</code> both sides are <code class="language-math math-inline">2</code>. For the threshold maps: if both states lie on the same side of <code class="language-math math-inline">s</code>, exchanging them does nothing after the map, and the weights of moving and staying add to <code class="language-math math-inline">1</code>. If they lie on different sides, the larger one is the particle.</p>
+<p><em>(d)</em> <code class="language-math math-inline">\dfrac{q^2-1}{2(q^2+1)} - \dfrac{q-1}{2q} = \dfrac{(q-1)\bigl(q(q+1) - (q^2+1)\bigr)}{2q(q^2+1)} = \dfrac{(q-1)^2}{2q(q^2+1)}</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-crossing-stochastic-tick</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The Hecke crossing as one step of an exclusion process</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-crossing-stochastic-tick</dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic</dd>
+<dt>text</dt><dd>hecke-crossing-stochastic-tick-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

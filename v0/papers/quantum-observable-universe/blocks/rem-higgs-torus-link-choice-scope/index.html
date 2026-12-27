@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:higgs-torus-link-choice-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-torus-link-choice-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-torus-link-choice-scope",
+  "kind": "remark",
+  "title": "What tree-level relations and torus links do not decide about the Higgs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass"
+  ],
+  "tags": [
+    "standard-model",
+    "higgs",
+    "torus-link",
+    "quartic-coupling",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.higgs_quartic_and_trace_ratio_underdetermined",
+  "text": "higgs-torus-link-choice-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-higgs-torus-link-choice-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:higgs-torus-link-choice-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-higgs-torus-link-choice-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:higgs-torus-link-choice-scope">en/quantum-observable-universe/#rem:higgs-torus-link-choice-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.99</span> <strong>What tree-level relations and torus links do not decide about the Higgs.</strong> <em>The gauge boson masses do not see the quartic coupling.</em> Let <code class="language-math math-inline">4m_W^2 = g_2^2v^2</code>, <code class="language-math math-inline">4m_Z^2 = (g_2^2 + g_1^2)v^2</code> and <code class="language-math math-inline">m_H^2 = 2\lambda v^2</code>, the tree-level relations. Then <code class="language-math math-inline">(g_2^2 + g_1^2)\,m_W^2 = g_2^2\,m_Z^2</code> for every <code class="language-math math-inline">\lambda</code>, while <code class="language-math math-inline">g_2^2\,m_H^2 = 8\lambda\,m_W^2</code> and <code class="language-math math-inline">m_H^2</code> increases strictly with <code class="language-math math-inline">\lambda</code> when <code class="language-math math-inline">v^2 > 0</code> (<code>higgs_quartic_and_trace_ratio_underdetermined</code>). So a derivation of <code class="language-math math-inline">m_W</code> and <code class="language-math math-inline">m_Z</code> does not give <code class="language-math math-inline">m_H</code>. A value of <code class="language-math math-inline">\lambda</code> is needed, such as the conditional one in <a href="../../../../../en/quantum-observable-universe/#rem:sm-params-higgs-mass">the Higgs-mass remark</a>.</p>
+<p><em>The Seifert genus does not separate two candidate carriers.</em> The torus knot <code class="language-math math-inline">T(2, 7)</code> and the torus link <code class="language-math math-inline">T(2, 8)</code> both have canonical Seifert surfaces of genus <code class="language-math math-inline">3</code>, with one and two boundary components. Among <code class="language-math math-inline">T(2, 6)</code>, <code class="language-math math-inline">T(2, 7)</code>, <code class="language-math math-inline">T(2, 8)</code> and the figure-eight knot, none has both two components and a linking number equal to its negative: the two links have linking numbers <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code>, and the other two are knots (<code>two_strand_t27_t28_and_fig8_dichotomy</code>). A rule asking for two components and for self-conjugacy under mirror image, measured by the linking number, therefore selects none of the four.</p>
+<p><em>A trace inequality is not a value.</em> With <code class="language-math math-inline">h = q - q^{-1}</code> and <code class="language-math math-inline">q > 1</code>, the trace polynomials <code class="language-math math-inline">2P_2 = 1 + 3h^2 + h^4</code> and <code class="language-math math-inline">2P_4 = 1 + 10h^2 + 15h^4 + 7h^6 + h^8</code> of <code class="language-math math-inline">T(2, 4)</code> and <code class="language-math math-inline">T(2, 8)</code> satisfy <code class="language-math math-inline">2P_4 - 2P_2 = h^2(7 + 14h^2 + 7h^4 + h^6) > 0</code> (<code>plancherelTwoP_steps_and_strict_monotonicity_2_4_6_8</code>). This orders the two carriers and fixes no coupling.</p>
+<blockquote>
+<p><strong>Scope.</strong> The tree-level relations are assumed. The map from a carrier to a value of <code class="language-math math-inline">\lambda</code> is recorded in the Lean development as a premise class holding an unspecified level of at least <code class="language-math math-inline">2</code> and an unspecified coupling, with no instance.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/higgs-torus-link-choice-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/higgs-torus-link-choice-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:higgs-torus-link-choice-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>What tree-level relations and torus links do not decide about the Higgs</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass</dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>higgs</li><li>torus-link</li><li>quartic-coupling</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.higgs_quartic_and_trace_ratio_underdetermined</dd>
+<dt>text</dt><dd>higgs-torus-link-choice-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

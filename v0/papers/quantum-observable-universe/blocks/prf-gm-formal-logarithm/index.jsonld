@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gm-formal-logarithm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gm-formal-logarithm",
+  "kind": "proof",
+  "title": "Proof that the formal logarithm carries the multiplicative law to addition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-logarithm"
+  ],
+  "text": "gm-formal-logarithm-proof.md",
+  "provenance": "authored"
+}

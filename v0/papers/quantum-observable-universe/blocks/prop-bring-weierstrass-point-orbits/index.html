@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bring-weierstrass-point-orbits</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-weierstrass-point-orbits",
+  "kind": "proposition",
+  "title": "The sixty points of Bring's curve fixed by a transposition, and their orbits",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-brings-curve"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits"
+  ],
+  "cites": [
+    "references/edge1978"
+  ],
+  "tags": [
+    "brings-surface",
+    "weierstrass-points",
+    "symmetric-group",
+    "orbits"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_weierstrass_60_constructive_subgroup_orbits",
+  "text": "bring-weierstrass-point-orbits.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bring-weierstrass-point-orbits</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bring-weierstrass-point-orbits">en/quantum-observable-universe/#prop:bring-weierstrass-point-orbits</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.9.70</span> <strong>The sixty points of Bring's curve fixed by a transposition, and their orbits.</strong></p>
+<ol>
+<li><em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">a, b, c \in R</code> with <code class="language-math math-inline">2 + a^k + b^k + c^k = 0</code> for <code class="language-math math-inline">k = 1, 2, 3</code>. Then for every <code class="language-math math-inline">t \in R</code></em></li>
+</ol>
+<pre><code class="language-math math-display">  6\,(t - a)(t - b)(t - c) = 6\,(t^3 + 2t^2 + 3t + 4),</code></pre>
+<p><em>and the integer polynomial <code class="language-math math-inline">t^3 + 2t^2 + 3t + 4</code> has discriminant <code class="language-math math-inline">-200</code>.</em>
+2. <em>Fix four distinct symbols, and let <code class="language-math math-inline">W</code> be the set of <code class="language-math math-inline">5</code>-tuples in which the first symbol occurs twice and the other three occur once each. Then <code class="language-math math-inline">|W| = 60</code>. The group <code class="language-math math-inline">S_5</code> permutes the coordinates transitively, and <code class="language-math math-inline">A_5</code> acts simply transitively. The orbits have sizes <code class="language-math math-inline">12, 12, 12, 24</code> under <code class="language-math math-inline">S_4</code>, sizes <code class="language-math math-inline">6, 6, 6, 6, 12, 12, 12</code> under <code class="language-math math-inline">S_3 \times S_2</code>, and size <code class="language-math math-inline">5</code>, twelve times, under a <code class="language-math math-inline">5</code>-cycle. The map from <code class="language-math math-inline">W</code> to the ten pairs of positions of the repeated symbol has six points over each pair.</em>
+3. <em>Give each point of <code class="language-math math-inline">W</code> an integer weight at least <code class="language-math math-inline">1</code>, and suppose these weights and a further number <code class="language-math math-inline">w' \geq 0</code> add up to <code class="language-math math-inline">60</code>. Then <code class="language-math math-inline">w' = 0</code> and every weight is <code class="language-math math-inline">1</code>.</em></p>
+<p><strong>Reading on the curve.</strong> On <a href="../../../../../en/quantum-observable-universe/#rem:brings-curve">Bring's curve</a> <code class="language-math math-inline">\sum x_i = \sum x_i^2 = \sum x_i^3 = 0</code> in <code class="language-math math-inline">\mathbb{P}^4</code>, a point fixed by the transposition of two coordinates has these coordinates equal or opposite. If they are opposite and not <code class="language-math math-inline">0</code>, the point is <code class="language-math math-inline">(1, -1, 0, 0, 0)</code> up to order, which has <code class="language-math math-inline">\sum x_i^2 = 2</code>. If they are both <code class="language-math math-inline">0</code>, the first three power sums of the other coordinates vanish, so these are <code class="language-math math-inline">0</code> too. Hence the point can be scaled to <code class="language-math math-inline">(1, 1, a, b, c)</code> up to order. By item 1 the values <code class="language-math math-inline">a, b, c</code> are the three roots of the cubic; they are distinct because the discriminant is not <code class="language-math math-inline">0</code>, and none is <code class="language-math math-inline">1</code> because the cubic takes the value <code class="language-math math-inline">10</code> there. So the fixed points of the ten transpositions are the set <code class="language-math math-inline">W</code> of item 2.</p>
+<p>These are the Weierstrass points of the curve <span class="cite" data-keys="edge1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/edge1978/">Edge 1978</a>]</span>. At a fixed point <code class="language-math math-inline">P</code> the transposition acts on a local coordinate by <code class="language-math math-inline">z \mapsto -z</code> and splits the four-dimensional space of holomorphic differentials into a part of dimension <code class="language-math math-inline">3</code> with even vanishing orders and a part of dimension <code class="language-math math-inline">1</code> with odd order. The orders at <code class="language-math math-inline">P</code> therefore add up to at least <code class="language-math math-inline">0 + 2 + 4 + 1 = 7</code>, one more than the sum <code class="language-math math-inline">0 + 1 + 2 + 3</code> at an ordinary point, so <code class="language-math math-inline">P</code> has weight at least <code class="language-math math-inline">1</code>. The total weight in genus <code class="language-math math-inline">g</code> is <code class="language-math math-inline">(g - 1)g(g + 1) = 60</code> for <code class="language-math math-inline">g = 4</code>, and item 3 shows that every point has weight <code class="language-math math-inline">1</code> and that there are no others.</p>
+<blockquote>
+<p><strong>Scope.</strong> Lean proves items 1–3. The two classical facts in the reading, the action on differentials and the total weight, are quoted and not formalised. A map from <code class="language-math math-inline">W</code> with fibres of equal size has a target whose size divides <code class="language-math math-inline">60</code>, which excludes <code class="language-math math-inline">16</code>, <code class="language-math math-inline">45</code> and <code class="language-math math-inline">48</code>, three of the usual counts of fermion states in one or three generations; the count <code class="language-math math-inline">15</code> divides <code class="language-math math-inline">60</code> and is not excluded. No assignment of these points to particles is made. The Lean development only names the data of such a map with equal fibres, and declares no instance of it.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-weierstrass-point-orbits.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-weierstrass-point-orbits.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bring-weierstrass-point-orbits</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The sixty points of Bring's curve fixed by a transposition, and their orbits</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-brings-curve</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits</dd>
+<dt>cites</dt><dd>references/edge1978</dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>weierstrass-points</li><li>symmetric-group</li><li>orbits</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_weierstrass_60_constructive_subgroup_orbits</dd>
+<dt>text</dt><dd>bring-weierstrass-point-orbits.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

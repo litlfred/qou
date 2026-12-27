@@ -37,7 +37,7 @@
     "hecke-algebra",
     "q-AND"
   ],
-  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability_statement",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability_markov_statement",
   "text": "toffoli-lp-stability.md",
   "leanSource": "toffoli-lp-stability.lean",
   "provenance": "authored"
@@ -74,7 +74,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-lp-stability">en/quantum-observable-universe/#prop:toffoli-lp-stability</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.18.10</span> <strong>LP-dual stability of the <code class="language-math math-inline">q</code>-Toffoli braid and its cone threshold.</strong> Let <code class="language-math math-inline">T_q \in H_3(q)</code> be the <code class="language-math math-inline">q</code>-Toffoli element on a three-strand nuclear braid, with crossing parameter <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code> and canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Let <code class="language-math math-inline">G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}</code> be the six-channel Gram matrix in the normal-form basis <code class="language-math math-inline">\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}</code>, and write <code class="language-math math-inline">T_q = \sum_{i=1}^{6} t_i(q)\,b_i</code>. Then:</p>
+<p><span class="fa-block-kind">Proposition II.18.10</span> <strong>LP-dual stability of the <code class="language-math math-inline">q</code>-Toffoli braid and its cone threshold.</strong> Let <code class="language-math math-inline">T_q \in H_3(q)</code> be the <code class="language-math math-inline">q</code>-Toffoli element on a three-strand nuclear braid, with crossing parameter <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code> and canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>. Let <code class="language-math math-inline">G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}</code> be the six-channel Gram matrix in the normal-form basis <code class="language-math math-inline">\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}</code>, and write <code class="language-math math-inline">T_q = \sum_{i=1}^{6} t_i(q)\,b_i</code>. Here <code class="language-math math-inline">\mathrm{tr}_M</code> is the loop-normalised rank-<code class="language-math math-inline">2</code> Ocneanu--Turaev trace on <code class="language-math math-inline">H_3(q)</code> (normalised by <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, cyclic, with Markov parameter <code class="language-math math-inline">z</code>); its values on the six words are fixed by the Hecke relations and the Markov property, so every entry of <code class="language-math math-inline">G</code> is an explicit polynomial in <code class="language-math math-inline">z</code> and <code class="language-math math-inline">\hbar_\times</code>; indexing rows and columns from <code class="language-math math-inline">0</code>, as for the rows of <code class="language-math math-inline">G\vec t</code> below, for instance <code class="language-math math-inline">G_{11} = \hbar_\times z + 1</code>, <code class="language-math math-inline">G_{34} = \hbar_\times^2 z^2 + 2\hbar_\times z + 1</code> and <code class="language-math math-inline">G_{55} = \hbar_\times^4 z^2 + \hbar_\times^3 z + 3\hbar_\times^2 z^2 + 3\hbar_\times z + 1</code>. Then:</p>
 <ol>
 <li><strong>(Amplitude signs and zeros.)</strong> With <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the four Toffoli transition and diagonal amplitudes (<a href="../../../../../en/quantum-observable-universe/#prop:toffoli-transfer-matrix">Toffoli transfer matrix</a>) are</li>
 </ol>
@@ -125,6 +125,9 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \hbar_\times^3 z - \hbar_\times^2 z^2 + 4\hbar_\times z - 4z^2 + 1 \;=\; 0
   \qquad\Longleftrightarrow\qquad
   (q + q^{-1})^2 \, z(z - \hbar_\times) \;=\; 1 .</code></pre>
+<ol start="5">
+<li><strong>(Hecke <code class="language-math math-inline">*</code>-pairing.)</strong> Let <code class="language-math math-inline">b^*</code> denote the reversed word (<code class="language-math math-inline">T_w^* = T_{w^{-1}}</code>), so that <code class="language-math math-inline">b_i^* = b_i</code> except <code class="language-math math-inline">(\sigma_0\sigma_1)^* = \sigma_1\sigma_0</code>, and let <code class="language-math math-inline">S = (\mathrm{tr}_M(b_i b_j^*))_{i,j}</code>. Then <code class="language-math math-inline">S_{ij} = G_{i,\pi(j)}</code>, where <code class="language-math math-inline">\pi</code> exchanges the indices of <code class="language-math math-inline">\sigma_0\sigma_1</code> and <code class="language-math math-inline">\sigma_1\sigma_0</code>, and <code class="language-math math-inline">(S\vec t\,)_i = (G\vec t\,)_{\pi(i)}</code> for every vector <code class="language-math math-inline">\vec t</code>. In particular, for every <code class="language-math math-inline">q > 1</code> all six components of <code class="language-math math-inline">S\vec t(q)</code> are strictly positive across all eight strand-type orderings.</li>
+</ol>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -137,7 +140,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>LP-dual stability of the $q$-Toffoli braid and its cone threshold</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-lp-dual-stability</li><li>papers/quantum-observable-universe/blocks/def-hecke-mass-element</li></ul></dd>
 <dt>tags</dt><dd><ul><li>toffoli</li><li>lp-duality</li><li>stability</li><li>gram-matrix</li><li>substrate-q</li><li>hecke-algebra</li><li>q-AND</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.InformationTheory.toffoli_lp_stability_statement</dd>
+<dt>leanRef</dt><dd>qou:QOU.InformationTheory.toffoli_lp_stability_markov_statement</dd>
 <dt>text</dt><dd>toffoli-lp-stability.md</dd>
 <dt>leanSource</dt><dd>toffoli-lp-stability.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

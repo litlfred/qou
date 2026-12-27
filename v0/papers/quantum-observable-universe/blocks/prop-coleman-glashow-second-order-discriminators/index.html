@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:coleman-glashow-second-order-discriminators</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coleman-glashow-second-order-discriminators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coleman-glashow-second-order-discriminators",
+  "kind": "proposition",
+  "title": "Two-body models leave Coleman–Glashow at zero; a three-body term or a strange-rung ladder moves it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-u-spin-coleman-glashow",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-second-order-discriminators"
+  ],
+  "cites": [
+    "references/colemanglashow1961",
+    "references/gellmann1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "coleman-glashow",
+    "mass-formula",
+    "second-order"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_qCheb_second_order_zero_parameter_law",
+  "text": "coleman-glashow-second-order-discriminators.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-coleman-glashow-second-order-discriminators/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:coleman-glashow-second-order-discriminators</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-coleman-glashow-second-order-discriminators</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:coleman-glashow-second-order-discriminators">en/quantum-observable-universe/#prop:coleman-glashow-second-order-discriminators</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.58</span> <strong>Two-body models leave Coleman–Glashow at zero; a three-body term or a strange-rung ladder moves it.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring. With <code class="language-math math-inline">\Delta_N = M_{\mathfrak n} - M_{\mathfrak p}</code>, <code class="language-math math-inline">\Delta_\Sigma = M_{\Sigma^-} - M_{\Sigma^+}</code> and <code class="language-math math-inline">\Delta_\Xi = M_{\Xi^-} - M_{\Xi^0}</code>, write <code class="language-math math-inline">\mathrm{CG} = (\Delta_\Sigma - \Delta_N) - \Delta_\Xi</code>. Then:</em></p>
+<ol>
+<li><em>If <code class="language-math math-inline">\Delta_N = b - a</code>, <code class="language-math math-inline">\Delta_\Sigma = c - a</code> and <code class="language-math math-inline">\Delta_\Xi = c - b</code>, then <code class="language-math math-inline">\mathrm{CG} = 0</code>. Adding any <code class="language-math math-inline">c_{27}</code> to <code class="language-math math-inline">\Delta_\Sigma</code> gives <code class="language-math math-inline">\mathrm{CG} = c_{27}</code> (<code>coleman_glashow_first_order_and_su3_27plet_freedom</code>).</em></li>
+<li><em>Let each octet mass be <code class="language-math math-inline">m(q_1) + m(q_2) + m(q_3) + V(q_1, q_2) + V(q_1, q_3) + V(q_2, q_3) + \kappa_3 w(q_1)w(q_2)w(q_3)</code>, with arbitrary one-body terms <code class="language-math math-inline">m</code>, arbitrary symmetric two-body terms <code class="language-math math-inline">V</code> and flavour weights <code class="language-math math-inline">w_u, w_d, w_s</code>. Then <code class="language-math math-inline">\mathrm{CG} = -\kappa_3(w_d - w_u)(w_s - w_u)(w_s - w_d)</code> (<code>coleman_glashow_two_body_blind_and_borromean_vandermonde</code>). In particular the one- and two-body part contributes nothing, even when <code class="language-math math-inline">V</code> breaks U-spin. Over a strictly ordered ring, <code class="language-math math-inline">0 &#x3C; \kappa_3</code> and <code class="language-math math-inline">w_u &#x3C; w_d &#x3C; w_s</code> give <code class="language-math math-inline">\mathrm{CG} &#x3C; 0</code> (<code>borromean_vandermonde_cg_neg_of_ordered</code>).</em></li>
+<li><em>Let <code class="language-math math-inline">R</code> be a strictly ordered commutative ring with <code class="language-math math-inline">1 &#x3C; q</code>, <code class="language-math math-inline">q q^{-1} = 1</code> and <code class="language-math math-inline">d = q + q^{-1}</code>. Take <code class="language-math math-inline">\Delta_N = \alpha + \kappa_I</code>, <code class="language-math math-inline">\Delta_\Sigma = 2(\alpha + \kappa_I d)</code> and <code class="language-math math-inline">\Delta_\Xi = \alpha + \kappa_I(d^2 - 1)</code>, that is <code class="language-math math-inline">f(s) = \alpha + \kappa_I[s+1]_q</code> at <code class="language-math math-inline">s = 0, 1, 2</code> with <code class="language-math math-inline">\Delta_\Sigma = 2f(1)</code>. Then <code class="language-math math-inline">\Delta_\Xi - \Delta_N = \kappa_I(d^2 - 2)</code>, <code class="language-math math-inline">\mathrm{CG} = -\kappa_I d(d - 2)</code>, and so <code class="language-math math-inline">(d^2 - 2)\,\mathrm{CG} = -d(d-2)(\Delta_\Xi - \Delta_N)</code>, with no free parameter left. Also <code class="language-math math-inline">2 &#x3C; d</code> and <code class="language-math math-inline">2 &#x3C; d^2 - 2</code>, and <code class="language-math math-inline">\Delta_N &#x3C; \Delta_\Xi</code> implies <code class="language-math math-inline">\mathrm{CG} &#x3C; 0</code> (<code>coleman_glashow_qCheb_second_order_zero_parameter_law</code>).</em></li>
+<li><em>If instead <code class="language-math math-inline">q q^{-1} = 1</code> over any commutative ring and <code class="language-math math-inline">f_2(s) = \alpha + \kappa_2[2s + 2]_q</code> with <code class="language-math math-inline">\Delta_N = f_2(0)</code>, <code class="language-math math-inline">\Delta_\Sigma = 2f_2(1)</code> and <code class="language-math math-inline">\Delta_\Xi = f_2(2)</code>, where <code class="language-math math-inline">[2]_q = d</code>, <code class="language-math math-inline">[4]_q = d(d^2 - 2)</code> and <code class="language-math math-inline">[6]_q = d(d^4 - 4d^2 + 3)</code>, then <code class="language-math math-inline">([6]_q - [2]_q)\,\mathrm{CG} = -h^2[4]_q\,(\Delta_\Xi - \Delta_N)</code> with <code class="language-math math-inline">h = q - q^{-1}</code> (<code>coleman_glashow_twoStep_qCheb_companion_law</code>).</em></li>
+</ol>
+<p>Item 1 is <a href="../../../../../en/quantum-observable-universe/#rem:u-spin-coleman-glashow">the Coleman–Glashow null result</a> in another form, together with the fact that a general second-order <code class="language-math math-inline">\mathbf{27}</code>-plet term leaves both the sign and the size of <code class="language-math math-inline">\mathrm{CG}</code> free. Item 2 shows that no constituent model with only one- and two-body terms can move <code class="language-math math-inline">\mathrm{CG}</code>. Items 3 and 4 show that a strange-rung ladder of the kind used in <a href="../../../../../en/quantum-observable-universe/#prop:crossing-energy-second-order-discriminators">the crossing-energy proposition</a> ties <code class="language-math math-inline">\mathrm{CG}</code> to <code class="language-math math-inline">\Delta_\Xi - \Delta_N</code> by a ratio that depends on <code class="language-math math-inline">q</code> only. The unit step and the two-step ladder give different ratios.</p>
+<blockquote>
+<p><strong>Scope.</strong> Every mass law here is a defined model: the <code class="language-math math-inline">\mathbf{27}</code>-plet shift <code class="language-math math-inline">c_{27}</code>, the constituent model with a three-body term <code class="language-math math-inline">\kappa_3 w_1w_2w_3</code>, and the ladder models of items 3 and 4, including the factor <code class="language-math math-inline">2</code> in <code class="language-math math-inline">\Delta_\Sigma</code> and the choice of rungs. The sign of <code class="language-math math-inline">\kappa_3</code>, the order of the weights and <code class="language-math math-inline">\Delta_N &#x3C; \Delta_\Xi</code> are hypotheses. The statement does not choose between the unit step and the two-step ladder. No measured splitting enters, and the sign of <code class="language-math math-inline">\mathrm{CG}</code> is not compared with experiment here.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/coleman-glashow-second-order-discriminators.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/coleman-glashow-second-order-discriminators.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:coleman-glashow-second-order-discriminators</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Two-body models leave Coleman–Glashow at zero; a three-body term or a strange-rung ladder moves it</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-u-spin-coleman-glashow</li><li>papers/quantum-observable-universe/blocks/prop-crossing-energy-second-order-discriminators</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/colemanglashow1961</li><li>references/gellmann1962</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>baryon</li><li>coleman-glashow</li><li>mass-formula</li><li>second-order</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_qCheb_second_order_zero_parameter_law</dd>
+<dt>text</dt><dd>coleman-glashow-second-order-discriminators.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

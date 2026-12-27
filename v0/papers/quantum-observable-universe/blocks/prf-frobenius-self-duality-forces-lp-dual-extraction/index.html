@@ -22,11 +22,12 @@
   ],
   "label": "prf:frobenius-self-duality-forces-lp-dual-extraction",
   "kind": "proof",
-  "title": "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables (not a proof; the claim is a conjecture)",
+  "title": "Proof that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction",
+    "papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality",
+    "papers/quantum-observable-universe/blocks/prop-partition-shadow-prices"
   ],
-  "proofSketch": true,
   "text": "frobenius-self-duality-forces-lp-dual-extraction-proof.md",
   "provenance": "authored"
 }
@@ -62,61 +63,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-frobenius-self-duality-forces-lp-dual-extraction</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:frobenius-self-duality-forces-lp-dual-extraction">en/quantum-observable-universe/#prf:frobenius-self-duality-forces-lp-dual-extraction</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof (sketch)</span> <strong>Frobenius self-duality of <code class="language-math math-inline">(H_n(R,q),\tau)</code> forces <code class="language-math math-inline">\tau</code>-extraction to produce LP-dual variables (not a proof; the claim is a conjecture).</strong> The argument has one idea: once the trace pairing is non-degenerate, the map <code class="language-math math-inline">a \mapsto \tau(a \cdot -)</code> identifies the algebra with its dual, so extracting an observable with <code class="language-math math-inline">\tau</code> is the same as producing a dual vector. For the operator-selection programme, the dual vectors that matter are the dual variables of its constraints, so under strong duality the extracted coefficients are shadow prices. Since the Markov trace is degenerate on <code class="language-math math-inline">H_n</code> for <code class="language-math math-inline">n \ge 3</code>, the argument is run on the quotient where it is not.</p>
-<p><strong>Steps 1–2 (proved).</strong> The radical of the trace form is the three-row part, the quotient is <code class="language-math math-inline">TL_n(q)</code>, the descended pairing is non-degenerate and symmetric, and <code class="language-math math-inline">\Phi_\tau : a \mapsto \tau(a \cdot -)</code> is an isomorphism of <code class="language-math math-inline">TL_n(q)</code> onto its dual: this is <a href="../../../../../en/quantum-observable-universe/#prop:markov-quotient-frobenius-self-duality">the Frobenius self-duality of the Markov quotient</a>. Steps 3–5 are carried out on <code class="language-math math-inline">TL_n(q)</code>; read <code class="language-math math-inline">H_n</code> there as <code class="language-math math-inline">TL_n</code>. They are the unproved part.</p>
-<p><strong>Step 3: Operator-selection LP under self-duality.</strong> The
-<a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">operator-selection LP</a> at level
-<code class="language-math math-inline">n</code> has primal:</p>
-<pre><code class="language-math math-display">  \min_{x \in H_n} \tau(\Theta \cdot x)
-  \quad \text{s.t.} \quad
-  \tau(\mathbf{1} \cdot x) = n_{\mathrm{target}}, \;\;
-  \tau(\pi_\lambda \cdot x) \geq 0 \;\; \forall \lambda</code></pre>
-<p>where <code class="language-math math-inline">\Theta</code> is the cost operator (knot-energy weight) and
-<code class="language-math math-inline">\pi_\lambda</code> is the central idempotent for block <code class="language-math math-inline">V_\lambda</code>.</p>
-<p>The dual program is</p>
-<pre><code class="language-math math-display">  \max_{u_0, u_\lambda \geq 0} n_{\mathrm{target}} u_0
-  \quad \text{s.t.} \quad
-  u_0 \mathbf{1} + \sum_\lambda u_\lambda \pi_\lambda
-  \;\preceq_\tau\; \Theta</code></pre>
-<p>where <code class="language-math math-inline">\preceq_\tau</code> denotes the partial order induced by the
-Frobenius pairing: <code class="language-math math-inline">a \preceq_\tau b \iff \tau(c \cdot (b - a))
-\geq 0</code> for all <code class="language-math math-inline">c \succeq_\tau 0</code>.</p>
-<p><strong>Step 4: Primal-dual coincidence (under standard LP
-hypotheses).</strong> Under <code class="language-math math-inline">\Phi_\tau</code>, the primal feasible set
-<code class="language-math math-inline">P = \{x \in H_n : \tau(\pi_\lambda \cdot x) \geq 0\}</code> is
-<code class="language-math math-inline">\Phi_\tau</code>-isomorphic to the dual feasible cone
-<code class="language-math math-inline">D = \{u : u \succeq_\tau 0\}</code>. The cost functional
-<code class="language-math math-inline">x \mapsto \tau(\Theta \cdot x)</code> is, under <code class="language-math math-inline">\Phi_\tau</code>,
-identified with the dual objective <code class="language-math math-inline">u \mapsto \langle u, \Theta
-\rangle</code>. Strong duality holds whenever the standard finite-
-dimensional LP regularity conditions are met: primal
-feasibility and primal boundedness (or, equivalently for the
-canonical operator-selection LP of
-<a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">Knot operator selection as linear program with LP duality</a>,
-existence of a strictly feasible point, i.e. Slater's
-condition). For the per-atom operator-selection LP these
-hypotheses are verified by direct construction in
-<a href="../../../../../en/quantum-observable-universe/#prop:operator-selection-lp">Knot operator selection as linear program with LP duality</a>;
-the proposition adds that the primal-
-dual identification itself does not require additional
-analytic argument because the Frobenius pairing is non-
-degenerate. Strong duality + the Frobenius identification
-together imply the <code class="language-math math-inline">\tau</code>-extraction is the dual map.</p>
-<p><strong>Step 5: τ-extraction is the dual map.</strong> The Observation
-Frame <code class="language-math math-inline">\mathrm{Obs}_\tau : H_n(R,q) \to H_n(R,q)^*</code> defined by
-<code class="language-math math-inline">\mathrm{Obs}_\tau(a) = \tau(a \cdot -)</code> is
-<code class="language-math math-inline">\Phi_\tau</code>. Therefore, an observable produced by τ-extraction
-is, by definition, a dual-space element.</p>
-<p><strong>Corollary.</strong> Every coefficient
-<code class="language-math math-inline">c_\lambda \in \mathbb{R}</code> that arises as a τ-extracted
-observable from a Frobenius-positivity-constrained LP is a
-shadow price <code class="language-math math-inline">u_\lambda^*</code> of the corresponding constraint,
-since by Step 5 such an observable is an element of the dual space.</p>
-<p><strong>Scope.</strong> This does not make the coefficients of the mass formula optimal
-dual variables. For the program with one Frobenius positivity constraint per
-partition, <a href="../../../../../en/quantum-observable-universe/#prop:partition-shadow-prices">every optimal price is known</a>, and
-the volume, surface, asymmetry and pairing coefficients exceed all of them on
-blocks of non-zero weight. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices.</strong> The proof has one idea. Every constraint and the objective of the programme are linear functionals on <code class="language-math math-inline">A</code> of the form <code class="language-math math-inline">\mathrm{Obs}_t(c) = t(c\,\cdot\,)</code>, so the LP dual, which is a statement about functionals, is a statement about the operators <code class="language-math math-inline">c</code> as soon as <code class="language-math math-inline">\mathrm{Obs}_t</code> is injective. Injectivity is the non-degeneracy of the descended trace pairing. Strong duality itself is the finite-dimensional Farkas lemma and needs nothing from the algebra; the Frobenius structure enters only to move the dual from <code class="language-math math-inline">A^*</code> back to <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 1: the pairing is non-degenerate over <code class="language-math math-inline">\mathbb{R}</code>.</strong> By <a href="../../../../../en/quantum-observable-universe/#prop:markov-quotient-frobenius-self-duality">the Frobenius self-duality of the Markov quotient</a>, an element of the Hecke algebra pairs to zero with everything exactly when its image in <code class="language-math math-inline">TL_{n+1}</code> vanishes, as long as the quantum integers <code class="language-math math-inline">[3], \dots, [n+2]</code> are not zero divisors. Over <code class="language-math math-inline">\mathbb{R}</code> with <code class="language-math math-inline">q \ne 0</code>, each <code class="language-math math-inline">[k] = 1 + q^2 + \dots + q^{2(k-1)}</code> is a sum of positive numbers, so the hypothesis always holds. Since <code class="language-math math-inline">\sigma_i \mapsto q - e_i</code> is onto <code class="language-math math-inline">TL_{n+1}</code>, every <code class="language-math math-inline">a \in A</code> with <code class="language-math math-inline">t(ab) = 0</code> for all <code class="language-math math-inline">b</code> is <code class="language-math math-inline">0</code>. Hence <code class="language-math math-inline">\mathrm{Obs}_t</code> is injective, and, being linear, it turns the equation <code class="language-math math-inline">\mathrm{Obs}_t(\Theta) = u_0\,\mathrm{Obs}_t(\mathbf{1}) + \sum_i u_i\,\mathrm{Obs}_t(a_i) + \sum_j v_j\,\mathrm{Obs}_t(b_j)</code> of functionals into the equation <code class="language-math math-inline">\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j</code> in <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 2: strong duality for the functionals.</strong> <code class="language-math math-inline">A</code> is finite-dimensional (it has the normal-form basis of Temperley–Lieb diagrams). Put all the inequality constraints, <code class="language-math math-inline">t(a_i\,\cdot\,) \ge 0</code> and <code class="language-math math-inline">t(b_j\,\cdot\,) \ge 0</code>, in one finite family. For a finite family of linear functionals on a finite-dimensional real space, a feasible programme that is bounded below has a dual point <code class="language-math math-inline">(u_0, u, v)</code>, <code class="language-math math-inline">u, v \ge 0</code>, whose functionals add up to the cost and whose value <code class="language-math math-inline">N u_0</code> equals the infimum. This is finite-dimensional LP strong duality, checked in Lean as <code>OperatorSelectionStrongDuality.shadow_prices</code>: the proof homogenises the programme and applies the Farkas lemma, using that a finitely generated cone is closed. It works with functionals, not with an inner product, which matters because the trace form <code class="language-math math-inline">t(xy)</code> on <code class="language-math math-inline">TL_{n+1}</code> is indefinite for <code class="language-math math-inline">n \ge 2</code>. By Step 1, the dual point gives <code class="language-math math-inline">\Theta - u_0\mathbf{1} - \sum_i u_i a_i = \sum_j v_j b_j</code> in <code class="language-math math-inline">A</code>.</p>
+<p><strong>Step 3: the order.</strong> That last element is in the <code class="language-math math-inline">t</code>-dual cone, which is item 2's <code class="language-math math-inline">\preceq_t</code>: if <code class="language-math math-inline">x \succeq 0</code>, then <code class="language-math math-inline">t\bigl((\sum_j v_j b_j) x\bigr) = \sum_j v_j\, t(b_j x) \ge 0</code>. Conversely (item 1), if <code class="language-math math-inline">c</code> is in the <code class="language-math math-inline">t</code>-dual cone, then the programme "minimise <code class="language-math math-inline">t(cx)</code> subject to <code class="language-math math-inline">t(b_j x) \ge 0</code>" (target <code class="language-math math-inline">0</code>, no equality) is feasible at <code class="language-math math-inline">x = 0</code> and bounded below by <code class="language-math math-inline">0</code>, so Step 2 writes <code class="language-math math-inline">\mathrm{Obs}_t(c)</code> as a non-negative combination of the <code class="language-math math-inline">\mathrm{Obs}_t(b_j)</code>, and Step 1 writes <code class="language-math math-inline">c</code> as the same combination of the <code class="language-math math-inline">b_j</code>.</p>
+<p><strong>Step 4: shadow prices and complementary slackness.</strong> Evaluate <code class="language-math math-inline">\Theta = u_0 \mathbf{1} + \sum_i u_i a_i + \sum_j v_j b_j</code> against any <code class="language-math math-inline">x</code>:</p>
+<pre><code class="language-math math-display">t(\Theta x) = u_0\, t(x) + \sum_i u_i\, t(a_i x) + \sum_j v_j\, t(b_j x).</code></pre>
+<p>If <code class="language-math math-inline">x \succeq 0</code>, <code class="language-math math-inline">t(x) = N</code> and <code class="language-math math-inline">t(a_i x) \ge \beta_i</code>, every term is bounded below and <code class="language-math math-inline">t(\Theta x) \ge N u_0 + \sum_i u_i \beta_i</code>: this is the shadow-price inequality, and at <code class="language-math math-inline">\beta = 0</code> it is weak duality, which with Step 2 makes <code class="language-math math-inline">N u_0</code> the greatest lower bound. At an optimum, <code class="language-math math-inline">t(\Theta x) = N u_0</code>, so the two sums of non-negative terms add up to <code class="language-math math-inline">0</code>, and each term <code class="language-math math-inline">u_i\, t(a_i x)</code> and <code class="language-math math-inline">v_j\, t(b_j x)</code> is <code class="language-math math-inline">0</code>.</p>
+<p><strong>Step 5: the converse and the extraction.</strong> If prices with <code class="language-math math-inline">\Theta - u_0 \mathbf{1} - \sum_i u_i a_i</code> in the cone of the <code class="language-math math-inline">b_j</code> exist, Step 4 at <code class="language-math math-inline">\beta = 0</code> bounds every value below by <code class="language-math math-inline">N u_0</code>; with Step 2 this is item 3. For item 4, multiply <code class="language-math math-inline">\Theta - u_0 \mathbf{1} = \sum_i u_i a_i</code> on the left by <code class="language-math math-inline">a_j</code>: orthogonality kills every term but <code class="language-math math-inline">u_j a_j</code>, and applying <code class="language-math math-inline">t</code> gives <code class="language-math math-inline">t\bigl(a_j(\Theta - u_0\mathbf{1})\bigr) = u_j\, t(a_j)</code>.</p>
+<p>Steps 1 to 5 are checked in Lean as <code>tl_frobenius_lp_dual_extraction</code>, which applies the general statements <code>dualCone_eq_genCone</code>, <code>frobenius_lp_dual_extraction</code>, <code>bddBelow_iff</code> and <code>price_extraction</code> (proved for any finite-dimensional real algebra with a non-degenerate trace pairing) to <code class="language-math math-inline">TL_{n+1}</code>.</p>
+<p><strong>Scope.</strong> The statement concerns the programme for any choice of data; it does not say that the coefficients of the mass formula are optimal prices. For the programme with one Frobenius positivity constraint per partition, <a href="../../../../../en/quantum-observable-universe/#prop:partition-shadow-prices">every optimal price is known</a>, and the volume, surface, asymmetry and pairing coefficients exceed all of them on blocks of non-zero weight. <code class="language-math math-inline">\square</code></p>
 </div>
 
 </section>
@@ -125,9 +81,8 @@ blocks of non-zero weight. <code class="language-math math-inline">\square</code
 <dl>
 <dt>label</dt><dd>prf:frobenius-self-duality-forces-lp-dual-extraction</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Frobenius self-duality of $(H_n(R,q),\tau)$ forces $\tau$-extraction to produce LP-dual variables (not a proof; the claim is a conjecture)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction</dd>
-<dt>proofSketch</dt><dd>true</dd>
+<dt>title</dt><dd>Proof that the operator-selection LP dual lives on the Markov quotient and its optimal prices are shadow prices</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction</li><li>papers/quantum-observable-universe/blocks/prop-markov-quotient-frobenius-self-duality</li><li>papers/quantum-observable-universe/blocks/prop-partition-shadow-prices</li></ul></dd>
 <dt>text</dt><dd>frobenius-self-duality-forces-lp-dual-extraction-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lpf6",
+  "dcterms:title": "LP cost vectors cast to float64 before the 50-digit solve",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T21:30:00Z",
+  "dcterms:modified": "2026-12-26T21:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lpf6--lp-cost-vectors-cast-to-float64.md"
+  },
+  "dcterms:description": "Found by qou-augu: aK_via_lp_dual_full.py:229 and habiro_correction_shadow_price_test.py:99\nbuild `t = np.array([...], dtype=float)` while G stays mpf, so the clarabel-MPFR LP sees a\nfloat64 cost and reports y* = 1 +- 1e-17 where the exact value is 1.\n\nGeneral class: 20 producers that call solve_operator_selection_lp contain `dtype=float`.\nAudit each: does a float64 array reach the solver? Fix at the source (keep mpf / Fraction),\nre-run, and add a gate so a float64 LP input fails. Precision increase only.\n\nBranch: claude/lp-cost-mpf-2026-12-26 (thread \"Prove the Wulff stiffness limit\").\n\n## Done when\n- [ ] every producer audited; float64 inputs to the LP removed\n- [ ] witnesses regenerated on clarabel-MPFR\n- [ ] gate added (solver input check or precision-gates rule)\n\n## 2026-12-26 progress\n- Solver (pyhecke lp_dual_solver, single + batch): each entry read by type; float64 only from a float.\n  Gate QOU_LP_REJECT_FLOAT64=1. lp_dual_cache key now exact.\n- Gated run of 58 callers: 33 clean, 14 float64, 9 other failures (missing files/modules: pre-existing).\n- Fixed at source: aK_full, aK_hecke_basis, habiro, pn_alpha (canonical call), qbeta_c3_barodd,\n  b3_selection_signature_cos, h6_block_selection, lp_active_set_pinned (explicit Fraction of float data),\n  uic_gate, binding_k_solver, lp_dual_cache.\n- Remaining (float64 shared core `nucleus_sdp_assembly.cost_gram_from_arrays`, ~67 scripts; and\n  all_nuclides' float `hm` NF path; clarabel_lp_crosscheck is a deliberate float64 cross-check):\n  all_nuclides_sdp_admissibility, deuteron_real_sdp, nucleus_real_sdp, clarabel_lp_crosscheck."
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:three-level-trace-ratio-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-three-level-trace-ratio-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:three-level-trace-ratio-scope",
+  "kind": "remark",
+  "title": "Trace ratios across quark, nucleon and nuclear levels: the identities and the missing inputs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "tags": [
+    "standard-model",
+    "markov-trace",
+    "borromean",
+    "lepton",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.three_level_character_ratio_telescopes",
+  "text": "three-level-trace-ratio-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-three-level-trace-ratio-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:three-level-trace-ratio-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-three-level-trace-ratio-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:three-level-trace-ratio-scope">en/quantum-observable-universe/#rem:three-level-trace-ratio-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.13</span> <strong>Trace ratios across quark, nucleon and nuclear levels: the identities and the missing inputs.</strong> <em>Telescoping.</em> If traces at four levels satisfy <code class="language-math math-inline">t_0 r_1 = t_1</code>, <code class="language-math math-inline">t_1 r_2 = t_2</code> and <code class="language-math math-inline">t_2 r_3 = t_3</code> in a commutative ring, then <code class="language-math math-inline">t_0\,r_1r_2r_3 = t_3</code> by substitution (<code>three_level_character_ratio_telescopes</code>, stated there under the unneeded assumption that <code class="language-math math-inline">t_1t_2</code> is not a zero divisor). So if one trace is used at the quark, nucleon and nuclear levels, only the first and last values matter. In an ordered ring, if <code class="language-math math-inline">r_1, r_2 \in (0, 1)</code> and <code class="language-math math-inline">0 &#x3C; r_3 \leq 1</code>, then <code class="language-math math-inline">0 &#x3C; r_1r_2r_3 &#x3C; r_2 &#x3C; 1</code>.</p>
+<p><em>The one ratio computed.</em> Let <code class="language-math math-inline">T = [2]_q^2\,\mathrm{tr}_M</code> be the cleared Markov trace of <code class="language-math math-inline">H_3(q)</code> with <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and <code class="language-math math-inline">[2]_q\,\mathrm{tr}_M(\sigma_i) = q^2</code>, so that <code class="language-math math-inline">T(1) = [2]_q^2</code>. On a word of writhe <code class="language-math math-inline">0</code> the module takes <code class="language-math math-inline">T = (q^2 + q^{-2}) + \chi_{(2,1)}</code> as its definition, where <code class="language-math math-inline">\chi_{(2,1)}</code> is the character of the two-dimensional representation. For <code class="language-math math-inline">\beta = (\sigma_0\sigma_1^{-1})^3</code>, whose closure is the Borromean link of the <a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a>,</p>
+<pre><code class="language-math math-display">  [2]_q^2 - T(\beta) = (q - q^{-1})^4\,(q^2 + 1 + q^{-2}),</code></pre>
+<p>and <code class="language-math math-inline">0 &#x3C; T(\beta) &#x3C; [2]_q^2</code> whenever <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">q^2 &#x3C; q + 1</code> (<code>borromean_quark_markov_ratio_exact</code>, <code>borromean_quark_markov_ratio_strict_unit_interval</code>). The nucleon ratio is not computed in this module. The nuclear ratio is written as <code class="language-math math-inline">1 - \sum_{k=1}^{K} c_k (q - q^{-1})^{2k}</code> with free coefficients <code class="language-math math-inline">c_k</code>; it is unchanged under <code class="language-math math-inline">q \leftrightarrow q^{-1}</code> for every choice of the <code class="language-math math-inline">c_k</code>. No binding energy follows until these inputs are supplied.</p>
+<p><em>Lepton words.</em> The same module checks, in Lean, the linking numbers, the split <code class="language-math math-inline">w = 2\,\mathrm{lk} + s</code> and the common mass of the two <code class="language-math math-inline">\tau</code> words in <a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">the lepton ledger</a> (<code>lepton_linking_gradings_and_c0_exclusion</code>, <code>tau_k5_and_k7_share_t26_markov_mass</code>). It adds that no constant times the writhe gives one nonzero charge to both the electron word, of writhe <code class="language-math math-inline">3</code>, and a <code class="language-math math-inline">\tau</code> word, of writhe <code class="language-math math-inline">5</code> or <code class="language-math math-inline">7</code>, in any commutative ring where <code class="language-math math-inline">2</code> is not a zero divisor (<code>charge_not_linear_in_writhe</code>). The equality of the gauge couplings across the words holds by definition there: the coupling function does not read the word.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/three-level-trace-ratio-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/three-level-trace-ratio-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:three-level-trace-ratio-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Trace ratios across quark, nucleon and nuclear levels: the identities and the missing inputs</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li></ul></dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>markov-trace</li><li>borromean</li><li>lepton</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.three_level_character_ratio_telescopes</dd>
+<dt>text</dt><dd>three-level-trace-ratio-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

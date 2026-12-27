@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/abbott2018-gw170817",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "GW170817: Measurements of Neutron Star Radii and Equation of State",
+  "dcterms:creator": [
+    "Abbott, B. P.",
+    "LIGO Scientific Collaboration and Virgo Collaboration"
+  ],
+  "dcterms:issued": "2018",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "121",
+  "bibo:issue": "16",
+  "bibo:pages": "161101",
+  "bibo:doi": "10.1103/PhysRevLett.121.161101",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.121.161101"
+}

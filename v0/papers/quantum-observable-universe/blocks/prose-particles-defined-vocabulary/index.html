@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:particles-defined-vocabulary</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-particles-defined-vocabulary",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:particles-defined-vocabulary",
+  "kind": "prose",
+  "title": "Vocabulary",
+  "text": "pd-vocabulary.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-particles-defined-vocabulary/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:particles-defined-vocabulary</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-particles-defined-vocabulary</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:particles-defined-vocabulary">en/quantum-observable-universe/#prose:particles-defined-vocabulary</a>.</p>
+<section class="fa-node-text">
+<p><strong>Vocabulary.</strong></p>
+<p>The plain-words paragraphs of this chapter use the following standard terms. Each is given here in one or two sentences, as a reminder for a reader with only a passing acquaintance with the Standard Model; the <a href="../../../../../en/quantum-observable-universe/#chap:sm-forces-and-charges">Forces and Charges</a> guide and its linked courses say more.</p>
+<ul>
+<li><strong>Spin.</strong> An intrinsic angular momentum carried by every particle, measured in units of <code class="language-math math-inline">\hbar</code>. It comes in whole numbers (<code class="language-math math-inline">0, 1, \dots</code>) or halves (<code class="language-math math-inline">\tfrac12, \tfrac32, \dots</code>).</li>
+<li><strong>Fermion and boson.</strong> Particles of half-integer spin are fermions (electrons, quarks, neutrinos): no two of them can occupy the same state. Particles of integer spin are bosons, and any number can share a state: the photon, the gluons and the <code class="language-math math-inline">W</code> and <code class="language-math math-inline">Z</code> carry the forces, and the Higgs boson is the remaining one.</li>
+<li><strong>Lepton and quark.</strong> The matter fermions come in two kinds. Leptons (the electron, muon, tau and their neutrinos) feel no strong force. Quarks feel it and are never seen alone.</li>
+<li><strong>Hadron, baryon, meson.</strong> A hadron is a bound state of quarks held by the strong force. A baryon (the proton, the neutron) has three quarks; a meson (the pion, the kaon) has a quark and an antiquark.</li>
+<li><strong>Generation.</strong> The matter fermions repeat three times with the same charges and rising masses: (electron, electron neutrino, up, down), then (muon, muon neutrino, charm, strange), then (tau, tau neutrino, top, bottom).</li>
+<li><strong>Electric charge <code class="language-math math-inline">Q</code>.</strong> Measured in units of the proton charge: <code class="language-math math-inline">-1</code> for the electron, <code class="language-math math-inline">+\tfrac23</code> for the up quark, <code class="language-math math-inline">-\tfrac13</code> for the down quark, <code class="language-math math-inline">0</code> for the neutrino and the photon.</li>
+<li><strong>Weak isospin <code class="language-math math-inline">T_3</code>.</strong> The weak force acts on particles in pairs (doublets), such as (neutrino, electron) and (up, down). <code class="language-math math-inline">T_3 = +\tfrac12</code> marks the upper member of a pair and <code class="language-math math-inline">-\tfrac12</code> the lower one.</li>
+<li><strong>Hypercharge <code class="language-math math-inline">Y</code>.</strong> The second charge of the electroweak theory, fixed by <code class="language-math math-inline">Q = T_3 + Y</code> in the convention of this volume (<a href="../../../../../en/quantum-observable-universe/#chap:sm-one-generation">One Generation</a>); some texts write <code class="language-math math-inline">Q = T_3 + Y/2</code>.</li>
+<li><strong>Baryon number <code class="language-math math-inline">B</code>.</strong> <code class="language-math math-inline">+\tfrac13</code> for each quark and <code class="language-math math-inline">-\tfrac13</code> for each antiquark, so a baryon has <code class="language-math math-inline">B = 1</code> and a meson <code class="language-math math-inline">B = 0</code>.</li>
+<li><strong>Colour.</strong> The charge of the strong force. Each quark carries one of three colours, each antiquark an anticolour, and hadrons are colour-neutral. It has nothing to do with visible colour.</li>
+<li><strong>Antiparticle.</strong> For each particle a partner with the same mass and spin and all charges (<code class="language-math math-inline">Q</code>, <code class="language-math math-inline">T_3</code>, <code class="language-math math-inline">Y</code>, <code class="language-math math-inline">B</code>, colour) reversed. Some neutral particles, such as the photon, are their own antiparticles.</li>
+</ul>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/pd-vocabulary.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/pd-vocabulary.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:particles-defined-vocabulary</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Vocabulary</dd>
+<dt>text</dt><dd>pd-vocabulary.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

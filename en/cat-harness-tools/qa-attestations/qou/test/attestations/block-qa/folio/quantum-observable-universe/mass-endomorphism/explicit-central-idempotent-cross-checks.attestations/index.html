@@ -274,6 +274,53 @@
         &quot;reviewed_at&quot;: &quot;2026-12-07T19:13:49.192Z&quot;,
         &quot;md&quot;: &quot;b04cda05cd7a&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;89c58a05d52f&quot;,
+        &quot;ts&quot;: &quot;bf3c2545a863&quot;,
+        &quot;lean&quot;: &quot;74efe6b4f1a0&quot;,
+        &quot;lean_statement&quot;: &quot;6eec6b3e0012&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:illustrations-thread-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T23:10:24.539Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2e7a35721695d1840855af7e0c261a86962e2bea&quot;,
+      &quot;notes&quot;: &quot;RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;8e4c65ca399b&quot;,
+        &quot;ts&quot;: &quot;bf3c2545a863&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:restale-review-r6-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T13:52:56.094204Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;42da0b60bcade248aa1a5b33eafc3bc8579c5956&quot;,
+      &quot;evidence&quot;: &quot;Lean bundle ExplicitCentralIdempotentCentreBasis.lean:186-197 matches items 1, 2 and 4 and the centrality/primitivity claims (hq0: q != 0, hq2: NotRootOfUnity q; field K of any characteristic). The defect is item 3. The .md asserts bar-invariance in two readings: (a) a ring automorphism when K = k(q) with q transcendental, and (b) &#39;otherwise ... read as the isomorphism H_n(K,q) -&gt; H_n(K,q^{-1})&#39;. The Lean (:190-191, IsBar in CentralIdempotentInvolution.lean:198) covers only (a): a ring endomorphism phi of Hecke K q q^{-1} n, semilinear over a ring endomorphism tau of K with tau q = q^{-1}, sending sigma_i to sigma_i^{-1}. Reading (b), with values in a different algebra and with e_lambda at q^{-1} on the right, is neither formalised nor argued in the narrative proof (Cross-check 3 says only that &#39;such a map exists when K has a field automorphism with q -&gt; q^{-1}&#39;). So an unproved trailing clause, standing-rule case (3). Fix: drop the &#39;and otherwise is read as the isomorphism H_n(K,q) -&gt; H_n(K,q^{-1})&#39; clause from item 3 (or move it to a Remark as unproved), and state item 3 as: for every ring endomorphism of H_n(q) that is semilinear over a field endomorphism tau with tau(q) = q^{-1} and sends sigma_i to sigma_i^{-1} (one exists when K = k(q), q transcendental), bar(e_lambda) = e_lambda. Not compiled this round: rebuilding the ~160 stale oleans in its cone was out of budget. The last agent passes (2026-12-07/12-22) recorded a compile.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b4f9abdee1e3&quot;,
+        &quot;ts&quot;: &quot;bf3c2545a863&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fix7-review-y1-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-26T16:41:04.098995Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c2b4f24805f5b3766d81b9d5c0246add51a725e6&quot;,
+      &quot;evidence&quot;: &quot;/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:8&quot;
     }
   ]
 }</pre></dd>

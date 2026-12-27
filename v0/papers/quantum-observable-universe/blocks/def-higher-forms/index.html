@@ -85,6 +85,9 @@ addEventListener("DOMContentLoaded", () => {
 \end{tikzcd}
 \qquad (d^2 = 0)
 \end{equation}" loading="lazy"></div>
+<p>In degree two the exterior square is fixed by <code class="language-math math-inline">d</code> itself. The <strong>maximal prolongation</strong> is</p>
+<pre><code class="language-math math-display">\Omega^2(A) = \Omega^1(A) \otimes_A \Omega^1(A) \Big/ \Big\langle \textstyle\sum_i da_i \otimes db_i \;:\; \sum_i a_i\, db_i = 0 \Big\rangle, \qquad d(a\, db) = da \wedge db .</code></pre>
+<p>It is the largest choice for which <code class="language-math math-inline">d</code> extends with <code class="language-math math-inline">d^2 = 0</code>: every other degree-two extension is a quotient of it. For a commutative <code class="language-math math-inline">A</code> with its Kähler forms, it equals <code class="language-math math-inline">\bigwedge^2_A \Omega^1(A)</code> whenever <code class="language-math math-inline">2</code> is invertible. Without that hypothesis it can be strictly larger: over <code class="language-math math-inline">\mathbb{F}_2[X]</code> the form <code class="language-math math-inline">dX \otimes dX</code> survives, while <code class="language-math math-inline">dX \wedge dX = 0</code>. For a connection <code class="language-math math-inline">\nabla \colon E \to \Omega^1(A) \otimes_A E</code> on a left <code class="language-math math-inline">A</code>-module, the curvature <code class="language-math math-inline">\nabla^2 \colon E \to \Omega^2(A) \otimes_A E</code> is left <code class="language-math math-inline">A</code>-linear, with no symmetry or characteristic hypothesis. This holds for noncommutative <code class="language-math math-inline">A</code> too.</p>
 </div>
 
 </section>

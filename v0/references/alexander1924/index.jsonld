@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/alexander1924",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the subdivision of 3-space by a polyhedron",
+  "dcterms:creator": [
+    "Alexander, J. W."
+  ],
+  "dcterms:issued": "1924",
+  "dcterms:isPartOf": "Proceedings of the National Academy of Sciences of the United States of America",
+  "bibo:volume": "10",
+  "bibo:issue": "1",
+  "bibo:pages": "6-8",
+  "bibo:doi": "10.1073/pnas.10.1.6"
+}

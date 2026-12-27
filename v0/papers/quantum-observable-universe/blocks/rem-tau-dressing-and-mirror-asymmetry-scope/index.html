@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:tau-dressing-and-mirror-asymmetry-scope</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tau-dressing-and-mirror-asymmetry-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tau-dressing-and-mirror-asymmetry-scope",
+  "kind": "remark",
+  "title": "A dressed tau mass and a mirror asymmetry: identities and open inputs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses",
+    "papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip"
+  ],
+  "tags": [
+    "standard-model",
+    "lepton",
+    "tau",
+    "mirror",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.muon_anchored_tau_hecke_chain_cleared",
+  "text": "tau-dressing-and-mirror-asymmetry-scope.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-tau-dressing-and-mirror-asymmetry-scope/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:tau-dressing-and-mirror-asymmetry-scope</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-tau-dressing-and-mirror-asymmetry-scope</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:tau-dressing-and-mirror-asymmetry-scope">en/quantum-observable-universe/#rem:tau-dressing-and-mirror-asymmetry-scope</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.73</span> <strong>A dressed tau mass and a mirror asymmetry: identities and open inputs.</strong> <em>A chain from the electron to the tau.</em> Suppose the muon mass satisfies <code class="language-math math-inline">(1 - q^{-1})^2 m_\mu = V m_e</code>, where <code class="language-math math-inline">V</code> is the volume of the figure-eight knot, and suppose a dimensionless factor <code class="language-math math-inline">n_F/d_F</code> takes the muon to the tau, <code class="language-math math-inline">d_F m_\tau = n_F m_\mu</code>. Then <code class="language-math math-inline">d_F(q - 1)^2 m_\tau = q^2 n_F V m_e</code> (<code>muon_anchored_tau_hecke_chain_cleared</code>). This is substitution. The first relation is the formula in <a href="../../../../../en/quantum-observable-universe/#prose:sm-params-lepton-masses">the lepton table</a>, and <code class="language-math math-inline">V</code> enters only as an element of the base ring. No value of <code class="language-math math-inline">n_F/d_F</code> is derived; it is recorded in the Lean development as a premise class that holds two unspecified numbers and a strand count of at least three, and has no instance. <a href="../../../../../en/quantum-observable-universe/#prop:odd-torus-character-bend-strip">The preceding proposition</a> excludes a related formula, in which all three masses are proportional to <code class="language-math math-inline">\chi_3, \chi_5, \chi_7</code>; it says nothing about <code class="language-math math-inline">n_F/d_F</code> when the first step is the relation above.</p>
+<p><em>Mirror asymmetry does not depend on a phase.</em> Let <code class="language-math math-inline">q = r(c + \mathrm{i}s)</code> with <code class="language-math math-inline">r</code> invertible and <code class="language-math math-inline">c^2 + s^2 = 1</code>, so that <code class="language-math math-inline">q^{-1} = r^{-1}(c - \mathrm{i}s)</code>. For numbers <code class="language-math math-inline">n_+</code> and <code class="language-math math-inline">n_-</code> of positive and negative crossings put <code class="language-math math-inline">S = n_+q - n_-q^{-1}</code> and let <code class="language-math math-inline">S' = n_-q - n_+q^{-1}</code> be the value for the mirror image. Then</p>
+<pre><code class="language-math math-display">  |S|^2 - |S'|^2 = (n_+^2 - n_-^2)(r^2 - r^{-2}),</code></pre>
+<p>in which <code class="language-math math-inline">c</code> and <code class="language-math math-inline">s</code> do not appear (<code>crossing_discriminant_gauss_phase_invariant</code>). So a rotation of <code class="language-math math-inline">q</code> in the complex plane cannot change this asymmetry, and it vanishes for <code class="language-math math-inline">n_+ = n_-</code>.</p>
+<p><em>Mirror masses.</em> If a particle and its mirror image have masses <code class="language-math math-inline">k\rho</code> and <code class="language-math math-inline">k\rho'</code> with the same <code class="language-math math-inline">k > 0</code>, the masses are equal exactly when <code class="language-math math-inline">\rho = \rho'</code> (<code>topological_mass_equality_iff_rho_bar_even</code>). When <code class="language-math math-inline">\rho' = \rho(q^{-1})</code>, equal masses at a given <code class="language-math math-inline">q</code> thus require <code class="language-math math-inline">\rho(q) = \rho(q^{-1})</code> there. The asymmetry above is a different quantity and may be nonzero at the same time. Reading it as a CP asymmetry is an assumption that is not formalised. The related premise class in the Lean development holds only two equal numbers <code class="language-math math-inline">\rho = \rho'</code>, and has no instance.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/tau-dressing-and-mirror-asymmetry-scope.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/tau-dressing-and-mirror-asymmetry-scope.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:tau-dressing-and-mirror-asymmetry-scope</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>A dressed tau mass and a mirror asymmetry: identities and open inputs</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses</li><li>papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip</li></ul></dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>lepton</li><li>tau</li><li>mirror</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.muon_anchored_tau_hecke_chain_cleared</dd>
+<dt>text</dt><dd>tau-dressing-and-mirror-asymmetry-scope.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-little-q-jacobi-basis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-little-q-jacobi-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-little-q-jacobi-basis",
+  "kind": "proof",
+  "title": "Proof: the little q-Jacobi polynomials are an orthogonal eigenbasis of the Cartan block",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-little-q-jacobi-basis"
+  ],
+  "text": "oq-su2-little-q-jacobi-basis-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-little-q-jacobi-basis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-little-q-jacobi-basis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-little-q-jacobi-basis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-little-q-jacobi-basis">en/quantum-observable-universe/#prf:oq-su2-little-q-jacobi-basis</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the little q-Jacobi polynomials are an orthogonal eigenbasis of the Cartan block.</strong> The proof has three parts. <code class="language-math math-inline">L</code> acts on <code class="language-math math-inline">R[\zeta]</code> by a triangular matrix with distinct diagonal entries, which gives eigenvectors of every degree. Being triangular, the eigenvectors span. Orthogonality comes from the symmetry of <code class="language-math math-inline">L</code> for the Haar pairing.</p>
+<p><em><code class="language-math math-inline">L</code> is bidiagonal on <code class="language-math math-inline">R[\zeta]</code>, lowering the degree by at most one.</em> Using the twisted Leibniz rule of <code class="language-math math-inline">E</code> and <code class="language-math math-inline">F</code> and the values on generators, a direct computation gives <code class="language-math math-inline">F(\zeta^{k+1}) = [k+1]_{q^{-2}}\,\zeta^k\beta\delta</code>, and then</p>
+<pre><code class="language-math math-display">  L\,\zeta^{k+1} = [k+1]_{q^{-2}}\,q\,[k+1]_{q^2}\,\zeta^k + \lambda_{k+1}\,\zeta^{k+1}, \qquad L\,1 = 0 = \lambda_0 .</code></pre>
+<p>So <code class="language-math math-inline">L</code> maps <code class="language-math math-inline">R[\zeta]</code> to itself and polynomials of degree <code class="language-math math-inline">\le k</code> to polynomials of degree <code class="language-math math-inline">\le k</code>, with diagonal entries <code class="language-math math-inline">\lambda_k</code>. Transport <code class="language-math math-inline">L</code> to an operator <code class="language-math math-inline">L_X</code> on <code class="language-math math-inline">R[X]</code> through <code class="language-math math-inline">X \mapsto \zeta</code>.</p>
+<p><em>Distinct eigenvalues.</em> Write <code class="language-math math-inline">p = q^2</code>. Clearing denominators, <code class="language-math math-inline">\lambda_k (p - 1)^2 p^k = p\,(p^k - 1)(p^{k+1} - 1)</code>. For <code class="language-math math-inline">k &#x3C; n</code> the difference <code class="language-math math-inline">\lambda_n - \lambda_k</code> is a product of units and of factors <code class="language-math math-inline">1 - p^{m+1}</code>, so it is a unit, in particular non-zero. Here <code class="language-math math-inline">p - 1</code> is a unit by the case <code class="language-math math-inline">m = 0</code> of the hypothesis.</p>
+<p><em>Eigenpolynomials.</em> Because <code class="language-math math-inline">L_X</code> is triangular with diagonal <code class="language-math math-inline">\lambda_0, \ldots, \lambda_m</code> on polynomials of degree <code class="language-math math-inline">\le m</code>, the product <code class="language-math math-inline">\prod_{k \le m}(L_X - \lambda_k)</code> kills every such polynomial (Cayley–Hamilton for a triangular operator, by induction on <code class="language-math math-inline">m</code>). Put <code class="language-math math-inline">p_n = \prod_{k &#x3C; n}(L_X - \lambda_k)\,X^n</code>. Then <code class="language-math math-inline">(L_X - \lambda_n)p_n = \prod_{k \le n}(L_X - \lambda_k)X^n = 0</code>, which is item 1. Each factor <code class="language-math math-inline">L_X - \lambda_k</code> keeps the degree <code class="language-math math-inline">\le n</code> and multiplies the <code class="language-math math-inline">X^n</code> coefficient by <code class="language-math math-inline">\lambda_n - \lambda_k</code>, so <code class="language-math math-inline">p_n</code> has degree <code class="language-math math-inline">\le n</code> and leading coefficient <code class="language-math math-inline">\prod_{k&#x3C;n}(\lambda_n - \lambda_k) \neq 0</code>, which is item 2.</p>
+<p><em>Spanning.</em> By induction on <code class="language-math math-inline">n</code>, every polynomial of degree <code class="language-math math-inline">&#x3C; n</code> lies in the span of the <code class="language-math math-inline">p_k</code>. For the step, the leading coefficient <code class="language-math math-inline">c</code> of <code class="language-math math-inline">p_n</code> is a unit, being a product of units, and <code class="language-math math-inline">p_n - cX^n</code> has degree <code class="language-math math-inline">&#x3C; n</code>. So <code class="language-math math-inline">X^n = c^{-1}\bigl(p_n - (p_n - cX^n)\bigr)</code> lies in the span. This is item 3.</p>
+<p><em>Orthogonality and norms.</em> The moments <code class="language-math math-inline">h(\zeta^m)</code> are explicit, and combining them with the formula for <code class="language-math math-inline">L\zeta^{k+1}</code> gives the closed form <code class="language-math math-inline">h(\zeta^j\,L\zeta^{k+1}) = -q^3(-q)^{j+k}[j]_p[k+1]_p/([j+k+1]_p[j+k+2]_p)</code>, which is visibly symmetric in <code class="language-math math-inline">j</code> and <code class="language-math math-inline">k+1</code>; with <code class="language-math math-inline">h(L\zeta^0) = 0</code> this gives <code class="language-math math-inline">h(\zeta^j\,L\zeta^n) = h(\zeta^n\,L\zeta^j)</code>; by linearity <code class="language-math math-inline">h(P(\zeta)\,L Q(\zeta)) = h(Q(\zeta)\,L P(\zeta))</code> for all polynomials. Then for eigenpolynomials, <code class="language-math math-inline">\lambda_n h(p_m p_n) = h(p_m\,L p_n) = h(p_n\,L p_m) = \lambda_m h(p_m p_n)</code>, and <code class="language-math math-inline">\lambda_n \ne \lambda_m</code> in the domain <code class="language-math math-inline">R</code> forces <code class="language-math math-inline">h(p_m(\zeta)p_n(\zeta)) = 0</code>. Finally, suppose <code class="language-math math-inline">h(p_n(\zeta)^2) = 0</code>. Then <code class="language-math math-inline">h(p_n(\zeta)\,p_m(\zeta)) = 0</code> for every <code class="language-math math-inline">m</code>, by orthogonality for <code class="language-math math-inline">m \neq n</code> and by assumption for <code class="language-math math-inline">m = n</code>. By item 3, <code class="language-math math-inline">h(p_n(\zeta)\,Q(\zeta)) = 0</code> for every <code class="language-math math-inline">Q \in R[X]</code>. The Haar pairing on <code class="language-math math-inline">R[\zeta]</code> is non-degenerate. The moments are <code class="language-math math-inline">h(\zeta^m) = (-q)^m(1 - p)/(1 - p^{m+1})</code>, and a Lagrange interpolation argument at the distinct points <code class="language-math math-inline">1, p, \ldots, p^n</code> shows that a polynomial pairing to zero with every <code class="language-math math-inline">\zeta^i</code> is zero. So <code class="language-math math-inline">p_n = 0</code>, which contradicts item 2. Hence <code class="language-math math-inline">h(p_n(\zeta)^2) \neq 0</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-little-q-jacobi-basis</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the little q-Jacobi polynomials are an orthogonal eigenbasis of the Cartan block</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-oq-su2-little-q-jacobi-basis</dd>
+<dt>text</dt><dd>oq-su2-little-q-jacobi-basis-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

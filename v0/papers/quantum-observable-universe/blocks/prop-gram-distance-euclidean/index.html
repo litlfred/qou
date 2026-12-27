@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gram-distance-euclidean</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gram-distance-euclidean",
+  "kind": "proposition",
+  "title": "The distance read off a Gram matrix is the Euclidean distance of the realising vectors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gram-degeneracy-blocks-connes"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-distance-euclidean"
+  ],
+  "tags": [
+    "gram-matrix",
+    "euclidean-distance",
+    "pseudometric",
+    "inner-product-space",
+    "sdp"
+  ],
+  "leanRef": "qou:QOU.Optimization.GramNearness.gramDistSq_eq",
+  "text": "gram-distance-euclidean.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gram-distance-euclidean</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-gram-distance-euclidean</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:gram-distance-euclidean">en/quantum-observable-universe/#prop:gram-distance-euclidean</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The distance read off a Gram matrix is the Euclidean distance of the realising vectors.</strong> Let <code class="language-math math-inline">V</code> be a real inner product space, let <code class="language-math math-inline">I</code> be a set, and let <code class="language-math math-inline">(v_i)_{i \in I}</code> be a family in <code class="language-math math-inline">V</code>. Write <code class="language-math math-inline">G_{ij} = \langle v_i, v_j \rangle</code> for its Gram matrix, and put</p>
+<pre><code class="language-math math-display">  \delta^2(i, j) = G_{ii} + G_{jj} - 2\, G_{ij}, \qquad d(i, j) = \lVert v_i - v_j \rVert .</code></pre>
+<ol>
+<li><code class="language-math math-inline">\delta^2(i, j) = \lVert v_i - v_j \rVert^2</code> for all <code class="language-math math-inline">i, j \in I</code>. In particular <code class="language-math math-inline">\delta^2(i, j) \ge 0</code>.</li>
+<li><code class="language-math math-inline">d(i, j) \ge 0</code> (immediate, <code class="language-math math-inline">d</code> being a norm) and <code class="language-math math-inline">d(i, j)^2 = \delta^2(i, j)</code>.</li>
+<li><code class="language-math math-inline">d</code> is a pseudometric on <code class="language-math math-inline">I</code>: <code class="language-math math-inline">d(i, i) = 0</code>, <code class="language-math math-inline">d(i, j) = d(j, i)</code>, and <code class="language-math math-inline">d(i, k) \le d(i, j) + d(j, k)</code>.</li>
+<li><code class="language-math math-inline">d(i, j) = 0</code> if and only if <code class="language-math math-inline">v_i = v_j</code>.</li>
+</ol>
+<p>By part 2, <code class="language-math math-inline">d(i, j)</code> is the non-negative square root of the expression <code class="language-math math-inline">G_{ii} + G_{jj} - 2G_{ij}</code> computed from the Gram matrix alone; it is unique because a non-negative real number has only one non-negative square root, an immediate consequence. The statement starts from the vectors; that every real positive semidefinite matrix is the Gram matrix of some family of vectors is the standard spectral factorisation and is not part of this proposition. Part 4 says <code class="language-math math-inline">d</code> separates two indices exactly when their vectors differ; this is why a degenerate Gram form must be quotiented by its radical (compare Proposition <a href="../../../../../en/quantum-observable-universe/#prop:gram-degeneracy-blocks-connes">prop:gram-degeneracy-blocks-connes</a>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/gram-distance-euclidean.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/gram-distance-euclidean.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gram-distance-euclidean</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The distance read off a Gram matrix is the Euclidean distance of the realising vectors</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-gram-degeneracy-blocks-connes</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gram-distance-euclidean</dd>
+<dt>tags</dt><dd><ul><li>gram-matrix</li><li>euclidean-distance</li><li>pseudometric</li><li>inner-product-space</li><li>sdp</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Optimization.GramNearness.gramDistSq_eq</dd>
+<dt>text</dt><dd>gram-distance-euclidean.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

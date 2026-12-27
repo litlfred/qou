@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s7z9",
+  "dcterms:title": "Audit results that assume WenzlTowerStep at a root of unity (follow-up to qou-s7z2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-25T16:40:00Z",
+  "dcterms:modified": "2026-12-25T16:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s7z9--audit-wenzltowerstep-users-at-roots-of-unity.md"
+  },
+  "dcterms:description": "Owner tap 2026-12-25 15:57Z \"Open PR, follow-up bean\" (decision\ncmsg_01CLiYvjTLE97k3bqmy2GDQM1WHzs8ac3QQGfjqsUXgnAR).\n\nqou-s7z2 showed WenzlTowerStep fails at q² = −1 unless z = q (PR litlfred/qou#19348).\nAudit of main at c111686de:\n- No Lean declaration takes `[WenzlTowerStep …]` (zero consumers, as measured 2026-09-27).\n- `wenzlTowerStep_H2_H3_trivial` needs IsUnit (q²+1): excludes q² = −1.\n- Regular-trace instance (HeckeBraidedPresentationRank) needs nondegenerate regular trace form,\n  which fails at q² = −1: no claim there.\n- JimboGLEnd (PR #19325) needs IsUnit [d]_{q²} and an ordered ring: no claim there.\nResult: nothing on main is vacuous or wrong. Re-open if a consumer of the class appears.\nDetails: docs/audits/2026-12-25-wenzl-tl-quotient-root-of-unity.md."
+}

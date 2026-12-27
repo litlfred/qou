@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:scalar-curvature-coupling-no-source</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-scalar-curvature-coupling-no-source",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:scalar-curvature-coupling-no-source",
+  "kind": "proof",
+  "title": "Proof that a function coupled to the scalar curvature supplies no fibre source",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-scalar-curvature-coupling-no-source"
+  ],
+  "text": "scalar-curvature-coupling-no-source-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-scalar-curvature-coupling-no-source/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:scalar-curvature-coupling-no-source</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-scalar-curvature-coupling-no-source</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:scalar-curvature-coupling-no-source">en/quantum-observable-universe/#prf:scalar-curvature-coupling-no-source</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that a function coupled to the scalar curvature supplies no fibre source.</strong> The idea is to evaluate the field equation on the one direction that a field on <code class="language-math math-inline">M^3</code> cannot see, the null fibre generator <code class="language-math math-inline">K</code>. The Lean proof does the linear algebra at one point, with the two derivative terms and <code class="language-math math-inline">T^{0}</code> collected in one tensor that vanishes on <code class="language-math math-inline">(K, K)</code>; that vanishing, the positivity of the Einstein tensor on <code class="language-math math-inline">(K, K)</code>, and the step from <code class="language-math math-inline">F</code> constant to vanishing derivatives are argued or cited here, and Lean takes the field equation itself as given.</p>
+<p><em>The field equation.</em> For fixed <code class="language-math math-inline">F</code>, the Palatini identity and two integrations by parts give, up to a divergence,</p>
+<pre><code class="language-math math-display">  \delta\bigl(F\,R(g)\sqrt{\lvert g\rvert}\bigr) \;=\; \bigl(F\,G - \nabla^2 F + (\Box F)\, g\bigr)_{ab}\, \delta g^{ab}\, \sqrt{\lvert g\rvert} .</code></pre>
+<p>For constant <code class="language-math math-inline">F</code> this is the usual variation <code class="language-math math-inline">F\,G</code> of the scalar curvature. Because <code class="language-math math-inline">F\,R(g)</code> is subtracted from <code class="language-math math-inline">\kappa^{-1}R(g)</code>, its variation stands on the source side with a plus sign.</p>
+<p><em>Every term except the Einstein tensor vanishes on <code class="language-math math-inline">(K, K)</code>.</em> The metric terms vanish because <code class="language-math math-inline">g_\theta(K, K) = 0</code>, and <code class="language-math math-inline">T^{0}(K, K) = 0</code> by assumption. For the Hessian, <code class="language-math math-inline">K</code> is a Killing field of constant length, so <code class="language-math math-inline">\nabla_K K = -\tfrac12 \operatorname{grad} g_\theta(K, K) = 0</code>. Since <code class="language-math math-inline">F</code> is constant along the fibres, <code class="language-math math-inline">K F = 0</code>, and hence <code class="language-math math-inline">\nabla^2 F(K, K) = K(K F) - (\nabla_K K) F = 0</code>.</p>
+<p><em>The Einstein tensor does not.</em> Because <code class="language-math math-inline">K</code> is null, <code class="language-math math-inline">G(K, K) = \mathrm{Ric}(K, K)</code>, and this is positive for every Fefferman metric <span class="cite" data-keys="graham1987 cap-gover2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/graham1987/">Graham 1987</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/cap-gover2006/">Čap and Gover 2006</a>]</span>.</p>
+<p><em>Conclusion.</em> On <code class="language-math math-inline">(K, K)</code> the field equation is <code class="language-math math-inline">\kappa^{-1} G(K, K) = F\, G(K, K)</code>. Dividing by the nonzero number <code class="language-math math-inline">G(K, K)</code> gives <code class="language-math math-inline">F = \kappa^{-1}</code> at each point, so <code class="language-math math-inline">F</code> is constant. Its derivatives then vanish and <code class="language-math math-inline">F\,G</code> cancels <code class="language-math math-inline">\kappa^{-1} G</code>, which leaves <code class="language-math math-inline">\Lambda\, g_\theta = T^{0}</code>. Conversely, if <code class="language-math math-inline">F = \kappa^{-1}</code> is constant and <code class="language-math math-inline">\Lambda\, g_\theta = T^{0}</code>, both sides of the field equation agree term by term. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/gravity-spacetime/scalar-curvature-coupling-no-source-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/gravity-spacetime/scalar-curvature-coupling-no-source-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:scalar-curvature-coupling-no-source</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that a function coupled to the scalar curvature supplies no fibre source</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-scalar-curvature-coupling-no-source</dd>
+<dt>text</dt><dd>scalar-curvature-coupling-no-source-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

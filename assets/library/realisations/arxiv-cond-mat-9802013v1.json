@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-cond-mat-9802013v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [],
+  "tally": {},
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/mechanics-of-the-aether"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Burgers' Flows as Markovian Diffusion Processes",
+  "reference": "garbaczewski-kondrat-olkiewicz1997",
+  "authors": [
+   "P. Garbaczewski",
+   "G. Kondrat",
+   "R. Olkiewicz"
+  ],
+  "issued": "1997",
+  "container": "Physical Review E",
+  "url": "https://arxiv.org/abs/cond-mat/9802013"
+ }
+}

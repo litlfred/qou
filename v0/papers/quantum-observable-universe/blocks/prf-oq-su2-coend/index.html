@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:oq-su2-coend</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-oq-su2-coend",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:oq-su2-coend",
+  "kind": "proof",
+  "title": "Proof that $\\mathcal{O}_q(SU(2))$ is the coend of the fundamental representation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-coend",
+    "papers/quantum-observable-universe/blocks/prop-matrix-coefficient-coproducts"
+  ],
+  "text": "oq-su2-coend-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-coend/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:oq-su2-coend</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-oq-su2-coend</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:oq-su2-coend">en/quantum-observable-universe/#prf:oq-su2-coend</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">\mathcal{O}_q(SU(2))</code> is the coend of the fundamental representation.</strong> <em>The coproduct of the coend.</em> Let <code class="language-math math-inline">M</code> and <code class="language-math math-inline">N</code> be matrices over algebras <code class="language-math math-inline">B</code> and <code class="language-math math-inline">B'</code> that intertwine <code class="language-math math-inline">D</code>. The tensor power of the matrix <code class="language-math math-inline">P_{ij} = \sum_k M_{ik} \otimes N_{kj}</code> over <code class="language-math math-inline">B \otimes B'</code> factors as the tensor power of <code class="language-math math-inline">M</code> times that of <code class="language-math math-inline">N</code>, taken in separate tensor factors. So <code class="language-math math-inline">P</code> intertwines <code class="language-math math-inline">D</code> as well. Applied to two copies of the universal matrix <code class="language-math math-inline">u</code>, this says that <code class="language-math math-inline">u_{ij} \mapsto \sum_k u_{ik} \otimes u_{kj}</code> kills the relations, so it descends to <code class="language-math math-inline">\mathrm{Coend}(D)</code>. Coassociativity and the counit <code class="language-math math-inline">u_{ij} \mapsto \delta_{ij}</code> hold on the generators, so they hold on the whole algebra.</p>
+<p><em>The relations.</em> Let <code class="language-math math-inline">\omega = \bigl(\begin{smallmatrix} 0 &#x26; 1 \\ -q &#x26; 0 \end{smallmatrix}\bigr)</code>. The cup and the cap both have matrix <code class="language-math math-inline">\omega</code>. A <code class="language-math math-inline">2 \times 2</code> matrix <code class="language-math math-inline">M</code> over an algebra intertwines the cup exactly when <code class="language-math math-inline">M_{a0}M_{b1} - q\,M_{a1}M_{b0} = \omega_{ab}</code> for all <code class="language-math math-inline">a, b</code>, and it intertwines the cap exactly when <code class="language-math math-inline">M_{0a}M_{1b} - q\,M_{1a}M_{0b} = \omega_{ab}</code>. For <code class="language-math math-inline">M = \bigl(\begin{smallmatrix} \alpha &#x26; \beta \\ \gamma &#x26; \delta \end{smallmatrix}\bigr)</code> these eight equations read:</p>
+<ul>
+<li>cup, <code class="language-math math-inline">(a,b) = (0,0)</code> and <code class="language-math math-inline">(1,1)</code>: <code class="language-math math-inline">\alpha\beta = q\beta\alpha</code> and <code class="language-math math-inline">\gamma\delta = q\delta\gamma</code>;</li>
+<li>cap, <code class="language-math math-inline">(0,0)</code> and <code class="language-math math-inline">(1,1)</code>: <code class="language-math math-inline">\alpha\gamma = q\gamma\alpha</code> and <code class="language-math math-inline">\beta\delta = q\delta\beta</code>;</li>
+<li>cup, <code class="language-math math-inline">(0,1)</code>: <code class="language-math math-inline">\alpha\delta - q\beta\gamma = 1</code>;</li>
+<li>cap, <code class="language-math math-inline">(0,1)</code>: <code class="language-math math-inline">\alpha\delta - q\gamma\beta = 1</code>;</li>
+<li>cup, <code class="language-math math-inline">(1,0)</code>: <code class="language-math math-inline">\gamma\beta - q\delta\alpha = -q</code>;</li>
+<li>cap, <code class="language-math math-inline">(1,0)</code>: <code class="language-math math-inline">\beta\gamma - q\delta\alpha = -q</code>.</li>
+</ul>
+<p>The two equations for <code class="language-math math-inline">(0,1)</code> together say <code class="language-math math-inline">\alpha\delta - q\beta\gamma = 1</code> and <code class="language-math math-inline">\beta\gamma = \gamma\beta</code>. Given <code class="language-math math-inline">\beta\gamma = \gamma\beta</code>, the two equations for <code class="language-math math-inline">(1,0)</code> both say <code class="language-math math-inline">\delta\alpha - q^{-1}\beta\gamma = 1</code>. So the eight equations are equivalent to the seven defining relations of <code class="language-math math-inline">\mathcal{O}_q(SU(2))</code>.</p>
+<p><em>Part 1.</em> By the previous step, <code class="language-math math-inline">u \mapsto \bigl(\begin{smallmatrix} \alpha &#x26; \beta \\ \gamma &#x26; \delta \end{smallmatrix}\bigr)</code> respects the relations of the coend, and <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta) \mapsto (u_{00}, u_{01}, u_{10}, u_{11})</code> respects those of <code class="language-math math-inline">\mathcal{O}_q(SU(2))</code>. The two maps are inverse on generators, so they are inverse algebra isomorphisms.</p>
+<p><em>Part 2.</em> Both coproducts are matrix-coefficient coproducts for the generating matrix: the coend's by construction, and that of <code class="language-math math-inline">\mathcal{O}_q(SU(2))</code> by <a href="../../../../../en/quantum-observable-universe/#prop:matrix-coefficient-coproducts">part 1 of the matrix-coefficient coproducts</a>. Two algebra maps that agree on generators are equal.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/oq-su2-coend-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/oq-su2-coend-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:oq-su2-coend</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that $\mathcal{O}_q(SU(2))$ is the coend of the fundamental representation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-oq-su2-coend</li><li>papers/quantum-observable-universe/blocks/prop-matrix-coefficient-coproducts</li></ul></dd>
+<dt>text</dt><dd>oq-su2-coend-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

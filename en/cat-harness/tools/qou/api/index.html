@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/qou/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-487","label":"Operations (487)"},{"href":"#mcp-tools-0","label":"MCP tools (0)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/qou/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-492","label":"Operations (492)"},{"href":"#mcp-tools-0","label":"MCP tools (0)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -226,10 +226,10 @@
   <li><a href="../openapi.json"><code class="language-plaintext highlighter-rouge">openapi.json</code></a> — OpenAPI 3.1.0, one operation per Tool. Open it in Swagger UI or Redoc, or generate a client from it. The paths are the Tools’ call contracts, not HTTP endpoints: each operation’s <code class="language-plaintext highlighter-rouge">x-invoke</code> says how the Tool is really reached.</li>
   <li><a href="../mcp-tools.json"><code class="language-plaintext highlighter-rouge">mcp-tools.json</code></a> — the answer an MCP server gives to <code class="language-plaintext highlighter-rouge">tools/list</code>: each tool’s name, description and input schema, read from the registrar that serves it.</li>
 </ul>
-<h2 id="operations-487">
+<h2 id="operations-492">
   
   
-    <a href="#operations-487" class="anchor-heading" aria-labelledby="operations-487"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (487)
+    <a href="#operations-492" class="anchor-heading" aria-labelledby="operations-492"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (492)
   
   
 </h2>
@@ -256,6 +256,27 @@
     <tr>
       <td><a id="compute-qa-authors-note-coverage"></a><a href="../compute-qa-authors-note-coverage/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-authors-note-coverage</code></a></td>
       <td>compute-QA: Author-note Lean-coverage drift gate</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-cell-expansion"></a><a href="../compute-qa-cell-expansion/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-cell-expansion</code></a></td>
+      <td>compute-QA: Cell-term expansion complete and current (warn)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-cell-expansion-rerun"></a><a href="../compute-qa-cell-expansion-rerun/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-cell-expansion-rerun</code></a></td>
+      <td>compute-QA: Cell-term producers reproduce their outputs (advisory)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-external-formula-strangler"></a><a href="../compute-qa-external-formula-strangler/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-external-formula-strangler</code></a></td>
+      <td>compute-QA: External-formula, published-fit &amp; external-input strangler ratchet (F22-F30)</td>
       <td>—</td>
       <td>—</td>
       <td>shell</td>
@@ -298,6 +319,13 @@
     <tr>
       <td><a id="compute-qa-lp-dual-wired"></a><a href="../compute-qa-lp-dual-wired/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-lp-dual-wired</code></a></td>
       <td>compute-QA: Content-wired LP/SDP witnesses must report their duals</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-measured-literal"></a><a href="../compute-qa-measured-literal/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-measured-literal</code></a></td>
+      <td>compute-QA: Measured-literal value/data-flow audit (warn)</td>
       <td>—</td>
       <td>—</td>
       <td>shell</td>
@@ -361,6 +389,13 @@
     <tr>
       <td><a id="compute-qa-q0-anchor-flip"></a><a href="../compute-qa-q0-anchor-flip/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-q0-anchor-flip</code></a></td>
       <td>compute-QA: q0-anchor flip detector (strict)</td>
+      <td>—</td>
+      <td>—</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="compute-qa-q0-declared-producer"></a><a href="../compute-qa-q0-declared-producer/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/compute-qa-q0-declared-producer</code></a></td>
+      <td>compute-QA: Undeclared-q0-anchor producer ratchet (strict; qou-po7i)</td>
       <td>—</td>
       <td>—</td>
       <td>shell</td>

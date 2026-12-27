@@ -27,10 +27,6 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form",
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
-  "cites": [
-    "references/chlouveraki2016-hdr",
-    "references/wenzl1988c"
-  ],
   "tags": [
     "borromean",
     "categorical-observable",
@@ -89,23 +85,9 @@ addEventListener("DOMContentLoaded", () => {
   \;=\; (1 + q^{-2})(1 + q^{-2} + q^{-4})
   \;=\; \sum_{w \in \mathfrak{S}_3} (q^{-2})^{\ell(w)}
   \;=\; P_{\mathfrak{S}_3}(q^{-2}).</code></pre>
-<p>For <code class="language-math math-inline">w \in S_3</code> write <code class="language-math math-inline">\sigma_w</code> for its positive braid lift in <code class="language-math math-inline">H_3(q)</code>. The Schur elements <code class="language-math math-inline">c_\chi</code> are the constants in the decomposition <code class="language-math math-inline">\tau = \sum_\chi \chi / c_\chi</code> of the symmetrising trace <code class="language-math math-inline">\tau(\sigma_w) = \delta_{w,1}</code>. They are</p>
-<pre><code class="language-math math-display">  c_{\mathrm{triv}} = q^3\,[3]_q!, \qquad c_{\mathrm{sign}} = [3]_q!/q^3, \qquad c_{\mathrm{refl}} = [3]_q .</code></pre>
-<p>So <code class="language-math math-inline">F_{\mathrm{Bor}}(q) = |\mathrm{tr}_M(\beta_{\mathrm{Bor}}, q)| \cdot c_{\mathrm{sign}}(q)</code>. The same constant appears in <code class="language-math math-inline">x_-^2 = c_{\mathrm{sign}}\,x_-</code> for the unnormalised <code class="language-math math-inline">q</code>-antisymmetriser <code class="language-math math-inline">x_- = \sum_{w \in S_3} (-q)^{-\ell(w)}\,\sigma_w</code>. The relation <code class="language-math math-inline">x_-^2 = c_{\mathrm{sign}}\,x_-</code> is the standard quasi-idempotent identity for the sign block.</p>
-<p>The normaliser is asserted, not derived. Every normaliser <code class="language-math math-inline">q^k [3]_q!</code> equals <code class="language-math math-inline">|S_3| = 6</code> at <code class="language-math math-inline">q = 1</code>, so the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> does not fix <code class="language-math math-inline">k</code>. For <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">q^k [3]_q!</code> is the Schur element of a linear character only for <code class="language-math math-inline">k = 3</code> (trivial) or <code class="language-math math-inline">k = -3</code> (sign), and it is invariant under <code class="language-math math-inline">q \mapsto q^{-1}</code> only for <code class="language-math math-inline">k = 0</code>. The observable uses <code class="language-math math-inline">k = -3</code>. Two candidate algebraic routes do not produce it:</p>
-<ul>
-<li>Let <code class="language-math math-inline">z = q^3/(q^2+1)</code> be the Markov parameter, <code class="language-math math-inline">\mathrm{tr}_M(\sigma_i) = z</code>. The Jones–Markov normalisation of a writhe-zero three-strand closure is <code class="language-math math-inline">[2]_q^2</code>, since <code class="language-math math-inline">z \cdot \mathrm{tr}_M(\sigma_i^{-1}) = [2]_q^{-2}</code>.</li>
-<li>The braid word of the Borromean rings is <code class="language-math math-inline">V^3 = (\sigma_0 \sigma_1^{-1})^3</code>. It has writhe zero and is a pure braid, so every framing correction is <code class="language-math math-inline">1</code>.</li>
-</ul>
-<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the sign block weight is <code class="language-math math-inline">y_{(1^3)} = 0</code>, while this normaliser is that block's Schur element. That tension is open. The Markov weight of the trivial partition is <code class="language-math math-inline">y_{(3)} = (q^4+1)/(q^2+1)^2</code>, so <code class="language-math math-inline">q^3/[3]_q!</code> is not <code class="language-math math-inline">y_{(3)}</code>. Relabelling the root <code class="language-math math-inline">q \mapsto -q^{-1}</code> swaps the trivial and sign characters, and only in that relabelled frame is <code class="language-math math-inline">q^3/[3]_q!</code> attached to the trivial partition.</p>
-<p>A modified-trace reading of the factor <code class="language-math math-inline">q^{-3}</code>, as a derivative in an integral, bar-invariant coordinate, is recorded with its negative result in <a href="../../../../../en/quantum-observable-universe/#conj:proton-normaliser-kl-coordinate">the Kazhdan–Lusztig coordinate conjecture</a>; it does not derive the normaliser.</p>
-<p>Every coefficient of <code class="language-math math-inline">F_{\mathrm{Bor}}</code> in the variable <code class="language-math math-inline">h = q - q^{-1}</code> is an exact rational number:</p>
-<pre><code class="language-math math-display">  F_{\mathrm{Bor}}(h)
-  \;=\; 6 \;-\; 9h \;+\; \tfrac{19}{2}h^2 \;-\; \tfrac{57}{8}h^3
-        \;-\; \tfrac{1}{2}h^4 \;+\; \tfrac{649}{128}h^5 \;-\; 7h^6 \;+\; \cdots</code></pre>
-<p>The observable attaches two structural integers: <code class="language-math math-inline">2 = \dim V_{(2,1)}</code> (the dimension of the standard irreducible representation of <code class="language-math math-inline">\mathfrak{S}_3</code>) and <code class="language-math math-inline">12 = 2 \cdot 6 = \dim V_{(2,1)} \cdot |\mathfrak{S}_3|</code> (the classical limit <code class="language-math math-inline">P_{\mathfrak{S}_3}(1) = |\mathfrak{S}_3|</code> scaled by <code class="language-math math-inline">\dim V_{(2,1)}</code>). These integers carry no archimedean information and are available over any base ring.</p>
+<p>The normaliser is a Schur element and is asserted, not derived (<a href="../../../../../en/quantum-observable-universe/#rem:f-bor-borromean-observable-normaliser">the normaliser</a>).</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/f-bor-borromean-observable.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/f-bor-borromean-observable.md</a>.</p>
@@ -115,7 +97,6 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Borromean categorical observable</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-borromean-markov-trace-closed-form</li><li>papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/chlouveraki2016-hdr</li><li>references/wenzl1988c</li></ul></dd>
 <dt>tags</dt><dd><ul><li>borromean</li><li>categorical-observable</li><li>wedderburn</li><li>content-shift</li><li>schur-element</li><li>asserted-normaliser</li><li>lean-proved-building-blocks</li><li>h-expansion-rational</li></ul></dd>
 <dt>defines</dt><dd>f-bor-borromean-observable</dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.F_Bor</dd>

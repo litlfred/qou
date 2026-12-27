@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-h1-mod-two</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-h1-mod-two",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-h1-mod-two",
+  "kind": "proof",
+  "title": "Proof of the first cohomology of the Bring map over a ring with 2 = 0",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two"
+  ],
+  "text": "bring-h1-mod-two-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-h1-mod-two/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-h1-mod-two</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-h1-mod-two</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-h1-mod-two">en/quantum-observable-universe/#prf:bring-h1-mod-two</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the first cohomology of the Bring map over a ring with 2 = 0.</strong> The period map is built so that every step uses only the pairing of cochains with integer chains, and never divides. Three pairing facts replace the averaging arguments that need <code class="language-math math-inline">2</code>, <code class="language-math math-inline">4</code> and <code class="language-math math-inline">5</code> invertible; two explicit certificates then give injectivity and surjectivity, and equivariance is checked on two generators of <code class="language-math math-inline">S_5</code>.</p>
+<p><em>Three pairings that need no division.</em> Pair a cochain <code class="language-math math-inline">z</code> with an integer function <code class="language-math math-inline">r</code> on darts by <code class="language-math math-inline">\sum_g r(g)\,z(g)</code>.</p>
+<ul>
+<li>If <code class="language-math math-inline">r(g) + r(gA)</code> is even for every dart <code class="language-math math-inline">g</code>, where <code class="language-math math-inline">g \mapsto gA</code> reverses a dart, the pairing with every cochain is <code class="language-math math-inline">0</code>. To see this, sum over one chosen dart of each edge: <code class="language-math math-inline">z</code> changes sign on reversal and <code class="language-math math-inline">-1 = 1</code> in <code class="language-math math-inline">R</code>.</li>
+<li>A cycle, that is, an integer chain whose boundary at every vertex is even, pairs to <code class="language-math math-inline">0</code> with every coboundary <code class="language-math math-inline">\delta f</code>. To see this, sum over one chosen dart at each vertex.</li>
+<li>A function <code class="language-math math-inline">w</code> that depends only on the pentagon pairs to <code class="language-math math-inline">0</code> with every cocycle <code class="language-math math-inline">z</code>. Summing <code class="language-math math-inline">w(g)</code> times the face sum of <code class="language-math math-inline">z</code> at <code class="language-math math-inline">g</code> over all darts gives <code class="language-math math-inline">0</code>. Since <code class="language-math math-inline">w</code> is constant on each pentagon, this sum counts each product <code class="language-math math-inline">w(d)\,z(d)</code> five times, and <code class="language-math math-inline">5 = 1</code> in <code class="language-math math-inline">R</code>, so it equals <code class="language-math math-inline">\sum_d w(d)\,z(d)</code>. No division by <code class="language-math math-inline">5</code> is needed.</li>
+</ul>
+<p><em>The period map.</em> Each <code class="language-math math-inline">c_{a,j}</code> is a <code class="language-math math-inline">0/1</code> chain whose boundary at every vertex is even, which is a finite check. By the second pairing fact, coboundaries have zero periods. So the periods descend to an <code class="language-math math-inline">R</code>-linear map <code class="language-math math-inline">\Phi\colon H^1 \to R^{2\times 4}</code>.</p>
+<p><em>Injectivity.</em> Let <code class="language-math math-inline">z</code> be a cocycle with all periods <code class="language-math math-inline">0</code>. For each dart <code class="language-math math-inline">g</code> there is an explicit integer chain <code class="language-math math-inline">r_g</code> with <code class="language-math math-inline">r_g(d) + r_g(dA)</code> even for every <code class="language-math math-inline">d</code>. It is the indicator of <code class="language-math math-inline">g</code>, plus the difference of two tree paths that integrate <code class="language-math math-inline">z</code> from a base vertex to the two ends of <code class="language-math math-inline">g</code>, minus integer multiples of the eight cycles and of face functions. Pair <code class="language-math math-inline">r_g</code> with <code class="language-math math-inline">z</code>. By the first fact the pairing is <code class="language-math math-inline">0</code>. The cycle terms contribute periods of <code class="language-math math-inline">z</code>, which are <code class="language-math math-inline">0</code>, and the face terms contribute <code class="language-math math-inline">0</code> by the third fact. What remains says <code class="language-math math-inline">z(g) = (\delta f)(g)</code>, where <code class="language-math math-inline">f</code> is the integral of <code class="language-math math-inline">z</code> along the tree. Hence <code class="language-math math-inline">z = \delta f</code> is a coboundary. That each <code class="language-math math-inline">r_g</code> has the parity property is a finite check over all <code class="language-math math-inline">120 \times 120</code> pairs.</p>
+<p><em>Surjectivity.</em> There are eight explicit cocycles <code class="language-math math-inline">\zeta_{b,k}</code>, each a cochain with face sums <code class="language-math math-inline">0</code>, whose period matrix <code class="language-math math-inline">\langle \zeta_{b,k}, c_{a,j}\rangle</code> is the identity. So <code class="language-math math-inline">v \mapsto \sum v_{b,k}[\zeta_{b,k}]</code> is a right inverse of <code class="language-math math-inline">\Phi</code>. With injectivity, <code class="language-math math-inline">\Phi</code> is an isomorphism.</p>
+<p><em>Equivariance.</em> <code class="language-math math-inline">S_5</code> is generated by two elements <code class="language-math math-inline">S</code> and <code class="language-math math-inline">A</code>: the rotation at a vertex and the reversal of a dart. For each generator and each cycle, the translate of <code class="language-math math-inline">c_{a,j}</code> equals the combination of cycles given by the corresponding row of <code class="language-math math-inline">\mathrm{std}</code>, up to a chain whose values on <code class="language-math math-inline">d</code> and <code class="language-math math-inline">dA</code> have even sum, plus a face function. This is a finite check. By the first and third pairing facts the periods transform by <code class="language-math math-inline">\mathrm{std}</code> on each row. Both sides are actions of <code class="language-math math-inline">S_5</code>, so agreement on <code class="language-math math-inline">S</code> and <code class="language-math math-inline">A</code> gives agreement for every <code class="language-math math-inline">\sigma</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-h1-mod-two-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-h1-mod-two-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-h1-mod-two</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the first cohomology of the Bring map over a ring with 2 = 0</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-h1-mod-two</dd>
+<dt>text</dt><dd>bring-h1-mod-two-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

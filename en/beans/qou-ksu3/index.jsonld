@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ksu3",
+  "dcterms:title": "Prove Suslin's theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-26T00:00:00Z",
+  "dcterms:modified": "2026-12-26T00:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c6tz/",
+    "dcterms:identifier": "qou-c6tz",
+    "dcterms:title": "Formalise the Bloch group, K_3^ind(F), the Borel regulator and the Goncharov period filtration so the depth-correspondence conjectures can be stated in Lean"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ksu3--prove-suslins-theorem-on-k-3-ind-and-the-bloch-group.md"
+  },
+  "dcterms:description": "Split off from qou-c6tz. The objects are in Lean: `KTheory.RationalKInd R 3`, `KTheory.levelToInd R 3 2`\n(`MathlibExt/RationalKIndecomposable.lean`), `BlochGroup₂ R` and\n`MathlibExt.PlaneConfiguration.blochMap : H_3(GL_2(R); ℤ) → P(R)` with values in the Bloch group\n(`MathlibExt/PlaneConfiguration.lean`). Suslin (1991) is cited by `conj:depth-2-identification-bloch-suslin`.\n\n## Done when\nThere is a `ℚ`-linear equivalence `RationalKInd R 3 ≃ ℚ ⊗ BlochGroup₂ R` that takes `levelToInd R 3 2 x` to the\nimage of `blochMap x`, for commutative rings with general position (infinite residue fields, finitely many maximal\nideals), with standard axioms only. The four steps, all over `ℚ`:\n\n1. `blochMap` is surjective onto `B(R) ⊗ ℚ`.\n2. The kernel of `blochMap` is the image of `H_3` of the diagonal torus of `GL_2(R)`. Use alternating chains: with\n   ordered chains there is an extra term `Λ²Rˣ` from pairs of points, which only a higher differential kills.\n3. `blochMap` extends to `H_3(GL_N(R))` for all `N`, additively for the block sum and zero on `GL_1(R)`\n   (Goncharov's formula on affine flags is a candidate).\n4. `H_3(GL_2(R))` and the decomposable classes span `H_3(GL(R))` (Nesterenko-Suslin: configurations of vectors in\n   general position in `R^3`).\n\n## 2026-12-26 — a proof plan with one spectral sequence for all N (not yet checked in Lean)\nHomology is rational. `A = Rˣ`, `G_N = GL_N(R)`, `T` the diagonal torus of `G_2`. For each `N` let `C_k` be the\nalternating chains on `k` lines of `R^N` in general position (lists of vectors, modulo rescaling of a vector and modulo\n`sign`), and `Z_k` the cycles. `C_* → ℚ` is exact by general position.\n\n**Vanishing.** `H_q(G_N; C_k) = 0` for all `q` if `k = N + 1` (the stabiliser is central and a transposition acts as `-1`),\nand for `q < k - 1` if `k ≤ N` (a class of `A^k × G_{N-k}` of degree `q` is a sum of classes with two trivial\ncoordinates in `A^k`, and their transposition acts as `-1`). The homology of a parabolic is that of its Levi part.\n\n**N = 2** (steps 1 and 2). `C_3` is acyclic, so `H_1(Z_2) = H_0(Z_3) = P(R)`. The map `H_1(C_2) → H_1(C_1)` and the map\n`H_2(C_2) = H_2(T)^{-σ} → H_2(C_1) = H_2(T)` are injective. So `H_3(G_2) / H_3(T) = ker(λ : P(R) → H_2(T)_σ)`, and `λ`\ntakes values in one copy of `Λ²A`. `λ` is natural in `R`, and `[x]` comes from `ℤ[x, 1/x, 1/(1-x)]`, whose units have rank\ntwo, spanned by `x` and `1 - x`. So `λ[x] = c · x ∧ (1 - x)`, and `B(R) ⊆ ker λ` whatever `c` is. With\n`PlaneConfiguration.blochMap_mem` this gives `H_3(G_2) / H_3(T) = B(R)`.\n\n**N ≥ 3, surjectivity** (step 4). By the vanishing, `H_3(G_N)` is the image of `H_3(G_1 × G_{N-1})`, which is\ndecomposable plus `H_3(G_{N-1})`.\n\n**N ≥ 3, injectivity** (step 3). Define `F_N : H_3(G_N) → B(R)` by `F_{N-1} ∘ pr₂` on `H_3(G_1 × G_{N-1}) = H_3(C_1)`. It is\nwell defined if it is zero on `H_3(Z_1)`. By the vanishing only `C_2` and `C_3` contribute (`H_2(C_3) → H_2(C_2)` is\ninjective; on `H_3(C_2)` the two faces cancel), and for `N = 3` also five lines in `R^3`: there the value is the\nalternating sum of the cross-ratios of four of the lines projected from the fifth, which is zero by the dual\nfive-term relation.\n\n## 2026-12-26, 23:05Z, claimed\nClaimed by the thread \"Prove Bloch group and Borel regulator results\", assigned by \"Drain the milestone backlogs\".\nhttps://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD\nSlices, one PR each: (a) alternating chains on lines and the vanishing of their homology; (b) N = 2, the kernel and\nimage of the Bloch map; (c) surjectivity from GL_2; (d) the extension to GL_N and the theorem."
+}

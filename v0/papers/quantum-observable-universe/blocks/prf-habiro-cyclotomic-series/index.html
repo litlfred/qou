@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:habiro-cyclotomic-series</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-habiro-cyclotomic-series",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:habiro-cyclotomic-series",
+  "kind": "proof",
+  "title": "Proof: cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "text": "habiro-cyclotomic-series-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-habiro-cyclotomic-series/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:habiro-cyclotomic-series</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-cyclotomic-series</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-cyclotomic-series">en/quantum-observable-universe/#prf:habiro-cyclotomic-series</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials.</strong> Everything rests on one divisibility: <code class="language-math math-inline">(q;q)_N</code> divides <code class="language-math math-inline">(q;q)_n</code> whenever <code class="language-math math-inline">N \le n</code>, because the second product contains all the factors of the first. So <code class="language-math math-inline">(q;q)_n</code> is <code class="language-math math-inline">0</code> at every level <code class="language-math math-inline">N \le n</code>, and an infinite sum of multiples of <code class="language-math math-inline">(q;q)_n</code> has only finitely many nonzero terms at each level. No limit or convergence is involved; the completion is an inverse limit of rings.</p>
+<p>The compatible threads form a subring of the product <code class="language-math math-inline">\prod_N R[q]/((q;q)_N)</code>, because each reduction map from level <code class="language-math math-inline">M</code> to level <code class="language-math math-inline">N</code> is a ring homomorphism; so sums, products and negatives of compatible threads are compatible.</p>
+<p><em>Part 1.</em> The polynomial <code class="language-math math-inline">(q;q)_N</code> has constant term <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">(q;q)_N - 1 = q\, g_N</code> for a polynomial <code class="language-math math-inline">g_N</code>. Then <code class="language-math math-inline">q \cdot (-g_N) = 1 - (q;q)_N</code>, which is <code class="language-math math-inline">1</code> modulo <code class="language-math math-inline">(q;q)_N</code>: the class of <code class="language-math math-inline">-g_N</code> is an inverse of <code class="language-math math-inline">q</code> at level <code class="language-math math-inline">N</code>. These level inverses form a thread. For <code class="language-math math-inline">N \le M</code>, the reduction of the level-<code class="language-math math-inline">M</code> inverse to level <code class="language-math math-inline">N</code> is again an inverse of <code class="language-math math-inline">q</code> there, and inverses in a commutative ring are unique, so it equals the level-<code class="language-math math-inline">N</code> inverse. The resulting thread is the inverse of <code class="language-math math-inline">q</code>.</p>
+<p><em>Part 2.</em> Define the level-<code class="language-math math-inline">N</code> component as <code class="language-math math-inline">s_N = \sum_{n&#x3C;N} (a_n)_N (q;q)_n</code>. For <code class="language-math math-inline">N \le M</code>, reducing <code class="language-math math-inline">s_M</code> to level <code class="language-math math-inline">N</code> turns each <code class="language-math math-inline">(a_n)_M</code> into <code class="language-math math-inline">(a_n)_N</code>, by compatibility of the thread <code class="language-math math-inline">a_n</code>, and kills the terms with <code class="language-math math-inline">N \le n &#x3C; M</code>, since <code class="language-math math-inline">(q;q)_n \equiv 0</code> modulo <code class="language-math math-inline">(q;q)_N</code>. What remains is <code class="language-math math-inline">s_N</code>, so <code class="language-math math-inline">(s_N)</code> is a thread. The same argument applied to the finite sum <code class="language-math math-inline">\sum_{n&#x3C;M} a_n (q;q)_n</code> shows that its level-<code class="language-math math-inline">N</code> component is <code class="language-math math-inline">s_N</code> for every <code class="language-math math-inline">M \ge N</code>.</p>
+<p><em>Part 3.</em> The polynomial <code class="language-math math-inline">\Phi_N</code> divides <code class="language-math math-inline">q^N - 1</code>, and <code class="language-math math-inline">1 - q^N</code> is the last factor of <code class="language-math math-inline">(q;q)_N</code>; hence <code class="language-math math-inline">\Phi_N</code> divides <code class="language-math math-inline">(q;q)_N</code>. Substitution <code class="language-math math-inline">p \mapsto p(\zeta)</code> is a ring homomorphism <code class="language-math math-inline">R[q] \to S</code>, and it kills <code class="language-math math-inline">(q;q)_N</code> because it kills <code class="language-math math-inline">\Phi_N</code>. So it factors through <code class="language-math math-inline">R[q]/((q;q)_N)</code>, and composing with the projection of a thread to its level-<code class="language-math math-inline">N</code> component gives a ring homomorphism <code class="language-math math-inline">\mathrm{ev}_\zeta</code>. On a polynomial <code class="language-math math-inline">p</code> the level-<code class="language-math math-inline">N</code> component is the class of <code class="language-math math-inline">p</code>, so <code class="language-math math-inline">\mathrm{ev}_\zeta(p) = p(\zeta)</code>.</p>
+<p>For a cyclotomic series, part 2 with <code class="language-math math-inline">M = N</code> says that its level-<code class="language-math math-inline">N</code> component equals that of the finite sum <code class="language-math math-inline">\sum_{n&#x3C;N} a_n (q;q)_n</code>. Since <code class="language-math math-inline">\mathrm{ev}_\zeta</code> is a ring homomorphism and sends the polynomial <code class="language-math math-inline">(q;q)_n</code> to <code class="language-math math-inline">(\zeta;\zeta)_n</code>, the value is <code class="language-math math-inline">\sum_{n&#x3C;N} \mathrm{ev}_\zeta(a_n)(\zeta;\zeta)_n</code>. To cut at <code class="language-math math-inline">M \ge N</code> instead, note that <code class="language-math math-inline">\Phi_N(\zeta) = 0</code> and <code class="language-math math-inline">\Phi_N \mid q^N - 1</code> give <code class="language-math math-inline">\zeta^N = 1</code>. For <code class="language-math math-inline">n \ge N</code> the product <code class="language-math math-inline">(\zeta;\zeta)_n</code> contains the factor <code class="language-math math-inline">1 - \zeta^N = 0</code>, so the added terms are <code class="language-math math-inline">0</code>.</p>
+<p><em>Part 4.</em> For <code class="language-math math-inline">F</code> all coefficients are <code class="language-math math-inline">1</code>, and part 3 gives the first formula. For <code class="language-math math-inline">q^{-1}</code>: applying <code class="language-math math-inline">\mathrm{ev}_\zeta</code> to <code class="language-math math-inline">q \cdot q^{-1} = 1</code> gives <code class="language-math math-inline">\zeta \cdot \mathrm{ev}_\zeta(q^{-1}) = 1</code>, and <code class="language-math math-inline">\zeta \cdot \zeta^{N-1} = \zeta^N = 1</code> as well, so both are inverses of <code class="language-math math-inline">\zeta</code> and are equal. For <code class="language-math math-inline">E</code> the coefficient <code class="language-math math-inline">a_n = (q^{-1};q^{-1})_n</code> is a product of elements <code class="language-math math-inline">1 - q^{-k}</code>, so <code class="language-math math-inline">\mathrm{ev}_\zeta(a_n) = (\zeta^{N-1};\zeta^{N-1})_n</code>, and part 3 gives the third formula. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-cyclotomic-series-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-cyclotomic-series-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:habiro-cyclotomic-series</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: cyclotomic series in the Habiro completion and their values at roots of cyclotomic polynomials</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series</li><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li></ul></dd>
+<dt>text</dt><dd>habiro-cyclotomic-series-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

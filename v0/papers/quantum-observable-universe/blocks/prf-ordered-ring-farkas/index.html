@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:ordered-ring-farkas</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ordered-ring-farkas",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ordered-ring-farkas",
+  "kind": "proof",
+  "title": "Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas"
+  ],
+  "text": "ordered-ring-farkas-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-ordered-ring-farkas/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:ordered-ring-farkas</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-ordered-ring-farkas</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:ordered-ring-farkas">en/quantum-observable-universe/#prf:ordered-ring-farkas</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring.</strong> <em>Part 1</em> is proved by induction on <code class="language-math math-inline">n</code>, following Bartl <span class="cite" data-keys="bartl2012">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bartl2012/">Bartl 2012</a>]</span>. The idea is that a constraint which is not needed can be dropped, and a constraint which is needed can be removed by projecting onto its hyperplane.</p>
+<p>For <code class="language-math math-inline">n = 0</code> the hypothesis says <code class="language-math math-inline">b \cdot x \ge 0</code> for every <code class="language-math math-inline">x</code>. Taking <code class="language-math math-inline">x = -b</code> gives <code class="language-math math-inline">-\sum_k b_k^2 \ge 0</code>. In an ordered ring a sum of squares is <code class="language-math math-inline">0</code> only when each square is, and <code class="language-math math-inline">b_k^2 = 0</code> forces <code class="language-math math-inline">b_k = 0</code> because an ordered ring has no zero divisors. So <code class="language-math math-inline">b = 0</code>, and <code class="language-math math-inline">c = 1</code> with the empty combination works.</p>
+<p>For the step from <code class="language-math math-inline">n</code> to <code class="language-math math-inline">n + 1</code>, there are two cases. If the first <code class="language-math math-inline">n</code> constraints already imply <code class="language-math math-inline">b \cdot x \ge 0</code>, the induction hypothesis gives <code class="language-math math-inline">c > 0</code> and <code class="language-math math-inline">u_1, \ldots, u_n \ge 0</code> with <code class="language-math math-inline">c\,b = \sum_{i \le n} u_i a_i</code>, and <code class="language-math math-inline">u_{n+1} = 0</code> finishes. Otherwise some <code class="language-math math-inline">x_0</code> has <code class="language-math math-inline">a_i \cdot x_0 \ge 0</code> for <code class="language-math math-inline">i \le n</code> and <code class="language-math math-inline">b \cdot x_0 &#x3C; 0</code>. Then <code class="language-math math-inline">\alpha := a_{n+1} \cdot x_0 &#x3C; 0</code>: if it were <code class="language-math math-inline">\ge 0</code>, the hypothesis would give <code class="language-math math-inline">b \cdot x_0 \ge 0</code>.</p>
+<p>Project along <code class="language-math math-inline">x_0</code>. For <code class="language-math math-inline">x \in R^\iota</code> put <code class="language-math math-inline">y = -\alpha\, x + (a_{n+1} \cdot x)\, x_0</code>. Then <code class="language-math math-inline">a_{n+1} \cdot y = -\alpha\,(a_{n+1} \cdot x) + (a_{n+1} \cdot x)\,\alpha = 0</code>, so <code class="language-math math-inline">y</code> lies on the hyperplane of the last constraint, and for every vector <code class="language-math math-inline">v</code></p>
+<pre><code class="language-math math-display">  v \cdot y = v' \cdot x, \qquad v' := -\alpha\, v + (v \cdot x_0)\, a_{n+1} .</code></pre>
+<p>Now suppose <code class="language-math math-inline">a_i' \cdot x \ge 0</code> for <code class="language-math math-inline">i \le n</code>. Then <code class="language-math math-inline">a_i \cdot y \ge 0</code> for <code class="language-math math-inline">i \le n</code> and <code class="language-math math-inline">a_{n+1} \cdot y = 0</code>, so the hypothesis gives <code class="language-math math-inline">b \cdot y \ge 0</code>, that is <code class="language-math math-inline">b' \cdot x \ge 0</code>. The <code class="language-math math-inline">n</code> vectors <code class="language-math math-inline">a_i'</code> and the vector <code class="language-math math-inline">b'</code> therefore satisfy the hypothesis of the lemma, and induction gives <code class="language-math math-inline">c > 0</code> and <code class="language-math math-inline">u_i \ge 0</code> with <code class="language-math math-inline">c\, b' = \sum_{i \le n} u_i\, a_i'</code>. Expanding the primes and moving the multiples of <code class="language-math math-inline">a_{n+1}</code> to one side,</p>
+<pre><code class="language-math math-display">  c\,(-\alpha)\; b = \sum_{i \le n} u_i\,(-\alpha)\; a_i + \Bigl( \sum_{i \le n} u_i\,(a_i \cdot x_0) - c\,(b \cdot x_0) \Bigr)\, a_{n+1} .</code></pre>
+<p>Here <code class="language-math math-inline">c\,(-\alpha) > 0</code>, each <code class="language-math math-inline">u_i(-\alpha) \ge 0</code>, and the last coefficient is <code class="language-math math-inline">\ge 0</code> because <code class="language-math math-inline">u_i \ge 0</code>, <code class="language-math math-inline">a_i \cdot x_0 \ge 0</code> and <code class="language-math math-inline">b \cdot x_0 &#x3C; 0</code>. This is the required certificate for <code class="language-math math-inline">n + 1</code> constraints. A family indexed by a finite set <code class="language-math math-inline">\kappa</code> is reduced to this case by numbering <code class="language-math math-inline">\kappa</code>.</p>
+<p><em>Part 2.</em> Fix <code class="language-math math-inline">j_0 \in J</code>. First find <code class="language-math math-inline">x</code> with <code class="language-math math-inline">p_{j_0} \cdot x > 0</code>, <code class="language-math math-inline">p_j \cdot x \ge 0</code> for all <code class="language-math math-inline">j</code> and <code class="language-math math-inline">h_v \cdot x = 0</code> for all <code class="language-math math-inline">v</code>. If there were none, every <code class="language-math math-inline">x</code> with <code class="language-math math-inline">p_j \cdot x \ge 0</code>, <code class="language-math math-inline">h_v \cdot x \ge 0</code> and <code class="language-math math-inline">-h_v \cdot x \ge 0</code> would have <code class="language-math math-inline">-p_{j_0} \cdot x \ge 0</code>. Part 1, applied to the family <code class="language-math math-inline">(p_j)</code>, <code class="language-math math-inline">(h_v)</code>, <code class="language-math math-inline">(-h_v)</code> and the vector <code class="language-math math-inline">-p_{j_0}</code>, gives <code class="language-math math-inline">c > 0</code> and non-negative coefficients with</p>
+<pre><code class="language-math math-display">  -c\, p_{j_0} = \sum_j u_j\, p_j + \sum_v (u_v^+ - u_v^-)\, h_v ,</code></pre>
+<p>that is <code class="language-math math-inline">\sum_j u_j'\, p_j = \sum_v (u_v^- - u_v^+)\, h_v</code> with <code class="language-math math-inline">u_j' = u_j</code> for <code class="language-math math-inline">j \ne j_0</code> and <code class="language-math math-inline">u_{j_0}' = u_{j_0} + c > 0</code>. All <code class="language-math math-inline">u_j' \ge 0</code> and one is nonzero, against the hypothesis. So such an <code class="language-math math-inline">x_{j_0}</code> exists for each <code class="language-math math-inline">j_0</code>. Their sum <code class="language-math math-inline">x = \sum_{j_0} x_{j_0}</code> has <code class="language-math math-inline">h_v \cdot x = 0</code>, and <code class="language-math math-inline">p_j \cdot x \ge p_j \cdot x_j > 0</code> for every <code class="language-math math-inline">j</code>, since the other summands contribute non-negative amounts.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/ordered-ring-farkas-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/ordered-ring-farkas-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:ordered-ring-farkas</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: Farkas' lemma and Motzkin's transposition over an ordered commutative ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas</dd>
+<dt>text</dt><dd>ordered-ring-farkas-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

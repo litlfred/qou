@@ -123,7 +123,7 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>The principled pipeline computes <code class="language-math math-inline">\mathrm{Vol}_{\mathrm{hyp}}</code> from the <code class="language-math math-inline">\sigma</code>-braid word at <code class="language-math math-inline">\geq 50</code> decimal digits via SnapPy's <code>Link(braid_closure=...).exterior.high_precision</code> and <code>mpmath.workdps(50)</code>. The Wenzl bridge supplies symbolic-in-<code class="language-math math-inline">q</code> Markov-trace coefficients <code class="language-math math-inline">y_\lambda</code>.</p>
-<p>For atoms <code class="language-math math-inline">A \geq 5</code>, the combinatorics of <code class="language-math math-inline">\mathcal{H}_{3A}</code> explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace <code class="language-math math-inline">\mathrm{tr}_M \in \mathbb{Q}(q)</code> itself, a ring element. Its comparison reading <code class="language-math math-inline">B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|</code>, with <code class="language-math math-inline">\varphi</code> evaluation at the aether parameter, is shown alongside the rigorous Q-CLT finite-sum approximation <code class="language-math math-inline">B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|</code>.</p>
+<p>For atoms <code class="language-math math-inline">A \geq 5</code>, the combinatorics of <code class="language-math math-inline">\mathcal{H}_{3A}</code> explode and SnapPea limits fail. This is sidestepped by computing the exact symbolic trace restricted to active block-partitions. The model quantity is the trace <code class="language-math math-inline">\mathrm{tr}_M \in \mathbb{Q}(q)</code> itself, a ring element. Its comparison reading <code class="language-math math-inline">B_{sym} = -\alpha \ln |\varphi(\mathrm{tr}_M)|</code>, with <code class="language-math math-inline">\varphi</code> evaluation at the aether deformation parameter, is shown alongside the rigorous Q-CLT finite-sum approximation <code class="language-math math-inline">B_{qCLT} = -\alpha \sum \ln |\hat{V}_i|</code>.</p>
 <p><strong>Notation legend (auto-included)</strong></p>
 <table>
 <thead>
@@ -206,11 +206,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Braid-closure visualisations (gallery before table)</strong></p>
 <p>The following closures appear in the atlas, providing the braid word and its closed knot/link form.</p>
 <p><strong><code class="language-math math-inline">\widehat{\sigma_1^3}</code> in <code class="language-math math-inline">B_2</code> — the trefoil <code class="language-math math-inline">3_1 = T_{2, 3}</code></strong></p>
-<p>Word: <code class="language-math math-inline">\sigma_1^3</code>. Closure: the <strong>trefoil knot</strong> (<code class="language-math math-inline">T_{2, 3}</code>, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron (<code class="language-math math-inline">e^-</code>; the three-strand electron braid is <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, below), and as the nucleon binding factor in <code class="language-math math-inline">H_3</code>. Hyperbolic volume: <code class="language-math math-inline">0</code> (torus knot).</p>
+<p>Word: <code class="language-math math-inline">\sigma_1^3</code>. Closure: the <strong>trefoil knot</strong> (<code class="language-math math-inline">T_{2, 3}</code>, right-handed since <code class="language-math math-inline">\sigma_1</code> is a positive crossing; the simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron (<code class="language-math math-inline">e^-</code>; the three-strand electron braid is <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, below), and as the nucleon binding factor in <code class="language-math math-inline">H_3</code>. Hyperbolic volume: <code class="language-math math-inline">0</code> (torus knot).</p>
 <p><strong><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^3}</code> in <code class="language-math math-inline">B_3</code> — Borromean rings <code class="language-math math-inline">\mathcal{B}_3</code></strong></p>
 <p>Word: <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^3</code>. Closure: three pairwise-unlinked circles that are jointly linked. Hyperbolic volume: <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8 G \approx 7.328</code>. Used for: the <strong>proton</strong> <code class="language-math math-inline">B_3(\mathrm{uud})</code> and <strong>neutron</strong> <code class="language-math math-inline">B_3(\mathrm{udd})</code>, where flavor labels colour the crossings.</p>
 <p><strong><code class="language-math math-inline">\widehat{(\sigma_1 \sigma_2^{-1})^2}</code> in <code class="language-math math-inline">B_3</code> — figure-eight <code class="language-math math-inline">4_1</code></strong></p>
-<p>Word: <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^2</code>. Closure: the amphichiral <strong>figure-eight knot</strong>. Hyperbolic volume: <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2.02988</code> (smallest hyperbolic volume). Used for: the <strong>Higgs field</strong> (mass mechanism).</p>
+<p>Word: <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^2</code>. Closure: the amphichiral <strong>figure-eight knot</strong>. Hyperbolic volume: <code class="language-math math-inline">\mathrm{Vol}(4_1) = 2.02988</code> (smallest hyperbolic volume). Used for: the <strong>Higgs mass mechanism</strong>.</p>
 <p><strong><code class="language-math math-inline">\widehat{\sigma_1^2}</code> in <code class="language-math math-inline">B_2</code> — Hopf link <code class="language-math math-inline">L_H</code></strong></p>
 <p>Word: <code class="language-math math-inline">\sigma_1^2</code>. Closure: two circles linked once. Hyperbolic volume: <code class="language-math math-inline">0</code> (torus link). Used for: the <strong>gluon</strong> (lowest force carrier) and the binding link in deuteron <code class="language-math math-inline">D = [\mathfrak{p}, \mathfrak{n}]_{L_H}</code>.</p>
 <p><strong><code class="language-math math-inline">\widehat{\mathbf{1}_{B_4}}</code> — photon (<code class="language-math math-inline">\gamma</code>)</strong></p>
@@ -347,7 +347,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td align="right">Prediction</td>
-<td><code class="language-math math-inline">m_e = 0.51099895</code> MeV (calibration anchor; CODATA exact).</td>
+<td><code class="language-math math-inline">m_e =</code> 0.51099895069 MeV (calibration anchor; CODATA 2022).</td>
 </tr>
 </tbody>
 </table>
@@ -366,7 +366,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td align="right">Prediction</td>
-<td>Ratio <code class="language-math math-inline">m_\mathfrak{p}/m_e</code>; rendered against the <code class="language-math math-inline">m_e</code> scale, <code class="language-math math-inline">m_\mathfrak{p} = 938.27208816</code> MeV (CODATA exact), model derives via <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8 G</code> at <code class="language-math math-inline">q_0</code>. The MeV figure is a rendering of the ratio, not an absolute-mass claim.</td>
+<td>Ratio <code class="language-math math-inline">m_\mathfrak{p}/m_e</code>; rendered against the <code class="language-math math-inline">m_e</code> scale, <code class="language-math math-inline">m_\mathfrak{p} =</code> 938.27208943 MeV (CODATA 2022), model derives via <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) = 8 G</code> at <code class="language-math math-inline">q_0</code>. The MeV figure is a rendering of the ratio, not an absolute-mass claim.</td>
 </tr>
 </tbody>
 </table>
@@ -385,7 +385,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td align="right">Prediction</td>
-<td>Ratio <code class="language-math math-inline">m_\mathfrak{n}/m_e</code>; rendered against the <code class="language-math math-inline">m_e</code> scale, <code class="language-math math-inline">m_\mathfrak{n} = 939.56542052</code> MeV. The predictive content is the mass splitting <code class="language-math math-inline">m_\mathfrak{n} - m_\mathfrak{p}</code> (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim.</td>
+<td>Ratio <code class="language-math math-inline">m_\mathfrak{n}/m_e</code>; rendered against the <code class="language-math math-inline">m_e</code> scale, <code class="language-math math-inline">m_\mathfrak{n} =</code> 939.56542194 MeV (CODATA 2022). The predictive content is the mass splitting <code class="language-math math-inline">m_\mathfrak{n} - m_\mathfrak{p}</code> (derived from flavor-flip cost, open); the absolute MeV figure is a rendering of the ratio, not an absolute-mass claim.</td>
 </tr>
 </tbody>
 </table>

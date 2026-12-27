@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:harmonic-modes-flat-twist</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-harmonic-modes-flat-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:harmonic-modes-flat-twist",
+  "kind": "proposition",
+  "title": "A flat twist cannot remove the undamped modes on a surface of negative Euler characteristic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation",
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-harmonic-modes-flat-twist"
+  ],
+  "tags": [
+    "harmonic-forms",
+    "euler-characteristic",
+    "flat-connection",
+    "brings-surface"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos",
+  "text": "harmonic-modes-flat-twist.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-harmonic-modes-flat-twist/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:harmonic-modes-flat-twist</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-harmonic-modes-flat-twist</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:harmonic-modes-flat-twist">en/quantum-observable-universe/#prop:harmonic-modes-flat-twist</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.12.38</span> <strong>A flat twist cannot remove the undamped modes on a surface of negative Euler characteristic.</strong> <em>Let <code class="language-math math-inline">K</code> be a field and <code class="language-math math-inline">C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2</code> linear maps of finite-dimensional spaces. Then</em></p>
+<pre><code class="language-math math-display">  \dim\ker d_1 - \dim\operatorname{im}d_0 \;\ge\; \dim C^1 - \dim C^0 - \dim C^2 .</code></pre>
+<p><em>If <code class="language-math math-inline">\dim C^0 = 30r</code>, <code class="language-math math-inline">\dim C^1 = 60r</code> and <code class="language-math math-inline">\dim C^2 = 24r</code> with <code class="language-math math-inline">r \ge 1</code>, the left side is at least <code class="language-math math-inline">6r</code>.</em></p>
+<p>The numbers <code class="language-math math-inline">30</code>, <code class="language-math math-inline">60</code> and <code class="language-math math-inline">24</code> count the vertices, edges and faces of the <code class="language-math math-inline">\{5,4\}</code> map on <a href="../../../../../en/quantum-observable-universe/#def:brings-surface">Bring's surface</a>. A flat connection of rank <code class="language-math math-inline">r</code> on that map gives such maps with <code class="language-math math-inline">d_1d_0 = 0</code>, and then the left side is <code class="language-math math-inline">\dim H^1</code>. So <code class="language-math math-inline">\dim H^1 \ge 6r</code> for every flat twist, abelian or not. Over an ordered field with the twist orthogonal, <code class="language-math math-inline">H^1</code> is represented by harmonic velocities, on which the twisted form <code class="language-math math-inline">\nu(d_0d_0^{\mathsf T} + d_1^{\mathsf T}d_1)v</code> of the viscous term of <a href="../../../../../en/quantum-observable-universe/#prop:discrete-energy-circulation">the discrete Navier–Stokes equation</a> vanishes. So viscosity leaves some modes undamped whatever orthogonal flat twist is chosen. The bound comes from the Euler characteristic <code class="language-math math-inline">-6</code> alone.</p>
+<p>A connection with curvature does not satisfy <code class="language-math math-inline">d_1d_0 = 0</code>, and nothing is said about that case.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/harmonic-modes-flat-twist.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/harmonic-modes-flat-twist.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:harmonic-modes-flat-twist</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A flat twist cannot remove the undamped modes on a surface of negative Euler characteristic</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-discrete-energy-circulation</li><li>papers/quantum-observable-universe/blocks/def-brings-surface</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-harmonic-modes-flat-twist</dd>
+<dt>tags</dt><dd><ul><li>harmonic-forms</li><li>euler-characteristic</li><li>flat-connection</li><li>brings-surface</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos</dd>
+<dt>text</dt><dd>harmonic-modes-flat-twist.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

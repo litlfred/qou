@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2512.16980v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2512.16980v1#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "arxiv-2512.16980v1#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The anomalous magnetic moment of the muon: status and perspectives",
+  "reference": "hertzog2026",
+  "authors": [
+   "David W. Hertzog",
+   "Martin Hoferichter"
+  ],
+  "issued": "2026",
+  "container": "Annual Review of Nuclear and Particle Science",
+  "url": "https://arxiv.org/abs/2512.16980"
+ }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gluon-candidate-trace-order</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gluon-candidate-trace-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gluon-candidate-trace-order",
+  "kind": "proposition",
+  "title": "Crossing number and trace size choose different gluon words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-gluon-stabiliser-ledger"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluon-candidate-trace-order"
+  ],
+  "tags": [
+    "gluon",
+    "markov-trace",
+    "operator-selection",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.gluon_candidates_strict_trace_ordering_dichotomy",
+  "text": "gluon-candidate-trace-order.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-gluon-candidate-trace-order/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gluon-candidate-trace-order</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-gluon-candidate-trace-order</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:gluon-candidate-trace-order">en/quantum-observable-universe/#prop:gluon-candidate-trace-order</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.7.158</span> <strong>Crossing number and trace size choose different gluon words.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring with <code class="language-math math-inline">qq^{-1} = 1</code>, and let <code class="language-math math-inline">T = [2]_q^2\,\mathrm{tr}_M</code> be the cleared Markov trace on <code class="language-math math-inline">H_3(q)</code> with <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and <code class="language-math math-inline">[2]_q\,\mathrm{tr}_M(\sigma_i) = q^2</code>. Then</em></p>
+<table>
+<thead>
+<tr>
+<th>word</th>
+<th>crossings</th>
+<th>writhe</th>
+<th>uses both generators</th>
+<th><code class="language-math math-inline">T</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td>no</td>
+<td><code class="language-math math-inline">(q + q^{-1})^2</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\sigma_1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td>no</td>
+<td><code class="language-math math-inline">q^3 + q</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\sigma_0^2</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td>no</td>
+<td><code class="language-math math-inline">q^4 + q^2 + 1 + q^{-2}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\sigma_1\sigma_0</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td>yes</td>
+<td><code class="language-math math-inline">q^4</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td>yes</td>
+<td><code class="language-math math-inline">1</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>If <code class="language-math math-inline">R</code> is strictly ordered, <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">q^3 &#x3C; q^2 + 1</code>, then</em></p>
+<pre><code class="language-math math-display">  0 &#x3C; T(\sigma_0\sigma_1^{-1}) &#x3C; T(\sigma_1\sigma_0) &#x3C; T(\sigma_1) &#x3C; T(1) &#x3C; T(\sigma_0^2).</code></pre>
+<p>So the rules one might use to single out a gluon word disagree on these five candidates. The fewest crossings selects <code class="language-math math-inline">1</code>, or <code class="language-math math-inline">\sigma_1</code> if a crossing is required. The fewest crossings among positive words that connect all three strands selects <code class="language-math math-inline">\sigma_1\sigma_0</code>. The smallest trace selects <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code>, whose cleared trace is the constant <code class="language-math math-inline">1</code>. <a href="../../../../../en/quantum-observable-universe/#rem:gluon-stabiliser-ledger">The gluon ledger</a> describes a different and larger search: words of length at most three in the four positive letters <code class="language-math math-inline">\sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0</code>, with the trace taken of the product with a nucleon word. The word <code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> is not in that search.</p>
+<blockquote>
+<p><strong>Scope.</strong> The proposition compares five words; it does not search all words up to a crossing bound. It shows that the choice of rule is a real input. Which rule is the physical one is left open: the Lean development records it as a premise with no selected value.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/gluon-candidate-trace-order.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/gluon-candidate-trace-order.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gluon-candidate-trace-order</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Crossing number and trace size choose different gluon words</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-gluon-stabiliser-ledger</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gluon-candidate-trace-order</dd>
+<dt>tags</dt><dd><ul><li>gluon</li><li>markov-trace</li><li>operator-selection</li><li>braid-word</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.gluon_candidates_strict_trace_ordering_dichotomy</dd>
+<dt>text</dt><dd>gluon-candidate-trace-order.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

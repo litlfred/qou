@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:pair-approach-riccati-law</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pair-approach-riccati-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-approach-riccati-law",
+  "kind": "proposition",
+  "title": "The approach phase of a vortex pair is an exact Riccati flow",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-townsend-biot-savart-strain",
+    "papers/quantum-observable-universe/blocks/prop-enstrophy-step-bounds",
+    "papers/quantum-observable-universe/blocks/rem-crow-approach-amplification"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pair-approach-riccati-law"
+  ],
+  "tags": [
+    "vortex-pair",
+    "riccati",
+    "biot-savart"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form",
+  "text": "pair-approach-riccati-law.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-pair-approach-riccati-law/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:pair-approach-riccati-law</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pair-approach-riccati-law</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pair-approach-riccati-law">en/quantum-observable-universe/#prop:pair-approach-riccati-law</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.16.73</span> <strong>The approach phase of a vortex pair is an exact Riccati flow.</strong> <em>Let <code class="language-math math-inline">K</code> be an ordered field and let <code class="language-math math-inline">d_0^2</code>, <code class="language-math math-inline">\Omega_0</code> and <code class="language-math math-inline">r</code> be positive elements of <code class="language-math math-inline">K</code>. For <code class="language-math math-inline">0 \le t &#x3C; d_0^2/r</code> put <code class="language-math math-inline">d^2(t) = d_0^2 - rt</code> and <code class="language-math math-inline">\Omega(t) = \Omega_0\,d_0^2/d^2(t)</code>, and let <code class="language-math math-inline">c = r/(d_0^2\,\Omega_0)</code>.</em></p>
+<p><em>(a) <code class="language-math math-inline">d^2(t)\,\Omega(t) = d_0^2\,\Omega_0</code> and <code class="language-math math-inline">\Omega(t) = \dfrac{\Omega_0}{1 - c\,\Omega_0\,t}</code>. If <code class="language-math math-inline">0 \le s</code> and <code class="language-math math-inline">t + s &#x3C; d_0^2/r</code>, then <code class="language-math math-inline">\dfrac1{\Omega(t)} - \dfrac1{\Omega(t+s)} = c\,s</code>.</em></p>
+<p><em>(b) If <code class="language-math math-inline">\delta \ge 0</code> and <code class="language-math math-inline">t + \delta &#x3C; d_0^2/r</code>, then <code class="language-math math-inline">\Omega(t+\delta) \ge \Omega(t) + c\,\delta\,\Omega(t)^2</code>.</em></p>
+<p><em>(c) For every <code class="language-math math-inline">M > \Omega_0</code> there is a <code class="language-math math-inline">t</code> with <code class="language-math math-inline">0 &#x3C; t &#x3C; d_0^2/r</code> and <code class="language-math math-inline">\Omega(t) = M</code>.</em></p>
+<p><em>(d) Let <code class="language-math math-inline">V(t) = V_0\,d_0^2/d^2(t)</code> with <code class="language-math math-inline">V_0 > 0</code>. If <code class="language-math math-inline">d^2(t)^2 \le V_0\,d_0^2</code>, then <code class="language-math math-inline">V(t) \ge d^2(t)</code>.</em></p>
+<p>The two functions solve <code class="language-math math-inline">(d^2)' = -r</code> and <code class="language-math math-inline">\Omega' = (r/d^2)\,\Omega</code>, a model of the <a href="../../../../../en/quantum-observable-universe/#rem:townsend-biot-savart-strain">Biot–Savart approach</a> of an anti-parallel pair with <code class="language-math math-inline">r = \Gamma/\pi</code>, in which the strain grows as the separation closes. By (a) this phase is the equation <code class="language-math math-inline">\Omega' = c\,\Omega^2</code> with a constant <code class="language-math math-inline">c</code>, and by (b) every time step before the collision satisfies the hypothesis of <a href="../../../../../en/quantum-observable-universe/#prop:enstrophy-step-bounds">part (d) of the step bounds</a>. By (c) the enstrophy of the model has no bound before the collision time <code class="language-math math-inline">d_0^2/r</code>.</p>
+<p>The phase ends before that. In (d), <code class="language-math math-inline">V</code> is a squared core radius that is stretched at the rate <code class="language-math math-inline">V' = 2\alpha V = rV/d^2</code> of <a href="../../../../../en/quantum-observable-universe/#rem:townsend-biot-savart-strain">the Townsend equations</a>, without viscosity. The cores overlap when <code class="language-math math-inline">V \ge d^2</code>, which happens at the latest when <code class="language-math math-inline">(d^2)^2 = V_0\,d_0^2</code>, at a positive separation. This is the engagement separation used in <a href="../../../../../en/quantum-observable-universe/#rem:crow-approach-amplification">the Crow estimate</a>, and it does not depend on <code class="language-math math-inline">r</code>. All of this concerns the two-dimensional model and not a solution of the Navier–Stokes equation.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/pair-approach-riccati-law.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:pair-approach-riccati-law</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The approach phase of a vortex pair is an exact Riccati flow</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-townsend-biot-savart-strain</li><li>papers/quantum-observable-universe/blocks/prop-enstrophy-step-bounds</li><li>papers/quantum-observable-universe/blocks/rem-crow-approach-amplification</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pair-approach-riccati-law</dd>
+<dt>tags</dt><dd><ul><li>vortex-pair</li><li>riccati</li><li>biot-savart</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.PairPhase1.Om_closed_form</dd>
+<dt>text</dt><dd>pair-approach-riccati-law.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

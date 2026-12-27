@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ldau",
+  "dcterms:title": "LiftingDescent Lean modules left for the author (interpretive or conditional claims)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-25T21:50:00Z",
+  "dcterms:modified": "2026-12-25T21:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qm2d/",
+    "dcterms:identifier": "qou-qm2d",
+    "dcterms:title": "Put the Lean library into the paper: a KG node for every library module"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ldau--liftingdescent-modules-left-for-the-author.md"
+  },
+  "dcterms:description": "Follow-up to qou-658f. The owner tapped \"Leave them for the author\" on 2026-12-25 at 21:44Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM8RdcupmAyPmHLnAhKqkx6X). No block is to be written for these modules without the author.\n\n## Interpretive or conditional modules\n\nEach module's Lean is sorry-free. A block for any of them would restate paper content.\n\n- `QOU.Descent.RegularDimension`: shift-invariant values of Σq^{±2n} sum to −1, so h²·Σ[n]² = 0 iff 2Z = −1. The reading \"zeta regularisation gives dim_q A = 0\" is interpretive.\n- `QOU.LiftingDescent.SpatialDimension` (SpatialDimensionBinder.lean): d as a binder. The 2D Stokes theorem is a hypothesis field, and the claim is that the mass is abelian when Σ has no boundary.\n- `QOU.LiftingDescent.PentagonRegroupingJet`: the residual is I^(k+1) in the order-k jet module. The tower-level residual and pentagon ascension stay open (bean qou-hyqk).\n- `MotivicCharacterNonvanishing` and `MotivicPerpetualObstructionFromTrace`: the non-vanishing versus non-unit reading of thm:motivic-perpetual-obstruction. Choosing that block's lean.ref is a content decision.\n- `FrobeniusNormRoute`: the algebraic half of the norm route to non-unitness (bean qou-lrnd).\n\n## Relink candidates\n\nThe coverage script lists these modules as needs-block, but a block names their labels in its source. Deciding which declaration each block's lean.ref should point at is also the author's call: BraneTower, DescentByNaturality, H3BraneTowerScaffold, JetProlongation (both encodings), QuToQou, QuantumCharClassCocycle, PAdicQuantumGroups, skein_generation, tm_eigenspace_decomp, TopologicalMass, TopologicalMassEquality, and the older duplicate encodings listed in qou-658f's triage (DirectLimitAlgebra, GlobalGluing, DescentCondition, ccg_*, MassIdentity, mass_decomposition_categorical, descended_level_zero).\n\n## Ledger\n\nSmoothAlgebra, FineLayers and OneParameter should be `internal` (reasons in PR 19478's body) once `docs/audits/lean-kg-coverage.json` is regenerated, because they have no entry yet. MagicLadder likewise."
+}

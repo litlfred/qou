@@ -485,6 +485,38 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Re-review after the block was made conditional on conj:binding-scale-catalan (now in uses[]). The conditional clause &#39;α = m_e·8G ⇒ G_q = G&#39; matches QOU.Observations.tailSpectralRatio_eq_of_borromean (hypothesis h : α = m_e·8·c), but the block&#39;s linked Lean ref is gravity_spectral_prefactor, which is still the unfolding α = m_e·8·(α/(8m_e)) of its own definition. Neither theorem encodes 8G = Vol(𝓑₃) or the limiting-ratio formula for G_q. The uses[] half of the previous finding is resolved; the tautology half stands (pre-existing).&quot;,
       &quot;notes&quot;: &quot;Title still reads &#39;Catalan&#39;s G as the universal-residue prefactor&#39; unconditionally (minor).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;eb53ac990bcf&quot;,
+        &quot;ts&quot;: &quot;d412403545ec&quot;,
+        &quot;lean&quot;: &quot;70343dc77bba&quot;,
+        &quot;lean_statement&quot;: &quot;5392e07a6770&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R18-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6&quot;,
+      &quot;evidence&quot;: &quot;gravity-spectral-prefactor.md: link to the retired conj replaced by an explicit definition of alpha as the constant in m^{&gt;=4}=alpha*sum Phi_k; new paragraph &#39;The tail identity this presupposes&#39; accurately states prop:plancherel-term-7-rescaling (alpha forced to 1/W, fails on one-signed arguments, n&gt;=5) and invents no replacement; alpha = m_e*8G unchanged. Lean gravity-spectral-prefactor.lean unchanged: alpha is a free structure field, gravity_spectral_prefactor is the unfolding G_q=alpha/(8 m_e), consistent with the caveat. .ts caveat authorNote honest, uses[] updated. Conjecture block, Lean not a proof of the conditional (stated as such).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a8dda7024036&quot;,
+        &quot;ts&quot;: &quot;67833ab68a4b&quot;,
+        &quot;lean&quot;: &quot;70343dc77bba&quot;,
+        &quot;lean_statement&quot;: &quot;5392e07a6770&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:fill-lean-review-R20-2026-12-26&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;740f15194040dd00fb9a1ec25348b659d953d5d8&quot;,
+      &quot;evidence&quot;: &quot;gravity-spectral-prefactor.md:25 caveat paragraph agrees with prop:plancherel-term-7-rescaling items 1-3 and its Remark (alpha forced to 1/W_{&gt;=4} by rescaling; fails at every one-signed argument; n&gt;=5 via (n),(n-1,1) deep); alpha = m_e*8G statement unchanged; .ts caveat authorNote says the same; Lean gravity-spectral-prefactor.lean (UniversalResidue free alpha, tailSpectralRatio, gravity_spectral_prefactor, tailSpectralRatio_eq_of_borromean with explicit h) unchanged and matches the narrative&#39;s conditional extraction; links def:deep-block-trace-mass and prop:plancherel-term-7-rescaling resolve; no history wording.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

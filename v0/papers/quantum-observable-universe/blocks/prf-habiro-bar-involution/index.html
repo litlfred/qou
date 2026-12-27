@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:habiro-bar-involution</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-habiro-bar-involution",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:habiro-bar-involution",
+  "kind": "proof",
+  "title": "Proof: the bar involution $q \\mapsto q^{-1}$ of the Habiro completion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-bar-involution",
+    "papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series"
+  ],
+  "text": "habiro-bar-involution-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-habiro-bar-involution/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:habiro-bar-involution</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-bar-involution</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-bar-involution">en/quantum-observable-universe/#prf:habiro-bar-involution</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> of the Habiro completion.</strong> The idea is that <code class="language-math math-inline">q \mapsto q^{-1}</code> makes sense at every finite level, because <code class="language-math math-inline">q</code> is a unit there, and that it preserves the ideal <code class="language-math math-inline">((q;q)_N)</code>, because <code class="language-math math-inline">(q^{-1};q^{-1})_N</code> is a unit multiple of <code class="language-math math-inline">(q;q)_N</code>. Everything else follows from uniqueness of inverses.</p>
+<p><em>The identity of part 2.</em> Let <code class="language-math math-inline">ab = 1</code>. Then <code class="language-math math-inline">a^k b^k = 1</code>, so <code class="language-math math-inline">1 - b^k = -b^k (1 - a^k)</code> for each <code class="language-math math-inline">k \ge 1</code>. Multiplying these for <code class="language-math math-inline">k = 1, \ldots, n</code> gives <code class="language-math math-inline">(b;b)_n = (-1)^n b^{1 + 2 + \cdots + n} (a;a)_n = (-1)^n b^{n(n+1)/2} (a;a)_n</code>.</p>
+<p><em>Construction.</em> Fix <code class="language-math math-inline">N</code> and let <code class="language-math math-inline">\bar q_N</code> be the inverse of <code class="language-math math-inline">q</code> in <code class="language-math math-inline">R[q]/((q;q)_N)</code>, from Proposition <a href="../../../../../en/quantum-observable-universe/#prop:habiro-cyclotomic-series">prop:habiro-cyclotomic-series</a>, part 1. Substituting <code class="language-math math-inline">q \mapsto \bar q_N</code> is an <code class="language-math math-inline">R</code>-algebra map <code class="language-math math-inline">R[q] \to R[q]/((q;q)_N)</code>. It sends <code class="language-math math-inline">(q;q)_N</code> to <code class="language-math math-inline">(\bar q_N; \bar q_N)_N</code>, which by the identity is <code class="language-math math-inline">(-1)^N \bar q_N^{N(N+1)/2}</code> times the class of <code class="language-math math-inline">(q;q)_N</code>, that is <code class="language-math math-inline">0</code>. So the substitution factors through a ring endomorphism <code class="language-math math-inline">\beta_N</code> of <code class="language-math math-inline">R[q]/((q;q)_N)</code>.</p>
+<p>These level maps commute with reduction. For <code class="language-math math-inline">N \le M</code>, the reduction of <code class="language-math math-inline">\bar q_M</code> to level <code class="language-math math-inline">N</code> is an inverse of <code class="language-math math-inline">q</code> there, so it equals <code class="language-math math-inline">\bar q_N</code>. Hence the two <code class="language-math math-inline">R</code>-algebra maps <code class="language-math math-inline">R[q] \to R[q]/((q;q)_N)</code>, "substitute <code class="language-math math-inline">\bar q_M</code> and reduce" and "reduce and substitute <code class="language-math math-inline">\bar q_N</code>", agree on <code class="language-math math-inline">q</code>, and therefore on every polynomial. Applying <code class="language-math math-inline">\beta_N</code> to each component of a thread therefore gives a thread, and <code class="language-math math-inline">x \mapsto \bar x</code> is a ring endomorphism of <code class="language-math math-inline">\widehat{R[q]}</code>. At every level it sends <code class="language-math math-inline">q</code> to <code class="language-math math-inline">\bar q_N</code>, so <code class="language-math math-inline">\bar q = q^{-1}</code>.</p>
+<p><em>Part 1.</em> Applying the bar map to <code class="language-math math-inline">q\, q^{-1} = 1</code> gives <code class="language-math math-inline">q^{-1}\, \overline{q^{-1}} = 1</code>; multiplying by <code class="language-math math-inline">q</code> gives <code class="language-math math-inline">\overline{q^{-1}} = q</code>. For the involution, <code class="language-math math-inline">\beta_N \circ \beta_N</code> is an <code class="language-math math-inline">R</code>-algebra endomorphism of <code class="language-math math-inline">R[q]/((q;q)_N)</code> that sends <code class="language-math math-inline">q</code> to <code class="language-math math-inline">\beta_N(\bar q_N)</code>, the level-<code class="language-math math-inline">N</code> component of <code class="language-math math-inline">\overline{q^{-1}} = q</code>. An <code class="language-math math-inline">R</code>-algebra map out of a quotient of <code class="language-math math-inline">R[q]</code> is determined by the image of <code class="language-math math-inline">q</code>, so <code class="language-math math-inline">\beta_N \circ \beta_N</code> is the identity, at every level.</p>
+<p><em>Part 2.</em> At level <code class="language-math math-inline">N</code> the series is the class of the finite sum <code class="language-math math-inline">\sum_{n&#x3C;N} a_n (q;q)_n</code>, by Proposition <a href="../../../../../en/quantum-observable-universe/#prop:habiro-cyclotomic-series">prop:habiro-cyclotomic-series</a>, part 2. The bar map is a ring homomorphism, so it sends this to <code class="language-math math-inline">\sum_{n&#x3C;N} \bar a_n\, \overline{(q;q)_n}</code>, and <code class="language-math math-inline">\overline{(q;q)_n} = (q^{-1};q^{-1})_n = (-1)^n q^{-n(n+1)/2} (q;q)_n</code> by <code class="language-math math-inline">\bar q = q^{-1}</code> and the identity with <code class="language-math math-inline">a = q</code>, <code class="language-math math-inline">b = q^{-1}</code>. This is the level-<code class="language-math math-inline">N</code> component of the series with coefficients <code class="language-math math-inline">\bar a_n (-1)^n q^{-n(n+1)/2}</code>. Both sides agree at every level, so they are equal.</p>
+<p><em>Part 3.</em> For <code class="language-math math-inline">F</code> all <code class="language-math math-inline">a_n = 1 = \bar a_n</code>, and part 2 gives the formula. For <code class="language-math math-inline">E</code>, <code class="language-math math-inline">a_n = (q^{-1};q^{-1})_n</code>, so <code class="language-math math-inline">\bar a_n = (q;q)_n</code> by <code class="language-math math-inline">\overline{q^{-1}} = q</code>. The new coefficient is <code class="language-math math-inline">(q;q)_n \cdot (-1)^n q^{-n(n+1)/2}</code>, which by the identity is <code class="language-math math-inline">(q^{-1};q^{-1})_n = a_n</code> again. So <code class="language-math math-inline">\bar E = E</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-bar-involution-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-bar-involution-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:habiro-bar-involution</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the bar involution $q \mapsto q^{-1}$ of the Habiro completion</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-habiro-bar-involution</li><li>papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series</li></ul></dd>
+<dt>text</dt><dd>habiro-bar-involution-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

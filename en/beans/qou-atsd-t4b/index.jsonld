@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-atsd-t4b",
+  "dcterms:title": "T4 type B: LieAlgebra.rank of split so(2l+1) = l over Module.End, and RankGroupEqRankLie for split SO(2l+1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-25T18:30:00Z",
+  "dcterms:modified": "2026-12-26T17:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-atsd/",
+    "dcterms:identifier": "qou-atsd",
+    "dcterms:title": "Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd-t4b--rank-so-odd-type-b.md"
+  },
+  "dcterms:description": "Claimed by thread \"Prove rank G equals rank Lie G\" (Dec 25). Follows PR #15656\n(Sp, split SO(2l), SL(V) over Module.End).\n\nType B needs a new lower bound: in odd dimension every skew-adjoint endomorphism of a\nsymmetric form is singular, so the invertible-element argument of SkewAdjointRankEnd fails.\nReplacement: a regular element with charpoly coeff 1 != 0 has dim ker x <= 1, and the\ncommutant injection loses at most one dimension: dim V <= 2 rank + 1.\n\nDeliverable: QOU/Confinement/SkewAdjointRankOdd.lean (characteristic 0, field):\nrank_eq_card_odd, rankGroupEqRankLie_odd, so5_groupRank_eq_two.\nDec 25: type B done, folded into PR #15656 (ready, with the merge thread).\nDec 26: characteristic p. Branch claude/t4-infinite-field (0279c5c0975, stacked on #15656) proves\nevery T4 rank and instance over any infinite field with 2 != 0 (GenericDiagonal, ring-level).\nPR #19875 (stacked on #15656, owner tap Dec 26).\nDec 26: finite fields. Branch claude/t4-finite-field (6ca20a80169, stacked on #19875): every T4 rank and\ninstance holds over any field with 2 != 0 and |K| >= n^2 + n (n = dim V), via\nIsHomogeneous.eq_zero_of_forall_eval_eq_zero_of_le_card; examples SL3/F_13, SO5/F_31. The bound is crude (sharp\nbounds would be about n; not needed).\nChar 2 FAILS (counterexample, not in Lean): sl2 in char 2 is the Heisenberg algebra ([h,e]=[h,f]=0, [e,f]=h);\nevery x has (ad x)^2 = 0, so every Engel subalgebra is all of sl2 and LieAlgebra.rank sl2 = 3, while the diagonal\ntorus of SL2 has dimension 1. So RankGroupEqRankLie with this datum is false for SL2 over every field of char 2\nwith |K| >= 3.\nDec 26: char-2 counterexample in Lean, branch claude/t4-char-two (RankGroupLieCharTwo.lean,\nnot_rankGroupEqRankLie_sl_charTwo, needs |K| >= 3). Restated over F4 (no field exception); merged in #19961 Dec 26. #19875 merged Dec 26.\nDocstring of AtomicityGroupRank corrected in #19875 (not a general theorem; G_a, char 2).\nNon-split forms (Dec 26, branch claude/t4-non-split): Lie rank invariant under injective base\nchange (MathlibExt/LieRankBaseChange, ring-level), so every K-form has its split rank. T4 proved for\nevery form of SL2 = SL1 of quaternion algebra (a,b) (infinite field, 2!=0, a!=0), incl. compact SU(2)\nover Q; this is all the paper needs (atomicity uses subgroups of SL2; gauge group SU(2) is non-split).\nOut of reach: group side for higher-rank non-split forms (maximal K-tori have absolute rank: needs\nGrothendieck's theory of tori, absent from Mathlib). Owner card accepted -> PR #20019.\nCompact SU (branch claude/t4-compact-su): L⊗su(V)≅sl(V) for quadratic L/K, rank su(V)=dim V-1, T4 for compact\nSU(V); rational compact SU(3) over Q(i) (colour group). Lie side of maximal tori: regular Engel subalgebras are\nCartan, abelian under IsKilling (MathlibExt/LieRegularCartanAbelian). Still open: Cartan's criterion\n(semisimple char 0 => Killing non-degenerate), group side of maximal K-tori, compact Sp/SO forms.\nDec 26 evening: compact SO(2m), SO(2m+1), Sp(m) via quadratic Galois descent (QuadraticDescentLie) -> PR #20241.\nCartan's criterion (char 0: trivial radical => IsKilling; Mathlib issue #10068) in MathlibExt/CartanCriterion,\nplus exists_abelian_cartan without IsKilling -> PR #20252. Remaining open item, out of reach: the group side\nof maximal K-tori for general reductive G. It needs (1) algebraic groups as group schemes with Lie algebras\n(Mathlib has neither), (2) K-tori and their character modules (Grothendieck: a torus splits over a finite\nseparable extension, dimension = absolute rank), and (3) existence of a maximal K-torus defined over K\n(Grothendieck's theorem, via regular elements of Lie G and the centralizer being a torus). Each concrete\nfamily (split classical, SL1(D) quaternions, compact SU/SO/Sp) is instead done by exhibiting the torus."
+}

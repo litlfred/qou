@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:figure-eight-index-stokes-entry</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-figure-eight-index-stokes-entry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-index-stokes-entry",
+  "kind": "proof",
+  "title": "Proof: The index of the figure-eight knot is its first Stokes entry, to all orders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-index-stokes-entry",
+    "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices"
+  ],
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes",
+  "text": "figure-eight-index-stokes-entry-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-figure-eight-index-stokes-entry/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:figure-eight-index-stokes-entry</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-figure-eight-index-stokes-entry</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:figure-eight-index-stokes-entry">en/quantum-observable-universe/#prf:figure-eight-index-stokes-entry</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: The index of the figure-eight knot is its first Stokes entry, to all orders.</strong> <em>Finiteness.</em> Let <code class="language-math math-inline">s, u \in \mathbb{Z}</code>. By the <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedron-index-degree">degree bound</a> the term <code class="language-math math-inline">q^{-ab}F(a+s,b)F(b+u,a)</code> starts at <code class="language-math math-inline">q</code>-degree <code class="language-math math-inline">\delta = \tfrac12\bigl(d(a+s,b) + d(b+u,a) + sb + ua\bigr)</code> or later. The function <code class="language-math math-inline">d</code> is a quadratic on each of three cones. Checking the nine pairs of cones gives <code class="language-math math-inline">a^2 + b^2 \le 8\delta + 20(s^2+u^2+1)</code>. So for fixed <code class="language-math math-inline">s</code> and <code class="language-math math-inline">u</code> each power of <code class="language-math math-inline">q</code> receives finitely many terms, and lattice shifts are allowed in all sums below.</p>
+<p><em>The recursion of <code class="language-math math-inline">L_i</code>.</em> Let <code class="language-math math-inline">M_i = \sum_{a,b} q^{-ab} F(a-i,b)\,F(b-1,a)</code>. Use the first recursion <code class="language-math math-inline">F(m,e) = F(m+1,e) + q^{-m}F(m,e+1)</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedron-index-triality">index</a>. Applied to <code class="language-math math-inline">F(a-i,b)</code>, with the shift <code class="language-math math-inline">b \mapsto b-1</code> in the second sum, it gives <code class="language-math math-inline">L_i - L_{i-1} = q^i M_i</code>. Applied to <code class="language-math math-inline">F(b-1,a)</code>, with the shift <code class="language-math math-inline">a \mapsto a-1</code>, it gives <code class="language-math math-inline">M_i - L_i = q\,M_{i+1}</code>. So</p>
+<pre><code class="language-math math-display">  L_{i+1} - L_i = q^{i+1}M_{i+1} = q^i(M_i - L_i) = (L_i - L_{i-1}) - q^i L_i .</code></pre>
+<p><em>The same recursion for the right side.</em> The <a href="../../../../../en/quantum-observable-universe/#prop:ggm-figure-eight-wronskian-all-indices">figure-eight series</a> satisfy <code class="language-math math-inline">y_{i+1} + y_{i-1} = (2 - q^i)y_i</code> for <code class="language-math math-inline">y = G^0</code> and <code class="language-math math-inline">y = G^1</code>. So <code class="language-math math-inline">B_i = G^0_0 G^1_i + G^1_0 G^0_i</code> satisfies it too.</p>
+<p><em>Columns of <code class="language-math math-inline">F</code>.</em> Fix <code class="language-math math-inline">K \ge 1</code> and compute modulo <code class="language-math math-inline">q^K</code>. Let <code class="language-math math-inline">e \ge 0</code> and <code class="language-math math-inline">h_e = \sum_{l=1}^{e} q^l/(1 - q^l)</code>. From the definition and the degree bound, <code class="language-math math-inline">F(m,e) \equiv 0</code> for <code class="language-math math-inline">m \ge K</code> and <code class="language-math math-inline">F(m,e) \equiv 1/(q)_e</code> for <code class="language-math math-inline">m \le -K</code>. We claim</p>
+<pre><code class="language-math math-display">  \sum_{|m|&#x3C;K} F(m,e) \equiv \frac{K - 2h_K + h_e}{(q)_e} . \tag{1}</code></pre>
+<p>Let <code class="language-math math-inline">w_e/(q)_e</code> be the left side. Sum the second recursion <code class="language-math math-inline">F(m,e) = q^e F(m-1,e) + F(m,e-1)</code> over the window. The boundary terms are <code class="language-math math-inline">q^e F(-K,e) \equiv q^e/(q)_e</code> and <code class="language-math math-inline">q^e F(K-1,e) \equiv 0</code> for <code class="language-math math-inline">e \ge 1</code>. So <code class="language-math math-inline">w_e = w_{e-1} + q^e/(1 - q^e)</code>, that is, <code class="language-math math-inline">w_e = w_0 + h_e</code>. To find <code class="language-math math-inline">w_0</code> take <code class="language-math math-inline">e = K</code>. There <code class="language-math math-inline">F(m,K) \equiv 0</code> for <code class="language-math math-inline">m \ge 1</code>, and for <code class="language-math math-inline">0 \le c &#x3C; K</code> Euler's identity gives</p>
+<pre><code class="language-math math-display">  F(-c,K) \equiv \frac{1}{(q)_K}\sum_{n \ge 0}\frac{(-1)^n q^{\,n(n+1)/2 + nc}}{(q)_n} = \frac{(q^{c+1};q)_\infty}{(q)_K} \equiv \frac{1}{(q)_c} .</code></pre>
+<p>Since <code class="language-math math-inline">1/(q)_l - 1/(q)_{l-1} = q^l/(q)_l</code>,</p>
+<pre><code class="language-math math-display">  \sum_{c&#x3C;K}\frac{1}{(q)_c} = \frac{K}{(q)_K} - \sum_{l=1}^{K}\frac{l\,q^l}{(q)_l} \equiv \frac{K - h_K}{(q)_K} .</code></pre>
+<p>The last step is the derivative at <code class="language-math math-inline">x = 1</code> of Euler's identity <code class="language-math math-inline">\sum_l x^l q^l/(q)_l = 1/(xq;q)_\infty</code>, reduced modulo <code class="language-math math-inline">q^K</code>. So <code class="language-math math-inline">w_K = K - h_K</code> and <code class="language-math math-inline">w_0 = K - 2h_K</code>, which is (1).</p>
+<p><em>Convolution.</em> Let <code class="language-math math-inline">n \ge 2K</code>. If <code class="language-math math-inline">m_1 + m_2 = -n</code>, then <code class="language-math math-inline">m_1 \le -K</code> or <code class="language-math math-inline">m_2 \le -K</code>, and <code class="language-math math-inline">F(m,e) \equiv 1/(q)_e</code> at such an argument. The pairs with <code class="language-math math-inline">|m_1| &#x3C; K</code>, and those with <code class="language-math math-inline">|m_2| &#x3C; K</code>, each contribute (1) times <code class="language-math math-inline">1/(q)_e</code>. There are <code class="language-math math-inline">n - 2K + 1</code> pairs with both arguments <code class="language-math math-inline">\le -K</code>, and all other pairs vanish. So</p>
+<pre><code class="language-math math-display">  \sum_{m_1+m_2=-n} F(m_1,e)\,F(m_2,e) \equiv \frac{n + 1 - 4h_K + 2h_e}{(q)_e^2} . \tag{2}</code></pre>
+<p><em>Large <code class="language-math math-inline">i</code>.</em> Let <code class="language-math math-inline">i \ge 2K</code>. The terms of <code class="language-math math-inline">L_i</code> with <code class="language-math math-inline">b &#x3C; 0</code> start at <code class="language-math math-inline">q</code>-degree <code class="language-math math-inline">-ib/2 \ge K</code> or later, since <code class="language-math math-inline">d \ge 0</code>. For <code class="language-math math-inline">b \ge 0</code> the <a href="../../../../../en/quantum-observable-universe/#prop:tetrahedron-index-triality">symmetry</a> in terms of <code class="language-math math-inline">F</code> reads <code class="language-math math-inline">F(b,a) = (-1)^b q^{\,b(b+1)/2 + ab} F(-a-b,b)</code>. So by (2) with <code class="language-math math-inline">e = b</code> and <code class="language-math math-inline">n = i + b</code>,</p>
+<pre><code class="language-math math-display">  L_i \equiv \sum_{b \ge 0}\frac{(-1)^b q^{\,b(b+1)/2}}{(q)_b^2}\,\bigl(i + b + 1 - 4h_K + 2h_b\bigr).</code></pre>
+<p>On the other side <code class="language-math math-inline">G^0_i \equiv 1</code> and <code class="language-math math-inline">G^1_i \equiv 2i + E_1</code> with <code class="language-math math-inline">E_1 \equiv 1 - 4h_K</code>, and <code class="language-math math-inline">\sum_{j \le b}\tfrac{1+q^j}{1-q^j} = b + 2h_b</code>. So</p>
+<pre><code class="language-math math-display">  B_i \equiv \sum_{b \ge 0}\frac{(-1)^b q^{\,b(b+1)/2}}{(q)_b^2}\,\bigl(2i + 2E_1 + 2b + 4h_b\bigr) \equiv 2L_i .</code></pre>
+<p><em>(b)</em> The difference <code class="language-math math-inline">D_i = 2L_i - B_i</code> satisfies <code class="language-math math-inline">D_{i-1} = (2 - q^i)D_i - D_{i+1}</code> and vanishes modulo <code class="language-math math-inline">q^K</code> for <code class="language-math math-inline">i \ge 2K</code>. So it vanishes modulo <code class="language-math math-inline">q^K</code> for all <code class="language-math math-inline">i \ge 0</code>. As <code class="language-math math-inline">K</code> is arbitrary, <code class="language-math math-inline">D_i = 0</code>.</p>
+<p><em>(a)</em> For <code class="language-math math-inline">i = 0</code> this is <code class="language-math math-inline">2L_0 = 2G^0_0G^1_0</code>. Also <code class="language-math math-inline">L_0 = \sum q^{-ab}F(a,b)F(b,a) = \sum I(a,b)I(b,a)</code>. The definition of <code class="language-math math-inline">S^+</code> gives <code class="language-math math-inline">S^+_{11} = G^0_0 G^1_0</code>.</p>
+<p><em>(c)</em> The recursions at <code class="language-math math-inline">i = 0</code> give <code class="language-math math-inline">2L_{-1} = G^0_0G^1_{-1} + G^1_0G^0_{-1}</code>. The definition of <code class="language-math math-inline">S^+</code> gives <code class="language-math math-inline">S^+_{12} = 2G^0_0G^1_0 - \tfrac12\bigl(G^0_0G^1_{-1} + G^1_0G^0_{-1}\bigr) = 2L_0 - L_{-1}</code>.</p>
+<p><em>(d)</em> <code class="language-math math-inline">G^0_0 = 1 - q + O(q^2)</code> and <code class="language-math math-inline">G^1_0 = 1 - 7q + O(q^2)</code>, so the coefficient is <code class="language-math math-inline">-8</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-index-stokes-entry-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-index-stokes-entry-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:figure-eight-index-stokes-entry</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: The index of the figure-eight knot is its first Stokes entry, to all orders</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-figure-eight-index-stokes-entry</li><li>papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes</dd>
+<dt>text</dt><dd>figure-eight-index-stokes-entry-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

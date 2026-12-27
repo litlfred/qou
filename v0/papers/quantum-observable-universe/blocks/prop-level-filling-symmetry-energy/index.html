@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:level-filling-symmetry-energy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-level-filling-symmetry-energy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:level-filling-symmetry-energy",
+  "kind": "proposition",
+  "title": "Symmetry energy and odd–even term of filled levels",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-level-filling-symmetry-energy"
+  ],
+  "tags": [
+    "symmetry-energy",
+    "odd-even",
+    "pauli"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LevelFilling.sym_eq_sum",
+  "text": "level-filling-symmetry-energy.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-level-filling-symmetry-energy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:level-filling-symmetry-energy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-level-filling-symmetry-energy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:level-filling-symmetry-energy">en/quantum-observable-universe/#prop:level-filling-symmetry-energy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Symmetry energy and odd–even term of filled levels.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">e_0, e_1, e_2, \dots \in R</code>. Let <code class="language-math math-inline">E(n) = \sum_{j=0}^{n-1} e_{\lfloor j/2 \rfloor}</code> be the energy of <code class="language-math math-inline">n</code> nucleons of one species that fill the levels <code class="language-math math-inline">e_0, e_1, \dots</code> in this order, two in each level.</em></p>
+<p><em>(a) For <code class="language-math math-inline">0 \le k \le n</code>,</em></p>
+<pre><code class="language-math math-display">  E(n+k) + E(n-k) - 2E(n) = \sum_{j=0}^{k-1} \bigl(e_{\lfloor (n+j)/2 \rfloor} - e_{\lfloor (n-1-j)/2 \rfloor}\bigr) .</code></pre>
+<p><em>If <code class="language-math math-inline">R</code> is an ordered ring and <code class="language-math math-inline">e_0 \le e_1 \le \cdots</code>, this is never negative.</em></p>
+<p><em>(b) For every <code class="language-math math-inline">m \ge 0</code>,</em></p>
+<pre><code class="language-math math-display">  E(2m+1) - 2E(2m+2) + E(2m+3) = e_{m+1} - e_m, \qquad E(2m) - 2E(2m+1) + E(2m+2) = 0 .</code></pre>
+<p><em>(c) Let <code class="language-math math-inline">P \in R[x]</code> be a polynomial of degree less than <code class="language-math math-inline">m</code> and <code class="language-math math-inline">p \in R</code>. If <code class="language-math math-inline">P(Z) = p\,(-1)^Z</code> for all integers <code class="language-math math-inline">Z \ge 0</code>, then <code class="language-math math-inline">2^m p = 0</code>.</em></p>
+<p>In (a) there are <code class="language-math math-inline">n</code> nucleons of each species at the start, and <code class="language-math math-inline">k</code> of them change species, so <code class="language-math math-inline">N - Z = 2k</code>. The cost of the neutron excess has a sign as soon as the levels are ordered. For equal steps <code class="language-math math-inline">e_j = jd</code> and even <code class="language-math math-inline">n</code> and <code class="language-math math-inline">k</code> it is <code class="language-math math-inline">dk^2/2 = d(N-Z)^2/8</code>, the shift used in <a href="../../../../../en/quantum-observable-universe/#conj:pauli-ladder-fermi-spacing">the conjecture on the spacing of the levels</a>. Part (b) says that filling levels gives an odd–even term at even numbers only, and that its size is the step between two levels (the usual three-point filter is half of this). An observed term at odd numbers needs another source, for example <a href="../../../../../en/quantum-observable-universe/#prop:quasi-spin-pairing-gap">pairing</a>. Part (c) is the other side. Its proof uses only <code class="language-math math-inline">Z = 0, 1, \dots, m</code>. So over a ring without <code class="language-math math-inline">2</code>-torsion, an energy that is a polynomial of degree less than <code class="language-math math-inline">m \le A</code> in the proton number along an isobar contains no odd–even term <code class="language-math math-inline">p\,(-1)^Z</code> with <code class="language-math math-inline">p \ne 0</code>. The rounding <code class="language-math math-inline">\lfloor j/2 \rfloor</code> is what produces one. For <code class="language-math math-inline">e_j = j</code>,</p>
+<pre><code class="language-math math-display">  E(n) = \tfrac14 n(n-2) + \tfrac18\bigl(1 - (-1)^n\bigr) .</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/level-filling-symmetry-energy.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/level-filling-symmetry-energy.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:level-filling-symmetry-energy</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Symmetry energy and odd–even term of filled levels</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-level-filling-symmetry-energy</dd>
+<dt>tags</dt><dd><ul><li>symmetry-energy</li><li>odd-even</li><li>pauli</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.LevelFilling.sym_eq_sum</dd>
+<dt>text</dt><dd>level-filling-symmetry-energy.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

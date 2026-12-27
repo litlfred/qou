@@ -22,18 +22,20 @@
   ],
   "label": "rem:qvalue-derivation-chain",
   "kind": "remark",
-  "title": "Q-value derivation chain: from $q$ to $\\beta$-decay predictions",
+  "title": "Q-value derivation chain: $\\beta^-$ $Q$ from the binding difference",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-stable-nucleus",
-    "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
-    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product"
+    "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "cites": [
+    "references/ame2020"
+  ],
   "tags": [
     "q-value",
     "beta-decay",
-    "transfer-matrix",
+    "binding-difference",
     "derivation-chain",
     "zero-parameters"
   ],
@@ -72,35 +74,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-qvalue-derivation-chain</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:qvalue-derivation-chain">en/quantum-observable-universe/#rem:qvalue-derivation-chain</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark B.2</span> <strong>Q-value derivation chain: from <code class="language-math math-inline">q</code> to <code class="language-math math-inline">\beta</code>-decay predictions.</strong> The <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">(Z, N) \to (Z+1, N-1)</code> Q-value is predicted strictly from the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, using zero fitting parameters. The calculation operates within the <code class="language-math math-inline">2 \times 2</code> standard irreducible representation of <code class="language-math math-inline">H_3(q)</code>. While the regular representation is <code class="language-math math-inline">6 \times 6</code>, the traced-volume computation strictly isolates the <code class="language-math math-inline">2 \times 2</code> standard block.
-<strong>MAE <code class="language-math math-inline">\approx 4.4\%</code> across six NNDC <span class="cite" data-keys="nndc2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nndc2024/">National Nuclear Data Center 2024</a>]</span> benchmarks, zero fitting.</strong></p>
-<p>The derivation chain is:</p>
-<pre><code class="language-math math-display">  q \xrightarrow{\text{Hecke}}
-  \hat{V}_i(q) \xrightarrow{\text{ratio}}
-  \log_q \frac{\hat{V}_i^{\mathrm{dau}}}{\hat{V}_i^{\mathrm{par}}}
-  \xrightarrow{\kappa_q}
-  \mathcal{Q}(q)</code></pre>
-<p>The model output of the chain is the ring element <code class="language-math math-inline">\hat{V}_i^{\mathrm{dau}}/\hat{V}_i^{\mathrm{par}} \in \mathbb{Q}(q)</code> for each generator. The logarithm <code class="language-math math-inline">\log_q</code>, the absolute value and the scale <code class="language-math math-inline">\kappa_q</code> in Steps 2 and 3 are the comparison with measured Q-values, applied after evaluation (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>, comparison paragraph).</p>
-<p><strong>Step 1.</strong> The traced volume <code class="language-math math-inline">\hat{V}_i(q)</code> for each generator <code class="language-math math-inline">\sigma_i</code> is exact in <code class="language-math math-inline">\mathbb{Q}(q)</code>:</p>
-<pre><code class="language-math math-display">  \hat{V}_i = z \cdot M_i[1,0] + M_i[1,1],
-  \qquad
-  M_i = \prod_{j > i} T(\mathfrak{w}^+(i,j), \mathfrak{w}^0(i,j))</code></pre>
-<p>where <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> is the Markov parameter and <code class="language-math math-inline">T(c,d) = \left(\begin{smallmatrix} c(q-q^{-1})+d &#x26; c \\ c &#x26; d \end{smallmatrix}\right)</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">transfer matrix</a>; the readout is the second row of <code class="language-math math-inline">M_i</code> (zero-based indices), as in <a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">the skein transfer matrix</a>.</p>
-<p><strong>Step 2.</strong> Classify each generator's log-ratio as unbinding (<code class="language-math math-inline">u</code>), rebinding (<code class="language-math math-inline">r</code>), or unchanged (<code class="language-math math-inline">uc</code>), then <code class="language-math math-inline">q</code>-weight:</p>
-<pre><code class="language-math math-display">  \mathcal{Q}_{\mathrm{raw}}
-  = \bigl| q \cdot \Sigma_u + q^{-1} \cdot \Sigma_r + \Sigma_{uc} \bigr|
-    \times \kappa_q</code></pre>
-<p>where <code class="language-math math-inline">\kappa_q = \ln(q) \times m_e / 3</code>.</p>
-<p>The <code class="language-math math-inline">q</code>-weighting of Step 2 makes this chain a separate model from the transfer-matrix Q-value <code class="language-math math-inline">|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3</code> that the accuracy scorecard scores. Its channel weights <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q^{-1}</code>, and the split of a generator between them, are chosen rather than derived, and the model is not adopted. With unit weights it reduces to <code class="language-math math-inline">|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3</code>, the deprecated normalisation. In every form the scale constant (<code class="language-math math-inline">\kappa_q</code> here) is chosen, not derived.</p>
-<p><strong>Step 3.</strong> Apply shell and pairing corrections (all from <code class="language-math math-inline">q</code>):</p>
-<pre><code class="language-math math-display">  \mathcal{Q}
-  = \mathcal{Q}_{\mathrm{raw}}
-    \times F_{\mathrm{shell}}(q)
-    \times F_{I_{10}}(Z, N; q)</code></pre>
-<ul>
-<li><code class="language-math math-inline">F_{\mathrm{shell}} \approx 0.5904</code> for shell <code class="language-math math-inline">\geq 5</code>: the Rosso–Jones weighted average over the two degree-<code class="language-math math-inline">2</code> torus knots <code class="language-math math-inline">\tau(2,9)</code> and <code class="language-math math-inline">\tau(3,4)</code>, using the canonical inner product on <code class="language-math math-inline">R(H_r(q))</code> (<a href="../../../../../en/quantum-observable-universe/#prop:rj-canonical-inner-product">canonical inner product</a>). The weights are the quantum dimensions <code class="language-math math-inline">d_\lambda(q)</code>, forced by Schur orthogonality — no fitting freedom.</li>
-<li><code class="language-math math-inline">F_{I_{10}} = (1 - \delta_{\mathrm{pp}}/Z)(1 - \delta_{\mathrm{nn}}/N)</code> for odd-odd <code class="language-math math-inline">\to</code> even-even at shell <code class="language-math math-inline">\geq 5</code>.</li>
-</ul>
+<p><span class="fa-block-kind">Remark B.11</span> <strong>Q-value derivation chain: <code class="language-math math-inline">\beta^-</code> <code class="language-math math-inline">Q</code> from the binding difference.</strong> The <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">(Z, N) \to (Z+1, N-1)</code> <code class="language-math math-inline">Q</code>-value is computed as a difference of binding energies, with no fitted parameter. The chain is:</p>
+<pre><code class="language-math math-display">  q \xrightarrow{\text{binding model}}
+  B(Z, N),\ B(Z+1, N-1)
+  \xrightarrow{\text{difference}}
+  B(Z+1, N-1) - B(Z, N)
+  \xrightarrow{+\,Q_n}
+  Q_{\beta^-}</code></pre>
+<p><strong>Step 1.</strong> Evaluate the binding <code class="language-math math-inline">B</code> of parent and daughter with <a href="../../../../../en/quantum-observable-universe/#thm:lipkin-nogami-shared-core-qbeta-qalpha">the shared-core binding model</a> at <code class="language-math math-inline">q_0</code>.</p>
+<p><strong>Step 2.</strong> Form the binding difference and add the free-neutron <code class="language-math math-inline">Q</code>-value <code class="language-math math-inline">Q_n = m_n - m_p - m_e</code>:</p>
+<pre><code class="language-math math-display">  Q_{\beta^-} = B(Z+1, N-1) - B(Z, N) + Q_n .</code></pre>
+<p>The decay is allowed when <code class="language-math math-inline">Q_{\beta^-} > 0</code>. Over the <code class="language-math math-inline">1009</code> measured <code class="language-math math-inline">\beta^-</code> transitions of AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> the median relative error is <code class="language-math math-inline">12.0\%</code>.</p>
+<p><strong>Step 3.</strong> For the six benchmark decays the binding difference is split into its three-dimensional parts (<a href="../../../../../en/quantum-observable-universe/#conj:composite-beta-fns-and-3d-benchmark-qbeta">composite <code class="language-math math-inline">\beta</code> conjecture</a>):</p>
+<pre><code class="language-math math-display">  Q_{\beta^-} = Q_n + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C ,</code></pre>
+<p>the symmetry step from the rank-two Fermi hop, the Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> pairing step, the shell step and the change in Watson–FCC Coulomb energy. The median error over the six against the AME2020 ground-to-ground <code class="language-math math-inline">Q</code>-value is <code class="language-math math-inline">16.2\%</code>; the rows are in <a href="../../../../../en/quantum-observable-universe/#tbl:qvalue-observation-table-data">the observations chapter</a>.</p>
+<p><strong>Error amplification.</strong> Because <code class="language-math math-inline">Q</code> is a small difference of two large binding energies, a <code class="language-math math-inline">Q</code> accurate to <code class="language-math math-inline">1\%</code> needs <code class="language-math math-inline">B</code> accurate to <code class="language-math math-inline">1\% \cdot Q/B</code>. The transfer-matrix term of <a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">the spectral decomposition</a> is not used here: it does not order the measured decays (<a href="../../../../../en/quantum-observable-universe/#rem:qvalue-observation">the <code class="language-math math-inline">Q</code>-value comparison</a>).</p>
 </div>
 
 </section>
@@ -109,10 +97,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>rem:qvalue-derivation-chain</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Q-value derivation chain: from $q$ to $\beta$-decay predictions</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-stable-nucleus</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li><li>papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form</li><li>papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product</li></ul></dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</dd>
-<dt>tags</dt><dd><ul><li>q-value</li><li>beta-decay</li><li>transfer-matrix</li><li>derivation-chain</li><li>zero-parameters</li></ul></dd>
+<dt>title</dt><dd>Q-value derivation chain: $\beta^-$ $Q$ from the binding difference</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha</li><li>papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta</dd>
+<dt>cites</dt><dd>references/ame2020</dd>
+<dt>tags</dt><dd><ul><li>q-value</li><li>beta-decay</li><li>binding-difference</li><li>derivation-chain</li><li>zero-parameters</li></ul></dd>
 <dt>text</dt><dd>qvalue-derivation-chain.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

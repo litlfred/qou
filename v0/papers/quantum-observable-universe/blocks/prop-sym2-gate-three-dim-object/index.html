@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sym2-gate-three-dim-object</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sym2-gate-three-dim-object",
+  "kind": "proposition",
+  "title": "No three-dimensional object of the single-fibre category passes the symmetric-square gate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe"
+  ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "eightfold-way",
+    "sym2-gate",
+    "frobenius-schur"
+  ],
+  "leanRef": "qou:QOU.Eightfold.Sym2GateMultiplicity.dimOfMult_ne_three_of_gate",
+  "text": "sym2-gate-three-dim-object.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:sym2-gate-three-dim-object</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sym2-gate-three-dim-object">en/quantum-observable-universe/#prop:sym2-gate-three-dim-object</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.8.42</span> <strong>No three-dimensional object of the single-fibre category passes the symmetric-square gate.</strong> <em>Let <code class="language-math math-inline">q</code> be generic, so that the tensor category generated by the two-dimensional fibre <code class="language-math math-inline">V</code> is
+semisimple with simples <code class="language-math math-inline">V_j</code>, <code class="language-math math-inline">j \in \tfrac12\mathbb{N}</code>, of dimension <code class="language-math math-inline">2j + 1</code>, and take as input the
+classical Clebsch--Gordan and Frobenius--Schur data of these simples <span class="cite" data-keys="fulton-harris1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fulton-harris1991/">Fulton and Harris 1991</a>]</span>: each
+<code class="language-math math-inline">V_j</code> is self-dual, with invariant form symmetric when <code class="language-math math-inline">2j</code> is even and antisymmetric when <code class="language-math math-inline">2j</code> is odd.
+Every object <code class="language-math math-inline">W</code> of this category whose <code class="language-math math-inline">\mathrm{Sym}^2 W</code> has no singlet has even
+dimension. In particular no such <code class="language-math math-inline">W</code> has dimension <code class="language-math math-inline">3</code>.</em></p>
+<p>Here the dimension of <code class="language-math math-inline">W \cong \bigoplus_j m_j V_j</code> is <code class="language-math math-inline">\sum_j (2j+1)\, m_j</code>, the dimension of the
+underlying space, not the quantum dimension.</p>
+<p>The <em>symmetric-square gate</em> asks that <code class="language-math math-inline">\mathrm{Sym}^2 W</code> contain no copy of the unit. The rank-three
+object of <a href="../../../../../en/quantum-observable-universe/#def:flavoured-quantum-observable-universe">the flavoured universe</a> must pass it, since
+<code class="language-math math-inline">\mathrm{Hom}(\mathbb{1}, W \otimes W) = 0</code>.</p>
+<p>With the input above, a multiplicity space of dimension <code class="language-math math-inline">m</code> contributes <code class="language-math math-inline">\binom{m+1}{2}</code> singlets to
+<code class="language-math math-inline">\mathrm{Sym}^2 W</code> when <code class="language-math math-inline">2j</code> is even and <code class="language-math math-inline">\binom{m}{2}</code> when <code class="language-math math-inline">2j</code> is odd, and the cross terms
+contribute none:</p>
+<pre><code class="language-math math-display">  \#\{\text{singlets in } \mathrm{Sym}^2 W\}
+  \;=\; \sum_{2j \text{ even}} \binom{m_j + 1}{2} \;+\; \sum_{2j \text{ odd}} \binom{m_j}{2}.</code></pre>
+<p>The count vanishes exactly when every summand is half-integer spin and occurs at most once. Each
+such summand has even dimension <code class="language-math math-inline">2j + 1</code>, so <code class="language-math math-inline">\dim W</code> is even. The reducible object
+<code class="language-math math-inline">V_{1/2} \oplus V_0</code> of dimension <code class="language-math math-inline">3</code> fails the gate, as do two copies of <code class="language-math math-inline">V_{1/2}</code>. The
+fundamental <code class="language-math math-inline">V_{1/2}</code> itself passes.</p>
+<blockquote>
+<p><strong>Scope.</strong> At a root of unity the category is truncated to a different (tilting-quotient)
+category, and this proposition does not cover it: whether the parity argument survives there is
+open.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/sym2-gate-three-dim-object.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/sym2-gate-three-dim-object.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:sym2-gate-three-dim-object</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>No three-dimensional object of the single-fibre category passes the symmetric-square gate</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe</dd>
+<dt>cites</dt><dd>references/fulton-harris1991</dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>sym2-gate</li><li>frobenius-schur</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Eightfold.Sym2GateMultiplicity.dimOfMult_ne_three_of_gate</dd>
+<dt>text</dt><dd>sym2-gate-three-dim-object.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

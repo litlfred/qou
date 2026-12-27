@@ -24,7 +24,8 @@
   "kind": "definition",
   "title": "Hadron (stable knot composite)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-exceptional-divisor"
+    "papers/quantum-observable-universe/blocks/def-exceptional-divisor",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-hadron-operations",
@@ -39,7 +40,8 @@
     "crossing-energy"
   ],
   "defines": [
-    "hadron"
+    "hadron",
+    "crossing-stable-hadron"
   ],
   "leanRef": "qou:QOU.Hadron",
   "text": "hadron.md",
@@ -78,12 +80,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-hadron</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:hadron">en/quantum-observable-universe/#def:hadron</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.55</span> <strong>Hadron (stable knot composite).</strong> Let <code class="language-math math-inline">K_1, \ldots, K_n</code> be prime knot types in the representation category <code class="language-math math-inline">\mathbf{C}</code>. Let <code class="language-math math-inline">\mathcal{L}</code> be a link encoding their internal entanglement. A <strong><dfn class="defterm" id="term-hadron">hadron</dfn></strong> is a composite</p>
+<p><span class="fa-block-kind">Definition II.1.57</span> <strong>Hadron (stable knot composite).</strong> Let <code class="language-math math-inline">K_1, \ldots, K_n</code>, <code class="language-math math-inline">n \ge 2</code>, be knot types, the constituents. A <strong><dfn class="defterm" id="term-hadron">hadron</dfn></strong> with these constituents is a link</p>
 <pre><code class="language-math math-display">  \mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}</code></pre>
-<p>satisfying the <strong>stability condition</strong>:</p>
-<pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) &#x3C; 0.</code></pre>
-<p>The subscript <code class="language-math math-inline">p</code> specifies the localization point. The operator <code class="language-math math-inline">\oplus</code> denotes linking.</p>
-<p><strong>Scope.</strong> The stability condition is not met by the Borromean braid model of the nucleons. The word <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> of :ref[def:categorical-proton] has three positive and three negative crossings, so <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0</code> for <code class="language-math math-inline">q > 1</code>, and the same holds for the neutron. Whether the stability condition should be replaced by a confinement criterion, so that the Borromean nucleons are hadrons in the sense of this definition, is open.</p>
+<p>with <code class="language-math math-inline">n</code> components, the <code class="language-math math-inline">i</code>-th of type <code class="language-math math-inline">K_i</code>, that is <strong>non-split</strong>: no <code class="language-math math-inline">2</code>-sphere in <code class="language-math math-inline">S^3 \setminus \mathfrak{H}_p</code> separates its components into two nonempty groups. The subscript <code class="language-math math-inline">p</code> specifies the localization point, and <code class="language-math math-inline">\mathcal{L}</code> records how the constituents are linked; the operator <code class="language-math math-inline">\oplus</code> denotes linking.</p>
+<p>Non-splitness is the confinement condition: no constituent, and no group of constituents, can be pulled free of the rest. A hadron is <strong><dfn class="defterm" id="term-crossing-stable-hadron">crossing-stable</dfn></strong> if, in addition, its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a> is negative, <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) &#x3C; 0</code>.</p>
+<p><strong>Examples.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">meson</a> word <code class="language-math math-inline">\sigma_0^{\pm 2}</code> closes to the Hopf link, which is non-split, so a meson is a hadron. The Borromean word <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> of the <a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">proton</a> and the <a href="../../../../../en/quantum-observable-universe/#def:categorical-neutron">neutron</a> closes to the Borromean rings, which are non-split although no two of their components are linked, so the nucleons are hadrons. They are not crossing-stable: the word has three positive and three negative crossings, so <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = 3(q - q^{-1}) > 0</code> for <code class="language-math math-inline">q > 1</code>.</p>
 </div>
 
 </section>
@@ -93,10 +94,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:hadron</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Hadron (stable knot composite)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-exceptional-divisor</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li></ul></dd>
 <dt>examples</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-hadron-operations</li><li>papers/quantum-observable-universe/blocks/rem-knot-factorization</li><li>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hadron</li><li>knot</li><li>composite</li><li>stable</li><li>crossing-energy</li></ul></dd>
-<dt>defines</dt><dd>hadron</dd>
+<dt>defines</dt><dd><ul><li>hadron</li><li>crossing-stable-hadron</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Hadron</dd>
 <dt>text</dt><dd>hadron.md</dd>
 <dt>leanSource</dt><dd>hadron.lean</dd>

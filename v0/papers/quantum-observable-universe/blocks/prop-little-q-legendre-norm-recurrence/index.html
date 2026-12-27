@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:little-q-legendre-norm-recurrence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:little-q-legendre-norm-recurrence",
+  "kind": "proposition",
+  "title": "Haar norms, recurrence and raising coupling of the little q-Legendre modes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis",
+    "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-little-q-legendre-norm-recurrence"
+  ],
+  "cites": [
+    "references/koornwinder1990",
+    "references/gasper-rahman-2004"
+  ],
+  "tags": [
+    "little-q-legendre",
+    "haar-state",
+    "three-term-recurrence",
+    "quantum-su2"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod",
+  "text": "little-q-legendre-norm-recurrence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:little-q-legendre-norm-recurrence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:little-q-legendre-norm-recurrence">en/quantum-observable-universe/#prop:little-q-legendre-norm-recurrence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.16.26</span> <strong>Haar norms, recurrence and raising coupling of the little q-Legendre modes.</strong> <em>Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^\times</code> and <code class="language-math math-inline">x = q^2</code> not a root of unity. In <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> let <code class="language-math math-inline">\zeta = \beta\gamma</code>, <code class="language-math math-inline">L = X_+X_-</code> and <code class="language-math math-inline">h</code> the Haar functional. For <code class="language-math math-inline">n \ge 0</code> let <code class="language-math math-inline">P_n \in K[\zeta]</code> be the monic polynomial of degree <code class="language-math math-inline">n</code> with <code class="language-math math-inline">LP_n = \lambda_nP_n</code>, where <code class="language-math math-inline">\lambda_n = [n]_{x^{-1}}[n+1]_{x}</code> and <code class="language-math math-inline">[n]_y = 1 + y + \cdots + y^{n-1}</code>; it is the weight-zero eigenvector of <a href="../../../../../en/quantum-observable-universe/#prop:oq-su2-q-laplacian-eigenbasis">the eigenbasis</a>. Put <code class="language-math math-inline">H_n = h(P_n^2)</code> and</em></p>
+<pre><code class="language-math math-display">  N_k = \frac{x^{2k+2}\,(x^{k+1} - 1)^4}{(x^{2k+1} - 1)(x^{2k+2} - 1)^2(x^{2k+3} - 1)} .</code></pre>
+<p><em>(a) <code class="language-math math-inline">h(P_mP_n) = 0</code> for <code class="language-math math-inline">m \ne n</code>, and <code class="language-math math-inline">H_n = N_0N_1\cdots N_{n-1}</code>. If <code class="language-math math-inline">K</code> is ordered and <code class="language-math math-inline">q > 0</code>, every <code class="language-math math-inline">H_n</code> is positive.</em></p>
+<p><em>(b) <code class="language-math math-inline">\zeta P_n = P_{n+1} + b_nP_n + N_{n-1}P_{n-1}</code> for <code class="language-math math-inline">n \ge 1</code> and <code class="language-math math-inline">\zeta P_0 = P_1 + b_0P_0</code>, where <code class="language-math math-inline">b_n = t_n - t_{n+1}</code> with <code class="language-math math-inline">t_n = \dfrac{q\,(x^n - 1)}{(x-1)(x^n+1)}</code> for <code class="language-math math-inline">n \geq 1</code> and <code class="language-math math-inline">t_0 = 0</code>. If <code class="language-math math-inline">2 \ne 0</code> in <code class="language-math math-inline">K</code>, <code class="language-math math-inline">b_n = \dfrac{-2q\,x^n}{(x^n+1)(x^{n+1}+1)}</code> for every <code class="language-math math-inline">n \ge 0</code>.</em></p>
+<p><em>(c) <code class="language-math math-inline">h\bigl(P_n \cdot \beta\delta \cdot X_+P_r\bigr) = 0</code> for <code class="language-math math-inline">n \ge r + 2</code>, and for <code class="language-math math-inline">s \ge 0</code>, with <code class="language-math math-inline">\kappa_s = q^{-1}x^{-s}[s+1]_x</code>,</em></p>
+<pre><code class="language-math math-display">  h\bigl(P_{s+2}\cdot\beta\delta\cdot X_+P_{s+1}\bigr)^2 = q^{-2}\kappa_s^2\,N_{s+1}\,H_{s+2}\,H_{s+1} .</code></pre>
+<p>The <code class="language-math math-inline">P_n</code> are the little <code class="language-math math-inline">q</code>-Legendre polynomials, the zonal spherical functions of quantum <code class="language-math math-inline">\mathrm{SU}(2)</code> <span class="cite" data-keys="koornwinder1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/koornwinder1990/">Koornwinder 1990</a>]</span>, <span class="cite" data-keys="gasper-rahman-2004">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gasper-rahman-2004/">Gasper and Rahman 2004</a>]</span>; the formulas here are for the Haar functional over any field. Part (c) is a triad: the velocity mode <code class="language-math math-inline">\beta\delta</code> has spin one and moves energy from the mode <code class="language-math math-inline">P_r</code> to <code class="language-math math-inline">P_n</code> along <code class="language-math math-inline">X_+</code>. It raises the degree by at most one, and the size of the one raising coupling is given by the norms and the explicit factor <code class="language-math math-inline">q^{-1}\kappa_s</code>. The weights satisfy the condition <code class="language-math math-inline">a + m = 0</code> of <a href="../../../../../en/quantum-observable-universe/#prop:triad-weight-selection-twisted-skew">the selection rule</a>, so <code class="language-math math-inline">h(P_n\,\beta\delta\cdot X_+P_r) = -h\bigl(P_r\cdot X_+(P_n\,\beta\delta)\bigr)</code> with no power of <code class="language-math math-inline">q</code>. This is not skewness between <code class="language-math math-inline">P_n</code> and <code class="language-math math-inline">P_r</code>, because <code class="language-math math-inline">X_+</code> also acts on <code class="language-math math-inline">\beta\delta</code>: for instance <code class="language-math math-inline">h(P_1\,\beta\delta\cdot X_+P_0) = 0</code> while <code class="language-math math-inline">h(P_0\,\beta\delta\cdot X_+P_1) \ne 0</code>. How the coupling behaves as <code class="language-math math-inline">q \to 1</code> is <a href="../../../../../en/quantum-observable-universe/#prop:raising-coupling-range-near-one">a separate result</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:little-q-legendre-norm-recurrence</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Haar norms, recurrence and raising coupling of the little q-Legendre modes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-oq-su2-q-laplacian-eigenbasis</li><li>papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-little-q-legendre-norm-recurrence</dd>
+<dt>cites</dt><dd><ul><li>references/koornwinder1990</li><li>references/gasper-rahman-2004</li></ul></dd>
+<dt>tags</dt><dd><ul><li>little-q-legendre</li><li>haar-state</li><li>three-term-recurrence</li><li>quantum-su2</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod</dd>
+<dt>text</dt><dd>little-q-legendre-norm-recurrence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

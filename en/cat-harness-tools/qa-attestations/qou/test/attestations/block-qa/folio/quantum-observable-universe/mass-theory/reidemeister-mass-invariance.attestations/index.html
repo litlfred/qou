@@ -788,6 +788,39 @@
         &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
         &quot;agent_date&quot;: &quot;2026-07-08&quot;
       }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bb6eba427b61&quot;,
+        &quot;ts&quot;: &quot;d8bfcb9f5069&quot;,
+        &quot;lean&quot;: &quot;21403a857969&quot;,
+        &quot;lean_statement&quot;: &quot;bb2416b9639f&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5&quot;,
+      &quot;evidence&quot;: &quot;reidemeister-mass-invariance.md:98 &#39;The bare mass m_e is unchanged (R-I is a knot invariant).&#39;; :99-100 &#39;The binding energy E_n changes (R-I is NOT an embedding invariant). The difference Delta E = E_{n+1} - E_n is the photon energy.&#39;; :83 &#39;the count has not been re-derived for the primary electron word&#39;; reidemeister-mass-invariance.lean:253-257 identity_preserved_by_shell_transition := h.bareMass_R1_invariant; reidemeister-mass-invariance.ts:19 uses lacks def:mass-identity&quot;,
+      &quot;notes&quot;: &quot;The block is a conjecture and is mostly accurate. The Lean disclosure (lines 7-10) is correct: identity_preserved_by_shell_transition only returns the bareMass_R1_invariant field of the class ReidemeisterMassInvariance, on a (writhe, crossingNumber) record. The topological mass formula is marked as a conjecture and matches conj:topological-mass-formula (hyperbolic knot, Vol/hbar_q^2). R-II invariance of the crossing energy follows from def:crossing-energy (w and d are unchanged by a cancelling pair), and the block states that the crossing sum shifts by q - q^-1. The R-I change is consistent with Markov stabilisation (w+-1, d+1, giving a change of +q or -q^-1). The shell-transition count is marked as backup-trefoil only and not re-derived for the primary electron word. Lean shell_advance supports w -&gt; w+2, n -&gt; n+1. Mismatches: (1) Lines 98-99 read &#39;The bare mass m_e is unchanged (R-I is a knot invariant)&#39; and &#39;R-I is NOT an embedding invariant&#39;. A move is not an invariant. What the sources support is that bare mass is a knot or link invariant, so R-I leaves it unchanged, and that the crossing energy is not invariant under R-I. (2) Line 100, &#39;The difference Delta E = E_{n+1} - E_n is the photon energy&#39;, is stated as fact. No cited block or Lean supports it, and the Lean class does not encode it. It needs to be marked as part of the conjectural reading. (3) Line 39 states that the electron mass &#39;does not change when the electron is excited&#39;. That follows only from the conjectural reading; it is not supported for the primary Hopf-link electron, where line 83 itself says the count is not re-derived. Minor: lines 32 and 117 rely on def:mass-identity (link invariance of the framing-corrected trace), which is not in uses[].&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cae4ffbd705f&quot;,
+        &quot;ts&quot;: &quot;de520c14a725&quot;,
+        &quot;lean&quot;: &quot;21403a857969&quot;,
+        &quot;lean_statement&quot;: &quot;bb2416b9639f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5&quot;,
+      &quot;notes&quot;: &quot;Conjecture block, accurately scoped. Opening note correctly states the cited Lean identity_preserved_by_shell_transition proves only bare-mass R-I invariance on a (writhe, crossing number) record under the class ReidemeisterMassInvariance; topological mass formula is flagged as an underived conjecture. Crossing-energy claims match def:crossing-energy (E = w cosh lambda + d sinh lambda, invariant under cancelling-pair insertion and braid relation; under stabilisation w and d both shift by +-1 giving +q or -q^{-1}, so R-I changes it); the crossing-sum vs crossing-energy distinction (q - q^{-1} from a cancelling pair) resolves the earlier audit note. Shell-transition R-I picture is explicitly marked as the conjectural part and as the backup trefoil reading, with the primary electron word sigma0 sigma1 sigma0 in B3 noted as not re-derived. No wrong numbers or signs found.&quot;
     }
   ],
   &quot;milnor-amalgamated-flow&quot;: [

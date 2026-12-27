@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:most-frequent-isospin</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-most-frequent-isospin",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:most-frequent-isospin",
+  "kind": "proposition",
+  "title": "The most frequent isospin in $(\\mathbb{C}^2)^{\\otimes n}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-most-frequent-isospin"
+  ],
+  "tags": [
+    "isospin",
+    "multiplicity",
+    "young-diagram"
+  ],
+  "leanRef": "qou:QOU.Nuclear.IsospinGroundBlock.twoRowMult_step_lt_iff",
+  "text": "most-frequent-isospin.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-most-frequent-isospin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:most-frequent-isospin</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-most-frequent-isospin</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:most-frequent-isospin">en/quantum-observable-universe/#prop:most-frequent-isospin</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The most frequent isospin in <code class="language-math math-inline">(\mathbb{C}^2)^{\otimes n}</code>.</strong> <em>For integers <code class="language-math math-inline">b, t \ge 0</code> and <code class="language-math math-inline">n = 2b + t</code> let</em></p>
+<pre><code class="language-math math-display">  f_n(T) = \binom{n}{b}\,\frac{t+1}{b+t+1}, \qquad T = \tfrac{t}{2},</code></pre>
+<p><em>be the number of standard tableaux of the shape <code class="language-math math-inline">(b+t, b)</code>. For <code class="language-math math-inline">b \ge 1</code>,</em></p>
+<pre><code class="language-math math-display">  f_n(T+1)\,(t+1)(b+t+2) = f_n(T)\,b\,(t+3), \qquad\text{and}\qquad f_n(T+1) > f_n(T) \iff (2T+2)^2 &#x3C; n + 2 .</code></pre>
+<p>The number <code class="language-math math-inline">f_n(T)</code> says how often the isospin <code class="language-math math-inline">T</code> occurs in <code class="language-math math-inline">(\mathbb{C}^2)^{\otimes n}</code>, that is, among <code class="language-math math-inline">n</code> nucleons when only their isospin is counted, and not their positions, their spins or the Pauli principle. It is the ballot number <code class="language-math math-inline">\binom{n}{b} - \binom{n}{b-1}</code> of <a href="../../../../../en/quantum-observable-universe/#prop:level-3a-two-row-isobaric-parabola">the count of two-row blocks</a>. Each occurrence contains exactly one state for each allowed value of <code class="language-math math-inline">T_z = (N - Z)/2</code>, up to the choice of sign. So among the states of this space with given <code class="language-math math-inline">N</code> and <code class="language-math math-inline">Z</code>, <code class="language-math math-inline">f_n(T)</code> is the number of states of isospin <code class="language-math math-inline">T</code>, for every <code class="language-math math-inline">T \ge |T_z|</code> with <code class="language-math math-inline">T \le n/2</code> and <code class="language-math math-inline">n/2 - T</code> an integer.</p>
+<p>By the criterion <code class="language-math math-inline">f_n(T)</code> rises with <code class="language-math math-inline">T</code> as long as <code class="language-math math-inline">2T + 2 &#x3C; \sqrt{n+2}</code> and does not rise after that. The most frequent isospin is therefore above the lowest one exactly if <code class="language-math math-inline">(|N - Z| + 2)^2 &#x3C; n + 2</code>. For <code class="language-math math-inline">N = Z</code> and <code class="language-math math-inline">n > 2</code> this count always has more states with <code class="language-math math-inline">T = 1</code> than with <code class="language-math math-inline">T = 0</code>. The lowest isospin <code class="language-math math-inline">T = |T_z|</code>, which is the usual one in the ground state of a nucleus, is then not explained by this count. Two things that are left out here can prefer it. One is the Pauli principle in a finite shell, which changes the numbers. The other is an energy that rises with <code class="language-math math-inline">T(T+1)</code>, as the scalar of <a href="../../../../../en/quantum-observable-universe/#prop:full-twist-two-row-isospin">the full twist</a> does for <code class="language-math math-inline">q > 1</code>. The proposition does not derive such an energy.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/most-frequent-isospin.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/most-frequent-isospin.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:most-frequent-isospin</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The most frequent isospin in $(\mathbb{C}^2)^{\otimes n}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola</li><li>papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-most-frequent-isospin</dd>
+<dt>tags</dt><dd><ul><li>isospin</li><li>multiplicity</li><li>young-diagram</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.IsospinGroundBlock.twoRowMult_step_lt_iff</dd>
+<dt>text</dt><dd>most-frequent-isospin.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:raising-a-box-raises-the-content-sum</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-raising-a-box-raises-the-content-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:raising-a-box-raises-the-content-sum",
+  "kind": "proposition",
+  "title": "Moving a box to a higher row increases the sum over the boxes of any increasing function of the content",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-row-content-spin-casimir",
+    "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-raising-a-box-raises-the-content-sum"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "young-diagram",
+    "content-sum",
+    "wigner-su4",
+    "ordering"
+  ],
+  "leanRef": "qou:QOU.Nuclear.WignerContentOrdering.energy_lt_boxMove",
+  "text": "raising-a-box-raises-the-content-sum.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-raising-a-box-raises-the-content-sum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:raising-a-box-raises-the-content-sum</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-raising-a-box-raises-the-content-sum</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:raising-a-box-raises-the-content-sum">en/quantum-observable-universe/#prop:raising-a-box-raises-the-content-sum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Moving a box to a higher row increases the sum over the boxes of any increasing function of the content.</strong> <em>Let <code class="language-math math-inline">R</code> be a linearly ordered commutative ring and <code class="language-math math-inline">w \colon \mathbb{Z} \to R</code> a strictly increasing function. For row lengths <code class="language-math math-inline">f = (f_0, f_1, \dots, f_{k-1})</code> put</em></p>
+<pre><code class="language-math math-display">  W(f) = \sum_{r=0}^{k-1}\ \sum_{c=0}^{f_r - 1} w(c - r).</code></pre>
+<p><em>Let <code class="language-math math-inline">i &#x3C; j &#x3C; k</code> with <code class="language-math math-inline">1 \le f_j \le f_i</code>, and let <code class="language-math math-inline">f'</code> be <code class="language-math math-inline">f</code> with one box moved from the end of row <code class="language-math math-inline">j</code> to the end of row <code class="language-math math-inline">i</code>. Then <code class="language-math math-inline">W(f) &#x3C; W(f')</code>.</em></p>
+<p><em>In particular this holds for the content sum, <code class="language-math math-inline">w(c) = c</code>, and for <code class="language-math math-inline">w(c) = q^{2c}</code> with <code class="language-math math-inline">q \in R</code> a unit, <code class="language-math math-inline">q > 1</code>.</em></p>
+<p>The row lengths need not decrease. When <code class="language-math math-inline">f</code> is a partition, <code class="language-math math-inline">W(f)</code> for the first choice is the scalar by which the sum of all transpositions of <code class="language-math math-inline">S_n</code> acts on the block of <code class="language-math math-inline">f</code>. For the second choice it is the scalar of the sum of the multiplicative Jucys–Murphy elements of the Hecke algebra. Suppose an energy is minus such a sum over the exchanges of the positions of two nucleons, with a positive coefficient. Then a shape with a box moved up lies lower, so the most symmetric spatial shape that the Pauli principle allows is favoured. This is Wigner's ordering [@wigner1937]. The proposition says that it survives the deformation when <code class="language-math math-inline">q > 1</code>. It does not say that the nuclear force has this form. A part of the force that depends on the orbital angular momentum can change the order.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/raising-a-box-raises-the-content-sum.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/raising-a-box-raises-the-content-sum.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:raising-a-box-raises-the-content-sum</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Moving a box to a higher row increases the sum over the boxes of any increasing function of the content</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-two-row-content-spin-casimir</li><li>papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-raising-a-box-raises-the-content-sum</dd>
+<dt>cites</dt><dd>references/wigner1937</dd>
+<dt>tags</dt><dd><ul><li>young-diagram</li><li>content-sum</li><li>wigner-su4</li><li>ordering</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.WignerContentOrdering.energy_lt_boxMove</dd>
+<dt>text</dt><dd>raising-a-box-raises-the-content-sum.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

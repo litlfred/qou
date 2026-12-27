@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-length-spectrum-traces</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-length-spectrum-traces",
+  "kind": "proof",
+  "title": "Proof of the trace conditions behind Bring's length spectrum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces"
+  ],
+  "text": "bring-length-spectrum-traces-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-length-spectrum-traces</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-length-spectrum-traces">en/quantum-observable-universe/#prf:bring-length-spectrum-traces</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the trace conditions behind Bring's length spectrum.</strong> Each part is a polynomial identity or a finite check, and that is why the trace is so constrained: membership in the congruence subgroup is a statement about coordinates, and the norm-one condition is one polynomial equation in them.</p>
+<p>For (T), substitute <code class="language-math math-inline">c_2 = 0</code> and multiply by <code class="language-math math-inline">16</code>: using <code class="language-math math-inline">16c_4^2 = 8</code> and <code class="language-math math-inline">16c_5^2 = (4c_5)^2 = (1+r)^2</code>, sixteen times the quantity is <code class="language-math math-inline">8 + (1+r)^2 - 16 = r^2 + 2r - 7</code>, and <code class="language-math math-inline">r^2 = 5</code> turns this into <code class="language-math math-inline">2(r-1)</code>. No division is needed. If <code class="language-math math-inline">r > 0</code> and <code class="language-math math-inline">r^2 = 5</code> then <code class="language-math math-inline">r > 1</code>, so <code class="language-math math-inline">r - 1 > 0</code>, while <code class="language-math math-inline">-r - 1 &#x3C; 0</code>. Takeuchi's criterion asks for exactly this sign pattern over the two real places of <code class="language-math math-inline">\mathbb{Q}(\sqrt5)</code>.</p>
+<p>For (C5), write <code class="language-math math-inline">\gamma = (s + r m_0) + r m_1 i + r m_2 j + r m_3 k</code>. Expanding <code class="language-math math-inline">\mathrm{nrd}\,\gamma = 1</code> with <code class="language-math math-inline">s^2 = 1</code> and <code class="language-math math-inline">r^2 = 5</code> gives <code class="language-math math-inline">1 = 1 + 2 s r m_0 + 5\,\mathrm{nrd}\,\mu</code>, so <code class="language-math math-inline">2 r m_0 = -5 s\,\mathrm{nrd}\,\mu</code> after multiplying by <code class="language-math math-inline">s</code>. The trace is <code class="language-math math-inline">2(s + r m_0)</code>, which is therefore <code class="language-math math-inline">2s - 5 s\,\mathrm{nrd}\,\mu</code>. The congruence modulo <code class="language-math math-inline">5</code> in the context paragraph then uses the integrality of the reduced norm on <code class="language-math math-inline">\mathcal{O}</code>, which is cited.</p>
+<p>For (C2), write the coordinates of an element of <code class="language-math math-inline">\mathcal{O}</code> as <code class="language-math math-inline">m_\ell + n_\ell \varphi</code>. The reduced norm then has a constant part and a <code class="language-math math-inline">\varphi</code> part, each an explicit integer quadratic form in the eight integers. Norm one means the constant part is <code class="language-math math-inline">1</code> and the <code class="language-math math-inline">\varphi</code> part is <code class="language-math math-inline">0</code>. Reducing both forms modulo <code class="language-math math-inline">2</code> and checking all <code class="language-math math-inline">2^8</code> residues shows that no solution has trace coordinate <code class="language-math math-inline">\equiv 1 \pmod 2</code>. This is where the ramification of <code class="language-math math-inline">A</code> at <code class="language-math math-inline">2</code> shows up.</p>
+<p>For (S), with <code class="language-math math-inline">t</code> the trace, the hypotheses <code class="language-math math-inline">t > 2</code> and <code class="language-math math-inline">|t'| &#x3C; 2</code> give <code class="language-math math-inline">t - t' = n\sqrt5 > 0</code>, so <code class="language-math math-inline">n > 0</code>, and with <code class="language-math math-inline">5 \mid n</code> we get <code class="language-math math-inline">n \ge 5</code>. If <code class="language-math math-inline">n = 5</code>, the two inequalities squeeze <code class="language-math math-inline">m</code> into the open interval <code class="language-math math-inline">(1, 6)</code>, and <code class="language-math math-inline">m \equiv \pm 2 \pmod 5</code> leaves <code class="language-math math-inline">m = 2</code> or <code class="language-math math-inline">m = 3</code>. If <code class="language-math math-inline">n \ge 10</code>, then <code class="language-math math-inline">t = t' + n\sqrt5 > -2 + 10\sqrt5 > 20</code>. The proof bounds <code class="language-math math-inline">\sqrt5</code> between <code class="language-math math-inline">2.236</code> and <code class="language-math math-inline">2.2361</code> from <code class="language-math math-inline">r^2 = 5</code>; no real square root is used.</p>
+<p>For (W), the two explicit quaternions <code class="language-math math-inline">2\gamma_1 = (2 + 5\varphi) + (-2-\varphi)i + (-1-3\varphi)j + (1+3\varphi)k</code> and <code class="language-math math-inline">2\gamma_2 = (-3-5\varphi) + (-1-3\varphi)i + (-3-4\varphi)j + (-1+2\varphi)k</code> have <code class="language-math math-inline">\mathrm{nrd} = 4</code>, using only <code class="language-math math-inline">\varphi^2 = \varphi + 1</code>, so <code class="language-math math-inline">\gamma_1</code> and <code class="language-math math-inline">\gamma_2</code> have norm one. Each <code class="language-math math-inline">2\gamma_\ell</code> is written as <code class="language-math math-inline">2 \cdot 1 + \sqrt5\,\mu</code> with <code class="language-math math-inline">\sqrt5 = 2\varphi - 1</code> and <code class="language-math math-inline">\mu</code> an explicit element with coordinates in <code class="language-math math-inline">\mathbb{Z}[\varphi]</code> in the basis of <code class="language-math math-inline">\mathcal{O}</code>. So both lie in the principal congruence subgroup, and their traces are <code class="language-math math-inline">2 + 5\varphi</code> and <code class="language-math math-inline">-(3 + 5\varphi)</code>. Every trace of the congruence subgroup satisfies the hypotheses of (S): <code class="language-math math-inline">5 \mid n</code> and <code class="language-math math-inline">m \equiv \pm 2 \pmod 5</code> by (C5) with the cited integrality, and <code class="language-math math-inline">|t'| &#x3C; 2</code> by the cited ramification at the conjugate place. So by (S) no trace above <code class="language-math math-inline">2</code> is smaller than <code class="language-math math-inline">2 + 5\varphi</code>, which (W) attains; that is the systole statement. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-length-spectrum-traces</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the trace conditions behind Bring's length spectrum</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces</dd>
+<dt>text</dt><dd>bring-length-spectrum-traces-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bond-network-trace-lower-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bond-network-trace-lower-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-network-trace-lower-bound",
+  "kind": "proof",
+  "title": "Proof: A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bond-network-trace-lower-bound"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondNetwork.traceT_lower",
+  "text": "bond-network-trace-lower-bound-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bond-network-trace-lower-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bond-network-trace-lower-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bond-network-trace-lower-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bond-network-trace-lower-bound">en/quantum-observable-universe/#prf:bond-network-trace-lower-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at <code class="language-math math-inline">q = 1</code>.</strong> <em>(a)</em> Both sides are polynomials in <code class="language-math math-inline">t</code> with integer coefficients, so we may work over <code class="language-math math-inline">\mathbb{C}</code> and choose <code class="language-math math-inline">s</code> with <code class="language-math math-inline">s^2 = t</code>. Let <code class="language-math math-inline">\tau = (\tau^1, \tau^2, \tau^3)</code> be the Pauli matrices, and for <code class="language-math math-inline">x \in O</code> let <code class="language-math math-inline">\pi(x) = 1 + s\,x \cdot \tau</code> on <code class="language-math math-inline">\mathbb{C}^2</code>.</p>
+<p>On three strands expand <code class="language-math math-inline">\sum_{x \in O} \pi(x)^{\otimes 3}</code>. The terms with one or three factors <code class="language-math math-inline">x \cdot \tau</code> cancel between <code class="language-math math-inline">x</code> and <code class="language-math math-inline">-x</code>. Since <code class="language-math math-inline">\sum_x x^a x^b = 2\delta_{ab}</code>, the sum is <code class="language-math math-inline">6 + 2t\sum_{k&#x3C;l} \tau_k \cdot \tau_l</code>. The transposition of strands <code class="language-math math-inline">k</code> and <code class="language-math math-inline">l</code> is <code class="language-math math-inline">(kl) = \tfrac12(1 + \tau_k\cdot\tau_l)</code>. The antisymmetriser of three strands is zero on <code class="language-math math-inline">(\mathbb{C}^2)^{\otimes 3}</code>, so the sum of the three even permutations equals the sum of the transpositions, and <code class="language-math math-inline">P = 2\sum_{k&#x3C;l}(kl)= 3 + \sum_{k&#x3C;l}\tau_k\cdot\tau_l</code>. So</p>
+<pre><code class="language-math math-display">  \sum_{x \in O} \pi(x)^{\otimes 3} = 6 + 2t\,(P - 3) = 2\,\bigl(t\,P + 3(1 - t)\bigr).</code></pre>
+<p>Replace each cell by half of this sum. Then <code class="language-math math-inline">2^A Z</code> is a sum over all <code class="language-math math-inline">x</code>, and each summand is a product over the strands without a bond and over the bonds. A strand without a bond gives <code class="language-math math-inline">\operatorname{tr}\pi(x_u) = 2</code>. For a bond, <code class="language-math math-inline">ww^{\mathsf T} = \tfrac12(1 - \tau_1\cdot\tau_2)</code> and so</p>
+<pre><code class="language-math math-display">  \operatorname{tr}\bigl((\pi(x_u) \otimes \pi(x_v))\,ww^{\mathsf T}\bigr) = \tfrac12\bigl(4 - 4s^2\,\langle x_u, x_v\rangle\bigr) = 2\,\bigl(1 - t\,\langle x_u, x_v\rangle\bigr).</code></pre>
+<p>With <code class="language-math math-inline">F</code> strands without a bond, <code class="language-math math-inline">2E + F = 3A</code>. So <code class="language-math math-inline">2^A Z = 2^{E+F}\,\mathcal N</code>, where <code class="language-math math-inline">\mathcal N</code> is the sum in (a), and <code class="language-math math-inline">2^E Z = 2^{2E + F - A}\,\mathcal N = 4^A\,\mathcal N</code>. Without bonds <code class="language-math math-inline">\mathcal N = 6^A</code>.</p>
+<p><em>(b)</em> The equation <code class="language-math math-inline">2E + F = 3A</code> gives <code class="language-math math-inline">2E \le 3A</code>. Let <code class="language-math math-inline">\mathcal N(S)</code> be the sum for a set <code class="language-math math-inline">S</code> of bonds. Every factor <code class="language-math math-inline">1 - t\langle x_u, x_v\rangle</code> is nonnegative.</p>
+<p>Fix a nucleon <code class="language-math math-inline">v</code> with one, two or three bonds and the points of all others, and sum over <code class="language-math math-inline">x_v \in O</code>. If the partners have the points <code class="language-math math-inline">y, y', y''</code>, the sums are</p>
+<pre><code class="language-math math-display">  6, \qquad 6 + 2t^2\langle y, y'\rangle, \qquad 6 + 2t^2\bigl(\langle y, y'\rangle + \langle y, y''\rangle + \langle y', y''\rangle\bigr).</code></pre>
+<p>Among three points of <code class="language-math math-inline">O</code> the sum of the inner products is at least <code class="language-math math-inline">-1</code>. So the last two sums are at least <code class="language-math math-inline">4</code>, and the second is at least <code class="language-math math-inline">6</code> if both bonds go to the same partner. Let <code class="language-math math-inline">S_v</code> be the set of the bonds at <code class="language-math math-inline">v</code>. Summing over the other points gives</p>
+<ul>
+<li><code class="language-math math-inline">\mathcal N(S \setminus S_v) \le \mathcal N(S)</code> if <code class="language-math math-inline">v</code> has one bond, or two bonds to one partner;</li>
+<li><code class="language-math math-inline">\tfrac23\,\mathcal N(S \setminus S_v) \le \mathcal N(S)</code> if <code class="language-math math-inline">v</code> has two or three bonds.</li>
+</ul>
+<p>We remove all bonds step by step so that each factor <code class="language-math math-inline">\tfrac23</code> is paid for by at least three bonds. If some nucleon has one bond, or two bonds to one partner, remove its bonds at no cost. If some nucleon has three bonds, remove them at the cost <code class="language-math math-inline">\tfrac23</code>. Otherwise every nucleon with a bond has exactly two bonds, to two different partners. Remove the two bonds of such a nucleon <code class="language-math math-inline">v</code> at the cost <code class="language-math math-inline">\tfrac23</code>. A partner of <code class="language-math math-inline">v</code> then has one bond left. Remove it at no cost, so that three bonds are gone. At the end <code class="language-math math-inline">\mathcal N(\emptyset) = 6^A</code>, and the factor <code class="language-math math-inline">\tfrac23</code> was used <code class="language-math math-inline">k</code> times with <code class="language-math math-inline">3k \le E</code>. So <code class="language-math math-inline">\mathcal N \ge (\tfrac23)^{\lfloor E/3\rfloor}\,6^A</code>. Multiply by <code class="language-math math-inline">4^A</code> and use (a).</p>
+<p><em>(c)</em> The mean of a product over <code class="language-math math-inline">x</code> is computed bond by bond. Expand <code class="language-math math-inline">\prod(1 - t\langle x_u, x_v\rangle)</code> over subsets of the six bonds. A subset in which some nucleon has an odd number of bonds has mean <code class="language-math math-inline">0</code>, by <code class="language-math math-inline">x_v \mapsto -x_v</code>. There remain the empty set, the four triangles and the three squares. The mean of <code class="language-math math-inline">x^ax^b</code> over <code class="language-math math-inline">O</code> is <code class="language-math math-inline">\tfrac13\delta_{ab}</code>, so a cycle of length <code class="language-math math-inline">m</code> has mean <code class="language-math math-inline">(-t)^m\cdot 3 \cdot 3^{-m}</code>. The sum is <code class="language-math math-inline">6^4\,(1 - \tfrac49t^3 + \tfrac19t^4) = 144\,(9 - 4t^3 + t^4)</code>. At <code class="language-math math-inline">t = \tfrac{39}{25}</code> the bracket is <code class="language-math math-inline">9 - t^3(4 - t) = 9 - \tfrac{59319}{15625}\cdot\tfrac{61}{25} = -\tfrac{102834}{390625} &#x3C; 0</code>, and <code class="language-math math-inline">Z</code> has the same sign by (a). <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bond-network-trace-lower-bound</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at $q = 1$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bond-network-trace-lower-bound</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BondNetwork.traceT_lower</dd>
+<dt>text</dt><dd>bond-network-trace-lower-bound-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

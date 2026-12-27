@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:odd-torus-character-bend-strip</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:odd-torus-character-bend-strip",
+  "kind": "proposition",
+  "title": "The characters of three odd torus knots bend by less than 25/21",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-odd-torus-character-bend-strip"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "standard-model",
+    "lepton",
+    "hecke-algebra",
+    "character",
+    "mass-ratio",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21",
+  "text": "odd-torus-character-bend-strip.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:odd-torus-character-bend-strip</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:odd-torus-character-bend-strip">en/quantum-observable-universe/#prop:odd-torus-character-bend-strip</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.72</span> <strong>The characters of three odd torus knots bend by less than 25/21.</strong> <em>For <code class="language-math math-inline">n</code> odd let <code class="language-math math-inline">\chi_n = q^n - q^{-n}</code>, the trace of <code class="language-math math-inline">\sigma^n</code> in the sum of the two characters <code class="language-math math-inline">\sigma \mapsto q</code> and <code class="language-math math-inline">\sigma \mapsto -q^{-1}</code> of <code class="language-math math-inline">H_2(q)</code>. The closure of <code class="language-math math-inline">\sigma^n</code> is the torus knot <code class="language-math math-inline">T(2, n)</code>, and the three knots used here are <code class="language-math math-inline">T(2, 3)</code>, <code class="language-math math-inline">T(2, 5)</code> and <code class="language-math math-inline">T(2, 7)</code>. Let <code class="language-math math-inline">h = q - q^{-1}</code>.</em></p>
+<ol>
+<li><em>Over every commutative ring in which <code class="language-math math-inline">q</code> is invertible,</em></li>
+</ol>
+<pre><code class="language-math math-display">  \chi_5^2 - \chi_3\chi_7 = (q^2 - q^{-2})^2, \qquad
+  25\,\chi_3\chi_7 - 21\,\chi_5^2 = h^4\,(4h^6 + 40h^4 + 140h^2 + 175).</code></pre>
+<ol start="2">
+<li><em>If the ring is strictly ordered and <code class="language-math math-inline">q > 1</code>, then <code class="language-math math-inline">0 &#x3C; \chi_3 &#x3C; \chi_5 &#x3C; \chi_7</code> and</em></li>
+</ol>
+<pre><code class="language-math math-display">  \chi_3\chi_7 &#x3C; \chi_5^2, \qquad 21\,\chi_5^2 &#x3C; 25\,\chi_3\chi_7 .</code></pre>
+<ol start="3">
+<li><em>Let <code class="language-math math-inline">c, d \geq 0</code> and <code class="language-math math-inline">g, u > 0</code> in a strictly ordered commutative ring, and let <code class="language-math math-inline">x(w) = c\,g^w + d\,u^w</code>. Then <code class="language-math math-inline">x(w + 2)^2 \leq x(w)\,x(w + 4)</code> for every integer <code class="language-math math-inline">w \geq 0</code>.</em></li>
+</ol>
+<p>In a field, item 2 says <code class="language-math math-inline">1 &#x3C; \chi_5^2/(\chi_3\chi_7) &#x3C; 25/21</code>. The upper bound is approached as <code class="language-math math-inline">q \to 1</code>, where <code class="language-math math-inline">\chi_n</code> is proportional to <code class="language-math math-inline">n</code> to first order. Item 3 says that the same ratio is at most <code class="language-math math-inline">1</code> for a sum of two positive exponentials.</p>
+<blockquote>
+<p><strong>Comparison with measured masses.</strong> The measured charged-lepton masses <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> give <code class="language-math math-inline">m_\mu^2/(m_e m_\tau) \approx 12.3</code>. This is a measured number and is not used in the proof. It lies above <code class="language-math math-inline">25/21</code>, so the three masses are not proportional to <code class="language-math math-inline">\chi_3, \chi_5, \chi_7</code> for any <code class="language-math math-inline">q > 1</code>. It lies above <code class="language-math math-inline">1</code>, so they are not the values <code class="language-math math-inline">x(w), x(w + 2), x(w + 4)</code> of a sum of two positive exponentials either. Neither statement affects <a href="../../../../../en/quantum-observable-universe/#prose:sm-params-lepton-masses">the status of the lepton masses</a>, whose formulas are of a different kind.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/odd-torus-character-bend-strip.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/odd-torus-character-bend-strip.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:odd-torus-character-bend-strip</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The characters of three odd torus knots bend by less than 25/21</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prose-sm-params-lepton-masses</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-odd-torus-character-bend-strip</dd>
+<dt>cites</dt><dd>references/codata2022</dd>
+<dt>tags</dt><dd><ul><li>standard-model</li><li>lepton</li><li>hecke-algebra</li><li>character</li><li>mass-ratio</li><li>no-go</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21</dd>
+<dt>text</dt><dd>odd-torus-character-bend-strip.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

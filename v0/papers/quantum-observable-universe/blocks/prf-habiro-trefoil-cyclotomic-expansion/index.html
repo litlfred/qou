@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:habiro-trefoil-cyclotomic-expansion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:habiro-trefoil-cyclotomic-expansion",
+  "kind": "proof",
+  "title": "Proof: the Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion",
+    "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value"
+  ],
+  "text": "habiro-trefoil-cyclotomic-expansion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:habiro-trefoil-cyclotomic-expansion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-habiro-trefoil-cyclotomic-expansion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:habiro-trefoil-cyclotomic-expansion">en/quantum-observable-universe/#prf:habiro-trefoil-cyclotomic-expansion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum.</strong> The proof first shows the identity over a field at a generic point, by showing that both sides satisfy the same first-order recurrence in <code class="language-math math-inline">N</code>. It then removes the genericity by clearing denominators and passing through the universal case, the Laurent ring <code class="language-math math-inline">\mathbb{Z}[X^{\pm 1}]</code>. Part 2 is read back off part 1 at the end.</p>
+<p><em>Step 1: a field, <code class="language-math math-inline">q = w^4</code> not a root of unity.</em> Write <code class="language-math math-inline">H_N</code> for the right-hand sum of part 2 and <code class="language-math math-inline">x = q^N</code>. The Rosso–Jones sums are known to satisfy the inhomogeneous first-order <code class="language-math math-inline">q</code>-difference equation</p>
+<pre><code class="language-math math-display">  a_0\, J_N + a_1\, J_{N+1} = b, \qquad
+  a_0 = -\frac{x - 1}{x^5}, \quad a_1 = -\frac{q\,(xq - 1)}{x^2}, \quad b = -\frac{q\,(x^2 q - 1)}{x^4},</code></pre>
+<p>for every <code class="language-math math-inline">N \ge 1</code>. Since <code class="language-math math-inline">w^{-3n(n+2)}T_j^3 = (-1)^{n-j}w^{6j(j+1)-6n(n+2)}</code>, one has <code class="language-math math-inline">J_N = (-1)^n w^{-6n(n+2)}P(n)/[N]_v</code> with <code class="language-math math-inline">P(n)=\sum_{j\le n}(-1)^j w^{6j(j+1)}[2j+1]_v</code>. The sums <code class="language-math math-inline">P(n)</code> and <code class="language-math math-inline">P(n+1)</code> differ by a single term, so eliminating <code class="language-math math-inline">P</code> between colours <code class="language-math math-inline">N</code> and <code class="language-math math-inline">N+1</code> leaves a rational identity in <code class="language-math math-inline">w</code> and <code class="language-math math-inline">w^{2N}</code>, which rearranges to the displayed equation for every colour with <code class="language-math math-inline">q^N\ne1</code>, <code class="language-math math-inline">q^{N+1}\ne1</code>. The point is that <code class="language-math math-inline">H_N</code> satisfies the same equation. Write the summands in terms of <code class="language-math math-inline">x</code>: the colour-<code class="language-math math-inline">N</code> summand is <code class="language-math math-inline">t_0(m) = q^{-m(m+2)} \prod_{k&#x3C;m}(1 - xq^{k+1}) \prod_{k&#x3C;m}(1 - q^{k+1}/x)</code> and the colour-<code class="language-math math-inline">(N+1)</code> summand is <code class="language-math math-inline">t_1(m) = q^{-m(m+2)} \prod_{k&#x3C;m}(1 - xq^{k+2}) \prod_{k&#x3C;m}(1 - q^{k}/x)</code>, because <code class="language-math math-inline">q^{-(N-1-k)} = q^{k+1}/x</code> and <code class="language-math math-inline">q^{-(N-k)} = q^k/x</code>. Put</p>
+<pre><code class="language-math math-display">  G(m) = q\Bigl(\frac{q}{x^2} - \frac{1}{x^4}\Bigr)\, q^{-m^2} \prod_{k&#x3C;m}\bigl(1 - xq^{k+1}\bigr) \prod_{k&#x3C;m}\bigl(1 - q^{k}/x\bigr).</code></pre>
+<p>The certificate identity is</p>
+<pre><code class="language-math math-display">  a_0\, t_0(m) + a_1\, t_1(m) = G(m+1) - G(m) \qquad (m \ge 0).</code></pre>
+<p>To check it, express everything through <code class="language-math math-inline">P = \prod_{k&#x3C;m}(1 - xq^{k+1})</code> and <code class="language-math math-inline">D = \prod_{k&#x3C;m}(1 - q^k/x)</code>. Shifting the index in the products gives <code class="language-math math-inline">\prod_{k&#x3C;m}(1 - xq^{k+2}) = P\,(1 - xq^{m+1})/(1 - xq)</code> and <code class="language-math math-inline">\prod_{k&#x3C;m}(1 - q^{k+1}/x) = D\,(x - q^m)/(x - 1)</code>, while <code class="language-math math-inline">G(m+1)</code> is <code class="language-math math-inline">G(m)</code> times <code class="language-math math-inline">q^{-2m-1}(1 - xq^{m+1})(1 - q^m/x)</code>. After these substitutions both sides are <code class="language-math math-inline">P D\, q^{-m^2}</code> times a rational function of <code class="language-math math-inline">q</code>, <code class="language-math math-inline">x</code> and <code class="language-math math-inline">z = q^m</code>, and those two rational functions agree; the denominators are <code class="language-math math-inline">x</code>, <code class="language-math math-inline">x - 1</code> and <code class="language-math math-inline">1 - xq</code>, which are nonzero because <code class="language-math math-inline">q^N \ne 1</code> and <code class="language-math math-inline">q^{N+1} \ne 1</code>.</p>
+<p>Now sum the certificate identity over <code class="language-math math-inline">0 \le m \le N</code>. The right side telescopes to <code class="language-math math-inline">G(N+1) - G(0)</code>. The product in <code class="language-math math-inline">G(N+1)</code> contains the factor with <code class="language-math math-inline">k = N</code>, which is <code class="language-math math-inline">1 - q^N/x = 0</code>, and <code class="language-math math-inline">G(0) = q(q/x^2 - 1/x^4) = -b</code>. On the left, the colour-<code class="language-math math-inline">N</code> sum runs only over <code class="language-math math-inline">m &#x3C; N</code>, but the extra term <code class="language-math math-inline">t_0(N)</code> is <code class="language-math math-inline">0</code> (its last factor is <code class="language-math math-inline">1 - q^N/x</code>), and the colour-<code class="language-math math-inline">(N+1)</code> sum runs over <code class="language-math math-inline">m \le N</code> exactly. So <code class="language-math math-inline">a_0 H_N + a_1 H_{N+1} = b</code>.</p>
+<p>Both sequences start at <code class="language-math math-inline">1</code>: <code class="language-math math-inline">J_1 = 1</code> because <code class="language-math math-inline">[1]_v = 1</code> once <code class="language-math math-inline">v - v^{-1} \ne 0</code>, which holds since <code class="language-math math-inline">w^4 \ne 1</code>, and <code class="language-math math-inline">H_1 = C_0 = 1</code>. The leading coefficient <code class="language-math math-inline">a_1</code> is nonzero because <code class="language-math math-inline">q \ne 0</code> and <code class="language-math math-inline">xq = q^{N+1} \ne 1</code>. So <code class="language-math math-inline">J_{N+1}</code> and <code class="language-math math-inline">H_{N+1}</code> are both determined by the same equation from <code class="language-math math-inline">J_N = H_N</code>, and induction on <code class="language-math math-inline">N</code> gives <code class="language-math math-inline">J_N = H_N</code> for all <code class="language-math math-inline">N \ge 1</code>.</p>
+<p><em>Step 2: clear the denominator.</em> Multiply <code class="language-math math-inline">J_N = H_N</code> by <code class="language-math math-inline">(v - v^{-1})[N]_v = v^N - v^{-N}</code>. Since <code class="language-math math-inline">(v - v^{-1})[2j+1]_v = v^{2j+1} - v^{-(2j+1)}</code>, the result is exactly the identity of part 1 for <code class="language-math math-inline">u = w</code>. So part 1 holds for every nonzero <code class="language-math math-inline">w</code> in a field with <code class="language-math math-inline">w^4</code> not a root of unity.</p>
+<p><em>Step 3: both sides are natural.</em> Each side of part 1 is built from <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^{-1}</code> by sums, products and integer constants. A ring homomorphism <code class="language-math math-inline">f \colon A \to B</code> sends a unit to a unit, and it sends each side for <code class="language-math math-inline">u</code> to the same side for <code class="language-math math-inline">f(u)</code>.</p>
+<p><em>Step 4: the universal unit.</em> In the Laurent ring <code class="language-math math-inline">L = \mathbb{Z}[X^{\pm 1}]</code> the variable <code class="language-math math-inline">X</code> is a unit. Let <code class="language-math math-inline">F</code> be the field of fractions of <code class="language-math math-inline">L</code>; since <code class="language-math math-inline">L</code> is a domain, the map <code class="language-math math-inline">L \to F</code> is injective. The image of <code class="language-math math-inline">X</code> in <code class="language-math math-inline">F</code> is nonzero, and <code class="language-math math-inline">(X^4)^k \ne 1</code> for <code class="language-math math-inline">k > 0</code>, because <code class="language-math math-inline">X^{4k}</code> and <code class="language-math math-inline">X^0</code> are different monomials of <code class="language-math math-inline">L</code>. Step 2 therefore applies in <code class="language-math math-inline">F</code>, and by Step 3 it says that the images of the two sides for <code class="language-math math-inline">u = X</code> agree in <code class="language-math math-inline">F</code>. By injectivity they agree in <code class="language-math math-inline">L</code>: part 1 is an identity of Laurent polynomials.</p>
+<p><em>Step 5: every unit.</em> For a unit <code class="language-math math-inline">u</code> of a commutative ring <code class="language-math math-inline">A</code> there is a ring homomorphism <code class="language-math math-inline">L \to A</code> with <code class="language-math math-inline">X \mapsto u</code>. By Step 3 it carries the identity of Step 4 to part 1 for <code class="language-math math-inline">u</code>.</p>
+<p><em>Part 2.</em> Apply part 1 to <code class="language-math math-inline">u = w</code>. The left side is <code class="language-math math-inline">(v - v^{-1})</code> times the numerator of <code class="language-math math-inline">J_N(w)</code>, and the right side is <code class="language-math math-inline">(v - v^{-1})[N]_v H_N</code>. The factor <code class="language-math math-inline">v - v^{-1}</code> is nonzero because <code class="language-math math-inline">v^2 = w^4 \ne 1</code>, and <code class="language-math math-inline">[N]_v</code> is nonzero because <code class="language-math math-inline">v^{2N} = w^{4N} \ne 1</code>. Cancelling the first and dividing by the second gives <code class="language-math math-inline">J_N(w) = H_N</code>. Only these two denominators are ever divided by, which is why part 2 needs only <code class="language-math math-inline">w^4 \ne 1</code> and <code class="language-math math-inline">w^{4N} \ne 1</code>, whereas Step 1 needed <code class="language-math math-inline">w^4</code> to be no root of unity at all.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-trefoil-cyclotomic-expansion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/habiro-trefoil-cyclotomic-expansion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:habiro-trefoil-cyclotomic-expansion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion</li><li>papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value</li></ul></dd>
+<dt>text</dt><dd>habiro-trefoil-cyclotomic-expansion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

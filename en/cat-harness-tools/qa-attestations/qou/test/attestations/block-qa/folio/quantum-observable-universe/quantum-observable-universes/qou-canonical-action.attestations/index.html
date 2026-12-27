@@ -201,6 +201,90 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;86ab697df3df&quot;,
+        &quot;ts&quot;: &quot;f862f7cec245&quot;,
+        &quot;lean&quot;: &quot;357a7a4fbfd6&quot;,
+        &quot;lean_statement&quot;: &quot;3bdebf78de81&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-16T07:05:35.199Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d452093fabf877690aeba624197ad015c6b9aa74&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;lean.ref is a def Prop: S_q = S_grav + S_gauge + S_matter over a context with those as free fields. Nothing about the Dirac square, the trace factorisation or uniqueness up to scalar is encoded.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;50a7c44ef027&quot;,
+        &quot;ts&quot;: &quot;a37a77c82230&quot;,
+        &quot;lean&quot;: &quot;cacad94e7800&quot;,
+        &quot;lean_statement&quot;: &quot;ac9b60807c5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:47:10.371Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;notes&quot;: &quot;QOU.CanonicalAction.qou_canonical_action proves, for a finite free R-algebra with linear trace, that tr((aX+bY)²+P_ψ)+q·tr(R_∫) = q tr(R_∫) + a²tr(X²)+2ab tr(XY)+b²tr(Y²) + ∫(S(ψ)·𝒟ψ), the statement&#39;s three-scalar expansion with a=q⁻¹, b=ℏ_q left general (harmless), via trace_twoTerm_sq (cyclicity) and trace_rankOne, exactly the narrative proof&#39;s two steps read through τ; sorry-free by grep. Minor drift: the docstrings of QOUCanonicalAction and the module header still describe the removed F∧⋆F gauge term and &#39;unique up to a scalar&#39;; update them to the restated action.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;99e2815e85ef&quot;,
+        &quot;ts&quot;: &quot;a37a77c82230&quot;,
+        &quot;lean&quot;: &quot;18c953c5d2b9&quot;,
+        &quot;lean_statement&quot;: &quot;f8095fe66f9f&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:author-review-lane1-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T17:51:38.483Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;acadf6bac5d5e723242a59f8dea341274bc8f0d3&quot;,
+      &quot;evidence&quot;: &quot;QOU.CanonicalAction.qou_canonical_action&quot;,
+      &quot;notes&quot;: &quot;Author&#39;s own reading: the displayed three-term expansion is qou_canonical_action with a = q^-1, b = hbar_q, X = nabla, Y = iota_xi nabla, read through the fibre functor (A finite free over a commutative ring). Only the last sentence of the statement changed (it now points at the scaling proposition). Not an independent review.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79a3bb9efd23&quot;,
+        &quot;ts&quot;: &quot;a37a77c82230&quot;,
+        &quot;lean&quot;: &quot;18c953c5d2b9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5:rename-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
+      &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
+      &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    }
+  ],
   &quot;voice-branch-jargon&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -376,56 +460,6 @@
       &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:55.756052Z&quot;,
       &quot;reviewed_sha&quot;: &quot;b4ea040723a1332bd55c196ec3957bef43bc0abd&quot;,
       &quot;notes&quot;: &quot;Proof machinery matches the statement regime.&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-08&quot;
-      }
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;86ab697df3df&quot;,
-        &quot;ts&quot;: &quot;f862f7cec245&quot;,
-        &quot;lean&quot;: &quot;357a7a4fbfd6&quot;,
-        &quot;lean_statement&quot;: &quot;3bdebf78de81&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-11-16T07:05:35.199Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;d452093fabf877690aeba624197ad015c6b9aa74&quot;,
-      &quot;severity&quot;: &quot;major&quot;,
-      &quot;evidence&quot;: &quot;lean.ref is a def Prop: S_q = S_grav + S_gauge + S_matter over a context with those as free fields. Nothing about the Dirac square, the trace factorisation or uniqueness up to scalar is encoded.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;50a7c44ef027&quot;,
-        &quot;ts&quot;: &quot;a37a77c82230&quot;,
-        &quot;lean&quot;: &quot;cacad94e7800&quot;,
-        &quot;lean_statement&quot;: &quot;ac9b60807c5c&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:rc-drain-nz-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:47:10.371Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
-      &quot;notes&quot;: &quot;QOU.CanonicalAction.qou_canonical_action proves, for a finite free R-algebra with linear trace, that tr((aX+bY)²+P_ψ)+q·tr(R_∫) = q tr(R_∫) + a²tr(X²)+2ab tr(XY)+b²tr(Y²) + ∫(S(ψ)·𝒟ψ), the statement&#39;s three-scalar expansion with a=q⁻¹, b=ℏ_q left general (harmless), via trace_twoTerm_sq (cyclicity) and trace_rankOne, exactly the narrative proof&#39;s two steps read through τ; sorry-free by grep. Minor drift: the docstrings of QOUCanonicalAction and the module header still describe the removed F∧⋆F gauge term and &#39;unique up to a scalar&#39;; update them to the restated action.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

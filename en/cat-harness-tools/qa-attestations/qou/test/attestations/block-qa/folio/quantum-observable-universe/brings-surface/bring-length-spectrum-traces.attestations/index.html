@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-ava0xv187a.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-ava0xv187a","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/brings-surface/bring-length-spectrum-traces&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54ef14a1595e&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;Compared each italic item (T),(C5),(C2),(S),(W) with BringLengthSpectrum.lean. (C2) matches trace_ne_one_mod_two + nrd_eq_coeffs (integer coords in basis e,i,j,k, trace = x_e, finite ZMod 2 decide). (S) matches systole_trace_min (ordered comm ring, r^2=5, r&gt;0, 2phi=1+r; Lean conclusion is even (m,n) equality). (W) matches systole/second_witness_nrd and _congr (both witnesses are 1 + sqrt5*mu with mu in O, nrd(2gamma)=4). First sentence of (C5) matches trace_congr_five. Narrative proof follows the Lean steps and explains each (polynomial identity / finite check / sqrt5 bounds) adequately.&quot;,
+      &quot;notes&quot;: &quot;Statement stronger than Lean in three places: (1) (T) says the quantity &#39;equals (r-1)/8&#39; in any commutative ring; Lean proves 16*lambda = 2(r-1) (8 need not be invertible). (2) (T) says the quantity is positive at r&gt;0 and negative at -r; takeuchi_signs proves only 0&lt;r-1 and -r-1&lt;0 (sign of lambda follows only after combining with takeuchi_lambda_eq at r and -r and cancelling 16, not stated in Lean). (3) (C5) second sentence (every gamma = +-1 mod sqrt5 O of norm one has trace = +-2 mod 5) needs nrd(mu) in Z[phi] for mu in O, which is not proved in Lean; trace_congr_five has arbitrary ring coordinates. Minor: proof (W) says 2*(+-1) though both witnesses are = +1; proof&#39;s final systole sentence uses |t&#39;|&lt;2 and the C5-&gt;S hypothesis link without saying where they come from (cited compactness at the conjugate place).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79305b9dcc8d&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;Compared italic items T, C5, C2, S, W with takeuchi_lambda_eq/takeuchi_signs, trace_congr_five, nrd_eq_coeffs+trace_ne_one_mod_two(_zmod), systole_trace_min, systole_witness_nrd/second_witness_nrd/systole_witness_congr/second_witness_congr in BringLengthSpectrum.lean: hypotheses (CommRing; ordered ring with r^2=5, r&gt;0, 2phi=1+r; 5|n; m%5 in {2,3}), formulas and conclusions agree; nothing claimed beyond Lean. Clark-Voight identification, integrality of nrd, ramification at conjugate place and length formula are framed as cited context. Narrative steps (16-lambda arithmetic, nrd expansion, 2^8 finite check, squeeze with 2.236&lt;sqrt5&lt;2.2361, explicit witnesses) follow the Lean linear_combination/decide/nlinarith steps and explain the mechanism.&quot;,
+      &quot;notes&quot;: &quot;Minor, non-blocking: (T) second sentence should restate r^2=5 (Lean takeuchi_signs takes hr); &#39;opposite signs of the quantity at +-r&#39; is a corollary of takeuchi_lambda_eq applied at r and -r plus takeuchi_signs, not one theorem. Context: length should be 2 arccosh(|t|/2) (second witness has negative trace).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0364603c0430&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;Each italic item is at or below its Lean theorem: (T)=takeuchi_lambda_eq (16*lambda at c2=0 = 2(r-1), CommRing) + takeuchi_signs; (C5)=trace_congr_five; (C2)=nrd_eq_coeffs + trace_ne_one_mod_two (+ _zmod decide over (ZMod 2)^8; trace coord x_e, &#39;trace = 1 mod 2&#39; = m0 odd, n0 even); (S)=systole_trace_min (Lean gives m=2,n=5 / m=3,n=5 / t&gt;20, matching); (W)=systole_witness_nrd, second_witness_nrd, systole_witness_congr, second_witness_congr (2gamma = 2 + r*twiceCoords mu, mu in Z[phi]-span of e,i,j,k). Systole, |t&#39;|&lt;2, integrality of nrd and the Clark-Voight identification are in the plain cited paragraph and flagged &#39;cited&#39; in the proof. Narrative proof follows the Lean step by step: (T) expansion r^2+2r-7, (C5) expand nrd and multiply by s (matches linear_combination s*h ...), (C2) split into 1 and phi parts then a finite 2^8 check, (S) n&gt;0 from t-t&#39;=n r, n=5 squeezes m into (1,6), n&gt;=10 gives &gt;20, sqrt5 bounds 2.236/2.2361 = hslo/hshi; (W) nrd(2gamma)=4 via phi^2=phi+1 and 2gamma = 2 + sqrt5*mu. Opens with a mechanism paragraph. Lean sorry-free, no axioms; olean srcsha matches the source sha256 (63d05b81).&quot;,
+      &quot;notes&quot;: &quot;Minor, non-blocking: (C2) narrative does not say the coordinates are doubled (nrd(2x)=4(nrdA+nrdB*phi)) nor that norm one gives nrdA=1, nrdB=0 by Z-independence of 1, phi (not in Lean, standard); nrd(2gamma)=4 =&gt; nrd gamma=1 uses cancelling 4 (torsion-free), not in Lean. The final paragraph of the (W) step assembles the systole conclusion from cited facts; it is framed as cited, fine.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54ef14a1595e&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;BringLengthSpectrum.lean is sorry-free and proves real content: a polynomial identity for Takeuchi&#39;s quantity, the norm/trace congruence identity, an explicit 2^8 finite check mod 2 linked to integer coordinates via nrd_eq_coeffs, an ordered-ring trace-minimality theorem with sqrt5 bounds derived from r^2=5, and explicit norm-one congruence witnesses. Hypotheses are satisfiable (e.g. R=K=R reals with r=sqrt5); no True/Nonempty kernels.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;79305b9dcc8d&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;Lean proves non-vacuous polynomial identities (linear_combination with explicit certificates), a 2^8 decide check over ZMod 2 lifted to Z, and an ordered-ring case analysis (nlinarith/omega) pinning the two smallest admissible traces; no sorry, no axiom, no Prop placeholders.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;0364603c0430&quot;,
+        &quot;ts&quot;: &quot;fb97f3170db3&quot;,
+        &quot;lean&quot;: &quot;63d05b81e4f5&quot;,
+        &quot;lean_statement&quot;: &quot;d7baa1f09ad3&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6197e76c628424d6677e0ecb699ab50f2a027fd7&quot;,
+      &quot;evidence&quot;: &quot;All Lean theorems are non-vacuous, sorry-free, axiom-free statements with real content: polynomial identities closed by linear_combination with explicit certificates (takeuchi_lambda_eq, trace_congr_five, nrd_eq_coeffs, both witness nrd/congr theorems), a decide finite check over (ZMod 2)^8 lifted to Z (trace_ne_one_mod_two), and an ordered-ring case analysis with explicit sqrt5 bounds and omega (systole_trace_min). No True/Nonempty kernels, no hypothesis assuming the conclusion. Narrative proof explains why each part holds and how (C5)+(S)+(W) combine with the cited facts, rather than listing Lean names. olean built from current source.&quot;,
+      &quot;notes&quot;: &quot;Substance limit stated honestly in the block: the arithmetic-group identification, the trace-length formula and |t&#39;|&lt;2 are cited, not formalised; geodesic counts 20/30 are probe-only and not claimed.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

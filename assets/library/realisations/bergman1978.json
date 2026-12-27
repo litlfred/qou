@@ -1,0 +1,33 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bergman1978",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

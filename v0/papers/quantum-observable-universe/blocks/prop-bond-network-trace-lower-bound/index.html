@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:bond-network-trace-lower-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bond-network-trace-lower-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bond-network-trace-lower-bound",
+  "kind": "proposition",
+  "title": "A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bonded-tree-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bond-network-trace-lower-bound"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "bond-network",
+    "classical-limit",
+    "bound"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondNetwork.traceT_lower",
+  "text": "bond-network-trace-lower-bound.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-bond-network-trace-lower-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:bond-network-trace-lower-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-bond-network-trace-lower-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:bond-network-trace-lower-bound">en/quantum-observable-universe/#prop:bond-network-trace-lower-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at <code class="language-math math-inline">q = 1</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be an integral domain of characteristic zero. A network consists of <code class="language-math math-inline">A</code> nucleons, each with three strands whose state space is <code class="language-math math-inline">R^2</code>, and of <code class="language-math math-inline">E</code> bonds. A bond joins two strands, and every strand has at most one bond. On each nucleon acts the cell <code class="language-math math-inline">t\,P + 3(1 - t)</code>, where <code class="language-math math-inline">P</code> is the sum of the six permutations of the three strands and <code class="language-math math-inline">t \in R</code>. On the two strands of a bond acts the operator <code class="language-math math-inline">w w^{\mathsf T}</code>, <code class="language-math math-inline">w = e_1 \otimes e_2 - e_2 \otimes e_1</code>. Let <code class="language-math math-inline">Z</code> be the trace of the product of all cells with all bonds.</em></p>
+<p><em>(a) Let <code class="language-math math-inline">O = \{\pm e_1, \pm e_2, \pm e_3\}</code> be the vertices of the octahedron, with the usual inner product. Then</em></p>
+<pre><code class="language-math math-display">  2^E\,Z = 4^A \sum_{x} \prod_{\text{bonds } uv} \bigl(1 - t\,\langle x_u, x_v\rangle\bigr),</code></pre>
+<p><em>where <code class="language-math math-inline">x</code> runs over all maps from the nucleons to <code class="language-math math-inline">O</code>. Without bonds <code class="language-math math-inline">Z = 24^A</code>.</em></p>
+<p><em>(b) Let <code class="language-math math-inline">R</code> be ordered, <code class="language-math math-inline">|t| \le 1</code>, and suppose that no bond joins a nucleon to itself. Then</em></p>
+<pre><code class="language-math math-display">  2^{\lfloor E/3 \rfloor}\,24^A \;\le\; 3^{\lfloor E/3 \rfloor}\,2^E\,Z, \qquad 2E \le 3A .</code></pre>
+<p><em>(c) For four nucleons with one bond between any two, the sum in (a) is <code class="language-math math-inline">144\,(9 - 4t^3 + t^4)</code>. For <code class="language-math math-inline">t = \tfrac{39}{25}</code> in <code class="language-math math-inline">\mathbb{Q}</code> the trace of this network is negative.</em></p>
+<p>The cell acts by <code class="language-math math-inline">3(1 + t)</code> on the states of spin <code class="language-math math-inline">\tfrac32</code> and by <code class="language-math math-inline">3(1 - t)</code> on those of spin <code class="language-math math-inline">\tfrac12</code>. So up to a factor it is any operator with values <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> on the two spins, <code class="language-math math-inline">\alpha + \beta \ne 0</code>, with <code class="language-math math-inline">t = (\alpha - \beta)/(\alpha + \beta)</code>, and <code class="language-math math-inline">|t| \le 1</code> holds when <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code> are nonnegative and not both zero. For <a href="../../../../../en/quantum-observable-universe/#prop:bonded-tree-trace">a tree of bonds</a> <code class="language-math math-inline">Z = 24^A/2^E</code>. By (b), if <code class="language-math math-inline">|t| \le 1</code> and no bond joins a nucleon to itself, the bonds of a network reduce the trace by at most the further factor <code class="language-math math-inline">(2/3)^{\lfloor E/3\rfloor}</code>. If one reads a binding energy as a positive multiple of <code class="language-math math-inline">-\log(Z/24^A)</code>, then (b) bounds it above by a constant times the number of nucleons. By (c) some condition on <code class="language-math math-inline">t</code> is needed, because the logarithm of a negative number does not exist.</p>
+<p>This is a model at <code class="language-math math-inline">q = 1</code> with one kind of bond. The energy scale and the network of a real nucleus are not part of it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:bond-network-trace-lower-bound</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>A network of nucleons with cup–cap bonds and at most one bond per strand keeps a definite share of the free trace at $q = 1$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bonded-tree-trace</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bond-network-trace-lower-bound</dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>bond-network</li><li>classical-limit</li><li>bound</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.BondNetwork.traceT_lower</dd>
+<dt>text</dt><dd>bond-network-trace-lower-bound.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

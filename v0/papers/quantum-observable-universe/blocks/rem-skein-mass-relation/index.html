@@ -24,6 +24,7 @@
   "kind": "remark",
   "title": "The Jones polynomial obeys the skein relation; the mass does not",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-no-skein-mass-relation",
     "papers/quantum-observable-universe/blocks/rem-skein-decomposition",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",
     "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
@@ -70,25 +71,26 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-skein-mass-relation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:skein-mass-relation">en/quantum-observable-universe/#rem:skein-mass-relation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.2.12</span> <strong>The Jones polynomial obeys the skein relation; the mass does not.</strong> The Jones polynomial obeys the Hecke skein relation,
+<p><span class="fa-block-kind">Remark III.2.13</span> <strong>The Jones polynomial obeys the skein relation; the mass does not.</strong> The Jones polynomial obeys the Hecke skein relation,
 <code class="language-math math-inline">\sigma_i - \sigma_i^{-1} = (q - q^{-1})</code>, read as</p>
 <pre><code class="language-math math-display">J(L_+) - J(L_-) = (q - q^{-1})\,J(L_0)</code></pre>
 <p>up to the framing and normalisation of the Markov trace. The mass functional
-does <strong>not</strong> obey a skein relation. For any volume-proportional ansatz
-<code class="language-math math-inline">\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2</code> (including the bare topological carrier <code class="language-math math-inline">\rho \equiv 1</code>), take one crossing of
-the figure-eight knot <code class="language-math math-inline">4_1</code>. Changing it gives the unknot, and smoothing it gives
-the Hopf link. Both have hyperbolic volume <code class="language-math math-inline">0</code>, so any relation
-<code class="language-math math-inline">a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)</code> with <code class="language-math math-inline">a \neq 0</code>
-would force <code class="language-math math-inline">\mathfrak{m}(4_1) = 0</code>, while <code class="language-math math-inline">\mathrm{Vol}(4_1) \approx 2.0299 > 0</code>, so that <code class="language-math math-inline">\mathfrak{m}(4_1) \neq 0</code> whenever <code class="language-math math-inline">m_e \neq 0</code> and <code class="language-math math-inline">\rho(4_1) \neq 0</code>.
+does <strong>not</strong> obey a skein relation: for a volume-proportional mass this is
+<a href="../../../../../en/quantum-observable-universe/#prop:no-skein-mass-relation">the no-skein proposition</a>, whose counterexample is
+one crossing of the figure-eight knot <code class="language-math math-inline">4_1</code>, where the crossing change and the
+smoothing (the unknot and the Hopf link) have hyperbolic volume <code class="language-math math-inline">0</code> while <code class="language-math math-inline">4_1</code> does not.
 For <code class="language-math math-inline">\mathfrak{m} = |\mathrm{tr}_M(\cdot)|</code> the absolute value also breaks
-linearity, so no skein relation descends from the one the trace satisfies.</p>
-<p>Evaluating the lepton mass ratio <code class="language-math math-inline">m_{\mu}/m_{e}</code> determines the local <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>:</p>
+linearity, so no skein relation descends from the one the trace satisfies:
+taking absolute values in the Hecke skein relation yields only the inequality
+<code class="language-math math-inline">\bigl|\mathfrak{m}(L_+) - \mathfrak{m}(L_-)\bigr| \le |q - q^{-1}|\,\mathfrak{m}(L_0)</code>,
+not a linear relation among the masses.</p>
+<p>Evaluating the lepton mass ratio <code class="language-math math-inline">m_{\mu}/m_{e}</code> determines the local <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q</code>:</p>
 <pre><code class="language-math math-display">\frac{m_{\mu}}{m_{e}} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
   \approx \frac{2.02988}{(1 - q^{-1})^2},
 \qquad 206.7683 \implies q \approx 1.10998.</code></pre>
 <p>This relation is the second calibration: it is the equation solved for <code class="language-math math-inline">q_0</code>, so it holds by construction and is not a derived mass ratio. Under the three-strand lepton assignment the muon is the closure of <code class="language-math math-inline">\sigma_0^4\sigma_1^{-1}</code>, the torus link <code class="language-math math-inline">T(2,4)</code>, and <code class="language-math math-inline">4_1</code> is the neutral word; no result in this paper derives the relation. The two closures are different links, so <code class="language-math math-inline">\mathrm{Vol}(4_1)</code> is not the volume of the muon's own closure; <code class="language-math math-inline">T(2,4)</code> is a torus link, of hyperbolic volume <code class="language-math math-inline">0</code>.</p>
 </div>
-<div class="fa-block fa-block-proof" markdown="1">
+<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/skein-mass-relation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/skein-mass-relation.md</a>.</p>
@@ -97,7 +99,7 @@ linearity, so no skein relation descends from the one the trace satisfies.</p>
 <dt>label</dt><dd>rem:skein-mass-relation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The Jones polynomial obeys the skein relation; the mass does not</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-skein-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists</li><li>papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists</li><li>papers/quantum-observable-universe/blocks/thm-aether-parameter-exists</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-no-skein-mass-relation</li><li>papers/quantum-observable-universe/blocks/rem-skein-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists</li><li>papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists</li><li>papers/quantum-observable-universe/blocks/thm-aether-parameter-exists</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-topological-mass-formula</dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>skein</li></ul></dd>
 <dt>text</dt><dd>skein-mass-relation.md</dd>
