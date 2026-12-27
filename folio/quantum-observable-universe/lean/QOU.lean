@@ -337,6 +337,7 @@ import BraidKnotOctonion.Topology.ClosedBraidGroup.UniversalColouring
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalChart
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalCover
 import BraidKnotOctonion.Topology.OneLoop.ArcHessian
+import BraidKnotOctonion.Topology.OneLoop.FigureEightInvariant
 import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
 import BraidKnotOctonion.Topology.OneLoop.GluingDeterminant
 import BraidKnotOctonion.Topology.OneLoop.GluingJacobian
@@ -6184,6 +6185,9 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.CSigmaSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.CSigmaSaddlePowFour
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.CotSaddleNeZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.KSqEqHalf
+import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.NormOneLoopFigureEight
+import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.OneLoopFigureEight
+import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.OneLoopVolumeConjecture
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma.StirlingMulGaussWidth
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
