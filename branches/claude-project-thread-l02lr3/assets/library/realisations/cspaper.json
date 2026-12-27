@@ -224,22 +224,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

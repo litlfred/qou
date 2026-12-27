@@ -70,27 +70,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt/TetrahedronIndex"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/ToricConicOpt"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/q-geometry"
     }
    ]
   }

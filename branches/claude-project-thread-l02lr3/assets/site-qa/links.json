@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19574,
+ "pages": 19637,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -83,11 +83,43 @@
    "href": "index.json"
   },
   {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-0ho8/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
    "page": "en/beans/qou-as5z/index.html",
    "href": "../assets/bean-page.css"
   },
   {
    "page": "en/beans/qou-as5z/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-bdl2/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-bdl2/index.html",
    "href": "../assets/bean-page.js"
   },
   {
@@ -131,6 +163,38 @@
    "href": "../assets/bean-page.js"
   },
   {
+   "page": "en/beans/qou-dlzr/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-dlzr/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-f8cs/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
    "page": "en/beans/qou-fq5p/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -153,6 +217,14 @@
   {
    "page": "en/beans/qou-fq5p/index.html",
    "href": "../qou-8lxd/"
+  },
+  {
+   "page": "en/beans/qou-hbcy/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-hbcy/index.html",
+   "href": "../assets/bean-page.js"
   },
   {
    "page": "en/beans/qou-l3y3/index.html",
@@ -217,6 +289,30 @@
   {
    "page": "en/beans/qou-my12/index.html",
    "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-my13/index.html",
+   "href": "../qou-sfms/"
   },
   {
    "page": "en/beans/qou-shi2/index.html",
@@ -71127,6 +71223,10 @@
   {
    "page": "fr/visualizer/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-l02lr3/fr/visualizer/"
+  },
+  {
+   "page": "index.html",
+   "href": "https://litlfred.github.io/qou/branches/"
   },
   {
    "page": "index.html",
