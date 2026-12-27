@@ -8083,6 +8083,7 @@ import QOU.Core.VectorAction
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
 import QOU.Core.QHarmonicFlowAction
+import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills
 import QOU.Core.TwistedYangMills
 import QOU.Gravity.FrobeniusFormVariation
