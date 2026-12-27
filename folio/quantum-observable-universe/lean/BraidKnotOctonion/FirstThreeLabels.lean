@@ -15,8 +15,8 @@ The labels `1, 2, 3` of a standard tableau of `μ` form a tableau of one of the 
 multiplicity of `S^ν` in the restriction of `S^μ` to `S_3`. We compare these multiplicities.
 
 Let `c_i` be the content of the label `i`. Summing over the tableaux of `μ ⊢ n` computes traces of
-products of Jucys–Murphy elements. The trace of `J_n²` is `(n - 1) d + (n - 1)(n - 2) θ`, where `d` is
-the number of tableaux and `θ` the character at a 3-cycle, and `2 θ = Σ c_2 c_3`. Since the
+products of Jucys–Murphy elements. The trace of `J_n²` is `(n - 1) d + (n - 1)(n - 2) θ`, where `d`
+is the number of tableaux and `θ` the character at a 3-cycle, and `2 θ = Σ c_2 c_3`. Since the
 eigenvalues of `J_n` are integers, the trace of `J_n²` is not negative, so `θ ≥ - d / (n - 2)`. As
 `c_2 c_3` is `2` on a row or a column and `-1` on a hook, there cannot be many more hooks than rows
 and columns: `hook_le`.
@@ -237,28 +237,73 @@ theorem hook_eq (i : PartitionIndex (m + 3)) : extensions i.1 (-1) 1 = hook i.1 
   have : (extensions i.1 (-1) 1 : ℚ) = hook i.1 := by linarith
   exact_mod_cast this
 
+/-- The number of tableaux, through the three representations of `S_3`. -/
+theorem card_syt (i : PartitionIndex (m + 3)) :
+    Fintype.card (SYT i.1) = row i.1 + 2 * hook i.1 + column i.1 := by
+  have h := sum_first i fun _ _ => 1
+  rw [hook_eq, sum_const, card_univ, nsmul_eq_mul] at h
+  have : (Fintype.card (SYT i.1) : ℚ) = row i.1 + 2 * hook i.1 + column i.1 := by linarith
+  exact_mod_cast this
+
+/-- The trace of the square of the last Jucys–Murphy element: the squared contents of the last label
+add up to `(n - 1) d + (n - 1) (n - 2) θ`, with `n = m + 3`, `d = row + 2 hook + column` and
+`θ = row - hook + column`, the trace of a 3-cycle. -/
+theorem sum_sq_last (i : PartitionIndex (m + 3)) :
+    ∑ T : SYT i.1, contentVec T (m + 2) * contentVec T (m + 2) =
+      (m + 2 : ℤ) * (row i.1 + 2 * hook i.1 + column i.1) +
+        (m + 2) * (m + 1) * (row i.1 - hook i.1 + column i.1) := by
+  have h1 := (sum_first i fun a b => a * b).symm.trans (sum12 i)
+  have h0 := (sum_first i fun _ _ => 1).symm.trans (sum_one i)
+  have hl := sum_last i
+  rw [hook_eq] at h0 h1
+  push_cast at h0 h1
+  have h4 : χ i (swap f0 f1 * swap f0 f2) = row i.1 - hook i.1 + column i.1 := by linarith
+  rw [h4, ← h0] at hl
+  have : ((∑ T : SYT i.1, contentVec T (m + 2) * contentVec T (m + 2) : ℤ) : ℚ) =
+      ((m + 2 : ℤ) * (row i.1 + 2 * hook i.1 + column i.1) +
+        (m + 2) * (m + 1) * (row i.1 - hook i.1 + column i.1) : ℤ) := by
+    push_cast
+    rw [hl]
+    ring
+  exact_mod_cast this
+
 /-- **There cannot be many more hooks than rows and columns.** For `μ ⊢ n` with `n = m + 3`, the
 multiplicities of the three representations of `S_3` in `S^μ` satisfy
 `(n - 2) hook ≤ (n - 2) (row + column) + (row + 2 hook + column)`. -/
 theorem hook_le (i : PartitionIndex (m + 3)) :
     (m + 1) * hook i.1 ≤
       (m + 1) * (row i.1 + column i.1) + (row i.1 + 2 * hook i.1 + column i.1) := by
-  have h1 := (sum_first i fun a b => a * b).symm.trans (sum12 i)
-  have h0 := (sum_first i fun _ _ => 1).symm.trans (sum_one i)
-  have hl : 0 ≤ ∑ T : SYT i.1, ((contentVec T (m + 2) : ℚ) * contentVec T (m + 2)) :=
-    sum_nonneg fun T _ => mul_self_nonneg _
-  rw [sum_last] at hl
-  rw [hook_eq] at h0 h1
-  push_cast at h0 h1
-  have hm : (0 : ℚ) < m + 2 := by positivity
-  have h2 : 0 ≤ (m + 2 : ℚ) *
-      (χ i 1 + (m + 1) * χ i (swap f0 f1 * swap f0 f2)) := by linarith
-  have h3 := nonneg_of_mul_nonneg_right h2 hm
-  have : ((m + 1) * hook i.1 : ℚ) ≤
-      (m + 1) * (row i.1 + column i.1) + (row i.1 + 2 * hook i.1 + column i.1) := by
-    have h4 : χ i (swap f0 f1 * swap f0 f2) = row i.1 + column i.1 - hook i.1 := by linarith
-    rw [h4, ← h0] at h3
-    linarith
+  have h : (0 : ℤ) ≤ (m + 2) * ((row i.1 + 2 * hook i.1 + column i.1) +
+      (m + 1) * (row i.1 - hook i.1 + column i.1)) := by
+    linear_combination sum_nonneg (s := univ) (fun (T : SYT i.1) _ =>
+      mul_self_nonneg (contentVec T (m + 2))) + sum_sq_last i
+  have h2 := nonneg_of_mul_nonneg_right h (by positivity)
+  zify
+  linarith
+
+/-- The squares of the numbers of tableaux add up to `n!`. -/
+theorem sum_card_sq : ∑ i : PartitionIndex (m + 3), Fintype.card (SYT i.1) ^ 2 =
+    (m + 3).factorial := by
+  have h := factorial_mul_coeff_one (k := ℚ) (m + 3) 1
+  have h1 : ∀ i : PartitionIndex (m + 3),
+      LinearMap.trace ℚ _ ((spechtRepAt (k := ℚ) i.2).asAlgebraHom 1) = Fintype.card (SYT i.1) :=
+    fun i => by rw [ActsBy.trace (actsBy_one _) i]; simp
+  have h2 : ∀ i : PartitionIndex (m + 3),
+      (finrank ℚ (SpechtSubmodule (k := ℚ) i.1) : ℚ) = Fintype.card (SYT i.1) := fun i => by
+    rw [← h1 i, map_one, LinearMap.trace_one]
+  rw [show (1 : MonoidAlgebra ℚ (Perm (Fin (m + 3)))) 1 = 1 from Finsupp.single_eq_same,
+    mul_one] at h
+  have : ((∑ i : PartitionIndex (m + 3), Fintype.card (SYT i.1) ^ 2 : ℕ) : ℚ) =
+      ((m + 3).factorial : ℚ) := by
+    rw [h]
+    push_cast
+    exact sum_congr rfl fun i _ => by rw [h1, h2, sq]
   exact_mod_cast this
+
+/-- Every diagram has a standard tableau. -/
+theorem card_syt_pos (i : PartitionIndex (m + 3)) : 0 < Fintype.card (SYT i.1) := by
+  haveI := spechtSubmodule_nontrivial (k := ℚ) i.1
+  have h : 0 < finrank ℚ (SpechtSubmodule (k := ℚ) i.1) := finrank_pos
+  rwa [finrank_eq_card_basis (exists_basis (k := ℚ) i.1).choose] at h
 
 end QOU.BraidKnot.FirstThreeLabels

@@ -426,6 +426,7 @@ export default chapter({
         "jet-convergence-classical-limit",
         "jet-convergence-classical-limit-proof",
         "classical-share-limit",
+        "classical-share-limit-proof",
         "wigner-np-pairing",
         "wigner-np-pairing-comparison",
         "derived-mass-formula-light-isotopes",
