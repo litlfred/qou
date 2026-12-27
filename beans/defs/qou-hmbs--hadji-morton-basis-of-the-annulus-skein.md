@@ -57,3 +57,5 @@ Read at 76b54480a231710d363d0e97d11a46f38a7908dd. The 12 new or changed modules 
 - **`annulus_polynomial_rows`**: the same in `h_n`, `h*_n`, for every choice of row idempotents, with the quantum integers invertible. The earlier `annulus_polynomial`, over the ring of the paper, is still there with the same statement; its proof now goes through `polynomial_of_independent`.
 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20288.

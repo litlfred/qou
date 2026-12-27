@@ -41,3 +41,5 @@ Signed, the Lean statement covers the whole printed statement:
 - conway-sloane1997#theorem:2.4 (`contactPolytope_reciprocity`), at commit 1b06062782. At 99631a9de7 the clause S'(0) = 1 was missing; it is now part of the theorem (`height_zero_iff`). Compiled, standard axioms only. Neither of us has the text of the paper: the comparison is with the recorded statement in candidates.json.
 
 With this all nine statements are signed.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.

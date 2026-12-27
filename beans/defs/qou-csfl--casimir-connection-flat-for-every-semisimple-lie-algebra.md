@@ -50,3 +50,5 @@ All seven files of `reading/v2/` were compiled by the reader: `CartanCriterion` 
 - `isSolvable_of_traceForm_eq_zero` and `isKilling_of_hasTrivialRadical` are Cartan's criteria (Humphreys 4.3 and 5.1), with a trace form on a faithful finite free module over a domain of characteristic 0. `HasTrivialRadical` follows from `IsSimple` by instance (checked), and the splitting hypothesis holds over an algebraically closed field by a Mathlib instance.
 - `casimirOp_roots` with `h/2` in place of `h` is the second form in the source.
 - One sentence stays without Lean proof: that on a simple Lie algebra every invariant form is a multiple of the Killing form. The theorem does not need it, because the source's normalisation of the form only changes `h`. It is a remark in the docstring.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20291.

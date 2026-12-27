@@ -50,3 +50,5 @@ Read by "Prove cited formal-group results in Lean", session https://claude.ai/co
 - Two more slips in the source, for the author: Lemma 2a uses absolute distances, but the expansion `x² + 2xy + 2y²` needs signed ones, so its constant E for b = 1 is wrong and the Lean constant is right; and its g_N has `4a + c − d` where `4a − c + d` is meant. The module docstring of `WhiteheadChains.lean` (line 39) should say signed distances.
 
 Last commit 61f4f3f8e18737d0083babec6bdb3caca0eba65e: the docstrings now carry the reader's remarks (signed distances, the slips in Lemma 2 and in g_N, the orientation of the picture). No code changed; both files compile. Waits for the owner's card.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20289.

@@ -43,3 +43,5 @@ Read at head 905eb1b87211a075dfab94a6e4d8a9d2e114aabc against arXiv math/9511222
 - Compiled here with `-DautoImplicit=false`: `CompleteHomogeneousSum`, `SkewResidues`, `BorderStrips`, `SkewDeltaFormula` and what they import. 708 theorems use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
 
 The head contains the corrected order of (2.9) for Theorem 2.15 (qou-hr15).
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20287.

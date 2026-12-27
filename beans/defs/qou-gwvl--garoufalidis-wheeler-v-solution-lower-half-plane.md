@@ -58,3 +58,5 @@ Limits to state next to the theorem:
 - For gamma = -T^k and r >= 2 the image of z is -z, so no point lies in a domain together with its image and the four comparisons are empty. Definition 1.1 asks for no extension across the real axis there.
 
 Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #18736.

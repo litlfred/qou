@@ -23,7 +23,7 @@ Follow-up to qou-brw5. Cited: `s40879-023-00706-0#proposition:3.6`. Lean has the
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Proved, 2026-12-26
 
@@ -48,3 +48,5 @@ Read at head 44343c87a04d25286422ddbae997dda0a51ccca0 against arXiv 2208.13692, 
 - `MathlibExt/BringOsculatingRoots.lean`: read; the statements are those of the earlier head, over a commutative ring of characteristic zero, the last two over a domain.
 
 Compiled here with `-DautoImplicit=false`: all 162 files that the theorems import. 961 theorems of the Bring files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+2026-12-27 00:13 UTC: the owner approved the merge and the three field entries on a card. Head 4589ab7620 adds the entries; the checks run again.

@@ -68,3 +68,5 @@ One remark, not blocking: the bound 2g + 2 is not printed in this paper. It is t
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 
 Ratchets at cf143c1007 against its merge base 5eab06f5c2: clean (16 ratchets). All checks pass at this head. Both new statements are signed by the second reader. The bound 2g+2 is classical and the Lean docstring does not credit it to the Bring paper.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20292.

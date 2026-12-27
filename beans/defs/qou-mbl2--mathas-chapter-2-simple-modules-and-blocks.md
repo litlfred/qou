@@ -42,3 +42,5 @@ Read by the session of "Prove cited formal-group results in Lean" (https://claud
 6. 2.20 is over every commutative ring, with the map `φ ↦ φ(e)` named, and it is `R`-linear on the algebra part too.
 
 For the merge: say in the docstring of 2.10 that the printed inequality is false, with the example of point 1, instead of "the library text reads". This is a request about wording, not a condition of the signature.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.

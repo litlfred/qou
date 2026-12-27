@@ -31,3 +31,5 @@ Read by the session of "Prove cited formal-group results in Lean" (https://claud
 2. The greater partition `ν` is chosen before `T` and `H`, `H` lies in the span of the `m_{uv}` with `u`, `v` row-standard of that one shape, and the order is the lexicographic one of page 26.
 3. `q` invertible is the source's standing assumption (page 22, "For the rest of these notes we assume that q is an invertible element of R").
 4. The sum is over exactly the row-standard `t` that strictly dominate `g`. The source's proof writes the same set with `Std(λ)`. The two sets are equal: such a `t` differs from `t^λ` only on the belt, and only `g` itself has a descent there.
+
+2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.
