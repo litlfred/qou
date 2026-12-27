@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "The Conjectural Topological Decomposition of Mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-topological-decomposition-mass"
+    "papers/quantum-observable-universe/blocks/conj-topological-decomposition-mass",
+    "papers/quantum-observable-universe/blocks/prop-transient-trace-not-dilogarithm"
   ],
   "proofSketch": true,
   "text": "topological-mass-conjecture-proof.md",

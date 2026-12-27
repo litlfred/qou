@@ -3724,6 +3724,7 @@ import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.JetLevelTrace
+import QOU.LiftingDescent.TransientTraceNotDilog
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
