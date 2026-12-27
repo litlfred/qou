@@ -2,7 +2,7 @@
 # qou-8bxv
 $schema: bean/1.0.0
 title: 'Two Skein normalisations are live: AGENTS 7a mandates h=q-1/q, the beta rate uses s=sqrt-q'
-status: completed
+status: in-progress
 type: task
 priority: high
 created_at: 2026-09-05T09:51:36Z
@@ -118,3 +118,15 @@ And my first `lean`-direct exit 0 on this file did NOT count: it was a BARE
 `lean` run, and `autoImplicit` defaults true in `lean` while the lakefile sets
 it false (AGENTS.md, `qou-56qy`). Re-verified the whole four-file QOU cone with
 `lean -DautoImplicit=false -s 65536`: all four EXIT=0, zero diagnostic bytes.
+
+## 2026-12-27 — owner ruling (H) everywhere; PRs 20353, 20395
+
+Carl tapped "(H) everywhere; restate 8 blocks" (2026-12-26 23:24Z), then "restate the other 9" (02:27Z) and "Keep s^4, the decay coupling" for the strangelet (03:11Z).
+- PR 20353 restates the audit's 8 blocks in (H); PR 20395 (stacked) restates 12 more, plus Lean docstrings only.
+- The parity-violation proof now follows its Lean theorem (symmetric-channel weights, q^4 = 1).
+Open:
+- The shell-threading loop value δ = −(q^{1/2}+q^{-1/2}) feeds the 0.665 ratio.
+- The unused (J) section of particles-defined/parity-violation-skein.lean is a retire candidate (needs consent).
+- The β-rate numbers computed with s² (trace-ratio / hadron-half-life chain) need a decision on recomputing with h₁².
+- The pair skein mass S_ab weights.
+- The HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean:25 docstring is stale.
