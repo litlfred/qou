@@ -163,10 +163,11 @@ lemma rename_alt (τ : Equiv.Perm (Fin n)) (α : Fin n → ℕ) :
     Units.val_mul, Int.cast_mul]
   rw [← mul_assoc, ← mul_assoc, sign_cast_mul_self, one_mul]
 
-/-- **Divisibility half of the Weyl character formula for `U(n)`.** The Vandermonde product
-`∏_{i<j} (X_j - X_i)` (Mathlib's `det_vandermonde`) divides every polynomial alternant. -/
-theorem vandermonde_dvd_alt [IsDomain R] [CharZero R] (α : Fin n → ℕ) :
-    (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) ∣ alt α := by
+/-- The Vandermonde product `∏_{i<j} (X_j - X_i)` divides every polynomial that each
+transposition of the variables negates. -/
+theorem vandermonde_dvd_of_swap_eq_neg [IsDomain R] [CharZero R] (f : MvPolynomial (Fin n) R)
+    (hf : ∀ i j : Fin n, i ≠ j → rename (Equiv.swap i j) f = -f) :
+    (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) ∣ f := by
   set s := (Finset.univ ×ˢ Finset.univ).filter (fun q : Fin n × Fin n => q.1 < q.2)
   have hprod : (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) =
       ∏ q ∈ s, (X q.2 - X q.1 : MvPolynomial (Fin n) R) := by
@@ -195,8 +196,14 @@ theorem vandermonde_dvd_alt [IsDomain R] [CharZero R] (α : Fin n → ℕ) :
         exact absurd ((X_injective hdvd) ▸ hb') (lt_irrefl _)
   · intro q hq
     have hlt := (mem q).1 hq
-    refine dvd_of_rename_swap_eq_neg q.2 q.1 _ ?_
-    rw [rename_alt, Equiv.Perm.sign_swap (ne_of_gt hlt)]
-    simp
+    exact dvd_of_rename_swap_eq_neg q.2 q.1 _ (hf _ _ (ne_of_gt hlt))
+
+/-- **Divisibility half of the Weyl character formula for `U(n)`.** The Vandermonde product
+`∏_{i<j} (X_j - X_i)` (Mathlib's `det_vandermonde`) divides every polynomial alternant. -/
+theorem vandermonde_dvd_alt [IsDomain R] [CharZero R] (α : Fin n → ℕ) :
+    (∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (X j - X i : MvPolynomial (Fin n) R)) ∣ alt α := by
+  refine vandermonde_dvd_of_swap_eq_neg _ fun i j hij => ?_
+  rw [rename_alt, Equiv.Perm.sign_swap hij]
+  simp
 
 end AlternantDvd

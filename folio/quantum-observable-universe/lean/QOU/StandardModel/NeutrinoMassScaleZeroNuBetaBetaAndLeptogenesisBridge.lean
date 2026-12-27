@@ -118,12 +118,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hgt
-  · have : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le hle
-    linarith
-  · exact hgt
-
 private lemma nonneg_of_mul_nonneg_left {a x : R} (ha : 0 < a) (hax : 0 ≤ a * x) : 0 ≤ x := by
   rcases lt_or_ge x 0 with hlt | hge
   · have : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -149,7 +143,7 @@ private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b 
     linarith
 
 private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi :=
-  pos_of_mul_pos_left (lt_trans zero_lt_one hq1) (by rw [hq]; exact zero_lt_one)
+  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) (le_of_lt (lt_trans zero_lt_one hq1))
 
 private lemma unit_phase_cos_bounds {ci si cj sj : R}
     (hi : ci ^ 2 + si ^ 2 = 1) (hj : cj ^ 2 + sj ^ 2 = 1) :
@@ -201,7 +195,7 @@ theorem f3_rinv_cleared_identity_and_threshold
   have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
   have hqi_lt1 : qi < 1 := by
     have heq : q * (1 - qi) = q - 1 := by linear_combination -hq
-    have hpos : 0 < 1 - qi := pos_of_mul_pos_left hq0 (by rw [heq]; linarith)
+    have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [heq]; linarith) hq0.le
     linarith
   have hh_pos : 0 < hStep q qi := by unfold hStep; linarith
   have hq2_gt2 : 2 < qDim2 q qi := by
@@ -211,12 +205,12 @@ theorem f3_rinv_cleared_identity_and_threshold
     exact lt_of_sq_lt_sq_nonneg (by unfold qDim2; linarith) hsq
   have hh2 : 0 < (hStep q qi) ^ 2 := pow_pos hh_pos 2
   have hden : 0 < (hStep q qi) ^ 2 + 4 := by linarith
-  have hsr_pos : 0 < s_r := pos_of_mul_pos_left hden (by rw [hid3]; linarith)
+  have hsr_pos : 0 < s_r := pos_of_mul_pos_right (by rw [hid3]; linarith) hden.le
   have hsr_lt : s_r < 16 := by
     have : 0 < ((hStep q qi) ^ 2 + 4) * (16 - s_r) := by
       have e : ((hStep q qi) ^ 2 + 4) * (16 - s_r) = 64 := by linear_combination -hid3
       rw [e]; norm_num
-    linarith [pos_of_mul_pos_left hden this]
+    linarith [pos_of_mul_pos_right this hden.le]
   refine ⟨⟨hid1, hid2, hid3⟩, ⟨hh_pos, hq2_gt2, hsr_pos, hsr_lt⟩, fun N => ?_⟩
   have e : ((hStep q qi) ^ 2 + 4) * (1 - N * s_r) = 4 - (16 * N - 1) * (hStep q qi) ^ 2 := by
     linear_combination -N * hid3
@@ -225,7 +219,7 @@ theorem f3_rinv_cleared_identity_and_threshold
     have h1 : 0 < ((hStep q qi) ^ 2 + 4) * (1 - N * s_r) := mul_pos hden (by linarith)
     linarith
   · intro h
-    have h1 : 0 < 1 - N * s_r := pos_of_mul_pos_left hden (by rw [e]; linarith)
+    have h1 : 0 < 1 - N * s_r := pos_of_mul_pos_right (by rw [e]; linarith) hden.le
     linarith
 
 end F3RatioLock
@@ -527,7 +521,7 @@ theorem majorana_0nubb_complex_phase_envelope_and_io_strict_floor
       have hc : 0 < 2 * u3 * m1_io * (m1_io - m3_io) :=
         mul_pos (mul_pos (mul_pos (by norm_num) hu3) hm1_pos) (by linarith)
       linarith
-    exact pos_of_mul_pos_left h2m1_pos hscaled
+    exact pos_of_mul_pos_right hscaled h2m1_pos.le
   have hio_sq_pos : 0 < (u1 * m1_io - u2 * m2_io - u3 * m3_io) ^ 2 := pow_pos hio_floor_pos 2
   have hio_env : (u1 * m1_io - u2 * m2_io - u3 * m3_io) ^ 2 ≤
       cnormSq (mbbComplex (u1 * m1_io) (u2 * m2_io) (u3 * m3_io) c1 s1 c2 s2 c3 s3) :=
@@ -610,7 +604,7 @@ theorem davidson_ibarra_ceiling_and_thermal_leptogenesis_bounds
     linarith
   have hK_gt1 : 1 < K := by
     have heq : mStar * (K - 1) = m_tilde1 - mStar := by linear_combination hK
-    have : 0 < K - 1 := pos_of_mul_pos_left hmStar (by rw [heq]; linarith)
+    have : 0 < K - 1 := pos_of_mul_pos_right (by rw [heq]; linarith) hmStar.le
     linarith
   have hK2_eq : K2 = s_r * K3 := by
     have hdiff : mStar * (K2 - s_r * K3) = 0 := by
@@ -619,7 +613,7 @@ theorem davidson_ibarra_ceiling_and_thermal_leptogenesis_bounds
     · have := mul_neg_of_pos_of_neg hmStar hlt; linarith
     · linarith
     · have := mul_pos hmStar hgt; linarith
-  have hK3_pos : 0 < K3 := pos_of_mul_pos_left hmStar (by rw [hK3]; exact hm3)
+  have hK3_pos : 0 < K3 := pos_of_mul_pos_right (by rw [hK3]; exact hm3) hmStar.le
   have hK2_pos : 0 < K2 := by rw [hK2_eq]; exact mul_pos hsr_pos hK3_pos
   have hK2_lt : K2 < K3 := by
     rw [hK2_eq]
@@ -651,9 +645,9 @@ theorem kr14_n70_seesaw_rung_bounds
     have e : sweedlerStep q = (q - 1) * (q + 1) := by unfold sweedlerStep; ring
     rw [e]; exact mul_pos (by linarith) (by linarith)
   have hM14_pos : 0 < M14 :=
-    pos_of_mul_pos_left (pow_pos hw 14) (by rw [mul_comm, hM14]; exact hMZ)
+    pos_of_mul_pos_right (by rw [mul_comm, hM14]; exact hMZ) (le_of_lt (pow_pos hw 14))
   have hM15_pos : 0 < M15 :=
-    pos_of_mul_pos_left hw (by rw [mul_comm, hM15]; exact hM14_pos)
+    pos_of_mul_pos_right (by rw [mul_comm, hM15]; exact hM14_pos) hw.le
   have hNw : 0 < N * sweedlerStep q := mul_pos hN hw
   have e14 : N ^ 14 * M_Z = M14 * (N * sweedlerStep q) ^ 14 := by rw [← hM14]; ring
   have e15 : N * M14 = M15 * (N * sweedlerStep q) := by rw [← hM15]; ring
@@ -727,7 +721,7 @@ theorem neutrinoTriadAndLeptogenesisPremise_nonempty
     (inv3 : R) (h3 : 3 * inv3 = 1) :
     Nonempty (NeutrinoTriadAndLeptogenesisPremise R) := by
   have hpos : 0 < inv3 :=
-    pos_of_mul_pos_left (by norm_num : (0 : R) < 3) (by rw [h3]; exact zero_lt_one)
+    pos_of_mul_pos_right (by rw [h3]; exact zero_lt_one) (le_of_lt (by norm_num : (0 : R) < 3))
   exact ⟨{
     u1 := inv3, u2 := inv3, u3 := inv3
     m1 := 0, m2 := 1, m3 := 2
