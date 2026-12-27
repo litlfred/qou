@@ -32,7 +32,7 @@ The underlying identity for `e₁` is `over_sub_under`; it holds in any algebra 
 
 * The two have the same eigenvalues and agree on aligned spins.
 * Closed up with a word whose coefficients of `e₁e₂` and `e₂e₁` are `x` and `y`, they differ by `h³ (y − x) d (d² − 1)`. This is zero for the identity and for the electron word `σ₁σ₂σ₁`, which equals its own reversal.
-* For the proton word `(σ₁σ₂⁻¹)³` the difference is `−h³ d (d² − 1)(d² − 2)(d² − 4)`. The factor without `h³` is `proton_closed`, given the Temperley–Lieb relations and the four closed values.
+* For the proton word `(σ₁σ₂⁻¹)³` the difference is `−h³ d (d² − 1)(d² − 2)(d² − 4)`. In Lean, `proton_mul_comm` writes the word times `e₁e₂ − e₂e₁` in the four words `e₁, e₂, e₁e₂, e₂e₁`, and `proton_closed` evaluates that with the closed values `d², d², d, d`.
 * Reversing words exchanges the two versions.
 
 `P` on all three strands does not depend on the choice. Its split into two-strand and three-strand terms does.

@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
@@ -13,8 +12,9 @@ Audit: `docs/audits/2026-12-27-frame-coaction-many-strands.md`.
 Let `a`, `b` be the two Temperley-Lieb generators on three strands and `q - b` the crossing of
 strands 2 and 3. An operator on strands 1 and 2 can be carried to strands 1 and 3 past either side
 of strand 2. `over_sub_under` gives the difference of the two results, in any algebra over a
-commutative ring; `proton_closed` gives the difference of the closed values for the word
-`(s0 s1⁻¹)³`, for a functional with the four closed values. No measured value.
+commutative ring. For the word `(s0 s1⁻¹)³`, `proton_mul_comm` expands the difference in the four
+non-identity words, and `proton_closed` is the value of that expansion when each word is replaced
+by its number of loops. No measured value.
 -/
 
 set_option autoImplicit false
@@ -71,18 +71,20 @@ theorem sub_a_mul {d : R} {a b : A} (haba : a * b * a = a) (ha : a * a = d • a
   simp only [sub_mul, mul_add, smul_mul_assoc, one_mul, mul_smul_comm, h1, h2, ha]
   module
 
-/-- The closed difference for the proton word `(s0 s1⁻¹)³`. -/
-theorem proton_closed {q p : R} (h : q * p = 1) {a b : A}
+/-- The closed value of `M a b x y u v` on three strands of loop value `d`: `a` and `b` close to
+two loops, `a * b` and `b * a` to one. -/
+def closed (d x y u v : R) : R := d ^ 2 * (x + y) + d * (u + v)
+
+/-- The proton word `(s0 s1⁻¹)³` times `a * b - b * a`, in the four words. -/
+theorem proton_mul_comm {q p : R} (h : q * p = 1) {a b : A}
     (haba : a * b * a = a) (hbab : b * a * b = b)
-    (ha : a * a = (q + p) • a) (hb : b * b = (q + p) • b) (t : A →ₗ[R] R)
-    (ta : t a = (q + p) ^ 2) (tb : t b = (q + p) ^ 2)
-    (tab : t (a * b) = q + p) (tba : t (b * a) = q + p) :
-    t (((q • (1 : A) - a) * (p • (1 : A) - b)) ^ 3 * (a * b - b * a)) =
-      -((q + p) * ((q + p) ^ 2 - 1) * ((q + p) ^ 2 - 2) * ((q + p) ^ 2 - 4)) := by
+    (ha : a * a = (q + p) • a) (hb : b * b = (q + p) • b) :
+    ((q • (1 : A) - a) * (p • (1 : A) - b)) ^ 3 * (a * b - b * a) =
+      M a b (-q ^ 5 + 2 * q ^ 3 - 2 * q + 2 * p - p ^ 3)
+        (-q ^ 5 + 2 * q ^ 3 - 2 * q + 2 * p - p ^ 3)
+        (q ^ 4 - 2 * q ^ 2 + 3 - 3 * p ^ 2 + 3 * p ^ 4 - p ^ 6)
+        (q ^ 6 - 2 * q ^ 4 + q ^ 2 - 1) := by
   have hc : a * b - b * a = M a b (0 : R) 0 1 (-1) := by unfold M; module
-  have tM (x y u v : R) : t (M a b x y u v) =
-      (q + p) ^ 2 * (x + y) + (q + p) * (u + v) := by
-    simp only [M, map_add, map_smul, smul_eq_mul, ta, tb, tab, tba]; ring
   have g (x y u v : R) : (q • (1 : A) - a) * (p • (1 : A) - b) * M a b x y u v =
       M a b (x * (1 - p ^ 2) + q * v) (-q ^ 2 * y - q * u)
         (q * y + u * (1 - p ^ 2)) (-q * x - q ^ 2 * v) := by
@@ -90,7 +92,17 @@ theorem proton_closed {q p : R} (h : q * p = 1) {a b : A}
     congr 1 <;> grind
   have e3 (z w : A) : z ^ 3 * w = z * (z * (z * w)) := by
     simp only [pow_succ, pow_zero, one_mul, mul_assoc]
-  rw [hc, e3, g, g, g, tM]
+  rw [hc, e3, g, g, g]
+  congr 1 <;> grind
+
+/-- The closed value of the element in `proton_mul_comm`. -/
+theorem proton_closed {q p : R} (h : q * p = 1) :
+    closed (q + p) (-q ^ 5 + 2 * q ^ 3 - 2 * q + 2 * p - p ^ 3)
+        (-q ^ 5 + 2 * q ^ 3 - 2 * q + 2 * p - p ^ 3)
+        (q ^ 4 - 2 * q ^ 2 + 3 - 3 * p ^ 2 + 3 * p ^ 4 - p ^ 6)
+        (q ^ 6 - 2 * q ^ 4 + q ^ 2 - 1) =
+      -((q + p) * ((q + p) ^ 2 - 1) * ((q + p) ^ 2 - 2) * ((q + p) ^ 2 - 4)) := by
+  unfold closed
   grind
 
 end QOU.QuantumGroup.OverUnder
