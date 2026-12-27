@@ -54,3 +54,6 @@ The obstacle: the interior is an open manifold without boundary, but it is NOT c
 - (b) Exhaust the interior by compact sets and control what is lost near ∂M.
 
 Either is a long arc, comparable in size to the closed proof.
+
+## 2026-12-27 literature check
+Khesin's survey (`library/helicity03mmj`, sec 2) allows a boundary, with ξ tangent to it. For the proof it cites Arnold [1] for the short-path systems and Vogel [25] for the L¹ approach with geodesics. Neither source is in `library/`, so the boundary argument in the sources has not been read. Ingesting Vogel is the cheap first step for either route. A web search through the arXiv network policy may be needed for that.
