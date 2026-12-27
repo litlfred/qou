@@ -7890,6 +7890,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.NormalForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.PointLogSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SmulUpper
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.StabilizerLog
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.WeightedInt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidDirections
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidIdeal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.AxisCoordApply
