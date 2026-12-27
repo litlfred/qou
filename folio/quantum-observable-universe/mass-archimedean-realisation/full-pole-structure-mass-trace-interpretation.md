@@ -1,6 +1,6 @@
-*The earlier "$\sum_{n,j} r_n^{(j)}/(q_0 - \zeta_n^{(j)})$" expression
+*The "$\sum_{n,j} r_n^{(j)}/(q_0 - \zeta_n^{(j)})$" expression
 is a formal residue spectral sum
-([GB residue spectral sum](#prop:gb-residue-spectral-sum)) — a
+([GB residue spectral sum](#prop:gb-residue-spectral-sum)), a
 **heuristic shadow** of the Habiro expansion valid only after one
 fixes a finite cyclotomic order and a regular evaluation point $q_0$
 disjoint from $S^1$. It is not a convergent sum on or near $S^1$
