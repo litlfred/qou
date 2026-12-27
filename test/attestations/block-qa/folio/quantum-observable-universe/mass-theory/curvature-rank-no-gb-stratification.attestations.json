@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/curvature-rank-no-gb-stratification",
+    "path": "folio/quantum-observable-universe/mass-theory/curvature-rank-no-gb-stratification"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b8431ceaa6de",
+          "ts": "95a2661cf9c1",
+          "lean": "2c4fabe134ef",
+          "lean_statement": "6193a8ee2ac6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd3935511c9324b8597f531baf67424052b07ca1",
+        "evidence": "HeckeTemperleyLieb/CupCapDepth.lean: curvatureRank_section_ne rewrites by curvatureRank_section (curvature_section gives C(s h)=0, depth_eq_top_iff, term of 0 is 0) then WithTop.coe_ne_top; curvatureRank_one_ne covers h=1 with s 1 = 1",
+        "notes": "Narrative proof follows the Lean step by step: pi o s = id gives C(s h)=0; every block term vanishes; depth of an empty set is top; top differs from every finite r. Statement matches the Lean over any commutative ring."
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:fibre-polynomial-growth",
   title: "Polynomial growth of the fibre (named choice N46)",
   lean: { ref: "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth" },
-  uses: ["def:quantum-observable-universe", "conj:fibre-rank-naturality"],
+  uses: ["def:quantum-observable-universe"],
   cites: ["bichon2003", "bichon-derijdt-vaes2006", "woronowicz1987", "walton-wang2016", "chirvasitu-walton-wang2019"],
   tags: ["fibre-functor", "growth", "named-choice", "conditional"],
   authorNotes: [

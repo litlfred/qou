@@ -1,45 +1,21 @@
-Let $\mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a :refterm[hadron]{#hadron}
-with composite knot $K_{\mathfrak{H}} = \hat{\beta}_{\mathfrak{H}}$.  Let $\mathcal{T}(\mathfrak{H}_p)$
-be the categorical transfer matrix
-([categorical transfer matrix](#def:categorical-transfer-matrix)).
-Then:
+*Let $R$ be a commutative ring and let $\mathrm{tr}_M$ be a Markov trace with values in $R$ on a tower of algebras $H_1 \subset H_2 \subset \cdots$ with invertible generators $\sigma_0, \sigma_1, \dots$ that satisfy the braid relations and a quadratic relation $\sigma_i^2 = h_i\,\sigma_i + 1$, such as the [Hecke tower](#prop:markov-trace-hecke-functional). Let $z$ and $z_-$ be the factors by which $\mathrm{tr}_M$ changes when a new generator or its inverse is added, and let $\rho$ be the map from braids to the tower.*
 
-1. **Constituent-composite agreement.**  Suppose the braid word
-   $\beta_{\mathfrak{H}}$ is generator-monotone, or a cyclic rotation of
-   a generator-monotone word. Then the composite invariant is
-   *derived from* the constituents rather than independent of them:
-   the Markov trace computed from the constituent insertion points
-   $(z_1, \ldots, z_n)$ is the composite invariant.  Concretely,
+1. *(Constituents and composite.) Let $X_i = a_i\sigma_i + b_i$ with $a_i, b_i \in R$. Then*
 
    $$
-     \prod_{i=0}^{n-2} \hat{V}_i^{\mathrm{const}}(q)
-     = 
-     \hat{V}^{\mathrm{comp}}(q)
-     = 
-     \mathrm{tr}_M\bigl(\rho(\beta_{\mathfrak{H}})\bigr)
-     = P_{K_{\mathfrak{H}}}(q),
+     \mathrm{tr}_M(X_0 X_1 \cdots X_{k-1}) = \prod_{i=0}^{k-1} (z\,a_i + b_i),
    $$
 
-   the unnormalised Markov-trace polynomial of the closure.
+   *and every cyclic rotation of the word $X_0 X_1 \cdots X_{k-1}$ has the same trace.*
 
-2. **Path independence on $\mathcal{S}_p$.**  Two braiding operations
-   $T_1, T_2$ on $\mathfrak{H}$ that produce isotopy-equivalent
-   configurations
-   have the same writhe-normalised categorical transfer matrix:
-   $\widehat{\mathcal{T}}(T_1) = \widehat{\mathcal{T}}(T_2)$, where
-   $\widehat{\mathcal{T}}$ is computed with the normalised trace
-   $\widehat{\mathrm{tr}}_M(\rho(\beta)) = (z\,z_{-})^{-(N-1)/2}\,(z/z_{-})^{-e(\beta)/2}\,\mathrm{tr}_M(\rho(\beta))$
-   for $\beta \in B_N$ of exponent sum $e(\beta)$, with $z_{-} = z - (q - q^{-1})$ the value of the trace on $\sigma_i^{-1}$. Braid words related
-   by conjugation alone give equal unnormalised traces.  In particular, the
-   specific sequence of crossing changes within the exceptional
-   divisor $\mathcal{S}_p$ does not affect the result --- only the
-   equivalence class of the final configuration matters.
+2. *(Conjugation.) Conjugate braids $\beta, \beta' \in B_N$ have $\mathrm{tr}_M(\rho(\beta)) = \mathrm{tr}_M(\rho(\beta'))$.*
 
-3. **Well-definedness.**  The writhe-normalised categorical transfer matrix
-   $\widehat{\mathcal{T}}(\mathfrak{H})$ depends only on the isotopy class of the
-   closure $\hat{\beta}_{\mathfrak{H}}$. It is independent of:
-   - the braid representative $\beta_{\mathfrak{H}}$,
-   - the order of crossings evaluated within $\mathcal{S}_p$.
+3. *(Dependence on the link only.) Let $s, t$ be units of $R$ with $s^2 = z$ and $t^2 = z_-$. For $\beta \in B_N$ with exponent sum $e$ put*
 
-   Independence of the PawLei embedding $\iota_{j_i}$ of each
-   constituent is not asserted.
+   $$
+     \widehat{\mathrm{tr}}_M(\beta) = s^{-(N-1+e)}\, t^{-(N-1-e)}\, \mathrm{tr}_M(\rho(\beta)).
+   $$
+
+   *There is exactly one function $F$ on the [link types](#def:polygonal-link-type) in $\mathbb{R}^3$ with $F(\hat\beta) = \widehat{\mathrm{tr}}_M(\beta)$ for every braid $\beta$ on any number of strands.*
+
+The normalising factor is $(z\,z_-)^{-(N-1)/2}(z/z_-)^{-e/2}$, written with the chosen square roots. For a :refterm[hadron]{#hadron} $\mathfrak{H}$ whose braid word is a cyclic rotation of $X_0 X_1 \cdots$, part 1 says that the composite trace is computed from the constituent factors $\hat{V}_i = z\,a_i + b_i$. Part 3 says that the normalised [transfer matrix](#def:categorical-transfer-matrix) value depends only on the link that the hadron closes up to. It does not depend on the braid word that presents the link, nor on the order in which the crossings are made.

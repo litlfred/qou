@@ -6,5 +6,4 @@ export default proposition({
   tags: ["generation", "leptons", "alexander-polynomial", "burau", "three-braid", "two-component-link"],
   lean: { ref: "qou:QOU.BringsSurface.LeptonAlexander.ladder_alexander", validation: "leanok" },
   uses: ["rem:knot-particle-dictionary", "thm:closed-braid-alexander"],
-  cites: ["birman1974"],
 });

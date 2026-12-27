@@ -33,7 +33,9 @@ theorem rep_injective (n : ℕ) : Function.Injective (rep hq hδ n) := by
   set T := spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
     (mul_inv_cancel₀ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ))
   refine nondegenerate_jones hq hδ T n x fun y => ?_
-  rw [tau_eq_trM hq hδ T, map_mul, hx, zero_mul, map_zero]
+  rw [QOU.Core.SpinChainSymmetric.tau_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T, map_mul,
+    show spinRepQ (mul_inv_cancel₀ hq.ne') hδ n x = 0 from hx, zero_mul, map_zero]
 
 include hq hδ in
 /-- **`hann` inside `TL_{n+1}(δ)`.** Some finite `Λ ⊂ ℝ` annihilates `S_n`. -/

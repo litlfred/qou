@@ -8,6 +8,7 @@ mpmath throughout; no measured input except the proton-pin q0 used as one sample
 from mpmath import mp, mpf, exp, log, nstr
 
 mp.dps = 40
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 
 
 def theta(t, q):
@@ -29,7 +30,7 @@ def dspec(t, q):
 
 
 if __name__ == "__main__":
-    for q in [mpf("1.1099785827513808"), mpf("1.05"), mpf("1.01"), mpf("1.001")]:
+    for q in [q_at(mp.dps), mpf("1.05"), mpf("1.01"), mpf("1.001")]:
         best = (mpf(0), mpf(0))
         for k in range(0, 121):
             t = mpf(10) ** (mpf(-1) + mpf(k) / 20)

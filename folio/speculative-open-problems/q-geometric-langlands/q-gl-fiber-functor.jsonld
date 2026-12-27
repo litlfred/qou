@@ -12,23 +12,23 @@
   ],
   "label": "conj:q-gl-fiber-functor",
   "kind": "conjecture",
-  "title": "Fibre-functor mediation of the $q$-Langlands correspondence",
+  "title": "Normalisation of the $q$-Langlands correspondence",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-geometric-langlands",
-    "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
+    "papers/speculative-open-problems/blocks/prop-normalised-linear-equivalence",
+    "papers/speculative-open-problems/blocks/prop-fibre-functor-not-normalisation"
   ],
   "proofs": [
     "papers/speculative-open-problems/blocks/prf-q-gl-fiber-functor-sketch"
   ],
   "cites": [
-    "references/frenkel2007"
+    "references/gaitsgory-raskin2024-glc1"
   ],
   "tags": [
     "geometric-langlands",
     "fiber-functor",
-    "tannaka-krein"
+    "whittaker-normalisation"
   ],
-  "leanRef": "qou:QOU.InformationTheory.q_gl_fiber_functor",
   "text": "q-gl-fiber-functor.md",
   "provenance": "authored"
 }
