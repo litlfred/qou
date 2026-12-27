@@ -61,3 +61,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 - h = standard su(2): the Jacobi identity forces a^2 + 4 b^2 + 4 = 0 for two real parameters of S, so no such pair exists.
 - h = so(3): a family with two free real parameters; expected reading: the choice of complement m in so(3) + so(3) + so(3).
 - h = u(1) and h = 0: not computed.
+
+2026-12-27 (4): on branch claude/project-thread-e5cdx0-nk12: h = su(2) is excluded (ThreeSymmetricSu2) and h = so(3) determines g after a change of complement (ThreeSymmetricSo3). Open: h = u(1) and h = 0, then the manifold part.
