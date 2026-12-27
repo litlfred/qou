@@ -23,3 +23,5 @@ Goal: a proof in Lean, as general as possible. In a balanced category over a com
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+2026-12-27: proved, issue #20532. Files and patch: project files round5/commutative-algebras/. Ready for the second reading.

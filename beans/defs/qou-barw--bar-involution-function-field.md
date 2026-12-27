@@ -32,3 +32,5 @@ Proved in Lean on ref cf274fbf2d (patch in project files, round5/bar-involution)
 - "Exactly those with a ring endomorphism τ" is right, since τ is part of a bar map; and ℚ has only the identity, so q = ±1 there.
 - `bar_laurent`, `heckeInverseEquiv`, `heckeInverseEquiv_centralIdem` say what the two remarks say.
 - Cascades, parts 5 and 6: `cascade_length_le`, `exists_potential_iff`, `exists_potential_of_strictOrder` agree with the page; the proof by counting reachable states and the counterexample on ℕ ∪ {∞} are right.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20513 opened.

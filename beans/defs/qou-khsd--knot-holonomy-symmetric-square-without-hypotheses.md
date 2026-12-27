@@ -43,3 +43,5 @@ To correct:
 - Every hyperbolic knot: right. The holonomy lifts to SL(2, ℂ) and a meridian goes to ± a unipotent matrix. If the sign is -1, item 4 applies to the other lift, which has the same Sym².
 - Obstruction page: right. The twisted symmetric squares are representations in SL(3, ℂ), so their obstruction class is 0, and the test by a non-trivial class does not find them. "Beyond the twisted symmetric squares" says this.
 - The basis e_ij (i ≠ j), e_ii - e_11 in the proof of item 3 is right over every ring.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20519 opened.

@@ -43,3 +43,5 @@ Checked and right:
 - ω = q^8 has ω^2 + ω + 1 = 0; [3] = 2 = dim A; classical dimensions of the exceptional local modules are at least 8.
 
 Advice, not a condition: the theorem of Kirillov and Ostrik is over the complex numbers, so the scope note could say that the table is known to exist there; the comment of `local_module_modular_data` still says "Given the cited input".
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20520 opened.

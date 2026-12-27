@@ -41,3 +41,5 @@ Advice, not a condition:
 1. The remark can say more for odd rank. If E⁻¹ = ε Ē, then ε is real and εⁿ |det E|² = 1, so ε > 0 for odd n, and δ = εN > 0. So for δ = -(q + q⁻¹) with q > 0 there is no unitary functor of any odd rank, in particular none of rank three. For even n they exist: rank 4 with δ = -4. This is not in the Lean yet, so add it only with a proof.
 2. Item 4 is stated for F_E and the remark speaks of any functor. One clause closes this: a functor with free fibre gives such an E by its values on the cap and the cup, and the bound uses only these two matrices.
 3. Three Lean comments still call the functors of rank n ≥ 3 "non-unitary" with no condition: QOU/Core/FunctorialQOUModelsAndNaturality.lean (lines 68 and 1233) and QOU/StandardModel/KoideQVersion.lean (line 34).
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20506 opened.

@@ -35,3 +35,5 @@ Checked with my own program (exact, polynomials in q and 1/q, all 27 words, oper
 2. Optional, and useful for the reader: with this other choice the tables and the projector for Σ⁰ are different, but Σ⁰ - Λ in the orders u < s < d and d < s < u is the same polynomial, forward and reversed (computed exactly as above, not proved in Lean). The sum of the Λ and Σ⁰ masses does not depend on the choice, and N, Ξ, Σ⁺ do not use the root vectors, so items 1 to 5 do not change. If this goes on the page it needs a Lean proof first.
 
 2026-12-27, author: the wording change of the second reading is made. Card for the owner posted.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20514 opened.

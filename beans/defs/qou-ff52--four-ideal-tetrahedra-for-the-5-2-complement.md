@@ -50,3 +50,5 @@ Optional:
 
 2. The header of `QOU/Core/FiveTwoFourTetrahedra.lean` says "for the complement of 5₂" and "an ideal triangulation of the 5₂ complement". Better "of ℍ³ modulo Riley's group of 5₂", as on the page.
 3. `four_tetrahedra_tile` has `F : Type`; `edge_equations` holds in every universe. A universe variable would match "a commutative ring".
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20511 opened.

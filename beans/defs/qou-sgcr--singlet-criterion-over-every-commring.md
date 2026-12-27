@@ -35,3 +35,5 @@ Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27
 - Edge cases: N = 1 (no condition on a and b, and g = 1), a = b = 0 (the constant form), rings with zero divisors (the form has a coefficient equal to 1). All right.
 
 One thing to watch when merging: this patch and the patch of qou-ffrm change the same paragraph of `baryon-multiplets-intro.md`. This one keeps "since the fusion rules exclude it at every dimension", which qou-ffrm replaces. The later of the two must keep both changes.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20507 opened.

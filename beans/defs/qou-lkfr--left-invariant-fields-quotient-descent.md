@@ -38,3 +38,5 @@ Issue #20487. Proved in Lean on ref a1e600a917 (patch in project files, round5/l
 - `fibre_rotation`, `operators_of_const`, `conn_unique`, `quotient_flow` say what items 1 to 4 say. "Constant" in Lean means killed by X, Y, V, which on the connected M is the same.
 
 Optional: (a) the page says that the descent "is proved with the proposition". The identification of C^∞(M) with the invariant functions is in the prose proof and in the author's note only; one sentence on the page would be honest: "In Lean the smooth functions on M are, by definition, the invariant smooth functions on U." (b) `quotient_flow` is for any normed algebra; a corollary for M₂(ℝ), det > 0 and the given X, Y, V would make the case of the page visible in Lean. (c) The loose copy Sl2FrameCalculus.lean in the shared folder is older than the patch (no `fibre_rotation`).
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20512 opened.

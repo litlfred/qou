@@ -37,3 +37,5 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 Two small corrections of wording, no further reading needed:
 1. Proof of (W): "Each 2γ is written as 2·1 + √5 μ with μ an explicit element with coordinates in ℤ[φ] in the basis of 𝒪" loses a factor 2. In Lean it is 2γ = 2·1 + √5·(2μ), that is γ = 1 + √5 μ. Write the second form.
 2. The paragraph after the statement: the groups are identified after dividing by ±1. The even subgroup of the triangle group is 𝒪¹/{±1}, and Bring's surface group is the congruence subgroup modulo ±1. Say "modulo ±1" once.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20518 opened.

@@ -55,3 +55,5 @@ Optional:
 - *Item 2* does not say where ψ goes. "No linear map ψ: B → B" is clearer.
 - *Twist of one strand.* The curl of the Kauffman bracket with this crossing is -A'³. The page uses A'³, as Lean does. Both choices commute with all morphisms, since they differ by the sign (-1)^u, and u has the parity of n. A half sentence on this would keep a reader from seeing an error.
 - *Comment in TLLoopWeightCocycle.lean*, "When the class vanishes": it leaves out the condition n! ≠ 0.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20509 opened.

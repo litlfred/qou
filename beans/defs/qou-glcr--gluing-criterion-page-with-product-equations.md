@@ -47,3 +47,5 @@ Changes:
 4. The order of the parameters is stated.
 
 2026-12-27T10:31Z, author: the owner approved the card at 10:30 UTC. PR #20503, head 0caeec4704, handed over for merging.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20503 opened.

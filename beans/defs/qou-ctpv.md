@@ -39,3 +39,5 @@ Changes:
 2. *Advised.* The table row 36 and the introduction say "none exists on three strands at all because the Hecke representation of B₃ is faithful" without "at generic q". The proposition says nothing about a special value of q. Add the words in both places.
 3. *Optional.* The new author notes say that `idealPoincarePolyhedron` proves the theorem "for every placed gluing of ideal tetrahedra". It is for every placed gluing that satisfies the conditions (`Conditions`).
 4. *Optional.* In the period bridge the link goes to `prop:figure-eight-ideal-triangulation`, but the volume of ℍ³/Γ is in the closing remark of that page, not in the proposition. "See the remark after ..." is more exact.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20508 opened.

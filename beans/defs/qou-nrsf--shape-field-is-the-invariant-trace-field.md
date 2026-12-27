@@ -48,3 +48,5 @@ Corrections:
 
 Correction: "the other vertices are its images under the face pairings and their products" needs inverses. Write: with g = h y x⁻¹ y⁻¹ and k = h y⁻¹ x y x⁻¹ y⁻¹ we have P = h∞, Q = h⁻¹∞, T = gQ, S = hT, V = k⁻¹P (this is what Lean does).
 
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20515 opened.

@@ -49,3 +49,5 @@ One improvement, optional, and no further reading needed if made as written:
 Two small changes to the text, no further reading needed:
 1. Proof, "the element v_i(s_i) would lie in d_{i-1}": add why this is impossible. S is simple, so if one nonzero element of S goes into d_{i-1}, all of S does (`in_of_mem`), against the choice of v_i.
 2. Page: "suppose that the lattice Λ of its submodules is finite" follows from q being finite, because the submodules of S^{n+1} correspond to the subspaces of a space of dimension n+1 over the finite division ring End(S). Either say so, or keep it as a hypothesis, as Lean does.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20517 opened.

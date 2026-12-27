@@ -47,3 +47,5 @@ Advice, not a condition:
 4. The example, case ⟨e, e⟩ = 0: a reason for "skew-symmetric" is missing. If R keeps the form, then e is orthogonal to everything and the form is zero. If R changes its sign, then the plane fixed by R is isotropic, and the symmetric part, which has zero diagonal, vanishes because s ≠ 0.
 
 The corrections 1 to 4 of the second reading are made, ref cnd7-head 17b3403480. Signed. Card posted.
+
+2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20521 opened.
