@@ -39,6 +39,34 @@
         "severity": "major",
         "evidence": "appendix-surreals/depth-2-identification-bloch-suslin.md:4 '\\tau_{\\mathrm{arch}}\\!\\bigl( G^{(2)}(\\mathcal{H}_q) \\big/ \\mathcal{P}_1 \\bigr)_F \\cong K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q},' vs lean/QOU/Observations/Depth2IdentificationBlochSuslin.lean:36-41 'theorem depth_2_identification [ctx : Depth2IdentificationContext] : Function.LeftInverse ctx.bs_inv ctx.bs_map ∧ Function.RightInverse ctx.bs_inv ctx.bs_map := by constructor · exact ctx.left_inverse · exact ctx.right_inverse'",
         "notes": "Lean depth_2_identification (QOU/Observations/Depth2IdentificationBlochSuslin.lean:36, sorry-free) returns the left_inverse/right_inverse fields of an uninstantiated class whose carriers G2_Hq and K3_ind_F_Q are arbitrary Types: hypothesis-restates-conclusion, with no Bloch group, Suslin isomorphism, regulator or tau_arch. Fix: the cited inputs (Suslin's K_3^ind ≅ B(F)⊗Q, Borel) should be provedIn citations, and the paper's own contribution (tau_arch(Li_2^q(z)) ≡ Li_2(z) mod P_1, and D satisfying the 5-term relation) should be formalised against concrete objects; otherwise restate as a conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "8b78c090b324",
+          "ts": "58b4d967f4f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "5e6005a6ed0c60e25db7f9ce661ad3168fc39ae2",
+        "evidence": "Author review (not independent). depth_two_identification_bloch_suslin has five conjuncts, one for each item: item 1 not Module.Finite of the span of liClass and IsEmpty of the isomorphism with RationalKInd K 3; item 2 finrank = pairCount K; item 3 for OnlyFiveTerm models an equivalence onto M.primitive given by the Bloch map, with its dimension; item 4 existence; item 5 the limit to blochD, in Lean also for z = 0. K is the fraction field of an order R, which covers every number field. The two closing sentences follow from item 1 (linearIndependent_li at p = 3) and from the definition of the primitive part. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "8b78c090b324",
+          "ts": "58b4d967f4f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "555840b9b865082d166bd57ec71a6e7ccb9fbb41",
+        "evidence": "Author review (not independent) after the proof's citation of Suslin's theorem became a link to thm:suslin-bloch-group. The Lean proof of item 3 uses SuslinTheorem.indBloch, the same theorem; statement and the other items are unchanged."
       }
     ],
     "proof-statement-integrity": [

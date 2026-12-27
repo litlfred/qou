@@ -733,6 +733,20 @@
         "reviewed_at": "2026-12-07T18:37:45Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New sibling information-theory/toffoli-transfer-matrix.lean (verified exit 0, sorry-free, Mathlib only) defines QOU.InformationTheory.toffoli_transfer_matrix, the name the statement's lean.ref already uses (it did not resolve before): over any characteristic-zero field it proves in (z, h) the P76 and P67 closed forms, the defect h^2 z/2, the diagonals P77 and P66, and the three control-pair amplitudes, which are the steps of the rewritten narrative. The substitution z = q^3/(q^2+1) and the positivity/non-vanishing in q are one-line remarks, not formalised. Item 2's decimals are not covered (they are wrong)."
+      },
+      {
+        "field_hash": {
+          "md": "31c59001e157",
+          "ts": "e9664de91296"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Only the heading of the item 3 paragraph and the title changed. The computation is unchanged and matches toffoli_transfer_matrix."
       }
     ]
   }

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-inflections",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-inflections"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8f091f91de6b",
+          "ts": "4a2386fcf373",
+          "lean": "72a42f6cc0cf",
+          "lean_statement": "bf76e13e89e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a2790c31428e639a7b2ea49a270fbb2c6d63da4",
+        "evidence": "Item 1: D_curve and D_velocity for a derivation with the four rules. Item 2: cross_eq (radial, angular, axial are the three coefficients). Item 3: inflection_point_iff and velocity_ne_zero over a linearly ordered commutative ring; the q parameters are those of TorusInflectionReal (cos_q_mul_inflection, inflection_params_injective) and the elementary solution of cos qt = -1."
+      },
+      {
+        "field_hash": {
+          "md": "9a6ed8a13c1a",
+          "ts": "f08e012f0d6a",
+          "lean": "72a42f6cc0cf",
+          "lean_statement": "bf76e13e89e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e9724c184926b800abc5af9fba44e33beb03a15",
+        "evidence": "Read again after the second reader's correction: item 3 now counts the inflections for 0 <= t < 2 pi, which holds for every p, q; the last sentence names the two circle relations and positivity of products, the hypotheses of inflection_point_iff."
+      }
+    ]
+  }
+}
