@@ -45,3 +45,5 @@ Read at 9addf23f75: the page, its proof page, the four new Lean files, and the c
 **Lean:** the seven project files compiled again at that commit: no errors, no `sorry`, no axioms beyond the three standard ones.
 
 Advice, not conditions: the last computation shows that the second lemma fails for 𝔰𝔩₂(ℤ) too, with H² of dimension 2, so the example could say so. `whitehead-lemmas.ts` lists `weibel1994` under `cites`, but neither page cites it; the original papers of Whitehead and Weyl are named only in the Lean files.
+
+**Both conditions settled, read at 20447c6922.** The introduction ties the lemmas to q = 1, and Cartan and Eilenberg are cited in all three places. The added sentences on the second lemma over ℤ are right: modulo 2 every coboundary is a multiple of e*∧f*, and e*∧h* is a cocycle because d(e*∧h*) = ±e*∧e*∧f* = 0.
