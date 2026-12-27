@@ -1,6 +1,6 @@
 # Where the protons sit when the strong energy depends only on isospin
 
-Date: 2026-12-27. Bean: qou-ii93. Lean: `QOU/Nuclear/LevelAverageCharge.lean`, over any commutative ring. No measured value enters, nothing is fitted and nothing was compared with data. No block, table or scored number changes.
+Date: 2026-12-27. Bean: qou-ii93. Lean: `QOU/Nuclear/LevelAverageCharge.lean` and `QOU/Nuclear/ChargePerSiteNumbering.lean`, over any commutative ring. No measured value enters, nothing is fitted and nothing was compared with data. No block, table or scored number changes.
 
 ## The question
 
@@ -21,6 +21,7 @@ Date: 2026-12-27. Bean: qou-ii93. Lean: `QOU/Nuclear/LevelAverageCharge.lean`, o
 | Two, three or four touching nucleons | The state does not matter | `mirrorLaw_of_touching` (23 December) |
 | q² ≠ 1 | The placements in a level depend on how the sites are numbered along the braid | Lean for two sites: `pair_level_iff`; computed for up to five |
 | Any q, if the charge distribution must not depend on the numbering | All placements are equally likely | Lean: `eq_of_card_eq` |
+| q² ≠ 1, a Coulomb energy with distances, five nucleons or more | Not independent of the word | Lean: `coulomb_const` |
 
 Why it holds at q = 1: on filled sites the total isospin is a function of the sum of all exchanges of two nucleons. That sum does not see which site is which, and neither does the projector on a level. So the weight of a placement depends only on its number of protons.
 
@@ -40,12 +41,27 @@ For the mirror pair at A = 13 the difference of the two Coulomb energies is 4.32
 
 ## For q other than 1
 
-For two sites the isospin-zero level is the image of the bond e = q − σ, with weights q and q⁻¹ for the proton on the first and on the second site. Averaging q with q⁻¹ repairs two sites but not three (computed: at q = 1.3 the occupations of three sites with two protons average to 0.674, 0.652, 0.674 and not to 2/3). By the ruling of 2026-12-13 no physical quantity may depend on the word chosen. A numbering of the sites is part of that choice. So for q² ≠ 1 the strand weight of assumption 3, read in this way, cannot be the charge density of a nucleus by itself. Averaging over all numberings gives equal weights, but nothing adopted so far says to average.
+For two sites the isospin-zero level is the image of the bond e = q − σ, with weights q and q⁻¹ for the proton on the first and on the second site. Averaging q with q⁻¹ repairs two sites but not three (computed: at q = 1.3 the occupations of three sites with two protons average to 0.674, 0.652, 0.674 and not to 2/3). By the ruling of 2026-12-13 no physical quantity may depend on the word chosen, and a numbering of the sites is part of that choice.
+
+Write h = q − q⁻¹, and let a placement be the set of sites that hold a proton.
+
+| Statement | Lean |
+|---|---|
+| The crossing of two neighbours carries the proton number of one site to that of the other exactly when h = 0 | `carries_iff` |
+| Crossing the same two strands twice brings both back to their sites, but still mixes the two placements, with entry h | `double_entry` |
+| If h is not a zero divisor, an energy that is a number on each placement and does not change under the double crossings is the same on all placements with the same number of protons | `free_of_double` |
+| So a Coulomb energy summed over pairs of sites is independent of the word only if all pairs of sites have the same potential | `coulomb_const` |
+
+All pairs of sites are equally far apart only for up to four nucleons. **So from five nucleons on, one word, a Coulomb energy with distances between sites, and independence of the word cannot all hold when q² ≠ 1.** At q = 1 there is no conflict. This is the same obstruction that the first-principles thread found for a bond with a range (`commute_of_sq` in its `RangeAndWord.lean`, not in the repository); here it is proved for the charge, with the charge read as a number on each placement.
+
+Two ways out, neither adopted:
+
+1. **Average over the numberings.** Then only the even weight is left, and the Coulomb energy is Z(Z−1)/(A(A−1)) times the sum over pairs, for every q (`pair_law`). The question of which state of the level is meant no longer arises, because the energy is one number on the level. This is the law of `conj:site-packed-charge`.
+2. **Treat the Coulomb energy as a correction at q = 1.** Then the word does not matter, the level splits, and the lowest state is the one computed above.
 
 ## What stays open
 
-* Which state of the level the nucleus is in.
-* A reading of the charge density for q² ≠ 1 that does not depend on the numbering.
+* Which of the two ways out holds. The second leaves open which state of the level the nucleus is in.
 * The spacing d (N47), and motion of the nucleons. With motion the sites are not all filled and assumption 2 fails.
 
 ## Literature
