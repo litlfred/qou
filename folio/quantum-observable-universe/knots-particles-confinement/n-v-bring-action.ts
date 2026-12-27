@@ -7,7 +7,7 @@ export default conjecture({
   uses: [
     "prop:brings-is-qou",
     "def:hyperelliptic-quintic",
-    "conj:mass-endomorphism",
+    "def:mass-identity",
   ],
   defines: [],
   tags: ["tier:E", "n-v", "electroweak", "bring", "s5", "substrate-axiom"],

@@ -404,16 +404,10 @@ export default chapter({
       ],
     }),
     section({
-      title: "Colour-flavour-locked equation of state and neutron-star signatures",
+      title: "Strangelets in neutron-star mergers",
       label: "sec:strangelet-cfl-eos-signatures",
       blocks: [
         "strangelet-cfl-eos-signatures-intro",
-        "borromean-hopf-energy-crossover-factor-250",
-        "eos-borromean-cfl",
-        "eos-borromean-cfl-proof",
-        "eos-borromean-cfl-comparison",
-        "eos-borromean-cfl-table-data",
-        "cfl-neutron-star-observables",
         "strangelet-merger-signature",
         "strangelet-double-beta",
         "strangelet-double-beta-minimal-path",
