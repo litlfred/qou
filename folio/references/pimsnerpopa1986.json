@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pimsnerpopa1986",
+  "type": "article-journal",
+  "title": "Entropy and index for subfactors",
+  "author": [
+    {
+      "family": "Pimsner",
+      "given": "Mihai"
+    },
+    {
+      "family": "Popa",
+      "given": "Sorin"
+    }
+  ],
+  "container-title": "Annales scientifiques de l'École normale supérieure",
+  "volume": "19",
+  "issue": "1",
+  "page": "57-106",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.24033/asens.1504",
+  "note": "Checked against Crossref (doi:10.24033/asens.1504) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bott1954",
+  "type": "article-journal",
+  "title": "ON TORSION IN LIE GROUPS",
+  "author": [
+    {
+      "family": "Bott",
+      "given": "Raoul"
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences",
+  "volume": "40",
+  "issue": "7",
+  "page": "586-588",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "DOI": "10.1073/pnas.40.7.586",
+  "note": "Checked against Crossref (doi:10.1073/pnas.40.7.586) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. The Lean comment also cites L. Solomon, \"The orders of the finite Chevalley groups\", J. Algebra 3 (1966) 376-393, doi:10.1016/0021-8693(66)90007-X (checked against Crossref)."
+}

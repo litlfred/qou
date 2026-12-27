@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koide1983",
+  "type": "article-journal",
+  "title": "New view of quark and lepton mass hierarchy",
+  "author": [
+    {
+      "family": "Koide",
+      "given": "Yoshio"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "28",
+  "issue": "1",
+  "page": "252-254",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevd.28.252",
+  "note": "Checked against Crossref (doi:10.1103/physrevd.28.252) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

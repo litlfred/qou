@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fujita-ikeda1965",
+  "type": "article-journal",
+  "title": "Existence of isobaric states and beta decay of heavier nuclei",
+  "author": [
+    {
+      "family": "Fujita",
+      "given": "Jun-Ichi"
+    },
+    {
+      "family": "Ikeda",
+      "given": "Kiyomi"
+    }
+  ],
+  "container-title": "Nuclear Physics",
+  "volume": "67",
+  "issue": "1",
+  "page": "145-177",
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "DOI": "10.1016/0029-5582(65)90119-7",
+  "note": "Checked against Crossref (doi:10.1016/0029-5582(65)90119-7) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

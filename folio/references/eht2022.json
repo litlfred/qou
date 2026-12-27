@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eht2022",
+  "type": "article-journal",
+  "title": "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way",
+  "author": [
+    {
+      "family": "Event Horizon Telescope Collaboration",
+      "given": ""
+    },
+    {
+      "family": "Akiyama",
+      "given": "Kazunori"
+    },
+    {
+      "family": "Alberdi",
+      "given": "Antxon"
+    },
+    {
+      "family": "Alef",
+      "given": "Walter"
+    },
+    {
+      "family": "Algaba",
+      "given": "Juan Carlos"
+    },
+    {
+      "family": "Anantua",
+      "given": "Richard"
+    },
+    {
+      "family": "Asada",
+      "given": "Keiichi"
+    },
+    {
+      "family": "Azulay",
+      "given": "Rebecca"
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "volume": "930",
+  "issue": "2",
+  "page": "L12",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "DOI": "10.3847/2041-8213/ac6674",
+  "note": "Checked against Crossref (doi:10.3847/2041-8213/ac6674) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 389 authors are listed. The Lean comment cites the series ApJL 930 L12-L17; this entry records paper I (L12)."
+}

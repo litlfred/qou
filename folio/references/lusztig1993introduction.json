@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lusztig1993introduction",
+  "type": "book",
+  "title": "Introduction to Quantum Groups",
+  "author": [
+    {
+      "family": "Lusztig",
+      "given": "George"
+    }
+  ],
+  "publisher": "Birkhäuser Boston",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-0-8176-4717-9",
+  "note": "Checked against Crossref (doi:10.1007/978-0-8176-4717-9) on 2026-12-27: title, authors, publisher and year. Not ingested into library/. Crossref lists only the 2010 Modern Birkhäuser Classics reissue; the 1993 year of the first edition is from the Lean comment."
+}

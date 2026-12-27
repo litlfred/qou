@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "turaevviro1992",
+  "type": "article-journal",
+  "title": "State sum invariants of 3-manifolds and quantum 6j-symbols",
+  "author": [
+    {
+      "family": "Turaev",
+      "given": "V.G."
+    },
+    {
+      "family": "Viro",
+      "given": "O.Y."
+    }
+  ],
+  "container-title": "Topology",
+  "volume": "31",
+  "issue": "4",
+  "page": "865-902",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1016/0040-9383(92)90015-a",
+  "note": "Checked against Crossref (doi:10.1016/0040-9383(92)90015-a) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

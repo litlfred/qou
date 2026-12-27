@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heckenberger-schmudgen1996",
+  "type": "article",
+  "title": "Levi-Civita Connections on the Quantum Groups SL_q(N), O_q(N) and Sp_q(N)",
+  "author": [
+    {
+      "family": "Heckenberger",
+      "given": "I."
+    },
+    {
+      "family": "Schmüdgen",
+      "given": "K."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "number": "arXiv:q-alg/9512001",
+  "URL": "https://arxiv.org/abs/q-alg/9512001",
+  "note": "Checked against the arXiv API (arXiv:q-alg/9512001) on 2026-12-27: title, authors and year. Journal version: Commun. Math. Phys. 185 (1997) 177-196, doi:10.1007/s002200050086 (Crossref). Not ingested into library/."
+}

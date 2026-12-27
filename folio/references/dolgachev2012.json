@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dolgachev2012",
+  "type": "book",
+  "title": "Classical Algebraic Geometry",
+  "author": [
+    {
+      "family": "Dolgachev",
+      "given": "Igor V."
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1017/cbo9781139084437",
+  "note": "Checked against Crossref (doi:10.1017/cbo9781139084437) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

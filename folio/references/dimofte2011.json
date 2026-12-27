@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dimofte2011",
+  "type": "article-journal",
+  "title": "3-Manifolds and 3d indices",
+  "author": [
+    {
+      "family": "Dimofte",
+      "given": "Tudor"
+    },
+    {
+      "family": "Gaiotto",
+      "given": "Davide"
+    },
+    {
+      "family": "Gukov",
+      "given": "Sergei"
+    }
+  ],
+  "container-title": "Advances in Theoretical and Mathematical Physics",
+  "volume": "17",
+  "issue": "5",
+  "page": "975-1076",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.4310/atmp.2013.v17.n5.a3",
+  "note": "Checked against Crossref (doi:10.4310/atmp.2013.v17.n5.a3) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

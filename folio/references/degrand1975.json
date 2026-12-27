@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "degrand1975",
+  "type": "article-journal",
+  "title": "Masses and other parameters of the light hadrons",
+  "author": [
+    {
+      "family": "DeGrand",
+      "given": "T."
+    },
+    {
+      "family": "Jaffe",
+      "given": "R. L."
+    },
+    {
+      "family": "Johnson",
+      "given": "K."
+    },
+    {
+      "family": "Kiskis",
+      "given": "J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "12",
+  "issue": "7",
+  "page": "2060-2076",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevd.12.2060",
+  "note": "Checked against Crossref (doi:10.1103/physrevd.12.2060) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

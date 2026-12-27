@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wigner1934",
+  "type": "article-journal",
+  "title": "On the Interaction of Electrons in Metals",
+  "author": [
+    {
+      "family": "Wigner",
+      "given": "E."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "46",
+  "issue": "11",
+  "page": "1002-1011",
+  "issued": {
+    "date-parts": [
+      [
+        1934
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrev.46.1002",
+  "note": "Checked against Crossref (doi:10.1103/physrev.46.1002) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "braden-disney-hogg-2024",
+  "type": "article-journal",
+  "title": "Bring’s curve: old and new",
+  "author": [
+    {
+      "family": "Braden",
+      "given": "Harry W."
+    },
+    {
+      "family": "Disney-Hogg",
+      "given": "Linden"
+    }
+  ],
+  "container-title": "European Journal of Mathematics",
+  "volume": "10",
+  "issue": "1",
+  "page": "3",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.1007/s40879-023-00706-0",
+  "note": "Checked against Crossref (doi:10.1007/s40879-023-00706-0) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Crossref dates the online article 2023; the Lean comment cites Eur. J. Math. 10 (2024), Art. 3."
+}

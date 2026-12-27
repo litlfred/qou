@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "federman1966",
+  "type": "article-journal",
+  "title": "Dynamical derivation of baryon masses in the quark model",
+  "author": [
+    {
+      "family": "Federman",
+      "given": "P."
+    },
+    {
+      "family": "Rubinstein",
+      "given": "H.R."
+    },
+    {
+      "family": "Talmi",
+      "given": "I."
+    }
+  ],
+  "container-title": "Physics Letters",
+  "volume": "22",
+  "issue": "2",
+  "page": "208-209",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "DOI": "10.1016/0031-9163(66)90577-4",
+  "note": "Checked against Crossref (doi:10.1016/0031-9163(66)90577-4) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

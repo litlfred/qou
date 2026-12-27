@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kazhdan-wenzl1993",
+  "type": "chapter",
+  "title": "Reconstructing monoidal categories",
+  "author": [
+    {
+      "family": "Kazhdan",
+      "given": "D."
+    },
+    {
+      "family": "Wenzl",
+      "given": "H."
+    }
+  ],
+  "container-title": "I. M. Gelfand Seminar, Advances in Soviet Mathematics 16, Part 2",
+  "publisher": "American Mathematical Society",
+  "page": "111-136",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1090/advsov/016.2/03",
+  "note": "Checked against Crossref (doi:10.1090/advsov/016.2/03) on 2026-12-27: title, authors, venue, pages and year. Not ingested into library/."
+}

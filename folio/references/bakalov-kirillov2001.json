@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bakalov-kirillov2001",
+  "type": "book",
+  "title": "Lectures on Tensor Categories and Modular Functors",
+  "author": [
+    {
+      "family": "Bakalov",
+      "given": "Bojko"
+    },
+    {
+      "family": "Kirillov",
+      "given": "Alexander"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1090/ulect/021",
+  "note": "Checked against Crossref (doi:10.1090/ulect/021) on 2026-12-27: title, authors, publisher and year. Not ingested into library/. Crossref dates the book 2000; the key says 2001."
+}

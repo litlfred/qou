@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "coleman-glashow1961",
+  "type": "article-journal",
+  "title": "Electrodynamic Properties of Baryons in the Unitary Symmetry Scheme",
+  "author": [
+    {
+      "family": "Coleman",
+      "given": "Sidney"
+    },
+    {
+      "family": "Glashow",
+      "given": "Sheldon Lee"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "6",
+  "issue": "8",
+  "page": "423-425",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.6.423",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.6.423) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

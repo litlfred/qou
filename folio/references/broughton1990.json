@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "broughton1990",
+  "type": "article-journal",
+  "title": "The equisymmetric stratification of the moduli space and the Krull dimension of mapping class groups",
+  "author": [
+    {
+      "family": "Broughton",
+      "given": "S.Allen"
+    }
+  ],
+  "container-title": "Topology and its Applications",
+  "volume": "37",
+  "issue": "2",
+  "page": "101-113",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1016/0166-8641(90)90055-7",
+  "note": "Checked against Crossref (doi:10.1016/0166-8641(90)90055-7) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

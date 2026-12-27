@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bck2006",
+  "type": "article-journal",
+  "title": "Scalar Correlator at O(αs^4), Higgs Boson Decay into Bottom Quarks, and Bounds on the Light-Quark Masses",
+  "author": [
+    {
+      "family": "Baikov",
+      "given": "P. A."
+    },
+    {
+      "family": "Chetyrkin",
+      "given": "K. G."
+    },
+    {
+      "family": "Kühn",
+      "given": "J. H."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "96",
+  "issue": "1",
+  "page": "012003",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.96.012003",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.96.012003) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

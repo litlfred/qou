@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bender1999",
+  "type": "article-journal",
+  "title": "Shell structure of superheavy nuclei in self-consistent mean-field models",
+  "author": [
+    {
+      "family": "Bender",
+      "given": "M."
+    },
+    {
+      "family": "Rutz",
+      "given": "K."
+    },
+    {
+      "family": "Reinhard",
+      "given": "P.-G."
+    },
+    {
+      "family": "Maruhn",
+      "given": "J. A."
+    },
+    {
+      "family": "Greiner",
+      "given": "W."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "60",
+  "issue": "3",
+  "page": "034304",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.60.034304",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.60.034304) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

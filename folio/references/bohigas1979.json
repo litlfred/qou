@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohigas1979",
+  "type": "article-journal",
+  "title": "Sum rules for nuclear collective excitations",
+  "author": [
+    {
+      "family": "Bohigas",
+      "given": "O."
+    },
+    {
+      "family": "Lane",
+      "given": "A.M."
+    },
+    {
+      "family": "Martorell",
+      "given": "J."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "51",
+  "issue": "5",
+  "page": "267-316",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-1573(79)90079-6",
+  "note": "Checked against Crossref (doi:10.1016/0370-1573(79)90079-6) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

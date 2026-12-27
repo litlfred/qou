@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gasser-leutwyler-rusetsky2020",
+  "type": "article-journal",
+  "title": "Sum rule for the Compton amplitude and implications for the proton–neutron mass difference",
+  "author": [
+    {
+      "family": "Gasser",
+      "given": "J."
+    },
+    {
+      "family": "Leutwyler",
+      "given": "H."
+    },
+    {
+      "family": "Rusetsky",
+      "given": "A."
+    }
+  ],
+  "container-title": "The European Physical Journal C",
+  "volume": "80",
+  "issue": "12",
+  "page": "1121",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1140/epjc/s10052-020-08615-2",
+  "note": "Checked against Crossref (doi:10.1140/epjc/s10052-020-08615-2) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

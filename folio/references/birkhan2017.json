@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birkhan2017",
+  "type": "article-journal",
+  "title": "Electric Dipole Polarizability of 48Ca and Implications for the Neutron Skin",
+  "author": [
+    {
+      "family": "Birkhan",
+      "given": "J."
+    },
+    {
+      "family": "Miorelli",
+      "given": "M."
+    },
+    {
+      "family": "Bacca",
+      "given": "S."
+    },
+    {
+      "family": "Bassauer",
+      "given": "S."
+    },
+    {
+      "family": "Bertulani",
+      "given": "C. A."
+    },
+    {
+      "family": "Hagen",
+      "given": "G."
+    },
+    {
+      "family": "Matsubara",
+      "given": "H."
+    },
+    {
+      "family": "von Neumann-Cosel",
+      "given": "P."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "118",
+  "issue": "25",
+  "page": "252501",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.118.252501",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.118.252501) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 14 authors are listed."
+}

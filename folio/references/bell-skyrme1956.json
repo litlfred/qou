@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bell-skyrme1956",
+  "type": "article-journal",
+  "title": "CVIII. The nuclear spin-orbit coupling",
+  "author": [
+    {
+      "family": "Bell",
+      "given": "J. S."
+    },
+    {
+      "family": "Skyrme",
+      "given": "T. H. R."
+    }
+  ],
+  "container-title": "Philosophical Magazine",
+  "volume": "1",
+  "issue": "11",
+  "page": "1055-1068",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "DOI": "10.1080/14786435608238187",
+  "note": "Checked against Crossref (doi:10.1080/14786435608238187) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

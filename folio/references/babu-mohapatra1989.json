@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "babu-mohapatra1989",
+  "type": "article-journal",
+  "title": "Is there a connection between quantization of electric charge and a Majorana neutrino?",
+  "author": [
+    {
+      "family": "Babu",
+      "given": "K. S."
+    },
+    {
+      "family": "Mohapatra",
+      "given": "R. N."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "63",
+  "issue": "9",
+  "page": "938-941",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.63.938",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.63.938) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

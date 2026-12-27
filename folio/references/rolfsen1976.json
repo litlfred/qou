@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rolfsen1976",
+  "type": "book",
+  "title": "Knots and Links",
+  "author": [
+    {
+      "family": "Rolfsen",
+      "given": "Dale"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "DOI": "10.1090/chel/346",
+  "note": "Checked against Crossref (doi:10.1090/chel/346) on 2026-12-27: title, authors, publisher and year. Not ingested into library/. Crossref lists only the 2003 AMS Chelsea reissue; the 1976 Publish or Perish year of the first edition is from the Lean comment."
+}

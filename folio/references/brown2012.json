@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brown2012",
+  "type": "article-journal",
+  "title": "Mixed Tate motives over Z",
+  "author": [
+    {
+      "family": "Brown",
+      "given": "Francis"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "175",
+  "issue": "2",
+  "page": "949-976",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.4007/annals.2012.175.2.10",
+  "note": "Checked against Crossref (doi:10.4007/annals.2012.175.2.10) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

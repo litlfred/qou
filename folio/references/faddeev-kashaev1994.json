@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "faddeev-kashaev1994",
+  "type": "article-journal",
+  "title": "QUANTUM DILOGARITHM",
+  "author": [
+    {
+      "family": "FADDEEV",
+      "given": "L.D."
+    },
+    {
+      "family": "KASHAEV",
+      "given": "R.M."
+    }
+  ],
+  "container-title": "Modern Physics Letters A",
+  "volume": "09",
+  "issue": "05",
+  "page": "427-434",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1142/s0217732394000447",
+  "note": "Checked against Crossref (doi:10.1142/s0217732394000447) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gentile1940",
+  "type": "article-journal",
+  "title": "Osservazioni sopra le statistiche intermedie",
+  "author": [
+    {
+      "family": "Gentile j.",
+      "given": "G."
+    }
+  ],
+  "container-title": "Il Nuovo Cimento",
+  "volume": "17",
+  "issue": "10",
+  "page": "493-497",
+  "issued": {
+    "date-parts": [
+      [
+        1940
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf02960187",
+  "note": "Checked against Crossref (doi:10.1007/bf02960187) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fenchel1929",
+  "type": "article-journal",
+  "title": "Über Krümmung und Windung geschlossener Raumkurven",
+  "author": [
+    {
+      "family": "Fenchel",
+      "given": "Werner"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "101",
+  "issue": "1",
+  "page": "238-252",
+  "issued": {
+    "date-parts": [
+      [
+        1929
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf01454836",
+  "note": "Checked against Crossref (doi:10.1007/bf01454836) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

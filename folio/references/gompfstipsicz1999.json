@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gompfstipsicz1999",
+  "type": "book",
+  "title": "4-Manifolds and Kirby Calculus",
+  "author": [
+    {
+      "family": "Gompf",
+      "given": "Robert"
+    },
+    {
+      "family": "Stipsicz",
+      "given": "András"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1090/gsm/020",
+  "note": "Checked against Crossref (doi:10.1090/gsm/020) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "witten1982",
+  "type": "article-journal",
+  "title": "An SU(2) anomaly",
+  "author": [
+    {
+      "family": "Witten",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "117",
+  "issue": "5",
+  "page": "324-328",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(82)90728-6",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(82)90728-6) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

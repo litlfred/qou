@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bertotti2003-cassini",
+  "type": "article-journal",
+  "title": "A test of general relativity using radio links with the Cassini spacecraft",
+  "author": [
+    {
+      "family": "Bertotti",
+      "given": "B."
+    },
+    {
+      "family": "Iess",
+      "given": "L."
+    },
+    {
+      "family": "Tortora",
+      "given": "P."
+    }
+  ],
+  "container-title": "Nature",
+  "volume": "425",
+  "issue": "6956",
+  "page": "374-376",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "DOI": "10.1038/nature01997",
+  "note": "Checked against Crossref (doi:10.1038/nature01997) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

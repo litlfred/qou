@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cleveland1998",
+  "type": "article-journal",
+  "title": "Measurement of the Solar Electron Neutrino Flux with the Homestake Chlorine Detector",
+  "author": [
+    {
+      "family": "Cleveland",
+      "given": "Bruce T."
+    },
+    {
+      "family": "Daily",
+      "given": "Timothy"
+    },
+    {
+      "family": "Davis, Jr.",
+      "given": "Raymond"
+    },
+    {
+      "family": "Distel",
+      "given": "James R."
+    },
+    {
+      "family": "Lande",
+      "given": "Kenneth"
+    },
+    {
+      "family": "Lee",
+      "given": "C. K."
+    },
+    {
+      "family": "Wildenhain",
+      "given": "Paul S."
+    },
+    {
+      "family": "Ullman",
+      "given": "Jack"
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "496",
+  "issue": "1",
+  "page": "505-526",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1086/305343",
+  "note": "Checked against Crossref (doi:10.1086/305343) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

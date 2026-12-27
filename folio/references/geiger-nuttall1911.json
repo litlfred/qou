@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "geiger-nuttall1911",
+  "type": "article-journal",
+  "title": "LVII. The ranges of the α particles from various radioactive substances and a relation between range and period of transformation",
+  "author": [
+    {
+      "family": "Geiger",
+      "given": "H."
+    },
+    {
+      "family": "Nuttall",
+      "given": "J.M."
+    }
+  ],
+  "container-title": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+  "volume": "22",
+  "issue": "130",
+  "page": "613-621",
+  "issued": {
+    "date-parts": [
+      [
+        1911
+      ]
+    ]
+  },
+  "DOI": "10.1080/14786441008637156",
+  "note": "Checked against Crossref (doi:10.1080/14786441008637156) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

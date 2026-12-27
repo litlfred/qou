@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hartshorne1977",
+  "type": "book",
+  "title": "Algebraic Geometry",
+  "author": [
+    {
+      "family": "Hartshorne",
+      "given": "Robin"
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4757-3849-0",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4757-3849-0) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

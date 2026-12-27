@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "enders2005",
+  "type": "article-journal",
+  "title": "Parameter-free description of orbital magnetic dipole strength",
+  "author": [
+    {
+      "family": "Enders",
+      "given": "J."
+    },
+    {
+      "family": "von Neumann-Cosel",
+      "given": "P."
+    },
+    {
+      "family": "Rangacharyulu",
+      "given": "C."
+    },
+    {
+      "family": "Richter",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "71",
+  "issue": "1",
+  "page": "014306",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.71.014306",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.71.014306) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

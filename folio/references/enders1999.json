@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "enders1999",
+  "type": "article-journal",
+  "title": "Comprehensive analysis of the scissors mode in heavy even-even nuclei",
+  "author": [
+    {
+      "family": "Enders",
+      "given": "J."
+    },
+    {
+      "family": "Kaiser",
+      "given": "H."
+    },
+    {
+      "family": "von Neumann-Cosel",
+      "given": "P."
+    },
+    {
+      "family": "Rangacharyulu",
+      "given": "C."
+    },
+    {
+      "family": "Richter",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "59",
+  "issue": "4",
+  "page": "R1851-R1854",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.59.r1851",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.59.r1851) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

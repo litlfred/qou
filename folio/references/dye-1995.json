@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dye-1995",
+  "type": "article-journal",
+  "title": "A Plane Sextic Curve of Genus 4 with A5 for Collineation Group",
+  "author": [
+    {
+      "family": "Dye",
+      "given": "R. H."
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society",
+  "volume": "52",
+  "issue": "1",
+  "page": "97-110",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1112/jlms/52.1.97",
+  "note": "Checked against Crossref (doi:10.1112/jlms/52.1.97) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

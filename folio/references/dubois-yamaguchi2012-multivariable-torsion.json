@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dubois-yamaguchi2012-multivariable-torsion",
+  "type": "article",
+  "title": "Twisted Alexander invariant and non-abelian Reidemeister torsion for hyperbolic three-dimensional manifolds with cusps",
+  "author": [
+    {
+      "family": "Dubois",
+      "given": "Jérôme"
+    },
+    {
+      "family": "Yamaguchi",
+      "given": "Yoshikazu"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0906.1500",
+  "URL": "https://arxiv.org/abs/0906.1500",
+  "note": "Checked against the arXiv API (arXiv:0906.1500) on 2026-12-27: title, authors and year. Not ingested into library/."
+}
