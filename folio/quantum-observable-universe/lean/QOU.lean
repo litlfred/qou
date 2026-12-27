@@ -15501,6 +15501,7 @@ import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
 import ToricConicOpt.OperatorSelectionStrongDuality
 import ToricConicOpt.OrderedRingFarkas
+import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier

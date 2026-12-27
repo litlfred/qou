@@ -89,6 +89,7 @@ export default proposition({
     "generic-framework",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "The invariance of the optimal dual variable is formalised: `LPData.dual_var_invariant` of the module `QOU.MassTheory.Backing.SpinInvolutionLPDualInvariance`, over every partially ordered commutative ring. This supersedes the note of 2026-11-29." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration SpinInvolutionLPDualInvariance is a structure carrying the spin involution and trace properties, with the pairing isometry and cost invariance as lemmas; the invariance of the optimal LP dual variable under β ↦ σ(β)* is not formalised." },
     {
       kind: "refined-framing",

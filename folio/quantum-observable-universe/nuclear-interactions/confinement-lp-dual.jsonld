@@ -14,13 +14,11 @@
   "kind": "remark",
   "title": "The dual of the confinement linear program",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-confinement-lp",
     "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-lp",
-  "cites": [
-    "references/bertsimas1997"
-  ],
   "tags": [
     "linear-programming",
     "lp-duality",
