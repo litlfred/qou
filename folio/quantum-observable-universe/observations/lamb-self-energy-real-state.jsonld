@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-lamb-self-energy-real-state",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:lamb-self-energy-real-state",
+  "kind": "conjecture",
+  "title": "The Lamb self-energy term from real states",
+  "cites": [
+    "references/eides-grotch-shelyuto2001-light-hydrogenlike",
+    "references/codata2022",
+    "references/bethe1947"
+  ],
+  "tags": [
+    "lamb-shift",
+    "hydrogen",
+    "radiative-shifts",
+    "real-states"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+  "text": "lamb-self-energy-real-state.md",
+  "provenance": "authored"
+}
