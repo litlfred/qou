@@ -64,7 +64,7 @@ theorem exists_simple_pair {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
       rintro _ ⟨t, ht, rfl⟩
       refine ⟨T.shift_eq_zero ht (by rw [hcw]; exact hw.nonneg), fun h k hk => ?_⟩
       rw [h, add_zero, hcw]
-      exact hwp k hk) fun f hf => T.linear_eq_zero (fun z => by
+      exact hwp k hk) fun _ _ hf => T.linear_eq_zero (fun z => by
         obtain ⟨-, -, -, -, -, j, -, hj⟩ := hloc z
         exact ⟨j, hj⟩) fun t ht => hf _ ⟨t, ht, rfl⟩
   choose t ht hs using hτ

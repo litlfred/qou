@@ -105,8 +105,15 @@ theorem shift_eq_zero {t : SL2C} (ht : CuspReach G pair c₀ c₀ t) {j : LinkId
 
 /-- **A linear function that is zero on all shifts is zero**, when the tiles cover the plane: it takes finitely many values
 at the corners of the tiles, so it is bounded. -/
-theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ linkTile W g₀ j) {f : ℂ →ₗ[ℝ] ℝ}
-    (hf0 : ∀ t, CuspReach G pair c₀ c₀ t → f (cuspShift g₀ t) = 0) : f = 0 := by
+theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ linkTile W g₀ j) {a b : ℝ}
+    (hf0 : ∀ t, CuspReach G pair c₀ c₀ t → a * (cuspShift g₀ t).re + b * (cuspShift g₀ t).im = 0) : a = 0 ∧ b = 0 := by
+  let f : ℂ → ℝ := fun z => a * z.re + b * z.im
+  have fadd : ∀ z w, f (z + w) = f z + f w := fun z w => by simp only [f, Complex.add_re, Complex.add_im]; ring
+  have fmul : ∀ (r : ℝ) z, f (r * z) = r * f z := fun r z => by
+    simp only [f, Complex.re_ofReal_mul, Complex.im_ofReal_mul]; ring
+  have fsum : ∀ g : Fin 4 → ℂ, f (∑ k, g k) = ∑ k, f (g k) := fun g => by
+    simp only [Fin.sum_univ_four, fadd]
+  replace hf0 : ∀ t, CuspReach G pair c₀ c₀ t → f (cuspShift g₀ t) = 0 := hf0
   -- `f` is bounded on the corners of the tiles
   have hbc : ∀ c : Fin n × Fin 4, ∃ M, 0 ≤ M ∧ ∀ j : LinkIdx G pair c₀, j.1.1 = c → ∀ k, k ≠ c.2 →
       |f (linkVertex W g₀ j k)| ≤ M := fun c => by
@@ -117,7 +124,7 @@ theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ l
       rw [hj'] at hr
       have ht := CuspReach.closed_of_two T.wf T.pair_partner j.2 hr
       have e : linkIdxSMul ht j = j' := Subtype.ext (Prod.ext hj'.symm (by simp [linkIdxSMul]))
-      rw [← e, T.shift _ ht j k hk, map_add, hf0 _ ht, add_zero]
+      rw [← e, T.shift _ ht j k hk, fadd, hf0 _ ht, add_zero]
       exact Finset.single_le_sum (f := fun k => |f (linkVertex W g₀ j k)|) (fun k _ => abs_nonneg _) (Finset.mem_univ k)
     · exact ⟨0, le_rfl, fun j h => absurd ⟨j, h⟩ hj⟩
   choose M hM0 hM using hbc
@@ -126,9 +133,9 @@ theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ l
     have h0 := (mem_linkTile_iff (T.oriented j)).1 hj
     have e1 : f y = ∑ k, coord W g₀ j y k * f (linkVertex W g₀ j k) := by
       conv_lhs => rw [← linkPoint_coord (T.oriented j) y, linkPoint]
-      rw [map_sum]
+      rw [fsum]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [← Complex.real_smul, map_smul, smul_eq_mul]
+      rw [fmul]
     rw [e1]
     calc |∑ k, coord W g₀ j y k * f (linkVertex W g₀ j k)| ≤ ∑ k, |coord W g₀ j y k * f (linkVertex W g₀ j k)| :=
           Finset.abs_sum_le_sum_abs _ _
@@ -139,13 +146,13 @@ theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ l
           · exact mul_le_mul_of_nonneg_left (hM _ j rfl k hk) (h0 k)
       _ = M j.1.1 := by rw [← Finset.sum_mul, sum_coord (T.oriented j), one_mul]
       _ ≤ ∑ c, M c := Finset.single_le_sum (fun c _ => hM0 c) (Finset.mem_univ _)
-  refine LinearMap.ext fun y => ?_
-  by_contra hy
-  change f y ≠ 0 at hy
-  have hB : 0 ≤ ∑ c, M c := Finset.sum_nonneg fun c _ => hM0 c
-  have h1 := hbd (((∑ c, M c + 1) / f y) • y)
-  rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hy, abs_of_pos (by linarith)] at h1
-  linarith
+  have h0 : ∀ y, f y = 0 := fun y => by
+    by_contra hy
+    have hB : 0 ≤ ∑ c, M c := Finset.sum_nonneg fun c _ => hM0 c
+    have h1 := hbd (((∑ c, M c + 1) / f y : ℝ) * y)
+    rw [fmul, div_mul_cancel₀ _ hy, abs_of_pos (by linarith)] at h1
+    linarith
+  exact ⟨by simpa [f] using h0 1, by simpa [f] using h0 Complex.I⟩
 
 end IsTiledLink
 
