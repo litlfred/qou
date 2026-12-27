@@ -10,7 +10,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T09:35:00Z
-updated_at: 2026-12-27T09:35:00Z
+updated_at: 2026-12-27T10:10:00Z
 parent: qou-sfms
 ---
 
@@ -20,9 +20,21 @@ Builds on the saved proof of Corollary 1.6 (qou-ub28, branch claude/cited-result
 
 ## Done when
 
-- [ ] Types 1, 2 (cusp forms): zero asymptotic series, zero obstruction
-- [ ] Type 3 (Eichler integral, integral weight): the obstruction is a polynomial, the Borel–Laplace sum of a finite series
-- [ ] Type 4 (Eichler integral, half-integral weight): obstruction = Borel–Laplace sum, continued to C_γ
-- [ ] Type 5 (Maass waveforms, s = 1/2): empty class
-- [ ] Type 6 (E_{1/2}): obstruction = Borel–Laplace sum plus the singular part
+- [x] Types 1, 2 (cusp forms): zero asymptotic series, zero obstruction
+- [x] Type 3 (Eichler integral, integral weight): the obstruction is a polynomial, the Borel–Laplace sum of a finite series
+- [x] Type 4 (Eichler integral, half-integral weight): obstruction = Borel–Laplace sum, continued to C_γ
+- [x] Type 5 (Maass waveforms, s = 1/2): empty class
+- [x] Type 6 (E_{1/2}): obstruction = Borel–Laplace sum plus the singular part
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## 2026-12-27, proved (not merged)
+
+`mcSpirit_rolen_theorem_1_5` in `QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence/Theorem15.lean`,
+commit cbfbbab819 on the Corollary 1.6 branch (base 636d864766), saved as a patch in the project files;
+waits for the owner's card. `#print axioms`: propext, Classical.choice, Quot.sound. 314 modules recompiled;
+`KG-UPDATE: PASS`; `RESULT clean vs 636d864766 16 ratchets`; `paper-preflight: pass`; audit rung of theorem:1.5 "proved".
+New erratum (h): for Type 6 the obstruction is the Borel–Laplace sum plus the singular part minus 1/(cz + d).
+Type 4 is for d > 0 (erratum (e)) and forms that vanish at all cusps (erratum (g)); type 5 is an empty class (erratum (b)).
+General lemmas that others can use: Watson's lemma for `IsBorelLaplaceSum` (`watson`), a function holomorphic near a Borel disc
+is the Borel–Laplace sum of its Taylor series (`isBorelLaplaceSum_taylor`), weight-one slash in the Borel plane
+(`IsBorelLaplaceSum.moebius`).
