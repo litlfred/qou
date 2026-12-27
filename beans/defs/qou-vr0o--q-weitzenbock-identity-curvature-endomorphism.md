@@ -1,14 +1,14 @@
 ---
 # qou-vr0o
-$schema: bean/1.0.0
-title: 'Derive the q-Weitzenbock identity with curvature endomorphism c(R_q)'
-status: todo
+title: Derive the q-Weitzenbock identity with curvature endomorphism c(R_q)
+status: in-progress
 type: task
+priority: normal
 tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-14T20:00:00Z
+updated_at: 2026-12-27T08:21:57Z
 parent: qou-u3jb
 ---
 
@@ -18,3 +18,8 @@ Open inputs: (1) the q-Weitzenbock identity Delta_q = D^2 + C for the categorica
 
 ## Done when
 Both inputs are proved in Lean (ring-first) for the categorical connection, or the conjecture is restated again by the owner.
+
+
+
+## 2026-12-27 08:23Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations'.
