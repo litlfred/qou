@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:20:00Z
+updated_at: 2026-12-27T19:35:00Z
 parent: qou-1qhv
 ---
 
@@ -40,3 +40,6 @@ Claimed: keys s back through p (71 dangling keys at origin/main 18:30Z), working
 
 ## 2026-12-27 batch 5 (PR #20804 @ 1199e45a9b)
 9 new (prex2-2021, reinhard2022, riley2019, riley2021, roca-maza2013, shlomo1978, schwinger1951, savran2013, sanchez2006); rocamaza2013 PRC 88 site -> roca-maza2013. Dangling 399 -> 390. Not yet found: schwinger1980 (PRA 22 1827), scheerbaum1976, rocamaza2013 PRC 87 034301 site, riley2021-nicer (cites two papers).
+
+## 2026-12-27 batch 6 (PR #20804 @ 05dd335e93)
+riisager1992, raman2001, pritychenko2016, ritt1922, ruelle1976, riley1975. Dangling 390 -> 384. Not found yet: riska1989 (INSPIRE not reachable), rayleigh1879 (only the 1878 Proc. LMS jets paper surfaced), sagawa2007, seifert1950.
