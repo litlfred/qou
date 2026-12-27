@@ -1556,6 +1556,7 @@ import MathlibExt.LittlewoodRichardson
 import MathlibExt.LocalClassExtension
 import MathlibExt.LocalHomology
 import MathlibExt.LocalMayerVietoris
+import MathlibExt.LocalRingPerturbation
 import MathlibExt.LocalSections
 import MathlibExt.LocalSmallChains
 import MathlibExt.LoopWeightRealSymmReduction

@@ -23,6 +23,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "26db30f98a5e",
+          "ts": "f68507fee861"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against IsLocalRing.isUnit_one_add_of_range_le (local ring O, finitely generated M, image of phi in mM, 1 + phi invertible); the proof is the Lean one, Nakayama and then surjective implies injective. Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:20:09.000Z",
+        "reviewed_sha": "261b98dc132a865d59a6d228f50ec687e140646a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -36,6 +52,22 @@
         "notes": "The author's own reading, not an independent one.",
         "reviewed_at": "2026-12-27T23:10:54.000Z",
         "reviewed_sha": "a79ca8c739e7c5328ca37d5868e2447e654619cd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "26db30f98a5e",
+          "ts": "f68507fee861"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against IsLocalRing.isUnit_one_add_of_range_le (local ring O, finitely generated M, image of phi in mM, 1 + phi invertible); the proof is the Lean one, Nakayama and then surjective implies injective. Part 2 against natCast_le_infinitesimal_eq_zero and not_isUnit_size_of_bounded (over a field a size that is not a unit is 0). Part 3 against realShift_infinitesimal_eq_zero; the non-uniqueness remark against localInfinitesimalField_omegaInv_model and falsification_infinite_family_without_rigidity. Part 4 against no_cell_nimber_bijection_n1, with the one cell of the trivial group. The narrative arguments are the Lean ones. No measured value enters. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:20:09.000Z",
+        "reviewed_sha": "261b98dc132a865d59a6d228f50ec687e140646a",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
