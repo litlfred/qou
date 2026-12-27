@@ -26,7 +26,7 @@ $$
   t(x) = \overline{\mathrm{tr}_M(S(x))} .
 $$
 
-The trace itself exists by [the Markov trace proposition](#prop:markov-trace-hecke-functional), used over this larger ring. The claim is $t = \mathrm{tr}_M$. The map $t$ is linear, since the scalars are conjugated twice. It has $t(1) = 1$, and $t(xy) = t(yx)$ because $S$ reverses products and $\mathrm{tr}_M$ is cyclic. It is compatible with the inclusions $H_{n} \subset H_{n+1}$, because $S$ is. For the Markov property let $x \in H_n$. Then
+The trace itself exists by [the Markov trace proposition](#prop:markov-trace-hecke-functional), used over this larger ring (there the generators are numbered from $0$, and $H_m$ has $m$ of them). The claim is $t = \mathrm{tr}_M$. The map $t$ is linear, since the scalars are conjugated twice. It has $t(1) = 1$, and $t(xy) = t(yx)$ because $S$ reverses products and $\mathrm{tr}_M$ is cyclic. It is compatible with the inclusions $H_{n} \subset H_{n+1}$, because $S$ is. For the Markov property let $x \in H_n$. Then
 
 $$
   \mathrm{tr}_M(S(x\,\sigma_n)) = \mathrm{tr}_M(\sigma_n^{-1} S(x)) = \mathrm{tr}_M(S(x)\,\sigma_n) - h\,\mathrm{tr}_M(S(x)) = (z - h)\,\mathrm{tr}_M(S(x)) ,
