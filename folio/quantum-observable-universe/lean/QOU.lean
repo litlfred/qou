@@ -7442,6 +7442,7 @@ import QOU.Transcendental.EightEighteenHabiroSign
 import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
+import QOU.Transcendental.FiveTwoComplement
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -8204,6 +8205,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
 import QOU.Core.FigureEightComplement
+import QOU.Core.FiveTwoDiagram
+import QOU.Core.FiveTwoStack
 import QOU.Core.GluingDirections
 import QOU.Core.GluingEdgeFun
 import QOU.Core.GluingEdgePotential
@@ -8245,6 +8248,7 @@ import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills
+import QOU.Core.RowStart
 import QOU.Core.TwistedYangMills
 import QOU.Gravity.FrobeniusFormVariation
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
@@ -14780,6 +14784,7 @@ import QOU.Transcendental.SimplexGluing.EndSurface
 import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.FanClosed
 import QOU.Transcendental.SimplexGluing.FanZip
+import QOU.Transcendental.SimplexGluing.FiveTwoThree
 import QOU.Transcendental.SimplexGluing.Flip
 import QOU.Transcendental.SimplexGluing.FlipLayer
 import QOU.Transcendental.SimplexGluing.FlipSpace
@@ -14824,12 +14829,16 @@ import QOU.Transcendental.SimplexGluing.Relabel
 import QOU.Transcendental.SimplexGluing.Rescale
 import QOU.Transcendental.SimplexGluing.Restrict
 import QOU.Transcendental.SimplexGluing.RowDrawing
+import QOU.Transcendental.SimplexGluing.RowDrawingStart
 import QOU.Transcendental.SimplexGluing.RowThick
+import QOU.Transcendental.SimplexGluing.RowThickStart
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.SigmaPieces
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Stack
+import QOU.Transcendental.SimplexGluing.StackBridge
 import QOU.Transcendental.SimplexGluing.Start
+import QOU.Transcendental.SimplexGluing.StartMap
 import QOU.Transcendental.SimplexGluing.StraightDrawing
 import QOU.Transcendental.SimplexGluing.StraightFold
 import QOU.Transcendental.SimplexGluing.StrandClosed
