@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:22:36Z
+updated_at: 2026-12-27T19:27:01Z
 parent: qou-1qhv
 ---
 
@@ -92,3 +92,6 @@ Claimed by thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm (coordinat
 
 ## 2026-12-27 19:30Z claim: the 59 unverified keys from the p-m and l-h ranges
 Claimed by thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQZ67MeFA4zAtxcXqzU5Abn), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk. These are the keys listed as unverified or needing the author in batches 9-20 (s-p, o-m, l-h). Other sources will be tried, and the results go to a new PR, not #20804. The backlog thread keeps g-c and the exposition thread keeps b.
+
+## 2026-12-27 g..c progress
+PR #20804 commits 50079bc58a (24 retargets), 9ce4a907c6 (21 arXiv-checked entries), c9c4c665e4 (6 more). Dangling 255 -> 202. Flagged: cirigliano-et-al2023 (PRL 131 061801 is a CMS paper), garoufalidis-le2005 (Lean Invent. Math. 161 vs existing G&T entry), deligne-milne1982 (chapter vs volume entry), feng-rowell-ming2022 (CMP vs existing arXiv entry; not checked). Still open in c..g: mostly pre-arXiv physics and books. Range still claimed.
