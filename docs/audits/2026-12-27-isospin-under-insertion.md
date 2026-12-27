@@ -6,9 +6,11 @@ Bean `qou-wkcd`. It continues `2026-12-27-chirality-strand-parity.md`, which ass
 
 1. **Not every strand, but all or none along a crossing.** If a crossing, or any power `σ^k` with `k ≥ 1` and `q > 1`, commutes with isospin, then isospin acts on both strands it joins or on neither. So `S` is a union of connected pieces of the braid.
 2. **The parity rule stays, for the acted strands.** A doublet has an odd number of acted strands and a singlet an even number. The number of all strands does not matter.
-3. **No rearrangement turns the doublet into the singlet.** Products, sums and multiples of letters that commute with isospin commute with it too. So whichever rule picks the least word, `2T³` is kept, and a doublet stays a doublet.
+3. **No rearrangement turns the doublet into the singlet.** Products, sums and multiples of letters that commute with isospin commute with it too. The paper's rule for the minimum, the q-ILP (fewest crossings among the confined braids), returns a word in the same crossings. So it keeps `2T³`, and a doublet stays a doublet.
 4. **The insertion itself must bring an odd number of acted strands.** The smallest case is one acted Higgs strand. Matter with one strand plus one Higgs strand gives two strands, where a singlet exists.
 5. **On those two strands the least value is the singlet.** An even power of the crossing, such as the Higgs word `σ⁸`, has the value `q⁻⁸` on the singlet and `q⁸` on the triplet.
+
+So there are two ways to have a singlet on a connected word with three strands, such as the electron. Either isospin acts on none of its strands, or an odd number of acted strands is attached to it. It can't act on some of the three.
 
 Points 4 and 5 agree with the ruling of 21 November that the right-handed field is matter and Higgs together.
 
@@ -38,7 +40,8 @@ Only the diagonal element of the `su(2)` is used. That is enough for the negativ
 
 - Point 1 asks that every letter commutes with isospin. A whole word can commute with isospin on one strand although its letters don't, for example `σσ⁻¹`. The condition on letters is what a rearrangement needs, since it cuts the word at any place.
 - At `q = 1` an even power of the crossing is the identity, and point 1 says nothing about it.
-- Point 5 compares the values of the crossing on two channels. It is not yet the minimum of the categorical action after an insertion, because the paper has no adopted definition of that minimum. The thread that reviews the vertex operators has a proposal and has asked litlfred. Points 1 to 4 don't depend on the choice.
+- Point 5 compares the values of one crossing word on two channels. It says which channel is lower, not which word is least. The q-ILP picks the word. On two strands all braids commute, so moving or conjugating `σ⁸` leaves it as it is.
+- The q-ILP doesn't say on which strands isospin acts. It chooses a word, and `S` is a separate input.
 - Which side, left or right, is the doublet isn't derived here.
 - That the eigenvalues of `σ` are `q` on the triplet and `-q⁻¹` on the singlet is already on main (`RightHandedSingletChannel.lean`).
 
