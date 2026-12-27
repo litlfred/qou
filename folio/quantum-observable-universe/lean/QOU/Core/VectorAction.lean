@@ -3,7 +3,7 @@ import QOU.Core.MobiusDivisionRing
 /-!
 # `SL(2)` on vectors
 
-The action of `SL(2, R)` on `R²` preserves the determinant of two vectors.
+The actions of `SL(2, R)` on columns and rows in `R²` preserve the determinant of two vectors.
 -/
 
 set_option autoImplicit false
@@ -58,5 +58,47 @@ theorem br_swap (u v : Fin 2 → R) : br v u = -br u v := by
 theorem br_plucker (a b c d : Fin 2 → R) : br a b * br c d - br a c * br b d + br a d * br b c = 0 := by
   simp only [br]
   ring
+
+/-- The action on row vectors. -/
+def rowAct (u : Fin 2 → R) (g : SL2 R) : Fin 2 → R := fun e => u 0 * g 0 e + u 1 * g 1 e
+
+theorem rowAct_mul (u : Fin 2 → R) (g h : SL2 R) : rowAct u (g * h) = rowAct (rowAct u g) h := by
+  funext e
+  simp only [rowAct, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  ring
+
+theorem rowAct_one (u : Fin 2 → R) : rowAct u 1 = u := by
+  funext e
+  fin_cases e <;> simp [rowAct]
+
+theorem rowAct_smul (c : R) (u : Fin 2 → R) (g : SL2 R) : rowAct (c • u) g = c • rowAct u g := by
+  funext e
+  simp only [rowAct, Pi.smul_apply, smul_eq_mul]
+  ring
+
+theorem br_rowAct (u v : Fin 2 → R) (g : SL2 R) : br (rowAct u g) (rowAct v g) = br u v := by
+  simp only [br, rowAct]
+  linear_combination (u 0 * v 1 - u 1 * v 0) * det_eq g
+
+/-- The pairing of a row and a column. -/
+theorem rowAct_act (u v : Fin 2 → R) (g : SL2 R) : rowAct u g 0 * v 0 + rowAct u g 1 * v 1 = u 0 * act g v 0 + u 1 * act g v 1 := by
+  simp only [rowAct, act]
+  ring
+
+/-- Two columns with proportional annihilators are proportional. -/
+theorem br_eq_zero_of_rows [IsDomain R] {r r' u u' : Fin 2 → R} (hr : r ≠ 0) (hr' : r' ≠ 0) (h : r 0 * u 0 + r 1 * u 1 = 0) (h' : r' 0 * u' 0 + r' 1 * u' 1 = 0)
+    (hb : br r r' = 0) : br u u' = 0 := by
+  have hz : ∀ {w : Fin 2 → R}, w ≠ 0 → w 0 = 0 → w 1 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h1, h0])
+  unfold br at hb ⊢
+  by_cases h0 : r 0 = 0
+  · have h1 := hz hr h0
+    have h0' : r' 0 = 0 := (mul_eq_zero.1 (show r 1 * r' 0 = 0 by linear_combination r' 1 * h0 - hb)).resolve_left h1
+    have h1' := hz hr' h0'
+    have a : u 1 = 0 := (mul_eq_zero.1 (show r 1 * u 1 = 0 by linear_combination h - u 0 * h0)).resolve_left h1
+    have a' : u' 1 = 0 := (mul_eq_zero.1 (show r' 1 * u' 1 = 0 by linear_combination h' - u' 0 * h0')).resolve_left h1'
+    rw [a, a']; ring
+  · have h0' : r' 0 ≠ 0 := fun e => hz hr' e ((mul_eq_zero.1 (show r 0 * r' 1 = 0 by linear_combination hb + r 1 * e)).resolve_left h0)
+    refine (mul_eq_zero.1 (show (r 0 * r' 0) * (u 0 * u' 1 - u 1 * u' 0) = 0 from ?_)).resolve_left (mul_ne_zero h0 h0')
+    linear_combination r' 0 * u' 1 * h - r 0 * u 1 * h' + u 1 * u' 1 * hb
 
 end QOU.Core.VectorAction

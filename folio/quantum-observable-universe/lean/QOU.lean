@@ -7840,6 +7840,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LocalInverse
 import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
+import QOU.Core.GluingEdgeFun
 import QOU.Core.GluingEdgePotential
 import QOU.Core.GluingFaceElements
 import QOU.Core.GluingFaceSum
@@ -7865,10 +7866,12 @@ import QOU.BraidsAndKnots.NeumannFrames.TurnSectionArcsSubset
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionExistsSmulPoint
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionPointMem
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined.IsComplexVolumeExistsSubEq
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsTileLabels
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTilesInt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin

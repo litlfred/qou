@@ -41,6 +41,20 @@ theorem idealOf_eq {u v : Fin 2 → ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h : idea
       linear_combination e
     · exact (div_mul_cancel₀ _ h2).symm
 
+/-- Proportional vectors have the same ideal point. -/
+theorem idealOf_eq_of_br {u v : Fin 2 → ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h : br u v = 0) : idealOf u = idealOf v := by
+  have hz : ∀ {w : Fin 2 → ℂ}, w ≠ 0 → w 1 = 0 → w 0 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h0, h1])
+  unfold br at h
+  unfold idealOf
+  by_cases h1 : u 1 = 0
+  · have h2 : v 1 = 0 := (mul_eq_zero.1 (show u 0 * v 1 = 0 by linear_combination h + v 0 * h1)).resolve_left (hz hu h1)
+    rw [if_pos h1, if_pos h2]
+  · have h2 : v 1 ≠ 0 := fun e => hz hv e ((mul_eq_zero.1 (show u 1 * v 0 = 0 by linear_combination u 0 * e - h)).resolve_left h1)
+    rw [if_neg h1, if_neg h2]
+    congr 1
+    rw [div_eq_div_iff h1 h2]
+    linear_combination h
+
 /-- **The action on ideal points** is the action on vectors. -/
 theorem smulB_idealOf (g : SL2) {u : Fin 2 → ℂ} (hu : u ≠ 0) : smulB g (idealOf u) = idealOf (act (toSL2C g) u) := by
   have e1 : act (toSL2C g) u 1 = e10 (ent g) * u 0 + e11 (ent g) * u 1 := rfl
