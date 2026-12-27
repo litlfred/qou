@@ -1,13 +1,13 @@
 ---
 # qou-s3lw
 title: 'GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T22:35:20Z
+updated_at: 2026-12-27T23:31:11Z
 parent: qou-uisz
 ---
 
@@ -32,3 +32,8 @@ Part (a) merged in litlfred/qou#20985 (04f0ec68b7): prop:single-valued-polylog-s
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD): identify the depth-n component with D_n for n ≥ 3.
 
 2026-12-27: part (a), rest, is proved: `prop:depth-n-polylog-limit` (Lean `DepthNPolylogLimit.depth_n_polylog_limit`), PR #21071, issue #21070, opened after the owner's card tap 23:14Z. For every n >= 2 the corrected q-polylogarithm of weight n tends to D_n, and D_n is the only choice modulo products. Still open: part (b), that the values are not periods of smaller depth (period-conjecture type), and odd n at general non-real points, where D_n has zeros.
+
+
+
+## 2026-12-27 23:31Z
+The rest of part (a) is proved in Lean for every n ≥ 2: the corrected q-polylogarithm of weight n tends to D_n, and D_n is the only choice modulo products. It is in litlfred/qou#21071, approved by the owner and with the merge thread. Still open: part (b), of period-conjecture type, and odd n at general non-real points, where D_n has zeros. Claim released.
