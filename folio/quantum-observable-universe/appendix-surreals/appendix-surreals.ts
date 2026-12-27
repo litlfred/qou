@@ -30,6 +30,8 @@ export default chapter({
             "borel-rank-theorem-proof",
             "suslin-bloch-group-theorem",
             "suslin-bloch-group-theorem-proof",
+            "borel-regulator-bloch-wigner",
+            "borel-regulator-bloch-wigner-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
