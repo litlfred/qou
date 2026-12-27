@@ -172,7 +172,6 @@ theorem Rel.mul_mul_eq_zero (h : Rel q x) (hq : q * q' = 1) (hu : (1 - q) * u = 
 theorem Rel.finite_of_adjoin (h : Rel q x) (hq : q * q' = 1) (hu : (1 - q) * u = 1)
     (hv : (1 + q) * v = 1) (h2 : ∑ i, x i * x i = 0)
     (hx : Algebra.adjoin k (Set.range x) = ⊤) : Module.Finite k A := by
-  classical
   let S : Set A := {1} ∪ Set.range x ∪ Set.range fun p : Fin 5 × Fin 5 => x p.1 * x p.2
   have hS : S.Finite := ((Set.finite_singleton _).union (Set.finite_range _)).union
     (Set.finite_range _)
