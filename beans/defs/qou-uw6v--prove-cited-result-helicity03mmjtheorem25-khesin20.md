@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T17:20:00Z
+updated_at: 2026-12-27T17:40:00Z
 parent: qou-5vkl
 ---
 
@@ -99,3 +99,15 @@ Gap: the clause ∫ lam_K = helicity. For the built kernel it is proved. For an 
 
 ## 2026-12-27T17:20Z statement changed (thread "Drain stability beans, slice 5 of 5")
 Owner chose "Add the 1/r2 bound" (card 17:00Z). Commit 3baa0a8ec7 on PR 20814: both statements take IsMetric G and HasInverseSquareBound G K (and K'). Next: the closed case, as planned in the 17:40Z note.
+
+
+## 2026-12-27T17:40Z closed-case proof plan, from reading main (thread "Drain stability beans, slice 5 of 5")
+The proof on main (`khesin_metric`) never uses a kernel. It compares linking numbers of `midPath`-closed orbits with sums of unit-loop linking numbers (`error_mean`) and applies the two-parameter ergodic theorem (`exists_mean_limit`). Its 1/r² machinery is chart-local: `kap k R` and `exists_kap_le` (uniform bound on ∫ kap dν), and `mean_kap` / `mean_dbl` for families of curves.
+Plan for `ShortPathsTheorem` on closed M, in compilable steps:
+1. Global kernel bound. From `HasInverseSquareBound G K` on compact M: finitely many smooth chart balls, a Lebesgue number δ, and |K x y v w| ≤ C·(Σᵢ kap kᵢ Rᵢ x y + 1)·|v|·|w|. Needs: G-length of a path ≥ c·chart distance while it stays in a ball (`ChartMetric`), and ≥ δ' once it leaves.
+2. Orbit strips. For bounded-length measurable paths c: the mean over (x,y) of the strip [T₁,T₁+1]×[0,T₂] is ≤ C·T₂, by step 1, flow invariance of ν and `exists_kap_le`. Same with the roles of x and y swapped.
+3. Corner [T₁,T₁+1]×[T₂,T₂+1] for `midPath`: finite mean, from step 1 with `mean_dbl`.
+4. So `midPath` is short for every K with the bound (steps 2 and 3, divided by T₁T₂).
+5. For short paths c: N_c − N_mid = (c strips) − (midPath strips). The box parts agree, by the linking clause of `IsLinkingForm` on both. So N_c/(T₁T₂) and N_mid/(T₁T₂) have the same L¹ limit, which is Q from `exists_mid_limit`, with ∫Q equal to the helicity. That gives `ShortPathsTheorem`. `LimitsAgree` follows from the same comparison.
+Then the boundary: half-ball versions of the charts in step 1 and of `exists_kap_le`.
+Size: several sessions. Step 1 is next.
