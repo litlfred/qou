@@ -8019,6 +8019,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.TriDetMap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.TriFlux
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.TriFluxComp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.WedgeGrad
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.WedgeMap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ConeShift
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ConeTerm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.CurlCorner
@@ -8087,6 +8088,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedUnitary
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.CurveFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Cutoff
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.DivInvariant
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.GaugeDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LiftMulRotation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LocalTube
@@ -8094,7 +8097,10 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Patch
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.PatchPhase
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmoothHalf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmoothTurn
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmulDet
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.WedgeField
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolRegularIdealTet
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolTwoRegularIdealTet
