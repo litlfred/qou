@@ -1,4 +1,4 @@
-"""Smallest change to today's binding code under the sheets reading: like bonds give nothing, triangles and tetrahedra still counted on the FCC sites. Not preregistered; no measured values."""
+"""Record only: the proton-neutron reading of the sheets is withdrawn. Smallest change to today's binding code under the sheets reading: like bonds give nothing, triangles and tetrahedra still counted on the FCC sites. Not preregistered; no measured values."""
 import sys,io,contextlib,os
 here=os.path.dirname(os.path.abspath(__file__)); src=open(here+'/strong_part_on_surface.py').read()
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(src.split('for A in (4,6,8')[0],'s','exec'))
