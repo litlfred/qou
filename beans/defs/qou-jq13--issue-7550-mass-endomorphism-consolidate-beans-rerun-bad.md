@@ -2,14 +2,14 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:50:00Z
 parent: qou-5vkl
 ---
 
@@ -36,9 +36,9 @@ Tracking issue for the 2026-10-10 mass-endomorphism tranche (owner-requested).
 - [x] Merge into T1–T6.
 - [x] Rerun bad-data suspects on clean data. Grouped word order caused the `vtlj` exact zeros and the `zf9n` cancellation / 10A−5 pattern. `2tuv`'s −18.9 % is real.
 - [x] T1 step D: five fabricated global instances removed.
-- [~] T1 step B: quantum trace on V^⊗3 built, sorry-free. Blocked because `MassTraceIsFibreCategorical` is trace-agnostic.
-- [ ] Regenerate the two stale `zf9n` witnesses on interleaved words.
-- [ ] T5: run both full-tower weights (Molien, Plancherel) side by side, adopting neither.
+- [x] T1 step B: answered on main (see the 2026-12-27 note); the remaining identification is the convention-D ruling.
+- [x] Regenerate the two stale `zf9n` witnesses on interleaved words (PR #20805).
+- [x] T5: superseded by the Molien ruling (owner card 2026-12-27).
 
 Session: https://claude.ai/code/session_01ST9RpvTF7JHNdUNafrjf9J
 
@@ -70,3 +70,8 @@ The two zf9n witness regenerations are on main. T5 and T1 step B are still open,
 ## 2026-12-27 T1 step B and T5 (thread "Drain stability beans, slice 3 of 5")
 **T1 step B is answered on main; nothing to build.** The blocker was that `MassTraceIsFibreCategorical` does not say which trace. Three sorry-free results now close the gap. First, `MarkovTraceIsJimboTrace.tr_eq_weighted_jimbo_trace`: every Markov trace family with z = q³/(q²+1) equals the normalised K-weighted trace of the Jimbo action, at every strand number, over any commutative ring with q and q²+1 units. Second, `FibreQuantumDimensionTrace.fibreQuantumDimensionTrace`: an instance of the class built from quantum dimensions, with `_markov` giving the z_D Markov equations. Third, `FibreQuantumTraceOnV3.exists_unique_fibreTrace_categorical`: the V^⊗3 quantum trace instantiates the class with unique weights. What is not a theorem is that the mass channel uses the z_D Markov trace; that is the owner's 2026-08-15 convention-D ruling, which is a ruling rather than an open conjecture (bean qou-n1dj, completed).
 **T5 cannot be run as written.** Its spec lived in epic bean qou-slz5, which no longer exists on the beans branch, and no doc defines which mass quantity the two weights act on. The owner's 2026-09-05/09-08 ruling (Molien canonical for Φ_k, d_q²/D² kept as a labelled comparison arm, "do the two arm reporting") already decides the weight choice that "adopting neither" left open. Put to the owner on a card in this thread.
+
+## 2026-12-27T14:48Z owner ruling: T5 superseded
+On a decision card in thread "Drain stability beans, slice 3 of 5", the owner chose "Superseded by Molien ruling". T5 (Molien vs Plancherel full-tower side by side) is closed as superseded by the 2026-09-05/09-08 ruling: Molien is canonical for Φ_k, and d_q²/D² is kept as a labelled comparison arm. No run will be made.
+
+All work items done; bean completed 2026-12-27. Issue #7550 closed with a pointer here.
