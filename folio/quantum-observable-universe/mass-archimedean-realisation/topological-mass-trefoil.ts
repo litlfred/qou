@@ -3,9 +3,9 @@ import { example } from "../../schema/builders";
 export default example({
   label: "ex:topological-mass-trefoil",
   title: "Topological mass of the trefoil knot (backup electron reading)",
-  interprets: "conj:topological-mass-formula",
+  interprets: "def:vacuum-volume-scale",
   uses: [
-    "conj:topological-mass-formula",
+    "def:vacuum-volume-scale",
     "rem:torus-knot-zero-volume-via-reeb",
     "rem:calibration-inputs",
   ],

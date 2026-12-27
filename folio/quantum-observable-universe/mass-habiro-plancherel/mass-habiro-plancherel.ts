@@ -415,6 +415,8 @@ export default chapter({
         "springer-from-point-counts",
         "springer-from-point-counts-proof",
         "springer-from-point-counts-scope",
+        "garsia-procesi-springer",
+        "garsia-procesi-springer-proof",
         "bring-curve-weyl-e8-prior-art",
         "milnor-triple-linking-seifert-prior-art",
         "braid-third-order-winding-scope",

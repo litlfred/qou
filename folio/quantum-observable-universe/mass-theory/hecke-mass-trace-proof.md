@@ -33,13 +33,6 @@ This step is a theorem once the element splits. It does not give the
 norm-level decomposition of the mass, which is
 [the topological decomposition of mass](#conj:topological-mass).
 
-In the archimedean realisation, the conjectured closed form is
-([topological mass formula](#conj:topological-mass-formula)):
-
-$$
-  \bigl\lvert
-    \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr)
-  \bigr\rvert
-  \;=\;
-  \frac{\mathrm{Vol}(K_\beta)}{\hbar_q^{2}}.
-$$
+The trace is not the volume over $\hbar_q^{2}$: no braid class has its
+[vacuum volume scale](#def:vacuum-volume-scale) as mass
+([the two differ](#prop:vacuum-volume-scale-not-mass)).

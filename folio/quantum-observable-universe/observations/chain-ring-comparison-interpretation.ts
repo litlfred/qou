@@ -14,7 +14,7 @@ export default remark({
   uses: [
     "conj:chain-ring-comparison",
     "def:aether-parameter",
-    "conj:topological-mass-formula",
+    "def:vacuum-volume-scale",
     "rem:chain-ring-energy",
     "tbl:chain-ring-comparison-table1-data",
     "tbl:chain-ring-comparison-table2-data",
