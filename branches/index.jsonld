@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-psd-trace-orthogonality/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-psd-trace-orthogonality/_build-record.json"
+      },
+      "slug": "claude-psd-trace-orthogonality",
+      "branch": "claude/psd-trace-orthogonality",
+      "commit": "0656c9f9e426baa081885d279a3809481ee1ffad",
+      "builtAt": "2026-12-27T13:01:12Z",
+      "pr": 20656,
+      "title": "Replace the PSD-trace conjecture with a proved proposition and definitions"
+    },
+    {
       "@id": "./claude-project-thread-8y8wzj/",
       "@type": [
         "prov:Entity",
