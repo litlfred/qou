@@ -1,4 +1,4 @@
-At $q = 1$: $J_q^2 \to j(j+1)$, the standard Casimir.
+This remark places the [$q$-angular momentum](#def:q-angular-momentum) $J_q^2 = [j]_q [j+1]_q$ beside the quantum group $\mathrm{SU}_q(2)$ and the Jones polynomial. At $q = 1$ it reduces to $j(j+1)$, the standard Casimir.
 
 **The $q$-deformed angular momentum operators.**
 
