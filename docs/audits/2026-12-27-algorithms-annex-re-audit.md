@@ -109,3 +109,34 @@ written. On today's numbers the natural shapes are:
 - **Fold the duality theory into a body chapter** and split the rest.
 
 No shape moves a number. The four defects above can be fixed under any shape.
+
+## Addendum: owner choice and flag follow-up (2026-12-27 18:19Z)
+
+Owner card: **"Split into four appendices."** Done in the same PR. Annex B keeps the 9 algorithm
+blocks plus `alg:collision-height-sdp-certificate` (moved out of the Stokes section, since it is an
+algorithm), the intro and the prior-art remark. The other three are new annexes:
+- H `appendix-knot-stokes-data`, 48 blocks;
+- I `appendix-finite-duality`, 20 blocks;
+- J `appendix-transfer-matrices`, 50 blocks.
+
+Letters A–G are kept, so no existing "Annex E Stage 4"-style reference moves. The three new annexes
+travel with Volume II, like their source. Block attestations moved with their blocks. Seven of them
+already had an older copy at `appendix-transfer-matrices/` from before an earlier merge. In each
+case the moved copy was equal to the older one or a superset of it, so the moved copy replaced it
+and no entry was lost.
+
+The flags:
+1. `alg:tetrahedral-simplicial-nuclear-binding` → `QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation`
+   is still unresolved. Its `uses[]` names `prop:tetrahedral-simplicial-network-saturation`, and no
+   such block exists either. Candidate declarations exist, for example
+   `QOU.Nuclear.SimplicialRegimeBoundary.pShell_four_tetrahedra_saturation` and the
+   `ThreeDimTetrahedralVsOneDimChainSaturation` module cited by
+   `observations/tetrahedral-electrical-stokes-binding-benchmark`. Picking one is a statement about
+   what the algorithm rests on, so it is left for a read, not guessed.
+2. `alg:q-beta-chirality-jet-evaluation` citing `decayLadder_zC_threeRow_ne_zero`: **intentional**.
+   The block's own text says three-row vanishing on `TL_3(q₀)` precludes transferring the legacy
+   (convention-C) coefficients, and that is exactly what the lemma proves. No change.
+3. 30 refs `validation: "not_checked"`: unchanged. Clearing them needs a lean-direct run per ref.
+4. Long decimals: **correct**. `z(q₀) ≈ 0.612688` is the convention-D Markov weight at the proton
+   pin (0.6126880371…). The 5₂ field roots `0.78492 ± 1.30714 i`, `0.43016` are the roots of
+   `x³ − 2x² + 3x − 1`, discriminant −23. No change.
