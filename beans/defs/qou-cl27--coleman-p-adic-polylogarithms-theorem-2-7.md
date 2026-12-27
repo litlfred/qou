@@ -2,7 +2,7 @@
 # qou-cl27
 $schema: bean/1.0.0
 title: 'Besser-de Jeu Theorem 2.7 (Coleman): existence and uniqueness of the p-adic polylogarithms on P1(C_p) minus 1 and infinity'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -27,7 +27,7 @@ independence of log from Laurent series by averaging over roots of unity. No sco
 - [x] Existence
 - [x] Uniqueness, and Li_n^(p) independent of the branch
 - [x] C_p as the stated case
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] No sorry, standard axioms only, ratchets clean, merged
 
 2026-12-26: proved on branch `claude/coleman-polylog` (12eba759c7, on top of the qou-bs21 commit 9c5917ac98), not pushed: the PR
 waits for the owner's card. Patch: project files `cited-results/patches/0003-*`. `MathlibExt.ColemanPolylog.coleman_padicComplex`
@@ -37,3 +37,5 @@ every z != 1. Checks against main 5eab06f5c2: 118 modules compile, axioms propex
 "proved", 16 ratchets clean, KG-UPDATE PASS, deletion guard OK, no duplicate names, preflight pass. Rebase before the PR.
 
 2026-12-26: PR #20282, stacked on #20281, all checks clean, labelled ready-to-merge; owner card 23:19Z 'Open and merge all three' (DR-2879).
+
+2026-12-27: PR #20282 merged; Theorem 2.7 is on main with its `Cited result:` line.

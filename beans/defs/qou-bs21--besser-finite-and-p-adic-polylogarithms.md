@@ -2,7 +2,7 @@
 # qou-bs21
 $schema: bean/1.0.0
 title: 'Besser math/0006051 Proposition 2.1 and Corollary 2.2: p-adic polylogarithms reduce to finite polylogarithms'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,7 +28,7 @@ the results.
 - [x] Proposition 2.1: values in W, and the reduction (1-z^p)^{-1} li_n(z)
 - [x] Corollary 2.2: roots of unity
 - [x] W = the Witt vectors as an instance
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] No sorry, standard axioms only, ratchets clean, merged
 
 ## Proved 2026-12-26
 
@@ -42,3 +42,5 @@ alpha = -zeta; the corollary is stated for odd p, and for every p when alpha^(p^
 2026-12-26: restated over every perfect commutative ring of characteristic p (field-free Witt algebra; hypothesis: the map W -> R detects divisibility by p, automatic for a field). Branch claude/besser-padic-polylog, local commit 9c5917ac98 on main 5eab06f5c2 (27 Lean files), not pushed; patch /mnt/project-files/cited-results/patches/. Audit: proposition 2.1 and corollary 2.2 proved. Waits for the owner's answer on opening the pull request.
 
 2026-12-26: PR #20281 on main 8276dc3b61, all checks clean, labelled ready-to-merge; owner card 23:19Z 'Open and merge all three' (DR-2879).
+
+2026-12-27: PR #20281 merged; both claims are on main with their `Cited result:` lines.
