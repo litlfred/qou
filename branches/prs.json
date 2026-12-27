@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:04:16Z",
- "generatedBy": "preview-index.yml run 52171086456",
+ "generatedAt": "2026-12-27T21:08:00Z",
+ "generatedBy": "preview-index.yml run 52171197678",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -10,6 +10,7 @@
   "activeSince": "2026-12-27T18:30:27Z",
   "lastRefresh": "2026-12-27T20:22:33Z"
  },
+ "mergeTrain": null,
  "previews": {
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
@@ -29,14 +30,135 @@
  },
  "prs": [
   {
+   "number": 20955,
+   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
+   "stage": "draft",
+   "labels": [],
+   "head": "7d198546bedb0c461d541f8a849efa51b497bf6e",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-27T21:07:17Z",
+   "createdAt": "2026-12-27T18:52:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 20982,
+   "title": "Rename Lean declarations whose full names were used twice",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "32a42feca3b76d30ccac09d1ea6997f384d81d86",
+   "branch": "claude/lean-name-repeats",
+   "updatedAt": "2026-12-27T21:07:01Z",
+   "createdAt": "2026-12-27T19:41:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt96R8sZagXRxRgRnJo"
+   }
+  },
+  {
+   "number": 21013,
+   "title": "Prove Bergman's Diamond Lemma for partial orders in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "722bd0a48afd0e8f548bcfc84b632daf3d085754",
+   "branch": "claude/cited-results-diamond-lemma",
+   "updatedAt": "2026-12-27T21:06:09Z",
+   "createdAt": "2026-12-27T21:05:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 21010,
+   "title": "Prove three results on coamenable quantum groups in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "caac8bbd8e25e0cbed11776b8621ab9d1e294de0",
+   "branch": "claude/cited-results-kyed-coamenable",
+   "updatedAt": "2026-12-27T21:06:07Z",
+   "createdAt": "2026-12-27T21:04:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 21012,
+   "title": "Complete the Lean proofs of four pages; semidefinite weak duality over ordered rings",
+   "stage": "draft",
+   "labels": [],
+   "head": "80b7c0b52a55f69a4549d30861fada9197f3cb42",
+   "branch": "claude/four-pages-complete-lean-g0novz",
+   "updatedAt": "2026-12-27T21:05:35Z",
+   "createdAt": "2026-12-27T21:05:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21011,
+   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
+   "stage": "draft",
+   "labels": [],
+   "head": "20638e31a86c164a5900778e03ba1b1d4bf23a45",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T21:05:10Z",
+   "createdAt": "2026-12-27T21:05:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21007,
    "title": "Prove the bar anti-involution of the Hecke algebra, with its Markov trace",
    "stage": "draft",
    "labels": [],
-   "head": "9ba26508f0f193b464819251f1771fde40572414",
+   "head": "88513f7839d122920bd9eabcdb1dc847945deb82",
    "branch": "claude/bar-anti-involution-g0novz",
-   "updatedAt": "2026-12-27T21:03:54Z",
+   "updatedAt": "2026-12-27T21:05:06Z",
    "createdAt": "2026-12-27T21:03:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20935,
+   "title": "Horizon area from corpus objects: the entropy conjecture gets content, five areas fail",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "87543563ba7bdecc098785dc128d9412ef055c08",
+   "branch": "claude/project-thread-lapbr7",
+   "updatedAt": "2026-12-27T21:04:57Z",
+   "createdAt": "2026-12-27T18:26:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGmUDSqnZjxQ5XmAfxZ4mYf"
+   }
+  },
+  {
+   "number": 21009,
+   "title": "Prove in Lean that the volume of the figure-eight knot is a period of its A-polynomial",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "81f57d91a66e28e4d873e73877ba44a2f7e09d05",
+   "branch": "claude/figure-eight-period",
+   "updatedAt": "2026-12-27T21:04:08Z",
+   "createdAt": "2026-12-27T21:04:06Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -80,23 +202,6 @@
    "createdAt": "2026-12-27T19:41:17Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20982,
-   "title": "Rename Lean declarations whose full names were used twice",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "592e528b05deb5880557737aee929cded7b0fc09",
-   "branch": "claude/lean-name-repeats",
-   "updatedAt": "2026-12-27T21:02:25Z",
-   "createdAt": "2026-12-27T19:41:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt96R8sZagXRxRgRnJo"
-   }
   },
   {
    "number": 20990,
@@ -306,29 +411,6 @@
    }
   },
   {
-   "number": 20915,
-   "title": "The closure of a braid is its quantum trace, over every commutative ring",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a31dec85310d1e5610cf33fae1525b2c7f3238b5",
-   "branch": "claude/braid-closure-trace-g0novz",
-   "updatedAt": "2026-12-27T20:18:42Z",
-   "createdAt": "2026-12-27T18:06:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20996,
    "title": "Drop two prose references to the retired complex-mass functional",
    "stage": "merge",
@@ -445,21 +527,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20955,
-   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
-   "stage": "draft",
-   "labels": [],
-   "head": "a8f0c5ab30712bfed53c72e4bf733e93ccf64a0b",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T19:54:50Z",
-   "createdAt": "2026-12-27T18:52:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -901,29 +968,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20935,
-   "title": "Horizon area from corpus objects: the entropy conjecture gets content, five areas fail",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4465e7682770c01765020762933d665b61f4a530",
-   "branch": "claude/project-thread-lapbr7",
-   "updatedAt": "2026-12-27T18:39:04Z",
-   "createdAt": "2026-12-27T18:26:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGmUDSqnZjxQ5XmAfxZ4mYf"
    },
    "checks": {
     "preflight": "ok",
@@ -3921,27 +3965,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19735,
-   "title": "KG backfill: InformationTheory (qou-fbit): WeylCentre block, two remark refs, retire 4 P-vs-NP scaffolds",
-   "stage": "ready",
-   "labels": [],
-   "head": "eea802ec7f89b8b401754a33d7ee7e67dd1b2483",
-   "branch": "claude/info-theory-kg-backfill-2026-12-26",
-   "updatedAt": "2026-12-26T10:37:51Z",
-   "createdAt": "2026-12-26T10:17:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false

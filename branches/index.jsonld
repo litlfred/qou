@@ -2,10 +2,26 @@
   "@context": {
     "prov": "http://www.w3.org/ns/prov#",
     "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph",
-    "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
+    "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager",
+    "ns": "https://litlfred.github.io/cat-harness/v0/ns/",
+    "MergeTrain": "ns:MergeTrain",
+    "PullRequest": "ns:PullRequest",
+    "entries": {
+      "@id": "ns:trainEntries",
+      "@container": "@list"
+    },
+    "position": "ns:trainPosition",
+    "state": "ns:prState",
+    "note": "ns:note",
+    "kind": "ns:blockerKind",
+    "dependsOn": {
+      "@id": "ns:dependsOn",
+      "@type": "@id"
+    },
+    "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T21:04:16Z",
+  "prov:generatedAtTime": "2026-12-27T21:08:00Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
