@@ -44,6 +44,7 @@ omit [IsStrictOrderedRing 𝕜] in
 lemma refl : IsCompactPL 𝕜 (Equiv.refl E) :=
   ⟨IsPL.id 𝕜, IsPL.id 𝕜, ∅, finite_empty, fun _ _ => rfl⟩
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma symm {h : E ≃ E} (hh : IsCompactPL 𝕜 h) : IsCompactPL 𝕜 h.symm := by
   obtain ⟨V, hVf, hV⟩ := hh.support
   exact ⟨hh.isPL_symm, hh.isPL, V, hVf, fun x hx => by rw [Equiv.symm_apply_eq, hV x hx]⟩
@@ -67,8 +68,10 @@ def AmbientPL (A B : Set E) : Prop :=
 
 namespace AmbientPL
 
+omit [IsStrictOrderedRing 𝕜] in
 @[refl] lemma refl (A : Set E) : AmbientPL 𝕜 A A := ⟨_, IsCompactPL.refl, by simp⟩
 
+omit [IsStrictOrderedRing 𝕜] in
 @[symm] lemma symm {A B : Set E} (h : AmbientPL 𝕜 A B) : AmbientPL 𝕜 B A := by
   obtain ⟨h, hh, rfl⟩ := h
   exact ⟨h.symm, hh.symm, by simp⟩

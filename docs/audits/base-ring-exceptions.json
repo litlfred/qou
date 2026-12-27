@@ -425,12 +425,12 @@
   "BraidKnotOctonion/Topology/PL/Schoenflies/FacetPush.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
-   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the centroid of a facet (division by the number of its vertices), an arbitrarily small κ > 0 and its inverse, and the cut and shift lemmas of PolytopeCut and Shift, which fail over ℤ."
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the centroid of a facet (division by the number of its vertices), an arbitrarily small κ > 0 and its inverse, and the cut and shift lemmas of PolytopeCut and Shift, which fail over ordered commutative rings (reasons there)."
   },
   "BraidKnotOctonion/Topology/PL/Schoenflies/PolytopeCut.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
-   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. False over an ordered commutative ring: over ℤ the cut of the segment [(0,0),(1,2)] by the half-plane y ≥ 1 passes through (1/2,1), so a polytope cut by a half-space is not spanned by finitely many points of the module. The proof divides by differences of values of an arbitrary affine function."
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. False over an ordered commutative ring: over ℤ[1/3] the segment [0,1] cut by the half-line 2x ≥ 1 has no least point, so it is not the convex hull of a finite set. The proof divides by differences of values of an arbitrary affine function."
   },
   "BraidKnotOctonion/Topology/PL/Schoenflies/Shift.lean": {
    "field-class": 1,
