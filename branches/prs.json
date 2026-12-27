@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:40:31Z",
- "generatedBy": "preview-index.yml run 52175434421",
+ "generatedAt": "2026-12-27T21:47:59Z",
+ "generatedBy": "preview-index.yml run 52176323252",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,159 @@
   }
  },
  "prs": [
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e76d41c94b4acd2c16d4a01d3a84a011931715ae",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T21:45:35Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21011,
+   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "59a84876a72294d0fe8091d7369fb876309a5356",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T21:43:15Z",
+   "createdAt": "2026-12-27T21:05:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21028,
+   "title": "The bar involution and the braid action on every cell of the Hecke algebra",
+   "stage": "draft",
+   "labels": [],
+   "head": "81cba0673f2537fd4d6aaf4fa78c191b822ef916",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-27T21:43:01Z",
+   "createdAt": "2026-12-27T21:43:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 20840,
+   "title": "alpha: move the remaining Form B producers to Form C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
+   "branch": "claude/project-thread-h70ah0",
+   "updatedAt": "2026-12-27T21:42:59Z",
+   "createdAt": "2026-12-27T15:19:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
+   }
+  },
+  {
+   "number": 21026,
+   "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
+   "stage": "draft",
+   "labels": [],
+   "head": "7dd09300f97355dc07116b36a85d463542173c5d",
+   "branch": "claude/connections-and-jets-g0novz",
+   "updatedAt": "2026-12-27T21:42:00Z",
+   "createdAt": "2026-12-27T21:41:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21018,
+   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "525b0b2acfa5423360389a78c09745be6a00cf7b",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-27T21:41:58Z",
+   "createdAt": "2026-12-27T21:16:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21025,
+   "title": "Prove Toledano Laredo's Theorem 3.5 and Corollary 3.6 in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b4173d6882b68169aed23207c4fa822d1ad1209",
+   "branch": "claude/cited-results-toledano-laredo",
+   "updatedAt": "2026-12-27T21:41:06Z",
+   "createdAt": "2026-12-27T21:40:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 21024,
+   "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
+   "stage": "draft",
+   "labels": [],
+   "head": "8d4aa726b3c5b1109392ff79af4de11b6f8f8977",
+   "branch": "claude/six-pages-complete-lean-g0novz",
+   "updatedAt": "2026-12-27T21:40:44Z",
+   "createdAt": "2026-12-27T21:40:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20981,
+   "title": "Genus and Euler characteristic of a compact Riemann surface, proved without triangulations",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fe29abcd8a7b333b6a947bc7955c0cba66d7253a",
+   "branch": "claude/genus-from-euler-characteristic-g0novz",
+   "updatedAt": "2026-12-27T21:40:29Z",
+   "createdAt": "2026-12-27T19:41:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20964,
+   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a297c3465d4e42d499fa0fbe78d1d34f577ce0d2",
+   "branch": "claude/torus-knot-coloured-jones-g0novz",
+   "updatedAt": "2026-12-27T21:40:26Z",
+   "createdAt": "2026-12-27T19:11:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 21023,
    "title": "Prove the branch integers and the reflection sum of the 5_2 cubic for the dilogarithm",
@@ -71,21 +224,6 @@
    "createdAt": "2026-12-27T21:27:11Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20955,
-   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
-   "stage": "ready",
-   "labels": [],
-   "head": "7d198546bedb0c461d541f8a849efa51b497bf6e",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T21:27:12Z",
-   "createdAt": "2026-12-27T18:52:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
   },
   {
    "number": 20855,
@@ -136,35 +274,6 @@
    }
   },
   {
-   "number": 21018,
-   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "f23dfa44ce24a3c521aff4f7093a52831426642a",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-27T21:16:58Z",
-   "createdAt": "2026-12-27T21:16:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21011,
-   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
-   "stage": "ready",
-   "labels": [],
-   "head": "20638e31a86c164a5900778e03ba1b1d4bf23a45",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T21:13:33Z",
-   "createdAt": "2026-12-27T21:05:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
    "number": 21017,
    "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
    "stage": "merge",
@@ -180,57 +289,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 20982,
-   "title": "Rename Lean declarations whose full names were used twice",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "32a42feca3b76d30ccac09d1ea6997f384d81d86",
-   "branch": "claude/lean-name-repeats",
-   "updatedAt": "2026-12-27T21:07:01Z",
-   "createdAt": "2026-12-27T19:41:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt96R8sZagXRxRgRnJo"
-   }
-  },
-  {
-   "number": 21013,
-   "title": "Prove Bergman's Diamond Lemma for partial orders in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "722bd0a48afd0e8f548bcfc84b632daf3d085754",
-   "branch": "claude/cited-results-diamond-lemma",
-   "updatedAt": "2026-12-27T21:06:09Z",
-   "createdAt": "2026-12-27T21:05:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
-   }
-  },
-  {
-   "number": 21010,
-   "title": "Prove three results on coamenable quantum groups in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "caac8bbd8e25e0cbed11776b8621ab9d1e294de0",
-   "branch": "claude/cited-results-kyed-coamenable",
-   "updatedAt": "2026-12-27T21:06:07Z",
-   "createdAt": "2026-12-27T21:04:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
    }
   },
   {
@@ -270,18 +328,6 @@
    "thread": {}
   },
   {
-   "number": 20981,
-   "title": "Genus and Euler characteristic of a compact Riemann surface, proved without triangulations",
-   "stage": "draft",
-   "labels": [],
-   "head": "fe29abcd8a7b333b6a947bc7955c0cba66d7253a",
-   "branch": "claude/genus-from-euler-characteristic-g0novz",
-   "updatedAt": "2026-12-27T21:02:44Z",
-   "createdAt": "2026-12-27T19:41:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20990,
    "title": "Habiro's cyclotomic expansion for every knot, and the Costin\u2013Garoufalidis conjecture for all torus knots",
    "stage": "draft",
@@ -304,23 +350,6 @@
    "createdAt": "2026-12-27T16:48:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20964,
-   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a297c3465d4e42d499fa0fbe78d1d34f577ce0d2",
-   "branch": "claude/torus-knot-coloured-jones-g0novz",
-   "updatedAt": "2026-12-27T21:00:01Z",
-   "createdAt": "2026-12-27T19:11:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 20543,
@@ -409,23 +438,6 @@
    "thread": {}
   },
   {
-   "number": 20840,
-   "title": "alpha: move the remaining Form B producers to Form C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "678b71587d4482574e263d0ceb5cee41f09273aa",
-   "branch": "claude/project-thread-h70ah0",
-   "updatedAt": "2026-12-27T20:28:24Z",
-   "createdAt": "2026-12-27T15:19:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
-   }
-  },
-  {
    "number": 20999,
    "title": "The pn pair term is not shared over production's surface (qou-8d6i)",
    "stage": "merge",
@@ -507,29 +519,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6fbbd65e98f98175b09c384c37cba61af3b807a0",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T20:06:55Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
