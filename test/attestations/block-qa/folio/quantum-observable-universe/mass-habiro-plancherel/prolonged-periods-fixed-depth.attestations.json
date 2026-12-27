@@ -308,6 +308,22 @@
         "reviewed_at": "2026-12-11T15:39:15.220Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "Fresh review after link relabel to conj:mi-sw-abelianisation (cited only to name the operator M; result does not depend on the conjecture). md and proof = Cayley-Hamilton recurrence; Lean lean/QOU/MassTheory/Backing/ProlongedPeriodsFixedDepth.lean:65 prolonged_periods_fixed_depth for any M on a finite free module, depth = finrank, kernel = char-poly coefficients; md says d <= rank. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "c1f820b95640",
+          "ts": "63331da8a411"
+        },
+        "result": "pass",
+        "evidence": "Lean prolonged_periods_fixed_depth: on a finite free module of rank d the periods phi(M^n v0) satisfy a depth-d recurrence with n-independent coefficients from the characteristic polynomial. The statement says the same, with d at most the rank. The closing sentence links the proved statement that the binding terms are not such periods.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:31:15.000Z",
+        "reviewed_sha": "96a22b6b18476de46829fc135ed5269196429ef5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1083,6 +1099,24 @@
         "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
         "severity": "minor",
         "evidence": "Long sentences with nested dashes (see trap-em-dash) but the noun phrases themselves are ordinary."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c1f820b95640",
+          "ts": "63331da8a411"
+        },
+        "result": "pass",
+        "evidence": "Lean prolonged_periods_fixed_depth: on a finite free module of rank d the periods phi(M^n v0) satisfy a depth-d recurrence with n-independent coefficients from the characteristic polynomial. The statement says the same, with d at most the rank. The closing sentence links the proved statement that the binding terms are not such periods.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T13:31:15.000Z",
+        "reviewed_sha": "96a22b6b18476de46829fc135ed5269196429ef5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

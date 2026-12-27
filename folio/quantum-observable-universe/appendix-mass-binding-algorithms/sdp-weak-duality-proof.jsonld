@@ -12,10 +12,11 @@
   ],
   "label": "prf:sdp-weak-duality",
   "kind": "proof",
-  "title": "Proof: weak duality and the zero-slack optimality certificate for a real semidefinite program",
+  "title": "Proof: weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sdp-weak-duality"
   ],
+  "leanRef": "qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality",
   "text": "sdp-weak-duality-proof.md",
   "provenance": "authored"
 }

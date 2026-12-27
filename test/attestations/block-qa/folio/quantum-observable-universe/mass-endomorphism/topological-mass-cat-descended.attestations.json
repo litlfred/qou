@@ -225,6 +225,23 @@
         "reviewed_at": "2026-12-11T19:51:05.714Z",
         "reviewed_sha": "aa0eb40caed406793a6b78821f5f89e4ded05ce2",
         "evidence": "lean/QOU/MassTheory/cat_descended_is_base_mass.lean: cat_descended_trace_eq (l.~185) proves trace R An1 (l ∘ descend l r α ∘ r) = trace R An (r ∘ α ∘ l) for finite free R-modules over a CommRing R with hypothesis r ∘ l = id, exactly the .md's first claim with the .md's stated hypotheses; cat_descended_trace_eq_of_descent (lean.ref) adds hdesc : descend l r α = α₀, which is hypothesis (D) of the .md, and concludes trace = trace α₀, the second claim. Not vacuous: content is trace cyclicity (trace_comp_comm') plus r∘l = id; hdesc is the stated hypothesis (D), not the conclusion. Proof .md explains exactly this (f = l ∘ d(α), tr(f ∘ r) = tr(r ∘ f), r ∘ l = id). The dropped norm/mass reading is in rem:topological-mass-cat-descended-mass-reading (bean qou-y6b1 exists). The old opaque-real CatDescendedInputs declarations in the same file are no longer the lean.ref. Compiled exit 0; #print axioms both: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b6fdaece53ba",
+          "ts": "f317f27009ae",
+          "lean": "20501da3c39e",
+          "lean_statement": "34b500acd7c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "03c9bcf2edb8882765a2eeac1a3eba678f8c7b9b",
+        "evidence": "unchanged Lean ref",
+        "notes": "The added clause says that hypothesis (D) needs both levels to carry a Frobenius form; the trace identity and its proof are unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

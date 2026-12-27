@@ -2,6 +2,7 @@
   "computation": "chi-helium-4-h12-at-q0-50dps-binding",
   "description": "Lossless per-λ χ^λ(β_atomic(2,2))=⁴He in the BINDING (color-weighted averaged-crossing) convention at q_0, all 77 λ⊢12, via the dim-independent Rust binding character (mpfr-50dps-rust-binding-atomic). No dim×dim seminormal (matrix-M is infeasible at n=12). Resolves the partial binding cache (bean b0vf, was 27/77). Gated against the f64 Rust binding character on the same word/δ (the MPFR path must extend f64 to the f64 floor); the legacy matrix-M 50-dps witness predates the 2026-06-29 δ de-wire and is a wrong-δ reference (~2.6e-6 off).",
   "producer": "chi-q-atomic-binding-lossless",
+  "scriptFile": "chi_4he_binding_lossless.py",
   "convention": "bring_color_weighted-averaged-crossings",
   "precision": "mpfr-50dps-rust-binding-atomic",
   "q0Anchor": "proton",

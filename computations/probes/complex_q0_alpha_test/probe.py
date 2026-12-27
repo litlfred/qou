@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mpmath import iv, mp  # noqa: E402
 from _certified import CI, I, vol41, enclose_1d, bracket_1d, ends, krawczyk_2d, show  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 iv.dps = 60
 VOL = vol41()
@@ -84,5 +85,5 @@ if certified:
     a['q_c'] = show(alpha(qc).abs() * AINV - 1)
     out['q_c'] = [show(qc.re), show(qc.im)]
 out['alpha_rel_miss'] = a
-print(json.dumps(out, indent=1))
-json.dump(out, open(Path(__file__).resolve().parent / 'result.json', 'w'), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(Path(__file__).resolve().parent / 'result.json', 'w'), indent=1, default=_mpf_strict_json_default)

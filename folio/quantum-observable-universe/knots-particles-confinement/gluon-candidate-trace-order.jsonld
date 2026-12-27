@@ -12,7 +12,7 @@
   ],
   "label": "prop:gluon-candidate-trace-order",
   "kind": "proposition",
-  "title": "Crossing number and trace size choose different gluon words",
+  "title": "Crossing number and trace size choose different stabiliser words",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-gluon-stabiliser-ledger"
   ],

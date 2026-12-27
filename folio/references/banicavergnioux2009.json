@@ -9,5 +9,10 @@
   ],
   "issued": { "date-parts": [[2009]] },
   "note": "Prop 2.1: polynomial growth of a discrete quantum group implies amenability (coamenability of the dual). Thm 4.1: the free orthogonal quantum group A_o(n), n >= 3, has exponential growth. Consumed by FibreCoamenability.lean (N46 by coamenability). Added 2026-12-13 from the arXiv abstract page (math/0611232v3); the journal reference (believed Infin. Dimens. Anal. Quantum Probab. Relat. Top. 12 (2009)) is not checked.",
-  "URL": "https://arxiv.org/abs/math/0611232"
+  "URL": "https://arxiv.org/abs/math/0611232",
+  "library": {
+    "docId": "arxiv-math-0611232v3",
+    "dir": "library/arxiv-math-0611232v3",
+    "stage": "candidates"
+  }
 }

@@ -24,7 +24,7 @@ So a braid that falls apart gives a third way to a singlet: two strands can be o
 
 > If weak isospin is an `su(2)` on strands and the word commutes with it, `σ₀⁸` on two strands does not carry a doublet.
 
-The word can still be the crossing between a matter strand and a Higgs strand, which is how points 4 and 5 use it. Then the doublet is the Higgs strand, not the word. Another way out is an `su(2)` that isn't an action on strands. Which one is meant is for litlfred to say; the block already calls the identification conjectural.
+The word can still be the crossing between a matter strand and a Higgs strand, which is how points 4 and 5 use it. Then the doublet is the Higgs strand, not the word. litlfred chose this reading on 27 December: the doublet is one strand, and `σ₀⁸` is kept for the mass, as `σ₀⁴` is for W. `HiggsDoubletStrand.lean` proves the split for the pair `V_L ⊗ V_R`: weak isospin on the left strand gives a doublet, the crossing commutes only with isospin on both strands.
 
 ## What is proved and where
 

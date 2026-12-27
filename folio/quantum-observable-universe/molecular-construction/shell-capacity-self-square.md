@@ -22,7 +22,7 @@ $$
 
 since $[2\ell+1]_q\big|_{q=1} = 2\ell+1$. The $\mathrm{SO}(4)=\mathrm{SU}(2)\times\mathrm{SU}(2)$ "$(j,j)$ doubling" of the hydrogenic shell is here the self-square $V\otimes V$ of one object, as in the [Rydberg content ladder](#prop:rydberg-content-ladder). The second factor is a copy of the first, tied by the coproduct. No second compact $\mathrm{SU}(2)$ is required. The compact ($\cos/\sin$, root of unity) and non-compact ($\cosh/\sinh$, real $q$) forms are the two real forms of one $\mathfrak{sl}(2,\mathbb{C})$.
 
-The $q=1$ integer identities above are proved (sum of the first $n$ odd numbers, by induction). The residual modeling assumption — that the electron shell space is this self-square, rather than the count merely agreeing with it — is recorded as structural input.
+The $q=1$ integer identities above are proved (sum of the first $n$ odd numbers, by induction). The remaining modelling assumption is that the electron shell space is this self-square, rather than the count merely agreeing with it. It is recorded as structural input.
 
 | Shell $n$ | $n^2$ | Capacity $2n^2$ | Sub-shells $[2\ell+1]_{q=1}$ |
 |:----------|:------|:----------------|:-----------------------------|

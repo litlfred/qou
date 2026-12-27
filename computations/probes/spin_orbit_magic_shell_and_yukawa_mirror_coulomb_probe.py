@@ -435,8 +435,17 @@ def run_probe() -> tuple[dict, list[dict]]:
             continue
         pr = pred_map[(z_val, n_val)]
         b_ame = mp.mpf(str(entry["binding_energy_total_keV"])) / mp.mpf(1000)
-        b_cap_unmir = mp.mpf(pr["B_pred_cap_rule_MeV"])
-        b_prod = mp.mpf(pr["B_pred_MeV"])
+        # Ball Coulomb (shape="derived", cell="q0sq"), as preregistered; owner pinned this
+        # probe to it on 2026-12-27 (card "Pin to ball Coulomb"). The mass table carries the
+        # FCC site sum since cd55a1adeb8, so both bindings move back by the difference.
+        ec_shift = (
+            mp.mpf(pr["E_C_corpus_MeV"])
+            - mp.mpf(ce.coulomb_energy_mev(z_val, a_val, shape="derived", cell="q0sq"))
+            if pr.get("E_C_corpus_MeV") is not None
+            else mp.mpf(0)
+        )
+        b_cap_unmir = mp.mpf(pr["B_pred_cap_rule_MeV"]) + ec_shift
+        b_prod = mp.mpf(pr["B_pred_MeV"]) + ec_shift
         b_sh_fy = (
             mp.mpf(pr["B_shell_MeV"]) if pr.get("B_shell_MeV") is not None else mp.mpf(0)
         )

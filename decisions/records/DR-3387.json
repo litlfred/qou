@@ -5,7 +5,7 @@
   "kind": "ruling",
   "title": "The Lean proofs of Crew and co-authors' Theorems 1.2 and 1.4 are opened and merged when the checks pass.",
   "decides": "Open and merge the proofs of Crew and co-authors' Theorems 1.2 and 1.4?",
-  "statement": "The Lean proofs of Theorems 1.2 and 1.4, Lemmas 3.1 and 3.2 and Proposition 3.3 of Crew, Fantini, Goswami, Osburn and Wheeler, Resurgence and partial theta series (arXiv:2304.07001v3), are opened as one pull request and merged when its checks pass.",
+  "statement": "The Lean proofs of Theorems 1.2 and 1.4, Lemmas 3.1 and 3.2 and Proposition 3.3 of Crew, Fantini, Goswami, Osburn and Wheeler, Resurgence, Habiro elements and strange identities (arXiv:2304.07001v3), are opened as one pull request and merged when its checks pass.",
   "topics": [
     "decision-cards",
     "citations"
