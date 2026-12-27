@@ -10,7 +10,7 @@ export default definition({
   },
   uses: [
     "def:categorical-laplace",
-    "conj:categorical-laplace-monoidal",
+    "prop:categorical-laplace-dual",
     "def:q-exponential",
     "def:categorical-trace",
   ],

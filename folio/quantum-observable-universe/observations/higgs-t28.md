@@ -8,7 +8,7 @@ The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link propositi
 
 | Link | Genus | Divisors spanned | Role |
 |------|------:|:----------------:|------|
-| $T(2,2)$ | 0 | 0 (trivial Seifert) | Gluon |
+| $T(2,2)$ | 0 | 0 (trivial Seifert) | Hopf word (mesons) |
 | $T(2,4)$ | 1 | 1 ($D_r$ or $D_g$ or $D_b$) | $W$ boson |
 | $T(2,6)$ | 2 | 2 ($D_r \cup D_g$ etc.) | $Z$ boson |
 | $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | mass word of the **Higgs boson** $h$ |

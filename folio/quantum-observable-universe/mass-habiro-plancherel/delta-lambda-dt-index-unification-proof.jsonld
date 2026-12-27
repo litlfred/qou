@@ -14,10 +14,10 @@
   "kind": "proof",
   "title": "Proof that $\\Delta_\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
+    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification",
+    "papers/quantum-observable-universe/blocks/thm-garsia-procesi-springer"
   ],
   "cites": [
-    "references/springer1976",
     "references/macdonald1995"
   ],
   "text": "delta-lambda-dt-index-unification-proof.md",

@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:topological-mass-formula",
+  interprets: "def:vacuum-volume-scale",
   label: "rem:skein-mass-relation",
   title: "The Jones polynomial obeys the skein relation; the mass does not",
   uses: [

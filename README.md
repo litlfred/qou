@@ -215,9 +215,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1563 | 1545 | **1545 sorry-free (98.8%)** |
-| | Conjectures (open) | 312 | 270 | **201 class-axiomatised (64.4%)** |
-| | Definitions | 362 | 356 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1583 | 1565 | **1565 sorry-free (98.9%)** |
+| | Conjectures (open) | 300 | 261 | **194 class-axiomatised (64.7%)** |
+| | Definitions | 365 | 359 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -1164,6 +1164,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RationalKProduct` | `RationalKProduct.lean` |
 | `MathlibExt.RealRingHom` | `RealRingHom.lean` |
 | `MathlibExt.ReebMachine` | `ReebMachine.lean` |
+| `MathlibExt.ReebResidue` | `ReebResidue.lean` |
 | `MathlibExt.ReebReturnMap` | `ReebReturnMap.lean` |
 | `MathlibExt.ReebSphere` | `ReebSphere.lean` |
 | `MathlibExt.ReebSpherePerturbed` | `ReebSpherePerturbed.lean` |

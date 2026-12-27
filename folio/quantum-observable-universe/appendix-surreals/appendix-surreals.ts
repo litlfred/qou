@@ -28,6 +28,8 @@ export default chapter({
             "k-theory-period-rosetta",
             "borel-rank-theorem",
             "borel-rank-theorem-proof",
+            "suslin-bloch-group-theorem",
+            "suslin-bloch-group-theorem-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
@@ -245,6 +247,9 @@ export default chapter({
       label: "sec:surreals-archimedean-positivity",
       blocks: [
         "intro-surreals-archimedean-positivity",
+        "thermal-reflection-positivity",
+        "thermal-reflection-positivity-haar",
+        "thermal-reflection-positivity-haar-proof",
         "os-reflection-positivity-from-reeb",
         "wenzl-positivity-implies-substrate-positivity",
         "unitarity-does-not-fix-frobenius-positivity",
