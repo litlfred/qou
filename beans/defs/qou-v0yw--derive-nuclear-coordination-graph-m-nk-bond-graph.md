@@ -1,8 +1,7 @@
 ---
 # qou-v0yw
-$schema: bean/1.0.0
 title: Derive nuclear coordination graph M_n(K) (bond graph) — the open geometric keystone for jet-filtration binding
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-11T17:06:19Z
-updated_at: 2026-11-29T10:25:28Z
+updated_at: 2026-12-27T07:59:17Z
 parent: qou-v2om
 ---
 
@@ -180,3 +179,8 @@ should read this section first.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-27 08:00Z claimed
+Claimed by 'Derive shell closures and magic numbers', building on the SU(4) bond count (qou-h7mh).
