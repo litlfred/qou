@@ -2271,6 +2271,7 @@ import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BaryonIntegrand
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
+import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
