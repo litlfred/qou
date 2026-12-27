@@ -1,8 +1,9 @@
 """Five figures on the covers of Bring's surface and the spheres below them (bean qou-geos, issue 20415).
 
 Greys with one blue accent (litlfred, 2026-12-27). The facts each picture shows are asserted before it
-is drawn and written to figures/<name>.provenance.json. Two of them are schematic and say so. No
-measured value and no calibrated q enters.
+is drawn and written to figures/<name>.provenance.json. Coordinates are exact, in Q(sqrt 5), and the
+schematic curves are polynomials with rational coefficients; floats appear only when a point is drawn.
+Two of the figures are schematic and say so. No measured value and no calibrated q enters.
 
     python3 bring_covers.py              # check, and draw into figures/
     python3 bring_covers.py --provenance # also write the provenance records (run from a clean commit)
@@ -11,6 +12,7 @@ import datetime
 import hashlib
 import itertools
 import json
+import math
 import os
 import subprocess
 import sys
@@ -19,17 +21,16 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import sympy as sp
 from matplotlib.patches import Arc, Circle, Ellipse, FancyArrowPatch, Polygon
 from matplotlib.patheffects import withStroke
-from mpmath import exp, mpc, mpf, pi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 QOU = os.path.join(HERE, "..", "..", "..")
 sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 import cover_to_sphere as B
 import qou_figure_style as st
+from exact import Q, bezier_part, combine, cross, dot, graph, ink, poly_at
 
 SHADE, BLUE, INK, GREY, GHOST = "#d5d7da", st.ACCENT, st.INK, st.CONTEXT, st.GHOST
 DIM = "#6b7077"  # grey for text
@@ -62,23 +63,12 @@ def arrow(ax, a, b, **kw):
 
 
 # --- the tiling ------------------------------------------------------------------------------------
-SIDE = B.segment(B.V0, B.V0 * exp(2j * pi / 5), 10)
-
-
-def pentagon(m):
-    pts = []
-    for k in range(5):
-        w = exp(2j * pi * k / 5)
-        pts += [B.fl(B.act(m, mpc(*p) * w)) for p in SIDE[:-1]]
-    return pts
-
-
 def tiles(move, reach):
-    """Tiles whose centre, after the move, lies within the given distance of 0."""
+    """Tiles whose centre, after the move, lies within the given (rational) radius of the disc."""
     for kk in B.order:
         m, g = B.tiles[kk]
         m = B.mmul(move, m)
-        if abs(B.act(m, mpc(0))) < reach:
+        if B.inside(B.act(m, B.O), reach):
             yield m, g
 
 
@@ -86,14 +76,15 @@ def draw_tiles(ax, move, reach, swap=False):
     for m, g in tiles(move, reach):
         x = B.conj(g, B.R)
         dark = (x in B.RAM) != swap
-        ax.add_patch(Polygon(pentagon(m), closed=True, facecolor=SHADE if dark else "white", edgecolor=GREY,
+        ax.add_patch(Polygon(B.outline(m), closed=True, facecolor=SHADE if dark else "white", edgecolor=GREY,
                              lw=0.7, zorder=1))
 
 
-def icosahedron(ax, face=(), edge_colour=INK, scale=1.0, names=True, back=True):
-    shown = [f for f in B.FACES if B.depth([sum(B.VERT[i][k] for i in f) for k in range(3)]) > 0]
+def icosahedron(ax, view, edge_colour=INK, scale=1.0, names=True, back=True):
+    project, depth = view
+    shown = [f for f in B.FACES if depth([sum(B.VERT[i][k] for i in f) for k in range(3)]) > 0]
     front = {tuple(sorted(p)) for f in shown for p in itertools.combinations(f, 2)}
-    flat = [tuple(scale * c for c in B.flat(v)) for v in B.VERT]
+    flat = [tuple(scale * c for c in project(v)) for v in B.VERT]
     for i, j in B.EDGES:
         on = (i, j) in front
         if on or back:
@@ -117,7 +108,7 @@ def round_one_corner():
     while len(order) < 5:
         f = order[-1]
         a, b = [i for i in f if i != hub]
-        if B.dot(B.cross(B.VERT[hub], B.VERT[a]), B.VERT[b]) < 0:
+        if dot(cross(B.VERT[hub], B.VERT[a]), B.VERT[b]) < 0:
             a, b = b, a
         order.append(next(h for h in faces if b in h and h != f))
     letter = {f: "abcde"[i] for i, f in enumerate(order)}
@@ -138,9 +129,9 @@ def round_one_corner():
     kk = next(k for k in B.order if B.conj(B.tiles[k][1], B.R) not in B.RAM
               and B.proj(B.conj(B.tiles[k][1], B.R)) == B.R)
     m0, g0 = B.tiles[kk]
-    a, b = m0
-    back = (a.conjugate(), -b)
-    once = round_centre(B.mmul(back, m0), g0)
+    back = B.inverse(m0)
+    assert B.mmul(back, m0) == B.IDM
+    once = round_centre(B.IDM, g0)
 
     def cyclic(word, base):
         return any(word == (base * 4)[i:i + len(word)] for i in range(5))
@@ -152,16 +143,16 @@ def round_one_corner():
     fig, axs = new(3, (8, 4.0))
     fig.subplots_adjust(left=0.01, right=0.99, top=0.77, bottom=0.10, wspace=0.12)
     for ax, move, tris in ((axs[0], B.IDM, twice), (axs[2], back, once)):
-        draw_tiles(ax, move, 0.8)
+        draw_tiles(ax, move, "0.8")
         for c, f in tris:
             pts = B.segment(c[0], c[1])[:-1] + B.segment(c[1], c[2])[:-1] + B.segment(c[2], c[0])
             hot = f == "a"
             ax.add_patch(Polygon(pts, closed=True, fc=BLUE if hot else "none", alpha=0.25 if hot else 1, ec="none", zorder=3))
             ax.plot(*zip(*pts), color=BLUE, lw=1.3, zorder=4)
         for c, f in tris:
-            mid = sum(c[1:], mpc(0)) / 2
-            u = mid / abs(mid)
-            ax.text(*B.fl(u * mpf("0.225" if len(tris) == 10 else "0.2")), f, ha="center", va="center", fontsize=11, style="italic", zorder=6,
+            (x1, y1), (x2, y2) = B.fl(c[1]), B.fl(c[2])
+            far = (0.225 if len(tris) == 10 else 0.2) / math.hypot(x1 + x2, y1 + y2)
+            ax.text(far * (x1 + x2), far * (y1 + y2), f, ha="center", va="center", fontsize=11, style="italic", zorder=6,
                     path_effects=halo())
         ax.plot(0, 0, "o", color=INK, ms=6, zorder=7)
         ax.set_xlim(-0.86, 0.86)
@@ -170,12 +161,12 @@ def round_one_corner():
     # the corner below, drawn flat
     ax = axs[1]
     for i in range(5):
-        t0, t1 = 2 * np.pi * i / 5 + np.pi / 2, 2 * np.pi * (i + 1) / 5 + np.pi / 2
-        p = [(0, 0), (0.7 * np.cos(t0), 0.7 * np.sin(t0)), (0.7 * np.cos(t1), 0.7 * np.sin(t1))]
+        t0, t1 = 2 * math.pi * i / 5 + math.pi / 2, 2 * math.pi * (i + 1) / 5 + math.pi / 2
+        p = [(0, 0), (0.7 * math.cos(t0), 0.7 * math.sin(t0)), (0.7 * math.cos(t1), 0.7 * math.sin(t1))]
         ax.add_patch(Polygon(p, closed=True, fc=BLUE if i == 0 else "none", alpha=0.25 if i == 0 else 1, ec="none"))
         ax.add_patch(Polygon(p, closed=True, fc="none", ec=INK, lw=1.4))
         t = (t0 + t1) / 2
-        ax.text(0.36 * np.cos(t), 0.36 * np.sin(t), "abcde"[i], ha="center", va="center", fontsize=13, style="italic")
+        ax.text(0.36 * math.cos(t), 0.36 * math.sin(t), "abcde"[i], ha="center", va="center", fontsize=13, style="italic")
     ax.plot(0, 0, "o", color=INK, ms=7)
     ax.set_xlim(-0.9, 0.9)
     ax.set_ylim(-0.9, 0.9)
@@ -212,11 +203,18 @@ def fibre_orders():
     fig, axs = new(2, (8, 4.5), [1.1, 1])
     fig.subplots_adjust(left=0.03, right=0.97, top=0.80, bottom=0.19, wspace=0.1)
     ax = axs[0]
-    t = np.linspace(-0.35, 4.35, 900)
-    x, y, near = 0.62 * np.cos(2 * np.pi * t), 0.6 * t - 0.10 * np.sin(2 * np.pi * t), np.sin(2 * np.pi * t) >= 0
-    ax.plot(np.where(near, np.nan, x), np.where(near, np.nan, y), color=GREY, lw=1.2)
-    ax.plot(np.where(near, x, np.nan), np.where(near, y, np.nan), color="white", lw=5, zorder=3)
-    ax.plot(np.where(near, x, np.nan), np.where(near, y, np.nan), color=INK, lw=1.8, zorder=4)
+    # one turn of a helix from the side: the front half and the back half are cubics
+    a = Q("0.62")
+    front = [(a, 0), (a, Q("-0.1")), (-a, Q("-0.1")), (-a, Q("0.3"))]
+    behind = [(-a, Q("0.3")), (-a, Q("0.7")), (a, Q("0.7")), (a, Q("0.6"))]
+    for k in range(-1, 5):
+        up = (0, k * Q("0.6"))
+        if k < 4:
+            ink(ax, bezier_part(behind, Q("0.3") if k < 0 else 0, 1), up, color=GREY, lw=1.2, zorder=2)
+        if k >= 0:
+            half = bezier_part(front, 0, Q("0.7") if k == 4 else 1)
+            ink(ax, half, up, color="white", lw=5, zorder=3, capstyle="butt")
+            ink(ax, half, up, color=INK, lw=1.8, zorder=4)
     for k in range(5):
         ax.plot(0.62, 0.6 * k, "o", color=BLUE, ms=8, zorder=5)
         ax.text(0.78, 0.6 * k, ["1", "$h$", "$h^2$", "$h^3$", "$h^4$"][k], va="center", fontsize=13)
@@ -249,23 +247,22 @@ def blow_ups():
         ax.set_aspect("equal")
         ax.axis("off")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.87, bottom=0.115, wspace=0.05, hspace=0.62)
-    x = np.linspace(-1, 1, 200)
+    curve = graph([0, Q("0.58"), 0, Q("-0.36")], -1, 1)
     ax = axs[0]
     for dy in (0.55, -0.55):
-        ax.plot(x, dy + 0.28 * np.sin(2.2 * x), color=INK, lw=1.8)
+        ink(ax, curve, (0, str(dy)), color=INK, lw=1.8)
         ax.plot(0, dy, "o", color=BLUE if dy > 0 else INK, ms=7, zorder=5)
     arrow(ax, (0, 0.28), (0, -0.28))
     # the plane at a point: a circle of directions, and a curve through one of them
     ax = axs[1]
     for k in range(8):
-        a = np.pi * k / 8
+        a = math.pi * k / 8
         for s in (1, -1):
-            ax.plot([s * 0.36 * np.cos(a), s * 0.95 * np.cos(a)], [s * 0.36 * np.sin(a), s * 0.95 * np.sin(a)],
+            ax.plot([s * 0.36 * math.cos(a), s * 0.95 * math.cos(a)], [s * 0.36 * math.sin(a), s * 0.95 * math.sin(a)],
                     color=GHOST, lw=1.0)
     ax.add_patch(Circle((0, 0), 0.36, fc="white", ec=BLUE, lw=2.4, zorder=3))
     for s in (1, -1):
-        u = np.linspace(0.36, 0.95, 50)
-        ax.plot(s * u, 0.55 * (u - 0.36) ** 2 * 1.6, color=INK, lw=1.8, zorder=4)
+        ink(ax, graph([0, 0, Q("0.88")], 0, Q("0.59")), (s * Q("0.36"), 0), (s, 1), color=INK, lw=1.8, zorder=4)
         ax.plot(s * 0.36, 0, "o", color=INK, ms=5, zorder=5)
     # the cone and its blow-up
     ax = axs[2]
@@ -275,27 +272,27 @@ def blow_ups():
         ax.add_patch(Ellipse((-0.53, s * 0.75), 0.84, 0.2, fc="none", ec=INK, lw=1.0))
     ax.plot(-0.53, 0, "o", color=INK, ms=5)
     arrow(ax, (0.12, 0), (-0.14, 0))
-    y = np.linspace(-0.75, 0.75, 80)
-    r = np.sqrt(0.19 ** 2 + (0.42 ** 2 - 0.19 ** 2) * (y / 0.75) ** 2)
+    end = Q("0.75")
+    side = graph([Q("0.19"), 0, Q("0.23") / end ** 2], -end, end)  # half-width 0.19 at the waist, 0.42 at the rims
     for s in (1, -1):
-        ax.plot(0.58 + s * r, y, color=INK, lw=1.4)
+        ink(ax, side, ("0.58", 0), (s, 1), swap=True, color=INK, lw=1.4)
         ax.add_patch(Ellipse((0.58, s * 0.75), 0.84, 0.2, fc="none", ec=INK, lw=1.0))
     ax.add_patch(Ellipse((0.58, 0), 0.38, 0.12, fc="none", ec=BLUE, lw=2.6, zorder=5))
     # the product of two spheres
     ax = axs[3]
     ax.add_patch(Polygon([(-0.8, -0.8), (0.8, -0.8), (0.8, 0.8), (-0.8, 0.8)], closed=True, fc="#dfe6f2", ec=BLUE, lw=2.4))
-    v = np.linspace(-0.8, 0.8, 300)
-    curve = 0.78 * np.sin(5.2 * v) * 0.72 + 0.12 * v
-    ax.plot(curve, v, color=INK, lw=1.8)
-    x0 = 0.1
+    # the curve is x = 1/10 - (7/2) v (v^2 - (13/20)^2); it meets the line x = 1/10 exactly where v is 0 or 13/20 up to sign
+    x0, h0 = Q(1, 10), Q(13, 20)
+    poly = [x0, Q(7, 2) * h0 ** 2, 0, -Q(7, 2)]
+    hits = [-h0, Q(0), h0]
+    assert all(poly_at(poly, h) == x0 for h in hits) and len(set(hits)) == 3 == len(poly) - 1
+    ink(ax, graph(poly, Q("-0.8"), Q("0.8")), swap=True, color=INK, lw=1.8, zorder=3)
+    x0 = float(x0)
     ax.plot([x0, x0], [-0.8, 0.8], color=GREY, lw=1.6, zorder=2)
-    sg = np.sign(curve - x0)
-    hits = [v[i] for i in range(299) if sg[i] != sg[i + 1]]
-    assert len(hits) == 3
     WITNESS["bring-which-blow-up"] = {"meetings drawn on the line": len(hits),
                                       "bidegree of Bring's curve": [3, 3]}
     for h in hits:
-        ax.plot(x0, h, "o", color=INK, ms=7, zorder=5)
+        ax.plot(x0, float(h), "o", color=INK, ms=7, zorder=5)
     ax.text(0.86, 0.4, "Bring’s\nsurface", va="center", fontsize=10)
     ax.text(x0, -0.93, "a line", ha="center", va="center", fontsize=10)
     for ax in axs:
@@ -329,40 +326,29 @@ def surviving_axis():
     fig.subplots_adjust(left=0.01, right=0.99, top=0.82, bottom=0.17, wspace=0.06)
     hub = B.below[B.R]
     # the five-fold axis that stays is drawn upright, tipped a little towards the reader
-    up = np.array([float(c) for c in B.VERT[hub]])
-    up /= np.linalg.norm(up)
-    other = np.array([float(c) for c in B.VERT[(hub + 1) % 12]])
-    e = other - up * (other @ up)
-    e /= np.linalg.norm(e)
-    f = np.cross(up, e)
-    a0 = 0.75
-    e, f = np.cos(a0) * e + np.sin(a0) * f, np.cos(a0) * f - np.sin(a0) * e
-    tip, size, saved = 0.32, np.linalg.norm([float(c) for c in B.VERT[hub]]), (B.flat, B.depth)
-    vec = lambda v: np.array([float(c) for c in v]) / size
-    look = np.cos(tip) * f + np.sin(tip) * up
-    B.flat = lambda v: (vec(v) @ np.cross(up, f), vec(v) @ (np.cos(tip) * up - np.sin(tip) * f))
-    B.depth = lambda v: vec(v) @ look
+    up, other = B.VERT[hub], B.VERT[(hub + 1) % 12]
+    eye = combine((Q("0.335"), up), (Q("-0.38"), other), (Q("0.215"), cross(up, other)))
+    view = B.view(eye, up)
     for ax, keep in ((axs[0], None), (axs[1], hub)):
-        flat, front = icosahedron(ax, names=False, edge_colour=GREY, scale=0.86, back=False)
+        flat, front = icosahedron(ax, view, names=False, edge_colour=GREY, scale=0.86, back=False)
         done = set()
         for v in range(12):
-            w = next(i for i in range(12) if all(abs(B.VERT[i][k] + B.VERT[v][k]) < B.EPS for k in range(3)))
+            w = next(i for i in range(12) if all(x + y == 0 for x, y in zip(B.VERT[i], B.VERT[v])))
             if (w, v) in done:
                 continue
             done.add((v, w))
-            if B.depth(B.VERT[v]) < 0:
+            if view[1](B.VERT[v]) < 0:
                 v, w = w, v
             hot = keep is None or keep in (v, w)
-            p, q = np.array(flat[v]), np.array(flat[w])
+            p, q = flat[v], flat[w]
             col = INK if keep is None else (BLUE if hot else GHOST)
             lw = 1.6 if keep is None else (2.8 if hot else 1.0)
-            ax.plot(*zip(p, 1.3 * p), color=col, lw=lw, zorder=8 if hot else 2)
-            ax.plot(*zip(p, 1.3 * q), color=col, lw=lw * 0.6, ls=st.DASH, zorder=2 if keep is None or not hot else 4)
+            ax.plot(*zip(p, [1.3 * c for c in p]), color=col, lw=lw, zorder=8 if hot else 2)
+            ax.plot(*zip(p, [1.3 * c for c in q]), color=col, lw=lw * 0.6, ls=st.DASH, zorder=2 if keep is None or not hot else 4)
             ax.plot(*p, "o", color=col, ms=7 if hot else 4, zorder=9 if hot else 7)
         assert len(done) == 6
         ax.set_xlim(-1.25, 1.25)
         ax.set_ylim(-1.25, 1.25)
-    B.flat, B.depth = saved
     ax = axs[2]
     for cx, kind in ((-0.70, "standard"), (0.55, "equatorial")):
         ax.add_patch(Circle((cx, 0.05), 0.55, fc="none", ec=GREY, lw=1.2))
@@ -417,7 +403,7 @@ def record(name, title, params, lean, uses):
             return hashlib.sha256(f.read()).hexdigest()
 
     here = "computations/figures/bring_covers/"
-    files = [GEN, here + "cover_to_sphere.py", "computations/figures/qou_figure_style.py"] + EXTRA.get(name, [])
+    files = [GEN, here + "cover_to_sphere.py", here + "exact.py", "computations/figures/qou_figure_style.py"] + EXTRA.get(name, [])
     with open(os.path.join(QOU, "figures/collision-network-class.provenance.json")) as f:
         context = json.load(f)["@context"]
     svg, now = f"figures/{name}.svg", datetime.datetime.now(datetime.timezone.utc)
