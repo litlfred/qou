@@ -1,14 +1,14 @@
 ---
 # qou-mtun
 title: "A ring homomorphism between matrix rings divides the sizes, over every nonzero commutative ring"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T14:00:00Z
-updated_at: 2026-12-27T14:00:00Z
+updated_at: 2026-12-27T18:10:00Z
 parent: qou-5vkl
 targets:
     - 'lem:descent'
