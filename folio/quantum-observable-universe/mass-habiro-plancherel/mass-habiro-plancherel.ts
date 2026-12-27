@@ -233,6 +233,8 @@ export default chapter({
         "masbaum-twist-coefficients-proof",
         "cyclotomic-expansion-criterion",
         "cyclotomic-expansion-criterion-proof",
+        "knot-cyclotomic-expansion",
+        "knot-cyclotomic-expansion-proof",
         "coloured-jones-borromean-rings",
         "q-beta-c-k-recursion-from-habiro-q-difference",
       ],
