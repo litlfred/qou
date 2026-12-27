@@ -39,12 +39,14 @@ structure LabelSystem.IsPair {S : TurnSection Γ} (F : S.TubeFrame) (ψ : G →*
   subset : ∀ a, L'.N a ⊆ upperHalfSpace \ S.link
 
 /-- **The terms of the triangles.** There is an invariant function on triangles whose alternating sum over the faces of a small simplex is the
-integral of the corrected density, also near the singular curves. -/
+integral of the corrected density, also near the singular curves. Away from the tube it is the term of the section. -/
 theorem TurnSection.TubeFrame.Form.exists_term [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume) {S : TurnSection Γ}
     {F : S.TubeFrame} (E : F.Form) {ψ : G →* SL2} {L : LabelSystem F.b A} {L' : LabelSystem S.s A} (H : LabelSystem.IsPair F ψ L L') {κ : (Fin 3 → ℝ) → ℂ}
     (hκ : ∀ p ∈ upperHalfSpace \ S.link, ∀ β, IsLift S.s p β → κ p = density β p - div E.W p)
     (hκ' : ∀ p ∈ F.T, ∀ β, IsLift F.b p β → κ p = density β p + div E.V p) :
-    ∃ Λ : (Fin 3 → A) → CModPiSq, (∀ (g : G) a, Λ (g • a) = Λ a) ∧ ∀ y ∈ upperHalfSpace, ∃ B : Set (Fin 3 → ℝ), IsOpen B ∧ y ∈ B ∧ B ⊆ upperHalfSpace ∧
+    ∃ Λ : (Fin 3 → A) → CModPiSq, (∀ (g : G) a, Λ (g • a) = Λ a) ∧
+      (∀ a U β, L'.Good (upperHalfSpace \ S.link) U β a → (∃ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∉ F.T) → Λ a = L'.triTerm β a) ∧
+      ∀ y ∈ upperHalfSpace, ∃ B : Set (Fin 3 → ℝ), IsOpen B ∧ y ∈ B ∧ B ⊆ upperHalfSpace ∧
       ∀ a : Fin 4 → A, (∀ i, L.pos (a i) ∈ B ∧ (L.pos (a i) ∈ F.T → L.IsPoint F.T (a i)) ∧
         (L.pos (a i) ∉ S.link → L'.IsPoint (upperHalfSpace \ S.link) (a i))) → Function.Injective (L.pos ∘ a) →
       cls (-∫ y, (deg Hyperbolic.volForm (hermVec ∘ L.pos ∘ a) (liftH y) : ℂ) * (κ (coordPt y) * (coordPt y 2 : ℂ) ^ 3) ∂H3.vol) +
@@ -84,7 +86,7 @@ theorem TurnSection.TubeFrame.Form.exists_term [Countable Γ] {D : Set (Fin 3 �
       E.V_inv.triFlux_smul F.isOpen F.subset F.smul_mem E.V_smooth (ψ g) (H.mem g) hw e hg.rad_pos fun r hr => hg.sub (hg.mem r hr)
     have e2 : ∀ i j, Q ((g • a) i) ((g • a) j) = Q (a i) (a j) := fun i j => q2 g _ _
     simp only [Λ₁, b2, e1, e2]
-  refine ⟨Λ, fun g a => ?_, fun y hy => ?_⟩
+  refine ⟨Λ, fun g a => ?_, fun a U β hg ⟨r, hr, hrT⟩ => (l2 a fun ⟨U', β', hR⟩ => hrT (hR.sub (hR.mem r hr))).trans (s1 a U β hg), fun y hy => ?_⟩
   · by_cases hR : R a
     · rw [l1 _ (hRg g a hR), l1 _ hR, hΛ₁ g a hR]
     · have hR' : ¬R (g • a) := fun hn => hR (by have := hRg g⁻¹ _ hn; rwa [inv_smul_smul] at this)
