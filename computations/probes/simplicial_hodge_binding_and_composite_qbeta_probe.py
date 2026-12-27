@@ -68,6 +68,7 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
+from coulomb_energy import coulomb_energy_mev  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     CAP_PORTS,
@@ -627,9 +628,15 @@ def main() -> int:
     b_prod_by_zn: dict[tuple[int, int], mp.mpf] = {}
     for z_a, n_a in needed_zn:
         r_m = mt_by_zn[(z_a, n_a)]
-        ec_corp_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["E_C_corpus_MeV"])) if r_m.get("E_C_corpus_MeV") else mp.mpf(0)
+        # Ball Coulomb (shape="derived", cell="q0sq"): the arms were built on it, and the
+        # owner pinned this probe to it on 2026-12-27 (card "Pin to ball Coulomb"). The
+        # mass table's E_C_corpus_MeV is the FCC site sum since cd55a1adeb8, so the
+        # production binding is moved back onto the ball by the difference.
+        ec_site = mp.mpf(str(r_m["E_C_corpus_MeV"])) if r_m.get("E_C_corpus_MeV") else mp.mpf(0)
+        ec_ball = mp.mpf(coulomb_energy_mev(z_a, z_a + n_a, shape="derived", cell="q0sq")) if r_m.get("E_C_corpus_MeV") else mp.mpf(0)
+        ec_corp_by_zn[(z_a, n_a)] = ec_ball
         shell_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_shell_MeV"])) if r_m.get("B_shell_MeV") else mp.mpf(0)
-        b_prod_by_zn[(z_a, n_a)] = mp.mpf(str(r_m["B_pred_MeV"])) if r_m.get("B_pred_MeV") else mp.mpf(0)
+        b_prod_by_zn[(z_a, n_a)] = (mp.mpf(str(r_m["B_pred_MeV"])) + ec_site - ec_ball) if r_m.get("B_pred_MeV") else mp.mpf(0)
 
     kramers_scale = (three * w_tet) / two
     pair_unit_by_a: dict[int, mp.mpf] = {
