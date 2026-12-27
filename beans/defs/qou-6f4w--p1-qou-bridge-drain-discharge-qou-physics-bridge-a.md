@@ -175,3 +175,8 @@ Next: work the top-consumer assumptions (Kashaev VolumeConjecture 22, FlavorDres
 
 ## 2026-12-27 census re-run on main (thread "Finish flavour mass PRs")
 trivially-inhabiting-instance-census: 7 actionable. Same 5 forced constants as the 12-19 triage, plus TheoremA/TheoremB in MathlibExt/Polylogarithm.lean, whose `agrees_at` field was defined to be what it proved (empty). Removed in PR #20578 (issue #20575; owner tap 2026-12-27 11:05:29Z "Remove the empty fields"). Bean stays open.
+
+
+## 2026-12-27 owner ruled (11:34Z) "One definition, best form wins" -> PR #20639 (issue #20637)
+- 12 block copies retired to fsh-guts (bin 5acd41797a); library keeps the fuller form except HigherForms (block's d_squared_zero merged in). Block-only lemmas moved to the library. Lean cones green.
+- Left: `dynamics-of-the-vacuum/q-logarithm.lean` still repeats QExponential (its block points at QLogarithm.inverse); 18 other drifted class/structure pairs whose block does not name them; mirror-drift-audit.py should learn class/structure (it checks defs only).
