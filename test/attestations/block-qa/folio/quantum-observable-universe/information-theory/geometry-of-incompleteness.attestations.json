@@ -223,6 +223,22 @@
         "reviewed_at": "2026-12-14T17:04:18.526Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e677219e7b39",
+          "ts": "34462f28a66a",
+          "lean": "029473912875",
+          "lean_statement": "6747ed2f692b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Only the sentence in the bullet on formal inaccessibility that explains how such a theory can be encoded changed. It is outside the statement and the Lean, which take unprovability as a hypothesis. Statement and lean.ref unchanged."
       }
     ]
   }

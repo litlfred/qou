@@ -120,6 +120,22 @@
         "reviewed_at": "2026-12-09T23:26:55.894Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.InformationTheory.toffoli_transfer_matrix (toffoli-transfer-matrix.lean:42) and QOU.InformationTheory.toffoli_transfer_amplitudes_signs / toffoli_item2_no_universal_core (QOU/InformationTheory/ToffoliTransferAmplitudes.lean:50-230,369-436, sorry-free): items 1-6 (type-dependent d_{23}, distinctness of the three control-pair target flips, q-AND P_{7,6}, reverse flip P_{6,7} and positive antisymmetry defect, vanishing at h = 0 / q = 1, and strict positivity of P_{7,7}, P_{6,6} for q > 0)."
+      },
+      {
+        "field_hash": {
+          "md": "c1016ba934b8",
+          "ts": "176395d0f709",
+          "lean": "a4811f10a035",
+          "lean_statement": "a3e9eb2f970f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Only the heading of item 3 and the title changed ('two proton controls' in place of 'the q-AND'). Formulas unchanged and still those of toffoli_transfer_matrix and toffoli_transfer_amplitudes_signs."
       }
     ],
     "proof-statement-integrity": [
