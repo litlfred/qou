@@ -44,9 +44,10 @@ theorem Surgery.exists_ofPlaced {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (
   obtain ⟨κ', -, e2⟩ := hD.vertex_spec (D.partner i k).1 (D.perm i k a)
   refine ⟨κ⁻¹ * (c * κ'), fun e => ?_⟩
   rw [hv, hv]
-  rw [e1, e2, Matrix.mulVec_smul] at hc
+  rw [e1, e2] at hc
   have := congrFun hc e
-  simp only [Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, Fin.sum_univ_two] at this
+  change ∑ j : Fin 2, (D.pair i k).1 e j * (κ * _) = c * (κ' * _) at this
+  rw [Fin.sum_univ_two] at this
   rw [mul_assoc, inv_mul_eq_div, eq_div_iff hκ, mul_assoc c]
   linear_combination this
 
