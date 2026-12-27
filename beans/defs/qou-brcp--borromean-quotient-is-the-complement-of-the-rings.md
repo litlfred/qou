@@ -2,7 +2,7 @@
 # qou-brcp
 $schema: bean/1.0.0
 title: "H^3 modulo the Borromean group is homeomorphic to the complement of the closed braid (s0 s1^-1)^3"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -60,3 +60,5 @@ Advice, not a condition: `pachner-pentagon-borromean` still cites Adams for the 
 Head 77a5796a39 (`brcp-head`). Step 2 now cuts S^3 open along the discs, names the four wedges at each segment, and says that a segment is two edges of O and two of O', with the vertices of the arcs at both distances. Step 3 uses this. `pachner-pentagon-borromean` links to the theorem instead of citing Adams. Statement and Lean are unchanged.
 
 **Condition settled, read at fca37518f8.** The cut is described rightly: four wedges at each segment, two of B and two of B', with the right quarter-planes, and the vertices of the arcs at both distances are right for both parts. Step 3 follows from it.
+
+2026-12-27: PR #20885 merged.

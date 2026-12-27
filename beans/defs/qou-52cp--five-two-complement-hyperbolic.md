@@ -2,7 +2,7 @@
 # qou-52cp
 $schema: bean/1.0.0
 title: "The complement of the knot 5_2, drawn from its diagram, is H^3 modulo Riley's group"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -52,3 +52,5 @@ Advice, not conditions:
 - The last sentence of the page, "Here Vol(5₂) is the volume in items 2 and 3", explains a symbol that the page does not use. It can go, or item 2 can use the symbol.
 - `prop:five-two-volume-constant` and `thm:five-two-complement` now list each other in `uses`. The proposition needs the theorem only for a remark. The proofs are not circular.
 - `gluing-criterion` item 5 calls `m015` a triangulation of the complement of 5₂; it can now link here.
+
+2026-12-27: PR #20872 merged.
