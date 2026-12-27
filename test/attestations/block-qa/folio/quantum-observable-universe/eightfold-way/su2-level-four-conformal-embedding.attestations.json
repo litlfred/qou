@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "a97f74e1a6d648b9f84047151f034c902ec5e3e3",
         "evidence": "Indices 4, 1, 0 = dynkin_three_dim; level one = conformal_iff_level_one, central_charge_two; index one = index_one_never_conformal; twist square and q^4 [5] > 5 q^4 = no_real_D4_condensation. The sentence on algebras at real q is now the linked proposition, isIso_one_generic with isUnit_pow_sub_one_of_one_lt over a field that contains the ordered ring and a square root of q. The restriction rule and the central charges are named as cited."
+      },
+      {
+        "field_hash": {
+          "md": "2d2e7d27cb06",
+          "ts": "06eabb630a18",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02c0f3099df4eb79d0adf06da401c8e9598b15e7",
+        "evidence": "Read again after the corrections of the second reading: K != 0 added to the last sentence of item 2 (as Nontrivial K in isIso_one_of_isSumOf), 'over the complex numbers' for the hypothesis at real q, 'up to sign' for the twist square. All else as compared before: items 1 to 3 = isIso_one_generic, isIso_one_of_isSumOf, TwistedCommAlgebra.isIso_one; level-four arithmetic = su2_level_four_conformal_embedding."
       }
     ]
   }
