@@ -16,14 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume",
     "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
-    "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field"
+    "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-chern-simons-zero"
   ],
   "cites": [
     "references/murakami-murakami2001",
-    "references/mostow1968",
-    "references/prasad1973",
-    "references/neumann-zagier1985",
-    "references/neumann2004",
     "references/neumann-reid"
   ],
   "leanRef": "qou:QOU.Knot.SelfDuality.cs_mod_period_zero_or_half",
