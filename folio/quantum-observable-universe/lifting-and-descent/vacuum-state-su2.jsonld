@@ -12,15 +12,17 @@
   ],
   "label": "ex:vacuum-state-su2",
   "kind": "example",
-  "title": "Constructive vacuum state: the $q$-Haar integral on $\\mathrm{SU}_q(2)$",
+  "title": "Vacuum state for $\\mathrm{SU}(2)$: evaluation at the identity element",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-vacuum-state"
+    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
+    "papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2",
+    "papers/quantum-observable-universe/blocks/ex-direct-limit-algebra-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-vacuum-state",
   "tags": [
     "su2",
     "vacuum-state",
-    "constructive",
+    "counit",
     "haar-integral"
   ],
   "text": "vacuum-state-su2.md",

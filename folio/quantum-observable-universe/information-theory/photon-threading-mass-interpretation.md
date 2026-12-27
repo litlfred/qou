@@ -8,7 +8,7 @@ The mass $\mathfrak{m}_{\mathfrak{H}}$ has three candidate computations. The fir
 | Ribbon trace | Algebraic | $\lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta_{\mathfrak{H}}))\rVert \cdot (q-1)^2$ |
 | Normal form of the threaded element | Computational | $(q-1)^2\,\mathrm{wt}(\gamma\,\beta_{\mathfrak{H}})$ |
 
-The first represents the definition ([mass over $\mathbb{C}$](#ex:mass-identity-su2)). The second derives from the ribbon category structure ([rest energy of a braid class](#cor:braid-rest-energy)). The third is the content of the conjecture.
+The first represents the definition ([mass over $\mathbb{C}$](#def:mass-identity-C)). The second derives from the ribbon category structure ([rest energy of a braid class](#cor:braid-rest-energy)). The third is the content of the conjecture.
 
 **Physical picture.**
 
