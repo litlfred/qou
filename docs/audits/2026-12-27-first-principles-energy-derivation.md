@@ -495,7 +495,37 @@ The owner, 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it
 The face-centred column is for an endless lattice with the pair at rest. With w = 1.34466 (Watson's integral for that lattice) the entries are 24/w, 2/(w - 1) and 2w/(w - 1). They are derived by hand and checked on periodic boxes (`fcc_threshold.py`).
 
 - **On the face-centred lattice a pair needs about twice the neighbour pull, or more,** because each nucleon has twelve places to go and gains more by moving freely. In terms of the strand step, t/D_c must be below about 1/157 (1/211 if two nucleons never share a corner), against about 1/73 on the tiling.
-- The estimate in §5.14 for the helium-4 to deuteron ratio has not been redone on the face-centred lattice.
+- The helium-4 to deuteron ratio on this lattice is in §5.20.
+
+### 5.20 Both cases side by side on the face-centred lattice
+
+The owner's answer at 13:53 UTC was *"Leave it open, carry both"*. Here both cases of §5.17 are worked out for two and four nucleons. The setting is the endless face-centred lattice, with hop K, a pull between neighbours only, and never two nucleons on one corner. The stronger of the two pulls is v and the weaker is x·v. The Fermi rule gives x(q): 0.92 at q = 1.05, 0.745 at 1.1 and 0.415 at 1.2.
+
+**Two nucleons.** A pair binds when its pull passes 7.80 K (§5.19).
+
+| v | Spin crosses with colour | Isospin crosses with colour |
+|---|---|---|
+| below 7.80 K | neither pair binds | neither pair binds |
+| 7.80 K to 7.80 K/x | **deuteron binds, two neutrons do not** | two neutrons bind, deuteron does not |
+| above 7.80 K/x | both bind, deuteron deeper | both bind, two neutrons deeper |
+
+So if isospin crosses with colour, no strength v binds the deuteron and leaves two neutrons unbound. That case would need a further term which treats the two pairs differently.
+
+**Four nucleons (helium-4).** With all four in the same state of motion, half of each pair is of one kind and half of the other, so each pair feels v(1 + x)/2. This is the same in both cases. The pushes in the other two channels do not act on this state. Energies in units of K:
+
+| v | x | Stronger pair | Weaker pair | Helium-4 | Helium-4 over stronger pair |
+|---|---|---|---|---|---|
+| 9 | 0.745 | 0.15 | unbound | 5.9 | 38 |
+| 10 | 0.745 | 0.47 | unbound | 9.4 | 20 |
+| 10.47 | 0.745 | 0.66 | unbound (at the edge) | 11.0 | 17 |
+| 12 | 0.6 | 1.43 | unbound | 13.2 | 9 |
+| 14 | 0.5 | 2.68 | unbound | 17.7 | 7 |
+
+The pair energies are exact. The helium-4 values come from a random-walk calculation with the script's time step, which reads about 3% high on a pair where the exact answer is known (`fcc_helium.py`).
+
+- **The cap of 3 from §5.11 does not apply here,** because the corners around the nucleus are empty.
+- The ratio falls as v grows and takes a wide range of values. Comparison only: the measured ratio is about 12.7, which lies inside that range. This selects nothing, since v/K = D_c/(27t) times a factor in q and t/D_c is free.
+- Left out: hops blocked or changed by a neighbour, energies of three or four nucleons together, Coulomb, and three nucleons.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
