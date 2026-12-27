@@ -5,7 +5,7 @@ export default remark({
   title:
     "Classical dimension readings of the $A_2$ coend slices and the $n = 3, 4$ web endomorphism spaces",
   interprets: "thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge",
-  uses: ["thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge"],
+  uses: ["prop:quantum-schur-weyl-duality", "thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge"],
   cites: ["kuperberg1996", "woronowicz1988", "jimbo1986", "temperley-lieb1971"],
   tags: ["eightfold-way", "color-algebra", "kuperberg-spiders", "coend"],
   authorNotes: [

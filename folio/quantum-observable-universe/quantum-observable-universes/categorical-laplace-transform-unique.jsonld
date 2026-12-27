@@ -16,8 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
     "papers/quantum-observable-universe/blocks/prop-q-exponential-unique",
-    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-obstruction"
   ],
   "tags": [
     "uniqueness",
