@@ -43,3 +43,4 @@ Also checked: step 1 (naturality of the twist), the identity for [n], and that t
 Advice, not conditions:
 - New page, "It holds at every real q = A² > 1": add "over the complex numbers", since a ring with ι² = −1 is not ordered, and over a smaller ring such as Z[A, 1/A, ι] the numbers A^(4n) − 1 need not be invertible.
 - Level-four page and proof: in the linked category θ_j² = (−1)^j q^(j(j+2)), so for odd j the twist square has the other sign. It does not matter for L_4 or for "q is not a root of unity". "Up to sign" would make the two pages agree.
+- 2026-12-27: litlfred approved on a card at 11:06 UTC ("Open it, merge when checks pass"); PR #20570.
