@@ -199,8 +199,9 @@ theorem gm_endomorphisms (R : Type*) [CommRing R] [Nontrivial R] :
         (Function.Surjective φ ↔ φ (T 1) = T 1 ∨ φ (T 1) = T (-1)) ∧
         (Function.Surjective φ → Function.Bijective φ)) ∧
     ∀ e : R, e * e = e → e ≠ 0 → e ≠ 1 →
-      ∃ φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹], IsEndo φ ∧ Δ (φ (T 1)) = φ (T 1) ⊗ₜ φ (T 1) ∧
-        ∀ k, φ (T 1) ≠ T k := by
+      ∃ φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹], IsEndo φ ∧
+        φ (T 1) = (1 - e) • (1 : R[T;T⁻¹]) + e • T 1 ∧ φ (T 1) ≠ 0 ∧
+        Δ (φ (T 1)) = φ (T 1) ⊗ₜ φ (T 1) ∧ ∀ k, φ (T 1) ≠ T k := by
   have hgl : ∀ k : ℤ, Δ (T k : R[T;T⁻¹]) = T k ⊗ₜ T k := fun k => comul_T k
   have hendo : ∀ k : ℤ, IsEndo (ofUnit (unitT (R := R) k)) := fun k =>
     isEndo_ofUnit _ fun n => by rw [unitT_zpow, hgl]
@@ -263,7 +264,11 @@ theorem gm_endomorphisms (R : Type*) [CommRing R] [Nontrivial R] :
         refine Units.inv_eq_of_mul_eq_one_right ?_
         rw [hn, twist_mul_twist he, add_neg_cancel, h0]
     have hφ : ofUnit u (T 1) = twist e 1 := by rw [ofUnit_T, hu]
-    refine ⟨ofUnit u, isEndo_ofUnit u fun n => by rw [hu, comul_twist he], ?_, fun k hk => ?_⟩
+    refine ⟨ofUnit u, isEndo_ofUnit u fun n => by rw [hu, comul_twist he], ?_, fun h => ?_, ?_, fun k hk => ?_⟩
+    · rw [hφ, twist]
+    · have h2 : ofUnit u (T 1 * T (-1)) = 1 := by rw [← T_add, add_neg_cancel, T_zero, map_one]
+      rw [map_mul, h, zero_mul] at h2
+      exact T_ne_zero (R := R) 0 (by rw [T_zero, ← h2])
     · rw [hφ, comul_twist he]
     · have h := congrArg (fun f : R[T;T⁻¹] => f 0) (hφ.symm.trans hk)
       simp only [twist_apply_zero, T_apply] at h
