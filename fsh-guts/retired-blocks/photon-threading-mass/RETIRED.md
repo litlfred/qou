@@ -1,0 +1,14 @@
+# Retired to the Recycle Bin: retired-blocks/photon-threading-mass
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.jsonld` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.md` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.ts` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass.jsonld` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass.md` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/information-theory/photon-threading-mass.ts` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/InformationTheory/photon_threading_mass.lean` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/StandardModel/PhotonThreading.lean` | 87ec5159f5b | The conjecture is refuted by prop:mass-not-multiple-of-q-minus-one: the mass is not zero at q = 1, and (q-1)^2 times a coefficient sum is. | Replace it, merge when checks pass (card, 2026-12-27) | kept |
