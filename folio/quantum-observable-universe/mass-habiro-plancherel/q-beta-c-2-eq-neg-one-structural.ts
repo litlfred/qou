@@ -9,9 +9,8 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-over-e0-classical-vanishing",
-    "prop:t-beta-markov-frobenius-collapse",
+    "prop:t-beta-markov-frobenius-collapse"
   ],
   cites: ["jones1987", "wenzl1988", "codata2022"],
   computation: {
