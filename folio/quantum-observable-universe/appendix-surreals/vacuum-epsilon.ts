@@ -4,6 +4,7 @@ export default conjecture({
   label: "conj:vacuum-epsilon",
   title:
     "Infinitesimal vacuum: $\\mathrm{Geom}(\\bigcirc) = \\varepsilon$",
+  tracking: ["qou-8kbo"],
   lean: { ref: "qou:QOU.AppendixSurreals.VacuumEpsilon'", validation: "stub" },
   tags: [
     "tier:P",
