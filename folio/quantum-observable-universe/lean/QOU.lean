@@ -6918,12 +6918,16 @@ import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringOrbits
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringTheta
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringUniqueTheta
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringWeierstrass
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.CardBiholoGenusFour
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.CurveFunctions
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.IsEmbeddingOfIsCurve
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.IsEmbeddingQuotDiv
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.IsEmbeddingQuotMul
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.LeNcardWeierstrass
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.MdiffCoord
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.TranscendentalQuot
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.TransitiveWeierstrass
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.WeierstrassSetEq
 import QOU.Transcendental.BringsSurface.TriangleSurface.Statement
 import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal
 import QOU.Transcendental.BringsSurface.Zeta5ResidueMonodromyReal.CosTwoPiFifths
@@ -9538,6 +9542,8 @@ import QOU.Transcendental.MathlibExt.CompactSurface.PoleSpace.ValConst
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.BringEqsHom
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveBringIff
+import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveKlein
+import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.IsCurveOfLinearEquiv
 import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels.KkQuarticHom
 import QOU.Transcendental.MathlibExt.CompactSurface.Pullback
 import QOU.Transcendental.MathlibExt.CompactSurface.Pullback.PullFunNull
@@ -10556,6 +10562,7 @@ import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.RootPieces
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.SmallSet
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.BiholoEquiv
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CardBiholoLe
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ContinuousAtOfOrd
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordCongr
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart
@@ -10566,7 +10573,10 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyContinuousAt
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyCoord
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyNeZero
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsBiholo
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsBiholoEquiv
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsConst
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsFunctionFieldAndPoints
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsMeroEquiv
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ExistsPointMap
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.FinitePoles
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.FinrankPolesLEZero
@@ -10620,6 +10630,7 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.MeroFunPullOfMap
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.MeroFunPullPull
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.MeroMul
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.MeroSub
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.OrdAtPull
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.OrdPull
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.OrderAtCongr
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.OrderAtEqTop
@@ -10651,6 +10662,7 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.NotConst
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.OrderAtCompOfDegree
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.OrderAtMk
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.PullbackOfMap
+import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.RiemannHurwitzQuotient
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.T2SpaceQuotient
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.TendstoChartSymm
 import QOU.Transcendental.MathlibExt.RiemannSurfaceQuotient.TendstoMk
@@ -12548,6 +12560,7 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
