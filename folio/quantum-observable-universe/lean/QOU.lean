@@ -1897,6 +1897,7 @@ import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
 import MathlibExt.ZBarParity
 import QCalculus.BindingQGaussianHabiro
+import QCalculus.PolynomialKernelMonomial
 import QCalculus.ClaspSumTransform
 import QCalculus.ContiguityDescent
 import QCalculus.CyclicFaddeevZeta4RingBridge
