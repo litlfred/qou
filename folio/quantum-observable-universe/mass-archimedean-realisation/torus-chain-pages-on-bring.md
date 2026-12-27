@@ -1,14 +1,18 @@
-If the [canonical closure](#conj:canonical-closure-torus-chain) is the conjectured chain, every
-knotted component is a $(2, 2g+1)$-torus knot with $g \in \{1, 2, 3\}$, and a torus knot is
-fibered: its complement is an open book whose pages are Seifert surfaces of
-genus $g$ sharing the knot as binding, with monodromy of order $2(2g+1)$ and a
-unimodular Seifert form, so $H_1(\text{page})$ is self-dual: a frame with a
-dual frame. Since the [cohomological embedding criterion](#prop:cohomological-embedding)
+A torus knot $T(2, 2g+1)$ is fibered: its complement is an open book whose pages are
+Seifert surfaces of genus $g$ sharing the knot as binding, with monodromy of order
+$2(2g+1)$ and a unimodular Seifert form, so $H_1(\text{page})$ is self-dual: a frame
+with a dual frame. Since the [cohomological embedding criterion](#prop:cohomological-embedding)
 that fixes the genus of [Bring's surface](#def:brings-surface) is
 $\operatorname{rank} H_1(\mathrm{Seifert}(T_{2,s})) = (s-1)/2 \le g$ at the
 forced $g = 4$, the pages of $T(2,3)$, $T(2,5)$ and $T(2,7)$ all embed on
 Bring's surface, and $T(2,9)$ is the last of the family that does
 (proved).
+
+The [canonical closure](#conj:canonical-closure-torus-chain) is not built from such knots.
+It is a connected sum of its nucleon links, and these are hyperbolic links of bridge
+number $3$: a nucleon block interleaves $\sigma_0$ and $\sigma_1$, so it is not a
+$2$-strand torus link. The embedding of pages is therefore a statement about the torus
+knots themselves, and says nothing yet about the canonical closure.
 
 The complement of $T(2, 2g+1)$ is the unit tangent bundle of the
 $(2, 2g+1, \infty)$ triangle orbifold, $\mathrm{PSL}(2,\mathbb{R})/\Delta(2, 2g+1, \infty)$;

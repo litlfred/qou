@@ -12,7 +12,7 @@
   ],
   "label": "rem:torus-chain-pages-on-bring",
   "kind": "remark",
-  "title": "The pages of the torus-knot components embed on Bring's surface, and their complements carry the Bring frame",
+  "title": "The pages of the torus knots $T(2, 2g+1)$ embed on Bring's surface, and their complements carry the Bring frame",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",

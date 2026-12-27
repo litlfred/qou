@@ -15,6 +15,7 @@ export default remark({
     "prop:dq-square-varying-parameter",
     "prop:q-dirac-weitzenbock",
     "prop:connection-jet-of-coaction",
+    "prop:varying-parameter-reading",
   ],
   tags: ["dirac", "coaction", "connection", "first-order-calculus", "heuristic"],
   authorNotes: [
