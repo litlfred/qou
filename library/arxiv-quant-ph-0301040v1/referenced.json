@@ -47,7 +47,7 @@
       "page": 4
     }
   ],
-  "outline_source": "read from the text",
+  "outline_source": "none",
   "materialization": {
     "$schema": "folio-materialization/v1",
     "state": "referenced",
@@ -56,7 +56,7 @@
         "url": "https://arxiv.org/abs/quant-ph/0301040v1"
       }
     },
-    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record. The outline was read from the section headings in the text, not from an outline embedded in the file."
   },
   "withheld": {
     "what": "all text, figures and tables",
