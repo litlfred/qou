@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The torsion half is not an invariant: the Frenet self-linking of $T(2,q)$ jumps by $q$ at $r = 4/(q^2+4)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain"
+    "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-inflections"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
   "cites": [

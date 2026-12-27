@@ -4211,6 +4211,7 @@ import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
 import QOU.MassTheory.TopDownProtonMassRatioBridge
 import QOU.MassTheory.TorusInflection
+import QOU.MassTheory.TorusKnotInflections
 import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.TraceReadingsDiffer

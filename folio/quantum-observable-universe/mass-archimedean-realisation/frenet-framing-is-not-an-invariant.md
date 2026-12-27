@@ -61,8 +61,7 @@ the curvature floor, and it is not the one the binding gap needs.
 
 Per component, on one convenient embedding; no canonical embedding is chosen
 and no torsion number is compared with the aether's hull-exit window,
-because the principle says such a comparison has no invariant meaning. That
-the $t = \pi/q$ inflections are the only ones in the family is observed
-(sampled $\kappa_{\min} > 0$ at every listed $r$), not proved; the
-differentiation behind $\gamma'(\pi/q)$, $\gamma''(\pi/q)$ is a symbolic
-computation and is not part of the proved algebra. Nothing here connects curvature or torsion to binding.
+because the principle says such a comparison has no invariant meaning. The
+$q$ inflections at $r = r^*$ are the only ones in the family, for every
+$0 < r < 1$: this and the differentiation behind $\gamma'$ and $\gamma''$ are
+[proved for all torus knots](#prop:torus-knot-inflections). Nothing here connects curvature or torsion to binding.
