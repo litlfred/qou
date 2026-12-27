@@ -641,7 +641,6 @@ export default chapter({
         "proton-muon-stokes-ahat-and-factor-two-comparison",
         "flavor-split-substrate-comparison",
         "flavor-split-substrate-codata-comparison",
-        "q-beta-categorical-precision-ladder-table2-data",
         "derived-mass-formula-light-isotopes-comparison",
         "derived-mass-formula-light-isotopes-table1-data",
         "unified-iterative-correction-comparison",

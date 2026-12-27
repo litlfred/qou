@@ -1,11 +1,12 @@
 import HeckeTemperleyLieb.QPlancherel
 
 /-!
-# QOU.BraidKnot.jet_filtered_knot_factor — `[CommRing]` jet-factor algebra & §3b carrier
+# Character moments, torus links with two strands, and the order of the pairs
 
 Formalisation for content block
-[`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md):
-*Jet-filtered knot factor: per-level character convergence and nuclear quotient braid.*
+[`prop:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md):
+the pairs of nucleons do not determine a link. The counterexample with three nucleons is in
+`BraidKnotOctonion.PairOrderJones`.
 
 ## Architecture & Base ring (§7c — zero `Real.*`)
 
@@ -36,10 +37,6 @@ Formalisation for content block
    - Normalized `QPlancherel.measure` wrappers (`jetWedderburnWeight`,
      `jetWedderburnWeight_nonneg`, `jetWeight_eq_zero_of_dq_zero`,
      `jetWeight_mul_partitionFunction`).
-3. **§3b-cond carrier `jet_filtered_knot_factor` (no global instance, rule 13a)**:
-   - Carries `factor_is_jones : ∀ Z N, knotFactor Z N = jonesQuotient Z N` over any
-     type `R`, together with `[CommRing R]` / `[AddGroup R]` conditional consequences
-     and falsifiability witnesses (`not_of_mismatch`, `not_ordering_uniform_instance`).
 -/
 
 namespace QOU.BraidKnot
@@ -247,69 +244,5 @@ theorem jetWeight_mul_partitionFunction (Λ : Type) [QDimension Λ R]
   measure_mul_partitionFunction (R := R) (Λ := Λ) lam k
 
 end OrderedFieldJetWeights
-
-/-! ## §3  §3b-cond Conjecture Carrier `jet_filtered_knot_factor` (no global instance) -/
-
-/-- **Jet-filtered knot factor** $a(Z, N) = J_{\bar\beta}(q)$
-    ([`conj:jet-filtered-knot-factor`](../../../quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.md)).
-
-    Content-bearing §3b-cond carrier with no global instance (AGENTS.md §3b-tax,
-    rule 13a): at $A = Z + N \ge 3$, `jonesQuotient` implicitly presupposes a
-    canonical word-selection rule resolving the pair-multiset ordering ambiguity. -/
-class jet_filtered_knot_factor (R : Type*) where
-  /-- The Bethe–Weizsäcker knot factor $a(Z, N)$ multiplying the bulk binding. -/
-  knotFactor : ℕ → ℕ → R
-  /-- The Jones invariant $J_{\bar\beta}(q)$ of a canonically chosen nuclear quotient braid. -/
-  jonesQuotient : ℕ → ℕ → R
-  /-- **The conjecture** (Part 4): the BW knot factor equals the quotient-braid
-      Jones invariant at every $(Z, N)$. -/
-  factor_is_jones : ∀ Z N : ℕ, knotFactor Z N = jonesQuotient Z N
-
--- Per AGENTS.md §3b-tax & rule 13a we provide NO global instance.
--- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.ts
-
-namespace jet_filtered_knot_factor
-
-/-- Conditional on `jet_filtered_knot_factor`, the difference between the
-    per-nucleus factor and the quotient braid invariant vanishes at every $(Z, N)$. -/
-theorem factor_sub_eq_zero {R : Type*} [AddGroup R]
-    [h : jet_filtered_knot_factor R] (Z N : ℕ) :
-    h.knotFactor Z N - h.jonesQuotient Z N = 0 :=
-  sub_eq_zero.mpr (h.factor_is_jones Z N)
-
-/-- Conditional on `jet_filtered_knot_factor`, any scalar multiple of the
-    per-nucleus factor agrees with the corresponding multiple of the quotient invariant. -/
-theorem weighted_factor_eq {R : Type*} [Mul R]
-    [h : jet_filtered_knot_factor R] (w : R) (Z N : ℕ) :
-    w * h.knotFactor Z N = w * h.jonesQuotient Z N := by
-  rw [h.factor_is_jones Z N]
-
-/-- Conditional on `jet_filtered_knot_factor`, differences of the per-nucleus
-    factor across two $(Z, N)$ pairs match differences of the quotient invariant. -/
-theorem factor_diff_eq {R : Type*} [AddGroup R]
-    [h : jet_filtered_knot_factor R] (Z₁ N₁ Z₂ N₂ : ℕ) :
-    h.knotFactor Z₁ N₁ - h.knotFactor Z₂ N₂ =
-      h.jonesQuotient Z₁ N₁ - h.jonesQuotient Z₂ N₂ := by
-  rw [h.factor_is_jones Z₁ N₁, h.factor_is_jones Z₂ N₂]
-
-/-- Falsifiability witness: if two candidate tables disagree at some $(Z, N)$,
-    no `jet_filtered_knot_factor` instance can simultaneously realise both. -/
-theorem not_of_mismatch {R : Type*} (f g : ℕ → ℕ → R) (Z N : ℕ)
-    (hne : f Z N ≠ g Z N) :
-    ¬ ∃ h : jet_filtered_knot_factor R, h.knotFactor = f ∧ h.jonesQuotient = g := by
-  rintro ⟨h, rfl, rfl⟩
-  exact hne (h.factor_is_jones Z N)
-
-/-- **Word-selection necessity (`A ≥ 3` ordering split)**: when two pair orderings
-    $\omega_1, \omega_2$ at $(Z, N)$ evaluate to distinct invariants `eval ω₁ ≠ eval ω₂`,
-    no `jet_filtered_knot_factor R` instance can equate `knotFactor Z N` with `eval ω`
-    uniformly across all orderings $\omega$ — a canonical word rule is forced. -/
-theorem not_ordering_uniform_instance {R Ord : Type*} (eval : Ord → R)
-    (Z N : ℕ) (ω₁ ω₂ : Ord) (hne : eval ω₁ ≠ eval ω₂) :
-    ¬ ∃ h : jet_filtered_knot_factor R, ∀ ω : Ord, h.jonesQuotient Z N = eval ω := by
-  rintro ⟨h, h_all⟩
-  exact hne ((h_all ω₁).symm.trans (h_all ω₂))
-
-end jet_filtered_knot_factor
 
 end QOU.BraidKnot
