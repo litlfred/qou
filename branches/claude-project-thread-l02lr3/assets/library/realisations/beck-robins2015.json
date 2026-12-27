@@ -7,7 +7,7 @@
    "claim": "beck-robins2015#theorem:3.8",
    "kind": "theorem",
    "number": "3.8",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -25,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`.\nProved in `QOU/MathlibExt/EhrhartTheorem.lean` (`MathlibExt.Ehrhart.ehrhartTheorem`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Ehrhart.ehrhartTheorem",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
+      "line": 234
+     },
+     "package": "qou",
+     "module": "QOU.MathlibExt.EhrhartTheorem",
+     "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem**: the number of lattice points of the `t`-fold dilate of a full-dimensional\nintegral polytope in `ℝᵈ` is a polynomial of degree `d` in `t ≥ 1`."
      },
      "usedBy": []
     },
@@ -111,7 +130,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/EhrhartTheorem.lean",
-      "line": 240
+      "line": 242
      },
      "package": "qou",
      "module": "QOU.MathlibExt.EhrhartTheorem",
@@ -371,7 +390,7 @@
    {
     "claim": "beck-robins2015#theorem:3.8",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "3.8",
     "pages": "80-87",
     "block": "thm-sec-022-02",
@@ -380,6 +399,11 @@
       "name": "MathlibExt.CitedLattice.EhrhartTheorem",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem"
+     },
+     {
+      "name": "MathlibExt.Ehrhart.ehrhartTheorem",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MathlibExt.EhrhartTheorem/MathlibExt.Ehrhart.ehrhartTheorem"
      },
      {
       "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
@@ -1330,8 +1354,7 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "stated": 1,
+   "proved": 2,
    "none": 144
   },
   "notListed": {
@@ -1343,12 +1366,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

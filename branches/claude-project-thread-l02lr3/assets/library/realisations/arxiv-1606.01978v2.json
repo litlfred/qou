@@ -486,8 +486,27 @@
    "claim": "arxiv-1606.01978v2#theorem:2.12",
    "kind": "theorem",
    "number": "2.12",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.theorem_2_12",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/SaitoSimple.lean",
+      "line": 33
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.SaitoSimple",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SaitoSimple/QuantumWeight.PBWCrystal.theorem_2_12",
+     "description": {
+      "layer": "L2",
+      "text": "**Saito's theorem, all simple types.** Let `K` be a commutative ring, `q` a unit of `K`, and `S`\na subring with `q ∈ S` and `1 + qS ⊆ Sˣ`; for example `K = ℚ(q)` and `S` the ring of rational\nfunctions without a pole at `0`.\n\n1. Types `A` to `F`, and their sums: for every reduced word of the longest element the PBW\n   monomials are a basis of `U_q^-`, their `S`-span is `L(∞)`, and their classes modulo `q L(∞)` are\n   the elements of `B(∞)`, each once.\n2. Type `G₂`: for both reduced words of the longest element the `S`-span of the PBW monomials is\n   `L(∞)`, and their classes are the elements of `B(∞)`, each once."
+     },
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -575,14 +594,14 @@
    "claim": "arxiv-1606.01978v2#theorem:4.5",
    "kind": "theorem",
    "number": "4.5",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
      "name": "QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
      "keyword": "theorem",
-     "status": "partial",
+     "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/SimplyBraided.lean",
       "line": 491
@@ -592,7 +611,7 @@
      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SimplyBraided/QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
      "description": {
       "layer": "L2",
-      "text": "**Theorem 4.5.** Let `w` be a reduced word of the longest element in types `A` to `F` that is simply braided for `i`, and let `c` be labels of the positive\nroots. In `B(∞)`, Kashiwara's operator `f̃_i` maps the class of the PBW monomial of `c` to the class of the PBW monomial that the bracketing rule gives,\nand no other data on `w` have this class.\n\nProved in part. Missing: the type `G`."
+      "text": "**Theorem 4.5.** Let `w` be a reduced word of the longest element in types `A` to `F` that is simply braided for `i`, and let `c` be labels of the positive\nroots. In `B(∞)`, Kashiwara's operator `f̃_i` maps the class of the PBW monomial of `c` to the class of the PBW monomial that the bracketing rule gives,\nand no other data on `w` have this class.\nThe source does not consider type `G₂` (its introduction, p. 2), so this is the theorem as it states it."
      },
      "usedBy": []
     }
@@ -666,10 +685,15 @@
    {
     "claim": "arxiv-1606.01978v2#theorem:2.12",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2.12",
     "pages": "5-9",
     "lean": [
+     {
+      "name": "QuantumWeight.PBWCrystal.theorem_2_12",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SaitoSimple/QuantumWeight.PBWCrystal.theorem_2_12"
+     },
      {
       "name": "QuantumWeight.PBWCrystal.G2.saito",
       "status": "partial",
@@ -738,13 +762,13 @@
    {
     "claim": "arxiv-1606.01978v2#theorem:4.5",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "4.5",
     "pages": "11-13",
     "lean": [
      {
       "name": "QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
-      "status": "partial",
+      "status": "proved",
       "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.SimplyBraided/QuantumWeight.PBWCrystal.Bracketing.theorem_4_5"
      }
     ]
@@ -907,8 +931,7 @@
    }
   ],
   "tally": {
-   "proved": 5,
-   "stated": 2,
+   "proved": 7,
    "none": 13
   },
   "notListed": {},
@@ -918,12 +941,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootSystem",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
     }
    ]
   }

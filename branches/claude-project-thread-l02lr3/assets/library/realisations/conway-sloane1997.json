@@ -79,8 +79,27 @@
    "claim": "conway-sloane1997#theorem:2.4",
    "kind": "theorem",
    "number": "2.4",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrystalBall.contactPolytope_reciprocity",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrystalBallReciprocity.lean",
+      "line": 683
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrystalBallReciprocity",
+     "href": "en/lean/qou/#/m/MathlibExt.CrystalBallReciprocity/MathlibExt.CrystalBall.contactPolytope_reciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Conway–Sloane, Theorem 2.4.** Let the lattice `M` of dimension `d + 1` be spanned over `ℚ` by\nits minimal vectors. The number of lattice points in the `r`-fold dilate of the contact polytope is\na polynomial `g` of degree `d + 1` in `r ≥ 1`, the number in its interior is\n`(-1) ^ (d + 1) g (-r)`, and the number on its boundary is a polynomial of degree `d`. At `r = 0`\nthe number on the boundary is one."
+     },
+     "usedBy": []
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -217,11 +236,16 @@
    {
     "claim": "conway-sloane1997#theorem:2.4",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2.4",
     "pages": "2372-2373 (journal)",
     "block": "the-f12-2-4",
     "lean": [
+     {
+      "name": "MathlibExt.CrystalBall.contactPolytope_reciprocity",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrystalBallReciprocity/MathlibExt.CrystalBall.contactPolytope_reciprocity"
+     },
      {
       "name": "MathlibExt.CitedLattice.fcc_reciprocity",
       "status": "partial",
@@ -306,8 +330,7 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "stated": 1,
+   "proved": 2,
    "ingest-linked": 2,
    "none": 11
   },
@@ -320,17 +343,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b4df12c207cce3ad041cdd6723d2368414bc2832/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/169d7e426b4783f66285519584a837f9d1c442db/folio/quantum-observable-universe/observations"
     }
    ]
   }
