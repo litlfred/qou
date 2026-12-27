@@ -54,22 +54,6 @@
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
-      "@id": "./claude-project-thread-r2g0xi/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-r2g0xi/_build-record.json"
-      },
-      "slug": "claude-project-thread-r2g0xi",
-      "branch": "claude/project-thread-r2g0xi",
-      "commit": "dc16e0163a7903ad19c4b9ea58631254ac3c6deb",
-      "builtAt": "2026-12-27T15:52:18Z",
-      "pr": 20843,
-      "title": "Mixing angle: the 3 : 5 charge ratio, Stokes on Bring's surface, and the weak triplet on the extension by q"
-    },
-    {
       "@id": "./claude-project-thread-1j1da5/",
       "@type": [
         "prov:Entity",
