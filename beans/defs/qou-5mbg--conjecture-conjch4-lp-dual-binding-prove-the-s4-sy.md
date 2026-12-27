@@ -9,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T05:59:55Z
+updated_at: 2026-12-27T06:09:44Z
 parent: b9cj
 ---
 
@@ -23,3 +23,8 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-27 06:02Z claimed
 Claimed by 'Derive shell closures and magic numbers': prove or refute the selection in Lean, with conj:q-integer-mass-formula as an explicit hypothesis.
+
+
+
+## 2026-12-27 06:10Z refuted as stated
+No ordering of distinct strands is symmetric under the hydrogens, and the minimum is never unique. An owner card for the PR and the text correction is pending; keep this bean open until they are in. Note: /mnt/project-files/molecular-ordering-2026-12-27/.

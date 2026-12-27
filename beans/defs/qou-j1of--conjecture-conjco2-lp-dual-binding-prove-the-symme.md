@@ -9,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T05:59:55Z
+updated_at: 2026-12-27T06:09:44Z
 parent: b9cj
 ---
 
@@ -23,3 +23,8 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-27 06:02Z claimed
 Claimed by 'Derive shell closures and magic numbers': prove or refute the selection in Lean, with conj:q-integer-mass-formula as an explicit hypothesis.
+
+
+
+## 2026-12-27 06:10Z partly settled
+O C O and C O O tie, so the ordering does not select the straight shape. Still open: the selection over electron assignments, because the statement does not say which letters a double bond puts into the chain. The paper also uses two different letters for the same bond. An owner card is pending; keep this bean open.
