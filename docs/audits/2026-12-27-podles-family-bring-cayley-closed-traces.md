@@ -45,8 +45,7 @@ constants, which are the same for every one-holed torus. They also hold for the 
 Askey–Wilson parameters (√t, −√t, √q, −√q), of which the sphere is t = q. The central element gives
 M + M⁻¹ = −(t/q + q/t) (`central_value.py`): −2 for the sphere, 648 + 1050φ for Bring. So Bring's
 torus and the equatorial sphere share an algebra but not a central character. The epic thread
-found this independently. The sentence "Bring's surface does not change this sphere" in
-`bring-systole-torus-skein.md` is therefore misleading, and so is that probe's title. Also, U′_q(so₃) is a
+found this independently. That probe's title is therefore misleading. Also, U′_q(so₃) is a
 coideal in U_q(sl₃), not in U_q(sl₂) as `bring_q_geodesics/RESULTS.md` says (from general
 knowledge, not checked against a source here).
 
@@ -140,7 +139,7 @@ the traces [γ] and their S₅ action, but no Laurent-polynomial formula from th
 
 Not done: explicit N⁹-dimensional matrices, and any functional or *-structure.
 
-## 5. Needs the owner
+## 5. Owner decision
 
-1. Whether to open a PR for the Lean file, the probes and this note.
-2. Whether to correct the sentence about the equatorial sphere in `bring-systole-torus-skein.md`.
+2026-12-27 11:29Z, card option *"Open PR and fix the page"*: the sentence in
+`bring-systole-torus-skein.md` that tied Bring to the equatorial sphere is replaced.
