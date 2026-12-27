@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-categorical-instanton",
+  "branch": "claude/categorical-instanton",
+  "pr": 20306,
+  "prClosedAt": "2026-12-27T01:47:09Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T02:05:21Z",
+    "commit": "5ad7354c648035e0d5c7afbeac104708536ab3a2",
+    "base": "d213ceefd3e4aff66dcd5506a8b51b02a240c22c",
+    "builder": "agent"
+  }
+}

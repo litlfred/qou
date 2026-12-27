@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-l02lr3/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-l02lr3/_build-record.json"
+      },
+      "slug": "claude-project-thread-l02lr3",
+      "branch": "claude/project-thread-l02lr3",
+      "commit": "b4df12c207cce3ad041cdd6723d2368414bc2832",
+      "builtAt": "2026-12-27T02:05:14Z",
+      "pr": 20052,
+      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
       "@id": "./claude-project-thread-8unp5j/",
       "@type": [
         "prov:Entity",

@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-annulus-index-two-2026-12-26",
+  "branch": "claude/annulus-index-two-2026-12-26",
+  "pr": 20151,
+  "prClosedAt": "2026-12-27T00:46:01Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T02:02:00Z",
+    "commit": "b497e36ff4a2c0833320c8e65dee7967658c91bc",
+    "base": "d213ceefd3e4aff66dcd5506a8b51b02a240c22c",
+    "builder": "agent"
+  }
+}

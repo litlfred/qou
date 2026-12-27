@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-borromean-minimal-no-compiler-2026-12-26",
+  "branch": "claude/borromean-minimal-no-compiler-2026-12-26",
+  "pr": 20116,
+  "prClosedAt": "2026-12-27T01:46:38Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T01:49:13Z",
+    "commit": "3180e569fe46e9b3d46e860ba844ce7295d6c9b3",
+    "base": "5097262c3cbc10442425d199f6baee5791e920da",
+    "builder": "agent"
+  }
+}

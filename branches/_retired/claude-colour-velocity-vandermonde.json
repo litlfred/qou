@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-colour-velocity-vandermonde",
+  "branch": "claude/colour-velocity-vandermonde",
+  "pr": 20319,
+  "prClosedAt": "2026-12-27T01:45:22Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T01:47:11Z",
+    "commit": "b65af6c4f9255f7315aa6a410f0fe1d84d73f85a",
+    "base": "eb970fb2bab9e372aedb02a0dab8f0593857ee3a",
+    "builder": "agent"
+  }
+}
