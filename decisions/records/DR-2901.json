@@ -2,13 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-2901",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The Lean proofs of Yekutieli's theorems on twisted deformations and pronilpotent gerbes are opened and merged.",
-  "decides": "Open and merge the finished twisted deformation proofs?",
-  "statement": "The Lean proofs of Yekutieli's Theorem 7.2 on twisted deformations (associative case) and Theorem 6.10 on pronilpotent gerbes are opened as a pull request and merged when its checks pass. The approval covers these proofs only.",
+  "kind": "standing-rule",
+  "title": "Prove Kesten's and Banica's amenability theorems over commutative rings",
+  "decides": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass",
+  "statement": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass.",
   "topics": [
+    "lean",
     "decision-cards",
-    "citations"
+    "swarm"
   ],
   "participants": [
     {
@@ -18,46 +19,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:cited-quantum-group-lean-thread",
-      "name": "Prove cited quantum-group results in Lean thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
-    }
-  ],
-  "options": [
-    {
-      "label": "Open it, merge when checks pass",
-      "chosen": true
-    },
-    {
-      "label": "Open it, I review first",
-      "chosen": false
-    },
-    {
-      "label": "Keep it saved",
-      "chosen": false
+      "role": "triager"
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2225",
-      "quote": "Open it, merge when checks pass"
+      "ref": "docs/coordination/owner-rulings.md#L2009",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2009",
+      "quote": "Open it, merge when green"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4PWqsEAWebXrwgCMq9odc7"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-yk72"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-tr22"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUeaSwn4JyfA6zcJLFZ4MEY"
     }
   ],
   "decidedAt": "2026-12-27",
@@ -68,17 +46,24 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-27",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 2009"
     }
   ],
-  "summary": "The Lean proofs of Yekutieli's theorems on twisted deformations and pronilpotent gerbes are opened and merged.",
+  "summary": "Prove Kesten's and Banica's amenability theorems over commutative rings",
   "createdAt": "2026-12-27",
-  "priority": "high",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2225",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2009",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,8 +77,8 @@
       },
       {
         "provider": "agent",
-        "id": "cited-quantum-group-lean-thread",
-        "displayName": "Prove cited quantum-group results in Lean thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
