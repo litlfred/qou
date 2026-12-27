@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:17:59Z",
- "generatedBy": "preview-index.yml run 52179900981",
+ "generatedAt": "2026-12-27T22:24:41Z",
+ "generatedBy": "preview-index.yml run 52180692326",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,54 @@
  },
  "prs": [
   {
+   "number": 21041,
+   "title": "Use one definition of 1 + q + \u22ef + q\u207f\u207b\u00b9 in 20 more Lean files",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e5be8bdb36fd12428ba9c1fe84cc40c1ce0b529d",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-27T22:23:37Z",
+   "createdAt": "2026-12-27T22:23:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "4926917c74ce2c13399fd308c33de0be3a284515",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T22:23:23Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "18711c5d92179fffe56358e2c2a8f349a9248bd6",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T22:22:54Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
    "number": 21033,
    "title": "Separated supports: the exact count of words after one inductive step",
    "stage": "merge",
@@ -39,10 +87,25 @@
    ],
    "head": "9b8376debc7be4b3f13e77aa2e2bab5e4e33c0f7",
    "branch": "claude/separated-support-count",
-   "updatedAt": "2026-12-27T22:17:23Z",
+   "updatedAt": "2026-12-27T22:21:54Z",
    "createdAt": "2026-12-27T22:02:19Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 20954,
+   "title": "Label proofs that rest on an outside source as \"Proof (cited)\"; one \u25a1 and one heading per proof",
+   "stage": "ready",
+   "labels": [],
+   "head": "6f769a2fa0aea2632a30778166592da7e468d792",
+   "branch": "claude/project-thread-xrtdtj",
+   "updatedAt": "2026-12-27T22:21:28Z",
+   "createdAt": "2026-12-27T18:52:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg9zZ7enXgmQxh6vMmZRerdS"
+   }
   },
   {
    "number": 21012,
@@ -59,23 +122,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "61e0c4df10546aef931ad24014415b1b7e96c202",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T22:16:52Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
    }
   },
   {
@@ -343,23 +389,6 @@
    "createdAt": "2026-12-27T21:40:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "bfb4a6cf1a981f43731a2fd8785af5c6c03a51a7",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T21:32:47Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
   },
   {
    "number": 21020,
@@ -682,21 +711,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20954,
-   "title": "Label proofs that rest on an outside source as \"Proof (cited)\"; one \u25a1 and one heading per proof",
-   "stage": "draft",
-   "labels": [],
-   "head": "8d2afbdf007a34b9a10dc36393ccdedecf6a99aa",
-   "branch": "claude/project-thread-xrtdtj",
-   "updatedAt": "2026-12-27T19:10:52Z",
-   "createdAt": "2026-12-27T18:52:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg9zZ7enXgmQxh6vMmZRerdS"
    }
   },
   {
