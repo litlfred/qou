@@ -21,25 +21,26 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 3,
+  "candidates": 5,
   "by_kind": {
    "lemma": 2,
-   "proposition": 1
+   "proposition": 1,
+   "theorem": 2
   },
-  "formalization_candidates": 3,
+  "formalization_candidates": 5,
   "by_domain": {
-   "math": 3
+   "math": 5
   },
   "by_evidence_kind": {
-   "deductive-proof": 3
+   "deductive-proof": 5
   },
   "by_evidence_location": {
-   "in-paper": 3
+   "in-paper": 5
   },
   "by_lean_status": {
-   "unformalized": 3
+   "proved-here": 5
   },
-  "needs_lean_proof": 3
+  "needs_lean_proof": 0
  },
  "candidates": [
   {
@@ -63,9 +64,12 @@
    "block_id": "lem-sec-002-01",
    "block_iri": "library/arxiv-2304.07001v3/blocks/lem-sec-002-01",
    "claim_id": "arxiv-2304.07001v3#lemma:3.1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/PartialTheta.lean:chi_symm"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-27 qou-crw2 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "lemma",
@@ -88,9 +92,12 @@
    "block_id": "lem-sec-002-02",
    "block_iri": "library/arxiv-2304.07001v3/blocks/lem-sec-002-02",
    "claim_id": "arxiv-2304.07001v3#lemma:3.2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/PartialTheta.lean:signedSum_distinct"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-27 qou-crw2 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "proposition",
@@ -113,9 +120,58 @@
    "block_id": "prop-sec-002-03",
    "block_iri": "library/arxiv-2304.07001v3/blocks/prop-sec-002-03",
    "claim_id": "arxiv-2304.07001v3#proposition:3.3",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Proposition33.lean:ftilde_chi_expansion"
+   ],
+   "needs_lean_proof": false,
+   "lean_updated": "2026-12-27 qou-crw2 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": "Resurgence of the series of a partial theta function",
+   "claim_id": "arxiv-2304.07001v3#theorem:1.2",
+   "statement": "Let f be the even periodic function with the value c on +-k1 and -c on +-k2 modulo M, with 0 < k1 < k2 < M/2, for which the partial theta series satisfies a strange identity. The formal series F_f has a resurgent Borel transform, given by an explicit sum. Its median resummation is analytic for Re x > 0 and has radial limits at the points of (1/2 pi i)Q on its natural boundary. For rational alpha other than 0, the limit at -1/(2 pi i alpha) is an explicit integral of a theta series plus a value of the dual partial theta series.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Theorem12.lean:resurgence_partial_theta"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved with one consequence of the strange identity as hypothesis: the vertical limits of the partial theta series at the rational numbers. The singular points are those with nonzero f-tilde; the source prints 'or' where both conditions are needed.",
+   "lean_updated": "2026-12-27 qou-crw2 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.4",
+   "name": "Median resummation for torus knots",
+   "claim_id": "arxiv-2304.07001v3#theorem:1.4",
+   "statement": "Let s, t be coprime and let chi be the periodic function of the torus knot T(s,t) for a pair (n,m). For rational alpha other than 0, the median resummation of F_chi at -1/(2 pi i alpha) is the value at alpha of the partial theta series with coefficients n chi(n).",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Theorem14.lean:median_torus_knot"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved for all 0 < n < s and 0 < m < t. No strange identity is assumed.",
+   "lean_updated": "2026-12-27 qou-crw2 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }
