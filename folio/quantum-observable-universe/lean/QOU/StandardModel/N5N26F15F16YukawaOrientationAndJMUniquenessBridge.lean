@@ -482,9 +482,6 @@ section OrderedRingTheorems
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private theorem pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  nlinarith
-
 private theorem sq_pos_of_pos' {a : R} (ha : 0 < a) : 0 < a ^ 2 := by
   nlinarith
 
@@ -517,7 +514,7 @@ private theorem pow_strict_mono_of_gt_one {q : R} (h1 : 1 < q) {m n : ℕ} (hmn 
 private theorem qi_pos_and_lt_one {q qi : R} (hq : q * qi = 1) (h1 : 1 < q) :
     0 < qi ∧ qi < 1 := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have hqi1 : qi < 1 := by nlinarith
   exact ⟨hqi0, hqi1⟩
 
@@ -526,7 +523,7 @@ private theorem qi_pow_lt_one {q qi : R} (hq : q * qi = 1) (h1 : 1 < q) {n : ℕ
   have hqn : 1 < q ^ n := pow_gt_one h1 n hn
   have hprod : q ^ n * qi ^ n = 1 := pow_mul_pow_eq_one hq n
   have hqn0 : 0 < q ^ n := lt_trans zero_lt_one hqn
-  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_left hqn0 (by rw [hprod]; exact zero_lt_one)
+  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_right (by rw [hprod]; exact zero_lt_one) hqn0.le
   have hqin1 : qi ^ n < 1 := by nlinarith
   exact ⟨hqin0, hqin1⟩
 
@@ -541,7 +538,7 @@ private theorem qi_pow_strict_anti_of_gt_one {q qi : R} (hq : q * qi = 1) (h1 : 
     | zero => simp
     | succ k => exact lt_trans zero_lt_one (pow_gt_one h1 (k + 1) (Nat.succ_pos k))
   have hqn0 : 0 < q ^ n := lt_trans hqm0 hqn_gt
-  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_left hqn0 (by rw [hn]; exact zero_lt_one)
+  have hqin0 : 0 < qi ^ n := pos_of_mul_pos_right (by rw [hn]; exact zero_lt_one) hqn0.le
   nlinarith
 
 /-- Strict positivity and strict monotonicity of `N5` Frohman–Gelca windings `W_FG(n)` for `q > 1`. -/
@@ -698,7 +695,7 @@ theorem f15_even_pure_braid_premise_b_strict_obstruction {q qi : R} (hq : q * qi
     have hw_pos : 0 < wFG q qi (2 * k) := (wFG_strict_pos_and_mono hq h1).1 (2 * k) (by omega)
     have hprod_pos : 0 < qInt2 q qi * yukawaRec q qi (2 * k) := by
       rw [hcl.1]; exact mul_pos hq3_pos hw_pos
-    have hA_pos : 0 < yukawaRec q qi (2 * k) := pos_of_mul_pos_left hq2_pos hprod_pos
+    have hA_pos : 0 < yukawaRec q qi (2 * k) := pos_of_mul_pos_right hprod_pos hq2_pos.le
     have hsq_pos : 0 < yukawaRec q qi (2 * k) ^ 2 := sq_pos_of_pos' hA_pos
     exact ⟨hA_pos, by rw [hdich.1]; linarith⟩
   · have hqp : 0 < q ^ (2 * k + 1) := lt_trans zero_lt_one (pow_gt_one h1 (2 * k + 1) (by omega))
@@ -706,7 +703,7 @@ theorem f15_even_pure_braid_premise_b_strict_obstruction {q qi : R} (hq : q * qi
     have hsum_pos : 0 < q ^ (2 * k + 1) + qi ^ (2 * k + 1) := by linarith
     have hprod_pos : 0 < qInt2 q qi * yukawaRec q qi (2 * k + 1) := by
       rw [hcl.2]; exact mul_pos hq3_pos hsum_pos
-    have hA_pos : 0 < yukawaRec q qi (2 * k + 1) := pos_of_mul_pos_left hq2_pos hprod_pos
+    have hA_pos : 0 < yukawaRec q qi (2 * k + 1) := pos_of_mul_pos_right hprod_pos hq2_pos.le
     have hsq_pos : 0 < yukawaRec q qi (2 * k + 1) ^ 2 := sq_pos_of_pos' hA_pos
     exact ⟨hA_pos, by rw [hdich.2]; exact hsq_pos⟩
 
@@ -757,7 +754,7 @@ theorem four_row_chiral_orientation_iff_passivity {q qi : R} (hq : q * qi = 1) (
       (1 < q ↔ blSlot0 q qi ^ 2 < blSlot3 q qi ^ 2) ∧
       (1 < q ↔ 0 < yukawaRec q qi 8) ∧
       (1 < q ↔ z5Hook2111 q qi < z5Hook41 q qi) := by
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have h_sym_le : q ≤ 1 → 1 ≤ qi := by
     intro hle
     rcases le_or_gt 1 qi with hge | hlt

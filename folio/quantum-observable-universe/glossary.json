@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T16:40:53.025Z",
+  "generated": "2026-12-26T23:24:58.094Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -963,7 +963,7 @@
       "section": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
       "block": "def:cluster-n-body-term",
       "kind": "definition",
-      "lean": "qou:QOU.ClusterNBodyTerm"
+      "lean": "qou:QOU.Core.CellExpansion.cellTerm"
     },
     {
       "slug": "cmb-boundary-datum",

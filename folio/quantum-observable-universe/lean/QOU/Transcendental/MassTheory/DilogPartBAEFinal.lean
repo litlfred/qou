@@ -1,3 +1,4 @@
+import QOU.Core.DilogPartBSchedule
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.TendstoBoundaryMajorant
 import QOU.Transcendental.MassTheory.DilogPartBWindowMeasure
@@ -33,8 +34,6 @@ open _root_.DilogPartBBoundarySeed
 
 open Filter Topology MeasureTheory
 open scoped ENNReal
-
-theorem epsBC_pos (m : ℕ) : 0 < epsBC m := by unfold epsBC; positivity
 
 /-- **Analytic squeeze — eventual no-resonance ⇒ boundary term vanishes.**  For `x ∈ (0,1)`, if
     `ε_m ≤ frac(s_m)` eventually (the no-resonance condition), the branch-index boundary term
