@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-r2g0xi",
+  "branch": "claude/project-thread-r2g0xi",
+  "pr": 20679,
+  "prClosedAt": "2026-12-27T14:51:43Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T14:36:49Z",
+    "commit": "4f5330d5ca2bca2e14bb689e4d9668f50d0900c5",
+    "base": "a4e1b4ab5b77db41b1cb08c7a8ab23f05f270b15",
+    "builder": "agent"
+  }
+}
