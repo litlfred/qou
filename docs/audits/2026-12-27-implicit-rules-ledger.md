@@ -71,7 +71,7 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 52 | A nucleon that hops leaves the isospin state of its word unchanged: the word does not rearrange | first-principles derivation only | Open | Assumed in the three-nucleon runs of that thread. If the word rearranges, the hop carries an overlap factor, which for q other than 1 acts on the isospin states. Not known: how a hop acts on the word. | qou-imr0 | first principles |
 | 53 | The isospin energy is the rest-energy rule applied to the spinor strand linked once round the nucleus | first-principles derivation only | Ruled | Adopted 2026-12-27 11:46Z. Size κ/2 to leading order, no free number. | qou-imr0 | first principles |
 | 54 | Rest energy = −κ · log(trace); the trace is a weight that multiplies | first-principles derivation; planned for `def:q-energy`, wording held | Ruled | Adopted 2026-12-27 11:29Z. The logarithm is forced by additivity and continuity; that the rest energy is read from this trace is the premise. | qou-imr0 | first principles |
-| 55 | q lies on the unit circle | first-principles derivation only | Ruled | Adopted 2026-12-27 11:40Z, to be tried. The paper has q real and above 1. A positive trace for every number of strands then asks for q = exp(iπ/k) (Jones 1983, cited). | qou-imr0 | first principles |
+| 55 | q lies on the unit circle | first-principles derivation only | Ruled | **Withdrawn 2026-12-27 11:59Z: "we cant limit q to unit circle".** Had been adopted at 11:40Z, to be tried. The paper has q real and above 1. A positive trace for every number of strands then asks for q = exp(iπ/k) (Jones 1983, cited). | qou-imr0 | first principles |
 
 ## Fine-structure constant
 
