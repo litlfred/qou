@@ -27,7 +27,7 @@ This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aet
 
 **Normalisation**
 
-The Skein contribution divided by the Borromean topological quantum gives a dimensionless residual:
+The Skein contribution can be divided by the [vacuum volume scale](#def:vacuum-volume-scale) of the Borromean rings. The divisor is a fixed number and [not the mass of the baryon](#prop:vacuum-volume-scale-not-mass); the relative agreement below does not depend on it:
 
 $$
   \widetilde{\Delta S}(n - p)
@@ -70,4 +70,4 @@ The identity predicts $\Delta S(n - p)$ from $\mathrm{Cal}_e$, $\mathrm{Cal}_q$,
 
 **Scope**
 
-The Borromean mass ansatz is consistent with CODATA to $\sim 1\,000$ ppm using only $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a fixed topological invariant. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.
+The common-scale formula agrees with CODATA to $\sim 1\,000$ ppm using only $\mathrm{Cal}_e$ and $\mathrm{Cal}_q$. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.

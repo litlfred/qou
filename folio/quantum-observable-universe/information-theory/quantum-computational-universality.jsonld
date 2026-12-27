@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
     "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
     "papers/quantum-observable-universe/blocks/rem-toffoli-q-and",
     "papers/quantum-observable-universe/blocks/rem-complex-aether-interpretation"
   ],

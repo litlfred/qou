@@ -1,11 +1,15 @@
-Let $K$ be a Bring-embeddable knot with shape parameter $z_K \in \overline{\mathbb{Q}} \setminus \mathbb{R}$ (non-real, as for the shape of an ideal tetrahedron of positive volume) and let $F = \mathbb{Q}(z_K)$. Then $\dim_\mathbb{Q} K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q} \geq 1$ for every $n \geq 2$, and at $n = 2$ the depth-2 component of $\tau_{\mathrm{arch}}\bigl(\mathrm{Li}_2^q(z_K)\bigr)$ has non-zero real regulator:
+Let $F$ be a number field, $\sigma \colon F \to \mathbb{C}$ an embedding, and $z \in F$ such that $\sigma(z)$ is not real. Let $D$ be the Bloch–Wigner function and $\mathrm{Li}_2^q(x) = \sum_{n \geq 1} x^n / (n\,[n]_q)$.
+
+1. For every $n \geq 2$ the indecomposable part of $K_{2n-1}(F) \otimes \mathbb{Q}$ has finite dimension at least $1$.
+2. If $|\sigma(z)| \leq 1$, then, for $x = \sigma(z)$,
 
 $$
-  D\bigl(z_K\bigr) \;\neq\; 0,
+\lim_{q \to 1} \bigl( \operatorname{Im} \mathrm{Li}_2^q(x) + \log|x| \, \arg(1 - x) \bigr) = D(\sigma(z)) .
 $$
 
-where $D$ is the Bloch–Wigner dilogarithm.
+3. If $|\sigma(z)| \geq 1$, the same limit for $x = \sigma(z)^{-1}$ is $-D(\sigma(z))$.
+4. $D(\sigma(z)) \neq 0$.
 
-The rank bound is Borel's theorem and $D(z) \neq 0$ for non-real $z$ is classical; that $D(z_K)$ is the regulator of the depth-2 component of $\tau_{\mathrm{arch}}(\mathrm{Li}_2^q(z_K))$ rests on the [depth-2 identification](#conj:depth-2-identification-bloch-suslin).
+The case of interest is the shape $z_K$ of an ideal tetrahedron of positive volume in a hyperbolic knot complement, with $F = \mathbb{Q}(z_K)$. There the $q$-dilogarithm at the shape, or at its inverse if $|z_K| > 1$, corrected by a product of two functions of depth one, has a non-zero limit as $q \to 1$. For real $\sigma(z)$ the function $D$ vanishes, so item 4 fails there.
 
-The full soft-sharpness half of the depth correspondence [GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence), namely $\tau_{\mathrm{arch}}\bigl(\mathrm{Li}_n^q(z_K)\bigr) \not\equiv 0 \pmod{\mathcal{P}_{n-1}}$ for every $n \geq 2$, is not asserted here. It requires in addition the non-vanishing of $D_n(z_K)$ for $n \geq 3$ and the statement that a non-zero regulator value is not a period of depth at most $n-1$, a transcendence input of period-conjecture type. For real $z_K$ the function $D$ vanishes and the $n = 2$ statement fails.
+This does not prove the soft-sharpness half of the [depth correspondence](#conj:gb-depth-period-correspondence), which asks for more even at $n = 2$: that the period obtained in the limit is not a period of depth at most $n - 1$. That is a transcendence statement of the type of the period conjecture, and a non-zero real number does not give it. For $n \geq 3$ the analogue of $D$ is the single-valued polylogarithm $D_n$. For every even $n$ its value at every non-real number is [non-zero](#prop:single-valued-polylog-sign). For odd $n \geq 3$ this holds at the shapes $\zeta_6$ and $i$, but $D_n$ vanishes at some non-real numbers. For $n \geq 3$ it is also open whether $D_n(\sigma(z))$ is the limit attached to the depth-$n$ component.

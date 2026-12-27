@@ -11,4 +11,5 @@ export default proof({
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: The Lean proofs are `one_config_ratio_shift`, `carbon_D_eq_shift` (with `carbon_trace_shift`, `carbon_det_shift`), `fock_pole_chordal` and `chordal_to_pole`." },
   ],
+  citedSteps: [{ cite: "fock1935" }],
 });

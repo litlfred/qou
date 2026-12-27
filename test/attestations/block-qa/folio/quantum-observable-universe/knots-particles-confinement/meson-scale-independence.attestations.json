@@ -421,6 +421,39 @@
         "reviewed_tree": "7e4875da52a90d240c82457172a7ab13e45501e4",
         "evidence": "Re-reviewed after the meson wording sync with #20780 (def:categorical-meson now names sigma_0^{±2} the mass word of a charged meson). Only two non-statement paragraphs changed: 'adding crossings to the meson word' -> 'to the mass word of a charged meson', and 'the Hopf link L_+, the binding topology of the meson' -> 'the closure of the mass word of a charged meson'. The italic statement is unchanged. Lean QOU.ParticleInteractions.meson_scale_independence (meson-scale-independence.lean) proves over an ordered CommRing that for any positive assignment m satisfying a set of homogeneous ratio constraints b*m_i = a*m_j, every c>0 gives a positive rescaled assignment satisfying them, and some positive assignment satisfying them has a different pion mass (c=2, linear_combination); this is exactly the narrative statement. The Hopf-volume paragraph is labelled in both the .md and the Lean docstring as a cited fact not formalised. No sorry; Lean unchanged.",
         "notes": "Meson definition sync (#20780), defsync-meson PR"
+      },
+      {
+        "field_hash": {
+          "md": "5ee4ea81a952",
+          "ts": "19673d1f708e"
+        },
+        "result": "pass",
+        "evidence": "Only the remark on the volume normalisation after the proposition changed: the baryon scale comes from the proton relation through Vol(4_1)/hbar_q^2, not from the baryon's own volume. The statement and its Lean reference meson_scale_independence are unchanged: positive assignments satisfying ratio conditions b*m_i = a*m_j are closed under scaling by c > 0.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T18:23:58.000Z",
+        "reviewed_sha": "b4dca8b5b3f664d653ed4eb1992b6a44335f7854",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "97f485f2d8ff",
+          "ts": "19673d1f708e",
+          "lean": "a83d414de067",
+          "lean_statement": "0471b3ba8d96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f09a881c4fa232506991ca5a03299542491fa5d7",
+        "evidence": "Read on the merge of #20854 with main. The italic statement matches QOU.ParticleInteractions.meson_scale_independence over an ordered commutative ring: item 1 (rescaling by any c > 0 keeps positivity and every homogeneous ratio condition) and item 2 (some positive assignment satisfying them has a different pion mass, c = 2). The merge joins two edits outside the statement: main's volume-normalisation paragraph and this branch's phrase 'mass word of a charged meson'. Statement and Lean unchanged. Not compiled here.",
+        "notes": "By the session that merged main into #20854; not the author of either edit."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1218,6 +1251,24 @@
         "reviewed_at": "2026-08-15T21:33:10.747Z",
         "reviewed_sha": "27d5b1cc8ff8adabb5571ed160d6f611d5656a64",
         "evidence": "Read full block in context (kind proposition); no nonspeakable syntax construction present."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5ee4ea81a952",
+          "ts": "19673d1f708e"
+        },
+        "result": "pass",
+        "evidence": "Only the remark on the volume normalisation after the proposition changed: the baryon scale comes from the proton relation through Vol(4_1)/hbar_q^2, not from the baryon's own volume. The statement and its Lean reference meson_scale_independence are unchanged: positive assignments satisfying ratio conditions b*m_i = a*m_j are closed under scaling by c > 0.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T18:23:58.000Z",
+        "reviewed_sha": "b4dca8b5b3f664d653ed4eb1992b6a44335f7854",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

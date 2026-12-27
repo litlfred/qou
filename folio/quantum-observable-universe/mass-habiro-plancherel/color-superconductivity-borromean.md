@@ -18,7 +18,6 @@ The transition features:
 | $\bar{\mu}(123)$ | $1$ | $0$ |
 | Vol(complement) | $7.32772$ | $0$ (torus link) |
 | Stable diquarks | No | Yes (condensate) |
-| Mass source | Borromean volume | :refterm[Crossing energy]{#crossing-energy} |
 
 Continuous interpolation between $\bar{\mu} = 1$ and $\bar{\mu} = 0$ is impossible. The Milnor invariant is a concordance invariant and jumps discontinuously. This forces a first-order topological phase transition.
 
@@ -57,23 +56,11 @@ $$
    \approx  2.011 \quad\text{Skein units}.
 $$
 
-This is the strong-channel energy of a single Hopf-link pair. Converting to physical units via the :refterm[proton]{#categorical-proton} mass scale $m_p \approx 938$ MeV and the Borromean volume ratio gives:
-
-$$
-  \Delta_{\mathrm{CFL}}^{\mathrm{phys}}
-   \sim 
-  \frac{q + q^{-1}}{V_B / \hbar_q^2}
-   \cdot  m_pc^2
-   \sim 
-  \frac{2.011}{746.4}
-   \times  938  \mathrm{MeV}
-   \approx  2.5  \mathrm{MeV}.
-$$
-
-This estimate falls **below** perturbative QCD predictions of $\Delta_{\mathrm{CFL}} \sim 10\text{--}100$ MeV at high density, by a factor of roughly $4$ to $40$. It is a single-pair estimate; multi-diquark coherence effects would raise it, and whether they close a gap of this size is pending.
+This is the strong-channel energy of a single Hopf-link pair, in Skein units. The size of a Skein unit in MeV is not fixed here, so there is no comparison yet with the perturbative QCD value of $\Delta_{\mathrm{CFL}}$.
 
 **Phase sequence in :refterm[neutron]{#categorical-neutron} stars.**
-The [strangelet crossing energy](#prop:strangelet-crossing-energy) and [energy crossover](#rem:borromean-hopf-energy-crossover) establish a layered structure in neutron stars:
+Together with the [strangelet crossing energy](#prop:strangelet-crossing-energy), the conjecture suggests a layered structure in neutron stars. The critical density $\rho_c$ is not computed.
+
 
 | Layer | Density | Topology | Phase |
 |-------|---------|----------|-------|
@@ -85,7 +72,6 @@ The [strangelet crossing energy](#prop:strangelet-crossing-energy) and [energy c
 The topological invariants $\bar{\mu}(123)$ and $\mathrm{lk}(i,j)$ cannot simultaneously take non-zero values. The transition between layers is first-order. It is indicated by the discontinuous jump in $\bar{\mu}$.
 
 **Falsifiability.**
-The conjecture provides three predictions.
-1. **Neutron star mass-radius relation.** The CFL core possesses a stiffer equation of state than nuclear matter. The zero-volume contribution to mass results in lower density at a given pressure. This induces a kink in the $M(R)$ relation at $\rho_c$.
-2. **Cooling rate.** The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV suppresses :refterm[neutrino]{#neutrino-knot} emission below $T \sim \Delta_{\mathrm{CFL}} / k_B \sim 3 \times 10^{10}$ K. Stars with CFL cores cool more slowly at intermediate ages.
-3. **Gravitational wave signature.** The first-order transition at $\rho_c$ introduces a density discontinuity. This shifts the $f$-mode oscillation spectrum of neutron stars. This signature is accessible to LIGO/Virgo.
+The conjecture provides two qualitative predictions.
+1. **Cooling rate.** The CFL gap suppresses :refterm[neutrino]{#neutrino-knot} emission below $T \sim \Delta_{\mathrm{CFL}} / k_B$. Stars with CFL cores cool more slowly at intermediate ages.
+2. **Gravitational wave signature.** The first-order transition at $\rho_c$ introduces a density discontinuity. This shifts the $f$-mode oscillation spectrum of neutron stars. This signature is accessible to LIGO/Virgo.

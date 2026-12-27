@@ -613,6 +613,22 @@
         "reviewed_at": "2026-12-22T17:00:19.157Z",
         "reviewed_sha": "f0736c288f98455e2228d424f1bee2dae7f00622",
         "notes": "Independent agent review of statement, narrative proof and Lean: they agree item by item, the bundled theorem has no hypotheses (classicalDilog and logSinhIntegral are proved instances on the correct domains), habiroAction is -4 times Mathlib's interval integral with integrability proved, LiTwo is the series sum x^k/k^2; constants confirmed numerically. After that review the author thread applied its findings: domains in the functional-equation sentence, a formal-sum caveat in item 1, and corrected remarks (outside the formal claim); Lean theorem unchanged, one helper lemma moved to its own module."
+      },
+      {
+        "field_hash": {
+          "md": "08e85a99dd17",
+          "ts": "4600558ea948",
+          "lean": "5730893723a2",
+          "lean_statement": "0f9ee7c44342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
+        "evidence": "Reread. The two items are unchanged; the literature paragraph now says that the Costin-Garoufalidis conjecture holds for every torus knot, thm:torus-knot-kashaev-resurgence."
       }
     ]
   }

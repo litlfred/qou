@@ -12,18 +12,12 @@
   ],
   "label": "prf:b1-soft-sharpness-theorem",
   "kind": "proof",
-  "title": "Argument for non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
+  "title": "Proof: the depth-two limit at a non-real shape parameter is not zero",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem",
-    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
-    "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
-    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
-  ],
-  "cites": [
-    "references/borel1986",
-    "references/suslin1991",
-    "references/bloch2000",
-    "references/milnor1982"
+    "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem",
+    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "b1-soft-sharpness-theorem-proof.md",
   "provenance": "authored"
