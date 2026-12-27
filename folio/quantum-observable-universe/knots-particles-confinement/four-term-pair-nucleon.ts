@@ -3,6 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:four-term-pair-nucleon",
   renamedFrom: ["prop:four-term-pair-nucleon"],
+  tracking: ["qou-0ho8"],
   title: "Nucleon derivation from 4-term photon pair production",
   tags: [
     "pair-production",

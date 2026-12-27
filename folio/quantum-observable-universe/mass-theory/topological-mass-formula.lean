@@ -90,4 +90,25 @@ theorem archimedeanMass_pos (q : ℝ) (hq : 1 < q)
   unfold archimedeanMass
   exact div_pos hvol (pow_pos (quantumPlanck_pos q hq) 2)
 
+/-- **Conjecture carrier** for `conj:topological-mass-formula` (draft
+    for owner review, bean qou-prop3b).
+
+    The class carries the two open evaluations (Steps 1 and 2 of the
+    derivation sketch) as hypotheses on GIVEN real numbers: the baseline
+    holonomy equals the hyperbolic volume, and the exceptional-divisor
+    sum equals `Vol(K)(1/ℏ_q² − 1)`. The formula is then derived from
+    them by `ArchimedeanMassFormula`, not assumed. -/
+-- Ref: [leitner2026] conj:topological-mass-formula
+class ArchimedeanMassEvaluations (q vol baseline exceptional : ℝ) : Prop where
+  one_lt_q : 1 < q
+  baseline_eq_vol : baseline = vol
+  exceptional_eq : exceptional = vol * (1 / (quantumPlanck q) ^ 2 - 1)
+
+/-- The mass formula, derived from the two evaluations. -/
+theorem ArchimedeanMassEvaluations.mass_eq (q vol baseline exceptional : ℝ)
+    [h : ArchimedeanMassEvaluations q vol baseline exceptional] :
+    baseline + exceptional = archimedeanMass q vol :=
+  ArchimedeanMassFormula q h.one_lt_q vol baseline exceptional
+    h.baseline_eq_vol h.exceptional_eq
+
 end QOU.Torsion

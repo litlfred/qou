@@ -93,4 +93,45 @@ theorem partial_product_truncation {R : Type*} [CommRing R]
     partialProductPairing M N = partialProductPairing M M.k_star :=
   phi_q_frobenius_truncation M N h
 
+/-- **Conjecture carrier** for `conj:quantum-dilogarithm-stratified`
+    (draft for owner review, bean qou-prop3b).
+
+    Given the analytic value `traceValue = tr_M(Φ_q(z_i) · T_w)` and the
+    traces `partialTrace k = tr_M(Φ_q^[≤k](z_i) · T_w)` of the
+    depth-truncated products, the open claim is that the depth strata
+    of `M` are exactly the truncation increments, and that they sum to
+    the analytic value. The structure `DepthGradedFrobeniusModule`
+    alone carries only the vanishing above `k★`, which a zero pairing
+    satisfies; this class ties the pairing to the actual traces, so a
+    zero pairing is excluded whenever the trace is nonzero. -/
+-- Ref: [leitner2026] conj:quantum-dilogarithm-stratified
+class DilogStratified {R : Type*} [CommRing R]
+    (M : DepthGradedFrobeniusModule R) (partialTrace : ℕ → R)
+    (traceValue : R) : Prop where
+  base : M.pairing 0 = partialTrace 0
+  increment : ∀ k, M.pairing (k + 1) = partialTrace (k + 1) - partialTrace k
+  sums : traceValue = truncatedPairing M M.k_star
+
+/-- The truncated pairing telescopes to the partial trace. -/
+theorem truncatedPairing_eq_partialTrace {R : Type*} [CommRing R]
+    (M : DepthGradedFrobeniusModule R) (partialTrace : ℕ → R)
+    (h0 : M.pairing 0 = partialTrace 0)
+    (hs : ∀ k, M.pairing (k + 1) = partialTrace (k + 1) - partialTrace k) :
+    ∀ N, truncatedPairing M N = partialTrace N := by
+  intro N
+  induction N with
+  | zero => simp [truncatedPairing, h0]
+  | succ n ih =>
+    unfold truncatedPairing at *
+    rw [Finset.sum_range_succ, ih, hs]; ring
+
+/-- **Truncation consequence**, if the conjecture holds: the analytic
+    trace equals the trace of the `k★(T_w)`-truncated product. -/
+theorem DilogStratified.trace_eq_truncated {R : Type*} [CommRing R]
+    (M : DepthGradedFrobeniusModule R) (partialTrace : ℕ → R)
+    (traceValue : R) [h : DilogStratified M partialTrace traceValue] :
+    traceValue = partialTrace M.k_star := by
+  rw [h.sums]
+  exact truncatedPairing_eq_partialTrace M partialTrace h.base h.increment _
+
 end QOU.WedderburnMass
