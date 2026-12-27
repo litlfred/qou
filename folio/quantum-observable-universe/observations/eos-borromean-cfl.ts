@@ -20,7 +20,7 @@ export default remark({
     "CFL",
     "fermi-gas",
   ],
-  lean: { ref: "qou:fermi_gas_sound_speed",
+  lean: { ref: "qou:QOU.Observations.EosBorromeanCfl.fermi_gas_sound_speed",
     validation: "not_checked",
   },
   uses: ["rem:borromean-hopf-energy-crossover"],

@@ -25,7 +25,7 @@
     "classical",
     "quantum-group"
   ],
-  "leanRef": "qou:QuantumWeight.QWt.quantum_weight_multiplicities",
+  "leanRef": "qou:QuantumWeight.quantum_weight_multiplicities",
   "text": "quantum-weight-multiplicities.md",
   "provenance": "authored"
 }

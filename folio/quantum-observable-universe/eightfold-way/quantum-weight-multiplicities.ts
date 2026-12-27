@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:quantum-weight-multiplicities",
   title: "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   lean: {
-    ref: "qou:QuantumWeight.QWt.quantum_weight_multiplicities",
+    ref: "qou:QuantumWeight.quantum_weight_multiplicities",
     validation: "leanok",
   },
   cites: ["rosso1988", "chari1994guide", "lusztig1993"],

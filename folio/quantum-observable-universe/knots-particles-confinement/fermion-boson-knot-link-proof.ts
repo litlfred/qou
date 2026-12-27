@@ -8,5 +8,5 @@ export default proof({
   ],
   title: "Proof that the closure of $\\sigma_0^n \\in B_2$ is a knot for odd $n$ and a two-component link for even $n$",
   uses: ["prop:fermion-boson-knot-link"],
-  lean: { ref: "qou:t2_knot_iff_odd_link_iff_even" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even" },
 });
