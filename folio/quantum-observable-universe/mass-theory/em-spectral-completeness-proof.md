@@ -43,5 +43,5 @@ With $[2]_v = v + v^{-1}$ and $[3]_v = v^2 + 1 + v^{-2}$, expanding the square g
 $[2]_v^{\,2} = v^2 + 2 + v^{-2} = [3]_v + 1$. Subtracting, $\mathrm{tr}_q(e_-) = 1$ exactly
 when $\mathrm{tr}_q(e_+) = [3]_q$.
 
-The hypothesis is a two-strand algebra with basis $\{1, c\}$, the Hecke relation, and an inverse $d$ of $\lambda_+ - \lambda_-$; under it items 1–4 hold over any integral domain. The inverse $d$ is obtained from the unit $q - q^{-1}$, and the $q$-integer identity of item 4 follows from $[2]_v^{\,2} = [3]_v + 1$ as computed above.
+The hypothesis is a two-strand algebra with basis $\{1, c\}$, the Hecke relation, and an inverse $d$ of $\lambda_+ - \lambda_-$; under it items 1–4 hold over any integral domain.
 $\square$
