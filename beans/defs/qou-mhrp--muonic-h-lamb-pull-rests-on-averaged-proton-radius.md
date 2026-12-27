@@ -93,3 +93,5 @@ CREMA r² = 0.70706 fm². At the calibrated f_π the excess is +0.0153 fm² (2.2
 - ρ dressing: the cloud uses point pions. Under KSRF ρ universality, the full 6(ħc/m_ρ)² term is the form factor of point charges, not double counting. The term stays.
 - Centre of mass (three equal-mass independent quarks, factor 2/3 on the bag core): r_E^p = 0.80111 fm at the calibrated f_π, −4.73 % against CREMA. μH comes out at 202.712 meV, +148σ. All three predictions held.
 - So the uncorrected +1.1 % is the absence of the centre-of-mass correction (+0.10 fm²) offset by other terms. The route does not derive r_E^p at the percent level. Supports option 1 on the owner's card. A real derivation needs a bag size fixed independently of the radius and a relativistic projection; neither is available yet.
+
+## 2026-12-27 18:30Z — owner ruled: score the bracket (card tap 18:07Z). Wired in b875c73478 on PR 19854. Row reads [202.3317, 202.3995] meV, ends −16.9σ / +12.6σ. Remaining open item: a derived r_E^p (bag size fixed independently of the radius, relativistic centre-of-mass projection). The bean stays open.
