@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:MathlibExt.QuantumTensorSquare.stable_iff",
   },
-  uses: ["prop:jimbo-braiding-commutes-with-coproducts", "prop:sl-n-color-framing"],
+  uses: ["prop:jimbo-braiding-commutes-with-coproducts", "prop:sl-n-color-framing", "prop:quantum-schur-weyl-duality"],
   cites: [],
   tags: ["quantum-group", "colour", "braid-group"],
   authorNotes: [
