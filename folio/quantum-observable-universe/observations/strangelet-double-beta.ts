@@ -21,5 +21,5 @@ export default remark({
   lean: { ref: "qou:QOU.Archimedean.strangelet_double_beta",
     validation: "not_checked",
   },
-  uses: ["rem:strangelet-witten-stability"],
+  uses: ["rem:strangelet-witten-stability", "rem:hadron-half-life-fermi"],
 });
