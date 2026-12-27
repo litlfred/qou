@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/schemas.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/photon-threading-not-mass",
+    "sha": "cac3f29545f36e4ae27a593ad2b39acaaa3b0fc1",
+    "pr": "claude/photon-threading-not-mass",
+    "run": "52162111957"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/schemas",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "schemas",
+      "path": "schemas/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/bootstrap/v0/ns/graphTypology/schemas"
+      ],
+      "description": "The folio's own schemas: JSON Schemas for decision cards and records, feedback records, the particle catalogue, the simulator scene and computation witnesses, and two TypeScript modules (qou-types.ts, lean-packages.ts). The platform's schemas are in cat-harness and cat-harness-tools. Bean qou-pjfi.",
+      "fileCount": 20,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/schemas"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/q-geometry/gluing-criterion.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/photon-threading-not-mass",
+    "sha": "cac3f29545f36e4ae27a593ad2b39acaaa3b0fc1",
+    "pr": "claude/photon-threading-not-mass",
+    "run": "52162111957"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/q-geometry/gluing-criterion",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/q-geometry/gluing-criterion",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/q-geometry/gluing-criterion (folio/quantum-observable-universe/q-geometry/gluing-criterion), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/q-geometry/gluing-criterion.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}
