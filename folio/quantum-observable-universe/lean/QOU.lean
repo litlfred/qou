@@ -9607,6 +9607,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign
 import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
 import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMapChart
+import QOU.Transcendental.MathlibExt.KhesinClosed.ClosestLower
 import QOU.Transcendental.MathlibExt.KhesinClosed.Cones
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurvePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.CurveRegularity
@@ -9653,13 +9654,17 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
 import QOU.Transcendental.MathlibExt.KhesinClosed.MeasureOfCompacts
 import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePath
 import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint
+import QOU.Transcendental.MathlibExt.KhesinClosed.NearPair
 import QOU.Transcendental.MathlibExt.KhesinClosed.OffPoint
 import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull
 import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
+import QOU.Transcendental.MathlibExt.KhesinClosed.PairGrowth
+import QOU.Transcendental.MathlibExt.KhesinClosed.PairNumerator
 import QOU.Transcendental.MathlibExt.KhesinClosed.PathsTheorem
 import QOU.Transcendental.MathlibExt.KhesinClosed.PerturbDisc
 import QOU.Transcendental.MathlibExt.KhesinClosed.Phase
 import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves
+import QOU.Transcendental.MathlibExt.KhesinClosed.PlanarIntegrals
 import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures
 import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing
 import QOU.Transcendental.MathlibExt.KhesinClosed.RingDegree
@@ -9671,6 +9676,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SplitTwo
 import QOU.Transcendental.MathlibExt.KhesinClosed.SurfaceNull
 import QOU.Transcendental.MathlibExt.KhesinClosed.Traces
 import QOU.Transcendental.MathlibExt.KhesinClosed.Translate
+import QOU.Transcendental.MathlibExt.KhesinClosed.TwoCurves
 import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies
 import QOU.Transcendental.MathlibExt.KhesinClosed.UnitLimit
 import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
