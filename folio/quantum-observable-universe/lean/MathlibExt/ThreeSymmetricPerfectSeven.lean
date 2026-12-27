@@ -7,15 +7,15 @@ import Mathlib.LinearAlgebra.Projection
 # Derivations of a Lie algebra of dimension 7 that is spanned by its brackets
 
 Let `L` be a real or complex Lie algebra of dimension 7 that is spanned by its brackets, and let `κ`
-be its Killing form. Then `L` has center zero (`center_eq_zero_of_finrank_seven`). If `a` is an element
-with `κ(a, a) ≠ 0`, then `L` has a derivation of trace 4 that is zero at `a`
+be its Killing form. Then `L` has center zero (`center_eq_zero_of_finrank_seven`). If `a` is an
+element with `κ(a, a) ≠ 0`, then `L` has a derivation of trace 4 that is zero at `a`
 (`exists_derivation_of_finrank_seven`).
 
 Over `ℂ` the algebra is the sum of an `𝔰𝔩(2)`-triple and a commutative ideal `Q` of dimension 4
 (`exists_commutative_complement`). The projection to `Q` is a derivation of trace 4. With
 `a = s + v`, `v ∈ Q`, the condition `κ(a, a) ≠ 0` says that `s` is not nilpotent. So `v = [s, w]`
-with `w ∈ Q`, and the sum of the projection and `ad w` is zero at `a`. Over `ℝ` the derivation is the
-real part of a derivation of the complexification.
+with `w ∈ Q`, and the sum of the projection and `ad w` is zero at `a`. Over `ℝ` the derivation is
+the real part of a derivation of the complexification.
 
 ## References
 
@@ -251,8 +251,8 @@ theorem center_eq_zero_of_finrank_seven_real (h7 : finrank ℝ L = 7)
   rw [k, map_zero, Finsupp.zero_apply] at this
   simpa using this.symm
 
-/-- **A real Lie algebra of dimension 7 that is spanned by its brackets has a derivation of trace
-4** that is zero at a given element `a` with `κ(a, a) ≠ 0`. It is the real part of the complex one. -/
+/-- **A real Lie algebra of dimension 7 that is spanned by its brackets has a derivation of
+trace 4** that is zero at a given element `a` with `κ(a, a) ≠ 0`. It is the real part of the complex one. -/
 theorem exists_derivation_of_finrank_seven_real (h7 : finrank ℝ L = 7)
     (hL : Submodule.span ℝ {z : L | ∃ x y : L, ⁅x, y⁆ = z} = ⊤) {a : L}
     (ha : LinearMap.trace ℝ L (toEnd ℝ L L a ∘ₗ toEnd ℝ L L a) ≠ 0) :
