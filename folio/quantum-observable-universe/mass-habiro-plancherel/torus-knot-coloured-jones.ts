@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.Mass.QuantumSl2.Alg.coloured_jones_torus_knots",
     validation: "leanok",
   },
-  uses: ["prop:habiro-trefoil-cyclotomic-expansion"],
+  uses: ["prop:habiro-trefoil-cyclotomic-expansion", "thm:knot-cyclotomic-expansion"],
   cites: ["rosso-jones1993", "morton1995", "murakami-murakami2001", "habiro2008"],
   proofs: ["prf:torus-knot-coloured-jones"],
   tags: ["coloured-jones", "torus-knot", "trefoil", "rosso-jones", "classical", "knot-invariant", "commutative-ring"],
