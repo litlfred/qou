@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T03:48:19Z
+updated_at: 2026-12-27T04:20:08Z
 parent: qou-m9o4
 ---
 
@@ -34,3 +34,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier: find it
 
 ## 2026-12-27 03:48Z audit result (so(N) thread)
 The class is trivial. Rank one is a theorem: the level is n exactly when n divides the degree. The draft and patch are in /mnt/project-files/six-conjecture-classes/. The owner card for corrections and retirements is pending; keep this bean open until that PR merges.
+
+
+
+## 2026-12-27 04:20Z
+The correction is in litlfred/qou#20438, which is with the merge manager. Close this bean when it merges.
