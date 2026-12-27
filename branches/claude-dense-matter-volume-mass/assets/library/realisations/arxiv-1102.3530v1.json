@@ -1,0 +1,113 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1102.3530v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1102.3530v1#theorem:1.4",
+   "kind": "theorem",
+   "number": "1.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.FigureEightGrowth.murakami_theorem_1_4",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FigureEightGrowth/MurakamiTheorem.lean",
+      "line": 42
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.FigureEightGrowth.MurakamiTheorem",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.FigureEightGrowth.MurakamiTheorem/MathlibExt.FigureEightGrowth.murakami_theorem_1_4",
+     "description": {
+      "layer": "L2",
+      "text": "**Murakami, Theorem 1.4.** Let `0 < u < log ((3 + √5)/2)` and `ξ = u + 2πi`. The colored Jones\npolynomial `J_N` of the figure-eight knot at `exp (ξ/N)` is asymptotically equivalent, as `N → ∞`,\nto `√(-π) / (2 sinh (u/2)) · T(u)^(1/2) · (N/ξ)^(1/2) ·\nexp (N/ξ · S(u))`.\n\n`J_N` is the Habiro–Le sum that the source starts from. `S` and `T` are the source's functions of\n`φ(u) = arccosh (cosh u - 1/2)`, with `-π/3 < Im φ < 0`; `phiOf_unique` shows that this fixes `φ`.\nThe source goes through a contour integral of the Faddeev quantum dilogarithm. The proof here\ninterpolates the sum by `q`-Pochhammer symbols, writes it as a contour integral around a rectangle,\nand applies Laplace's method on the edge through the saddle point."
+     },
+     "usedBy": [
+      {
+       "label": "rem:complex-volume-character-variety-path",
+       "title": "Bound $\\\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\\\mathfrak{V}$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/complex-volume-character-variety-path.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:complex-volume-character-variety-path"
+      }
+     ]
+    }
+   ],
+   "name": "Asymptotic equivalence of the colored Jones polynomial of the figure-eight knot",
+   "sectionFile": "sections/sec-000-1-introduction.md",
+   "excerpt": {
+    "text": "For real u with 0 < u < log((3 + sqrt 5)/2) and xi = u + 2 pi i, the colored Jones polynomial J_N(E; exp(xi/N)) of the figure-eight knot is asymptotically equivalent to sqrt(-pi)/(2 sinh(u/2)) T(u)^(1/2) (N/xi)^(1/2) exp(N S(u)/xi) as N tends to infinity, with S given by dilogarithms and T by the Reidemeister torsion.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1102.3530v1/theorem-1-4.png",
+    "page": 3,
+    "width": 805,
+    "height": 314,
+    "truncated": false,
+    "context": [
+     4,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1102.3530v1#theorem:1.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.4",
+    "lean": [
+     {
+      "name": "MathlibExt.FigureEightGrowth.murakami_theorem_1_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.FigureEightGrowth.MurakamiTheorem/MathlibExt.FigureEightGrowth.murakami_theorem_1_4"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/0889075f72554de3f1bf8c6842603ce163564872/folio/quantum-observable-universe/lean/QOU/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/0889075f72554de3f1bf8c6842603ce163564872/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/0889075f72554de3f1bf8c6842603ce163564872/folio/quantum-observable-universe/mass-endomorphism"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The colored Jones polynomial, the Chern-Simons invariant, and the Reidemeister torsion",
+  "reference": "murakami-h2011",
+  "authors": [
+   "Hitoshi Murakami"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1102.3530"
+ }
+}

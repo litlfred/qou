@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:vacuum-volume-scale</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:vacuum-volume-scale",
+  "kind": "definition",
+  "title": "Vacuum volume scale of a hyperbolic knot",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume",
+    "papers/quantum-observable-universe/blocks/rem-cone-nonabelian-stokes",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "quantum-planck",
+    "archimedean"
+  ],
+  "defines": [
+    "vacuum-volume-scale"
+  ],
+  "leanRef": "qou:QCalculus.VolumeScale.vacuumVolumeScale",
+  "text": "vacuum-volume-scale.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-vacuum-volume-scale/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:vacuum-volume-scale</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-vacuum-volume-scale</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:vacuum-volume-scale">en/quantum-observable-universe/#def:vacuum-volume-scale</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition II.9.4</span> <strong>Vacuum volume scale of a hyperbolic knot.</strong> Let <code class="language-math math-inline">K</code> be a hyperbolic knot or link, let <code class="language-math math-inline">\mathrm{Vol}(K)</code> be the hyperbolic volume of its complement, and let <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> be the <a href="../../../../../en/quantum-observable-universe/#def:quantum-planck-constant">quantum Planck constant</a> for <code class="language-math math-inline">q \neq 1</code>. The <strong><dfn class="defterm" id="term-vacuum-volume-scale">vacuum volume scale</dfn></strong> of <code class="language-math math-inline">K</code> is</p>
+<pre><code class="language-math math-display">  \mathfrak{v}_q(K) = \frac{\mathrm{Vol}(K)}{\hbar_q^{2}} .</code></pre>
+<p>A torus knot or link has volume <code class="language-math math-inline">0</code>, and its vacuum volume scale is <code class="language-math math-inline">0</code>.</p>
+<p>The volume comes from geometry alone and does not depend on <code class="language-math math-inline">q</code>. All of the <code class="language-math math-inline">q</code>-dependence is in the factor <code class="language-math math-inline">\hbar_q^{-2}</code>, which grows without bound as <code class="language-math math-inline">q \to 1</code>. The scale is defined wherever <code class="language-math math-inline">\hbar_q</code> is a unit, and there it is the only solution <code class="language-math math-inline">s</code> of <code class="language-math math-inline">s\,\hbar_q^{2} = \mathrm{Vol}(K)</code>.</p>
+<p><strong>Why "vacuum".</strong> Let <code class="language-math math-inline">\delta = q + q^{-1}</code> be the value of a closed loop, an element of the vacuum ring. The parameter <code class="language-math math-inline">q</code> is a root of <code class="language-math math-inline">x^{2} - \delta x + 1</code>, so <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\hbar_q</code> live in a <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">quadratic extension of the vacuum ring</a>. The square of <code class="language-math math-inline">\hbar_q</code> comes back to the vacuum ring up to a factor <code class="language-math math-inline">q</code>, because <code class="language-math math-inline">q\,\hbar_q^{2} = \delta - 2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:q-integers-over-vacuum-ring"><code class="language-math math-inline">q</code>-integers over the vacuum ring</a>). Hence</p>
+<pre><code class="language-math math-display">  \mathfrak{v}_q(K) = \frac{\mathrm{Vol}(K)}{\hbar_q^{2}} = \frac{q\,\mathrm{Vol}(K)}{\delta - 2} .</code></pre>
+<p>The volume of <code class="language-math math-inline">K</code> is measured against <code class="language-math math-inline">\delta - 2</code>, the distance of the loop value from its classical value <code class="language-math math-inline">2</code>. The remaining factor <code class="language-math math-inline">q</code> is not in the vacuum ring. The scale is not the volume of the vacuum: the volume in it is that of the complement of <code class="language-math math-inline">K</code>.</p>
+<p><strong>Why the square.</strong> The constant <code class="language-math math-inline">\hbar_q</code> is the step of the <code class="language-math math-inline">q</code>-difference <code class="language-math math-inline">\Delta_p F(x) = F(x) - F(px)</code>, with <code class="language-math math-inline">p = q^{-1}</code>, and <code class="language-math math-inline">\theta_p = \Delta_p/\hbar_q</code> is the angular momentum of that calculus. Its square <code class="language-math math-inline">\theta_p^{2}</code> is a second-order operator, so it carries two steps. Summing <code class="language-math math-inline">\theta_p^{2} F</code> over two directions undoes both of them. Each direction gives one factor <code class="language-math math-inline">1/\hbar_q</code>. For every continuous <code class="language-math math-inline">F</code> with <code class="language-math math-inline">F(0) = 0</code> and <code class="language-math math-inline">F(1) = \mathrm{Vol}(K)</code>, and for <code class="language-math math-inline">q > 1</code>, the sum is</p>
+<pre><code class="language-math math-display">  \lim_{N \to \infty} \sum_{a,b&#x3C;N} \bigl(\theta_p^{2} F\bigr)\bigl(p^{a+b}\bigr) = \mathfrak{v}_q(K) ,</code></pre>
+<p>by the telescoping identity of <a href="../../../../../en/quantum-observable-universe/#prop:cone-sum-figure-eight-volume">the cone sum</a>. For the figure-eight knot, <code class="language-math math-inline">F</code> can be taken to be a volume function itself, twice the Bloch–Wigner function along a ray.</p>
+<p>This sum is an area sum turned into a boundary term. It is <a href="../../../../../en/quantum-observable-universe/#rem:cone-nonabelian-stokes">the commuting case of the discrete non-abelian Stokes theorem</a>, so its non-abelian correction is zero.</p>
+<p><strong>Mirror images.</strong> The scale does not see handedness. A knot and its mirror image have the same volume, by Mostow–Prasad rigidity, and so the same scale. The invariant that sees handedness is the Chern–Simons invariant, which <a href="../../../../../en/quantum-observable-universe/#prop:complex-volume-sign-placement">changes sign under the mirror</a>. On the side of <code class="language-math math-inline">q</code>, replacing <code class="language-math math-inline">q</code> by <code class="language-math math-inline">q^{-1}</code> sends <code class="language-math math-inline">\hbar_q</code> to <code class="language-math math-inline">-q\,\hbar_q</code>. The square removes the sign, and what is left is <code class="language-math math-inline">\mathfrak{v}_{q^{-1}}(K) = q^{-2}\,\mathfrak{v}_q(K)</code>.</p>
+<p><strong>What it is used for.</strong> The scale is not a readout of the model. Readouts are values in the ground ring (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>), and <a href="../../../../../en/quantum-observable-universe/#prop:vacuum-volume-scale-not-mass">no element of a ground ring that keeps the classical point <code class="language-math math-inline">q = 1</code> equals it</a>. It is seen only through the calibration relations, where a measured mass ratio is set equal to an expression in <code class="language-math math-inline">\mathfrak{v}_q(4_1) \approx 206.8</code> (<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>). Those equalities are inputs, and no result here derives them. In particular the vacuum volume scale is not the mass of <code class="language-math math-inline">K</code>, which is a trace (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/vacuum-volume-scale.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/vacuum-volume-scale.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:vacuum-volume-scale</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Vacuum volume scale of a hyperbolic knot</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li><li>papers/quantum-observable-universe/blocks/prop-cone-sum-figure-eight-volume</li><li>papers/quantum-observable-universe/blocks/rem-cone-nonabelian-stokes</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hyperbolic-volume</li><li>quantum-planck</li><li>archimedean</li></ul></dd>
+<dt>defines</dt><dd>vacuum-volume-scale</dd>
+<dt>leanRef</dt><dd>qou:QCalculus.VolumeScale.vacuumVolumeScale</dd>
+<dt>text</dt><dd>vacuum-volume-scale.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
