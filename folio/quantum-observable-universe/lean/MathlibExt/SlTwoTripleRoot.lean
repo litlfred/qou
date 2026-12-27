@@ -8,8 +8,8 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 
 Let `L` be a complex Lie algebra of finite dimension that is spanned by its brackets, and let `H` be
 a Cartan subalgebra. If `L ≠ 0`, there is a root `β` and there are `y ∈ L_β` and `z ∈ L_{-β}` with
-`β([y, z]) ≠ 0` (`exists_root`). Otherwise every weight would vanish on every coroot. The coroots span
-`H`, since `L` is spanned by its brackets, so `L = H` would be nilpotent, which is impossible.
+`β([y, z]) ≠ 0` (`exists_root`). Otherwise every weight would vanish on every coroot. The coroots
+span `H`, since `L` is spanned by its brackets, so `L = H` would be nilpotent, which is impossible.
 
 The file also proves that a commutative and associative product on a space of finite dimension has a
 unit as soon as one multiplication is injective (`exists_unit_of_injective`).
