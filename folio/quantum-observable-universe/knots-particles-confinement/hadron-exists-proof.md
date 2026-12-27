@@ -84,11 +84,21 @@ component never crosses it, and the count is $0$. The linking number is
 invariant, so it would be $0$ for the original link too, while it is $-1$. Hence
 neither closure is split. This is the sense of non-split in the formal
 statement: no Δ-equivalent link has its components in two groups on the two
-sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron)
-because a polygonal $2$-sphere in space bounds a ball [@alexander1924], which an
-isotopy can shrink into a half-space, and a PL isotopy is a sequence of
-Δ-moves [@reidemeister1932]. These two classical facts are cited, not formalised
-here; the Lean theorem is about the plane form.
+sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron).
+One direction is immediate: if a plane separates the groups, the surface of a
+large box on one side of the plane separates them too. For the other direction,
+let a polyhedral $2$-sphere miss the link and have parts of the link on both
+sides. By Alexander's theorem [@alexander1924] the sphere bounds a polyhedral
+ball. A piecewise-linear homeomorphism of space carries that ball onto a
+tetrahedron, and it carries Δ-equivalent links to Δ-equivalent links, because
+a Δ-move's triangle can be cut along the pieces of the homeomorphism into small
+triangles with affine images. In the picture where the ball is a tetrahedron,
+lift the tetrahedron, and the part of the link inside it, above every other
+part of the link by a motion whose displacement shortens distances. Each edge
+then moves along straight lines without meeting another edge, which is a
+sequence of Δ-moves. Carried back, the link is Δ-equivalent to one that a
+horizontal plane splits. This direction, Alexander's theorem included, is
+proved in the Lean.
 
 *The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,
