@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-pentagon-jet-grading",
+  "branch": "claude/pentagon-jet-grading",
+  "pr": 20588,
+  "prClosedAt": "2026-12-27T12:13:27Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:17:54Z",
+    "commit": "cd6a709fe03f30e52ce464eeb832dde1ec3e4572",
+    "base": "9b6d65789941b55ab00b88d7946d46fa93e512af",
+    "builder": "agent"
+  }
+}
