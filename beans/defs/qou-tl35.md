@@ -18,3 +18,5 @@ Main already proves Theorems 2.2, 6.5, 7.1 and Proposition 3.3 with claim tags, 
 - [ ] Library entry and link from the reference; the four tagged results count as proved.
 - [ ] Theorem 3.5, Corollary 3.6, Theorem 5.4, Lemma 6.1: tag the existing theorem where it states the result, prove what is missing.
 - [ ] Owner card, PR.
+
+2026-12-27: Theorem 3.5 (isHorizontal_kz_iff_casimir) and the highest weight vectors of Lemma 6.1 (highest_iff) proved; library record arxiv-math-0009181v3 written; local branch claude/cited-results-toledano-laredo at f29033c6cd. Ratchets running. Open: Theorem 5.4, the decomposition in Lemma 6.1, the scalar of the centre in Corollary 3.6.
