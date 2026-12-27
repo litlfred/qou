@@ -81,3 +81,9 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 ## 2026-12-27T03:30Z — 20386 open; braids and chains cluster drafted
 - PR 20386 (Coulomb, mirror nuclei, shells, tensor force) is open on the owner's tap of 03:10Z. Merge order: 20195, 20261, 20362, 20386.
 - Branch claude/nuclear-kg-backfill-limits-2026-12-27, stacked on 20386: 4 results in a new section of nuclear-interactions (sec:limits-from-braids-and-chains), from ChargePhaseYangBaxterObstruction, TransferMatrixNoSurfaceTerm, OddEvenSignatureCurvature and QuantumTraceFamilyCoth; 17 modules labelled. PR waits for the owner card.
+
+## 2026-12-27T04:35Z — 20195 and 20261 merged; 20432 open; next cluster pushed
+- Merged: 20195, 20261. Open, in this order: 20362, 20386, 20432 (braids and chains, owner tap 04:08Z). Main (ba94827f9c) is merged into all three. The CI failures on 20362 and 20386 were HTTP 502 at the bun download.
+- Branch claude/nuclear-kg-backfill-counting-2026-12-27, stacked on 20432, waits for the owner card: 3 results in sec:crossings-mirrors-and-colour from EpCanonicalB3HeckeObstruction, PairTermSectorSymmetry (with TwoBlockExchangeNotCoulomb) and ColourFactorDeligne; 12 modules labelled.
+- It also corrects existing text in five blocks: the exclusion of a Coulomb pair term holds on all sixteen sector pairs, and not on the four nucleon pairs alone, where every function is reached.
+- Next candidates: ChargeSectorLogEnergy (one additive scale cannot carry the electron and the n-p split), WeightSpaceMarkov, CoulombHeckePairWeight.
