@@ -33,7 +33,7 @@ $$
   +
   \underbrace{d_{\Box}(q) \cdot P_{T_{2,1}}}_{\text{single crossing}}
   +
-  \underbrace{d_{\Box\Box}(q) \cdot P_{T_{2,2}}}_{\text{Hopf link (gluon)}}
+  \underbrace{d_{\Box\Box}(q) \cdot P_{T_{2,2}}}_{\text{Hopf link}}
   +
   \underbrace{d_{\yng(2,1)}(q) \cdot P_{T_{2,3}}}_{\text{trefoil}}
   +  \cdots
@@ -42,7 +42,7 @@ $$
 All channels fire simultaneously. Two incoming photons can:
 
 * change polarisation (trivial operator, no pair created),
-* exchange a gluon ($T_{2,2}$, Hopf link),
+* exchange a Hopf link ($T_{2,2}$),
 * pass through the trefoil operator $T_{2,3}$; under the three-strand electron assignment ([electron](#def:electron-knot)) the $e^-e^+$ pair is read from the $\sigma_0\sigma_1\sigma_0$ coefficient ([Breit--Wheeler pair production](#def:breit-wheeler-pair-production)), not from this channel,
 * pass through the cinquefoil operator $T_{2,5}$, suppressed by higher crossing energy; the muon braid assignment on this channel remains open, so this is not established as a $\mu^-\mu^+$ channel.
 
