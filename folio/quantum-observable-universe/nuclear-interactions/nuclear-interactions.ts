@@ -552,6 +552,22 @@ export default chapter({
     }),
 
     section({
+      title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
+      label: "sec:coulomb-isospin-tensor",
+      blocks: [
+        "intro-coulomb-isospin-tensor",
+        "quark-charge-pairs-isobaric-line",
+        "quark-charge-pairs-isobaric-line-proof",
+        "mirror-splitting-of-a-pair-energy",
+        "mirror-splitting-of-a-pair-energy-proof",
+        "charged-shells-shape-factor",
+        "charged-shells-shape-factor-proof",
+        "tensor-force-misses-spin-singlet",
+        "tensor-force-misses-spin-singlet-proof",
+      ],
+    }),
+
+    section({
       title: "Traces of Braid Operators and Isospin",
       label: "sec:traces-and-isospin-weights",
       blocks: [
