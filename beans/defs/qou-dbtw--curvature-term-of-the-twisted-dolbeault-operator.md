@@ -34,3 +34,5 @@ Read at 56aee77283: the new page and its proof, `DolbeaultTwist.lean`, and the t
 Independent program, symbolic with arbitrary real log ρ, log h and arbitrary complex sections: both lines of item 1, the formula for κ, the adjoint of ∂̄, and the adjoint identity for ∇ on E and on E ⊗ K̄, all hold.
 
 Advice, not a condition: "flat" in the last sentence of the page and in the remark means that the given Hermitian (Chern) connection of L is flat, not only that deg L = 0. One word, "with its Hermitian connection", would rule out the second reading.
+
+- 2026-12-27: PR opened after the owner card of 11:32 UTC.

@@ -44,3 +44,5 @@ Independent program with rational numbers, matrices built from the page: the act
 Advice, not a condition: "let tr_z be the linear functional with" needs the six words to be a basis, while the proof only says that they span. A link to `prop:hecke-standard-basis` would settle that tr_z exists.
 
 - 2026-12-27: second reader's advice taken in (link to `prop:hecke-standard-basis`), `vsch-head` 2f283b2b38. Owner card posted.
+
+- 2026-12-27: PR #20597, owner card 11:27 UTC.

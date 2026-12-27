@@ -42,3 +42,5 @@ Read at 964dd5ef4b: the new page and its proof, `AlexanderOneVariable.lean`, and
 Independent program, symbolic in q: item 2 for m = 0, …, 5 and both signs, item 3 for m = 0, …, 8, item 4, and on five random words on four strands that all minors of size 3 of I − B(w) are units times M(w).
 
 Advice, not a condition: framed-q-integer-torus-alexander says Δ_m is "normalised to have constant term 1" and allows m = 0, where Δ_0 = 0. "For m ≥ 1" would make it exact.
+
+- 2026-12-27: PR #20600, owner card 11:29 UTC.
