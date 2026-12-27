@@ -18,7 +18,6 @@ theorem LinearMap.liftBaseChange_comp_bijective {k A V W U : Type*} [CommRing k]
       f.liftBaseChange A ∘ LinearEquiv.lTensor A e := by
     funext x
     induction x with
-    | zero => simp only [map_zero, Function.comp_apply]
     | add x y hx hy => rw [map_add, hx, hy, Function.comp_apply, Function.comp_apply,
         Function.comp_apply, map_add, map_add]
     | tmul a v =>
