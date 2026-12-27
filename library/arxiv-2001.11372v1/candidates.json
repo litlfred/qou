@@ -1,0 +1,48 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-2001.11372v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "2cfd28208bb5be16b638289c1477ec0230d2d02debc8ae867cd7122f59454086",
+  "file": "2001.11372v1.pdf"
+ },
+ "provenance": {
+  "title": "Fused braids and centralisers of tensor representations of Uq(glN)",
+  "authors": "N. Crampé, L. Poulain d'Andecy",
+  "arxiv": {
+   "id": "2001.11372",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": null
+  },
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "thm",
+   "number": "4.4",
+   "name": "Schur–Weyl duality",
+   "statement": "Let q be a nonzero complex number such that q^2 is not a root of unity other than 1. The image of the Hecke algebra H_n(q) in End(V^{⊗n}), V = L_(1) the vector representation of U_q(gl_N), is the centraliser of U_q(gl_N). As a module over U_q(gl_N) ⊗ H_n(q), V^{⊗n} is the direct sum of the L_λ ⊗ V_λ over the partitions λ of n with at most N parts, L_λ irreducible of highest weight λ and V_λ the irreducible H_n(q)-module of λ.",
+   "section_file": "sections/sec-003-4-classical-schurweyl-duality.md",
+   "section_title": "Classical Schur–Weyl duality",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
+}
