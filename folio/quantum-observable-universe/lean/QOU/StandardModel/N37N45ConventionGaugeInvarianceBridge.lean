@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Active N-Table Conventions `N37` + `N45` — Complete Stage-`T2` Gauge-Invariance & Sign-Flip Bridge
@@ -91,6 +92,8 @@ every observable whose sign flips purely by labelling convention:
 set_option autoImplicit false
 
 namespace QOU.StandardModel.N37N45ConventionGaugeInvarianceBridge
+
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
 
 open Finset
 
@@ -188,12 +191,6 @@ def hermCharE3 (M : Fin 3 → Fin 3 → R × R) : R :=
   (hermMassSqEntry M 0 0).1 * cnormSq (hermMassSqEntry M 1 2) -
   (hermMassSqEntry M 1 1).1 * cnormSq (hermMassSqEntry M 0 2) -
   (hermMassSqEntry M 2 2).1 * cnormSq (hermMassSqEntry M 0 1)
-
-/-- Division-free balanced `q`-integer `[k]_q` over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | k + 2 => (q + qi) * qInt q qi (k + 1) - qInt q qi k
 
 /-- Even-twist Plancherel trace `P_{2g}(q) = q^{2g} + qi^{2g}` (`N26` meson, `N12` EW triplet). -/
 def plancherelEven (q qi : R) (g : ℕ) : R :=
@@ -582,8 +579,8 @@ variable {R : Type*} [CommRing R]
 /-- Helper: even/odd parity law for balanced quantum integers under `(q, qi) ↦ (s45 q, s45 qi)`. -/
 lemma qInt_n45_parity (s45 q qi : R) (hs45 : s45 ^ 2 = 1) :
     ∀ k : ℕ,
-      qInt (s45 * q) (s45 * qi) (2 * k) = s45 * qInt q qi (2 * k) ∧
-      qInt (s45 * q) (s45 * qi) (2 * k + 1) = qInt q qi (2 * k + 1) := by
+      qInt (s45 * q + s45 * qi) (2 * k) = s45 * qInt (q + qi) (2 * k) ∧
+      qInt (s45 * q + s45 * qi) (2 * k + 1) = qInt (q + qi) (2 * k + 1) := by
   intro k
   induction k with
   | zero => simp [qInt]
@@ -591,17 +588,17 @@ lemma qInt_n45_parity (s45 q qi : R) (hs45 : s45 ^ 2 = 1) :
       obtain ⟨ihe, iho⟩ := ih
       have h2k2 : 2 * (k + 1) = 2 * k + 2 := by omega
       have h2k3 : 2 * (k + 1) + 1 = (2 * k + 1) + 2 := by omega
-      have heven : qInt (s45 * q) (s45 * qi) (2 * (k + 1)) = s45 * qInt q qi (2 * (k + 1)) := by
+      have heven : qInt (s45 * q + s45 * qi) (2 * (k + 1)) = s45 * qInt (q + qi) (2 * (k + 1)) := by
         rw [h2k2]
         simp only [qInt]
         rw [iho, ihe]
         ring
-      have hodd : qInt (s45 * q) (s45 * qi) (2 * (k + 1) + 1) = qInt q qi (2 * (k + 1) + 1) := by
+      have hodd : qInt (s45 * q + s45 * qi) (2 * (k + 1) + 1) = qInt (q + qi) (2 * (k + 1) + 1) := by
         rw [h2k3]
         simp only [qInt]
         rw [iho, ihe]
         linear_combination
-          ((q + qi) * ((q + qi) * qInt q qi (2 * k + 1) - qInt q qi (2 * k))) * hs45
+          ((q + qi) * ((q + qi) * qInt (q + qi) (2 * k + 1) - qInt (q + qi) (2 * k))) * hs45
       exact ⟨heven, hodd⟩
 
 /-- **Theorem 5 (`N45` Complete Invariance of `q`-Dimension Traces, EM Tree, `F7`, `N12`, `N26`, `N70`, `N18`):**
@@ -621,11 +618,11 @@ Over EVERY `[CommRing R]` with `s45² = 1`:
 theorem n45_q_dimension_traces_and_substrate_spectrum_invariance
     (s45 q qi : R) (hs45 : s45 ^ 2 = 1) (k g m : ℕ) :
     -- (1) Odd q-dims & ALL squared q-dims invariant
-    (qInt (s45 * q) (s45 * qi) (2 * m + 1) = qInt q qi (2 * m + 1) ∧
-     (qInt (s45 * q) (s45 * qi) k) ^ 2 = (qInt q qi k) ^ 2) ∧
+    (qInt (s45 * q + s45 * qi) (2 * m + 1) = qInt (q + qi) (2 * m + 1) ∧
+     (qInt (s45 * q + s45 * qi) k) ^ 2 = (qInt (q + qi) k) ^ 2) ∧
     -- (2) EM tree q [9]_q [10]_q invariant
-    ((s45 * q) * qInt (s45 * q) (s45 * qi) 9 * qInt (s45 * q) (s45 * qi) 10 =
-      q * qInt q qi 9 * qInt q qi 10) ∧
+    ((s45 * q) * qInt (s45 * q + s45 * qi) 9 * qInt (s45 * q + s45 * qi) 10 =
+      q * qInt (q + qi) 9 * qInt (q + qi) 10) ∧
     -- (3) F7 modes, N12/N26 Plancherel, h^2, Borromean core, q^6, W_FG(2m), N70 D_{2m+1}, Q=q^2, N18 q^{2k}-1
     (blochMode (s45 * qi) k = blochMode qi k ∧
      plancherelEven (s45 * q) (s45 * qi) g = plancherelEven q qi g ∧
@@ -638,25 +635,25 @@ theorem n45_q_dimension_traces_and_substrate_spectrum_invariance
      (s45 * q) ^ (2 * k) - 1 = q ^ (2 * k) - 1) ∧
     -- (4) Exact N45-odd sector isolation
     (s45 * q - s45 * qi = s45 * (q - qi) ∧
-     qInt (s45 * q) (s45 * qi) (2 * m) = s45 * qInt q qi (2 * m) ∧
+     qInt (s45 * q + s45 * qi) (2 * m) = s45 * qInt (q + qi) (2 * m) ∧
      wFG (s45 * q) (s45 * qi) (2 * m + 1) = s45 * wFG q qi (2 * m + 1)) := by
   have hs_even : ∀ n : ℕ, s45 ^ (2 * n) = 1 := by
     intro n; rw [pow_mul, hs45, one_pow]
   have hs_odd : ∀ n : ℕ, s45 ^ (2 * n + 1) = s45 := by
     intro n; rw [pow_succ, hs_even n, one_mul]
   have hpar := qInt_n45_parity s45 q qi hs45
-  have hksq : (qInt (s45 * q) (s45 * qi) k) ^ 2 = (qInt q qi k) ^ 2 := by
+  have hksq : (qInt (s45 * q + s45 * qi) k) ^ 2 = (qInt (q + qi) k) ^ 2 := by
     rcases Nat.even_or_odd k with ⟨r, rfl⟩ | ⟨r, rfl⟩
     · have h2r : r + r = 2 * r := by omega
       rw [h2r, (hpar r).1]
-      linear_combination (qInt q qi (2 * r)) ^ 2 * hs45
+      linear_combination (qInt (q + qi) (2 * r)) ^ 2 * hs45
     · rw [(hpar r).2]
-  have htree : (s45 * q) * qInt (s45 * q) (s45 * qi) 9 * qInt (s45 * q) (s45 * qi) 10 =
-      q * qInt q qi 9 * qInt q qi 10 := by
-    have h9 : qInt (s45 * q) (s45 * qi) 9 = qInt q qi 9 := (hpar 4).2
-    have h10 : qInt (s45 * q) (s45 * qi) 10 = s45 * qInt q qi 10 := (hpar 5).1
+  have htree : (s45 * q) * qInt (s45 * q + s45 * qi) 9 * qInt (s45 * q + s45 * qi) 10 =
+      q * qInt (q + qi) 9 * qInt (q + qi) 10 := by
+    have h9 : qInt (s45 * q + s45 * qi) 9 = qInt (q + qi) 9 := (hpar 4).2
+    have h10 : qInt (s45 * q + s45 * qi) 10 = s45 * qInt (q + qi) 10 := (hpar 5).1
     rw [h9, h10]
-    linear_combination q * qInt q qi 9 * qInt q qi 10 * hs45
+    linear_combination q * qInt (q + qi) 9 * qInt (q + qi) 10 * hs45
   refine ⟨⟨(hpar m).2, hksq⟩, htree, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨by ring, (hpar m).1, ?_⟩⟩
   · unfold blochMode
     rw [mul_pow, hs45, one_mul]
@@ -690,7 +687,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 Over EVERY strictly ordered commutative ring `R` with `0 < q`, `q * qi = 1`, `1 < q`, and
 `s37² = 1`, `s45² = 1`:
 1. **Strict positivity kills `N45` uniquely:**
-   `0 < s45 * q ↔ s45 = 1` (equivalently `0 < qInt (s45 * q) (s45 * qi) 2 ↔ s45 = 1`),
+   `0 < s45 * q ↔ s45 = 1` (equivalently `0 < qInt (s45 * q + s45 * qi) 2 ↔ s45 = 1`),
    fixing `s45 = +1` unconditionally once `q > 0` (already fixed by calibration / `N18`) is imposed.
 2. **Strict separation of all 4 characters `(+,+), (-,+), (+,-), (-,-)`** on concrete QOU observables:
    - `(+, +)`: `tr₅(3Q)² = 12` and `T_tree(q) > 0` are invariant across all 4 sign pairs;
@@ -702,12 +699,12 @@ theorem n37_n45_four_character_separation_and_positivity_lock
     (q qi s37 s45 : R) (hq : q * qi = 1) (hq1 : 1 < q)
     (hs37 : s37 ^ 2 = 1) (hs45 : s45 ^ 2 = 1) :
     (0 < s45 * q ↔ s45 = 1) ∧
-    (0 < qInt (s45 * q) (s45 * qi) 2 ↔ s45 = 1) ∧
+    (0 < qInt (s45 * q + s45 * qi) 2 ↔ s45 = 1) ∧
     ((s37 = 1 → s37 * (-3 : R) < 0) ∧ (s37 = -1 → 0 < s37 * (-3 : R))) ∧
-    ((s45 = 1 → (2 : R) < qInt (s45 * q) (s45 * qi) 2) ∧
-     (s45 = -1 → qInt (s45 * q) (s45 * qi) 2 < -(2 : R))) ∧
-    ((s37 = s45 → (s37 * (-3 : R)) * qInt (s45 * q) (s45 * qi) 2 < -(6 : R)) ∧
-     (s37 = -s45 → (6 : R) < (s37 * (-3 : R)) * qInt (s45 * q) (s45 * qi) 2)) := by
+    ((s45 = 1 → (2 : R) < qInt (s45 * q + s45 * qi) 2) ∧
+     (s45 = -1 → qInt (s45 * q + s45 * qi) 2 < -(2 : R))) ∧
+    ((s37 = s45 → (s37 * (-3 : R)) * qInt (s45 * q + s45 * qi) 2 < -(6 : R)) ∧
+     (s37 = -s45 → (6 : R) < (s37 * (-3 : R)) * qInt (s45 * q + s45 * qi) 2)) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hqi0 : 0 < qi := by
     rcases le_or_gt qi 0 with hle | hpos
@@ -721,7 +718,7 @@ theorem n37_n45_four_character_separation_and_positivity_lock
     · have : q * (q + qi - 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le hle
       linarith
     · linarith
-  have hqInt2 : qInt (s45 * q) (s45 * qi) 2 = s45 * (q + qi) := by
+  have hqInt2 : qInt (s45 * q + s45 * qi) 2 = s45 * (q + qi) := by
     simp only [qInt]; ring
   have hpos_q : 0 < s45 * q ↔ s45 = 1 := by
     constructor
@@ -730,7 +727,7 @@ theorem n37_n45_four_character_separation_and_positivity_lock
       · rfl
       · linarith
     · rintro rfl; simpa using hq0
-  have hpos_q2 : 0 < qInt (s45 * q) (s45 * qi) 2 ↔ s45 = 1 := by
+  have hpos_q2 : 0 < qInt (s45 * q + s45 * qi) 2 ↔ s45 = 1 := by
     rw [hqInt2]
     constructor
     · intro hpos
@@ -819,8 +816,8 @@ theorem n37_n45_master_gauge_invariance_and_dual_branch_freedom
      hermCharE3 (mixingGaugeAct α β P.s37 M) = hermCharE3 M) ∧
     (nuclearBindingCleared A R_A A_surf a_V a_S a_C a_A δ_pair (P.s37 * Z) P.s37 (P.s37 * (Z - N)) =
       nuclearBindingCleared A R_A A_surf a_V a_S a_C a_A δ_pair Z 1 (Z - N)) ∧
-    ((P.s45 * P.q) * qInt (P.s45 * P.q) (P.s45 * P.qi) 9 * qInt (P.s45 * P.q) (P.s45 * P.qi) 10 =
-      P.q * qInt P.q P.qi 9 * qInt P.q P.qi 10 ∧
+    ((P.s45 * P.q) * qInt (P.s45 * P.q + P.s45 * P.qi) 9 * qInt (P.s45 * P.q + P.s45 * P.qi) 10 =
+      P.q * qInt (P.q + P.qi) 9 * qInt (P.q + P.qi) 10 ∧
      blochMode (P.s45 * P.qi) k = blochMode P.qi k) := by
   have hs45_1 : P.s45 = 1 :=
     (n37_n45_four_character_separation_and_positivity_lock
@@ -855,7 +852,7 @@ theorem n37_n45_concrete_int_nonvacuity :
     ((-1 : ℤ) ^ 2 = 1 ∧ (1 : ℤ) ^ 2 = 1) ∧
     (3 * ((-1 : ℤ) * (-1)) ^ 2 + ((-1 : ℤ) * (-3)) ^ 2 = 12) ∧
     (((-1 : ℤ) * 26) * (((-1 : ℤ) * 26) - (-1 : ℤ)) = 26 * 25) ∧
-    (qInt ((-1 : ℤ) * 1) ((-1 : ℤ) * 1) 9 = qInt (1 : ℤ) 1 9) := by
+    (qInt ((-1 : ℤ) * 1 + (-1 : ℤ) * 1) 9 = qInt ((1 : ℤ) + 1) 9) := by
   decide
 
 end HonestConventionBoundary

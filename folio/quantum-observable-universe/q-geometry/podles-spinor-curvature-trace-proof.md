@@ -6,7 +6,7 @@ The geometry is a computation with the two fields $X_\pm$. The idea is that ever
 $$
   q^{-2} X_+ X_- - X_- X_+ = c_n, \qquad c_0 = 0, \quad c_{n+1} = c_n + q^{-2(n+1)}.
 $$
-It holds on the four generators by inspection. The product rule carries it from $a$ and $b$ to $ab$: the mixed terms $X_\pm(a) X_\mp(b)$ cancel, and the constants add up with a factor $q^{-2n}$ that is exactly the recursion. We need $c_1 = q^{-2}$, $c_{-1} = -1$, $c_2 = q^{-2} + q^{-4}$ and $c_{-2} = -1 - q^2$.
+It holds on the four generators by inspection. The product rule carries it from $a$ and $b$ to $ab$: the mixed terms $X_\pm(a) X_\mp(b)$ cancel, and the constants add up with a factor $q^{-2n}$ that is exactly the recursion. One needs $c_1 = q^{-2}$, $c_{-1} = -1$, $c_2 = q^{-2} + q^{-4}$ and $c_{-2} = -1 - q^2$.
 
 **The two connections.** The differentials of the three functions $\alpha\beta$, $\alpha\delta$, $\gamma\delta$ are a frame $\omega_j$ of the one-forms, with a dual frame $\omega_j^\dagger$ made of multiples of the same differentials:
 $$

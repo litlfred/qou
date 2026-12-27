@@ -3,7 +3,7 @@ import QOU.Core.SubstrateParameter
 /-!
 # §4–§5  Reeb Decomposition, Particles, q-Deformed Operators
 
-Reeb decomposition `α = α_H + θ ∧ ι_ξ α`, q-harmonic forms (particles),
+Reeb decomposition `α = α_H + θ ∧ ι_ξ α`, eigenforms of the q-Laplacian (particles),
 fermions, bosons, and the q-deformed operators (exterior derivative,
 Lie bracket, connection, Reeb vector field, Reeb flow, torsion leaves).
 -/
@@ -30,32 +30,52 @@ def ReebDecomposition.isPurelyHorizontal {M : Type*}
     (rd : ReebDecomposition M) : Prop :=
   ∀ (p : M), rd.vertical p = 0
 
-/-- **q-Harmonic form (Particle)**: a section in the kernel of `Δ_q`.
+/-- **Particle**: a non-zero eigenform of the q-Laplacian, `Δ_q α = λ α`.
     LaTeX: `\label{def:q-harmonic-form}` -/
+structure QEigenform (M : Type*) extends ReebDecomposition M where
+  /-- The q-Laplacian value `Δ_q(α)` at each point. -/
+  q_laplacian : M → ℝ
+  /-- The eigenvalue `λ`. -/
+  eigenvalue : ℝ
+  /-- The eigenform equation: `Δ_q α = λ α`. -/
+  q_laplacian_eq : ∀ (p : M), q_laplacian p = eigenvalue * total p
+  /-- The form is not zero. -/
+  nontrivial : ∃ (p : M), total p ≠ 0
+
+/-- **q-Harmonic form**: a form in the kernel of `Δ_q`. -/
 structure QHarmonicForm (M : Type*) extends ReebDecomposition M where
   /-- The q-Laplacian value `Δ_q(α)` at each point. -/
   q_laplacian : M → ℝ
   /-- The q-Laplacian vanishes: `Δ_q α = 0`. -/
   q_laplacian_vanishes : ∀ (p : M), q_laplacian p = 0
 
-/-- **Fermion**: a q-harmonic form with a non-trivial component of non-zero
+/-- A non-zero q-harmonic form is a particle with eigenvalue `0`. -/
+def QHarmonicForm.toQEigenform {M : Type*} (ω : QHarmonicForm M) (h : ∃ (p : M), ω.total p ≠ 0) :
+    QEigenform M where
+  toReebDecomposition := ω.toReebDecomposition
+  q_laplacian := ω.q_laplacian
+  eigenvalue := 0
+  q_laplacian_eq p := by rw [ω.q_laplacian_vanishes p, zero_mul]
+  nontrivial := h
+
+/-- **Fermion**: a particle with a non-trivial component of non-zero
     torus weight.
     The paper's definition (`def:fermion-boson-decomposition`) uses the weight
     split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
     `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
     and `vertical` as the non-zero-weight part.
     LaTeX: `\label{def:fermion}` -/
-structure Fermion (M : Type*) extends QHarmonicForm M where
+structure Fermion (M : Type*) extends QEigenform M where
   /-- The non-zero-weight component is non-trivial: `wt_{≠0} α ≠ 0`. -/
   vertical_nontrivial : ∃ (p : M), vertical p ≠ 0
 
-/-- **Boson**: a q-harmonic form that is `T`-invariant (weight zero).
+/-- **Boson**: a particle that is `T`-invariant (weight zero).
     The paper's definition (`def:fermion-boson-decomposition`) uses the weight
     split `wt₀`, `wt_{≠0}`; this record carries it through the two-component
     `ReebDecomposition` interface, reading `horizontal` as the weight-zero part
     and `vertical` as the non-zero-weight part.
     LaTeX: `\label{def:boson}` -/
-structure Boson (M : Type*) extends QHarmonicForm M where
+structure Boson (M : Type*) extends QEigenform M where
   /-- The non-zero-weight component vanishes: `wt_{≠0} α = 0`. -/
   purely_horizontal : ∀ (p : M), vertical p = 0
 

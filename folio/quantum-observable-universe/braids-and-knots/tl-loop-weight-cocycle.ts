@@ -2,13 +2,19 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:tl-loop-weight-cocycle",
-  lean: { ref: "qou:QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle" },
-  title: "The loop-weight derivative of Temperley–Lieb multiplication is a Hochschild 2-cocycle",
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.TLLoopWeightBlocks.loop_weight_class" },
+  title: "The loop-weight derivative of Temperley–Lieb multiplication is a Hochschild 2-cocycle, not a coboundary on nonsemisimple blocks",
   uses: ["rem:glossary-temperley-lieb-algebra"],
   cites: ["lopatkin2026"],
   proofs: ["prf:tl-loop-weight-cocycle"],
-  tags: ["temperley-lieb", "hochschild-cohomology", "deformation", "root-of-unity", "cited-result"],
+  tags: ["temperley-lieb", "hochschild-cohomology", "deformation", "root-of-unity"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "Bean qou-tlhh. Both items are `loop_weight_class` in HeckeTemperleyLieb/TLLoopWeightBlocks.lean, sorry-free. Cells and the abstract argument: MathlibExt/{CellChain,CellDeformation,CentralCornerRadical}.lean, `cellChainOf` in TLThroughStrands.lean; the twist scalar: `tw_mod_thr` in TLFullTwistScalar.lean, over every commutative ring; link to the cocycle: `family_scalars` in TLLoopWeightCells.lean. The example TL_3(1) is `three_strands` in TLLoopWeightThreeStrands.lean. Still cited: the class spans HH^2 of the block.",
+    },
     {
       kind: "status",
       date: "2026-12-25",
