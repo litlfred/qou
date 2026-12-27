@@ -51,7 +51,7 @@ lemma fderiv_clm_symm {f : E → F} {W : E → E} {u : E} (hf : ContDiffAt ℝ 2
     fderiv ℝ (fun u => fderiv ℝ f u (W u)) u v =
       fderiv ℝ (fderiv ℝ f) u v (W u) + fderiv ℝ f u (fderiv ℝ W u v) := by
   have h1 : DifferentiableAt ℝ (fderiv ℝ f) u :=
-    (hf.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl
+    (hf.fderiv_right (m := 1) le_rfl).differentiableAt (by simp)
   refine ⟨h1.clm_apply hW, ?_⟩
   rw [fderiv_clm_apply h1 hW]
   simp [add_comm]
@@ -209,7 +209,7 @@ theorem mlieBracket_eq_zero_of_param {E₁ E₂ : Type*} [NormedAddCommGroup E�
   have hf : ContMDiffAt I 𝓘(ℝ, E) 2 f x₀ := contMDiffAt_extChartAt
   have hF : ContDiffAt ℝ 2 (f ∘ Φ) (u₀, v₀) := (hf.comp (u₀, v₀) hΦ).contDiffAt
   have hF1 : DifferentiableAt ℝ (fderiv ℝ (f ∘ Φ)) (u₀, v₀) :=
-    (hF.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl
+    (hF.fderiv_right (m := 1) le_rfl).differentiableAt (by simp)
   have hd : ∀ᶠ z in 𝓝 (u₀, v₀), ∀ w : E₁ × E₂, fderiv ℝ (f ∘ Φ) z w =
       mfderiv I 𝓘(ℝ, E) f (Φ z) (mfderiv 𝓘(ℝ, E₁ × E₂) I Φ z w) := by
     have e1 : ∀ᶠ z in 𝓝 (u₀, v₀), MDifferentiableAt 𝓘(ℝ, E₁ × E₂) I Φ z :=

@@ -43,7 +43,7 @@ are equal. -/
 theorem ext_of_isLocalization {D₁ D₂ : Derivation R B M}
     (h : ∀ a : A, D₁ (algebraMap A B a) = D₂ (algebraMap A B a)) : D₁ = D₂ := by
   ext b
-  obtain ⟨a, s, rfl⟩ := IsLocalization.mk'_surjective S b
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective S b
   have hs := IsLocalization.map_units B s
   have key : ∀ D : Derivation R B M, algebraMap A B s • D (IsLocalization.mk' B a s) =
       D (algebraMap A B a) - IsLocalization.mk' B a s • D (algebraMap A B s) := by
