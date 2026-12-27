@@ -108,3 +108,14 @@ tetrahedron's?
 - Also checked: whether either member equals a symmetric quantum 6j symbol with spins ≤ 3/2. This
   is reported, not used to orient.
 - No binding energy, AME value or error is used.
+
+## Addendum T7 (2026-12-27, written before computing)
+
+Question: does [2]^2/[4] arise as a standard SU(2)_q link-invariant ratio, so that it has a place inside a Turaev–Viro / Reshetikhin–Turaev state sum?
+
+Candidate (literature: Kirillov–Reshetikhin 1989; Turaev 1994 ch. II; TV = |RT|^2, Turaev–Walker): the modular S-matrix of SU(2)_q has S_{jk} proportional to [(2j+1)(2k+1)], so the unknot is S_{0,1/2}/S_{00} = [2] and the spin-1/2 Hopf link is S_{1/2,1/2}/S_{00} = [4].
+
+Predictions:
+- P7a: [2]^2/[4] = S_{0,1/2}^2/(S_{00} S_{1/2,1/2}) = <unknot>^2/<Hopf> exactly, as rational functions of q. This is the inverse of the normalised spin-1/2 linking factor.
+- P7b: the partner [4]/(q[2]^2) is q^{-1} times the inverse ratio, so it carries one unbalanced framing-type factor q^{-1}. A full twist on a spin-1/2 strand gives theta_{1/2} = q^{3/2}, not q^{-1}, so P7b predicts no framing factor explains it. That would leave the partner outside RT/TV weights, consistent with T6.
+- P7c (kill test): if P7a fails, the S-matrix reading is dead. If it holds, the result is an identification only. It does not explain why N44's tetrahedron should carry a Hopf-link normalisation. The bean stays open.
