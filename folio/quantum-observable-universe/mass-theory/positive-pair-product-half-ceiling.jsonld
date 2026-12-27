@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-positive-pair-product-half-ceiling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:positive-pair-product-half-ceiling",
+  "kind": "proposition",
+  "title": "A product of positive factors has second-order coefficient below one half",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-positive-pair-product-half-ceiling"
+  ],
+  "tags": [
+    "flavor-split",
+    "elementary-symmetric",
+    "mass-splitting",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.FlavorDressing.pairSum_lt_half_sq",
+  "text": "positive-pair-product-half-ceiling.md",
+  "provenance": "authored"
+}

@@ -80,9 +80,9 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-25T15:43:19.236989+00:00",
+  "computedAt": "2026-12-26T15:51:34.413398+00:00",
   "scriptFile": "alpha_assault_speed_probe.py",
-  "scriptHash": "997e85094278",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "scriptHash": "513a186b3537",
+  "commitSha": "e09b3379f5d198dba4580f629615ea75fe84302b",
   "q0AnchorReason": "reads q_0 through qou_substrate.constants.q_at(), the proton pin"
 }

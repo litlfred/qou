@@ -42,6 +42,13 @@ for _rel in (
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 PROBE_RELPATH = "computations/standard_model/f6_optiona_seesaw_and_yukawa_unification_probe.py"
 DEFAULT_OUT = (
     REPO_ROOT
@@ -580,7 +587,7 @@ def _run_pipeline(backend: str, rk4_steps: int = RK4_STEPS) -> dict[str, Any]:
     # Reference scale & diagnostic comparison anchors (no fitting; experimental anchors used
     # ONLY for gauge boundary evolution & diagnostic residual reporting)
     v_phys = from_str("246.21965")
-    mz_GeV = from_str("91.1880")
+    mz_GeV = from_str(_QOU_MZ_STR)
     mt_ref = from_str("172.57")
     mb_ref = from_str("4.183")
     mtau_ref = from_str("1.77686")

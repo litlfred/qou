@@ -132,7 +132,8 @@ theorem global_gluing_smooth {R : Type w} [CommRing R] {ε : R →+* ℝ} (hε :
       ∃ (A : SheafDeformation (RingHom.ker ε) (smoothAlgebra J M ε)) (h : A.IsOn U),
         Nonempty (TwistedGaugeEquiv G (A.twisted h))) ∧
     Function.Bijective (toTwistedClasses (RingHom.ker ε) (smoothAlgebra J M ε)) ∧
-    Equivalence (TwistedData.Rel (𝔞 := RingHom.ker ε) (𝒪 := smoothAlgebra J M ε)) ∧
+    Equivalence (TwistedData.Rel (𝔞 := RingHom.ker ε) (𝒪 := smoothAlgebra J M ε)
+      (ℬ := Set.univ)) ∧
     ∀ (ε' : ℕ → R →+* ℝ) (S : ℕ ⥤ AlgCat.{w} R)
       (B : ∀ n, SheafDeformation (RingHom.ker (ε' n)) (smoothAlgebra J M (ε' n)))
       (e : ∀ n, S.obj n ≅ (B n).A.obj (op ⊤))

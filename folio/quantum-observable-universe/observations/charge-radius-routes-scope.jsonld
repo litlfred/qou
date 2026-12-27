@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-charge-radius-routes-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:charge-radius-routes-scope",
+  "kind": "remark",
+  "title": "Two routes to one second moment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-proton-radius-puzzle",
+  "tags": [
+    "proton-radius",
+    "form-factor",
+    "muonic-hydrogen",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.three_route_charge_radius_second_moment_equivalence",
+  "text": "charge-radius-routes-scope.md",
+  "provenance": "authored"
+}

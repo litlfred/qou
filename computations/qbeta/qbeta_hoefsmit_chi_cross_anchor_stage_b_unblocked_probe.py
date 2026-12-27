@@ -123,7 +123,7 @@ def main() -> int:
     # to drop its out-of-range letters.
     rust, _hc._RUST_CHI_AVAILABLE = _hc._RUST_CHI_AVAILABLE, False
     try:
-        chi_lambda_braid((3,), [(1, 0), (1, 1), (1, 0)])
+        chi_lambda_braid((3,), [(1, 0), (1, 1), (1, 0)])  # float64-ok: refusal test of the f64 Python fallback; the call must raise and no value is kept
         refused = False
     except ValueError:
         refused = True

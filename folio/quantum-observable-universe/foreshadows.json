@@ -1058,15 +1058,6 @@
         "tbl:frobenius-s-classification-table2-data"
       ]
     },
-    "prop:gen3-meson-phi-hecke-seifert": {
-      "derived": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ]
-    },
     "prop:h3-markov-wenzl-weights": {
       "derived": [
         "rem:h3-markov-wenzl-weights-context"
@@ -1191,15 +1182,6 @@
       "declared": [],
       "effective": [
         "rem:main-commutative-diagram-interpretation"
-      ]
-    },
-    "prop:meson-kaon-pion-hecke-seifert": {
-      "derived": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
       ]
     },
     "prop:mtower-verma-origin": {

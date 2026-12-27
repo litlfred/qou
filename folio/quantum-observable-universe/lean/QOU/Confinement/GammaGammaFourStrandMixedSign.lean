@@ -16,7 +16,7 @@ import Mathlib.Tactic.Positivity
 
 namespace QOU.QuarkState.GammaGammaFourStrand
 
-open Matrix QOU.QuarkState.FlavourDoubletFour
+open QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourDoubletFour.KernelKit
 
 section Real
 
@@ -65,66 +65,66 @@ theorem mixed6_poly_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`B0.V1.B0.V1.B1.V0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed1_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed1 q * Jb q) < 0 := by
+    trace (Jb q * mixed1 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed1_trace hq hn hD]
+  rw [mixed1_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed1_poly_neg h1 h2)
   · positivity
 
 /-- **`B0.V1.B1.V0.B0.V1` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed2_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed2 q * Jb q) < 0 := by
+    trace (Jb q * mixed2 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed2_trace hq hn hD]
+  rw [mixed2_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed2_poly_neg h1 h2)
   · positivity
 
 /-- **`V1.B0.V1.B1.V0.B0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed3_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed3 q * Jb q) < 0 := by
+    trace (Jb q * mixed3 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed3_trace hq hn hD]
+  rw [mixed3_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mixed3_poly_neg h1 h2
   · positivity
 
 /-- **`V1.B1.V0.B0.V1.B0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed4_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed4 q * Jb q) < 0 := by
+    trace (Jb q * mixed4 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed4_trace hq hn hD]
+  rw [mixed4_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mixed4_poly_neg h1 h2
   · positivity
 
 /-- **`B1.V0.B0.V1.B0.V1` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed5_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed5 q * Jb q) < 0 := by
+    trace (Jb q * mixed5 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed5_trace hq hn hD]
+  rw [mixed5_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed5_poly_neg h1 h2)
   · positivity
 
 /-- **`B1.V0.B1.V0.B1.V0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed6_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed6 q * Jb q) < 0 := by
+    trace (Jb q * mixed6 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  rw [mixed6_trace hq hn hD]
+  rw [mixed6_trace hq.isUnit hn.isUnit hD.isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply div_neg_of_neg_of_pos
   · exact mul_neg_of_pos_of_neg (by positivity) (mixed6_poly_neg h1 h2)
   · positivity

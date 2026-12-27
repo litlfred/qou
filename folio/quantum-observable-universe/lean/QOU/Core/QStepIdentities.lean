@@ -257,7 +257,17 @@ theorem p_down_rate {q : K} (hq : 1 < q) (n : ℕ) (hn : 1 ≤ n) :
     rw [div_eq_div_iff (by positivity) hT.ne']; linear_combination (-q) * hqv
   have key2 : (a - u) / (q - v) / (T * ((a * q - u * v) / (q - v))) =
       (a - u) / (T * (a * q - u * v)) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-T⁻¹*(a * q - u * v)⁻¹*(q*q^n*(q - v)⁻¹ - q*(q - v)⁻¹*a⁻¹
+        - q^(2*n)*q⁻¹*(q - v)⁻¹*a⁻¹ + q^n*a*q⁻¹*(q - v)⁻¹*a⁻¹ - q^n*q⁻¹*(q - v)⁻¹ - q^n
+        + q⁻¹*(q - v)⁻¹*a⁻¹ + a⁻¹)) * (mul_inv_cancel₀ hq0.ne')
+        + ((q - v)⁻¹*T⁻¹*(a * q - u * v)⁻¹*(q*q^n*a*q⁻¹*a⁻¹ - q*q⁻¹*a⁻¹ - a + u)) * hvdef
+        + (T⁻¹*(a * q - u * v)⁻¹*(q*q^n*q⁻¹^2*(q - v)⁻¹*a⁻¹
+        + q*(q - v)⁻¹ - q^n*q⁻¹*(q - v)⁻¹*a⁻¹ - q⁻¹*(q - v)⁻¹ - 1)) * hadef
+        + (-T⁻¹*(a * q - u * v)⁻¹*(q*(q - v)⁻¹ - q⁻¹*(q - v)⁻¹ - 1)) * hudef
+        + (-q*q⁻¹*T⁻¹*(a * q - u * v)⁻¹*(q*q^n*(q - v)⁻¹ - q*(q - v)⁻¹*a⁻¹ - q^n*q⁻¹*(q - v)⁻¹
+        - q^n + v*(q - v)⁻¹*a⁻¹ + a⁻¹)) * (mul_inv_cancel₀ ha0.ne')
+        + (q*a*q⁻¹*T⁻¹*(a * q - u * v)⁻¹*a⁻¹*(q^n - a⁻¹)) * (mul_inv_cancel₀ hh.ne')
   rw [hb0, hb1, key1, key2]
   have hnum : v * (T * (a * q - u * v)) - T * (a - u) = T * u * (1 - v ^ 2) := by
     rw [hTdef]; linear_combination ((q + v) * a) * hqv - ((q + v) * (1 - v ^ 2)) * 0
