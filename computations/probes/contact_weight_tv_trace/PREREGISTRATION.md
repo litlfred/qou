@@ -85,3 +85,26 @@ Question: does the classical limit `q → 1` decide which factor of the T4 pair
   classical premise is incompatible with the pair in BOTH orientations, so the limit does not decide
   the orientation; it only says that, under this pair, one cell type is invisible at first order.
 - No binding energy, AME value or error is used.
+
+## Addendum T6 (preregistered 2026-12-27, before computing, after T5 was reported)
+
+Question: does bar invariance decide which factor of the T4 pair `{[2]²/[4], [4]/(q[2]²)}` is the
+tetrahedron's?
+
+- Premise, from the literature and not derived here: every local weight of the Turaev–Viro state
+  sum in its symmetric normalisation (edge weight `(−1)^{2j}[2j+1]`, the symmetric quantum 6j
+  symbol of Kirillov–Reshetikhin, and the vertex weight) is a signed ratio of products of quantum
+  integers `[n]`. Each `[n]` is fixed by the bar involution `q ↦ q⁻¹`, so every such weight, and
+  every product of them, is fixed too. Braiding eigenvalues (`q`, `−q⁻¹`) and ribbon twists are not
+  fixed; they enter Reshetikhin–Turaev but cancel out of Turaev–Viro.
+- Test: compute `bar(T) − T` and `bar(O) − O` exactly for both members of the pair.
+- Prediction: `[2]²/[4]` is bar-invariant and `[4]/(q[2]²)` is not: its bar image is
+  `q[4]/[2]² = q²·([4]/(q[2]²))`. So only `[2]²/[4]` can be a Turaev–Viro weight, and if the
+  tetrahedron's factor is a Turaev–Viro weight it is `[2]²/[4]`. The other factor is then
+  `q⁻¹` times the bar-invariant `[4]/[2]²`, which is a braiding-type factor, not a TV weight.
+- What this does not settle: whether the tetrahedron's factor must be a TV weight at all (open item
+  2), and the energy reading (open item 3). If the prediction holds, the orientation becomes
+  conditional on that premise rather than open.
+- Also checked: whether either member equals a symmetric quantum 6j symbol with spins ≤ 3/2. This
+  is reported, not used to orient.
+- No binding energy, AME value or error is used.
