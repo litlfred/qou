@@ -1,12 +1,11 @@
 ---
 # qou-twjt
-$schema: bean/1.0.0
-title: 'Prove or refute conj:atom-knot-mass-derivation'
-status: todo
+title: Prove or refute conj:atom-knot-mass-derivation
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:44:59Z
-updated_at: 2026-12-22T12:44:55Z
+updated_at: 2026-12-27T07:38:10Z
 parent: b9cj
 ---
 
@@ -19,3 +18,8 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 Re-measured on main: the block was renamed conj:atom-knot-mass-derivation -> conj:atom-word-mass-derivation (mass-theory/atom-word-mass-derivation.ts, atom-knot language retired). Still a conjecture; this bean now tracks the new label.
+
+
+
+## 2026-12-27 07:39Z claimed
+Claimed by 'Derive shell closures and magic numbers'.
