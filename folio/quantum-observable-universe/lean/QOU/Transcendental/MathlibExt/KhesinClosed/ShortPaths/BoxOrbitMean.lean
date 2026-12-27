@@ -42,12 +42,11 @@ theorem box_orbit_mean (hK : IsLinkingForm μ ν K) (hξ : SmoothField 0 ξ) (hf
     (hΛ : ∀ p, ∀ n : ℤ, Link μ (legLoop g C₁ 1 p.1) (legLoop g C₂ 1 p.2) n → Λ p = n)
     (hlk : ∀ᵐ p ∂(ν.prod ν), ∀ i j : ℕ,
       ∃ n, Link μ (legLoop g C₁ 1 (g i p.1)) (legLoop g C₂ 1 (g j p.2)) n)
-    (hF : Measurable fun w : M × M => kI K (orb g 1 w.1) (C₂ w.2))
-    (hG : Measurable fun w : M × M => kI K (C₁ w.1) (orb g 1 w.2))
-    (hH : Measurable fun w : M × M => kI K (C₁ w.1) (C₂ w.2))
-    (iF : nF ν (fun w : M × M => kI K (orb g 1 w.1) (C₂ w.2)) ≠ ⊤)
-    (iG : nF ν (fun w : M × M => kI K (C₁ w.1) (orb g 1 w.2)) ≠ ⊤)
-    (iH : nF ν (fun w : M × M => kI K (C₁ w.1) (C₂ w.2)) ≠ ⊤) :
+    {ΦF ΦG ΦH : M × M → ℝ≥0∞} (hF : Measurable ΦF) (hG : Measurable ΦG) (hH : Measurable ΦH)
+    (bF : ∀ᵐ w ∂(ν.prod ν), ‖kI K (orb g 1 w.1) (C₂ w.2)‖ₑ ≤ ΦF w)
+    (bG : ∀ᵐ w ∂(ν.prod ν), ‖kI K (C₁ w.1) (orb g 1 w.2)‖ₑ ≤ ΦG w)
+    (bH : ∀ᵐ w ∂(ν.prod ν), ‖kI K (C₁ w.1) (C₂ w.2)‖ₑ ≤ ΦH w)
+    (iF : nB ν ΦF ≠ ⊤) (iG : nB ν ΦG ≠ ⊤) (iH : nB ν ΦH ≠ ⊤) :
     ∃ C : ℝ, ∀ T : ℝ × ℝ, 0 ≤ T.1 → 0 ≤ T.2 →
       n1 (ν.prod ν) (fun p => boxInt K ξ g T p -
         orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ T p) ≤
@@ -58,7 +57,7 @@ theorem box_orbit_mean (hK : IsLinkingForm μ ν K) (hξ : SmoothField 0 ξ) (hf
   set f := fun w : M × M => kp K ξ w.1 w.2
   have hfm : Measurable f := hK.measurable ξ ξ hξ hξ
   have hfi : Integrable f (ν.prod ν) := hK.integrable ξ ξ hξ hξ
-  set S : ℝ≥0∞ := nF ν f + 2 * nF ν F + 2 * nF ν G + 4 * nF ν H'
+  set S : ℝ≥0∞ := nF ν f + 2 * nB ν ΦF + 2 * nB ν ΦG + 4 * nB ν ΦH
   have hS : S ≠ ⊤ := by
     have := hfi.2.ne
     simp only [S]; finiteness
@@ -77,7 +76,7 @@ theorem box_orbit_mean (hK : IsLinkingForm μ ν K) (hξ : SmoothField 0 ξ) (hf
     rw [Prod.map_iterate, Prod.map_iterate, Function.iterate_id, Function.iterate_id]
     exact congrArg Λ (Prod.ext (it i p.1) (it j p.2))
   obtain ⟨-, hfr⟩ := box_frac hfi hfm gm pr h₁ h₂
-  have hem := edge_mean hF hG hH pr N₁ N₂ (g := g) (ν := ν)
+  have hem := edge_mean_dom (F := F) (G := G) (H := H') hF hG hH bF bG bH pr N₁ N₂
   have pt : ∀ᵐ p ∂(ν.prod ν), ‖boxInt K ξ g (T₁, T₂) p -
       orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ (T₁, T₂) p‖ₑ ≤
       ‖(∫ q in Icc 0 T₁ ×ˢ Icc 0 T₂, fbox f g p q) -
@@ -110,10 +109,10 @@ theorem box_orbit_mean (hK : IsLinkingForm μ ν K) (hξ : SmoothField 0 ξ) (hf
   have hT : ENNReal.ofReal (T₁ + T₂) ≤ ENNReal.ofReal (1 + T₁ + T₂) :=
     ENNReal.ofReal_le_ofReal (by linarith)
   rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hS]
-  calc _ ≤ ENNReal.ofReal (T₁ + T₂) * nF ν f + (2 * N₁ * nF ν F + 2 * N₂ * nF ν G + 4 * nF ν H') :=
+  calc _ ≤ ENNReal.ofReal (T₁ + T₂) * nF ν f + (2 * N₁ * nB ν ΦF + 2 * N₂ * nB ν ΦG + 4 * nB ν ΦH) :=
         add_le_add hfr hem
-    _ ≤ ENNReal.ofReal (1 + T₁ + T₂) * nF ν f + (2 * ENNReal.ofReal (1 + T₁ + T₂) * nF ν F +
-          2 * ENNReal.ofReal (1 + T₁ + T₂) * nF ν G + 4 * (ENNReal.ofReal (1 + T₁ + T₂) * nF ν H')) := by
+    _ ≤ ENNReal.ofReal (1 + T₁ + T₂) * nF ν f + (2 * ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦF +
+          2 * ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦG + 4 * (ENNReal.ofReal (1 + T₁ + T₂) * nB ν ΦH)) := by
         gcongr
         exact le_mul_of_one_le_left (zero_le _) h1
     _ = S * ENNReal.ofReal (1 + T₁ + T₂) := by simp only [S]; ring
