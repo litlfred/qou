@@ -8454,6 +8454,7 @@ import QOU.BraidsAndKnots.NeumannFrames.ContDiffHalfCircle
 import QOU.BraidsAndKnots.NeumannFrames.ExistsHomToSL2C
 import QOU.BraidsAndKnots.NeumannFrames.HermVec
 import QOU.BraidsAndKnots.NeumannFrames.IdealOf
+import QOU.BraidsAndKnots.NeumannFrames.Mirror
 import QOU.BraidsAndKnots.NeumannFrames.SameFrameMulRight
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.ContDiffRotation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.DensityEqZeroOfConst
@@ -8512,6 +8513,16 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.UnitaryPath
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldSum
 import QOU.Transcendental.HyperbolicVolume.Neumann.NotSameFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ClosedCurveMirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ClosedCurveTranslate
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ComplexVolumeMirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ComplexVolumeTranslate
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DensityMirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.FrameFieldMirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.FrameFieldTranslate
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.IntegralHyp
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.MeasurePreservingMirror
 import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
 import QOU.Transcendental.HyperbolicVolume.Neumann.PullbackSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.RadialIntegral
