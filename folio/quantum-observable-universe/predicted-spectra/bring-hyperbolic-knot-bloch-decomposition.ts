@@ -41,6 +41,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-12-27", body: "The statement that the trace fields generate $\\mathbb{Q}(\\zeta_{60})$ is withdrawn, with its 'Theorem (cyclotomic compositum)': $5_2$ has a cubic shape field with one real place, so it lies in no cyclotomic field (PR #20907, issue #20906). Observations 3 and 5 and the field-equivalence theorem are rescoped to a number field $F$ containing the trace fields of the knots involved. The conjecture's statement, over $\\mathbb{Q}(\\zeta_{15})$, and the Lean are unchanged; the conjecture stays open. Owner card 2026-12-27 18:45Z, \"Draft all five in one PR\"." },
     {
       kind: "caveat",
       date: "2026-11-28",
