@@ -1,7 +1,21 @@
-The class does not depend on choices because every choice that can be changed is changed by a section of the central kernel, and a central change of the lifts on double overlaps changes the defect on triple overlaps by exactly a Čech coboundary.
+The class does not depend on choices because every choice that can be changed is changed either by a section of the central kernel or by conjugation. The first changes the cocycle $c$ by a Čech coboundary, and the second does not change it at all.
 
-Fix the central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ and the global object $g$ of $\mathfrak{G}_n$ to be lifted, and let $\xi$ and $\xi'$ be two choices of lifts, on the same cover, of the gluing isomorphisms of $g$. Both lie over the same isomorphisms downstairs, so on each double overlap $\beta_{\alpha\beta} = \xi'_{\alpha\beta}\,\xi_{\alpha\beta}^{-1}$ maps to the identity and is a section of $\mathcal{B}$. Writing $\xi' = \beta\,\xi$ and moving the central factors $\beta$ to the front in the defect $c'_{\alpha\beta\gamma} = \xi'_{\alpha\beta}\,\xi'_{\beta\gamma}\,(\xi'_{\alpha\gamma})^{-1}$ gives
+*Item 1.* Let $\xi$ and $\xi'$ be two choices of lifts on the same cover. Both lie over the same $g_{\alpha\beta}$, so on each double overlap $\beta_{\alpha\beta} = \xi'_{\alpha\beta}\,\xi_{\alpha\beta}^{-1}$ maps to the identity and is a section of $\mathcal{B}$. Write $\xi' = \beta\,\xi$ and move the central factors $\beta$ to the front:
 $$
-  c'_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}\; c_{\alpha\beta\gamma} = (\delta\beta)_{\alpha\beta\gamma}\; c_{\alpha\beta\gamma},
+  c'_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}\; c_{\alpha\beta\gamma} = (\delta\beta)_{\alpha\beta\gamma}\; c_{\alpha\beta\gamma} .
 $$
-so the two cocycles are cohomologous and represent the same class. A different choice of local lifts of the objects changes the gluing lifts in the same way, by sections of $\mathcal{B}$, and so is covered by the same computation. Passing to a refinement of the cover restricts the cocycle and does not change its class in $H^2(\mathcal{S}, \mathcal{B})$ \cite{yekutieli2010}. Hence $\kappa_n$ depends only on the extension and on $g$. $\square$
+So the two cocycles are cohomologous.
+
+*Item 3.* Pass to the common refinement $\{V_j\}$. Restricting $g$ and $\xi$ to it restricts $c$, so we may write $g$, $g'$, $\xi$, $\xi'$ for the restrictions. An isomorphism between the objects is a family of sections $h_j$ of $\mathcal{G}$ over $V_j$ with $h_j\, g_{jk} = g'_{jk}\, h_k$. By hypothesis $h_j$ is the image of a section $\tilde h_j$ of $\mathcal{E}$. Put $\xi''_{jk} = \tilde h_j\, \xi_{jk}\, \tilde h_k^{-1}$. This is a lift of $h_j\, g_{jk}\, h_k^{-1} = g'_{jk}$, and in its cocycle the inner factors cancel:
+$$
+  \xi''_{jk}\,\xi''_{kl}\,(\xi''_{jl})^{-1} = \tilde h_j\,\bigl(\xi_{jk}\,\xi_{kl}\,\xi_{jl}^{-1}\bigr)\,\tilde h_j^{-1} = c_{jkl},
+$$
+because $c_{jkl}$ is central. So $\xi''$ and $\xi'$ are two lifts of the same cocycle $g'$, with cocycles $c$ and $c'$, and item 1 applies.
+
+*Item 2.* Let the refinement $V_j \subseteq U_{\rho(j)} \cap U_{\rho'(j)}$ be given by two maps $\rho$ and $\rho'$. The cocycle identity for $g$ gives
+$$
+  g_{\rho'(j)\rho(j)}\; g_{\rho(j)\rho(k)} = g_{\rho'(j)\rho(k)} = g_{\rho'(j)\rho'(k)}\; g_{\rho'(k)\rho(k)} ,
+$$
+so $h_j = g_{\rho'(j)\rho(j)}$ is an isomorphism between the two restrictions of $g$. It lifts to $\tilde h_j = \xi_{\rho'(j)\rho(j)}$, and item 3 applies.
+
+*The class.* By items 1 to 3 the cocycles attached to one object agree up to coboundaries on a common refinement, so they define one element of the Čech group, the direct limit of the groups of the covers. Its image in $H^2(\mathcal{S}, \mathcal{B})$ is $\kappa_n$ \cite{yekutieli2010}. $\square$
