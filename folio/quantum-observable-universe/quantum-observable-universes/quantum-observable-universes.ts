@@ -50,7 +50,6 @@ export default chapter({
           label: "sec:emergence-volume-rigidity",
           blocks: [
             "emergence-volume-rigidity-intro",
-        "fibre-rank-naturality",
         "fibre-polynomial-growth",
         "fibre-preserves-fpdim",
             "volume-from-rigidity",

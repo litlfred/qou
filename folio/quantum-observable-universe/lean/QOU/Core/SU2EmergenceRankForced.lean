@@ -66,6 +66,7 @@ realisation is assumed"; it does not close it.
 import QOU.StandardModel.su2_emergence_volume_determinant
 import BraidKnotOctonion.VolumeConstraintForcesFibreTwo
 import QOU.BraidsAndKnots.WeakDoubletRankNaturality
+import QOU.Core.FibreRankChirality
 
 namespace QOU
 
@@ -149,12 +150,9 @@ theorem no_three_dimensional_fundamental_in_one_fibre
   rw [(exteriorSquareDim_eq_one_iff N).mp hvol]
   decide
 
-/-- **`thm:su2-emergence`, conditional on rank-naturality** (`conj:fibre-rank-naturality`).
-
-The classical count `dim Λ²V = C(N,2)` is not categorical. If instead the channel ranks of the
-fibre braiding agree with those of a symmetry (`RankNaturality N s 1`, with antisymmetric rank `1`
-for `Λ²V ≅ 𝟙`), then `N = 2`, and the subgroup half is unchanged. The class is a hypothesis;
-no instance is asserted for the framework. -/
+/-- **The rank from the channel ranks.** If the channel ranks of the fibre braiding are those of the flip
+(`RankNaturality N s 1`, with antisymmetric rank `1` for `Λ²V ≅ 𝟙`), then `N = 2`, and the subgroup half is unchanged. For a
+two-strand chiral quantum observable universe the rank needs no such hypothesis, see `su2_emergence_of_chiral`. -/
 theorem su2_emergence_of_rankNaturality
     {N s : ℕ} [QOU.BraidsAndKnots.WeakDoublet.RankNaturality N s 1]
     (G : Set (Matrix (Fin N) (Fin N) ℂ))
@@ -163,5 +161,16 @@ theorem su2_emergence_of_rankNaturality
     N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
   ⟨QOU.BraidsAndKnots.WeakDoublet.RankNaturality.dim_eq_two (s := s) (n := N) inferInstance,
    fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
+
+/-- **`thm:su2-emergence`.** Let `Q` be a two-strand chiral quantum observable universe over a commutative ring `R` with an
+involution, and let the fibre of its fundamental object be free of rank `N`. Then `N = 2`, and a set of `N × N` matrices with
+`g g† = 1` and `det g = 1` lies in the special unitary group. The rank is the one of `thm:channel-ranks`. -/
+theorem su2_emergence_of_chiral {R : Type*} [CommRing R] [StarRing R] (Q : QuantumObservableUniverse R)
+    (hχ : Q.TwoStrandChiral) {N : ℕ}
+    (b : letI := Q.catInst; Module.Basis (Fin N) R (Q.fibreFunctor.obj Q.fundamentalObj)) (G : Set (Matrix (Fin N) (Fin N) R))
+    (h_dag : ∀ g ∈ G, g * star g = 1) (h_det : ∀ g ∈ G, g.det = 1) :
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
+  ⟨Q.fibreRank_eq_two_of_chiral hχ b, fun g hg =>
+    Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 (h_dag g hg), h_det g hg⟩⟩
 
 end QOU
