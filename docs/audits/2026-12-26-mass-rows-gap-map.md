@@ -71,3 +71,29 @@ Scored `m = 0`: −1.333 %. CODATA needs `m_eff ≈ 1.39` (on `u²`), `≈ 1.55`
 **Verdict.** Scope (a), negative: no corpus principle fixes `m`, and no integer `m` closes the split at second order. Choosing `m = 1` because it lands closest would be selection against the target.
 
 **Caveat (2026-12-27, from PR #20388).** The integer-gap theorem assumes values at `q = 1` in `ℤ`, a limit the classification already names. `NPLoopValueRing.lean` (PR #20388) shows that the ring of the convention-D action has no augmentation to `ℤ`, so there `m` ranges over `ℤ[½]`. Then a dyadic `m` such as `3/2` on the `[2] − 2` carrier lands within about 0.06 %, inside the third-order band. That is resolution, not determination: neither the carrier nor the dyadic value is derived, and choosing `3/2` because it lands closest would be selection against the target. So the statement above, that no integer `m` closes the split, holds only when the values at `q = 1` are integers.
+
+## 7. The model's own n–p magnetic polarizability, and what it does to Pathway A1 (2026-12-27)
+
+Backup option from the owner's card of 2026-12-26, taken on the owner's 2026-12-27 ask to keep draining. Bean `qou-bn8e`. Preregistration, probe and result: `computations/probes/np_polarizability/` (preregistration committed before the probe ran). Scope (a); nothing wired.
+
+**Literature.** Walker-Loud, Carlson, Miller (arXiv:1203.0254, 1210.7777): the Cottingham formula needs a subtracted dispersion integral, and the subtraction function is fixed at low `Q²` by the isovector magnetic polarizability; they use `β_M^{p−n} = −1.12 ± 0.40 × 10⁻⁴ fm³`, which carries most of their ±0.47 MeV. Gasser, Hoferichter, Leutwyler, Rusetsky (arXiv:2003.13612) avoid the spin-2 pieces and get a smaller shift.
+
+**The model's value.**
+
+- The Δ(1232) pole cancels exactly in `β^{n−p}`: in SU(6) the N→Δ M1 element is `(2√2/3)μ_p` for both nucleons.
+- The diamagnetic term, `−(α/6)Σ e_i²⟨r_i²⟩/m_q`, does not cancel: `Σe²` is 1 for the proton and 2/3 for the neutron. With the model's inputs (`m_q = m_p/3`, every quark at the Reeb dipole radius `r_p² = 12q₀²/m_p²` that A1 already uses) it is `β^{n−p} = 2α q₀²/m_p³ = 1.6726 × 10⁻⁴ fm³`. Leading term only, no centre-of-mass correction.
+- The corpus's own chiral value (HBχPT with the model's `g_A`, `f_π`, `m_Δ`) is `1.3215`. Comparison: WLCM `1.12 ± 0.40`, so these are 0.5σ and 1.4σ above it.
+
+**What it does to A1.** A1 keeps only the once-subtracted dispersive elastic integral. The full shift adds `S = S_el + S_inel(β) + OPE` (`S_el = +0.6224` MeV for the SU(6) moments, `OPE = −0.0051` MeV), and `S_inel` depends on `β` and on the subtraction scale `Λ₀`:
+
+| `β^{n−p}` | `Λ₀` | `S` (MeV) | `Δm_np` (MeV) | vs CODATA |
+|---|---|---:|---:|---:|
+| omitted (A1 as published) | — | 0 | 1.293368 | +0.003 % |
+| HBχPT, 1.32 | `2m_ρ` | +0.045 | 1.33791 | +3.45 % |
+| HBχPT, 1.32 | `m_Δ` | +0.237 | 1.52790 | +18.1 % |
+| quark diamagnetic, 1.67 | `2m_ρ` | −0.107 | 1.18710 | −8.21 % |
+| quark diamagnetic, 1.67 | `m_Δ` | +0.135 | 1.42757 | +10.4 % |
+
+`S` vanishes only for `β^{n−p} = 1.425` (at `2m_ρ`) or `2.142` (at `m_Δ`). Neither model value is either of these.
+
+**Verdict.** A1's 35 eV agreement rests on leaving the subtraction term out. Every way of putting it back with a value the model produces moves the split by 3 % to 18 %. So the term does not sharpen A1, and A1's agreement should not be read as a derivation. The model does give its own `β^{n−p}`, close to the literature, but the subtraction scale `Λ₀` is a second free choice that the model does not fix. Two things are open: a derivation of `Λ₀`, and whether the Cottingham subtraction belongs in the model at all, given that it has no virtual photons (ruling 2026-11-16).

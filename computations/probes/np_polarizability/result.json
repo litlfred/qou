@@ -1,0 +1,41 @@
+{
+  "beta_np_quark_diamagnetic_1e4_fm3": "1.672621",
+  "beta_np_HBchPT_corpus_1e4_fm3": "1.321468",
+  "beta_np_for_S_zero_1e4_fm3": {
+    "2m_rho": "1.42518",
+    "m_Delta": "2.1423"
+  },
+  "S_el_SU6_MeV": "0.62239855",
+  "OPE_MeV": "-0.00508021",
+  "A1_dispersive_only_dm_np_MeV": "1.293367883",
+  "with_full_subtraction": {
+    "HBchPT_corpus@2m_rho": {
+      "S_inel_MeV": "-0.5723937",
+      "S_total_MeV": "0.044924635",
+      "dm_np_MeV": "1.33791269",
+      "dm_np_rel_pct": "3.4469"
+    },
+    "HBchPT_corpus@m_Delta": {
+      "S_inel_MeV": "-0.38078937",
+      "S_total_MeV": "0.23652897",
+      "dm_np_MeV": "1.52789706",
+      "dm_np_rel_pct": "18.136"
+    },
+    "quark_diamagnetic@2m_rho": {
+      "S_inel_MeV": "-0.72449558",
+      "S_total_MeV": "-0.10717724",
+      "dm_np_MeV": "1.1870968",
+      "dm_np_rel_pct": "-8.2141"
+    },
+    "quark_diamagnetic@m_Delta": {
+      "S_inel_MeV": "-0.48197633",
+      "S_total_MeV": "0.13534201",
+      "dm_np_MeV": "1.42756561",
+      "dm_np_rel_pct": "10.379"
+    }
+  },
+  "comparison_only": {
+    "dm_np_CODATA2022_MeV": "1.29333251",
+    "beta_np_WLCM2012_1e4_fm3": "1.12 +- 0.40 (arXiv:1203.0254)"
+  }
+}
