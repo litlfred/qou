@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Erratum E5.2, formalised",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-embeddings-respect"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-embeddings-respect-withdrawn"
   ],
-  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-embeddings-respect",
+  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-embeddings-respect-withdrawn",
   "cites": [
     "references/fothleitner2003"
   ],
