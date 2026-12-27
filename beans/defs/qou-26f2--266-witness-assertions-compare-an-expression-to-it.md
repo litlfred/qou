@@ -600,3 +600,6 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
 Re-measured on main 801f7d798f: census 5 (ratchet --max 11, so green). Left: phi_k_weight_family_discriminator.py:699 (molien_sum_is_identically_one True/True; the check at line ~409 computes it, so pass that), symbolic_nf_q_degree_magic_probe.py:536 (exact_agreement "True"/"True"; pass the cross-check result), two standard_model probes asserting fitted_parameters "0"/"0" (no check behind it; drop or read the parameter), and witness_reproducibility_check.py (by design). Each fix needs its probe re-run, so its witness changes.
+
+## 2026-12-27 15:55Z (thread "Drain stability beans, slice 1 of 5")
+PR https://github.com/litlfred/qou/pull/20783 commit 51d71de739: the four remaining sites fixed; census 1 (witness_reproducibility_check self-test, by design); ratchet --max 6 -> 1 in scripts/precision-gates.sh. Complete when PR 20783 merges.
