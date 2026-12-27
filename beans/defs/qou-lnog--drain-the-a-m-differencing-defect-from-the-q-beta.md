@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-18T21:53:54Z
-updated_at: 2026-08-18T23:33:38Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Scope
@@ -109,3 +109,7 @@ D-frame numbers from these producers.
 Key generalisable lesson: whether a_m-differencing is valid is a property of the
 CONVENTION, not the code. The same script is correct under C and wrong under D
 with no edit between. That is why the check has to run, not be documented.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: resolved; the D port is only needed on demand. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -5,7 +5,7 @@ title: 'qou-8pl1/a: enumerate ALL genus-3 curves admitting S_4 (no heavy infra n
 status: completed
 type: task
 created_at: 2026-08-07T00:00:00Z
-updated_at: 2026-08-07T09:20:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Parent: `qou-8pl1`. **Do this one first** — it is pure finite group theory plus a
@@ -93,3 +93,7 @@ itself remains open.
 Not verified here: the `L` at which Klein sits in the pencil (needs
 `Q(sqrt(-7))`), and the hyperelliptic genus-3 curves admitting `S_4`, which lie
 outside the pencil and only enlarge the competitor set.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

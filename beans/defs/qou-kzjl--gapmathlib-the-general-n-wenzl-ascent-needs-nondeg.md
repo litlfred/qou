@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T16:31:07Z
-updated_at: 2026-08-26T17:48:41Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Parent theme: qou-2c4t (A1 tower induction via Wenzl). Found 2026-08-26 while
@@ -147,3 +147,7 @@ Wenzl criterion"). Also relevant and already in the corpus:
 semisimplicity of H_n(q) from q-genericity conditional on the Gram-factorial
 equivalence -- i.e. part of the follow-on I was about to start was also already
 done.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: retracted; Markov-trace nondegeneracy later closed by the SchurWeyl tranche (qou-smtg). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - a3-cross-channel
 created_at: 2026-08-01T23:37:11Z
-updated_at: 2026-08-01T23:48:59Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Verdict — REFUTE (scope-(b) structural exclusion)
@@ -47,3 +47,7 @@ Audit: docs/audits/2026-08-01-a3-magnitude-operator-branching-combiner.md.
 Ledger: docs/coordination/option-e.md row appended.
 Branch: claude/a3-magnitude-operator-branching-combiner-2026-08-01.
 Nothing wired; mu3 never inverted; free_parameters=0.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: route refuted; the non-uniform Delta_lambda route is tracked by qou-brng. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

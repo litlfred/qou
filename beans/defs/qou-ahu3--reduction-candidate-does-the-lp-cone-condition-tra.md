@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-30T14:30:58Z
-updated_at: 2026-08-30T15:00:10Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 NEXT TRANCHE, opened 2026-08-30 after PR #6095 merged (d43f261ed1).
@@ -246,3 +246,7 @@ Quot.sound].
     constraint with numerator q^10+q^6-q^4+q^2-1, irreducible over Q.
 
 Bean closed. (b) as a positive search is a fresh tranche, not a continuation.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: positive question (b) is re-posed in qou-dwf4 (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

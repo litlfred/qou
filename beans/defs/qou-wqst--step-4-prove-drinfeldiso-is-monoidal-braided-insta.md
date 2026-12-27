@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T18:00:28Z
-updated_at: 2026-08-26T20:06:55Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -155,3 +155,7 @@ Remaining, and NOT part of this bean: identify `pivotorTensor` with
 `tensorRightDualIso` (Mathlib's `exactPairingCongrLeft`) plus a `rightDualIso`
 compatibility lemma nobody has written.  Until then a `PivotalCategory` monoidality
 field cannot be phrased — see qou-ezas, which stays blocked for that reason.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: landed in PR #5848. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-15T00:54:20Z
-updated_at: 2026-09-05T18:06:18Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -84,3 +84,7 @@ rigidity either."* A grep for the old notation finds it and should not act on it
 
 So the author decision this bean was blocked on was taken, and taken the way the
 bean recommended. Nothing remains. QUEUED-BLOCKED lifted; closing.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: resolved; option 1 applied. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

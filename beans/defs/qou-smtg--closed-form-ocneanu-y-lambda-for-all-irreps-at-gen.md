@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-10T17:43:03Z
-updated_at: 2026-09-03T14:57:31Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -175,3 +175,7 @@ strength of #5217.
 - Step 3 (two-row specialisation = [n-2k+1]_q/[2]_q^n): OcneanuWeightBranching.schurPrincipal_twoRow gives schurPrincipal 2 Q (twoRow m k) = Q^k(1+Q+...+Q^{m-k}), and OcneanuWeightWenzl.ocneanuWeight_conventionD_eq_schurPrincipal gives W = schurPrincipal/(q^2+1)^{|mu|}; together that is the shipped root, so the symbolic witness (now convention D, producer regenerate_y_lambda_symbolic_convention_d.py) is CONFIRMED.
 - Step 4 (tr(x sigma)=z tr(x) at n>=4): EXCEEDED — proved for every n at z_D in MarkovConventionD.markov_conventionD; normalisation, cyclicity and tower-consistency in MarkovTraceInstance; uniqueness in MarkovTraceUnique. eq_wtrace_of_markov: every Markov trace at z_D is the Ocneanu-weighted seminormal trace.
 Only general-z Markov remains open (ocneanu_markov_corner_reduction.py tests it through n=6); that is not this bean's close condition. Found while triaging after qou-c35w.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: closed 2026-09-03; general-z Markov later closed (qou-uer7). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

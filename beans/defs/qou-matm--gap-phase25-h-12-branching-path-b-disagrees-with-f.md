@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T16:03:20Z
-updated_at: 2026-08-26T16:41:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 `sublemma_2_1_h12_he4_phase25.py` verifies the H_12 ⁴He character two ways:
@@ -175,3 +175,7 @@ subject is `atom_braid_word_3A` and which may bear on the same choice.
 
 Leaving this bean open would keep pointing agents at `path_b_chi_h12`, which is
 correct.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: retracted; the open choice is tracked by qou-oppb. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

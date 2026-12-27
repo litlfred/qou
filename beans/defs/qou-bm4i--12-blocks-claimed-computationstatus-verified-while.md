@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T12:22:58Z
-updated_at: 2026-12-25T16:05:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 MEASURED + FIXED 2026-08-23 (`cd19e98ac8`). This bean tracks what the fix did
@@ -545,3 +545,7 @@ own text that it is C-frame (tracked in `qou-cds1` / `qou-54g5`).
 | `qbeta-klr-composite4-preflight-run` | 3, live C by blind spelling | `tr_M(p_2^JW) = −1/[2]_q` in the symmetric convention equals −z_C (witness `tr_M_p2_JW_sym = −0.4993203…`); a June preflight gate, also calls c₂ = −1 "proved", which `qbeta-d-frame-z-determinations` shows is a C-frame empirical statement. No paper block or production number reads it; needs a frame label, not a re-run |
 
 Docstring of `probe_he4_canonical_tr_m_fingerprint.py` corrected in PR #19320 (numbers unchanged).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

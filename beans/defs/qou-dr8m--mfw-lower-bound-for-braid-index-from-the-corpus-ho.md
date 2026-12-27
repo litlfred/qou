@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-21T15:39:09Z
-updated_at: 2026-08-21T21:06:43Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -249,3 +249,7 @@ unmerged branch. Caught before the 'fix' landed. Result posted there.
 
 Left open (NOT done): proving MFW itself. The two inequalities remain
 hypotheses on MFWWitness.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: 6_1 = 4 settled; MFW is a classical theorem; qou-9ttb completed. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

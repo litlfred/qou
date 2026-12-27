@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-24T19:14:06Z
-updated_at: 2026-08-24T19:14:39Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Queue from the new `lean-docstring-honesty` criterion in
@@ -89,3 +89,7 @@ derivable from its sibling, so the class states no conjectural content even with
 real data, and the manuscript claims (KLR canonical basis → KL basis at `q → 1`,
 monoidality, `τ`-compatibility) appear in no field. Recorded in the decl
 docstring; restating the class is a separate change.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: mechanical task done; open residue is adjacent. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

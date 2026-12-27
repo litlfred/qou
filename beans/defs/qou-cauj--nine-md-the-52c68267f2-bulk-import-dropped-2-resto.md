@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T08:44:25Z
-updated_at: 2026-08-23T09:19:32Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 MEASURED 2026-08-23 while draining the last validate errors.
@@ -190,3 +190,7 @@ signal to stop on.
 
 Still true, and still not fixed by any of this: nothing detects an unregistered
 `.md` outside the changed-files scope of `check-sidecars.sh`.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

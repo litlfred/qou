@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T16:51:49Z
-updated_at: 2026-08-24T06:42:37Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-59vq
 ---
 
@@ -913,3 +913,7 @@ OcneanuTraceFaithful.lean: the weighted seminormal trace on H_{n+1}(q) is faithf
 weight of size n+1 is nonzero (any weight, any characteristic, via heckeProductF); the Ocneanu
 weight vanishes only through its numerator; so the every-z trace is faithful for all z outside a
 finite set per level (Jones' genericity). Convention D lies in that set from n+1 = 3 on.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: arbitrary z closed (PR #8689); faithfulness settled (PR #8709). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

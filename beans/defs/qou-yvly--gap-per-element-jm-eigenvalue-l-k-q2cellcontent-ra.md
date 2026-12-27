@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-19T08:13:31Z
-updated_at: 2026-08-19T13:02:24Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Scope, after the 2026-08-19 narrowing
@@ -222,3 +222,7 @@ Also retracted here, for the record: two claims I made on this bean and had to w
 before it closed — that the 2x2 case was not known to be tractable (it was, in hours),
 and that "every s_k-orbit has size <= 2" still needed stating (`swapTableau_involutive`
 already had it).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: superseded by qou-t8qh (completed). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

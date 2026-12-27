@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-08-26T07:07:45Z
-updated_at: 2026-08-26T07:35:21Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Parent: `qou-avtq`. Follows `qou-avt5` (which established that `eps(Delta)` has
@@ -114,3 +114,7 @@ no theorem depends on it. Formalising it needs `Zsqrtd 2` + norm multiplicativit
 The fork above (prose-wrong vs `epsNPq`-wrong) is an OWNER call and stays open.
 Optional follow-up: close the unit-group step over `Zsqrtd 2` to make the
 exclusion end-to-end machine-checked.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

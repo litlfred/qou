@@ -5,6 +5,9 @@ title: "FINDING: S = Im \U0001D519 (corpus SDeformedVolumeChannel, no A_ω) give
 status: completed
 type: task
 created_at: 2026-07-27T15:25:56Z
-updated_at: 2026-07-27T15:25:56Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: its trackers qou-rp5f (scrapped) and qou-cons (completed) are closed; the A_omega=3 question lives on under the theta_K gap qou-qnnq (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

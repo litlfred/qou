@@ -6,7 +6,7 @@ status: completed
 type: bug
 priority: normal
 created_at: 2026-08-23T02:19:21Z
-updated_at: 2026-08-23T07:43:12Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 The proof-integration-watcher queue's **only** three genuinely open items were all
@@ -125,3 +125,7 @@ hypotheses — remains open with no instance.
 Verified: `lean`-direct exit 0, 0 sorry, 0 axiom; QOU validate 21 issues = main's
 own `1d3988bc31` baseline exactly, with zero gravity-spacetime / lqg / casimir
 entries. No repoint needed — the block's existing ref already names this class.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

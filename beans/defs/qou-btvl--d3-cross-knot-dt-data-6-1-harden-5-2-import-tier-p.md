@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-15T02:49:30Z
-updated_at: 2026-08-21T21:47:54Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -182,3 +182,7 @@ computed content is the 4, and the 5 remains one convention away from it.
 UNCHANGED: the third-knot test still needs an independent resurgence/Borel DT
 count for 6_1. That is #5293's open item 1 and it is still open. r is the R1
 shadow, not the count.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: the 6_1 resurgence DT count is tracked by its parent qou-rtec (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

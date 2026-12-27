@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-24T08:50:28Z
-updated_at: 2026-08-24T10:57:09Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Follow-up from `qou-d8m1`, which made the tie **available** but did not force anything through it.
@@ -120,3 +120,7 @@ run-validate         30 issues, unchanged
 mirror drift  @35    exit 0
 duplicate decls @57  exit 0
 ```
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: migration done; residual loophole is in-principle only. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

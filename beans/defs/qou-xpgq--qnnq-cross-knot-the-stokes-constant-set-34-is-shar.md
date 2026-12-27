@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-19T19:47:35Z
-updated_at: 2026-08-19T20:27:28Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Finding (scope-(a), probe exit 0, 7/7)
@@ -97,3 +97,7 @@ explicitly withdrawn (two knots of *equal* braid index test nothing; it does not
 reproduce the chirality split). `6₁`'s braid index is unverified in-repo.
 
 `qou-qnnq` unaffected — open before, open after.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: retracted duplicate; qou-qnnq (todo) stays the tracker. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

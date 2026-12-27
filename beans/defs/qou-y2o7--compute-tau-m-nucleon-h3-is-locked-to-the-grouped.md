@@ -6,7 +6,7 @@ status: completed
 type: bug
 priority: normal
 created_at: 2026-09-06T11:12:06Z
-updated_at: 2026-09-06T13:08:23Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## The mechanism
@@ -509,3 +509,7 @@ its first version stopped at a RE-WRAPPING comprehension
 iteration variable, one hop short of the literals in `chain`. That reported
 5 SELF_BUILT / 2 flagged. Resolving through the re-wrap gives 3 / 3. Both
 halves of that mistake are pinned in `--selftest` (6/6).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: selector exists (PR #6960); open items listed in its own follow-ups. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

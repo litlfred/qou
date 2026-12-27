@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-11T01:05:26Z
-updated_at: 2026-08-19T21:04:24Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-59vq
 ---
 
@@ -1736,3 +1736,7 @@ inequivalence via `AlgHom.range = top`), claimed and actively moving — its
 last commit was ~1.4 h ago. Mechanical, single-owner; not an overlap
 candidate. Its remaining piece is pairwise inequivalence
 `rho_lambda !=~ rho_mu`.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

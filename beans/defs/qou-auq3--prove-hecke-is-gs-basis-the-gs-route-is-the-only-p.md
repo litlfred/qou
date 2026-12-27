@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-09T16:10:13Z
-updated_at: 2026-08-24T19:35:27Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -5829,3 +5829,7 @@ Not in scope here, and the natural follow-on: using the basis to build
 `HeckeAlgebra` instances and the `n!` count at `n ≥ 5`, which is what the
 `docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md` ladder is
 blocked on.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: completed unconditionally. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

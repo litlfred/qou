@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-24T13:03:43Z
-updated_at: 2026-08-24T19:09:44Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Landed — PR #5645
@@ -1130,3 +1130,7 @@ specialisation — and is a positive integer by construction. This closes
 **every point of the Wenzl lattice**. It says nothing about arbitrary `z`,
 which is off the lattice; the standing note not to finish the arbitrary-`z`
 corner identity is untouched.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: closed 2026-08-24: Markov condition at every integer level. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

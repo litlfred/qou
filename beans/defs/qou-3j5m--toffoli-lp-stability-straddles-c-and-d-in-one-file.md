@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-29T16:33:50Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 FOUND 2026-08-29 while reviewing what landed on main for the y_lambda/convention-D
@@ -792,3 +792,7 @@ files on main duplicating real modules (6 un-importable FQN collisions, gate at
 
 ## Merge Resolution (2026-11-28)
 - Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: mechanical task done; open residue is adjacent. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

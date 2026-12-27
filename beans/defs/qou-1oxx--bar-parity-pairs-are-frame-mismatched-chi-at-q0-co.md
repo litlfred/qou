@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T07:07:20Z
-updated_at: 2026-08-26T15:45:27Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Found 2026-08-26 while fully discharging `qou-cds4`'s witness line. Third
@@ -382,3 +382,7 @@ cover the `-at-qinv-` family, so the widened `PRODUCER_CONVENTION` acceptance in
 `chi_convention_audit` is not backed by an independent measurement. Found by
 auditing my own change rather than the corpus. Not a regression from this work;
 a gap this work exposed and named.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: delegated to qou-awwk (completed). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

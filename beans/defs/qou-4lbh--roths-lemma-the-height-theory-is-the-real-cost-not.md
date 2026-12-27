@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-21T16:31:55Z
-updated_at: 2026-08-29T19:34:43Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 **Roth's Lemma is proved** — `MvPolynomial.index_le_rothBound`, every arity, no hypotheses
@@ -4629,3 +4629,7 @@ theorem about the wrong hypothesis — which is exactly what correction 18 was.
 **Recommendation: do step 1 next, and treat it as an audit of `Γ_m` rather than as construction
 work.** Not because it is the easiest remaining piece — it is not — but because it is the only
 one that can invalidate what is already done.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: Roth's theorem proved (qou-br3w closed). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-30T09:26:05Z
-updated_at: 2026-08-30T09:45:55Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -112,3 +112,7 @@ against it in this session; the corrected text and an explicit "do not follow
 line 65" warning went into their briefs. Without it the corpus count falls
 while the defect is merely relabelled — the one outcome this axis exists to
 prevent.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: audit prescription corrected; the hardcoded CODATA literal is held by the reference-literal ratchet. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T13:42:04Z
-updated_at: 2026-09-12T20:51:08Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 The one thing left from qou-kgsx, and much smaller than what that bean started with.
@@ -209,3 +209,7 @@ bridges, and neither is this bean's.
 Caveat on quoting: the proved shape is `∏_k (z + d_k)`, coefficient `1`, not
 `∏_k (c_k·z + d_k)`. All three production bond types carry `c = 1`, so this does
 not bind the corpus.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: theorem done in tower vocabulary (2026-09-13); the bridges belong to other beans. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

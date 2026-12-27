@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-18T16:24:41Z
-updated_at: 2026-08-18T21:15:59Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Evidence (PR #5260)
@@ -124,3 +124,7 @@ not built. The "gram_matrix_mp has no consumer" gap the header claims to close
 stays open until someone builds `clarabel-operator-selection-lp` — but the
 script now says so instead of reporting success. Building it belongs to
 qou-q7f1.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

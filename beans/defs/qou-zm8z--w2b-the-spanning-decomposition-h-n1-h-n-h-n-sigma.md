@@ -2,11 +2,11 @@
 # qou-zm8z
 $schema: bean/1.0.0
 title: 'W2b: the spanning decomposition H_{n+1} = H_n + H_n sigma_n H_n as a content-bearing 3b class (W2''s undelivered third deliverable)'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-08-26T14:05:48Z
-updated_at: 2026-08-26T15:10:28Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Built 2026-08-26 — PR #5827
@@ -170,3 +170,7 @@ exists to catch.
 Verification: lean-direct exit 0 on all three modules; #print axioms clean on
 every new decl (t0_mul_t0 needs only propext); guard rc=0 on 74 entries (71 -> 74);
 guard --selftest PASS; lean_freshness --selftest PASS.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Reopened to todo: its own 'Still NOT closed' section: spanning has one concrete instance (H2 in H3) only. AGENTS.md 13a: a bean whose subject is still open stays open. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

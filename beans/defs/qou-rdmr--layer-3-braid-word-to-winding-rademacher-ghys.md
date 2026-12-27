@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-07-31T19:30:00Z
-updated_at: 2026-11-29T12:30:16Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Literature anchors:
@@ -62,3 +62,7 @@ same way. This generalises the SL(2,ℤ) Rademacher case
 inhomogeneous quasimorphisms (bounded-defect but not homogeneous), functions that are not
 conjugation invariant, and the full linking datum rather than a class function.
 Scope (a). The bean's status is left as it was.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: scope-(a) refutation; later superseded by ConnectorObstructions.lean (PR #10319). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

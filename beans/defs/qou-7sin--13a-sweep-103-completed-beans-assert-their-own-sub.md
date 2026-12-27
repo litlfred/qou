@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:13:32Z
-updated_at: 2026-12-27T17:35:00Z
+updated_at: 2026-12-27T18:06:00Z
 parent: qou-5vkl
 ---
 
@@ -181,3 +181,7 @@ Not worked. The open part is the 79-bean judgement tier: each needs a reading of
 ## 2026-12-27T17:20:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Released by slice 1; coordinator handed it here. Plan: rebuild the 79 judgement-tier candidates from the 2026-09-07 snapshot (main 1a97d5017), read each bean's LAST word on its own subject (per the 2026-10-10 note), and reopen or annotate in batches. One ledger doc per batch goes in a PR, since bean edits do not travel in PRs.
+
+## 2026-12-27T18:06Z — sweep done (all 77 remaining)
+
+Judged the 77 completed beans left after slice 1's 18 reopens and the six excluded beans. 71 stay completed with an annotation (subject settled, or the open residue has a live tracker). 2 reopened to todo because their own subject is still open: qou-g3e1, qou-zm8z. 4 stay completed but their untracked residue got a new todo tracker: qou-l3y3 (from qou-6006), qou-uf8n (qou-lwyo), qou-fq5p (qou-w5fw), qou-cznf (qou-yaig). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

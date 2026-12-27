@@ -8,7 +8,7 @@ priority: high
 tags:
     - lean
 created_at: 2026-08-07T18:24:34Z
-updated_at: 2026-08-30T11:30:24Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Eight provable declarations have the shape 'theorem name ... (h : P) : P := h' — hypothesis identical to conclusion, proof term the identity. They assert nothing about the objects named, and stay true if every definition is swapped.
@@ -472,3 +472,7 @@ DECLARED TYPE is the conclusion"), a different shape from the `(h : P) : P := h`
 identity rule those 8 carried. All 14 already hold ledger verdicts (5 genuine /
 9 legit). Rule 2's precision is measured in `qou-qf8t`: 36 % against an 85 %
 base rate — below baseline.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: 8 projections fixed; the Wenzl character statement is documented as open in its block. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

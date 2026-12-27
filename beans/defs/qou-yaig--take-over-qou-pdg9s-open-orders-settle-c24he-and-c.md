@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-09-06T13:34:53Z
-updated_at: 2026-09-06T14:10:19Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## What this takes over, and from whom
@@ -498,3 +498,7 @@ asking. The gap that matters is the Lean one: the form is measured at five
 consecutive orders and rests on a trace law nothing has stated formally.
 `BraidJuxtapositionMonoid` proves the monoid and the commutation of disjoint
 blocks — not trace-multiplicativity over them.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: c3 at A=4 and the trace-multiplicativity Lean statement had no tracker. New tracker qou-cznf carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

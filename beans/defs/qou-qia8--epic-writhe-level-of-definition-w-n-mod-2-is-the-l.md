@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-10T19:30:50Z
-updated_at: 2026-08-15T22:31:26Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 OWNER RULINGS (2026-08-10), authoritative:
@@ -37,3 +37,7 @@ EPIC RESOLVED 2026-08-11 via PR #4961 (merged). All 18 commits landed. Children:
 ap47 V7 done, cvoq V8 done, wqto V9 scope-(a) landed but the datum is still open,
 rhfy V10 done, yz26 V11 done, owft V12 DECLINED (see that bean).
 Bean was left at 'todo' after the merge; closed here on the reorientation pass.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: epic resolved; the open datum is carried by child qou-wqto. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

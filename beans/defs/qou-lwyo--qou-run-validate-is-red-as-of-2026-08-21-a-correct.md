@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-21T22:53:13Z
-updated_at: 2026-08-23T07:59:20Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 `bun run scripts/run-validate.ts content/quantum-observable-universe` exits
@@ -457,3 +457,7 @@ Non-vanishing at every prime is reduced to a concrete arithmetic condition on th
 That is a question about the first two Habiro coefficients of a specific series,
 answerable from the coefficient data the probe already carries. It is **not**
 closed here and no instance is provided.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: RED fixed; the Habiro-head divisibility question had no tracker. New tracker qou-uf8n carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-08-31T04:13:26Z
-updated_at: 2026-09-04T12:31:39Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -258,3 +258,7 @@ freedom comparable to the residual, exactly as this bean warned, but ~1 % rather
 than 33 %.
 
 Full working and the convergence with `log_z`: `qou-qkbp`.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: 2026-09-05 correction: E_0 derived; follow-up in qou-qkbp. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

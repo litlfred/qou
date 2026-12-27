@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-08-15T13:30:00Z
-updated_at: 2026-08-23T13:17:34Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Found by the 2026-08-15 owner-redirect validity audit
@@ -157,3 +157,7 @@ is now itself excluded, so the theorem no longer stands as an obstruction to D
 
 Successor: `qou-cds1` (re-derive the ladder under D; a z-swap is NOT a
 migration — measured c_3 -> ~-974, rung convergence collapses).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

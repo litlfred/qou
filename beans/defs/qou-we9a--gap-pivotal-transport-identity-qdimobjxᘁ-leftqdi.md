@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-26T17:01:29Z
-updated_at: 2026-08-26T17:29:57Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -68,3 +68,7 @@ formulation closes.
 
 NON-VACUITY: a mutant with the twist factor deleted from the statement fails to compile, so
 the factor is load-bearing rather than decorative.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: answered: transport is equivalent to sphericality, so it cannot be proved unconditionally. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

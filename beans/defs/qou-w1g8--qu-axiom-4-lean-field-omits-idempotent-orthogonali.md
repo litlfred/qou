@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-15T00:23:28Z
-updated_at: 2026-09-05T19:43:34Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -242,3 +242,7 @@ stands — the `Preadditive` prerequisite really was answered by
 `def:quantum-universe` axiom 1, and this bean really did not need an owner
 ruling. The second clause was asserted without looking at the tree, on a bean
 whose own last update was 2026-08-16. Landed 2026-08-29. Closing.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: done on main. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

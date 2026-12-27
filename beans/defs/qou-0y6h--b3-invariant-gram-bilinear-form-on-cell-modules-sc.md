@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-09-02T21:39:56Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## 2026-08-29 — this is closer than the standing plan implies (from qou-0ubf)
@@ -275,3 +275,7 @@ remains is formalising that character theory, which is Mathlib-scale.
 SchurElementCriterion still has NO instance; both obligations the gap inventory
 §3b separates remain open. Nothing here bears on the P!=NP wall — semisimplicity
 is a magnitude-axis fact.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: delegated to qou-kwoa (completed). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

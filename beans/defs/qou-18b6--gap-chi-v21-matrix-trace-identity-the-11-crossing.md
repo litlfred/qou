@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-09-04T04:40:15Z
-updated_at: 2026-09-04T13:29:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## What is open
@@ -214,3 +214,7 @@ The `sorry` had stood over a FALSE statement: `hoefsmit_v21_d1` and
 `hoefsmit_v21_d2` were transposed, failing the braid relation, so the pair was
 not a `B_3` representation. See the earlier entry. `hoefsmit_v21_braid_relation`
 is now the guard.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: chi_v21_matrix_trace_identity proved sorry-free 2026-09-04. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

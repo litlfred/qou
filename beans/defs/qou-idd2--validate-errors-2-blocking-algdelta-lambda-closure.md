@@ -6,7 +6,7 @@ status: completed
 type: bug
 priority: normal
 created_at: 2026-08-07T10:42:39Z
-updated_at: 2026-08-07T12:09:19Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -145,3 +145,7 @@ earlier `n ≤ 5` restriction on the chirality leg.
 **Scope guarded in the block itself:** the `.md` carries an explicit "value only" section
 stating the many-body magnitude remains open, that no per-block weight converts an intensive
 quantity into an extensive one, and that nothing there narrows the gate.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: validate errors fixed; many-body magnitude tracked by qou-brng. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

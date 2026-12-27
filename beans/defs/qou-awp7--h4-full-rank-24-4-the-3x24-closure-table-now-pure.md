@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-09T13:29:31Z
-updated_at: 2026-08-09T15:01:38Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -204,3 +204,7 @@ Nothing. Both halves landed in qou-ti7p: `instHeckeAlgebraH3A` /
 coordinate equivalence rather than transport along `wedderburn₃/₄` — see that
 bean for why the transport route would not compile). `QOU/Hecke/InstanceH3.lean`
 and `InstanceH4.lean` are deleted.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

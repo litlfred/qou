@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-07-19T02:57:13Z
-updated_at: 2026-09-06T10:49:09Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Measured 2026-09-05 (branch claude/hecke-cyclicity-markov-2026-09-05, PR #6845)
@@ -241,3 +241,7 @@ item (its HONESTY note: "What this does NOT prove: ... the order of σᵢσⱼ b
 exactly mᵢⱼ"). The trig engine it needs — `periodic_of_two_step`, the
 `(fᵢfⱼ)^m = 1` direction — is already in that file; the converse (no smaller
 power is the identity) is not. No consumer in this corpus needs it.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: Matsumoto proved. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

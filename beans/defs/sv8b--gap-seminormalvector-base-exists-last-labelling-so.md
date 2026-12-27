@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-08-07T22:10:00Z
-updated_at: 2026-08-25T11:12:14Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Priority escalation (2026-08-08) — this blocks BOTH PlancherelSnData axioms
@@ -244,3 +244,7 @@ This one nearly did. Beans go stale exactly as source-file `## Status` notes do,
 rule applies — the corpus is the source of truth, and the corpus means a source-rebuilt
 `#print axioms`, not a docstring and not a bean. This bean's own caveat warned about this class
 of error, about its own file.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: closed; last labelling sorry discharged. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

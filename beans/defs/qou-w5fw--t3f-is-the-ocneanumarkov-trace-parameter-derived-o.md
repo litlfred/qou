@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: critical
 created_at: 2026-08-04T00:07:01Z
-updated_at: 2026-08-07T14:30:00Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-8lxd
 ---
 
@@ -106,3 +106,7 @@ need for one. The two open threads are one thread.**
 NOT claimed: that the Descartes condition is derived (input here); that no
 other trace could serve the mass pipeline (the claim is conditional on the
 corpus's own definition of mass as a categorical trace); anything about colour.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: question answered (N=2 is locked in, not derived); why the mass channel is N=2 had no tracker. New tracker qou-fq5p carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

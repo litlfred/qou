@@ -11,7 +11,7 @@ tags:
     - paper-qou
     - repo-infra
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-08-22T09:34:22Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-k1mq
 ---
 
@@ -49,3 +49,7 @@ explicit hypothesis `hbasis`. That file states this itself and names the owner â
 `qou-x64l` step 4. Conditional-proved is not premise-established, so do not read
 "the cluster is sorry-free" as "the Wedderburn route is unconditional". The
 enumerated 576-entry route IS unconditional; the structural one is not yet.
+
+## 2026-12-27 â€” 13a sweep (qou-7sin)
+
+Stays completed: cited sorry gone; the conditional Gram result is tracked elsewhere. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

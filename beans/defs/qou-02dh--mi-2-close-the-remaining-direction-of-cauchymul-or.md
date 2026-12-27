@@ -5,7 +5,7 @@ title: 'MI-2: close the remaining >= direction of cauchyMul_order (Laplace term 
 status: completed
 type: task
 created_at: 2026-08-08T17:05:00Z
-updated_at: 2026-08-08T17:05:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Branch: `claude/sorry-audit-joo5` (qou).
@@ -90,3 +90,7 @@ retargeted to their `QGevreyBound` definition.
 of it. Net effect on the census: this file went from 1 sorry to 1 sorry, but the
 open statement is now the *general* one rather than the restricted one, which is
 the better place for the remaining debt to sit.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: general cauchyMul_order later proved sorry-free in CauchyMulOrder.lean. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

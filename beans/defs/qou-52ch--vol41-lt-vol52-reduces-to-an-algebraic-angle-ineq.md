@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-30T08:45:00Z
-updated_at: 2026-08-30T14:17:41Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Follows `qou-f8lit` (#6084, #6138). **Correcting my own characterisation first:**
@@ -613,3 +613,7 @@ deliberate equivalence to a real inequality (`vol_lt_of_realises`) and gained po
 (`VOL_5_2_pos`, `vol_pos_of_realises`, `vol_ne_zero_of_realises`) — via comparison
 against `Cl_2_pi_div_three_pos`, with no Bloch–Wigner positivity statement in the proof.
 General `0 < D(z)` on the upper half plane stays open (`qou-f8lit` item 3).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: proved. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

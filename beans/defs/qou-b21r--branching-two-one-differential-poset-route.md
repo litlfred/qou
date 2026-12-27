@@ -9,7 +9,7 @@ tags:
     - lean
     - needs:combinatorics
 created_at: 2026-08-30T14:46:08Z
-updated_at: 2026-08-31T05:02:30Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 `RSKIdentitiesContext.branching_two_one` is the class's one remaining open field
@@ -218,3 +218,7 @@ general hook-length formula appears anywhere in the proof. That makes twice — 
 `qou-m3xr` was the first — that 'Mathlib lacks RSK, therefore blocked' was written into this
 corpus as an infrastructure fact and was actually a mis-diagnosis. The stale docstrings in
 `QOU/BraidKnot/YoungTableauStandard.lean` are corrected in the same PR.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

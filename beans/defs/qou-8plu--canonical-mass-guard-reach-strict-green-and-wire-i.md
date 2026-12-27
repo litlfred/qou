@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-08T22:41:51Z
-updated_at: 2026-08-09T02:14:09Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -85,3 +85,7 @@ Verified both directions: a planted stale docstring trips it (⚠ + the hit list
 If auto-triggers are ever re-enabled, add a `workflow_dispatch` +
 `pull_request` job that runs `python3 computations/canonical_mass_status_guard.py --strict`
 plus the two suites — it is a three-line job with no dependencies beyond mpmath.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T17:42:01Z
-updated_at: 2026-08-24T12:26:29Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 MEASURED 2026-08-19. computations/canonical_tr_m_via_branching.compute_tr_m_via_branching(Z, N, q_val) returns IDENTICAL values at q and 1/q:
@@ -423,3 +423,7 @@ both cases the fact was there under a different name.
 - ✅ stale `categorical_A_interface` stub — delegates (0.0 entrywise)
 - ✅ guard fail-closed, correctly labelled hardening
 - ✅ "unstamped H_9 extract" — false alarm, reader fixed
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

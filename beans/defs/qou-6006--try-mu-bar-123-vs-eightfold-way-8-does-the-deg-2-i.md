@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-09T03:05:01Z
-updated_at: 2026-08-09T10:33:06Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-5b8n
 ---
 
@@ -40,3 +40,7 @@ and FAILS: n=3 gives integer charges {+1,0,-1}, no n<=8 gives both quark charges
 Scope-(a), plain content-sum reading only. Remaining untested normalisations:
 kappa = <lambda,lambda+2rho>, colour-tube-weighted content, framed braid words per
 chiral fermion (the chapter's own route).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: the L half of B-L needs an owner decision and had no tracker. New tracker qou-l3y3 carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-22T12:24:51Z
-updated_at: 2026-08-23T20:27:09Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -124,3 +124,7 @@ It recorded main as having "exactly one `✗` error". As of `origin/main`
 `q-beta-c3-continuum-geometry`, `spectral-decomposition-qvalue-interpretation`),
 31 issues total. Those four are not on this branch and are not this bean's
 scope, but "main is red for one reason" is no longer true.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: RED fixed by demotion to conjecture; the instance question is carried by qou-d8c7 (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: bug
 priority: high
 created_at: 2026-09-04T06:40:00Z
-updated_at: 2026-09-04T07:35:00Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## The defect
@@ -106,3 +106,7 @@ absolute `_TOL` in `chi_monotone_transfer.word_to_mpfr` applied to templates
 that all scale with `h = q - 1/q`; fixed separately in the same PR. The two
 were tested for a causal link twice -- by key-collision analysis and then by
 the decisive cold-cache experiment -- and cleared both times.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: cache defect fixed 2026-09-04; the v1cp cause is adjacent. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

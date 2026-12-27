@@ -10,7 +10,7 @@ tags:
     - hyperbolic-volume
     - angle-structures
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-09-26T11:07:08Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-krvm
 ---
 
@@ -136,3 +136,7 @@ IDENTIFICATION that the analytic totalVol IS the hyperbolic volume of the ideal
 simplex (Mostow/Thurston; Mathlib has no ideal-tet geometry). That is beans
 qou-7y3g / qou-idvt T2, a large geometric-realization item, out of rvnc's scope.
 rvnc (the Rivin CONCAVITY) is done.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: concavity proved; geometric identification is priced in thmb (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

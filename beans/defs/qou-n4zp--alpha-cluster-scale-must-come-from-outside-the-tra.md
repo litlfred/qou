@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-09-03T04:19:27Z
-updated_at: 2026-09-03T04:24:42Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## Measured 2026-09-03 — `alpha_scale_is_outside_the_trace_probe.py`, 4/4
@@ -130,3 +130,7 @@ corpus carries:
   term" without "at any energy scale the corpus currently carries".
 
 No scale is derived here. `qou-59j5`'s open item stays open.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: its open item belongs to qou-59j5 / qou-qkbp. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

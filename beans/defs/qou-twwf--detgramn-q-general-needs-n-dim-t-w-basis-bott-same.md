@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-07-25T03:29:22Z
-updated_at: 2026-08-30T07:56:21Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 ## 2026-08-30 — the whole Hecke presentation now holds for the `T_w` operators
@@ -167,3 +167,7 @@ discharge is the consumer.
 * Matsumoto itself, as a standalone upstreamable contribution — no longer needed
   here, but still absent from Mathlib and still the honest statement of what the
   general-Coxeter route would want. Worth its own bean if anyone wants it.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: closed over a field; the general-ring T_w basis belongs to qou-ltwg (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

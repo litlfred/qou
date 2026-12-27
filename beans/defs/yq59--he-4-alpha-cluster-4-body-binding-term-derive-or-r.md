@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-06-20T16:39:31Z
-updated_at: 2026-06-21T19:39:07Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 
@@ -120,3 +120,7 @@ CRITICAL-DISTANCE FLAG: ρ_F=ν_SDP is a naming of a hand-assigned value; ρ_F=2
 looks fitted (lands +5.87%; ρ_F=3→+59%) — an acknowledged input, not a derivation.
 Audit: docs/audits/2026-06-21-nu-sdp-saturation-obstruction-and-critical-distance.md.
 Probe: he_nu_sdp_saturation_obstruction.py. No fit. ν_SDP line CLOSED as open+flagged.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: nu_SDP derivation obstructed; magnitude tracked by qou-brng. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

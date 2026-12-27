@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-27T11:56:04Z
-updated_at: 2026-08-30T10:13:22Z
+updated_at: 2026-12-27T18:05:00Z
 ---
 
 Measured 2026-08-27. Two text-level detectors now exist for the same defect
@@ -158,3 +158,7 @@ moved 2252 -> 2257 from main gaining Lean files, not from this change.
 
 Follow-up 2 (`--strict` in CI) stays open and stays moot while CI is
 `workflow_dispatch`-only (`qou-gwe9`).
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: done; follow-up 2 moot while CI is dispatch-only. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.

@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-06-16T03:30:00Z
-updated_at: 2026-06-21T19:39:07Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qz9k
 ---
 
@@ -216,3 +216,7 @@ Block-projector trace `tr(E_λ ρ₅(β))=y_λ χ^λ` is basis-free ⇒ **sidest
   positive evidence 210 ppb is an anchor-shift artifact.
 - Compute `docs/audits/scripts/keystone_h3_h5_lift_block_shift.py` (self-check tr₅=tr₃ to f64 floor).
 - q-closure still OPEN as a 210-ppb mechanism (correctly — it's an artifact). Pending human review.
+
+## 2026-12-27 — 13a sweep (qou-7sin)
+
+Stays completed: q-closure tracked by qou-2v7k, uer8 and rt2f (all open). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.
