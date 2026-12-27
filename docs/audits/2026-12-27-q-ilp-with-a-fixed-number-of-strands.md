@@ -16,7 +16,7 @@ Status words: **Lean** = proved there; **exact** = exact rational arithmetic at 
 | An inactive pair multiplies the action by 1 | Lean, `NoGluonLeastAction.trace_singlet` |
 | σ² of a quark strand with one strand of an inactive pair activates it, with amplitude proportional to h | Lean, `loop_activates` |
 | More gluons mean more action for the nucleon core, 1 ≤ q ≤ 7/5 | Lean, `core_strictMono`, `activate_raises`; the numbers of ways are the standard SU(3) rule, put in as a definition |
-| At 8 crossings the W-type triplet comes before the gluon for q below about 1.33 | by hand |
+| At 8 crossings the pion-like triplet comes before the gluon for q below about 1.33 | by hand |
 | Two nucleons do not bind: 12 crossings apart, at least 16 joined and neutral | by hand |
 | Emission and exchange pass positivity | exact |
 
@@ -141,6 +141,8 @@ the number p of inactive pairs. Nothing computed here depends on p, as long as i
 - **Fixed data:** the particles' strands and p inactive pairs. The total number of strands never changes.
 - **Variable:** a braid on all of these strands, and which pairs are active at the end.
 - **Constraint 1:** positivity on every block, as today.
+- **Constraint 0:** when the pairs are removed, each particle still closes to its confined link. Without this the empty braid is the
+  minimum, with no crossings.
 - **Constraint 2:** the active strands together contain a colourless state. Isospin has no such constraint, only the rule for adding.
 - **Objective:** crossings, then full-trace action. The number of gluons is not a separate term.
 
@@ -181,7 +183,7 @@ least excited state is one gluon depends on whether emission must obey the neutr
 **litlfred's choice (card, 2026-12-27 12:12Z):** "No, only particles need it". The zero-linking rule covers particles, not the braid
 that emits a gluon. So emission is σ², the total is 8 crossings, and one gluon is the first excited state.
 
-**Corrected later the same day (`pair-labels.md`):** a quark pair also carries isospin, so a W-type triplet can be active at 8
+**Corrected later the same day (`pair-labels.md`):** a quark pair also carries isospin, so a pion-like isospin triplet can be active at 8
 crossings too, and for q below about 1.33 it has the smaller action. One gluon is the first excited state only when the pair's
 isospin stays in the singlet.
 
@@ -198,6 +200,9 @@ Script: `checks/mixed.py` (it reads `checks/z4.txt`).
 - That h is the coupling is a reading, not a derived physical statement.
 
 ## 2. Which labels a pair carries
+
+A quark pair in the colour singlet and the isospin triplet has the labels of a pion, not of a W: a W strand has no quark strands. It is
+called *pion-like* below. That it is a pion is not claimed here.
 2026-12-27. h = q − q⁻¹, W is colour (rank three), V is isospin (rank two), χ = 2 − 3h⁴ − h⁶ is the core's character on (2,1).
 
 ### Answer
@@ -208,7 +213,7 @@ paper's own strands, there are two kinds:
 
 | Pair | Colour | Isospin | What one loop σ² can activate |
 |---|---|---|---|
-| Quark pair | yes | yes | a gluon or a W-type triplet at first order in h, both at second order |
+| Quark pair | yes | yes | a gluon or a pion-like triplet at first order in h, both at second order |
 | Lepton pair | no | yes | a W only |
 
 The active lepton pair has exactly the paper's label for a W strand, 1 ⊠ (V ⊗ V*).
@@ -221,7 +226,7 @@ in the paper has. It could not turn into a quark and an antiquark, because a bra
 The crossing is the product of the colour and isospin crossings. Exact arithmetic, shown rounded. The shares are the parts of the
 squared length of σ² applied to an inactive pair.
 
-| q | Stays inactive | Gluon | W-type | Both | Lepton pair: W | Colour-only pair: gluon |
+| q | Stays inactive | Gluon | pion-like | Both | Lepton pair: W | Colour-only pair: gluon |
 |---|---|---|---|---|---|---|
 | 1.05 | 0.9858 | 0.0078 | 0.0064 | 0.0001 | 0.0064 | 0.0078 |
 | 1.11 | 0.9440 | 0.0308 | 0.0244 | 0.0008 | 0.0252 | 0.0316 |
@@ -240,17 +245,17 @@ squared length of σ² applied to an inactive pair.
 
 ### The order at 8 crossings changes
 
-With an isospin label present, a nucleon with one gluon and a nucleon with one W-type triplet both have 8 crossings and one active
+With an isospin label present, a nucleon with one gluon and a nucleon with one pion-like triplet both have 8 crossings and one active
 pair. Then the action decides. Keep the total isospin at ½ and the whole colourless:
 
 | State | Action | q = 1.11 |
 |---|---|---|
 | No active pair | χ | 1.99 |
-| W-type triplet active | χ + 1 | 2.99 |
+| pion-like triplet active | χ + 1 | 2.99 |
 | Gluon active | χ² | 3.98 |
 | Both active in one pair | χ(χ + 1) | 5.97 |
 
-- **The W-type triplet comes before the gluon** when χ² > χ + 1, that is χ > 1.618. This holds for q below about 1.33.
+- **The pion-like triplet comes before the gluon** when χ² > χ + 1, that is χ > 1.618. This holds for q below about 1.33.
 - So "one gluon is the first excited state" is true only when the isospin of the pair stays in the singlet. In general the first
   excited state is the isospin triplet, and the gluon is next.
 - "No active pair is least" is not affected, and neither is the order by number of gluons.
