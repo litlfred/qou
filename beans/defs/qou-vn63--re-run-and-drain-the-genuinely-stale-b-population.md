@@ -2,13 +2,13 @@
 # qou-vn63
 $schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-5vkl
 ---
 
@@ -68,3 +68,7 @@ The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves
 
 ## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
 Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drain, last fifth).
+
+
+## 2026-12-27T14:45:00Z (thread "Drain stability beans, slice 5 of 5")
+Closed. The one producer this bean was kept open for, `computations/probes/em_linking_invariant_scoping.py`, is no longer stale: its committed witness (`computations/em-linking-invariant-scoping.witness.json`, computedAt 2026-12-24T15:17Z, after the 14:25Z note) carries scriptHash a59c5f994747, which equals the hash of the script on main 801f7d798f. Re-run here on main with mpmath 1.3.0: every `data` and `assertions` value is byte-identical, allPassed true; only computedAt and the commit stamps differ (and the fresh run wrote a shorter q0Value string, so the re-run was not committed). What caused the 7 % move recorded on 2026-12-24 was not traced here: the clone is shallow, so the history before #20140's merge is not reachable. With 0 stale PRIMARY producers (PR #18855) and this one current, nothing in the B population is left to drain.
