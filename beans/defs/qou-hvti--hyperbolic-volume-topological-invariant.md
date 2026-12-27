@@ -39,3 +39,5 @@ Read at 8386e60e0e, which has the same two pages as 3d6d45c22d: the page, its pr
 **Lean.** Compiled on a merge with main whose files are the same as at 3d6d45c22d, for all 1908 project files behind the two theorems: no errors, no `sorry`, and only the three standard axioms for `volume_eq_of_homeomorph`.
 
 Advice, not a condition: step 3 says that the complement of the shrunk horoballs "stays compact modulo Γ'". The reason fits in one line: each of its points is within the distance r of the old complement, and closed balls in ℍ³ are compact.
+
+2026-12-27 15:30Z: the reader's condition is met at eff41d6cd8: the page says that every complete orientable structure is such a quotient, citing Culler for the lift; step 3 gives the reason for compactness. Card posted.
