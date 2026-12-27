@@ -1,13 +1,13 @@
 ---
 # qou-my13
 title: 'Cited result in Lean: Murakami-Yokota limit for the figure-eight knot at complex u near 0 (real and imaginary part non-zero)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-27T23:55:00Z
+updated_at: 2026-12-28T00:05:00Z
 parent: qou-sfms
 ---
 
@@ -19,3 +19,15 @@ Proved: false as printed for some purely imaginary u; the limit for u = 0; the m
 
 ## 2026-12-27 23:55Z claimed
 Claimed by thread "Drain stability beans, slice 4 of 5" (session https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX). PR 20951 is merged and nothing else held this bean.
+
+## 2026-12-28 00:05Z assessed, claim released (thread "Drain stability beans, slice 4 of 5")
+What the open case needs. Here q^N = e^u. For real u, the Habiro terms of J_N are positive, so log|J_N|/N tends to the maximum of the real growth function, which is how `norm_log_limit` (Corrected/NormLogLimit.lean) works. For u with non-zero real and imaginary parts, the terms are complex. Near the real maximum, consecutive terms turn by a fixed angle Im g'(x*), which is non-zero in general. Summed across the Gaussian peak of width about √N, that rotation cancels the sum down by a factor exponential in N. So the real maximum gives only an upper bound, and the limit is the value at the complex saddle point g'(z) = 0. No bound on the largest single term can reach it.
+
+A Lean proof needs three things:
+1. A Poisson-summation or Euler–Maclaurin passage from the sum to a contour integral of the quantum dilogarithm. Mathlib has Poisson summation for Schwartz functions only.
+2. Moving that contour onto the steepest-descent path, with control of the integrand along the way. Mathlib has Cauchy's theorem on rectangles.
+3. A Laplace-method asymptotic at a non-degenerate complex saddle. Mathlib does not have this.
+
+Each is a sizeable Mathlib-level development. Together they are weeks of work, not a drain item. Nothing on main uses this case: the paper uses u = 0 and real u, both proved.
+
+Not attempted: a counterexample. Murakami and Yokota's argument for this region is the standard saddle-point one, and nothing found here suggests it fails.
