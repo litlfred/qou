@@ -24,7 +24,7 @@ $$
 $$
 There is no factorisation $P_{\mathrm{flip}} = c\,\Phi$ with $c$ a crossing coefficient and $\Phi$ a control-independent core: since $c = 1$ for every crossing type, such a factorisation would force the three to coincide, and the type-dependence resides in $d$.
 
-3. **(The q-AND.)** For the all-proton control pair, with Markov parameter $z = q^3/(q^2+1)$,
+3. **(Two proton controls.)** For the all-proton control pair, with Markov parameter $z = q^3/(q^2+1)$,
 $$
   P_{7,6}(q) = -\,\frac{(q-1)(q+1)\bigl(q^{6} + q^{4} + 2q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}}.
 $$
