@@ -133,12 +133,6 @@
   "QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
    "stage": 4
   },
-  "QOU/BraidsAndKnots/HAdicDrinfeld/ExpLogTrunc.lean": {
-   "stage": 3
-  },
-  "QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/HAdicDrinfeld/FormCasimir.lean": {
    "stage": 3
   },
@@ -558,9 +552,6 @@
   },
   "QOU/BraidsAndKnots/StrangeStrandOctet.lean": {
    "stage": 4
-  },
-  "QOU/BraidsAndKnots/StrongAJFigureEight.lean": {
-   "stage": 3
   },
   "QOU/BraidsAndKnots/TFromTraceCyclicity.lean": {
    "stage": 4
@@ -1012,9 +1003,6 @@
   "QOU/Core/AntipodeFiveLawIndependence.lean": {
    "stage": 3
   },
-  "QOU/Core/ArgAtlas.lean": {
-   "stage": 3
-  },
   "QOU/Core/ArnoldFormLinear.lean": {
    "stage": 3
   },
@@ -1129,15 +1117,6 @@
   "QOU/Core/ErrorFiltration.lean": {
    "stage": 3
   },
-  "QOU/Core/ExpAtlas.lean": {
-   "stage": 3
-  },
-  "QOU/Core/ExpCutAdd.lean": {
-   "stage": 3
-  },
-  "QOU/Core/ExpLogCut.lean": {
-   "stage": 3
-  },
   "QOU/Core/ExpStep.lean": {
    "stage": 3
   },
@@ -1168,17 +1147,11 @@
   "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
    "stage": 4
   },
-  "QOU/Core/GammaGammaIsospinChannel.lean": {
-   "stage": 3
-  },
   "QOU/Core/GammaGammaVertexEigenvalues.lean": {
    "stage": 4
   },
   "QOU/Core/GammaMonomialAlgebra.lean": {
    "stage": 4
-  },
-  "QOU/Core/GammaStep.lean": {
-   "stage": 3
   },
   "QOU/Core/GellMannFormalRoot.lean": {
    "stage": 4
@@ -1288,12 +1261,6 @@
   "QOU/Core/LieDerivativeFunctionLinear.lean": {
    "stage": 4
   },
-  "QOU/Core/LogCutAdd.lean": {
-   "stage": 3
-  },
-  "QOU/Core/LogSinCut.lean": {
-   "stage": 3
-  },
   "QOU/Core/MarkovBondLinear.lean": {
    "stage": 3
   },
@@ -1402,9 +1369,6 @@
   "QOU/Core/QFaithfulObservableUniverseWitness.lean": {
    "stage": 3
   },
-  "QOU/Core/QGammaStep.lean": {
-   "stage": 3
-  },
   "QOU/Core/QStepIdentities.lean": {
    "stage": 4
   },
@@ -1496,9 +1460,6 @@
    "stage": 4
   },
   "QOU/Core/TowerDerivations.lean": {
-   "stage": 3
-  },
-  "QOU/Core/TrigStep.lean": {
    "stage": 3
   },
   "QOU/Core/TrivialWitness.lean": {
@@ -2238,9 +2199,6 @@
   },
   "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/GammaGammaIsospinChannel.lean": {
-   "stage": 3
   },
   "QOU/MassTheory/GammaGammaNucleonThreshold.lean": {
    "stage": 4
