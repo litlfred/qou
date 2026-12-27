@@ -43,7 +43,7 @@ end defs
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
 
-lemma measurableSet_near {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (r : ℝ)
+lemma measurableSet_inCBall {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (r : ℝ)
     {a : ℝ → M} (ha : ContinuousOn a (Icc 0 1)) :
     MeasurableSet (Icc (0 : ℝ) 1 ∩ a ⁻¹' chartCBall k r) :=
   (ha.preimage_isClosed_of_isClosed isClosed_Icc (isCompact_chartCBall hk r).isClosed).measurableSet
@@ -91,7 +91,7 @@ theorem rungB_mean {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {r : 
         ∫⁻ m in Metric.closedBall (0 : R3) r, rungB k r a q m ≤ C * swing k r a q := by
   obtain ⟨C, hC, h⟩ := random_rung hr
   refine ⟨C, hC, fun a ha q hq hne => ?_⟩
-  have hm := measurableSet_near hk (r + 1) ha
+  have hm := measurableSet_inCBall hk (r + 1) ha
   obtain ⟨κ, hκ, hκa⟩ := exists_measurable_near (r + 1) ha
   set S := Icc (0 : ℝ) 1 ∩ a ⁻¹' chartCBall k (r + 1)
   let v : ℝ → R3 := deriv fun t => k (a t)
@@ -232,7 +232,7 @@ theorem rung_left {k l : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
   obtain ⟨C, hC, h⟩ := exists_rung_point hk hl hkx hlx hr R
   refine ⟨C, hC, fun a ha A hA hin q m hq hm => ?_⟩
   have hac := continuousOn_of_piecewise ha
-  have hS := measurableSet_near hk (r + 1) hac
+  have hS := measurableSet_inCBall hk (r + 1) hac
   obtain ⟨κ, hκ, hκa⟩ := exists_measurable_near (r + 1) hac
   set S := Icc (0 : ℝ) 1 ∩ a ⁻¹' chartCBall k (r + 1)
   let v : ℝ → R3 := deriv fun t => k (a t)
