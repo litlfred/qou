@@ -1,0 +1,874 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-gr-qc-0005017v3",
+  "title": "arxiv-gr-qc-0005017v3",
+  "variant": "pdf",
+  "pages": 15,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Abstract",
+      "number": null,
+      "page": 1,
+      "pageLabel": null,
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-abstract"
+    },
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 2,
+      "pageLabel": "1",
+      "confidence": 0.85,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-001-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Logarithmic Corrections to the Cardy Formula",
+      "number": "2",
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-002-2-logarithmic-corrections-to-the-cardy-formula"
+    },
+    {
+      "level": 1,
+      "title": "The BTZ Black Hole",
+      "number": "3",
+      "page": 4,
+      "pageLabel": "3",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-003-3-the-btz-black-hole"
+    },
+    {
+      "level": 1,
+      "title": "Horizon Conformal Field Theory",
+      "number": "4",
+      "page": 7,
+      "pageLabel": "6",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-004-4-horizon-conformal-field-theory"
+    },
+    {
+      "level": 1,
+      "title": "String Theory",
+      "number": "5",
+      "page": 8,
+      "pageLabel": "7",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-005-5-string-theory"
+    },
+    {
+      "level": 1,
+      "title": "Speculations",
+      "number": "6",
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": 0.75,
+      "evidence": [
+        "style",
+        "number",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-006-6-speculations"
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgements",
+      "number": null,
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-007-acknowledgements"
+    },
+    {
+      "level": 1,
+      "title": "The String Level Density and the Cardy Formula",
+      "number": null,
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": 0.55,
+      "evidence": [
+        "style",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-008-the-string-level-density-and-the-cardy-formula"
+    },
+    {
+      "level": 1,
+      "title": "Corrections to the Central Charge",
+      "number": null,
+      "page": 13,
+      "pageLabel": "12",
+      "confidence": 0.55,
+      "evidence": [
+        "style",
+        "numbered-style"
+      ],
+      "source": "inferred",
+      "section": "sec-009-corrections-to-the-central-charge"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 14,
+      "pageLabel": "13",
+      "confidence": 0.65,
+      "evidence": [
+        "style",
+        "numbered-style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-010-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 29,
+      "summary": null,
+      "keywords": [],
+      "extract": "arXiv:gr-qc/0005017v3 22 Aug 2000 UCD-00-11 gr-qc/0005017 May 2000 Logarithmic Corrections to Black Hole Entropy from the Cardy Formula S. Carlip∗ Department of Physics University of California Davis, CA 95616",
+      "extractCut": false,
+      "blocks": [
+        "library/arxiv-gr-qc-0005017v3/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-abstract",
+      "number": null,
+      "title": "Abstract",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": "1",
+      "words": 115,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "horizon",
+          "heading": false
+        },
+        {
+          "term": "carlip",
+          "heading": false
+        },
+        {
+          "term": "entropy",
+          "heading": false
+        },
+        {
+          "term": "bekenstein-hawking",
+          "heading": false
+        }
+      ],
+      "extract": "Abstract Many recent attempts to calculate black hole entropy from ﬁrst principles rely on conformal ﬁeld theory techniques. By examining the logarithmic cor- rections to the Cardy formula, I compute the ﬁrst-order quantum correction to the Bekenstein-Hawking entropy in several models, including those based on asymptotic symmetries, horizon symmetries, and certain string theories. Despite very diﬀerent physical",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 480,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bekenstein-hawking entropy",
+          "heading": false
+        },
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "quantum corrections",
+          "heading": false
+        },
+        {
+          "term": "two-dimensional conformal",
+          "heading": false
+        },
+        {
+          "term": "quantum gravity",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "cardy formula",
+          "heading": false
+        },
+        {
+          "term": "quantum geometry",
+          "heading": false
+        }
+      ],
+      "extract": "Introduction Recent progress in quantum gravity has made it possible for the ﬁrst time to directly compute the Bekenstein-Hawking entropy of a black hole by counting microscopic states. Such calculations have been performed both in string theory [1] and in “quantum geometry” [2], and while signiﬁcant questions remain in each approach, the outlook seems promising. The agreement between these very diﬀerent approaches,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-2-logarithmic-corrections-to-the-cardy-formula",
+      "number": "2",
+      "title": "Logarithmic Corrections to the Cardy Formula",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 761,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cardy formula",
+          "heading": true
+        },
+        {
+          "term": "logarithmic corrections",
+          "heading": true
+        },
+        {
+          "term": "standard cardy",
+          "heading": false
+        },
+        {
+          "term": "two-dimensional conformal",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "e2πi",
+          "heading": false
+        },
+        {
+          "term": "πic",
+          "heading": false
+        },
+        {
+          "term": "central charge",
+          "heading": false
+        }
+      ],
+      "extract": "Logarithmic Corrections to the Cardy Formula The recent “ﬁrst principles” computations of black hole entropy, whatever their physical starting point, typically rely at some critical stage on the Cardy formula [9, 10] for the density of states in a two-dimensional conformal ﬁeld theory. I will start by reviewing the derivation of this formula, in order to obtain logarithmic corrections to the density of states. Let",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-3-the-btz-black-hole",
+      "number": "3",
+      "title": "The BTZ Black Hole",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 7,
+      "labelStart": "3",
+      "labelEnd": "6",
+      "words": 843,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "btz black",
+          "heading": true
+        },
+        {
+          "term": "black hole",
+          "heading": true
+        },
+        {
+          "term": "hole entropy",
+          "heading": false
+        },
+        {
+          "term": "logarithmic corrections",
+          "heading": false
+        },
+        {
+          "term": "dimensional black",
+          "heading": false
+        },
+        {
+          "term": "wzw model",
+          "heading": false
+        },
+        {
+          "term": "virasoro algebras",
+          "heading": false
+        },
+        {
+          "term": "horizon",
+          "heading": false
+        }
+      ],
+      "extract": "The BTZ Black Hole As our ﬁrst application of Eqn. (2.9), let us evaluate the logarithmic corrections to Strominger’s derivation of the entropy of the BTZ black hole. This (2+1)-dimensional ∗See [17] for details. A closely related but more general result, obtained from a sophisticated number theoretical analysis that yields a much more complete description of the asymptotics, is discussed in [18]. black hole has a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-4-horizon-conformal-field-theory",
+      "number": "4",
+      "title": "Horizon Conformal Field Theory",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 307,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "horizon",
+          "heading": true
+        },
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "conformal",
+          "heading": true
+        },
+        {
+          "term": "virasoro algebra",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "entropy",
+          "heading": false
+        },
+        {
+          "term": "theory",
+          "heading": true
+        }
+      ],
+      "extract": "Horizon Conformal Field Theory The conformal ﬁeld theory derivations of the preceding section rely on special features of the (2+1)-dimensional black hole. The results are more general than they might appear at ﬁrst sight, since many black holes in string theory have a near-horizon structure that looks like that of a BTZ black hole [1, 17]. Others do not, however, and the methods do not directly generalize directly",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-5-string-theory",
+      "number": "5",
+      "title": "String Theory",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 695,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "black holes",
+          "heading": false
+        },
+        {
+          "term": "string theory",
+          "heading": true
+        },
+        {
+          "term": "bekenstein-hawking entropy",
+          "heading": false
+        },
+        {
+          "term": "ramond-ramond charge",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "conserved charges",
+          "heading": false
+        },
+        {
+          "term": "horizon area",
+          "heading": false
+        },
+        {
+          "term": "cardy formula",
+          "heading": false
+        }
+      ],
+      "extract": "String Theory Much of the current interest in black hole entropy was sparked by the discovery by Strominger and Vafa [15] that for extremal (BPS) black holes in string theory, one could compute the Bekenstein-Hawking entropy by counting D-brane states. The relevant con- ﬁgurations are obtained by compactifying a suitable string theory on a manifold with the topology M×S1—M is K3 in the case considered in Ref. [15],",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-6-speculations",
+      "number": "6",
+      "title": "Speculations",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "10",
+      "words": 579,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "hole entropy",
+          "heading": false
+        },
+        {
+          "term": "bekenstein-hawking entropy",
+          "heading": false
+        },
+        {
+          "term": "horizon area",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "conserved charges",
+          "heading": false
+        },
+        {
+          "term": "single conformal",
+          "heading": false
+        }
+      ],
+      "extract": "Speculations Although the models of black hole entropy considered here involve very diﬀerent phys- ical pictures of microscopic states, all use two-dimensional conformal ﬁeld theory as a crucial tool. This makes it possible to compute the leading logarithmic corrections to the Bekenstein-Hawking entropy in a simple and systematic manner. The resulting entropy takes the general form S ∼A 4G −3 2 ln \u0012 A 4G \u0013 + ln F(Q)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-acknowledgements",
+      "number": null,
+      "title": "Acknowledgements",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 14,
+      "summary": null,
+      "keywords": [],
+      "extract": "This work was supported in part by Department of Energy grant DE-FG03-91ER40674. Appendix A.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-008-the-string-level-density-and-the-cardy-formula",
+      "number": null,
+      "title": "The String Level Density and the Cardy Formula",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "10",
+      "labelEnd": "12",
+      "words": 707,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "level density",
+          "heading": true
+        },
+        {
+          "term": "cardy formula",
+          "heading": true
+        },
+        {
+          "term": "oscillator states",
+          "heading": false
+        },
+        {
+          "term": "string",
+          "heading": true
+        },
+        {
+          "term": "winding states",
+          "heading": false
+        },
+        {
+          "term": "bosonic string",
+          "heading": false
+        },
+        {
+          "term": "conformal ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "πiτ",
+          "heading": false
+        }
+      ],
+      "extract": "The expression (2.9) for the density of states diﬀers from the “level density” of string theory [25], which counts the oscillator states of a string theory. In this appendix I in- vestigate the diﬀerences, while simultaneously obtaining a useful check of the methods of section 2. Let us begin by using the procedure that led to Eqn. (2.9) to evaluate the “partition function” p(n) of Ramanujan and Hardy [26], the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-corrections-to-the-central-charge",
+      "number": null,
+      "title": "Corrections to the Central Charge",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 14,
+      "labelStart": "12",
+      "labelEnd": "13",
+      "words": 643,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "central charge",
+          "heading": true
+        },
+        {
+          "term": "black holes",
+          "heading": false
+        },
+        {
+          "term": "cclass",
+          "heading": false
+        },
+        {
+          "term": "corrections",
+          "heading": true
+        },
+        {
+          "term": "bekenstein-hawking formula",
+          "heading": false
+        },
+        {
+          "term": "logarithmic corrections",
+          "heading": false
+        },
+        {
+          "term": "cardy formula",
+          "heading": false
+        },
+        {
+          "term": "quantum corrections",
+          "heading": false
+        }
+      ],
+      "extract": "As noted at the end of section 2, the central charge in Eqn. (2.9) generally takes the form c = cclass + δc, (B.1) where the “classical” central charge cclass is already present in the Poisson brackets of the Virasoro generators. The quantum correction δc can be evaluated in some models, and can oﬀer an interesting new test of the statistical mechanical picture. For certain black holes in string theories compactiﬁed",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "13",
+      "labelEnd": "14",
+      "words": 479,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "carlip",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "black holes",
+          "heading": false
+        },
+        {
+          "term": "solodukhin",
+          "heading": false
+        },
+        {
+          "term": "lett",
+          "heading": false
+        },
+        {
+          "term": "strominger",
+          "heading": false
+        },
+        {
+          "term": "maldacena",
+          "heading": false
+        }
+      ],
+      "extract": "[1] For a review, see D. Youm, Phys. Rep. 316 (1999) 1. [2] See, for example, A. Ashtekar et al., Phys. Rev. Lett. 80 (1998) 904. [3] S. Carlip, Phys. Rev. Lett. 82 (1999) 2828. [4] S. Carlip, Class. Quant. Grav. 16 (1999) 3327. [5] S. Carlip, “Black Hole Entropy from Horizon Conformal Field Theory,” in Constrained Dynamics and Quantum Gravity 1999, V. De Alfaro et al., editors, Nucl. Phys. B (Proc. Suppl.) 88",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "black hole",
+      "heading": true
+    },
+    {
+      "term": "hole entropy",
+      "heading": false
+    },
+    {
+      "term": "hole horizon",
+      "heading": false
+    },
+    {
+      "term": "bekenstein-hawking entropy",
+      "heading": false
+    },
+    {
+      "term": "btz black",
+      "heading": true
+    },
+    {
+      "term": "horizon conformal",
+      "heading": true
+    },
+    {
+      "term": "cardy formula",
+      "heading": true
+    },
+    {
+      "term": "logarithmic corrections",
+      "heading": true
+    },
+    {
+      "term": "conformal ﬁeld",
+      "heading": false
+    },
+    {
+      "term": "standard cardy",
+      "heading": false
+    },
+    {
+      "term": "dimensional black",
+      "heading": false
+    },
+    {
+      "term": "horizon area",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 11,
+      "note": "contents from inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 12
+    },
+    {
+      "kind": "figures",
+      "state": "none",
+      "count": 0,
+      "note": "0 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "none",
+      "count": 0,
+      "note": "backend pdfplumber 0.11.11; 1 candidate(s) dropped: under two columns or no row under the header; 14 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "found",
+      "count": 35
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "found",
+      "count": 1,
+      "note": "called from the text; also kept: 1 foot-of-page line(s) no mark calls, 98 mark(s) with no note found"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 12 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-gr-qc-0005017v3"
+  }
+}

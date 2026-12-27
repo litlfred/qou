@@ -1,0 +1,118 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1110.4055v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:1110.4055v2  [gr-qc]  16 Dec 2011\nA local ﬁrst law for black hole thermodynamics\nErnesto Frodden1,3, Amit Ghosh2, and Alejandro Perez3\n1Departamento de F´ısica, P. Universidad Cat´olica de Chile,\nCasilla 306, Santiago 22,\nChile.\n2Saha Institute of Nuclear Physics,\n1/AF Bidhan Nagar, 700064 Kolkata, India.\n3 Centre de Physique Th´eorique, Aix-Marseille Univ,\nCNRS UMR 6207, Univ Sud Toulon Var,\n13288 Marseille Cedex 9, France.\n(Dated: October 29, 2018)\nWe ﬁrst show that stationary black holes satisfy an extremely simple local form of the ﬁrst law\nδE = κ\n8π δA\nwhere the thermodynamical ener",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "I.\nA LOCAL FIRST LAW\nWe ﬁrst study the thermodynamic properties of Kerr-\nNewman BHs as seen by stationary observers O, located\nright outside the horizon at a small proper distance ℓ≪\nr+. They follow integral curves of the Killing vector ﬁeld\nχ = ξ + Ωψ = ∂t + Ω∂φ,\n(3)\nwhere ξ and ψ are the Killing ﬁelds associated with the\nstationarity and axisymmetry of Kerr-Newman space-\ntime respectively, while Ωis the horizon angular velocity\nΩ=\na\nr2\n+ + a2 .\n(4)\nThe four-velocity of O is given by\nua = χa\n∥χ∥.\n(5)\nThese observers are the unique stationary ones that co-\nincide with the locally non-rotating",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "ℓshould be of the order of the Planck scale [11] but this\nis not really essential for the analysis presented here.\nA stronger (and local) ﬁeld theoretic version of the pre-\nvious arguments goes as follows: Let the matter falling\ninto the BH be described by a small perturbation of the\nenergy-momentum tensor δTab whose back-reaction to\nthe geometry will be accounted for in the linearized ap-\nproximation of Einstein’s equations around the station-\nary black hole background. The current Ja = δT abχb\nis conserved, ∇aJa = 0. Applying Gauss’s law to the\nspacetime region bounded by the BH horizon H an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "at the details of Hawking’s calculation imply that local\nobservers at the horizon detect the following spectrum\n⟨N⟩=\nΓ\ne\n2π\nκ ω −1\n,\n(24)\nwhere we have used the deﬁnition of the local surface\ngravity (11). In other words local observers detect a gen-\nuine Planckian spectrum at temperature κ/(2π)!\nB.\nIsolated horizons\nHere we prove the validity of the local form of the ﬁrst\nlaw (12) in the more general framework of IHs. Moreover,\nthe ﬁrst law so derived is dynamical in character, i.e.,\nchanges in the area and energy of the system can really\nbe seen as the consequence of the absortion of matter",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "[9] R. M. Wald, “General Relativity,” Chicago, Usa: Univ.\nPr. ( 1984) 491p.\n[10] K. S. Thorne, (Ed.), R. H. Price, (Ed.), D. A. Macdonald,\n(Ed.), “Black Holes: The Membrane Paradigm,” NEW\nHAVEN, USA: YALE UNIV. PR. (1986) 367p.\n[11] A. Ghosh and A. Perez, Phys. Rev. Lett. 107, 241301\n(2011).\n[12] T. Jacobson, R. Parentani, Class. Quant. Grav. 25\n(2008) 195009.\n[13] J. Lewandowski and T. Pawlowski, Int. J. Mod. Phys. D\n11, 739 (2002) [gr-qc/0101008].",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1110.4055v2/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

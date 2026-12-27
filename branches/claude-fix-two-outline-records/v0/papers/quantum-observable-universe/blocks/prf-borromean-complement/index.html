@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:borromean-complement</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-borromean-complement",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:borromean-complement",
+  "kind": "proof",
+  "title": "Proof that the complement of the Borromean rings is two regular ideal octahedra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement",
+    "papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
+  ],
+  "text": "borromean-complement-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-borromean-complement/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:borromean-complement</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-borromean-complement</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:borromean-complement">en/quantum-observable-universe/#prf:borromean-complement</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the complement of the Borromean rings is two regular ideal octahedra.</strong> The three rhombi are easy to draw and to cut along, so the first step brings the braid into this form. The second step cuts the complement into two octahedra. The last two put these into <code class="language-math math-inline">\mathbb{H}^3</code>, once by symmetry and once by matrices.</p>
+<p><strong>Step 1: the rings.</strong> Each <code class="language-math math-inline">R_i</code> is a convex curve around the origin in the plane <code class="language-math math-inline">x_i = 0</code>. The line <code class="language-math math-inline">\ell</code> through the origin and <code class="language-math math-inline">(1,1,1)</code> meets this plane only in the origin, so <code class="language-math math-inline">R_i</code> runs once around <code class="language-math math-inline">\ell</code>, always in the same sense. The three rhombi are therefore a closed braid on three strands with the axis <code class="language-math math-inline">\ell</code>. The rotation <code class="language-math math-inline">x_i \mapsto x_{i+1}</code> about <code class="language-math math-inline">\ell</code> permutes them, so the braid is the cube of its part in one third of a turn. Project along <code class="language-math math-inline">\ell</code> and number the strands by their distance from <code class="language-math math-inline">\ell</code>. In one third of a turn there are four crossings, and they give the word</p>
+<pre><code class="language-math math-display">  \sigma_1\,\sigma_0^{-1}\sigma_1^{-1}\sigma_0</code></pre>
+<p>or its mirror image. By the braid relation <code class="language-math math-inline">\sigma_1\sigma_0^{-1}\sigma_1^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0</code> the word is <code class="language-math math-inline">\sigma_0^{-1}(\sigma_1^{-1}\sigma_0)\,\sigma_0</code>. So the whole braid is conjugate to <code class="language-math math-inline">(\sigma_1^{-1}\sigma_0)^3</code>, and this to <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code>. The mirror image is no exception: conjugation by <code class="language-math math-inline">\Delta = \sigma_0\sigma_1\sigma_0</code> exchanges <code class="language-math math-inline">\sigma_0</code> and <code class="language-math math-inline">\sigma_1</code>, so <code class="language-math math-inline">(\sigma_0^{-1}\sigma_1)^3</code> is conjugate to <code class="language-math math-inline">(\sigma_1^{-1}\sigma_0)^3</code> as well. Conjugate braids have isotopic closures. This proves item 1, and from now on <code class="language-math math-inline">L = R_0 \cup R_1 \cup R_2</code>.</p>
+<p>The Lean proof does not use braid words here. It changes the closed polygon of the braid into the rhombi by <code class="language-math math-inline">83</code> moves, each of which pushes an edge across a triangle that the rest of the link does not meet.</p>
+<p><strong>Step 2: two octahedra.</strong> The coordinate planes cut <code class="language-math math-inline">S^3 = \mathbb{R}^3 \cup \{\infty\}</code> into eight octants <code class="language-math math-inline">K_\varepsilon</code>, one for each choice of signs. Each is a ball, bounded by three quarter-planes that meet along three half-axes. The rhombus <code class="language-math math-inline">R_i</code> crosses the half-axes of the coordinate <code class="language-math math-inline">x_{i+1}</code> at the distance <code class="language-math math-inline">\frac12</code> from the origin and those of <code class="language-math math-inline">x_{i+2}</code> at the distance <code class="language-math math-inline">2</code>. So every half-axis of the coordinate <code class="language-math math-inline">x_j</code> meets <code class="language-math math-inline">L</code> in two points: at the distance <code class="language-math math-inline">\frac12</code> in a point of <code class="language-math math-inline">R_{j-1}</code> and at the distance <code class="language-math math-inline">2</code> in a point of <code class="language-math math-inline">R_{j+1}</code>. Call the segment between them <code class="language-math math-inline">s_j^{\pm}</code>, with the sign of <code class="language-math math-inline">x_j</code>.</p>
+<p><em>The cut.</em> On the boundary of <code class="language-math math-inline">K_\varepsilon</code> there are three arcs of <code class="language-math math-inline">L</code>, one in each quarter-plane, and three of the segments <code class="language-math math-inline">s_j^\pm</code>. The arc of <code class="language-math math-inline">R_i</code> runs from the inner end of the segment of <code class="language-math math-inline">x_{i+1}</code> to the outer end of the segment of <code class="language-math math-inline">x_{i+2}</code>. So arcs and segments alternate and form a hexagon, which separates <code class="language-math math-inline">0</code> from <code class="language-math math-inline">\infty</code>. Span it by a disc <code class="language-math math-inline">D_\varepsilon</code> in <code class="language-math math-inline">K_\varepsilon</code>. Now cut <code class="language-math math-inline">S^3</code> open along the eight discs, so that each disc has two copies, one on each side of the cut. Let <code class="language-math math-inline">B</code> be the cut-open part that contains <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">B'</code> the one that contains <code class="language-math math-inline">\infty</code>. Four discs meet along each segment <code class="language-math math-inline">s_j^\pm</code>, one in each octant around it. They divide a neighbourhood of the segment into four wedges, which belong in turn to <code class="language-math math-inline">B</code> and to <code class="language-math math-inline">B'</code>. The two wedges of <code class="language-math math-inline">B</code> lie around the quarter-planes that contain <code class="language-math math-inline">s_j^\pm</code> and a half-axis of <code class="language-math math-inline">x_{j+2}</code>, and those of <code class="language-math math-inline">B'</code> around the quarter-planes that contain <code class="language-math math-inline">s_j^\pm</code> and a half-axis of <code class="language-math math-inline">x_{j+1}</code>. So after the cut each segment occurs twice on the boundary of <code class="language-math math-inline">B</code> and twice on the boundary of <code class="language-math math-inline">B'</code>.</p>
+<p><em>The part at the origin.</em> In <code class="language-math math-inline">K_\varepsilon</code> this part is a ball, bounded by <code class="language-math math-inline">D_\varepsilon</code> and by a piece of each quarter-plane. The piece in the quarter-plane of <code class="language-math math-inline">R_i</code> is bounded by the arc of <code class="language-math math-inline">R_i</code>, by the half-axis of <code class="language-math math-inline">x_{i+1}</code> up to the distance <code class="language-math math-inline">\frac12</code>, and by the half-axis of <code class="language-math math-inline">x_{i+2}</code> up to the distance <code class="language-math math-inline">2</code>, which ends with the segment of <code class="language-math math-inline">x_{i+2}</code>. Shrink each arc to a point, and call the arc of <code class="language-math math-inline">R_i</code> the vertex <code class="language-math math-inline">\varepsilon_{i+1}e_{i+1}</code>, after the half-axis that it meets at the distance <code class="language-math math-inline">\frac12</code>. Now the piece is a triangle with the vertices <code class="language-math math-inline">0</code>, <code class="language-math math-inline">\varepsilon_{i+1}e_{i+1}</code> and <code class="language-math math-inline">\varepsilon_{i+2}e_{i+2}</code>, and the segment of <code class="language-math math-inline">x_{i+2}</code> is the edge that joins the last two. The part of <code class="language-math math-inline">K_\varepsilon</code> is the tetrahedron spanned by <code class="language-math math-inline">0</code> and by the face <code class="language-math math-inline">\varepsilon</code> of the octahedron, and <code class="language-math math-inline">D_\varepsilon</code> is this face. The eight tetrahedra around <code class="language-math math-inline">0</code> form the octahedron <code class="language-math math-inline">O</code>. Two arcs of <code class="language-math math-inline">R_i</code> that meet at the distance <code class="language-math math-inline">\frac12</code> give the same vertex. Two arcs of <code class="language-math math-inline">R_i</code> that meet at the distance <code class="language-math math-inline">2</code> give the vertices <code class="language-math math-inline">e_{i+1}</code> and <code class="language-math math-inline">-e_{i+1}</code>, and the cut has separated them, since they lie on different copies of the segment that ends there. So the ring <code class="language-math math-inline">R_i</code> gives two vertices. Removing the arcs, or shrinking them to points and removing the points, gives the same space. So <code class="language-math math-inline">B</code> without <code class="language-math math-inline">L</code> is <code class="language-math math-inline">O</code> without its vertices, and <code class="language-math math-inline">s_j^\pm</code> is two of its edges, from <code class="language-math math-inline">\pm e_j</code> to <code class="language-math math-inline">e_{j+2}</code> and to <code class="language-math math-inline">-e_{j+2}</code>.</p>
+<p><em>The part at infinity.</em> Here the pieces of the quarter-planes contain the half-axes of <code class="language-math math-inline">x_{i+2}</code> from the distance <code class="language-math math-inline">2</code> on, and those of <code class="language-math math-inline">x_{i+1}</code> from the distance <code class="language-math math-inline">\frac12</code> on. So the arc of <code class="language-math math-inline">R_i</code> becomes the vertex <code class="language-math math-inline">\varepsilon_{i+2}e_{i+2}</code> of an octahedron <code class="language-math math-inline">O'</code> with the centre <code class="language-math math-inline">\infty</code>, and <code class="language-math math-inline">B'</code> without <code class="language-math math-inline">L</code> is <code class="language-math math-inline">O'</code> without its vertices. This time the arcs of <code class="language-math math-inline">R_i</code> that meet at the distance <code class="language-math math-inline">2</code> give the same vertex, and those that meet at the distance <code class="language-math math-inline">\frac12</code> give <code class="language-math math-inline">e_{i+2}</code> and <code class="language-math math-inline">-e_{i+2}</code>. The segment <code class="language-math math-inline">s_j^\pm</code> is the two edges of <code class="language-math math-inline">O'</code> from <code class="language-math math-inline">\pm e_j</code> to <code class="language-math math-inline">e_{j+1}</code> and to <code class="language-math math-inline">-e_{j+1}</code>.</p>
+<p><em>The gluing.</em> The disc <code class="language-math math-inline">D_\varepsilon</code> is the face <code class="language-math math-inline">\varepsilon</code> of <code class="language-math math-inline">O</code> and of <code class="language-math math-inline">O'</code>, and the arc of <code class="language-math math-inline">R_i</code> is the vertex <code class="language-math math-inline">\varepsilon_{i+1}e_{i+1}</code> of the first and <code class="language-math math-inline">\varepsilon_{i+2}e_{i+2}</code> of the second. This is the gluing of the statement. Two gluings of triangles that agree at the vertices and take edges to edges differ by an isotopy, so the maps can be taken to be affine. This proves item 2.</p>
+<p><strong>Step 3: the hyperbolic structure.</strong> Let <code class="language-math math-inline">O</code> and <code class="language-math math-inline">O'</code> be regular ideal octahedra in <code class="language-math math-inline">\mathbb{H}^3</code>. Their dihedral angles are <code class="language-math math-inline">\pi/2</code>. At the vertices of such an octahedron there are six horospheres that are permuted by its symmetries and such that those at the ends of an edge touch each other. Glue the faces by the isometries that take the vertices as in the statement.</p>
+<ul>
+<li><em>The edges.</em> By step 2 the segment <code class="language-math math-inline">s_j^\pm</code> is two edges of <code class="language-math math-inline">O</code> and two edges of <code class="language-math math-inline">O'</code>. This gives six edges in <code class="language-math math-inline">X</code>, and four dihedral angles <code class="language-math math-inline">\pi/2</code> meet at each, with the sum <code class="language-math math-inline">2\pi</code>. The isometry between two faces takes the touching points of the horospheres on the edges to touching points, since an ideal triangle has only one triple of horospheres that touch each other. So going once around an edge moves no point of the edge.</li>
+<li><em>The cusps.</em> The same remark shows that the isometries match the horospheres. So their pieces fit together to closed surfaces around the missing vertices, with a flat metric, and the parts of <code class="language-math math-inline">X</code> outside of them are compact. A hyperbolic structure with such horospheres is complete.</li>
+</ul>
+<p>So the structure exists and is complete. A regular ideal octahedron, cut along an axis, is four ideal tetrahedra of the shape <code class="language-math math-inline">i</code>, each of the <a href="../../../../../en/quantum-observable-universe/#thm:ideal-tetrahedron-volume">volume</a> <code class="language-math math-inline">D(i) = G</code>. The sum over both octahedra is <code class="language-math math-inline">8G</code>.</p>
+<p><strong>Step 4: the group.</strong> Put the vertices of the octahedra at the following points of <code class="language-math math-inline">\mathbb{Q}(i) \cup \{\infty\}</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code class="language-math math-inline">e_0</code></th>
+<th><code class="language-math math-inline">-e_0</code></th>
+<th><code class="language-math math-inline">e_1</code></th>
+<th><code class="language-math math-inline">-e_1</code></th>
+<th><code class="language-math math-inline">e_2</code></th>
+<th><code class="language-math math-inline">-e_2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">O</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">-1</code></td>
+<td><code class="language-math math-inline">0</code></td>
+<td><code class="language-math math-inline">\infty</code></td>
+<td><code class="language-math math-inline">i</code></td>
+<td><code class="language-math math-inline">-i</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">O'</code></td>
+<td><code class="language-math math-inline">i</code></td>
+<td><code class="language-math math-inline">2+i</code></td>
+<td><code class="language-math math-inline">1+2i</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">\infty</code></td>
+<td><code class="language-math math-inline">1+i</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both are regular, and the translation by <code class="language-math math-inline">1 + i</code> carries the first set of points to the second. Let <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> be the generators of <code class="language-math math-inline">\Gamma</code> from <a href="../../../../../en/quantum-observable-universe/#prop:borromean-octahedral-tiling">the tiling by two octahedra</a>,</p>
+<pre><code class="language-math math-display">A = \begin{pmatrix} 2 &#x26; -i \\ -i &#x26; 0 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 1-i &#x26; i \\ -i &#x26; 1+i \end{pmatrix}, \qquad
+C = \begin{pmatrix} 1 &#x26; -2 \\ 0 &#x26; 1 \end{pmatrix} .</code></pre>
+<p>The following matrices <code class="language-math math-inline">g_\varepsilon</code> carry the face <code class="language-math math-inline">\varepsilon</code> of <code class="language-math math-inline">O</code> to the face <code class="language-math math-inline">\varepsilon</code> of <code class="language-math math-inline">O'</code>, with the vertices as in the statement.</p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">\varepsilon</code></th>
+<th><code class="language-math math-inline">+{+}+</code></th>
+<th><code class="language-math math-inline">+{+}-</code></th>
+<th><code class="language-math math-inline">+{-}+</code></th>
+<th><code class="language-math math-inline">+{-}-</code></th>
+<th><code class="language-math math-inline">-{+}+</code></th>
+<th><code class="language-math math-inline">-{+}-</code></th>
+<th><code class="language-math math-inline">-{-}+</code></th>
+<th><code class="language-math math-inline">-{-}-</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">g_\varepsilon</code></td>
+<td><code class="language-math math-inline">A</code></td>
+<td><code class="language-math math-inline">AB</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">B</code></td>
+<td><code class="language-math math-inline">C^{-1}A</code></td>
+<td><code class="language-math math-inline">ABA^{-1}C^{-1}A</code></td>
+<td><code class="language-math math-inline">C^{-1}</code></td>
+<td><code class="language-math math-inline">BC^{-1}</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code class="language-math math-inline">A(z) = (2z - i)/(-iz)</code> takes <code class="language-math math-inline">1, 0, i</code> to <code class="language-math math-inline">1 + 2i, \infty, i</code>. The two octahedra lie on different sides of their common face <code class="language-math math-inline">1, \infty, i</code>, for which the matrix is <code class="language-math math-inline">1</code>. The matrices generate <code class="language-math math-inline">\Gamma</code>, since <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code> and <code class="language-math math-inline">C^{-1}</code> are among them.</p>
+<p>These are the pairings of step 3, so the angles around each edge add up to <code class="language-math math-inline">2\pi</code> and the horospheres match. In <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{Z}[i])</code> the product around each edge is the identity matrix, not only up to sign. To see this, change the sign of <code class="language-math math-inline">e_m</code> in <code class="language-math math-inline">\varepsilon</code> to get <code class="language-math math-inline">\varepsilon'</code>, change the sign of <code class="language-math math-inline">e_{m+1}</code> to get <code class="language-math math-inline">\varepsilon''</code>, and change both to get <code class="language-math math-inline">\varepsilon'''</code>. Then</p>
+<pre><code class="language-math math-display">  g_\varepsilon^{-1}\, g_{\varepsilon''}\, g_{\varepsilon'''}^{-1}\, g_{\varepsilon'} = 1 .</code></pre>
+<p>There are six such relations, one for each edge: <code class="language-math math-inline">m</code> is one of three indices, and the third sign is free. So the conditions of Poincaré's theorem hold. The images of <code class="language-math math-inline">O</code> and <code class="language-math math-inline">O'</code> under <code class="language-math math-inline">\Gamma</code> tile <code class="language-math math-inline">\mathbb{H}^3</code>. Mapping a point of <code class="language-math math-inline">\mathbb{H}^3</code> to the point of <code class="language-math math-inline">O</code> or <code class="language-math math-inline">O'</code> in its orbit is a quotient map onto <code class="language-math math-inline">X</code>, which by step 2 is <code class="language-math math-inline">S^3 \setminus L</code>, and its fibres are the orbits. The two octahedra form a fundamental domain, so the volume of <code class="language-math math-inline">\mathbb{H}^3/\Gamma</code> is <code class="language-math math-inline">8G</code>.</p>
+<p><em>Another tiling.</em> The octahedra in <a href="../../../../../en/quantum-observable-universe/#prop:borromean-octahedral-tiling">the first tiling</a> stand over squares of side <code class="language-math math-inline">1</code>, those here over squares of side <code class="language-math math-inline">\sqrt2</code>. Both pairs are fundamental domains of the same group <code class="language-math math-inline">\Gamma</code>, but only the pair here is glued as the octahedra of step 2. ∎</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-complement-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/borromean-complement-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:borromean-complement</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the complement of the Borromean rings is two regular ideal octahedra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-borromean-complement</li><li>papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling</li><li>papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume</li></ul></dd>
+<dt>text</dt><dd>borromean-complement-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

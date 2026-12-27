@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/todo-review.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/fix-two-outline-records",
+    "sha": "7f3e4ae1dc5abdc847ce134a11db8d66767f6237",
+    "pr": "claude/fix-two-outline-records",
+    "run": "52179460330"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/todo-review",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "todo-review",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/todo-review.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,3293 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2007.08280v4",
+  "title": "arxiv-2007.08280v4",
+  "variant": "pdf",
+  "pages": 72,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 2,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Naive exponential periods",
+      "number": "0.1",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-01-naive-exponential-periods"
+    },
+    {
+      "level": 2,
+      "title": "On o-minimality",
+      "number": "0.2",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-02-on-o-minimality"
+    },
+    {
+      "level": 2,
+      "title": "Exponential periods and cohomology",
+      "number": "0.3",
+      "page": 4,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-03-exponential-periods-and-cohomology"
+    },
+    {
+      "level": 2,
+      "title": "Method of proof",
+      "number": "0.4",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-04-method-of-proof"
+    },
+    {
+      "level": 2,
+      "title": "Structure of the paper",
+      "number": "0.5",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-05-structure-of-the-paper"
+    },
+    {
+      "level": 2,
+      "title": "Outlook",
+      "number": "0.6",
+      "page": 7,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-06-outlook"
+    },
+    {
+      "level": 2,
+      "title": "Acknowledgements",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-acknowledgements"
+    },
+    {
+      "level": 1,
+      "title": "Notation and preliminaries",
+      "number": "1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-1-notation-and-preliminaries"
+    },
+    {
+      "level": 2,
+      "title": "Fields of definition",
+      "number": "1.1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-11-fields-of-definition"
+    },
+    {
+      "level": 2,
+      "title": "Categories of varieties",
+      "number": "1.2",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-12-categories-of-varieties"
+    },
+    {
+      "level": 2,
+      "title": "Good compactifications",
+      "number": "1.3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-13-good-compactifications"
+    },
+    {
+      "level": 2,
+      "title": "Some semi-algebraic sets",
+      "number": "1.4",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-14-some-semi-algebraic-sets"
+    },
+    {
+      "level": 2,
+      "title": "C1-homology",
+      "number": "1.5",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-15-c1-homology"
+    },
+    {
+      "level": 1,
+      "title": "O-minimal structures",
+      "number": "2",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-2-o-minimal-structures"
+    },
+    {
+      "level": 1,
+      "title": "Definable manifolds",
+      "number": "3",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-3-definable-manifolds"
+    },
+    {
+      "level": 1,
+      "title": "Oriented real blow-up",
+      "number": "4",
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-4-oriented-real-blow-up"
+    },
+    {
+      "level": 1,
+      "title": "Naive exponential periods",
+      "number": "5",
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-5-naive-exponential-periods"
+    },
+    {
+      "level": 2,
+      "title": "Examples of integrals",
+      "number": "5.1",
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-51-examples-of-integrals"
+    },
+    {
+      "level": 2,
+      "title": "General properties",
+      "number": "5.2",
+      "page": 30,
+      "pageLabel": "30",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-52-general-properties"
+    },
+    {
+      "level": 2,
+      "title": "Convergence and definability",
+      "number": "5.3",
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-53-convergence-and-definability"
+    },
+    {
+      "level": 2,
+      "title": "The definition of Kontsevich and Zagier",
+      "number": "5.4",
+      "page": 34,
+      "pageLabel": "34",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-54-the-definition-of-kontsevich-and-zagier"
+    },
+    {
+      "level": 1,
+      "title": "Review of cohomological exponential periods",
+      "number": "6",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-6-review-of-cohomological-exponential-periods"
+    },
+    {
+      "level": 2,
+      "title": "Rapid decay homology",
+      "number": "6.1",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-61-rapid-decay-homology"
+    },
+    {
+      "level": 2,
+      "title": "Twisted de Rham cohomology: the smooth case",
+      "number": "6.2",
+      "page": 41,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-62-twisted-de-rham-cohomology-the-smooth-case"
+    },
+    {
+      "level": 2,
+      "title": "The period isomorphism",
+      "number": "6.3",
+      "page": 41,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-63-the-period-isomorphism"
+    },
+    {
+      "level": 1,
+      "title": "Triangulations",
+      "number": "7",
+      "page": 43,
+      "pageLabel": "43",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-7-triangulations"
+    },
+    {
+      "level": 2,
+      "title": "Existence of triangulations",
+      "number": "7.1",
+      "page": 44,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-71-existence-of-triangulations"
+    },
+    {
+      "level": 2,
+      "title": "A deformation retract",
+      "number": "7.2",
+      "page": 46,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-72-a-deformation-retract"
+    },
+    {
+      "level": 1,
+      "title": "The case of curves",
+      "number": "8",
+      "page": 47,
+      "pageLabel": "47",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-8-the-case-of-curves"
+    },
+    {
+      "level": 2,
+      "title": "Examples of cohomological exponential periods",
+      "number": "8.1",
+      "page": 47,
+      "pageLabel": "47",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-81-examples-of-cohomological-exponential-periods"
+    },
+    {
+      "level": 2,
+      "title": "The oriented real blow-up of a marked curve",
+      "number": "8.2",
+      "page": 49,
+      "pageLabel": "49",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-82-the-oriented-real-blow-up-of-a-marked-curve"
+    },
+    {
+      "level": 2,
+      "title": "A 1-dimensional comparison",
+      "number": "8.3",
+      "page": 50,
+      "pageLabel": "50",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-032-83-a-1-dimensional-comparison"
+    },
+    {
+      "level": 2,
+      "title": "Converse direction",
+      "number": "8.4",
+      "page": 50,
+      "pageLabel": "50",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-033-84-converse-direction"
+    },
+    {
+      "level": 1,
+      "title": "Exponential periods: the general case",
+      "number": "9",
+      "page": 52,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-034-9-exponential-periods-the-general-case"
+    },
+    {
+      "level": 2,
+      "title": "Complexes of varieties and their compactifications",
+      "number": "9.1",
+      "page": 52,
+      "pageLabel": "52",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-035-91-complexes-of-varieties-and-their-compactifica"
+    },
+    {
+      "level": 2,
+      "title": "Rapid decay homology for complexes",
+      "number": "9.2",
+      "page": 54,
+      "pageLabel": "54",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-036-92-rapid-decay-homology-for-complexes"
+    },
+    {
+      "level": 2,
+      "title": "Twisted de Rham cohomology and periods for complexes",
+      "number": "9.3",
+      "page": 54,
+      "pageLabel": "54",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-037-93-twisted-de-rham-cohomology-and-periods-for-co"
+    },
+    {
+      "level": 2,
+      "title": "Rapid decay homology via hypercovers",
+      "number": "9.4",
+      "page": 55,
+      "pageLabel": "55",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-038-94-rapid-decay-homology-via-hypercovers"
+    },
+    {
+      "level": 2,
+      "title": "The relative case",
+      "number": "9.5",
+      "page": 56,
+      "pageLabel": "56",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-039-95-the-relative-case"
+    },
+    {
+      "level": 1,
+      "title": "Cohomological exponential periods are naive exponential periods",
+      "number": "10",
+      "page": 57,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-040-10-cohomological-exponential-periods-are-naive-e"
+    },
+    {
+      "level": 2,
+      "title": "Notation",
+      "number": "10.1",
+      "page": 57,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-041-101-notation"
+    },
+    {
+      "level": 2,
+      "title": "A comparison of homology",
+      "number": "10.2",
+      "page": 58,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-042-102-a-comparison-of-homology"
+    },
+    {
+      "level": 2,
+      "title": "Hypercovers",
+      "number": "10.3",
+      "page": 59,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-043-103-hypercovers"
+    },
+    {
+      "level": 2,
+      "title": "Real oriented blow-up and closed Čech complexes",
+      "number": "10.4",
+      "page": 61,
+      "pageLabel": "61",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-044-104-real-oriented-blow-up-and-closed-čech-comple"
+    },
+    {
+      "level": 2,
+      "title": "Semi-algebraic triangulations of hypercovers",
+      "number": "10.5",
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-045-105-semi-algebraic-triangulations-of-hypercovers"
+    },
+    {
+      "level": 2,
+      "title": "Proof of Proposition 10.1",
+      "number": "10.6",
+      "page": 64,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-046-106-proof-of-proposition-101"
+    },
+    {
+      "level": 1,
+      "title": "Generalised naive exponential periods are cohomological",
+      "number": "11",
+      "page": 65,
+      "pageLabel": "65",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-047-11-generalised-naive-exponential-periods-are-coh"
+    },
+    {
+      "level": 2,
+      "title": "Horizontal divisors",
+      "number": "11.1",
+      "page": 65,
+      "pageLabel": "65",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-048-111-horizontal-divisors"
+    },
+    {
+      "level": 2,
+      "title": "Proof of naiveiseffective",
+      "number": "11.2",
+      "page": 67,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Conclusion",
+      "number": "12",
+      "page": 68,
+      "pageLabel": "68",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-049-12-conclusion"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 70,
+      "pageLabel": "70",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-050-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 445,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "johan commelin",
+          "heading": false
+        },
+        {
+          "term": "real blow-up",
+          "heading": false
+        },
+        {
+          "term": "annette huber",
+          "heading": false
+        },
+        {
+          "term": "philipp habegger",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:2007.08280v4 [math.NT] 28 Mar 2025 EXPONENTIAL PERIODS AND O-MINIMALITY JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER Abstract. Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": "3",
+      "words": 285,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "regular function",
+          "heading": false
+        },
+        {
+          "term": "triples",
+          "heading": false
+        },
+        {
+          "term": "subsets",
+          "heading": false
+        },
+        {
+          "term": "variety",
+          "heading": false
+        }
+      ],
+      "extract": "Exponential periods are, roughly speaking, complex number s of the form (1) ∫ σ e−fω where ω is an algebraic diﬀerential form, f an algebraic function and σ a domain of integration of algebraic nature. They have a conce ptual interpre- tation as entries of the period matrix between twisted de Rha m cohomology and rapid decay homology; more on this later. The aim of this paper is to give several deﬁnitions that make",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-01-naive-exponential-periods",
+      "number": "0.1",
+      "title": "Naive exponential periods",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 189,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": true
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "overk",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        }
+      ],
+      "extract": "deﬁnition as one way of making (1) precise. Deﬁnition 0.2. Letk⊂ C be a subﬁeld such that k is algebraic overk∩ R. A naive exponential period overk is a complex number of the form ∫ G e−fω whereG⊂ Cn is a pseudo-oriented (not necessarily compact) closed (k∩ R)- semi-algebraic subset, ω is a rational algebraic diﬀerential form on An k that is regular on G andf is a rational function on An k such thatf is regular and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-02-on-o-minimality",
+      "number": "0.2",
+      "title": "On o-minimality",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "3",
+      "labelEnd": null,
+      "words": 394,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "o-minimality",
+          "heading": true
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "den dries",
+          "heading": false
+        },
+        {
+          "term": "o-minimal structure",
+          "heading": false
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "deﬁnable",
+          "heading": false
+        },
+        {
+          "term": "ordinary periods",
+          "heading": false
+        },
+        {
+          "term": "van den",
+          "heading": false
+        }
+      ],
+      "extract": "set forth the need for, and the principles of, some form of “ta me” topology. O-minimality provides a good theory of “tame” subsets of Rn, avoiding Cantor sets, fractals, the graph of a space-ﬁlling curve and sin(1/x). In recent years, o-minimality has seen spectacular applicati ons in algebraic geometry, most notably as an important tool in the proof of the Andr´ e–Oort conjecture forAg via the Pila–Zannier",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-03-exponential-periods-and-cohomology",
+      "number": "0.3",
+      "title": "Exponential periods and cohomology",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": "5",
+      "words": 479,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": true
+        },
+        {
+          "term": "ordinary periods",
+          "heading": false
+        },
+        {
+          "term": "period isomorphism",
+          "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": true
+        },
+        {
+          "term": "hms",
+          "heading": false
+        },
+        {
+          "term": "rham",
+          "heading": false
+        },
+        {
+          "term": "motives",
+          "heading": false
+        },
+        {
+          "term": "nori",
+          "heading": false
+        }
+      ],
+      "extract": "exponential periods lie in a version of Hodge theory for vect or bundles with irregular connections. To our knowledge such a theory was ﬁr st considered by Deligne, see [DMR07, p. 17]. A systematic study of the peri od isomor- phism was started by Bloch and Esnault in [BE00], and fully de veloped by Hien [Hie07]. He establishes a period isomorphism between d e Rham co- homology of the connection and a suitable",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-04-method-of-proof",
+      "number": "0.4",
+      "title": "Method of proof",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 645,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "period pairing",
+          "heading": false
+        },
+        {
+          "term": "o-minimal structure",
+          "heading": false
+        },
+        {
+          "term": "deﬁnable",
+          "heading": false
+        },
+        {
+          "term": "period isomorphism",
+          "heading": false
+        },
+        {
+          "term": "real oriented",
+          "heading": false
+        },
+        {
+          "term": "simplest case",
+          "heading": false
+        },
+        {
+          "term": "stokes theorem",
+          "heading": false
+        }
+      ],
+      "extract": "dinary periods. Algebraic varieties admit triangulations by semi-algebraic simplices. This allows us to represent homology classes by s emi-algebraic sets. In the simplest case, the period pairing on cohomology has the shape (σ,ω )↦→ ∫ σ e−fω, suggesting the relation to naive periods. Conversely, the Z ariski closure of a semi-algebraic set G is an algebraic variety X, and the Zariski closure of its boundary is a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-05-structure-of-the-paper",
+      "number": "0.5",
+      "title": "Structure of the paper",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": null,
+      "words": 356,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "pgnv",
+          "heading": false
+        },
+        {
+          "term": "plog",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "corners",
+          "heading": false
+        }
+      ],
+      "extract": "structure of the paper, and how the diﬀerent theorems contrib ute to the main comparison result. EXPONENTIAL PERIODS AND O-MINIMALITY 7 Vol Pnv Pgnv Pabs Plog Pcoh PSmAﬀ Pmot Theorem 5.13 Lemma 5.5 Proposition 11.1 Corollary 5.21 Proposition 10.1 triv Rmk 9.14 Proposition 12.3Proposition 12.1 After settling notation in Section 1, we review o-minimal st ructures for those readers not familiar with the theory in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-06-outlook",
+      "number": "0.6",
+      "title": "Outlook",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": "8",
+      "words": 173,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "deﬁnable",
+          "heading": false
+        },
+        {
+          "term": "o-minimal",
+          "heading": false
+        },
+        {
+          "term": "brunebarbe",
+          "heading": false
+        },
+        {
+          "term": "klingler",
+          "heading": false
+        },
+        {
+          "term": "subca",
+          "heading": false
+        }
+      ],
+      "extract": "periods and o-minimal theory. While the case of ordinary per iods—with their incarnations as entries of periods matrices or as volu mes of semi- algebraic sets—might be seen as a coincidence, this second instance suggests 8 JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER that this is not the case. Bakker, Brunebarbe, Klingler and Tsimerman have been pursuing a project of making a systematic use of tame geo metry",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-acknowledgements",
+      "number": null,
+      "title": "Acknowledgements",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 149,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "o-minimal",
+          "heading": false
+        },
+        {
+          "term": "shar",
+          "heading": false
+        },
+        {
+          "term": "ulf",
+          "heading": false
+        },
+        {
+          "term": "claus",
+          "heading": false
+        },
+        {
+          "term": "barton",
+          "heading": false
+        }
+      ],
+      "extract": "ing two of us (Commelin and Huber) not only the formalism but a lso the intuition of o-minimal theory. The review of o-minimal theo ry in Section 2 owes a lot to his talks. We also thank Fabrizio Barroero and Reid Barton for discussions on o-minimality and Lou van den Dries for carefu lly explaining aspects of Cp-cell decomposition and triangulation. We thank Marco Hien, Ulf Persson and Claus Scheiderer for ans",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-1-notation-and-preliminaries",
+      "number": "1",
+      "title": "Notation and preliminaries",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-009-11-fields-of-definition",
+      "number": "1.1",
+      "title": "Fields of definition",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 115,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "alg",
+          "heading": false
+        },
+        {
+          "term": "subﬁeld",
+          "heading": false
+        },
+        {
+          "term": "closure",
+          "heading": false
+        }
+      ],
+      "extract": "ℑ(z) for its real and imaginary part. Let k⊂ C be a subﬁeld. We denote by k0 the intersection k∩ R, by ¯k the algebraic closure of k in C, and by ˜k the real closure of k0 in R. Note that k is not automatically algebraic over k0. (For example, let a,b ∈ R be such that trdeg Q(Q(a,b )) = 2, and consider k = Q(a +bi). Then k0 = Q.) The following conditions on k are equivalent: k0⊂k is alg. ⇐⇒ k0⊂ ¯k is alg. ⇐⇒ ˜k⊂ ¯k",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-12-categories-of-varieties",
+      "number": "1.2",
+      "title": "Categories of varieties",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 22,
+      "summary": null,
+      "keywords": [],
+      "extract": "mean a quasi-projective reduced separated scheme of ﬁnite t ype overk. We denote the associated analytic space on X(C) by X an.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-011-13-good-compactifications",
+      "number": "1.3",
+      "title": "Good compactifications",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 281,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "compactiﬁcation relative",
+          "heading": false
+        },
+        {
+          "term": "crossings divisor",
+          "heading": false
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        },
+        {
+          "term": "zariski open",
+          "heading": false
+        },
+        {
+          "term": "simple normal",
+          "heading": false
+        },
+        {
+          "term": "dense subset",
+          "heading": false
+        }
+      ],
+      "extract": "smooth of pure dimension d, and Y a simple normal crossings divisor. A good compactiﬁcation of (X,Y ) is the choice of an open immersion X⊂ ¯X such that ¯X is smooth projective, X is dense in ¯X and ¯Y +X∞ is a simple normal crossings divisor where ¯Y is the closure of Y in ¯X andX∞ = ¯X /integerdivideX. EXPONENTIAL PERIODS AND O-MINIMALITY 9 If, in addition, we have a morphism f :X→ A1, we say that ¯X is a good",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-14-some-semi-algebraic-sets",
+      "number": "1.4",
+      "title": "Some semi-algebraic sets",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 220,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "integerdivide",
+          "heading": false
+        },
+        {
+          "term": "half ray",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "gint",
+          "heading": false
+        }
+      ],
+      "extract": "smooth variety, ¯X a good compactiﬁcation, X∞ = ¯X /integerdivideX. We denote by B ¯X(X) the oriented real blow-up OBl X∞(X an) of ¯X an in X an ∞ ; for details see Remark 4.5 and Deﬁnition 4.2. It is a k0-semi-algebraic C ∞-manifold with corners, see Proposition 4.3. In the case X = A1, ¯X = P1, we write ˜P1 =BP1(A1). This is a manifold with boundary: the compactiﬁcation of C∼= R2 by a circle at inﬁnity, one point",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-15-c1-homology",
+      "number": "1.5",
+      "title": "C1-homology",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 12,
+      "labelStart": "9",
+      "labelEnd": "12",
+      "words": 1459,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "whi",
+          "heading": false
+        },
+        {
+          "term": "barycentric subdivision",
+          "heading": false
+        },
+        {
+          "term": "continuous r-form",
+          "heading": false
+        },
+        {
+          "term": "computes singular",
+          "heading": false
+        },
+        {
+          "term": "convex hull",
+          "heading": false
+        },
+        {
+          "term": "singular homology",
+          "heading": false
+        },
+        {
+          "term": "open ball",
+          "heading": false
+        },
+        {
+          "term": "corners",
+          "heading": false
+        }
+      ],
+      "extract": "is the interior of a convex hull of m + 1 aﬃnely independent points. Our most important example is the standard simplex ∆n (in the normalisation of [War83]), the convex hull of 0 and the standard basis vecto rs of Rn. This means: ∆n = { (x1,...,x n)|xi> 0 and ∑ i xi < 1 } ⊂ Rn. It is open in the ambient space. We denote by ¯∆n its closure in Rn. We ﬁx the standard orientation. We deﬁne the face maps ¯∆n−1→ ¯∆n as in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-2-o-minimal-structures",
+      "number": "2",
+      "title": "O-minimal structures",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 16,
+      "labelStart": "12",
+      "labelEnd": "16",
+      "words": 1672,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "o-minimal structures",
+          "heading": true
+        },
+        {
+          "term": "deﬁnable inr",
+          "heading": false
+        },
+        {
+          "term": "model theoretic",
+          "heading": false
+        },
+        {
+          "term": "vdd",
+          "heading": false
+        },
+        {
+          "term": "ralg",
+          "heading": false
+        },
+        {
+          "term": "den dries",
+          "heading": false
+        },
+        {
+          "term": "rsin",
+          "heading": false
+        },
+        {
+          "term": "johan commelin",
+          "heading": false
+        }
+      ],
+      "extract": "For the purposes of our paper it is helpful to think of o-minim al geom- etry as a generalisation of semi-algebraic geometry. The ca nonical refer- ence for o-minimality is [vdD98]. Within the encyclopedia o f mathematics, o-minimality is ﬁrmly rooted in the ﬁeld of mathematical log ic and more particularly model theory. In this section we brieﬂy survey the essentials in a fashion that is geared towards geometers",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-3-definable-manifolds",
+      "number": "3",
+      "title": "Definable manifolds",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 26,
+      "labelStart": "16",
+      "labelEnd": "26",
+      "words": 4937,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "deﬁnable bounded",
+          "heading": false
+        },
+        {
+          "term": "deﬁnable subset",
+          "heading": false
+        },
+        {
+          "term": "both deﬁnable",
+          "heading": false
+        },
+        {
+          "term": "o-minimal structure",
+          "heading": false
+        },
+        {
+          "term": "chart",
+          "heading": false
+        },
+        {
+          "term": "reg",
+          "heading": false
+        },
+        {
+          "term": "cubes",
+          "heading": false
+        },
+        {
+          "term": "vol",
+          "heading": false
+        }
+      ],
+      "extract": "Fix an arbitrary o-minimal structure S expanding ( R,<, 0, 1, +,·). and a subﬁeld k⊂ R. In the remainder of this section, all deﬁnable sets are understood to be deﬁnable in S with parameters from k unless otherwise speciﬁed. Deﬁnition 3.1. Let 0≤p≤∞ . (1) A deﬁnable Cp-manifold with corners M is a Cp-manifold with cor- ners together with the choice of a ﬁnite atlas ( φi : Ui → Vi ⊂ Rni× Rmi ≥0)i∈I such that the Vi",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-4-oriented-real-blow-up",
+      "number": "4",
+      "title": "Oriented real blow-up",
+      "level": 1,
+      "pageStart": 26,
+      "pageEnd": 29,
+      "labelStart": "26",
+      "labelEnd": "29",
+      "words": 1341,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "real blow-up",
+          "heading": true
+        },
+        {
+          "term": "oriented real",
+          "heading": true
+        },
+        {
+          "term": "obld",
+          "heading": false
+        },
+        {
+          "term": "obl",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "crossings divisor",
+          "heading": false
+        },
+        {
+          "term": "local coordinates",
+          "heading": false
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        }
+      ],
+      "extract": "The oriented real blow-up is a natural construction in the context of semi- algebraic geometry. Nevertheless, it seems that little is w ritten about it from this point of view. The construction is discussed in §I.3 of [Maj84], §3.4 of [FJ20] and [Gil]. One of the main purposes of this secti on is to argue that the oriented real blow-up is semi-algebraic (in other words, deﬁnable in Ralg) with suitable parameters.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-5-naive-exponential-periods",
+      "number": "5",
+      "title": "Naive exponential periods",
+      "level": 1,
+      "pageStart": 29,
+      "pageEnd": 29,
+      "labelStart": "29",
+      "labelEnd": "29",
+      "words": 59,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": true
+        },
+        {
+          "term": "periods",
+          "heading": true
+        },
+        {
+          "term": "pnv",
+          "heading": false
+        }
+      ],
+      "extract": "Let k ⊂ C, k0 = k∩ R and assume that k is algebraic over k0, see the discussion in Section 1.1. Recall from Deﬁnition 0.2 the notion of a naive exponential period. We denote by Pnv(k) the set of naive exponential periods. Let ˜P1 denote the real oriented blow-up ofP1 at the point at inﬁnity, see Example 4.1.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-018-51-examples-of-integrals",
+      "number": "5.1",
+      "title": "Examples of integrals",
+      "level": 2,
+      "pageStart": 29,
+      "pageEnd": 30,
+      "labelStart": "29",
+      "labelEnd": "30",
+      "words": 373,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "period because",
+          "heading": false
+        },
+        {
+          "term": "homology class",
+          "heading": false
+        },
+        {
+          "term": "converges",
+          "heading": false
+        },
+        {
+          "term": "proper",
+          "heading": false
+        },
+        {
+          "term": "deﬁnition",
+          "heading": false
+        }
+      ],
+      "extract": "Example 5.1. Let G = [1,∞)⊂ C, f = 1 z, ω = dz. Consider ∫ G e−fω = ∫ ∞ 1 e− 1 t dt = ∫ 0 1 −e−s 1 s2 ds. It does not converge. Note that the image f(G) = (0, 1] is not closed, hence f : G→ C is not proper. The properness condition in the deﬁnition of a naive exponential period was added to exclude cases like thi s. Example 5.2. Once again let G = [1,∞)⊂ C, f = 1 z , but ω = 1 z2 dz. As in the previous example, the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-52-general-properties",
+      "number": "5.2",
+      "title": "General properties",
+      "level": 2,
+      "pageStart": 30,
+      "pageEnd": 32,
+      "labelStart": "30",
+      "labelEnd": "32",
+      "words": 1128,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "generalised naive",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "pnv",
+          "heading": false
+        },
+        {
+          "term": "pseudo-oriented closed",
+          "heading": false
+        },
+        {
+          "term": "ordinary periods",
+          "heading": false
+        },
+        {
+          "term": "f1ω",
+          "heading": false
+        },
+        {
+          "term": "k-semi-algebraic subset",
+          "heading": false
+        }
+      ],
+      "extract": "Deﬁnition 5.4. A generalised naive exponential period overk is a complex number of the form ∫ G e−fω where G⊂ Cn is a pseudo-oriented closed k0-semi-algebraic subset, ω is a rational algebraic diﬀerential form on An k that is regular on G and f is a rational function on An k such thatf is regular and proper onG and, moreover, the closure of f(G) in ˜P1 is contained in B◦ = C∪{s∞| s∈S1,ℜ(s)> 0}. We denote byPgnv(k)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-53-convergence-and-definability",
+      "number": "5.3",
+      "title": "Convergence and definability",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 34,
+      "labelStart": "32",
+      "labelEnd": "34",
+      "words": 1025,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "generalised naive",
+          "heading": false
+        },
+        {
+          "term": "compact semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "deﬁnable",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic manifolds",
+          "heading": false
+        },
+        {
+          "term": "o-minimal structure",
+          "heading": false
+        },
+        {
+          "term": "f1ω",
+          "heading": false
+        }
+      ],
+      "extract": "integration can be reformulated. Lemma 5.10. Letf : An→ P1 be a rational function over k and let G⊂ Cn be a closed semi-algebraic set such that f is regular and proper on G. Let ω be a rational diﬀerential form on An over k. Let X⊂ Pn be the complement of the polar loci of f andω, ¯X a good compactiﬁcation of X relative to f , see Section 1.3. Let ¯G be the closure of G in the real oriented blow-up B ¯X(X)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-54-the-definition-of-kontsevich-and-zagier",
+      "number": "5.4",
+      "title": "The definition of Kontsevich and Zagier",
+      "level": 2,
+      "pageStart": 34,
+      "pageEnd": 39,
+      "labelStart": "34",
+      "labelEnd": "39",
+      "words": 2113,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kontsevich zagier",
+          "heading": true
+        },
+        {
+          "term": "generalised naive",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "convergent exponential",
+          "heading": false
+        },
+        {
+          "term": "polar locus",
+          "heading": false
+        },
+        {
+          "term": "inherits pseudo-orientation",
+          "heading": false
+        },
+        {
+          "term": "ordinary periods",
+          "heading": false
+        }
+      ],
+      "extract": "sevich and Zagier give the following deﬁnition. An exponential period in the sense of Kontsevich–Zagier is “an absolutely convergent integral of the EXPONENTIAL PERIODS AND O-MINIMALITY 35 product of an algebraic function with the exponent of an alge braic function, over a real semi-algebraic set, where all polynomials enter ing the deﬁnition have algebraic coeﬃcients”. We take this to mean numbers of t he form ∫ G",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-6-review-of-cohomological-exponential-periods",
+      "number": "6",
+      "title": "Review of cohomological exponential periods",
+      "level": 1,
+      "pageStart": 39,
+      "pageEnd": 39,
+      "labelStart": "39",
+      "labelEnd": "39",
+      "words": 49,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "periods",
+          "heading": true
+        },
+        {
+          "term": "fres",
+          "heading": false
+        },
+        {
+          "term": "exponential",
+          "heading": true
+        }
+      ],
+      "extract": "Throughout this section let k⊂ C be a subﬁeld. All varieties are deﬁned overk. We give the deﬁnition of exponential periods following Fres´ an and Jossen in [FJ20] concentrating on the smooth aﬃne case at the moment . The general case will be described in detail in Section 9.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-023-61-rapid-decay-homology",
+      "number": "6.1",
+      "title": "Rapid decay homology",
+      "level": 2,
+      "pageStart": 39,
+      "pageEnd": 41,
+      "labelStart": "39",
+      "labelEnd": "41",
+      "words": 585,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": true
+        },
+        {
+          "term": "relative homology",
+          "heading": false
+        },
+        {
+          "term": "integerdividex",
+          "heading": false
+        },
+        {
+          "term": "smooth variety",
+          "heading": false
+        },
+        {
+          "term": "fres",
+          "heading": false
+        },
+        {
+          "term": "simplices",
+          "heading": false
+        },
+        {
+          "term": "jossen",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        }
+      ],
+      "extract": "Sr ={z∈ C|ℜ (z)≥r} for r∈ R. Deﬁnition 6.1. Let X be a complex algebraic variety, Y ⊂ X a closed subvariety,f∈O (X). The rapid decay homology of (X,Y,f ) is deﬁned as H rd n (X,Y,f ) = lim r→∞ Hn(X an,Y an∪f −1(Sr); Q). Forr′≥r, there is a projection map on relative homology, so this real ly is a projective limit. A direct limit construction using sin gular cohomology yields rapid decay cohomology Hn rd(X,Y,f ). It",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-62-twisted-de-rham-cohomology-the-smooth-case",
+      "number": "6.2",
+      "title": "Twisted de Rham cohomology: the smooth case",
+      "level": 2,
+      "pageStart": 41,
+      "pageEnd": 41,
+      "labelStart": "41",
+      "labelEnd": "41",
+      "words": 219,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rham",
+          "heading": true
+        },
+        {
+          "term": "rham complex",
+          "heading": false
+        },
+        {
+          "term": "smooth",
+          "heading": true
+        },
+        {
+          "term": "smooth variety",
+          "heading": false
+        }
+      ],
+      "extract": "a smooth variety, f ∈O (X). We deﬁne a vector bundle with connection Ef = (OX,df) with df(1) =−df. The de Rham complex DR( Ef) has the same entries as the standard de Rham complex for X, but with diﬀerential Ωp→ Ωp+1 given by dω−df∧ω. Deﬁnition 6.8. Let (X,f ) be as above. We deﬁne algebraic de Rham cohmologyH ∗ dR(X,f ) of (X,f ) as the hypercohomology of DR(Ef). IfX is aﬃne, this is nothing but the cohomology of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-63-the-period-isomorphism",
+      "number": "6.3",
+      "title": "The period isomorphism",
+      "level": 2,
+      "pageStart": 41,
+      "pageEnd": 43,
+      "labelStart": "41",
+      "labelEnd": "43",
+      "words": 629,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "srd",
+          "heading": false
+        },
+        {
+          "term": "period",
+          "heading": true
+        },
+        {
+          "term": "period pairing",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "smooth aﬃne",
+          "heading": false
+        },
+        {
+          "term": "pcoh",
+          "heading": false
+        },
+        {
+          "term": "closed subvariety",
+          "heading": false
+        }
+      ],
+      "extract": "tence of a canonical isomorphism Hn rd(X,f )⊗Q C→Hn dR(X,f )⊗k C for smooth aﬃne varieties X, see [HR08, Theorem 2.7]. It is also explained and extended to the relative case for any variety X and closed subvariety Y by Fres´ an and Jossen, see [FJ20, Theorem 7.6.1]. We refer to it as the period isomorphism. It induces a period pairing (6) ⟨−,−⟩: Hn dR(X,Y,f )×H rd n (X,Y,f )→ C. We will go through the details in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-7-triangulations",
+      "number": "7",
+      "title": "Triangulations",
+      "level": 1,
+      "pageStart": 43,
+      "pageEnd": 44,
+      "labelStart": "43",
+      "labelEnd": "44",
+      "words": 670,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "czapla paw",
+          "heading": false
+        },
+        {
+          "term": "k-semi-algebraic subset",
+          "heading": false
+        },
+        {
+          "term": "paw suppress",
+          "heading": false
+        },
+        {
+          "term": "suppress lucki",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "disjoint union",
+          "heading": false
+        },
+        {
+          "term": "simplices",
+          "heading": false
+        },
+        {
+          "term": "o-minimal",
+          "heading": false
+        }
+      ],
+      "extract": "We ﬁx a real closed ﬁeld ˜k⊂ R and work with semi-algebraic sets of RN deﬁned over ˜k. We expect that everything holds in general for o-minimal structures, but we do not need this for our application. We use the set-up of [vdD98, Chapter 8] for complexes. It is not completely stand ard, but very convenient for us. Let n∈ N0. Let a0,...,a n∈ ˜kN be aﬃnely independent, i.e, the vectors a1−a0,...,a n−a0 are linearly",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-71-existence-of-triangulations",
+      "number": "7.1",
+      "title": "Existence of triangulations",
+      "level": 2,
+      "pageStart": 44,
+      "pageEnd": 46,
+      "labelStart": "44",
+      "labelEnd": null,
+      "words": 667,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "k-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "k-semi algebraic",
+          "heading": false
+        },
+        {
+          "term": "open ball",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "rmi",
+          "heading": false
+        },
+        {
+          "term": "corners",
+          "heading": false
+        },
+        {
+          "term": "open subset",
+          "heading": false
+        },
+        {
+          "term": "homeomorphism",
+          "heading": false
+        }
+      ],
+      "extract": "manifolds with corners, see Deﬁnition 3.1. Lemma 7.5. LetX be a compactd-dimensional ˜k-semi-algebraicC 1-manifold with corners. Then there exist ˜k-semi-algebraic maps g1,...,g m :X→ Rd of class C 1 with the following property: Let Y be another ˜k-semi-algebraic C 1-manifold with corners and h : Y → X a continuous ˜k-semi-algebraic map. Then h is C 1 if and only if all gj◦h areC 1. Proof. Pick an atlas (φi :Ui→Vi|i",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-72-a-deformation-retract",
+      "number": "7.2",
+      "title": "A deformation retract",
+      "level": 2,
+      "pageStart": 46,
+      "pageEnd": 47,
+      "labelStart": null,
+      "labelEnd": "47",
+      "words": 695,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "barycentric subdivision",
+          "heading": false
+        },
+        {
+          "term": "λσi",
+          "heading": false
+        },
+        {
+          "term": "vdd",
+          "heading": false
+        },
+        {
+          "term": "σik",
+          "heading": false
+        },
+        {
+          "term": "k-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "retraction",
+          "heading": false
+        },
+        {
+          "term": "simplex",
+          "heading": false
+        },
+        {
+          "term": "σij",
+          "heading": false
+        }
+      ],
+      "extract": "tion, a complex K can be identiﬁed with a closed complex. The arguments are similar to the ones in [vdD98, Chapter 8, (3.5)]. Compare also with Friedrich’s [HMS17, Proposition 2.6.9] and its proof, [HMS 17, p 69]. If σ is a simplex in RN, then b(σ) denotes its barycenter. Let K⊂ RN be a complex. We denote by β(K) its barycentric subdivision as deﬁned in [vdD98, Chapter 8, (1.8)]. Note that |K| =|β(K)|. We deﬁne the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-8-the-case-of-curves",
+      "number": "8",
+      "title": "The case of curves",
+      "level": 1,
+      "pageStart": 47,
+      "pageEnd": 47,
+      "labelStart": "47",
+      "labelEnd": "47",
+      "words": 155,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "eleme",
+          "heading": false
+        }
+      ],
+      "extract": "Letk⊂ C be a subﬁeld which is algebraic over k0 =k∩ R. For simplicity, we assume that k is algebraically closed. In this section we will show that naive exponential periods of the form ∫ G e−fω whereG is 1-dimensional are the same as cohomological exponential periods of smooth mar ked curves. This comparison is a special case of the general result in The orem 12.4, but we include it to illustrate the key ideas of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-81-examples-of-cohomological-exponential-periods",
+      "number": "8.1",
+      "title": "Examples of cohomological exponential periods",
+      "level": 2,
+      "pageStart": 47,
+      "pageEnd": 49,
+      "labelStart": "47",
+      "labelEnd": "49",
+      "words": 552,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": true
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "gsm",
+          "heading": false
+        },
+        {
+          "term": "singular homology",
+          "heading": false
+        },
+        {
+          "term": "homology maps",
+          "heading": false
+        },
+        {
+          "term": "e2πi",
+          "heading": false
+        },
+        {
+          "term": "rham complex",
+          "heading": false
+        },
+        {
+          "term": "cohomological",
+          "heading": true
+        }
+      ],
+      "extract": "we saw explicit examples of naive exponential periods. We wi ll now look at some examples of cohomological exponential periods, befor e considering the case for general curves. 48 JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER Example 8.1. We start with the simplest non-trivial case: X = A1, Y = {0}, f = id. Then H rd 1 (A1,{0}, id) =H1(B◦(A1, id),{0}∪ ∂B ◦(A1, id); Q). BothB◦ =B◦(A1, id) and its boundary are",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-82-the-oriented-real-blow-up-of-a-marked-curve",
+      "number": "8.2",
+      "title": "The oriented real blow-up of a marked curve",
+      "level": 2,
+      "pageStart": 49,
+      "pageEnd": 50,
+      "labelStart": "49",
+      "labelEnd": "50",
+      "words": 237,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "circles around",
+          "heading": false
+        },
+        {
+          "term": "blow-up",
+          "heading": true
+        },
+        {
+          "term": "mapped",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "tof",
+          "heading": false
+        }
+      ],
+      "extract": "projective complex curve, or in other words, a compact Riemann surface. Let ¯f : ¯C→ P1 be a non-constant meromorphic function. Let Q1,...,Q n∈ ¯C denote the poles of ¯f, let P1,...,P m be some points on ¯C distinct from the Qi, and denote by C⊂ ¯C the complement of {P1,...,P m,Q 1...Q n}. Denote by f : C→ A1 the restriction of ¯f to C. We now consider the real oriented blow-up B(C) =B ¯C(C) and the map ˜f : B(C)→",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-83-a-1-dimensional-comparison",
+      "number": "8.3",
+      "title": "A 1-dimensional comparison",
+      "level": 2,
+      "pageStart": 50,
+      "pageEnd": 50,
+      "labelStart": "50",
+      "labelEnd": "50",
+      "words": 371,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "cohomological exponential",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "generalised naive",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "reg",
+          "heading": false
+        },
+        {
+          "term": "deﬁnes class",
+          "heading": false
+        },
+        {
+          "term": "homeomorphic",
+          "heading": false
+        }
+      ],
+      "extract": "exponential periods are cohomological exponential period s. Proposition 8.3. Let α = ∫ G e−fω be a generalised naive exponential pe- riod over k0 as in Deﬁnition 5.4. Assume that dim(G) = 1 . Then α is a cohomological exponential period for a tuple (C,Y,f, 1), where C is a smooth curve deﬁned over k, Y ⊂ C is a ﬁnite set of points, and f : C→ A1 k is a regular function. This is a special case of Proposition 11.1.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-033-84-converse-direction",
+      "number": "8.4",
+      "title": "Converse direction",
+      "level": 2,
+      "pageStart": 50,
+      "pageEnd": 52,
+      "labelStart": "50",
+      "labelEnd": "52",
+      "words": 1024,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "singular homology",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "homology class",
+          "heading": false
+        },
+        {
+          "term": "suitable strip",
+          "heading": false
+        },
+        {
+          "term": "closed core",
+          "heading": false
+        }
+      ],
+      "extract": "tial periods as naive exponential periods. This means that w e start with a marked curve (C,Y ), a regular function f∈O (Y ) and cohomology classes γ∈ H rd 1 (C,Y,f ) and ω∈ H 1 dR(C,Y,f ). We want to show that the period pairing⟨ω,γ⟩ is a naive exponential period. Let us sketch the ingredients of the proof: (i) The ﬁrst step is the observation that rapid decay homologyH rd 1 (C,Y,f ) is computed via the ordinary",
+      "extractCut": true
+    },
+    {
+      "id": "sec-034-9-exponential-periods-the-general-case",
+      "number": "9",
+      "title": "Exponential periods: the general case",
+      "level": 1,
+      "pageStart": 52,
+      "pageEnd": 52,
+      "labelStart": "52",
+      "labelEnd": "52",
+      "words": 55,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "periods",
+          "heading": true
+        },
+        {
+          "term": "fres",
+          "heading": false
+        },
+        {
+          "term": "exponential",
+          "heading": true
+        }
+      ],
+      "extract": "Throughout this section let k⊂ C be a subﬁeld such that k is algebraic overk0 =k∩ R. All varieties are deﬁned over k. We turn to the deﬁnition of exponential periods for general (X,Y,f ) again following Fres´ an and Jossen in [FJ20]. Notation for the smooth aﬃne case was set up in Section 6.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-035-91-complexes-of-varieties-and-their-compactifica",
+      "number": "9.1",
+      "title": "Complexes of varieties and their compactifications",
+      "level": 2,
+      "pageStart": 52,
+      "pageEnd": 54,
+      "labelStart": "52",
+      "labelEnd": "54",
+      "words": 664,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "smaﬀ",
+          "heading": false
+        },
+        {
+          "term": "smproj",
+          "heading": false
+        },
+        {
+          "term": "smooth varieties",
+          "heading": false
+        },
+        {
+          "term": "compactiﬁcation",
+          "heading": false
+        },
+        {
+          "term": "smooth variety",
+          "heading": false
+        },
+        {
+          "term": "dense open",
+          "heading": false
+        },
+        {
+          "term": "complexes",
+          "heading": true
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        }
+      ],
+      "extract": "by SmAﬀ/A1 the category of smooth aﬃne varieties X together with a structure map f : X→ A1. Note that we do not require f to be smooth. We often write X instead of (X,f ). Let Z[SmAﬀ/A1] be the additive hull of SmAﬀ/A1: • the objects are the objects of SmAﬀ /A1; • the morphisms are formal Z-linear combinations of morphisms in SmAﬀ/A1, more precisely for connected X we have HomZ[SmAﬀ/A1]((X,Y ) = Z[MorSmAﬀ/A1(X,Y )];",
+      "extractCut": true
+    },
+    {
+      "id": "sec-036-92-rapid-decay-homology-for-complexes",
+      "number": "9.2",
+      "title": "Rapid decay homology for complexes",
+      "level": 2,
+      "pageStart": 54,
+      "pageEnd": 54,
+      "labelStart": "54",
+      "labelEnd": "54",
+      "words": 166,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "srd",
+          "heading": false
+        },
+        {
+          "term": "smaﬀ",
+          "heading": false
+        },
+        {
+          "term": "complexes",
+          "heading": true
+        },
+        {
+          "term": "homology",
+          "heading": true
+        }
+      ],
+      "extract": "the description of rapid decay homology for ( X,f )∈ SmAﬀ/A1. We put Srd ∗ (X,f ) =S∗(B◦¯X(X,f ))/S∗(∂B ◦¯X(X,f )) where S∗(−) is as in Section 1.5 the complex of C 1-simplices and B◦¯X(X,f ) the semi-algebraic partial compactiﬁcation of X an of Deﬁnition 6.3. By Theorem 1.4 it computes singular homology. Note that the complex Srd ∗ (X,f ) depends on the choice of a good com- pactiﬁcation ¯X relative to f. Viewed in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-037-93-twisted-de-rham-cohomology-and-periods-for-co",
+      "number": "9.3",
+      "title": "Twisted de Rham cohomology and periods for complexes",
+      "level": 2,
+      "pageStart": 54,
+      "pageEnd": 55,
+      "labelStart": "54",
+      "labelEnd": "55",
+      "words": 255,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "periods",
+          "heading": true
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "exponential motives",
+          "heading": false
+        },
+        {
+          "term": "smaﬀ",
+          "heading": false
+        },
+        {
+          "term": "complexes",
+          "heading": true
+        }
+      ],
+      "extract": "call from [FJ20], see also Section 6.2, that the twisted de Rh am cohomology of (X,f )∈ SmAﬀ/A1 is deﬁned as the cohomology of the complex Ω ∗(X) with diﬀerential Ω p(X)→ Ωp+1(X) given by dω−df∧ω. As before we denote the complex of sheaves by DR(Ef). Deﬁnition 9.6. Let (X•,f •)∈ C+(SmAﬀ/A1). We deﬁne Hn dR(X•,f •) to be the cohomology of the total complexRΓdR(X•,f •) of the double complex DR(Ef•)(X•). Lemma 9.7. Let",
+      "extractCut": true
+    },
+    {
+      "id": "sec-038-94-rapid-decay-homology-via-hypercovers",
+      "number": "9.4",
+      "title": "Rapid decay homology via hypercovers",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 56,
+      "labelStart": "55",
+      "labelEnd": "56",
+      "words": 548,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": true
+        },
+        {
+          "term": "decay homology",
+          "heading": true
+        },
+        {
+          "term": "hypercovers",
+          "heading": true
+        },
+        {
+          "term": "proj lim",
+          "heading": false
+        },
+        {
+          "term": "smooth aﬃne",
+          "heading": false
+        },
+        {
+          "term": "srd",
+          "heading": false
+        },
+        {
+          "term": "homological isomorphism",
+          "heading": false
+        },
+        {
+          "term": "universal homological",
+          "heading": false
+        }
+      ],
+      "extract": "andf∈O (X) a regular function. We describeH rd n (X,f ) viaC+(SmAﬀ/A1). A simplicial or bisimplicial variety X•→X is called a hypercover ofX if it is a hypercover for the h-topology. We do not go into detail s about this topology, which is introduced and studied in [Voe96]. For ou r purposes it suﬃces to remark that hypercovers are universal homological isomorphisms: Hn(X an • , Z)→ Hn(X an, Z) is an isomorphism and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-039-95-the-relative-case",
+      "number": "9.5",
+      "title": "The relative case",
+      "level": 2,
+      "pageStart": 56,
+      "pageEnd": 57,
+      "labelStart": "56",
+      "labelEnd": "57",
+      "words": 313,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "smaﬀ",
+          "heading": false
+        },
+        {
+          "term": "aﬃne hypercover",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "period pairing",
+          "heading": false
+        },
+        {
+          "term": "smooth aﬃne",
+          "heading": false
+        },
+        {
+          "term": "rγdr",
+          "heading": false
+        },
+        {
+          "term": "closed subvariety",
+          "heading": false
+        }
+      ],
+      "extract": "variety and f ∈O (X) a regular function. We want to deﬁne exponential periods for H rd n (X,Y,f ) by reduction to the case C+(SmAﬀ/A1). Lemma 9.12. LetX be a variety over k, f∈O (X) a regular function and Y ⊂ X a closed subvariety. Let X•→ X be a smooth aﬃne hypercover, Y•→Y a smooth aﬃne hypercover with a morphism Y•→X• of simplicial schemes compatible with the inclusion. Let C(X,Y ) = Cone(Y•→X•) be the cone of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-040-10-cohomological-exponential-periods-are-naive-e",
+      "number": "10",
+      "title": "Cohomological exponential periods are naive exponential periods",
+      "level": 1,
+      "pageStart": 57,
+      "pageEnd": 57,
+      "labelStart": "57",
+      "labelEnd": "57",
+      "words": 133,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "naive",
+          "heading": true
+        },
+        {
+          "term": "cohomological",
+          "heading": true
+        }
+      ],
+      "extract": "periods The aim of this section is to prove the key comparison in Proposition 10.1. See Proposition 8.4 for the corresponding statement in the special case where X is a curve. In that case, the main ideas of the proof are present, but several technicalities are avoided. Proposition 10.1. Let k⊂ C be as in Section 1.1. Let (X,Y ) be a log pair, i.e., X a smooth variety, Y ⊂ X a simple normal crossings divisor. Letf∈O",
+      "extractCut": true
+    },
+    {
+      "id": "sec-041-101-notation",
+      "number": "10.1",
+      "title": "Notation",
+      "level": 2,
+      "pageStart": 57,
+      "pageEnd": 58,
+      "labelStart": "57",
+      "labelEnd": null,
+      "words": 153,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "integerdividex",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "integerdivide",
+          "heading": false
+        }
+      ],
+      "extract": "If X is a smooth variety, f ∈O (X) a regular function, and ¯X a good compactiﬁcation relative to f, then we put X∞ = ¯X /integerdivideX. We decompose X∞ =D0∪D∞ whereD0 consists of the horizontal components and D∞ of the vertical components mapping to ∞ in P1. As before, we denote by ˜f : B ¯X(X)→ ˜P1 the induced map on the oriented real blow-up of ¯X an in X an ∞ . Recall from Deﬁnition 6.3 that B◦¯X(X,f ) =B ¯X(X)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-042-102-a-comparison-of-homology",
+      "number": "10.2",
+      "title": "A comparison of homology",
+      "level": 2,
+      "pageStart": 58,
+      "pageEnd": 59,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 769,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "ﬁbre",
+          "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
+        },
+        {
+          "term": "goal",
+          "heading": false
+        }
+      ],
+      "extract": "alternative description of rapid decay homology using B♯(X,f ) rather than B◦(X,f ). Let us motivate why this is needed. We are going to represen t ho- mology classes by k0-semi-algebraic sets G such that ¯G⊂B◦¯X(X,f ). Hence f(G)⊂B◦ as in the deﬁnition of a generalised naive exponential period. The proposition will allow us to even choose ¯G⊂ B♯ ¯X(X,f ). Hence f(G)⊂ B♯ and the data deﬁnes a naive exponential",
+      "extractCut": true
+    },
+    {
+      "id": "sec-043-103-hypercovers",
+      "number": "10.3",
+      "title": "Hypercovers",
+      "level": 2,
+      "pageStart": 59,
+      "pageEnd": 61,
+      "labelStart": null,
+      "labelEnd": "61",
+      "words": 732,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "aﬃne hypercover",
+          "heading": false
+        },
+        {
+          "term": "smooth aﬃne",
+          "heading": false
+        },
+        {
+          "term": "ˇcech-nerve",
+          "heading": false
+        },
+        {
+          "term": "compactiﬁcation",
+          "heading": false
+        },
+        {
+          "term": "smooth variety",
+          "heading": false
+        },
+        {
+          "term": "open cover",
+          "heading": false
+        },
+        {
+          "term": "srd",
+          "heading": false
+        },
+        {
+          "term": "decay homology",
+          "heading": false
+        }
+      ],
+      "extract": "need to ﬁx a smooth aﬃne hypercover of our log-pair ( X,Y ). We do this explicitly. Letp: S→T be a morphism of schemes. Its ˇCech-nerve is the simplicial schemeS•→T with Sn =S×T···× T S (n + 1 factors) and the usual face and degeneracy maps. It is a hypercover if p is a cover for the h-topology. Example 10.5. If T = Spec(k) and S ={s1,...,s n}, then the ˇCech-nerve is a simplicial set, in fact the simplicial",
+      "extractCut": true
+    },
+    {
+      "id": "sec-044-104-real-oriented-blow-up-and-closed-čech-comple",
+      "number": "10.4",
+      "title": "Real oriented blow-up and closed Čech complexes",
+      "level": 2,
+      "pageStart": 61,
+      "pageEnd": 63,
+      "labelStart": "61",
+      "labelEnd": "63",
+      "words": 641,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oriented blow-up",
+          "heading": true
+        },
+        {
+          "term": "simplicial k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "real oriented",
+          "heading": true
+        },
+        {
+          "term": "crossings divisor",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "decay homology",
+          "heading": false
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        },
+        {
+          "term": "singular homology",
+          "heading": false
+        }
+      ],
+      "extract": "smooth variety,Y⊂X a simple normal crossings divisor, f∈O (X). Let ¯X be a good compactiﬁcation of (X,Y ) relative tof, i.e., such that Y +X∞ is a simple normal crossing divisor and f extends to ¯X. Let ¯Y be the closure of Y in ¯X. Denote by B ¯X(Y ), B◦¯X(Y,f ) and B♯ ¯X(Y,f ) the closure of Y an in B ¯X(X), B◦¯X(X,f ) and B♯ ¯X(X,f ), respectively. As in the last section let Y•→Y and ¯Y•→ ¯Y be the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-045-105-semi-algebraic-triangulations-of-hypercovers",
+      "number": "10.5",
+      "title": "Semi-algebraic triangulations of hypercovers",
+      "level": 2,
+      "pageStart": 63,
+      "pageEnd": 64,
+      "labelStart": "63",
+      "labelEnd": null,
+      "words": 479,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "kab",
+          "heading": false
+        },
+        {
+          "term": "simplicial complexes",
+          "heading": false
+        },
+        {
+          "term": "semi-algebraic",
+          "heading": true
+        },
+        {
+          "term": "srd",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "simplices",
+          "heading": false
+        },
+        {
+          "term": "triangulate",
+          "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": false
+        }
+      ],
+      "extract": "tion of Section 10.3. In particular, U• andY• are the ˇCech-nerves of certain open and closed covers introduced there. Note that the natural map B ¯X(UJ) → B ¯X(X) induces an inclusion B◦¯X(UJ,f )⊂B◦¯X(X,f ). Proposition 10.9. There is a ﬁnite dimensional subcomplex S∆ ∗ (X,Y,f )⊂Srd ∗ (X,Y,f ) such that the inclusion is a quasi-isomorphism and every S∆ n (X,Y,f ) has a ﬁnite basis consisting of k0-semi-algebraicC",
+      "extractCut": true
+    },
+    {
+      "id": "sec-046-106-proof-of-proposition-101",
+      "number": "10.6",
+      "title": "Proof of Proposition 10.1",
+      "level": 2,
+      "pageStart": 64,
+      "pageEnd": 65,
+      "labelStart": null,
+      "labelEnd": "65",
+      "words": 390,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "ωbc",
+          "heading": false
+        },
+        {
+          "term": "k0-semi-algebraic",
+          "heading": false
+        },
+        {
+          "term": "linear combination",
+          "heading": false
+        },
+        {
+          "term": "simplices",
+          "heading": false
+        },
+        {
+          "term": "tuple",
+          "heading": false
+        }
+      ],
+      "extract": "Proof. Letα =⟨Ω, Σ⟩ be an exponential period for the log-pair ( X,Y ) over f. We want to express it as a naive exponential period. We work with the hypercovers U• and Y• as in Section 10.3. By deﬁni- tion, Σ ∈ H rd n (X,Y,f ). We compute rapid decay homology via the com- plex S∆ ∗ (X,Y,f ) of Proposition 10.9. By deﬁnition this means that the cohomology class Σ is represented by a tuple ( σbc)∈ ⨁ S∆ a (Ub∩Yc) with a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-047-11-generalised-naive-exponential-periods-are-coh",
+      "number": "11",
+      "title": "Generalised naive exponential periods are cohomological",
+      "level": 1,
+      "pageStart": 65,
+      "pageEnd": 65,
+      "labelStart": "65",
+      "labelEnd": "65",
+      "words": 194,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "generalised naive",
+          "heading": true
+        },
+        {
+          "term": "naive exponential",
+          "heading": true
+        },
+        {
+          "term": "exponential period",
+          "heading": false
+        },
+        {
+          "term": "bypgnv",
+          "heading": false
+        }
+      ],
+      "extract": "Let k⊂ C be a subﬁeld, k0 =k∩ R and assume that k is algebraic over k0, see Section 1.1. Recall from Deﬁnition 5.4 the notion of a ge neralised naive exponential period. We denote byPgnv(k) the set of generalised naive exponential periods. Recall from Deﬁnition 6.10 the notion of an exponential period of a log pair and the set Plog(k) of all such numbers. The aim of this section is the proof of the following",
+      "extractCut": true
+    },
+    {
+      "id": "sec-048-111-horizontal-divisors",
+      "number": "11.1",
+      "title": "Horizontal divisors",
+      "level": 2,
+      "pageStart": 65,
+      "pageEnd": 68,
+      "labelStart": "65",
+      "labelEnd": "68",
+      "words": 1331,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "semi-algebraic subset",
+          "heading": false
+        },
+        {
+          "term": "johan commelin",
+          "heading": false
+        },
+        {
+          "term": "annette huber",
+          "heading": false
+        },
+        {
+          "term": "philipp habegger",
+          "heading": false
+        },
+        {
+          "term": "open neighbourhood",
+          "heading": false
+        },
+        {
+          "term": "coordinate hyperplanes",
+          "heading": false
+        },
+        {
+          "term": "crossings divisor",
+          "heading": false
+        },
+        {
+          "term": "generalised naive",
+          "heading": false
+        }
+      ],
+      "extract": "from the components of the divisor that are horizontal relat ive to f. We start with a local criterion. Lemma 11.2. Let k ⊂ R be a real closed ﬁeld, so that ¯k = k(i). Let E ⊂ An k be a union of coordinate hyperplanes, i.e., E = { ∏ j∈Jxj = 0 } , with J⊂{ 1,...,n }. Let G be a semi-algebraic subset of An k(R) = Rn such that ¯G contains the origin. Let ∂ ¯G = ¯G /integerdivide¯Gint be its boundary in Rn. Let U⊂ An",
+      "extractCut": true
+    },
+    {
+      "id": "sec-049-12-conclusion",
+      "number": "12",
+      "title": "Conclusion",
+      "level": 1,
+      "pageStart": 68,
+      "pageEnd": 70,
+      "labelStart": "68",
+      "labelEnd": "70",
+      "words": 679,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "exponential motives",
+          "heading": false
+        },
+        {
+          "term": "exponential nori",
+          "heading": false
+        },
+        {
+          "term": "eﬀective exponential",
+          "heading": false
+        },
+        {
+          "term": "naive exponential",
+          "heading": false
+        },
+        {
+          "term": "pmot",
+          "heading": false
+        },
+        {
+          "term": "aﬃne varieties",
+          "heading": false
+        },
+        {
+          "term": "psmaﬀ",
+          "heading": false
+        }
+      ],
+      "extract": "Fres´ an and Jossen develop a fully ﬂedged theory of exponential motives in [FJ20]. It behaves very much like the theory of ordinary No ri motives. In particular, there is a so-called “basic lemma” for aﬃne pa irs (X,Y,f ). We refer to their book for further details. We denote by Pmot(k) the set of periods of eﬀective exponential motives. EXPONENTIAL PERIODS AND O-MINIMALITY 69 Proposition 12.1. The periods of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-050-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 70,
+      "pageEnd": 72,
+      "labelStart": "70",
+      "labelEnd": null,
+      "words": 1011,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "den dries",
+          "heading": false
+        },
+        {
+          "term": "annette huber",
+          "heading": false
+        },
+        {
+          "term": "lou van",
+          "heading": false
+        },
+        {
+          "term": "masahiro shiota",
+          "heading": false
+        },
+        {
+          "term": "o-minimal structures",
+          "heading": false
+        },
+        {
+          "term": "marco hien",
+          "heading": false
+        },
+        {
+          "term": "benjamin friedrich",
+          "heading": false
+        },
+        {
+          "term": "ihrer grenzgebiete",
+          "heading": false
+        }
+      ],
+      "extract": "[BB03] Prakash Belkale and Patrick Brosnan. Periods and Igu sa local zeta functions. Int. Math. Res. Not. , 49:2655–2670, 2003. [BBT23] Benjamin Bakker, Yohan Brunebarbe, and Jacob Tsime rman. o-minimal GAGA and a conjecture of Griﬃths. Invent. Math. , 232(1):163–228, 2023. [BCR98] Jacek Bochnak, Michel Coste, and Marie-Fran¸ coise Roy. Real algebraic geome- try, volume 36 of Ergebnisse der Mathematik und ihrer",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 9,
+        "items": [
+          "Introduction",
+          "v 0.3. Exponential periods and cohomology",
+          "0.6. Outlook",
+          "X 1.5. C 1-homology",
+          "A deformation retract",
+          "A 1-dimensional comparison",
+          "Notation",
+          "A comparison of homology",
+          "Hypercovers"
+        ]
+      },
+      "found_not_listed": {
+        "count": 3,
+        "items": [
+          "1 Let G be a deﬁnable subset of a deﬁnable C p-",
+          "1.3 Let ¯G be the closure of G in the real oriented blow-up B ¯X(X)",
+          "0 Then the natural map"
+        ]
+      },
+      "page_mismatch": {
+        "count": 1,
+        "items": [
+          "[ 0.1. Naive exponential periods: listed p3, found p7"
+        ]
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "exponential periods",
+      "heading": true
+    },
+    {
+      "term": "naive periods",
+      "heading": true
+    },
+    {
+      "term": "deﬁnition naive",
+      "heading": false
+    },
+    {
+      "term": "real exponential",
+      "heading": false
+    },
+    {
+      "term": "ordinary periods",
+      "heading": false
+    },
+    {
+      "term": "cohomological exponential",
+      "heading": true
+    },
+    {
+      "term": "closed semi-algebraic",
+      "heading": false
+    },
+    {
+      "term": "johan commelin",
+      "heading": false
+    },
+    {
+      "term": "nential periods",
+      "heading": false
+    },
+    {
+      "term": "annette huber",
+      "heading": false
+    },
+    {
+      "term": "exponential case",
+      "heading": true
+    },
+    {
+      "term": "semi-algebraic subset",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 33,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 37,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 38,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 40,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 42,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 44,
+      "label": "44",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 45,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 46,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 47,
+      "label": "47",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 48,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 49,
+      "label": "49",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 50,
+      "label": "50",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 51,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 52,
+      "label": "52",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 53,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 54,
+      "label": "54",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 55,
+      "label": "55",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 56,
+      "label": "56",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 57,
+      "label": "57",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 58,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 59,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 60,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 61,
+      "label": "61",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 62,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 63,
+      "label": "63",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 64,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 65,
+      "label": "65",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 66,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 67,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 68,
+      "label": "68",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 69,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 70,
+      "label": "70",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 71,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 72,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 52,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 52,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p70); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 52 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2007.08280v4"
+  }
+}

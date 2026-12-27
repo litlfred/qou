@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vdv2--van-der-veen-claim-records-lemmas-2-4-5",
+  "dcterms:title": "van der Veen (math/0611181): claim records, and Lemmas 2, 4, 5 in the form of the source",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T21:25:00Z",
+  "dcterms:modified": "2026-12-27T21:25:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vdv2--van-der-veen-claim-records-lemmas-2-4-5.md"
+  },
+  "dcterms:description": "Lane R5-N1 (stabilization milestone), thread \"Prove cited quantum-group results in Lean\". Issue #17388.\n\nThe main theorem and Lemmas 1 and 3 are on main (bean qou-vdwc, `WhiteheadChains/`), but `library/arxiv-math-0611181v2/candidates.json` has no records and no declaration carries a `Cited result` tag. So seven citations count as unproved in the audit.\n\n## Done when\n- [ ] records for Definition 1, Lemmas 1 to 5 and the main theorem\n- [ ] Lemma 2 (a) and (b) in Lean, with signed distances (the printed absolute values are wrong)\n- [ ] Lemmas 4 and 5 in terms of the central term S~_N\n- [ ] tags; audit shows the claims as proved"
+}
