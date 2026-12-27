@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T22:54:34Z
+updated_at: 2026-12-27T22:56:53Z
 parent: qou-5vkl
 ---
 
@@ -94,3 +94,12 @@ The global hypothesis `hI` is consumed directly by these leaf lemmas. Each one n
 - Downstream, `split_one`, `split_oneP`, `scatter_cone_orbit` and `mean_dbl` only pass `hI` along.
 
 Plan, in order: the "on K" versions of the chart-radius and net lemmas; then Legs restricted to the interior; then the linking-number theory, which is the hard part (it needs the interior simply connected).
+
+## 2026-12-27 ~23:30Z: design simplification for the orbits-away route
+
+- `interiorOpens I M` (InteriorSubmanifold.lean) is the interior as an open submanifold. Every point of it is interior in its own chart, so the closed proof's `hI` holds there for free. Running the machinery on that type removes the need for any of the "on K" variants of the 133 `hI` files. The `_on` lemmas already proved (ChartBallOn, ChartRadiusOn) stay useful for the compactness replacement.
+- What remains for the route:
+  (1) replace `CompactSpace` by "ν is finite and lives on a compact set" in the 156 files that use it;
+  (2) the interior of a simply connected manifold with boundary is simply connected (collar);
+  (3) linking numbers computed in the interior agree with those in M (push spanning discs off the boundary).
+- Also proved: `exists_chart_radius_on`, `exists_chart_ball_on`, `exists_net_chart_on` (ChartRadiusOn.lean).
