@@ -33,6 +33,13 @@ open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing
 
 variable {m : ℕ}
 
+/-- The entries of a list of four. -/
+theorem entries_four {α : Type*} (a b c d : α) :
+    ![a, b, c, d] 0 = a ∧ ![a, b, c, d] 1 = b ∧ ![a, b, c, d] 2 = c ∧ ![a, b, c, d] 3 = d := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- The entries of a list of three. -/
+theorem entries_three {α : Type*} (a b c : α) : ![a, b, c] 0 = a ∧ ![a, b, c] 1 = b ∧ ![a, b, c] 2 = c := ⟨rfl, rfl, rfl⟩
+
 /-- **Labels of the edges** of a layered triangulation. In the layer `i` the edges of the slope `a` and `b` have the labels `a i` and `b i`, the edges
 below have the label `d i` and the edges above the label `e i`. The labels of the next layer are the labels of the same edges. -/
 structure Labels (σ : Equiv.Perm (Fin m)) (w : Fin m → Bool) (M : Type*) where
@@ -144,7 +151,7 @@ theorem Labels.side_turn (hs : s + s = 0) (i : Fin m) {v a b : Fin 4} (ha : a �
         | skip
     all_goals
       clear h ha hb hab
-      simp only [lenOf, others, edgeLabel, isTop, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val,
+      simp only [lenOf, others, edgeLabel, isTop, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, entries_four, entries_three,
         Nat.reduceLT, decide_true, decide_false, cond_true, cond_false]
       refine sub_eq_zero.1 ?_
       first
@@ -302,7 +309,7 @@ theorem Ptolemy.shape_relations (p : Ptolemy σ w R) (t : Fin (m * 2)) :
   have hx : ∀ j, p.shape (cell i c, j) = ![-(p.b i ^ 2 * (p.a i ^ 2)⁻¹), p.a i ^ 2 * (p.d i * p.e i)⁻¹, p.d i * p.e i * (p.b i ^ 2)⁻¹] j := fun j => by
     simp only [Labels.shape, cell, Equiv.symm_apply_apply]
   rw [hx, hx, hx]
-  simp only [Matrix.cons_val, Units.val_neg, Units.val_mul, Units.val_pow_eq_pow_val]
+  simp only [entries_three, Units.val_neg, Units.val_mul, Units.val_pow_eq_pow_val]
   have ha := (p.a i ^ 2).mul_inv
   have hb := (p.b i ^ 2).mul_inv
   have hD := (p.d i * p.e i).mul_inv
