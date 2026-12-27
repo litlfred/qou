@@ -56,3 +56,11 @@ Branch `claude/rado-closed-surface-2026-12-26` (stacked on PR 19785), package `t
 - Orientation half, measured: still open and the hardest item left. Neither the cell structure nor `chart_cells` tracks the direction of the bounding cycles, so coherence across a segment (the two sides run it in opposite directions) needs either a left/right-side theory for Jordan cycles in a chart plus the fact that holomorphic chart changes keep that side, or a degree/winding argument. Neither is in Mathlib v4.32 or schoenflies-lean. Multi-day.
 
 - 2026-12-26: owner tapped "open the PR now". Issue #20007, PR #20008 (steps 1–3a, stacked on #19785).
+
+## Step 3b (orientation) scoping, 2026-12-27
+
+Measured, no Lean written yet. The coherent orientation needs, at some point, that the side a cell lies on relative to its boundary direction is the same all the way round the cell. Every route found needs a piece that is not in Mathlib v4.32, schoenflies-lean or this package:
+- (R1) Per-sector local orientation. Fix the side at each segment's interior in that segment's own chart, using `SphereSides`. Rim coherence then comes free, but spoke coherence needs the local corner picture at each vertex. The generic radii (`Generic.lean`) give only finitely many crossings, not transversal ones or no triple points, so that picture would first need a stronger genericity lemma plus the implicit function theorem on chart changes.
+- (R2) Winding numbers. Homotopy lifting through the exp covering exists in Mathlib (`Topology/Homotopy/Lifting.lean`). The step "a Jordan cycle winds ±1 round its inside points" is degree theory and is not there.
+- (R3) A degree of the disc embedding `Φ f`: needs homology or degree theory.
+Estimate: weeks, not days. Parked behind the next drainable bean unless the owner prioritises it. Steps 1–3a are in PR #20008.
