@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T12:22:32Z
+updated_at: 2026-12-27T12:24:06Z
 parent: qou-vwtg
 ---
 
@@ -33,3 +33,5 @@ The ksu3 caveat is resolved: litlfred/qou#20510 (K_3^ind = K_3 modulo Milnor sym
 
 ## 2026-12-27 12:22Z
 'Prove Bloch group and Borel regulator results' is writing the paper theorem for Suslin's result (K₃ modulo symbols and the Bloch group). It removes a citation from Step 2 of the depth-2 proof text; Step 3 stays with 'Clear stalled milestone items, part 1'.
+
+2026-12-27: Step 3 is refuted as worded. `KTheory.depth_two_identification` (branch claude/depth-two-bloch-suslin-2026-12-27, issue #20628): in every model of weight-two polylogarithms with the coproduct of the dilogarithm, all Li_2(z) span an infinite-dimensional space modulo products, so it is not K_3^ind(F) (x) Q, of dimension r_2. Corrected statement proved: with only the five-term relations, the combinations with zero cobracket are K_3^ind(F) (x) Q. Open: the text, on a card to litlfred.
