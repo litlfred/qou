@@ -13,7 +13,7 @@ A strand's state has two indices, called legs here: isospin and the second label
 2. It also has a limit nobody had stated: **strands multiplied in one aether always have second label equal to isospin.** That
    is right for the nucleon and wrong for the deuteron and the pion, if the label is spin.
 3. One aether factor per particle removes the limit. It is an added statement, not derived. It does not supply a position in space (corrected, section 3).
-4. The paper uses one name, the weight grading, for four different gradings. One definition contradicts itself because of it.
+4. The paper used one name, the weight grading, for four different gradings. One definition contradicted itself because of it; corrected in issue #20349.
 
 ## 1. The limit: both legs lie in the same channel
 
@@ -61,7 +61,8 @@ This bears on two open links in `chain.md`:
 * The label's link to space. The sphere G/T is then turned by the second label, with spin 1/2. What is left is one reading: G/T is the sphere of directions in space.
 
 **The choice of leg matters (by hand).** The Hopf circle acts on one leg and the sphere is turned by the other. If isospin is taken as the other leg, both links fail together: the Hopf weight
-is the label and the sphere turns with isospin. The paper's sphere uses the right torus, the column index. The spin note calls the row index isospin. So one of them has to be renamed; its results are symmetric in the two.
+is the label and the sphere turns with isospin. The paper's sphere uses the right torus, the column index. The spin note calls the row index isospin. The spin note is being changed to the paper's naming: isospin is the column, the leg the Hopf circle acts on.
+The Lean file takes the torus on the first leg. With isospin as the second leg the direction is the mirror, `u (t (x) 1) u^-1`, and the same argument applies with left and right exchanged (by hand; the mirror is not in the Lean file).
 
 A caution: if space were the aether itself (the three-sphere) with rotations about a point, they would act on both legs, and `-1` would act as the identity. That gives no spin 1/2. So the reading must be the two-sphere.
 The photon ruling of 2026-12-07 (invariant shells on the q-sphere) must then be read with the strands' second label, not isospin. Not checked further.
@@ -103,7 +104,7 @@ The paper uses four combinations under one name:
 | `def:categorical-reeb` | adjoint | 0, 2, -2, 0 (up to sign) |
 | `def:reeb-thermal-circle` | both sides, half the sum | 1, 0, 0, -1 |
 
-**An error in the paper.** `def:reeb-thermal-circle` calls its step the modular automorphism, which fixes `b`. With the left or right weights the same step multiplies `b` by a power of q. So it cannot share the grading of the charge circle, as both definitions say.
+**An error in the paper, corrected in issue #20349.** `def:reeb-thermal-circle` calls its step the modular automorphism, which fixes `b`. With the left or right weights the same step multiplies `b` by a power of q. So it cannot share the grading of the charge circle, as both definitions said.
 With both gradings the conflict goes: temperature is the sum of the two weights, charge is one of them.
 
 ## 5. Gaps this does not fill
@@ -111,7 +112,7 @@ With both gradings the conflict goes: temperature is the sum of the two weights,
 | Gap | Why |
 |---|---|
 | Size of the bond energy | The energy operator reads isospin only, and the label equals it in one aether |
-| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0). With one factor each it can be stated, see the two-nucleon note |
+| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0). With one factor each it can be stated; not done in this note |
 | Position in space, and range | Section 3: the relative frame is an isospin angle |
 | State of a braid word | By `coeff_dinat` a braid on one leg is the same braid on the other, so the second leg adds no information about the word |
 | Lepton masses | Same reason: no new operator that tells words apart |
