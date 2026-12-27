@@ -87,3 +87,7 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 - Branch claude/nuclear-kg-backfill-counting-2026-12-27, stacked on 20432, waits for the owner card: 3 results in sec:crossings-mirrors-and-colour from EpCanonicalB3HeckeObstruction, PairTermSectorSymmetry (with TwoBlockExchangeNotCoulomb) and ColourFactorDeligne; 12 modules labelled.
 - It also corrects existing text in five blocks: the exclusion of a Coulomb pair term holds on all sixteen sector pairs, and not on the four nucleon pairs alone, where every function is reached.
 - Next candidates: ChargeSectorLogEnergy (one additive scale cannot carry the electron and the n-p split), WeightSpaceMarkov, CoulombHeckePairWeight.
+
+## 2026-12-27T10:55Z — 20537 open
+- PR 20537 (mean crossings, mirror traces, colour; Coulomb exclusion corrected in five blocks) is open on the owner's tap of 10:43Z. Merge order: 20362, 20386, 20432, 20537. All four are ready and have no conflict with main b0849d111a.
+- 20 more small modules are labelled internal in 20537. ChargeSectorLogEnergy is one of them: it uses the earlier quark label and a reading that was dropped.
