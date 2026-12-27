@@ -11,8 +11,8 @@ stable submodule with finitely many generators.
 
 Suppose that `Δ` also preserves the weights of a circle that acts on the right
 (`InvariantOperator`). Then a matrix coefficient in which every column label is the same extreme
-label is an eigenvector (`apply_const`), and on `O_q(SL_2)` the product `x₀₀ x₁₁` is a sum of a constant and an eigenvector
-(`apply_antiparallel`). Both hold over every commutative ring, without a spectral theorem.
+label is an eigenvector (`apply_const`), and on `O_q(SL_2)` the operator sends `x₀₀ x₁₁` to a
+combination of itself and a constant (`apply_antiparallel`). Both hold over every commutative ring, without a spectral theorem.
 
 If a polynomial with roots whose differences are units kills a matrix coefficient, the coefficient
 is a sum of eigenvectors in the same row and of the same weight

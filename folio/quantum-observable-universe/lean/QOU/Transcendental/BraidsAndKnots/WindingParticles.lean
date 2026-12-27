@@ -44,12 +44,13 @@ theorem winding_particles (Δ : InvariantOperator 𝕜 q wt sum_wt)
     ∀ (n : ℕ) (o : Component (t2Perm n) → ℤˣ), o (comp _ 0) = -o (comp _ 1) →
       ∃ (S : Finset ℝ) (f : ℝ → OqSL 𝕜 q 2), orientedForm 𝕜 q (t2Perm n) o = ∑ μ ∈ S, f μ ∧
         ∀ μ ∈ S, Δ.toFun (f μ) = (μ : 𝕜) • f μ ∧ f μ ∈ lrWeight 𝕜 q r s 0 := by
-  -- The spectral theorem: a vector of a stable finite-dimensional subspace is a sum of eigenvectors.
+  -- The spectral theorem on a stable finite-dimensional subspace.
   have key : ∀ (W : Submodule 𝕜 (OqSL 𝕜 q 2)) [FiniteDimensional 𝕜 W],
       (∀ x ∈ W, Δ.toFun x ∈ W) → ∀ a ∈ W, ∃ (S : Finset ℝ) (f : ℝ → OqSL 𝕜 q 2),
         a = ∑ μ ∈ S, f μ ∧ ∀ μ ∈ S, f μ ∈ W ∧ Δ.toFun (f μ) = (μ : 𝕜) • f μ := by
     intro W _ hW a ha
-    letI : NormedAddCommGroup (OqSL 𝕜 q 2) := @InnerProductSpace.Core.toNormedAddCommGroup 𝕜 _ _ _ _ B
+    letI : NormedAddCommGroup (OqSL 𝕜 q 2) :=
+      @InnerProductSpace.Core.toNormedAddCommGroup 𝕜 _ _ _ _ B
     letI : InnerProductSpace 𝕜 (OqSL 𝕜 q 2) := InnerProductSpace.ofCore B
     have hT' : Δ.toFun.IsSymmetric := hΔ
     have hS : (Δ.toFun.restrict hW).IsSymmetric := hT'.restrict_invariant hW
@@ -78,7 +79,8 @@ theorem winding_particles (Δ : InvariantOperator 𝕜 q wt sum_wt)
         fun k => label (o (comp π k))))) := FiniteDimensional.span_of_finite 𝕜 (Set.finite_range _)
     haveI : FiniteDimensional 𝕜 (rowWeight 𝕜 q wt sum_wt (fun k => label (o (comp π k)))
         (∑ k, wt (label (o (comp π (π k)))))) := Submodule.finiteDimensional_inf_left _ _
-    obtain ⟨S, f, h1, h2⟩ := key _ (Δ.map_rowWeight _ _) _ (mem_rowWeight (fun k => label (o (comp π k)))
+    obtain ⟨S, f, h1, h2⟩ := key _ (Δ.map_rowWeight _ _) _
+      (mem_rowWeight (fun k => label (o (comp π k)))
         fun k => label (o (comp π (π k))))
     exact ⟨S, f, h1, fun μ hμ => ⟨(h2 μ hμ).2, lrWeight_of_rowWeight r s π o (h2 μ hμ).1⟩⟩
   refine ⟨he, fun π h o => ?_, fun h n hn o => odd_eigenform Δ h n hn o, fun n o ho => ?_⟩
