@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fricke-klein1897",
+  "type": "book",
+  "title": "Vorlesungen über die Theorie der automorphen Functionen. Erster Band: Die gruppentheoretischen Grundlagen",
+  "author": [
+    {
+      "family": "Fricke",
+      "given": "Robert"
+    },
+    {
+      "family": "Klein",
+      "given": "Felix"
+    }
+  ],
+  "publisher": "B. G. Teubner",
+  "publisher-place": "Leipzig",
+  "volume": "1",
+  "issued": {
+    "date-parts": [
+      [
+        1897
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 28.0334.01) on 2026-12-27: authors, volume, publisher and year (zbMATH gives the title in English). Not ingested into library/."
+}

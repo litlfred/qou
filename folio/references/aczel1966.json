@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aczel1966",
+  "type": "book",
+  "title": "Lectures on Functional Equations and Their Applications",
+  "author": [
+    {
+      "family": "Aczél",
+      "given": "János"
+    }
+  ],
+  "publisher": "Academic Press",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 0139.09301) on 2026-12-27: title, author, publisher and year. Not ingested into library/."
+}

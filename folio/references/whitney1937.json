@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "whitney1937",
+  "type": "article-journal",
+  "title": "On regular closed curves in the plane",
+  "author": [
+    {
+      "family": "Whitney",
+      "given": "Hassler"
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "volume": "4",
+  "page": "276-284",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  },
+  "URL": "http://www.numdam.org/item/CM_1937__4__276_0/",
+  "note": "Checked against Numdam (CM_1937__4__276_0) on 2026-12-27: title, author, journal, volume and pages. Not ingested into library/."
+}

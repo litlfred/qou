@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grojnowski1999affine",
+  "type": "article",
+  "title": "Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras",
+  "author": [
+    {
+      "family": "Grojnowski",
+      "given": "Ian"
+    }
+  ],
+  "number": "arXiv:math/9907129",
+  "URL": "https://arxiv.org/abs/math/9907129",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl arXiv:math/9907129) on 2026-12-27: title, author and year. Not ingested into library/. The Lean line gives only \"Theorem 14.3\"; the work is identified by the key name, and the theorem number was not checked."
+}

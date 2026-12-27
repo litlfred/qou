@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "csiszar1967",
+  "type": "article-journal",
+  "title": "Information-type measures of difference of probability distributions and indirect observations",
+  "author": [
+    {
+      "family": "Csiszár",
+      "given": "Imre"
+    }
+  ],
+  "container-title": "Studia Scientiarum Mathematicarum Hungarica",
+  "volume": "2",
+  "page": "299-318",
+  "issued": {
+    "date-parts": [
+      [
+        1967
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 0157.25802) on 2026-12-27: title, author, journal, volume, pages and year. Not ingested into library/."
+}

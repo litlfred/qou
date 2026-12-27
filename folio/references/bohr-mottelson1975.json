@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bohr-mottelson1975",
+  "type": "book",
+  "title": "Nuclear Structure, Vol. II: Nuclear Deformations",
+  "author": [
+    {
+      "family": "Bohr",
+      "given": "Aage"
+    },
+    {
+      "family": "Mottelson",
+      "given": "Ben R."
+    }
+  ],
+  "publisher": "W. A. Benjamin",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "note": "Checked against Crossref (doi:10.1142/3530, the World Scientific reprint, 1998) on 2026-12-27: title and authors. The 1975 Benjamin edition was not checked. Not ingested into library/."
+}
