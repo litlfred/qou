@@ -87,6 +87,8 @@ export default chapter({
         "bring-which-blow-up-figure",
         "bring-plane-to-sphere-figure",
         "bring-round-one-corner-figure",
+        "bring-closed-surface-braid-figure",
+        "bring-braids-3d-sim",
         "tetraplectic-askey-localisation",
         "tetraplectic-sw-localisation-bridge",
         "mi-sw-abelianisation",
