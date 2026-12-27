@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-27T17:35:31Z
+updated_at: 2026-12-27T17:36:47Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -224,3 +224,5 @@ PR #20831: ElectronCountRigidity docstring now quotes the refreshed witness (3.8
 Coordinator asked slice 4 to take a share. Slice 4 takes the TRACING of the 392 witnesses with no provenance field: find each producer by the script that names the witness file, and write a ledger (witness, producer, evidence). Slice 1 keeps the 41 unresolved producer names and any witness edits; slice 4 hands the ledger over rather than editing witnesses.
 
 2026-12-27 17:5xZ (slice 4): ledger written, /mnt/project-files/agvb-trace-2026-12-27/ (README.md + trace.tsv). Of the 392 no-provenance witnesses, 365 have a named producer (317 unique writer by name, 16 by name tiebreak, 32 by the adding commit touching one .py), 27 need a read (7 ambiguous, 7 multi-.py commit, 13 commit with no .py). No witness edited; handed to slice 1 for the scriptFile edits.
+
+2026-12-27 18:0xZ (slice 4): the 27 were read by hand; all 392 now have a named producer (ledger updated, verdict read-by-hand). 15 use computed names, 3 generic names in pairing_strand_scale, 4 chi caches from per_irrep_pole_atom.py, 1 audit. 3 already record a producer under spellings no count checks: nested witness.scriptPath, nested provenance.producer (a Lean file, old content/ path), and a C program named in the description. Ledger: /mnt/project-files/agvb-trace-2026-12-27/.
