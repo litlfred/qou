@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-retire-bond-order-jet-degree",
+  "branch": "claude/retire-bond-order-jet-degree",
+  "pr": 20471,
+  "prClosedAt": "2026-12-27T05:58:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T06:30:47Z",
+    "commit": "9b373abfa816a16aaecc7a0f1a0221b4c3d7652b",
+    "base": "50cf4fc8df042ba0b44a5dddc9d1af6c755e9978",
+    "builder": "agent"
+  }
+}
