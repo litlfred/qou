@@ -1,8 +1,7 @@
 ---
 # m015
-$schema: bean/1.0.0
 title: m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - lean
     - hyperbolic-volume
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-12-26T21:17:13Z
+updated_at: 2026-12-27T01:02:01Z
 parent: b9cj
 ---
 
@@ -517,3 +516,8 @@ Library-adjacent: P5 uses the specific 5_2 angles of FiveTwoConditions, not the 
 
 ## 2026-12-26 21:20Z claimed
 Claimed by 'Prove volume additivity over blocks' (restart after litlfred 21:15Z: "Restart your siblings").
+
+
+
+## 2026-12-27 01:02Z closed
+litlfred/qou#20193 is merged.

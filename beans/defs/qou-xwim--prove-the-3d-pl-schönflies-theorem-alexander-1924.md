@@ -3,10 +3,11 @@
 title: 'Prove the 3D PL Schönflies theorem (Alexander 1924) in Lean: a PL 2-sphere in S³ bounds PL 3-balls on both sides'
 status: in-progress
 type: task
+priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T00:00:31Z
+updated_at: 2026-12-27T01:02:02Z
 parent: qou-5vkl
 ---
 
@@ -16,3 +17,8 @@ Claimed 2026-12-27 00:02Z by 'Prove volume additivity over blocks', by agreement
 
 ## Done when
 The Lean theorem compiles with standard axioms only, a second reader signs it against Alexander 1924, and f3lk item 1 uses it.
+
+
+
+## 2026-12-27 01:02Z
+Steps 1 to 4 of 6 are proved. The plane-cutting step and the final theorem remain.

@@ -1,7 +1,7 @@
 ---
 # qou-brt1
 title: 'PROVE(lean): volume_perturbation — theorem volume_perturbation [ctx : VolumePerturbationContext] : ∀ k : ℕ, 4 ≤ k → ctx.δΦ k  [cited manuscript]'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:04Z
-updated_at: 2026-12-26T22:14:51Z
+updated_at: 2026-12-27T01:02:01Z
 parent: qou-t5uj
 ---
 
@@ -52,3 +52,8 @@ Claimed by 'Prove volume additivity over blocks'.
 
 ## 2026-12-26 22:06Z
 Proved in Lean on a local branch of 'Prove volume additivity over blocks' that neither assumed field (markov_peel_factor, strand_amplitude_eq) can be derived: each can hold while the formula fails. A q-independent perturbation forces Vol(4₁) = 0. A rational trace value at rational q makes Vol(4₁) rational, which is open. The corpus never defines δΦ_k. Keep this bean open until the PR merges; owner card pending.
+
+
+
+## 2026-12-27 01:02Z closed
+litlfred/qou#20213 is merged.
