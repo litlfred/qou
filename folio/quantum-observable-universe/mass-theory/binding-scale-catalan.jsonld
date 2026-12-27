@@ -14,7 +14,9 @@
   "kind": "conjecture",
   "title": "Binding energy scale $\\alpha = m_e \\times 8G$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
   ],
   "leanRef": "qou:QOU.BindingScale.bindingScale_value",
   "text": "binding-scale-catalan.md",

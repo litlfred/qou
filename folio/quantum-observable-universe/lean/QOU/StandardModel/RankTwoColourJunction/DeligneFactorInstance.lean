@@ -24,8 +24,10 @@ modules; `RankTwoProductFormGlue.gauge_crossing_product_form` is stated on funct
   coefficient matrix `c₁ c₄ = c₂ c₃` of the glue lemma has rank at most one, so it factors as
   `xᵢ yⱼ` over a field (`rank_one_factor`).
 
-A field, not a domain: over a domain a rank-one `2 × 2` matrix need not be a column times a row,
-and the class asks for a unit scalar. Invertibility of `S` is not used.
+Stated here over a field. `RankOneSplit.deligneFactor_intended_of_domain` proves the same over
+every domain: a general rank-one `2 × 2` matrix splits as a column times a row only over a
+pre-Schreier domain, but the braid relation forces this crossing into a form that always splits.
+Invertibility of `S` is not used.
 
 -- Ref: [jimbo1986] Jimbo (1986), Lett. Math. Phys. 11, 247-252
 -/

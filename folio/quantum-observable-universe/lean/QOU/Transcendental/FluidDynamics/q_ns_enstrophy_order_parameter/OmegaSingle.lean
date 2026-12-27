@@ -14,14 +14,14 @@ Archimedean step: T3 omega_single
 namespace QOU.FluidDynamics.EnstrophyOrderParameter
 
 open Filter Topology Set
-open QOU.QInteger
+open QOU.QInteger MathlibExt.ChebyshevSeq
 
 theorem omega_single (c q : ℝ) (hq : 1 < q) :
     omega (fun k => if k = 1 then c else 0) q = c ^ 2 := by
   unfold omega
   rw [tsum_eq_single 1]
   · have h1 : qIntBal q 1 = 1 := by
-      simp [div_self (sub_inv_ne_zero hq)]
+      simp [div_self (sub_inv_ne_zero (mul_inv_cancel₀ (lt_trans zero_lt_one hq).ne') hq)]
     show qIntBal q 1 ^ 2 * (if (1 : ℕ) = 1 then c else 0) ^ 2 = c ^ 2
     rw [h1, if_pos rfl]
     ring

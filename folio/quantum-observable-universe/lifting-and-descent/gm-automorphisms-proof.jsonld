@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gm-automorphisms",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gm-automorphisms",
+  "kind": "proof",
+  "title": "Proof that the multiplicative group has exactly two automorphisms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-automorphisms"
+  ],
+  "text": "gm-automorphisms-proof.md",
+  "provenance": "authored"
+}

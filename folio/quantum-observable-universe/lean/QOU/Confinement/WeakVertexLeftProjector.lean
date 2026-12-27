@@ -80,6 +80,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `σ⁻¹ − σ = −h`. -/
 theorem flip_sub_self (q : K) (σ : A) : Helicity.flip q σ - σ = -((q - q⁻¹) • (1 : A)) := by
   unfold Helicity.flip
+  simp only [Ring.inverse_eq_inv']
   abel
 
 /-- **The weak vertex as a split**: `σ⁻¹` on the left line, `σ` on the right line. -/

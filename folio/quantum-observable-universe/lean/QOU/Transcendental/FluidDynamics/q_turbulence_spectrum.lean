@@ -2,6 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import HeckeTemperleyLieb.QIntegerCanonical
+import MathlibExt.QNsOrderedAlgebra
 
 /-!
 # QOU.FluidDynamics.q_turbulence_spectrum
@@ -115,24 +116,9 @@ noncomputable def ΔE_gap : ℝ :=
   ctx.C_q * ctx.ε ^ ((2 : ℝ) / 3) *
     ((qIntBal 1) ^ ((-5 : ℝ) / 3) - (qIntBal 2) ^ ((-5 : ℝ) / 3))
 
-/-- `q − q⁻¹ > 0` for `q > 1` (the symmetric q-integer's denominator). -/
-theorem q_sub_inv_pos : 0 < ctx.q - ctx.q⁻¹ := by
-  have hq := ctx.q_gt_one
-  have h0 : (0 : ℝ) < ctx.q := lt_trans one_pos hq
-  have hinv : 0 < ctx.q⁻¹ := inv_pos.mpr h0
-  nlinarith [mul_pos (sub_pos.mpr hq) hinv, mul_inv_cancel₀ (ne_of_gt h0)]
-
-/-- `[1]_q = 1`. -/
-theorem qInt_one : qIntBal 1 = 1 := by
-  unfold qIntBal
-  simp only [pow_one]
-  exact div_self (ne_of_gt q_sub_inv_pos)
-
-/-- `[2]_q = q + q⁻¹`. -/
-theorem qInt_two : qIntBal 2 = ctx.q + ctx.q⁻¹ := by
-  unfold qIntBal
-  rw [div_eq_iff (ne_of_gt q_sub_inv_pos)]
-  ring
+/-! `q − q⁻¹ > 0` for `q > 1` is `MathlibExt.QNsOrderedAlgebra.sub_inv_pos` (unit form, any strictly
+ordered commutative ring); `[1]_q = 1` and `[2]_q = q + q⁻¹` are the canonical
+`QOU.QInteger.qIntBal_one_of_ne_sing` and `QOU.QInteger.qIntBal_two`. -/
 
 /-- Claim (iv), **derived sorry-free**: the spectral gap is positive.
 
@@ -146,7 +132,10 @@ theorem ΔE_gap_pos : 0 < (ΔE_gap : ℝ) := by
   have hpow : (ctx.q + ctx.q⁻¹) ^ ((-5 : ℝ) / 3) < (1 : ℝ) ^ ((-5 : ℝ) / 3) :=
     Real.rpow_lt_rpow_of_neg one_pos hlt (by norm_num)
   have hdiff : 0 < (qIntBal 1) ^ ((-5 : ℝ) / 3) - (qIntBal 2) ^ ((-5 : ℝ) / 3) := by
-    rw [qInt_one, qInt_two, Real.one_rpow]
+    have hs : ctx.q - ctx.q⁻¹ ≠ 0 :=
+      (MathlibExt.QNsOrderedAlgebra.sub_inv_pos (mul_inv_cancel₀ h0.ne') hq).ne'
+    rw [qInt_eq_canonical, qInt_eq_canonical, QOU.QInteger.qIntBal_one_of_ne_sing hs,
+      QOU.QInteger.qIntBal_two _ hs, Real.one_rpow]
     rw [Real.one_rpow] at hpow
     linarith
   have hε : 0 < ctx.ε ^ ((2 : ℝ) / 3) := Real.rpow_pos_of_pos ctx.ε_pos _

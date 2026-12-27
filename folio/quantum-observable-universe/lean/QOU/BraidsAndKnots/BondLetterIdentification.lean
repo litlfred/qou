@@ -251,8 +251,8 @@ the open coefficient now has a name and a candidate reading that can be tested.
 The test is `massFraction_like_pair`, immediately below, and it fails. -/
 theorem tPN_eq_proton_mass_fraction (mp mn : ℝ) (hpos : mp + mn ≠ 0) :
     1 / 2 - ((mn - mp) / ((mp + mn) / 2)) / 4 = mp / (mp + mn) := by
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (-1 / 2 : ℝ) * mul_inv_cancel₀ hpos
 
 /-- **…and the mass-fraction reading does not extend to the like pairs**, which
 is what stops the identity above from being a derivation.
@@ -268,8 +268,9 @@ only the *unlike* pair has a free weight, displaced from the symmetric `1/2`
 by the flavour asymmetry. That is a story about why `δ` appears, not a
 derivation of the factor `1/4`. Bean `qou-qqm4`. -/
 theorem massFraction_like_pair (m : ℝ) (hm : m ≠ 0) : m / (m + m) = 1 / 2 := by
-  field_simp
-  ring
+  have h2 : m + m ≠ 0 := by rw [← two_mul]; exact mul_ne_zero two_ne_zero hm
+  simp only [div_eq_mul_inv]
+  linear_combination (1 / 2 : ℝ) * mul_inv_cancel₀ h2
 
 /-! ### The like-pair bond factors, and where `1 − q⁻⁴` in `δ` comes from
 
@@ -307,8 +308,11 @@ theorem nnFactor_eq_ppFactor_div_q_pow_four (q : ℝ) (hq : 0 < q) :
     q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = (q ^ 3 / (q ^ 2 + 1)) / q ^ 4 := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^2*(q ^ 2
+      + 1)⁻¹ + q^4*q⁻¹^3 - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4
+      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹ - q*q⁻¹^2
+      + q - q⁻¹) * (mul_inv_cancel₀ hq0) + (q^4*q⁻¹^4*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)
 
 /-- **`1 − q⁻⁴` is the relative gap between the like-pair bond factors**, i.e.
 `h / z_D` exactly.
@@ -328,8 +332,8 @@ theorem flavorSplit_eq_bondGap (q : ℝ) (hq : 0 < q) :
       = (q - 1) ^ 2 * ((q - q⁻¹) / (q ^ 3 / (q ^ 2 + 1))) / 3 := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-3⁻¹*(q - 1)^2*(q^2*q⁻¹^2 - q*q⁻¹^3 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq0)
 
 /-- **The like-pair bond product collapses to a power of `z` alone.**
 
@@ -408,8 +412,10 @@ theorem nnFactor_mul_q_pow_four (q : ℝ) (hq : 0 < q) :
     (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹)) * q ^ 4 = q ^ 3 / (q ^ 2 + 1) := by
   have hq0 : q ≠ 0 := ne_of_gt hq
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q^4*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^2 - q*q⁻¹*(q ^ 2
+      + 1)⁻¹ + q*q⁻¹ - (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq0)
+      + (q^5*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)
 
 /-- **The mirror-pair law, at the canonical `z_D`.** With `a` proton-proton and
 `b` neutron-neutron bonds, the like-pair product is `z_D^(a+b)` once the `b`

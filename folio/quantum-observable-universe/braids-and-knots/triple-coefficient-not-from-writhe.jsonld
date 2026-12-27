@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-triple-coefficient-not-from-writhe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:triple-coefficient-not-from-writhe",
+  "kind": "proposition",
+  "title": "A triple-linking coefficient of a braid word is not a function of its writhe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-milnor-triple-number",
+    "papers/quantum-observable-universe/blocks/prop-artin-faithful-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-triple-coefficient-not-from-writhe"
+  ],
+  "cites": [
+    "references/milnor1954"
+  ],
+  "tags": [
+    "braid-group",
+    "milnor-invariant",
+    "magnus-expansion",
+    "writhe"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.equal_writhe_distinct_Y_forces_non_factoring",
+  "text": "triple-coefficient-not-from-writhe.md",
+  "provenance": "authored"
+}

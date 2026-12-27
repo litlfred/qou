@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:40:58.764497+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-25T18:00:06.447251+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "derived_poenaru_alpha_overlap_preformation_matches_blendowski_walliser_order_of_magnitude",
@@ -72,8 +72,8 @@
   "durationMs": 5,
   "computation": "nuclear-wave17-cluster-radioactivity",
   "scriptFile": "nuclear_wave17_cluster_radioactivity_probe.py",
-  "scriptHash": "edb3c4e64710",
-  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "scriptHash": "1b061009f286",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -82,7 +82,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -93,7 +94,7 @@
     ],
     "reproduce": "python3 -u computations/nuclear/nuclear_wave17_cluster_radioactivity_probe.py"
   },
-  "description": "105-dps working / 85-dps output python-flint Arb + 95-dps mpmath cross-checked zero-fit verification for QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge (Nuclear Wave-17): 13 iconic measured heavy-cluster decays (14C, 20O, 22Ne, 24Ne, 28Mg, 32Si, 34Si across 10^11-10^26 s). Derives Blendowski-Walliser's preformation factor S_alpha^{ov} = exp(-2 G_in(alpha)) ~ 0.0057 (cf. empirical 6.3e-3) from zero-fit Poenaru inner overlap WKB, couples it with QOU's one-pion-exchange touching radius R_t = r_{0,FCC}(A_d^(1/3)+A_c^(1/3)) + lbar_pi, 45-subshell RMF BCS pairing, and closed-form Thomas-Fermi-Scott screening to collapse 12 even-even cluster decays 16.9x (10.04 -> 0.594 dex median, 0.711 dex RMS; 232U->24Ne -0.02 dex, 234U->28Mg +0.11 dex, 242Cm->34Si -0.13 dex) and all 13 decays 15.4x (9.66 -> 0.627 dex). Turning off doubly-magic 208Pb shell closure lengthens half-lives by +14.9 to +45.8 decades. Zero fitted parameters, selected = 'none'.",
+  "description": "105-dps working / 85-dps output python-flint Arb + 95-dps mpmath cross-checked verification for QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge (Nuclear Wave-17): 13 iconic measured heavy-cluster decays (14C, 20O, 22Ne, 24Ne, 28Mg, 32Si, 34Si across 10^11-10^26 s). Derives Blendowski-Walliser's preformation factor S_alpha^{ov} = exp(-2 G_in(alpha)) ~ 0.0057 (cf. empirical 6.3e-3) from Poenaru inner overlap WKB, couples it with QOU's one-pion-exchange touching radius R_t = r_{0,FCC}(A_d^(1/3)+A_c^(1/3)) + lbar_pi, 45-subshell RMF BCS pairing, and closed-form Thomas-Fermi-Scott screening to collapse 12 even-even cluster decays 16.9x (10.04 -> 0.594 dex median, 0.711 dex RMS; 232U->24Ne -0.02 dex, 234U->28Mg +0.11 dex, 242Cm->34Si -0.13 dex) and all 13 decays 15.4x (9.66 -> 0.627 dex). Turning off doubly-magic 208Pb shell closure lengthens half-lives by +14.9 to +45.8 decades. Zero fitted parameters, selected = 'none'.",
   "data": {
     "protocol": {
       "q0Anchor": "proton",
@@ -109,7 +110,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ExoticClusterRadioactivityAndPb208MagicBridge",
-      "elapsed_seconds": "168801841/500000000"
+      "elapsed_seconds": "110102257/250000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -674,6 +675,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: at measured AME2020 Q_cluster values (row F30 External input); the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

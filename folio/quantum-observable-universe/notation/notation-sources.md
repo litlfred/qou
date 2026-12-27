@@ -20,7 +20,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
-| The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [Bring's Surface](#chap:brings-surface) |
+| The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [$q$-Geometry](#chap:q-geometry) |
 | Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Mechanics of the Aether](#chap:mechanics-of-the-aether) |

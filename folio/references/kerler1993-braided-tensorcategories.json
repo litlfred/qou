@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kerler1993-braided-tensorcategories",
+  "type": "article",
+  "title": "On braided tensor categories",
+  "author": [
+    {
+      "family": "Kerler",
+      "given": "Thomas"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "arXiv:hep-th/9402018, submitted 3 Feb 1994. The arXiv title page names the proceedings of the XXII International Conference on Differential Geometric Methods in Theoretical Physics (Ixtapa-Zihuatanejo, 1993; Kluwer); the published pages are not verified. Uses: §2, Hecke and Temperley–Lieb type categories, Thms 2.3–2.5.",
+  "URL": "https://arxiv.org/abs/hep-th/9402018"
+}

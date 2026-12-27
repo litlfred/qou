@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
+    "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness",
   "cites": [
     "references/thurston1978",
     "references/suslin1991",

@@ -291,6 +291,21 @@ theorem cartan_injective : Function.Injective (cartan q c) := fun x y h => by
   refine Finsupp.single_injective (0 : ℤ) ((normalForm q c).injective ?_)
   rw [normalForm_single, normalForm_single, h]
 
+/-- **The normal form, as a statement.** Every element of `U_q(sl₂)` is, in exactly one way, a finite
+sum `∑ⱼ cartan(xⱼ) · wordⱼ`, with `xⱼ ∈ R[K^{±1}][F E]` and `wordⱼ` the `j`-th power of `E` (for
+`j ≥ 0`) or of `F` (for `j < 0`). The linear equivalence is `normalForm`. -/
+theorem normalForm_unique (u : Uq q c) :
+    ∃! f : ℤ →₀ Cartan R, (f.sum fun j x => cartan q c x * word (E q c) (F q c) j) = u := by
+  have key : ∀ f : ℤ →₀ Cartan R,
+      normalForm q c f = f.sum fun j x => cartan q c x * word (E q c) (F q c) j := by
+    intro f
+    conv_lhs => rw [← f.sum_single]
+    rw [map_finsupp_sum]
+    simp only [normalForm_single]
+  refine ⟨(normalForm q c).symm u, ?_, fun g hg => ?_⟩
+  · exact (key _).symm.trans ((normalForm q c).apply_symm_apply u)
+  · rw [← (key g).trans hg, LinearEquiv.symm_apply_apply]
+
 /-! ## The Casimir element -/
 
 variable (d : R)

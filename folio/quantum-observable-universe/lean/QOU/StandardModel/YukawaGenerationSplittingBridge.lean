@@ -501,9 +501,10 @@ theorem qSqInt_strict_mono {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) (k : ℕ) 
 /-- **Strict Yukawa Generation Hierarchy, `F15` Non-Vanishing, & `F11` Quantum Enhancement
 (`yukawa_generation_strict_hierarchy`):**
 Over EVERY strictly ordered commutative ring with `1 < q` (`q * qi = 1`):
-1. `0 = Y_0 < Y_2 < Y_4 < Y_6 < Y_8` (strict ordering across all three fermion generations
-   `g = 1, 2, 3` and the `F15` Higgs rung `g = 4`, proving strict non-vanishing `Y_8 > 0`
-   of the `F15` Yukawa chirality sandwich on Specht `(2, 1)`);
+1. `0 = Y_0 < Y_2 < Y_4 < Y_6 < Y_8` (strict ordering of the `F15` sandwich amplitudes at the
+   rungs `k = 0, …, 4`, proving strict non-vanishing `Y_8 > 0` of the `F15` Yukawa chirality
+   sandwich on Specht `(2, 1)`. This orders bar-odd amplitudes; it is not a three-generation mass
+   hierarchy: see `QOU.StandardModel.YukawaH3FamilyNoGo.family_nogo_H3`);
 2. `9 < [3]_q²` (strict quantum enhancement of the `F11` bar-even Georgi–Jarlskog mass-squared
    norm above its classical value `9`);
 3. `0 < g² - ḡ²` (strict positivity of the `F11` bar-breaking defect, forcing `g^C = ḡ` under

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:03:45.511279+00:00",
-  "commitSha": "9da1c019259dd65ca1dee5c7a69424667e8bbf42",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T14:10:20.392839+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_all_20_pillar1_2_3_identities_zero_defect",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 271,
+  "durationMs": 12,
   "computation": "f15-f16-quark-yukawa-hierarchy",
   "scriptFile": "f15_f16_quark_yukawa_hierarchy_probe.py",
   "scriptHash": "70e5e394309c",
@@ -76,7 +76,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -475,7 +475,7 @@
         "detail": "max_arb_rad=6.2964512076723e-108, max_flint_vs_mpmath_diff=1.5481445207625e-114"
       }
     ],
-    "elapsed_ms": 55941
+    "elapsed_ms": 5466
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

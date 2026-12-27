@@ -1,0 +1,30 @@
+coefficients minus exact b_1, b_2, b_3 (relative): 1.2e-17 5.42e-17 -5.23e-17
+
+check of the trivial sector on Kashaev's invariant: remainder after the geometric sum, against phi_0
+  N = 50 1.01696108141  phi_0 = 1.01676805553
+  N = 63 1.01037532406  phi_0 = 1.0103341932
+  N = 80 1.00631829499  phi_0 = 1.00631753359
+
+[hbar_q = 0.0990817160443]
+  NP1 D full = -0.0004102306878234655690953  D perturbative (Borel) = -0.0004460489121144887394568
+      non-perturbative part = 3.5818e-5   2 exp(-2V/hbar) = 3.2084e-18
+  NP2 shift from the trivial sector = -3.54873e-12   gap/shift = 59514.2
+      D of the Kashaev-type readout = 0.072771254   D/needed = -3.4456e+5
+  NP1 D/needed = 1942.38
+
+[log q0 = 0.10434072032]
+  NP1 D full = -0.0004540488179226936404221  D perturbative (Borel) = -0.0004959205153684863215158
+      non-perturbative part = 4.1872e-5   2 exp(-2V/hbar) = 2.5303e-17
+  NP2 shift from the trivial sector = -1.08173e-11   gap/shift = 19524.3
+      D of the Kashaev-type readout = 0.07660757   D/needed = -3.6273e+5
+  NP1 D/needed = 2149.85
+
+NP3 check: |W| 3^{1/4} and phase against the series at t = 0.05 (least-term accuracy)
+   series(+i t) e^{-iV/t}  |W 3^{1/4}/series - 1| = 1.7923
+   series(-i t) e^{+iV/t}  |W 3^{1/4}/series - 1| = 1.3811
+  NP3 D (against V/t^2) = -0.4860481744  D/needed = 2.30136e+6
+  NP3 D (derivative in hbar_q against V/hbar_q^2) = -0.485581723  D/needed = 2.29916e+6
+  q~ = exp(-4 pi^2/t) = 4.787e-165
+  NP4 D = -0.83350536
+
+NP5 F - 1 = 0.02679741199  /needed = -126882.0   exp(-pi^2/(2t)) = 2.884e-21

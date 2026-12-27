@@ -98,7 +98,7 @@ variable {R : Type*} [CommRing R]
 
 /-- Sum of `(6 y_f)²` across the `6 + 3 + 3 + 2 + 1 = 15` chiral Weyl states of one generation
 `(Q_L = (3,2), u_R^c = (3̄,1), d_R^c = (3̄,1), L_L = (1,2), e_R^c = (1,1))`, where `c : Charges R`
-holds the `6`-cleared hypercharges `Y_f = 6 y_f`. -/
+holds the `6`-cleared hypercharges `y_f = 6 Y_f`. -/
 def genClearedY2Sum (c : Charges R) : R :=
   6 * c.yQ ^ 2 + 3 * c.yu ^ 2 + 3 * c.yd ^ 2 + 2 * c.yL ^ 2 + c.ye ^ 2
 

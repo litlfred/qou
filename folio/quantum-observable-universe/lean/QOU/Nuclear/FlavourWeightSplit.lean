@@ -113,7 +113,7 @@ theorem qd2_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : qd2 q ≠ 0
   simp only [qd2_eq]
   intro h
   apply hq2
-  have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+  have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
   rw [← this, h, mul_zero]
 
 /-- **The flavour functional on `V³`, closed form.** -/
@@ -123,10 +123,21 @@ theorem epsFlavour_V3_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   simp only [epsN_eq, epsP_eq, qd2_eq]
   rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   simp only [Ring.inverse_eq_inv']
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
+  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
   rw [e2]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (T^3*q⁻¹^4*(q^3*q⁻¹ - q^2*q⁻¹^2 + q^2 - q*q⁻¹ - 1)*(q^12 - 3*q^10
+      + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2 + 1)) * eq0
 
 /-- **Bar involution swaps the two flavour components.** The proton component evaluated at
 `q⁻¹` is the neutron component at `q`. -/
@@ -136,19 +147,46 @@ theorem epsP_bar_eq_epsN (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   simp only [epsP_eq, epsN_eq, qd2_eq]
   rw [trace_borromeanV3A q⁻¹ hqi.isUnit, trace_borromeanV3B q hq.isUnit, inv_inv]
   simp only [Ring.inverse_eq_inv']
-  have e1 : q⁻¹ + q = (q ^ 2 + 1) / q := by field_simp; try ring
-  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp; try ring
+  have e1 : q⁻¹ + q = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
+  have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq]; linear_combination mul_inv_cancel₀ hq
   rw [e1, e2]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (q^3*T^3*q⁻¹*(q - q⁻¹)*(q + q⁻¹)*(q*q⁻¹ + 1)*(q^8*q⁻¹^4
+      + q^6*q⁻¹^6 - 3*q^6*q⁻¹^4 + q^6*q⁻¹^2 + q^4*q⁻¹^8 - 3*q^4*q⁻¹^6 + 4*q^4*q⁻¹^4 - 3*q^4*q⁻¹^2
+      + q^4 + q^2*q⁻¹^6 - 3*q^2*q⁻¹^4 + q^2*q⁻¹^2 + q⁻¹^4)) * eq0
 
 /-- **`ε_flavour(V³)` is exactly bar-odd.** -/
 theorem fV3_bar_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : fV3 q⁻¹ = -fV3 q := by
   unfold fV3 polyP
-  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; try ring
+  have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by
+    rw [eq_div_iff (pow_ne_zero 2 hq)]
+    linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
   rw [e]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try have eq2 := mul_inv_cancel₀ hq2
+  all_goals try have eqs := mul_inv_cancel₀ hs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
+  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
+  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
+  all_goals try subst hST
+  · linear_combination (T^3*(q*q⁻¹ + 1)*(q^12*q⁻¹^2 - 4*q^10*q⁻¹^2 + q^10
+      + q^8*q⁻¹^12 - 4*q^8*q⁻¹^10 + 6*q^8*q⁻¹^8 - 8*q^8*q⁻¹^6 + 8*q^8*q⁻¹^4
+      + q^6*q⁻¹^10 - 4*q^6*q⁻¹^8 + 6*q^6*q⁻¹^6 - 8*q^6*q⁻¹^4 + q^4*q⁻¹^8 - 4*q^4*q⁻¹^6
+      + 6*q^4*q⁻¹^4 + q^2*q⁻¹^6 - 4*q^2*q⁻¹^4 + q⁻¹^4)) * eq0
 
 theorem epsFlavour_V3_bar_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (hq2' : (q⁻¹) ^ 2 + 1 ≠ 0) : epsFlavourV3 q⁻¹ = -epsFlavourV3 q := by
@@ -171,16 +209,28 @@ theorem trace_mirror_V3A (q : R) (hq : q ≠ 0) :
     trace (mirrorVA q * mirrorVA q * mirrorVA q) = trace (borromeanV3A q) := by
   rw [trace_borromeanV3A q hq.isUnit]
   simp [mirrorVA, A₁Inv, A₂, Matrix.trace_fin_three]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2
+      + q^6 - 5*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 + 3*q^4
+      + 3*q^3*q⁻¹^5 - 5*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
+      + 15*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 3*q*q⁻¹ + 3*q⁻¹^4) * eq0
 
 /-- **`V⁻³` has the same weight-space trace as `V³`.** -/
 theorem trace_inv_V3A (q : R) (hq : q ≠ 0) :
     trace (invVA q * invVA q * invVA q) = trace (borromeanV3A q) := by
   rw [trace_borromeanV3A q hq.isUnit]
   simp [invVA, A₁Inv, A₂, Matrix.trace_fin_three]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 3*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2
+      + q^6 - 5*q^5*q⁻¹^5 + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 + 3*q^4
+      + 3*q^3*q⁻¹^5 - 5*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 3*q^2*q⁻¹^4
+      + 15*q^2*q⁻¹^2 - 3*q*q⁻¹^5 - 12*q*q⁻¹^3 - 3*q*q⁻¹ + 3*q⁻¹^4) * eq0
 
 /-- The four-term photon `γ(φ) = 1 + φ₀σ₁ + φ₁σ₂ + φ₀₁·σ₁σ₂⁻¹` on the proton weight space
 (generators numbered from 1; the fourth term is the chiral vertex `V`). -/

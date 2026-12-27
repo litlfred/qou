@@ -1,0 +1,60 @@
+reproduced producer delta_ln_P_D for 6 decays
+population 1018 decays
+  0/1018 A=3 elapsed 0s
+  100/1018 A=33 elapsed 1s
+  200/1018 A=55 elapsed 3s
+  300/1018 A=77 elapsed 6s
+  400/1018 A=95 elapsed 10s
+  500/1018 A=111 elapsed 16s
+  600/1018 A=130 elapsed 21s
+  700/1018 A=147 elapsed 29s
+  800/1018 A=167 elapsed 38s
+  900/1018 A=212 elapsed 48s
+  1000/1018 A=243 elapsed 60s
+{
+ "prereg": "PREREGISTRATION.md",
+ "convention": "D",
+ "q0_anchor": "proton",
+ "readout": "second_row",
+ "dps": 70,
+ "n": 1018,
+ "H1_rho_Qbare_Qexp": "-0.37484085",
+ "H2_rho_delta_xa": "-0.46414733",
+ "H2_rho_delta_xc": "-0.89413346",
+ "reference_rho_Qexp_xa": "0.47462612",
+ "reference_rho_Qexp_xc": "-0.62263574",
+ "side_np_rho_Qbare_Qexp": "-0.34435029",
+ "side_np_rho_delta_xa": "-0.42253335",
+ "side_rho_Qbare_xa": "0.38498523",
+ "side_rho_Qbare_A": "0.80364485",
+ "side_rho_Qexp_A": "-0.55629287",
+ "bins": {
+  "A<20": {
+   "n": 41,
+   "median_Qbare_over_Qexp": "0.0086391163",
+   "median_Qbare_MeV": "0.12098502",
+   "median_Qexp_MeV": "15.980921"
+  },
+  "20-59": {
+   "n": 182,
+   "median_Qbare_over_Qexp": "0.0084975302",
+   "median_Qbare_MeV": "0.080855952",
+   "median_Qexp_MeV": "8.1107587"
+  },
+  "60-149": {
+   "n": 493,
+   "median_Qbare_over_Qexp": "0.031848254",
+   "median_Qbare_MeV": "0.14255612",
+   "median_Qexp_MeV": "5.173533"
+  },
+  ">=150": {
+   "n": 302,
+   "median_Qbare_over_Qexp": "0.24589784",
+   "median_Qbare_MeV": "0.47851404",
+   "median_Qexp_MeV": "1.9618135"
+  }
+ },
+ "H1_verdict": "flat",
+ "H2_passes": true
+}
+wall 63s

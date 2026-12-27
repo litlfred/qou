@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "enriquez2007",
+  "type": "article",
+  "title": "Quasi-reflection algebras and cyclotomic associators",
+  "author": [
+    {
+      "family": "Enriquez",
+      "given": "Benjamin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "note": "arXiv:math/0408035, v1 3 Aug 2004, v2 17 Oct 2007. Published in Selecta Mathematica (2007); journal volume and pages not verified here.",
+  "URL": "https://arxiv.org/abs/math/0408035"
+}

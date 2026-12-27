@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lp-weak-duality-ordered-ring",
+  "kind": "proposition",
+  "title": "Weak duality for a standard-form linear program over an ordered commutative ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lp-weak-duality-ordered-ring"
+  ],
+  "cites": [
+    "references/schrijver1986theory",
+    "references/rivin2003"
+  ],
+  "tags": [
+    "linear-programming",
+    "weak-duality",
+    "ordered-ring",
+    "lp-dual"
+  ],
+  "leanRef": "qou:QOU.Optimization.lp_weak_duality",
+  "text": "lp-weak-duality-ordered-ring.md",
+  "provenance": "authored"
+}

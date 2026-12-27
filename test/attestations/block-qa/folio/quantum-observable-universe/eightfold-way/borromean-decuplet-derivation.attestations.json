@@ -226,6 +226,22 @@
         "reviewed_at": "2026-12-08T00:03:05.363Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. The earlier hypothesis mismatch is fixed. The .md now reads 'Over any field, for q ≠ 0 with [3]_q ≠ 0, the quantum dimensions ... satisfy the identity', matching '(hq : q ≠ 0) (hb3 : qBracket3 q ≠ 0)' at :299. The headline (dim 10 at dim V = 3, dim 4 at dim V = 2, ten distinct weights, Borromean = carrier not selector) is backed as follows. The 10 and 4 are finrank of MvPolynomial.homogeneousSubmodule (Fin 3/Fin 2) K 3 (:300-301), genuine. Distinct weights: decuplet_weights_nodup (OctetWeightDegeneracy.lean:89, decide on a literal list); I recomputed the list from the monomials u^a d^b s^c and"
+      },
+      {
+        "field_hash": {
+          "md": "f288f54c05ae",
+          "ts": "e9f681a295e0",
+          "lean": "b6a37bd82570",
+          "lean_statement": "19bfc66dedd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s1-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
+        "evidence": "Independent review 2026-12-25. Change is the rename Y -> Y_s in the table header and the proof formula Y_s=(a+b-2c)/3; values unchanged; no bare hypercharge Y left. Lean ref quantum_cube_3x3x3_and_decuplet_10 untouched and still matches the statement."
       }
     ]
   }

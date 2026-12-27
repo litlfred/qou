@@ -1,0 +1,279 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:52:05.068611+00:00",
+  "commitSha": "bfed05c72586b25f941945cb90983637d74459fb",
+  "assertions": [
+    {
+      "name": "sympy_all_12_stage_t2_and_specht21_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "total_symbolic_defects = 0 (12/12 exact)"
+    },
+    {
+      "name": "n5_qtrace4_all_four_slots_vanish_below_1e-105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |qTr_4| = 1.0515730e-114"
+    },
+    {
+      "name": "n5_bl_four_slot_ordering_and_end_slot_norm_minimality",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "g=-4.6202037 < -3 < g_bar=-2.0051383; c10=9.2641475 < mid=9.6253420"
+    },
+    {
+      "name": "n5_adjoint45_q_orthogonal_norm_and_product_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "qTr(T^2)*qTr(Tbar^2) = [3]_q^2 [4]_q^2 = 156.466721850"
+    },
+    {
+      "name": "f15_k4_higgs_rung_exponent_8_unique_across_k0_to_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "k = 4 (2k = 8 = 2 g(Sigma_4)) uniquely zeros both B-L defect and H_5(q) JM locks"
+    },
+    {
+      "name": "f15_even_pure_braid_premise_b_negative_vs_odd_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A_{2k}*A_{2k}(q^-1) < 0 (k=1..5, PR #19629) vs A_{2k+1}*A_{2k+1}(q^-1) > 0 (k=0..4)"
+    },
+    {
+      "name": "f16_h5_conjugate_hook_chiral_asymmetry_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Z5(311)=0.22044128 > 0; outer/bring = 2.043706209 = q0^2 + q0^-2 > 2"
+    },
+    {
+      "name": "n26_four_row_chiral_sign_lock_at_q0_and_mirror_reversal",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "q0: u_KMS=0.81165375 < 1, Delta_np=0.62596538 > 0; q0^-1: u_KMS=1.2320525 > 1, Delta_np=-0.62596538 < 0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_lt_1e-105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |FLINT - mpmath| = 9.8067422e-114 (< 1e-105)"
+    },
+    {
+      "name": "flint_arb_enclosure_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max arb ball radius = 7.9017795e-114 (< 1e-100)"
+    },
+    {
+      "name": "zero_fit_and_zero_fake_retirements",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "fitted_parameters = 0, selected = 'none', fake_retirements = 0 (honest N5/N26/F15/F16 boundaries)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 198,
+  "computation": "n5-n26-f15-f16-yukawa-jm-uniqueness",
+  "scriptFile": "n5_n26_f15_f16_yukawa_jm_uniqueness_probe.py",
+  "scriptHash": "c815a44c725f",
+  "scriptCommitSha": "bfed05c72586b25f941945cb90983637d74459fb",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n5_n26_f15_f16_yukawa_jm_uniqueness_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n5_n26_f15_f16_yukawa_jm_uniqueness_probe.py"
+  },
+  "description": "115/85-dps dual python-flint (arb) + independent mpmath + exact SymPy certification for N5 (45_H B-L q-traceless Clebsch W_FG(4) progression & 5_H (+) 45_H q-orthogonality), N26 (Borromean chiral orientation <-> N18 KMS passivity lock), F15 (Hecke recurrence even-vs-odd Premise-B bar-parity obstruction per PR #19629 & k=4 [2k=8] uniqueness), and F16 (H_5(q) Jucys-Murphy J_k-1 uniqueness, conjugate-hook chiral duality, and F16 _|_ F15 orthogonality) backing QOU.StandardModel.N5N26F15F16YukawaOrientationAndJMUniquenessBridge.",
+  "parameters": {
+    "work_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.N5N26F15F16YukawaOrientationAndJMUniquenessBridge",
+    "working_dps": 115,
+    "output_dps": 85,
+    "sympy_exact_verification": {
+      "total_symbolic_defects": 0,
+      "checks": {
+        "n5_qtrace4_all_four_slots_zero": true,
+        "n5_bl_four_slot_wfg4_geometric_progression": true,
+        "n5_bl_end_vs_middle_slot_norm_gap_exact": true,
+        "n5_adjoint45_fundamental5_q_orthogonal_exact": true,
+        "f15_hecke_recurrence_closed_form_all_k0_to_5": true,
+        "f15_even_odd_chiral_bar_parity_n0_to_12": true,
+        "f15_k4_higgs_rung_master_lock_exact": true,
+        "f16_h5_hook_z5_chiral_duality_exact": true,
+        "f16_h5_hook_conjugate_sums_winding_squares": true,
+        "f16_specht21_commutant_and_orthogonality_to_f15": true,
+        "f15_specht21_sandwich_matches_hecke_recurrence_n0_to_8": true,
+        "n26_borromean_chiral_parity_exact": true
+      }
+    },
+    "pillar1_n5_adjoint45_bl_clebsch_85dps": {
+      "bl_slot0_gbar": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+      "bl_slot1_mid": "-2.702488025508552307413323070217627811611667792709995460672615408904764053629783856418",
+      "bl_slot2_mid": "-3.561659458350867926949129518453661949388994470226661322156567210390332032199360265361",
+      "bl_slot3_g": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+      "W_FG_4": "0.8591714328423156195358064482360341377773266775166658614839518014855679785695764089427",
+      "W_FG_8": "1.870188586255837843387140511299067074948094592442937993907717428676151085370101027988",
+      "c10_end_slot_norm": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "middle_slot_norm": "9.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+      "middle_minus_end_norm_gap": "0.3611945532730767223389650412212694852307075991630944234452109408357089395553062289550",
+      "qTr_T_BL_sq_last": "18.98757000839572589662970065672042700222314543950453153112450812943714285151171223225",
+      "qTr_T_BL_sq_first": "8.240481629844287043099608854150668117808529624877464780119728835619341882011457546403",
+      "qTr_all4_max_resid": "1.051572952e-114"
+    },
+    "pillar2_f15_yukawa_recurrence_and_k4_uniqueness_85dps": {
+      "A1_odd_bareven": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "A3_odd_bareven": "3.176735066794376255558413917316513141464234341509644564757281025584515525091268317050",
+      "A8_higgs_rung_barodd": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726358",
+      "A8_premise_b_product_negative": "-8.013028176313424136914005163492194316325467212421196686171039058430047756151080263400",
+      "k0_to_k5_uniqueness_scan": {
+        "k_0_exp_0": {
+          "A_2k_85dps": "0",
+          "premise_b_product_A_times_Abar": "0",
+          "bl_defect_lock_resid": "17.3257028857",
+          "h5_jm_lock_resid": "7.01321786599"
+        },
+        "k_1_exp_2": {
+          "A_2k_85dps": "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038",
+          "premise_b_product_A_times_Abar": "-0.404900761805598711740984376899",
+          "bl_defect_lock_resid": "13.4310673287",
+          "h5_jm_lock_resid": "5.43672034379"
+        },
+        "k_2_exp_4": {
+          "A_2k_85dps": "1.300447311660569032485978462245155564131060407647982728939733948094067426803964051836",
+          "premise_b_product_A_times_Abar": "-1.69116321040520116548887611954",
+          "bl_defect_lock_resid": "9.36621201793",
+          "h5_jm_lock_resid": "3.79132009213"
+        },
+        "k_3_exp_6": {
+          "A_2k_85dps": "2.021414115308180996096770685798929850269211293014956751492724838016848421494886861203",
+          "premise_b_product_A_times_Abar": "-4.08611502556715605606451986674",
+          "bl_defect_lock_resid": "4.95347753946",
+          "h5_jm_lock_resid": "2.00510290449"
+        },
+        "k_4_exp_8": {
+          "A_2k_85dps": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726358",
+          "premise_b_product_A_times_Abar": "-8.01302817631342413691400516349",
+          "bl_defect_lock_resid": "1.53729653400e-113",
+          "h5_jm_lock_resid": "5.14369504026e-114"
+        },
+        "k_5_exp_10": {
+          "A_2k_85dps": "3.763764859902496832804715397514801715398447458207386835093910752975411914522625467580",
+          "premise_b_product_A_times_Abar": "-14.1659259206368616111528729785",
+          "bl_defect_lock_resid": "5.71071832276",
+          "h5_jm_lock_resid": "2.31162406703"
+        }
+      }
+    },
+    "pillar3_f16_h5_jucys_murphy_and_hook_duality_85dps": {
+      "jm_gap3_H3": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "jm_gap4_H4": "0.7062994954525878794148953606345215147022479717166489055679525428470355009922775089666",
+      "jm_gap5_H5": "1.058544272383349959867116061756457789179962269847451787579814410411242675883555655602",
+      "z5_hook_5": "2.924385799368295637897109638722435320951705922802075288301652716486997750824834156576",
+      "z5_hook_41_bring": "1.431857485099975944948460402351871863487489277870619417289045491489580958921060774993",
+      "z5_hook_311_self_conj": "0.2204412753268982449604332529939014512324483022231506737932318224398058054602062194144",
+      "z5_hook_2111": "-0.7628092394349569988450234367819243074879054550573621019787011345034856531676725218955",
+      "z5_hook_11111": "-1.560868211223481022421104403104311984902932287689337718804434393661497725326648362604",
+      "z5_chiral_asym_outer_q4_WFG5": "4.485254010591776660318214041826747305854638210491413007106087110148495476151482519180",
+      "z5_chiral_asym_bring_q2_WFG5": "2.194666724534932943793483839133796170975394732927981519267746625993066612088733296888",
+      "outer_to_bring_chiral_ratio_q2_plus_qi2": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364"
+    },
+    "pillar4_n26_chiral_orientation_and_passivity_85dps": {
+      "u_kms_q0_inv_sq": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+      "borromean_core_q0": "2.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+      "borromean_delta_np_q0": "0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+      "borromean_delta_np_mirror_q0_inv": "-0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+      "mirror_u_kms_q0_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334"
+    },
+    "cross_engine_certification": {
+      "overall_flint_vs_mpmath_max_diff": "9.806742185e-114",
+      "max_flint_arb_ball_radius": "7.901779502e-114"
+    },
+    "honest_row_status_summary": {
+      "N5": "Dependent on N26 (45_H B-L q-orthogonal Clebsch & W_FG(4) progression proved; lepton-ladder reading stays open)",
+      "N26": "Top-level root (chiral orientation 1 < q <-> N18 passivity u < 1 <-> Borromean Delta_np > 0 proved; constituent rule stays root)",
+      "F15": "Reading (PR #19629 honored: A_{2k} bar-odd Premise-B obstruction & k=4 exponent uniqueness proved; not a mass term or 3-generation hierarchy)",
+      "F16": "Reading, label narrowed (H_5(q) J_k-1 uniqueness, hook chiral duality & F16 _|_ F15 proved; scalar on 1D Higgs vacuum)"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "warning": "Strictly post-hoc empirical benchmarks. NEVER used upstream in QOU algebraic derivations and NEVER used as pass/fail assertion gates (#19239 section 4).",
+      "targets": {
+        "codata2022_mn_minus_mp_over_me": {
+          "value": "2.5309887",
+          "uncertainty": "0.0000010",
+          "units": "dimensionless",
+          "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002): positive sign m_n > m_p"
+        },
+        "pdg2024_m_mu_over_m_e": {
+          "value": "206.7682827",
+          "uncertainty": "0.0000046",
+          "units": "dimensionless",
+          "source": "PDG 2024 Review of Particle Physics (Phys. Rev. D 110, 030001)"
+        },
+        "pdg2024_m_tau_over_m_mu": {
+          "value": "16.8170",
+          "uncertainty": "0.0011",
+          "units": "dimensionless",
+          "source": "PDG 2024 Review of Particle Physics (Phys. Rev. D 110, 030001)"
+        },
+        "pdg2024_georgi_jarlskog_ms_over_md": {
+          "value": "20.0",
+          "uncertainty": "1.0",
+          "units": "dimensionless",
+          "source": "PDG 2024 / FLAG 2024 MS-bar light-quark mass ratio m_s / m_d (post-hoc benchmark for GJ Clebsch)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

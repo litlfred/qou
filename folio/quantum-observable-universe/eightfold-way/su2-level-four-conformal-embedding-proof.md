@@ -1,5 +1,11 @@
-`dynkin_half_and_one` and `dynkin_three_dim` compute the indices; `conformal_iff_level_one`
-proves the cleared equation $3(4\ell)(\ell+3) = 8\ell(4\ell+2) \iff \ell = 1$; `central_charge_two`
-and `index_one_never_conformal` finish the level-one statement. `twist_sq_gt_one`,
-`dim_L4_gt_five` and `no_real_D4_condensation` hold over any `[CommRing R] [LinearOrder R]
-[IsStrictOrderedRing R]`.
+The proof has three parts: why restriction multiplies the level by four, why the central charges then match only at level one, and why nothing like this happens at real $q$.
+
+**The level.** Restricting a level-$\ell$ representation along an embedding $\mathfrak{su}(2) \to \mathfrak{su}(3)$ multiplies the level by the Dynkin index of the embedding (Dynkin 1952, cited). For the spin-$j$ representation, with $t = 2j$, six times the index is $t(t+1)(t+2)$. Spin $\tfrac12$ gives $6$, so its index is $1$, and spin $1$ gives $24$, so its index is $4$. A three-dimensional representation of $\mathfrak{su}(2)$ is spin $1$, spin $\tfrac12$ plus a trivial, or three trivials, with indices $4$, $1$ and $0$. The irreducible (spin-one) embedding therefore sends $\mathrm{SU}(3)_\ell$ to $\mathrm{SU}(2)_{4\ell}$.
+
+**Conformality.** The embedding is conformal when the central charges agree, $3k/(k+2) = 8\ell/(\ell+3)$ with $k = 4\ell$. Clearing denominators gives $12\ell(\ell+3) = 8\ell(4\ell+2)$. Dividing by $4\ell$, which is allowed since $\ell > 0$, leaves $3(\ell+3) = 2(4\ell+2)$, that is $3\ell + 9 = 8\ell + 4$, so $\ell = 1$. Conversely, at $\ell = 1$ both sides are $2$: $3 \cdot 4/6 = 8/4$. For the index-one embedding the level is unchanged, and the same comparison reads $3\ell(\ell+3) = 8\ell(\ell+2)$. Dividing by $\ell$ gives $3\ell + 9 = 8\ell + 16$, i.e. $5\ell = -7$, which has no positive solution. So of the three-dimensional embeddings only the spin-one one at level one is conformal.
+
+**Real $q$.** The condensation $L_0 \oplus L_4$ at root of unity needs $L_4$ to be a boson of dimension one: a trivial twist and an invertible object. At real $q > 1$ both fail. The twist square of $L_j$ is $q^{j(j+2)}$, a positive power of a number bigger than $1$, so it exceeds $1$ for every $j \ge 1$; for $L_4$ it is $q^{24}$. The quantum dimension of $L_4$ is $[5]_q$, and after multiplying by $q^4$ it is $1 + q^2 + q^4 + q^6 + q^8$. Its excess over $5q^4$ is a sum of squares,
+$$1 + q^2 + q^4 + q^6 + q^8 - 5q^4 = (q^4 - 1)^2 + q^2(q^2 - 1)^2,$$
+and the second square is strictly positive when $q > 1$. So $[5]_q > 5$, and $L_4$ is far from invertible. This argument uses only the order on the ring, not real analysis.
+
+In the Lean, `dynkin_half_and_one` and `dynkin_three_dim` compute the indices, `conformal_iff_level_one` and `central_charge_two` carry out the level-one comparison, and `index_one_never_conformal` excludes index one. `twist_sq_gt_one`, `dim_L4_gt_five` and `no_real_D4_condensation` do the real-$q$ part over any strictly ordered commutative ring. The restriction rule and the criterion that an étale algebra needs a trivial-twist invertible summand are cited, not proved.

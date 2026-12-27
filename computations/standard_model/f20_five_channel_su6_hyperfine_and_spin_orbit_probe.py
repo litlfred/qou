@@ -743,7 +743,7 @@ def main() -> None:
                 "computed": "1" if (hbar_patch_ok and hbar_n64_err < arb(10) ** (-105)) else "0",
                 "expected": "1",
                 "tolerance": "0",
-                "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_proton_patch_hbar_q_bracket",
+                "source": "F20FiveChannelSU6HyperfineAndSpinOrbitBridge.f20_hbar_q_bounds",
             },
             {
                 "name": "flint_vs_mpmath_independent_agreement_100dps",

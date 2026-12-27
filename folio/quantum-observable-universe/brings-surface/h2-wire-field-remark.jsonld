@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-h2-wire-field",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:h2-wire-field",
+  "kind": "remark",
+  "title": "The wire field on the hyperbolic plane: $I/(2\\pi\\sinh r)$ and its flat limit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "cites": [
+    "references/deturck-gluck-electrodynamics2008"
+  ],
+  "tags": [
+    "brings-surface",
+    "hyperbolic-plane",
+    "ampere",
+    "electromagnetism",
+    "period-weight"
+  ],
+  "leanRef": "qou:QOU.Brings.H2WireFieldPeriod.h2_eq_flat_mul_ratio",
+  "text": "h2-wire-field-remark.md",
+  "provenance": "authored"
+}

@@ -158,6 +158,7 @@ def main() -> int:
                 "dim_q_at_q_near_1": mp.nstr(d_q_at_near_1, 50),
                 "syt_count": len(syts),
                 "f_lam_matches_syt": f_lam_classical == len(syts),
+                # float64-intentional: not float64 -- f_lam_classical is n! // prod(hooks), an int; res is mpf - mpf(int)
                 "residue": mp.nstr(res, 30),
             })
         classical_limit_results.append({
@@ -210,6 +211,7 @@ def main() -> int:
         .set_content_block("prop:wedderburn-weight-canonical")
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("max_classical_limit_residue",
+                       # float64-intentional: not float64 -- the max of the mpf residues above (mpf - mpf(int))
                        mp.nstr(max_classical_limit_residue, 30))
         .add_data("classical_limit_q_to_1", classical_limit_results)
         .add_data("q_deformed_sum_at_q_0", q_def_sum_results)

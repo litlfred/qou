@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
-import QOU.Transcendental.Realisation.BoseFromQSymmetric
+import MathlibExt.BoseFromQSymmetric
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence.ModeSlotQplane
 
@@ -17,7 +17,7 @@ namespace QOU.Archimedean.FormCTwoLoopIndependence
 
 open QOU.Archimedean.AlphaEmFormCConditionalContent
 open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
-open QOU.Transcendental.BoseFromQSymmetric
+open MathlibExt.BoseFromQSymmetric
 open QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive (deltaB3_pos)
 
 /-- **One Fermi mode gives less than the defect.** -/

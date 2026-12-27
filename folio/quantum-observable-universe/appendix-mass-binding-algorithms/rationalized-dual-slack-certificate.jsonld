@@ -32,7 +32,7 @@
     "strict-complementarity",
     "formal-certificate"
   ],
-  "leanRef": "qou:ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack",
+  "leanRef": "qou:QOU.MathlibInfra.unique_primal_of_strict_dual_slack",
   "text": "rationalized-dual-slack-certificate.md",
   "provenance": "authored"
 }

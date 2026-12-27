@@ -77,7 +77,7 @@ theorem w_z_boson_components : components w_z_boson = 2 := by decide
 theorem w_z_boson_linking : linkingSum w_z_boson = 6 := by decide
 theorem w_z_boson_eq_zBosonWord : w_z_boson = zBosonWord := rfl
 
-/-- Higgs boson: closure T(2,8). -/
+/-- Higgs doublet: closure T(2,8). -/
 def w_higgs_boson : BraidWord 2 := [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩]
 
 theorem w_higgs_boson_writhe : BraidWord.writhe w_higgs_boson = 8 := by decide
@@ -85,7 +85,7 @@ theorem w_higgs_boson_components : components w_higgs_boson = 2 := by decide
 theorem w_higgs_boson_linking : linkingSum w_higgs_boson = 8 := by decide
 theorem w_higgs_boson_eq_higgsBosonWord : w_higgs_boson = higgsBosonWord := rfl
 
-/-- Higgs field: closure 4_1. -/
+/-- Higgs mass mechanism: closure 4_1. -/
 def w_higgs_field : BraidWord 3 := [⟨0, true⟩, ⟨1, false⟩, ⟨0, true⟩, ⟨1, false⟩]
 
 theorem w_higgs_field_writhe : BraidWord.writhe w_higgs_field = 0 := by decide

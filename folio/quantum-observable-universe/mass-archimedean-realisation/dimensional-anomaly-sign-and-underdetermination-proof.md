@@ -1,0 +1,5 @@
+*Item 1.* The recurrence $[n+2]_q = (q + q^{-1})[n+1]_q - [n]_q$ rearranges to the identity. So the second difference of $[n]_q$ at $n + 1$ is $p\,[n+1]_q$ with $p = q + q^{-1} - 2$, where the integers $n$ have second difference $0$.
+
+*Item 2.* For $q > 1$ we have $q\,p = (q - 1)^2 > 0$, so $p > 0$. Let $d_n = [n+1]_q - [n]_q$. Then $d_0 = 1$ and $d_{n+1} = d_n + p\,[n+1]_q$. By induction $[n+1]_q > 0$ and $d_n \geq 1$, with $d_n > 1$ for $n \geq 1$. Summing, $[A]_q = d_0 + \dots + d_{A-1} > A$ for $A \geq 2$. For the comparison, $p$ does not decrease from $q_1$ to $q_2$, because $q_1q_2\,(p_2 - p_1) = (q_2 - q_1)(q_1q_2 - 1) \geq 0$. The same induction then gives $[n]_{q_1} \leq [n]_{q_2}$ for every $n$.
+
+*Item 3.* The right-hand side of the law is itself such a function, since $A - [A]_q$ vanishes at $q = 1$. For the second kind, take any function with the prescribed value at $q = 1$ and change its value at one other $q \neq 0$. The condition at $q = 1$ does not see the change, and the law fails at the changed point.

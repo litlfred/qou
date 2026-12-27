@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-per-generation-z5-charge",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:per-generation-z5-charge",
+  "kind": "conjecture",
+  "title": "Per-generation charge: one face-rotation charge labels each whole generation, and every charged-fermion frame generator is a single-step spurion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-ckm-three-plus-one-lines",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "cites": [
+    "references/grimus-joshipura-lavoura-tanimoto2004",
+    "references/branco-lavoura-mota1989-nni",
+    "references/nelson1984-naturally-weak-cp",
+    "references/barr1984-strong-cp-without-pq"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "strong-cp",
+    "flavor",
+    "conditional",
+    "brings-surface",
+    "generations"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPFluxPremise.PerGenerationZ5ChargePremise",
+  "text": "per-generation-z5-charge.md",
+  "leanSource": "per-generation-z5-charge.lean",
+  "provenance": "authored"
+}

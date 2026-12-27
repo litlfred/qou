@@ -31,7 +31,7 @@
     "q-deformation",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.SpectralNormalForm",
+  "leanRef": "qou:QOU.AppendixSurreals.SpectralNormalForm",
   "text": "spectral-normal-form.md",
   "provenance": "authored"
 }

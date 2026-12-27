@@ -267,34 +267,45 @@ section Concrete
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- The bar image `(σ₀⁻¹σ₁)³` of `V³ = (σ₀σ₁⁻¹)³`, on the `(2,1)` weight space. -/
-def barBorromeanV3A (q : R) : Matrix (Fin 3) (Fin 3) R :=
+noncomputable def barBorromeanV3A (q : R) : Matrix (Fin 3) (Fin 3) R :=
   (A₁Inv q * A₂ q) * (A₁Inv q * A₂ q) * (A₁Inv q * A₂ q)
 
-/-- The `(0,1)` entry of `(σ₀⁻¹σ₁)³ - (σ₀σ₁⁻¹)³` is `-(q² - 1)³(q⁴ + 1)/q⁵`. -/
-theorem barBorromean_sub_apply (q : R) (hq : q ≠ 0) :
-    (barBorromeanV3A q - borromeanV3A q) 0 1 = -((q ^ 2 - 1) ^ 3 * (q ^ 4 + 1)) / q ^ 5 := by
+/-- The `(0,1)` entry of `(σ₀⁻¹σ₁)³ - (σ₀σ₁⁻¹)³` is `-(q² - 1)³(q⁴ + 1)/q⁵`, for a unit `q`
+of any commutative ring (`⁻¹` read as `Ring.inverse`). -/
+theorem barBorromean_sub_apply (q : R) (hq : IsUnit q) :
+    (barBorromeanV3A q - borromeanV3A q) 0 1 = -((q ^ 2 - 1) ^ 3 * (q ^ 4 + 1)) * ri (q ^ 5) := by
   simp [barBorromeanV3A, borromeanV3A, borromeanVA, A₁, A₂, A₁Inv, A₂Inv,
     Matrix.mul_apply]
-  field_simp
-  ring
+  rw [← Ring.inverse_pow]
+  linear_combination (q^9*(ri q)^4 + q^8*(ri q)^3 - 3*q^7*(ri q)^4 + q^7*(ri q)^2
+    - 3*q^6*(ri q)^3 + q^6*(ri q) + 4*q^5*(ri q)^4 - 3*q^5*(ri q)^2 + q^5 + 4*q^4*(ri q)^3
+    - 3*q^4*(ri q) - 4*q^3*(ri q)^4 + 4*q^3*(ri q)^2 - 4*q^2*(ri q)^3 - q^2*(ri q)
+    + 3*q*(ri q)^4 + 2*q*(ri q)^2 - (ri q)^3) * Ring.mul_inverse_cancel _ hq
 
-/-- **`b V³ ≠ V³`** whenever `q² ≠ 1` and `q⁴ ≠ -1`. -/
-theorem bar_borromean_ne (q : R) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1) (h4 : q ^ 4 + 1 ≠ 0) :
-    barBorromeanV3A q ≠ borromeanV3A q := by
+/-- **`b V³ ≠ V³`** whenever `q² - 1` and `q⁴ + 1` are nonzero, for a unit `q` of an integral
+domain. -/
+theorem bar_borromean_ne [IsDomain R] (q : R) (hq : IsUnit q) (h2 : q ^ 2 ≠ 1)
+    (h4 : q ^ 4 + 1 ≠ 0) : barBorromeanV3A q ≠ borromeanV3A q := by
   intro he
   have := barBorromean_sub_apply q hq
   rw [he, sub_self, Matrix.zero_apply] at this
   have h2' : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr h2
   have : (q ^ 2 - 1) ^ 3 * (q ^ 4 + 1) = 0 := by
-    have hq5 : q ^ 5 ≠ 0 := pow_ne_zero _ hq
-    field_simp at this
-    linear_combination this
+    have e := Ring.mul_inverse_cancel _ (hq.pow 5)
+    linear_combination q ^ 5 * this - ((q ^ 2 - 1) ^ 3 * (q ^ 4 + 1)) * e
   rcases mul_eq_zero.mp this with h | h
   · exact h2' (pow_eq_zero_iff (by norm_num) |>.mp h)
   · exact h4 h
+
+/-- The field form: `b V³ ≠ V³` whenever `q ≠ 0`, `q² ≠ 1` and `q⁴ ≠ -1`. -/
+theorem bar_borromean_ne_field {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1)
+    (h4 : q ^ 4 + 1 ≠ 0) : barBorromeanV3A q ≠ borromeanV3A q :=
+  bar_borromean_ne q hq.isUnit h2 h4
 
 end Concrete
 

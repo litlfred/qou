@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/lambda-sigma-diquark-commutant-and-borromean-ratio",
+    "path": "folio/quantum-observable-universe/eightfold-way/lambda-sigma-diquark-commutant-and-borromean-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca6918b6d5d7",
+          "ts": "08aa14b82b62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:56.003660Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/LambdaSigmaTwoChannelBracketAndUSpinSynthesis.lean (rc=0, after rebuilding 6 stale deps in /tmp/r6/ov); #print axioms on commutant_h2_iff_unique_diquark_projector_comb, diquark_projectors_linear_independent, borromean_v3_to_one_crossing_hyperfine_ratio, borromean_to_one_crossing_ratio_pos_of_gt_one = standard only. Model: op21Sigma0 = <-qi,-1,0,q> (HyperbolicMesonClaspAndDiquarkSplit.lean:297), V = op21Sigma0 * op21Sigma1Inv (:309), P_Lambda = q-sigma1, P_Sigma0 = sigma1+qi (:480-486), as in the .md. Items 1-2 (:68, :116) need no relation between q and qi, as the .md states; the unit case uses u*[2]=1. Items 3-5 (:206) assume q*qi=1, as the .md does ('Now assume q q^{-1} = 1'), and item 6 (:291) assumes a strictly ordered ring with 1<q. The cleared ratio identity is the same polynomial. The Scope paragraph states the triangular-model caveat and the free alpha, beta. The proof explains the entry comparisons and the q^7 clearing."
+      }
+    ]
+  }
+}

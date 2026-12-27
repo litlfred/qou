@@ -58,7 +58,7 @@ Taking each rule as a **separate hypothesis** to discharge turns the
 $c_k$ extraction into a structured programme of separate verifications
 rather than a single open conjecture.
 
-**What remains open**
+**Open questions**
 
 - Connect Rules 1 and 3 to the substantive matrix identities they
   encode (Rule 1 $\leftarrow$ the Hoefsmit Yang–Baxter cubic; Rule 3

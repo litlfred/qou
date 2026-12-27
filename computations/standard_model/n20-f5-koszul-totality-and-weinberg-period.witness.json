@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T13:30:20.243849+00:00",
-  "commitSha": "d16851f77ea4a81ab540a7f0550c542598453e7e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:11:58.364968+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "sympy_all_7_algebraic_identities_exact",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 93,
+  "durationMs": 11,
   "computation": "n20-f5-koszul-totality-and-weinberg-period",
   "scriptFile": "n20_f5_koszul_totality_and_weinberg_period_probe.py",
-  "scriptHash": "bc6ef70b05a4",
-  "scriptCommitSha": "d16851f77ea4a81ab540a7f0550c542598453e7e",
+  "scriptHash": "fba35cdcc22e",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -146,7 +146,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -235,10 +235,10 @@
         "two_stage_lr_571_L_IR": "3.190291784",
         "two_stage_lr_571_L_UV": "2.131392507",
         "two_stage_lr_571_L_tot": "5.321684290",
-        "two_stage_lr_571_M_R_GeV": "4.6286574e+10",
-        "two_stage_lr_571_M_U_GeV": "3.0303871e+16",
+        "two_stage_lr_571_M_R_GeV": "4.6219846e+10",
+        "two_stage_lr_571_M_U_GeV": "3.0260184e+16",
         "F2_kR14_L_IR_comparison": "3.254891384",
-        "F2_kR14_M_R_GeV_comparison": "6.9459455e+10"
+        "F2_kR14_M_R_GeV_comparison": "6.9359321e+10"
       }
     },
     "honest_scope_boundary": {
@@ -303,9 +303,12 @@
       "mpmath_work_dps": 115,
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "1.270674962e-112",
-      "elapsed_ms": 8800
+      "elapsed_ms": 1116
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z (row F22 External input) for M_R(k=14) and PDG alpha^-1(M_Z) in the post-hoc desert arms; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

@@ -121,6 +121,22 @@
         "reviewed_at": "2026-12-07T18:40:33.566Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Narrative matches QOU.Archimedean.torus_hopf_stability (iff n_+ q^2 < n_- for a unit q > 0 in an ordered commutative ring, via crossingEnergyR_mul_q) and the corollaries torus_hopf_stable_more_negative, torus_hopf_all_positive_unstable. Verified exit 0 with a freshly compiled QOU.Observations.CrossingEnergyBarSplit olean (the cached olean predates crossingEnergyR)."
+      },
+      {
+        "field_hash": {
+          "md": "c628e0cbe215",
+          "ts": "09f1c118d488",
+          "lean": "029e0fda3342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.255599Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Change since last pass: 'stability condition' -> 'crossing-stability condition' (faf364ed7f2), wording only. torus-hopf-stability.lean torus_hopf_stability: for q unit, 0<q, crossingEnergyR np nm q < 0 iff np q^2 < nm over a strict ordered comm ring; torus_hopf_stable_more_negative and torus_hopf_all_positive_unstable give the 'in particular' clauses; -proof.md multiplies by q>0 exactly as the Lean (crossingEnergyR_mul_q). Stale .ts caveat (2026-11-29) still describes the superseded volume form: cosmetic. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [

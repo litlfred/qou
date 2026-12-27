@@ -17,6 +17,6 @@ As a $q$-series the quantum dilogarithm has the unit circle as a natural boundar
 
 **Categorical statement.** The cyclotomic projection of $\Phi_q \cdot \mathrm{tr}_{M,\ell}$ in the Habiro completion forms the residue contribution attached to stratum $\ell$ by the filtered Hochschild spectral sequence.
 
-**What is proved and what is open.** The cyclotomic projection of the Habiro ring \cite{habiro2004cyclotomic} onto each cyclotomic target ring is constructed algebraically, so $\mathrm{ev}_\zeta$ is defined on all of $\widehat{\mathbb{Z}[q]}$. Membership (1) and well-definedness (2) are open, and so is the specialisation of $u$: for $u = q$ the infinite product $(q;q)_\infty$ is $0$ in the Habiro ring, so the choice matters. Downstream results take the per-level values as given data.
+**Proved and open parts.** The cyclotomic projection of the Habiro ring \cite{habiro2004cyclotomic} onto each cyclotomic target ring is constructed algebraically, so $\mathrm{ev}_\zeta$ is defined on all of $\widehat{\mathbb{Z}[q]}$. Membership (1) and well-definedness (2) are open, and so is the specialisation of $u$: for $u = q$ the infinite product $(q;q)_\infty$ is $0$ in the Habiro ring, so the choice matters. Downstream results take the per-level values as given data.
 
 **Empirical witness.** The canonical residues for the :refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, and deuteron at $q_0$ match the Habiro side at machine precision.
