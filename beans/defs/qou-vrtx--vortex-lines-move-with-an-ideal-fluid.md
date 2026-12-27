@@ -37,3 +37,5 @@ Advice, not conditions:
 - The flow is twice continuously differentiable whenever v is (smooth dependence on the starting point). So the only real assumption on the flow is that it exists for all of I. The page can say this.
 - In the last statement say that v, h and the flow are now on I × E with the same smoothness and with E in place of ℝ³.
 - The sentence in `aether-qns-intro` says "a classical ideal fluid". The theorem needs the density to be constant or the pressure to depend on the density alone.
+
+**Condition settled, read at d50c4ab1c0.** The page now states the ambient isotopy as item 3, for every compact set of particles, with a complete proof: outside a large cube the velocity is replaced by its value at the nearest point of the cube. Lean proves it in every dimension (`link_isotopy`), and injectivity of the flow follows from it. The page text and the Lean statements agree. All thirteen Lean files compiled again: no errors, no `sorry`, only the three standard axioms. The three pieces of advice are taken in.
