@@ -74,6 +74,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e9196fcc9da5",
+          "ts": "a55ac720bc7d",
+          "lean": "c097300866ba",
+          "lean_statement": "8c85735e4fbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ab8bb0abc5d6aef22f3d294d2f587504fef058f",
+        "evidence": "Statement, proof and Lean (LieCohomology.whitehead_two and the modules named in authorNotes) agree; the example over the integers is marked as prose only. Read again after the citation change."
       }
     ],
     "proof-statement-integrity": [

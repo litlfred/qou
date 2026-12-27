@@ -11,7 +11,7 @@ The strangelet proposition and [its model reading](#rem:strangelet-quark-charges
 Replacing down quarks (lepton partner $T_{2,3}^{\sigma}$, $3$ negative crossings) with strange quarks (lepton partner $T_{2,5}^{\sigma}$, $5$ negative crossings) grants each baryon $2q^{-1}$ additional strong binding. At $q = q_0$, this gives $1.802$ Skein units per baryon.
 
 **Jones polynomial obstruction.**
-If crossing energy dominated, strange matter would be the ground state. However, all torus knots have zero hyperbolic volume. The mass of a baryon derives entirely from the Borromean linking, not the constituent knots ([building block knots](#rem:building-block-knots)). The strange quark is heavier because of its Jones polynomial.
+If crossing energy dominated, strange matter would be the ground state. However, all torus knots have zero hyperbolic volume. The three strands of a baryon are bound by the Borromean linking ([building block knots](#rem:building-block-knots)). The strange quark is heavier because of its Jones polynomial.
 
 The skein resolution ([skein generation](#prop:skein-generation)), read through fundamental knots and the Hopf link ([hadron reading of skein generation](#rem:skein-generation-hadron-reading)), writes each hadronic link in terms of unknots and Hopf links. These are weighted by coefficients dependent on the constituent Jones polynomials. At $q = q_0$:
 
@@ -27,14 +27,11 @@ $$
   \delta M_{\mathrm{Skein}}
    \approx 
   \frac{|J_{\mathfrak{s}}| - |J_{\mathfrak{d}}|}{|J_{\mathfrak{d}}|}
-   \times 
-  \frac{V_B}{\hbar_q^2}
-   \approx 
-  0.225 \times 749
-   \approx  168  \text{Skein units}.
+   \times  M
+   \approx  0.225\, M ,
 $$
 
-The Skein polynomial cost exceeds the crossing-energy gain ($1.80$ Skein units) by a factor of $93$. At zero pressure, strange matter is not the ground state.
+where $M$ is the mass of the baryon. With $M \approx 938$ MeV the cost is about $211$ MeV. The crossing-energy gain is $1.80$ Skein units. The size of a Skein unit in MeV is not fixed here. If it is below $117$ MeV, the cost exceeds the gain, and strange matter is not the ground state at zero pressure.
 
 **Competition at finite density.**
 | Contribution | SQM (uds) | Ordinary (udd) | Advantage |
@@ -42,16 +39,15 @@ The Skein polynomial cost exceeds the crossing-energy gain ($1.80$ Skein units) 
 | Strong binding | $8 q^{-1}$ | $6 q^{-1}$ | SQM by $4/3$ |
 | Coulomb correction | $0$ | $Q \cdot (q - q^{-1})$ | SQM (no EM drag) |
 | Jones polynomial cost | $\lvert J_{\mathfrak{s}}\rvert = 1.176$ | $\lvert J_{\mathfrak{d}}\rvert = 0.960$ | Ordinary ($22\%$ lighter) |
-| Borromean volume | $V_B = 7.328$ | $V_B = 7.328$ | Tie |
 
 **Neutron star cores.**
-At finite baryon density $\rho$, the Fermi energy $E_F$ adds energy per baryon. When $E_F$ exceeds $\delta M_{\mathrm{Skein}} \approx 168$ Skein units, strange quarks become accessible. Scaling by the :refterm[proton]{#categorical-proton} mass gives:
+At finite baryon density $\rho$, the Fermi energy $E_F$ adds energy per baryon. When $E_F$ exceeds $\delta M_{\mathrm{Skein}}$, strange quarks become accessible. With the :refterm[proton]{#categorical-proton} mass for $M$ this is:
 
 $$
   E_F^{(\mathrm{threshold})}
    \approx 
-  \frac{168}{749} \times 938  \mathrm{MeV}
-   \approx  210  \mathrm{MeV}.
+  0.225 \times 938  \mathrm{MeV}
+   \approx  211  \mathrm{MeV}.
 $$
 
 This corresponds to $\rho_{\mathrm{hyp}} \approx 2\text{--}3\rho_0$. Above this density:
