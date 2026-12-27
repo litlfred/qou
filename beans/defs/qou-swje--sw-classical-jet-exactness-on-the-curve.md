@@ -30,3 +30,5 @@ Read at 67fb16075f: statement, proof, `classical_jet_exactness`, `Residue.lean`,
 4. "Its poles are at branch points or over z = ∞" uses that the colour cubic is monic in X; it is.
 
 Suggestion, not a condition: for "any plane curve" say that the branch points are the zeros of ∂F/∂X, so that singular points are included.
+
+2026-12-27: signed at 67fb16075f; both suggested sentences added. Opened as PR #21026 (owner card 21:40Z), head 7dd09300f97355dc07116b36a85d463542173c5d.

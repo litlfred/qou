@@ -29,3 +29,5 @@ Read at 67fb16075f: statement, proof, `connections_affine_space`, `MathlibExt.Un
 3. **The zero morphism: right.** The definition asks for the Leibniz rule into A ⊗ Ω¹(A) and nothing else, and 0 satisfies it. So under this definition a connection is the same thing as a derivation A → A ⊗ Ω¹(A), and the affine space is the module itself. The proof says this.
 
 Suggestion, not a condition: move that last fact into the text after the statement, since it says how much "unique up to translation by a derivation" means here.
+
+2026-12-27: signed at 67fb16075f; both suggested sentences added. Opened as PR #21026 (owner card 21:40Z), head 7dd09300f97355dc07116b36a85d463542173c5d.
