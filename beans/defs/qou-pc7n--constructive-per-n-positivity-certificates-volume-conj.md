@@ -98,3 +98,9 @@ Claimed by 'Build knot-theory Lean layer': lift beyond N = 3, and full positivit
 
 ## 2026-12-27 12:20Z uniform half claimed
 'Prove Bloch group and Borel regulator results' claims the uniform-in-N positivity. The small-N certificates stay with 'Build knot-theory Lean layer'.
+
+## 2026-12-27 — uniform-in-N half: looked at, no proof found, claim released (thread "Prove Bloch group and Borel regulator results", https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD)
+- Literature (two web searches, not exhaustive): nothing found that proves positivity or the volume conjecture for the closures of (s1 s2^-1)^m with m >= 4. arXiv 2611.26790 (alternating braids) compares two determinants only.
+- Numerics (mpmath, not a proof): <W(3,m)>_N > 0 at every Galois conjugate for N = 2..5 with m <= 9 and N = 6, 7 with m <= 7.
+- N = 2 is the square (L^{m/2} - L^{-m/2})^2 with L + 1/L = 3, but N = 3 carries the extra term -2m^2, so the values are not |det(1 - A^m)| in general and that square does not extend.
+- The dominance route needs bounds on the transfer spectrum uniform in N, which is as hard as the leading asymptotics (the volume conjecture) for 8_18. The Habiro route needs a closed form of c_k for all k; none is known here. Neither was attempted further.
