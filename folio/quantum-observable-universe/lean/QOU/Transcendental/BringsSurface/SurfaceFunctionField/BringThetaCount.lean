@@ -8,7 +8,7 @@ set_option autoImplicit false
 /-!
 # Bring's curve as a Riemann surface: `bring_theta_count`
 
--- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Corollary 5.7.
+-- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Corollary 5.7 and Theorem 5.9 (the totals).
 
 Archimedean step: T3 `bring_theta_count`
 -/
@@ -27,9 +27,8 @@ include hX
 
 /-- **The Riemann surface of Bring's curve has 120 odd and 136 even theta characteristics.** Let `X` be a Riemann surface of Bring's curve and
 `K` a canonical divisor. There are 120 + 136 divisors, no two of them equivalent, such that `2 D ~ K` exactly when `D` is equivalent to one of
-them. The space of the meromorphic functions `f` with `div f + D ≥ 0` has odd dimension for the first 120 and even dimension for the other 136.
-
-Cited result: s40879-023-00706-0#corollary:5.7 -/
+them. The space of the meromorphic functions `f` with `div f + D ≥ 0` has odd dimension for the first 120 and even dimension for the other 136. These are the totals of
+Corollary 5.7 and Theorem 5.9 of the source; the orbits are in `bring_theta_orbits`. -/
 theorem bring_theta_count {K : X.X →₀ ℤ} (hK : IsCanonical 4 K) : ∃ R : Fin 120 ⊕ Fin 136 → X.X →₀ ℤ,
     (∀ D : X.X →₀ ℤ, IsPrincipal ((2 : ℤ) • D - K) ↔ ∃ i, IsPrincipal (D - R i)) ∧ (∀ i j, IsPrincipal (R i - R j) → i = j) ∧
     (∀ i, Odd (Module.finrank ℂ (polesLE (R (.inl i))))) ∧ ∀ i, Even (Module.finrank ℂ (polesLE (R (.inr i)))) := by

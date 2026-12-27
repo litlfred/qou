@@ -9,7 +9,7 @@ set_option autoImplicit false
 /-!
 # Bring's curve as a Riemann surface: `bring_theta_orbits`
 
--- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Theorem 5.9.
+-- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, Corollary 5.7 and Theorem 5.9.
 
 Archimedean step: T3 `bring_theta_orbits`
 -/
@@ -35,6 +35,8 @@ canonical divisor. The group of biholomorphic maps has order 120. There are four
   is the index of the group of the maps `φ` with `φ (R i) ~ R i`.
 * If `D ~ φ (R i)` then the space of the meromorphic functions `f` with `div f + D ≥ 0` has dimension 0 for the first ten, and 1 for
   the last four. So the first ten orbits are the 136 even theta characteristics and the last four are the 120 odd ones.
+
+Cited result: s40879-023-00706-0#corollary:5.7
 
 Cited result: s40879-023-00706-0#theorem:5.9 -/
 theorem bring_theta_orbits {K : X.X →₀ ℤ} (hK : IsCanonical 4 K) : Nat.card (biholo X.X) = 120 ∧ ∃ R : Fin 14 → X.X →₀ ℤ,

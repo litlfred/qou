@@ -47,8 +47,10 @@ theorem IsBring.finrank_theta (hz : IsBring k z) {K D : curvePoints k E →₀ �
 fourteen orbits of the automorphism group. Ten of them have the sizes 1, 5, 5, 5, 10, 10, 10, 30, 30, 30, and there `dim L(D) = 0`. The other
 four have the sizes 20, 20, 20, 60, and there `dim L(D) = 1`.
 
-Cited result: s40879-023-00706-0#theorem:5.9 (part; missing: the statement for the Riemann surface, which is
-`RiemannSurfaceField.bring_theta_orbits`) -/
+Cited result: s40879-023-00706-0#corollary:5.7 (part; missing: the statement for the Riemann surface, which is
+`RiemannSurfaceField.bring_theta_orbits`)
+
+Cited result: s40879-023-00706-0#theorem:5.9 (part; missing: the same statement) -/
 theorem IsBring.theta_orbits (hz : IsBring k z) {K : curvePoints k E →₀ ℤ} (hc : IsCanonicalDivisor k 4 K) :
     ∃ r : Fin 14 → DivCl k E, (∀ x : DivCl k E, (2 : ℤ) • x = divCl K ↔ ∃ i, x ∈ orbit (E ≃ₐ[k] E) (r i)) ∧
       (∀ i j, r i ∈ orbit (E ≃ₐ[k] E) (r j) → i = j) ∧
@@ -122,10 +124,7 @@ theorem IsBring.theta_orbits (hz : IsBring k z) {K : curvePoints k E →₀ ℤ}
       exact (hψ i (not_lt.1 hi)).smul σ
 
 /-- **The number of theta characteristics of Bring's curve.** There are 120 classes `x = [D]` with `2 x = [K]` and `dim L(D)` odd, and 136 with
-`dim L(D)` even.
-
-Cited result: s40879-023-00706-0#corollary:5.7 (part; missing: the statement for the Riemann surface, which is
-`RiemannSurfaceField.bring_theta_count`) -/
+`dim L(D)` even. These are the totals of Corollary 5.7 and Theorem 5.9 of the source. -/
 theorem IsBring.theta_count (hz : IsBring k z) {K : curvePoints k E →₀ ℤ} (hc : IsCanonicalDivisor k 4 K) :
     {x : DivCl k E | (2 : ℤ) • x = divCl K ∧ ∃ D, divCl D = x ∧ Odd (Module.finrank k (riemannSpace D))}.ncard = 120 ∧
       {x : DivCl k E | (2 : ℤ) • x = divCl K ∧ ∃ D, divCl D = x ∧ Even (Module.finrank k (riemannSpace D))}.ncard = 136 := by
