@@ -49,3 +49,7 @@ Read at fca37518f8: the page, its proof, both Lean modules with the definitions 
 Advice, not conditions:
 - Item 1 of the proof says that two of the four crossings "are the inverse of the monodromy". One reason would help: a crossing of X with Y*, pulled around the evaluation of Y, is the inverse crossing of X with Y.
 - Item 3 could say that ψ and θ_V commute, by naturality.
+
+## 2026-12-27T16:45Z: the condition is met
+
+Head bb26c63c5b8d95496d5a96815d405396202b0e2a. `lean.ref` now names `T0CharacterTwist.pivotal_structures_are_twists`, which states all five items. Both suggestions for the proof text are in.
