@@ -8,8 +8,8 @@ import MathlibExt.ThreeSymmetricRicci
 `P x y = -P y x`. The base is a commutative ring in which `2` and `3` are invertible.
 
 The dimension enters through an adapted basis (`IsAdapted`): a unitary basis `e₀, e₁, e₂, J e₀,
-J e₁, J e₂` with `P e₀ e₁ = μ e₂` and the cyclic permutations. Here `μ` is not a zero divisor, so the
-structure is not Kähler.
+J e₁, J e₂` with `P e₀ e₁ = μ e₂` and the cyclic permutations. Here `μ` is not a zero divisor, so
+the structure is not Kähler.
 
 * `cross_cross`: the formula for `P x (P y z)`.
 * `unitary_action`: a skew map that commutes with `J` acts on `P` by its complex trace.
@@ -217,22 +217,22 @@ theorem unitary_action {A : Module.End R M} (hA : ∀ x y, g (A x) y = -g x (A y
   have a00 : ∀ i, 2 * a i i = 0 := fun i => by linear_combination haa i i
   have E01 : E (b (Sum.inl 0)) (b (Sum.inl 1)) = 0 := by
     rw [hE, h.p01, ht, map_smul, hAe 0, hAe 1, hAe 2]
-    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply, hl, hPJ,
-      h.p01, q21, q02, hPself]
+    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply,
+      hl, hPJ, h.p01, q21, q02, hPself]
     rw [haa 2 0, haa 2 1, hdd 2 0, hdd 2 1]
     calc _ = (μ * (2 * a 2 2) - μ * (2 * a 0 0) - μ * (2 * a 1 1)) • b (Sum.inl 2) := by module
       _ = 0 := by rw [a00, a00, a00]; module
   have E12 : E (b (Sum.inl 1)) (b (Sum.inl 2)) = 0 := by
     rw [hE, h.p12, ht, map_smul, hAe 0, hAe 1, hAe 2]
-    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply, hl, hPJ,
-      h.p12, q02, q10, hPself]
+    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply,
+      hl, hPJ, h.p12, q02, q10, hPself]
     rw [haa 0 1, haa 0 2, hdd 0 1, hdd 0 2]
     calc _ = (μ * (2 * a 0 0) - μ * (2 * a 1 1) - μ * (2 * a 2 2)) • b (Sum.inl 0) := by module
       _ = 0 := by rw [a00, a00, a00]; module
   have E20 : E (b (Sum.inl 2)) (b (Sum.inl 0)) = 0 := by
     rw [hE, h.p20, ht, map_smul, hAe 0, hAe 1, hAe 2]
-    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply, hl, hPJ,
-      h.p20, q10, q21, hPself]
+    simp only [map_add, map_smul, map_neg, map_zero, LinearMap.add_apply, LinearMap.smul_apply,
+      hl, hPJ, h.p20, q10, q21, hPself]
     rw [haa 1 2, haa 1 0, hdd 1 2, hdd 1 0]
     calc _ = (μ * (2 * a 1 1) - μ * (2 * a 2 2) - μ * (2 * a 0 0)) • b (Sum.inl 1) := by module
       _ = 0 := by rw [a00, a00, a00]; module
@@ -240,7 +240,8 @@ theorem unitary_action {A : Module.End R M} (hA : ∀ x y, g (A x) y = -g x (A y
     intro i j
     fin_cases i <;> fin_cases j
     exacts [Eself _, E01, by rw [Eswap]; exact neg_eq_zero.2 E20,
-      by rw [Eswap]; exact neg_eq_zero.2 E01, Eself _, E12, E20, by rw [Eswap]; exact neg_eq_zero.2 E12, Eself _]
+      by rw [Eswap]; exact neg_eq_zero.2 E01, Eself _, E12, E20,
+      by rw [Eswap]; exact neg_eq_zero.2 E12, Eself _]
   have Eb : ∀ s t, E (b s) (b t) = 0 := by
     intro s t
     rcases s with s | s <;> rcases t with t | t <;>
