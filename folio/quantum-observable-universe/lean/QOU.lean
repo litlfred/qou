@@ -2613,6 +2613,8 @@ import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.FiveTwoLevelSevenBridge
 import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
+import QOU.Core.FiveTwoShapeCubicRoots
+import QOU.Core.FiveTwoShapeRoot
 import QOU.Core.FiveTwoSaddleSumRule
 import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Core.FlatSunsetConnectedPeriod
@@ -8928,8 +8930,12 @@ import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.AllPairsAdd
 import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.SymmetryCurvaturePos
 import QOU.Transcendental.MassTheory.UniversalityVolumeBlind
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
-import QOU.Transcendental.MassTheory.VolumeTranscendental
-import QOU.Transcendental.MassTheory.VolumeTranscendental.VolTranscendentalImpIrrational
+import QOU.Transcendental.MassTheory.VolumeTriple.ExistsShapeRoot
+import QOU.Transcendental.MassTheory.VolumeTriple.Iff
+import QOU.Transcendental.MassTheory.VolumeTriple.Irrational
+import QOU.Transcendental.MassTheory.VolumeTriple.LinIndep
+import QOU.Transcendental.MassTheory.VolumeTriple.Transcendental
+import QOU.Transcendental.MassTheory.VolumeTriple.VolFiveTwoBlochEq
 import QOU.Transcendental.MassTheory.WStdSuperExponentialReal
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.BallBound
