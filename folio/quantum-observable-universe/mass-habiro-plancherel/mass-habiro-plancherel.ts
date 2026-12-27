@@ -256,6 +256,8 @@ export default chapter({
         "qbeta-bar-even-kernel-magnitude-gates-intro",
         "q-beta-bar-even-kernel-invariant",
         "q-beta-bar-even-kernel-invariant-proof",
+        "bar-even-ladder-variable",
+        "bar-even-ladder-variable-proof",
         "order-of-magnitude-screen",
         "order-of-magnitude-screen-proof",
         "infinite-ladder-screen",
