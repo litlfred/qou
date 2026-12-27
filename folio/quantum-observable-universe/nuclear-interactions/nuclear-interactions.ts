@@ -33,6 +33,8 @@ export default chapter({
         "inductive-gb-reduction",
         "inductive-gb-reduction-proof",
         "inductive-gb-reduction-separation",
+        "separated-support-count",
+        "separated-support-count-proof",
         "nucleon-ordering-factorization",
         "nucleon-ordering-factorization-proof",
         "nucleon-ordering-factorization-channels",
