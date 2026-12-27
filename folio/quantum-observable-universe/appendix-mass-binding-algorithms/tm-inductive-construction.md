@@ -1,4 +1,4 @@
-Given a :refterm[nucleus]{#stable-nucleus} with $A$ nucleons and :refterm[transfer matrix]{#transfer-matrix-operator} chains $\{M_i\}_{i=0}^{A-2}$, this describes how adding one nucleon produces the $A+1$ nucleus. This inductive step is the engine behind every Skein polynomial computation. 
+Given a :refterm[nucleus]{#stable-nucleus} with $A$ nucleons and :refterm[transfer matrix]{#transfer-matrix-operator} chains $\{M_i\}_{i=0}^{A-2}$, this section describes how adding one nucleon produces the $A+1$ nucleus. Every Skein polynomial computation in this appendix is built from this step.
 
 **The inductive step: $A \to A+1$**
 
