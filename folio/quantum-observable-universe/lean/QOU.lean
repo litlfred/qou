@@ -3593,6 +3593,7 @@ import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.NuQWhichHalf
+import QOU.FluidDynamics.PlaneFieldCalculus
 import QOU.FluidDynamics.PolynomialQuantumStress
 import QOU.FluidDynamics.QIntSquareBounds
 import QOU.FluidDynamics.QuantumPressureStability
