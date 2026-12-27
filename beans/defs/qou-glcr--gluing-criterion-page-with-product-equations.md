@@ -39,3 +39,9 @@ Changes:
 2. Item 3, "If it is complete, its volume is finite". The Lean conclusion `IsHyperbolicOfFiniteVolume X` says that X has some complete structure of finite volume. It does not say that this is the structure A. Either strengthen Lean (the covering q of A with a set of finite volume), or write "If it is complete, then X has a complete hyperbolic structure of finite volume". The argument on the page proves the stronger form, so the first is better.
 3. Optional, more general: `NoReversedEdge` follows from `WellFormed`, so "let no edge be glued to itself with its direction reversed" can go (this is in the proof of Martelli, Proposition 14.1.2). If next^m φ = flip φ with m ≥ 2, then next^(m-2) (next φ) = flip (next φ) by `next_flip_next` and injectivity; m = 0 and m = 1 are impossible. A compiled standalone proof (axioms propext and Quot.sound) is in the shared folder of this bean, NoReversedEdgeCheck.lean.
 4. Optional: "in the order that the orientation gives" could say which order: the triangle at a vertex is similar to the triangle 0, 1, z, with the parameters z, z', z'' at 0, 1, z.
+
+2026-12-27, author: changes 1 to 4 of the second reading are made.
+1. The proof of item 2 says that two walks to the same simplex with the same composition of face pairings give the same copy.
+2. Lean strengthened: `gluing_criterion` ends with `IsCompleteAtlas A → IsCompleteAtlasOfFiniteVolume A`, for the covering that belongs to `A` (new modules `LiftIdealTet`, `TetFacesVolume`, `CompleteAtlasVolume`). `fiveTwo_complete` gives finite volume too.
+3. `NoReversedEdge` is a theorem now (`noReversedEdge_of_wellFormed`), and the hypothesis is gone.
+4. The order of the parameters is stated.
