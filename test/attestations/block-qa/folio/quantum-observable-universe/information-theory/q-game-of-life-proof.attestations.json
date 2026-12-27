@@ -698,6 +698,20 @@
         },
         "reviewed_tree": "008eaf76b74e900b6bcfd71e7d46cbe933f47677",
         "evidence": "Only the citation sentence on the ordinary Toffoli gate changed: it now links the proved proposition toffoli-circuits-reversible-functions (reversible_toffoli). The rest is as before: qGameOfLife_reversible_and_well_defined proves invertibility and the well-definedness condition."
+      },
+      {
+        "field_hash": {
+          "md": "61817a24fcf5",
+          "ts": "65cbb96bdd41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
+        "evidence": "Only the citation sentence on the ordinary Toffoli gate changed; it links the proved proposition toffoli-circuits-reversible-functions (reversible_toffoli, two constant wires). The rest as before: qGameOfLife_reversible_and_well_defined."
       }
     ]
   }
