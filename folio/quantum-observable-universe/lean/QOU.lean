@@ -1511,6 +1511,7 @@ import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
 import MathlibExt.Mean
 import MathlibExt.MeasurableProducts
+import MathlibExt.MeridianCount
 import MathlibExt.MilnorMooreFree
 import MathlibExt.MirrorComplex
 import MathlibExt.MisraMiwa.BasicSerre
@@ -4118,6 +4119,7 @@ import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
 import QOU.MassTheory.NucleonAetherLink
+import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonOrderingSymmetry
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.OcneanuCoherentTower
