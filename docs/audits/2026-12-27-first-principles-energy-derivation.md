@@ -591,14 +591,31 @@ This needs no light strand. What remains is one geometric number, the length l o
 
 **How far to trust it:**
 
-- g_p/D is 0.41, so second order is a rough guide. The next order has not been computed.
+- g_p/D is 0.41, so second order is a rough guide. §5.24 solves the same model without this approximation.
 - If the loop took one tick instead of two, g_p would double, u would be M/6.7, and the threshold would be M·l = 5.5. The second-order formula is then not reliable (g_p/D = 0.82).
 - The formula uses the emission rule of §5.5, only the quark next to the pair's strand. If all quarks emit alike, the pull is exactly zero.
 - The problem noted in §5.5 remains: the nucleons turn into octets at no crossing cost.
 - The pull is the same for the deuteron and for two neutrons, so it does not say why only one of them is bound.
 - The motion relation for a nucleon is the assumption of §5.22, now needed only for the nucleon and not for a single strand.
 
-**Missing:** l against 1/M, the next order in g_p/D, a cost for octets, and the difference between spin 0 and spin 1.
+**Missing:** l against 1/M, a cost for octets, and the difference between spin 0 and spin 1.
+
+### 5.24 The same pull without the second-order approximation
+
+The emission model of §5.23 can be solved numerically to all orders. One emitting quark per nucleon is coupled to eight kinds of octet pairs, each pair costs D, and at most n pairs are allowed on a corner (`pair_all_orders.py`; colour exact at q = 1).
+
+| g_p/D | second order, u/D | at most 1 pair | at most 2 | at most 3 | at most 5 |
+|---|---|---|---|---|---|
+| 0.20 | 0.027 | 0.018 | 0.026 | 0.026 | 0.026 |
+| **0.41** | 0.112 | 0.023 | 0.088 | 0.100 | 0.101 |
+| 0.82 | 0.448 | -0.063 | 0.178 | 0.296 | 0.346 |
+
+- **If a corner may hold several pairs, the estimate of §5.23 holds to about 10 percent.** At g_p/D = 0.41 the pull is 0.20 ε, or M/30, and two nucleons bind on the face-centred lattice when M·l is above 11.5.
+- **If a corner may hold only one pair, the pull is about five times weaker,** M/130, and the threshold is M·l above 24. The two nucleons then compete for the one pair.
+- For g_p/D = 0.82 (the loop taking one tick) the result has not settled at five pairs, and with one pair the pull turns into a push.
+- Each nucleon also lowers its own energy by 0.40 ε through its own pairs. That would change M = 6ε by about 7 percent; it is not included.
+
+So how many pairs a corner may hold matters more than the higher orders. The q-ILP picks words with any number of crossings, so it sets no limit of one. That favours the first case but does not prove it. Treating several pairs as independent of each other is an assumption of the model.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
