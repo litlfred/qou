@@ -2633,7 +2633,7 @@ theorem fundamental_adjoint_monodromy_nontrivial {R : Type w} [CommRing R] (u : 
 /-- The crossing of the fundamental object, as a linear map on `R² ⊗ R²`. -/
 noncomputable def crossVf (u : Rˣ) :
     (Fin 2 → R) ⊗[R] (Fin 2 → R) →ₗ[R] (Fin 2 → R) ⊗[R] (Fin 2 → R) :=
-  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom
+  (β_ (objVf (R := R) u) (objVf u)).hom.hom.hom.hom
 
 theorem crossVf_eb (u : Rˣ) (i j : Fin 2) :
     crossVf u (eb i ⊗ₜ[R] eb j) =
@@ -2654,7 +2654,7 @@ theorem braiding_objVf_sq_ne (u : Rˣ) (h4 : (u : R) ^ 4 ≠ 1) (a b : R) :
       a • (β_ (objVf u) (objVf u)).hom + b • 𝟙 (objVf u ⊗ objVf u) := by
   intro h
   have hL : ∀ t, crossVf u (crossVf u t) = a • crossVf u t + b • t := fun t =>
-    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom t) h
+    congrArg (fun φ : (objVf (R := R) u ⊗ objVf u) ⟶ (objVf u ⊗ objVf u) => φ.hom.hom.hom t) h
   have w00 : lorentzForm (wtV 0) (wtV 0) = 1 := rfl
   have w01 : lorentzForm (wtV 0) (wtV 1) = -1 := rfl
   have w10 : lorentzForm (wtV 1) (wtV 0) = -1 := rfl
@@ -2679,7 +2679,7 @@ theorem braiding_objA_involutive (u : Rˣ) :
     (β_ (objA (R := R) u) (objA u)).hom ≫ (β_ (objA u) (objA u)).hom = 𝟙 (objA u ⊗ objA u) := by
   apply CartanCat.Hom.ext
   rw [CartanCat.comp_hom, CartanCat.braiding_hom_hom, braidRaw_objA_eq_comm]
-  apply ModuleCat.hom_ext
+  apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   refine LinearMap.ext fun t => ?_
   exact (TensorProduct.comm R (F4 R) (F4 R)).symm_apply_apply t
 
