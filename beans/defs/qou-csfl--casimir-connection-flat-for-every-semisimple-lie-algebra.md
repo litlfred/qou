@@ -52,3 +52,7 @@ All seven files of `reading/v2/` were compiled by the reader: `CartanCriterion` 
 - One sentence stays without Lean proof: that on a simple Lie algebra every invariant form is a multiple of the Killing form. The theorem does not need it, because the source's normalisation of the form only changes `h`. It is a remark in the docstring.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20291.
+
+## Conflict with main, 2026-12-27
+
+Main now has Cartan's criterion over a field (bean qou-atsd-t4b). The branch uses it; `MathlibExt/CartanCriterionDomain.lean` (113 lines) extends it to domains of characteristic zero and replaces the 280-line proof here. The statements of the cited theorem and of the two criteria over a domain are unchanged; the field exception for `CartanCriterion.lean` is no longer needed by this branch. Merge commit ac454bdc1d on the PR branch, PR 20291.

@@ -67,3 +67,5 @@ To finish 2.5: a simple closed normal curve that is not a boundary has total tur
 Compiled here with `-DautoImplicit=false`: all files that changed since 083ea63db6. 259 theorems of the `Angled` files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
 
 2026-12-27: head 81003e8ea2cf8224c715043db3c2faa29baf4dea. After the signature at 865a9f3049 only proofs changed: `linear_eq_zero` and `exists_lattice_basis` use the real and imaginary part in place of a linear map. Waits for the owner's card; issue 20138.
+
+PR 20313 opened 2026-12-27 after the owner's approval on the card; head 81003e8ea2, label `ready-to-merge`.
