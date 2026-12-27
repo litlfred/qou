@@ -5,9 +5,10 @@ export default proposition({
   title: "A Hecke self-braiding gives the relations of $H_3(q)$, with $q$ in a quadratic extension of the vacuum ring",
   lean: { ref: "qou:QOU.StandardModel.HeckeRelationsFromBraiding.heckeH3Rel_of_braiding" },
   uses: ["cor:vacuum-ring", "ex:universal-temperley-lieb-vacuum-ring", "def:aether-parameter"],
-  cites: ["kassel2008", "turaev1994"],
+  cites: ["kassel2008"],
   tags: ["hecke-algebra", "braided-monoidal", "vacuum-ring", "photon"],
   authorNotes: [
+    { kind: "note", date: "2026-12-27", body: "The Temperley–Lieb image of H_3 for the fundamental representation links to prop:tilting-modules-tensor-powers, item 4, instead of citing Turaev 1994." },
     {
       kind: "status",
       date: "2026-12-14",

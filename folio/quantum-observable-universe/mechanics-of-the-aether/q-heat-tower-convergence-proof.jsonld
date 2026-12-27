@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-heat-tower-convergence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-heat-tower-convergence",
+  "kind": "proof",
+  "title": "Proof that the $q$-heat series converges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-heat-tower-convergence"
+  ],
+  "text": "q-heat-tower-convergence-proof.md",
+  "provenance": "authored"
+}

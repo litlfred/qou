@@ -2337,7 +2337,9 @@ import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
 import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
 import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.BraidsAndKnots.StellarTetrahedron
+import QOU.BraidsAndKnots.StrandDeletion
 import QOU.BraidsAndKnots.StrangeStrandOctet
+import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
@@ -4757,6 +4759,7 @@ import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HvhEffectiveMassQuadratic
 import QOU.Nuclear.HydrogenCaptureFactor
 import QOU.Nuclear.HydrogenFlavourSplit
+import QOU.Nuclear.JointAlphaBetaSynergy
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
 import QOU.Nuclear.ImQCannotSupplyEllipticGenerator
 import QOU.Nuclear.ImQDecayLinearResponse
@@ -5211,6 +5214,7 @@ import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Observations.TransseriesDerivation
 import QOU.Observations.VacuumRingSqrtQCriterion
 import QOU.Observations.VolumeOrderRule
+import QOU.Observations.WordBraidMatrix
 import QOU.Observations.benzene_threading_emergence
 import QOU.Observations.centered_hecke_variance_positive
 import QOU.Observations.ch4_lp_dual_binding
@@ -5330,6 +5334,7 @@ import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
+import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
@@ -7366,6 +7371,7 @@ import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
 import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
+import QOU.Transcendental.Core.HeckeTowerHeat.ExistsUnique
 import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
 import QOU.Transcendental.Core.HeckeTowerHeat.Solution
 import QOU.Transcendental.Core.HeckeTowerHeat.TailBound
@@ -14583,6 +14589,7 @@ import QOU.Transcendental.SimplexGluing.AttachTetrahedron
 import QOU.Transcendental.SimplexGluing.BallMap
 import QOU.Transcendental.SimplexGluing.BandMap
 import QOU.Transcendental.SimplexGluing.BridgeSphere
+import QOU.Transcendental.SimplexGluing.CapOrientation
 import QOU.Transcendental.SimplexGluing.ChainDrawing
 import QOU.Transcendental.SimplexGluing.ChartIsotopy
 import QOU.Transcendental.SimplexGluing.ClosedPieces
