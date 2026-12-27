@@ -15,7 +15,8 @@
   "title": "Two coloured strands split into exactly two simple parts",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts",
-    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing",
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
   ],
   "tags": [
     "quantum-group",
