@@ -125,7 +125,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 /-- `kop` is Mathlib's algebra equivalence from kernels to operators. -/
 theorem kop_eq_symm (M : n → n → R) : kop M = LinearMap.toMatrixAlgEquiv'.symm M :=
@@ -134,7 +134,7 @@ theorem kop_eq_symm (M : n → n → R) : kop M = LinearMap.toMatrixAlgEquiv'.sy
     conv_lhs => rw [← LinearMap.toMatrixAlgEquiv'.apply_symm_apply M]
     have hs : (fun k => if k = j then (1 : R) else 0) = Pi.single j 1 := by
       funext k; simp [Pi.single_apply]
-    rw [LinearMap.toMatrixAlgEquiv'_apply, ent, hs]
+    rw [LinearMap.toMatrixAlgEquiv'_apply, ent]
 
 end Kernel
 
