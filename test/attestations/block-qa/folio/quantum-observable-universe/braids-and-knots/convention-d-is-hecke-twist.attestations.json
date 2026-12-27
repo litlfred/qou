@@ -88,6 +88,22 @@
         },
         "result": "pass",
         "evidence": "PASS. One change since the pass at 0d45f71577: the models meant are now those with a cup and a cap 'whose braiding is a multiple of c_q', which is the hypothesis of thm:vacuum-ring-sqrt-q. Everything else, the Lean included, is unchanged; the Lean was compiled at 0d45f71577 (axioms: propext, Quot.sound)."
+      },
+      {
+        "field_hash": {
+          "md": "2870ac5cb0fd",
+          "ts": "0ee3975c422b",
+          "lean": "a04fe0dd46f1",
+          "lean_statement": "e7c292a3bfb6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9faaebf42f7c69c19d61edc72092895636d54892",
+        "evidence": "Compared statement, proof and Lean (T0PivotalTwist, T0CharacterTwist) item by item; both files compile, standard axioms."
       }
     ],
     "proof-substantive": [
