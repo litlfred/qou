@@ -30,7 +30,7 @@ This is a **sensitivity** question. It does not choose between the two gaps, and
 
 ## Method (fixed now)
 
-- New env value `DN2M_GAP=surface` in `dn2m_stage19_c1bp_qbeta_probe.py`, prep phase only. It changes the per-(M, A)
+- New env value `DN2M_GAP=surface` in `dn2m_stage20_ln_fixed_point_probe.py` (the producer of the baseline witness; the same `pk_db` line as stage 19), prep phase only. It changes the per-(M, A)
   LN gap `pk_db` (the one at the `pair_list` comprehension) from 3w_tet/√A to r_mac/M^{1/3} with B_s = 1, still
   divided by the same ħω = hw_bm_pref·A^{−1/3}. r_mac = 4.80 MeV is a labelled literature input.
 - B_s = 1 (spherical) is a stated simplification. The tables hold one gap per (M, A) for all deformation grid points,

@@ -1200,8 +1200,14 @@ def main() -> int:
             for me in ((mv,) if mv % 2 == 0 else (mv - 1, mv + 1)):
                 pair_keys.add((me, zi + ni))
     pair_list = sorted(pair_keys)
+    # Stage 26 (PREREGISTRATION_dn2m_stage26_surface_gap.md): DN2M_GAP=surface replaces the LN gap 3 w_tet/sqrt(A) by
+    # Moller-Nix's r_mac/M^(1/3) (B_s = 1), r_mac = 4.80 MeV a LABELLED MEASURED INPUT (fitted to odd-even mass
+    # differences, Nucl. Phys. A536 (1992) 20); exploratory sensitivity arm only, never a derived gap.
+    gap_surface = os.environ.get("DN2M_GAP", "") == "surface"
+    r_mac_mev = mp.mpf("4.80")
     pk_db = [
-        float(mp.nstr(((three * w_tet) / mp.sqrt(mp.mpf(a_))) / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
+        float(mp.nstr(((r_mac_mev / mp.cbrt(mp.mpf(_m))) if gap_surface else ((three * w_tet) / mp.sqrt(mp.mpf(a_))))
+                      / (hw_bm_pref * (mp.mpf(a_) ** (-one / three))), 20))
         for _m, a_ in pair_list
     ]
     d_thomas = (q0 - one) / (four * q0 * q0)
