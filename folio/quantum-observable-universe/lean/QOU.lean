@@ -4203,6 +4203,7 @@ import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
+import QOU.MassTheory.ProtonConstantPerUnit
 import QOU.MassTheory.ProtonStrandRigidity
 import QOU.MassTheory.ProtonThreeColours
 import QOU.MassTheory.ProtonTraceNoGo

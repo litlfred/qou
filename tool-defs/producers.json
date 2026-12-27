@@ -1252,26 +1252,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/h2-integer-lp.py",
-      "witnesses": [
-        "computations/h2-integer-lp.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts"
-      ],
-      "scriptExists": true
-    },
-    {
-      "script": "computations/h2-molecular-binding.py",
-      "witnesses": [
-        "computations/h2-molecular-binding.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/h2o_angle_q2_symmetric_block.py",
       "witnesses": [
         "computations/h2o-angle-q2-symmetric-block.witness.json"
@@ -1815,7 +1795,6 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/molecular-construction/benzene-bond-equalization.ts",
-        "folio/quantum-observable-universe/molecular-construction/benzene-threading-emergence.ts",
         "folio/quantum-observable-universe/molecular-construction/benzene-threading-selection.ts",
         "folio/quantum-observable-universe/molecular-construction/co2-linear-geometry-and-d0.ts",
         "folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts",
@@ -3494,16 +3473,6 @@
         "folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts"
       ],
       "scriptExists": true
-    },
-    {
-      "script": "computations/q_beta_predicted.py",
-      "witnesses": [
-        "computations/q-beta-predicted.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
-      ],
-      "scriptExists": false
     },
     {
       "script": "computations/q_pinning_50_digit.py",
