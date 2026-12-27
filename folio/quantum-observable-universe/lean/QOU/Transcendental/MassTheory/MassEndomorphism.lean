@@ -2,6 +2,7 @@ import QOU.MassTheory.DeltaMaxUniformBound
 import QOU.MassTheory.MassLeftMulEndomorphism
 import QOU.Transcendental.MassTheory.PhiQConvergence
 import QOU.MassTheory.ZHabiroCauchy
+
 /-!
 # QOU.MassEndomorphism — Mass-endomorphism tower aggregator
 
@@ -20,6 +21,7 @@ Aggregator for the mass-endomorphism tower modules:
   inverse-limit thread (all sorry-free; the brane-tower-specific
   increment input + the completion-ring packaging remain open — see
   the module header).
+
 The pre-Arch tier of the mass-endomorphism tower lives in
 co-located stubs at
 `braids-and-knots/mass-endomorphism-tower.lean` (`Pre` and `Arch`
