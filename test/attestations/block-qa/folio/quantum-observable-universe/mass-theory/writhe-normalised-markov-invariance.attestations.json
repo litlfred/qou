@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-18T16:46:09.115Z",
         "reviewed_sha": "d0c7581be9feb242ccf044616fb37b6c4ab4c010",
         "evidence": "R10 on d0c7581be9: only change since the 2026-12-15 pass (agent:independent-review-y2nen6) is the link conj: -> prop:transfer-matrix-level-independence (.md:21), which now resolves to the restored proposition. Re-checked: writhe-normalised-markov-invariance.lean compiled against a private overlay (MassEndomorphism.MarkovTraceRecursiveReducer, MarkovTraceHeckeFunctional rebuilt from branch sources); normTr_conj, normTr_stab_pos, normTr_stab_neg axioms propext, Classical.choice, Quot.sound; hypotheses ab=z, b^-1 a=z-h as in the .md."
+      },
+      {
+        "field_hash": {
+          "md": "1ded8635e56f",
+          "ts": "5b9a8ee41adf",
+          "lean": "271a0461b9cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b178cf43c2f2c2bc8fb13bcb85187ccc8497ef18",
+        "severity": "info",
+        "evidence": "The three moves of the statement and of the proof are normTr_conj, normTr_stab_pos and normTr_stab_neg, with ab = z and b^-1 a = z - h as hypotheses and tr(X sigma_m^-1) = (z - h) tr X as towerTr_mul_twGenInv, over any commutative ring. The last step uses Markov's theorem, which is prop:markov-theorem, proved as markovTheorem_linkTypes; this block's Lean file does not restate it. Changed since the last pass: the citation of Markov's theorem became a link.",
+        "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
       }
     ]
   }
