@@ -61,7 +61,7 @@ theorem PoleBound.exists_holomorphic [CompleteSpace E] {q c : ℂ} {d : ℤ}
           mul_one] at this
         exact this
       rw [h1]
-      refine le_trans (le_of_eq ?_) (add_le_add_left (hf.order n) _)
+      refine le_trans (le_of_eq ?_) (add_le_add le_rfl (hf.order n))
       rw [← WithTop.coe_add, add_neg_cancel]; rfl
   refine ⟨toMeromorphicNFOn g {0}ᶜ, fun z hz =>
     (han z hz).differentiableAt.differentiableWithinAt, fun z hz ho => ?_⟩

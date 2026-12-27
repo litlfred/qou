@@ -24,7 +24,7 @@ noncomputable section
 
 /-- **The entries are smooth.** -/
 theorem contDiffAt_pointFrame {n : WithTop ℕ∞} {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) (i j : Fin 2) : ContDiffAt ℝ n (fun q => pointFrame q i j) p := by
-  have h2 : ∀ k, ContDiffAt ℝ n (fun q : Fin 3 → ℝ => q k) p := fun k => (contDiff_apply ℝ ℝ k).contDiffAt
+  have h2 : ∀ k, ContDiffAt ℝ n (fun q : Fin 3 → ℝ => q k) p := fun k => by fun_prop
   have hl : ContDiffAt ℝ n (fun q : Fin 3 → ℝ => Real.log (q 2) / 2) p := ((h2 2).log (show (0 : ℝ) < p 2 from hp).ne').div_const 2
   have ho : ∀ {f : (Fin 3 → ℝ) → ℝ}, ContDiffAt ℝ n f p → ContDiffAt ℝ n (fun q => (f q : ℂ)) p := fun hf =>
     Complex.ofRealCLM.contDiff.contDiffAt.comp p hf
