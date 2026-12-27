@@ -128,6 +128,7 @@ import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
@@ -2373,7 +2374,6 @@ import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
 import QOU.BraidsAndKnots.ew_interface_knot
-import QOU.BraidsAndKnots.geom_universality
 import QOU.BraidsAndKnots.joint_tower_sdp_confinement
 import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
