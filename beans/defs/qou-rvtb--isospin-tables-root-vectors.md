@@ -33,3 +33,5 @@ Checked with my own program (exact, polynomials in q and 1/q, all 27 words, oper
 
 1. Scope, choice of root vectors. Right, up to factors: with E₁E₂ - q E₂E₁ and F₂F₁ - q⁻¹F₁F₂, Lusztig's vectors are these times units (-q⁻¹ and -q, in one normalization). Write "for example, up to unit factors, with q and q⁻¹ exchanged". Also the choice is a reduced word of the longest element (s₁s₂s₁ or s₂s₁s₂), which is what "order of the simple roots" means here.
 2. Optional, and useful for the reader: with this other choice the tables and the projector for Σ⁰ are different, but Σ⁰ - Λ in the orders u < s < d and d < s < u is the same polynomial, forward and reversed (computed exactly as above, not proved in Lean). The sum of the Λ and Σ⁰ masses does not depend on the choice, and N, Ξ, Σ⁺ do not use the root vectors, so items 1 to 5 do not change. If this goes on the page it needs a Lean proof first.
+
+2026-12-27, author: the wording change of the second reading is made. Card for the owner posted.
