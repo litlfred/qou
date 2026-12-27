@@ -26,11 +26,12 @@
     "kind": "script",
     "title": "Bring covers figure",
     "path": "computations/figures/bring_covers/bring_covers.py",
-    "commit": "c680ae1eb8bfba43f55034926ec86080f48f7b5d",
+    "commit": "56a3bcc01051be31589ea1ef6b868ca17e8f74e3",
     "uncommittedChanges": [],
     "files": {
-      "computations/figures/bring_covers/bring_covers.py": "3561670b210391740ee18731e6ddeb6443d864a0a0fe7b222af228355026cbfd",
-      "computations/figures/bring_covers/cover_to_sphere.py": "7e7cd9cfadde472214e521c436ae039fe7c6a2cdaaf1b38aca88c86cfb779522",
+      "computations/figures/bring_covers/bring_covers.py": "44c139394d37d7ec22aa6d05e3b554f04a76b1a9d837d8f711b4e2a105b4561b",
+      "computations/figures/bring_covers/cover_to_sphere.py": "857ba312cd4e60815b8b29e58db28b51d63c959fc3d22d25e09df4e6905f0f71",
+      "computations/figures/bring_covers/exact.py": "af7f3363ad75e8a5bdbcc04afcbc3b14f671b7c005ecdcbd5a2aa2c14d7b4004",
       "computations/figures/qou_figure_style.py": "e600222f9e3cff2640375a46802e5723777a193e46c29c698a3c4a523eaedc31"
     },
     "engine": "python3 + matplotlib"
@@ -53,13 +54,13 @@
     "path": "figures/bring-round-one-corner.svg",
     "pdf": "figures/bring-round-one-corner.pdf",
     "mime": "image/svg+xml",
-    "sha256": "67c25ed059a8fa4f32b6dc52ec80334afd43e40a763532609b891706aae0a3ea"
+    "sha256": "821d3841d37ea9d61acd18f6f7b4cd16c81dce824b146e97425be927f73b1826"
   },
   "witness": {
     "round the first kind": "bcdeabcdea",
     "round the second kind": "bcdea"
   },
-  "generatedAt": "2026-12-27T11:20:06Z",
+  "generatedAt": "2026-12-27T11:34:14Z",
   "generatedBy": "computations/figures/bring_covers/bring_covers.py --provenance",
-  "generatedWith": "Generated with: Bring covers figure, triangles_first_kind = 10, triangles_second_kind = 5; computations/figures/bring_covers/bring_covers.py at c680ae1 (python3 + matplotlib); no random seed; output sha256 67c25ed059a8; 2026-12-27."
+  "generatedWith": "Generated with: Bring covers figure, triangles_first_kind = 10, triangles_second_kind = 5; computations/figures/bring_covers/bring_covers.py at 56a3bcc (python3 + matplotlib); no random seed; output sha256 821d3841d37e; 2026-12-27."
 }

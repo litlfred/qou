@@ -26,11 +26,12 @@
     "kind": "script",
     "title": "Bring covers figure",
     "path": "computations/figures/bring_covers/bring_covers.py",
-    "commit": "c680ae1eb8bfba43f55034926ec86080f48f7b5d",
+    "commit": "56a3bcc01051be31589ea1ef6b868ca17e8f74e3",
     "uncommittedChanges": [],
     "files": {
-      "computations/figures/bring_covers/bring_covers.py": "3561670b210391740ee18731e6ddeb6443d864a0a0fe7b222af228355026cbfd",
-      "computations/figures/bring_covers/cover_to_sphere.py": "7e7cd9cfadde472214e521c436ae039fe7c6a2cdaaf1b38aca88c86cfb779522",
+      "computations/figures/bring_covers/bring_covers.py": "44c139394d37d7ec22aa6d05e3b554f04a76b1a9d837d8f711b4e2a105b4561b",
+      "computations/figures/bring_covers/cover_to_sphere.py": "857ba312cd4e60815b8b29e58db28b51d63c959fc3d22d25e09df4e6905f0f71",
+      "computations/figures/bring_covers/exact.py": "af7f3363ad75e8a5bdbcc04afcbc3b14f671b7c005ecdcbd5a2aa2c14d7b4004",
       "computations/figures/qou_figure_style.py": "e600222f9e3cff2640375a46802e5723777a193e46c29c698a3c4a523eaedc31"
     },
     "engine": "python3 + matplotlib"
@@ -54,7 +55,7 @@
     "path": "figures/bring-plane-to-sphere.svg",
     "pdf": "figures/bring-plane-to-sphere.pdf",
     "mime": "image/svg+xml",
-    "sha256": "9d42ebe089de23d2568b2521a3e666079260d696aff2a50d786866c1012b5341"
+    "sha256": "cca0b20408c6244ca321b5c138e4e885bdfa4a6cedf7ee26cca667efca5f423b"
   },
   "witness": {
     "pentagons": 24,
@@ -152,6 +153,7 @@
         2
       ]
     },
+    "coordinates": "exact in Q(sqrt 5)",
     "checks": [
       "r s = half-turn",
       "homomorphism to S5",
@@ -159,7 +161,7 @@
       "each triangle maps to one face, keeping orientation"
     ]
   },
-  "generatedAt": "2026-12-27T11:20:04Z",
+  "generatedAt": "2026-12-27T11:34:12Z",
   "generatedBy": "computations/figures/bring_covers/bring_covers.py --provenance",
-  "generatedWith": "Generated with: Bring covers figure, degree = 3, tiling = {5,4}; computations/figures/bring_covers/bring_covers.py at c680ae1 (python3 + matplotlib); no random seed; output sha256 9d42ebe089de; 2026-12-27."
+  "generatedWith": "Generated with: Bring covers figure, degree = 3, tiling = {5,4}; computations/figures/bring_covers/bring_covers.py at 56a3bcc (python3 + matplotlib); no random seed; output sha256 cca0b20408c6; 2026-12-27."
 }
