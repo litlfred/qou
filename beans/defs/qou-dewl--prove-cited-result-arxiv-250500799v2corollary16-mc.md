@@ -37,3 +37,5 @@ Fantini-Rella (arXiv 2404.11550v3, ingested as library/arxiv-2404.11550v3) Def 3
 2026-12-27 06:40Z: claimed by lane R5-N1 (thread "Prove cited quantum-group results in Lean") together with qou-ub28: clause (a) first, then (c) and (b).
 
 - 2026-12-27: McSpirit–Rolen Corollary 1.6 (a), commit 72f8508943 (local, patch in /mnt/project-files/cited-results/mcspirit-rolen-1-6): 16 of 16 ratchets clean vs 636d864766, KG-UPDATE PASS; decision card posted, waiting for the owner. Clause (b) and the quantum-modular half of (c) proved in scratch; the median-sum half of (c) in progress.
+
+- 2026-12-27: McSpirit–Rolen Corollary 1.6, all three clauses proved: `mcSpirit_rolen_corollary_1_6`, commit adca6e12d0 on top of 72f8508943 (local, patches a and bc in /mnt/project-files/cited-results/mcspirit-rolen-1-6). Axioms propext, Classical.choice, Quot.sound. 16 of 16 ratchets clean and paper-preflight pass vs 636d864766, KG-UPDATE PASS, audit rung proved. One decision card for the whole corollary replaces the card for (a); waiting for the owner.
