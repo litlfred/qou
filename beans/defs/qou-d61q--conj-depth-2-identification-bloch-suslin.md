@@ -1,17 +1,15 @@
 ---
 # qou-d61q
-$schema: bean/1.0.0
-title: 'Prove or refute conj:depth-2-identification-bloch-suslin (tau_arch of G^(2) vs K_3^ind)'
-status: todo
+title: Prove or refute conj:depth-2-identification-bloch-suslin (tau_arch of G^(2) vs K_3^ind)
+status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-08T00:45:00Z
+updated_at: 2026-12-27T11:24:16Z
 parent: qou-vwtg
-targets:
-    - 'conj:depth-2-identification-bloch-suslin'
 ---
 
 folio/quantum-observable-universe/appendix-surreals/depth-2-identification-bloch-suslin.ts was demoted from prop: to conj: on 2026-12-08 (owner card 2026-12-08). Its Lean (QOU.AppendixSurreals.Depth2IdentificationBlochSuslin.depth_2_identification) projects mutually-inverse maps out of an uninstantiated context structure.
@@ -20,3 +18,8 @@ External inputs: the Bloch group and the Bloch--Wigner dilogarithm D satisfying 
 
 ## Done when
 Step 3 is proved (narrative and Lean, with the external theorems as cited class hypotheses) and the identification is stated in Lean over a formal model of tau_arch, after which the block is restored to prop: with an agreement review; or Step 3 is refuted.
+
+
+
+## 2026-12-27 11:24Z claimed
+Claimed by 'Clear stalled milestone items, part 1'. Suslin's theorem is now on main (qou-ksu3: SuslinTheorem.suslinEquiv), so one of the cited inputs is proved. Mind the ksu3 caveat: K_3^ind ⊗ Q is defined there as H_3(GL; Q) modulo block sums and units.
