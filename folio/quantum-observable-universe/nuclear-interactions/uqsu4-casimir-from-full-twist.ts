@@ -8,6 +8,7 @@ export default proposition({
   title:
     "The full twist pins the $U_q(\\mathfrak{su}_4)$ Casimir of a Young shape",
   uses: [
+    "prop:quantum-schur-weyl-duality",
     "prop:alpha-shift-torus-knot",
     "prop:hoefsmit-seminormal-form",
     "prop:jucys-murphy-four-row-wigner-cusp",

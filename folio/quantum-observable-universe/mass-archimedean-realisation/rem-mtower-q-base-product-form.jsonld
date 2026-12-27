@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Readings of the product form, of $h$ and of $z$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-mtower-q-base",
     "papers/quantum-observable-universe/blocks/prop-mtower-product-form",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"

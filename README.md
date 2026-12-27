@@ -215,9 +215,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1568 | 1550 | **1550 sorry-free (98.9%)** |
-| | Conjectures (open) | 310 | 268 | **200 class-axiomatised (64.5%)** |
-| | Definitions | 363 | 357 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1583 | 1565 | **1565 sorry-free (98.9%)** |
+| | Conjectures (open) | 300 | 261 | **194 class-axiomatised (64.7%)** |
+| | Definitions | 365 | 359 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
