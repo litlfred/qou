@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/fibre-functor-not-normalisation",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/fibre-functor-not-normalisation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b2d65fa10ced",
+          "ts": "81013bbde1ec",
+          "lean": "37c625b229df",
+          "lean_statement": "313a6be90254"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5b93692616eb48457e7c96b587ba8f39b29b163c",
+        "notes": "Matches WeightLine.exists_linear_fibre_compatible_not_iso: nontrivial commutative ring, abelian group of weights, twist by l, mapWt 0 as fibre functor, wt_eq_of_iso for the last step."
+      }
+    ]
+  }
+}

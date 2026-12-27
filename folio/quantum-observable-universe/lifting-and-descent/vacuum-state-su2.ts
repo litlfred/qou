@@ -3,8 +3,7 @@ import { example } from "../../schema/builders";
 export default example({
   interprets: "prop:vacuum-state",
   label: "ex:vacuum-state-su2",
-  title:
-    "Constructive vacuum state: the $q$-Haar integral on $\\mathrm{SU}_q(2)$",
-  tags: ["su2", "vacuum-state", "constructive", "haar-integral"],
-  uses: ["prop:vacuum-state"],
+  title: "Vacuum state for $\\mathrm{SU}(2)$: evaluation at the identity element",
+  tags: ["su2", "vacuum-state", "counit", "haar-integral"],
+  uses: ["prop:vacuum-state", "ex:recursive-brane-tower-su2", "ex:direct-limit-algebra-su2"],
 });

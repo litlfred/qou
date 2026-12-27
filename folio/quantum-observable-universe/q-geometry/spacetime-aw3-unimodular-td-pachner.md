@@ -13,7 +13,7 @@ Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$
    q K_3 K_1 - q^{-1} K_1 K_3 = -2 K_1 - \delta^2 K_2 - \delta(\delta^2 - 1) I.
    $$
 
-2. *Joukowski $2 + 4 \to 4$ bar-folding and Takemura $q$-Heun accessory bijection.* Under the cleared Joukowski sum $J(u, u') := u + u'$, every reciprocal pair $(z_k, z_k^{-1})$ satisfies $J(z_k, z_k^{-1}) = J(z_k^{-1}, z_k)$, whereas the bar-fixed points $(1, 1)$ and $(-1, -1)$ satisfy $J(1, 1) = 2$, $J(-1, -1) = -2$, and $J(1, 1) - J(-1, -1) = 4$, folding six reciprocal-symmetric branch points [@bring1786] onto four marked singularities. For any three-term degree-two multiplicative $q$-Heun operator [@takemura2018]
+2. *Joukowski bar-folding and Takemura $q$-Heun accessory bijection.* Under the cleared Joukowski sum $J(u, u') := u + u'$, every reciprocal pair $(z_k, z_k^{-1})$ satisfies $J(z_k, z_k^{-1}) = J(z_k^{-1}, z_k)$, whereas the bar-fixed points $(1, 1)$ and $(-1, -1)$ satisfy $J(1, 1) = 2$, $J(-1, -1) = -2$, and $J(1, 1) - J(-1, -1) = 4$. Over $\mathbb{C}$, the six branch points of [the projection $z = x_0/x_1$ of Bring's surface](#prop:colour-cubic-inversion-symmetry) [@bring1786] form three reciprocal pairs, so they fold onto three values, the roots of $16w^3 + 24w^2 - 13w + 2$, and neither $2$ nor $-2$ is one of them. For any three-term degree-two multiplicative $q$-Heun operator [@takemura2018]
    $$
    \mathcal{H}_q(\beta_1)[f](z) := (\alpha_2 z^2 + \alpha_1 z + \alpha_0)\,f(q z) - (\beta_2 z^2 + \beta_1 z + \beta_0)\,f(z) + (\gamma_2 z^2 + \gamma_1 z + \gamma_0)\,f(q^{-1} z)
    $$
