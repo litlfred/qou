@@ -1,6 +1,6 @@
 ---
 title: "Bergman's Diamond Lemma (Theorem 1.2) in the source's generality: partial orders, all four conditions"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -24,3 +24,5 @@ What main has: `UGB.GrobnerShirshov.Diamond.diamond_lemma`, for a total admissib
 2026-12-27T20:25Z: all checks pass on commit 7301534773; owner card posted, no answer yet.
 
 2026-12-27: owner card tap 21:02:55Z, "Open it, merge when checks pass" (DR-3402). PR 21013 opened, head 722bd0a48a, handed to the merge steward. Close on merge.
+
+2026-12-27: done. PR 21013 (head 722bd0a48a) merged at 21:46:54Z, merge commit 71efc9f4ca. The Diamond Lemma and the reference links are on main.

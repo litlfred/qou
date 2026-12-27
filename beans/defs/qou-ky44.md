@@ -1,6 +1,6 @@
 ---
 title: "Kyed, L2-Betti numbers of coamenable quantum groups: Theorems 4.3 and 4.4 in Lean"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,5 @@ On main: `CompactQuantumGroup.amenable_iff_mem_spectrum` (Banica 6.1) for a comp
 2026-12-27: Kyed Theorems 4.3, 4.4 and Banica-Vergnioux Proposition 2.1 proved; local branch claude/cited-results-kyed-coamenable at b7b7505802, 16 ratchets clean, paper-preflight pass. Owner card posted.
 
 2026-12-27: owner card tap 21:02:57Z, "Open it, merge when checks pass" (DR-3403). PR 21010 opened, head caac8bbd8e, handed to the merge steward. Close on merge.
+
+2026-12-27: done. PR 21010 (head caac8bbd8e) merged at 21:46:51Z, merge commit 3471199e39. Kyed Theorems 4.3 and 4.4 and Banica-Vergnioux Proposition 2.1 are on main with their `Cited result` tags.

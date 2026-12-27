@@ -22,3 +22,5 @@ Main already proves Theorems 2.2, 6.5, 7.1 and Proposition 3.3 with claim tags, 
 2026-12-27: Theorem 3.5 (isHorizontal_kz_iff_casimir) and the highest weight vectors of Lemma 6.1 (highest_iff) proved; library record arxiv-math-0009181v3 written; local branch claude/cited-results-toledano-laredo at f29033c6cd. Ratchets running. Open: Theorem 5.4, the decomposition in Lemma 6.1, the scalar of the centre in Corollary 3.6.
 
 2026-12-27: owner card tap 21:39:28Z, "Open it, merge when checks pass" (DR-3404). PR 21025 opened, head 6b4173d688, handed to the merge steward. Close on merge. Theorem 5.4 is in progress: the monomial basis (Theorem 5.1), U_q(gl) with its coproduct, and the skew derivations are in Lean; drafts in project files under cited-results/toledano-laredo-5-4.
+
+2026-12-27: Theorem 5.4 is proved in full in Lean (`QMat.dualPair`, over any commutative ring with q a unit), not yet on a branch upstream; files saved under cited-results/toledano-laredo-5-4. It will go in its own PR after an owner card.
