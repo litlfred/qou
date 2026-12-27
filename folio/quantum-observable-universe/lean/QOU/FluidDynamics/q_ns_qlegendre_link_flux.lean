@@ -98,8 +98,9 @@ noncomputable def lamz (P w : K) : K := P * (w - 1) * (P * w - 1) / ((P - 1) ^ 2
 theorem lamz_pow_eq_lam (q : Kˣ) (hp1 : (q : K) * q - 1 ≠ 0) (m : ℕ) :
     lamz ((q : K) * q) (((q : K) * q) ^ m) =
       lam q m := by
-  rw [lam_eq q m hp1, lamz, pow_succ]
-  ring
+  rw [lamz, ← pow_succ', eq_comm, eq_div_iff (mul_ne_zero (pow_ne_zero _ hp1)
+    (pow_ne_zero _ (mul_ne_zero q.ne_zero q.ne_zero))), ← mul_assoc]
+  exact lam_mul_eq q m
 
 /-- The link ratio `ρ = c²/(νλ)²` at `z = P^{s+1}`; the receiver has `w = P·z = P^{s+2}`. -/
 noncomputable def rhoz (P ν z : K) : K := Rcz P z / (ν * lamz P (P * z)) ^ 2
@@ -109,7 +110,7 @@ theorem rhoz_pow_eq (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) 
     rhoz ((q : K) * q) ν (((q : K) * q) ^ (s + 1)) =
       Rc q s / (ν * lam q (s + 2)) ^ 2 := by
   have h1 : (q : K) * q - 1 ≠ 0 := sub_ne_zero.mpr (by simpa using hp 0)
-  rw [rhoz, Rcz_pow_eq_Rc q hp s, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
+  rw [rhoz, Rcz_pow_eq_Rc q h1 s, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
   ring_nf
 
 /-- The energy rate of the receiving mode on one triad link. -/
@@ -155,10 +156,13 @@ theorem nuq_comparable {q : K} (hq : 1 < q) (hq2 : q * q ≤ 2) :
     q * q - 1 ≤ 12 * ((1 - q⁻¹) / 2) ∧ (1 - q⁻¹) / 2 ≤ q * q - 1 := by
   have hq0 : 0 < q := by linarith
   have hq2' : q ≤ 2 := by nlinarith
-  have hnu : (1 - q⁻¹) / 2 = (q - 1) / (2 * q) := by field_simp
+  have hnu : (1 - q⁻¹) / 2 = (q - 1) / (2 * q) := by
+    rw [div_eq_div_iff two_ne_zero (by positivity)]
+    linear_combination (-2 : K) * mul_inv_cancel₀ hq0.ne'
   rw [hnu]
   constructor
-  · rw [show 12 * ((q - 1) / (2 * q)) = 6 * (q - 1) / q by field_simp; ring,
+  · rw [show 12 * ((q - 1) / (2 * q)) = 6 * (q - 1) / q by
+        rw [← mul_div_assoc, div_eq_div_iff (by positivity) hq0.ne']; ring,
       le_div_iff₀ hq0]
     nlinarith
   · rw [div_le_iff₀ (by positivity)]
@@ -235,7 +239,23 @@ theorem rhoz_eq {δ u ν : K} (hδ : 0 < δ) (hu0 : 0 < u) (hν : 0 < ν)
   have hz : (0 : K) < 1 + u := by linarith
   generalize 1 + δ = P at *
   generalize 1 + u = z at *
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (δ^2*E^2*P^2*z^2*u^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(δ*δ⁻¹
+      + 1)) * (mul_inv_cancel₀ hδ.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(ν*ν⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hν.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹*B⁻¹^2*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹
+      + 1)) * (mul_inv_cancel₀ hA.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^2*(B*B⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hB.ne')
+      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*P*E⁻¹*P⁻¹
+      - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hC.ne')
+      + (-δ^4*C*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(D*D⁻¹
+      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hD.ne')
+      + (δ^4*C*D^2*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*E⁻¹
+      + 1)) * (mul_inv_cancel₀ hE.ne')
+      + (δ^4*C*D^2*E^4*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*E⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(P*P⁻¹
+      + 1)) * (mul_inv_cancel₀ hP.ne')
 /-- **Two-sided estimate of the link ratio**, multiplied out. With `P = 1 + δ`, `0 < δ ≤ 1`,
 `ν > 0`, `z = 1 + u`, `u ≥ δ`, `W = u(u+2)`: `δ² ≤ 254016·(νW)²·ρ` and `(νW)²·ρ ≤ 36·δ²`. -/
 theorem rhoz_bounds {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u) (hν : 0 < ν) :

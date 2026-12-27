@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-raising-coupling-range-near-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:raising-coupling-range-near-one",
+  "kind": "proposition",
+  "title": "How far up the spectrum the raising coupling reaches as q tends to 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-little-q-legendre-norm-recurrence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-raising-coupling-range-near-one"
+  ],
+  "tags": [
+    "triad",
+    "little-q-legendre",
+    "classical-limit",
+    "infinitesimal"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreClassical.Rcz_bounds",
+  "text": "raising-coupling-range-near-one.md",
+  "provenance": "authored"
+}

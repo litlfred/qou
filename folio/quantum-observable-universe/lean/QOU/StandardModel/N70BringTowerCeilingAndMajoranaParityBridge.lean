@@ -535,13 +535,15 @@ zero global instances, `fake_retirements = 0`, `fitted_parameters = 0`, `selecte
 Cleanly replaces the withdrawn gauge-inconsistent `F19` geometric mean (`M_4C² = M_Z M_R`) with
 the gauge-consistent **Majorana bilinear half-rung doubling premise** (`M_R · M_Z = A_R²`,
 `A_R · w^m = M_Z`, forcing even `k_R = 2 m`), while keeping ALL THREE unproved structural targets
-explicitly conditional! -/
+explicitly conditional! The window fields `hw14`, `hw16` are the exact window `W14|16`
+(`r₁₆ < q < r₁₄`, `r_n` the root `> 1` of `q^(n-1)(q^2 - 1) = 1`); no numerical value of `q`. -/
 structure N70MajoranaOptionAPremise
     (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi MZ AR MR : R) (kR m : ℕ) : Prop where
   hinv : q * qi = 1
-  hqlo : (1109978 : R) ≤ 10 ^ 6 * q
-  hqhi : 10 ^ 6 * q ≤ 1109979
+  hq1 : 1 < q
+  hw14 : q ^ 13 * (q ^ 2 - 1) < 1
+  hw16 : 1 < q ^ 15 * (q ^ 2 - 1)
   hMZ : 0 < MZ
   half_rung_amplitude : AR * sweedlerStep q ^ m = MZ
   majorana_bilinear_square : MR * MZ = AR ^ 2
@@ -554,8 +556,9 @@ Proves the complete conditional boundary for `N70` + `k_R`:
 1. Under `N70MajoranaOptionAPremise` (bilinear doubling + `N70` index map + maximal termination),
    `k_R = 2 m` is forced even (with ZERO appeal to withdrawn `F19`) AND `k_R = 14`, `m = 7`;
 2. Without bilinear doubling (relying only on CPT / `M_R²` bar-invariance), `k = 15` remains
-   algebraically allowed and is the unconditional `N70` maximal pole-safe rung (`D₁₅ > 0 > D₁₆`),
-   sitting inside the `+0.884 ppm` knife-edge bracket `q_crit(15) ∈ (1.109979, 1.109980)`. -/
+   algebraically allowed: if moreover `q < r₁₅` (`q^14 (q^2 - 1) < 1`, so `q ∈ W15`), it is the
+   `N70` maximal pole-safe rung (`0 < D_k ↔ k ≤ 15`). Whether a numerical `q` lies below the
+   knife edge `r₁₅ ∈ (1.109979, 1.109980)` is a probe fact, not a hypothesis here. -/
 theorem n70_bring_tower_and_majorana_parity_capstone
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi MZ AR MR : R} {kR m : ℕ}
@@ -564,10 +567,12 @@ theorem n70_bring_tower_and_majorana_parity_capstone
     kR = 14 ∧
     m = 7 ∧
     sweedlerStep qi ^ kR = qi ^ (2 * kR) * sweedlerStep q ^ kR ∧
-    (∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15) := by
-  have h15_iff := (qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip (R := R)).1
-    q qi P.hinv P.hqlo P.hqhi
-  have hq1 : (1 : R) < q := by linarith [P.hqlo]
+    (q ^ 14 * (q ^ 2 - 1) < 1 → ∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15) := by
+  have h15_iff : q ^ 14 * (q ^ 2 - 1) < 1 → ∀ k : ℕ, 0 < bringDenom q qi k ↔ k ≤ 15 :=
+    fun hw15 => (qou_qk25_n70_ceiling_is_15_and_knife_edge_sign_flip (R := R)).1
+      q qi P.hinv P.hq1 hw15 P.hw16
+  have hq1 : (1 : R) < q := P.hq1
+  have hf2 := f2_n70_even_rung_ceiling_k4c_le_7 q qi P.hinv P.hq1 P.hw14 P.hw16
   have hw0 : 0 < sweedlerStep q := by
     unfold sweedlerStep
     have hsq : (1 : R) ^ 2 < q ^ 2 := by
@@ -576,18 +581,13 @@ theorem n70_bring_tower_and_majorana_parity_capstone
         (mul_lt_mul_of_pos_left hq1 (lt_trans zero_lt_one hq1))
     linarith
   have hw1 : sweedlerStep q < 1 := by
+    have h13 : (1 : R) ≤ q ^ 13 := one_le_pow₀ (le_of_lt hq1)
+    have hle : q ^ 2 - 1 ≤ q ^ 13 * (q ^ 2 - 1) := by
+      have h := mul_le_mul_of_nonneg_right h13 (le_of_lt hw0)
+      unfold sweedlerStep at h
+      linarith
     unfold sweedlerStep
-    have hq_le : (10 ^ 6 * q) ^ 2 ≤ (1109979 : R) ^ 2 := by
-      have h0 : (0 : R) ≤ 10 ^ 6 * q := by linarith [P.hqlo]
-      have hle : 10 ^ 6 * q ≤ 1109979 := P.hqhi
-      rw [sq, sq]
-      exact le_trans (mul_le_mul_of_nonneg_right hle h0)
-        (mul_le_mul_of_nonneg_left hle (by norm_num))
-    have hnum : (1109979 : R) ^ 2 < 2 * ((10 : R) ^ 6) ^ 2 := by norm_num
-    have hrew : (10 ^ 6 * q) ^ 2 = ((10 : R) ^ 6) ^ 2 * q ^ 2 := by ring
-    rw [hrew] at hq_le
-    have hscale : (0 : R) < ((10 : R) ^ 6) ^ 2 := by norm_num
-    nlinarith
+    linarith [P.hw14]
   have hdich := n70_majorana_bilinear_bar_parity_dichotomy P.hinv m kR
     P.half_rung_amplitude P.majorana_bilinear_square
   have h2m_lock : MR * sweedlerStep q ^ (2 * m) = MZ := by
@@ -607,8 +607,11 @@ theorem n70_bring_tower_and_majorana_parity_capstone
       P.hMZ hw0 hw1 h2m_lock P.rung_lock
     have hle2 : 2 * m ≤ kR := hord2.2.1.mp (le_refl MR)
     omega
-  have hle15 : kR ≤ 15 := (h15_iff kR).mp P.n70_pole_safe
-  have h14pos : 0 < bringDenom q qi (2 * 7) := (h15_iff 14).mpr (by norm_num)
+  have hm_le7 : m ≤ 7 := by
+    have hps : 0 < bringDenom q qi (2 * m) := by rw [← hkR_eq_2m]; exact P.n70_pole_safe
+    exact (hf2.2.2.1 m).mp hps
+  have hle15 : kR ≤ 15 := by omega
+  have h14pos : 0 < bringDenom q qi (2 * 7) := hf2.1
   have hge14 : 2 * 7 ≤ kR := P.maximal_even_termination 7 h14pos
   have hkR14 : kR = 14 := by omega
   have hm7 : m = 7 := by omega

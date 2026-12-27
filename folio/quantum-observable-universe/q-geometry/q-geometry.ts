@@ -96,6 +96,8 @@ export default chapter({
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
+        "dolbeault-reading-square",
+        "dolbeault-reading-square-proof",
         "categorical-lichnerowicz-dolbeault",
       ],
     }),
@@ -193,6 +195,14 @@ export default chapter({
         "five-two-level-seven-log-correction",
         "figure-eight-leading-complex-volume",
         "figure-eight-quartic-complex-volume",
+      ],
+    }),
+    section({
+      title: "$q$-difference modules over $K((z))$",
+      label: "sec:q-difference-modules",
+      blocks: [
+        "van-der-put-reversat-irreducible-q-difference-modules",
+        "van-der-put-reversat-irreducible-q-difference-modules-proof",
       ],
     }),
     section({

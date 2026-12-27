@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colour-cubic-inversion-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colour-cubic-inversion-symmetry",
+  "kind": "proof",
+  "title": "Proof: The colour cubic under inversion of the spacetime ratio",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-cubic-inversion-symmetry"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.cubicDisc_pullbackAffineScale_and_branch_locus_invariance",
+  "text": "colour-cubic-inversion-symmetry-proof.md",
+  "provenance": "authored"
+}

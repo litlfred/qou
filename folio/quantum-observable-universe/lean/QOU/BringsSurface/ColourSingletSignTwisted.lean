@@ -19,24 +19,12 @@ import QOU.BringsSurface.ColourSingletNullHomology
 
 namespace QOU.BringsSurface.ColourSingletSignTwisted
 
-open Equiv Equiv.Perm Matrix QOU.BringsSurface.BringH1Standard
+open Equiv Equiv.Perm QOU.BringsSurface.BringH1Standard
 
 variable {R : Type*} [CommRing R]
 
 /-- The test vector `f₀ − f₁` (that is `e₀ − e₁` in `R⁵`). -/
 def w01 : Fin 4 → R := ![1, -1, 0, 0]
-
-theorem std_swap23_w01 : stdR (R := R) (swap 2 3) *ᵥ w01 = w01 := by
-  funext k
-  simp [w01, stdR, projR, inclR, permR, Matrix.mulVec, dotProduct, Matrix.mul_apply,
-    Fin.sum_univ_five, Fin.sum_univ_four, swap_apply_def]
-  fin_cases k <;> simp
-
-theorem std_swap34_w01 : stdR (R := R) (swap 3 4) *ᵥ w01 = w01 := by
-  funext k
-  simp [w01, stdR, projR, inclR, permR, Matrix.mulVec, dotProduct, Matrix.mul_apply,
-    Fin.sum_univ_five, Fin.sum_univ_four, swap_apply_def]
-  fin_cases k <;> simp
 
 /-- The vector with first row `w01` and second row `0`. -/
 def v01 : Fin 2 × Fin 4 → R := fun p => if p.1 = 0 then w01 p.2 else 0
@@ -46,19 +34,33 @@ theorem v01_ne_zero [Nontrivial R] : (v01 : Fin 2 × Fin 4 → R) ≠ 0 := by
   have := congrFun h (0, 0)
   simp [v01, w01] at this
 
-theorem tgt_v01 (σ : Dart) (h : stdR (R := R) σ *ᵥ w01 = w01) :
-    tgt σ (v01 : Fin 2 × Fin 4 → R) = sgnR (R := R) σ • v01 := by
-  have r0 : BringH1Standard.row (v01 : Fin 2 × Fin 4 → R) 0 = w01 := rfl
-  have r1 : BringH1Standard.row (v01 : Fin 2 × Fin 4 → R) 1 = 0 := by
-    funext k; simp [BringH1Standard.row, v01]
-  funext ⟨a, k⟩
-  fin_cases a
-  · have := congrFun (row_tgt σ (v01 : Fin 2 × Fin 4 → R) 0) k
-    simp only [r0, h] at this
-    simpa [BringH1Standard.row, v01] using this
-  · have := congrFun (row_tgt σ (v01 : Fin 2 × Fin 4 → R) 1) k
-    simp only [r1, Matrix.mulVec_zero] at this
-    simpa [BringH1Standard.row, v01] using this
+/-- Product unfolding used to read off the action of `tgt σ` coordinatewise. -/
+private theorem mul_unfold (x y : R) : Mul.mul x y = x * y := rfl
+
+/-! ## `v01` under the target action `tgt σ = sgn σ • (1 ⊗ std σ)`
+
+`tgt σ` is an `R`-linear endomorphism of `Fin 2 × Fin 4 → R`; the two statements below are
+read one coordinate at a time through `tgt_apply`, as in `ColourSingletNullHomology`. -/
+
+/-- `(2 3)` acts on `v01` by its sign. -/
+theorem tgt_swap23_v01 :
+    tgt (swap 2 3) (v01 : Fin 2 × Fin 4 → R) = sgnR (R := R) (swap 2 3) • v01 := by
+  funext p
+  obtain ⟨a, k⟩ := p
+  simp only [tgt_apply, Pi.smul_apply, smul_eq_mul, sgnR, stdR, projR, inclR, permR,
+    HMul.hMul, dotProduct, Fin.sum_univ_five, Fin.sum_univ_four]
+  simp only [mul_unfold]
+  fin_cases a <;> fin_cases k <;> simp [v01, w01, swap_apply_def]
+
+/-- `(3 4)` acts on `v01` by its sign. -/
+theorem tgt_swap34_v01 :
+    tgt (swap 3 4) (v01 : Fin 2 × Fin 4 → R) = sgnR (R := R) (swap 3 4) • v01 := by
+  funext p
+  obtain ⟨a, k⟩ := p
+  simp only [tgt_apply, Pi.smul_apply, smul_eq_mul, sgnR, stdR, projR, inclR, permR,
+    HMul.hMul, dotProduct, Fin.sum_univ_five, Fin.sum_univ_four]
+  simp only [mul_unfold]
+  fin_cases a <;> fin_cases k <;> simp [v01, w01, swap_apply_def]
 
 section Lift
 
@@ -77,10 +79,10 @@ theorem signTwisted_colour_exists [Nontrivial R] :
     exact v01_ne_zero (by simpa using congrArg (h1Equiv inv30 h30) h)
   · apply (h1Equiv inv30 h30).injective
     rw [h1Equiv_equivariant, map_smul, LinearEquiv.apply_symm_apply,
-      tgt_v01 _ std_swap23_w01]
+      tgt_swap23_v01]
   · apply (h1Equiv inv30 h30).injective
     rw [h1Equiv_equivariant, map_smul, LinearEquiv.apply_symm_apply,
-      tgt_v01 _ std_swap34_w01]
+      tgt_swap34_v01]
 
 end Lift
 

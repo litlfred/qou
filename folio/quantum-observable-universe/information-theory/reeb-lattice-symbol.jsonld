@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reeb-lattice-symbol",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-lattice-symbol",
+  "kind": "proposition",
+  "title": "The symbol of the dilation lattice and the q-shell capacity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-lattice-symbol"
+  ],
+  "tags": [
+    "reeb-pressure",
+    "generating-function",
+    "shell-capacity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ReebSpectralTransform.symbol_eq",
+  "text": "reeb-lattice-symbol.md",
+  "provenance": "authored"
+}

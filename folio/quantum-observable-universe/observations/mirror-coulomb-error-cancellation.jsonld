@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mirror-coulomb-error-cancellation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mirror-coulomb-error-cancellation",
+  "kind": "proposition",
+  "title": "An undersized radius can hide a missing force in mirror nuclei",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-watson-fcc-thomson-blob-coulomb",
+    "papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mirror-coulomb-error-cancellation"
+  ],
+  "tags": [
+    "nuclear",
+    "mirror-nuclei",
+    "coulomb-energy",
+    "charge-radius",
+    "error-analysis"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.binding_length_monotonicity_and_cde_cancellation_guard",
+  "text": "mirror-coulomb-error-cancellation.md",
+  "provenance": "authored"
+}

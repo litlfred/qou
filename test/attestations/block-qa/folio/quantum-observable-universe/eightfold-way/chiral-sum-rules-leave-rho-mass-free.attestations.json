@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/chiral-sum-rules-leave-rho-mass-free",
+    "path": "folio/quantum-observable-universe/eightfold-way/chiral-sum-rules-leave-rho-mass-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "435872995c05",
+          "ts": "e9f657707120",
+          "lean": "8d70bda7af39",
+          "lean_statement": "0e868bee5299"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rho-sum-rules-independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "7031f61283c8be7eace4c7853350e9702a5a48e9",
+        "evidence": "Module RhoMassUndetermined.lean compiles; #print axioms on all five theorems gives only propext, Classical.choice, Quot.sound. Item 1 = ChiralRelations.family; item 2 = rho_mass_not_function_of_decay_constant (CommRing, PartialOrder, IsStrictOrderedRing, 0 < f, 0 < G); item 3 = duality_fixes_rho_mass with lead-in onset_eq_of_first_moment; item 4 = scale_lock_incompatible_with_duality. Non-vacuity witness with S nonzero compiled (f=1, V=2, A=1, M=2s, N=4s, G=s, p=S=10, Y=40, s^2=6). Narrative algebra checked by hand.",
+        "notes": "Verdict by a separate review agent on the text of fc607b019; afterwards only that reviewer's two suggested wordings were applied verbatim (S, p declared in R; 'squared coupling G')."
+      }
+    ]
+  }
+}

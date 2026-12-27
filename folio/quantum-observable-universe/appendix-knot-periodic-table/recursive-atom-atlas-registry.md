@@ -46,7 +46,7 @@ The following closures appear in the atlas, providing the braid word and its clo
 
 **$\widehat{\sigma_1^3}$ in $B_2$ — the trefoil $3_1 = T_{2, 3}$**
 
-Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, left-handed, or simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
+Word: $\sigma_1^3$. Closure: the **trefoil knot** ($T_{2, 3}$, right-handed since $\sigma_1$ is a positive crossing; the simplest nontrivial prime knot). Used for: the two-strand torus-knot reading of the electron ($e^-$; the three-strand electron braid is $\sigma_0\sigma_1\sigma_0$, below), and as the nucleon binding factor in $H_3$. Hyperbolic volume: $0$ (torus knot).
 
 **$\widehat{(\sigma_1 \sigma_2^{-1})^3}$ in $B_3$ — Borromean rings $\mathcal{B}_3$**
 
@@ -54,7 +54,7 @@ Word: $(\sigma_1 \sigma_2^{-1})^3$. Closure: three pairwise-unlinked circles tha
 
 **$\widehat{(\sigma_1 \sigma_2^{-1})^2}$ in $B_3$ — figure-eight $4_1$**
 
-Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot**. Hyperbolic volume: $\mathrm{Vol}(4_1) = {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ (smallest hyperbolic volume). Used for: the **Higgs field** (mass mechanism).
+Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot**. Hyperbolic volume: $\mathrm{Vol}(4_1) = {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ (smallest hyperbolic volume). Used for: the **Higgs mass mechanism**.
 
 **$\widehat{\sigma_1^2}$ in $B_2$ — Hopf link $L_H$**
 

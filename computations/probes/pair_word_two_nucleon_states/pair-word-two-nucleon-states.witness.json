@@ -1,0 +1,27 @@
+{
+  "status": "diagnostic, nothing wired",
+  "all flavour states": {
+    "states_unlike": 20.0,
+    "states_like": 15.0,
+    "weight_unlike": 0.0013556583386222787,
+    "weight_like": 0.001068390864688351,
+    "like_over_unlike": 0.7880974388975689,
+    "weight_isospin_0": 0.0022171663477333903
+  },
+  "two nucleons only": {
+    "states_unlike": 8.0,
+    "states_like": 4.0,
+    "weight_unlike": 0.00024777957603927536,
+    "weight_like": 0.0010924975246988655,
+    "like_over_unlike": 4.409150835441314,
+    "weight_isospin_0": -0.000598069979494964
+  },
+  "part_leaving_two_nucleons": 0.045247181462533516,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:42:48.393832+00:00",
+  "scriptFile": "probe.py",
+  "scriptHash": "314ac233dcc2",
+  "commitSha": "bdb39854a4c60d7d4df506508fe21f49a3274f6b"
+}

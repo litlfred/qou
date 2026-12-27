@@ -110,8 +110,10 @@ theorem exists_canonical_pencil
       have hta : algebraMap k F t ≠ 0 := by simpa using ht
       have : h = (-(s / t)) • (1 : F) := by
         rw [Algebra.smul_def, mul_one, map_neg, map_div₀]
-        field_simp
-        linear_combination hst
+        rw [div_eq_mul_inv]
+        first
+          | linear_combination ((algebraMap k F) t)⁻¹ * hst - h * mul_inv_cancel₀ hta
+          | linear_combination -((algebraMap k F) t)⁻¹ * hst - h * mul_inv_cancel₀ hta
       rw [this]; exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   have hfr : Module.finrank k (Submodule.span k {(1 : F), h}) = 2 := by
     have := finrank_span_eq_card hind

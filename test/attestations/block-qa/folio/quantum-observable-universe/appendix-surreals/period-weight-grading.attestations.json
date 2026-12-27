@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/period-weight-grading",
+    "path": "folio/quantum-observable-universe/appendix-surreals/period-weight-grading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dcddceab2ad8",
+          "ts": "ffe9d8ec8ecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:58:14.339242Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-5 match QOU/EightfoldWay/PeriodWeightGrading.lean: IsPWeight.mul, isPWeight_C; loopNorm_weight, bringHabiro_weight, torusHabiro_weight (any coefficients); loop_power_weight, amplitude_weight (lean.ref, t*m^L has weight L*w); realise_pweight, realise_rescale, realise_rescale_C for f : R ->+* S and unit pi; realise_torus_eq_quotientHabiroNorm (IsUnit 2), realise_bettiLoop_eq_bettiMeasure (IsUnit 8). Scope states weight -1 is the Betti-route input, not forced. Proof gives the reason for each item (T^m T^n = T^(m+n), induction on L, eval2 is a ring map). lean exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

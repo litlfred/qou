@@ -89,6 +89,22 @@
         "reviewed_at": "2026-12-11T21:03:22.093Z",
         "reviewed_sha": "ea7bd5d59e6d2db88a38d8b39c66b5a609c05644",
         "evidence": "Conjecture, tracking qou-zyed (bean exists). Steps 1-2 (radical = three-row part, H_n/I_n = TL_n(q), non-degenerate symmetric descended pairing, Obs_tau iso onto the dual) now cite prop:markov-quotient-frobenius-self-duality (.md:1, proof .md:3, uses[] updated) and carry its hypotheses (char 0 field, q not a root of unity); index convention H_n/TL_n here is the n-strand one, consistent with the prop's H_{n+1}/TL_{n+1}. Only the LP shadow-price reading remains conjectural and is stated as such (.md:3-5)."
+      },
+      {
+        "field_hash": {
+          "md": "2cb12d8e6acb",
+          "ts": "27181ef0552a",
+          "lean": "f489102045a3",
+          "lean_statement": "dd6066247564"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R13-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "c0ff3109c843c808763bf548e6a49a54d0c71c10",
+        "evidence": "R13: frobenius-self-duality-forces-lp-dual-extraction.lean:317 tl_frobenius_lp_dual_extraction compiled (private overlay, 198-module cone rebuilt), axioms propext/Classical.choice/Quot.sound. Statement items 1-4 = the four Lean conjuncts (dualCone_eq_genCone; frobenius_lp_dual_extraction: Θ=u0•1+Σu•a+Σv•b, IsGLB N u0, perturbation bound, complementary slackness; bddBelow_iff; price_extraction for orthogonal idempotents). Hypotheses stated: q nonzero real (ℝˣ), z(q+q⁻¹)=q² (z=q³/(q²+1)), t(toTL x)=T.tr n x ('t the functional τ descends to'), feasibility and BddBelow. Strong duality proved via OperatorSelectionStrongDuality.shadow_prices (Farkas, std axioms), not assumed. Non-vacuous: ocneanuTraceFamily gives T, item 3 of markov_quotient_frobenius_self_duality gives t with t(1)=1. Narrative item 2 uses ⪯_t (dual cone), implied by the Lean genCone equality via genCone_subset_dualCone. No Matrix/!![/field_simp/sorry."
       }
     ],
     "proof-statement-integrity": [
