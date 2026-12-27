@@ -332,6 +332,8 @@ export default chapter({
         "exceptional-algebras-level-k-proof",
         "exceptional-algebras-local-modules",
         "exceptional-algebras-local-modules-proof",
+        "type-d-algebra-local-modules",
+        "type-d-algebra-local-modules-proof",
         "kirillov-ostrik-ade-bring",
         "kirillov-ostrik-ade-bring-proof",
         "kirillov-ostrik-ade-bring-icosahedral-reading",
