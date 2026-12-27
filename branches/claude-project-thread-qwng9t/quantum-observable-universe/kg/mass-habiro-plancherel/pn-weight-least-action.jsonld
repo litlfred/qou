@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pn-weight-least-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pn-weight-least-action",
+  "kind": "proposition",
+  "title": "The proton-neutron weight has least action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pn-averaging-uniqueness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pn-weight-least-action"
+  ],
+  "cites": [
+    "references/landau1976mechanics"
+  ],
+  "tags": [
+    "least-action",
+    "colour-weight",
+    "centre-of-mass",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.LeastActionPairWeight.pair_weight_statement",
+  "text": "pn-weight-least-action.md",
+  "provenance": "authored"
+}
