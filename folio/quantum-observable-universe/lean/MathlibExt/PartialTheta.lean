@@ -14,7 +14,7 @@ of them: `ggen`, with the values `±c` on two pairs of classes, and `chi`, the p
 belongs to a torus knot. The sum over a period vanishes when multiplication by an integer `e` with
 `e² ≡ 1` changes the sign of the function (`sum_eq_zero_of_flip`).
 
--- Ref: [crew-fantini-goswami-osburn-wheeler2023] arXiv:2304.07001v3, §1 and §3: Lemma 3.1
+-- Ref: [crew2023] arXiv:2304.07001v3, §1 and §3: Lemma 3.1
 -- (`chi_symm`) and Lemma 3.2 (`signedSum_distinct`).
 -/
 
