@@ -52,6 +52,8 @@ export default chapter({
         "toffoli-transfer-matrix-interpretation",
         "flip-amplitude-and-part",
         "flip-amplitude-and-part-proof",
+        "controlled-flip-inactive-pairs",
+        "controlled-flip-inactive-pairs-proof",
         "toffoli-q-and",
         "toffoli-lp-stability",
         "toffoli-lp-stability-proof",
