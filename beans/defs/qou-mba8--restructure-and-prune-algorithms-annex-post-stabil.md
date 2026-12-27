@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-23T20:04:00Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T15:30:00Z
 parent: qou-s028
 blocked_by:
     - qou-qzvs
@@ -55,3 +55,6 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 ## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
+Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: gated on the derivation wave settling; the annex prune needs an owner card per block class. Left in-progress under the epic owner for tracking; no new compute run.

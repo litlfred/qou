@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T15:30:00Z
 parent: qou-s028
 targets:
     - 'prop:mass-energy'
@@ -136,3 +136,6 @@ Inertial mass has an independent definition on main (`kinematicInertia`, second 
 ## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
+Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: the class needs an owner definition of inertial mass (route 1 already a scope-(a) negative, PR 9402). Left in-progress under the epic owner for tracking; no new compute run.
