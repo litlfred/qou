@@ -191,7 +191,7 @@ the N=4 chain and `q_beta_for_source`). That docstring also calls `c_3`/`c_4`
 that ladder as convention-C and its rungs as near-matches, so the claim is
 stale — recorded here, not edited, as it is outside this re-pointing.
 
-## E — moved to the Recycle Bin in December 2026 (7 labels, 24 docstrings; added 2026-12-27)
+## E — moved to the Recycle Bin in December 2026 (8 labels, 29 docstrings; added 2026-12-27)
 
 Found by the full `scripts/precision-gates.sh` run on `main` `42934d2b522`: the
 docstring-label gate read 7 dead labels against its bound of 0. Six blocks were
@@ -208,6 +208,7 @@ its prefix and points here.
 | `conj:q-beta-radius-of-convergence-gate` | gate built on the fitted `c_3`, moved to the bin | `5e77d774212` (PR 20431) | `git show 5e77d774212^:<path>` |
 | `prop:q-beta-q-eq-one-shadow-gate` | same | `5e77d774212` (PR 20431) | same |
 | `rem:q-beta-direction-sanity-gate` | same | `5e77d774212` (PR 20431) | same |
+| `conj:qdifference-kernel-prolongation-symbol` | retired after `prop:binding-terms-not-prolonged-periods` proved the binding terms satisfy no constant-coefficient recurrence; the class had no instance. Five docstrings reworded 2026-12-27 (bean `qou-rlqb`) | `12a3938530` (PR 20769) | fsh-guts `retired-blocks/qdifference-kernel-prolongation-symbol`, or `git show 12a3938530^:<path>` |
 | `conj:y-to-yukawa-eigenvalue` | never a block; the name appears only in the docstrings of `QOU/StandardModel/F11PremiseAYukawaAndElectronScaleBridge.lean`, which carries the premise as an explicit hypothesis | — | read the Lean file |
 
 Only docstrings were reworded. The `set_content_block("prop:q-beta-…")` strings

@@ -1,7 +1,7 @@
 """Keystone consistency test — does the SW prolongation give a fixed-depth
 recurrence on the residue weights `a_D^{(n)}`?  (PR #1903)
 
-The keystone conjecture (`conj:qdifference-kernel-prolongation-symbol`,
+The keystone conjecture (`qdifference-kernel-prolongation-symbol` (retired; record docs/audits/2026-10-11-retired-label-records.md §E),
 merged #1871) says the q-difference kernel `R` is the symbol of the
 jet-prolongation operator — equivalently, the residue weights `a_D^{(n)}`
 obey ONE depth-`d` linear recurrence with `n`-INDEPENDENT coefficients.
