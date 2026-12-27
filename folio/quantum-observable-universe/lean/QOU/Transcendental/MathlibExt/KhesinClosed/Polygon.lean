@@ -54,7 +54,8 @@ lemma grid_lt {j : ℕ} (hj : j < K) : grid K j < grid K (j + 1) := by
   linarith
 
 /-- Every time is in a step. -/
-lemma exists_step {s : ℝ} (h0 : 0 ≤ s) (h1 : s < 1) : ∃ j < K, grid K j ≤ s ∧ s < grid K (j + 1) := by
+lemma exists_step {s : ℝ} (h0 : 0 ≤ s) (h1 : s < 1) : ∃ j < K, grid K j ≤ s ∧
+    s < grid K (j + 1) := by
   have hKr : (0 : ℝ) < K := Nat.cast_pos.2 hK
   have h2 : 0 ≤ s * K := by positivity
   have h3 : ⌊s * K⌋₊ < K := (Nat.floor_lt h2).2 (by nlinarith)

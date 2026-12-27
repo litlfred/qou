@@ -251,7 +251,8 @@ theorem geodesic_limit {A B : R3} {Q : M × M → ℝ} (hQ : Integrable Q (ν.pr
       (N T p / (T.1 * T.2) - Q p) + (T.1 * T.2)⁻¹ * (N' T p - N T p) := by
     funext p; field_simp; ring
   rw [e]
-  refine (n1_add_le (((continuous_id.div_const _).comp_aestronglyMeasurable m1).sub hQ.1)).trans (add_le_add le_rfl ?_)
+  refine (n1_add_le (((continuous_id.div_const _).comp_aestronglyMeasurable m1).sub hQ.1)).trans
+      (add_le_add le_rfl ?_)
   rw [n1_const_mul, Real.enorm_eq_ofReal (by positivity)]
   refine (mul_le_mul_left' h5 _).trans (le_of_eq ?_)
   rw [div_eq_inv_mul, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul ENNReal.toReal_nonneg,

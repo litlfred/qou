@@ -100,7 +100,8 @@ theorem exists_mid_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Fie
       (∀ᶠ T : ℝ × ℝ in large, ∀ᵐ p ∂(ν.prod ν), ∃ n,
         Link μ (unitOrbit g (midPath k ρ A B) T.1 p.1) (unitOrbit g (midPath k ρ A B) T.2 p.2) n) ∧
       ∀ N : ℝ × ℝ → M × M → ℝ, (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), ∀ n : ℤ,
-        Link μ (unitOrbit g (midPath k ρ A B) T.1 p.1) (unitOrbit g (midPath k ρ A B) T.2 p.2) n → N T p = n) →
+        Link μ (unitOrbit g (midPath k ρ A B) T.1 p.1) (unitOrbit g (midPath k ρ A B) T.2 p.2) n →
+            N T p = n) →
         (∀ᶠ T in large, AEStronglyMeasurable (N T) (ν.prod ν)) ∧
           Tendsto (fun T : ℝ × ℝ => n1 (ν.prod ν) fun p => N T p / (T.1 * T.2) - Q p) large
             (𝓝 0) := by

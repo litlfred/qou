@@ -153,7 +153,8 @@ theorem absGauss_geodesics (hG : IsMetric G) {k : OpenPartialHomeomorph M R3}
               absGauss k R c (piece c' a' b') ≤ C := by
   obtain ⟨C, N, hC, hN, hpair⟩ := exists_pair_bound hG hk hx R D
   refine ⟨N * (N * C), ENNReal.mul_ne_top (ENNReal.natCast_ne_top N) (ENNReal.mul_ne_top
-    (ENNReal.natCast_ne_top N) hC), fun c c' x y x' y' h h' hD hD' hap a' b' h0' hab' h1' hin' => ?_⟩
+    (ENNReal.natCast_ne_top N) hC), fun c c' x y x' y' h h' hD hD' hap a' b' h0' hab' h1' hin' =>
+        ?_⟩
   have hba : 0 < b' - a' := sub_pos.2 hab'
   have hin2 : ∀ t ∈ Icc a' b', c' t ∈ chartCBall k R := fun t ht => by
     have := hin' ((t - a') / (b' - a')) ⟨div_nonneg (sub_nonneg.2 ht.1) hba.le, by

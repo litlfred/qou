@@ -47,7 +47,8 @@ theorem first_variation {T V : Type*} [MeasurableSpace T] {μ : Measure T} [IsFi
   have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (𝕜 := ℝ) (ε := 1)
     (x₀ := (0 : ℝ)) (F := fun s t => Φ (x t + s • y t))
     (F' := fun s t => fderiv ℝ Φ (x t + s • y t) (y t)) (bound := fun _ => C * B) one_pos
-    (Eventually.of_forall fun s => hΦ.continuous.comp_aestronglyMeasurable (hx.add (hy.const_smul s)))
+    (Eventually.of_forall fun s => hΦ.continuous.comp_aestronglyMeasurable
+        (hx.add (hy.const_smul s)))
     ?_ ?_ ?_ (integrable_const _) ?_
   · have h1 : IsLocalMin (fun s : ℝ => ∫ t, Φ (x t + s • y t) ∂μ) 0 :=
       Eventually.of_forall fun s => by simpa using hmin s
@@ -144,7 +145,8 @@ theorem du_bois_reymond {a b : ℝ} (hab : a < b) {A p : ℝ → ℝ} {S : Set �
     exact h2
   refine ⟨c, ?_⟩
   have hloc : LocallyIntegrableOn (fun t => f t - c) (Ioo a b) volume :=
-    ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab.le).1 (hf.sub (by simp))).locallyIntegrableOn
+    ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab.le).1
+        (hf.sub (by simp))).locallyIntegrableOn
   have := isOpen_Ioo.ae_eq_zero_of_integral_contDiff_smul_eq_zero hloc fun k hk _ hks => by
     have h1 := hall k hk.continuous
     rw [intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo] at h1

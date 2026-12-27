@@ -78,7 +78,8 @@ lemma contDiff_coeff (hG : IsMetric G) (hk : SmoothChart I k) {x₀ : M} (hx : I
         conv_lhs => rw [eq_sum_ee (fderiv ℝ F z u)]
         rw [Fin.sum_univ_three, Fin.sum_univ_three, chartVec_add, chartVec_add, chartVec_smul,
           chartVec_smul, chartVec_smul]
-    have h5 : k.symm z = (extChartAt I x₀).symm (F z) := ((extChartAt I x₀).left_inv (hx.mem z)).symm
+    have h5 : k.symm z = (extChartAt I x₀).symm (F z) :=
+        ((extChartAt I x₀).left_inv (hx.mem z)).symm
     rw [chartMetric_apply, metric_congr G h5, ha v, ha w]
     simp only [cf]
     have h6 : ∀ (B : KhesinCorrected.E3 →L[ℝ] KhesinCorrected.E3 →L[ℝ] ℝ) (a b : Fin 3 → ℝ)
@@ -86,7 +87,8 @@ lemma contDiff_coeff (hG : IsMetric G) (hk : SmoothChart I k) {x₀ : M} (hx : I
           ∑ i, ∑ j, a i * b j * B (f i) (f j) := fun B a b f => by
       simp only [map_sum, map_smul, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
         smul_eq_mul, Finset.mul_sum, mul_assoc]
-      exact Finset.sum_comm.trans (Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
+      exact Finset.sum_comm.trans (Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _
+          => by
         ring)
     exact h6 (G ((extChartAt I x₀).symm (F z))) _ _ fun i => chartVec x₀ (F z) (ee i)
   rw [e]
@@ -100,7 +102,8 @@ theorem contDiff_chartMetric (hG : IsMetric G) (hk : SmoothChart I k) {x₀ : M}
 
 omit [IsManifold I ∞ M] in
 /-- The square of the speed of a curve, in the chart. -/
-lemma chartMetric_vel (hk : SmoothChart I k) {b : ℝ → M} {t : ℝ} (hb : MDifferentiableAt 𝓘(ℝ, ℝ) I b t)
+lemma chartMetric_vel (hk : SmoothChart I k) {b : ℝ → M} {t : ℝ}
+    (hb : MDifferentiableAt 𝓘(ℝ, ℝ) I b t)
     (hs : b t ∈ k.source) : G (b t) (vel b t) (vel b t) =
       chartMetric G k (k (b t)) (deriv (fun t => k (b t)) t) (deriv (fun t => k (b t)) t) := by
   have h1 := deriv_chart hk hb hs

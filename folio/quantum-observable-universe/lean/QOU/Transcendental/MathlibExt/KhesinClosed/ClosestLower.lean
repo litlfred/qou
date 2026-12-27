@@ -33,7 +33,8 @@ lemma Straight.swap {Q : E →ₗ[ℝ] E →ₗ[ℝ] ℝ} {c K d : ℝ} {p q : E
     by rw [← h.symm]; exact h.angle⟩
 
 lemma sq_bound {c K M X n d : ℝ} (hc : 0 < c) (hK : 1 ≤ K) (hM : 0 ≤ M)
-    (hMc : 8 * K ^ 2 ≤ c ^ 2 * M ^ 2) (hn : 0 ≤ n) (hd : 0 ≤ d) (h : c ^ 2 * X ^ 2 ≤ 8 * (K * n ^ 2 + K ^ 2 * d ^ 2)) :
+    (hMc : 8 * K ^ 2 ≤ c ^ 2 * M ^ 2) (hn : 0 ≤ n) (hd : 0 ≤ d)
+        (h : c ^ 2 * X ^ 2 ≤ 8 * (K * n ^ 2 + K ^ 2 * d ^ 2)) :
     X ≤ M * (n + d) := by
   refine le_of_sq_le_sq ?_ (by positivity)
   have h1 : 8 * (K * n ^ 2 + K ^ 2 * d ^ 2) ≤ 8 * K ^ 2 * (n + d) ^ 2 := by

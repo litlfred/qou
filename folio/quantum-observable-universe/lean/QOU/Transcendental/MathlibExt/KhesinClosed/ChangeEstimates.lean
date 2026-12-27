@@ -64,7 +64,8 @@ lemma pairEst_near {f : V → W} {x : V} (h : ContDiffAt ℝ 2 f x) :
       (fun u hu => (hb u (hsub hu)).1.2.hasFDerivAt.hasFDerivWithinAt)
       (fun u hu => (h2 u (hsub hu) y hy).trans (mul_le_mul_of_nonneg_left (by
         rw [norm_sub_rev y z]
-        exact norm_sub_le_of_mem_segment (segment_symm ℝ z y ▸ hu)) hD0)) (left_mem_segment ℝ z y) (right_mem_segment ℝ z y)
+        exact norm_sub_le_of_mem_segment (segment_symm ℝ z y ▸ hu)) hD0)) (left_mem_segment ℝ z y)
+            (right_mem_segment ℝ z y)
     refine h3.trans ?_
     rw [mul_assoc, ← pow_two]
     gcongr; linarith

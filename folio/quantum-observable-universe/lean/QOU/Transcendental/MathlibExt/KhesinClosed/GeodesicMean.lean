@@ -213,7 +213,8 @@ theorem error_point {P : Measure (M × M)} (hk : SmoothChart I k) (hρ : Legs I 
   have hcn := isPath_cone hk hρ
   have k₀ : ∀ i ≤ ⌊T₁⌋₊, ∀ j ≤ ⌊T₂⌋₊, ∀ m : ℤ,
       Link μ (legLoop g (cone k ρ (coo k 1 w.1)) (tm T₁ ⌊T₁⌋₊ i) (g i p.1))
-        (legLoop g (cone k ρ (coo k 1 w.2)) (tm T₂ ⌊T₂⌋₊ j) (g j p.2)) m → ENNReal.ofReal |(m : ℝ)| ≤
+        (legLoop g (cone k ρ (coo k 1 w.2)) (tm T₂ ⌊T₂⌋₊ j) (g j p.2)) m →
+            ENNReal.ofReal |(m : ℝ)| ≤
           F₀ (tmI hT₁ hn₁ i) (tmI hT₂ hn₂ j) ((g i p.1, w.1), (g j p.2, w.2)) := fun i _ j _ m hm =>
     f₀.link (tmI hT₁ hn₁ i) (tmI hT₂ hn₂ j) ((g i p.1, w.1), (g j p.2, w.2)) m hm
   have k₁ : ∀ i ≤ ⌊T₁⌋₊, ∀ m : ℤ,
@@ -223,7 +224,8 @@ theorem error_point {P : Measure (M × M)} (hk : SmoothChart I k) (hρ : Legs I 
     f₁.link (tmI hT₁ hn₁ i) T₂ ((g i p.1, w.1), (p.2, w.2)) m hm
   have k₂ : ∀ j ≤ ⌊T₂⌋₊, ∀ m : ℤ,
       Link μ (errLoop c (cone k ρ (coo k 1 w.1)) (g T₁ p.1) p.1)
-        (legLoop g (cone k ρ (coo k 1 w.2)) (tm T₂ ⌊T₂⌋₊ j) (g j p.2)) m → ENNReal.ofReal |(m : ℝ)| ≤
+        (legLoop g (cone k ρ (coo k 1 w.2)) (tm T₂ ⌊T₂⌋₊ j) (g j p.2)) m →
+            ENNReal.ofReal |(m : ℝ)| ≤
           F₂ T₁ (tmI hT₂ hn₂ j) ((p.1, w.1), (g j p.2, w.2)) := fun j _ m hm =>
     f₂.link T₁ (tmI hT₂ hn₂ j) ((p.1, w.1), (g j p.2, w.2)) m hm
   have k₃ : ∀ m : ℤ, Link μ (errLoop c (cone k ρ (coo k 1 w.1)) (g T₁ p.1) p.1)
@@ -233,7 +235,8 @@ theorem error_point {P : Measure (M × M)} (hk : SmoothChart I k) (hρ : Legs I 
   have kΛ : ∀ u v, ∀ m : ℤ, Link μ (legLoop g (cone k ρ (coo k 1 w.1)) 1 u)
       (legLoop g (cone k ρ (coo k 1 w.2)) 1 v) m → (fun u v => Λ (u, v)) u v = m :=
     fun u v m hm => hΛ (u, v) m hm
-  have key := split_paths h.interior h.volume hg.zero (flow_add_manifold h hg) (piecewise_orb h hg) hc
+  have key := split_paths h.interior h.volume hg.zero (flow_add_manifold h hg) (piecewise_orb h hg)
+      hc
     (hcn _) (hcn _) hT₁ hT₂ a₁ a₂ h1 hn kΛ k₀ k₁ k₂ k₃
   unfold errR
   exact key

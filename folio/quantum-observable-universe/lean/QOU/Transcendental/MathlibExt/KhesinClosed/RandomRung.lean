@@ -45,7 +45,8 @@ lemma measurable_rungU {Z : Type*} [MeasurableSpace Z] {E v w : Z → E3} {t : Z
     (hE : Measurable E) (hv : Measurable v) (hw : Measurable w) (ht : Measurable t) :
     Measurable fun z => rungU (E z) (v z) (w z) (t z) := by
   have h1 : Measurable fun z => E z - t z • w z := hE.sub (ht.smul hw)
-  exact (((continuous_abs.measurable.comp (measurable_det3 h1 hv hw)).div (h1.norm.pow_const 3)).ennreal_ofReal).add
+  exact (((continuous_abs.measurable.comp (measurable_det3 h1 hv hw)).div
+      (h1.norm.pow_const 3)).ennreal_ofReal).add
     (hv.norm.ennreal_ofReal.mul h1.norm.inv.ennreal_ofReal)
 
 /-- The mean over the segments, for one point of the curve. -/
@@ -58,7 +59,8 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
   refine ⟨C + D, ENNReal.add_ne_top.2 ⟨hC, hD⟩, fun E v q hE hq => ?_⟩
   have hU : Measurable fun p : E3 × ℝ => rungU E v p.1 p.2 :=
     measurable_rungU measurable_const measurable_const measurable_fst measurable_snd
-  have hG : Measurable fun w : E3 => ∫⁻ t in Icc (0 : ℝ) 1, rungU E v w t := hU.lintegral_prod_right'
+  have hG : Measurable fun w : E3 => ∫⁻ t in Icc (0 : ℝ) 1, rungU E v w t :=
+      hU.lintegral_prod_right'
   calc ∫⁻ m in Metric.closedBall (0 : E3) r, ∫⁻ t in Icc (0 : ℝ) 1, rungU E v (m - q) t
       ≤ ∫⁻ w in Metric.closedBall (0 : E3) (2 * r), ∫⁻ t in Icc (0 : ℝ) 1, rungU E v w t := by
         rw [← lintegral_indicator measurableSet_closedBall,
@@ -79,7 +81,8 @@ lemma random_rung_point {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤
         have m1 : Measurable fun p : ℝ × E3 => ENNReal.ofReal (|det3 (E - p.1 • p.2) v p.2| /
             ‖E - p.1 • p.2‖ ^ 3) := by
           have h3 : Measurable fun p : ℝ × E3 => E - p.1 • p.2 := by fun_prop
-          exact ((continuous_abs.measurable.comp (measurable_det3 h3 measurable_const measurable_snd)).div
+          exact ((continuous_abs.measurable.comp
+              (measurable_det3 h3 measurable_const measurable_snd)).div
             (h3.norm.pow_const 3)).ennreal_ofReal
         have m2 : Measurable fun p : ℝ × E3 => ENNReal.ofReal ‖E - p.1 • p.2‖⁻¹ := by fun_prop
         have e : ∀ t, ∫⁻ w in Metric.closedBall (0 : E3) (2 * r), rungU E v w t =

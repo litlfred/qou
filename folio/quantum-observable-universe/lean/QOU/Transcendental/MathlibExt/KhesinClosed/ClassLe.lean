@@ -4,8 +4,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkPolygon
 # A bound for the linking number of loops near two nets
 
 The linking number of loops `a` and `b` near two nets is at most a constant times
-`1 + turning`, where the turning is the sum of the absolute Gauss integrals of `a` with the pieces of
-`b` in the charts and of the swings of `a` around the points of `b` at the times of the grid
+`1 + turning`, where the turning is the sum of the absolute Gauss integrals of `a` with the pieces
+of `b` in the charts and of the swings of `a` around the points of `b` at the times of the grid
 (`Net.class_le`).
 
 Archimedean step: T1 Markov's inequality

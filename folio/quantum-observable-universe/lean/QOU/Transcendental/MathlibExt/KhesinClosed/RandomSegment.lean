@@ -40,7 +40,8 @@ lemma mean_inv_sq (r : ℝ) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (E : E3) (t 
       ⟨ENNReal.one_ne_top, measure_closedBall_lt_top.ne⟩), fun E t ht => ?_⟩
   have hp := Real.pi_pos
   have h : ∀ w : E3, ENNReal.ofReal (‖E - t • w‖⁻¹ ^ 2) ≤ ENNReal.ofReal (t⁻¹ ^ 2) *
-      (ENNReal.ofReal (36 * Real.pi) * ENNReal.ofReal (AsymptoticLinking.ker (w - t⁻¹ • E))) := fun w => by
+      (ENNReal.ofReal (36 * Real.pi) * ENNReal.ofReal (AsymptoticLinking.ker (w - t⁻¹ • E))) :=
+          fun w => by
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have h1 : E - t • w = (-t) • (w - t⁻¹ • E) := by
@@ -51,7 +52,8 @@ lemma mean_inv_sq (r : ℝ) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (E : E3) (t 
     set z := w - t⁻¹ • E
     have h2 : nrm z ≤ 3 * ‖z‖ := nrm_le z
     rcases (norm_nonneg z).eq_or_lt with h3 | h3
-    · rw [← h3]; simp only [_root_.inv_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+    · rw [← h3]; simp only [_root_.inv_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+        zero_pow]
       have := nrm_nonneg z
       positivity
     · have h4 : 0 < nrm z := h3.trans_le (norm_le_nrm z)

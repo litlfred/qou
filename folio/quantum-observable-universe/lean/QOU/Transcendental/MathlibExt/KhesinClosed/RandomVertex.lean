@@ -145,7 +145,8 @@ theorem mean_kap_edge (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
   have hcs := hl.smooth_symm.continuous
   have hm : ∀ (t : ℝ), Measurable fun v : M × M => cseg l (coo l ρ v.1) (coo l ρ v.2) t :=
     fun t => hcs.measurable.comp ((measurable_coo.comp measurable_fst).add
-      (((measurable_coo.comp measurable_snd).sub (measurable_coo.comp measurable_fst)).const_smul t))
+      (((measurable_coo.comp measurable_snd).sub (measurable_coo.comp measurable_fst)).const_smul
+          t))
   have hone : ∀ π : Measure M, Rand ν l ρ c π → ∀ z₁, nrm z₁ ≤ ρ → ∀ t ∈ Icc (0 : ℝ) (1 / 2),
       ∀ p, ∫⁻ x, kap k R (cseg l (coo l ρ x) z₁ t) p ∂π ≤ C * D := fun π hπ z₁ hz t ht p => by
     have hm1 : Measurable fun x => cseg l (coo l ρ x) z₁ t :=

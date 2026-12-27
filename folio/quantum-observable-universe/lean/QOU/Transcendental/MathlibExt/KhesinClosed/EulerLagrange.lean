@@ -145,7 +145,8 @@ lemma Minimal.integrable_comp [FiniteDimensional ℝ E] (h : Minimal g a b S w w
   haveI : IsFiniteMeasure (volume.restrict (Ioc a b)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab.le]
-  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : E × E) B).exists_bound_of_continuousOn hF.continuousOn
+  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : E × E) B).exists_bound_of_continuousOn
+      hF.continuousOn
   refine Integrable.of_bound (hF.comp_aestronglyMeasurable h.meas_pair) C ?_
   filter_upwards [hB] with t ht using hC _ (mem_closedBall_zero_iff.2 ht)
 

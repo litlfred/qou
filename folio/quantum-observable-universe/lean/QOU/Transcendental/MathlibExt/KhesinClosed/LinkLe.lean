@@ -152,7 +152,8 @@ theorem link_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
       ∑ σ, ∑ σ', C σ σ', ENNReal.sum_ne_top.2 fun σ _ => ENNReal.sum_ne_top.2 fun σ' _ => hC σ σ',
         hr, fun i => hls _, fun i => hlx _, fun i => hκs _, fun i => hκx _, fun i => grid_mem _,
           fun a ha b hb n hn => ?_⟩
-  have hcov : ∀ c : ℝ → M, ∃ σ : Fin K → s, ∀ j : Fin K, dist (c (grid K j)) (σ j) < δ := fun c => by
+  have hcov : ∀ c : ℝ → M, ∃ σ : Fin K → s, ∀ j : Fin K, dist (c (grid K j)) (σ j) < δ :=
+      fun c => by
     have h3 : ∀ j : Fin K, ∃ z : s, dist (c (grid K j)) z < δ := fun j => by
       obtain ⟨z, hz, h4⟩ := mem_iUnion₂.1 (hs (mem_univ (c (grid K j))))
       exact ⟨⟨z, hz⟩, h4⟩

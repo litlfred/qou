@@ -40,7 +40,8 @@ lemma energy_of_length {a b L : ℝ} (hab : a < b) (hL : 0 ≤ L) {p q : ℝ →
     (h : ENNReal.ofReal L * volume (Ioc a b) ≤ ∫⁻ t in Ioc a b, ENNReal.ofReal √(q t)) :
     ∫ t in a..b, p t ≤ ∫ t in a..b, q t := by
   have h1 : L * (b - a) ≤ ∫ t in Ioc a b, √(q t) := by
-    rw [← ofReal_integral_eq_lintegral_ofReal hq' (Eventually.of_forall fun t => Real.sqrt_nonneg _),
+    rw [← ofReal_integral_eq_lintegral_ofReal hq'
+        (Eventually.of_forall fun t => Real.sqrt_nonneg _),
       Real.volume_Ioc, ← ENNReal.ofReal_mul hL] at h
     exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg fun t => Real.sqrt_nonneg _)).1 h
   have hc : IntegrableOn (fun _ : ℝ => L ^ 2) (Ioc a b) := integrableOn_const measure_Ioc_lt_top.ne
@@ -85,7 +86,8 @@ lemma Shortest.finite (h : Shortest G c x y) : curveLength G c ≠ ⊤ := by
 /-- The length on an interval, for a curve that agrees with the shortest one outside. -/
 lemma Shortest.length_le (h : Shortest G c x y) {c' : ℝ → M} (h' : IsPath I c' x y) {a b : ℝ}
     (h0 : 0 ≤ a) (h1 : b ≤ 1) (he : ∀ t ∉ Ioo a b, c' t = c t) :
-    curveLength G c * volume (Ioc a b) ≤ ∫⁻ t in Ioc a b, ENNReal.ofReal (len G (c' t) (vel c' t)) := by
+    curveLength G c * volume (Ioc a b) ≤ ∫⁻ t in Ioc a b,
+        ENNReal.ofReal (len G (c' t) (vel c' t)) := by
   let f : (ℝ → M) → ℝ → ℝ≥0∞ := fun c t => ENNReal.ofReal (len G (c t) (vel c t))
   have hsub : Ioc a b ⊆ Icc 0 1 := fun t ht => ⟨h0.trans ht.1.le, ht.2.trans h1⟩
   have sp : ∀ c, curveLength G c = (∫⁻ t in Ioc a b, f c t) + ∫⁻ t in Icc 0 1 \ Ioc a b, f c t :=

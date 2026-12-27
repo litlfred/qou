@@ -136,7 +136,8 @@ theorem mean_edge_right (j : Fin K) {R : ℝ} (hR : ρ j ≤ R) (A : ℝ) :
             ∀ v, absGauss (l j) R a (edgeP hK l ρ v j) ≤ F v := by
   obtain ⟨D, hD, h⟩ := N.mean_dbl_edge hI hμ hν (N.hl j) R
   refine ⟨ENNReal.ofReal (6 * (A * (2 * ρ j))) * D, ENNReal.mul_ne_top ENNReal.ofReal_ne_top hD,
-    fun a ha hA => ⟨fun v => ENNReal.ofReal (6 * (A * (2 * ρ j))) * dbl (l j) R (edgeP hK l ρ v j) a,
+    fun a ha hA => ⟨fun v => ENNReal.ofReal (6 * (A * (2 * ρ j))) * dbl (l j) R (edgeP hK l ρ v j)
+        a,
       (h a ha j).1.const_mul _, ?_, fun v => ?_⟩⟩
   · rw [lintegral_const_mul _ (h a ha j).1]
     exact mul_le_mul_left' (h a ha j).2 _

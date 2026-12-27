@@ -149,7 +149,8 @@ end Net
 section
 
 /-- The laws of the vertices are at most a constant times the volume. -/
-lemma rand_ball [MeasurableSpace M] [BorelSpace M] {ν : Measure M} {K : ℕ} (x : Fin K → M) (δ : ℝ) (j : Fin K) : ∀ (k : OpenPartialHomeomorph M R3) (r : ℝ),
+lemma rand_ball [MeasurableSpace M] [BorelSpace M] {ν : Measure M} {K : ℕ} (x : Fin K → M) (δ : ℝ)
+    (j : Fin K) : ∀ (k : OpenPartialHomeomorph M R3) (r : ℝ),
     Metric.ball (x j) δ ⊆ chartCBall k r →
       Rand ν k r (∑ j, (ν (Metric.ball (x j) δ))⁻¹) (ν[|Metric.ball (x j) δ]) := fun k r h => by
   have hm : MeasurableSet (Metric.ball (x j) δ) := Metric.isOpen_ball.measurableSet
@@ -210,8 +211,10 @@ theorem Net.ae_edges_miss {e : ℝ → M} (he : PiecewiseC1 I e 1) :
     ∀ᵐ v ∂(ranV ν x δ), ∀ j, Apart e (edgeP hK l ρ v j) := by
   haveI := N.prob hI hμ hν
   refine ae_all_iff.2 fun j => ?_
-  exact (map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).quasiMeasurePreserving.ae (ae_edge_miss hI hμ hν (N.hl j)
-    (N.const_ne_top hI hμ hν) (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j)) he)
+  exact (map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).quasiMeasurePreserving.ae
+      (ae_edge_miss hI hμ hν (N.hl j)
+    (N.const_ne_top hI hμ hν) (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j))
+        he)
 
 omit [CompactSpace M] in
 /-- **The kernel along the random polygon** and a curve, in the mean. -/
@@ -244,7 +247,8 @@ theorem Net.mean_dbl_edge {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
   refine ⟨by simp_rw [e1]; exact hG.lintegral_prod_right', ?_⟩
   simp_rw [e1]
   rw [lintegral_lintegral_swap hG.aemeasurable]
-  have h2 : ∀ s, ∫⁻ v, (∫⁻ t in Icc (0 : ℝ) 1, F ((v, s), t)) ∂(ranV ν x δ) ≤ ∑ j, D j := fun s => by
+  have h2 : ∀ s, ∫⁻ v, (∫⁻ t in Icc (0 : ℝ) 1, F ((v, s), t)) ∂(ranV ν x δ) ≤ ∑ j, D j :=
+      fun s => by
     have hF2 : Measurable fun p : (Fin K → M) × ℝ => F ((p.1, s), p.2) :=
       hF.comp ((measurable_fst.prodMk measurable_const).prodMk measurable_snd)
     rw [lintegral_lintegral_swap hF2.aemeasurable]
@@ -253,7 +257,8 @@ theorem Net.mean_dbl_edge {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
         (coo (l j) (ρ j) v.2) (cut s)) (e (cut t)) :=
       (measurable_kap k R).comp (((measurable_edge (N.hl j) (ρ j)).comp
         (measurable_id.prodMk measurable_const)).prodMk measurable_const)
-    exact ((map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).lintegral_comp hk2).trans_le ((h j _ _ inferInstance inferInstance
+    exact ((map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).lintegral_comp hk2).trans_le
+        ((h j _ _ inferInstance inferInstance
       (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j)) _ _ (cut_mem s)).trans
         (Finset.single_le_sum (f := D) (fun _ _ => zero_le _) (Finset.mem_univ j)))
   exact (lintegral_mono fun s => h2 s).trans (by simp)

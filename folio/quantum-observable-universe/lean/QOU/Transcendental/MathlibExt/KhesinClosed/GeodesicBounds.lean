@@ -143,7 +143,8 @@ theorem exists_geo_estimates {g : E → E →L[ℝ] E →L[ℝ] ℝ} (hg : ContD
       ∀ x y p q a b, ‖x‖ ≤ R → ‖y‖ ≤ R → g x p p = 1 → g y q q = 1 → GeoE g x p a → GeoE g y q b →
         ‖a - b‖ ≤ P * (‖x - y‖ + ‖p - q‖) := by
   obtain ⟨c, hc, hlow⟩ := exists_lower hg.continuous hp R
-  obtain ⟨L, hL, hL1, hL2⟩ := exists_lipschitz_ball (hg.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)) R
+  obtain ⟨L, hL, hL1, hL2⟩ := exists_lipschitz_ball (hg.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2))
+      R
   obtain ⟨D, hD, hD1, hD2⟩ := exists_lipschitz_ball
     (hg.fderiv_right (m := 1) (by norm_num)) R
   let P : ℝ := 1 + 1 / c

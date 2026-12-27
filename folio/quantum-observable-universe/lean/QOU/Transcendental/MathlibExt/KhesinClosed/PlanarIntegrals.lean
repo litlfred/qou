@@ -20,7 +20,8 @@ open MeasureTheory Set Filter Topology ENNReal
 /-- `∫ m κ / (m + κ |x|)² dx ≤ 2`. -/
 theorem lintegral_scale_le {m κ : ℝ} (hm : 0 < m) (hκ : 0 ≤ κ) :
     ∫⁻ x : ℝ, ENNReal.ofReal (m * κ / (m + κ * |x|) ^ 2) ≤ 2 := by
-  have hd : ∀ x ∈ Ici (0 : ℝ), HasDerivAt (fun x => -(m / (m + κ * x))) (m * κ / (m + κ * x) ^ 2) x :=
+  have hd : ∀ x ∈ Ici (0 : ℝ), HasDerivAt (fun x => -(m / (m + κ * x))) (m * κ / (m + κ * x) ^ 2)
+      x :=
     fun x hx => by
       have h0 : m + κ * x ≠ 0 := by
         have : 0 ≤ κ * x := mul_nonneg hκ hx
