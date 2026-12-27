@@ -1824,6 +1824,7 @@ import MathlibExt.ThreeSymmetricCompactSix
 import MathlibExt.ThreeSymmetricCompactSeven
 import MathlibExt.ThreeSymmetricAdapted
 import MathlibExt.ThreeSymmetricLeftInvariant
+import MathlibExt.ThreeSymmetricCircle
 import MathlibExt.ThreeSymmetricComplex
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
