@@ -8,7 +8,7 @@ $$
   = |B|\,f\,\bigl(n(n-1)(q - q^{-1}) + 2(q + q^{-1})\,c(\lambda)\bigr) .
 $$
 
-*(c) If $\lambda = (a, b)$ has at most two rows and $T = (a - b)/2$, then $4c(\lambda) = 4T(T+1) + n(n-4)$. So over a field of characteristic zero the mean of the operator in (b) over $S_\lambda$ is*
+*(c) If $\lambda = (a, b)$ has at most two rows and $T = (a - b)/2$, then $4c(\lambda) = 4T(T+1) + n(n-4)$. So if $2$, $n(n-1)$ and $f$ are units in $R$, the mean of the operator in (b) over $S_\lambda$, its trace divided by $f$, is*
 $$
   \frac{|B|}{2}\,(q - q^{-1}) + \frac{|B|\,(q + q^{-1})}{n(n-1)}\Bigl(T(T+1) + \frac{n(n-4)}{4}\Bigr).
 $$
