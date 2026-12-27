@@ -38,3 +38,12 @@ Corrections:
 2. Paragraph on manifolds: M must be orientable, otherwise its group is not in PSL₂(ℂ). Say what Γ is: the group of all matrices in SL₂(ℂ) over the elements of π₁(M) ⊂ PSL₂(ℂ). Γ^(2) is then the same for every choice of signs, as the last sentence says.
 3. Scope, last sentence: "the group in item 5 is isomorphic to the knot group" is proved for K = ℂ only (`prop:ideal-gluing-presentation`, item 2). Over a finite field it is false. Write "For K = ℂ". In item 5, "Riley's representation" is right over every K as a homomorphism.
 4. Optional: the shape depends on the order of the vertices. The other orders give 1/z, 1 - z and so on, which generate the same field, so no choice matters. One sentence would connect the page to the shapes in the census data.
+
+2026-12-27, second reading of item 6 and of the changed Scope note, same reader. **Signed**, with one small correction. Read, not compiled again by me.
+
+- `FiveTwo.traceField_eq`, `closure_pairings` (h⁻¹g = y x⁻¹ y⁻¹ = c, (c h)⁻¹ = x, then y from the third pairing) and the three pairings on the page agree with the Lean definitions.
+- Checked independently at 11 roots of u³ = u² - 2u + 1 in nine prime fields of odd characteristic: the matrices satisfy W x = y W with W = x y x⁻¹ y⁻¹ x y; the images of the nine points under the pairings are as stated; the vertices of each tetrahedron are different; all shapes are 1 - u.
+- θ = 1 - u is a root of θ³ - 2θ² + 3θ - 1, the polynomial of 5₂ on `hyperbolic-knot-shape-fields`, so the two pages agree. Discriminant -23 recomputed.
+- Scope note: right. `prop:ideal-gluing-presentation` items 2 and 3 have w = -ω = e^{-πi/3} and the root u with negative imaginary part. The earlier corrections 1 to 3 are in the page.
+
+Correction: "the other vertices are its images under the face pairings and their products" needs inverses. Write: with g = h y x⁻¹ y⁻¹ and k = h y⁻¹ x y x⁻¹ y⁻¹ we have P = h∞, Q = h⁻¹∞, T = gQ, S = hT, V = k⁻¹P (this is what Lean does).
