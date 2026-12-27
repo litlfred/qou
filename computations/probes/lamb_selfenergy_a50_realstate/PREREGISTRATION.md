@@ -122,3 +122,25 @@ constant:
 
 P3 is therefore stated as `R(k) = (α/π) k² L(k)` at each test k. No constant is
 fitted at any k.
+
+## Addendum 2 (2026-12-27, after stage 2a, before any code that computes the cut from real states): change of dispersion variable
+
+Stage 2a showed that a dispersion in s = p² at fixed q² needs two constants per
+insertion. At the level of the full amplitude this is structural: at zero energy
+transfer the quantity wanted is (up to the unsubtracted T₂ part) the subtraction
+function itself, so a dispersion in energy cannot supply it.
+
+The route therefore changes variable. R is treated as an analytic function of the
+Coulomb-photon virtuality x = k² = −q² at zero energy transfer. Its only cut is
+x < 0 (timelike q²): the e+γ cut (s = 1 + q² above threshold) and, from q² = 4m²,
+the e⁺e⁻ pair cut. Both are real two-particle states. Claim (premise R-e): R(x)
+is fixed by that cut plus the single charge condition R(0) = 0, with no other
+constant.
+
+New predictions:
+- P2b-i: with the literature R (check object only), the once-subtracted
+  x-dispersion reproduces R at real x.
+- P2b-ii: the cut computed from real e+γ and e⁺e⁻ states (Cutkosky, no literature
+  formula) equals Im R on x < 0.
+- P3, P4 as before.
+Falsifier F1 now reads: P2b-i or P2b-ii fails.
