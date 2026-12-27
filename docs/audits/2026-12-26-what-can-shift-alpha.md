@@ -48,10 +48,11 @@ ones with photons that are emitted and absorbed again. The one recorded exceptio
 
 This narrows S1. Lean: `QOU/Electromagnetism/ForwardMotion.lean`, no `sorry`.
 
-**Motion of charges gives nothing, to all orders.** Sum over all closed histories of a charge that hops between points of
-a finite piece of spacetime, each link carrying a factor from the field. The sum is `det(1 − H)`, or its inverse. If every hop is a step of a
-well-founded order, this determinant is 1 for every field (`no_response`). *Why:* such an order has no closed chain, so there is no loop
-whose phase could depend on the field. A single closed loop does see the field (`loop_response`).
+**Motion of charges gives nothing, to all orders.** A charge hops between points of spacetime, and each link carries a factor from the
+field. The vacuum answers the field only through closed histories, which end where they began (the standard expansion of the
+determinant of the hops, not proved here). If every hop is a step of a well-founded order, every closed history has weight zero, for every field
+(`no_response`). *Why:* such an order has no closed chain, so no loop is left whose phase could depend on the field. A single closed loop does see the
+field (`loop_response`).
 
 The first axiom of `def:quantum-universe` is that the order of braidings is well-founded. To apply it here one
 needs two readings, which are not theorems: that this order is time (the paper calls this an interpretation, `prop:braiding-induced-ordering`),
@@ -105,7 +106,7 @@ computed here, and the zero-mode blocks of the paper do not state it.
 ## Where π can come from
 
 Treat `q` as a variable. Then `2/(3π)` is not a quotient of two polynomials in `q^{1/2}` with rational coefficients: a constant that is
-not rational is never such a quotient (`constant_not_descend`, with `π` irrational). The same holds for `[2]/(8π)`: divide by `[2]`.
+such a quotient is rational (`constant_quotient`), and `π` is irrational. The same holds for `[2]/(8π)`: divide by `[2]`.
 Hence traces, crossing values, the Haar integral of a polynomial in the generators with rational coefficients, and
 divisions of these cannot produce either term. A step with an integral over a continuous space, or an infinite sum, is needed. This is about `q` as a
 variable; at one real value of `q` it says nothing.

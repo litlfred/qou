@@ -2,11 +2,8 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Data.Set.Card
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.WellFounded
-import Mathlib.Tactic.Ring
 
 /-!
 # Charges that only move forward in time do not answer a field
@@ -14,70 +11,60 @@ import Mathlib.Tactic.Ring
 Ref: [leitner2026] `rem:vacuum-polarization-virtual-pairs`, `conj:photon-ir-zero-mode-bring`. Continues
 `QOU.Electromagnetism.CouplingShift`.
 
-A charge hops between the points of a finite piece of spacetime. `H x y` is the amplitude of the hop from `x`
-to `y`, and a field multiplies it by a link factor `u x y`. Summing over all closed histories of the charge
-gives `det (1 − H)`, or its inverse for the other statistics. So the way this determinant changes with `u` is the whole
-response of the vacuum.
+A charge hops between points of spacetime. `H x y` is the amplitude of the hop from `x` to `y`, and a field multiplies
+it by a link factor `u x y`. The weight of a history is the product over its hops. The vacuum answers a field only
+through closed histories, which end where they began.
 
-* `det_forward`: if every hop goes to a later time, the determinant is `1`.
-* `det_wellFounded`: the same if every hop is a step of a well-founded order, as the first axiom of
-  `def:quantum-universe` asks of the order of braidings.
-* `no_response`: then it is `1` for every field `u`, to all orders in the field.
-* `loop_response`: three hops that close a loop give `1` minus the product of the three amplitudes, and with a field the
-  product of the three link factors enters. A closed loop is not a step of any such order.
+* `no_closed`: a well-founded relation has no closed chain of at least one step.
+* `closed_history_zero`: if every hop that occurs is a step of a well-founded order, every closed history has weight zero.
+* `no_response`: then it has weight zero for every field `u`, to all orders in the field.
+* `loop_response`: a closed history of three hops has the weight without a field times the product of its three link factors.
 
-Over any commutative ring. Not claimed: which hops the paper has.
+Over any commutative ring and any set of points. Not claimed: which hops the paper has.
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Electromagnetism.ForwardMotion
 
-open Matrix
+open Finset
 
-variable {R ι τ : Type*} [CommRing R] [Fintype ι] [DecidableEq ι] [LinearOrder τ]
+variable {R ι : Type*} [CommRing R]
 
-/-- Every hop goes to a strictly later time. -/
-def Forward (t : ι → τ) (H : Matrix ι ι R) : Prop := ∀ x y, ¬ t x < t y → H x y = 0
+/-- The weight of the history `c 0 → c 1 → … → c n`. -/
+def weight (H : ι → ι → R) (c : ℕ → ι) (n : ℕ) : R := ∏ i ∈ range n, H (c i) (c (i + 1))
 
-/-- The hops in a field: each is multiplied by the factor of its link. -/
-def inField (u H : Matrix ι ι R) : Matrix ι ι R := fun x y => u x y * H x y
-
-/-- **Forward hops close no loop.** -/
-theorem det_forward {t : ι → τ} {H : Matrix ι ι R} (h : Forward t H) : (1 - H).det = 1 := by
-  have hb : (1 - H).BlockTriangular t := fun x y hxy => by
-    rw [sub_apply, h x y hxy.not_gt, one_apply_ne (fun e => hxy.ne (by rw [e])), sub_zero]
-  rw [hb.det]
-  refine Finset.prod_eq_one fun k _ => ?_
-  have e : (1 - H).toSquareBlock t k = 1 := by
-    ext x y
-    have hxy : ¬ t x.1 < t y.1 := by rw [x.2, y.2]; exact lt_irrefl k
-    simp [toSquareBlock_def, h _ _ hxy, one_apply, Subtype.ext_iff]
-  rw [e, det_one]
-
-/-- **A well-founded order of the hops is enough.** The number of points before a point serves as its time. -/
-theorem det_wellFounded {r : ι → ι → Prop} (hr : WellFounded r) {H : Matrix ι ι R}
-    (h : ∀ x y, H x y ≠ 0 → r x y) : (1 - H).det = 1 := by
+/-- **A well-founded order has no closed chain.** -/
+theorem no_closed {r : ι → ι → Prop} (hr : WellFounded r) {c : ℕ → ι} {n : ℕ}
+    (h : ∀ i ≤ n, r (c i) (c (i + 1))) : c (n + 1) ≠ c 0 := fun e => by
   have hi : ∀ x, ¬ Relation.TransGen r x x := fun x =>
     hr.transGen.induction (C := fun x => ¬ Relation.TransGen r x x) x fun x ih hx => ih x hx hx
-  refine det_forward (t := fun x => {z | Relation.TransGen r z x}.ncard) fun x y hxy => ?_
-  by_contra e
-  have hs := h x y e
-  exact hxy (Set.ncard_lt_ncard ⟨fun z hz => Relation.TransGen.tail hz hs,
-    fun hsub => hi x (hsub (Relation.TransGen.single hs))⟩ (Set.toFinite _))
+  have ht : ∀ m ≤ n, Relation.TransGen r (c 0) (c (m + 1)) := fun m => by
+    induction m with
+    | zero => exact fun hm => .single (h 0 hm)
+    | succ m ih => exact fun hm => (ih (by omega)).tail (h (m + 1) hm)
+  exact hi (c 0) (e ▸ ht n le_rfl)
+
+/-- **A closed history of forward hops has weight zero.** -/
+theorem closed_history_zero {r : ι → ι → Prop} (hr : WellFounded r) {H : ι → ι → R}
+    (h : ∀ x y, ¬ r x y → H x y = 0) {c : ℕ → ι} {n : ℕ} (hc : c (n + 1) = c 0) :
+    weight H c (n + 1) = 0 := by
+  by_contra hw
+  refine no_closed hr (fun i hi => ?_) hc
+  by_contra hn
+  exact hw (prod_eq_zero (mem_range.2 (Nat.lt_succ_of_le hi)) (h _ _ hn))
 
 /-- **No response to any field, to all orders.** -/
-theorem no_response {r : ι → ι → Prop} (hr : WellFounded r) {H : Matrix ι ι R}
-    (h : ∀ x y, H x y ≠ 0 → r x y) (u : Matrix ι ι R) : (1 - inField u H).det = 1 :=
-  det_wellFounded hr fun x y hxy => h x y (right_ne_zero_of_mul hxy)
-
-/-- Three hops around a loop. -/
-def loop (a b c : R) : Matrix (Fin 3) (Fin 3) R := !![0, a, 0; 0, 0, b; c, 0, 0]
+theorem no_response {r : ι → ι → Prop} (hr : WellFounded r) {H : ι → ι → R}
+    (h : ∀ x y, ¬ r x y → H x y = 0) (u : ι → ι → R) {c : ℕ → ι} {n : ℕ} (hc : c (n + 1) = c 0) :
+    weight (fun x y => u x y * H x y) c (n + 1) = 0 :=
+  closed_history_zero hr (fun x y hxy => by rw [h x y hxy, mul_zero]) hc
 
 /-- **A closed loop sees the field**, through the product of its link factors. -/
-theorem loop_response (a b c : R) (u : Matrix (Fin 3) (Fin 3) R) :
-    (1 - inField u (loop a b c)).det = 1 - (u 0 1 * u 1 2 * u 2 0) * (a * b * c) := by
-  simp [det_fin_three, inField, loop, one_apply]
-  ring
+theorem loop_response (H u : ι → ι → R) {c : ℕ → ι} (hc : c 3 = c 0) :
+    weight (fun x y => u x y * H x y) c 3 =
+      (u (c 0) (c 1) * u (c 1) (c 2) * u (c 2) (c 0)) * weight H c 3 := by
+  simp only [weight, prod_range_succ, prod_range_zero, one_mul, zero_add, Nat.reduceAdd, hc]
+  ac_rfl
 
 end QOU.Electromagnetism.ForwardMotion
