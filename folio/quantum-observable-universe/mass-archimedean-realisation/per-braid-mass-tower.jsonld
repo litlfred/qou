@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Per-braid mass tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation",
+    "papers/quantum-observable-universe/blocks/prop-pentagon-uv-commutation",
     "papers/quantum-observable-universe/blocks/rem-markov-moves-brane-tower",
     "papers/quantum-observable-universe/blocks/prop-pieri-photon-shift"
   ],
