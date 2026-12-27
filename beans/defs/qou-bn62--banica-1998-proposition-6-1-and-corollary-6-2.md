@@ -19,7 +19,9 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 ## Done when
 
-- [ ] Proposition 6.1: an isomorphism of fusion rings with u to v; dim f(r) >= dim r, and the three equivalent conditions
-- [ ] A commutative Woronowicz algebra is amenable
-- [ ] Corollary 6.2 from these, with the isomorphism R+(C(G_q)) = R+(C(G)) of the paper's references [22], [23] as an explicit hypothesis, labelled as such
+- [x] Proposition 6.1: an isomorphism of fusion rings with u to v; dim f(r) >= dim r, and the three equivalent conditions
+- [x] A commutative Woronowicz algebra is amenable
+- [x] Corollary 6.2 from these, with the isomorphism R+(C(G_q)) = R+(C(G)) of the paper's references [22], [23] as an explicit hypothesis, labelled as such
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+- 2026-12-27: Banica, Proposition 6.1 proved: `banica_proposition_6_1` over an archimedean ordered commutative ring, `CompactQuantumGroup.dim_le_and_amenable_iff_of_fusion` over ℂ with the reduced C*-algebra; `coamenable_of_comm` (commutative implies amenable, by polynomial growth); `coamenable_of_fusion_comm` is Corollary 6.2 with R+(C(G_q)) = R+(C(G)) as hypothesis. Commit 9fb9ec2e88 on ca1b1d8a31 (local; patch in /mnt/project-files/cited-results/banica-6-1). Axioms propext, Classical.choice, Quot.sound; 16 of 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS, audit rung of proposition:6.1 proved. corollary:6.2 stays at rung extracted on purpose: for SU(n), Sp(2n), Spin(n) the isomorphism of fusion rules (Rosso; Levendorskii-Soibelman) is not in Lean. Waiting for the owner's card.
