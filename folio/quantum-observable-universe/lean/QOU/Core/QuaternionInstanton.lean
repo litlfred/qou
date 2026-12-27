@@ -25,8 +25,8 @@ so on cyclically.
 **The nilpotents.** Let `u, v` generate the Klein four-group in `S₄` and let the three-cycle `s`
 permute `u, v, uv`. The products `(1 ± u)(1 ± v)` are pairwise orthogonal and each squares to four
 times itself. Put `E = (1 - u)(1 + v) s` and `F = (1 + u)(1 - v) s`. Moving `s` to the right
-permutes the three products other than `(1 + u)(1 + v)` cyclically, so `E²`, `F²` and `F E` vanish and
-`E F = 4 (1 - u)(1 + v) s²`.
+permutes the three products other than `(1 + u)(1 + v)` cyclically, so `E²`, `F²` and
+`F E` vanish and `E F = 4 (1 - u)(1 + v) s²`.
 
 The gauge field is constant, so this is not the instanton of Belavin, Polyakov, Schwartz and
 Tyupkin itself, whose descent to `R`-modules is a separate question.
