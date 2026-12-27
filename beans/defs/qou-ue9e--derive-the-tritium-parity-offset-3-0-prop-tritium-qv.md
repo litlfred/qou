@@ -9,7 +9,7 @@ tags:
     - nuclear-interactions
     - tracking
 created_at: 2026-12-10T23:59:06Z
-updated_at: 2026-12-27T06:48:13Z
+updated_at: 2026-12-27T10:46:32Z
 parent: qou-v2om
 ---
 
@@ -45,3 +45,8 @@ Claimed by 'Derive shell closures and magic numbers': derive the odd-A offset wi
 Proved over a commutative ring: if a distant nucleon does not change the decay energy, then (a − b)² = 0 for every choice of offsets that depend on A only. For q > 1 that is a contradiction. This assumes the formula is meant to hold for nucleons far apart. Electron bookkeeping does not help either: every beta decay makes one electron, so it gives the same offset for all A.
 Second finding: prop:tritium-qvalue-symbolic uses a = −h/2 but cites def:spectator-normalization, which has a = −h³/4; Lean confirms the definition. With the right a, tritium comes out at 0.00047 MeV instead of 0.0179 (measured 0.0186), so the reported −3.64% came from the wrong a.
 The card recommends retiring the proposition, its evaluation and rem:positron-correction to fsh-guts in favour of def:q-value (energy conservation). That fixes the structure but does not derive the number: q_beta_tritium_15_strand still takes the ³H/³He binding gap from measurement. Keep this bean open until the owner answers.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

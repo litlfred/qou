@@ -8,7 +8,7 @@ tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:12Z
-updated_at: 2026-12-27T07:30:18Z
+updated_at: 2026-12-27T10:46:33Z
 parent: b9cj
 ---
 
@@ -34,3 +34,8 @@ This assumes the rule also gives the weight of the partial sets it passes throug
 
 ## 2026-12-27 07:30Z addendum
 The isospin energy of one braid word excludes bρ and bρ² for every real q > 0. Four nucleons release twice what three do, which forces ρ = −2 (IsospinCellWeight.lean). It assumes nucleons at rest.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

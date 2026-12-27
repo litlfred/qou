@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T10:28:47Z
+updated_at: 2026-12-27T10:46:30Z
 parent: b9cj
 ---
 
@@ -33,3 +33,12 @@ Claimed by 'Derive shell closures and magic numbers'.
 Lean: QOU/Core/ThermalReflectionPositivity, commit 8d3732301d (batch 2). The conjecture takes θ to be the half turn Z ↦ −Z, which is a rotation. Then h(θ(α)α) = 0 with α nonzero, so the equality case fails, and the block's sketched formula gives −1 at α.
 With the reflection (u, a) ↦ (u⁻¹, a*), which also reverses products, it is proved for O_q(SU(2)) with the Haar state, over any ordered commutative ring where q and every q^n − 1 are units. The form is zero exactly when the observable's value is zero. In general the statement is equivalent to h(x*x) ≥ 0.
 Open: whether the aether's own Frobenius pairing is this form (qou-t3wz), and the descent to ℝ⁴. The 12-13 owner row on N64 depends on this conjecture and should point at that open part. The new definition and the text change go on the text-fix owner card. Files: /mnt/project-files/thermal-reflection-2026-12-27/.
+
+
+
+## 2026-12-27 10:46Z second part: the aether's Frobenius form is the Haar form up to the scalar λ(1)
+- For O_q(SU(2)), every invariant form is λ(1)·h, and haploidy is proved.
+- For any haploid algebra with a coaction ρ of O_q(SU(2)), λ(a)·1 = λ(1)·(id⊗h)ρ(a). With λ(1) = 1 and a star respected by the coaction, λ is reflection positive exactly when the algebra has some state.
+- PR 17454's Q-system form equals λ/λ(1). This step is on paper only, because the Lean statement is about coactions, not about its C*-category.
+- The descent to ℝ⁴ has no statement to prove: the realisation functor sends a motivic class to an Euler characteristic and does not act on observables. Positivity passes through any field map (proved), so the map itself is what is missing. No Reeb translation is a contraction for h (proved), so the Reeb parameter cannot be the time line of ℝ⁴; at fixed q the natural target is a circle times ℝ³. Choosing that definition is the owner's call.
+Lean: CompactQuantumMetrics/OqSU2ComoduleHaar, OqSU2ComoduleThermal, QOU/Core/ThermalCircleNotLine. Note: docs/audits/2026-12-27-aether-form-is-haar-average.md. Commit ef1d3c5e35 (batch 2, before the rebase).

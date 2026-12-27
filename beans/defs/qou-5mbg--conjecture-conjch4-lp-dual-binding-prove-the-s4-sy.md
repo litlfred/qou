@@ -9,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T06:09:44Z
+updated_at: 2026-12-27T10:46:31Z
 parent: b9cj
 ---
 
@@ -28,3 +28,8 @@ Claimed by 'Derive shell closures and magic numbers': prove or refute the select
 
 ## 2026-12-27 06:10Z refuted as stated
 No ordering of distinct strands is symmetric under the hydrogens, and the minimum is never unique. An owner card for the PR and the text correction is pending; keep this bean open until they are in. Note: /mnt/project-files/molecular-ordering-2026-12-27/.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

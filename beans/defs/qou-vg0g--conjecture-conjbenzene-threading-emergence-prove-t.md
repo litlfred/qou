@@ -9,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T06:16:56Z
+updated_at: 2026-12-27T10:46:31Z
 parent: b9cj
 ---
 
@@ -33,3 +33,8 @@ Claimed by 'Derive shell closures and magic numbers': prove or refute in Lean, w
 BenzeneThreadingSelection now has instances for both signs, over an ordered commutative ring. conj:q-integer-mass-formula is not needed. Three things are stated assumptions: the trace reading, the common factor from the 120-strand skeleton, and the braid words for the separate bonds.
 Tie: Kekulé and Dewar tie, because each is three pairs related by a braid, so the paper's strict Kekulé < Dewar is wrong. The ring is unaffected.
 Condition: the word σ₁…σ₅, with one crossing per neighbour, lies below the ring for both signs. So the selection needs the rule that a shared pair is two crossings, which the conjecture does not state. Keep this bean open for the PR and that text fix.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

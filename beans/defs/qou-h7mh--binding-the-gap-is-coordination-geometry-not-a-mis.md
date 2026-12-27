@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T20:51:00Z
-updated_at: 2026-12-27T08:03:42Z
+updated_at: 2026-12-27T10:46:30Z
 parent: qou-v2om
 ---
 
@@ -171,3 +171,8 @@ Stays open: this count has no bond between two alphas, and its isospin loss lack
 
 ## 2026-12-27 08:03Z clarification (from qou-v0yw)
 The 3A/2 count is a label-blind sum over all pairs, not a graph with three bonds per nucleon. qou-v0yw shows that the graph itself is not determined under the current rules.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

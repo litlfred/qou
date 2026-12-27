@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-27T06:26:03Z
+updated_at: 2026-12-27T10:46:32Z
 parent: qou-zfe5
 ---
 
@@ -43,3 +43,8 @@ Remaining: the Coulomb route, which gives α(H) = 9/2 a₀³. It needs (i) addit
 ## 2026-12-27 06:26Z additivity proved (separate local commit, not on the open card)
 Over a commutative ring: if the parts of a body commute, expectations factor over different parts, and each disturbance has zero expectation, then the first-order operators add and the second-order energies add. Between two bodies the energy is a sum over pairs of parts. If bonds are independent parts (an assumption), the alkane polarizability is linear in n, and the energy between two equal chains is quadratic in n, whatever the bond constants are. Not scored, because the measured values had been seen.
 Blocked: it needs the size and energy gap of a C–H and a C–C bond from the Coulomb problem, and the corpus has these for hydrogen only. zf5b, zfe5 and zfe6 stay blocked.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

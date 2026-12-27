@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:45:00Z
-updated_at: 2026-12-27T07:30:18Z
+updated_at: 2026-12-27T10:46:33Z
 parent: b9cj
 ---
 
@@ -28,3 +28,8 @@ Claimed by 'Derive shell closures and magic numbers': prove, restate or refute i
 3. Nothing makes 8G an energy. The volume conjecture gives a growth rate per colour at roots of unity, so qou-v8ct's unit question stays. cal1_unique already fixes the unit of trace-log energies from the electron.
 4. Outside the proofs: ratios of binding energies don't depend on the unit, and the formula misses them (tritium/deuteron 2.34 against 3.81), so no choice of unit repairs it.
 Proposal: restate the block as a definition, with the scale as a choice. Wording in docs/audits/2026-12-27-binding-scale-8g.md; it goes on the text-fix owner card. The work is pushed on claude/project-thread-elq49c (no PR).
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

@@ -9,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:04Z
-updated_at: 2026-12-27T06:09:44Z
+updated_at: 2026-12-27T10:46:30Z
 parent: b9cj
 ---
 
@@ -23,3 +23,8 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-27 06:10Z claimed and settled for the paper's letters
 Claimed by 'Derive shell closures and magic numbers'. For every q > 1, the interleaved ordering is least among those with an electron linked to both protons, and it lies below two separate atoms. An owner card for the PR is pending; keep this bean open until the PR and the corrected paper text are in. Note: /mnt/project-files/molecular-ordering-2026-12-27/.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

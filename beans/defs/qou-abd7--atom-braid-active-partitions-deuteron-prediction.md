@@ -7,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-10-13T00:00:00Z
-updated_at: 2026-12-27T06:41:04Z
+updated_at: 2026-12-27T10:46:32Z
 parent: qou-v2om
 ---
 
@@ -90,3 +90,8 @@ The bond choice does not change the verdict: V(2)³ is the identity at q = 1, an
 Hooks alone cannot survive: that needs one cycle through all strands, and each nucleon core (σ₀σ₁⁻¹)³ is trivial at q = 1.
 The paper dropped the claim on 2026-12-15 (prop:atom-braid-word-commutative), so no text changes. Close when the PR merges; one owner card covers six proofs.
 Leftovers, not touched: computations/atom_braid_active_partitions.py still tests the dropped claim with a float threshold and could go to fsh-guts, and the block's Lean file still carries lp_channel_reduction_verified.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.

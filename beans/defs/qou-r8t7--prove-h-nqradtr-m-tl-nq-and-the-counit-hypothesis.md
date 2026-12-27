@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:49Z
-updated_at: 2026-12-27T07:14:29Z
+updated_at: 2026-12-27T10:46:33Z
 parent: qou-uisz
 ---
 
@@ -30,3 +30,8 @@ Already on main, over a commutative ring:
 - prop:categorical-mass-markov carries neither hypothesis.
 New: the condition is exact. For every n and every commutative ring, the radical is the TL ideal iff none of [3], …, [n+2] is a zero divisor (radical_iff_ideal); before, 'only if' was known for three strands only. Over a field it fails only when q² has order ℓ with 3 ≤ ℓ ≤ n+2, or when q² = 1 and the characteristic is between 3 and n+2. It never fails for real q > 1.
 CategoricalMassMarkov now has trace identities, through a new construction massData. The old ofHecke needs a commutative algebra, so it never applied to the Hecke algebra on three or more strands. Relating braids to this carrier is still open, as qou-um8z. Close this bean when the PR merges; one owner card covers eight proofs.
+
+
+
+## 2026-12-27 10:46Z
+Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
