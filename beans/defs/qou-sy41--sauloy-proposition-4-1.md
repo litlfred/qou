@@ -15,3 +15,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-math-0409
 **Done when.** The audit reports the claim as proved and the pull request is merged.
 
 2026-12-27: Proved: sauloy_proposition_4_1 (standard axioms). Installing on branch claude/cited-results-sauloy-4-1 (local) and running the checks; then a decision card.
+
+2026-12-27: proved (`sauloy_proposition_4_1`); 16 ratchets, KG check and paper preflight pass on base c619f61f64, head 2dc408444a. Patch in the project files under cited-results/sauloy-4-1; decision card posted.

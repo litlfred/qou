@@ -853,3 +853,5 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
   - part 1: d61q
   - exposition: tm3c and mf2v
   - shell: holding until it asks
+
+- 2026-12-27, lane R5-N1: PR 20911 (Masbaum 3.2) opened and handed over; Sauloy 4.1 proved, card posted; Murakami-Yokota limit corrected, checks running.

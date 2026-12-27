@@ -15,3 +15,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1102.3530
 **Goal.** Prove in Lean (1) that every neighbourhood of 0 contains such a u, not a rational multiple of pi i, where the limit does not exist; (2) the limit for real u, as a consequence of Theorem 1.4 and of the case u = 0. Then an erratum row.
 
 **Done when.** Both are on main with a claim record and an erratum.
+
+2026-12-27: `murakami_yokota_corrected` proved: false as printed for some imaginary u near 0; limit for u = 0, and for real u in modulus. Erratum row and claim record written; the audit says partial. Repository checks running on base bc5eac3444.
