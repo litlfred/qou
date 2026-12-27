@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:weak-charge-lengths</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weak-charge-lengths",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-charge-lengths",
+  "kind": "proof",
+  "title": "Proof of the lengths of weak isospin and hypercharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths",
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials"
+  ],
+  "text": "weak-charge-lengths-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-weak-charge-lengths/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:weak-charge-lengths</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-weak-charge-lengths</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:weak-charge-lengths">en/quantum-observable-universe/#prf:weak-charge-lengths</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the lengths of weak isospin and hypercharge.</strong> The idea is that a swap of two strands moves a charge vector, up to an overall sign, only along the difference of those two strands. An invariant form can therefore see a difference only through the gap between two charges. The symmetry makes all differences equally long, and this leaves one free number.</p>
+<p><em>Item 1.</em> Let <code class="language-math math-inline">r_{ij} = e_i - e_j</code> and let <code class="language-math math-inline">s</code> be the swap of <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>. Exchanging the two entries turns <code class="language-math math-inline">r_{ij}</code> into its negative, and the sign of <code class="language-math math-inline">s</code> turns it back, so <code class="language-math math-inline">s \cdot r_{ij} = r_{ij}</code>. For any charge vector <code class="language-math math-inline">y</code> the same action gives <code class="language-math math-inline">s \cdot y = (y_i - y_j)\,r_{ij} - y</code>. Invariance says <code class="language-math math-inline">B(r_{ij}, y) = B(r_{ij}, s \cdot y)</code>, hence</p>
+<pre><code class="language-math math-display">  2B(r_{ij}, y) = (y_i - y_j)\,B(r_{ij}, r_{ij}).</code></pre>
+<p>All these lengths are equal. For a colour strand <code class="language-math math-inline">i</code>, the swap of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">i</code> takes <code class="language-math math-inline">r = r_{34}</code> to <code class="language-math math-inline">r_{4i}</code>, so <code class="language-math math-inline">B(r_{4i}, r_{4i}) = B(r, r)</code>. The entries of a charge vector <code class="language-math math-inline">x</code> add up to zero, so <code class="language-math math-inline">x = x_3\,r_{34} - \sum_{i &#x3C; 3} x_i\,r_{4i}</code>. Pairing this with <code class="language-math math-inline">y</code> gives</p>
+<pre><code class="language-math math-display">  2B(x, y) = \Bigl(x_3 (y_3 - y_4) + \sum_{i&#x3C;3} x_i (y_i - y_4)\Bigr) B(r, r) = \Bigl(\sum_i x_i y_i\Bigr) B(r, r),</code></pre>
+<p>because the terms with <code class="language-math math-inline">y_4</code> add up to <code class="language-math math-inline">-(x_0 + x_1 + x_2 + x_3)\,y_4 = x_4 y_4</code>.</p>
+<p><em>Item 2.</em> The sums of products are <code class="language-math math-inline">9 + 9 = 18</code> for <code class="language-math math-inline">T</code> with itself, <code class="language-math math-inline">3 \cdot 4 + 2 \cdot 9 = 30</code> for <code class="language-math math-inline">Y</code> with itself, and <code class="language-math math-inline">9 - 9 = 0</code> for <code class="language-math math-inline">T</code> with <code class="language-math math-inline">Y</code>.</p>
+<p><em>Item 3.</em> Five times <code class="language-math math-inline">18</code> is three times <code class="language-math math-inline">30</code>, and the factor <code class="language-math math-inline">2</code> can be cancelled. If <code class="language-math math-inline">g^2 B(T,T) = g'^2 B(Y,Y)</code>, multiply by <code class="language-math math-inline">5</code> and use the ratio: <code class="language-math math-inline">3g^2 B(Y,Y) = 5g'^2 B(Y,Y)</code>. Cancelling <code class="language-math math-inline">B(Y,Y)</code> gives <code class="language-math math-inline">5g'^2 = 3g^2</code>, and adding <code class="language-math math-inline">3g'^2</code> gives the claim.</p>
+<p><em>Item 4.</em> Relabelling the coordinates permutes the terms of the sum, and the sign enters twice. This holds for every swap, and the swaps generate <code class="language-math math-inline">S_5</code>. The values are those of item 2.</p>
+<p><em>Item 5.</em> With the weights the two lengths are <code class="language-math math-inline">18v</code> and <code class="language-math math-inline">12w + 18v</code>. The condition <code class="language-math math-inline">90v = 36w + 54v</code> is <code class="language-math math-inline">36(w - v) = 0</code>, and <code class="language-math math-inline">36</code> can be cancelled.</p>
+<p><em>Item 6.</em> If <code class="language-math math-inline">y</code> is fixed by the swap of <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code>, the formula for <code class="language-math math-inline">s \cdot y</code> reads <code class="language-math math-inline">2y = (y_3 - y_4)\,r</code>. So twice each colour entry is zero, and since <code class="language-math math-inline">2</code> is not a zero divisor the colour entries vanish. The entries add up to zero, which leaves <code class="language-math math-inline">y_4 = -y_3</code>. For the second statement, <code class="language-math math-inline">(0\,1)(1\,2)</code> is even and rotates the three colour strands, so the three colour entries are equal. The double swap <code class="language-math math-inline">(0\,1)(3\,4)</code> is even too, so the two isospin entries are equal. Then <code class="language-math math-inline">3y_0 + 2y_3 = 0</code>, and <code class="language-math math-inline">3y = (-2y_3, -2y_3, -2y_3, 3y_3, 3y_3) = y_3\,Y</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/weak-charge-lengths-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/weak-charge-lengths-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:weak-charge-lengths</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the lengths of weak isospin and hypercharge</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-charge-lengths</li><li>papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials</li></ul></dd>
+<dt>text</dt><dd>weak-charge-lengths-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

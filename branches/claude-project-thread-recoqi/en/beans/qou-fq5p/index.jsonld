@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fq5p",
+  "dcterms:title": "GAP: why the mass channel is the N = 2 Markov trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T18:05:00Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fq5p--gap-why-the-mass-channel-is-the-n-2-markov-trace.md"
+  },
+  "dcterms:description": "qou-w5fw showed N = 2 is locked in for the mass channel but is not derived from the Descartes condition. Done when: a derivation forces N = 2, or the choice is recorded as an owner ruling.\n\nOpened by the 13a sweep (qou-7sin) because qou-w5fw is completed while this residue had no live tracker."
+}
