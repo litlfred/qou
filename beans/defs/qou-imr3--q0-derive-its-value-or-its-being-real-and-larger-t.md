@@ -2,7 +2,7 @@
 # qou-imr3
 $schema: bean/1.0.0
 title: 'q0: derive its value or its being real and larger than 1'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -21,3 +21,6 @@ q0 is solved from the measured ratio m_p/m_e (a fit, Cal_q), register row F35. T
 An equation internal to the model fixes q0, or reality alone follows from the postulates (for example from positivity of the state), or both are recorded as choices.
 
 Index of all rules: `docs/audits/2026-12-27-implicit-rules-ledger.md` on branch claude/project-thread-bivb08.
+
+## Claim 2026-12-27T05:35Z
+Thread "Drain the exposition backlog lane": Lean proof of positivity on every strand number => q real or a root of unity; strict positivity excludes the roots of unity.
