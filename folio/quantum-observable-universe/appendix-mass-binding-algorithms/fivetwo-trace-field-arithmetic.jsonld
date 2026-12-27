@@ -16,12 +16,12 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
-    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
   "cites": [
     "references/neumann-reid",
-    "references/martelli2016",
     "references/mostow1968"
   ],
   "tags": [

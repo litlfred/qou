@@ -508,6 +508,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Witten 2011 ───────────────────────────────────────────────
   { id: "witten2011" },
 
+  // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
+  { id: "baranovsky-ginzburg1996" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -4750,6 +4753,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mingo-sniady-speicher2007" },
   { id: "deloera-etal2006" },
   { id: "fulman2005-inductive" },
+
+  { id: "shao-su2006" },
   { id: "granger-schulze2006" },
   { id: "deloera-etal2008" },
   { id: "borcea-branden2009" },
@@ -4830,6 +4835,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-26: lattice power counting and Symanzik effective action, cited by thm:lattice-weight-cut.
   { id: "giedt2007" },
   { id: "weisz2010" },
+  { id: "bloch-nordsieck1937" },
+  { id: "glauber1951" },
+  { id: "pusz-woronowicz1989" },
+  { id: "bozejko-speicher1994" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

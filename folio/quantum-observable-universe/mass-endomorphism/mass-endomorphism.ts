@@ -50,6 +50,10 @@ export default chapter({
         "topological-mass-upper-bound",
         "quantum-dilogarithm",
         "topological-mass",
+        "topological-mass-proportional",
+        "topological-mass-proportional-proof",
+        "topological-mass-jet-level",
+        "topological-mass-jet-level-proof",
         "topological-mass-conjecture",
         "topological-mass-conjecture-proof",
         "topological-mass-eigenspace-decomp",
@@ -250,7 +254,6 @@ export default chapter({
         "chi-per-irrep-cyclotomic-closed-forms-table2-data",
         "chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "per-block-hopf-jones-absorption-pattern",
-        "conj-qbeta-c-k-closed-forms",
         "def-qbeta-d-frame-ck-ladder",
       ],
     }),
@@ -316,12 +319,11 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
+      title: "Задачи: the mass identity for $\\mathrm{SU}(2)$",
       label: "sec:mass-endomorphism-zadachi",
       blocks: [
         "mass-endomorphism-zadachi-intro",
         "mass-identity-su2",
-        "topological-mass-su2",
       ],
     }),
 
@@ -370,7 +372,6 @@ export default chapter({
         "u-coordinate-discharges-table-data",
         "hecke-algebra-type-scaffold",
         "markov-trace-operator-construction",
-        "conj-qbeta-c-k-closed-forms-derivation",
         "chi-v111-via-sign-substitution",
         "chi-v21-hoefsmit-matrix-derivation",
         "phi-d-syt-count-conjecture",

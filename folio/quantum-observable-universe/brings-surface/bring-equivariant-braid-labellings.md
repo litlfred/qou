@@ -1,8 +1,9 @@
 *Conjecture.* Let $K = \pi_1(\mathcal{B})$ be the fundamental group of :refterm[Bring's surface]{#brings-surface} $\mathcal{B}$, with the action of $A_5 \le \mathrm{Aut}^+(\mathcal{B})$ by outer automorphisms. Call a homomorphism $f : K \to B_n$ to the :refterm[braid group]{#braid-group} *$A_5$-equivariant* if for every $\delta$ in the orbifold group $\Delta = \Delta(2,5,5)$ of $\mathcal{B} \to \mathcal{B}/A_5$ there is $b_\delta \in B_n$ with $f(\delta k \delta^{-1}) = b_\delta\, f(k)\, b_\delta^{-1}$ for all $k \in K$.
 
 - (a) For $n \le 9$, every $A_5$-equivariant homomorphism $K \to B_n$ is trivial.
-- (b) For $n \ge 10$, non-trivial ones exist; non-abelian ones exist for $n = 60, 90, 180$.
-- (c) Open: whether a non-abelian $A_5$-equivariant homomorphism $K \to B_n$ exists for some $10 \le n \le 59$.
+- (b) Open: whether an $A_5$-equivariant homomorphism $K \to B_n$ with non-commutative image exists for some $10 \le n \le 29$.
+
+From ten strands on non-trivial ones exist, and from thirty strands on there are ones with non-commutative image; both are [proved here](#prop:bring-braid-labellings-tubes).
 
 **Why (a) is expected.** Let $G = f(K)$. Since $\Delta$ normalises $K$, each $b_\delta$ normalises $G$, and $\delta \mapsto b_\delta$ is well defined modulo the centraliser $C(G)$. Read $G$ in $B_n / Z(B_n)$, a subgroup of a mapping class group of the punctured disc. By Ivanov's trichotomy \cite{ivanov1992,birman-lubotzky-mccarthy1983}, the image of $G$ is finite, contains a pseudo-Anosov, or has a non-empty canonical reduction system invariant under the normaliser of $G$.
 
@@ -12,6 +13,4 @@
 
 The braid-group facts in this argument are taken from the literature. Only the group-theoretic steps are formalised.
 
-**The examples in (b).** For $n = 10$, split ten strands into five tubes of two strands each, and send $k$ to $\prod_i h_i^{\varphi_i(k)}$. Here $h_i$ is the half twist of tube $i$, and $\varphi : H_1(\mathcal{B};\mathbb{Z}) \to \mathbb{Z}^5$ is an $A_5$-equivariant map onto the sum-zero lattice, which carries the four-dimensional irreducible representation of $A_5$. Then $b_\delta$ is the cabled braid that permutes the tubes. For $n = 60$, take a point of $\mathcal{B}$ with stabiliser $C_3$. Its orbit has $20$ points and its quotient has genus $2$, so a non-trivial homomorphism from the quotient's orbifold group to $B_3$ induces up to $B_{60}$. Point orbits with stabiliser $C_2$ (genus-$2$ quotient) and with trivial stabiliser give $n = 90$ and $n = 180$ in the same way.
-
-If (c) has a negative answer, the least $n$ admitting a non-abelian $A_5$-equivariant homomorphism is $60 = |A_5|$.
+If (b) has a negative answer, the least $n$ admitting an $A_5$-equivariant homomorphism with non-commutative image is $30$, three strands for each pair of the five points on which $A_5$ acts.

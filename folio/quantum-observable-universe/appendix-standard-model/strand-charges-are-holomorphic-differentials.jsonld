@@ -16,6 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-strand-count-from-bring",
     "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/prop-bring-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
     "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic"
   ],
   "cites": [

@@ -11,9 +11,11 @@ conjugation, which fixes a real `q`.  The two are related by the thermal step of
 
 1. `alpha_bar_eq`: if `[9][10] α = q⁻¹` and `[9][10] ᾱ = q`, then `[9][10] (ᾱ − q² α) = 0`;
    so `ᾱ = q² α` wherever `[9][10]` is a non-zero-divisor.
-2. `thermalStep_weight_neg_one`: on Reeb weight `−1` the thermal step `σ_q = φ_{q⁻²}` multiplies
+2. `thermalStep_weight_neg_one`: on thermal weight `−1` the thermal step `σ_q = φ_{q⁻²}` multiplies
    by `q²`.  So the bar (Wick) return is the Reeb return followed by one thermal step at
-   weight `−1`: `wick_return_eq_thermal`.
+   weight `−1`: `wick_return_eq_thermal`.  The thermal weight is the grading of
+   `def:reeb-thermal-circle`, half the sum `(ℓ + r)/2` of the left and right torus weights.  It is
+   not the charge, which is the right weight `r` alone (`def:reeb-charge-circle`).
 3. `bar_ne_reeb_at_real_q`: at a real evaluation `q > 1` the bar map moves `α` (`ᾱ ≠ α`), so the
    bar return is not the conjugation of the evaluated coupling; the Reeb return fixes it, and
    the Reeb round trip of `κ = α ħ c` is `α² (ħ c)²` with no `q²` (`reeb_round_trip`).
@@ -163,13 +165,17 @@ end Singlet
 
 /-! ### The chart coordinate has the weight the Wick return needs
 
-`thm:reeb-u1-chart-swap` (heuristic there) gives the torus weights `x : +½`, `y : −½`, so the
-chart coordinate `Z = y x⁻¹` of the contact affine chart has weight `−1`.  In doubled units
-(`x` weight `1`, `y` and `x⁻¹` weight `−1`), `Z` has weight `−2`, and the thermal step
-`σ_q = φ_{q⁻²}` per unit of true weight is the step at `q⁻¹` per doubled unit.  So
-`σ_q Z = q² Z` (`chart_coordinate_thermal`): the chart coordinate is an exchange element of the
-kind `wick_return_eq_thermal` needs.  What stays a premise: that the Coulomb exchange is carried
-by `Z`, and the quantum torus weights themselves. -/
+The chart coordinate is `Z = y x⁻¹` with `x = a` and `y = c` (`prop:reeb-u1-chart-swap`).  Their
+left and right torus weights `(ℓ, r)` are `(1, 1)` and `(−1, 1)`, so `Z` has `(ℓ, r) = (−2, 0)`:
+its thermal weight `(ℓ + r)/2` is `−1` and its charge `r` is `0`.
+
+The weights `x : +½`, `y : −½` of the chart are the halves `ℓ/2`, not thermal weights: the thermal
+weight of `x` is `1` and that of `y` is `0`.  Because `r = 0` on `Z`, the two gradings agree there.
+`chart_coordinate_thermal` is stated in the left weight `ℓ` (`x` weight `1`, `y` and `x⁻¹` weight
+`−1`, `Z` weight `−2`), where the thermal step acts on `Z` as the step at `q⁻¹`.  So `σ_q Z = q² Z`:
+the chart coordinate is an exchange element of the kind `wick_return_eq_thermal` needs.  The left
+weights are derived in `QOU.Core.QuantumTorusWeights`.  What stays a premise: that the Coulomb
+exchange is carried by `Z`. -/
 
 /-! ### Colour bar parities (`RESULTS-colour`, C4 and C5) -/
 

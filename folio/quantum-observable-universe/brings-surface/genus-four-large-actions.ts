@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "KG backfill, bean `qou-6hun`. Lean, sorry-free: `QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean` (`BranchedRH`, `genus_four_branchedRH_ge_120_classification`, `VonDyckGroup`, `vonDyck245ToS5_surjective`, `vonDyck_237_hom_commGroup_trivial`, `genus_four_no_hurwitz_group_and_bring_120`), with `bring_surface` and `bring_bary_euler_and_genus` from `EquivariantSurfaceAndBranchedPullback.lean`; bundled as `genus_four_large_action_statement` in `HurwitzTriangleStatements.lean`. Not formalised: that no group of order 252 or 144 acts on a genus-4 surface with these signatures, so that 120 is the maximum (cited to Kimura 2003).",
+      body: "KG backfill, bean `qou-6hun`. Lean, sorry-free: `QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean` (`BranchedRH`, `genus_four_branchedRH_ge_120_classification`, `VonDyckGroup`, `vonDyck245ToS5_surjective`, `vonDyck_237_hom_commGroup_trivial`, `genus_four_no_hurwitz_group_and_bring_120`), with `bring_surface` and `bring_bary_euler_and_genus` from `EquivariantSurfaceAndBranchedPullback.lean`; bundled as `genus_four_large_action_statement` in `HurwitzTriangleStatements.lean`. The maximum is proved for every compact Riemann surface of genus 4: `RiemannSurfaceField.card_biholo_genus_four` (at most 120 biholomorphic maps; 120 exactly for Bring's curve, with group S5), from `card_le_of_genus_four` for function fields.",
     },
   ],
 });
