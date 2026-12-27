@@ -153,13 +153,12 @@ export default chapter({
       ],
     }),
     section({
-      title: "Crossing-graded expansion and cocentre descent",
+      title: "Crossings, monodromy and cocentre descent",
       label: "sec:reeb-complement-cocentre-descent",
       blocks: [
         "reeb-complement-cocentre-descent-intro",
-        "crossing-graded-mass-expansion",
-        "crossing-graded-mass-expansion-table-data",
-        "lifted-crossing-locality",
+        "no-crossing-graded-mass",
+        "no-crossing-graded-mass-proof",
         "hecke-monodromy-step-two",
         "hecke-burau-cusp-elliptic-monodromy",
         "hecke-burau-cusp-elliptic-monodromy-proof",
