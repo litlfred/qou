@@ -7,7 +7,7 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-12-27T11:52:35Z
+updated_at: 2026-12-27T14:00:14Z
 parent: qou-tpzf
 ---
 
@@ -21,3 +21,8 @@ Theme: Bring graph theory (card G1).
 
 ## 2026-12-27 11:53Z claimed
 Claimed by 'Prove volume additivity over blocks'.
+
+
+
+## 2026-12-27 14:00Z proved for every cyclic word with both letters R and L
+This includes the three lepton words. litlfred/qou#20765 is in the merge queue; close this bean when it merges. Still cited, not proved: that the glued space is the four-punctured-sphere bundle, that is, the complement of the closed 3-braid together with its axis.
