@@ -2094,6 +2094,7 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQ4
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQBase
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
+import QOU.BraidsAndKnots.LevelIndependence
 import QOU.BraidsAndKnots.LinkCarrierComponents
 import QOU.BraidsAndKnots.LinkCarrierConway
 import QOU.BraidsAndKnots.LinkCarrierLinking
@@ -2344,6 +2345,7 @@ import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
+import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
 import QOU.Confinement.ConfinementLPHomogeneity
@@ -2504,6 +2506,7 @@ import QOU.Core.CategoricalLagrangianTwoTermBridge
 import QOU.Core.CategoricalWickRotation
 import QOU.Core.CausalGlideAndSpiroidOpening
 import QOU.Core.Cech.BringTriSurface
+import QOU.Core.Cech.BringKappaZeroMod2
 import QOU.Core.Cech.CoefficientChange
 import QOU.Core.Cech.CofinalCover
 import QOU.Core.Cech.ColimitH1
@@ -3197,6 +3200,7 @@ import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
+import QOU.Core.ZetaPeriodConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
 import QOU.Core.WedderburnBlockDecomposition
 import QOU.Core.WeightFiltration
@@ -3582,7 +3586,6 @@ import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
 import QOU.LiftingDescent.descended_level_zero
 import QOU.LiftingDescent.descent_cocycle_deviation
-import QOU.LiftingDescent.neutron_proton_splitting
 import QOU.LiftingDescent.tm_descended_is_holonomy
 import QOU.LiftingDescent.tm_eigenspace_decomp
 import QOU.LiftingDescent.tm_transient_localisation
@@ -4154,6 +4157,7 @@ import QOU.MathlibExt.CurveZeta.RiemannRochGeneral
 import QOU.MathlibExt.CurveZeta.Schmidt
 import QOU.MathlibExt.CurveZeta.SchmidtArith
 import QOU.MathlibExt.CurveZeta.WeightedMultisets
+import QOU.MathlibExt.DerivationLocalization
 import QOU.MathlibExt.EhrhartTheorem
 import QOU.MathlibExt.EndComodule
 import QOU.MathlibExt.ExtendByZero
@@ -6823,6 +6827,7 @@ import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumQDilogValue
 import QOU.Transcendental.Bridges.Periods.QuantumDilog.SummableDTerm
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
+import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
@@ -12543,10 +12548,12 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
 import MathlibExt.LinearTensorUnit
+import MathlibExt.QuantumSL2.CrossingChannels
 import MathlibExt.StrandCategory
 import MathlibExt.VacuumSnake
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
