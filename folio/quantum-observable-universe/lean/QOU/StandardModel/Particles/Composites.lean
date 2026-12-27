@@ -31,8 +31,8 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 /-- **Quark.** A strand of the Borromean braid `ℬ₃` with strand weight `±1`, a generation
 index, and a matter marker (`true`: positive crossings, quark; `false`: antiquark). -/
 structure Quark where
-  /-- Twice the weight of the strand: `2I₃` in the nuclear isospin `F` for the up and the down
-  quark, `2T₃` in the weak doublet `V` for the heavier quarks. -/
+  /-- Twice the flavour weight of the strand in the module `F` (`def:nuclear-isospin`), the same
+  for both handednesses. -/
   weight : ℤ
   weight_unit : weight = 1 ∨ weight = -1
   /-- Generation `0, 1, 2`, from the lepton descent of dictionary Table 4. -/
