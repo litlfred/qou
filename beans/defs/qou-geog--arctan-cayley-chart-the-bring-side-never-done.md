@@ -28,4 +28,4 @@ The pullback of the chart to Bring is written near both kinds of pentagon centre
 
 Read as a point of ℙ¹, the chart is the equator, which is the circle of classical points of the equatorial Podleś sphere. One closed curve on Bring covers it three times and cuts Bring into two genus-2 halves (exact, `bring_podles_family/cayley_on_bring.py`). The chart still carries nothing of S₅.
 
-Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (branch `claude/project-thread-tghqa0`, PR #20624, issue #20623).
+Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (PR #20624, issue #20623).

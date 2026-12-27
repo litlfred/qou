@@ -32,4 +32,4 @@ A quantum trace is defined for the closed surface with its S₅ action, or the o
 
 Not done: explicit N⁹ matrices. The structure for every q (*-structures, functionals, ħ = f(q)) is with the thread on ħ and loops.
 
-Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (branch `claude/project-thread-tghqa0`, PR #20624, issue #20623).
+Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (PR #20624, issue #20623).
