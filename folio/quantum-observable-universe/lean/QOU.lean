@@ -1267,6 +1267,7 @@ import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
 import MathlibExt.LieRankBaseChange
+import MathlibExt.CartanCriterion
 import MathlibExt.LieRegularCartanAbelian
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
@@ -4944,6 +4945,7 @@ import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
+import QOU.StandardModel.CkmLinkingChargeLadder
 import QOU.StandardModel.CkmMirrorWeightLines
 import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.CliffordTraces
