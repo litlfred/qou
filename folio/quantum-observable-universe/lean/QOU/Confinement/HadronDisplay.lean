@@ -23,20 +23,98 @@ Ground ring `R_q = ℤ[q, q⁻¹]` from `QOU.Archimedean.GroundRing`;
 
 namespace QOU
 
-/-- A **hadron**: a common base point on `S²` (spherical coordinates
-    `θ, φ`) together with its constituent knot types (valence quarks
-    in the knot picture), of which there must be at least two. -/
+/-! ## Pure braid words
+
+A braid word is *pure* when every strand ends where it starts: following strand `j` through the
+word, each letter `σ_i^{±1}` exchanges the positions `i` and `i + 1` (the sign of the crossing
+does not matter for where a strand goes), and a pure word brings every position `j < n` back to
+`j`. The closure of a pure word then has one component per strand, and each component, taken
+alone, is the closure of a one-strand braid, an unknot. -/
+
+namespace KnotTheory
+
+/-- Where a strand at position `j` goes after the crossing `l = σ_i^{±1}`: the positions `i` and
+`i + 1` are exchanged, every other position is fixed. -/
+def BraidLetter.swapStrand (l : BraidLetter) (j : ℕ) : ℕ :=
+  if j = l.index then l.index + 1 else if j = l.index + 1 then l.index else j
+
+/-- The closure permutation of a braid word, as a map on strand positions: the position at the
+bottom of the strand that starts at position `j`, the letters read left to right. -/
+def BraidWord.strandEnd (β : BraidWord) (j : ℕ) : ℕ :=
+  β.letters.foldl (fun k l => l.swapStrand k) j
+
+/-- A braid word is **pure** when its closure permutation fixes every strand position
+`j < β.strands`. -/
+def BraidWord.IsPure (β : BraidWord) : Prop :=
+  ∀ j, j < β.strands → β.strandEnd j = j
+
+instance (β : BraidWord) : Decidable β.IsPure :=
+  inferInstanceAs (Decidable (∀ j, j < β.strands → β.strandEnd j = j))
+
+/-- Every letter of the word is a generator of `B_n`: `σ_i` with `i + 1 < n`. -/
+def BraidWord.InRange (β : BraidWord) : Prop :=
+  ∀ l ∈ β.letters, l.index + 1 < β.strands
+
+instance (β : BraidWord) : Decidable β.InRange :=
+  inferInstanceAs (Decidable (∀ l ∈ β.letters, l.index + 1 < β.strands))
+
+/-- The meson word `σ_0²` (the Hopf link) is pure. -/
+theorem hopfLink_isPure : hopfLink.IsPure := by decide
+
+/-- The Borromean word `(σ_0 σ_1⁻¹)³` is pure. -/
+theorem borromeanRings_isPure : borromeanRings.IsPure := by decide
+
+/-- The electron word `σ_0 σ_1 σ_0` in `B_3`, whose closure is the Hopf link. -/
+def electronBraidWord : BraidWord where
+  name := "electron"
+  strands := 3
+  letters := [⟨0, .positive⟩, ⟨1, .positive⟩, ⟨0, .positive⟩]
+  components := 2
+
+/-- The electron word is not pure: its closure permutation exchanges the strands `0` and `2`. -/
+theorem electronBraidWord_strandEnd_zero : electronBraidWord.strandEnd 0 = 2 := by decide
+
+/-- **The electron word is not pure**, so it is not the word of a hadron. -/
+theorem electronBraidWord_not_isPure : ¬ electronBraidWord.IsPure := by decide
+
+end KnotTheory
+
+/-- A **hadron**: a common base point on `S²` (spherical coordinates `θ, φ`) together with a
+    pure braid word on at least two strands, every letter a generator of `B_n`. Its closure has
+    one component per strand, each an unknot; the constituents are these unknots
+    (`Hadron.constituents`). Non-splitness of the closure is not recorded here. -/
 -- Ref: [leitner2026] §3, Definition: Hadron
 structure Hadron where
   /-- Spherical coordinate `θ` of the common base point. -/
   theta : Archimedean.R_q
   /-- Spherical coordinate `φ` of the common base point. -/
   phi : Archimedean.R_q
-  /-- The constituent knot types. -/
-  constituents : List KnotTheory.BraidWord
-  /-- A hadron must have at least 2 constituents. -/
+  /-- The braid word of the hadron. -/
+  word : KnotTheory.BraidWord
+  /-- The word is pure: every strand closes onto itself. -/
+  word_pure : word.IsPure
+  /-- Every letter is a generator of `B_n`, `n = word.strands`. -/
+  word_inRange : word.InRange
+  /-- A hadron has at least 2 strands. -/
   -- Ref: [leitner2026] §3, Definition: Hadron
-  constituents_nonempty : constituents.length ≥ 2
+  strands_ge_two : 2 ≤ word.strands
+
+/-- The constituents of a hadron: one unknot for each strand of its pure word. -/
+def Hadron.constituents (h : Hadron) : List KnotTheory.BraidWord :=
+  List.replicate h.word.strands KnotTheory.unknot
+
+/-- A hadron has as many constituents as its word has strands. -/
+theorem Hadron.constituents_length (h : Hadron) : h.constituents.length = h.word.strands :=
+  List.length_replicate
+
+/-- Every constituent of a hadron is the unknot. -/
+theorem Hadron.constituent_eq_unknot (h : Hadron) :
+    ∀ K ∈ h.constituents, K = KnotTheory.unknot :=
+  fun _ hK => List.eq_of_mem_replicate hK
+
+/-- A hadron has at least 2 constituents. -/
+theorem Hadron.constituents_nonempty (h : Hadron) : h.constituents.length ≥ 2 := by
+  rw [h.constituents_length]; exact h.strands_ge_two
 
 /-- The common base point `(θ, φ)` on `S²`. -/
 def basePoint (h : Hadron) : Archimedean.R_q × Archimedean.R_q :=

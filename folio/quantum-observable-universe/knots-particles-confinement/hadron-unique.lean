@@ -15,7 +15,7 @@ on the Hecke tower included, agrees on them. Neither equality of the hadrons as 
 braid isotopy is concluded.
 
 `Hadron.unique_up_to_isotopy` below is the record-level step: hadrons whose base point and
-constituent words agree are equal (`Hadron.IsotopyEquiv` is that field-wise agreement).
+pure braid word agree are equal (`Hadron.IsotopyEquiv` is that field-wise agreement).
 
 LaTeX: `\label{prop:hadron-unique}`
 
@@ -29,12 +29,12 @@ namespace QOU
 
 /-- **Isotopy equivalence of hadrons.**  Two hadrons are isotopy-
     equivalent when they share the base-point coordinates on `S²` and
-    their constituent braid words agree.  Pending a Markov-move
-    relation on `KnotTheory.BraidWord`, constituent agreement is list
-    equality — the discrete core of braid isotopy. -/
+    their braid words agree.  Pending a Markov-move relation on
+    `KnotTheory.BraidWord`, agreement is equality of words — the
+    discrete core of braid isotopy. -/
 -- Ref: [jones1987] Hecke Algebra Representations of Braid Groups
 def Hadron.IsotopyEquiv (h₁ h₂ : Hadron) : Prop :=
-  h₁.theta = h₂.theta ∧ h₁.phi = h₂.phi ∧ h₁.constituents = h₂.constituents
+  h₁.theta = h₂.theta ∧ h₁.phi = h₂.phi ∧ h₁.word = h₂.word
 
 /-- Isotopy equivalence is an equivalence relation. -/
 -- Ref: [jones1987]
@@ -47,8 +47,8 @@ theorem Hadron.isotopyEquiv_equivalence : Equivalence Hadron.IsotopyEquiv :=
 /-- **Uniqueness of hadrons up to isotopy (proved).**
 
     Isotopy-equivalent hadrons are equal: the base-point coordinates
-    and constituent list are shared, and the length constraint is
-    propositional.  This replaces a false `Subsingleton Hadron` axiom
+    and the word are shared, and the purity, range and strand-count
+    constraints are propositional.  This replaces a false `Subsingleton Hadron` axiom
     (from which `False` was derivable) with a genuinely proved
     statement at the equivalence-relation level. -/
 -- Ref: [jones1987] Hecke Algebra Representations of Braid Groups
