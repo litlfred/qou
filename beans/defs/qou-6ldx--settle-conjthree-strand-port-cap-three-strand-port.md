@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T11:46:36Z
+updated_at: 2026-12-27T12:15:25Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -58,3 +58,14 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/17112 (#17112: P
 2026-12-27 11:45Z CLAIM (thread "Derive the unbonded-contact binding weight", session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ): why the budget is b = 3 (class SaturatedBudget...). Corpus and literature first, then a preregistered finite test. Will report DONE or a scope (a) negative here.
 
 2026-12-27 RESULT (claim above): Lean QOU/Nuclear/NeutralBondBudget.lean. If each bond is colour-neutral on its own, using the corpus's 6 ports (3 out, 3 in), an occupied bond uses ≥ 2 ports, so b ≤ 3 with no ⁴He input (card_occupied_le_three). Three bonds force all ports used with one pair per bond (ports_eq_two_of_card_three), i.e. P1 and P2 at the maximum. W6 needs single-strand bonds, neutral only inside cycles (faces), so 3 is the edge budget. Open: saturation for d > 3, the split, and face/edge port sharing. Promoting the block needs an owner card. Audit docs/audits/2026-12-27-neutral-bond-budget.md.
+
+## 2026-12-27 12:40Z — budget cited; face port sharing tested (PR 20695)
+Owner card 12:05Z "Cite it and test face port sharing". conj:three-strand-port-cap now cites
+NeutralBondBudget for P1 / b = 3 (still a conjecture). Preregistered probe
+computations/probes/face_port_sharing/: separate face ports carry no face (contradicts
+production's 4He face term); shared ports (face carried iff its 3 bonds occupied) match 4He
+exactly (4 = 4); from 8Be up production's face mass exceeds the most three bonds per nucleon
+can carry by 1.46-2.27x (8Be 8.83/5, 12C 14.17/8, 16O 20.44/9, 20Ne 26.02/14, 40Ca 58.29/40).
+Lean FacePortSharing.card_triangles_le_card (max degree 3 => triangles <= vertices). Scope (a).
+Still open: saturation for d > 3, split among bonds, edge rule, what carries production's
+excess faces beyond 4He.
