@@ -1246,6 +1246,8 @@ import MathlibExt.PlaneCrossRatio
 import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
+import MathlibExt.PresheafCentralExtensionClass
+import MathlibExt.RetractEndomorphisms
 import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
 import MathlibExt.ReversibleGates.ExtraWire
