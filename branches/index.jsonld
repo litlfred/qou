@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-h3wejl/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-h3wejl/_build-record.json"
+      },
+      "slug": "claude-project-thread-h3wejl",
+      "branch": "claude/project-thread-h3wejl",
+      "commit": "7e4097def62e69543343d15ae410d545208fdbb3",
+      "builtAt": "2026-12-27T17:05:18Z",
+      "pr": 20816,
+      "title": "Bring's surface in 3D with closed braids: simulator and figure"
+    },
+    {
       "@id": "./claude-project-thread-1j1da5/",
       "@type": [
         "prov:Entity",
