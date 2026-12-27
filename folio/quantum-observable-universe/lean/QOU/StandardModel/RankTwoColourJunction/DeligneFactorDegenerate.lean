@@ -123,7 +123,7 @@ theorem not_deligneFactor_empty (h2 : (2 : R) ≠ 0) :
     have := congrFun this (u, w)
     rw [LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul, otens_indicator,
       twistedFlip_apply] at this
-    simpa [strandSwap] using this
+    simpa [strandSwap, A, B, LinearEquiv.conj_apply] using this
   have key := congrArg₂ (· * ·) (entry (0, 0) (0, 0)) (entry (0, 1) (0, 1))
   have key' := congrArg₂ (· * ·) (entry (0, 0) (0, 1)) (entry (0, 1) (0, 0))
   have hl : twist R ((0, 0), (0, 0)) * twist R ((0, 1), (0, 1)) = -1 := by
