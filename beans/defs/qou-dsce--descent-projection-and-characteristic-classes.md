@@ -19,7 +19,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
 
 ## Done when
 - [x] Lean and pages.
-- [ ] Second reading (signed 2026-12-27, on one condition); owner card; merged.
+- [ ] Second reading (signed 2026-12-27, condition settled; lifting criterion also signed); owner card; merged.
 
 2026-12-27: head f8bb617e6b39fc01c363c1fb7c82dac7bd955ec3; card and second reading asked.
 
@@ -40,3 +40,9 @@ Condition: the last paragraph concludes for every object x_n of 𝔊_n, but the 
 One clause still to add, because another page relies on it: `prop:quantum-characteristic-classes-exists` puts κ(g) in Ȟ²(I, 𝓑) of one cover and refers here for independence of the lifts. Item 2 states equality only in the direct limit. The first step of the proof gives the stronger fact for one family of local lifts, that the cocycles are cohomologous on the cover itself (`Gluing.rel_of_represents`); the statement and the Lean theorem should say it. The attestations of the four blocks still name the removed theorem `obstruction_class_unique`.
 
 2026-12-27: head 132f037f81f6a71f9a6910278be3d1ad0dcd1bd7; also `prop:yekutieli-lifting`, `gerbe_lifting_criterion` (second reading asked). The other two pages are signed.
+
+**Read at 132f037f81.** Both small points are in: item 2 of the uniqueness statement is the equality on one cover, and the Lean theorem has it as a conjunct.
+
+`prop:yekutieli-lifting` with its proof, and the last sentences of `def:yekutieli-lifting-condition` and `rem:yekutieli-lifting-condition-cases`: **signed.** `gerbe_lifting_criterion` was compiled; only propext, Classical.choice, Quot.sound. Nothing dropped was needed. Gluing of objects on a cover is part of 𝔊' being a stack. The comparison of an arbitrary lift with the chosen local lifts holds after a refinement, because isomorphisms lift locally, and a class in the limit over covers may be computed there; it was needed only while one cover was fixed. The remaining assumption, local lifts with isomorphisms on whole overlaps of some cover, is what defines the class, and the page states it. The proof is right in both directions; the refinement on which c becomes a coboundary is needed and is mentioned.
+
+Suggestions, not conditions: (1) the definition says "for every object x", so "satisfy the condition at x_n" is not yet defined; add to the definition "the condition holds at x if this is so for the object x". (2) The definition places κ(x) in H²(𝒮, 𝓑), the criterion in Ȟ²; the map Ȟ² → H² is injective, so vanishing means the same in both, and one sentence could say so. (3) `brings-is-qou-verification` item 3 says without restriction that central extensions of gerbes satisfy the condition; it should name the objects that have such local data.
