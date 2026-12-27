@@ -1183,6 +1183,7 @@ import MathlibExt.DeckInvolution
 import MathlibExt.DemazureOperator
 import MathlibExt.DetPairSums
 import MathlibExt.DimensionZero
+import MathlibExt.DiracWeitzenbock
 import MathlibExt.DirectionalWronskian
 import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
@@ -3704,7 +3705,9 @@ import QOU.InformationTheory.q_gl_fiber_functor
 import QOU.InformationTheory.q_gl_obstruction_calc
 import QOU.Interactions
 import QOU.Leptons.CoendGenerationSplitting
+import QOU.Lichnerowicz.BergerSphere
 import QOU.Lichnerowicz.DolbeaultDiracSquare
+import QOU.Lichnerowicz.ReebClifford
 import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
