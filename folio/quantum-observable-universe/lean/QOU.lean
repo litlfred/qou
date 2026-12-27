@@ -7866,13 +7866,18 @@ import QOU.BraidsAndKnots.NeumannFrames.TurnSectionArcsSubset
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionExistsSmulPoint
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionPointMem
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined.IsComplexVolumeExistsSubEq
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsLabelData
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsTileLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.LabelData
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTilesInt
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ThreePoints
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileInt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TilingIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TriangulationSum
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
@@ -8157,6 +8162,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsIdealPoints
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsVertexSystem
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.StabilizerRow
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.SurgeryVertices
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
