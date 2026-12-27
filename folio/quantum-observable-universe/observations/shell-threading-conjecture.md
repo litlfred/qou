@@ -46,13 +46,13 @@ The Skein resolution at the beta-decay vertex carries two levels.
 
 *Level 1: Internal (Borromean).*
 
-The crossing change $\mathfrak{d} \to \mathfrak{u}$ inside $\mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$ is a Skein resolution at the $d$-$d$ crossing of the Borromean link. Smoothing one crossing in $\mathcal{B}_3$ produces the Hopf link $\mathcal{L}_H$. In the Temperley--Lieb algebra $TL_3(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$, the smoothing is the generator $e_i$. Its Markov trace involves the quantum integer ratio:
+The crossing change $\mathfrak{d} \to \mathfrak{u}$ inside $\mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$ is a Skein resolution at the $d$-$d$ crossing of the Borromean link. Smoothing one crossing in $\mathcal{B}_3$ produces the Hopf link $\mathcal{L}_H$. In the Temperley--Lieb algebra $TL_3(\delta)$ with $\delta = -[2]_q = -(q + q^{-1})$, the smoothing is the generator $e_i$. Its Markov trace involves the quantum integer ratio:
 
 $$
   \frac{\mathrm{tr}(L_0^{\mathrm{int}})}{\mathrm{tr}(e_i^{\mathrm{free}})}
   = 
   \frac{[1]_q  [2]_q}{[3]_q}
-   \approx  0.665
+   \approx  0.661
   \quad\text{at } q = q_0.
 $$
 
