@@ -1,22 +1,21 @@
 import MathlibExt.FlipCommutator
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic.LinearCombination
 
 /-!
-# The R-matrix flip at two tensor positions
+# The R-matrix at two tensor positions
 
-Over a commutative ring `R` with a unit `q`, `h = q - q⁻¹`, the matrix `g i j` on `(R²)^{⊗ι}` acts
-at tensor positions `i ≠ j` as the R-matrix `Ř`: by `q` on `xx` and `yy`, and by `[[0, 1], [1, h]]`
-on `{xy, yx}`. It satisfies `g² = 1 + h g`, commutes with the diagonal weight `K`, and at
-`q = 1` it is the flip `P i j`.
+Over a commutative ring `R` with `q, h ∈ R` and `q² = 1 + h q` (for a unit `q`, `h = q - q⁻¹`),
+the endomorphism `g i j` of `(R²)^{⊗ι} = (S ι → R)` acts at tensor positions `i ≠ j` as the
+R-matrix `Ř`: by `q` on words with equal letters at `i, j`, and by `[[0, 1], [1, h]]` on each
+pair `{s, swapAt i j s}` with different letters. It satisfies the Hecke relation
+`g² = 1 + h g`. At `q = 1, h = 0` it is the flip `P i j`: the relation `Red φ` records that an
+endomorphism over `R` reduces, entry by entry under a ring map `φ : R → ℤ`, to one over `ℤ`;
+it is compatible with products and with the trace.
 -/
 
 set_option autoImplicit false
 
 namespace MathlibExt.FlipCommutator
-
-open Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [CommRing R]
 
@@ -25,9 +24,16 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [CommRing R]
 def dR (q h : R) (i j : ι) (s : S ι) : R :=
   if s i = s j then q else if s i = 1 then h else 0
 
-/-- `g i j = P' + D`: the flip on words with different letters at `i, j`, plus the diagonal. -/
-def g (q h : R) (i j : ι) : Matrix (S ι) (S ι) R := fun s t =>
-  (if s i ≠ s j ∧ s = swapAt i j t then 1 else 0) + (if s = t then dR q h i j s else 0)
+/-- The R-matrix at positions `i, j`. -/
+def g (q h : R) (i j : ι) : Module.End R (S ι → R) where
+  toFun x s := dR q h i j s * x s + if s i ≠ s j then x (swapAt i j s) else 0
+  map_add' x y := by
+    funext s; simp only [Pi.add_apply]; split_ifs <;> ring
+  map_smul' r x := by
+    funext s; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
+
+theorem g_apply (q h : R) (i j : ι) (x : S ι → R) (s : S ι) :
+    g q h i j x s = dR q h i j s * x s + if s i ≠ s j then x (swapAt i j s) else 0 := rfl
 
 omit [Fintype ι] in
 theorem swapAt_apply_left (i j : ι) (s : S ι) : swapAt i j s i = s j := by
@@ -37,59 +43,67 @@ omit [Fintype ι] in
 theorem swapAt_apply_right (i j : ι) (s : S ι) : swapAt i j s j = s i := by
   simp [swapAt]
 
-omit [Fintype ι] in
-theorem swapAt_ne_self {i j : ι} {s : S ι} (h : s i ≠ s j) : swapAt i j s ≠ s := by
-  intro e; apply h; rw [← swapAt_apply_left i j s, e]
-
-
-/-- Row action of `g`: `(g * M) s t = dR s * M s t + [s i ≠ s j] M (swapAt s) t`. -/
-theorem g_mul_apply (q h : R) (i j : ι) (M : Matrix (S ι) (S ι) R) (s t : S ι) :
-    (g q h i j * M) s t =
-      dR q h i j s * M s t + (if s i ≠ s j then M (swapAt i j s) t else 0) := by
-  have hs : ∀ r, s = swapAt i j r ↔ r = swapAt i j s := fun r =>
-    ⟨fun e => by rw [e, swapAt_swapAt], fun e => by rw [e, swapAt_swapAt]⟩
-  simp only [mul_apply, g, add_mul, Finset.sum_add_distrib, ite_mul, one_mul, zero_mul]
-  rw [add_comm]
-  congr 1
-  · simp
-  · by_cases hst : s i ≠ s j
-    · simp [hst, hs]
-    · simp [hst]
-
 /-- The Hecke relation `g² = 1 + h g`, from `q² = 1 + h q`. -/
 theorem g_sq (q h : R) (hq : q * q = 1 + h * q) (i j : ι) :
     g q h i j * g q h i j = 1 + h • g q h i j := by
-  ext s t
-  rw [g_mul_apply]
-  have l := swapAt_apply_left i j s
-  have r := swapAt_apply_right i j s
-  have hs : s = swapAt i j t ↔ swapAt i j s = t :=
-    ⟨fun e => by rw [e, swapAt_swapAt], fun e => by rw [← e, swapAt_swapAt]⟩
+  refine LinearMap.ext fun x => funext fun s => ?_
+  rw [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul, g_apply, g_apply, g_apply,
+    swapAt_apply_left, swapAt_apply_right, swapAt_swapAt]
+  simp only [dR, swapAt_apply_left, swapAt_apply_right]
+  rcases Fin.exists_fin_two.mp ⟨s i, rfl⟩ with h0 | h1 <;>
+    rcases Fin.exists_fin_two.mp ⟨s j, rfl⟩ with k0 | k1 <;>
+    simp only [*] <;> norm_num <;> first | ring1 | linear_combination x s * hq
+
+/-! ### Reduction at `q = 1` -/
+
+/-- `f` reduces under `φ` to `f₀`, entry by entry. -/
+def Red (φ : R →+* ℤ) (f : Module.End R (S ι → R)) (f₀ : Module.End ℤ (S ι → ℤ)) : Prop :=
+  ∀ t s, φ (f (δ t) s) = f₀ (δ t) s
+
+namespace Red
+
+variable {φ : R →+* ℤ}
+
+theorem mul {f g : Module.End R (S ι → R)} {f₀ g₀ : Module.End ℤ (S ι → ℤ)}
+    (hf : Red φ f f₀) (hg : Red φ g g₀) : Red φ (f * g) (f₀ * g₀) := by
+  intro t s
+  rw [Module.End.mul_apply, Module.End.mul_apply, apply_eq_sum f, apply_eq_sum f₀, map_sum]
+  exact Finset.sum_congr rfl fun r _ => by rw [map_mul, hf, hg]
+
+theorem sub {f g : Module.End R (S ι → R)} {f₀ g₀ : Module.End ℤ (S ι → ℤ)}
+    (hf : Red φ f f₀) (hg : Red φ g g₀) : Red φ (f - g) (f₀ - g₀) := by
+  intro t s
+  simp only [LinearMap.sub_apply, Pi.sub_apply, map_sub, hf t s, hg t s]
+
+theorem ptr_eq {f : Module.End R (S ι → R)} {f₀ : Module.End ℤ (S ι → ℤ)} (hf : Red φ f f₀) :
+    φ (ptr f) = ptr f₀ := by
+  rw [ptr_apply, ptr_apply, map_sum]
+  exact Finset.sum_congr rfl fun s _ => hf s s
+
+end Red
+
+/-- At `q = 1, h = 0` the R-matrix is the flip. -/
+theorem red_g (q h : R) (φ : R →+* ℤ) (hq : φ q = 1) (hh : φ h = 0) (i j : ι) :
+    Red φ (g q h i j) (P i j) := by
+  intro t s
+  rw [g_apply, P_apply]
+  simp only [δ, Pi.single_apply, dR]
   by_cases e : s i = s j
-  · simp only [e, ne_eq, not_true_eq_false, if_false, add_zero, g, dR, if_true, and_false,
-      zero_add, add_apply, one_apply, smul_apply, smul_eq_mul]
-    by_cases hst : s = t
-    · simp [hst, hq]
-    · simp [hst]
-  · have e' : swapAt i j s i ≠ swapAt i j s j := by rw [l, r]; exact fun x => e x.symm
-    have hne : swapAt i j s ≠ s := swapAt_ne_self e
-    simp only [g, dR, e, ne_eq, not_false_eq_true, true_and, if_false, e', add_apply,
-      one_apply, smul_apply, smul_eq_mul, l, r]
+  · have hs : swapAt i j s = s := by
+      funext k; simp only [swapAt, Function.comp]
+      by_cases hk : k = i
+      · subst hk; simp [e]
+      · by_cases hk' : k = j
+        · subst hk'; simp [e]
+        · simp [Equiv.swap_apply_of_ne_of_ne hk hk']
+    simp only [e, if_true, ne_eq, not_true_eq_false, if_false, add_zero, hs]
+    split_ifs <;> simp [hq]
+  · have hs : swapAt i j s ≠ s := fun x => e (by rw [← swapAt_apply_left i j s, x])
+    simp only [e, if_false, ne_eq, not_false_eq_true, if_true]
     by_cases hst : s = t
     · subst hst
-      have : ¬ (s = swapAt i j s) := fun x => hne x.symm
-      simp only [this, if_false, if_true, hne, swapAt_swapAt]
-      rcases Fin.exists_fin_two.mp ⟨s i, rfl⟩ with h0 | h1 <;>
-      rcases Fin.exists_fin_two.mp ⟨s j, rfl⟩ with k0 | k1 <;> (simp_all; try ring)
-    · by_cases hst' : swapAt i j s = t
-      · subst hst'
-        clear hs
-        simp only [hst, if_false, swapAt_swapAt, if_true, hne]
-        rcases Fin.exists_fin_two.mp ⟨s i, rfl⟩ with h0 | h1 <;>
-        rcases Fin.exists_fin_two.mp ⟨s j, rfl⟩ with k0 | k1 <;> (simp_all; try ring)
-      · have : ¬ s = swapAt i j t := fun x => hst' (hs.mp x)
-        have inj : swapAt i j s ≠ swapAt i j t := fun x => hst (by
-          simpa [swapAt_swapAt] using congrArg (swapAt i j) x)
-        simp [hst, hst', this, inj]
+      split_ifs <;> simp_all
+    · split_ifs <;> simp_all
 
 end MathlibExt.FlipCommutator
