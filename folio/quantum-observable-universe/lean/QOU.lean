@@ -8080,6 +8080,7 @@ import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.Core.VectorAction
 import QOU.Core.HeckeTowerRates
+import QOU.Core.QHarmonicFlowAction
 import QOU.Core.QuantumPlaneYangMills
 import QOU.Core.TwistedYangMills
 import QOU.Gravity.FrobeniusFormVariation
