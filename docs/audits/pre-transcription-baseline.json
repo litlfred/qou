@@ -2998,6 +2998,9 @@
   "QOU/MathlibExt/RiemannHurwitz/BringContact.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringOneSection.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "stage": 4
   },
@@ -3022,6 +3025,18 @@
   "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringThetaCharacteristics.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringThetaOrbits.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTritangentPlanes.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTwoTorsion.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/CanonicalEmbedding.lean": {
    "stage": 4
   },
@@ -3041,6 +3056,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DivisorClasses.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
@@ -3097,6 +3115,12 @@
   "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/InvariantTorsion.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/InvariantTorsionBound.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "stage": 4
   },
@@ -3104,6 +3128,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/OrbitSums.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {

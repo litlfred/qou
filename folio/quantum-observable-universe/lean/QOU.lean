@@ -4213,6 +4213,7 @@ import QOU.MathlibExt.Plucker.Wronskian
 import QOU.MathlibExt.ProjectiveZeros.FiniteSets
 import QOU.MathlibExt.ProjectiveZeros.Points
 import QOU.MathlibExt.RiemannHurwitz.BringContact
+import QOU.MathlibExt.RiemannHurwitz.BringOneSection
 import QOU.MathlibExt.RiemannHurwitz.BringOrbits
 import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
 import QOU.MathlibExt.RiemannHurwitz.BringOsculatingDivisor
@@ -4221,6 +4222,10 @@ import QOU.MathlibExt.RiemannHurwitz.BringPoints
 import QOU.MathlibExt.RiemannHurwitz.BringQuotients
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
 import QOU.MathlibExt.RiemannHurwitz.BringTheta
+import QOU.MathlibExt.RiemannHurwitz.BringThetaCharacteristics
+import QOU.MathlibExt.RiemannHurwitz.BringThetaOrbits
+import QOU.MathlibExt.RiemannHurwitz.BringTritangentPlanes
+import QOU.MathlibExt.RiemannHurwitz.BringTwoTorsion
 import QOU.MathlibExt.RiemannHurwitz.CanonicalEmbedding
 import QOU.MathlibExt.RiemannHurwitz.Conorm
 import QOU.MathlibExt.RiemannHurwitz.CoordinateDifferential
@@ -4228,6 +4233,7 @@ import QOU.MathlibExt.RiemannHurwitz.Cotrace
 import QOU.MathlibExt.RiemannHurwitz.CyclicCover
 import QOU.MathlibExt.RiemannHurwitz.CyclicCoverOrders
 import QOU.MathlibExt.RiemannHurwitz.CyclicStabilizer
+import QOU.MathlibExt.RiemannHurwitz.DivisorClasses
 import QOU.MathlibExt.RiemannHurwitz.DoubleCover
 import QOU.MathlibExt.RiemannHurwitz.EqualGenus
 import QOU.MathlibExt.RiemannHurwitz.ExtendedIdeal
@@ -4247,9 +4253,12 @@ import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Differential
 import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Group
 import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60Hurwitz
 import QOU.MathlibExt.RiemannHurwitz.GenusFourOrder60PowerSums
+import QOU.MathlibExt.RiemannHurwitz.InvariantTorsion
+import QOU.MathlibExt.RiemannHurwitz.InvariantTorsionBound
 import QOU.MathlibExt.RiemannHurwitz.KleinCurve
 import QOU.MathlibExt.RiemannHurwitz.KleinQuartic
 import QOU.MathlibExt.RiemannHurwitz.Lewittes
+import QOU.MathlibExt.RiemannHurwitz.OrbitSums
 import QOU.MathlibExt.RiemannHurwitz.PlaceOrbits
 import QOU.MathlibExt.RiemannHurwitz.PlaceOverPoint
 import QOU.MathlibExt.RiemannHurwitz.PointDivisors
@@ -4268,6 +4277,8 @@ import QOU.MathlibExt.RiemannHurwitz.RamifiedOrders
 import QOU.MathlibExt.RiemannHurwitz.SeparatingSubfield
 import QOU.MathlibExt.RiemannHurwitz.Signature
 import QOU.MathlibExt.RiemannHurwitz.SimpleWeights
+import QOU.MathlibExt.RiemannHurwitz.SymmetricFiveModule
+import QOU.MathlibExt.RiemannHurwitz.SymmetricFiveWords
 import QOU.MathlibExt.RiemannHurwitz.SymmetricFourAction
 import QOU.MathlibExt.RiemannHurwitz.Tame
 import QOU.MathlibExt.RiemannHurwitz.TraceDual
@@ -6924,6 +6935,8 @@ import QOU.Transcendental.BringsSurface.SurfaceFunctionField.AevalOfMap
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringFixedPoints
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringOrbits
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringTheta
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringThetaCount
+import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringThetaOrbits
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringUniqueTheta
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.BringWeierstrass
 import QOU.Transcendental.BringsSurface.SurfaceFunctionField.CardBiholoGenusFour
