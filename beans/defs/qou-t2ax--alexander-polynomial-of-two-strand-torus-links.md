@@ -1,7 +1,7 @@
 ---
 # qou-t2ax
 title: 'Alexander polynomial of the (2, m) torus links from the braid group presentation'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -44,3 +44,5 @@ Independent program, symbolic in q: item 2 for m = 0, …, 5 and both signs, ite
 Advice, not a condition: framed-q-integer-torus-alexander says Δ_m is "normalised to have constant term 1" and allows m = 0, where Δ_0 = 0. "For m ≥ 1" would make it exact.
 
 - 2026-12-27: PR #20600, owner card 11:29 UTC.
+
+Merged: PR #20600, 2026-12-27T14:27:04Z 557e780251.
