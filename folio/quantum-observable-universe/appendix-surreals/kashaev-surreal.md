@@ -182,15 +182,12 @@ conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
 rather than a conjectural limit. The aether deformation parameter $q_0$ is pinned
-by the proton anchor ($\mathrm{Cal}_q$); the earlier muon anchor
-$\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
-is superseded and is not used here.
+by the proton anchor ($\mathrm{Cal}_q$).
 
 **What $\mathrm{st}$ discards: the $\omega$-grade of the remainder**
 
-The sections above are thorough about what $\mathrm{st}$ *is* and say
-nothing about what it *throws away*. For $4_1$ the discarded quantity can
-be named exactly, and it is not a benign tail.
+For $4_1$ the quantity that $\mathrm{st}$ discards can be named exactly,
+and it is not a benign tail.
 
 Following the surreal-equality bookkeeping of the
 [blow-up calculus](#def:surreal-blowup-calculus), write the pre-standard-part

@@ -1,33 +1,13 @@
-Everything follows from two relations, $\omega^2 + \omega + 1 = 0$ and $3r^2 = 1$, applied to a
-$3 \times 3$ table, so the proof works over any commutative ring containing such $\omega$ and $r$:
-no field, no square roots, no matrices beyond the table itself.
+Write the lower block of $S$ as $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$. The idea is that the relation $S\,T\,S = y\,T^{-1} S\,T^{-1}$ determines $y$ from the first row, then the sums $a + b$ and $b + d$, and finally the difference $a - b$, which is where invertibility is needed. Multiply entry $(i, j)$ of the relation by the twists of $i$ and $j$. This removes the inverses, and nothing is divided in the whole proof.
 
-First the split block. With $S_{ff} = -r$ and $x = r(2\omega + 1)$, the sum $-r + x = 2r\omega$
-needs no relation, and $-r - x = -2r(1 + \omega) = 2r\omega^2$ uses $\omega^2 = -1 - \omega$. So
-the two resolved entries are $r\omega$ and $r\omega^2$, written without division as
-$2 \cdot (\text{entry}) = S_{ff} \pm x$. Squaring, $x^2 = r^2(4\omega^2 + 4\omega + 1) = -3r^2 = -1$.
+*Step 1: the number $y$.* The first row of $S$ is $r$ times $(1, 1, 1)$ and $S$ is invertible, so $r$ is invertible. The entry $(\mathbf 1, \mathbf 1)$ of the relation says $r^2(1 + 2\omega) = y r$, so $y = r(2\omega + 1)$.
 
-Now the table has first row and column $r$ and lower block
-$\begin{pmatrix} r\omega & r\omega^2 \\ r\omega^2 & r\omega \end{pmatrix}$. Each entry of $S^2$
-is a sum of three products, each $r^2$ times a power of $\omega$. Whenever the three powers are
-$1, \omega, \omega^2$ the sum is $r^2(1 + \omega + \omega^2) = 0$; whenever they are all $1$ it is
-$3r^2 = 1$. That pattern puts $1$ at $(\mathbb{1}, \mathbb{1})$, $(f_+, f_-)$ and $(f_-, f_+)$ and
-$0$ elsewhere, which is the swap $C$. The same bookkeeping with the conjugate table ($\omega$ and
-$\omega^2$ exchanged) gives $S\bar S = 1$, and with $T = \mathrm{diag}(1, \omega, \omega)$ inserted it
-gives $(ST)^3 = x S^2$. Since $S^2$ is the charge conjugation and it exchanges $f_+$ and $f_-$, each
-is the dual of the other and neither is self-dual. These relations, with $T$ of twist
-$e^{2\pi i/3}$, are the modular data of $\mathrm{SU}(3)_1$.
+*Step 2: the sums.* The entry $(\mathbf 1, f_+)$ says $\omega\,(r^2 + \omega r (a + b)) = y r$. Cancel $r$ and use $\omega^3 = 1$. The result is $a + b = -r$. The entry $(\mathbf 1, f_-)$ gives $b + d = -r$ in the same way. So $d = a$.
 
-Finally the Verlinde formula $N_{ab}^{c} = \sum_m S_{am} S_{bm} \bar S_{cm} / S_{\mathbb{1}m}$, with
-$1/S_{\mathbb{1}m} = 3r$, reduces again to sums of $1, \omega, \omega^2$: it gives
-$N_{f_+ f_+}^{f_-} = 1$ and $N_{f_+ f_+}^{\mathbb{1}} = N_{f_+ f_+}^{f_+} = 0$, and
-$N_{f_+ f_-}^{\mathbb{1}} = 1$ with the other two coefficients $0$. The coefficient
-$N_{f_+ f_+}^{\mathbb{1}} = 0$ is $\dim \mathrm{Hom}(\mathbb{1}, f_+ \otimes f_+)$.
+*Step 3: the difference.* The vector $(0, 1, -1)$ is multiplied by $a - b$ under $S$. Since $S$ is invertible, $a - b$ is invertible. Subtract the entry $(f_+, f_-)$ of the relation from the entry $(f_+, f_+)$. The result is $(a - b)^2 = y\,(a - b)$, so $a - b = y$.
 
-The input itself is cited, not proved: that $A$ has exactly these three local modules
-\cite{kirillov-ostrik2002}, and that the fixed point resolves with entries $(S_{ff} \pm x)/2$
-\cite{fuchs-schellekens-schweigert1996}. The Lean theorem
-`FlavourLocalModuleSU3LevelOne.local_module_modular_data` checks every identity above in one
-statement, each entry by a `linear_combination` of the two relations. The $E_6$, $E_8$ check in the
-scope note, and the $D$-type levels $k = 4n$ with $n \le 6$ as a cross-check, is the exact probe
-`computations/eightfold_way/condensed_flavour_w_local_modules_probe.py`.
+*Step 4: the entries.* Adding steps 2 and 3 gives $2a = y - r = 2r\omega$. In a ring where $2$ is not invertible this does not yet determine $a$. Put $e = a - r\omega$, so $2e = 0$. With $b = -r - a$, the entry $(f_+, f_+)$ of the relation becomes $(2a + r)\,e = 0$, and because $2ae = 0$ this is $r e = 0$. So $e = 0$ and $a = r\omega$. Then $b = -r - r\omega = r\omega^2$.
+
+*Step 5: the consequences.* The first diagonal entry of $S^2$ is $3r^2$, which is $1$ by assumption, so $y^2 = r^2(4\omega^2 + 4\omega + 1) = -3r^2 = -1$. Each entry of $S^2$ is a sum of three products, and each product is $r^2$ times a power of $\omega$. If the three powers are $1, \omega, \omega^2$, the sum is $0$. If they are all $1$, it is $3r^2 = 1$. The second case occurs at $(\mathbf 1, \mathbf 1)$, $(f_+, f_-)$ and $(f_-, f_+)$, so $S^2 = C$. The same count with $\omega$ and $\omega^2$ exchanged in the second factor gives $S\bar S = 1$. Multiplying the relation of the statement by $T$ on both sides gives $T\,S\,T\,S\,T = y\,S$, so $(ST)^3 = S\,(T S T S T) = y\,S^2$.
+
+*Step 6: fusion.* The Verlinde formula is $N_{ab}^{c} = \sum_m S_{am} S_{bm} \bar S_{cm} / S_{\mathbf 1 m}$, and $1/S_{\mathbf 1 m} = 3r$. The sums are again of the two kinds of step 5. For $a = b = f_+$ the coefficient is $1$ at $c = f_-$ and $0$ at $\mathbf 1$ and $f_+$. For $a = f_+$, $b = f_-$ it is $1$ at $c = \mathbf 1$ and $0$ at $f_+$ and $f_-$. So $\mathbf 1$ does not occur in $f_+ \otimes f_+$. This agrees with the [duality of the two modules](#prop:type-d-algebra-local-modules), which is proved without the table. $\blacksquare$
