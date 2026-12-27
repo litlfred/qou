@@ -1133,6 +1133,9 @@ import MathlibExt.GradedCommutativeSeries
 import MathlibExt.GramNondegenerate
 import MathlibExt.GramRowExtend
 import MathlibExt.GridNonabelianStokes
+import MathlibExt.CurveDifferential.Derivation
+import MathlibExt.CurveDifferential.PlaneCurve
+import MathlibExt.CurveDifferential.Points
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.GroupCohomologyDuality
@@ -2127,6 +2130,7 @@ import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
 import QOU.BringsSurface.ChiralProjectorsMirror
 import QOU.BringsSurface.ColourCubicIso50a1
+import QOU.BringsSurface.ColourCubicCurve
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.ColourSingletSignTwisted
@@ -6647,6 +6651,15 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebContractionZ
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTransverse
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit.IntegralCirclePullback
+import QOU.Transcendental.BringsSurface.CartanJet.CommutingFamily
+import QOU.Transcendental.BringsSurface.CartanJet.CommutingLimit
+import QOU.Transcendental.BringsSurface.CartanJet.CurveVelocity
+import QOU.Transcendental.BringsSurface.CartanJet.JetIntegral
+import QOU.Transcendental.BringsSurface.CartanJet.JetLevel
+import QOU.Transcendental.BringsSurface.CartanJet.JetTower
+import QOU.Transcendental.BringsSurface.CartanJet.PlaneCurvePath
+import QOU.Transcendental.BringsSurface.CartanJet.PlaneCurveSmooth
+import QOU.Transcendental.BringsSurface.CartanJet.SpectralCurve
 import QOU.Transcendental.BringsSurface.CartanOrderedProductLimit
 import QOU.Transcendental.BringsSurface.CartanPeriodAmbiguity
 import QOU.Transcendental.BringsSurface.ChartStep
