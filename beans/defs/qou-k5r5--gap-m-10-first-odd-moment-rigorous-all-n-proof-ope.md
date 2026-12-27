@@ -1,14 +1,13 @@
 ---
 # qou-k5r5
-$schema: bean/1.0.0
 title: 'GAP: M_1>0 (first odd moment) — rigorous all-n proof OPEN; identity Lean-proved, Kerov-CLT gives asymptotic only'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:10:21Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-27T01:42:17Z
 parent: b9cj
 ---
 
@@ -1876,3 +1875,8 @@ Verdict: APPLIES for its own question (M_1 > 0, pure Plancherel). One stale prem
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
+
+
+
+## 2026-12-27 01:44Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations', which built the q-Plancherel LLN and CLT (qou-ltwg). PR #20235 (qou-fu12, Kerov CLT rate) is nearby.
