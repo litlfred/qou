@@ -543,3 +543,5 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
   Card raised to the owner on which to refresh.
 - 2026-12-27 19:25Z (slice 3): owner tapped "Refresh 5, hold atom-vhyp". The 5 are refreshed on PR 20969 (all stay red); atom-vhyp-bar-trace-test is held.
 - 2026-12-27 19:40Z (slice 3): atom-vhyp traced. It is a native-backed witness; main holds a 06-22-wheel value that the qou-nm6y revert (7ce3014c39) restored. Values: Aug rebuilt wheel 2.175 (unmerged branch, 9a5d18462c); today's correct wheel 1.4547. Card offered to the owner.
+
+2026-12-27 (correction): the note above is wrong. pyhecke already has an exact rational simplex (pyhecke/exact_simplex.py, used by solve_frobenius_dual_lp). frobenius_repose now uses it and mpmath solves: PR litlfred/qou#20994 (G is exactly singular, rank 5). shell_sign_test is moving to an mpmath shell solver (branch claude/shell-solver-mpmath-2026-12-27).
