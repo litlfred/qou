@@ -1,12 +1,11 @@
 ---
 # qou-8kr1
-$schema: bean/1.0.0
 title: Derive light-nucleus fusion resonances from the collision landscape
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-28T21:18:54Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-27T08:11:36Z
 parent: qou-v2om
 ---
 
@@ -32,3 +31,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** trace terms of three or more rows in the collision height; without them the mass-5 gap is lost.
+
+
+
+## 2026-12-27 08:12Z claimed
+Claimed by 'Derive shell closures and magic numbers': the trace terms with three or more rows in the collision height. Not for the paper; ask the owner before any PR.
