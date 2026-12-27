@@ -2168,6 +2168,11 @@
    "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
    "reason": "The file has the orders of functions at a Weierstrass point of Bring's curve. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringOneSection.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the bound dim L(D) ≤ 1 for a theta characteristic D of Bring's curve. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "field-class": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2208,6 +2213,26 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringThetaCharacteristics.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the classes x with 2x = [K] on Bring's curve, written by the words. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringThetaOrbits.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has Theorem 5.9 and Corollary 5.7 of arXiv 2208.13692 for the function field. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTritangentPlanes.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the planes that touch Bring's curve at three points. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTwoTorsion.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the classes x with 2x = 0 on Bring's curve as a module of the automorphism group. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
   "QOU/MathlibExt/RiemannHurwitz/CanonicalEmbedding.lean": {
    "field-class": 6,
    "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
@@ -2244,6 +2269,11 @@
    "field-class": 3,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DivisorClasses.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the group of divisor classes with the action of the automorphisms. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
   },
   "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
    "field-class": 5,
@@ -2340,6 +2370,16 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E, F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/InvariantTorsion.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has invariant classes killed by a number prime to the order of a group, from Hilbert 90 and the quotient curve. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/InvariantTorsionBound.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has the bound for the invariant 2-torsion classes by the branch points of a cyclic quotient. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
+  },
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "field-class": 8,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2354,6 +2394,11 @@
    "field-class": 5,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E, F) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/OrbitSums.lean": {
+   "field-class": 2,
+   "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
+   "reason": "The file has sums of a divisor over the orbits of a group of automorphisms of the function field. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
   },
   "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
    "field-class": 5,
