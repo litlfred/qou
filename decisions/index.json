@@ -202336,7 +202336,7 @@
     "sources": [
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2393",
+        "ref": "docs/coordination/owner-rulings.md#L2394",
         "quote": "Triplet, and σ₀⁴ for mass"
       },
       {
@@ -202359,7 +202359,7 @@
     "createdAt": "2026-12-27",
     "priority": "high",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2393",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2394",
     "tags": {
       "roles": [
         "adjudicator",
