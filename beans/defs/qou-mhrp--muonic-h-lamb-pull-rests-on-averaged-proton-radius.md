@@ -88,3 +88,8 @@ CREMA r² = 0.70706 fm². At the calibrated f_π the excess is +0.0153 fm² (2.2
 **Reading, scope (a).** No single literature correction is the +1.1 %. Each structural choice on the route (VMD on or off, which m_ρ, centre-of-mass projection) moves r² by 0.04 to 0.35 fm², 3 to 23 times the excess. The route's structural uncertainty is therefore several percent in r_E, about 100 times CREMA's 0.05 %. The μH row cannot be scored at the 2.3 μeV level on this route; agreement at the midpoint is a cancellation among those choices. This is not a refutation of any term, only of using the route at μH precision.
 
 **Next honest step (not started).** Derive the ρ/ππ split, so that the VMD term and the cloud do not double count, and the centre-of-mass projection, from the model's own premises. Preregister the result before running.
+
+## 2026-12-27 18:05Z — premises run (preregistered b2b0441e58, result in computations/probes/proton_radius/PREREGISTRATION.md)
+- ρ dressing: the cloud uses point pions. Under KSRF ρ universality, the full 6(ħc/m_ρ)² term is the form factor of point charges, not double counting. The term stays.
+- Centre of mass (three equal-mass independent quarks, factor 2/3 on the bag core): r_E^p = 0.80111 fm at the calibrated f_π, −4.73 % against CREMA. μH comes out at 202.712 meV, +148σ. All three predictions held.
+- So the uncorrected +1.1 % is the absence of the centre-of-mass correction (+0.10 fm²) offset by other terms. The route does not derive r_E^p at the percent level. Supports option 1 on the owner's card. A real derivation needs a bag size fixed independently of the radius and a relativistic projection; neither is available yet.
