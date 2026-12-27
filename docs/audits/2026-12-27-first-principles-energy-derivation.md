@@ -412,6 +412,27 @@ In the paper the crossing acts on isospin and not on spin (§5.13), so it does b
 
 **Still missing:** t and D_c. A search of the paper's blocks on hopping, coloured states and the crossing energy found no statement that fixes either of them. A spin difference with the right sign is missing too.
 
+### 5.16 A trial: let the crossing act on spin too
+
+This is a trial, not adopted. The paper braids isospin and keeps spin as a plain factor (§5.13). Here item 2 of §5.15 is repeated with the swap of spins, the swap of isospins, or both replaced by a crossing. "Positive" has q on the symmetric pair, "inverse" is its inverse. Pulls are in units of 2t²/(3D_c); a negative number pushes apart. The formulas are exact, from the sums 9, 5 and 3, 3 and 5, and -1/3 over the nine pairs of strands.
+
+| Spin | Isospin | Deuteron | Two neutrons | Deuteron, neutrons at q = 1.1 |
+|---|---|---|---|---|
+| swap | swap | d/6 | d/6 | 0.33, 0.33 |
+| swap | positive | d/6 - 5h/2 | d/6 - 3h/2 | -0.14, 0.05 |
+| positive | swap | d/6 - 3h/2 | d/6 - 5h/2 | 0.05, -0.14 |
+| positive | positive | d²/12 - 2hd - 9h²/4 | the same | -0.51, -0.51 |
+| inverse | inverse | d²/12 + 2hd - 9h²/4 | the same | 1.02, 1.02 |
+| positive | inverse | d²/12 + hd/2 + 9h²/4 | d²/12 - hd/2 + 9h²/4 | 0.61, 0.23 |
+
+- **Braiding spin and isospin in the same way does nothing for the difference.** The two are then treated alike, and item 5 of §5.15 applies.
+- **Positive crossings on spin alone give the right sign.** For q between √(8/7) = 1.069 and √(5/4) = 1.118 the deuteron is pulled and two neutrons are pushed apart. Below that window both are pulled, the deuteron more; above it both are pushed apart.
+- **Opposite crossings on the two also give the right sign,** with a ratio of 0.37 at q = 1.1.
+
+So the sign asks for spin and isospin to be braided **differently**. The paper does braid them differently, but the other way round: isospin is braided and spin is not. The frame coaction acts on every object of a quantum universe (`frame-vs-framing`), so if spin is such an object it carries one too. That gives a place for a crossing on spin, but it does not say that its direction differs from that of isospin.
+
+**Missing:** a statement about how spin is braided, and in which direction compared with isospin. The windows in q above are not a way to choose q, which is fixed elsewhere.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
