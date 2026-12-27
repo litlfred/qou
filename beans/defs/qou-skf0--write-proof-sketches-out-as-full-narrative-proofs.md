@@ -148,3 +148,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: read three remaining candidates; none is a real proof as stated. conj:chirality-residue-mass-term is a finite sum split over c_lambda = 0 and its complement, resting on conj:unified-curvature-rank-mass-formula. conj:qou-obstruction-reduction restates its four hypotheses (the Wigner axiom). The product identity c_8 = c_3 c_4 is a one-line monomial identity that rests on closed forms of c_4 and c_8 that are not derived; deriving those closed forms (conj:qbeta-c-k-closed-forms) is the actual work. Not converted: promoting them would only relabel an assumption.
 
 2026-12-27: #20343 merged. conj:transfer-matrix-level-independence is proved (issue #20364, PR #20365); approved by the owner and with the merge thread.
+
+2026-12-27: the closed forms of c_4..c_10 (conj:qbeta-c-k-closed-forms, conj:qbeta-c4-from-c3-c8-product-identity, prop:qbeta-c8-c10-silver-rationals) cannot be derived: they were matched to rungs fitted to the measured Q_beta, and they fail on def:qbeta-d-frame-ck-ladder. Owner card open (cards thread, exposition lane): move them to the Recycle Bin, or keep.
