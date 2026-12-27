@@ -376,6 +376,7 @@ export default chapter({
         "hadron-q-self-correction-sign",
         "hadron-q-self-correction-proof",
         "nucleon-elements-gamma-gamma-base",
+        "qbeta-cvc-ward-reading",
         "lowering-operator-pivotal-weight",
         "lowering-operator-pivotal-weight-proof",
         "reversal-forces-bar-invariant-factor",
