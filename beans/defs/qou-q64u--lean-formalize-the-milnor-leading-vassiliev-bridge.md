@@ -57,3 +57,6 @@ Claimed by 'Update the shape-of-a-drum work for the vacuum ring'.
 
 ## 2026-12-27 merged, claim released
 PR #20621 merged (exact order and parity sign at ring level; bridge class fixed). Still open: a Lean proof of Habiro's theorem itself (needs claspers), and restating MilnorExactOrderConjecture / MilnorParitySignLaw at ring level (content change: ask the owner).
+
+## 2026-12-27 PR #20724 merged
+MilnorExactOrderConjecture replaced by the proved milnor_exact_order (A >= 3); milnor_parity_leading_sign proved; MilnorParitySignConjecture (every h) still open. Remaining: Habiro theorem in Lean (claspers).
