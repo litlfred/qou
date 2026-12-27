@@ -14,12 +14,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Status | Meaning | Rules |
 |---|---|---|
 | Derived | follows from other rows or rulings; the row says which | 2 |
-| Ruled | litlfred chose it; it is an assumption, not a result | 9 |
+| Ruled | litlfred chose it; it is an assumption, not a result | 10 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 4 |
 | Open | used without a derivation and without a ruling | 30 |
-| Total | | 49 |
+| Total | | 50 |
 
 ## Mass laws
 
@@ -66,6 +66,7 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 47 | A bound nucleus is one braid word, and each non-split piece has one spinor strand of its own | first-principles derivation only | Ruled | Adopted 2026-12-27 05:28Z. That particles are non-split classes is the ruling of 2026-12-13 on N26. For every q > 0, q ≠ 1, a pair of isospin 0 lies below two free nucleons and one of isospin 1 above them (Lean, that thread, not merged). | qou-imr0 | first principles |
 | 48 | The grouping of the strands of a nucleus into nucleons is given | first-principles derivation only | Open | Needed to give each nucleon a place inside one word. | qou-imr0 | first principles |
 | 49 | The plain part of the pressure attracts touching nucleons with a strength u, also between separate words | first-principles derivation only | Open | u is not derived. For nucleons at rest any u > 0 binds two neutrons as two words, so an energy of motion is needed. | qou-imr0 | first principles |
+| 50 | Nucleons that touch are one braid word: each connected cluster of touching nucleons has one spinor strand | first-principles derivation only | Ruled | Adopted 2026-12-27 10:41Z. It gives the isospin energy a range with no new number; the energy jumps when nucleons separate. | qou-imr0 | first principles |
 
 ## Fine-structure constant
 
