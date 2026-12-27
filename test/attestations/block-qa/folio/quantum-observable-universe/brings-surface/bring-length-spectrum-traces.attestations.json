@@ -74,6 +74,22 @@
         },
         "reviewed_tree": "bffb68b79231517f5b0781c35c4af4e092d5b70d",
         "evidence": "T is takeuchi_lambda_eq and takeuchi_signs; C5 is trace_congr_five; C2 is trace_ne_one_mod_two; S is systole_trace_min; W is systole_witness_nrd, second_witness_nrd with the two congruences, and principal_traces_attained. P is principal_traces: for integer coordinates of mu in O and s with s^2 = 1, if the doubled element congM, congN (the coordinates of s + sqrt5 mu, by dbl_cong) has 4 nrd = 4, then its doubled coordinates are (2e,0,0,0) with e^2 = 1, or e times the trace is 2 + 5 phi, or 3 + 5 phi, or larger than 20, for a sign e. The proof page follows principal_trace_mod, conj_trace_le, eq_sign_of_conj_trace and principal_traces. The identification with Bring's surface group is marked as cited."
+      },
+      {
+        "field_hash": {
+          "md": "728260c2bbc5",
+          "ts": "26cf1b814bd6",
+          "lean": "5c1b300db1ff",
+          "lean_statement": "59b0aeca1ace"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c9ce26c1f006a4b3ee15bcc967e930cc18b7f0a",
+        "evidence": "Re-read after a wording change: the groups are taken modulo plus or minus 1, and the proof of W writes gamma = 1 + sqrt5 mu, as systole_witness_nrd and second_witness_nrd do in doubled coordinates. T is takeuchi_lambda_eq and takeuchi_signs; C5 is trace_congr_five; C2 is trace_ne_one_mod_two; S is systole_trace_min; P is principal_traces with dbl_cong, eq_sign_of_conj_trace and conj_trace_le. The identification with Bring's surface group is cited."
       }
     ],
     "proof-substantive": [
