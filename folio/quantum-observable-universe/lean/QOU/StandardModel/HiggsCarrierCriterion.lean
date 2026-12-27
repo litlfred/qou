@@ -1,5 +1,8 @@
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Which object does the Higgs carrier represent? Four criteria on `4₁`, `T(2,8)`, `L10n36`
 

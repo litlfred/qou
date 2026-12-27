@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Braid covariance of the pairwise electromagnetic insertions on the nucleon weight spaces
 
