@@ -175,7 +175,7 @@ def run(name, d, want=2):
 
 if __name__ == '__main__':
     targets = sys.argv[1:] or ['m004', 'm203', 'L6a4']
-    fields = {'m004': 3, 'm203': 3, 'L6a4': 1}
+    fields = {'m004': 3, 'm203': 3, 'L6a4': 1, 'L12n2208': 3}
     out = {}
     for nm in targets:
         out[nm] = run(nm, fields[nm])
