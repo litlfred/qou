@@ -2,7 +2,7 @@
 # qou-hr15
 $schema: bean/1.0.0
 title: 'Halverson–Ram Theorem 2.15: the character on the standard elements'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -42,3 +42,5 @@ Signed for the statements **with the patch applied**. Not signed for 16e7ff8da9 
 Head 4da69c5bafec6265b3db94c116faa337d2ec5b73: the patch, unchanged. `StandardElements.lean` and `Characters.lean` compile. The signature above is for this version.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20286.
+
+Merged: pull request #20286 is on main (2026-12-27).

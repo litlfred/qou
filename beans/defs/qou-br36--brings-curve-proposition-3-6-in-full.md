@@ -2,7 +2,7 @@
 # qou-br36
 $schema: bean/1.0.0
 title: 'Bring''s curve, Proposition 3.6 in full: the differential and the function on the function field'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -52,3 +52,5 @@ Compiled here with `-DautoImplicit=false`: all 162 files that the theorems impor
 2026-12-27 00:13 UTC: the owner approved the merge and the three field entries on a card. Head 4589ab7620 adds the entries; the checks run again.
 
 Pull request #20309, labelled ready-to-merge.
+
+Merged: pull request #20309 is on main (2026-12-27).

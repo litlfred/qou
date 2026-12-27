@@ -2,7 +2,7 @@
 # qou-hmbs
 $schema: bean/1.0.0
 title: 'Hadji–Morton: the basis Q_{λ,μ} of the Homfly skein of the annulus (arXiv math/0408078)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -59,3 +59,5 @@ Read at 76b54480a231710d363d0e97d11a46f38a7908dd. The 12 new or changed modules 
 Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20288.
+
+Merged: pull request #20288 is on main (2026-12-27).

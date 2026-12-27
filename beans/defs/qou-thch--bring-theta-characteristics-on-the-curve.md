@@ -26,6 +26,10 @@ Follow-up to qou-brw5, qou-hcth and qou-bh2f. Cited: `s40879-023-00706-0#corolla
 8. Parity: the 120 have `h⁰ = 1`. Each other orbit has a stabiliser of order at least 4. An effective characteristic there would come from one plane fixed by that stabiliser, and these planes are not tritangent. So `h⁰ = 0` for the 136.
 
 ## Done when
-- [ ] The theorem compiles without `sorry` or new axioms.
+- [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statement against the source and signs here.
+
+## Result, 2026-12-27
+
+The plan above was replaced by a shorter proof with no computer search (`round5/bring-theta/PLAN-2.md`). Both statements are proved for the function field (`IsBring.theta_orbits`, `IsBring.theta_count`) and for the Riemann surface (`RiemannSurfaceField.bring_theta_orbits`, `bring_theta_count`). No `sorry`; propext, Classical.choice and Quot.sound only. The branch `claude/bring-theta-g0novz` is local until the owner answers the decision card. A second reading is asked for.

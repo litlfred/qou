@@ -2,7 +2,7 @@
 # qou-arko
 $schema: bean/1.0.0
 title: Prove Halverson-Ram Theorem 2.4 for every r (Ariki-Koike algebra of G(r,1,n)) and the Ariki-Koike basis over every commutative ring
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-26T20:58:00Z
@@ -55,3 +55,5 @@ Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 
 ## Pull request (2026-12-26)
 The owner approved it on a card ("Open it, merge when checks pass"). PR 20192, head 1a7ae4e1a4210ccfbe99ccbcb7631644335541e1, which adds the missing import. At that head all 124 modules of the import closure compile from the committed files, the 519 theorems of the new and changed modules use the three standard axioms only, and the four merge checks pass. Labelled ready-to-merge, with the approval in the description.
+
+Merged: pull request #20192 is on main (2026-12-27).

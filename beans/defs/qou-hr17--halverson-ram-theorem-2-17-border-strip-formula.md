@@ -2,7 +2,7 @@
 # qou-hr17
 $schema: bean/1.0.0
 title: 'Halverson–Ram Theorem 2.17: the scalar of a skew shape as a product over border strips'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -45,3 +45,5 @@ Read at head 905eb1b87211a075dfab94a6e4d8a9d2e114aabc against arXiv math/9511222
 The head contains the corrected order of (2.9) for Theorem 2.15 (qou-hr15).
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20287.
+
+Merged: pull request #20287 is on main (2026-12-27).

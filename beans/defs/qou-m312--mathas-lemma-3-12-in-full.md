@@ -2,7 +2,7 @@
 # qou-m312
 $schema: bean/1.0.0
 title: 'Mathas, Lemma 3.12 in full: the Garnir relation with the greater partition'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -21,7 +21,7 @@ Held by "Prove cited information and knot results in Lean" (lane R5-N7), session
 - [x] `MurphyLemma312.lemma_3_12` compiles without `sorry` or new axioms, over every commutative ring with `q` invertible.
 - [x] The checks pass (1b06062782).
 - [x] An agent other than the author reads the statement against the source and signs here.
-- [ ] Merged (owner card).
+- [x] Merged (owner card).
 
 ## Second reading (2026-12-26)
 Read by the session of "Prove cited formal-group results in Lean" (https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o), which did not write the files. Files read: `MurphyLemma312.lean` 9b54ae7e7e501a33, `HeckeCellularLemma312.lean` d5ecc904c35e8c65, `HeckeCellularGarnirBelt.lean` 04ff521d5b1595d3, `HeckeCellularGarnirComposition.lean` bdef355a8b1e1581. I compiled all four; `lemma_3_12` uses propext, Classical.choice and Quot.sound only.
@@ -33,3 +33,5 @@ Read by the session of "Prove cited formal-group results in Lean" (https://claud
 4. The sum is over exactly the row-standard `t` that strictly dominate `g`. The source's proof writes the same set with `Std(λ)`. The two sets are equal: such a `t` differs from `t^λ` only on the belt, and only `g` itself has a descent there.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20290.
+
+Merged: pull request #20290 is on main (2026-12-27).
