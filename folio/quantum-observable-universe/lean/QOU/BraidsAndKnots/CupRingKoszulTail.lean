@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Exact
+import QOU.BraidsAndKnots.CupRingPiece
 
 /-!
 # The tail of Zhang's sequence for the cup algebra, over a commutative ring
@@ -191,5 +192,148 @@ theorem φ_surjective (E : Fin n → Fin n → R) (d : ℕ) : Function.Surjectiv
   obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ z
   refine ⟨fun j => Submodule.Quotient.mk ((splitEquiv (d + 1)).symm t j), ?_⟩
   rw [φ_mk, LinearEquiv.apply_symm_apply]
+
+/-! ## The bridge to the cup algebra
+
+`toMA d` sends a word `w : Fin d → Fin n` to `ofW (List.ofFn w)` in the free algebra. It is
+injective with image `degW d`, and it carries `I E d` onto `degW d ⊓ cupIdeal E`. So
+`Q E d` is the degree-`d` piece `CupRingPiece.piece E d` of the cup algebra. -/
+
+section Bridge
+
+open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
+  QOU.BraidsAndKnots.CupAlgebraHilbertInstance QOU.BraidsAndKnots.CupCongruence
+  QOU.BraidsAndKnots.CupRingPiece
+
+/-- A word of length `d`, as an element of the free algebra. -/
+noncomputable def toMA (d : ℕ) : T n R d →ₗ[R] MA (Fin n) R :=
+  Finsupp.lmapDomain R R fun w => FreeMonoid.ofList (List.ofFn w)
+
+theorem toMA_single (d : ℕ) (w : Fin d → Fin n) (c : R) :
+    toMA d (Finsupp.single w c) = c • ofW (List.ofFn w) := by
+  show Finsupp.mapDomain _ _ = _
+  rw [Finsupp.mapDomain_single, ofW, MonoidAlgebra.smul_single', mul_one]
+
+theorem toMA_injective (d : ℕ) : Function.Injective (toMA (n := n) (R := R) d) :=
+  Finsupp.mapDomain_injective fun _ _ h => List.ofFn_injective (FreeMonoid.ofList.injective h)
+
+theorem toMA_snocMap (j : Fin n) (d : ℕ) (t : T n R d) :
+    toMA (d + 1) (snocMap j d t) = toMA d t * ofW [j] := by
+  induction t using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, add_mul]
+  | single w c =>
+    rw [snocMap, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, toMA_single, toMA_single,
+      smul_mul_assoc, ← ofW_append, List.ofFn_succ', Fin.snoc_last, List.concat_eq_append]
+    congr 4
+    funext i
+    exact Fin.snoc_castSucc (α := fun _ => Fin n) ..
+
+theorem toMA_ellMap (E : Fin n → Fin n → R) (j : Fin n) (d : ℕ) (t : T n R d) :
+    toMA (d + 1) (ellMap E j d t) = ∑ i, E i j • (toMA d t * ofW [i]) := by
+  simp [ellMap, toMA_snocMap]
+
+theorem toMA_cupMap (E : Fin n → Fin n → R) (d : ℕ) (t : T n R d) :
+    toMA (d + 2) (cupMap E d t) = toMA d t * cup E := by
+  rw [cupMap, LinearMap.coeFn_sum, Finset.sum_apply, map_sum, cup, Finset.mul_sum,
+    Fintype.sum_prod_type, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [LinearMap.comp_apply, toMA_snocMap, toMA_ellMap, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [smul_mul_assoc, mul_assoc, ← ofW_append, mul_smul_comm]
+  rfl
+
+theorem range_toMA (d : ℕ) : LinearMap.range (toMA (n := n) (R := R) d) = degW d := by
+  apply le_antisymm
+  · rintro _ ⟨t, rfl⟩
+    induction t using Finsupp.induction_linear with
+    | zero => simp
+    | add x y hx hy => rw [map_add]; exact add_mem hx hy
+    | single w c =>
+      rw [toMA_single]
+      exact Submodule.smul_mem _ _ (by simpa using ofW_mem_degW (R := R) (List.ofFn w))
+  · refine Submodule.span_le.2 ?_
+    rintro _ ⟨⟨w, hw⟩, rfl⟩
+    refine ⟨Finsupp.single (fun i => w.get (Fin.cast hw.symm i)) 1, ?_⟩
+    rw [toMA_single, one_smul]
+    congr 1
+    subst hw
+    exact List.ofFn_get w
+
+theorem I_le (E : Fin n → Fin n → R) (d : ℕ) :
+    (I E d).map (toMA d) ≤ cupIdeal E := by
+  match d with
+  | 0 => simp [I]
+  | 1 => simp [I]
+  | d + 2 =>
+    rw [I_succ_succ, Submodule.map_sup, sup_le_iff, Submodule.map_iSup, iSup_le_iff]
+    refine ⟨fun j => ?_, ?_⟩
+    · rintro _ ⟨_, ⟨s, hs, rfl⟩, rfl⟩
+      rw [toMA_snocMap]
+      exact ctxSpan_mul_right _ (I_le E (d + 1) ⟨s, hs, rfl⟩) _
+    · rintro _ ⟨_, ⟨c, rfl⟩, rfl⟩
+      rw [toMA_cupMap]
+      exact ctxSpan_mul_left _ (Submodule.subset_span ⟨cup E, Set.mem_singleton _, [], [], by simp [ofW_nil]⟩) _
+
+theorem ctx_mem (E : Fin n → Fin n → R) (m : ℕ) {x : MA (Fin n) R} (hx : x ∈ degW m)
+    (b : List (Fin n)) : x * cup E * ofW b ∈ (I E (m + 2 + b.length)).map (toMA _) := by
+  induction b using List.reverseRecOn with
+  | nil =>
+    simp only [List.length_nil]
+    rw [← range_toMA] at hx
+    obtain ⟨t, rfl⟩ := hx
+    refine ⟨cupMap E m t, ?_, ?_⟩
+    · rw [I_succ_succ]; exact le_sup_right (b := LinearMap.range (cupMap E m)) ⟨t, rfl⟩
+    · rw [toMA_cupMap, ofW_nil, mul_one]
+  | append_singleton b j ih =>
+    obtain ⟨s, hs, hs'⟩ := ih
+    have h : m + 2 + (b ++ [j]).length = m + 2 + b.length + 1 := by simp; omega
+    rw [h]
+    refine ⟨snocMap j _ s, snocMap_I E j _ ⟨s, hs, rfl⟩, ?_⟩
+    rw [toMA_snocMap, hs', ofW_append, mul_assoc]
+
+/-- **`toMA` carries `I E d` onto the degree-`d` part of the cup ideal.** -/
+theorem map_I (E : Fin n → Fin n → R) (d : ℕ) :
+    (I E d).map (toMA d) = degW d ⊓ cupIdeal E := by
+  apply le_antisymm
+  · refine le_inf ?_ (I_le E d)
+    rw [← range_toMA]
+    exact LinearMap.map_le_range
+  · rw [degW_inf_cupIdeal, Submodule.span_le]
+    rintro _ ⟨a, b, h, rfl⟩
+    have := ctx_mem E a.length (ofW_mem_degW a) b
+    rwa [show a.length + 2 + b.length = d by omega] at this
+
+theorem comap_cupIdeal (E : Fin n → Fin n → R) (d : ℕ) :
+    (cupIdeal E).comap (toMA d) = I E d := by
+  apply le_antisymm
+  · intro t ht
+    have : toMA d t ∈ (I E d).map (toMA d) := by
+      rw [map_I]; exact ⟨by rw [← range_toMA]; exact ⟨t, rfl⟩, ht⟩
+    obtain ⟨s, hs, hst⟩ := this
+    rwa [← toMA_injective d hst]
+  · exact Submodule.map_le_iff_le_comap.1 (I_le E d)
+
+/-- The map onto the degree-`d` piece. -/
+noncomputable def toPiece (E : Fin n → Fin n → R) (d : ℕ) : T n R d →ₗ[R] piece E d :=
+  ((cupIdeal E).mkQ ∘ₗ toMA d).codRestrict (piece E d) fun t =>
+    ⟨toMA d t, by rw [← range_toMA]; exact ⟨t, rfl⟩, rfl⟩
+
+theorem toPiece_surjective (E : Fin n → Fin n → R) (d : ℕ) :
+    Function.Surjective (toPiece E d) := by
+  rintro ⟨_, x, hx, rfl⟩
+  rw [← range_toMA] at hx
+  obtain ⟨t, rfl⟩ := hx
+  exact ⟨t, rfl⟩
+
+theorem ker_toPiece (E : Fin n → Fin n → R) (d : ℕ) : LinearMap.ker (toPiece E d) = I E d := by
+  rw [toPiece, LinearMap.ker_codRestrict, LinearMap.ker_comp, Submodule.ker_mkQ, comap_cupIdeal]
+
+/-- **`Q E d` is the degree-`d` piece of the cup algebra.** -/
+noncomputable def pieceEquiv (E : Fin n → Fin n → R) (d : ℕ) : Q E d ≃ₗ[R] piece E d :=
+  (Submodule.quotEquivOfEq _ _ (ker_toPiece E d).symm).trans
+    ((toPiece E d).quotKerEquivOfSurjective (toPiece_surjective E d))
+
+end Bridge
 
 end QOU.BraidsAndKnots.CupRingKoszulTail

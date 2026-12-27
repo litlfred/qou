@@ -180,4 +180,80 @@ noncomputable def pieceEquiv (P Q : Module.End R (Fin n → R)) (B : LinearMap.B
 
 end Change
 
+section Degree
+
+/-! ## The degree-`d` part of the cup ideal -/
+
+/-- Length projection on the free algebra. -/
+noncomputable def lenProj (d : ℕ) : MA (Fin n) R →ₗ[R] MA (Fin n) R :=
+  Finsupp.lsum R fun w : FreeMonoid (Fin n) =>
+    if FreeMonoid.length w = d then Finsupp.lsingle w else 0
+
+theorem lenProj_ofW (d : ℕ) (w : Monomial (Fin n)) :
+    lenProj d (ofW w : MA (Fin n) R) = if w.length = d then ofW w else 0 := by
+  unfold lenProj ofW
+  rw [show (MonoidAlgebra.single (FreeMonoid.ofList w) (1 : R) : MA (Fin n) R) =
+    Finsupp.single (FreeMonoid.ofList w) 1 from rfl]
+  erw [Finsupp.lsum_single]
+  by_cases h : w.length = d
+  · rw [if_pos (show FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_pos h]; rfl
+  · rw [if_neg (show ¬FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_neg h]; rfl
+
+theorem lenProj_of_mem (d : ℕ) {x : MA (Fin n) R} (hx : x ∈ degW d) : lenProj d x = x := by
+  induction hx using Submodule.span_induction with
+  | mem y hy =>
+    obtain ⟨⟨w, hw⟩, rfl⟩ := hy
+    rw [lenProj_ofW, if_pos hw]
+  | zero => simp
+  | add x y _ _ hx hy => rw [map_add, hx, hy]
+  | smul c x _ hx => rw [map_smul, hx]
+
+theorem ofW_cup_ofW (E : Fin n → Fin n → R) (a b : Monomial (Fin n)) :
+    ofW a * cup E * ofW b = ∑ p : Fin n × Fin n, E p.1 p.2 • ofW (a ++ [p.1, p.2] ++ b) := by
+  rw [cup, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [mul_smul_comm, smul_mul_assoc, ofW_append, ofW_append]
+
+theorem lenProj_ctx (E : Fin n → Fin n → R) (d : ℕ) (a b : Monomial (Fin n)) :
+    lenProj d (ofW a * cup E * ofW b) =
+      if a.length + b.length + 2 = d then ofW a * cup E * ofW b else 0 := by
+  rw [ofW_cup_ofW, map_sum]
+  split_ifs with h
+  · refine Finset.sum_congr rfl fun p _ => ?_
+    rw [map_smul, lenProj_ofW, if_pos (by simp; omega)]
+  · refine Finset.sum_eq_zero fun p _ => ?_
+    rw [map_smul, lenProj_ofW, if_neg (by simp; omega), smul_zero]
+
+/-- The words-in-context of length `d`. -/
+def ctxSet (E : Fin n → Fin n → R) (d : ℕ) : Set (MA (Fin n) R) :=
+  {y | ∃ a b : Monomial (Fin n), a.length + b.length + 2 = d ∧ y = ofW a * cup E * ofW b}
+
+theorem cup_mem_degW (E : Fin n → Fin n → R) : cup E ∈ (degW 2 : Submodule R (MA (Fin n) R)) :=
+  Submodule.sum_mem _ fun p _ => Submodule.smul_mem _ _ (ofW_mem_degW [p.1, p.2])
+
+/-- **The degree-`d` part of the cup ideal is spanned by the words-in-context of length `d`.** -/
+theorem degW_inf_cupIdeal (E : Fin n → Fin n → R) (d : ℕ) :
+    degW d ⊓ cupIdeal E = Submodule.span R (ctxSet E d) := by
+  apply le_antisymm
+  · rintro x ⟨hxd, hxI⟩
+    rw [← lenProj_of_mem d hxd]
+    clear hxd
+    induction hxI using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨c, hc, a, b, rfl⟩ := hy
+      rw [Set.mem_singleton_iff.mp hc, lenProj_ctx]
+      split_ifs with h
+      · exact Submodule.subset_span ⟨a, b, h, rfl⟩
+      · exact zero_mem _
+    | zero => simp
+    | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
+    | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ _ hx
+  · rw [Submodule.span_le]
+    rintro _ ⟨a, b, h, rfl⟩
+    refine ⟨?_, Submodule.subset_span ⟨cup E, rfl, a, b, rfl⟩⟩
+    have := degW_mul (degW_mul (ofW_mem_degW (R := R) a) (cup_mem_degW E)) (ofW_mem_degW b)
+    rwa [show a.length + 2 + b.length = d by omega] at this
+
+end Degree
+
 end QOU.BraidsAndKnots.CupRingPiece

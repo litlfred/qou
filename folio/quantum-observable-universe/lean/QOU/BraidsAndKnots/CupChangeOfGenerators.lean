@@ -237,53 +237,9 @@ theorem finrank_span_map (S : Set (MA (Fin n) k)) (hS : S.Finite) :
       | smul c x _ hx => rw [φ_smul]; exact Submodule.smul_mem _ _ hx
   rw [h1, ← h3, finrank_span_eq_card hφT]
 
-/-- Length projection on the free algebra. -/
-noncomputable def lenProj (d : ℕ) : MA (Fin n) k →ₗ[k] MA (Fin n) k :=
-  Finsupp.lsum k fun w : FreeMonoid (Fin n) =>
-    if FreeMonoid.length w = d then Finsupp.lsingle w else 0
-
-theorem lenProj_ofW (d : ℕ) (w : Monomial (Fin n)) :
-    lenProj d (ofW w : MA (Fin n) k) = if w.length = d then ofW w else 0 := by
-  unfold lenProj ofW
-  rw [show (MonoidAlgebra.single (FreeMonoid.ofList w) (1 : k) : MA (Fin n) k) =
-    Finsupp.single (FreeMonoid.ofList w) 1 from rfl]
-  erw [Finsupp.lsum_single]
-  by_cases h : w.length = d
-  · rw [if_pos (show FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_pos h]; rfl
-  · rw [if_neg (show ¬FreeMonoid.length (FreeMonoid.ofList w) = d from h), if_neg h]; rfl
-
-theorem lenProj_of_mem (d : ℕ) {x : MA (Fin n) k} (hx : x ∈ degW d) : lenProj d x = x := by
-  induction hx using Submodule.span_induction with
-  | mem y hy =>
-    obtain ⟨⟨w, hw⟩, rfl⟩ := hy
-    rw [lenProj_ofW, if_pos hw]
-  | zero => simp
-  | add x y _ _ hx hy => rw [map_add, hx, hy]
-  | smul c x _ hx => rw [map_smul, hx]
-
-theorem ofW_cup_ofW (E : Fin n → Fin n → k) (a b : Monomial (Fin n)) :
-    ofW a * cup E * ofW b = ∑ p : Fin n × Fin n, E p.1 p.2 • ofW (a ++ [p.1, p.2] ++ b) := by
-  rw [cup, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun p _ => ?_
-  rw [mul_smul_comm, smul_mul_assoc, ofW_append, ofW_append]
-
-theorem lenProj_ctx (E : Fin n → Fin n → k) (d : ℕ) (a b : Monomial (Fin n)) :
-    lenProj d (ofW a * cup E * ofW b) =
-      if a.length + b.length + 2 = d then ofW a * cup E * ofW b else 0 := by
-  rw [ofW_cup_ofW, map_sum]
-  split_ifs with h
-  · refine Finset.sum_congr rfl fun p _ => ?_
-    rw [map_smul, lenProj_ofW, if_pos (by simp; omega)]
-  · refine Finset.sum_eq_zero fun p _ => ?_
-    rw [map_smul, lenProj_ofW, if_neg (by simp; omega), smul_zero]
-
 theorem finite_length_le' (d : ℕ) : {w : List (Fin n) | w.length ≤ d}.Finite :=
   (Set.finite_range fun p : Σ i : Fin (d + 1), Fin i → Fin n => List.ofFn p.2).subset
     fun w hw => ⟨⟨⟨w.length, Nat.lt_succ_of_le hw⟩, w.get⟩, List.ofFn_get w⟩
-
-/-- The words-in-context of length `d`. -/
-def ctxSet (E : Fin n → Fin n → k) (d : ℕ) : Set (MA (Fin n) k) :=
-  {y | ∃ a b : Monomial (Fin n), a.length + b.length + 2 = d ∧ y = ofW a * cup E * ofW b}
 
 /-- The words of length `d`. -/
 def wordSet (d : ℕ) : Set (MA (Fin n) k) := {y | ∃ w : Monomial (Fin n), w.length = d ∧ y = ofW w}
@@ -306,32 +262,6 @@ theorem degW_eq_span (d : ℕ) : (degW d : Submodule k (MA (Fin n) k)) = Submodu
   constructor
   · rintro ⟨⟨w, hw⟩, rfl⟩; exact ⟨w, hw, rfl⟩
   · rintro ⟨w, hw, rfl⟩; exact ⟨⟨w, hw⟩, rfl⟩
-
-theorem cup_mem_degW (E : Fin n → Fin n → k) : cup E ∈ (degW 2 : Submodule k (MA (Fin n) k)) :=
-  Submodule.sum_mem _ fun p _ => Submodule.smul_mem _ _ (ofW_mem_degW [p.1, p.2])
-
-/-- **The degree-`d` part of the cup ideal is spanned by the words-in-context of length `d`.** -/
-theorem degW_inf_cupIdeal (E : Fin n → Fin n → k) (d : ℕ) :
-    degW d ⊓ cupIdeal E = Submodule.span k (ctxSet E d) := by
-  apply le_antisymm
-  · rintro x ⟨hxd, hxI⟩
-    rw [← lenProj_of_mem d hxd]
-    clear hxd
-    induction hxI using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨c, hc, a, b, rfl⟩ := hy
-      rw [Set.mem_singleton_iff.mp hc, lenProj_ctx]
-      split_ifs with h
-      · exact Submodule.subset_span ⟨a, b, h, rfl⟩
-      · exact zero_mem _
-    | zero => simp
-    | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-    | smul c x _ hx => rw [map_smul]; exact Submodule.smul_mem _ _ hx
-  · rw [Submodule.span_le]
-    rintro _ ⟨a, b, h, rfl⟩
-    refine ⟨?_, Submodule.subset_span ⟨cup E, rfl, a, b, rfl⟩⟩
-    have := degW_mul (degW_mul (ofW_mem_degW (R := k) a) (cup_mem_degW E)) (ofW_mem_degW b)
-    rwa [show a.length + 2 + b.length = d by omega] at this
 
 /-- **The Hilbert function as a difference of two ranks.** -/
 theorem hilb_add_finrank_ctx (E : Fin n → Fin n → k) (d : ℕ) :
