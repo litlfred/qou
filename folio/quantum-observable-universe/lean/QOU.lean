@@ -3648,6 +3648,8 @@ import QOU.Information.AdjointTraceSpinOne
 import QOU.Information.IdealGasSiteCounting
 import QOU.Information.VacuumZeroPoint
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
+import QOU.InformationTheory.AeonInheritance
+import QOU.InformationTheory.AeonInheritanceSharp
 import QOU.InformationTheory.AntisymmetricInvolutionForcesZero
 import QOU.InformationTheory.BeltramiReeb
 import QOU.InformationTheory.BlockRigidity
