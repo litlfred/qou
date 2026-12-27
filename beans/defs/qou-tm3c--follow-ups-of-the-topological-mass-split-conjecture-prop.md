@@ -112,3 +112,7 @@ qou-mfv6 refutes conj:quantum-dilogarithm-binding-energy, so dependents of this 
 
 ## 2026-12-27 11:44Z first part claimed
 'Drain the exposition backlog lane' claims the first part only: conj:quantum-dilogarithm, that the transient trace at a blow-up centre is Φ_q(z_i). It looks refutable, because the trace is linear in the cycle and Φ_q(z_i) is not. The other parts stay free. Note that qou-mfv6 already refutes conj:quantum-dilogarithm-binding-energy, and that Φ_q there is a Markov-trace log, not a dilogarithm.
+
+
+## 2026-12-27 11:55Z ("Drain the exposition backlog lane")
+First part taken. conj:quantum-dilogarithm (transient trace = Φ_q(z_i)) is false: a trace is additive in the cycle, and both dilogarithms are positive and strictly increasing on (0, 1]. Lean: QOU/LiftingDescent/TransientTraceNotDilog.lean and JetLevelTrace.transient_trace_not_dilog, ordered commutative rings, standard axioms. Branch claude/transient-trace-dilog; owner card pending. Still open here: conj:topological-decomposition-mass (needs a non-additive source for its dilogarithm terms) and the other parts.
