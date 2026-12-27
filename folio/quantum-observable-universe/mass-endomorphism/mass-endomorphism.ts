@@ -237,9 +237,9 @@ export default chapter({
         "whipple-rotation-intertwining",
         "color-spacetime-s5-factorization",
         "color-spacetime-s5-factorization-proof",
-        "volume-tower-decomposition",
-        "cs-evaluation-faithfulness",
-        "cs-evaluation-faithfulness-corollaries",
+        "tangent-tower-evaluation",
+        "tangent-tower-evaluation-proof",
+        "tangent-tower-evaluation-remark",
       ],
     }),
     section({

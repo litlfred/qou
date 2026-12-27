@@ -1193,6 +1193,7 @@ import MathlibExt.DirectionalWronskian
 import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
+import MathlibExt.DolbeaultTwist
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.FibredChains
 import MathlibExt.FibredContraction
@@ -2494,6 +2495,7 @@ import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
 import QOU.Confinement.ChiralityStrandParity
+import QOU.Confinement.HiggsDoubletStrand
 import QOU.Confinement.IsospinUnderInsertion
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.GenericDiagonal
@@ -4828,6 +4830,7 @@ import QOU.Nuclear.NeutronStrandRelease
 import QOU.Nuclear.NeutronTransitionLegs
 import QOU.Nuclear.NilssonDeformedShellAndOddOddPairing
 import QOU.Nuclear.NineStrandConditionalDischarge
+import QOU.Nuclear.NoGluonLeastAction
 import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
 import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
@@ -5258,6 +5261,7 @@ import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2ThermalStepRegister
 import QOU.PreTranscription.T2VacuumKoszulExclusion
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
+import QOU.PreTranscription.T2VaryingParameterReading
 import QOU.PreTranscription.TraceMonoid.Dependence
 import QOU.PreTranscription.TraceMonoid.NormalForm
 import QOU.PreTranscription.TraceMonoid.PositiveBraids
@@ -5903,11 +5907,14 @@ import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VertexInsertion
+import QOU.StandardModel.FixedStrandQILP
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
+import QOU.StandardModel.WeakMixingBidoublet
+import QOU.StandardModel.WeakTripletVertex
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
@@ -10018,6 +10025,7 @@ import QOU.Transcendental.MassTheory.VolumeTriple.LinIndep
 import QOU.Transcendental.MassTheory.VolumeTriple.Transcendental
 import QOU.Transcendental.MassTheory.VolumeTriple.VolFiveTwoBlochEq
 import QOU.Transcendental.MassTheory.WStdSuperExponentialReal
+import QOU.Transcendental.MassTheory.WindingSectorsFigureEight
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.BallBound
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ContRFOn
@@ -15507,5 +15515,6 @@ import MathlibExt.CurvePieces.Joined
 import MathlibExt.CurvePieces.OrbitLoops
 import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
+import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
