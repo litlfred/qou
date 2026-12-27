@@ -23,8 +23,7 @@
     "papers/quantum-observable-universe/blocks/prf-borromean-octahedral-tiling"
   ],
   "cites": [
-    "references/thurston1978",
-    "references/birman1974"
+    "references/thurston1978"
   ],
   "tags": [
     "borromean",

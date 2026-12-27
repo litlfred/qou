@@ -10,10 +10,11 @@ axioms (`BridgeAHeckeIndependence`). The missing premise is `B = a + b (ε ≫ �
 combination of the identity and the cup-cap.
 
 * `heckeCrossing_of_span`: it suffices, over any commutative ring;
-* `heckeCrossing_iff_span`: over a domain, for a two-strand chiral universe with free fibre, a Hecke
-  crossing with `p⁴ ≠ 1` exists iff the premise holds with `a⁴ ≠ 1`.
+* `heckeCrossing_iff_span`: for a two-strand chiral universe with free fibre, a Hecke crossing with
+  `p⁴ - 1` not a zero divisor exists iff the premise holds with `a⁴ - 1` not a zero divisor.
 
-`BridgeALoopValue` derives the premise when the loop value of the fundamental object is not `±2`.
+`BridgeALoopValue` derives the premise when `δ² - 4` is not a zero divisor, for the loop value `δ` of
+the fundamental object.
 
 Ring-first; no measured value.
 -/
@@ -57,12 +58,13 @@ theorem heckeCrossing_of_span {a b : R} (h : CrossingInSpan Q a b) : Q.HeckeCros
           smul_comm b]
     _ = _ := by rw [hE, smul_sub, smul_smul, add_smul, mul_comm a]; abel
 
-/-- **The premise is necessary and sufficient.** Over a domain, for a two-strand chiral universe
-with free fibre: a Hecke crossing with `p⁴ ≠ 1` exists iff the crossing is a combination
-`a + b (ε ≫ η)` of the identity and the cup-cap with `a⁴ ≠ 1`. -/
-theorem heckeCrossing_iff_span [IsDomain R] (hχ : Q.TwoStrandChiral) {n : ℕ}
+/-- **The premise is necessary and sufficient.** For a two-strand chiral universe with free
+fibre: a Hecke crossing with `p⁴ - 1` not a zero divisor exists iff the crossing is a combination
+`a + b (ε ≫ η)` of the identity and the cup-cap with `a⁴ - 1` not a zero divisor. -/
+theorem heckeCrossing_iff_span (hχ : Q.TwoStrandChiral) {n : ℕ}
     (b : letI := Q.catInst; Basis (Fin n) R (Q.fibreFunctor.obj Q.fundamentalObj)) :
-    (∃ p, p ^ 4 ≠ 1 ∧ Q.HeckeCrossing p) ↔ ∃ x y, x ^ 4 ≠ 1 ∧ CrossingInSpan Q x y :=
+    (∃ p, p ^ 4 - 1 ∈ nonZeroDivisors R ∧ Q.HeckeCrossing p) ↔
+      ∃ x y, x ^ 4 - 1 ∈ nonZeroDivisors R ∧ CrossingInSpan Q x y :=
   ⟨fun ⟨p, hp, hH⟩ => ⟨p, _, hp, Q.braiding_eq_kauffman hχ b hH hp⟩,
     fun ⟨x, _, hx, h⟩ => ⟨x, hx, heckeCrossing_of_span Q h⟩⟩
 

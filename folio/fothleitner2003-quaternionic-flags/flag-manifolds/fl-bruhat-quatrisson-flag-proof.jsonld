@@ -16,11 +16,12 @@
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-flag",
     "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-hp1",
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-erratum-e5-4-lean"
   ],
   "cites": [
     "references/fothleitner2003"
   ],
+  "leanVerified": true,
   "text": "fl-bruhat-quatrisson-flag-proof.md",
   "provenance": "authored"
 }

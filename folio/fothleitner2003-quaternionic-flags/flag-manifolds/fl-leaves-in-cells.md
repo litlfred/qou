@@ -1,7 +1,3 @@
-**Proposition 5.6.** *Every tetraplectic leaf $L$ of $\mathrm{Sp}(n)$ lies entirely in some $\mathcal{Z}_w$. If $L_w$ is a tetraplectic leaf containing the permutation matrix $P_w$ corresponding to some $w\in S_n$, and we write $w=\prod_{i=1}^m\tau_i$ as a minimal product of adjacent transpositions, we have a tetraplectomorphism*
+**Conjecture.** *Every tetraplectic leaf $L$ of $\mathrm{Sp}(n)$ lies entirely in some $\mathcal{Z}_w$.*
 
-$$
-F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\mapsto l_1l_2\cdots l_m .
-$$
-
-*Moreover, for $\sigma\in\Sigma$, the tetraplectic leaf through $\sigma P_w$ equals $\sigma L_w$.*
+This is the first claim of Proposition 5.6 of the source, whose proof rests on [Lemma 5.5](#rem:fl-embeddings-respect-withdrawn), which is false. It is true for $n\le3$. For $n=2$ the only lower cell is $\Sigma$, where $\kappa=0$, so a leaf of positive dimension stays in the open cell; for $n=3$ see the remark below. The other claims of that proposition, and what is known, are in the [remark below](#rem:fl-leaves-in-cells-known).
