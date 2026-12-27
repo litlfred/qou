@@ -9,7 +9,7 @@ the operators of the crossings commute with this action (`rOp_comm_dE`, `rInv_co
 because `E e_K = [K] e_{K-1} = 0`. So the open trace commutes with `E`, and its entries at `a` and `a + 1` agree when
 `[a + 1]` is not a zero divisor (`cF_succ`).
 
--- Ref: [habiro2008] Theorem 3.1
+-- Ref: [habiro2008] Section 6.2, formula (6.5)
 -/
 
 namespace MathlibExt.HabiroKnot
