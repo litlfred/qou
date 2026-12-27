@@ -526,11 +526,14 @@ import BraidKnotOctonion.Topology.PL.ReverseComponentsMove
 import BraidKnotOctonion.Topology.PL.SampleInjective
 import BraidKnotOctonion.Topology.PL.Schoenflies.AffineSimplex
 import BraidKnotOctonion.Topology.PL.Schoenflies.BallPair
+import BraidKnotOctonion.Topology.PL.Schoenflies.ClosedCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.ConeExtension
 import BraidKnotOctonion.Topology.PL.Schoenflies.Crossing
+import BraidKnotOctonion.Topology.PL.Schoenflies.CutSphere
 import BraidKnotOctonion.Topology.PL.Schoenflies.Disc
 import BraidKnotOctonion.Topology.PL.Schoenflies.FacetPush
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueBalls
+import BraidKnotOctonion.Topology.PL.Schoenflies.GlueDisc
 import BraidKnotOctonion.Topology.PL.Schoenflies.PLOn
 import BraidKnotOctonion.Topology.PL.Schoenflies.Polyline
 import BraidKnotOctonion.Topology.PL.Schoenflies.PolytopeCut
