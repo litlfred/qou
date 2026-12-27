@@ -41,3 +41,5 @@ Read at f3b0b01203: the four pages, their proofs and the Lean. All four theorems
 **Condition (one clause).** sdp-weak-duality says "a linearly ordered commutative ring" and uses that a product of two positive elements is positive: s² = 0 gives s = 0, and d x ≥ 0 with d > 0 gives x ≥ 0. Lean assumes this (`IsStrictOrderedRing`). The torus-knot page, in the same change, writes it as an extra hypothesis to the same phrase, so here it looks as if it were not assumed. Add "in which the product of two positive elements is positive" to the first sentence. If only this clause changes, the condition is settled without another reading.
 
 2026-12-27 20:35Z: condition settled at head f7fb1908d7 (only that clause added).
+
+2026-12-27 21:05Z: owner approved on a card; PR 21012, checks running.

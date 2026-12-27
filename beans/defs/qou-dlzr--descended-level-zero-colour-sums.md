@@ -39,3 +39,5 @@ Suggestions, not conditions: (a) name in the statement the ring condition (2 and
 **Condition settled, read at 51cc07c68b.** The remark no longer calls the proposition a conjecture, asks for dim G > 0 in the commutative counterexample, and names both traces. The new (k, l) term, [N]P_k(N) times [N]P_l(N), is right: it is even, vanishes at N = 0 and regularises to 0; the author note says that Lean covers only the version with the multiplicity [N]. The three additions to the statement (ring condition, transient as difference of levels, 0 = 0) are right. The Lean files are unchanged since the signed head. No condition is open.
 
 2026-12-27: reader's condition settled at 51cc07c68b (commutative-model remark). Card renewed with the remark on it; waits for the owner.
+
+2026-12-27 21:05Z: owner approved on a card; PR 21005, checks running.
