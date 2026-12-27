@@ -619,6 +619,12 @@
   "computations/meson_habiro_c2_off_integer_pivot.py": {
    "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness verdict is NULL (0 pairwise matches); epsilon is not identified (bean qou-y3xi, slice 5 of qou-sdx8)"
   },
+  "computations/figures/bring_covers/bring_covers.py": {
+   "grid": "rendering only: np.linspace samples the curves that are drawn (a helix, schematic arcs); no location is scanned for and no sampled number is a result (issue #20415, bean qou-geos)"
+  },
+  "computations/figures/bring_covers/cover_to_sphere.py": {
+   "precision": "rendering only: coordinates of the {5,4} tiling and of the icosahedron, to draw them and to match vertices; the degree, the fibres and the two kinds of pentagon are computed exactly as permutations and proved in QOU.BringsSurface.BringPentagonsFiveCycles (issue #20415, bean qou-geos)"
+  },
   "computations/bring_chiral_fibre_figure.py": {
    "rootfind": "figure renderer: np.roots evaluates the three sheets of the chiral cubic at float sample points z on a plotting path (coefficients complex, not rational); the output is an SVG/PDF figure and a figure-parameter witness, no value feeds a result (bean qou-y3xi, slice 5 of qou-sdx8)",
    "fit": "no fitting routine: np.argmin / np.argmax make discrete choices among three sampled sheets for drawing (the nearest sheet, for continuity of the plotted curves; the pair with the smallest separation; the sheet with the largest mean |Re|/|Im|) (bean qou-y3xi, slice 5 of qou-sdx8)"
