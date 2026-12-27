@@ -8,7 +8,7 @@ $$
 (q + d)(-q^{-1} + d) = d^2 + d(q - q^{-1}) - 1 = f(d),
 $$
 
-using $q\cdot q^{-1} = 1$. The constant term $-1$ is the product of the two roots, and the linear coefficient $H_A$ is their sum. For a word, each character turns the product of letters into the product of their values; multiplying the two products and regrouping letter by letter (the target is commutative) gives $\prod_k f(d_k)$. The formal proof does this by induction on the word.
+using $q\cdot q^{-1} = 1$. The constant term $-1$ is the product of the two roots, and the linear coefficient $H_A$ is their sum. For a word, each character turns the product of letters into the product of their values; multiplying the two products and regrouping letter by letter (the target is commutative) gives $\prod_k f(d_k)$.
 
 *Stationarity.* Completing the square in $d$ gives $4f(d) = (2d + H_A)^2 - H_A^2 - 4$, with no division. So $f$ depends on $d$ only through $(2d + H_A)^2$, which vanishes at the $ud$ value, halfway between $d = 0$ (the letter $\sigma$) and $d = -H_A$ (the letter $\sigma^{-1} = \sigma - H_A$, by the quadratic relation).
 

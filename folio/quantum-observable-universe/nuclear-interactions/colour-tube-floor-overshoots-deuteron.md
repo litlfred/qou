@@ -7,7 +7,7 @@ tilt, and the reason is a category error rather than a numerical miss.
 
 The colour-tube weight is a function
 $W_{c_1c_2}(F_1, F_2)$ of two colour sheets and two **nucleon colour contents**, where
-a content is a definite assignment of a quark flavour to each of the three sheets ---
+a content is a definite assignment of a quark flavour to each of the three sheets:
 $(u,u,d)$ for the proton, $(u,d,d)$ for the neutron. The chirality sign it is built
 from compares $F_1$ at sheet $c_1$ against $F_2$ at sheet $c_2$, so the whole
 construction presupposes that each nucleon of the pair *has* a definite flavour
@@ -31,7 +31,7 @@ $pn$ binding it would predict. **The figures in this paragraph are provisional: 
 come from an exploratory grid scan without a certified symbolic witness.** Scanning the mixing parameter on a hundredth
 grid across the six colour alignments at thirty digits gives a family *floor* of
 $B_{pn} = 2.29580\ \mathrm{MeV}$, against the measured
-$B_{\mathrm{AME}}({}^2\mathrm{H}) = 2.224566\ \mathrm{MeV}$ --- an overshoot of
+$B_{\mathrm{AME}}({}^2\mathrm{H}) = 2.224566\ \mathrm{MeV}$, an overshoot of
 $0.0712\ \mathrm{MeV}$, or $3.2\,\%$, by the *most favourable* member of the family.
 The $S_3$ average that confinement demands lands higher still, at
 $2.46755\ \mathrm{MeV}$, some $11\,\%$ above target. Reaching the measured value
@@ -45,7 +45,7 @@ it is the weaker of the two.
 
 **Convergence with the band separation**
 
-Three independent routes now arrive at the same wall. The interface band lies strictly
+Three independent routes arrive at the same wall. The interface band lies strictly
 between the two isospin weights, so no admissible element realises either; the
 colour-tube family's floor sits above the deuteron; and the content-keyed proposal is
 refuted by the two $pn$ channels. Each closes a different way of trying to derive the

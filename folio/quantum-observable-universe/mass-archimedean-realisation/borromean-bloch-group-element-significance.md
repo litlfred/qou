@@ -7,12 +7,11 @@ categorically:
 3. **K-theoretic / Bloch group regulator** (this conjecture)
 4. **DIM-master Pentagon** — research-grade
 
-Closing this conjecture ties $h^4$ to the K-theoretic structure of $K_3(\mathbb{C})$
-— the deepest connection to motivic / arithmetic structure.  It
-also closes the loop:
+Closing this conjecture would tie $h^4$ to the K-theoretic structure of
+$K_3(\mathbb{C})$. It would also close the loop:
 
-- $r_2$ at order $h^0$ = $8G$ (the bare hyperbolic volume = production
-  $\mathrm{Vol}(\mathcal{B}_3)$ in the canonical formalism),
+- $r_2$ at order $h^0$ = $8G$ (the bare hyperbolic volume
+  $\mathrm{Vol}(\mathcal{B}_3)$),
 - $r_2^{(2)}$ at order $h^4$ = $-6G$ (the Markov-trace coefficient),
 - $r_2^{(k)}$ at higher orders — the full Markov-trace closed form.
 
