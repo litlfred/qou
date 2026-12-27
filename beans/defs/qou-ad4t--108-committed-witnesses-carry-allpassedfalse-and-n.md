@@ -522,3 +522,7 @@ qbeta group (29 reds): triaged, not mechanical. Most are c_3 (CODATA 2022 re-der
 
 ## 2026-12-27 18:50Z group claimed (thread "Drain stability beans, slice 4 of 5")
 Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta; migration thread holds probes. Shell/Coulomb decision is with slice 1 (its card).
+2026-12-27 (thread Drain stability epic, third sibling): probes/ group re-run, measured only, nothing committed. 21 honest reds, 1 refusal by design, 6 whose numbers move (owner call), 3 at low compute precision. Table: /mnt/project-files/ad4t-probes-2026-12-27/probes-group.md
+
+
+2026-12-27 (third sibling): six value-moving probe witnesses refreshed under recorded libs, PR litlfred/qou#20957 (issue #20956). Verdict change: h1-exponent-location predicted slopes turn negative, assertion 7 (H1 forbidden) now fails; owner call whether to rewrite its conclusion. Next: precision fixes for frobenius_repose, shell_sign_test, binding_color_vs_charge.
