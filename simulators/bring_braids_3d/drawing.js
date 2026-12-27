@@ -240,6 +240,7 @@ const BringDrawing = (() => {
     let L = w.letters.slice(),
       n = w.strands,
       moved = true;
+    const moves = []; // each removed strand: which side, and the sign of the letter that went with it
     const rot = (i) => L.slice(i).concat(L.slice(0, i));
     while (moved) {
       moved = false;
@@ -256,19 +257,21 @@ const BringDrawing = (() => {
         const top = L.filter((l) => Math.abs(l) === n - 1).length,
           bot = L.filter((l) => Math.abs(l) === 1).length;
         if (top === 1 && n > 2) {
-          L = rot(L.findIndex((l) => Math.abs(l) === n - 1) + 1).slice(0, -1);
+          L = rot(L.findIndex((l) => Math.abs(l) === n - 1) + 1);
+          moves.push({ side: "top", sign: Math.sign(L[L.length - 1]) });
+          L = L.slice(0, -1);
           n--;
           moved = true;
         } else if (bot === 1 && n > 2) {
-          L = rot(L.findIndex((l) => Math.abs(l) === 1) + 1)
-            .slice(0, -1)
-            .map((l) => (l > 0 ? l - 1 : l + 1));
+          L = rot(L.findIndex((l) => Math.abs(l) === 1) + 1);
+          moves.push({ side: "bottom", sign: Math.sign(L[L.length - 1]) });
+          L = L.slice(0, -1).map((l) => (l > 0 ? l - 1 : l + 1));
           n--;
           moved = true;
         }
       }
     }
-    return { ...w, strands: n, letters: L };
+    return { ...w, strands: n, letters: L, moves };
   }
   return { cube, nucleus, torus, columns, components, strands, simplest, toGrid, fromGrid, subdivide };
 })();

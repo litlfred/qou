@@ -657,12 +657,24 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         len = Math.max(0.12, S.cross / 100),
         fine = n > 60 ? 0.06 : 0.022,
         M = Math.max(12, Math.min(n > 60 ? 16 : 64, Math.ceil((len * colLen) / fine)));
-      const paths = [];
-      for (const r of st.make(
-        (sep, slope) => (sep * step) / Math.hypot(1, (slope * step) / (len * colLen)) < 2.15 * hw,
-        len,
-        M,
-      )) {
+      const paths = [],
+        kinkA = (1.1 * step) / (st.n * colLen),
+        // where a removed strand's loop joins the strand next to it, that strand is broken so the loop takes its place
+        made = [
+          ...st.make(
+            (sep, slope) => (sep * step) / Math.hypot(1, (slope * step) / (len * colLen)) < 2.15 * hw,
+            len,
+            M,
+          ),
+        ],
+        // the rings at the seam (the drawing may pull strands in from the integer places)
+        seamJ = made.flatMap((r) => r.pts.filter((p) => p[0] === 0).map((p) => p[1])),
+        topJ = Math.max(...seamJ),
+        botJ = Math.min(...seamJ),
+        gaps = (w.moves || []).map((mv) => (mv.side === "top" ? topJ : botJ)),
+        cut = (p) =>
+          gaps.some((j0) => Math.abs(p[1] - j0) < 1e-6) && Math.min(p[0], 1 - p[0]) < 0.703 * kinkA - 1e-9;
+      for (const r of made) {
         const l = [],
           q = [],
           col = [],
@@ -677,7 +689,13 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
           P.push(p);
         });
+        let seg = { l, r: q, col };
         P.forEach((p, i) => {
+          if (cut(p)) { 
+            if (seg.l.length > 1) paths.push(seg);
+            seg = { l: [], r: [], col: [] };
+            return;
+          }
           const a = P[Math.max(0, i - 1)],
             b = P[Math.min(P.length - 1, i + 1)];
           const du = (b[0] - a[0]) * st.n * colLen,
@@ -685,11 +703,54 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
             k = Math.hypot(du, dj) || 1;
           const nu = ((-dj / k) * hw) / (st.n * colLen),
             nj = ((du / k) * hw) / step;
-          l.push(at(p[0] - nu, p[1] - nj));
-          q.push(at(p[0] + nu, p[1] + nj));
-          col.push(c);
+          seg.l.push(at(p[0] - nu, p[1] - nj));
+          seg.r.push(at(p[0] + nu, p[1] + nj));
+          seg.col.push(c);
         });
-        paths.push({ l, r: q, col });
+        if (seg.l.length > 1) paths.push(seg);
+      }
+      // Each strand the Markov moves removed is drawn as what it became: a small loop on the strand next to it,
+      // a cap and a cup joined by the one crossing it had, at the seam where the word closes up.
+      if (w.moves && w.moves.length) {
+        let top = 0,
+          bot = 0;
+        for (const mv of w.moves) {
+          const up = mv.side === "top",
+            j0 = up ? topJ : botJ,
+            h = (up ? 1 : -1) * (1.1 + 0.6 * (up ? top++ : bot++)),
+            u0 = 0, // the seam, between the last crossing and the first
+            A = kinkA,
+            col0 = colour(up ? n - 1 : 0);
+          // an alpha-shaped loop: both legs on the strand, a crossing above it, a round cap; the leg that passes
+          // under is broken, the way the crossing's sign says
+          const T0 = 1.25,
+            gap = mv.sign > 0 ? -1 : 1,
+            pieces = [[], []];
+          for (let i = 0; i <= 120; i++) {
+            const t = -T0 + (2 * T0 * i) / 120;
+            if (Math.abs(t - gap) < 0.12) continue;
+            pieces[t < gap ? 0 : 1].push([u0 + A * (t * t * t - t), j0 + (h * (T0 * T0 - t * t)) / (T0 * T0)]);
+          }
+          for (const pts of pieces) {
+            if (pts.length < 2) continue;
+            const l = [],
+              q = [],
+              col = [];
+            pts.forEach((p, i) => {
+              const a = pts[Math.max(0, i - 1)],
+                b2 = pts[Math.min(pts.length - 1, i + 1)],
+                du = (b2[0] - a[0]) * st.n * colLen,
+                dj = (b2[1] - a[1]) * step,
+                k = Math.hypot(du, dj) || 1;
+              const nu = ((-dj / k) * hw) / (st.n * colLen),
+                nj = ((du / k) * hw) / step;
+              l.push(at(p[0] - nu, p[1] - nj));
+              q.push(at(p[0] + nu, p[1] + nj));
+              col.push(col0);
+            });
+            paths.push({ l, r: q, col });
+          }
+        }
       }
       if (S.guide && S.where === "tile") {
         // The pentagon cut into its 10 flag triangles (centre, corner, middle of a side), and one tick per
@@ -1193,7 +1254,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       if (w.A > 20) t += " Zoom in to follow single strands.";
       if (w.given)
         t += w.reduced
-          ? ` Drawn in its simplest form: the paper's word ${w.given.letters.map(sg).join(" ")} on ${w.given.strands} strands closes up to the same link as this one, by Markov moves.`
+          ? ` Drawn in its simplest form: the paper's word ${w.given.letters.map(sg).join(" ")} on ${w.given.strands} strands closes up to the same link as this one, by Markov moves. Each strand they removed is the small loop at the seam: it came in, crossed once and went back, a cap and a cup joined by one crossing, which the Markov move shrinks away.`
           : " This word has no shorter form by the Markov moves tried here.";
       if (S.dict === "particles") t += " Particles without a single braid word are not in the list.";
       if (S.dict === "bring") t += " The list has the Borromean link and the six torus knots of genus at most 4.";
