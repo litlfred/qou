@@ -27,7 +27,6 @@
     "gerbe",
     "yekutieli"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.cosimplicial_crossed_groupoid_exists",
   "text": "cosimplicial-crossed-groupoid.md",
   "leanSource": "cosimplicial-crossed-groupoid.lean",
   "provenance": "authored"
