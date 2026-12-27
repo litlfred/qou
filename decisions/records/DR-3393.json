@@ -41,7 +41,7 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2415",
+      "ref": "docs/coordination/owner-rulings.md#L2420",
       "quote": "Quark pair, σ₀² for mass"
     },
     {
@@ -64,7 +64,7 @@
   "createdAt": "2026-12-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2415",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2420",
   "tags": {
     "roles": [
       "adjudicator",

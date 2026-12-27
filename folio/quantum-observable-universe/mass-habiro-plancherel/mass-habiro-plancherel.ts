@@ -152,11 +152,12 @@ export default chapter({
       label: "sec:hoefsmit-qdifference-prolongation",
       blocks: [
         "hoefsmit-qdifference-prolongation-intro",
-        "qdifference-kernel-prolongation-symbol",
         "c1-ggm-bar-parity-faces",
         "c1-theta-zero-locus-and-pole-divisor",
         "prolonged-periods-fixed-depth",
         "prolonged-periods-fixed-depth-proof",
+        "binding-terms-not-prolonged-periods",
+        "binding-terms-not-prolonged-periods-proof",
         "sl2-prolongation-recurrence",
         "sl2-prolongation-recurrence-proof",
         "sl2-period-conserved-quantity",
