@@ -80,7 +80,8 @@ theorem constTerm_sVar_pow (k : ℕ) : constTerm (sVar ^ k) = k.centralBinom := 
       linear_combination (T 1 - 1 : ℤ[T;T⁻¹]) * T_mul_T_neg
     rw [h1, mul_pow, mul_pow, ← pow_mul, add_pow, ← map_pow, T_pow, mul_sum, mul_sum]
     refine sum_congr rfl fun j _ => ?_
-    rw [T_pow, ← map_pow, ← map_natCast (C : ℤ →+* ℤ[T;T⁻¹]), sub_eq_add_neg, T_add, map_mul, map_mul]
+    rw [T_pow, ← map_pow, ← map_natCast (C : ℤ →+* ℤ[T;T⁻¹]), sub_eq_add_neg, T_add,
+      map_mul, map_mul]
     have a1 : (j : ℤ) * 1 = j := by ring
     have a2 : (k : ℤ) * -1 = -k := by ring
     rw [a1, a2]

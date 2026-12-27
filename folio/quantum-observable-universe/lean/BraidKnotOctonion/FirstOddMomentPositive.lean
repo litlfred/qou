@@ -81,8 +81,10 @@ theorem hookSum_eq_cellSum (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
   refine sum_congr rfl fun p hp => ?_
   have hmem : p ∈ YoungDiagram.ofRowLens l hs := by
     rw [← YoungDiagram.mem_cells, cells_ofRowLens]; exact hp
-  have h1 := YoungDiagram.mem_iff_lt_rowLen.1 (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
-  have h2 := YoungDiagram.mem_iff_lt_colLen.1 (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
+  have h1 := YoungDiagram.mem_iff_lt_rowLen.1
+    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
+  have h2 := YoungDiagram.mem_iff_lt_colLen.1
+    (show (p.1, p.2) ∈ YoungDiagram.ofRowLens l hs from hmem)
   rw [QOU.BraidKnot.PieceA.hookZ, QOU.BraidKnot.PieceA.armZ, QOU.BraidKnot.PieceA.legZ]
   rw [rowLen_eq] at h1 ⊢
   rw [colLen_eq] at h2 ⊢
@@ -106,7 +108,8 @@ theorem sum_partsOf (k : ℕ) (F : ℕ → ℤ → ℤ → ℤ) :
   rw [← List.sum_toFinset _ (partsOf_nodup k),
     PlancherelNormalisation.sum_toFinset_eq_sum_natPartition k
       (fun l => F (sytDim l) (hookSum l) (contentSq l))]
-  refine Fintype.sum_equiv (QOU.BraidKnot.SpechtClassification.partitionEquivYoungIndex k) _ _ fun p => ?_
+  refine Fintype.sum_equiv (QOU.BraidKnot.SpechtClassification.partitionEquivYoungIndex k) _ _
+    fun p => ?_
   have h := PlancherelNormalisation.numSYT_diagram_eq_sytDim k p
   rw [← h, hookSum_eq_cellSum _ (Multiset.sort_sorted _ _),
     contentSq_eq_sum_cont _ (Multiset.sort_sorted _ _),

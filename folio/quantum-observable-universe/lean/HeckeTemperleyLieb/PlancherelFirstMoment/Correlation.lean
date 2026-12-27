@@ -25,7 +25,8 @@ theorem iterate_one_add (a : ℕ) (f g : (Fin N → ℕ) → R) :
 /-- Moving a power of `power 1` out of a weighted raising operator. -/
 theorem cur_iterate (h : q * q' = 1) (k m : ℕ) (f : (Fin N → ℕ) → R) :
     cur q q' k ((power 1)^[m] f) =
-      ∑ j ∈ range (m + 1), m.choose j • ((1 - q') ^ j • (power 1)^[m - j] (cur q q' (k + j) f)) := by
+      ∑ j ∈ range (m + 1),
+        m.choose j • ((1 - q') ^ j • (power 1)^[m - j] (cur q q' (k + j) f)) := by
   have step : ∀ k g, cur q q' k (power 1 g) =
       power 1 (cur q q' k g) + (1 - q') • cur q q' (k + 1) (g : (Fin N → ℕ) → R) := by
     intro k g

@@ -39,7 +39,8 @@ theorem vandermonde_two (i : ℕ) :
 theorem twoSum_eq {R : Type*} [CommRing R] (m : ℕ) (s : R) :
     twoSum m s = ∑ i ∈ range (m + 1),
       (m.choose i : R) * (-s) ^ i * (m + 3).descFactorial (m - i) *
-        ((2 * i + 3).choose i - s * ((if i = 0 then 0 else (2 * i + 1).choose (i - 1) : ℕ) : R)) := by
+        ((2 * i + 3).choose i -
+          s * ((if i = 0 then 0 else (2 * i + 1).choose (i - 1) : ℕ) : R)) := by
   have flip := sum_range_diag_flip (m + 1) fun j l =>
     (m.choose j : R) * (m - j).choose l * (-s) ^ (j + l) * (m + 3).descFactorial (m - j - l) *
       ((l + j + 3).choose l - s * if l = 0 then 0 else ((l + j + 1).choose (l - 1) : R))
@@ -77,11 +78,13 @@ theorem constTerm_twoSum (m : ℕ) :
   generalize (if i = 0 then 0 else (2 * i + 1).choose (i - 1) : ℕ) = b
   have e : 2 * (3 - sVar) * ((m.choose i : ℤ[T;T⁻¹]) * (-sVar) ^ i *
       ((m + 3).descFactorial (m - i) : ℕ) * (((2 * i + 3).choose i : ℕ) - sVar * (b : ℤ[T;T⁻¹]))) =
-      C (2 * ((m.choose i : ℤ) * (-1) ^ i * (m + 3).descFactorial (m - i)) * (2 * i + 3).choose i * 3) *
+      C (2 * ((m.choose i : ℤ) * (-1) ^ i * (m + 3).descFactorial (m - i)) *
+          (2 * i + 3).choose i * 3) *
           sVar ^ i -
         C (2 * ((m.choose i : ℤ) * (-1) ^ i * (m + 3).descFactorial (m - i)) *
           ((2 * i + 3).choose i + 3 * b)) * sVar ^ (i + 1) +
-        C (2 * ((m.choose i : ℤ) * (-1) ^ i * (m + 3).descFactorial (m - i)) * b) * sVar ^ (i + 2) := by
+        C (2 * ((m.choose i : ℤ) * (-1) ^ i * (m + 3).descFactorial (m - i)) * b) *
+          sVar ^ (i + 2) := by
     simp only [map_mul, map_add, map_pow, map_neg, map_one, map_natCast, map_ofNat]
     rw [neg_pow sVar]
     ring

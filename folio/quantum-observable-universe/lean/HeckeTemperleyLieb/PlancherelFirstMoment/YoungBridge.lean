@@ -137,7 +137,8 @@ theorem lower_beta {g : (Fin N → ℕ) → R} (hg : Alt g) (μ : YoungDiagram) 
 /-- `power 1` along `beta` is the sum over the diagrams with one box removed. -/
 theorem power_one_beta {g : (Fin N → ℕ) → R} (hg : Alt g) (μ : YoungDiagram)
     (hN : μ.cells.card < N) :
-    power 1 g (beta μ) = ∑ s : {s : ℕ × ℕ // IsCornerCell μ s}, g (beta (eraseCorner μ s.1 s.2)) := by
+    power 1 g (beta μ) =
+      ∑ s : {s : ℕ × ℕ // IsCornerCell μ s}, g (beta (eraseCorner μ s.1 s.2)) := by
   rw [power, raise_apply]
   refine (sum_of_injOn (fun s : {s : ℕ × ℕ // IsCornerCell μ s} =>
     coord s.1.1 ((corner_row_lt s.2).trans hN)) ?_ (fun _ _ => mem_univ _) ?_ ?_).symm

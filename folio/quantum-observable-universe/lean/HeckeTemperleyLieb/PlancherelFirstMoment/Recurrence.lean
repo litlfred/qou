@@ -126,7 +126,8 @@ theorem choose_central_eq (i : ℕ) :
     have e : (2 * (i : ℚ) + 5) * (2 * i + 4) * (2 * i + 3).choose i / ((i + 1) * (i + 4)) *
         (2 * (2 * i + 1) * i.centralBinom / (i + 1)) * ((-1) ^ i * -1) =
         ((2 * i + 3).choose i * i.centralBinom * (-1) ^ i * 6) *
-          ((2 * i + 5) * (2 * i + 4) / ((i + 1) * (i + 4)) * (2 * (2 * i + 1) / (i + 1)) * -1 / 6) := by
+          ((2 * i + 5) * (2 * i + 4) / ((i + 1) * (i + 4)) *
+            (2 * (2 * i + 1) / (i + 1)) * -1 / 6) := by
       ring
     rw [e, ih']
     field_simp

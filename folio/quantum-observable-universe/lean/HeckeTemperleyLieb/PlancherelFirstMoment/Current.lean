@@ -215,7 +215,8 @@ theorem Homog.cur {n : ℕ} {f : (Fin N → ℕ) → R} (hf : Homog n f) (k : �
   cases k with
   | zero =>
     have : PlancherelFirstMoment.cur q q' 0 f =
-        PlancherelFirstMoment.raise (fun x => q' ^ N * q ^ x) 0 f + (-(∑ r ∈ range N, q' ^ N * q ^ r)) • f := by
+        PlancherelFirstMoment.raise (fun x => q' ^ N * q ^ x) 0 f +
+          (-(∑ r ∈ range N, q' ^ N * q ^ r)) • f := by
       simp [PlancherelFirstMoment.cur, sub_eq_add_neg]
     rw [this]
     exact (Homog.raise hf _ 0).add (hf.smul _)

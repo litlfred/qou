@@ -347,7 +347,8 @@ theorem lower_raise {n : ℕ} {f : (Fin N → ℕ) → R} (hf : Homog n f) (w : 
   have h1 := hf.alt
   refine ((h1.op _ _).op _ _).ext_injective
     ((((h1.op _ _).op _ _).add (h1.op _ _)).add (h1.smul _)) fun l hl => ?_
-  have key := op_op_sub (1 : ℕ → R) (fun x => if k + 1 ≤ x then w x else 0) (· + 1) (· - (k + 1)) f l
+  have key := op_op_sub (1 : ℕ → R) (fun x => if k + 1 ≤ x then w x else 0) (· + 1)
+    (· - (k + 1)) f l
   rw [sub_eq_iff_eq_add'] at key
   have e : lower (raise w (k + 1) f) l = op 1 (· + 1) (op (fun x => if k + 1 ≤ x then w x else 0)
     (· - (k + 1)) f) l := rfl
