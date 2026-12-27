@@ -2,7 +2,7 @@
 # qou-tjcj
 $schema: bean/1.0.0
 title: "The coloured Jones polynomial of the closed torus braid equals the Rosso-Jones and Morton sum, for every torus knot and colour; polynomial growth at roots of unity"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -20,7 +20,7 @@ Route: (1) the double braiding on a highest weight vector of weight c in V_a ⊗
 - [x] Lean: the identity, for every coprime (p, t) and every colour.
 - [x] Lean: at most polynomial growth of the Kashaev invariant of a torus knot.
 - [x] Pages (issue #20960).
-- [ ] Second reading (signed 2026-12-27, on one condition); owner card; merged.
+- [x] Second reading (signed 2026-12-27, on one condition); owner card; merged.
 
 2026-12-27: `coloured_jones_torus_knots`, `torus_knot_kashaev` compiled, standard axioms; `b1_torus_knot_rows` no longer assumes the growth. Head 1230f3a3d210 on claude/project-thread-g0novz.
 
@@ -53,3 +53,5 @@ Suggested text for the paragraph: "The theta series θ(z) = Σ χ(n) e^{2πi n²
 Lean: the 1578 files of the repository that the three theorems need were compiled, 882 of them reused unchanged from my earlier runs, without error or `sorry`. Axioms of all three: propext, Classical.choice, Quot.sound.
 
 **Condition settled, read at ba0bb68c26 (head 3c621e2877, PR 20964).** The proof now takes both rays from 0, lets one of them turn across r, and has r in A(r) only through the factor (r - z)^{-3/2}. The three suggestions are in. The Lean files are unchanged since the reading.
+
+2026-12-27: PR #20964 merged.

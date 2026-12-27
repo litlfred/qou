@@ -2,7 +2,7 @@
 # qou-chgn
 $schema: bean/1.0.0
 title: "The singular Euler characteristic of a compact Riemann surface is 2 - 2g, g the dimension of the holomorphic differentials; the genus-4 proposition without Hurwitz as a hypothesis"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,7 +22,7 @@ Related, not the same: qou-ch2g (V - E + F of a triangulation, thread "Prove Rad
 - [x] Lean: chi(X) = 2 - 2 genus X for every compact Riemann surface, any Artinian coefficient ring.
 - [x] Lean: chi(X) = -6 gives genus 4 and at most 120 biholomorphic maps, 120 exactly for Bring's curve, with no hypothesis on Hurwitz.
 - [x] Pages (782999c9ca, stored on claude/project-thread-g0novz): `prop:genus-maximal-descent` and its proof.
-- [ ] Second reading (signed 2026-12-27); owner card.
+- [x] Second reading (signed 2026-12-27); owner card.
 
 Issue #20900. The Riemann–Hurwitz formula for holomorphic maps was already on main (`MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz`), so the cover of the sphere by cones was not needed.
 
@@ -43,3 +43,5 @@ Suggestions:
 - `def:archimedean-condition` says that g = 4 is equivalent to χ = -6. It can link to the new theorem.
 
 2026-12-27: PR #20981 opened after the owner's tap; gates queued.
+
+2026-12-27: PR #20981 merged.
