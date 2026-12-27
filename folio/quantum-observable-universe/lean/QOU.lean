@@ -3452,8 +3452,10 @@ import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
+import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.StarPlaquetteField
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.AetherJonesTrace
@@ -4073,6 +4075,7 @@ import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
+import QOU.MassTheory.PureBraidFlavourFirstOrder
 import QOU.MassTheory.QBetaProxyHReduction
 import QOU.MassTheory.QDiffProlongationBaseOperator
 import QOU.MassTheory.QEhrhartSegment
@@ -4917,7 +4920,9 @@ import QOU.Nuclear.VolumeRatioReciprocity
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
 import QOU.Nuclear.WeakAmplitudeWeightTrace
+import QOU.Nuclear.WeakVertexCellRange
 import QOU.Nuclear.WeakVertexCountingBound
+import QOU.Nuclear.WeakVertexElectronTraces
 import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
@@ -6932,6 +6937,11 @@ import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
 import QOU.Transcendental.BringsSurface.BranchVoltage
+import QOU.Transcendental.BringsSurface.BringForms.ExistsResidue
+import QOU.Transcendental.BringsSurface.BringForms.FormMem
+import QOU.Transcendental.BringsSurface.BringForms.PullbackForm
+import QOU.Transcendental.BringsSurface.BringForms.Representation
+import QOU.Transcendental.BringsSurface.BringForms.ResidueOfLift
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.Transcendental.BringsSurface.BringSurfaceExists
@@ -11847,6 +11857,7 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CardBiholoLe
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ContinuousAtOfOrd
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordCongr
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.DerivProportional
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EqOfHasValue
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EqOfValues
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyCodiscrete
@@ -13062,6 +13073,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.Mass
 import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
+import QOU.Transcendental.Observations.StarPlaquetteCoulomb
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.UehlingContactIntegral
 import QOU.Transcendental.Observations.collatz_three_forms
@@ -13850,6 +13862,9 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.BringResidueForm
+import MathlibExt.BringResidueForm.PowerSums
+import MathlibExt.BringResidueForm.Words
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient

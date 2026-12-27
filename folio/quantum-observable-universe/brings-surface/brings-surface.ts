@@ -211,6 +211,8 @@ export default chapter({
         "bring-h1-theta-model-proof",
         "bring-theta-characteristic-orbits",
         "bring-theta-characteristic-orbits-proof",
+        "bring-holomorphic-differentials",
+        "bring-holomorphic-differentials-proof",
         "bring-weierstrass-point-orbits",
         "bring-weierstrass-point-orbits-proof",
         "bring-orbifold-reflection-quotients",
