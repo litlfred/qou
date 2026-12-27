@@ -16,7 +16,7 @@ $$
 
 The second identity shows that Euler's constant cancels from the two-loop coefficient $B_{62}(2S)$.
 
-The sizes of the contributions follow. The *leading* term is the order $\alpha(Z\alpha)^4$ term with its Bethe logarithms. It is followed by the two $\alpha(Z\alpha)^5$ terms of [`conj:lamb-self-energy-real-state`](lamb-self-energy-real-state.md), and the three together give $1057.688\;\mathrm{MHz}$. On top of that:
+The sizes of the contributions follow. The *leading* term is the order $\alpha(Z\alpha)^4$ term with its Bethe logarithms. It is followed by the two $\alpha(Z\alpha)^5$ terms of [the Lamb self-energy term from real states](#conj:lamb-self-energy-real-state), and the three together give $1057.688\;\mathrm{MHz}$. On top of that:
 
 | Source | Contribution |
 |---|---|
