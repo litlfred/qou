@@ -41,3 +41,5 @@ Read at 8386e60e0e, which has the same two pages as 3d6d45c22d: the page, its pr
 Advice, not a condition: step 3 says that the complement of the shrunk horoballs "stays compact modulo Γ'". The reason fits in one line: each of its points is within the distance r of the old complement, and closed balls in ℍ³ are compact.
 
 2026-12-27 15:30Z: the reader's condition is met at eff41d6cd8: the page says that every complete orientable structure is such a quotient, citing Culler for the lift; step 3 gives the reason for compactness. Card posted.
+
+**Condition settled, read at eff41d6cd8.** The page says that the group lifts to SL₂(ℂ), citing Culler, and step 3 gives the reason for compactness. Both are right.
