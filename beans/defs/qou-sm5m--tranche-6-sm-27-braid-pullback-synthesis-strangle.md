@@ -11,7 +11,7 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:29:16Z
-updated_at: 2026-12-26T16:47:00Z
+updated_at: 2026-12-27T10:55:00Z
 parent: qou-dq3c
 ---
 
@@ -52,3 +52,7 @@ Re-claimed by thread 'Finish eightfold SU(3) and GMO' (cmsg_011bkBLBMGfXd4kzKFRJ
 
 ## 2026-12-26T16:47Z slice merged
 PR 19903 merged: NeutralLeptonFixesChargesCleared (CommRing) + bridge six_mul_qWeight5. Still open on this bean: removing [Field K] from NeutralLeptonFixesCharges and its 3 importers (owner asked on card 2026-12-26 16:08Z), Master Theorems II–V. Bean stays in-progress.
+
+## 2026-12-27T10:55Z measured on main (read-only)
+- **Field in NeutralLeptonFixesCharges** cannot be dropped locally: qWeight5 comes from Su3Su2U1Z6GroupAndCommutant, whose T3 = diag(0,0,0,1/2,−1/2) is [Field K] (6 Field sites; importers NeutralLeptonFixesCharges, ChiralitySignIsHyperchargeSign, FermiPairWedge, SlotFromEvenShape, NeutralLineWindingCentreBlind, Su3Su2U1Z6ComplexGroupIso). The clean route is [CommRing K] [Invertible (2:K)] for T3/Q5 upstream, then the field drops downstream.
+- **Master Theorem II strangler part is mostly done already.** The four "chiral" modules (ElectroweakBringSchwingerBridge, WeakDecayKMSPassivityAndCouplings, HiggsCupCapChannel, WZMassFromLoop) have 0 `[Field`. The three VEV files keep: ElectroweakVevFixedPointDecomposition one deliberate Field section (ℝ = π specialisation unfolds it), ElectroweakVevGaps one Field section, ElectroweakSweedlerScaleAndRGThresholds ordered-field sections (post-τ vacuum stability, legitimately archimedean). The unifying identities named in MT II already exist: Higgs Plancherel `72 λ_Pl = (qDimSpin1)^2` (HiggsPlancherelAndSpectralTrace) and the GJ charm lock `9 y_τ² y_c = c10Norm·y_μ² y_t` (F15F16QuarkYukawaHierarchyAndH5PartitionBridge). What is not on main is a single (k, δ) module stating them together — a synthesis, not a strangle.
