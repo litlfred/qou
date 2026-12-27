@@ -8,7 +8,7 @@ export default theorem({
   },
   uses: ["thm:gromov-thurston-volume", "thm:finite-volume-relative-simplicial-volume"],
   proofs: ["prf:hyperbolic-volume-topological-invariant"],
-  cites: ["mostow1968", "prasad1973", "gromov1982"],
+  cites: ["mostow1968", "prasad1973", "gromov1982", "culler1986"],
   authorNotes: [
     {
       kind: "status",

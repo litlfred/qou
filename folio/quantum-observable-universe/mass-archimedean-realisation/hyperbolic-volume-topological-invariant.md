@@ -7,6 +7,6 @@ $$
   \operatorname{Vol}(M) = \operatorname{Vol}(M') .
 $$
 
-The homeomorphism need not preserve the orientations that come from $\mathbb{H}^3$. In particular a link complement and its mirror image have the same volume, and two complete hyperbolic structures of finite volume on one link complement have the same volume.
+The homeomorphism need not preserve the orientations that come from $\mathbb{H}^3$. Every complete orientable hyperbolic 3-manifold is such a quotient, because its fundamental group, a discrete subgroup of $\mathrm{PSL}_2(\mathbb{C})$ without torsion, lifts to $\mathrm{SL}_2(\mathbb{C})$ \cite{culler1986}. So a link complement and its mirror image have the same volume, and two complete hyperbolic structures of finite volume on one link complement have the same volume.
 
 This is the part of the rigidity theorem of Mostow and Prasad \cite{mostow1968,prasad1973} that concerns the volume. The full theorem says more, namely that $M$ and $M'$ are isometric. It is not used here. The proof is Gromov's \cite{gromov1982}: the volume is a multiple of the simplicial volume, which is defined without a metric.
