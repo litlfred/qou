@@ -2412,6 +2412,7 @@ import QOU.BringsSurface.NonabelianStokesTrace
 import QOU.BringsSurface.OneLoopDefect
 import QOU.BringsSurface.OneStrandPerCycle
 import QOU.BringsSurface.PatchLocality
+import QOU.BringsSurface.PentagonTiles
 import QOU.BringsSurface.PlanckStepAtomicity
 import QOU.BringsSurface.PsiOfCycleType
 import QOU.BringsSurface.QChebyshevFunction
@@ -2430,6 +2431,7 @@ import QOU.BringsSurface.TorusEvaluationBlockRank
 import QOU.BringsSurface.TraceCochainObstructions
 import QOU.BringsSurface.TwistSignTorsor
 import QOU.BringsSurface.TwistedColourFixedClasses
+import QOU.BringsSurface.TwistedTile
 import QOU.BringsSurface.W12SeifertData
 import QOU.BringsSurface.WeierstrassFreeData
 import QOU.BringsSurface.WignerAxiom
