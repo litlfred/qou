@@ -10,6 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.QStep
 
 /-!
 # Parabolic Dipole Quantum Dimension `[9]_q [10]_q = [10]_q! / [8]_q!` (`Q1-Option 2`)
@@ -65,6 +66,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.AlphaEmParabolicCosetDim
 
+open QStep (qIntSym)
+
 open Finset
 
 /-! ## §0. Unit-Power Clearing Helpers Over Arbitrary `[CommRing R]` -/
@@ -106,8 +109,7 @@ variable {R : Type*} [CommRing R]
 
 /-- Division-free balanced quantum integer `[n]_q = ∑_{j=0}^{n-1} q^{n-1-j} (q⁻¹)^j` over any
 `[CommRing R]` with unit `q : Rˣ`. -/
-def qIntU (q : Rˣ) (n : ℕ) : R :=
-  ∑ j ∈ range n, (q : R) ^ (n - 1 - j) * ((q⁻¹ : Rˣ) : R) ^ j
+abbrev qIntU (q : Rˣ) (n : ℕ) : R := qIntSym (q : R) ((q⁻¹ : Rˣ) : R) n
 
 /-- Division-free balanced quantum factorial `[n]_q! = ∏_{k=1}^n [k]_q` over `[CommRing R]`. -/
 def qFactU (q : Rˣ) : ℕ → R
@@ -115,13 +117,13 @@ def qFactU (q : Rˣ) : ℕ → R
   | n + 1 => qFactU q n * qIntU q (n + 1)
 
 @[simp] theorem qIntU_zero (q : Rˣ) : qIntU q 0 = 0 := by
-  simp [qIntU]
+  simp [qIntU, qIntSym]
 
 @[simp] theorem qIntU_one_idx (q : Rˣ) : qIntU q 1 = 1 := by
-  simp [qIntU]
+  simp [qIntU, qIntSym]
 
 theorem qIntU_two (q : Rˣ) : qIntU q 2 = (q : R) + ((q⁻¹ : Rˣ) : R) := by
-  simp only [qIntU, sum_range_succ, sum_range_zero]
+  simp only [qIntU, qIntSym, sum_range_succ, sum_range_zero]
   ring
 
 /-- Clearing `q⁻ⁿ` from `qIntU q n`: for `n - 1 ≤ N`,
@@ -129,11 +131,11 @@ theorem qIntU_two (q : Rˣ) : qIntU q 2 = (q : R) + ((q⁻¹ : Rˣ) : R) := by
 theorem qPow_mul_qIntU (q : Rˣ) {N n : ℕ} (hn : n - 1 ≤ N) :
     (q : R) ^ N * qIntU q n = ∑ j ∈ range n, (q : R) ^ (N + n - 1 - 2 * j) := by
   unfold qIntU
-  rw [mul_sum]
+  rw [← QStep.qIntSym_swap, qIntSym, mul_sum]
   refine sum_congr rfl fun j hj => ?_
   have hlt : j < n := mem_range.mp hj
   have hjN : j ≤ N := by omega
-  calc (q : R) ^ N * ((q : R) ^ (n - 1 - j) * ((q⁻¹ : Rˣ) : R) ^ j)
+  calc (q : R) ^ N * (((q⁻¹ : Rˣ) : R) ^ j * (q : R) ^ (n - 1 - j))
       = (q : R) ^ (n - 1 - j) * ((q : R) ^ N * ((q⁻¹ : Rˣ) : R) ^ j) := by ring
     _ = (q : R) ^ (n - 1 - j) * (q : R) ^ (N - j) := by rw [qPow_mul_qInvPow q hjN]
     _ = (q : R) ^ ((n - 1 - j) + (N - j)) := (pow_add _ _ _).symm
@@ -141,70 +143,23 @@ theorem qPow_mul_qIntU (q : Rˣ) {N n : ℕ} (hn : n - 1 ≤ N) :
 
 /-- Classical specialization `[n]_1 = n` over any `[CommRing R]`. -/
 @[simp] theorem qIntU_at_one (n : ℕ) : qIntU (1 : Rˣ) n = (n : R) := by
-  simp [qIntU]
+  simp [qIntU, qIntSym]
 
 /-- Bar-involution invariance `[n]_{q⁻¹} = [n]_q` over any `[CommRing R]`. -/
 theorem qIntU_inv (q : Rˣ) (n : ℕ) : qIntU q⁻¹ n = qIntU q n := by
-  rcases n with _ | m
-  · simp
-  · unfold qIntU
-    rw [inv_inv, ← sum_flip]
-    refine sum_congr rfl fun j hj => ?_
-    have hlt : j < m + 1 := mem_range.mp hj
-    have hsub : m + 1 - 1 - (m - j) = j := by omega
-    have hsub2 : m + 1 - 1 - j = m - j := by omega
-    rw [hsub, hsub2, mul_comm]
+  unfold qIntU
+  rw [inv_inv, QStep.qIntSym_swap]
 
 /-- Step relation `[n + 1]_q = qⁿ + q⁻¹ · [n]_q` over `[CommRing R]`. -/
 theorem qIntU_succ (q : Rˣ) (n : ℕ) :
     qIntU q (n + 1) = (q : R) ^ n + ((q⁻¹ : Rˣ) : R) * qIntU q n := by
   unfold qIntU
-  rw [sum_range_succ', mul_sum]
-  simp only [Nat.sub_zero, pow_zero, mul_one]
-  rw [add_comm]
-  congr 1
-  refine sum_congr rfl fun j hj => ?_
-  have hlt : j < n := mem_range.mp hj
-  have hsub : n + 1 - 1 - (j + 1) = n - 1 - j := by omega
-  rw [hsub, pow_succ]
-  ring
+  rw [← QStep.qIntSym_swap, ← QStep.qIntSym_swap (q : R), QStep.qIntSym_succ, add_comm]
 
 /-- Exact division-free telescoping `(q - q⁻¹) · [n]_q = qⁿ - (q⁻¹)ⁿ` over any `[CommRing R]`. -/
 theorem qIntU_telescoping (q : Rˣ) (n : ℕ) :
     ((q : R) - ((q⁻¹ : Rˣ) : R)) * qIntU q n = (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n := by
-  apply eq_of_qPow_mul_eq q n
-  rcases n with _ | m
-  · simp
-  · calc (q : R) ^ (m + 1) * (((q : R) - ((q⁻¹ : Rˣ) : R)) * qIntU q (m + 1))
-        = ((q : R) * (q : R) - (q : R) * ((q⁻¹ : Rˣ) : R)) *
-            ((q : R) ^ m * qIntU q (m + 1)) := by
-            rw [pow_succ']
-            ring
-      _ = ((q : R) ^ 2 - 1) * ∑ j ∈ range (m + 1), (q : R) ^ (m + (m + 1) - 1 - 2 * j) := by
-            rw [Units.mul_inv, qPow_mul_qIntU q (by omega)]
-            ring_nf
-      _ = (q : R) ^ (2 * m + 2) - 1 := by
-            clear * -
-            induction m with
-            | zero => simp
-            | succ k ih =>
-              rw [sum_range_succ']
-              have hsum : ∑ i ∈ range (k + 1),
-                    (q : R) ^ (k + 1 + (k + 1 + 1) - 1 - 2 * (i + 1)) =
-                  ∑ i ∈ range (k + 1), (q : R) ^ (k + (k + 1) - 1 - 2 * i) := by
-                refine sum_congr rfl fun i hi => ?_
-                congr 1
-                omega
-              rw [hsum, mul_add, ih]
-              have h0 : k + 1 + (k + 1 + 1) - 1 - 2 * 0 = 2 * k + 2 := by omega
-              have htop : 2 * (k + 1) + 2 = (2 * k + 2) + 2 := by omega
-              rw [h0, htop, pow_add]
-              ring
-      _ = (q : R) ^ (m + 1) * (q : R) ^ (m + 1) -
-            (q : R) ^ (m + 1) * ((q⁻¹ : Rˣ) : R) ^ (m + 1) := by
-            rw [qPow_mul_qInvPow q (le_refl _), Nat.sub_self, pow_zero, ← pow_add,
-              show (m + 1) + (m + 1) = 2 * m + 2 by omega]
-      _ = (q : R) ^ (m + 1) * ((q : R) ^ (m + 1) - ((q⁻¹ : Rˣ) : R) ^ (m + 1)) := by ring
+  rw [mul_comm]; exact QStep.qIntSym_mul_stepTwo _ _ n
 
 /-- General two-step parabolic coset index identity `[m + 2]_q! = [m]_q! · ([m + 1]_q [m + 2]_q)`
 corresponding to `Ind_{H_m(q)}^{H_{m+2}(q)}(1_q)`. -/
@@ -456,7 +411,7 @@ theorem sym2_nine_add_wedge2_ten_at_one :
     qSym2Dim (1 : ℤˣ) 9 = 45 ∧
     qWedge2Dim (1 : ℤˣ) 10 = 45 ∧
     qSym2Dim (1 : ℤˣ) 9 + qWedge2Dim (1 : ℤˣ) 10 = qIntU (1 : ℤˣ) 9 * qIntU (1 : ℤˣ) 10 := by
-  unfold qWedge2Dim qSym2Dim qHalfEven qIntU
+  unfold qWedge2Dim qSym2Dim qHalfEven qIntU qIntSym
   norm_num
 
 /-- Balanced Steinberg–Lusztig generic degree `q⁻¹⁷` of `S^{(10)}` in `Ind_{H_8(q)}^{H_{10}(q)}(1_q)`. -/
@@ -512,7 +467,7 @@ theorem parabolic_ind_ten_eight_lusztig_at_one :
     lusztigDeg811 (1 : ℤˣ) = 36 ∧
     lusztigDeg10 (1 : ℤˣ) + 2 * lusztigDeg91 (1 : ℤˣ) +
       lusztigDeg82 (1 : ℤˣ) + lusztigDeg811 (1 : ℤˣ) = 90 := by
-  unfold lusztigDeg10 lusztigDeg91 lusztigDeg82 lusztigDeg811 qHalfEven qIntU
+  unfold lusztigDeg10 lusztigDeg91 lusztigDeg82 lusztigDeg811 qHalfEven qIntU qIntSym
   norm_num
 
 end SchurWeylAndLusztigDecomposition
@@ -555,7 +510,7 @@ theorem qIntU_pos_ordered {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrde
     have hmul : (q : R) * ((q⁻¹ : Rˣ) : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le hle
     rw [Units.mul_inv] at hmul
     linarith
-  unfold qIntU
+  unfold qIntU qIntSym
   exact sum_pos (fun j _ => by positivity) ⟨0, mem_range.mpr hk⟩
 
 /-- **Strict Ordered-Ring Obstruction (`0 [Field]`):** for `1 < q` in any strict ordered

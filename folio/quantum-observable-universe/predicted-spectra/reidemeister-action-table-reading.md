@@ -5,8 +5,8 @@
 3. **$Q$-value:** $\mathfrak{S}_q[\text{parent}] - \mathfrak{S}_q[\text{daughter}]$. The Skein crossing change ($\mathfrak{d} \to \mathfrak{u}$) produces the transition, and the $L_0$ emission carries the electron and antineutrino. The energy released is the gauge sector difference between parent and daughter normal forms. This difference comes entirely from the differing number and type of Hecke-relation steps.
 4. **Markov trace:** $\prod_i \hat{V}_i$ (the link invariant). R1 and Markov II multiply by $z_\pm$ (changing the trace but not the link type). The Hecke relation leaves the trace of an element unchanged and redistributes it among the normal-form words through the coefficients $q - q^{-1}$ and $1$. R3 and far-comm preserve the trace.
 
-**The Hecke relation is the engine of nuclear physics**
+**The Hecke relation at $q = 1$ and at $q_0$**
 
 At $q = 1$ (classical), $T^2 = 1$. All crossings cancel, yielding no binding energy, no Coulomb repulsion, and no beta decay. All nuclear configurations at fixed $A$ are degenerate.
 
-At the aether deformation parameter $q_0$, $T^2 = 0.209T + 1$. The crossing asymmetry $0.209 = q - q^{-1}$ splits the degeneracy. The $0.209T$ term is the electromagnetic interaction (Coulomb repulsion between protons, Coulomb enhancement of beta decay). The $1$ term is the strong interaction (volume binding, independent of crossing chirality). Every nuclear observable—mass, binding energy, $Q$-value, half-life, shell structure—traces back to this single deformation parameter through the R2 Hecke relation.
+At the aether deformation parameter $q_0$, $T^2 = 0.209T + 1$. The crossing asymmetry $0.209 = q - q^{-1}$ splits the degeneracy. The $0.209T$ term is the electromagnetic interaction (Coulomb repulsion between protons, Coulomb enhancement of beta decay). The $1$ term is the strong interaction (volume binding, independent of crossing chirality). Every nuclear observable (mass, binding energy, $Q$-value, half-life, shell structure) traces back to this single deformation parameter through the R2 Hecke relation.
