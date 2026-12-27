@@ -14,8 +14,11 @@ circle.
   This holds over every commutative ring.
 * If `Δ 1 = 0`, the winding form of `T(2,n)` with antiparallel strands is a constant plus an
   eigenform, whenever its coefficient `μ` is a unit.
-* If `Δ` is self-adjoint for an inner product, every winding form is a finite sum of eigenforms
-  with real eigenvalues, and each of them has the weight of the winding form.
+* If a polynomial of `Δ` whose roots have unit differences kills the winding form, the form is a sum
+  of eigenforms, and each of them has the weight of the winding form (`winding_eigenforms`).
+
+Over `ℝ` and `ℂ` a self-adjoint `Δ` satisfies the last hypothesis: see
+`QOU.Transcendental.BraidsAndKnots.WindingParticles`.
 -/
 
 set_option autoImplicit false
@@ -78,69 +81,36 @@ theorem antiparallel_eigenform (Δ : InvariantOperator R q wt sum_wt) (h1 : Δ.t
   refine ⟨μ, ν, h, fun ρ hρ => ?_⟩
   rw [map_add, map_smul, h1, h, smul_zero, add_zero, smul_add, smul_smul, ← mul_assoc, hρ, one_mul]
 
+/-- An element in the row and of the right weight of the winding form has the weight of the winding
+form, for every circle. -/
+theorem lrWeight_of_rowWeight (r s : ℤ) {m : ℕ} (π : Equiv.Perm (Fin m)) (o : Component π → ℤˣ)
+    {a : OqSL R q 2} (ha : a ∈ rowWeight R q wt sum_wt (fun k => label (o (comp π k)))
+      (∑ k, wt (label (o (comp π (π k)))))) :
+    a ∈ lrWeight R q r s ((r + s) * winding π o) := by
+  have h := mem_of_rowWeight (hρ := sum_smul_wt r) (hκ' := sum_smul_wt s) s rfl ha
+  simp only [Pi.smul_apply, wt_label, comp_apply, smul_eq_mul, ← mul_sum, ← add_mul] at h
+  exact h
+
+/-- **The winding form is a sum of eigenforms of its own weight**, over every commutative ring, if
+the product of `Δ - μ` over a list of scalars with unit differences kills it. -/
+theorem winding_eigenforms (Δ : InvariantOperator R q wt sum_wt) (r s : ℤ) {m : ℕ}
+    (π : Equiv.Perm (Fin m)) (o : Component π → ℤˣ) (l : List R)
+    (hl : l.Pairwise fun μ ν => IsUnit (ν - μ)) (h : Δ.Kills l (orientedForm R q π o)) :
+    ∃ f : Fin l.length → OqSL R q 2, orientedForm R q π o = ∑ i, f i ∧
+      ∀ i, Δ.toFun (f i) = l.get i • f i ∧ f i ∈ lrWeight R q r s ((r + s) * winding π o) := by
+  obtain ⟨f, h1, h2⟩ := Δ.exists_eigenvector_sum l hl _ _ h
+  exact ⟨f, h1, fun i => ⟨(h2 i).2, lrWeight_of_rowWeight r s π o (h2 i).1⟩⟩
+
+/-- **Odd torus links are fermions.** If `r + s ≠ 0` and `n` is odd, the winding form of `T(2,n)` is
+an eigenform with a part of non-zero weight, for either orientation. -/
+theorem odd_eigenform [Nontrivial R] (Δ : InvariantOperator R q wt sum_wt) {r s : ℤ}
+    (h : r + s ≠ 0) (n : ℕ) (hn : n % 2 = 1) (o : Component (t2Perm n) → ℤˣ) :
+    (∃ μ : R, Δ.toFun (orientedForm R q (t2Perm n) o) = μ • orientedForm R q (t2Perm n) o) ∧
+      neZeroPart (lrWeight R q r s) (orientedForm R q (t2Perm n) o) ≠ 0 := by
+  haveI : Subsingleton (Component (t2Perm n)) := (Nat.card_eq_one_iff_unique.1
+    ((t2_components n).trans (if_neg (by omega)))).1
+  exact ⟨knot_eigenform Δ _ o, (fermion_boson_rule h n).1 hn o⟩
+
 end Ring
-
-section Spectral
-
-variable {𝕜 : Type*} [RCLike 𝕜] {q : 𝕜ˣ}
-
-/-- **The winding form is a sum of eigenforms of its own weight.** Let `Δ` be an invariant operator
-on `O_q(SL_2)` that is self-adjoint for an inner product. Then the winding form of every oriented
-closed braid is a finite sum of eigenforms of `Δ` with real eigenvalues, and each eigenform has
-weight `r + s` times the winding. -/
-theorem winding_eigenforms (Δ : InvariantOperator 𝕜 q wt sum_wt)
-    (B : InnerProductSpace.Core 𝕜 (OqSL 𝕜 q 2))
-    (hΔ : ∀ x y, B.inner (Δ.toFun x) y = B.inner x (Δ.toFun y)) (r s : ℤ) {m : ℕ}
-    (π : Equiv.Perm (Fin m)) (o : Component π → ℤˣ) :
-    ∃ (S : Finset ℝ) (f : ℝ → OqSL 𝕜 q 2), orientedForm 𝕜 q π o = ∑ μ ∈ S, f μ ∧
-      ∀ μ ∈ S, Δ.toFun (f μ) = (μ : 𝕜) • f μ ∧
-        f μ ∈ lrWeight 𝕜 q r s ((r + s) * winding π o) := by
-  obtain ⟨S, f, h1, h2⟩ := Δ.exists_eigenvector_sum B hΔ (fun k => label (o (comp π k)))
-    fun k => label (o (comp π (π k)))
-  refine ⟨S, f, h1, fun μ hμ => ⟨(h2 μ hμ).2, ?_⟩⟩
-  have h3 := mem_of_rowWeight (hρ := sum_smul_wt r) (hκ' := sum_smul_wt s) s rfl (h2 μ hμ).1
-  simp only [Pi.smul_apply, wt_label, comp_apply, smul_eq_mul, ← mul_sum, ← add_mul] at h3
-  exact h3
-
--- Ref: [leitner2026]
-/-- **The winding form as a particle** (`prop:winding-eigenforms`). Let `Δ` be an invariant operator
-on `O_q(SL_2)` that is self-adjoint for an inner product, and let the circle act with weight `r`
-times the left plus `s` times the right.
-
-1. The winding form of every oriented closed braid is a finite sum of eigenforms with real
-   eigenvalues, each of weight `r + s` times the winding.
-2. The winding form of a knot is an eigenform.
-3. If `r + s ≠ 0` and `n` is odd, the winding form of `T(2,n)` is an eigenform with a part of
-   non-zero weight, for either orientation.
-4. For the antiparallel orientations of `T(2,n)`, all those eigenforms have weight zero. -/
-theorem winding_particles (Δ : InvariantOperator 𝕜 q wt sum_wt)
-    (B : InnerProductSpace.Core 𝕜 (OqSL 𝕜 q 2))
-    (hΔ : ∀ x y, B.inner (Δ.toFun x) y = B.inner x (Δ.toFun y)) (r s : ℤ) :
-    (∀ {m : ℕ} (π : Equiv.Perm (Fin m)) (o : Component π → ℤˣ),
-      ∃ (S : Finset ℝ) (f : ℝ → OqSL 𝕜 q 2), orientedForm 𝕜 q π o = ∑ μ ∈ S, f μ ∧
-        ∀ μ ∈ S, Δ.toFun (f μ) = (μ : 𝕜) • f μ ∧
-          f μ ∈ lrWeight 𝕜 q r s ((r + s) * winding π o)) ∧
-    (∀ {m : ℕ} (π : Equiv.Perm (Fin m)), closureComponents π = 1 → ∀ o : Component π → ℤˣ,
-      ∃ μ : 𝕜, Δ.toFun (orientedForm 𝕜 q π o) = μ • orientedForm 𝕜 q π o) ∧
-    (r + s ≠ 0 → ∀ n : ℕ, n % 2 = 1 → ∀ o,
-      (∃ μ : 𝕜, Δ.toFun (orientedForm 𝕜 q (t2Perm n) o) = μ • orientedForm 𝕜 q (t2Perm n) o) ∧
-        neZeroPart (lrWeight 𝕜 q r s) (orientedForm 𝕜 q (t2Perm n) o) ≠ 0) ∧
-    ∀ (n : ℕ) (o : Component (t2Perm n) → ℤˣ), o (comp _ 0) = -o (comp _ 1) →
-      ∃ (S : Finset ℝ) (f : ℝ → OqSL 𝕜 q 2), orientedForm 𝕜 q (t2Perm n) o = ∑ μ ∈ S, f μ ∧
-        ∀ μ ∈ S, Δ.toFun (f μ) = (μ : 𝕜) • f μ ∧ f μ ∈ lrWeight 𝕜 q r s 0 := by
-  have hk : ∀ {m : ℕ} (π : Equiv.Perm (Fin m)), closureComponents π = 1 →
-      ∀ o : Component π → ℤˣ,
-        ∃ μ : 𝕜, Δ.toFun (orientedForm 𝕜 q π o) = μ • orientedForm 𝕜 q π o := by
-    intro m π h o
-    haveI : Subsingleton (Component π) := (Nat.card_eq_one_iff_unique.1 h).1
-    exact knot_eigenform Δ π o
-  refine ⟨fun π o => winding_eigenforms Δ B hΔ r s π o, hk, fun h n hn o => ⟨hk _ ?_ o, ?_⟩, ?_⟩
-  · rw [t2_components, if_neg (by omega)]
-  · exact (fermion_boson_rule h n).1 hn o
-  · intro n o ho
-    have h := winding_eigenforms Δ B hΔ r s (t2Perm n) o
-    rwa [((t2_weight n).2.2 o).2 ho, mul_zero] at h
-
-end Spectral
 
 end QOU.BraidsAndKnots.WindingForm

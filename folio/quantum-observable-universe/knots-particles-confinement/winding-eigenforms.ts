@@ -14,7 +14,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-27",
-      body: "Bean qou-9y6i. Lean: `lean/QOU/BraidsAndKnots/WindingEigenforms.lean`. `knot_eigenform` proves clause 2 over every commutative ring, without an inner product, and `antiparallel_eigenform` that for T(2,n) with antiparallel strands the form is a constant plus an eigenform when the operator kills constants and its other eigenvalue is a unit.",
+      body: "Bean qou-9y6i. Lean: `lean/QOU/Transcendental/BraidsAndKnots/WindingParticles.lean`; the version over a commutative ring, for an operator with a split separable polynomial, is `winding_eigenforms` in `lean/QOU/BraidsAndKnots/WindingEigenforms.lean`. There `knot_eigenform` proves clause 2 over every commutative ring, without an inner product, and `antiparallel_eigenform` that for T(2,n) with antiparallel strands the form is a constant plus an eigenform when the operator kills constants and its other eigenvalue is a unit.",
     },
   ],
 });

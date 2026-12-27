@@ -14,8 +14,9 @@ Suppose that `Δ` also preserves the weights of a circle that acts on the right
 (`apply_const`), and on `O_q(SL_2)` the product `x₀₀ x₁₁` is a sum of a constant and an eigenvector
 (`apply_antiparallel`). Both hold over every commutative ring, without a spectral theorem.
 
-If `Δ` is self-adjoint for an inner product, every matrix coefficient is a finite sum of
-eigenvectors in the same row and of the same weight (`InvariantOperator.exists_eigenvector_sum`).
+If a polynomial with roots whose differences are units kills a matrix coefficient, the coefficient
+is a sum of eigenvectors in the same row and of the same weight
+(`InvariantOperator.exists_eigenvector_sum`).
 -/
 
 set_option autoImplicit false
@@ -213,23 +214,24 @@ theorem InvariantOperator.map_rowWeight (Δ : InvariantOperator R q κ hκ) (c :
     exact Submodule.sum_mem _ fun e _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨e, rfl⟩)
   exact h h1
 
-/-- **Every matrix coefficient is a sum of eigenvectors of the same weight**, for an invariant
-operator that is symmetric for a positive definite form. -/
-theorem InvariantOperator.exists_eigenvector_sum {𝕜 : Type*} [RCLike 𝕜] {q : 𝕜ˣ}
-    (Δ : InvariantOperator 𝕜 q κ hκ) (B : InnerProductSpace.Core 𝕜 (OqSL 𝕜 q n))
-    (hΔ : ∀ x y, B.inner (Δ.toFun x) y = B.inner x (Δ.toFun y)) (c d : Fin m → Fin n) :
-    ∃ (s : Finset ℝ) (f : ℝ → OqSL 𝕜 q n), strandProd 𝕜 q c d = ∑ μ ∈ s, f μ ∧
-      ∀ μ ∈ s, f μ ∈ rowWeight 𝕜 q κ hκ c (∑ k, κ (d k)) ∧
-        Δ.toFun (f μ) = (μ : 𝕜) • f μ := by
-  haveI : FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range (strandProd 𝕜 q c))) :=
-    FiniteDimensional.span_of_finite 𝕜 (Set.finite_range _)
-  haveI : FiniteDimensional 𝕜 (rowWeight 𝕜 q κ hκ c (∑ k, κ (d k))) :=
-    Submodule.finiteDimensional_inf_left _ _
-  obtain ⟨s, f, h1, h2⟩ := LinearMap.exists_eigenvector_sum_of_symmetric B Δ.toFun hΔ
-    (rowWeight 𝕜 q κ hκ c (∑ k, κ (d k))) (Δ.map_rowWeight c _) (a := strandProd 𝕜 q c d)
-    ⟨Submodule.subset_span ⟨d, rfl⟩, by
-      simpa using strandProd_mem (R := 𝕜) (q := q) (ρ := 0) (hρ := by simp) (hκ := hκ) c d⟩
-  exact ⟨s, f, h1, h2⟩
+/-- A matrix coefficient lies in the submodule of its row and its weight. -/
+theorem mem_rowWeight (c d : Fin m → Fin n) :
+    strandProd R q c d ∈ rowWeight R q κ hκ c (∑ k, κ (d k)) :=
+  ⟨Submodule.subset_span ⟨d, rfl⟩, by
+    simpa using strandProd_mem (R := R) (q := q) (ρ := 0) (hρ := by simp) (hκ := hκ) c d⟩
+
+/-- The product of `Δ - μ` over the scalars `μ` of a list `l` kills `a`. -/
+def InvariantOperator.Kills (Δ : InvariantOperator R q κ hκ) (l : List R) (a : OqSL R q n) :
+    Prop := LinearMap.killList Δ.toFun l a = 0
+
+/-- **A matrix coefficient is a sum of eigenvectors of the same weight** if the product of `Δ - μ`
+over a list of scalars with unit differences kills it. -/
+theorem InvariantOperator.exists_eigenvector_sum (Δ : InvariantOperator R q κ hκ) (l : List R)
+    (hl : l.Pairwise fun μ ν => IsUnit (ν - μ)) (c d : Fin m → Fin n)
+    (h : Δ.Kills l (strandProd R q c d)) :
+    ∃ f : Fin l.length → OqSL R q n, strandProd R q c d = ∑ i, f i ∧
+      ∀ i, f i ∈ rowWeight R q κ hκ c (∑ k, κ (d k)) ∧ Δ.toFun (f i) = l.get i • f i :=
+  LinearMap.exists_eigenvector_sum Δ.toFun _ (Δ.map_rowWeight c _) l hl (mem_rowWeight c d) h
 
 end Rows
 
