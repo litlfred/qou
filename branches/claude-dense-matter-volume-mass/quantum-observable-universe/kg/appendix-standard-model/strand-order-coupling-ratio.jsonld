@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strand-order-coupling-ratio",
+  "kind": "proposition",
+  "title": "One factor for swapping like strands fixes the ratio of the couplings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+    "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "hypercharge",
+    "braid-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio",
+  "text": "strand-order-coupling-ratio.md",
+  "provenance": "authored"
+}
