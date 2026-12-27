@@ -188,3 +188,61 @@ test("the smooth solid, as drawn, is closed of genus 4 and does not cut through 
   }
   assert.equal(hits, 0);
 });
+
+// Linking numbers between the components of a closed braid: each letter between strands of two different
+// components adds half its sign.
+function linking(w) {
+  const { n, c } = D.components(w),
+    pos = [...Array(w.strands).keys()], // pos[i] = strand at place i
+    L = [...Array(n)].map(() => Array(n).fill(0));
+  for (const l of w.letters) {
+    const i = Math.abs(l) - 1,
+      a = c[pos[i]],
+      b = c[pos[i + 1]];
+    if (a !== b) {
+      L[a][b] += Math.sign(l) / 2;
+      L[b][a] += Math.sign(l) / 2;
+    }
+    [pos[i], pos[i + 1]] = [pos[i + 1], pos[i]];
+  }
+  return L.flat()
+    .filter((_, k) => k % (n + 1))
+    .sort((x, y) => x - y);
+}
+
+test("the simplest form of a word closes up to a link with the same components and linking numbers", () => {
+  for (const w of words.filter((w) => w.strands <= 12)) {
+    const s = D.simplest(w);
+    assert.ok(s.strands <= w.strands);
+    assert.equal(D.components(s).n, D.components(w).n, JSON.stringify(w.letters));
+    assert.deepEqual(linking(s), linking(w), JSON.stringify(w.letters));
+  }
+  const e = D.simplest(PARTICLES.find((p) => p.id === "electron").word);
+  assert.deepEqual([e.strands, e.letters], [2, [1, 1]]); // the Hopf link
+});
+
+test("the six loops of the FCC covering close up through one corner along sides of the tiling", () => {
+  const f = read("../simulators/bring_braids_3d/fcc_loops.json");
+  assert.equal(f.loops.length, 6);
+  for (const L of f.loops) {
+    let here = f.baseCorner;
+    for (const [p, k, dir] of L.sides) {
+      const from = B.cornerId[p][dir > 0 ? k : (k + 1) % 5],
+        to = B.cornerId[p][dir > 0 ? (k + 1) % 5 : k];
+      assert.equal(from, here, `loop ${L.id}`);
+      here = to;
+    }
+    assert.equal(here, f.baseCorner, `loop ${L.id} closes`);
+  }
+});
+
+test("the sphere pictures: an icosahedron and Kepler's small stellated dodecahedron, genus 4 as a surface", async () => {
+  globalThis.window = globalThis;
+  await import("../simulators/bring_braids_3d/sphere.js");
+  const S = globalThis.BringSphere;
+  assert.equal(S.edges.length, 30);
+  assert.equal(S.faces.length, 20);
+  assert.equal(S.star.length, 30);
+  // 12 pentagram faces, one on the five neighbours of each corner: V − E + F = 12 − 30 + 12 = −6, genus 4
+  assert.equal(2 - (12 - S.star.length + 12), 8);
+});

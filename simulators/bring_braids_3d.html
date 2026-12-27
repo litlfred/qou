@@ -57,7 +57,17 @@
         background: var(--stage);
         overflow: hidden;
       }
-      canvas {
+      #sph {
+        position: static;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        height: auto;
+        margin: 8px 0;
+        touch-action: none;
+        cursor: grab;
+      }
+      #c {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -322,7 +332,7 @@
           </button>
         </div>
         <div class="opts" style="margin-top: 12px">
-          <button id="tGuide" aria-pressed="false">Show the geodesic</button><button id="pathReset">Standard settings</button>
+          <button id="tGuide" aria-pressed="false">Show the loop or ticks</button><button id="pathReset">Standard settings</button>
         </div>
       </section>
       <section>
@@ -331,8 +341,20 @@
           <button id="tNum" aria-pressed="false">Numbers</button
           ><button id="tOnly" aria-pressed="false">Only pentagons with braid</button
           ><button id="tGhost" aria-pressed="true">Braid behind the surface</button
-          ><button id="tSpin" aria-pressed="false">Spin</button>
+          ><button id="tSpin" aria-pressed="false">Spin</button
+          ><button id="tSimple" aria-pressed="false">Fewest strands</button
+          ><button id="tDom" aria-pressed="true">Dim the repeated tiles</button>
         </div>
+      </section>
+      <section>
+        <h2>Over the sphere</h2>
+        <select id="sphMode" aria-label="Picture of the sphere">
+          <option value="cover">Three sheets over the icosahedron</option>
+          <option value="kepler">Kepler’s small stellated dodecahedron</option>
+          <option value="tetra">Tetrahedral tiling (drawing only)</option>
+        </select>
+        <canvas id="sph" width="560" height="560" aria-label="Wireframe picture of the sphere. Drag to turn it."></canvas>
+        <p id="sphNote"></p>
       </section>
       <section>
         <h2>About this surface</h2>
@@ -358,10 +380,12 @@
     <script src="bring_braids_3d/geometry.js"></script>
     <script src="bring_braids_3d/drawing.js"></script>
     <script src="bring_braids_3d/view.js"></script>
+    <script src="bring_braids_3d/sphere.js"></script>
     <script>
       addEventListener("message", (e) => {
         if (e.data && e.data.type === "folio-theme") document.documentElement.dataset.theme = e.data.theme;
       });
+      BringSphere.startSphere(document.getElementById("sph"), document.getElementById("sphMode"), document.getElementById("sphNote"));
       startBringBraids(QouSim.params, QouParticles)
         .then((sim) => {
           window.sim = sim;

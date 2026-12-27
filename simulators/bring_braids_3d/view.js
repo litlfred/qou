@@ -2,7 +2,7 @@
 {
   const $ = (id) => document.getElementById(id),
     B = Bring,
-    { columns, components, strands, subdivide, nucleus, torus, cube, toGrid, fromGrid } = BringDrawing,
+    { columns, components, strands, simplest, subdivide, nucleus, torus, cube, toGrid, fromGrid } = BringDrawing,
     { sinh, cosh, tanh, PI } = Math;
   const canvas = $("c"),
     gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
@@ -14,14 +14,14 @@
     {
       id: "bowl",
       name: "Hyperboloid",
-      cap: "The hyperbolic plane as a hyperboloid",
-      note: "The whole hyperbolic plane on a curved sheet, cut off at its rim. The pattern repeats: tiles with the same number and kind are the same tile of Bring’s surface. Use Move to slide it for ever.",
+      cap: "The hyperbolic plane that covers Bring’s surface",
+      note: "The hyperbolic plane on a curved sheet, cut off at its rim. It is not Bring’s surface itself but its universal cover: Bring’s surface is this plane divided by a group of isometries, so tiles with the same number and kind are the same tile of Bring’s surface. The 24 tiles nearest the middle, one of each, are drawn bright: they make up one copy of Bring’s surface. Everything else repeats it. Use Move to slide it for ever.",
     },
     {
       id: "disc",
       name: "Flat disc",
-      cap: "The hyperbolic plane as a flat disc",
-      note: "The same tiling pressed flat. Angles are right, sizes shrink towards the rim.",
+      cap: "The covering plane as a flat disc",
+      note: "The same covering plane pressed flat. Angles are right, sizes shrink towards the rim. The 24 bright tiles, one of each, are one copy of Bring’s surface; the dim ones repeat it, and so does the braid, which is drawn in every copy.",
     },
     {
       id: "ring",
@@ -74,15 +74,15 @@ float lamp(){ vec3 n=normalize(vN); float side=dot(n,-normalize(vE)); if(side<0.
   const TILE_F =
     HEAD +
     CUT +
-    `in vec2 vK; flat in vec2 vI; uniform float uNum; uniform sampler2D uAtlas; uniform int uOnly; uniform float uHit[24]; out vec4 o;
-void main(){ cut(); int p=int(vI.x+.5); if(uOnly==1&&uHit[p]<.5) discard;
+    `in vec2 vK; flat in vec2 vI; uniform float uNum; uniform sampler2D uAtlas; uniform int uOnly; uniform float uHit[24]; uniform float uDom; out vec4 o;
+void main(){ cut(); int p=int(vI.x+.5); if(uOnly==1&&uHit[p]<.5) discard; float far=step(63.5,vI.y); float kd=mod(vI.y,64.);
   float q=1./sqrt(max(1e-4,1.-dot(vK,vK))); vec3 h=vec3(vK*q,q); float d=1e9;
   for(int k=0;k<5;k++){ float a=1.2566370614*float(k); d=min(d,${sinh(B.inR).toFixed(9)}*h.z-${cosh(B.inR).toFixed(9)}*(h.x*cos(a)+h.y*sin(a))); }
-  float fw=max(fwidth(d),1e-5); float ram=mod(vI.y,2.); vec3 c=ram>.5?vec3(.77,.78,.80):vec3(.985,.985,.985);
-  if(uNum>.5){ float num=floor(vI.y/2.)-1.; vec2 t=vK/.26*.5+.5; vec2 g=fwidth(t); if(all(greaterThan(t,vec2(0.)))&&all(lessThan(t,vec2(1.)))){ vec2 cell=vec2(mod(num,4.),floor(num/4.));
+  float fw=max(fwidth(d),1e-5); float ram=mod(kd,2.); vec3 c=ram>.5?vec3(.77,.78,.80):vec3(.985,.985,.985);
+  if(uNum>.5){ float num=floor(kd/2.)-1.; vec2 t=vK/.26*.5+.5; vec2 g=fwidth(t); if(all(greaterThan(t,vec2(0.)))&&all(lessThan(t,vec2(1.)))){ vec2 cell=vec2(mod(num,4.),floor(num/4.));
      float a=textureGrad(uAtlas,(cell+vec2(t.x,1.-t.y))/vec2(4.,3.),dFdx(t)/4.,dFdy(t)/3.).a; c=mix(c,vec3(.086,.094,.11),a); } }
   float w=max(.75*fw,min(.011,1.5*fw)); c=mix(vec3(.086,.094,.11),c,smoothstep(w,w+fw,d));
-  o=vec4(c*lamp(),1.); }`;
+  c=mix(c,vec3(.52,.56,.60),.55*far*uDom); o=vec4(c*lamp(),1.); }`;
   const RIB_F =
     HEAD +
     CUT +
@@ -119,7 +119,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     gl.vertexAttribDivisor(i, div || 0);
   };
 
-  function start(params, words, bring, shape) {
+  function start(params, words, bring, shape, fcc) {
     const P = {
       tile: prog(
         HEAD +
@@ -156,6 +156,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       iso: "2,2",
       bond: "one",
       where: "tile",
+      simple: false,
+      dom: true,
       num: false,
       only: false,
       spin: false,
@@ -202,6 +204,11 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     // ---------- the plane: which copies of the pentagons to draw, seen from (view matrix, permutation)
     const all = B.tiles(6.3).sort((a, b) => a.d - b.d);
     const view = { V: B.I3, G: B.id5 };
+    // for each pentagon of Bring's surface, the copy nearest the start view, as a matrix from its own coordinates
+    const homeM = [],
+      allCopies = all.map((t) => B.settle(t.raw, t.g));
+    for (const s of allCopies) if (!homeM[s.p]) homeM[s.p] = s.m;
+    const tileName = (p) => `${B.pentagons[p].number} ${B.pentagons[p].ram ? "shaded" : "white"}`;
     const instBuf = gl.createBuffer();
     let nInst = 0;
     const perLabel = [...Array(24)].map(() => ({ b: gl.createBuffer(), n: 0 }));
@@ -210,7 +217,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         G = ring ? B.id5 : view.G,
         F = ring && frameInv();
       const out = [],
-        by = perLabel.map(() => []);
+        by = perLabel.map(() => []),
+        seen = new Set();
       for (const t of all) {
         if (ring) {
           const c = B.ap(F, [t.m[2], t.m[5], t.m[8]]);
@@ -218,7 +226,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         } else if (S.surf === "bowl" && t.d > 4.4 && morph > 0.98) break;
         const s = B.settle(t.raw, B.pm(G, t.g));
         const row = [...s.m];
-        out.push(...row, s.p, kind(s.p));
+        out.push(...row, s.p, kind(s.p) + (!ring && seen.has(s.p) ? 64 : 0));
+        seen.add(s.p);
         if (ring || t.d < 4.6) by[s.p].push(...row);
       }
       nInst = out.length / 11;
@@ -428,15 +437,20 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     // ---------- braid words
     const nucleon = words.particles.find((p) => p.id === "proton");
     function word() {
-      if (S.dict === "none") return null;
+      if (S.dict === "none" || S.dict === "fcc") return null;
       if (S.dict !== "nuclides") {
         const e = (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]];
+        if (S.simple) {
+          const m = simplest(e);
+          return { ...m, title: e.name, given: e, reduced: m.strands < e.strands || m.letters.length < e.letters.length };
+        }
         return { ...e, title: e.name };
       }
       const x = words.nuclides.find((u) => u.z + "," + u.n === S.iso);
       return { title: x.name, symbol: x.symbol, ...nucleus(nucleon.letters, x.z, x.n, S.bond), z: x.z, A: x.z + x.n };
     }
     const TRI = [COL.blue, COL.orange, COL.green];
+    const SIX = [COL.blue, COL.orange, COL.green, COL.pink, COL.purple, [0.55, 0.45, 0.1]];
     function strandColour(w, comp) {
       // paper colours; protons warm and neutrons cool in a nucleus
       if (w.A)
@@ -547,9 +561,70 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     const drop = (r) => r && r.parts.forEach((q) => q.b && gl.deleteBuffer(q.b));
 
+    // ---------- the six loops of the FCC covering, along sides of the tiling
+    function fccPaths() {
+      const paths = [],
+        lift = (v) => {
+          const k = 1 / Math.sqrt(-B.lor(v, v));
+          return v.map((x) => x * k);
+        },
+        geo = (a, b, t) => {
+          const d = Math.acosh(Math.max(1, -B.lor(a, b))),
+            s = Math.sinh(d) || 1;
+          return a.map((x, i) => (Math.sinh((1 - t) * d) * x + Math.sinh(t * d) * b[i]) / s);
+        },
+        ring = (c, rad, th) => lift([c[0] + rad * Math.cos(th), c[1] + rad * Math.sin(th), c[2]]);
+      const near = (a, b) => -B.lor(a, b) < 1 + 1e-6;
+      fcc.loops.forEach((L, i) => {
+        // Walk the loop through the covering plane from the marked corner: each side is drawn in the copy of its
+        // tile that starts where the last side ended, so the loop reads as one path (it ends at a copy of the corner).
+        // The six loops run side by side along a shared side, each at its own small offset across it.
+        const o = (i - 2.5) * 0.05,
+          w = 0.02,
+          c = SIX[i];
+        let here = B.ap(homeM[0], B.corner(fcc.baseCorner));
+        for (const [p, k, dir] of L.sides) {
+          const from = dir > 0 ? k : (k + 1) % 5,
+            to = dir > 0 ? (k + 1) % 5 : k,
+            T = (allCopies.find((s) => s.p === p && near(B.ap(s.m, B.corner(from)), here)) || { m: homeM[p] }).m;
+          here = B.ap(T, B.corner(to));
+          const l = [],
+            r = [],
+            col = [],
+            a = B.corner(k),
+            b = B.corner((k + 1) % 5),
+            m = 40;
+          for (let j = 0; j <= m; j++) {
+            const x = geo(a, b, j / m),
+              at = (u) => B.ap(T, lift([x[0], x[1], x[2] + u]));
+            l.push(at(o - w));
+            r.push(at(o + w));
+            col.push(c);
+          }
+          paths.push({ l, r, col });
+        }
+      });
+      // the corner all six loops pass through
+      const c0 = B.corner(fcc.baseCorner),
+        l = [],
+        r = [],
+        col = [];
+      for (let j = 0; j <= 32; j++) {
+        const th = (2 * PI * j) / 32;
+        l.push(B.ap(homeM[0], ring(c0, 0.1, th)));
+        r.push(B.ap(homeM[0], ring(c0, 0.15, th)));
+        col.push([0.1, 0.1, 0.1]);
+      }
+      paths.push({ l, r, col });
+      return paths;
+    }
     function braid() {
       drop(ribs.braid);
       ribs.braid = null;
+      if (S.dict === "fcc") {
+        ribs.braid = ribbon(fccPaths());
+        return { fcc: true };
+      }
       const w = word();
       if (!w) return null;
       const comp = components(w),
@@ -615,6 +690,37 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           col.push(c);
         });
         paths.push({ l, r: q, col });
+      }
+      if (S.guide && S.where === "tile") {
+        // The pentagon cut into its 10 flag triangles (centre, corner, middle of a side), and one tick per
+        // crossing round the outside: the angle round the centre is the time of the thermal circle.
+        const line = (pts, c, w) => {
+          const l = [],
+            q = [],
+            col = [];
+          pts.forEach((p, i) => {
+            const a = pts[Math.max(0, i - 1)],
+              b2 = pts[Math.min(pts.length - 1, i + 1)],
+              d = [b2[0] - a[0], b2[1] - a[1]],
+              k = Math.hypot(d[0], d[1]) || 1,
+              o = [(-d[1] / k) * w, (d[0] / k) * w];
+            const lift = (x, y) => [x, y, Math.sqrt(1 + x * x + y * y)];
+            l.push(lift(p[0] + o[0], p[1] + o[1]));
+            q.push(lift(p[0] - o[0], p[1] - o[1]));
+            col.push(c);
+          });
+          paths.unshift({ l, r: q, col });
+        };
+        for (let m = 0; m < 10; m++) {
+          const end = m % 2 ? B.outR : B.inR,
+            pts = [];
+          for (let i = 0; i <= 24; i++) pts.push(B.polar((end * i) / 24, (m * PI) / 5));
+          line(pts, COL.pink, 0.004);
+        }
+        for (let c = 0; c < st.n; c++) {
+          const th = 2 * PI * (c / st.n + sh);
+          line([B.polar(0.585, th), B.polar(0.62, th)], COL.pink, 0.005);
+        }
       }
       if (S.guide && S.where !== "tile") {
         const L = loopById(S.where),
@@ -823,6 +929,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       gl.uniform1f(t.u("uBias"), 0);
       gl.uniform1f(t.u("uNum"), S.num ? 1 : 0);
       gl.uniform1i(t.u("uOnly"), only ? 1 : 0);
+      gl.uniform1f(t.u("uDom"), plane() && S.dom ? 1 : 0);
       gl.uniform1fv(t.u("uHit"), hit);
       for (let i = 0; i < 8; i++) gl.disableVertexAttribArray(i);
       if (cl) {
@@ -993,6 +1100,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       ["particles", "Particles"],
       ["nuclides", "Nuclides"],
       ["bring", "Links without a particle name"],
+      ["fcc", "Six loops of the FCC covering"],
       ["none", "No braid"],
     ]);
     fill($("bond"), [
@@ -1012,7 +1120,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     function lists() {
       const nu = S.dict === "nuclides";
       $("elRow").hidden = $("bondRow").hidden = !nu;
-      $("itRow").hidden = S.dict === "none";
+      $("itRow").hidden = S.dict === "none" || S.dict === "fcc";
       $("dict").value = S.dict;
       $("bond").value = S.bond;
       $("where").value = S.where;
@@ -1025,7 +1133,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           iso.map((u) => [u.z + "," + u.n, `${sup(u.z + u.n)}${u.symbol}  ${u.name}`]),
         );
         $("it").value = S.iso;
-      } else if (S.dict !== "none") {
+      } else if (S.dict !== "none" && S.dict !== "fcc") {
         fill(
           $("it"),
           (S.dict === "bring" ? words.torus : words.particles).map((p, i) => [
@@ -1042,6 +1150,19 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       if (!b) {
         $("word").textContent = "";
         $("info").textContent = S.dict === "none" ? "" : "";
+        return;
+      }
+      if (b.fcc) {
+        $("word").textContent = "";
+        SIX.forEach((c, i) => {
+          const s = document.createElement("span"),
+            e = document.createElement("i");
+          e.style.background = css(c);
+          s.append(e, "loop " + fcc.loops[i].id);
+          k.append(s);
+        });
+        $("info").textContent =
+          "Six closed loops along sides of the tiling, all through the corner marked with a ring. Cut along them, Bring’s surface opens into one face; gluing copies of that face builds a covering on which the FCC contact graph lies with no crossings. Each loop changes sheet, so the covering is the double cover of genus 7. The six loops are one choice among several: the paper does not fix them. Loops share some sides near the corner; they are drawn side by side, each at its own offset.";
         return;
       }
       const { w, comp, cols } = b,
@@ -1070,6 +1191,10 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         t +=
           " The paper averages the crossing between a proton and a neutron over σ and σ⁻¹; the drawing shows the branch with σ. Where a bond joins two nucleons, the colour changes at the starting line.";
       if (w.A > 20) t += " Zoom in to follow single strands.";
+      if (w.given)
+        t += w.reduced
+          ? ` Drawn in its simplest form: the paper's word ${w.given.letters.map(sg).join(" ")} on ${w.given.strands} strands closes up to the same link as this one, by Markov moves.`
+          : " This word has no shorter form by the Markov moves tried here.";
       if (S.dict === "particles") t += " Particles without a single braid word are not in the list.";
       if (S.dict === "bring") t += " The list has the Borromean link and the six torus knots of genus at most 4.";
       $("info").textContent = t;
@@ -1079,8 +1204,10 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       const b = braid();
       tell(b);
       const inTile = S.where === "tile";
-      $("whereNote").textContent = inTile
-        ? "The circle can shrink to a point, so this is the closed diagram of the braid closure. Its place on the surface is a drawing choice: the value is the same round any other point."
+      $("whereNote").textContent = S.dict === "fcc"
+        ? "The loops follow sides of the tiling, so this setting does not move them."
+        : inTile
+        ? `The circle can shrink to a point, so this is the closed diagram of the braid closure. Time runs round the circle: one crossing per tick, the thermal circle of the Wick rotation. Strands sit on rings, from the inside out. Show the ticks to see the tile cut into its 10 flag triangles and one tick for each crossing. The length of a tick is set by the word, so that the ticks fill the circle: the paper does not fix it in this picture's units. The tile is ${tileName(0)}, which holds the middle of the view; the value is the same round any other point.`
         : "The loop goes round a hole and cannot shrink, so this is not the braid closure of the paper, which is a number. All strands run side by side along it. Letters on different strands are drawn at the same height.";
       if (closed[S.surf]) toClosed(S.surf, [ribs.braid]);
       dirty = true;
@@ -1187,6 +1314,16 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       $("a-" + k).onclick = () => nudge(-1);
       $("b-" + k).onclick = () => nudge(1);
     });
+    $("tSimple").onclick = () => {
+      S.simple = !S.simple;
+      press("tSimple", S.simple);
+      refresh();
+    };
+    $("tDom").onclick = () => {
+      S.dom = !S.dom;
+      press("tDom", S.dom);
+      dirty = true;
+    };
     $("tGuide").onclick = () => {
       S.guide = !S.guide;
       press("tGuide", S.guide);
@@ -1202,7 +1339,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     function getParams() {
       const o = { surface: S.surf };
       if (S.dict === "nuclides") Object.assign(o, { nuclide: S.iso, bond: S.bond });
-      else o.word = S.dict === "none" ? "none" : (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]].id;
+      else o.word = S.dict === "none" || S.dict === "fcc" ? S.dict : (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]].id;
       if (S.where !== "tile") o.loop = S.where;
       for (const [k, d] of Object.entries(PATH)) if (S[k] !== d) o[k] = S[k];
       for (const [k, d] of [
@@ -1210,6 +1347,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ["only", false],
         ["ghost", true],
         ["guide", false],
+        ["simple", false],
+        ["dom", true],
       ])
         if (S[k] !== d) o[k] = S[k] ? "1" : "0";
       const h = homeCam;
@@ -1224,7 +1363,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         S.dict = "nuclides";
         S.iso = q.nuclide;
         S.el = +q.nuclide.split(",")[0];
-      } else if (q.word === "none") S.dict = "none";
+      } else if (q.word === "none" || q.word === "fcc") S.dict = q.word;
       else
         for (const [d, list] of [
           ["particles", words.particles],
@@ -1243,7 +1382,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           n = Number(q[k]);
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
-      for (const k of ["num", "only", "ghost", "guide"]) if (k in q) S[k] = q[k] === "1";
+      for (const k of ["num", "only", "ghost", "guide", "simple", "dom"]) if (k in q) S[k] = q[k] === "1";
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
@@ -1275,6 +1414,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     press("tSpin", S.spin);
     press("tGhost", S.ghost);
     press("tGuide", S.guide);
+    press("tSimple", S.simple);
+    press("tDom", S.dom);
     mode(S.mode);
     requestAnimationFrame(frame);
     return { S, getParams, refresh, setSurf, draw, cam, zoom, turn, move, home, view, word };
@@ -1283,8 +1424,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
   globalThis.startBringBraids = async (params, { PARTICLES, ELEMENT_SYMBOLS }) => {
     try {
       if (!gl) throw Error("this page needs WebGL 2, which this browser does not offer");
-      const [nuclides, loops, shape] = await Promise.all(
-        ["nuclides", "loops", "shape"].map(async (f) => {
+      const [nuclides, loops, shape, fcc] = await Promise.all(
+        ["nuclides", "loops", "shape", "fcc_loops"].map(async (f) => {
           const r = await fetch(`bring_braids_3d/${f}.json`);
           if (!r.ok) throw Error(f);
           return r.json();
@@ -1310,7 +1451,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ],
         nuclides: nuclides.nuclides.map(([z, n, name]) => ({ z, n, name, symbol: ELEMENT_SYMBOLS[z] })),
       };
-      return start(params, words, loops, shape);
+      return start(params, words, loops, shape, fcc);
     } catch (e) {
       fail("Could not start: " + e.message);
       throw e;
