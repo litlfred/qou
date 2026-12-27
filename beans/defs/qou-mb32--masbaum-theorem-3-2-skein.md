@@ -1,0 +1,18 @@
+---
+# qou-mb32
+title: 'Masbaum 2003, Theorem 3.2: prove the skein-theoretic input, so that the coefficients of omega^p are proved in the source form'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-results
+created_at: 2026-12-27T17:30:00Z
+updated_at: 2026-12-27T17:30:00Z
+parent: qou-sfms
+---
+
+Claim agt-v3-n1-p17-p#theorem:3.2, rung `partial`: missing "the skein theory that gives the values at the nodes".
+
+Plan: closures of Temperley-Lieb elements in the solid torus; twist eigenvalues and Hopf pairing (Masbaum (2)-(4)) from the
+Kauffman relation and the Jones-Wenzl idempotents of `HeckeTemperleyLieb/RTL/JonesWenzl.lean`; then (24) and (33) for the powers of omega.
+Held by the thread "Prove cited quantum-group results in Lean" (issue #17388).
