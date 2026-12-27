@@ -160,6 +160,52 @@ quotient, but at `q₀` its kaon-to-pion ratio is 1.065 against the measured 3.5
 all give 1 for the pion and 2 for the kaon), which partner a strange quark twists with in a baryon, and that the energy is the closure
 value. None is chosen here.
 
+## 0f. The rule for nucleons, and the hints from physics (2026-12-27)
+
+litlfred, 10:55 UTC: *"What about the kion and pion? What does physics give us on hints for for any types of relations between
+them?"* Lean: `QOU/EightfoldWay/MesonIsospinEnergy.lean`, sorry-free. Write `d = q + q⁻¹`.
+
+**The rule for nucleons on a meson.** A word that is one piece has energy `f(n) = q^(n+1) + q^(-n-1) - d` at total isospin `n/2`
+(adopted for nucleons that touch, `chain.md`, 5ac). It says nothing on mesons; applied to them it gives:
+
+- With the paper's strange quark (lower weight of `V`), K⁺ and π⁺ both have isospin 1 and the same energy.
+- With the usual flavour isospin (strange has 0), the kaon has `f(1)` and the pion `f(2)`, with `8 f(1) < 3 f(2)` (`half_below_one`). The
+  order is wrong for every `q > 0` other than 1. The nucleon also has `f(1)`, so the pion would be heavier than it.
+- Read as a clock, `g` full twists have the real factors `q^(2g)` and `q^(-2g)`: no frequency (`twist_trace_gt`).
+
+**What physics says** (leading order in the quark masses):
+
+| Relation | Source | Measured |
+|---|---|---|
+| `m_π² = B(m_u + m_d)`, `m_K² = B(m_s + m_u)` or `B(m_s + m_d)` | Gell-Mann, Oakes, Renner; arXiv:hep-ph/0703297, eq. 67; arXiv:2410.21912, eq. 28 | not a test on their own |
+| `4 m_K² = m_π² + 3 m_η²` | Gell-Mann, Okubo; hep-ph/0703297, eq. 69 | left side 6.9 % higher |
+| `m_ρ² - m_π² = m_{K*}² - m_K²` | Beane, arXiv:hep-ph/9802283 (abstract): not explained by the symmetries of the QCD Lagrangian | 5.6 % apart |
+| π, K, η become massless when the quark masses vanish, the other hadrons stay heavy | hep-ph/0703297 | |
+
+**Counterparts in the braid setting.**
+
+1. *A quantity that adds in the square: yes, at first order.* The quantum pressure forces the gap `dim_q X - dim X` on a strand `X`
+   (`prop:aether-shunt-forced`). It is a square mass: `(q^(1/2) - q^(-1/2))²` for isospin 1/2 and `(q - q⁻¹)²` for isospin 1
+   (`gap_square`). For a pair it is the sum of the two gaps, each times the dimension of the partner, plus their product (`gap_pair`,
+   `gap_first_order`). This has the form of the first relation, with no term put in. That the gap is the squared mass of a meson is an assumption.
+2. *The generation: no.* The strange and the down strand have the same gap, so the kaon has the pion's (`gap_generation`). If they
+   differed, the kaon would differ from the pion by that difference times `d`.
+3. *A limit that makes only the pion massless: no.* As `q → 1` every gap vanishes, the nucleon's too, and the gap of isospin 1 stays
+   `d + 2 ≥ 4` times that of isospin 1/2 (`pion_gap`). A quark and an antiquark with isospin 0 have energy 0 for every `q` (`f_zero`), but the
+   pion has isospin 1.
+4. *Gell-Mann–Okubo: no information.* It holds for every first-order octet breaking (`GellMannOkuboIdentity.lean`).
+5. *The vector relation: not testable here.* It needs the spin of the quark pair, which the setting does not have
+   (`2026-12-26-rho-spin-label-not-derived.md`, on main).
+
+**The missing statements, exactly.**
+
+- **A.** The gap (or energy) of a strand as a function of its generation. The definition gives the same for all three.
+- **B.** A symmetry, broken by the vacuum, that makes the isospin-1 pair massless while the nucleon stays heavy.
+- **C.** That the forced gap of a pair is the squared mass of the meson.
+
+A is also the finding of `2026-12-26-meson-generation-readout-no-go.md` (on main). litlfred's tap there (2026-12-26 22:48 UTC) keeps the labelled
+trace without a generation slot, so no definition is changed here.
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.

@@ -2666,6 +2666,7 @@ import QOU.EightfoldWay.MesonOctetTracelessSplit
 import QOU.EightfoldWay.MesonQuotientGenusReading
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.MesonRatioSelectionStatus
+import QOU.EightfoldWay.MesonIsospinEnergy
 import QOU.EightfoldWay.MesonShuntMass
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MirrorSwapCompatibility
