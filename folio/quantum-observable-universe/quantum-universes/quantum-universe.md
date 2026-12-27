@@ -4,7 +4,7 @@ A **:defterm[quantum universe]{#quantum-universe}** is a ring-free pair $(\mathb
 
 satisfying the following four axioms:
 1. **(Temporal braiding)** The ordering $\prec_\beta$ induced by the braiding $\beta_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ on braid words is well-founded.
-2. **(Frame coaction)** Every object $X \in \mathrm{Ob}(\mathbf{C})$ carries a **frame coaction** $\delta_X \colon X \to A \otimes X$ assembling into a natural transformation $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$, so that $(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f$ for every morphism $f \colon X \to Y$ (\cite{bartlett-rudolph-spekkens2007}, \cite{giacomini-castro-ruiz-brukner2019}, \cite{vanrietvelde-hohn-giroud-castro-ruiz2020}):
+2. **(Frame coaction)** Every object $X \in \mathrm{Ob}(\mathbf{C})$ carries a **frame coaction** $\delta_X \colon X \to A \otimes X$ assembling into a natural transformation $\delta \colon \mathrm{Id}_{\mathbf{C}} \Rightarrow A \otimes \mathrm{Id}_{\mathbf{C}}$, so that $(\mathrm{id}_A \otimes f) \circ \delta_X = \delta_Y \circ f$ for every morphism $f \colon X \to Y$ (\cite{bartlett-rudolph-spekkens2007}, \cite{giacomini-castro-ruiz-brukner2019}, \cite{vanrietvelde-hohn-giroud-castro-ruiz2020}). The family $\delta$ is universal: every natural family $X \to B \otimes X$ factors through $\delta$ by a unique morphism $A \to B$ (\cite{majid1998-braided-reconstruction}). Naturality is the commuting square
 
 ```tex
 \begin{equation}\label{eq:qu-frame-coaction-naturality}

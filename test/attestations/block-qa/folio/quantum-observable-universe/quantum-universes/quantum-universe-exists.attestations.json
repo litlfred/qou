@@ -7,54 +7,6 @@
     "path": "folio/quantum-observable-universe/quantum-universes/quantum-universe-exists"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:22:01Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "6ab5f44440dd",
-          "ts": "7955d967219f",
-          "lean": "6ec884256fac"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "6ab5f44440dd",
-          "ts": "7955d967219f",
-          "lean": "6ec884256fac"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -188,6 +140,70 @@
         "reviewed_sha": "1360f8411517fa16c84818de3bd6e01876053f39",
         "evidence": "read against the Lean after merging main",
         "notes": "The statement merges main's wording of the first sentence and of the scope (the flip is its own inverse, so the two-strand chirality condition fails) with the group-algebra clause; it matches QOU.QuantumUniverse.exists_with_nontrivial."
+      },
+      {
+        "field_hash": {
+          "md": "26bfafc25f13",
+          "ts": "b860e7a193f1",
+          "lean": "0b4d217b273e",
+          "lean_statement": "23b53b82f933"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:first-principles-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b2aaf89a8df78b0e4da8ebcf96e5ebaa25797f7",
+        "notes": "Reviewed by the author of the change, not independently. Statement, narrative proof and Lean agree: exists_with_nontrivial is over CommGroup G, model R G has base category GradedModuleCat R G and aether object R[G] in degree 1; Axiom 2 with universality is the field coaction_universal, proved by degreeCoaction_universal along the narrative's lines R_g; the transcription forgets the grading. The trivial witness is also given separately in Lean (A = 1)."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "6ab5f44440dd",
+          "ts": "7955d967219f",
+          "lean": "6ec884256fac"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "6ab5f44440dd",
+          "ts": "7955d967219f",
+          "lean": "6ec884256fac"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

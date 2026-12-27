@@ -21,6 +21,7 @@ export default definition({
     "bartlett-rudolph-spekkens2007",
     "giacomini-castro-ruiz-brukner2019",
     "vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "majid1998-braided-reconstruction",
     "pareigis1971",
     "birkhoff1937",
     "johnstone2002",

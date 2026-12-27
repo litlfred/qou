@@ -7,7 +7,7 @@ import QOU.Core.GroupAlgebraQuantumUniverse
 # QOU.QuantumUniverse.exists_with_nontrivial — existence of a quantum universe
 
 Trivial witness: R-Mod with A = R (`exists_instance`). Non-trivial witness over every non-zero ring:
-R-Mod with A = R[G], G a finite group of order at least two.
+G-graded R-modules with A = R[G] in degree 1, G a finite commutative group of order at least two.
 
 LaTeX: `\label{prop:quantum-universe-exists}`
 
@@ -49,15 +49,16 @@ theorem QuantumUniverse.exists_instance (R : Type w) [CommRing R] :
 
 open CategoryTheory MonoidalCategory Core.FunctorialModels GroupAlgebraQuantumUniverse in
 /-- **Existence of a quantum universe, and of non-trivial ones.** Over every commutative ring a
-    quantum universe exists. Over every non-zero commutative ring and for every finite group
-    `G ≠ 1`, the model with aether object the group algebra `R[G]` has non-zero augmentation
-    ideal, and its aether object is not isomorphic to the unit. The coproduct is that of the
-    Hopf algebra, the Haar integral is the coefficient of the identity, the left and right
-    traces agree on `R[G]`, and the causal axioms hold. -/
+    quantum universe exists. Over every non-zero commutative ring and for every finite commutative
+    group `G ≠ 1`, the `G`-graded `R`-modules with aether object the group algebra `R[G]` in
+    degree `1` are a model. Its aether object has non-zero augmentation ideal and is not
+    isomorphic to the unit. The frame coaction records the degree and is universal, the coproduct
+    is that of the Hopf algebra, the Haar integral is the coefficient of the identity, the left
+    and right traces agree on `R[G]`, and the causal axioms hold. -/
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 theorem QuantumUniverse.exists_with_nontrivial (R : Type w) [CommRing R] :
     Nonempty (QuantumUniverse.{w + 1, w, w} R) ∧
-      (Nontrivial R → ∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] [Nontrivial G],
+      (Nontrivial R → ∀ (G : Type) [CommGroup G] [Fintype G] [DecidableEq G] [Nontrivial G],
         HasAugmentation (model R G).transcribedHopfHaar ∧
         IsEmpty ((model R G).transcribedHopfHaar.obj ≅ 𝟙_ (model R G).D) ∧
         Nonempty (PeterWeylFrobeniusTruncation (model R G).transcribedHopfHaar) ∧

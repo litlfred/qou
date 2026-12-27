@@ -241,6 +241,11 @@ structure RingFreeQuantumUniverse where
   /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
   coaction_counit : ∀ X : C,
     aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
+  /-- Universality of the frame coaction: every natural family `φ_X : X ⟶ B ⊗ X` factors through
+  `δ` by a unique morphism `A ⟶ B`. -/
+  coaction_universal : ∀ (B : C)
+    (φ : @NatTrans C catInst C catInst (𝟭 C) (@MonoidalCategory.tensorLeft C catInst monInst B)),
+    ∃! f : hopfHaar.obj ⟶ B, ∀ X : C, φ.app X = aetherCoaction.app X ≫ (f ▷ X)
 
 namespace RingFreeQuantumUniverse
 
@@ -342,7 +347,38 @@ noncomputable def moduleCatUnitRingFreeQU (R : Type w) [CommRing R] :
     coaction_counit := fun X => by
       simp only [RingFreeQuantumUniverse.unitCoaction, unitHopfHaarDataOfUnitBraidingId,
         MonoidalCategory.id_whiskerRight, Category.comp_id]
-      exact (λ_ X).inv_hom_id }
+      exact (λ_ X).inv_hom_id
+    coaction_universal := fun B φ => by
+      have hφ : ∀ (X : ModuleCat.{w} R) (x : X), (φ.app X).hom x =
+          (φ.app (𝟙_ (ModuleCat.{w} R)) ≫ (ρ_ B).hom).hom (1 : R) ⊗ₜ[R] x := by
+        intro X x
+        let t : 𝟙_ (ModuleCat.{w} R) ⟶ X := ModuleCat.ofHom (LinearMap.toSpanSingleton R X x)
+        have ht : t.hom (1 : R) = x := one_smul R x
+        have hn : (φ.app X).hom (t.hom (1 : R)) =
+            (B ◁ t).hom ((φ.app (𝟙_ (ModuleCat.{w} R))).hom (1 : R)) :=
+          LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (φ.naturality t)) (1 : R)
+        have hρ : ∀ s : (B ⊗ 𝟙_ (ModuleCat.{w} R) : ModuleCat.{w} R),
+            (B ◁ t).hom s = (ρ_ B).hom.hom s ⊗ₜ[R] x := by
+          intro s
+          refine TensorProduct.induction_on s ?_ (fun b r => ?_) (fun a b ha hb => ?_)
+          · rw [map_zero, map_zero, TensorProduct.zero_tmul]
+          · change b ⊗ₜ[R] ((r : R) • x) = ((r : R) • b) ⊗ₜ[R] x
+            rw [TensorProduct.smul_tmul]
+          · rw [map_add, map_add, ha, hb, TensorProduct.add_tmul]
+        rw [ht] at hn
+        exact hn.trans (hρ _)
+      refine ⟨φ.app (𝟙_ (ModuleCat.{w} R)) ≫ (ρ_ B).hom, fun X => ?_, fun f hf => ?_⟩
+      · apply ModuleCat.hom_ext
+        apply LinearMap.ext
+        intro x
+        exact hφ X x
+      · apply ModuleCat.hom_ext
+        apply LinearMap.ext_ring
+        have h : (φ.app (𝟙_ (ModuleCat.{w} R))).hom (1 : R) = f.hom (1 : R) ⊗ₜ[R] (1 : R) :=
+          LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (hf (𝟙_ (ModuleCat.{w} R)))) (1 : R)
+        change f.hom (1 : R) = (ρ_ B).hom.hom ((φ.app (𝟙_ (ModuleCat.{w} R))).hom (1 : R))
+        rw [h]
+        exact (one_smul R (f.hom (1 : R))).symm }
 
 /-! ## §2 Observable Quotient `C ↠ C_τ ↪ E`, Symmetric-Braided No-Go, & Clean `QUModel R` -/
 
@@ -595,6 +631,7 @@ abbrev toStageT0Base : QOU.PreTranscription.T0RingFree.RingFreeQuantumUniverse.{
   aetherCoaction := M.base.aetherCoaction
   coaction_coassoc := M.base.coaction_coassoc
   coaction_counit := M.base.coaction_counit
+  coaction_universal := M.base.coaction_universal
 
 /-- Extracts the Stage `T2` pre-fibre `R`-linear braided target category `D_R` of `M : QUModel R`. -/
 abbrev toBraidedPreFibreCategory :
@@ -671,7 +708,7 @@ def id {R : Type w} [CommRing R] (M : QUModel.{u, v, u', v', w} R) :
 end QUModelSpecialization
 
 /-- **Reverse adapter (`toQUModelFromLegacy`):** any legacy `QU : QOU.QuantumUniverse R` equipped
-with left and right Haar invariance on `QU.frobHopf` and a frame coaction `coact` lifts directly to
+with left and right Haar invariance on `QU.frobHopf` and a universal frame coaction `coact` lifts directly to
 `QUModel R` (`D := QU.C`, `transcribe := 𝟭 QU.C`). -/
 def toQUModelFromLegacy {R : Type w} [CommRing R]
     (QU : QOU.QuantumUniverse.{u, v, w} R)
@@ -695,7 +732,11 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
         coact.app X ≫ (QU.frobHopf.comul ▷ X) ≫ (α_ QU.frobHopf.obj QU.frobHopf.obj X).hom)
     (hCounit :
       letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
-      ∀ X : QU.C, coact.app X ≫ (QU.frobHopf.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X) :
+      ∀ X : QU.C, coact.app X ≫ (QU.frobHopf.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X)
+    (hUniversal :
+      letI := QU.catInst; letI := QU.monInst; letI := QU.braidedInst
+      ∀ (B : QU.C) (φ : (𝟭 QU.C) ⟶ MonoidalCategory.tensorLeft B),
+        ∃! f : QU.frobHopf.obj ⟶ B, ∀ X : QU.C, φ.app X = coact.app X ≫ (f ▷ X)) :
     QUModel.{u, v, u, v, w} R :=
   letI := QU.catInst
   letI := QU.monInst
@@ -734,7 +775,8 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
         hopfHaar := hh
         aetherCoaction := coact
         coaction_coassoc := hCoassoc
-        coaction_counit := hCounit }
+        coaction_counit := hCounit
+        coaction_universal := hUniversal }
     D := QU.C
     transcribe := 𝟭 QU.C
     fibre := QU.fibreFunctor
