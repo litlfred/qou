@@ -1208,6 +1208,13 @@ The reason is that one crossing on five labels restricts to the standard crossin
 - The cable crossing also has a part that leaves quark × quark, where the two quarks trade a colour strand for an isospin strand. It is dropped.
 - Fermi's rule is used in its weaker form (one common number, not exactly -1).
 
+**The mixing angle points the same way.** The thread on the W and Z mixing angle gets sin²θ = 3/8 for every q from one premise: swapping two colour strands and swapping two isospin strands give the same factor (`weak-angle-2026-12-27/area-premise.md`). Its exponents of q for a double crossing, with r the ratio of the squared couplings, are 1 + r and r - 3 for a symmetric and an antisymmetric isospin pair, and 4/3 + 4r/9 and 4r/9 - 8/3 for a colour pair. Checked by hand:
+
+- *Same direction:* both kinds of pair give 5r = 3, so r = 3/5 and sin²θ = 3/8.
+- *Isospin reversed:* its two exponents become ρ - 1 and ρ + 3, and colour has 4/3 + 4ρ/9 and 4ρ/9 - 8/3, where ρ is r or -r. The symmetric pairs ask for ρ = 21/5 and the antisymmetric ones for ρ = -51/5. No r satisfies both, and neither gives 3/8.
+
+So **the premise for 3/8 needs isospin to cross with colour.** Its set-up already assumes this, by using the same q for both. It concerns single strands, but the cable result above carries the direction over to whole quarks. The 3/8 premise and "spin crosses with colour" therefore clash if (a) nuclear isospin is the isospin of the five strands and (b) Fermi's rule of §5.17 holds. Giving up (a) or (b) removes the clash.
+
 **The frame and spin.** `spin-not-from-so3-frame` shows that spin one half does not come from the colour sheets, and `eightfold-open-problems` lists the spin factor as not derived. `nucleon-q-tensor-element` gives spin and isospin the same coproduct as separate factors and says nothing about their crossings with colour. No block was found that ties the direction of the spin crossing to colour. *The search covered the blocks on spin, frame, twist and the five strands; it was not a full reading of the paper.*
 
 **Status.** One route decides, and it picks isospin, conditionally on the points above. No route found picks spin. The choice stays open, as ruled, and both cases are carried. If the five-strand route is accepted, the strand-order sum as it stands cannot be what binds the deuteron and not two neutrons.
