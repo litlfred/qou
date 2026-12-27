@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T15:15:00Z
 parent: qou-5vkl
 ---
 
@@ -450,3 +450,6 @@ Second detector, by PR state: for the 86 open non-epic children of qou-5vkl, eve
 - Looks done, owner should close: qou-zjfs (both remaining wording sites, integration-watcher.md:209 and qou-work-plan.md:269, now say top-level source_hashes can lag; PR 18484 merged 12-23).
 - Partly done, bean names what is left (keep open): qou-9aor (valuation gaps, N=5,6), qou-9x7m (claim released, open items listed), qou-po7i (1674 baseline), qou-prop3b, qou-rlqb (red ratchets), qou-szd6, qou-tits (Shoji thm stays cited), qsb4 (five blocks), qou-26f2, qou-3saf, qou-dr25, qou-nrsf, qou-qrs1, qou-t2ax (updated today, active threads).
 Same result as before: the PR-state signal is a "worth opening" list; 1 of 15 genuinely closeable. Not closing others' beans from here.
+
+## 2026-12-27 15:15Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5", session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
