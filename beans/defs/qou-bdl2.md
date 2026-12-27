@@ -1,0 +1,20 @@
+---
+title: "Bergman's Diamond Lemma (Theorem 1.2) in the source's generality: partial orders, all four conditions"
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-27T20:10:00Z
+updated_at: 2026-12-27T20:10:00Z
+---
+
+Cited as Bergman 1978, Theorem 1.2 at about 50 sites. Claimed by the thread "Prove cited quantum-group results in Lean" (R5-N1).
+
+What main has: `UGB.GrobnerShirshov.Diamond.diamond_lemma`, for a total admissible order, with (a), (a') and "implies (b)". The source allows any semigroup partial order with the descending chain condition, and states the equivalence of (a) ambiguities resolve, (a') they resolve relative to the order, (b) every element is reduction-unique, (c) irreducible elements represent the quotient ring.
+
+## Done when
+- [ ] Lean theorem in the source's form over any commutative ring, axioms clean.
+- [ ] Library entry and tag; audit says proved.
+- [ ] Owner card, PR.
