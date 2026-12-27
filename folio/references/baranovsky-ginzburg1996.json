@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baranovsky-ginzburg1996",
+  "type": "article-journal",
+  "title": "Conjugacy classes in loop groups and G-bundles on elliptic curves",
+  "author": [
+    {
+      "family": "Baranovsky",
+      "given": "Vladimir"
+    },
+    {
+      "family": "Ginzburg",
+      "given": "Victor"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "volume": "1996",
+  "issue": "15",
+  "page": "733-751",
+  "note": "arXiv:alg-geom/9607008",
+  "URL": "https://arxiv.org/abs/alg-geom/9607008"
+}
