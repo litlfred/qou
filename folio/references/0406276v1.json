@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "0406276v1",
+  "type": "article",
+  "title": "The Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
+  "author": [
+    {
+      "family": "DeTurck",
+      "given": "Dennis"
+    },
+    {
+      "family": "Gluck",
+      "given": "Herman"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "number": "arXiv:math/0406276",
+  "URL": "https://arxiv.org/abs/math/0406276",
+  "note": "Checked against the arXiv API (arXiv:math/0406276) on 2026-12-27: title, authors and year. Ingested in library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "askey1978",
+  "type": "article-journal",
+  "title": "The q-Gamma and q-Beta Functions",
+  "author": [
+    {
+      "family": "Askey",
+      "given": "Richard"
+    }
+  ],
+  "container-title": "Applicable Analysis",
+  "volume": "8",
+  "issue": "2",
+  "page": "125-141",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1080/00036817808839221",
+  "note": "Checked against Crossref (doi:10.1080/00036817808839221) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

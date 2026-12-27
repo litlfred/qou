@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "adhikari2021",
+  "type": "article-journal",
+  "title": "Accurate Determination of the Neutron Skin Thickness of 208Pb through Parity-Violation in Electron Scattering",
+  "author": [
+    {
+      "family": "Adhikari",
+      "given": "D."
+    },
+    {
+      "family": "Albataineh",
+      "given": "H."
+    },
+    {
+      "family": "Androic",
+      "given": "D."
+    },
+    {
+      "family": "Aniol",
+      "given": "K."
+    },
+    {
+      "family": "Armstrong",
+      "given": "D. S."
+    },
+    {
+      "family": "Averett",
+      "given": "T."
+    },
+    {
+      "family": "Ayerbe Gayoso",
+      "given": "C."
+    },
+    {
+      "family": "Barcus",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "126",
+  "issue": "17",
+  "page": "172502",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.126.172502",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.126.172502) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 101 authors are listed."
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ajimura2001",
+  "type": "article-journal",
+  "title": "Observation of Spin-Orbit Splitting in Λ Single-Particle States",
+  "author": [
+    {
+      "family": "Ajimura",
+      "given": "S."
+    },
+    {
+      "family": "Hayakawa",
+      "given": "H."
+    },
+    {
+      "family": "Kishimoto",
+      "given": "T."
+    },
+    {
+      "family": "Kohri",
+      "given": "H."
+    },
+    {
+      "family": "Matsuoka",
+      "given": "K."
+    },
+    {
+      "family": "Minami",
+      "given": "S."
+    },
+    {
+      "family": "Mori",
+      "given": "T."
+    },
+    {
+      "family": "Morikubo",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "86",
+  "issue": "19",
+  "page": "4255-4258",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.86.4255",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.86.4255) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 35 authors are listed."
+}

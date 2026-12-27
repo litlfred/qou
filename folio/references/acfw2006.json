@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "acfw2006",
+  "type": "article-journal",
+  "title": "Electroweak two-loop corrections to the effective weak mixing angle",
+  "author": [
+    {
+      "family": "Awramik",
+      "given": "Małgorzata"
+    },
+    {
+      "family": "Czakon",
+      "given": "Michał"
+    },
+    {
+      "family": "Freitas",
+      "given": "Ayres"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2006",
+  "issue": "11",
+  "page": "048-048",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1088/1126-6708/2006/11/048",
+  "note": "Checked against Crossref (doi:10.1088/1126-6708/2006/11/048) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Crossref lists three authors (Awramik, Czakon, Freitas); the Lean comment adds Weiglein."
+}

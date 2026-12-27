@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "apostol1976",
+  "type": "book",
+  "title": "Modular Functions and Dirichlet Series in Number Theory",
+  "author": [
+    {
+      "family": "Apostol",
+      "given": "Tom M."
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4684-9910-0",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4684-9910-0) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

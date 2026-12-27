@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abdurashitov2009",
+  "type": "article-journal",
+  "title": "Measurement of the solar neutrino capture rate with gallium metal. III. Results for the 2002–2007 data-taking period",
+  "author": [
+    {
+      "family": "Abdurashitov",
+      "given": "J. N."
+    },
+    {
+      "family": "Gavrin",
+      "given": "V. N."
+    },
+    {
+      "family": "Gorbachev",
+      "given": "V. V."
+    },
+    {
+      "family": "Gurkina",
+      "given": "P. P."
+    },
+    {
+      "family": "Ibragimova",
+      "given": "T. V."
+    },
+    {
+      "family": "Kalikhov",
+      "given": "A. V."
+    },
+    {
+      "family": "Khairnasov",
+      "given": "N. G."
+    },
+    {
+      "family": "Knodel",
+      "given": "T. V."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "80",
+  "issue": "1",
+  "page": "015807",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.80.015807",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.80.015807) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 19 authors are listed."
+}

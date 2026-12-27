@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ahn2013",
+  "type": "article-journal",
+  "title": "Double-Λ hypernuclei observed in a hybrid emulsion experiment",
+  "author": [
+    {
+      "family": "Ahn",
+      "given": "J. K."
+    },
+    {
+      "family": "Akikawa",
+      "given": "H."
+    },
+    {
+      "family": "Aoki",
+      "given": "S."
+    },
+    {
+      "family": "Arai",
+      "given": "K."
+    },
+    {
+      "family": "Bahk",
+      "given": "S. Y."
+    },
+    {
+      "family": "Baik",
+      "given": "K. M."
+    },
+    {
+      "family": "Bassalleck",
+      "given": "B."
+    },
+    {
+      "family": "Chung",
+      "given": "J. H."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "88",
+  "issue": "1",
+  "page": "014003",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.88.014003",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.88.014003) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 78 authors are listed."
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abbott2017-gw170817",
+  "type": "article-journal",
+  "title": "Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A",
+  "author": [
+    {
+      "family": "Abbott",
+      "given": "B. P."
+    },
+    {
+      "family": "Abbott",
+      "given": "R."
+    },
+    {
+      "family": "Abbott",
+      "given": "T. D."
+    },
+    {
+      "family": "Acernese",
+      "given": "F."
+    },
+    {
+      "family": "Ackley",
+      "given": "K."
+    },
+    {
+      "family": "Adams",
+      "given": "C."
+    },
+    {
+      "family": "Adams",
+      "given": "T."
+    },
+    {
+      "family": "Addesso",
+      "given": "P."
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "volume": "848",
+  "issue": "2",
+  "page": "L13",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.3847/2041-8213/aa920c",
+  "note": "Checked against Crossref (doi:10.3847/2041-8213/aa920c) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 1152 authors are listed."
+}

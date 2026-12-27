@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "adrich2005",
+  "type": "article-journal",
+  "title": "Evidence for Pygmy and Giant Dipole Resonances in 130Sn and 132Sn",
+  "author": [
+    {
+      "family": "Adrich",
+      "given": "P."
+    },
+    {
+      "family": "Klimkiewicz",
+      "given": "A."
+    },
+    {
+      "family": "Fallot",
+      "given": "M."
+    },
+    {
+      "family": "Boretzky",
+      "given": "K."
+    },
+    {
+      "family": "Aumann",
+      "given": "T."
+    },
+    {
+      "family": "Cortina-Gil",
+      "given": "D."
+    },
+    {
+      "family": "Pramanik",
+      "given": "U. Datta"
+    },
+    {
+      "family": "Elze",
+      "given": "Th. W."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "95",
+  "issue": "13",
+  "page": "132501",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.95.132501",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.95.132501) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 21 authors are listed."
+}
