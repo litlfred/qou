@@ -2527,6 +2527,9 @@
   "QOU/MassTheory/PsdDetOneTrace.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/PureBraidFlavourFirstOrder.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/QHolonomicClosure.lean": {
    "stage": 3
   },
@@ -3834,6 +3837,9 @@
   },
   "QOU/Nuclear/WeakCurrentInsertedTrace.lean": {
    "stage": 4
+  },
+  "QOU/Nuclear/WeakVertexElectronTraces.lean": {
+   "stage": 3
   },
   "QOU/Nuclear/WeakVertexTwoTerm.lean": {
    "stage": 4
