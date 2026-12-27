@@ -169,6 +169,8 @@ def dashboard_rows(repo: str, prs: list[dict], live: list[dict], with_checks: bo
             "head": p["head"]["sha"],
             "branch": p["head"]["ref"],
             "updatedAt": p.get("updated_at", ""),
+            "createdAt": p.get("created_at", ""),
+            "author": (p.get("user") or {}).get("login", ""),
             "thread": thread_of(p.get("body") or ""),
         }
         n = by_pr.get(p["number"])
@@ -242,6 +244,9 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
 h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
 .tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
 .tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-color:#d33}} .tile.merge{{border-color:#2a8}} .tile.ready{{border-color:#d90}}
+#filters summary{{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}}
+.controls{{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0}} .controls label{{display:flex;flex-direction:column;font-size:.8rem;color:inherit}}
+.controls select,.controls input{{font:inherit;min-height:44px;padding:0 .4rem;border:1px solid #999;border-radius:6px;background:none;color:inherit;max-width:14rem}}
 .chips button{{font:inherit;border:1px solid #999;border-radius:1rem;padding:.25rem .8rem;margin:.2rem .3rem .2rem 0;background:none;color:inherit;min-height:44px}}
 .chips button[aria-pressed=true]{{background:#1a1a1a;color:#fff}}
 table{{border-collapse:collapse;width:100%;font-size:.9rem}} th{{text-align:left;border-bottom:2px solid #333;padding:.4rem}}
@@ -262,10 +267,8 @@ td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wr
 Stage, labels and titles refresh from GitHub when the page opens; check badges are from the snapshot.
 A preview is built when its pull request has the <code>preview</code> label.</p>
 <div class="tiles">{tiles}</div>
-<div class="chips" role="group" aria-label="Filter">
-<button data-f="all" aria-pressed="true">All</button><button data-f="owner">Needs me</button>
-<button data-f="preview">Has preview</button><button data-f="fail">Checks failing</button>
-<button data-f="nothread">No thread</button><button data-f="old">Older than 24 h</button></div>
+<details id="filters" open><summary>Filters and sort <span id="nactive"></span></summary><div id="controls" class="controls"></div></details>
+<p class="sub" id="shown"></p>
 <table><thead><tr><th style="width:42%">Pull request</th><th>Thread</th><th>Checks</th><th>Preview</th><th>Updated (UTC)</th></tr></thead>
 {"".join(body)}
 </table>
