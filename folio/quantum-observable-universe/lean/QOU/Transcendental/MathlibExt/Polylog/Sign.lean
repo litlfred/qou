@@ -29,13 +29,13 @@ namespace Polylog
 open Complex
 
 /-- **Sign of the single-valued polylogarithm.** In weight `m ≥ 2` the function `D_m` is positive
-on the upper half plane and vanishes exactly on the real line. In weight `m ≥ 3` the function
+on the upper half plane, negative on the lower one, and vanishes exactly on the real line. In weight `m ≥ 3` the function
 `θ ↦ Re Li_m(e^{iθ})` on `[0, π]` is positive before one angle `θ₀ ∈ [arccos (1/4), π/2)`, zero
 there, and negative after it; in particular it is positive at the primitive sixth root of unity
 and at `e^{2πi/5}`, and negative at `e^{4πi/5}` and at `i`. -/
 theorem polylog_sign {m : ℕ} :
     (2 ≤ m → ∀ z : ℂ, (0 < z.im → 0 < blochRamakrishnan m z) ∧
-      (blochRamakrishnan m z ≠ 0 ↔ z.im ≠ 0)) ∧
+      (z.im < 0 → blochRamakrishnan m z < 0) ∧ (blochRamakrishnan m z ≠ 0 ↔ z.im ≠ 0)) ∧
     (3 ≤ m →
       (∃ θ ∈ Set.Ico (Real.arccos (1 / 4)) (Real.pi / 2), ∀ t ∈ Set.Icc 0 Real.pi,
         ((0 < (polylog m (exp (t * I))).re ↔ t < θ) ∧
@@ -50,8 +50,11 @@ theorem polylog_sign {m : ℕ} :
     linear_combination h / 8
   have h2 : (2 : ℝ) < Real.sqrt 5 := Real.lt_sqrt_of_sq_lt (by norm_num)
   have h3 : Real.sqrt 5 < 3 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  refine ⟨fun hm z => ⟨blochRamakrishnan_pos hm, blochRamakrishnan_ne_zero_iff hm z⟩,
+  refine ⟨fun hm z => ⟨blochRamakrishnan_pos hm, fun h => ?_, blochRamakrishnan_ne_zero_iff hm z⟩,
     fun hm => ⟨exists_re_polylog_circle_zero hm, ?_, ?_, ?_, re_polylog_I_neg hm⟩⟩
+  · have := blochRamakrishnan_pos hm (z := starRingEnd ℂ z) (by simpa using h)
+    rw [blochRamakrishnan_conj] at this
+    linarith
   · refine re_polylog_pos_of_quarter_lt hm (norm_exp_ofReal_mul_I _).le ?_
     rw [exp_ofReal_mul_I_re, Real.cos_pi_div_three]; norm_num
   · refine re_polylog_pos_of_quarter_lt hm (norm_exp_ofReal_mul_I _).le ?_

@@ -12,7 +12,7 @@
   ],
   "label": "prf:single-valued-polylog-sign",
   "kind": "proof",
-  "title": "Proof that the single-valued polylogarithm of even weight vanishes only on the real line",
+  "title": "Proof of where the single-valued polylogarithm vanishes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-single-valued-polylog-sign"
   ],

@@ -48,10 +48,10 @@ export default chapter({
           label: "sec:surreal-b1-theorem-rows",
           blocks: [
             "intro-surreal-b1-theorem-rows",
-            "single-valued-polylog-sign",
-            "single-valued-polylog-sign-proof",
             "b1-soft-sharpness-theorem",
             "b1-soft-sharpness-theorem-proof",
+            "single-valued-polylog-sign",
+            "single-valued-polylog-sign-proof",
             "b1-figure-8-row-theorem",
             "b1-figure-8-row-theorem-proof",
             "b1-figure-8-row-depth-reading",
