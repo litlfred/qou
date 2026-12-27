@@ -669,6 +669,31 @@ In units of the crossing cost ε on the face-centred lattice (`varying_q_pull.py
 
 **Missing:** the energy that a change of q costs. With it, the strength would follow.
 
+### 5.27 What could set the cost of a changing q, and what the frame coaction says
+
+**What the frame coaction gives** (draft PR 20784, `prop:varying-parameter-reading`). A reading that no change of frame alters sees a varying q only through its average. So a non-constant q inside a nucleus is not directly observable. The variation still shows at first order in a product with a second varying quantity, such as the density of nucleons. The pull of §5.26 is of that second kind, so the frame coaction allows it. **But it gives no energy for a change of q,** and no length.
+
+**Three candidate rules:**
+
+| Rule | What it adds | What it leads to |
+|---|---|---|
+| q is constant inside a nucleus | nothing | no pull from q. The nuclear pull must come from elsewhere |
+| the cost is a new constant s | one free number | the pull of §5.26. Nuclei are stable only if s is large, above about 3500 at q = 1.1 |
+| the cost comes from the twisted Dirac operator | nothing | a derived s, but far too small by the estimate below |
+
+**Estimate for the third rule.** `dirac-square-varying-parameter` gives the square of the Dirac operator when q varies. It is an operator and not yet a cost. A cost appears when the strand fields are summed out. As a stand-in we took one strand field with the paper's shunt m² = q + 1/q - 2 on the face-centred lattice and continuous time (`induced_stiffness.py`). It gives **s of about 0.0005 for each field,** nearly the same for q from 1.1 to 1.5. The bound needs 3500, 500 and 44 at q = 1.1, 1.2 and 1.5. So the cost is too small by a factor of 10⁵ or more, and the pull would make nuclei collapse. The true operator has more terms and may change the number and even the sign, but it is unlikely to make up such a factor.
+
+### 5.28 A small difference on top of a common pull
+
+Every candidate for the main pull so far treats the deuteron and two neutrons alike: the active pair, the quantum pressure and a varying q. The exchange of strands does not (§5.17). So a common pull v₀ could bind both almost equally and the strand exchange could decide which of them is bound.
+
+- With the N64 motion relation and M = 3m, the exchange pulls at q = 1.1 are 0.21 K and 0.15 K (from the table of §5.17). The difference is 0.05 K. The order of the two depends on whether spin or isospin crosses with colour.
+- A pair binds at 7.80 K on the face-centred lattice. So v₀ would have to lie in a window only 0.05 K wide, less than one percent of its size.
+
+**So this route needs a coincidence, and nothing derived so far supplies it.** The two numbers are rough, because steps are not rare at M = 3m (§5.22).
+
+**Still missing:** a pull that differs between the deuteron and two neutrons by an amount comparable to the pull itself.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
