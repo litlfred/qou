@@ -8275,6 +8275,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ChernSimonsFormula
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.ExistsClosed
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.ExpEval
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.FilledCusp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns.ExistsSigns
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns.SignEq
@@ -8319,7 +8320,16 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.ExistsOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.SumValue
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeRogers
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinTwoApply
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ExistsExtendedClass
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ExistsIntegralSolution
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.IntegralSolution
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ReComplexVolume
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumEdgeLogForm
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumFlagsForm
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronClass
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronValue
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
@@ -8520,6 +8530,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
+import QOU.Core.AngledGluingAlternating
+import QOU.Core.AngledGluingDual
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.ColumnForm
@@ -13968,6 +13980,7 @@ import QOU.Transcendental.QCalculus.DilogPartBFaddeevScaling
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.AltSumLogs
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.AltSumLogsBase
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.DefectLiftOfLogs
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.ExistsCover
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.ExistsLogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.IsLiftOfExp
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.JoinedGood
@@ -13983,6 +13996,8 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogQuad
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogReflect
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogShift
+import QOU.Transcendental.QCalculus.ExtendedBloch.DefectOfMem
+import QOU.Transcendental.QCalculus.ExtendedBloch.ExtendedDehn
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.NormFibreQParam

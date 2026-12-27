@@ -32,6 +32,8 @@ export default chapter({
             "suslin-bloch-group-theorem-proof",
             "borel-regulator-bloch-wigner",
             "borel-regulator-bloch-wigner-proof",
+            "complex-volume-rogers",
+            "complex-volume-rogers-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
