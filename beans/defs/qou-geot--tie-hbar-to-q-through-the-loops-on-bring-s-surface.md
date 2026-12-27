@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:40:00Z
+updated_at: 2026-12-27T05:20:00Z
 parent: qou-geoc
 ---
 
@@ -46,3 +46,13 @@ litlfred chose to **study** the premise that a particle is a marked point on Bri
 - It differs from the premise that particles are sources of quantum pressure, which allows real q. litlfred has a card to choose between them.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/particle-premise.md`.
+
+## The quantum-pressure picture, 2026-12-27
+
+litlfred chose the quantum-pressure picture over the marked point (reported by the thread "Tie ħ to q through Bring's loops").
+
+- **Failed:** a step that joins symmetric points of Bring's tiling. For every whole weight N ≥ 1 it needs q + 1/q ≥ √2·φ ≈ 2.288, and the paper has 2.011. The shortest such distance has cosh = φ/√2; the pentagon edge has cosh = φ.
+- **Failed:** a fall of 1/q per edge on the {5,4} tiling. With the forced shunt it holds at a vertex if and only if the side neighbours average the vertex value (Lean, any commutative ring). On the lift the field falls faster (computed).
+- **Open:** the step as a scaling of Bring's cone by q, as in N64. The fall is then exactly q^(−N), N64's unit Reeb weight gives N = 1, and no length is needed. It needs N64's Reeb circle to be the fibre circle of Bring's cone, for which no proof has been found.
+
+Source: `/mnt/project-files/hbar-q-loops-2026-12-27/pressure-network.md`, with `PressureStep.lean` there.
