@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/information-theory/toffoli-circuits-reversible-functions",
+    "path": "folio/quantum-observable-universe/information-theory/toffoli-circuits-reversible-functions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e17b9e7741f",
+          "ts": "2a1bdb68bf7c",
+          "lean": "03a8f59dae5d",
+          "lean_statement": "4894d25ffe47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "008eaf76b74e900b6bcfd71e7d46cbe933f47677",
+        "evidence": "Compared with the Lean: item 1 = circuits_eq_top (card <= 3) and circuits_eq_alternating (4 <= card); item 2 = extend_mem; item 3 = reversible_toffoli (Toffoli subgroup: exactly two controls, two wires at 1, arbitrary b); item 4 = function_toffoli. Wires are any finite type; gate acts by the controlled flip of gate_apply. All sorry-free."
+      }
+    ]
+  }
+}
