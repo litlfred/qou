@@ -855,3 +855,5 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
   - shell: holding until it asks
 
 - 2026-12-27, lane R5-N1: PR 20911 (Masbaum 3.2) opened and handed over; Sauloy 4.1 proved, card posted; Murakami-Yokota limit corrected, checks running.
+
+2026-12-27 (cited results): PR 20951 (Murakami-Yokota) merged as 85292dd065; PRs 20975 (Dimofte-Garoufalidis 1.10) and 20976 (Sauloy 4.1) opened; Shi 1.1 and 1.2 proved, card posted.

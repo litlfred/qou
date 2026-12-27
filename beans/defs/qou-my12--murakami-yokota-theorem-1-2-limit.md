@@ -1,7 +1,7 @@
 ---
 # qou-my12
 title: 'Cited result in Lean: Murakami 1102.3530, Theorem 1.2 (Murakami-Yokota limit for the figure-eight knot near u = 0)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-27T18:35:00Z
@@ -23,3 +23,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1102.3530
 2026-12-27: all 16 ratchets, KG check and paper preflight pass on base bc5eac3444 (head f6a747cab9); decision card posted. Open in the theorem: complex u with non-zero real part. The exponent on the contour is then complex, so it needs the steepest descent path instead of the real growth function used for Theorem 1.4.
 
 2026-12-27: owner card tap 18:40:33Z, "Open it, merge when checks pass" (DR-3398). PR 20951 opened, handed to the merge steward. Close on merge, with the open part (u with non-zero real and imaginary part) moved to its own bean.
+
+2026-12-27: PR 20951 merged into main 19:11Z as 85292dd065. The open part (complex u with non-zero real part) is bean qou-my13.

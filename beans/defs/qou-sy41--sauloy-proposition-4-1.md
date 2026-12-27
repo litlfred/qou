@@ -17,3 +17,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-math-0409
 2026-12-27: Proved: sauloy_proposition_4_1 (standard axioms). Installing on branch claude/cited-results-sauloy-4-1 (local) and running the checks; then a decision card.
 
 2026-12-27: proved (`sauloy_proposition_4_1`); 16 ratchets, KG check and paper preflight pass on base c619f61f64, head 2dc408444a. Patch in the project files under cited-results/sauloy-4-1; decision card posted.
+
+2026-12-27: owner card tap 19:32:53Z, "Open it, merge when checks pass" (DR-3400). PR 20976 opened, head 59eb9b2651, handed to the merge steward. Close on merge.

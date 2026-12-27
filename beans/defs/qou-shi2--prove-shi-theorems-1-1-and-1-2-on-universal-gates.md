@@ -22,3 +22,5 @@ On main: `toffoli_hadamard_universality` (PR 17454) proves the Hadamard case, wi
 ## Done when
 
 Lean theorems state both results for every real gate the source allows, on every number of qubits, with ancilla states; the library holds a referenced entry for both papers; the theorem numbers are right.
+
+2026-12-27: Theorems 1.1 and 1.2 of Shi proved (shi_theorem_1_1, shi_theorem_1_2; axioms propext, Classical.choice, Quot.sound; 34 modules). Library entries arxiv-quant-ph-0205115v2 and arxiv-quant-ph-0301040v1 added; Aharonov Theorem 2 linked to toffoli_hadamard_universality. Theorem numbers and one credit corrected in the block prop:toffoli-hadamard-universality. Local branch claude/cited-results-shi-universal, patch in the project files (cited-results/shi-universal). Waits for the owner's card.
