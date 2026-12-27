@@ -1,12 +1,11 @@
 ---
 # qou-mfv6
-$schema: bean/1.0.0
-title: 'Derive or refute conj:quantum-dilogarithm-binding-energy (E_bind = Phi_q / hbar_q^2)'
-status: todo
+title: Derive or refute conj:quantum-dilogarithm-binding-energy (E_bind = Phi_q / hbar_q^2)
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:05Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-27T07:30:18Z
 parent: b9cj
 ---
 
@@ -18,3 +17,8 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+
+
+## 2026-12-27 07:31Z claimed
+Claimed by 'Derive shell closures and magic numbers': derive or refute E_bind = Φ_q/ħ_q², as for qou-asae.
