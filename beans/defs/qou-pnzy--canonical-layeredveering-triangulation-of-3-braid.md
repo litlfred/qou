@@ -7,7 +7,7 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-12-27T14:00:14Z
+updated_at: 2026-12-27T14:00:55Z
 parent: qou-tpzf
 ---
 
@@ -26,3 +26,8 @@ Claimed by 'Prove volume additivity over blocks'.
 
 ## 2026-12-27 14:00Z proved for every cyclic word with both letters R and L
 This includes the three lepton words. litlfred/qou#20765 is in the merge queue; close this bean when it merges. Still cited, not proved: that the glued space is the four-punctured-sphere bundle, that is, the complement of the closed 3-braid together with its axis.
+
+
+
+## 2026-12-27 14:01Z
+'Prove volume additivity over blocks' takes the bundle step: the layered gluing is the bundle with fibre the four-punctured sphere (litlfred/qou#20766). The link with its axis comes after that.
