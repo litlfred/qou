@@ -712,6 +712,20 @@
         },
         "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
         "evidence": "Only the citation sentence on the ordinary Toffoli gate changed; it links the proved proposition toffoli-circuits-reversible-functions (reversible_toffoli, two constant wires). The rest as before: qGameOfLife_reversible_and_well_defined."
+      },
+      {
+        "field_hash": {
+          "md": "9d76dd82b167",
+          "ts": "81c50964fac6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Invertibility and the zero set of P76 as before (qGameOfLife_reversible_and_well_defined). The sentence that the braid reduces to the Toffoli gate at q = 1 is replaced by the exchange of two strands (braid_at_one, sigma_at_one); conservation of the number of cells in state 1 is Braided.conserves."
       }
     ]
   }

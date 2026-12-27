@@ -828,7 +828,6 @@ export default chapter({
         "mn-classical-parity-blind-table-data",
         "q-character-closes-parity-gap",
         "atomic-mass-gb-nf-interpretation",
-        "geometric-invariant-piecewise",
         "frobenius-limits-substrate-cost",
         "content-scaling-dictionary",
         "frobenius-codim-universal-interpretation",

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions",
     "papers/quantum-observable-universe/blocks/rem-toffoli-q-and",
     "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part",
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light"
   ],
   "cites": [
@@ -33,7 +34,6 @@
     "cellular-automaton",
     "reversible-computation",
     "quantum-circuit",
-    "q-AND",
     "conway",
     "hadamard",
     "planck-time"
