@@ -38,6 +38,8 @@ export default chapter({
         "mass-identity-unique",
         "mass-identity-unique-proof",
         "mass-identity-C",
+        "braid-trace-never-zero",
+        "braid-trace-never-zero-proof",
         "trace-energy-rule",
         "trace-energy-rule-proof",
       ],
