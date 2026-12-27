@@ -156,20 +156,24 @@ theorem kaonZero_not_own : ¬ Own kaonZero := by unfold Own; decide
 /-- **The state of a meson** (`prop:meson-pair-state`). -/
 theorem meson_pair_state (q qi : R) (hq : q * qi = 1) :
     ((state pionPlus : Fin 3 → Fin 3 → V2 R) = state kaonPlus ∧
+        (∀ a b, (state pionPlus a b : V2 R) = (colourCup a b : R) • pair 0 0) ∧
         pionPlus.antiquark.generation ≠ kaonPlus.antiquark.generation) ∧
       ((∀ f : V2 R, cross q qi f = q • f → hopf q qi f = q ^ 2 • f) ∧
         hopf q qi (cup q) = qi ^ 2 • cup q ∧
         cross q qi (weakState pionPlus) = q • weakState pionPlus) ∧
-      (q • weakState kaonZero - cross q qi (weakState kaonZero) = -qi • cup q ∧
+      ((weakState kaonZero : V2 R) = pair 1 0 ∧
+        q • weakState kaonZero - cross q qi (weakState kaonZero) = -qi • cup q ∧
         hopf q qi (weakState kaonZero) =
           (q - qi) • pair 0 1 + (1 + (q - qi) ^ 2) • weakState kaonZero ∧
         ((∃ c : R, hopf q qi (weakState kaonZero) = c • weakState kaonZero) → q = qi) ∧
-        ¬ Own kaonZero) := by
-  refine ⟨⟨state_pion_eq_kaon.1, (state_pion_eq_kaon (R := R)).2.2.2.2⟩,
+        kaonZero.quark.generation ≠ kaonZero.antiquark.generation ∧ ¬ Own kaonZero) := by
+  obtain ⟨⟨h1, h2⟩, _, ⟨h3, h4⟩, _⟩ := letters
+  refine ⟨⟨state_pion_eq_kaon.1, fun a b => by simp only [state, weakState, h1, h2],
+      (state_pion_eq_kaon (R := R)).2.2.2.2⟩,
     ⟨hopf_triplet q qi, hopf_singlet q qi hq, ?_⟩,
-    neutral_overlap q qi hq, hopf_neutral q qi, fun ⟨c, h⟩ => neutral_not_eigen q qi c h,
-    kaonZero_not_own⟩
-  obtain ⟨⟨h1, h2⟩, _⟩ := letters
+    by simp only [weakState, h3, h4], neutral_overlap q qi hq, hopf_neutral q qi,
+    fun ⟨c, h⟩ => neutral_not_eigen q qi c h,
+    by decide, kaonZero_not_own⟩
   simp only [weakState, h1, h2]
   exact (triplet_mem q qi hq).1
 
