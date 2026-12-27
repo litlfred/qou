@@ -8,18 +8,8 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-27T03:21:46Z
+updated_at: 2026-12-27T12:48:58Z
 parent: qou-swrm
-targets:
-    - 'prop:markov-trace-hecke-functional'
-    - 'conj:knot-factor-frobenius-pairing'
-    - 'prop:fcc-bragg-reflection'
-    - 'lem:generator-choice'
-    - 'prop:jonquiere-cyclotomic-tate-rationality'
-    - 'prop:y-lambda-recipe-from-partition'
-    - 'prop:quantum-weight-multiplicities'
-    - 'prop:skein-generation'
-    - 'rem:q-deformation-weight-lattice'
 ---
 
 Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.
@@ -841,3 +831,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 - 2026-12-27: McSpirit–Rolen Corollary 1.6, all three clauses proved: `mcSpirit_rolen_corollary_1_6`, commit adca6e12d0 on top of 72f8508943 (local, patches a and bc in /mnt/project-files/cited-results/mcspirit-rolen-1-6). Axioms propext, Classical.choice, Quot.sound. 16 of 16 ratchets clean and paper-preflight pass vs 636d864766, KG-UPDATE PASS, audit rung proved. One decision card for the whole corollary replaces the card for (a); waiting for the owner.
 
 - 2026-12-27: Banica, Proposition 6.1 proved: `banica_proposition_6_1` over an archimedean ordered commutative ring, `CompactQuantumGroup.dim_le_and_amenable_iff_of_fusion` over ℂ with the reduced C*-algebra; `coamenable_of_comm` (commutative implies amenable, by polynomial growth); `coamenable_of_fusion_comm` is Corollary 6.2 with R+(C(G_q)) = R+(C(G)) as hypothesis. Commit 9fb9ec2e88 on ca1b1d8a31 (local; patch in /mnt/project-files/cited-results/banica-6-1). Axioms propext, Classical.choice, Quot.sound; 16 of 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS, audit rung of proposition:6.1 proved. corollary:6.2 stays at rung extracted on purpose: for SU(n), Sp(2n), Spin(n) the isomorphism of fusion rules (Rosso; Levendorskii-Soibelman) is not in Lean. Waiting for the owner's card.
+
+2026-12-27: PR #20376 merged (ring-level Specht form of quantum Schur–Weyl, exists_rep_equiv_cellModule).
