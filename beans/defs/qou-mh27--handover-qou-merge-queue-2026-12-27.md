@@ -9,7 +9,7 @@ tags:
     - merge-queue
     - handover
 created_at: 2026-12-27T02:35:00Z
-updated_at: 2026-12-27T02:35:00Z
+updated_at: 2026-12-27T03:35:00Z
 ---
 
 ## For the new qou merge manager
@@ -28,6 +28,10 @@ The previous merge manager stopped at 02:27Z on the owner's word. It had merged 
 
 - #20084: the last 3 half-power uses, with main merged in (head 20d1bff502).
 - #20351: nucleon colour-k Jones, on the owner's card "Open it" (head 4d1a1b75d4). Its k = 2 kernel check needs about 7 GB and 2.5 minutes.
+- #19567: N71 gauge-embedding premise, with main merged in (head 1db73b65283). Its thread reports the KG check, preflight and the named-choice ratchet pass, on the owner's Dec 25 tap.
+- #19909: W/Z/H torus-link triplet. Checks are green.
+- #20394: N18 Lean and a rewording, on the owner's tap at 03:11Z. It overlaps #20033: keep #20394's N18 wording.
+- #20396: ledger refresh. #20405: an audit note on the Verma exterior cube.
 
 ## Main's gates at 829edb30f2
 
