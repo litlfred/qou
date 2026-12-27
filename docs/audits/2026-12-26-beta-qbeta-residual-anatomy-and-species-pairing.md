@@ -324,3 +324,32 @@ Q median and light binding. Production's light-nucleus binding is therefore bett
 cluster-inertia β, Gaussian shell damping and deformation gain together outperform the derived shell
 energy. What remains missing from V is not tested here (candidates: β₄ and γ, the zero-point and rotational
 energy of a deformed light nucleus, and pairing at deformation).
+
+## Addendum: reading W, β₂ and β₄ selected together, 2026-12-27
+
+Preregistration `PREREGISTRATION_W.md` (pushed before the run, commit 33c0e79bed), with validity amendment A2
+(convergence checked at the selected grid points and their neighbours). Probe
+`beta_light_shell_full_levels_w_probe.py`, witness `beta-light-shell-full-levels-w.witness.json`. Probe
+only; nothing wired. Scope (a).
+
+**Void, and clearly so this time.** V1 passes (6.9·10⁻¹⁴ ħω). V2(A2) is 2.85·10⁻² ħω against 10⁻⁴: the
+selection reaches the corner β₂ ≈ 0.6, β₄ = 0.12, where the oscillator basis at N_max 20–22 is far from
+converged (2.85·10⁻² at (0.60, 0.12), 8.3·10⁻³ at (0.58, 0.12); at |β₄| ≤ 0.06 the largest miss is
+1.2·10⁻³). 26 % of W nuclides select a grid edge, mostly β₄ = ±0.12. So the β₄ minimum is not resolved by
+this basis and grid, and the scores below cannot be read as a result about β₄.
+
+| reading | Q median | Q rms | proton-magic mean \|r\| | O→F mean r | binding median |
+|---|---|---|---|---|---|
+| production | 11.750 % | 1.101 MeV | 1.647 MeV | +5.71 MeV | 0.568 % |
+| V: β₂ by energy minimum | 12.462 % | 1.181 MeV | 1.615 MeV | +1.27 MeV | 0.623 % |
+| W: β₂ and β₄ (void) | 12.462 % | 1.219 MeV | 1.653 MeV | +1.34 MeV | 0.624 % |
+
+Predictions: W1 failed (V2(A2)), W2 held (W fails the pass test), W3 failed (Q median not below V's; equal to
+four digits). Median selected shapes: β₂ 0.34 / β₄ 0.12 at M = 10, 0.42 / 0 at M = 12, 0.52 / −0.03 at
+M = 16, 0.06 / 0 at M = 20.
+
+**Reading.** Indicatively β₄ changes nothing on Q (median identical to V) and slightly worsens rms, and the
+nuclides it moves are those whose minimum runs into the unconverged large-deformation corner. Resolving β₄
+properly needs a larger oscillator basis (N_max ≳ 26) and a wider β₄ grid, a multi-hour build; given that
+β₄ does not move the Q median at all here, I do not recommend it. This closes the derived-deformation line
+at reading V.
