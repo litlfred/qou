@@ -1,9 +1,0 @@
-{
- "$schema": "site-build-qa/v1",
- "findings": [
-  {
-   "check": "coverage",
-   "detail": "en/cat-harness/processes/qou/ (cat-harness declares `processes`; qou has entries)"
-  }
- ]
-}

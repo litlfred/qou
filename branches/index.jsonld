@@ -6,36 +6,20 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-qwng9t/",
+      "@id": "./claude-project-thread-1j1da5/",
       "@type": [
         "prov:Entity",
         "PreviewGraph"
       ],
       "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-qwng9t/_build-record.json"
+        "@id": "./claude-project-thread-1j1da5/_build-record.json"
       },
-      "slug": "claude-project-thread-qwng9t",
-      "branch": "claude/project-thread-qwng9t",
-      "commit": "d1a94b533b81020e88b132b481bc3ef1782066c8",
-      "builtAt": "2026-12-27T16:12:33Z",
-      "pr": 20845,
-      "title": "Strand deletion for signed braid words, and the synergy of alpha emission and beta decay"
-    },
-    {
-      "@id": "./claude-project-thread-elq49c/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-elq49c/_build-record.json"
-      },
-      "slug": "claude-project-thread-elq49c",
-      "branch": "claude/project-thread-elq49c",
-      "commit": "7d416389c76daaf34a4d2e55e82cf1acb3aae082",
-      "builtAt": "2026-12-27T16:11:24Z",
-      "pr": 20835,
-      "title": "Replace five statements with what is proved, retire seven contradicted conjectures"
+      "slug": "claude-project-thread-1j1da5",
+      "branch": "claude/project-thread-1j1da5",
+      "commit": "c9f00aef71bff83dcfbd3e2c01e0d37372317b79",
+      "builtAt": "2026-12-27T16:45:40Z",
+      "pr": 20808,
+      "title": "The nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",
@@ -52,22 +36,6 @@
       "builtAt": "2026-12-27T15:52:41Z",
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
-    },
-    {
-      "@id": "./claude-project-thread-1j1da5/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-1j1da5/_build-record.json"
-      },
-      "slug": "claude-project-thread-1j1da5",
-      "branch": "claude/project-thread-1j1da5",
-      "commit": "f4950e78e38471c78a462fdb84a2abf55e976156",
-      "builtAt": "2026-12-27T15:29:54Z",
-      "pr": 20808,
-      "title": "The nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
