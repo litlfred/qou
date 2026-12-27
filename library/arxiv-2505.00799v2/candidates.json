@@ -71,7 +71,7 @@
     "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean:McSpiritRolenCor16"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Named hypothesis; no Lean proof.",
+   "lean_note": "Named hypothesis for the whole corollary. Clause (a) is proved for Fantini–Rella's notions without the Euler product, for cusp forms vanishing at every cusp: McSpiritRolenModularResurgence/EichlerQMF.lean, mcSpirit_rolen_corollary_1_6_a. Clauses (b) and (c) are not proved.",
    "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {

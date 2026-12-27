@@ -100,6 +100,14 @@ have to be multiplicative. Tunnell's weight-`3/2` form `η(8z) η(16z) θ(2z)` o
 `a(3) a(11) = -4 ≠ 4 = a(33)` (`Tunnell.not_multiplicative`, in `MathlibExt/TunnellCoefficients.lean`), so (a) is false as
 printed under that definition. Owner ruling 2026-12-24: record this, then prove (a) under the
 definition without the Euler product. `ResurgenceTheory.ModularResurgent` stays abstract here.
+The proof is `mcSpirit_rolen_corollary_1_6_a`, in
+`McSpiritRolenModularResurgence/EichlerQMF.lean`, for the concrete notions `IsModularResurgent`
+and `IsMedianSum`, defined in
+`McSpiritRolenModularResurgence/MedianUnique/IsBorelLaplaceSumUnique.lean`.
+
+(g) *Cor. 1.6 (a), the cusp condition.* §2.2 asks a cusp form to vanish at every cusp of `Γ₀(N)`.
+`HalfIntegralCuspForm` asks for it at `i∞` only (no constant term). The proof of (a) uses the
+condition at the other cusps, as the hypothesis `HalfIntegralCuspForm.VanishesAtCusps`.
 
 ## Provenance
 
@@ -111,7 +119,8 @@ change from them is listed above. Added 2026-11-29.
 group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey constants and the geodesic
 parameter are real.
 
-The cited result is the named hypothesis `McSpiritRolenCor16`; no axiom, no `sorry`.
+The cited result is the named hypothesis `McSpiritRolenCor16`; no axiom, no `sorry`. Clause (a)
+is proved for the concrete notions, see (f); clauses (b) and (c) are not proved.
 
 The earlier steps of this file are a chain of modules under `McSpiritRolenModularResurgence/`, one
 archimedean step each (issue #12834).
