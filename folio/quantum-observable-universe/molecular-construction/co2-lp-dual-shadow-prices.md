@@ -1,4 +1,4 @@
-The LP dual of [LP dual selects linear $O{=}C{=}O$ geometry](#conj:co2-lp-dual-binding) has three shadow prices:
+The LP dual in [the CO$_2$ binding conjecture](#conj:co2-lp-dual-binding) has three shadow prices:
 
 - *$y_{\sigma}$: value of each $\sigma$-bond shared pair*
 - *$y_{\pi}$: value of each $\pi$-bond shared pair*
