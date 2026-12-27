@@ -1,17 +1,14 @@
 ---
 # qou-b5h9
-$schema: bean/1.0.0
 title: '8_11 Kashaev volume conjecture: pure KVC question (the triton role was ruled out 2026-09-05)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:13Z
-updated_at: 2026-11-29T10:23:26Z
+updated_at: 2026-12-27T15:46:57Z
 parent: qou-r9ih
-targets:
-    - 'conj:canonical-knot-id-sdp'
 ---
 
 ## ANSWERED 2026-08-25 — partly. See docs/audits/2026-08-25-is-8-11-kvc-attackable.md
@@ -282,3 +279,11 @@ Title restated; old title: 'OPEN: 8_11 (triton knot-ID) KVC is not in Murakami 3
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-27 15:47Z claimed
+Claimed by 'Prove volume additivity over blocks'. Scope:
+- the hyperbolic structure and the volume of the complement of 8₁₁ (the 2-bridge word RLRRLL, folded layers);
+- the exact statement of the volume conjecture, with both sides defined.
+The limit itself is an open research problem and stays recorded as open.
