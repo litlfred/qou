@@ -61,7 +61,7 @@ row, is either open or conditional on $N = 3$.
 multiset content collides on the neutral charmed and strange mesons
 $\bar D^0$ and $K^0$, keeping the antiquark-first orientation maps
 $\bar D^0 = (-4, +2)$ to $(4, 2)$ and $K^0 = (+2, -4)$ to $(2, 4)$ inside
-the 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2) =
+the three-strand clasp $\beta_{\mathrm{clasp}}(n_1, n_2) =
 \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3$ ([the meson
 mass-splitting remark](#rem:meson-mass-splitting)).  Pairing $(n_1, n_2)$
 with the $(V_2, W_3^*)$-framed constituent strand charges

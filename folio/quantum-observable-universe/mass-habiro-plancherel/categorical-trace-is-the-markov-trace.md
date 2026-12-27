@@ -10,7 +10,7 @@ $$
 
 the canonical Markov parameter. The Markov property $\tau_{n}(\beta \sigma_{n-1}) = z\, \tau_{n-1}(\beta)$ for $\beta \in H_{n-1}(q)$ follows by closing the last strand first: the partial quantum trace of $\check R$ over that strand is an endomorphism of $V$ commuting with the action, hence a scalar by Schur's lemma, and the one-generator computation identifies the scalar as $z\,[2]_q$. Hence $\tau_n$ is a Markov trace with parameter $z = q^{3}/(q^{2} + 1)$, and by the uniqueness clause of the [Markov-trace selection proposition](#prop:markov-trace-frobenius-selection) it *is* $\mathrm{tr}_M$, the trace the framework uses \cite{jones1987}.
 
-**The weights, read off.** Decompose $V^{\otimes n} = \bigoplus_{k} V_{n-2k} \otimes S_{(n-k,k)}$ over the two-row partitions, with $S_\lambda$ the irreducible $H_n(q)$-module of partition $\lambda$ (the quantum Schur–Weyl duality of $\mathrm{SU}_q(2)$). The quantum trace of $\rho(\beta)$ on this sum is $\sum_k \dim_q(V_{n-2k})\, \chi_{(n-k,k)}(\beta) = \sum_k [n-2k+1]_q\, \chi_{(n-k,k)}(\beta)$, so
+**The weights, read off.** Decompose $V^{\otimes n} = \bigoplus_{k} V_{n-2k} \otimes S_{(n-k,k)}$ over the two-row partitions, with $S_\lambda$ the irreducible $H_n(q)$-module of partition $\lambda$ (the [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) of $\mathrm{SU}_q(2)$). The quantum trace of $\rho(\beta)$ on this sum is $\sum_k \dim_q(V_{n-2k})\, \chi_{(n-k,k)}(\beta) = \sum_k [n-2k+1]_q\, \chi_{(n-k,k)}(\beta)$, so
 
 $$
   \mathrm{tr}_M \;=\; \sum_{k} \frac{[n - 2k + 1]_q}{[2]_q^{\,n}}\, \chi_{(n-k,k)}, \qquad y_{(n-k,k)} = \frac{[n-2k+1]_q}{[2]_q^{\,n}}, \quad y_\lambda = 0 \text{ for } \ell(\lambda) \geq 3 ,

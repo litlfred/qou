@@ -444,7 +444,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Deformed Exchange Criticality, Wigner Factorials, and Frobenius LP-Dual Extraction",
+      title: "Deformed Exchange Criticality and Frobenius LP-Dual Extraction",
       label: "sec:exchange-criticality-frobenius-lp-duality",
       blocks: [
         "exchange-criticality-frobenius-lp-duality-intro",
@@ -454,8 +454,6 @@ export default chapter({
         "knot-factor-frobenius-pairing",
         "hook-weight-derivation",
         "q-integer-mass-formula",
-        "wigner-coefficient-derivation",
-        "wigner-coefficient-derivation-proof",
         "partition-shadow-prices",
         "partition-shadow-prices-proof",
         "unstable-atom-decay-channel",
@@ -538,9 +536,6 @@ export default chapter({
         "chi-lambda-w0-sign-weighting",
         "chi-lambda-w0-sign-weighting-proof",
         "chi-lambda-w0-sign-weighting-comparison",
-        "atom-word-mass-derivation",
-        "atom-word-mass-derivation-table1-data",
-        "kashaev-density-equals-sdp-multiplicity",
       ],
     }),
     section({
@@ -548,8 +543,6 @@ export default chapter({
       label: "sec:alpha-k-procedure-atom-word-mass",
       blocks: [
         "alpha-k-procedure-atom-word-mass-intro",
-        "atom-word-mass-derivation-table2-data",
-        "atom-word-mass-derivation-table3-data",
         "joint-tower-sdp-confinement",
         "joint-tower-sdp-confinement-table2-data",
         "joint-tower-sdp-confinement-table1-data",
@@ -824,7 +817,6 @@ export default chapter({
         "mass-complements-crystal-intro",
         "chirality-residue-mass-term-comparison",
         "antiquark-channel-ledger",
-        "atom-word-mass-derivation-proof",
         "rho-k-h3a-refinement-interpretation",
         "qmn-recursive-memoized",
         "alpha-k-derivation-procedure-proof",

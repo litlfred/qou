@@ -1,0 +1,3 @@
+Let $R$ be a commutative ring without zero divisors, with a unit $q$, in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible. Let $E$ be an $R$-algebra, $\mathrm{tr} \colon E \to R$ an $R$-linear map such that only $a = 0$ has $\mathrm{tr}(a f) = 0$ for all $f \in E$, and let $X \in E$ satisfy a monic polynomial over $R$. This is the case for $E = \mathrm{End}(A)$, with $A$ free of finite rank and $\mathrm{tr}$ the trace, by Cayley–Hamilton. Put $\mathcal{L}[f](s) = \mathrm{tr}(\exp_q(-sX) f)$.
+
+If there is a map $\star \colon E \times E \to E$ with $\mathcal{L}[f \star g] = \mathcal{L}[f]\,\mathcal{L}[g]$ for all $f, g$, then $X = 0$.
