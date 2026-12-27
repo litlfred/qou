@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T14:03:57Z
+updated_at: 2026-12-27T14:55:06Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -101,3 +101,9 @@ bond energies only, fails at 8Be/12C at production isospin energies. Thermal pro
 (thermal_bond_split, preregistered): no temperature x gives the even split; spread smallest
 at x=1 (8Be .106, 12C .161, 16O .118), grows to 3-factor limit. Even split stays a separate
 premise. Still open: fractional optimum; edge rule card (weakest end vs geomean).
+
+## 2026-12-27 15:00Z — graph-weighted and q-counted split (owner asked 14:14Z)
+Probe graph_weighted_split (preregistered): production edge weights lambda_e (cell share x
+isospin d_kind) and q-strand counts ([2]_q per bond, [k]_q! per nucleon). No variant gives
+the even split (spread 0.17-0.39). Additive W ground state saturates 16O only. As activities
+lambda<1 gives ~1 bond/nucleon (scale-dependent). Even split remains a separate premise.
