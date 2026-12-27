@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:50:44Z
+updated_at: 2026-12-27T23:54:46Z
 parent: qou-5vkl
 ---
 
@@ -147,3 +147,8 @@ HalfSpacePush, HalfSpacePushBump, PushOnCompose, ChartPush, ChartCover (slice-4 
 
 ## 2026-12-27 23:55Z: item 2 closed for half-space models
 InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, no deformation hypothesis. Items 2 and 3 done (half-space models). Remaining: item 1 (compactness, 23 files) and assembly; general models with corners.
+
+## 2026-12-28 ~00:05Z: item 1 progress and the real blocker
+- Done: KernelCoverOn (exists_kernel_cover_on), UniformBoxOn (exists_uniform_box_on). IsClosedMeet and ExistsDensityLe need no change (compactness only in R3).
+- Split: slice 4 has Gauge x3, GeodesicUniform x2, CircleMap/EventuallyFar, Cones/IsCompactNrmLe, Punctures/ExistsFill, DiscExists/ExistsDiscMap, WindingBound/IntegrableOnInBall.
+- BLOCKER (design, not math): Legs, Families, TwoFamilies, LinkLe, SmoothApproximation and MeanHelicity feed the Fam structure, whose fields quantify over EVERY point (rho x 0 = x, rho x 1 in W, ...). An on-K lemma cannot produce a Fam. The fix is to make Fam (and exists_legs / exists_moves) quantify over a set S, then instantiate S = orbitsIn g K with nu restricted to S. That touches the Fam chain; it is a refactor, not new mathematics. Next step: measure how many files consume Fam fields.
