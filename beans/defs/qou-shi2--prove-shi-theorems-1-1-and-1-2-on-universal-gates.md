@@ -1,0 +1,24 @@
+---
+# qou-shi2
+$schema: bean/1.0.0
+title: 'Prove Theorems 1.1 and 1.2 of Shi (quant-ph/0205115) for every real gate, and correct the theorem numbers'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-results
+    - lean-formalisation
+parent: qou-sfms
+created_at: 2026-12-27T19:00:00Z
+updated_at: 2026-12-27T19:00:00Z
+---
+
+Claimed 2026-12-27 by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ.
+
+Read in the source (arXiv v2): Theorem 1.1 says that the Toffoli gate and any basis-changing single-qubit real gate are universal; Theorem 1.2 says that CNOT and a real gate T are universal if T^2 does not preserve the computational basis. The Lean files and block notes cite "Shi Thm. 1.2" for Toffoli with Hadamard; that is a case of Theorem 1.1. They cite "Aharonov Thm. 1" for the same result; in quant-ph/0301040 that is Theorem 2, and Theorem 1 is Kitaev's result on controlled-P(i) with Hadamard.
+
+On main: `toffoli_hadamard_universality` (PR 17454) proves the Hadamard case, with a size bound. Missing: every other real gate, and CNOT.
+
+## Done when
+
+Lean theorems state both results for every real gate the source allows, on every number of qubits, with ancilla states; the library holds a referenced entry for both papers; the theorem numbers are right.
