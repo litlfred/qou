@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T18:41:59Z
+updated_at: 2026-12-27T18:49:44Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,16 @@ Khesin's survey (`library/helicity03mmj`, sec 2) allows a boundary, with ξ tang
 
 ## 2026-12-27 18:44Z owner: "try both"
 The owner said to try both routes. This thread does the compact-pieces route first, then the half-space charts.
+
+## 2026-12-27 progress: three boundary lemmas proved, and the compact-pieces route reduces to half-space charts
+
+Proved, lean-direct exit 0, sorry-free, on branch claude/project-thread-ggi35j (PR 20814), in `KhesinClosed/Boundary/`:
+- `isInteriorPoint_of_chart` (InteriorChart.lean): interior points do not depend on the chart (inverse function theorem on the coordinate change).
+- `measure_boundary_eq_zero` (NullBoundary.lean): the boundary of a compact manifold is null for the volume measure (a convex frontier is Lebesgue-null).
+- `isFiniteMeasure_volume'` (FiniteVolume.lean): finite volume without the interior hypothesis.
+
+Finding (measured on the closed proof, not a refutation):
+- The closed proof rests on `SmoothChart`: an `OpenPartialHomeomorph M R3` with `target = univ`. Such a chart cannot contain a boundary point. 342 of the 940 KhesinClosed files use these charts.
+- The uniform chart radius `exists_inChart_ball` (a Lebesgue number for the chart cover) is what makes every error bound uniform. Near the boundary no chart radius exists.
+- Compact pieces do not avoid this. The interior and the boundary are flow-invariant, but an orbit in the interior can come arbitrarily close to the boundary. So no compact piece of the interior is invariant, and the error bounds lose uniformity there. Controlling that loss needs charts at boundary points, which is the half-space route.
+- Scope (a): this says the existing closed lemmas cannot be reused unchanged. It does not exclude the theorem.
