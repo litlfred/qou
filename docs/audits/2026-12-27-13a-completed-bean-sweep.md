@@ -48,7 +48,7 @@ Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its v
 | `qou-5iat` | annotated | subject settled |
 | `qou-5t4b` | annotated | subject settled |
 | `qou-5vhf` | annotated | subject settled |
-| `qou-6006` | tracker `qou-l3y3` | the L half of B-L needs an owner decision and had no tracker |
+| `qou-6006` | tracker `qou-l3y3` | the L half of B-L on the left-handed sector is an open derivation with no tracker (the owner question in this bean was resolved 2026-08-09) |
 | `qou-8chw` | annotated | subject settled |
 | `qou-8p1a` | annotated | subject settled |
 | `qou-8plu` | annotated | subject settled |
