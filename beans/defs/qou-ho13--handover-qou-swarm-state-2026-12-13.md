@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-27T11:27:00Z
+updated_at: 2026-12-27T11:42:35Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -32,7 +32,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-27T11:27:00Z
+- none pushed within 30 min as of 2026-12-27T11:42:35Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -63,7 +63,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-27T11:27:00Z from live section files._
+_Generated 2026-12-27T11:42:35Z from live section files._
 
 **Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)) — from `section-bring-theta-reducible-n5.md`
 - **Open:** non-abelian images for 10 ≤ n ≤ 59.
@@ -143,7 +143,7 @@ Updated 2026-12-14T10:40Z.
 - **Bean:** qou-60sp stays open.
 - **Siblings:** abelian thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7 (branch u6aw74, cited); n = 4 thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj.
 
-<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-27 10:47Z) -->
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-27 11:30Z) -->
 #### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
 
 Updated 2026-12-19 ~05:10Z.
@@ -173,6 +173,11 @@ Updated 2026-12-19 ~05:10Z.
 - 15860 closed by owner as superseded by 15656. Local T4 WIP saved at /mnt/project-files/handoff/t4-wip/.
 - qou-sm5m in-progress (this thread). Left: [Field K] in NeutralLeptonFixesCharges, which needs Su3Su2U1Z6GroupAndCommutant (T3 = diag(..,1/2,-1/2), Field) generalised first; 7 importers. Master Theorems II–V not started.
 - Owner card open (2026-12-26 16:08Z): next step on qou-sm5m (finish field / measure MT II / qou-pt02 / stop).
+
+#### 2026-12-27 update (bean qou-sm5m)
+- PR 20586: charge file over a ring with 2 invertible (owner card "Generalise charge file"). Handed to merge steward.
+- PR 20601: Master Theorem II bridge HiggsCharmLockVacuumRingBridge (owner "Also master theorem 2 module"). Most of MT II was already on main. Handed to merge steward.
+- Still open: the N_g = 3 cabling cutoff; nothing in the corpus states it.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-26 02:50Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -500,3 +505,4 @@ Status spelling only (2026-12-23): `working` is not a status that the bean tools
 - 2026-12-27T10:53:50Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T11:09:52Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T11:27:00Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-27T11:42:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
