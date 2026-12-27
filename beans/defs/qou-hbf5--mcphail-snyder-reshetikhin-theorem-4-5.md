@@ -2,7 +2,7 @@
 # qou-hbf5
 $schema: bean/1.0.0
 title: 'McPhail-Snyder and Reshetikhin, Theorem 4.5: the holonomy braiding factors into four quantum dilogarithms'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -24,3 +24,4 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
 - 2026-12-27. Owner card tapped "Open it, merge when checks pass" (DR-3389). Pull request #20789, head 55027a95ba, handed to the merge steward.
+- 2026-12-27. Pull request #20789 merged.
