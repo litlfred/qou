@@ -1112,7 +1112,7 @@ Consequences:
 
 **The factor 1/q from the Planck tick.** Wick time alone does not derive it. It needs the reading "weight = part of the tick left" (§5.39). Order ambiguity gives the size q or 1/q without that reading. The two agree on 1/q as soon as a crossing has to make a weight smaller, for q > 1.
 
-**Which sign.** The nucleon fixes it at q = 1. Its three quarks form a colour singlet and are symmetric in spin and isospin together, so a swap of two whole quarks gives -1 (computed). With c = +1 the sum over its orders cancels, and there would be no nucleon.
+**Which sign.** The nucleon fixes it, here at q = 1 and in §5.45 for other q. Its three quarks form a colour singlet and are symmetric in spin and isospin together, so a swap of two whole quarks gives -1 (computed). With c = +1 the sum over its orders cancels, and there would be no nucleon.
 
 **It has to run over whole quarks, with spin, isospin and colour.** On isospin alone the sum over three strands is zero, since isospin has two states. A nucleon would vanish.
 
@@ -1128,9 +1128,31 @@ Consequences:
 - **The deuteron and two neutrons get the same 10/9.** So the sum does not pull one and leave the other unbound at q = 1.
 - The two zeros are exclusion: such a pair cannot sit at one place. A weight 0 means "forbidden" and not "no pull". The same care is needed for e/q on whole nucleons, where two neutrons get weight 0.
 - 10/9 is a weight of a state and not yet an energy. Turning it into a pull needs a rule, for example the logarithm.
-- **Away from q = 1 this is open.** Spin and isospin cross in opposite ways, so the crossing of a whole quark no longer has just two eigenvalues, and the claim does not apply to it as it stands. The alpha and beta thread finds that one contact then splits the two pairs by 4 percent at q = 1.1, in favour of the deuteron.
+- **Away from q = 1** spin and isospin cross in opposite ways, so the crossing of a whole quark no longer has just two eigenvalues, and the claim does not apply to it as it stands. §5.45 takes the same weights there and computes the result.
 
 **Is it allowed?** The ruling of 2026-12-04 concerns a sum over competing braids, weighted by cost. This sum runs over the orders of one state, so it is a different object. Among its terms the cheapest is still the one with no crossing. Using it as an energy needs the owner's yes, and until then it is a labelled test.
+
+### 5.45 Strand orders away from q = 1
+
+The quark crossing is X = colour × spin × isospin, with spin and isospin crossing in opposite ways (§5.17). `strand_orders_q.py` builds the nucleons and the two-nucleon states and adds up the 20 orders exactly as in §5.44, with weight (-1/q)^(crossings).
+
+**The nucleon picks -1/q for every q tried.** X acts on it as -1/q for both neighbouring pairs (q = 1.0001, 1.1 and 1.3, error below 10⁻¹²). So inside a nucleon the reordering assumption of §5.44 holds, and all its orders add with the same sign.
+
+**Two nucleons at one place, sum of the 20 orders over the value for swaps of whole nucleons only:**
+
+| Case | q | Deuteron | Two neutrons |
+|---|---|---|---|
+| Either | 1 | 1.111 | 1.111 |
+| Spin crosses with colour | 1.1 | **1.123** | 1.107 |
+| Spin crosses with colour | 1.3 | **1.198** | 1.086 |
+| Isospin crosses with colour | 1.1 | 1.107 | **1.123** |
+| Isospin crosses with colour | 1.3 | 1.086 | **1.198** |
+
+- **Both pairs gain, and q ≠ 1 separates them.** The gain above 1 of two neutrons is 0.87 of the deuteron's at q = 1.1 and 0.43 at q = 1.3, if spin crosses with colour.
+- **Which pair is favoured is the open choice of §5.17 again:** the deuteron exactly when spin crosses with colour. The owner left it open, so both cases are carried.
+- *Assumed between two nucleons:* the weights (-1/q)^(crossings). The claim of §5.44 gives them for a crossing with two eigenvalues, and X has more than two when q ≠ 1.
+- *Not included:* the places of the quarks. Two touching nucleons sit on different corners, and then a swap also moves quarks. How much of the gain survives there is not known.
+- *Not derived:* the step from a weight to an energy, and therefore the size of the pull.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
