@@ -7908,6 +7908,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SmallBall
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SmulUpper
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.StabilizerLog
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SumIdealFlags
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.TubeDensity
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.WeightedInt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidDirections

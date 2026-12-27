@@ -39,6 +39,8 @@ structure IdealPoint (Q : Labelling F X) where
   stab : ∀ γ, smulB (Q.ψ γ) (some T.z) = some T.z →
     (∃ e : ℂ, e ≠ 0 ∧ Complex.exp (2 * m γ) = e ^ 2 ∧ ∀ j, T.x 0 * (γ : SL2C) 0 j + T.x 1 * (γ : SL2C) 1 j = e * T.x j) ∧
       (∀ p ∈ idealNbhd H (horoTube k s), γ • p ∈ idealNbhd H (horoTube k s) ∧ T.l (γ • p) = T.l p + m γ) ∧ ∀ a, T.c (γ • a) = T.c a + m γ
+  /-- The stabilizer also preserves a smaller neighbourhood. -/
+  small : ∀ γ, smulB (Q.ψ γ) (some T.z) = some T.z → ∀ p ∈ idealNbhd H (horoTube (4 * k) (4 * s)), γ • p ∈ idealNbhd H (horoTube (4 * k) (4 * s))
 
 /-- The term of a triangle with the ideal vertex. -/
 noncomputable def IdealPoint.term {Q : Labelling F X} (P : IdealPoint Q) (b : Fin 2 → X) : CModPiSq :=
