@@ -17,12 +17,17 @@ export default proposition({
   },
   uses: ["prop:artin-faithful-action", "prop:ideal-gluing-presentation", "prop:thurston-volume-additivity", "thm:kummer-bloch-wigner-identity"],
   proofs: ["prf:borromean-octahedral-tiling"],
-  cites: ["thurston1978", "birman1974"],
+  cites: ["thurston1978"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Lean: `QOU.Core.BorromeanGluing` (Artin action, holonomy over $\\mathbb{Z}[i]$, gluing, edge, cusp and generation checks), `QOU.Archimedean.KnotComplementPoincare.borromeanTiling`, `quotientVolume_borromean`, `borromeanHolonomyOver_injective_free` and `borromean_octahedral_tiling`. Cited, not formalised: Artin's theorem on the group of a closed braid, and the homeomorphism of the quotient with the complement. Tracking: bean qou-7y3g.",
+      body: "Lean: `QOU.Core.BorromeanGluing` (Artin action, holonomy over $\\mathbb{Z}[i]$, gluing, edge, cusp and generation checks), `QOU.Archimedean.KnotComplementPoincare.borromeanTiling`, `quotientVolume_borromean`, `borromeanHolonomyOver_injective_free` and `borromean_octahedral_tiling`. Cited, not formalised: the homeomorphism of the quotient with the complement. Tracking: bean qou-7y3g.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Artin's theorem on the group of a closed braid is now proved in Lean: `BraidKnotOctonion.ClosedBraidPlane.nonempty_fundamentalGroup_equiv_borromean` identifies `BorromeanGroup` with the fundamental group of the complement of the polygonal closure of the word (issue #20107).",
     },
   ],
 });

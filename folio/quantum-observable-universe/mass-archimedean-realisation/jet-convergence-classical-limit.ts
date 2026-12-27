@@ -21,6 +21,8 @@ export default conjecture({
     "feray-meliot2012",
     "kerov1996",
     "fulman2003",
+    "shao-su2006",
+    "fulman2005-inductive",
   ],
   authorNotes: [
     {

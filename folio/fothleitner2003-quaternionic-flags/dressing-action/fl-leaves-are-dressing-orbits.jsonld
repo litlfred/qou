@@ -5,25 +5,23 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-dressing-orbits-withdrawn",
   "@type": [
-    "folio-assistant-sci:Theorem",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "thm:fl-leaves-are-dressing-orbits",
-  "kind": "theorem",
-  "title": "Theorem 7.2 (Tetraplectic leaves are dressing orbits)",
+  "label": "rem:fl-leaves-are-dressing-orbits-withdrawn",
+  "kind": "remark",
+  "title": "Theorem 7.2 (withdrawn)",
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-dressing-action",
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells",
-    "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda"
-  ],
-  "proofs": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-are-dressing-orbits"
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda",
+    "papers/fothleitner2003-quaternionic-flags/blocks/conj-fl-leaves-in-cells"
   ],
   "cites": [
     "references/fothleitner2003"
   ],
+  "leanRef": "fothleitner2003:FothLeitner2003.LeafRank.exists_odd_rank",
   "text": "fl-leaves-are-dressing-orbits.md",
   "provenance": "authored"
 }
