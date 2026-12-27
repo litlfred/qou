@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-classical-share-limit",
+  "@id": "papers/quantum-observable-universe/blocks/prop-classical-share-limit",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:classical-share-limit",
-  "kind": "conjecture",
+  "label": "prop:classical-share-limit",
+  "kind": "proposition",
   "title": "The shares of the three channels tend to the classical shares",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jet-convergence-classical-limit"
@@ -21,8 +21,9 @@
     "classical-limit",
     "branching-rule",
     "symmetric-group",
-    "open-problem"
+    "hook-length"
   ],
+  "leanRef": "qou:QOU.BraidKnot.ClassicalShare.shares_converge",
   "text": "classical-share-limit.md",
   "provenance": "authored"
 }
