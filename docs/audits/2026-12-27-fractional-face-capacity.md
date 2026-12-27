@@ -45,3 +45,8 @@ the geometric-mean weight. It does not show that a fractional placement attains
 production's value, since `U` is only an upper bound, and it does not choose between the
 least-corner and geometric-mean face rules. That choice is the same open question as the
 edge rule in `conj:three-strand-port-cap`. Nothing is wired.
+
+## Later result (2026-12-27)
+
+The exact fractional optimum is now computed (`docs/audits/2026-12-27-fractional-face-optimum.md`).
+It is below `P` at every nucleus from ⁸Be up, by 17 to 25 
