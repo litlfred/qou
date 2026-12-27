@@ -133,6 +133,7 @@ import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
+import BraidKnotOctonion.HabiroColourSum
 import BraidKnotOctonion.HabiroElementOfKnot
 import BraidKnotOctonion.HabiroEveryKnot
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
@@ -15958,5 +15959,6 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
