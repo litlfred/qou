@@ -7268,6 +7268,12 @@ import QOU.Transcendental.Core.HasseControlMajorant
 import QOU.Transcendental.Core.HasseControlShift
 import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlTsum
+import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
+import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
+import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
+import QOU.Transcendental.Core.HeckeTowerHeat.Solution
+import QOU.Transcendental.Core.HeckeTowerHeat.TailBound
+import QOU.Transcendental.Core.HeckeTowerHeat.Uniqueness
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Transcendental.Core.InvSquareRateLocatedCut.ConvergesToTsumOfAbsLeInvSq
 import QOU.Transcendental.Core.KnotFactorFrobeniusPairing
@@ -8072,6 +8078,7 @@ import QOU.Core.SignOf
 import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.Core.VectorAction
+import QOU.Core.HeckeTowerRates
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqNonneg
