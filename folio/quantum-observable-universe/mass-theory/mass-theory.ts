@@ -33,7 +33,6 @@ export default chapter({
         "hecke-generator-poly-reduction",
         "hecke-generator-poly-reduction-proof",
         "nuclear-word-classification",
-        "geom-yekutieli-alignment",
         "hoefsmit-scattering-pipeline",
         "gauge-conformal-invariance",
         "gauge-conformal-invariance-proof",

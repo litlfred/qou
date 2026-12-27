@@ -92,6 +92,10 @@ export default chapter({
       blocks: [
         "color-algebra-intro",
         "octonion-algebra",
+        "fano-symmetries-lift-to-octonions",
+        "fano-symmetries-lift-to-octonions-proof",
+        "octahedral-quartic-pencil",
+        "octahedral-quartic-pencil-proof",
         "color-su3-from-g2",
         "color-su3-from-g2-proof",
         "complexified-octonion-ladder-operators",

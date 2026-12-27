@@ -13,7 +13,7 @@ a fold is a layer of thickness zero.
 * `folded w`: the triangulation.
 * `folded_wellFormed`, `folded_connected`.
 
-That the space of this triangulation is the complement of the 2-bridge link of the word is not claimed here.
+That the space of this triangulation is the complement of the 2-bridge link of the word is `folded_complement`, in `QOU.Transcendental.LayeredGluing.FoldedComplement`.
 
 -- Ref: [gueritaud2006] F. Guéritaud, On canonical triangulations of once-punctured torus bundles and two-bridge link complements,
 --   Geom. Topol. 10 (2006) 1239-1284, the appendix by D. Futer (the folded ends of a 2-bridge link).
