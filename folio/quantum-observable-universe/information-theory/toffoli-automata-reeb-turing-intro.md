@@ -1,6 +1,6 @@
 A single stable gate is not yet a computer. This section asks what the Toffoli gate of [the previous section](#sec:toffoli-reversible-automata-reeb-turing) builds when it is applied everywhere at once, and whether the result reaches quantum universality.
 
-The starting point is classical. [Toffoli circuits compute every reversible function](#prop:toffoli-circuits-reversible-functions) of finitely many bits, and three further wires, returned unchanged, are enough. Without further wires, circuits of NOT, CNOT and Toffoli gates on four or more wires give exactly the even permutations.
+The starting point is classical. [Toffoli circuits compute every reversible function](#prop:toffoli-circuits-reversible-functions) of finitely many bits, with two further wires that hold $1$ and are returned unchanged. Without further wires, circuits of NOT, CNOT and Toffoli gates on four or more wires give exactly the even permutations.
 
 The construction is [the $q$-Game of Life](#prop:q-game-of-life): an invertible cellular automaton on a lattice register, built only from $q$-Toffoli gates on neighbouring :refterm[Reeb bundle]{#reeb-bundle} fibres. A remark compares it with the deterministic automata of Peña et al. and 't Hooft, whose Toffoli gate is its $q \to 1$ limit. A second remark shows that the gate schedule is algebraic over the positive real axis: the target-flip amplitudes are rational in $q$ with no square-root branch.
 

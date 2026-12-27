@@ -118,6 +118,21 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "b43c1f8e4498",
+          "ts": "a69b5c904c9f",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
+        "evidence": "Only item 2 changed: universality at q = 1 is now stated for finite bit functions, which is reversible_toffoli. Lean ref qGameOfLife_reversible_and_well_defined still proves item 4 and the well-definedness condition as written."
       }
     ],
     "proof-statement-integrity": [
