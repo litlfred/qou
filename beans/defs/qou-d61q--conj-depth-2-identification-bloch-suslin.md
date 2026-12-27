@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T11:39:21Z
+updated_at: 2026-12-27T12:22:32Z
 parent: qou-vwtg
 ---
 
@@ -28,3 +28,8 @@ Claimed by 'Clear stalled milestone items, part 1'. Suslin's theorem is now on m
 
 ## 2026-12-27 11:39Z
 The ksu3 caveat is resolved: litlfred/qou#20510 (K_3^ind = K_3 modulo Milnor symbols) is merged.
+
+
+
+## 2026-12-27 12:22Z
+'Prove Bloch group and Borel regulator results' is writing the paper theorem for Suslin's result (K₃ modulo symbols and the Bloch group). It removes a citation from Step 2 of the depth-2 proof text; Step 3 stays with 'Clear stalled milestone items, part 1'.

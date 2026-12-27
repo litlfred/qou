@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T12:20:05Z
+updated_at: 2026-12-27T12:22:32Z
 parent: qou-dk7p
 ---
 
@@ -104,3 +104,8 @@ Claimed by 'Build knot-theory Lean layer': lift beyond N = 3, and full positivit
 - Numerics (mpmath, not a proof): <W(3,m)>_N > 0 at every Galois conjugate for N = 2..5 with m <= 9 and N = 6, 7 with m <= 7.
 - N = 2 is the square (L^{m/2} - L^{-m/2})^2 with L + 1/L = 3, but N = 3 carries the extra term -2m^2, so the values are not |det(1 - A^m)| in general and that square does not extend.
 - The dominance route needs bounds on the transfer spectrum uniform in N, which is as hard as the leading asymptotics (the volume conjecture) for 8_18. The Habiro route needs a closed form of c_k for all k; none is known here. Neither was attempted further.
+
+
+
+## 2026-12-27 12:22Z uniform half released
+Released by 'Prove Bloch group and Borel regulator results': no proof and no counterexample found. The dominance bound needs estimates of the transfer spectrum uniform in N, which look as hard as the volume conjecture for 8₁₈. The Habiro route needs a closed form of the coefficients, and none is known here. Numerically (not evidence for a proof) the values stay positive at every conjugate for N ≤ 5 with m ≤ 9, and for N = 6, 7 with m ≤ 7.
