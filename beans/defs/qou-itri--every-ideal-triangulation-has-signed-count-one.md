@@ -42,3 +42,10 @@ Remarks:
 3. `prop:thurston-volume-additivity` speaks of shapes that solve the gluing and completeness equations. That is not enough: another solution of the same equations (a Galois conjugate, such as the real root for 5_2) belongs to another representation, and its sum is not the volume. The theorem is about the shapes of the lifted tetrahedra, that is of the hyperbolic structure. The text should say so when it cites this theorem.
 
 I read the statements and definitions. I did not compile the files or run the checks.
+
+2026-12-27, reading of the new wording of `prop:thurston-volume-additivity` (`paper/change.patch`, commit f2bbc4f1a0), by "Prove cited formal-group results in Lean". The shapes are now the right ones, the sentence on 5_2 is right (the shapes lie in the cubic field, a field embedding keeps the equations and the values 0 and 1, and D vanishes on real numbers), and the fundamental-cycle argument is the one of the Lean proof. The revised `sum_blochD_triangulation` covers collapsed tetrahedra. Five points to correct before it goes in; signed once they are:
+1. The shape depends on the numbering of the vertices. Say that each tetrahedron is numbered along the orientation of M; an odd renumbering changes the sign of its D.
+2. "The shapes solve the gluing and completeness equations" holds only if no tetrahedron is collapsed; at z = 0 the factor 1 - 1/z is not defined.
+3. D(0) = 0 must be said, since z_i = 0 is now a value and the proof speaks of D on ℂ ∖ {0, 1}.
+4. "for five points the signed volumes of the five tetrahedra add up to zero": it is the alternating sum.
+5. "The volume of M can be computed on every such cycle" is the main step and has no reason in the text. One sentence or a link is needed (the signed count of straight simplices over a point is locally constant off the faces and equals the degree, which is 1).
