@@ -37,7 +37,7 @@ theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (h
   let V : Set (Fin 2 → ℝ) := face 0 ⁻¹' U
   have hV : IsOpen V := hU.preimage (continuous_face 0)
   have hSV : corner ℝ 2 ⊆ V := fun r hr => hS (face_mem 0 hr)
-  have hc : ContDiff ℝ 2 (face 0) := by
+  have hc : ContDiff ℝ 2 (face (R := ℝ) 0) := by
     refine contDiff_pi.2 fun j => ?_
     fin_cases j
     · exact ((contDiff_const.sub (contDiff_apply ℝ ℝ (0 : Fin 2))).sub (contDiff_apply ℝ ℝ (1 : Fin 2)))
@@ -62,8 +62,8 @@ theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (h
     have hmd : DifferentiableAt ℝ m (face 0 r) := (hm.contDiffAt hn).differentiableAt (by norm_num)
     have h3 : ∀ {k : (Fin 3 → ℝ) → ℂ}, DifferentiableAt ℝ k (face 0 r) → ∀ v, fderiv ℝ (fun r => k (face 0 r)) r v = fderiv ℝ k (face 0 r) (L v) :=
       fun hk v => congrArg (fun T : (Fin 2 → ℝ) →L[ℝ] ℂ => T v) (hk.hasFDerivAt.comp r (hL r)).fderiv
-    have e0 : faceEdge 0 0 = Pi.single 1 1 - Pi.single 0 1 := rfl
-    have e1 : faceEdge 0 1 = Pi.single 2 1 - Pi.single 0 1 := rfl
+    have e0 : faceEdge (R := ℝ) 0 0 = Pi.single 1 1 - Pi.single 0 1 := rfl
+    have e1 : faceEdge (R := ℝ) 0 1 = Pi.single 2 1 - Pi.single 0 1 := rfl
     simp only [diagAt_comp (hL r) hβd, h3 hld, h3 hmd, hLk, e0, e1, diagAt_sub, map_sub,
       fderiv_log_eq hβd (hx _ hr') hld (Filter.eventually_of_mem hn h), fderiv_log_eq hβd (hy _ hr') hmd (Filter.eventually_of_mem hn h')]
     ring
