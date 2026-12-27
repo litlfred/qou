@@ -9619,9 +9619,11 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces
 import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums
 import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
 import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean
+import QOU.Transcendental.MathlibExt.KhesinClosed.EulerLagrange
 import QOU.Transcendental.MathlibExt.KhesinClosed.Families
 import QOU.Transcendental.MathlibExt.KhesinClosed.Fill
 import QOU.Transcendental.MathlibExt.KhesinClosed.FiniteCrossings
+import QOU.Transcendental.MathlibExt.KhesinClosed.FirstVariation
 import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop
 import QOU.Transcendental.MathlibExt.KhesinClosed.FlatFlux
 import QOU.Transcendental.MathlibExt.KhesinClosed.FlatOrbit
@@ -9630,6 +9632,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatTurn
 import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral
 import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge
 import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
+import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicBounds
 import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings
 import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
