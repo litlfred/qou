@@ -3355,6 +3355,12 @@
   "QOU/Nuclear/BondWordB10Kernels.lean": {
    "stage": 3
   },
+  "QOU/Nuclear/BondWordB10Module42.lean": {
+   "stage": 3
+  },
+  "QOU/Nuclear/BondWordB10Modules.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/BondWordOptions.lean": {
    "stage": 3
   },
