@@ -46,10 +46,9 @@ theorem perm_of_mem_shuffles : ∀ {u v t : List X}, t ∈ shuffles u v → t.Pe
 
 /-- If `S` vanishes on shuffles, its part at a set of words closed under rearrangement is a Lie
 polynomial. -/
-theorem part_mem_liePolynomials [IsAddTorsionFree R] {S : List X → R} (h0 : S [] = 0)
-    (h : ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0) (W : Finset (List X))
+theorem part_mem_liePolynomials [DecidableEq X] [IsAddTorsionFree R] {S : List X → R}
+    (h0 : S [] = 0) (h : ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0) (W : Finset (List X))
     (hW : ∀ s ∈ W, ∀ t : List X, t.Perm s → t ∈ W) : part S W ∈ liePolynomials R X := by
-  haveI := Classical.decEq X
   refine mem_liePolynomials_iff.2 ⟨by rw [coeff_part, h0, ite_self], fun u v hu hv => ?_⟩
   simp only [coeff_part]
   by_cases hm : u ++ v ∈ W
@@ -61,9 +60,8 @@ theorem part_mem_liePolynomials [IsAddTorsionFree R] {S : List X → R} (h0 : S 
       if_neg fun h' => hm (hW t h' _ (perm_of_mem_shuffles ht).symm))
 
 /-- **Ree's theorem for series.** -/
-theorem isLieSeries_iff [IsAddTorsionFree R] {S : List X → R} : IsLieSeries S ↔
+theorem isLieSeries_iff [DecidableEq X] [IsAddTorsionFree R] {S : List X → R} : IsLieSeries S ↔
     S [] = 0 ∧ ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0 := by
-  haveI := Classical.decEq X
   constructor
   · intro h
     refine ⟨?_, fun u v hu hv => ?_⟩
@@ -116,7 +114,7 @@ theorem isLieSeries_iff_homogeneous [Fintype X] [DecidableEq X] [IsAddTorsionFre
 shuffles of two nonempty words, and the same holds for polynomials.
 (2) If `R` has additive torsion, some polynomial with zero constant term vanishes on the shuffles
 of two nonempty words and is not a Lie polynomial. -/
-theorem ree_theorem (R X : Type*) [CommRing R] [Nonempty X] :
+theorem ree_theorem (R X : Type*) [CommRing R] [Nonempty X] [DecidableEq X] :
     (IsAddTorsionFree R →
       (∀ S : List X → R, IsLieSeries S ↔
         S [] = 0 ∧ ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0) ∧
@@ -135,10 +133,9 @@ theorem ree_theorem (R X : Type*) [CommRing R] [Nonempty X] :
 /-! ## Products -/
 
 /-- The coefficient of a product, one letter at a time. -/
-theorem coeff_cons_mul_eq (a : X) (w : List X) (p q : FreeAlgebra R X) :
+theorem coeff_cons_mul_eq [DecidableEq X] (a : X) (w : List X) (p q : FreeAlgebra R X) :
     ∃ p' : FreeAlgebra R X, (∀ t, coeff t p' = coeff (a :: t) p) ∧
       coeff (a :: w) (p * q) = coeff [] p * coeff (a :: w) q + coeff w (p' * q) := by
-  haveI := Classical.decEq X
   induction p using word_induction with
   | hw l =>
     cases l with
@@ -161,9 +158,8 @@ theorem coeff_cons_mul_eq (a : X) (w : List X) (p q : FreeAlgebra R X) :
     refine ⟨c • x', fun t => by rw [map_smul, map_smul, hx'], ?_⟩
     simp only [smul_mul_assoc, map_smul, hx, smul_eq_mul]; ring
 
-theorem coeff_nil_mul_eq (p q : FreeAlgebra R X) :
+theorem coeff_nil_mul_eq [DecidableEq X] (p q : FreeAlgebra R X) :
     coeff [] (p * q) = coeff [] p * coeff [] q := by
-  haveI := Classical.decEq X
   induction p using word_induction with
   | hw l =>
     cases l with
@@ -173,7 +169,7 @@ theorem coeff_nil_mul_eq (p q : FreeAlgebra R X) :
   | hsmul c x hx => rw [smul_mul_assoc, map_smul, hx, map_smul, smul_eq_mul, smul_eq_mul, mul_assoc]
 
 /-- The coefficient of a word in a product is a sum over the ways to cut the word in two. -/
-theorem coeff_mul (w : List X) : ∀ p q : FreeAlgebra R X, coeff w (p * q) =
+theorem coeff_mul [DecidableEq X] (w : List X) : ∀ p q : FreeAlgebra R X, coeff w (p * q) =
     ∑ i ∈ Finset.range (w.length + 1), coeff (w.take i) p * coeff (w.drop i) q := by
   induction w with
   | nil => intro p q; simp [coeff_nil_mul_eq]
@@ -185,7 +181,8 @@ theorem coeff_mul (w : List X) : ∀ p q : FreeAlgebra R X, coeff w (p * q) =
 
 open TensorProduct in
 /-- The values of the powers of a primitive polynomial on shuffles. -/
-theorem shuffleSum_coeff_pow {p : FreeAlgebra R X} (hp : IsPrimitive p) (k : ℕ) (u v : List X) :
+theorem shuffleSum_coeff_pow [DecidableEq X] {p : FreeAlgebra R X}
+    (hp : IsPrimitive p) (k : ℕ) (u v : List X) :
     shuffleSum (fun t => coeff t (p ^ k)) u v =
       ∑ i ∈ Finset.range (k + 1), k.choose i • (coeff u (p ^ i) * coeff v (p ^ (k - i))) := by
   have hcomm : Commute (p ⊗ₜ[R] (1 : FreeAlgebra R X)) ((1 : FreeAlgebra R X) ⊗ₜ[R] p) := by

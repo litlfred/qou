@@ -95,8 +95,8 @@ theorem word_induction {M : FreeAlgebra R X → Prop} (hw : ∀ l, M (word R l))
   | add a b _ _ ha hb => exact hadd _ _ ha hb
   | smul c a _ ha => exact hsmul _ _ ha
 
-theorem coeff_nil_mul (i : X) (p : FreeAlgebra R X) : coeff [] (FreeAlgebra.ι R i * p) = 0 := by
-  haveI := Classical.decEq X
+theorem coeff_nil_mul [DecidableEq X] (i : X) (p : FreeAlgebra R X) :
+    coeff [] (FreeAlgebra.ι R i * p) = 0 := by
   induction p using word_induction with
   | hw v => rw [← word_cons, coeff_word]; simp
   | hadd p q hp hq => rw [mul_add, map_add, hp, hq, add_zero]
@@ -148,14 +148,16 @@ theorem ext_pair {x y : FreeAlgebra R X ⊗[R] FreeAlgebra R X}
     | add z z' hz hz' => rw [map_add, Finsupp.add_apply, hz, hz', map_add]
   exact b.ext_elem fun k => by rw [key, key]; exact h _ _
 
-theorem pair_left_nil (i : X) (v : List X) (x : FreeAlgebra R X ⊗[R] FreeAlgebra R X) :
+theorem pair_left_nil [DecidableEq X] (i : X) (v : List X)
+    (x : FreeAlgebra R X ⊗[R] FreeAlgebra R X) :
     pair [] v ((FreeAlgebra.ι R i ⊗ₜ 1) * x) = 0 := by
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul p q => simp [Algebra.TensorProduct.tmul_mul_tmul, coeff_nil_mul]
   | add x y hx hy => rw [mul_add, map_add, hx, hy, add_zero]
 
-theorem pair_right_nil (i : X) (u : List X) (x : FreeAlgebra R X ⊗[R] FreeAlgebra R X) :
+theorem pair_right_nil [DecidableEq X] (i : X) (u : List X)
+    (x : FreeAlgebra R X ⊗[R] FreeAlgebra R X) :
     pair u [] ((1 ⊗ₜ FreeAlgebra.ι R i) * x) = 0 := by
   induction x using TensorProduct.induction_on with
   | zero => simp
@@ -256,9 +258,8 @@ theorem pair_cop_word [DecidableEq X] : ∀ z u v : List X,
 
 /-- **Duality.** The coefficient of `u ⊗ v` in `cop p` is the sum of the coefficients of `p` at
 the shuffles of `u` and `v`. -/
-theorem pair_cop (p : FreeAlgebra R X) (u v : List X) :
+theorem pair_cop [DecidableEq X] (p : FreeAlgebra R X) (u v : List X) :
     pair u v (cop p) = shuffleSum (fun t => coeff t p) u v := by
-  haveI := Classical.decEq X
   induction p using word_induction with
   | hw z => exact pair_cop_word z u v
   | hadd p q hp hq => simp only [map_add, hp, hq, shuffleSum_add]
@@ -271,10 +272,9 @@ theorem coeff_one [DecidableEq X] (w : List X) :
 
 /-- **Primitive elements and shuffles.** `p` is primitive exactly when its constant term is zero
 and its coefficients vanish on the shuffles of two nonempty words. -/
-theorem isPrimitive_iff (p : FreeAlgebra R X) : IsPrimitive p ↔
+theorem isPrimitive_iff [DecidableEq X] (p : FreeAlgebra R X) : IsPrimitive p ↔
     coeff [] p = 0 ∧ ∀ u v : List X, u ≠ [] → v ≠ [] →
       shuffleSum (fun t => coeff t p) u v = 0 := by
-  haveI := Classical.decEq X
   constructor
   · intro h
     have key : ∀ u v, shuffleSum (fun t => coeff t p) u v =

@@ -287,7 +287,7 @@ theorem isPrimitive_iff_mem_liePolynomials [IsAddTorsionFree R] {p : FreeAlgebra
 /-- **Ree's theorem** over a ring without additive torsion, for any set of variables: a polynomial
 is a Lie polynomial exactly when its constant term is zero and its coefficients vanish on the
 shuffles of any two nonempty words. -/
-theorem mem_liePolynomials_iff [IsAddTorsionFree R] {p : FreeAlgebra R X} :
+theorem mem_liePolynomials_iff [DecidableEq X] [IsAddTorsionFree R] {p : FreeAlgebra R X} :
     p ∈ liePolynomials R X ↔ coeff [] p = 0 ∧ ∀ u v : List X, u ≠ [] → v ≠ [] →
       shuffleSum (fun t => coeff t p) u v = 0 := by
   rw [← isPrimitive_iff_mem_liePolynomials, isPrimitive_iff]

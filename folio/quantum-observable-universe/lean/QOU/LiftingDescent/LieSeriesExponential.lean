@@ -11,10 +11,10 @@ and `rem:integral-shuffle-lie-denominators`.
 * `isShuffleGroupLike_exp`: let `R` have no additive torsion, let `S` be a Lie series, and let `D k`
   be series with `k! D k = S ^ k`. Then `exp S = Σ_k D k` is shuffle group-like. The sum is finite
   at every word, because `S ^ k` vanishes on the words with fewer than `k` letters.
-* `exists_not_integer_coeff`: over `ℚ`, the exponential of a nonzero Lie series has a coefficient
-  that is not an integer.
+* `exists_not_integer_coeff`: if `S` is not zero, that exponential has a coefficient that is not an
+  integer. Over `ℚ` the series `D k` always exist, so this applies to every nonzero Lie series.
 
-The first statement has no fractions: the divided powers `D k` are data. The proof replaces `S` by
+There are no fractions: the divided powers `D k` are data. The proof replaces `S` by
 a Lie polynomial that agrees with it on the finitely many words involved, and uses that Lie
 polynomials are primitive for the coproduct (`MathlibExt/FreeLie`). Ree's theorem
 (`MathlibExt.FreeLie.isLieSeries_iff`) says which series the statement is about.
@@ -61,10 +61,10 @@ theorem sigPow_eq_zero {S : List α → R} (h0 : S [] = 0) : ∀ (k : ℕ) (w : 
       rw [sigPow_eq_zero h0 k _ (by rw [List.length_drop]; omega), mul_zero]
 
 /-- If `S` agrees with the polynomial `p` on all infixes of `w`, then the powers agree at `w`. -/
-theorem sigPow_eq_coeff {S : List α → R} {p : FreeAlgebra R α} : ∀ (k : ℕ) (w : List α),
+theorem sigPow_eq_coeff [DecidableEq α] {S : List α → R} {p : FreeAlgebra R α} :
+    ∀ (k : ℕ) (w : List α),
     (∀ t, t <:+: w → coeff t p = S t) → sigPow S k w = coeff w (p ^ k)
   | 0, w, _ => by
-    haveI := Classical.decEq α
     rw [pow_zero, MathlibExt.FreeLie.coeff_one]
     cases w <;> simp [sigPow, chenSigOne]
   | k + 1, w, h => by
@@ -83,10 +83,9 @@ theorem shuffleEval_congr {S T : List α → R} {u v : List α} (h : ∀ t ∈ s
   congrArg List.sum (List.map_congr_left h)
 
 /-- The binomial theorem for the powers of a Lie series on shuffles. -/
-theorem shuffleEval_sigPow {S : List α → R} (hS : IsLieSeries S) (k : ℕ) (u v : List α) :
-    shuffleEval (sigPow S k) u v =
+theorem shuffleEval_sigPow [DecidableEq α] {S : List α → R} (hS : IsLieSeries S) (k : ℕ)
+    (u v : List α) : shuffleEval (sigPow S k) u v =
       ∑ i ∈ Finset.range (k + 1), k.choose i • (sigPow S i u * sigPow S (k - i) v) := by
-  haveI := Classical.decEq α
   obtain ⟨p, hp, h⟩ := hS (((shuffles u v) ++ [u, v]).flatMap
     fun w => w.tails.flatMap List.inits).toFinset
   have key : ∀ w ∈ shuffles u v ++ [u, v], ∀ t, t <:+: w → coeff t p = S t := by
@@ -108,7 +107,7 @@ def expSum (D : ℕ → List α → R) (w : List α) : R :=
 
 section Exp
 
-variable [IsAddTorsionFree R] {S : List α → R} {D : ℕ → List α → R}
+variable [DecidableEq α] [IsAddTorsionFree R] {S : List α → R} {D : ℕ → List α → R}
 
 theorem eq_zero_of_factorial_mul {k : ℕ} {r : R} (h : (k.factorial : R) * r = 0) : r = 0 := by
   rw [← nsmul_eq_mul] at h
@@ -208,52 +207,44 @@ theorem eq_zero_of_exp_eq_one (h0 : S [] = 0)
       Finset.sum_eq_zero fun k _ => hk _ (by omega), h2, zero_add, add_zero, zero_add, h1] at h3
     exact h3
 
-end Exp
-
 /-! ## Denominators -/
 
-/-- The exponential of a rational series without constant term. -/
-def expSeries (S : List α → ℚ) : List α → ℚ :=
-  expSum fun k w => (k.factorial : ℚ)⁻¹ * sigPow S k w
-
-theorem factorial_mul_inv (S : List α → ℚ) (k : ℕ) (w : List α) :
-    (k.factorial : ℚ) * ((k.factorial : ℚ)⁻¹ * sigPow S k w) = sigPow S k w :=
-  mul_inv_cancel_left₀ (Nat.cast_ne_zero.2 k.factorial_ne_zero) _
-
-/-- **Exponentials of Lie series have denominators** (`prop:exponential-of-lie-series`).
-Over `ℚ`, the exponential of a nonzero Lie series is shuffle group-like and has a coefficient that
-is not an integer. -/
-theorem exists_not_integer_coeff {S : List α → ℚ} (hS : IsLieSeries S) (hne : S ≠ 0) :
-    IsShuffleGroupLike (expSeries S) ∧ ∃ w, ∀ n : ℤ, expSeries S w ≠ n := by
-  have hD := factorial_mul_inv S
-  have hG : IsShuffleGroupLike (expSeries S) := isShuffleGroupLike_exp hS hD
-  refine ⟨hG, ?_⟩
+/-- **Exponentials of Lie series have denominators.** The exponential of a nonzero Lie series has a
+coefficient that is not an integer. -/
+theorem exists_not_integer_coeff (hS : IsLieSeries S)
+    (hD : ∀ k w, (k.factorial : R) * D k w = sigPow S k w) (hne : S ≠ 0) :
+    ∃ w, ∀ n : ℤ, expSum D w ≠ n := by
+  have hG : IsShuffleGroupLike (expSum D) := isShuffleGroupLike_exp hS hD
   by_contra hint
   push_neg at hint
   choose E hE using hint
+  have hone : (1 : R) ≠ 0 := fun h => hne (funext fun w => by
+    rw [← mul_one (S w), h, mul_zero]; rfl)
+  have hinj : ∀ m n : ℤ, (m : R) = n → m = n := by
+    intro m n h
+    by_contra hmn
+    refine hone (zsmul_right_injective (sub_ne_zero.2 hmn) ?_)
+    simp [h]
   have hEG : IsShuffleGroupLike E := by
-    refine ⟨by exact_mod_cast (hE []).symm.trans hG.1, fun u v => ?_⟩
+    refine ⟨hinj _ _ (by rw [← hE, hG.1, Int.cast_one]), fun u v => hinj _ _ ?_⟩
     have h := hG.2 u v
     rw [hE, hE, shuffleEval_congr fun t _ => hE t] at h
-    have h' : shuffleEval (fun t => (E t : ℚ)) u v = ((shuffleEval E u v : ℤ) : ℚ) := by
-      simp [shuffleEval, Function.comp_def]
-    rw [h'] at h
-    exact_mod_cast h
+    rw [Int.cast_mul, ← h]
+    simp [shuffleEval, Function.comp_def]
   refine hne (funext fun w => eq_zero_of_exp_eq_one
     (MathlibExt.FreeLie.isLieSeries_iff.1 hS).1 hD (fun w hw => ?_) w)
   obtain ⟨a, v, rfl⟩ := List.exists_cons_of_ne_nil hw
   exact (hE (a :: v)).trans (by rw [hEG.eq_zero_of_int a v, Int.cast_zero])
 
-/-- **Bundle for `prop:exponential-of-lie-series`.** (1) Over a ring without additive torsion, the
-sum of the divided powers of a Lie series is shuffle group-like. (2) Over `ℚ`, the exponential of a
-nonzero Lie series is shuffle group-like and has a coefficient that is not an integer. -/
-theorem exponential_of_lie_series :
-    (∀ (R : Type*) [CommRing R] [IsAddTorsionFree R] (S : List α → R) (D : ℕ → List α → R),
-      IsLieSeries S → (∀ k w, (k.factorial : R) * D k w = sigPow S k w) →
-        IsShuffleGroupLike (expSum D)) ∧
-    ∀ S : List α → ℚ, IsLieSeries S → S ≠ 0 →
-      IsShuffleGroupLike (expSeries S) ∧ ∃ w, ∀ n : ℤ, expSeries S w ≠ n :=
-  ⟨fun _ _ _ _ _ hS hD => isShuffleGroupLike_exp hS hD,
-    fun _ hS hne => exists_not_integer_coeff hS hne⟩
+end Exp
+
+/-- **Bundle for `prop:exponential-of-lie-series`.** Let `R` have no additive torsion, and let `S`
+be a Lie series with divided powers `D k`. (1) The sum of the `D k` is shuffle group-like. (2) If
+`S` is not zero, that sum has a coefficient that is not an integer. -/
+theorem exponential_of_lie_series [DecidableEq α] [IsAddTorsionFree R] (S : List α → R)
+    (D : ℕ → List α → R) (hS : IsLieSeries S)
+    (hD : ∀ k w, (k.factorial : R) * D k w = sigPow S k w) :
+    IsShuffleGroupLike (expSum D) ∧ (S ≠ 0 → ∃ w, ∀ n : ℤ, expSum D w ≠ n) :=
+  ⟨isShuffleGroupLike_exp hS hD, exists_not_integer_coeff hS hD⟩
 
 end QOU.LiftingDescent.LieSeriesExponential
