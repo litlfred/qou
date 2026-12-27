@@ -1068,3 +1068,8 @@ New since August: `prop:cottingham-np-split` (`nuclear-interactions/cottingham-n
 ## Note 2026-12-26 (qou PR #19890)
 
 lem:jones-mobius-diagonal now has full Lean: jones_eq_mobius_contact (explicit hypotheses, composes jones_markov_trace_commRing).
+
+---
+
+**2026-12-27 (thread "Close the mass accuracy gap", PR #19811, audit `docs/audits/2026-12-26-mass-rows-gap-map.md` §7, probe `computations/probes/np_polarizability/`).**
+Model isovector magnetic polarizability: the Δ pole cancels in n−p (SU(6)); the diamagnetic leading term with the model's inputs is `β^{n−p} = 2αq₀²/m_p³ = 1.67e-4 fm³` (corpus HBχPT 1.32; WLCM 1.12 ± 0.40). Pathway A1's +35 eV omits the Cottingham subtraction; restoring it with either model `β` and either `Λ₀` (2m_ρ, m_Δ) moves Δm_np by −8.2 % to +18 %. `S = 0` needs `β = 1.425` (2m_ρ) or 2.142 (m_Δ). Open: a derivation of `Λ₀`, and whether the subtraction belongs in a model with no virtual photons. Stays todo.
