@@ -42,11 +42,8 @@ each $\varepsilon^{n}$ truncation, in the manner of a transseries
 beyond-all-orders term — an explicit home as a single element of the
 value group.
 
-**Scope.** The equivalence is a re-grading, not a new theorem. By
-Mostow rigidity the volume series $\mathrm{Vol} = \sum_n \Phi_n$
-converges in $\mathbb{R}$ ([Chern–Simons evaluation
-faithfulness](#conj:cs-evaluation-faithfulness)), so the archimedean
-value is recovered by the standard part and no surreal arithmetic is
-needed to evaluate it. The depth-$\omega$ statement is a single graded
+**Scope.** The equivalence is a re-grading, not a new theorem. It says
+nothing about hyperbolic volumes: a volume has [no contributions above
+level 0](#rem:tangent-tower-evaluation) of the brane tower. The depth-$\omega$ statement is a single graded
 witness for perpetuity — the narrowing — not an archimedean
 obligation.
