@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-27T14:38:37Z
+updated_at: 2026-12-27T14:54:32Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -34,8 +34,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- qou-hd19: 2026-12-19 swarm handover: per-thread status of the Dec 18 sibling wave (SM conditionals, three-volume reorg, base-ring and Module.End ports) (updated 2026-12-27T14:20:00Z)
-- qou-sfms: Swarm: drain the milestone backlogs (2026-12-14) (updated 2026-12-27T14:20:00Z)
+- none pushed within 30 min as of 2026-12-27T14:54:32Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -66,7 +65,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-27T14:38:37Z from live section files._
+_Generated 2026-12-27T14:54:32Z from live section files._
 
 **Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)) — from `section-bring-theta-reducible-n5.md`
 - **Open:** non-abelian images for 10 ≤ n ≤ 59.
@@ -524,3 +523,4 @@ Status spelling only (2026-12-23): `working` is not a status that the bean tools
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
 - 2026-12-27T14:23:02Z keeper: heartbeat (2 live peer(s) under qou-swrm).
 - 2026-12-27T14:38:37Z keeper: heartbeat (2 live peer(s) under qou-swrm).
+- 2026-12-27T14:54:32Z keeper: heartbeat (0 live peer(s) under qou-swrm).
