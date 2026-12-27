@@ -1,5 +1,4 @@
 import QOU.BraidsAndKnots.KashaevLinkTypes
-import QOU.Transcendental.BraidKnotOctonion.FigureEightBraidVolume
 import QOU.Transcendental.HyperbolicVolume.BraidClosure.AmbientIsotopyImageCarrier
 import QOU.Transcendental.LayeredGluing.EightEleven
 import QOU.Transcendental.LayeredGluing.FoldedVolume
@@ -27,12 +26,15 @@ namespace QOU.Core.LayeredGluing
 
 open SimplexGluing QOU.LinkCarrier QOU.LinkCarrier.KashaevJones QOU.MathlibExt.PL.GeomBraid QOU.HyperbolicVolume
 
+/-- `e^{πi/2N}`: a fourth root of `e^{2πi/N}`. -/
+noncomputable def fourthRoot (N : ℕ) : ℂˣ := Units.mk0 (Complex.exp ((Real.pi / (2 * N) : ℝ) * Complex.I)) (Complex.exp_ne_zero _)
+
 /-- **The volume conjecture for the 2-bridge knot of the word `w`** (open; bean qou-b5h9). -/
 def TwoBridgeVolumeConjecture {m : ℕ} (w : Fin (m + 1) → Bool) : Prop :=
   ∀ (K : QOU.MathlibExt.PL.PolygonalLink ℝ (Fin 3 → ℝ)) (hK : LinkClass.card ⟦K⟧ = 1),
     Nonempty (((linkInSphere K)ᶜ : Set S3) ≃ₜ Glue.Space (Glue.ofGluing (folded w)) ℝ 2) →
       Filter.Tendsto (fun N : ℕ => (2 * Real.pi / ((N + 1 : ℕ) : ℝ)) *
-        Real.log ‖colouredJonesR3 (N + 1) (QOU.Knot.FigureEightVolume.quarterRoot (N + 1)) ⟨⟦K⟧, hK ▸ Nat.one_pos⟩‖)
+        Real.log ‖colouredJonesR3 (N + 1) (fourthRoot (N + 1)) ⟨⟦K⟧, hK ▸ Nat.one_pos⟩‖)
         Filter.atTop (nhds (foldedVolume w))
 
 /-- **The volume conjecture for the knot 8₁₁** (open; bean qou-b5h9). -/
