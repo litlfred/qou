@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-12-27T17:00:55Z
+updated_at: 2026-12-27T17:15:18Z
 parent: qou-5vkl
 ---
 
@@ -332,3 +332,5 @@ Left, each needs reading (no guessing): cell_expansion/{fm_three_body,ope_pair,p
 - Ratchet: NEW 1, undeclared 1370, baseline 1598 unchanged.
 - Left: rho_mass_2026_12_26/t1_t2_t3.py reads the comparison-stamped master atlas, so its anchor is a choice (proton or comparison), not evidence. Not declared.
 - Lesson: do not narrow the writes_witness heuristic; a tighter version dropped 321 producers of which 298 are named in witnesses (real writers).
+
+- 2026-12-27 17:2xZ: t1_t2_t3 declared physical_proton (reads atlas `pred`, the proton column per its q0AnchorReason; other inputs proton-stamped). Ratchet NEW 0. PR #20785.
