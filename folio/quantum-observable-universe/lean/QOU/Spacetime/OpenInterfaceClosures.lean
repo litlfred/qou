@@ -24,7 +24,7 @@ three structural spacetime interfaces (`qou-w4s4`, `RT-06`, `RT-07`):
      `K₁ = E₁`, `K₂ = E₂`, and `K₃ = q K₁ K₂ - q⁻¹ K₂ K₁`:
      `q K₂ K₃ - q⁻¹ K₃ K₂ = -δ² K₁ - 2 K₂ - δ(δ² - 1) I` and
      `q K₃ K₁ - q⁻¹ K₁ K₃ = -2 K₁ - δ² K₂ - δ(δ² - 1) I` with `δ = q + q⁻¹`.
-   - Bring's `2 + 4 → 4` Joukowski bar-quotient folding and coupling of the
+   - Joukowski bar-folding, Bring's six branch points folding onto three values, and coupling of the
      `(2, 1)` kite-head holonomy `H_v = I + c₁ E₁ + c₂ E₂` to Takemura's
      3-term degree-2 multiplicative `q`-Heun difference operator, shifting the
      central `z¹` accessory parameter by `Δβ₁(c₁, c₂) = -(q + q⁻¹)(c₁ + c₂)`
@@ -212,11 +212,9 @@ theorem aw3_kite_head_accessory_trace {R : Type*} [CommRing R] (q q_inv c1 c2 : 
   dsimp only [Mat2.tr, Mat2.mul, Mat2.add, Mat2.smul, Mat2.id, tl3E1, tl3E2]
   ring
 
-/-- Bring curve `2 + 4 → 4` Joukowski bar-quotient folding: under the cleared Joukowski map
-`J(z, z_inv) = z + z_inv`, each reciprocal pair `(z, z_inv)` and `(z_inv, z)` folds onto a
-single invariant image, while the two bar-fixed cusps `(1, 1)` and `(-1, -1)` map to `+2` and
-`-2` with separation `4`, collapsing `6 = 2 + 4` discriminant branch points onto `4` marked
-singularities for the `q`-Heun operator. -/
+/-- Joukowski bar-folding: under the cleared Joukowski map `J(z, z_inv) = z + z_inv`, each
+reciprocal pair `(z, z_inv)` and `(z_inv, z)` has one image, and the two bar-fixed points `(1, 1)`
+and `(-1, -1)` map to `+2` and `-2`, with difference `4`. -/
 theorem bring_joukowski_bar_folding {R : Type*} [CommRing R] (z1 z1_inv z2 z2_inv : R) :
     let J := fun u u_inv : R => u + u_inv
     J z1 z1_inv = J z1_inv z1 ∧
@@ -225,6 +223,23 @@ theorem bring_joukowski_bar_folding {R : Type*} [CommRing R] (z1 z1_inv z2 z2_in
     J (-1) (-1) = -2 ∧
     J 1 1 - J (-1) (-1) = 4 := by
   refine ⟨by ring, by ring, by ring, by ring, by ring⟩
+
+/-- Bring's branch points fold onto three values. The branch sextic of the projection `z = x₀/x₁`
+(`-1` times the discriminant of the colour cubic) is `z³` times the cubic
+`16w³ + 24w² - 13w + 2` in `w = z + z_inv`. That cubic takes the values `200` at `w = 2` and `-4`
+at `w = -2`, so neither is a root when `10` is invertible. The last identity combines the cubic and
+its derivative to `25`, so then the three roots are distinct too. -/
+theorem bring_branch_points_fold_to_three {R : Type*} [CommRing R] (z z_inv : R)
+    (hz : z * z_inv = 1) :
+    let C := fun w : R => 16 * w ^ 3 + 24 * w ^ 2 - 13 * w + 2
+    16 * z ^ 6 + 24 * z ^ 5 + 35 * z ^ 4 + 50 * z ^ 3 + 35 * z ^ 2 + 24 * z + 16 =
+      z ^ 3 * C (z + z_inv) ∧
+    C 2 = 200 ∧
+    C (-2) = -4 ∧
+    ∀ w : R, (36 * w + 45) * C w + (-12 * w ^ 2 - 21 * w + 5) * (48 * w ^ 2 + 48 * w - 13) = 25 := by
+  refine ⟨?_, by ring, by ring, fun w => by ring⟩
+  linear_combination
+    (-48*z^4 - 48*z^3*z_inv - 48*z^3 - 16*z^2*z_inv^2 - 24*z^2*z_inv - 35*z^2 - 16*z*z_inv - 24*z - 16) * hz
 
 /-- Coefficient tuple of Takemura's 3-term degree-2 multiplicative `q`-Heun difference operator
 `(α₂ z² + α₁ z + α₀) f(q z) - (β₂ z² + β₁ z + β₀) f(z) + (γ₂ z² + γ₁ z + γ₀) f(q⁻¹ z)`. -/
@@ -480,6 +495,9 @@ theorem spacetime_open_interface_closures_package {R : Type*} [CommRing R]
        Mat2.mul (Mat2.mul (heckeSigma2 q q_inv) (heckeSigma1 q q_inv)) (heckeSigma2 q q_inv)) ∧
     ((coupleKiteHeadQHeun C_flat q q_inv c1 c2).beta1 - C_flat.beta1 =
        -(q + q_inv) * (c1 + c2)) ∧
+    (∀ z z_inv : R, z * z_inv = 1 →
+      16 * z ^ 6 + 24 * z ^ 5 + 35 * z ^ 4 + 50 * z ^ 3 + 35 * z ^ 2 + 24 * z + 16 =
+        z ^ 3 * (16 * (z + z_inv) ^ 3 + 24 * (z + z_inv) ^ 2 - 13 * (z + z_inv) + 2)) ∧
     (∀ i j : Fin 3,
       let g_perp := (9 : R) - 6 * u + 2 * u ^ 2
       let g_par  := (9 : R) + 12 * u + 8 * u ^ 2
@@ -493,6 +511,7 @@ theorem spacetime_open_interface_closures_package {R : Type*} [CommRing R]
   refine ⟨tl3_rep_exact_relations q q_inv,
     hecke_h3_skein_and_braid q q_inv hq,
     (takemura_q_heun_accessory_shift_and_bijection C_flat q q_inv c1 c2 0 0 0 0).1,
+    fun z z_inv hz => (bring_branch_points_fold_to_three z z_inv hz).1,
     fun i j => td_unimodular_cometric_cancels_linear_drift u i j,
     ?_⟩
   have hklv := kashaev_luo_vartanov_pachner_2_3_angle_cocycle pi_R phi L TN TS hN hS

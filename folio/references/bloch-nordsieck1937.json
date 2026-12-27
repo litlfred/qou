@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bloch-nordsieck1937",
+  "type": "article-journal",
+  "title": "Note on the Radiation Field of the Electron",
+  "author": [
+    {
+      "family": "Bloch",
+      "given": "F."
+    },
+    {
+      "family": "Nordsieck",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "52",
+  "issue": "2",
+  "page": "54-59",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.52.54"
+}

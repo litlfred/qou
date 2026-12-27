@@ -14,10 +14,7 @@
   "kind": "definition",
   "title": "Mass-side $\\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant",
-    "papers/quantum-observable-universe/blocks/def-q-beta-bar-even-kernel-typeclass",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-q-eq-one-shadow-gate",
-    "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate"
+    "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant"
   ],
   "cites": [
     "references/jones1987",

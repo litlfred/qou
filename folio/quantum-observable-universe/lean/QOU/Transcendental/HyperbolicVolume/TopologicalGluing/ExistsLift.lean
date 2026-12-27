@@ -19,10 +19,10 @@ namespace QOU.HyperbolicVolume
 
 open TopologicalGluing QOU.Core.IdealGluingCombinatorics
 
-/-- Each tetrahedron of a glued space lifts to `H³`, with a prescribed value at one point. -/
-theorem exists_simplex_lift {n : ℕ} {G : Gluing n} {q : H3 → GluedSimplices G} (hq : IsHyperbolicCover q) (i : Fin n)
-    (x₀ : IdealSimplex) (y₀ : H3) (h : q y₀ = Quot.mk _ (i, x₀)) :
-    ∃ s : IdealSimplex → H3, Continuous s ∧ s x₀ = y₀ ∧ ∀ x, q (s x) = Quot.mk _ (i, x) := by
+/-- Each tetrahedron of a glued space lifts to every covering space, with a prescribed value at one point. -/
+theorem exists_simplex_lift {Y : Type*} [TopologicalSpace Y] {n : ℕ} {G : Gluing n} {q : Y → GluedSimplices G}
+    (hq : IsCoveringMap q) (i : Fin n) (x₀ : IdealSimplex) (y₀ : Y) (h : q y₀ = Quot.mk _ (i, x₀)) :
+    ∃ s : IdealSimplex → Y, Continuous s ∧ s x₀ = y₀ ∧ ∀ x, q (s x) = Quot.mk _ (i, x) := by
   let S : Set (Fin 4 → ℝ) := {x | x ∈ stdSimplex ℝ (Fin 4) ∧ ∀ k, x k ≠ 1}
   have hle : ∀ x ∈ stdSimplex ℝ (Fin 4), ∀ m, x m ≤ 1 := fun x hx m => by
     rw [← hx.2]; exact Finset.single_le_sum (fun j _ => hx.1 j) (Finset.mem_univ m)
@@ -37,7 +37,7 @@ theorem exists_simplex_lift {n : ℕ} {G : Gluing n} {q : H3 → GluedSimplices 
     · nlinarith
   haveI : ContractibleSpace IdealSimplex := hS.contractibleSpace ⟨x₀.1, x₀.2⟩
   haveI : LocPathConnectedSpace IdealSimplex := hS.locPathConnectedSpace
-  obtain ⟨s, ⟨h0, h1⟩, -⟩ := hq.cov.existsUnique_continuousMap_lifts
+  obtain ⟨s, ⟨h0, h1⟩, -⟩ := hq.existsUnique_continuousMap_lifts
     ⟨fun x : IdealSimplex => (Quot.mk _ (i, x) : GluedSimplices G), continuous_quot_mk.comp (by fun_prop)⟩ x₀ y₀ h
   exact ⟨s, s.continuous, h0, congrFun h1⟩
 

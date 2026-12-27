@@ -1,4 +1,4 @@
-*Let $K$ be a field and $C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2$ linear maps of finite-dimensional spaces. Then*
+*Let $K$ be an integral domain and $C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2$ linear maps of finitely generated $K$-modules, and write $\dim$ for the rank of a module, the dimension after extension to the field of fractions. Then*
 $$
   \dim\ker d_1 - \dim\operatorname{im}d_0 \;\ge\; \dim C^1 - \dim C^0 - \dim C^2 .
 $$

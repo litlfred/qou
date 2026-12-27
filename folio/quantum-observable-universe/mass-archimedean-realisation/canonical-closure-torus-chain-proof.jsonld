@@ -22,7 +22,6 @@
     "papers/quantum-observable-universe/blocks/prop-milnor-total-curvature-bridge"
   ],
   "cites": [
-    "references/birman1974",
     "references/milnor1950"
   ],
   "text": "canonical-closure-torus-chain-proof.md",

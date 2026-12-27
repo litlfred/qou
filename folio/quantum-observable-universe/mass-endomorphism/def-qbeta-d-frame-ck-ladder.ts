@@ -9,7 +9,7 @@ export default definition({
     ref: "qou:QOU.QBeta.DFrameCkLadder.sixRungs",
     validation: "not_checked",
   },
-  uses: ["conj:qbeta-c-k-closed-forms"],
+  uses: [],
   cites: [],
   tags: [
     "precision-ladder",

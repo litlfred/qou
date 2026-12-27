@@ -104,6 +104,22 @@
         "reviewed_at": "2026-12-24T16:23:38.485Z",
         "evidence": "Verified byte-for-byte that folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md differs from prior PASS-attested main (ae3a684a4c7b) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
         "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:21:46Z",
+        "reviewed_sha": "7849b9ed6105ac8775f433fb1054957713929f66",
+        "field_hash": {
+          "md": "e1f4fead77cf",
+          "ts": "cf431a39320f",
+          "proof_md": "68b5a94c4ffa"
+        },
+        "result": "pass",
+        "evidence": "The three items were compared with transcription_fibre_rank_two. Since 68fc8ac1c4 only the references to the retired conjecture changed: item 1 states its base-change hypothesis in full and no longer cites the conjecture, which changes no claim. Item 1 in Lean is the count C(n,2) = 1 iff n = 2 and the step from the ranks; the base change itself is a hypothesis in the text. Item 2 was checked by hand (the two identities, the determinant of E + pE^T, the change of basis) and item 3 was compared with the Lean statement; its Noetherian part rests on the Lean proof, of which the text is an outline. Remark for the author: the note of 2026-12-08 in the .ts still names conj:fibre-rank-naturality and has no later note that says it is retired. The Lean was compiled at this commit (93 modules, no error, no sorry); the declaration named in lean.ref depends only on propext, Classical.choice and Quot.sound."
       }
     ]
   }
