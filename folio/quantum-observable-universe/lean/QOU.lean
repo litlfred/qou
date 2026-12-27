@@ -969,6 +969,7 @@ import MathlibExt.BranchedCoverRiemannHurwitz
 import MathlibExt.BrickTiling
 import MathlibExt.BringHodgeSplitting
 import MathlibExt.BringMirrorCohomology
+import MathlibExt.BringCycleBasis
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import MathlibExt.CauchyBinet
