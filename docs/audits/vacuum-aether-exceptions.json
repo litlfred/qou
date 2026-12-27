@@ -1,6 +1,11 @@
 {
  "note": "Vacuum-aether audit findings with a hand-reviewed reason: either the statement is field-bound in substance (the reason says why no commutative-ring form exists) or it is already over a commutative ring and the module the detector counts is the object of the statement. Per file: the debt classes and the count above the hypothesis baseline that the reason covers, the reason, and where it was recorded. Never add an entry for a statement that could be restated.",
  "files": {
+  "QOU/BraidsAndKnots/BurauB3Faithful.lean": {
+   "gratuitous_post_tau_fibre": 8,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R] with t a unit. The statement is about the 2 by 2 Burau matrices and the matrices of the three-strand Hecke algebra, so the matrices are its object; the growth is in lemmas that expand a matrix entry by entry.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
    "gratuitous_post_tau_fibre": 9,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any nontrivial commutative ring (chiral_odd_rank_two, with IsUnit and non-zero-divisor hypotheses, no field). The Matrix and LinearMap tokens are the transfer matrix F diag(0, u, v) F whose rank is the statement.",
@@ -16,6 +21,11 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the annihilator statements are over CommRing (section Annihilator); the ring form nonResonant_of_isUnit_sub (indicial values k - (a_i - a_j) units, over any commutative ring) is now proved (qou-aq30, via FuchsianFormal.nonResonant_of_aeval_of_isUnit). The one field binder left is nonResonant_of_int_roots, which gets those units from c not rational; over a ring that hypothesis does not give units. The Matrix and LinearMap tokens are the tensor-power operators (flips, Casimirs on legs) the statements are about, over CommRing.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/PolynomialInverse.lean": {
+   "gratuitous_post_tau_fibre": 21,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over any commutative rational algebra k; the rational numbers are needed because the inverse is a polynomial with denominators. The objects are linear maps between two arbitrary k-modules and their inverses.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/BraidsAndKnots/HAdicDrinfeld/VectorLevelTen.lean": {
    "gratuitous_post_tau_fibre": 1,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over an arbitrary commutative Q-algebra (section 7c). The one Module token is the free module k^N whose tensor powers carry Drinfeld's crossings; the statement is a conjugacy of operators on it.",
@@ -30,6 +40,16 @@
    "gratuitous_post_tau_fibre": 15,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over an arbitrary commutative ring. The LinearMap and TensorProduct tokens are the invariant form and tensor (cup and cap) on k^N, which are the objects of the statement.",
    "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R]; the rows are cochains of a free module and the differentials between them are the object. The one statement over an integral domain needs a product to vanish only if a factor does.",
+   "pr": "qou-aq30 last findings"
+  },
+  "QOU/BraidsAndKnots/LengthSpectralSequenceH3H4Obstruction.lean": {
+   "gratuitous_post_tau_fibre": 20,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R] and an arbitrary R-algebra with a standard basis. The objects are cochain modules and the maps between them. The one statement over an integral domain needs a product to vanish only if a factor does.",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/BraidsAndKnots/NucleonWeightSpaceEnd.lean": {
    "gratuitous_post_tau_fibre": 12,
@@ -76,9 +96,14 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over F_2-type rings as in BringH1ModTwo; the Submodule tokens are the cohomology classes identified with the theta-characteristic model, which is the statement.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/Confinement/AtomicityTangentForm.lean": {
+   "gratuitous_post_tau_fibre": 21,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R] and an arbitrary R-module V; the tangent form and the Lie algebra of endomorphisms preserving it are the objects.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/Core/KohnoThm128Tq.lean": {
-   "gratuitous_post_tau_fibre": 39,
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; Kohno's T(q) is an operator on V tensor V = R^{iota x iota}, so its decomposition T = K0 + q K1 + (1 - q^2) K2 is a statement about these endomorphisms.",
+   "gratuitous_post_tau_fibre": 50,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; Kohno's T(q) is an operator on V tensor V = R^{iota x iota}, so its decomposition T = K0 + q K1 + (1 - q^2) K2 is a statement about these endomorphisms. Count raised 2026-12-26 for lemmas of the same kind that were added later.",
    "pr": "qou-aq30 first half"
   },
   "QOU/Core/LieDerivativeComplex.lean": {
@@ -153,9 +178,14 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over a commutative ring, with 2 not a zero divisor as the exact hypothesis; the Matrix tokens are the spin-1 adjoint representation of sl2, on which Hom(1, V1) = 0 is stated.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/EightfoldWay/GravityVertexExpectation.lean": {
+   "chiral_q_on_bar_even": 1,
+   "pr": "qou-aq30 last findings",
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over [CommRing R] with q * qi = 1. bidoublet_minus_singlet converts between the two forms of the dimension [3], (q + qi)^2 - 1 and q^2 + 1 + qi^2. Written in delta = q + qi both sides are the same expression and nothing is left to state."
+  },
   "QOU/EightfoldWay/UqSl3ConcreteInstance.lean": {
-   "gratuitous_post_tau_fibre": 8,
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the endomorphism rings Module.End R (iota -> R) of the weight spaces carry the elementary units and partial traces that are the statement.",
+   "gratuitous_post_tau_fibre": 11,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the endomorphism rings Module.End R (iota -> R) of the weight spaces carry the elementary units and partial traces that are the statement. Count raised 2026-12-26 for colour_ribbon_twist, which bundles the same endomorphisms.",
    "pr": "qou-aq30 first half"
   },
   "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
@@ -195,6 +225,11 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): Garoufalidis-Le Theorem 1 with K a field and s not a root of unity: q-holonomicity is a nonzero linear recurrence with coefficients in K[q^n], and the proof divides by q-integers [N]. The integral form over a domain is ColouredJonesIntegralHolonomic.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/MassTheory/CoxeterLengthFiltration.lean": {
+   "gratuitous_post_tau_fibre": 6,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R] and an arbitrary Coxeter system; the length filtration is a chain of submodules of its group algebra, which are the object.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/MassTheory/ElectronPionRelations.lean": {
    "chiral_q_on_bar_even": 1,
    "reason": "Hand-reviewed 2026-12-24 (statement): h_sq says h^2 + 2 = delta^2 - 2 for h = q - q^-1 and delta = q + q^-1. It is the identity that translates h, which is not in the vacuum ring, into delta, so it has to name q. The relation in h alone is pion_sq, which has no q.",
@@ -215,6 +250,11 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Z and Q; the Matrix tokens are the Neumann-Zagier gluing matrices A, B whose rows define the Bloch classes, which are the content.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/MassTheory/OperatorSelectionWeakDuality.lean": {
+   "gratuitous_post_tau_fibre": 13,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over an ordered commutative ring and an arbitrary module; weak duality compares a cost functional with constraint functionals on the module, so linear functionals are the object.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/MassTheory/QHolonomicClosure.lean": {
    "gratuitous_post_tau_fibre": 2,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring; the two Module tokens are the coefficient module of q-holonomic sequences closed under shifts and sums, the content of the closure lemmas.",
@@ -229,6 +269,11 @@
    "gratuitous_post_tau_fibre": 4,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Z; the Matrix tokens are the gluing rows raA a, raB a whose product A B^T is shown symmetric, the content of the statement.",
    "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/TLTraceFormIndefinite.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over an ordered commutative ring and an arbitrary algebra; the one linear functional is the trace whose form is shown to be indefinite.",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/MathlibExt/Bombieri/Bound.lean": {
    "field_on_ring_algebra": 2,
@@ -315,6 +360,11 @@
    "gratuitous_post_tau_fibre": 13,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined. The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
    "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): the statement is about the function field of a curve and the span of its coordinate functions; the genus is a dimension over the constants.",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
    "field_on_ring_algebra": 1,
@@ -621,6 +671,11 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/MathlibExt/FunctionPoints/Points.lean": {
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): points are read from valuations of a function field, and the statement compares its constants under a change of base field; a function field is its object.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
    "field_on_ring_algebra": 1,
    "gratuitous_post_tau_fibre": 1,
@@ -890,6 +945,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 61 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
   },
+  "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): the statement is about the function field of the Klein quartic and its differentials; the ring identity behind it is klein_identity, which is over [CommRing R].",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
    "field_on_ring_algebra": 5,
    "pr": "qou-aq30 second half",
@@ -899,6 +959,11 @@
    "field_on_ring_algebra": 5,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize DivisionRing K. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOverPoint.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): the statement is that a place of a function field lies over each point of the line; a function field is its object.",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
    "field_on_ring_algebra": 2,
@@ -915,6 +980,11 @@
    "field_on_ring_algebra": 2,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 25 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
+   "gratuitous_post_tau_fibre": 22,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): the statement is about points and holomorphic differentials of a plane quartic, a space of dimension three over an algebraically closed field; the ring identity behind it is cube_identity, which is over [CommRing R].",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
    "field_on_ring_algebra": 9,
@@ -1048,6 +1118,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
   },
+  "QOU/MathlibExt/SequenceSpan.lean": {
+   "gratuitous_post_tau_fibre": 11,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over any ring, commutative or not, and an arbitrary module; the span of a sequence is the object.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/MathlibExt/Stepanov/LevelSet.lean": {
    "field_on_ring_algebra": 1,
    "gratuitous_post_tau_fibre": 1,
@@ -1145,10 +1220,15 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. h_sq_add_four, h^2 + 4 = (q + qi)^2, relates the odd h = q - qi to the bar-even q + qi, so q itself has to be named."
   },
+  "QOU/Nuclear/ModularLevelWeight.lean": {
+   "gratuitous_post_tau_fibre": 7,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R]; the duality form, its transpose and the modular operator are endomorphisms of the free module of rank two, which are the object.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/Nuclear/NPChargeSymmetryTheta.lean": {
-   "gratuitous_post_tau_fibre": 28,
+   "gratuitous_post_tau_fibre": 39,
    "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R] with explicit inverses. The objects are endomorphisms of the free module on the eight basis tensors of V^(⊗3): braidings, spin flip and charge symmetry. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R] with explicit inverses. The objects are endomorphisms of the free module on the eight basis tensors of V^(⊗3): braidings, spin flip and charge symmetry. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity. Count raised 2026-12-26 for lemmas of the same kind that were added later."
   },
   "QOU/Nuclear/NPPremiseNSuperselection.lean": {
    "gratuitous_post_tau_fibre": 5,
@@ -1156,9 +1236,14 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R] and an arbitrary R-algebra, with explicit inverses. The endomorphisms are the charge and the interaction that superselection is about. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
   },
   "QOU/Nuclear/NPPremiseNTwoStrand.lean": {
-   "gratuitous_post_tau_fibre": 7,
+   "gratuitous_post_tau_fibre": 12,
    "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is an identity between endomorphisms of the free module on the four basis tensors of V ⊗ V. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is an identity between endomorphisms of the free module on the four basis tensors of V ⊗ V. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity. Count raised 2026-12-26 for lemmas of the same kind that were added later."
+  },
+  "QOU/Nuclear/QuartetSingletClosure.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R]; the one module statement is that an intertwiner between two modules with different central scalars is zero.",
+   "pr": "qou-aq30 last findings"
   },
   "QOU/StandardModel/EwTreePrefactorSources.lean": {
    "chiral_q_on_bar_even": 1,
@@ -1205,6 +1290,26 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about comodules and tensor powers of the two fibres (colour as a Deligne factor). The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
   },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorDegenerate.lean": {
+   "gratuitous_post_tau_fibre": 15,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): already over [CommRing R] with 2 nonzero; the twisted flip is an endomorphism of the functions on pairs of strand labels, and the statement is that it is not a product of two endomorphisms.",
+   "pr": "qou-aq30 last findings"
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean": {
+   "gratuitous_post_tau_fibre": 84,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over [CommRing R]; the file carries endomorphisms of a tensor product of modules to endomorphisms of a function space, so the tensor products and linear maps are the object.",
+   "pr": "qou-aq30 last findings"
+  },
+  "QOU/StandardModel/RankTwoColourJunction/NineProductCrossings.lean": {
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over a commutative ring, and an integral domain where the list of nine crossings is read from vanishing products; the crossings are endomorphisms, which are the object.",
+   "pr": "qou-aq30 last findings"
+  },
+  "QOU/StandardModel/RankTwoColourJunction/RankOneSplit.lean": {
+   "gratuitous_post_tau_fibre": 11,
+   "reason": "Hand-reviewed 2026-12-26 (binders, module docstring and statements): over a commutative monoid for the splitting and over an integral domain for the crossing; the crossing is an endomorphism of a tensor product, and the last step cancels nonzero factors.",
+   "pr": "qou-aq30 last findings"
+  },
   "QOU/StandardModel/RankTwoProductFormGlue.lean": {
    "gratuitous_post_tau_fibre": 29,
    "pr": "qou-aq30 second half",
@@ -1245,10 +1350,25 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring. The remark needs a basis vector fixed by the reflection. Over a ring with 2 a unit the fixed submodule is only projective of rank one, and it need not be free, so the conjugacy is false in general."
   },
+  "folio/quantum-observable-universe/appendix-standard-model/heat-step-and-reflection-form-scope.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the word is a field theory, not a field of scalars.",
+   "pr": "qou-aq30 last findings"
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/odd-torus-character-bend-strip.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the inequalities are stated without division over an ordered commutative ring; the sentence writes item 2 as a quotient, which needs a field.",
+   "pr": "qou-aq30 last findings"
+  },
   "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three.md": {
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the proposition is over a commutative ring. The field occurs in a remark after the proof that applies the vanishing criterion for quantum dimensions, where a product is zero only if a factor is."
+  },
+  "folio/quantum-observable-universe/authors-note/authors-note-open-access.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the word occurs in titles of cited papers and books.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/braids-and-knots/braids-and-knots-chapter-thread.md": {
    "overbundled_qou_axiom": 1,
@@ -1365,6 +1485,11 @@
    "reason": "Hand-reviewed 2026-12-24 (whole text): a section introduction that states no result. It names the axiom system because the section is conditional on it; the statements it points to carry their own hypotheses.",
    "pr": "qou-aq30 second half"
   },
+  "folio/quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.md": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the argument is over every nonzero commutative ring and uses the algebraic closure of a residue field of it; the other place names the number field Q(J).",
+   "pr": "qou-aq30 last findings"
+  },
   "folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.md": {
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
@@ -1399,6 +1524,11 @@
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/information-theory/phase-transition-boundary.md": {
+   "overbundled_qou_axiom": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): a definition: the partition function, the region and the particle knots are data of the quantum observable universe that the sentence introduces, and the action it restricts is defined for one. No result is stated from the axioms here.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/information-theory/swampland-no-global-symmetry.md": {
    "field_on_ring_algebra": 1,
@@ -1455,6 +1585,16 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): the passage from a quantum universe to an observable one is about the axioms, and each item states which of them it uses."
   },
+  "folio/quantum-observable-universe/lifting-and-descent/sweedler-antipode-from-frobenius.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the sentence says what the cited paper proves; the next one says that here the statement holds over any commutative ring.",
+   "pr": "qou-aq30 last findings"
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/sweedler-hopf-algebra.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement is over a commutative ring; the sentence is an aside about a primitive element, which can be nonzero of square zero when 2 is a zero divisor.",
+   "pr": "qou-aq30 last findings"
+  },
   "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
@@ -1469,6 +1609,16 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): restated over a commutative ring; the sentence translates the unit hypothesis of part 2 to a field, where q is not a root of unity."
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/feynman-weight-and-mass-readings.md": {
+   "overbundled_qou_axiom": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the categorical mass is defined for a quantum observable universe, and the paragraph reads the trace identity inside one named example, the representations of SU_q(2). The identity itself is stated without it.",
+   "pr": "qou-aq30 last findings"
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/full-twist-block-support.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement is over a commutative ring; the sentence reads the conjecture through the block decomposition of the Hecke algebra as its cited source states it.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-context.md": {
    "overbundled_qou_axiom": 1,
@@ -1510,6 +1660,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the interpretation of a proposition over a ring; the sentence counts harmonic velocities on a closed surface by a dimension over a field of characteristic 0."
   },
+  "folio/quantum-observable-universe/mechanics-of-the-aether/jones-trace-form-nondegenerate.md": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the results are stated and proved over a commutative ring; one sentence says what the cited papers prove and one translates the unit hypothesis to a field.",
+   "pr": "qou-aq30 last findings"
+  },
   "folio/quantum-observable-universe/models-of-qous/models-of-qous-chapter-thread.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
@@ -1529,6 +1684,11 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the word is the magnetic field, not a field of scalars."
+  },
+  "folio/quantum-observable-universe/q-geometry/van-der-put-reversat-irreducible-q-difference-modules.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement classifies irreducible difference modules over formal Laurent series. The proof divides by a nonzero coordinate, and over a ring with a proper nonzero ideal I the submodule I M shows that no such module is irreducible.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md": {
    "field_on_ring_algebra": 1,
@@ -1570,10 +1730,30 @@
    "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over R; one sentence says that no field is needed and the other says what the cited paper proves.",
    "pr": "qou-aq30 second half"
   },
+  "folio/quantum-observable-universe/quantum-observable-universes/graded-dualizing-complexes.md": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the items are over a commutative ring; the sentences say what the cited paper assumes and what two items become over a field.",
+   "pr": "qou-aq30 last findings"
+  },
   "folio/quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-haar-functional.md": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement is over a commutative ring in which the quantum integers are units; the sentences say what the cited books treat and that here no field is used.",
+   "pr": "qou-aq30 last findings"
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-hopf-bijective-antipode.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement is over a commutative ring; the sentence says what the cited book treats.",
+   "pr": "qou-aq30 last findings"
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-pbw-basis.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the statement is over a commutative ring; the sentence names the classical theorem that it extends.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md": {
    "field_on_ring_algebra": 1,
@@ -1634,6 +1814,11 @@
    "field_on_ring_algebra": 1,
    "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over a nonzero commutative Noetherian ring; one sentence gives a field as an example of a local ring and the other says what the cited paper proves.",
    "pr": "qou-aq30 second half"
+  },
+  "folio/quantum-observable-universe/quantum-universes/hochschild-homology-low-degrees.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-26 (every sentence that names a field): the two groups are computed over a commutative ring; the sentence points to a cited theorem in the setting of its source, and a later chapter states it with its hypotheses.",
+   "pr": "qou-aq30 last findings"
   },
   "folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.md": {
    "overbundled_qou_axiom": 1,

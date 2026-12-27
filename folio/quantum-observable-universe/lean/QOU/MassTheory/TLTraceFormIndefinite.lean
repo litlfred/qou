@@ -19,8 +19,8 @@ reverses words and fixes each `eᵢ`, so `x* = e₂e₁ − e₁e₂ = −x`. He
 value comes from dropping `*`, not from a failure of positivity.
 -/
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -44,26 +44,25 @@ theorem commutator_sq {R : Type*} [CommRing R] [Algebra R A] (δ : R) (e₁ e₂
     mul_smul_comm, smul_mul_assoc, h₂₁₂]
   abel
 
-/-- **The trace form is indefinite.** With the Markov-trace values above and
-`δ > 1`, the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) < 0`. -/
-theorem trace_commutator_sq_neg [Algebra ℝ A] (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[ℝ] ℝ)
+/-- **The trace form is indefinite**, over an ordered commutative ring. The hypotheses
+`δ τ(e₁) = δ τ(e₂) = 1` and `τ(e₁e₂) = τ(e₂e₁) = τ(e₁)²` are the Markov-trace values above, written without
+dividing. For `δ > 1` the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) = 2 τ(e₁)² − 2 < 0`. -/
+theorem trace_commutator_sq_neg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra K A]
+    (δ : K) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[K] K)
     (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
     (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂)
-    (t₁ : τ e₁ = 1 / δ) (t₂ : τ e₂ = 1 / δ)
-    (t₁₂ : τ (e₁ * e₂) = 1 / δ ^ 2) (t₂₁ : τ (e₂ * e₁) = 1 / δ ^ 2) :
-    τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 ∧
+    (t₁ : δ * τ e₁ = 1) (t₂ : δ * τ e₂ = 1)
+    (t₁₂ : τ (e₁ * e₂) = τ e₁ ^ 2) (t₂₁ : τ (e₂ * e₁) = τ e₁ ^ 2) :
+    τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 * τ e₁ ^ 2 - 2 ∧
       τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) < 0 := by
-  have hval : τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 := by
+  have hval : τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 * τ e₁ ^ 2 - 2 := by
     rw [commutator_sq δ e₁ e₂ h₁ h₂ h₁₂₁ h₂₁₂]
     simp only [map_sub, map_add, map_smul, smul_eq_mul, t₁, t₂, t₁₂, t₂₁]
-    have hδ0 : δ ≠ 0 := by linarith
-    have h1 : δ * (1 / δ) = 1 := mul_one_div_cancel hδ0
-    linear_combination (-2 : ℝ) * h1
+    ring
   refine ⟨hval, ?_⟩
   rw [hval]
-  have hδ2 : 1 < δ ^ 2 := by nlinarith
-  have : 2 / δ ^ 2 < 2 := by
-    rw [div_lt_iff₀ (by linarith)]; linarith
-  linarith
+  have h0 : 0 < τ e₁ := (mul_pos_iff_of_pos_left (zero_lt_one.trans hδ)).1 (t₁ ▸ one_pos)
+  have h1 : τ e₁ < 1 := by nlinarith
+  nlinarith
 
 end QOU.MassTheory.TLTraceFormIndefinite

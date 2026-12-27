@@ -98,8 +98,9 @@ noncomputable def lamz (P w : K) : K := P * (w - 1) * (P * w - 1) / ((P - 1) ^ 2
 theorem lamz_pow_eq_lam (q : Kˣ) (hp1 : (q : K) * q - 1 ≠ 0) (m : ℕ) :
     lamz ((q : K) * q) (((q : K) * q) ^ m) =
       lam q m := by
-  rw [lam_eq q m hp1, lamz, pow_succ]
-  ring
+  rw [lamz, ← pow_succ', eq_comm, eq_div_iff (mul_ne_zero (pow_ne_zero _ hp1)
+    (pow_ne_zero _ (mul_ne_zero q.ne_zero q.ne_zero))), ← mul_assoc]
+  exact lam_mul_eq q m
 
 /-- The link ratio `ρ = c²/(νλ)²` at `z = P^{s+1}`; the receiver has `w = P·z = P^{s+2}`. -/
 noncomputable def rhoz (P ν z : K) : K := Rcz P z / (ν * lamz P (P * z)) ^ 2
@@ -109,7 +110,7 @@ theorem rhoz_pow_eq (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) 
     rhoz ((q : K) * q) ν (((q : K) * q) ^ (s + 1)) =
       Rc q s / (ν * lam q (s + 2)) ^ 2 := by
   have h1 : (q : K) * q - 1 ≠ 0 := sub_ne_zero.mpr (by simpa using hp 0)
-  rw [rhoz, Rcz_pow_eq_Rc q hp s, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
+  rw [rhoz, Rcz_pow_eq_Rc q h1 s, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
   ring_nf
 
 /-- The energy rate of the receiving mode on one triad link. -/

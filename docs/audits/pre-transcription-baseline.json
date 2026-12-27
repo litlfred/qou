@@ -809,7 +809,7 @@
    "stage": 3
   },
   "QOU/Confinement/ChargedCurrentW.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/ChiralityPairBit.lean": {
    "stage": 4
@@ -875,7 +875,7 @@
    "stage": 3
   },
   "QOU/Confinement/IsospinRaisingRoundTrip.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/LeftLineDefinition.lean": {
    "stage": 4
@@ -893,7 +893,7 @@
    "stage": 4
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/OneSidedWeakVertex.lean": {
    "stage": 4
@@ -937,9 +937,6 @@
   "QOU/Confinement/RightLineTraceObstruction.lean": {
    "stage": 4
   },
-  "QOU/Confinement/T35WeakVertexTrace.lean": {
-   "stage": 4
-  },
   "QOU/Confinement/TPlusChargedCurrentElement.lean": {
    "stage": 4
   },
@@ -962,10 +959,10 @@
    "stage": 4
   },
   "QOU/Confinement/YukawaStrandOrder.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/YukawaTypeStrength.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
    "stage": 4
@@ -1529,7 +1526,7 @@
    "stage": 4
   },
   "QOU/EightfoldWay/HyperchargeUniqueness.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/EightfoldWay/IndecomposableQuotientPrune.lean": {
    "stage": 3
@@ -1628,7 +1625,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
    "stage": 3
@@ -1645,11 +1642,8 @@
   "QOU/FluidDynamics/q_ns_block_ladder_negative.lean": {
    "stage": 4
   },
-  "QOU/FluidDynamics/q_ns_block_pairing_nondegenerate.lean": {
-   "stage": 4
-  },
   "QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
    "stage": 4
@@ -1661,13 +1655,13 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_component_haar_biorth.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_component_lap.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_component_lap_quadrants.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_eigenvalue_cut.lean": {
    "stage": 4
@@ -1688,7 +1682,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_peter_weyl_haar_complete.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_qlegendre_band_edge.lean": {
    "stage": 4
@@ -1703,10 +1697,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
-   "stage": 4
-  },
-  "QOU/FluidDynamics/q_ns_qlegendre_recurrence.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_qlegendre_scales.lean": {
    "stage": 4
@@ -1717,17 +1708,14 @@
   "QOU/FluidDynamics/q_ns_spin_chain.lean": {
    "stage": 4
   },
-  "QOU/FluidDynamics/q_ns_triad_core.lean": {
-   "stage": 4
-  },
   "QOU/FluidDynamics/q_ns_triad_derivation.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_triad_eigen_signs.lean": {
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_triad_noncomm.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/q_ns_triad_raising_coupling.lean": {
    "stage": 4
@@ -1736,7 +1724,7 @@
    "stage": 4
   },
   "QOU/FluidDynamics/q_ns_twisted_transport.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/FluidDynamics/surreal_enstrophy_finite_modes.lean": {
    "stage": 4
@@ -2042,13 +2030,13 @@
    "stage": 4
   },
   "QOU/MassTheory/BondCubicY2111Poly.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/BondCubicY221Poly.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/BondCubicY311Poly.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/BondRecurrence.lean": {
    "stage": 3
@@ -2501,7 +2489,7 @@
    "stage": 4
   },
   "QOU/MassTheory/PhotonCartanSplit.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/PhotonChargeConservation.lean": {
    "stage": 3
@@ -3857,7 +3845,7 @@
    "stage": 4
   },
   "QOU/Observations/CrystalPhotonCollision.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Observations/ElectronMassChartWeight.lean": {
    "stage": 4
@@ -4009,11 +3997,8 @@
   "QOU/StandardModel/AnnularLabelUniversalTrace.lean": {
    "stage": 3
   },
-  "QOU/StandardModel/AntiparticleCPImageMass.lean": {
-   "stage": 4
-  },
   "QOU/StandardModel/AntiparticleDualWeightTrace.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
    "stage": 4
@@ -4064,7 +4049,7 @@
    "stage": 3
   },
   "QOU/StandardModel/ColourTripletCommutant.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
    "stage": 4
@@ -4262,7 +4247,7 @@
    "stage": 3
   },
   "QOU/StandardModel/Su3StructureConstants.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean": {
    "stage": 4

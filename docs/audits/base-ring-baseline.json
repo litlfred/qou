@@ -677,9 +677,6 @@
   "QCalculus/QDifferenceConfluentObstruction.lean": {
    "field-class": 1
   },
-  "QCalculus/ThomaeJacksonCalculus.lean": {
-   "field-class": 1
-  },
   "QOU/BraidsAndKnots/AJMinimality.lean": {
    "field-class": 1
   },
@@ -909,9 +906,6 @@
   "QOU/EightfoldWay/MesonLabelEmbeddings.lean": {
    "field-class": 1
   },
-  "QOU/EightfoldWay/MesonOctetTracelessSplit.lean": {
-   "field-class": 1
-  },
   "QOU/EightfoldWay/MesonRatioSelectionStatus.lean": {
    "field-class": 1
   },
@@ -927,9 +921,6 @@
   "QOU/FluidDynamics/QArithmetic.lean": {
    "field-class": 1
   },
-  "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
-   "field-class": 1
-  },
   "QOU/FluidDynamics/pair_phase1_riccati.lean": {
    "field-class": 1
   },
@@ -939,25 +930,10 @@
   "QOU/FluidDynamics/physical_layer_leray.lean": {
    "field-class": 1
   },
-  "QOU/FluidDynamics/q_ns_triad_core.lean": {
-   "field-class": 2
-  },
-  "QOU/FluidDynamics/q_ns_triad_derivation.lean": {
-   "field-class": 1
-  },
-  "QOU/FluidDynamics/q_ns_triad_noncomm.lean": {
-   "field-class": 1
-  },
-  "QOU/FluidDynamics/q_ns_twisted_transport.lean": {
-   "field-class": 1
-  },
   "QOU/FluidDynamics/surreal_enstrophy_finite_modes.lean": {
    "field-class": 1
   },
   "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
-   "field-class": 1
-  },
-  "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
    "field-class": 1
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
@@ -1324,7 +1300,7 @@
    "field-class": 2
   },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
-   "field-class": 2
+   "field-class": 1
   },
   "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
    "field-class": 1

@@ -43,9 +43,8 @@ def Rcz (P z : K) : K :=
     ((P - 1) ^ 2 * (P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1))
 
 /-- **`Rcz` is `Rc` at `z = P^{s+1}`.** -/
-theorem Rcz_pow_eq_Rc (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (s : ℕ) :
+theorem Rcz_pow_eq_Rc (q : Kˣ) (h1 : (q : K) * q - 1 ≠ 0) (s : ℕ) :
     Rcz ((q : K) * q) (((q : K) * q) ^ (s + 1)) = Rc q s := by
-  have h1 : (q : K) * q - 1 ≠ 0 := sub_ne_zero.mpr (by simpa using hp 0)
   have hq0 : (q : K) ≠ 0 := q.ne_zero
   have hz : ((q : K) * q) ^ (s + 1) ≠ 0 := pow_ne_zero _ (mul_ne_zero hq0 hq0)
   have hqq : (((q⁻¹ : Kˣ) : K)) * (q : K) = 1 := by simp
@@ -64,7 +63,7 @@ theorem Rcz_pow_eq_Rc (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1
       (((q : K) * q) ^ (s + 1) - 1) / ((q : K) * q - 1) := by
     rw [eq_div_iff h1, pow_sub_one_eq]
   unfold Rc
-  rw [hkap, ← nf_eq_nfc hp (s + 1), hj]
+  rw [hkap, ← nf_eq_nfc h1 (s + 1), hj]
   unfold nf Rcz
   generalize ((q : K) * q) ^ (s + 1) = Z at hz ⊢
   generalize (q : K) * q = x at h1 ⊢

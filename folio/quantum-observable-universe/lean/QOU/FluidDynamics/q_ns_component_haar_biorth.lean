@@ -13,23 +13,24 @@ bean `qou-kdh5`.
 `S = X₊X₋ − q² X₋X₊` and the twist `R = θ_{q, q⁻¹}`:
 
 * `lapS_mul`: `S` is an `R²`-twisted derivation, `S(fg) = S f · R²g + f · S g`.
-* `haar_lap_transpose`: `h(x · L y) = h((L x − S x) · R² y)` (for `q` not a root of unity,
+* `haar_lap_transpose`: `h(x · L y) = h((L x − S x) · R² y)` (when every `q^n − 1` is a unit,
   from `h ∘ X± = 0`).
 * `haarState_mul_eq_zero_of_eigen`: if `x`, `y` are `L`-eigenvectors, `x` is an `S`-eigenvector
-  and `y` an `R`-eigenvector, and `μ ≠ (λ − s) d²`, then `h(x y) = 0`.
+  and `y` an `R`-eigenvector, and `μ − (λ − s) d²` is a unit, then `h(x y) = 0`.
 
 The component eigenbases of `q_ns_component_lap` / `q_ns_component_lap_quadrants` meet these
 hypotheses: the `ζ`-polynomial factor is killed by `S` and fixed by `R`, so `S` and `R` see only
 the monomial prefix. The eigenvalues match across two dual pairs (`eig_match_dg`,
-`eig_match_db`), and `cdiag_injective` finishes:
+`eig_match_db`), and `cdiag_sub_isUnit` finishes:
 
 * `haarState_compPoly_compPolyDG`: `α^a β^m p_{n'}(ζ)` and `δ^a γ^m p^{DG}_n(ζ)` are
   Haar-orthogonal for `n ≠ n'`;
 * `haarState_compPolyAG_compPolyDB`: the same for `α^a γ^m` and `δ^a β^m`.
 
-Not stated here: the diagonal pairings `h(x_n y_n) ≠ 0` (checked in sympy for `a, m, n ≤ 3`,
-not proved), and the assembly of the four quadrants into one Peter–Weyl decomposition.
-Everything is over a generic field `K`; the only hypothesis is that `q` is not a root of unity.
+The diagonal pairings `h(x_n y_n)` and the assembly of the four quadrants into one Peter–Weyl
+decomposition are in `q_ns_peter_weyl_haar_complete`. Everything is over a commutative ring `K`;
+the only hypothesis is that `q^n − 1` is a unit for every `n ≥ 1`. Over a field this says that `q`
+is not a root of unity.
 -/
 
 namespace QOU.FluidDynamics.ComponentLap
@@ -157,7 +158,7 @@ section Haar
 
 open Polynomial
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 local notation "tw" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
@@ -182,96 +183,91 @@ theorem tw_mul_ev {u : OqSU2 K q} {d : K} (hu : tw u = d • u) (P : K[X]) :
 
 /-! ### Eigenvalue bookkeeping on the two dual pairs -/
 
-theorem jk_eq_div {z : K} (hz : z ≠ 1) (n : ℕ) : jk z n = (z ^ n - 1) / (z - 1) :=
-  eq_div_of_mul_eq (sub_ne_zero.2 hz) (jk_mul_sub_one z n)
-
-/-- `[k]_{x⁻¹} = x (x^k − 1) / (x^k (x − 1))`. -/
-theorem jk_inv_div {x : K} (hx0 : x ≠ 0) (hx : x ≠ 1) (k : ℕ) :
-    jk x⁻¹ k = x * (x ^ k - 1) / (x ^ k * (x - 1)) := by
-  rw [eq_div_iff (mul_ne_zero (pow_ne_zero _ hx0) (sub_ne_zero.2 hx))]
-  cases k with
+/-- `x^r [r]_y = x [r]_x` when `x y = 1`. -/
+theorem jk_inv_mul {x y : K} (hxy : x * y = 1) (r : ℕ) : x ^ r * jk y r = x * jk x r := by
+  cases r with
   | zero => simp
-  | succ n =>
-    have h1 := jk_reverse (y := x) (z := x⁻¹) (mul_inv_cancel₀ hx0) n
-    have h2 := jk_mul_sub_one x (n + 1)
-    rw [pow_succ]
-    linear_combination (x - 1) * x * h1 + x * h2
+  | succ n => rw [← jk_reverse hxy n, pow_succ]; ring
 
-/-- The matching identity behind `α^a β^m ↔ δ^a γ^m`, in `x = q²`. -/
-theorem match_dg_x {x : K} (hx0 : x ≠ 0) (hx : x ≠ 1) (a m n : ℕ) :
-    (jk x⁻¹ (a + n) * jk x (m + n + 1) - (jk x⁻¹ a * x ^ m - x * jk x m)) *
-        (x ^ a * (x ^ m)⁻¹) = jk x⁻¹ (m + n) * jk x (a + n + 1) := by
-  have hx' : x - 1 ≠ 0 := sub_ne_zero.2 hx
-  have e : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
-  have ew : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx'
-  have ea : x ^ a * x⁻¹ ^ a = 1 := by rw [← mul_pow, e, one_pow]
-  have em : x ^ m * x⁻¹ ^ m = 1 := by rw [← mul_pow, e, one_pow]
-  have en : x ^ n * x⁻¹ ^ n = 1 := by rw [← mul_pow, e, one_pow]
-  have jkx : ∀ k, jk x k = (x ^ k - 1) * (x - 1)⁻¹ := fun k => by
-    linear_combination (-(jk x k)) * ew + (x - 1)⁻¹ * jk_mul_sub_one x k
-  have jku : ∀ k, jk x⁻¹ k = (x⁻¹ ^ k - 1) * (-x * (x - 1)⁻¹) := fun k => by
-    linear_combination (jk x⁻¹ k * (x - 1)⁻¹) * e - jk x⁻¹ k * ew -
-      (x * (x - 1)⁻¹) * jk_mul_sub_one x⁻¹ k
-  simp only [jkx, jku, pow_add, pow_one]
-  linear_combination (-(x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x ^ a)*(x ^ m) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ n)*(x) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ n) - (x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ n) + (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) + (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ m)*((x - 1)⁻¹)*(x ^ a) + (x⁻¹ ^ m)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ m)*(x ^ a) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n)*(x) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n) + ((x - 1)⁻¹) - (x ^ a)*(x ^ n)) * ew + (-(x⁻¹ ^ m)*(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ m)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ m)*(x ^ n) - (x ^ m))) * ea + (-(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) + (x⁻¹ ^ n)*(x ^ n) - ((x - 1)⁻¹)*(x ^ a)*(x ^ n) - (x ^ a)*(x ^ n) - 1)) * em + ((((x - 1)⁻¹) + 1)^2*((x⁻¹ ^ m)*(x ^ a) - 1)) * en
+/-- The matching identity behind `α^a β^m ↔ δ^a γ^m`, in `x = q²`, `y = q⁻²`. -/
+theorem match_dg_x {x y : K} (hxy : x * y = 1) (a m n : ℕ) :
+    (jk y (a + n) * jk x (m + n + 1) - (jk y a * x ^ m - x * jk x m)) * (x ^ a * y ^ m) =
+      jk y (m + n) * jk x (a + n + 1) := by
+  have e : ∀ k, x ^ k * y ^ k = 1 := fun k => by rw [← mul_pow, hxy, one_pow]
+  have h1 := jk_inv_mul hxy (a + n)
+  have h2 := jk_inv_mul hxy a
+  have h3 := jk_inv_mul hxy (m + n)
+  have h4 : jk x (a + n) = jk x a + x ^ a * jk x n := jk_add _ _ _
+  have h5 : jk x (m + n) = jk x m + x ^ m * jk x n := jk_add _ _ _
+  have h6 : jk x (m + n + 1) = jk x (m + n) + x ^ (m + n) := jk_succ _ _
+  have h7 : jk x (a + n + 1) = jk x (a + n) + x ^ (a + n) := jk_succ _ _
+  have hu : IsUnit (x ^ (m + n)) := (isUnit_iff_exists_inv.2 ⟨y, hxy⟩ : IsUnit x).pow _
+  refine hu.mul_left_cancel ?_
+  have key : x ^ (m + n) * ((jk y (a + n) * jk x (m + n + 1) - (jk y a * x ^ m - x * jk x m)) *
+      (x ^ a * y ^ m)) = x * (jk x (a + n) * jk x (m + n + 1)) - x * x ^ (m + n) * jk x a +
+        x * x ^ (a + n) * jk x m := by
+    simp only [pow_add] at h1 h3 ⊢
+    linear_combination (jk x (m + n + 1) * (x ^ m * y ^ m)) * h1 - (x ^ m * x ^ n * (x ^ m * y ^ m)) * h2 +
+      (x * jk x (a + n) * jk x (m + n + 1) - x ^ m * x ^ n * x * jk x a + x * x ^ a * x ^ n * jk x m) * e m
+  rw [key, ← mul_assoc (x ^ (m + n)) (jk y (m + n)), h3, h6, h7, h4, h5]
+  simp only [pow_add]
+  ring
 
-/-- The matching identity behind `α^a γ^m ↔ δ^a β^m`, in `x = q²`. -/
-theorem match_db_x {x : K} (hx0 : x ≠ 0) (hx : x ≠ 1) (a m n : ℕ) :
-    (jk x⁻¹ (a + m + n) * jk x (0 + n + 1) - (jk x⁻¹ a * x⁻¹ ^ m + jk x⁻¹ m)) *
-        (x ^ a * x ^ m) = jk x⁻¹ (0 + n) * jk x (a + m + n + 1) := by
-  have hx' : x - 1 ≠ 0 := sub_ne_zero.2 hx
-  have e : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
-  have ew : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx'
-  have ea : x ^ a * x⁻¹ ^ a = 1 := by rw [← mul_pow, e, one_pow]
-  have em : x ^ m * x⁻¹ ^ m = 1 := by rw [← mul_pow, e, one_pow]
-  have en : x ^ n * x⁻¹ ^ n = 1 := by rw [← mul_pow, e, one_pow]
-  have jkx : ∀ k, jk x k = (x ^ k - 1) * (x - 1)⁻¹ := fun k => by
-    linear_combination (-(jk x k)) * ew + (x - 1)⁻¹ * jk_mul_sub_one x k
-  have jku : ∀ k, jk x⁻¹ k = (x⁻¹ ^ k - 1) * (-x * (x - 1)⁻¹) := fun k => by
-    linear_combination (jk x⁻¹ k * (x - 1)⁻¹) * e - jk x⁻¹ k * ew -
-      (x * (x - 1)⁻¹) * jk_mul_sub_one x⁻¹ k
-  simp only [jkx, jku, pow_add, pow_one, zero_add]
-  linear_combination (-(x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m) - (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) + (x⁻¹ ^ a)*(x⁻¹ ^ m)*(x ^ a)*(x ^ m) + (x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n)*(x) + (x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ a)*(x ^ m)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ a)*(x ^ m)*(x ^ n) - ((x - 1)⁻¹)*(x ^ a)*(x ^ m) + ((x - 1)⁻¹) - (x ^ a)*(x ^ m)) * ew + (-(x⁻¹ ^ m)*(x ^ m)*(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ n) - 1)) * ea + (-(((x - 1)⁻¹) + 1)*((x⁻¹ ^ n)*((x - 1)⁻¹)*(x ^ n) - (x⁻¹ ^ n)*((x - 1)⁻¹) + (x⁻¹ ^ n)*(x ^ n) - 1)) * em + ((((x - 1)⁻¹) + 1)^2*((x ^ a)*(x ^ m) - 1)) * en
+/-- The matching identity behind `α^a γ^m ↔ δ^a β^m`, in `x = q²`, `y = q⁻²`. -/
+theorem match_db_x {x y : K} (hxy : x * y = 1) (a m n : ℕ) :
+    (jk y (a + m + n) * jk x (0 + n + 1) - (jk y a * y ^ m + jk y m)) * (x ^ a * x ^ m) =
+      jk y (0 + n) * jk x (a + m + n + 1) := by
+  have h1 := jk_inv_mul hxy (a + m + n)
+  have h2 := jk_inv_mul hxy (a + m)
+  have h3 := jk_inv_mul hxy n
+  have h0 : jk y a * y ^ m + jk y m = jk y (a + m) := by rw [add_comm a m, jk_add]; ring
+  have h4 : jk x (a + m + n) = jk x (a + m) + x ^ (a + m) * jk x n := jk_add _ _ _
+  have h5 : jk x (n + 1) = jk x n + x ^ n := jk_succ _ _
+  have h6 : jk x (a + m + n + 1) = jk x (a + m + n) + x ^ (a + m + n) := jk_succ _ _
+  have hu : IsUnit (x ^ n) := (isUnit_iff_exists_inv.2 ⟨y, hxy⟩ : IsUnit x).pow _
+  refine hu.mul_left_cancel ?_
+  rw [zero_add, h0, ← pow_add, ← mul_assoc (x ^ n) (jk y n), h3, h6]
+  rw [pow_add x (a + m) n] at h1 ⊢
+  linear_combination jk x (n + 1) * h1 - x ^ n * h2 + x * jk x (a + m + n) * h5 + x * x ^ n * h4
 
-theorem qi_sq : qi * qi = ((q : K) * q)⁻¹ := by
-  rw [Units.val_inv_eq_inv_val, mul_inv]
+theorem q_sq_mul_qi_sq : (q : K) * q * (qi * qi) = 1 := by
+  linear_combination ((q : K) * qi + 1) * q_mul_qi q
 
 /-- Dual pair `α^a β^m ↔ δ^a γ^m`: `(λ_n − s) d² = μ_n`, with `λ`, `μ` the two component
 diagonals, `s` the `S`-eigenvalue of `α^a β^m` and `d` the twist of `δ^a γ^m`. -/
-theorem eig_match_dg (hx : (q : K) * q ≠ 1) (a m n : ℕ) :
+theorem eig_match_dg (a m n : ℕ) :
     (cdiag q a m n - (jk (qi * qi) a * ((q : K) * q) ^ m - (q : K) * q * jk ((q : K) * q) m)) *
         ((q : K) ^ a * qi ^ m * ((q : K) ^ a * qi ^ m)) = cdiag q m a n := by
   have hd : (q : K) ^ a * qi ^ m * ((q : K) ^ a * qi ^ m) =
-      ((q : K) * q) ^ a * (((q : K) * q) ^ m)⁻¹ := by
-    rw [Units.val_inv_eq_inv_val]; ring
-  rw [hd, cdiag, cdiag, qi_sq]
-  exact match_dg_x (mul_ne_zero q.ne_zero q.ne_zero) hx a m n
+      ((q : K) * q) ^ a * (qi * qi) ^ m := by ring
+  rw [hd, cdiag, cdiag]
+  exact match_dg_x (q_sq_mul_qi_sq q) a m n
 
 /-- Dual pair `α^a γ^m ↔ δ^a β^m`. -/
-theorem eig_match_db (hx : (q : K) * q ≠ 1) (a m n : ℕ) :
+theorem eig_match_db (a m n : ℕ) :
     (cdiag q (a + m) 0 n - (jk (qi * qi) a * (qi * qi) ^ m + jk (qi * qi) m)) *
         ((q : K) ^ a * (q : K) ^ m * ((q : K) ^ a * (q : K) ^ m)) = cdiag q 0 (a + m) n := by
   have hd : (q : K) ^ a * (q : K) ^ m * ((q : K) ^ a * (q : K) ^ m) =
       ((q : K) * q) ^ a * ((q : K) * q) ^ m := by ring
-  rw [hd, cdiag, cdiag, qi_sq]
-  exact match_db_x (mul_ne_zero q.ne_zero q.ne_zero) hx a m n
+  rw [hd, cdiag, cdiag]
+  exact match_db_x (q_sq_mul_qi_sq q) a m n
 
 /-! ### Integration by parts against the Haar state -/
 
 section IBP
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
 
 theorem haar_ibp_plus (x z : OqSU2 K q) :
     haarState q (x * fieldPlus q z) = -haarState q (fieldPlus q x * tw z) := by
-  have h := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (x * z)
+  have h := haarState_fieldPlus_eq_zero q hq (x * z)
   rw [fieldPlus_mul', map_add] at h
   linear_combination h
 
 theorem haar_ibp_minus (x z : OqSU2 K q) :
     haarState q (x * fieldMinus q z) = -haarState q (fieldMinus q x * tw z) := by
-  have h := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (x * z)
+  have h := haarState_fieldMinus_eq_zero q hq (x * z)
   rw [fieldMinus_mul', map_add] at h
   linear_combination h
 
@@ -286,20 +282,29 @@ theorem haar_lap_transpose (x y : OqSU2 K q) :
   ring
 
 /-- **Biorthogonality from the eigenvalues.** If `L x = λ x`, `S x = s x`, `L y = μ y`,
-`R y = d y` and `μ ≠ (λ − s) d²`, then `h(x y) = 0`. -/
+`R y = d y` and `μ − (λ − s) d²` is a unit, then `h(x y) = 0`. -/
 theorem haarState_mul_eq_zero_of_eigen {x y : OqSU2 K q} {l s m d : K}
     (hx : lap q x = l • x) (hs : lapS q x = s • x) (hy : lap q y = m • y) (hd : tw y = d • y)
-    (hne : m ≠ (l - s) * (d * d)) : haarState q (x * y) = 0 := by
+    (hne : IsUnit (m - (l - s) * (d * d))) : haarState q (x * y) = 0 := by
   have h := haar_lap_transpose q hq x y
   rw [hy, hx, hs, hd, map_smul, hd, smul_smul] at h
   simp only [sub_mul, mul_smul_comm, smul_mul_assoc, map_sub, map_smul, smul_eq_mul] at h
   have h' : (m - (l - s) * (d * d)) * haarState q (x * y) = 0 := by linear_combination h
-  exact (mul_eq_zero.1 h').resolve_left (sub_ne_zero.2 hne)
+  exact hne.mul_right_eq_zero.1 h'
 
 /-! ### The two dual pairs -/
 
-theorem sq_pow_ne_one (n : ℕ) : ((q : K) * q) ^ (n + 1) ≠ 1 := by
-  rw [← pow_two, ← pow_mul]; exact hq _ (by omega)
+/-- Every `[n]_{q²}`, `n ≥ 1`, is a unit. -/
+theorem jk_sq_isUnit (n : ℕ) : IsUnit (jk ((q : K) * q) (n + 1)) := by
+  rw [← qSqNum_eq_jk]
+  exact QOU.FluidDynamics.HaarFieldInvarianceFull.qSqNum_isUnit_of_not_root q hq n
+
+/-- Two different diagonal entries differ by a unit. -/
+theorem cdiag_sub_isUnit_of_ne (a m : ℕ) {k n : ℕ} (hkn : k ≠ n) :
+    IsUnit (cdiag q a m k - cdiag q a m n) := by
+  rcases Nat.lt_or_gt_of_ne hkn with h | h
+  · rw [← neg_sub]; exact (cdiag_sub_isUnit q (jk_sq_isUnit q hq) a m h).neg
+  · exact cdiag_sub_isUnit q (jk_sq_isUnit q hq) a m h
 
 /-- **Haar biorthogonality, `α^a β^m ↔ δ^a γ^m`.** The `n'`-th eigenvector on the first-quadrant
 component and the `n`-th on the dual component `δ^a γ^m K[ζ]` are Haar-orthogonal for
@@ -317,13 +322,10 @@ theorem haarState_compPoly_compPolyDG (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n') 
       (field_twist_generators q).2.2.1, smul_pow, smul_pow, smul_mul_smul_comm]
   refine haarState_mul_eq_zero_of_eigen q hq (lap_compPoly q a m n') (lapS_mul_ev q hS _)
     (lap_compPolyDG q a m n) (tw_mul_ev q hT _) ?_
-  have hx : (q : K) * q ≠ 1 := by simpa using sq_pow_ne_one q hq 0
   rw [show (1 * jk (qi * qi) a) * ((q : K) * q) ^ m + -((q : K) * q) * jk ((q : K) * q) m =
       jk (qi * qi) a * ((q : K) * q) ^ m - (q : K) * q * jk ((q : K) * q) m by ring,
-    eig_match_dg q hx]
-  rcases Nat.lt_or_gt_of_ne hnn with h | h
-  · exact (cdiag_injective q (sq_pow_ne_one q hq) m a h).symm
-  · exact cdiag_injective q (sq_pow_ne_one q hq) m a h
+    eig_match_dg q]
+  exact cdiag_sub_isUnit_of_ne q hq m a hnn
 
 /-- **Haar biorthogonality, `α^a γ^m ↔ δ^a β^m`.** -/
 theorem haarState_compPolyAG_compPolyDB (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n') :
@@ -340,12 +342,9 @@ theorem haarState_compPolyAG_compPolyDB (a m : ℕ) {n n' : ℕ} (hnn : n ≠ n'
       (field_twist_generators q).2.1, smul_pow, smul_pow, smul_mul_smul_comm]
   refine haarState_mul_eq_zero_of_eigen q hq (lap_compPolyAG q a m n') (lapS_mul_ev q hS _)
     (lap_compPolyDB q a m n) (tw_mul_ev q hT _) ?_
-  have hx : (q : K) * q ≠ 1 := by simpa using sq_pow_ne_one q hq 0
   rw [show (1 * jk (qi * qi) a) * (qi * qi) ^ m + 1 * jk (qi * qi) m =
-      jk (qi * qi) a * (qi * qi) ^ m + jk (qi * qi) m by ring, eig_match_db q hx]
-  rcases Nat.lt_or_gt_of_ne hnn with h | h
-  · exact (cdiag_injective q (sq_pow_ne_one q hq) 0 (a + m) h).symm
-  · exact cdiag_injective q (sq_pow_ne_one q hq) 0 (a + m) h
+      jk (qi * qi) a * (qi * qi) ^ m + jk (qi * qi) m by ring, eig_match_db q]
+  exact cdiag_sub_isUnit_of_ne q hq 0 (a + m) hnn
 
 /-! ### Schur orthogonality of the coaction coefficients -/
 
@@ -354,31 +353,29 @@ theorem haarState_isInvariant :
     QOU.QuantumGroup.QuantumPlaneSchurOrthogonality.IsInvariant q (haarState q) where
   add x y := map_add _ x y
   smul r x := by rw [map_smul, smul_eq_mul]
-  plus := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit)
-  minus := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit)
+  plus := haarState_fieldPlus_eq_zero q hq
+  minus := haarState_fieldMinus_eq_zero q hq
   torus u v x := zeroWeightFunctional_torus q (haarMoment q) u v x
+
+theorem pow_ne_one_of_isUnit [Nontrivial K] (n : ℕ) (hn : 0 < n) : (q : K) ^ n ≠ 1 := fun h => by
+  have := hq n hn
+  rw [h, sub_self] at this
+  exact not_isUnit_zero this
 
 /-- **Haar orthogonality of the coaction coefficients across degrees**: `h(t_{ab,j} t_{a'b',j'}) = 0`
 when `a + b ≠ a' + b'`. -/
-theorem haarState_mc_mul_eq_zero {a b a' b' : ℕ} (hk : a + b ≠ a' + b') (j j' : ℕ) :
+theorem haarState_mc_mul_eq_zero [IsDomain K] {a b a' b' : ℕ} (hk : a + b ≠ a' + b') (j j' : ℕ) :
     haarState q (QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a b j *
       QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a' b' j') = 0 :=
-  QOU.QuantumGroup.QuantumPlaneSchurOrthogonality.mc_mul_eq_zero hq
+  QOU.QuantumGroup.QuantumPlaneSchurOrthogonality.mc_mul_eq_zero
+    (pow_ne_one_of_isUnit q hq)
     (haarState_isInvariant q hq) hk j j'
-
-/-- `[m+1]_{q²} ≠ 0` when `q` is not a root of unity. -/
-theorem qSqNum_ne_zero (m : ℕ) : qSqNum q m ≠ 0 := by
-  intro h0
-  have g := geom_sum_mul ((q : K) ^ 2) (m + 1)
-  simp only [qSqNum, mul_comm 2] at h0
-  simp only [← pow_mul, mul_comm 2] at g
-  rw [h0, zero_mul] at g
-  exact hq (2 * (m + 1)) (by omega) (by rw [mul_comm]; linear_combination -g)
 
 /-- The Haar moments in division-free form: `[m+1]_{q²} h(ζ^m) = (−q)^m`. -/
 theorem haarState_moment (m : ℕ) : qSqNum q m * haarState q (zetaB q ^ m) = (-(q : K)) ^ m := by
   rw [haarState_zetaB_pow, haarMoment, mul_left_comm,
-    Ring.mul_inverse_cancel _ (isUnit_iff_ne_zero.2 (qSqNum_ne_zero q hq m)), mul_one]
+    Ring.mul_inverse_cancel _
+      (QOU.FluidDynamics.HaarFieldInvarianceFull.qSqNum_isUnit_of_not_root q hq m), mul_one]
 
 /-- **Schur orthogonality within one degree for the Haar state.** -/
 theorem haarState_pair_closed (a b : ℕ) {j : ℕ} (hj : j ≤ a + b) :
@@ -395,11 +392,12 @@ theorem haarState_pair_closed (a b : ℕ) {j : ℕ} (hj : j ≤ a + b) :
     (haarState_moment q hq) a b hj
 
 /-- Within one degree the Haar state pairs `t_{(a,b),j}` only with `t_{(b,a),a+b-j}`. -/
-theorem haarState_pair_eq_zero_of_ne {a b a' b' j j' : ℕ}
+theorem haarState_pair_eq_zero_of_ne [IsDomain K] {a b a' b' j j' : ℕ}
     (hne : ¬ (a' = b ∧ b' = a ∧ j + j' = a + b)) :
     haarState q (QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a b j *
       QOU.QuantumGroup.QuantumPlaneCoactionSpectrum.mc (q := q) a' b' j') = 0 :=
-  QOU.QuantumGroup.QuantumPlaneSchurPairing.pair_eq_zero_of_ne q hq (haarState_isInvariant q hq) hne
+  QOU.QuantumGroup.QuantumPlaneSchurPairing.pair_eq_zero_of_ne q
+    (pow_ne_one_of_isUnit q hq) (haarState_isInvariant q hq) hne
 
 end IBP
 

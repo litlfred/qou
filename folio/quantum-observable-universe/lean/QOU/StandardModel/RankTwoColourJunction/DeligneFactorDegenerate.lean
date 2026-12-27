@@ -4,7 +4,7 @@ import QOU.StandardModel.RankTwoColourJunction.DeligneFactorInstance
 # The Deligne-factor class fails for empty gauge families
 
 Bean `qou-ijqk`. `RankTwoColourIsDeligneFactor` is claimed only for the intended gauge families
-(`deligneFactor_intended`). This module shows it is not vacuous: with both gauge families empty,
+(`deligneFactor_intended_of_domain`). This module shows it is not vacuous: with both gauge families empty,
 every gauge-commutation hypothesis is void, and a braided invertible crossing that is not a
 scalar times a product crossing exists.
 

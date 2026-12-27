@@ -1,11 +1,11 @@
-*Let $K$ be a field and $q \in K^\times$. For $s \ge 0$, $x = q^2$ and $[n]_x = 1 + \cdots + x^{n-1}$ put*
+*Let $K$ be a commutative ring and $q \in K^\times$ a unit, $x = q^2$ and $[n]_x = 1 + \cdots + x^{n-1}$. Suppose that every $[n]_x$, $n \ge 1$, is a unit. For $s \ge 0$ put*
 $$
   R_s(q) = q^{-4}x^{-2s}\,[s+1]_x^2\cdot\frac{x^{2s+4}\,[s+2]_x^4}{[2s+3]_x\,[2s+4]_x^2\,[2s+5]_x} .
 $$
 
-*(a) If $x$ is not a root of unity, $R_s(q)$ is the normalised square $h(P_{s+2}\cdot\beta\delta\cdot X_+P_{s+1})^2/\bigl(h(P_{s+2}^2)\,h(P_{s+1}^2)\bigr)$ of the raising coupling of [the little $q$-Legendre modes](#prop:little-q-legendre-norm-recurrence). At $q = 1$ in characteristic $0$, $R_s(1) = \dfrac{(s+1)^2(s+2)^4}{(2s+3)(2s+4)^2(2s+5)}$.*
+*(a) $R_s(q)$ is the normalised square $h(P_{s+2}\cdot\beta\delta\cdot X_+P_{s+1})^2/\bigl(h(P_{s+2}^2)\,h(P_{s+1}^2)\bigr)$ of the raising coupling of [the little $q$-Legendre modes](#prop:little-q-legendre-norm-recurrence). If $K$ contains $\mathbb{Q}$, the hypothesis holds at $q = 1$, and $R_s(1) = \dfrac{(s+1)^2(s+2)^4}{(2s+3)(2s+4)^2(2s+5)}$.*
 
-*Let $K$ moreover be ordered and $q > 0$. Then:*
+*Let $K$ be an ordered field and $q > 0$. Then every $[n]_x$ is a unit, and:*
 
 *(b) $R_s(1) \ge (s+1)^2/16$. If $q \ge 1$, $R_s(q)\,x^{10s+14} \ge (s+1)^2/16$. If $q > 1$, $R_s(q)\,x^{2s}\,(x-1)^3(x^2-1)^2(x^3-1) \le x^4$.*
 

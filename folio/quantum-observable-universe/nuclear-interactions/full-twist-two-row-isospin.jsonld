@@ -29,7 +29,7 @@
     "jucys-murphy",
     "two-row"
   ],
-  "leanRef": "qou:QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow",
+  "leanRef": "qou:QOU.SchurWeyl.SeminormalFullTwistRing.rep_fullTwist",
   "text": "full-twist-two-row-isospin.md",
   "provenance": "authored"
 }

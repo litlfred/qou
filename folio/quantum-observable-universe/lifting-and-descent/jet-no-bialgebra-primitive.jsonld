@@ -27,7 +27,7 @@
     "primitive-element",
     "counterexample"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.jet_polynomial_no_bialgebra",
+  "leanRef": "qou:QOU.LiftingDescent.jet_polynomial_no_bialgebra_ring",
   "text": "jet-no-bialgebra-primitive.md",
   "provenance": "authored"
 }
