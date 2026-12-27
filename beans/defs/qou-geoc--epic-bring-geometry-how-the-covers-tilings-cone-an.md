@@ -115,7 +115,7 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geor` (low, in progress) Bring geometry: unmerged pieces found by the audit, to salvage or close
 - `qou-geot` (high, in progress) Tie ħ to q through the loops on Bring's surface
 - `qou-geou` (high, completed) Match ħ and q on the circle that Bring and the Podleś sphere share
-- `qou-geos` (normal) Pictures of the covers, their tilings and how they connect
+- `qou-geos` (normal, in progress) Pictures of the covers, their tilings and how they connect
 
 ## Tracked elsewhere
 

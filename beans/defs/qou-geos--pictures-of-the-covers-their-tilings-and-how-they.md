@@ -2,14 +2,14 @@
 # qou-geos
 $schema: bean/1.0.0
 title: 'Pictures of the covers, their tilings and how they connect'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - bring-geometry
     - figures
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T07:15:00Z
 parent: qou-geoc
 blocked_by:
     - qou-geo1
@@ -29,3 +29,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The set is accepted by litlfred and placed on the pages it explains.
+
+## Requirements and first draft, 2026-12-27
+
+Ten pictures, each with the one point it makes, what it rests on and its standing: [requirements](https://claude.ai/artifact/Xin7RKDoek7tESQxkjRXhh). Picture 1 (the {5,4} tiling, one copy of Bring's surface, and the icosahedron below) is drafted in two styles, computed and checked exactly: `/mnt/project-files/bring-geometry-2026-12-27/pictures/`, with its script. The style is on a card for litlfred. Not done: the blind review panel, and the other nine pictures.
