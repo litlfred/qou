@@ -1,0 +1,11 @@
+The odd strand passes the pair in two ways, and the braid relation compares them. If labels are traded, the odd strand can also stop in a place that it reaches in one way and not in the other. The two ways then differ by a term with $p^2$, one with $p$ and one with $\beta\gamma$. These must cancel, and that is a quadratic equation for $p$. It is the same equation for both kinds of pair.
+
+*Item 1.* Apply both sides to the odd strand in the last place, $(1, 0, 0)$. The coefficient of the last place is $\kappa p^2$ on one side and $\kappa^2 p + \beta\gamma\kappa$ on the other. This is the second condition. The middle place gives $\beta\kappa\kappa' = 0$, and $\beta$ is a unit. The odd strand in the first place gives the third condition in the same way. Conversely, the difference of the two sides on any $(x, y, z)$ is a combination of the three expressions, so it is zero when they are.
+
+*Item 2.* A linearly ordered ring has no zero divisors, so $\kappa \ne 0$ gives $\kappa' = 0$. By item 1 both $a$ and $b$ satisfy $p^2 = \kappa p + \beta\gamma$. Subtracting the two equations gives $(a - b)(a + b - \kappa) = 0$, and $a \ne b$, so $\kappa = a + b$ and then $\beta\gamma = -ab$. For the second kind the roles of $\kappa, \kappa'$ and of $\beta, \gamma$ are exchanged. The equation is the same, because it contains only $\kappa$ and the product $\beta\gamma$. So $a'$ satisfies $(a' - a)(a' - b) = 0$. Since $a' > 0 > b$, this leaves $a' = a$. In the same way $b' < 0 < a$ leaves $b' = b$. The signs do the last step: without them the two factors could also be exchanged between the kinds.
+
+*Item 3.* With $\kappa = \kappa' = 0$ the three conditions of item 1 read $0 = 0$. The odd strand is only carried past the pair, and the pair does not see it.
+
+*Item 4.* The two coefficients give $(x - \kappa) y = \gamma z$ and $\beta y = (x - \kappa') z$. Multiply the first by $x - \kappa'$ and use the second: $(x - \kappa)(x - \kappa') y = \beta\gamma y$. Cancel $y$.
+
+*Item 5.* The difference of the two symmetric equations and the two antisymmetric ones is $36 = 36 s$, so $s = 1$. The first equation is then $5r = 3$. The converse is a substitution. The reason is that symmetric and antisymmetric entries are $36$ apart for isospin and $36s$ apart for colour, and hypercharge moves both by the same amount. $\square$

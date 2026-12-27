@@ -55,7 +55,7 @@ Evaluating the exact polynomials $J(q)$ of Tables 1--3 at the proton-anchored ae
 
 **Categorical action at $q = q_0$**
 
-The categorical action $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\mathcal{B}_K))$ decomposes into a hyperbolic volume term and a crossing energy term.
+The column $\mathfrak{S}_q(K)$ of Table 7 records the model energy above, a hyperbolic volume term plus a crossing energy term. It is an assignment and not the trace $\mathrm{tr}_\tau(\rho(\mathcal{B}_K))$.
 
 **Fundamental constants from $q$:**
 

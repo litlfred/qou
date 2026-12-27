@@ -10,7 +10,7 @@ $$
   \mathfrak{S}_q(K) = \mathrm{tr}_M(\rho(\beta)).
 $$
 
-At a single :refterm[brane]{#brane} level, its magnitude equals $|\mathrm{tr}_M(\rho(\beta))|$ ([categorical mass as Markov trace](#prop:categorical-mass-markov)). Converting from the aether mass chart to the causal-cone chart multiplies by $c_q^2 = 1/(q - 1)^2$, while dividing the electronic causal-cone rest energy $\mathfrak{m}_e c_q^2$ by the Planck tick $t_P = q/(q - 1)$ yields the per-tick hadronic scale $\mathfrak{E}_0 = \mathfrak{m}_e/\bigl(q(q - 1)\bigr)$. For torus knots (including the trefoil), the single-level trace is nonzero whereas the hyperbolic volume vanishes; the tower mass arises from quantum dilogarithm contributions across the brane tower ([mass endomorphism conjecture](#conj:mass-endomorphism)).
+At a single :refterm[brane]{#brane} level, its magnitude equals $|\mathrm{tr}_M(\rho(\beta))|$ ([categorical mass as Markov trace](#prop:categorical-mass-markov)). Converting from the aether mass chart to the causal-cone chart multiplies by $c_q^2 = 1/(q - 1)^2$, while dividing the electronic causal-cone rest energy $\mathfrak{m}_e c_q^2$ by the Planck tick $t_P = q/(q - 1)$ yields the per-tick hadronic scale $\mathfrak{E}_0 = \mathfrak{m}_e/\bigl(q(q - 1)\bigr)$. For torus knots (including the trefoil), the single-level trace is nonzero whereas the hyperbolic volume vanishes.
 
 **Limits.**
 
