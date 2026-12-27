@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-lichnerowicz-restated",
+  "branch": "claude/lichnerowicz-restated",
+  "pr": 20612,
+  "prClosedAt": "2026-12-27T12:16:35Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:52:44Z",
+    "commit": "06fe0c91326913dbf37e91661674a5a27cfbaf0d",
+    "base": "627624ad018f526682b728c8dc17394eaafa8b30",
+    "builder": "agent"
+  }
+}
