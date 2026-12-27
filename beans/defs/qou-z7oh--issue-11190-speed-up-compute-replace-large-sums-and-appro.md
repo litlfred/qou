@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T15:55:00Z
+updated_at: 2026-12-27T17:45:00Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,7 @@ Correction to the 2026-12-05 and 2026-12-15 notes: the Watson FCC Green function
 Plan item 1 done: timed all 13 producers ACCURACY.md names, on main 801f7d798f, pure-Python mpmath backend (4 cores, one at a time). Wall seconds: sequential_capture_variance (light_nuclei_a2_a3) > 900 (timed out twice; each A=4 order/variant takes about 330 s of exact Q[h,z] Hecke expansion on 10 strands), lipkin_nogami_shared_core 122, master_atlas_jacobian_80dps 21.4, composite_beta_halflives 20.7, tetrahedral_3d_electrical_stokes 16.3, molecular_angle_master_table 8.8, the other seven under 2.
 - lipkin_nogami: draft PR #20814. Its time was arithmetic overhead, not sums: gmpy2 backend (new optional extra `fast` of qou-substrate) 122 -> 82 s, and plain mpf nucleon masses instead of canonical_mass's formattable subclass, which propagated through 30.7 M operations, 82 -> 54 s. Every witness value byte-identical.
 - Left open: sequential_capture_variance. Its A=4 traces expand over permutations of 10 strands with free z, so the convention-D two-row cap of #13242 does not apply (it is exact only at z_D). A real speedup needs a different trace route; not attempted.
+
+
+## 2026-12-27T17:45Z sequential_capture_variance (thread "Drain stability beans, slice 5 of 5")
+Commit 5084bf88f5 on PR 20814: `ev()` now evaluates the fmpq_mpoly exactly with flint. Run time about 29 min to about 11 min; witness values identical. The trace itself (about 135 s per A=4 case) has no cheap speedup found: fmpq_poly in h and integer polynomials with scaled letters gave the same polynomials and were not faster.
