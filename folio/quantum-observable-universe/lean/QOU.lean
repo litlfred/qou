@@ -1812,6 +1812,7 @@ import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.BraidsAndKnots.GLnResidues
 import QOU.BraidsAndKnots.GammaGammaEndpointSelection
 import QOU.BraidsAndKnots.GapA4MuonBranching
+import QOU.BraidsAndKnots.GenBraid.AmphichiralLinks
 import QOU.BraidsAndKnots.GenBraid.BandIsotopy
 import QOU.BraidsAndKnots.GenBraid.BandSurface
 import QOU.BraidsAndKnots.GenBraid.BandWord
