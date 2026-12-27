@@ -40,7 +40,6 @@ Two labels in the owner's 2026-12-06 source map do not match the arXiv records: 
 | Key | Source | Why |
 |---|---|---|
 | `ohtsuki2017-seven-crossings` | Int. J. Math. 28 (2017) 1750096 | no arXiv version found |
-| `ohtsuki-yokota2018` | Math. Proc. Camb. Phil. Soc. (2018) | no arXiv version found |
 | `wigner1937` | Phys. Rev. 51 (1937) 106 | paywalled (ACCESS line already present) |
 | `bohr-mottelson-pines1958` | Phys. Rev. 110 (1958) 936 | paywalled (ACCESS line already present) |
 | `strutinsky1967` | Nucl. Phys. A95 (1967) 420 | paywalled (ACCESS line already present) |
@@ -57,3 +56,5 @@ Two labels in the owner's 2026-12-06 source map do not match the arXiv records: 
 "Koelink" and "Ram" in the 2026-12-06 Doppler-thread list name no specific paper. The library already holds several Koelink and Ram entries (`koelink1994`, `koelink1994b`, `ram1991`, `ram1997`, `ram-calibrated1998`, `ram2006`); which one that thread needed was not recorded, so nothing was added for them.
 
 `references.bib` regenerated; `scripts/check-references-bib.ts` passes.
+
+`ohtsuki-yokota2018` was on this list. Its text is held at `library/ki6c/` (joined to the entry on main the same day), so no PDF is needed.

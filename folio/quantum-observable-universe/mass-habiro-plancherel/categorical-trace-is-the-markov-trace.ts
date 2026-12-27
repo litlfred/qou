@@ -7,6 +7,7 @@ export default remark({
   lean: { ref: "qou:QOU.MassTheory.qtrace_rHecke_div", validation: "not_checked" },
   uses: [
     "prop:quantum-schur-weyl-duality",
+    "thm:braid-closure-quantum-trace",
     "prop:markov-trace-frobenius-selection",
     "rem:trace-ledger",
     "def:chern-character",
@@ -15,6 +16,7 @@ export default remark({
   cites: ["jones1987", "reshetikhin-turaev1990", "kassel1995"],
   tags: ["markov-trace", "quantum-trace", "rigid-trace", "two-row-markov-trace", "hecke-algebra", "trace"],
   authorNotes: [
+    { kind: "note", date: "2026-12-27", body: "The Markov property is now linked to thm:braid-closure-quantum-trace, which proves it by a direct count over the last letter, over every commutative ring; the text no longer appeals to Schur's lemma, which needs a field." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): this is the identity `qtrace_rHecke_div` of the Lean file named in the manifest." },
     {
       kind: "status",

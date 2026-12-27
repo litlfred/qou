@@ -13,4 +13,5 @@ export default proof({
   authorNotes: [
     { kind: "status", date: "2026-12-18", body: "Not a mathematical statement (bean qou-skf0 triage, 2026-12-18): it counts empirical inputs, so it cannot become a proof. It should stay a sketch or move to a remark." },
   ],
+  citedSteps: [{ cite: "codata2022" }, { cite: "pdg2024" }],
 });

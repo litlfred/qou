@@ -5,9 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 # Toffoli and Hadamard are universal for quantum computation
 
-Theorem 1.2 of Y. Shi, *Both Toffoli and controlled-NOT need little help to do universal quantum
-computation*, arXiv:quant-ph/0205115, and Theorem 1 of D. Aharonov, *A simple proof that Toffoli and
-Hadamard are quantum universal*, arXiv:quant-ph/0301040, with an explicit size bound.
+Theorem 2 of D. Aharonov, *A simple proof that Toffoli and Hadamard are quantum universal*,
+arXiv:quant-ph/0301040, with an explicit size bound. It is also the Hadamard case of Theorem 1.1 of
+Y. Shi, *Both Toffoli and controlled-NOT need little help to do universal quantum computation*,
+arXiv:quant-ph/0205115, which `UniversalGates.Toffoli` proves for every gate.
 
 Why it holds. One extra wire carries the imaginary parts, so a complex gate on two wires becomes an
 orthogonal operator on three. On three wires Toffoli and Hadamard gates generate a dense subgroup of
@@ -29,7 +30,9 @@ for every `m ≥ 2`, every circuit `C` of `T` unitary gates on at most two of `m
 normalised initial state and every `0 < ε ≤ 1`, some circuit of Toffoli and Hadamard gates on `m + 1`
 wires has size at most `c T (1 + log (T / ε)) ^ d` and an output distribution on the first `m` wires
 within `ε` of that of `C` in total variation. The initial state is encoded by `encodeReal`, which
-only adds an ancilla in state `0` when the amplitudes are real, as for a basis state. -/
+only adds an ancilla in state `0` when the amplitudes are real, as for a basis state.
+
+Cited result: arxiv-quant-ph-0301040v1#theorem:2 -/
 theorem toffoli_hadamard_universality {s : ℝ} (hs : 2 * s ^ 2 = 1) :
     ∃ c d : ℕ, ∀ m : ℕ, 2 ≤ m → ∀ (C : List (SmallGate ℝ m)) (ψ₀ : ComplexQState ℝ m),
       ∑ x, complexBorn ψ₀ x = 1 → ∀ ε : ℝ, 0 < ε → ε ≤ 1 →

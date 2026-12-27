@@ -21,5 +21,10 @@
       ]
     ]
   },
-  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. Title and journal from T. Ohtsuki's publication list (kurims.kyoto-u.ac.jp/~tomotada/papers.html) and the Cambridge Core record; year 2018 as cited by Chen-Zhu, arXiv 2307.13670 ref. [14]. Volume and pages not verified this session, so omitted. Asymptotic expansion of the Kashaev invariant of 6_1, 6_2, 6_3. Full text not ingested (publisher host not reachable from this session). ACCESS (checked 2026-12-27): publisher copy (Cambridge) paywalled; no arXiv version found by author/title search of the arXiv API (the author's page kurims.kyoto-u.ac.jp is not reachable from this container). Needs an owner-supplied PDF if a result is relied on."
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-10. Title and journal from T. Ohtsuki's publication list (kurims.kyoto-u.ac.jp/~tomotada/papers.html) and the Cambridge Core record; year 2018 as cited by Chen-Zhu, arXiv 2307.13670 ref. [14]. Volume and pages not verified this session, so omitted. Asymptotic expansion of the Kashaev invariant of 6_1, 6_2, 6_3. Full text not ingested (publisher host not reachable from this session).",
+  "library": {
+    "docId": "ki6c",
+    "dir": "library/ki6c",
+    "stage": "candidates"
+  }
 }

@@ -1,0 +1,79 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/q-product-zeros-not-cusps",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/q-product-zeros-not-cusps"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e3effdac4298",
+          "ts": "7cc6107da0a7"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against no_condition_free_of_x (domain, n >= 1): values at x = 1 and x = 0. Part 2 against root_im_eq_zero (real q, complex x). Part 3 against tendsto_inv_qDenom (q > 1, x != 0 real, limit 0) and not_tendsto_volume (no positive limit). In Lean the hypothesis x q^k != 1 is not needed for the limit, because 1/0 is 0; the narrative states it so that Phi_n is defined. The sentences on cusp completeness and on the shape of an ideal tetrahedron are the standard facts that a completeness equation is in the shapes alone and that a positively oriented shape has positive imaginary part. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T21:45:17.000Z",
+        "reviewed_sha": "44ca4820f24c3f9a58d477eccc204540c2893a6d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e3effdac4298",
+          "ts": "3f5ba3316ebc"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against no_condition_free_of_x (domain, n >= 1): values at x = 1 and x = 0. Part 2 against root_star_eq (an involution that fixes q fixes every root; with complex conjugation: real q, complex x, then x real). Part 3 against tendsto_zero_and_not_volume (q > 1, x != 0 real: the limit is 0, and no nonzero limit). In Lean the hypothesis x q^k != 1 is not needed for the limit, because 1/0 is 0; the narrative states it so that Phi_n is defined. The sentences on cusp completeness and on the shape of an ideal tetrahedron are the standard facts that a completeness equation is in the shapes alone and that a positively oriented shape has positive imaginary part. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:04:44.000Z",
+        "reviewed_sha": "2a60a6d588c208ebf838d324a77ad5dfaaaf449d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e3effdac4298",
+          "ts": "7cc6107da0a7"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against no_condition_free_of_x (domain, n >= 1): values at x = 1 and x = 0. Part 2 against root_im_eq_zero (real q, complex x). Part 3 against tendsto_inv_qDenom (q > 1, x != 0 real, limit 0) and not_tendsto_volume (no positive limit). In Lean the hypothesis x q^k != 1 is not needed for the limit, because 1/0 is 0; the narrative states it so that Phi_n is defined. The sentences on cusp completeness and on the shape of an ideal tetrahedron are the standard facts that a completeness equation is in the shapes alone and that a positively oriented shape has positive imaginary part. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T21:45:17.000Z",
+        "reviewed_sha": "44ca4820f24c3f9a58d477eccc204540c2893a6d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e3effdac4298",
+          "ts": "3f5ba3316ebc"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against no_condition_free_of_x (domain, n >= 1): values at x = 1 and x = 0. Part 2 against root_star_eq (an involution that fixes q fixes every root; with complex conjugation: real q, complex x, then x real). Part 3 against tendsto_zero_and_not_volume (q > 1, x != 0 real: the limit is 0, and no nonzero limit). In Lean the hypothesis x q^k != 1 is not needed for the limit, because 1/0 is 0; the narrative states it so that Phi_n is defined. The sentences on cusp completeness and on the shape of an ideal tetrahedron are the standard facts that a completeness equation is in the shapes alone and that a positively oriented shape has positive imaginary part. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:04:44.000Z",
+        "reviewed_sha": "2a60a6d588c208ebf838d324a77ad5dfaaaf449d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

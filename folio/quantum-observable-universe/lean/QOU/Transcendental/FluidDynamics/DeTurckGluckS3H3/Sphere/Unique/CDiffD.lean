@@ -27,6 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 lemma CDiff.D {V : S3 → E} {m n : ℕ∞} (h : CDiff n V) (hmn : m + 1 ≤ n) (b : T3) : CDiff m fun y => D V y b := by
   have h1 : ContDiffOn ℝ m (fderiv ℝ fun x => V (ray x)) {0}ᶜ :=
     ContDiffOn.fderiv_of_isOpen h isOpen_compl_singleton (by exact_mod_cast hmn)
-  exact (h1.comp (contDiffOn_ray m) fun x _ => (ray x).v_ne).clm_apply ((contDiff_frame m b).comp_contDiffOn (contDiffOn_ray m))
+  exact (h1.comp (contDiffOn_ray m) fun x _ => (ray x).v_ne_zero).clm_apply ((contDiff_frame m b).comp_contDiffOn (contDiffOn_ray m))
 
 end QOU.FluidDynamics.S3
