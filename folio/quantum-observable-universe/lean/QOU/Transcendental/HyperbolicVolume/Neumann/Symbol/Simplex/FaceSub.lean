@@ -24,7 +24,7 @@ open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
 noncomputable def edgeInt (f g : (Fin 2 → ℝ) → ℂ) : ℂ := ∫ t in (0 : ℝ)..1, theta (fun t => f ![1 - t, t]) (fun t => g ![1 - t, t]) t
 
 /-- **The change of the linear form on the face opposite to the first vertex.** -/
-theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (hU : IsOpen U) (hS : corner ℝ 3 ⊆ U)
+theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (hU : IsOpen U) (hS : ∀ r ∈ corner ℝ 2, face 0 r ∈ U)
     (hβ : ∀ i j, ContDiffOn ℝ 2 (fun q => β q i j) U) {x y : Fin 2 → ℂ} (hx : ∀ q ∈ U, columnForm x β q ≠ 0) (hy : ∀ q ∈ U, columnForm y β q ≠ 0)
     {l m : (Fin 3 → ℝ) → ℂ} (hl : ContDiffOn ℝ 2 l U) (hm : ContDiffOn ℝ 2 m U) (h : ∀ q ∈ U, Complex.exp (2 * l q) = columnForm x β q ^ 2)
     (h' : ∀ q ∈ U, Complex.exp (2 * m q) = columnForm y β q ^ 2) :
@@ -36,7 +36,7 @@ theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (h
   obtain ⟨L, hL, hLk⟩ := exists_hasFDerivAt_face 0
   let V : Set (Fin 2 → ℝ) := face 0 ⁻¹' U
   have hV : IsOpen V := hU.preimage (continuous_face 0)
-  have hSV : corner ℝ 2 ⊆ V := fun r hr => hS (face_mem 0 hr)
+  have hSV : corner ℝ 2 ⊆ V := fun r hr => hS r hr
   have hc : ContDiff ℝ 2 (face (R := ℝ) 0) := by
     refine contDiff_pi.2 fun j => ?_
     fin_cases j
@@ -55,7 +55,7 @@ theorem faceInt_sub {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} (h
   have key := integral_symbol_corner hV hSV hlV hmV
   rw [faceInt, faceInt, ← integral_sub (hi hlV) (hi hmV)]
   refine Eq.trans (setIntegral_congr_fun (isCompact_corner 2).isClosed.measurableSet fun r hr => ?_) (key.trans ?_)
-  · have hr' := hS (face_mem 0 hr)
+  · have hr' := hS r hr
     have hn := hU.mem_nhds hr'
     have hβd : ∀ i j, DifferentiableAt ℝ (fun q => β q i j) (face 0 r) := fun i j => ((hβ i j).contDiffAt hn).differentiableAt (by norm_num)
     have hld : DifferentiableAt ℝ l (face 0 r) := (hl.contDiffAt hn).differentiableAt (by norm_num)
