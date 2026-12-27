@@ -19,7 +19,8 @@ open QOU.Core.IdealGluingCombinatorics
 
 /-- **The largest coordinate** is a continuous function on the glued space, with values less than `1`. -/
 theorem exists_maxCoord {n : ℕ} {G : Gluing n} (hG : G.WellFormed) :
-    ∃ f : C(GluedSimplices G, ℝ), (∀ (a : Fin n × IdealSimplex) v, a.2.1 v ≤ f (Quot.mk _ a)) ∧ ∀ y, f y < 1 := by
+    ∃ f : C(GluedSimplices G, ℝ), (∀ (a : Fin n × IdealSimplex) v, a.2.1 v ≤ f (Quot.mk _ a)) ∧ (∀ y, f y < 1) ∧
+      ∀ a : Fin n × IdealSimplex, ∃ v, f (Quot.mk _ a) = a.2.1 v := by
   obtain ⟨-, hpp, -, hinv, -⟩ := hG
   let m : Fin n × IdealSimplex → ℝ := fun a => Finset.univ.sup' Finset.univ_nonempty a.2.1
   have hm : Continuous m := Continuous.finset_sup'_apply _ fun v _ =>
@@ -31,7 +32,10 @@ theorem exists_maxCoord {n : ℕ} {G : Gluing n} (hG : G.WellFormed) :
     · have h2 := hinv (G.partner a.1 k).1 (G.partner a.1 k).2 v
       rw [hpp a.1 k] at h2
       rw [← h2, h]; exact Finset.le_sup' a.2.1 (Finset.mem_univ _)
-  refine ⟨⟨Quot.lift m hglue, continuous_quot_lift hglue hm⟩, fun a v => Finset.le_sup' a.2.1 (Finset.mem_univ v), ?_⟩
+  refine ⟨⟨Quot.lift m hglue, continuous_quot_lift hglue hm⟩, fun a v => Finset.le_sup' a.2.1 (Finset.mem_univ v), ?_, fun a => ?_⟩
+  swap
+  · obtain ⟨v, -, hv⟩ := Finset.exists_mem_eq_sup' (Finset.univ_nonempty (α := Fin 4)) a.2.1
+    exact ⟨v, hv⟩
   rintro ⟨a⟩
   show Finset.univ.sup' Finset.univ_nonempty a.2.1 < 1
   refine (Finset.sup'_lt_iff _).2 fun v _ => lt_of_le_of_ne ?_ (a.2.2.2 v)
