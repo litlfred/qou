@@ -34,7 +34,7 @@ Three identities of vector calculus turn (a) and (b) into statements about $\var
 
 *(e)* $\mathrm{curl}(h\alpha) = h\,\mathrm{curl}\,\alpha + \nabla h\times\alpha$ for $h \in A$.
 
-**Proof.** (c) In $V(\alpha\cdot W) = \sum_{i,j} V_i\,\partial_i(\alpha_j W_j)$ the product rule gives $\sum V_i W_j\,\partial_i\alpha_j + \alpha\cdot V(W)$, where $V(W)$ is the triple $V(W_j)$. The same holds with $V$ and $W$ exchanged, and the bracket removes exactly the terms that differentiate $V$ or $W$. What remains is $\sum_{i,j} \partial_i\alpha_j\,(V_i W_j - V_j W_i) = \sum_{i<j} (\partial_i\alpha_j - \partial_j\alpha_i)(V_i W_j - V_j W_i)$. The three factors on the left are the components of $\mathrm{curl}\,\alpha$ and the three on the right those of $V\times W$.
+**Proof.** (c) In $V(\alpha\cdot W) = \sum_{i,j} V_i\,\partial_i(\alpha_j W_j)$ the product rule gives $\sum V_i W_j\,\partial_i\alpha_j + \alpha\cdot V(W)$, where $V(W)$ is the triple $V(W_j)$. The same holds with $V$ and $W$ exchanged, and the bracket removes exactly the terms that differentiate $V$ or $W$. What remains is $\sum_{i,j} \partial_i\alpha_j\,(V_i W_j - V_j W_i) = \sum_{i<j} (\partial_i\alpha_j - \partial_j\alpha_i)(V_i W_j - V_j W_i)$. Up to a common sign, the three factors on the left are the components of $\mathrm{curl}\,\alpha$ and the three on the right those of $V\times W$.
 
 (d) By (c), the left side is the sum of $(\alpha\cdot U)\;\mathrm{curl}\,\alpha\cdot(V\times W)$ over the cyclic permutations of $U, V, W$. The identity $(U\cdot(V\times W))\,\alpha = (\alpha\cdot U)\,V\times W + (\alpha\cdot V)\,W\times U + (\alpha\cdot W)\,U\times V$ expands $\alpha$ in the three cross products, and its dot product with $\mathrm{curl}\,\alpha$ is the claim.
 

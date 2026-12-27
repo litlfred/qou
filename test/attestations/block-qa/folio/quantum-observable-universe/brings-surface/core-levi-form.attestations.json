@@ -253,6 +253,22 @@
         },
         "reviewed_tree": "7b94ac4788fbfde802cc46600751f33c0e321add",
         "evidence": "(a), (b): core_levi_form, unchanged. (c) dform_eq_curl with dform defined by Koszul's formula and the bracket as on the page; (d) wedge_dform with the cyclic three-term wedge; (e) curl_smul; all over a commutative ring with three derivations. The bullets on the kernel are wedge_dform_smul, dform_smul_plane (unit field, V and W orthogonal to it) and dot_curl_smul. The page proofs use the product rule and the same expansions."
+      },
+      {
+        "field_hash": {
+          "md": "4856121563a6",
+          "ts": "5b2b13ff3b36",
+          "lean": "b8bd09c8acee",
+          "lean_statement": "51d5f051c31b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0869fa9953f6a6a87c4960152d528184d7b811b",
+        "evidence": "(a), (b): core_levi_form. (c) dform_eq_curl, (d) wedge_dform, (e) curl_smul, over a commutative ring with three derivations; the bullets on the kernel are wedge_dform_smul, dform_smul_plane and dot_curl_smul. Only a sign remark in the proof of (c) changed since the last review."
       }
     ],
     "proof-rater-strategy-clarity": [
