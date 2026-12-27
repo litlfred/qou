@@ -346,11 +346,31 @@ At b = 1.25 c and K = 2c the computed five-nucleon state is no better than heliu
 | 1 | 22.4, 30.7, 29.1 | 3, 4, 5 |
 
 - **The cap of 3 is gone,** even for a sum over pairs. The deuteron is spread over the surface and weakly bound, while helium-4 sits on one corner.
-- **The spin 0 pair must still be pulled,** at something like half the strength or more, for a ratio near the measured 12.7 (comparison only; no value of v or x is adopted). With no pull on it the ratio stays below 5.
+- **On the closed surface the spin 0 pair must still be pulled** for a ratio near the measured 12.7 (comparison only; no value of v or x is adopted). With no pull on it the ratio stays below 5. With unlimited room this changes (§5.14).
 - **Range.** With the pull taken from the graph at q = 1.1, almost even over the whole surface, and no pull on the spin 0 pair, the ratio stays at 3 (`empty_places.py`, an upper bound on the energy of helium-4). A pull that hardly falls off cannot make helium-4 compact.
-- **Two neutrons.** On a closed surface they cannot get far apart, so any pull lowers their energy a little. Whether they bind has to be decided where there is unlimited room. That is not computed here.
+- **Two neutrons.** On a closed surface they cannot get far apart, so any pull lowers their energy a little. Whether they bind has to be decided where there is unlimited room (§5.14, which also corrects the strengths asked for here).
 
-**So the requirements are now:** empty places; a pull that falls off within a few corners; and a pull on the spin 0 pair of about half to three quarters of the other. The q-ILP supplies none of the three yet.
+### 5.14 Two nucleons with unlimited room
+
+Unrolling Bring's surface gives the endless {5,4} tiling of the hyperbolic plane. Each corner has the same surroundings out to two steps. There two nucleons can separate, so "bound" has a clear meaning: an energy below that of two free nucleons. The pull acts on one corner only, as in §5.13 (`endless_tiling.py`, `open_room.py`; numerical, with growing balls, not in Lean).
+
+- **Lowest level of one free nucleon:** about 0.267 K. It is not zero, because the tiling is curved. Extrapolated from balls of up to 16,737 corners.
+- **Least pull that binds a pair:** about 3.7 K. The ball of radius 7 gives 4.10 K, and larger balls lower it. **So with unlimited room a weak pull does not bind two nucleons.**
+- The deuteron therefore needs v > 3.7 K, and two neutrons stay unbound when x·v < 3.7 K.
+
+Helium-4 over the deuteron, each measured against free nucleons:
+
+| x | v/K = 5.5 | 6 | 7 | 8 | two neutrons stay unbound up to v/K of about |
+|---|---|---|---|---|---|
+| 0.25 | 12.8 | 10.3 | 8.0 | 7.0 | 14.8 |
+| 0.5 | 19.3 | 15.1 | 11.2 | 9.4 | 7.4 |
+| 0.75 | 26.1 | 19.9 | 14.5 | 12.0 | 4.9 |
+
+Helium-4's energy is taken from the closed surface, which is good only where it sits on one corner; the deuteron's comes from a ball with walls, which makes its binding slightly too small. So the ratios are approximate, and less reliable at smaller v.
+
+**What this shows.** A bound deuteron, unbound neutron pairs and a ratio near the measured 12.7 (comparison only) are possible together, for example around x = 0.5 and v between 6 and 7 K. At x = 0.75 they are not: the ratio falls to 12.7 only where two neutrons already bind. This corrects §5.13, which asked for x up to three quarters. **It is a test of what is possible, not a derivation:** v and x are free here and none is adopted.
+
+**The requirements are now:** empty places; a pull that falls off within a few corners; and a weaker pull on the spin 0 pair, no more than about 0.55 of the other. The q-ILP supplies none of the three yet.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
