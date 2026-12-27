@@ -1,8 +1,7 @@
 ---
 # qou-w1dk
-$schema: bean/1.0.0
-title: 'Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))'
-status: todo
+title: Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - symmetry-energy
     - derive-not-fit
 created_at: 2026-12-11T01:22:14Z
-updated_at: 2026-12-11T01:22:14Z
+updated_at: 2026-12-27T07:54:11Z
 parent: qou-8d6i
 ---
 
@@ -33,3 +32,8 @@ Owner card 2026-12-11 (verbatim): "Label \"Reading (virial)\" now + bean for a r
 ## 2026-12-12 status (recorded by the handoff-bean thread from the dn2m thread)
 
 Route 2 (Pauli structure on lattice degeneracies, equal spacing) is NEGATIVE: no sustained |D|-linear term. Draft PR #13716, preregistered. Route 1 (odd-L channels beyond the s-wave contact) is being taken next by the dn2m thread; still open. Bean stays open.
+
+
+
+## 2026-12-27 07:58Z claimed (route 1)
+Claimed by 'Derive shell closures and magic numbers': odd-L channels beyond the s-wave contact. Route 1 had no update since 12-12.
