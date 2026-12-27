@@ -12,6 +12,8 @@ It is symmetric and every object has a dual, `g⁻¹`.
 * `character_ribbon_iff` — it is ribbon at `g` exactly when `χ g * χ g = 1`.
 * `exists_balanced_not_ribbon` — so the identity of the infinite cyclic group gives a balancing
   twist whose negative curl is not the inverse twist.
+* `pivotal_structures_are_twists` — the statement of the page: the bijection between pivotal
+  structures and balancing twists, the two curls, the ribbon condition, and this example.
 
 No ground ring, no `q`, no `sorry`, no axioms beyond the standard three.
 -/
@@ -177,5 +179,36 @@ theorem exists_balanced_not_ribbon :
   have h1 := (ptrRight_braiding_inv_iff V).1 h
   rw [e, e, character_ribbon_iff] at h1
   exact absurd h1 (by decide)
+
+/-- **Pivotal structures are twists, and the curl is the twist** (page statement).  Let `C` be a
+braided category with right duals.
+
+1. Composing the pivotor with the inverse Drinfeld isomorphism is a bijection from the pivotal
+   structures to the balancing twists; its inverse composes the twist with the Drinfeld isomorphism.
+2. The positive curl is the twist, and a strand stabilised by a positive crossing gets one twist.
+3. The dual of the negative curl is the inverse twist of the dual object.
+4. The negative curl is the inverse twist exactly when the twist is ribbon at `V`.
+5. There is a symmetric category with duals and a pivotal structure for which it is not. -/
+theorem pivotal_structures_are_twists {C : Type u} [Category.{v} C] [MonoidalCategory C]
+    [RightRigidCategory C] [BraidedCategory C] :
+    (∃ e : PivotalCategory C ≃ BalancedCategory C,
+      (∀ (p : PivotalCategory C) (X : C),
+        (e p).twist X = (p.pivotor.hom.app X : X ⟶ _) ≫ (drinfeldIso X).inv) ∧
+      ∀ (b : BalancedCategory C) (X : C),
+        ((e.symm b).pivotor.hom.app X : X ⟶ _) = b.twist X ≫ (drinfeldIso X).hom) ∧
+    (∀ [PivotalCategory C],
+      (∀ V : C, ptrRight (β_ V V).hom = (pivotalTwist V).hom) ∧
+      (∀ {X V : C} (β : X ⊗ V ⟶ X ⊗ V),
+        ptrRight (stabilise β (β_ V V).hom) = β ≫ (X ◁ (pivotalTwist V).hom)) ∧
+      (∀ V : C, (ptrRight (β_ V V).inv)ᘁ = (pivotalTwist (Vᘁ)).inv) ∧
+      (∀ V : C, ptrRight (β_ V V).inv = (pivotalTwist V).inv ↔
+        (pivotalTwist (Vᘁ)).hom = (pivotalTwist V).homᘁ)) ∧
+    (∃ (p : PivotalCategory (Graded (Multiplicative ℤ) (Multiplicative ℤ)))
+      (V : Graded (Multiplicative ℤ) (Multiplicative ℤ)),
+      letI := p
+      ptrRight (β_ V V).inv ≠ (pivotalTwist V).inv) :=
+  ⟨⟨pivotalEquivBalanced, fun _ _ => rfl, fun _ _ => rfl⟩,
+    ⟨curl_is_twist.1, curl_is_twist.2.2.2, curl_is_twist.2.1, curl_is_twist.2.2.1⟩,
+    exists_balanced_not_ribbon⟩
 
 end QOU.PreTranscription.T0CharacterTwist

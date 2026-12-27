@@ -1,6 +1,6 @@
 The Drinfeld isomorphism is natural but not monoidal, and the balancing axiom measures exactly how it fails. That gives item 1. The curls are then computed by pulling a loop off its strand.
 
-*Item 1.* By the hexagon axioms, the braiding of $X \otimes Y$ with $Y^{*} \otimes X^{*}$ consists of four crossings. Two of them belong to $D_X$ and $D_Y$, and the other two are the inverse of the monodromy $c_{Y,X} \circ c_{X,Y}$. So, with $X^{**} \otimes Y^{**}$ identified with $(X \otimes Y)^{**}$,
+*Item 1.* By the hexagon axioms, the braiding of $X \otimes Y$ with $Y^{*} \otimes X^{*}$ consists of four crossings. Two of them, of $X$ with $X^{*}$ and of $Y$ with $Y^{*}$, belong to $D_X$ and $D_Y$. The other two are of $X$ with $Y^{*}$ and of $Y$ with $X^{*}$. A crossing of $X$ with $Y^{*}$, pulled around the evaluation of $Y$, is the inverse crossing of $X$ with $Y$, and likewise for the other. Together they are the inverse of the monodromy $c_{Y,X} \circ c_{X,Y}$. So, with $X^{**} \otimes Y^{**}$ identified with $(X \otimes Y)^{**}$,
 $$
   D_{X \otimes Y} \;=\; (D_X \otimes D_Y) \circ (c_{Y,X} \circ c_{X,Y})^{-1}.
 $$
@@ -16,7 +16,7 @@ Under the evaluation $\theta_{V^{*}} = \psi^{*}$ moves to the other strand as $\
 $$
   \mathrm{ev}_V \circ c_{V, V^{*}} \circ (\psi\,\theta_V \otimes \mathrm{id}) \;=\; \mathrm{ev}_V \circ c_{V^{*}, V}^{-1} .
 $$
-The mirror image of the argument in item 2 shows that the negative curl closed with $\mathrm{ev}_V \circ c_{V^{*},V}^{-1}$ is the identity. The negative curl closed with $\mathrm{ev}_V \circ c_{V,V^{*}} \circ (\theta_V \otimes \mathrm{id})$ is $\kappa^{-}_V$. Sliding $\psi$ onto the open strand compares the two and gives $\kappa^{-}_V \circ \psi = \mathrm{id}$. Hence $\kappa^{-}_V = \psi^{-1}$, whose dual is $\theta_{V^{*}}^{-1}$.
+The mirror image of the argument in item 2 shows that the negative curl closed with $\mathrm{ev}_V \circ c_{V^{*},V}^{-1}$ is the identity. The negative curl closed with $\mathrm{ev}_V \circ c_{V,V^{*}} \circ (\theta_V \otimes \mathrm{id})$ is $\kappa^{-}_V$. By naturality $\psi$ and $\theta_V$ commute, so sliding $\psi$ onto the open strand compares the two and gives $\kappa^{-}_V \circ \psi = \mathrm{id}$. Hence $\kappa^{-}_V = \psi^{-1}$, whose dual is $\theta_{V^{*}}^{-1}$.
 
 *Item 4.* Dualising is faithful, so $\kappa^{-}_V = \theta_V^{-1}$ if and only if $(\theta_V^{*})^{-1} = \theta_{V^{*}}^{-1}$.
 

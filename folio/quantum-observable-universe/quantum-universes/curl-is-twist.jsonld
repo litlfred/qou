@@ -35,7 +35,7 @@
     "markov",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T0PivotalTwist.curl_is_twist",
+  "leanRef": "qou:QOU.PreTranscription.T0CharacterTwist.pivotal_structures_are_twists",
   "text": "curl-is-twist.md",
   "provenance": "authored"
 }
