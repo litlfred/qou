@@ -37,7 +37,9 @@ scripts/site-step.sh:
                          SITE/simulators/ with its directories (so a page's
                          ./pkg/ WebAssembly and ./three.min.js resolve), and
                          SITE/simulators/index.html listing each page by its
-                         <title>. The landing links it as "Interactive simulators".
+                         <title>; then SITE/en/simulations/index.html, the
+                         Simulations folder (qou.json `simulators/`), listing
+                         the built simulations and every simulator page.
   --lean-roots LAKEFILE  the module roots of one Lake package, comma-separated, for
                          lean-kg-publish --modules (one Lean sub-KG per package).
   --keep-old-root PAGES  a root index.html on the publish checkout that the
@@ -81,9 +83,6 @@ def landing_source(src: Path) -> int:
         return 0
     repo = declaration().get("repository", "")
     items = [
-        '<li><a href="en/simulations/double-slit/">Double-slit simulation, with the measured comparison</a></li>',
-        '<li><a href="en/simulations/photon-double-slit/">Photon double-slit simulator</a></li>',
-        '<li><a href="simulators/">Interactive simulators</a></li>',
         '<li><a href="contributing/">Contributing</a></li>',
         '<li><a href="LICENSE.txt">License (CC BY 4.0)</a></li>',
     ]
@@ -371,7 +370,64 @@ li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
 </html>
 """, encoding="utf-8")
     print(f"site-extras: {len(files)} simulator file(s) copied, {len(rows)} page(s) listed at simulators/")
+    simulations_folder(site, rows)
     return 0
+
+
+# The simulations built as pages of their own by `site-step.sh simulations`,
+# with the line the folder page shows for each.
+BUILT_SIMULATIONS = [
+    ("double-slit", "Double-slit simulation, with the measured comparison"),
+    ("photon-double-slit", "Photon double-slit simulator"),
+]
+
+
+def simulations_folder(site: Path, simulator_rows: list[str]) -> None:
+    """Write SITE/en/simulations/index.html, the Simulations folder.
+
+    Owner, 2026-12-27: "make sure there is a Simulations folder for QOU". qou.json
+    declares `simulators/` as a `simulations` graph whose visualiser is this
+    page, so the navbar lists it under Folders. It lists the built simulations
+    under en/simulations/ that this site holds, then every simulator page.
+    """
+    out = site / "en" / "simulations"
+    out.mkdir(parents=True, exist_ok=True)
+    built = [
+        f'<li><a href="{esc(slug)}/">{esc(title)}</a></li>'
+        for slug, title in BUILT_SIMULATIONS
+        if (out / slug / "index.html").is_file()
+    ]
+    # The simulator rows link from simulators/; from here they are two levels down.
+    sims = [re.sub(r'<a href="', '<a href="../../simulators/', r, count=1) for r in simulator_rows]
+    built_html = f"<h2>Simulations with measured data</h2>\n<ul>\n{chr(10).join(built)}\n</ul>\n" if built else ""
+    (out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations | qou</title>
+<style>
+:root {{ color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --fg: #f5f5f7; --bg: #1c1c1e; --muted: #a1a1a6; }} }}
+body {{ margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }}
+main {{ box-sizing: border-box; max-width: 48rem; padding: 1.5rem 1rem 3rem; margin: 0 auto; }}
+li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
+.muted {{ color: var(--muted); font-size: 0.85em; }}
+</style>
+</head>
+<body><main>
+<p><a href="../../">Home</a></p>
+<h1>Simulations</h1>
+<p>Each page runs in your browser and draws one of the paper's models from computed values. What a page draws is explained on the page itself.</p>
+{built_html}<h2>Interactive simulators</h2>
+<p>Also listed with their source files at <a href="../../simulators/">simulators/</a>.</p>
+<ul>
+{chr(10).join(sims)}
+</ul>
+</main></body>
+</html>
+""", encoding="utf-8")
+    print(f"site-extras: Simulations folder written at en/simulations/ ({len(built)} built, {len(sims)} simulator page(s))")
 
 
 def keep_old_root(pages: Path) -> int:
