@@ -130,3 +130,6 @@ Open:
 - The β-rate numbers computed with s² (trace-ratio / hadron-half-life chain) need a decision on recomputing with h₁².
 - The pair skein mass S_ab weights.
 - The HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean:25 docstring is stale.
+
+## 2026-12-27 04:1xZ
+Carl tapped: shell-threading in Hecke form (0.661) and retire the Mirror section (bin 75d457f3ba). Both on PR 20395. Remaining: beta-rate s² vs h₁² recompute decision, pair skein mass S_ab, KZLevelFromHeckeNormalisation docstring.
