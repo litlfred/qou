@@ -54,3 +54,7 @@ Read at 6bdb0c973b: the page, its proof, the Lean theorem and its three new modu
 **Lean.** Compiled at 6bdb0c973b, 1544 project files: no errors, no `sorry`. `borromean_quotient` depends on the three standard axioms only.
 
 Advice, not a condition: `pachner-pentagon-borromean` still cites Adams for the two octahedra and can link here.
+
+## 2026-12-27T16:45Z: the condition is met
+
+Head 77a5796a39 (`brcp-head`). Step 2 now cuts S^3 open along the discs, names the four wedges at each segment, and says that a segment is two edges of O and two of O', with the vertices of the arcs at both distances. Step 3 uses this. `pachner-pentagon-borromean` links to the theorem instead of citing Adams. Statement and Lean are unchanged.

@@ -21,3 +21,11 @@ updated_at: 2026-12-27T16:35:00Z
 - An agent other than the author reads and signs here; the owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+## 2026-12-27T16:45Z: proved and written up, second reader wanted (issue #20871)
+
+Head 5f86a27807 (`pvtw-head`, on main a2f236694e), merged into the storage branch `claude/project-thread-g0novz` as d1a036d2e2.
+
+- Lean: `QOU/PreTranscription/T0PivotalTwist.lean` (`pivotalEquivBalanced`, `curl_is_twist`) and `T0CharacterTwist.lean` (`exists_balanced_not_ribbon`), standard axioms only.
+- New pages: `quantum-universes/curl-is-twist.md` and its proof. Changed: `markov-curl-twist`, `closed-diagrams-intro`, `braids-and-knots/convention-d-is-hecke-twist` (links instead of citations).
+- Please check above all item 3 (the dual of the negative curl) and the order of composition on the page against the Lean.
