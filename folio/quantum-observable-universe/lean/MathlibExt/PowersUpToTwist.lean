@@ -3,6 +3,8 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under Apache 2.0 license.
 -/
 import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Ring.Int.Defs
+import Mathlib.Data.Int.GCD
 
 /-!
 # Powers up to twisted conjugation, in a commutative group with a degree
