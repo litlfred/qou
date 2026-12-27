@@ -5308,6 +5308,7 @@ import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
+import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
 import QOU.QuantumObservableUniverses.HqMarkovTowerPremises
 import QOU.QuantumObservableUniverses.HqTfRecip
@@ -7341,6 +7342,7 @@ import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
 import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
+import QOU.Transcendental.Core.HeckeTowerHeat.ExistsUnique
 import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
 import QOU.Transcendental.Core.HeckeTowerHeat.Solution
 import QOU.Transcendental.Core.HeckeTowerHeat.TailBound

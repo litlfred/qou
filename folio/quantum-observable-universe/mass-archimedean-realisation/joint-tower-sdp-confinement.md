@@ -17,4 +17,4 @@ $$
 
 *The solution is a structured certificate containing the canonical Hecke element per atom, its filtration grading, and its jet-order log.*
 
-The per-atom SDP alone cannot enforce cross-level consistency. The joint formulation guarantees that the filtration grading and jet ordering remain consistent across confinement levels. The output provides the precise coefficients $M(\mathfrak{H}) = \rho(\mathfrak{H}) \cdot \mathrm{tr}_M(T_w(\mathfrak{H}))$ for the mass evaluation.
+The per-atom SDP alone cannot enforce cross-level consistency. The joint formulation guarantees that the filtration grading and jet ordering remain consistent across confinement levels. The output is the element $T_w(\mathfrak{H})$ for each atom, whose Markov trace can then be evaluated. How a binding energy follows from that trace is a separate question, which this program does not answer.
