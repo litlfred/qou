@@ -1,4 +1,5 @@
-import QOU.MathlibExt.DepthTwoNumberField
+import MathlibExt.DepthTwoRationalK
+import QOU.MathlibExt.BorelRankTheorem
 import QOU.Transcendental.MassTheory.TendstoBlochD
 
 /-!
@@ -39,7 +40,15 @@ theorem depth_two_identification_bloch_suslin (R K : Type) [CommRing R] [IsNumbe
     ∀ (σ : K →+* ℂ) (z : K), ‖σ z‖ ≤ 1 → z ≠ 1 →
       Tendsto (fun q : ℝ => (Li2qC q (σ z)).im + Real.log ‖σ z‖ * Complex.arg (1 - σ z)) (𝓝 1) (𝓝 (blochD (σ z))) := by
   letI := ComplexHoms.field R K
-  obtain ⟨h1, h2, h3, h4⟩ := depth_two_identification R K
-  exact ⟨h1, h2, h3, h4, fun σ z hz hne => tendsto_im_Li2qC_add_blochD hz fun h => hne (σ.injective (h.trans σ.map_one.symm))⟩
+  haveI := ComplexHoms.numberField R K
+  haveI := manyUnits_fraction R K
+  have h := borelRankTheorem_fraction R K
+  obtain ⟨h5, h6⟩ := h.2 2 le_rfl
+  haveI : Subsingleton (RationalK K 2) := h.1 1 le_rfl
+  haveI : Module.Finite ℚ (RationalK K 3) := h5
+  obtain ⟨h1, h3, h4⟩ := depth_two_identification K
+  have h2 := (finrank_rationalKInd_three K).2.trans h6
+  exact ⟨h1, h2, fun A _ _ M φ hM => ⟨(h3 A M φ hM).1, (h3 A M φ hM).2.trans h6⟩, h4,
+    fun σ z hz hne => tendsto_im_Li2qC_add_blochD hz fun h => hne (σ.injective (h.trans σ.map_one.symm))⟩
 
 end QOU.Transcendental.MassTheory

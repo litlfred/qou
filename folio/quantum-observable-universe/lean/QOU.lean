@@ -4326,7 +4326,6 @@ import QOU.MathlibExt.CurveZeta.RiemannRochGeneral
 import QOU.MathlibExt.CurveZeta.Schmidt
 import QOU.MathlibExt.CurveZeta.SchmidtArith
 import QOU.MathlibExt.CurveZeta.WeightedMultisets
-import QOU.MathlibExt.DepthTwoNumberField
 import QOU.MathlibExt.DerivationLocalization
 import QOU.MathlibExt.EhrhartTheorem
 import QOU.MathlibExt.EndComodule
