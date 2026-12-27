@@ -19,7 +19,7 @@ The three parts of the tangent space are each spanned by one explicit vector and
 
 ## References
 
-* J.-B. Butruille, *Homogeneous nearly Kähler manifolds*, §3 and §4.
+* J.-B. Butruille, *Homogeneous nearly Kähler manifolds*, §3.
 -/
 
 namespace MathlibExt.ThreeSymmetric
