@@ -1,4 +1,4 @@
-import QOU.BraidsAndKnots.CupCongruence
+import QOU.BraidsAndKnots.CupRingPiece
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import UGB.GrobnerShirshov.AlgOps
@@ -6,44 +6,29 @@ import UGB.GrobnerShirshov.AlgOps
 /-!
 # The cup algebra's Hilbert function does not depend on the choice of generators
 
-`hilb E d` is the rank of the degree-`d` piece of `A_E = k⟨x₁,…,xₙ⟩ / (Σ E_ij x_i x_j)`, defined
-on Mathlib's free algebra with no rewriting system and no word order. Two facts:
+`hilb E d` is the rank, over a field `k`, of the degree-`d` piece `CupRingPiece.piece E d` of
+`A_E = k⟨x₁,…,xₙ⟩ / (Σ E_ij x_i x_j)`. The ring-level facts are in `CupRingPiece`; here:
 
 * `finrank_degPart_eq_hilb`: when the cup has an off-diagonal unit leading term, the rewriting
   system `CupAlgebraHilbertInstance.cupData` computes it.
-* `hilb_congr`: an invertible linear change of generators `P` turns the cup of a bilinear form
-  `B` into the cup of `B(P ·, P ·)` and leaves the Hilbert function unchanged.
+* `hilb_congr`: an invertible linear change of generators leaves it unchanged
+  (`CupRingPiece.pieceEquiv`).
+* `cupHilbert_hilb_field`: for a left-separating form over any field, it is Zhang's series.
 -/
 
 namespace QOU.BraidsAndKnots.CupChangeOfGenerators
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov
   QOU.GrobnerShirshov.Quadratic MathlibExt.GrobnerShirshov.HomogeneousGrading
-  QOU.BraidsAndKnots.VacuumRingCupHilbert QOU.BraidsAndKnots.CupAlgebraHilbertInstance QOU.BraidsAndKnots.CupCongruence Finset
+  QOU.BraidsAndKnots.VacuumRingCupHilbert QOU.BraidsAndKnots.CupAlgebraHilbertInstance QOU.BraidsAndKnots.CupCongruence
+  QOU.BraidsAndKnots.CupRingPiece Finset
 
 variable {n : ℕ} {k : Type*} [Field k]
 
 
-/-- The degree-`d` piece of `A_E`. -/
-noncomputable def piece (E : Fin n → Fin n → k) (d : ℕ) :
-    Submodule k (MA (Fin n) k ⧸ cupIdeal E) :=
-  (degW d).map (cupIdeal E).mkQ
-
-/-- **The Hilbert function of the cup algebra.** -/
+/-- **The Hilbert function of the cup algebra**: the ranks of the graded pieces
+`CupRingPiece.piece`. -/
 noncomputable def hilb (E : Fin n → Fin n → k) (d : ℕ) : ℕ := Module.finrank k (piece E d)
-
-/-- Rescaling a relation by a unit does not change its two-sided ideal; over any commutative ring. -/
-theorem ctxSpan_singleton_smul {R : Type*} [CommRing R] (x : MA (Fin n) R) (c : Rˣ) :
-    ctxSpan {(c : R) • x} = ctxSpan ({x} : Set (MA (Fin n) R)) := by
-  have key : ∀ (c : R) (y : MA (Fin n) R), ctxSpan {c • y} ≤ ctxSpan ({y} : Set (MA (Fin n) R)) := by
-    intro c y
-    refine Submodule.span_le.2 ?_
-    rintro _ ⟨_, rfl, a, b, rfl⟩
-    rw [mul_smul_comm, smul_mul_assoc]
-    exact Submodule.smul_mem _ c (Submodule.subset_span ⟨y, rfl, a, b, rfl⟩)
-  refine le_antisymm (key c x) ?_
-  have := key (↑c⁻¹ : R) ((c : R) • x)
-  rwa [smul_smul, Units.inv_mul, one_smul] at this
 
 section Bridge
 
@@ -51,43 +36,11 @@ variable [DecidableEq k] (ord : AdmissibleOrder (Fin n)) (E : Fin n → Fin n �
   (u : kˣ) (hu : (u : k) = E a b)
   (hlead : ∀ i j, E i j ≠ 0 → (i, j) ≠ (a, b) → ord.lt [i, j] [a, b])
 
-omit [DecidableEq k] in
-include hu in
-theorem sysRels_cupData :
-    sysRels (cupData ord E a b u hlead).sys = {(↑u⁻¹ : k) • cup E} := by
-  ext x
-  constructor
-  · rintro ⟨r, ⟨p, rfl⟩, rfl⟩
-    obtain ⟨⟨x', y'⟩, hp⟩ := p
-    have hp' : (x', y') = (a, b) := hp
-    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq _ _ _ _ ▸ hp'
-    rw [Set.mem_singleton_iff, QuadData.toMA_rule]
-    exact relMA_eq ord E x' y' u hu hlead
-  · rintro rfl
-    refine ⟨_, ⟨⟨(a, b), rfl⟩, rfl⟩, ?_⟩
-    rw [QuadData.toMA_rule]
-    exact (relMA_eq ord E a b u hu hlead).symm
-
 include hu in
 /-- **The rewriting system computes the Hilbert function.** -/
 theorem finrank_degPart_eq_hilb (d : ℕ) :
-    degRank (cupData ord E a b u hlead).sys d = hilb E d := by
-  rw [degRank]
-  have hI : (systemIdeal (cupData ord E a b u hlead).sys).map
-      (freeAlgEquivMA (G := Fin n) (k := k)).toLinearMap = cupIdeal E := by
-    rw [systemIdeal_map, sysRels_cupData ord E a b u hu hlead, cupIdeal,
-      ctxSpan_singleton_smul _ u⁻¹]
-  let e := Submodule.Quotient.equiv _ _ (freeAlgEquivMA (G := Fin n) (k := k)) hI
-  have hmap : (degPart (cupData ord E a b u hlead).sys d).map e.toLinearMap = piece E d := by
-    rw [degPart, Submodule.map_span, piece, degW, Submodule.map_span, ← Set.range_comp,
-      ← Set.range_comp]
-    refine congrArg (Submodule.span k) (congrArg Set.range (funext fun w => ?_))
-    show e (Submodule.Quotient.mk (word w.val)) = _
-    rw [Submodule.Quotient.equiv_apply]
-    show Submodule.Quotient.mk (freeAlgEquivMA (FreeAlg.mk _)) = _
-    rw [freeAlgEquivMA_mk, toMA_single]
-    rfl
-  rw [hilb, ← hmap, LinearEquiv.finrank_map_eq]
+    degRank (cupData ord E a b u hlead).sys d = hilb E d :=
+  (degPartEquivPiece ord E a b u hu hlead d).finrank_eq
 
 end Bridge
 
@@ -101,42 +54,11 @@ instance degW_finite (d : ℕ) : Module.Finite k (degW d : Submodule k (MA (Fin 
 instance piece_finite (E : Fin n → Fin n → k) (d : ℕ) : Module.Finite k (piece E d) :=
   Module.Finite.iff_fg.2 (Submodule.FG.map _ (Module.Finite.iff_fg.1 (degW_finite d)))
 
-/-- One direction of the invariance: a change of generators with a right inverse does not lower
-the Hilbert function. -/
-theorem hilb_le (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k (Fin n → k))
-    (hPQ : P * Q = 1) (d : ℕ) :
-    hilb (coef B) d ≤ hilb (coef (B.compl₁₂ P P)) d := by
-  set B' := B.compl₁₂ P P
-  have hE : B'.compl₁₂ Q Q = B := by
-    rw [CupCongruence.compl_compl, hPQ]
-    ext x y
-    simp
-  let Φ := (cupIdeal (coef B)).mapQ (cupIdeal (coef B')) (subst P).toLinearMap (subst_cupIdeal P B)
-  let Ψ := (cupIdeal (coef B')).mapQ (cupIdeal (coef B)) (subst Q).toLinearMap
-    (hE ▸ subst_cupIdeal Q B')
-  have hΨΦ : ∀ x, Ψ (Φ x) = x := by
-    intro x
-    induction x using Submodule.Quotient.induction_on with
-    | H y =>
-      show Submodule.Quotient.mk (subst Q (subst P y)) = Submodule.Quotient.mk y
-      rw [← AlgHom.comp_apply, subst_comp, hPQ, subst_one]
-      rfl
-  have hinj : Function.Injective Φ := fun x y h => by rw [← hΨΦ x, ← hΨΦ y, h]
-  have hle : (piece (coef B) d).map Φ ≤ piece (coef B') d := by
-    rw [piece, piece, ← Submodule.map_comp, Submodule.mapQ_mkQ, Submodule.map_comp]
-    exact Submodule.map_mono (subst_degW P d)
-  calc hilb (coef B) d = Module.finrank k ((piece (coef B) d).map Φ) :=
-        (Submodule.equivMapOfInjective Φ hinj (piece (coef B) d)).finrank_eq
-    _ ≤ hilb (coef B') d := Submodule.finrank_mono hle
-
 /-- **The Hilbert function is invariant under an invertible change of generators.** -/
 theorem hilb_congr (P Q : Module.End k (Fin n → k)) (B : LinearMap.BilinForm k (Fin n → k))
     (hPQ : P * Q = 1) (d : ℕ) :
-    hilb (coef (B.compl₁₂ P P)) d = hilb (coef B) d := by
-  refine le_antisymm ?_ (hilb_le P Q B hPQ d)
-  have hQP : Q * P = 1 := LinearMap.mul_eq_one_comm.1 hPQ
-  have h := hilb_le Q P (B.compl₁₂ P P) hQP d
-  rwa [CupCongruence.compl_compl, hPQ, show B.compl₁₂ (1 : Module.End k (Fin n → k)) 1 = B by ext; simp] at h
+    hilb (coef (B.compl₁₂ P P)) d = hilb (coef B) d :=
+  (pieceEquiv P Q B hPQ (LinearMap.mul_eq_one_comm.1 hPQ) d).finrank_eq.symm
 
 end Change
 
