@@ -21,6 +21,10 @@ import Mathlib.Data.Sym.Card
   `R` is any nonzero commutative ring.
 * `SymSq.exists_symm_invariant_form_of_rank_two`: this applies to every action on a free module of rank `2` by
   endomorphisms of determinant `1`.
+* `SymSq.det_map`: `det (Sym² g) = (det g)³` in rank `2`.
+* `SymSq.no_invariant_form_twist`: if some `g` acts unipotently and `χ(g)² - 1` is a non-zero-divisor, the twist
+  `χ ⊗ Sym² V` has no nonzero invariant bilinear form at all.
+* `SymSq.twist_rank_two`: the same for an action through `SL(V)` in rank `2`, where the determinant is `χ³`.
 * `traceForm_symm_invariant_ne_zero`: the trace form on the endomorphisms of trace `0` of a free module of
   finite rank `r ≥ 2` is symmetric, invariant under conjugation by every automorphism, and nonzero. These
   endomorphisms are a module of rank `r² − 1`.
@@ -234,6 +238,246 @@ theorem exists_symm_invariant_form_of_rank_two (hr : Module.finrank R V = 2) (ρ
     simpa [v] using h
 
 end Main
+
+/-! ### Twists by a character -/
+
+/-- **A twist removes every invariant form.** If `u - 1` is nilpotent and `c² - 1` is a non-zero-divisor, a
+bilinear form that is preserved by `c u` is zero. -/
+theorem eq_zero_of_unipotent_twist {u : W →ₗ[R] W} (hu : IsNilpotent (u - 1)) {c : R}
+    (hc : c * c - 1 ∈ nonZeroDivisors R) {B : W →ₗ[R] W →ₗ[R] R}
+    (hB : ∀ x y, B (c • u x) (c • u y) = B x y) : B = 0 := by
+  obtain ⟨N, hN⟩ := hu
+  set n : Module.End R W := u - 1 with hn
+  have hux : ∀ x, u x = x + n x := fun x => by rw [hn]; simp
+  have key : ∀ t k, 2 * N ≤ k + t → ∀ i j, i + j = k → ∀ x y, B ((n ^ i) x) ((n ^ j) y) = 0 := by
+    intro t
+    induction t with
+    | zero =>
+      intro k hk i j hij x y
+      have h0 : ∀ i, N ≤ i → n ^ i = 0 := fun i hi => pow_eq_zero_of_le hi hN
+      rcases le_or_gt N i with hi | hi
+      · rw [h0 i hi]; simp
+      · rw [h0 j (by omega)]; simp
+    | succ t ih =>
+      intro k hk i j hij x y
+      have h1 := hB ((n ^ i) x) ((n ^ j) y)
+      have h2 := ih (k + 1) (by omega) (i + 1) j (by omega) x y
+      have h3 := ih (k + 1) (by omega) i (j + 1) (by omega) x y
+      have h4 := ih (k + 2) (by omega) (i + 1) (j + 1) (by omega) x y
+      rw [pow_succ', Module.End.mul_apply] at h2 h3 h4
+      rw [pow_succ', Module.End.mul_apply] at h4
+      simp only [hux, map_smul, map_add, LinearMap.smul_apply, LinearMap.add_apply, smul_eq_mul] at h1
+      rw [h2, h3, h4] at h1
+      refine (mul_right_mem_nonZeroDivisors_eq_zero_iff hc).mp ?_
+      linear_combination h1
+  exact LinearMap.ext₂ fun x y => by simpa using key (2 * N) 0 (by omega) 0 0 rfl x y
+
+/-- The square of a unipotent endomorphism is unipotent. -/
+theorem isNilpotent_map_sub_one {g : V →ₗ[R] V} (hg : IsNilpotent (g - 1)) :
+    IsNilpotent (map g - 1 : Module.End R (SymSq R V)) := by
+  have h1 : IsNilpotent (TensorProduct.map g g - 1 : Module.End R (V ⊗[R] V)) := by
+    have e : (TensorProduct.map g g - 1 : Module.End R (V ⊗[R] V)) =
+        TensorProduct.map (g - 1) g + TensorProduct.map 1 (g - 1) :=
+      TensorProduct.ext' fun x y => by simp [sub_tmul, tmul_sub]
+    obtain ⟨k, hk⟩ := hg
+    have h2 := TensorProduct.map_pow (R := R) (g - 1) g k
+    have h3 := TensorProduct.map_pow (R := R) (1 : Module.End R V) (g - 1) k
+    rw [hk, TensorProduct.map_zero_left] at h2
+    rw [hk, TensorProduct.map_zero_right] at h3
+    rw [e]
+    refine Commute.isNilpotent_add ?_ ⟨k, h2⟩ ⟨k, h3⟩
+    rw [commute_iff_eq, ← TensorProduct.map_mul, ← TensorProduct.map_mul, one_mul, mul_one]
+    congr 1
+    noncomm_ring
+  obtain ⟨k, hk⟩ := h1
+  refine ⟨k, Submodule.linearMap_qext _ ?_⟩
+  have h2 : ∀ k : ℕ, ((map g - 1 : Module.End R (SymSq R V)) ^ k) ∘ₗ (symRel R V).mkQ =
+      (symRel R V).mkQ ∘ₗ ((TensorProduct.map g g - 1 : Module.End R (V ⊗[R] V)) ^ k) := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      have h3 : (map g - 1 : Module.End R (SymSq R V)) ∘ₗ (symRel R V).mkQ =
+          (symRel R V).mkQ ∘ₗ (TensorProduct.map g g - 1 : Module.End R (V ⊗[R] V)) :=
+        TensorProduct.ext' fun x y => by
+          change map g (mk x y) - mk x y = (symRel R V).mkQ (g x ⊗ₜ g y - x ⊗ₜ y)
+          rw [map_mk, map_sub]; rfl
+      rw [pow_succ, pow_succ, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.comp_assoc, h3,
+        ← LinearMap.comp_assoc, ih, LinearMap.comp_assoc]
+  rw [h2, hk, LinearMap.comp_zero, LinearMap.zero_comp]
+
+/-- **A twist of the symmetric square has no invariant form.** Let `g` act on `V` by a unipotent endomorphism, and
+let `χ` be a character for which `χ(g)² - 1` is a non-zero-divisor. Then `χ ⊗ Sym² V` has no nonzero invariant
+bilinear form, symmetric or not. -/
+theorem no_invariant_form_twist {G : Type*} [Monoid G] (ρ : Representation R G V) (χ : G →* R) {g : G}
+    (hg : IsNilpotent (ρ g - 1)) (hχ : χ g * χ g - 1 ∈ nonZeroDivisors R)
+    {B : SymSq R V →ₗ[R] SymSq R V →ₗ[R] R}
+    (hB : ∀ g s t, B (χ g • rep ρ g s) (χ g • rep ρ g t) = B s t) : B = 0 :=
+  eq_zero_of_unipotent_twist (isNilpotent_map_sub_one hg) hχ (hB g)
+
+lemma fin_three_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
+  obtain ⟨i, hi⟩ := i
+  have : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases this with rfl | rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inr rfl)
+
+/-- The determinant form of a basis with three elements. -/
+noncomputable def detThree {ι : Type*} (b : Module.Basis ι R W) (i j k : ι) (x y z : W) : R :=
+  b.coord i x * (b.coord j y * b.coord k z - b.coord k y * b.coord j z) -
+    b.coord i y * (b.coord j x * b.coord k z - b.coord k x * b.coord j z) +
+    b.coord i z * (b.coord j x * b.coord k y - b.coord k x * b.coord j y)
+
+/-- `det(x₀, x₁, x₂)` in coordinates. -/
+lemma detThree_eq_det (b : Module.Basis (Fin 3) R W) (x : Fin 3 → W) :
+    detThree b 0 1 2 (x 0) (x 1) (x 2) = b.det x := by
+  have h01 : (0 : Fin 3) ≠ 1 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have h02 : (0 : Fin 3) ≠ 2 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have h12 : (1 : Fin 3) ≠ 2 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  let f : W [⋀^Fin 3]→ₗ[R] R :=
+    { toFun := fun x => detThree b 0 1 2 (x 0) (x 1) (x 2)
+      map_update_add' := fun x i y z => by
+        rcases fin_three_cases i with rfl | rfl | rfl <;>
+          (simp only [detThree, Function.update_self, Function.update_of_ne h01, Function.update_of_ne h02,
+            Function.update_of_ne h12, Function.update_of_ne h01.symm, Function.update_of_ne h02.symm,
+            Function.update_of_ne h12.symm, map_add]; ring)
+      map_update_smul' := fun x i c y => by
+        rcases fin_three_cases i with rfl | rfl | rfl <;>
+          (simp only [detThree, Function.update_self, Function.update_of_ne h01, Function.update_of_ne h02,
+            Function.update_of_ne h12, Function.update_of_ne h01.symm, Function.update_of_ne h02.symm,
+            Function.update_of_ne h12.symm, map_smul, smul_eq_mul]; ring)
+      map_eq_zero_of_eq' := fun x i j h hij => by
+        have h3 : ∀ y z, detThree b 0 1 2 y y z = 0 ∧ detThree b 0 1 2 y z y = 0 ∧
+            detThree b 0 1 2 z y y = 0 := fun y z => by
+          refine ⟨?_, ?_, ?_⟩ <;> (rw [detThree]; ring)
+        match i, j, h, hij with
+        | 0, 0, _, hij => exact absurd rfl hij
+        | 1, 1, _, hij => exact absurd rfl hij
+        | 2, 2, _, hij => exact absurd rfl hij
+        | 0, 1, h, _ => rw [h]; exact (h3 _ _).1
+        | 1, 0, h, _ => rw [h]; exact (h3 _ _).1
+        | 0, 2, h, _ => rw [h]; exact (h3 _ _).2.1
+        | 2, 0, h, _ => rw [h]; exact (h3 _ _).2.1
+        | 1, 2, h, _ => rw [h]; exact (h3 _ _).2.2
+        | 2, 1, h, _ => rw [h]; exact (h3 _ _).2.2 }
+  have h := AlternatingMap.congr_fun (f.eq_smul_basis_det b) x
+  have h1 : f b = 1 := by
+    change detThree b 0 1 2 (b 0) (b 1) (b 2) = 1
+    simp only [detThree, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same,
+      Finsupp.single_eq_of_ne h01, Finsupp.single_eq_of_ne h02, Finsupp.single_eq_of_ne h12,
+      Finsupp.single_eq_of_ne h01.symm, Finsupp.single_eq_of_ne h02.symm, Finsupp.single_eq_of_ne h12.symm]
+    ring
+  rw [h1, one_smul] at h
+  exact h
+
+section Rank
+
+variable (b : Module.Basis (Fin 2) R V)
+
+/-- The product `x y` of two linear forms, as a form on the symmetric square. -/
+def prodForm (f g : V →ₗ[R] R) : V →ₗ[R] V →ₗ[R] R := (LinearMap.mul R R).compl₁₂ f g
+
+/-- The coordinates for the basis `e₀², e₀ e₁, e₁²`. -/
+noncomputable def coords : SymSq R V →ₗ[R] (Fin 3 → R) :=
+  LinearMap.pi fun i => if i = 0 then lift (prodForm (b.coord 0) (b.coord 0)) (fun _ _ => mul_comm _ _)
+    else if i = 1 then lift (prodForm (b.coord 0) (b.coord 1) + prodForm (b.coord 1) (b.coord 0))
+      (fun x y => by simp only [prodForm, LinearMap.add_apply, LinearMap.compl₁₂_apply, LinearMap.mul_apply']; ring)
+    else lift (prodForm (b.coord 1) (b.coord 1)) (fun _ _ => mul_comm _ _)
+
+lemma coords_zero (x y : V) : coords b (mk x y) 0 = b.coord 0 x * b.coord 0 y := by
+  rw [coords, LinearMap.pi_apply, if_pos rfl, lift_mk]; rfl
+
+lemma coords_one (x y : V) :
+    coords b (mk x y) 1 = b.coord 0 x * b.coord 1 y + b.coord 1 x * b.coord 0 y := by
+  rw [coords, LinearMap.pi_apply, if_neg fun h => absurd (congrArg Fin.val h) (by norm_num), if_pos rfl, lift_mk]
+  rfl
+
+lemma coords_two (x y : V) : coords b (mk x y) 2 = b.coord 1 x * b.coord 1 y := by
+  rw [coords, LinearMap.pi_apply, if_neg fun h => absurd (congrArg Fin.val h) (by norm_num),
+    if_neg fun h => absurd (congrArg Fin.val h) (by norm_num), lift_mk]
+  rfl
+
+/-- The vector with given coordinates. -/
+noncomputable def ofCoords : (Fin 3 → R) →ₗ[R] SymSq R V :=
+  (LinearMap.proj 0).smulRight (mk (b 0) (b 0)) + (LinearMap.proj 1).smulRight (mk (b 0) (b 1)) +
+    (LinearMap.proj 2).smulRight (mk (b 1) (b 1))
+
+lemma ofCoords_apply (t : Fin 3 → R) :
+    ofCoords b t = t 0 • mk (b 0) (b 0) + t 1 • mk (b 0) (b 1) + t 2 • mk (b 1) (b 1) := rfl
+
+lemma coord_self (i : Fin 2) : b.coord i (b i) = 1 := by simp
+
+lemma coord_01 : b.coord 0 (b 1) = 0 := by simp
+
+lemma coord_10 : b.coord 1 (b 0) = 0 := by simp
+
+/-- The basis `e₀², e₀ e₁, e₁²` of the symmetric square. -/
+noncomputable def basisThree : Module.Basis (Fin 3) R (SymSq R V) :=
+  .ofEquivFun <| LinearEquiv.ofLinear (coords b) (ofCoords b)
+    (LinearMap.ext fun t => funext fun i => by
+      rw [LinearMap.comp_apply, ofCoords_apply, map_add, map_add, map_smul, map_smul, map_smul]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, LinearMap.id_apply]
+      rcases fin_three_cases i with rfl | rfl | rfl
+      · simp only [coords_zero, coord_self, coord_01]; ring
+      · simp only [coords_one, coord_self, coord_01, coord_10]; ring
+      · simp only [coords_two, coord_self, coord_10]; ring)
+    (by
+      refine Submodule.linearMap_qext _ (TensorProduct.ext (b.ext fun i => b.ext fun j => ?_))
+      change ofCoords b (coords b (mk (b i) (b j))) = mk (b i) (b j)
+      rw [ofCoords_apply, coords_zero, coords_one, coords_two]
+      have h : ∀ i : Fin 2, i = 0 ∨ i = 1 := fun i => by omega
+      rcases h i with rfl | rfl <;> rcases h j with rfl | rfl <;>
+        simp only [coord_self, coord_01, coord_10, mul_one, mul_zero, one_smul, zero_smul, add_zero,
+          zero_add]
+      exact mk_comm _ _)
+
+lemma basisThree_coord (i : Fin 3) (t : SymSq R V) : (basisThree b).coord i t = coords b t i := rfl
+
+lemma basisThree_apply (i : Fin 3) : basisThree b i = ofCoords b (Pi.single i 1) := by
+  rw [basisThree, Module.Basis.coe_ofEquivFun]; rfl
+
+/-- **The determinant of the symmetric square** in rank `2`: `det (Sym² g) = (det g)³`. -/
+theorem det_map (b : Module.Basis (Fin 2) R V) (g : V →ₗ[R] V) :
+    LinearMap.det (map g) = LinearMap.det g ^ 3 := by
+  have h01 : (0 : Fin 3) ≠ 1 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have h02 : (0 : Fin 3) ≠ 2 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have h12 : (1 : Fin 3) ≠ 2 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have e0 : basisThree b 0 = mk (b 0) (b 0) := by
+    rw [basisThree_apply, ofCoords_apply, Pi.single_eq_same, Pi.single_eq_of_ne h01.symm,
+      Pi.single_eq_of_ne h02.symm, one_smul, zero_smul, zero_smul, add_zero, add_zero]
+  have e1 : basisThree b 1 = mk (b 0) (b 1) := by
+    rw [basisThree_apply, ofCoords_apply, Pi.single_eq_same, Pi.single_eq_of_ne h01,
+      Pi.single_eq_of_ne h12.symm, one_smul, zero_smul, zero_smul, add_zero, zero_add]
+  have e2 : basisThree b 2 = mk (b 1) (b 1) := by
+    rw [basisThree_apply, ofCoords_apply, Pi.single_eq_same, Pi.single_eq_of_ne h02,
+      Pi.single_eq_of_ne h12, one_smul, zero_smul, zero_smul, zero_add, zero_add]
+  have d3 := (basisThree b).det_comp (map g) (basisThree b)
+  rw [Module.Basis.det_self, mul_one, ← detThree_eq_det] at d3
+  have d2 := b.det_comp g b
+  rw [Module.Basis.det_self, mul_one, ← detForm_eq_det, detForm_apply] at d2
+  rw [← d3, ← d2]
+  simp only [Function.comp_apply, e0, e1, e2, map_mk, detThree, basisThree_coord, coords_zero, coords_one,
+    coords_two]
+  ring
+
+/-- **Twists of the symmetric square of an action through `SL(V)`**, `V` of rank `2`. Suppose that some `g` acts on
+`V` by a unipotent endomorphism and that `χ(g)² - 1` is a non-zero-divisor. Then `χ ⊗ Sym² V` has no nonzero
+invariant bilinear form, and its determinant is `χ³`. -/
+theorem twist_rank_two (b : Module.Basis (Fin 2) R V) {G : Type*} [Monoid G] (ρ : Representation R G V)
+    (hdet : ∀ g, LinearMap.det (ρ g) = 1) (χ : G →* R) {g : G} (hg : IsNilpotent (ρ g - 1))
+    (hχ : χ g * χ g - 1 ∈ nonZeroDivisors R) :
+    (∀ B : SymSq R V →ₗ[R] SymSq R V →ₗ[R] R,
+      (∀ g s t, B (χ g • rep ρ g s) (χ g • rep ρ g t) = B s t) → B = 0) ∧
+      ∀ g, LinearMap.det (χ g • rep ρ g) = χ g ^ 3 := by
+  refine ⟨fun B hB => no_invariant_form_twist ρ χ hg hχ hB, fun g => ?_⟩
+  have h : LinearMap.det (map (ρ g)) = 1 := by rw [det_map b, hdet, one_pow]
+  nontriviality R
+  haveI := Module.Free.of_basis (basisThree b)
+  rw [LinearMap.det_smul, show rep ρ g = map (ρ g) from rfl, h, mul_one,
+    Module.finrank_eq_card_basis (basisThree b), Fintype.card_fin]
+
+end Rank
 
 end SymSq
 

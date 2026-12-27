@@ -83,6 +83,22 @@
         },
         "reviewed_tree": "2187845384841b06c1cfcb2a8595dc4942e99304",
         "evidence": "Item 1 is SymSq.exists_symm_invariant_form (rank at least 2, epsilon squared 1, surjectivity of the flipped form, invariance), item 2 SymSq.exists_symm_invariant_form_of_rank_two (determinant 1, rank 3), item 3 traceForm_symm_invariant_ne_zero (rank plus 1 is the square, conjugation by every automorphism). R is any nonzero commutative ring in all three. Read in full."
+      },
+      {
+        "field_hash": {
+          "md": "12ceae1dab1e",
+          "ts": "2a109af893e0",
+          "lean": "5429463c7ef3",
+          "lean_statement": "4661f2eb66b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2a6cc3bacea6e535c23ed59ceda9bc06ac98f65",
+        "evidence": "Compared items 1-4 with MathlibExt.SymSq.exists_symm_invariant_form, exists_symm_invariant_form_of_rank_two, traceForm_symm_invariant_ne_zero, no_invariant_form_twist and twist_rank_two: same ring generality (nonzero commutative ring), same hypotheses (epsilon^2=1, perfect form, rank two and determinant 1, unipotent g with chi(g)^2-1 a non-zero-divisor), same conclusions, determinant chi^3."
       }
     ]
   }
