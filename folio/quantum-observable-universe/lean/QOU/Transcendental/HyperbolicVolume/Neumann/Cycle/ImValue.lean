@@ -27,6 +27,8 @@ theorem LabelData.im_value (E : LabelData h Γ z) (hz : ∀ i, z i ≠ 0) (h0 : 
       (Perm.sign σ : ℤ) • rogQuad (labelP (E.L.x i)) (E.L.c i) (.v (σ 0)) (.e s(σ 0, σ 1)) (.f (σ 3)) .o) : X.im = -∑ i, blochD (z i) := by
   obtain ⟨C, hC⟩ := exists_sum_rogQuad h
   rw [hC] at hX
+  have imCls_cls : ∀ w : ℂ, imCls (cls w) = w.im := fun _ => rfl
+  have reIm_apply : ∀ u v : ℂ, reIm u v = u.re * v.im - u.im * v.re := fun _ _ => rfl
   have hre : ∀ x : ℝ, imCls (cls x) = 0 := fun x => by rw [imCls_cls, ofReal_im]
   have hR : ∀ i, imCls (E.L.R i (.v 0) (.v 1) (.v 2) (.v 3)) = -blochD (z i) - 1 / 2 * reIm (E.L.edgeLog (i, 0)) (E.L.edgeLog (i, 1)) := fun i => by
     have ne : ∀ {a b : Fin 4}, a ≠ b → IsLogPair (labelP (E.L.x i)) (E.L.c i) (.v a) (.v b) := fun h => E.L.log i _ _ h

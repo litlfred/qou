@@ -87,7 +87,9 @@ theorem DevelopedGluing.exists_extendedClass (T : DevelopedGluing G Γ) (h : G.W
     rw [h4] at h3
     exact_mod_cast h3.symm
   refine ⟨?_, h1⟩
-  have him := E.im_value (fun i => (T.shape_eq i).1.1) (E.sum_edgeLog_form_of_dep hdep reIm fun v => by rw [reIm_apply]; ring) hX
+  have him := E.im_value (fun i => (T.shape_eq i).1.1) (E.sum_edgeLog_form_of_dep hdep reIm fun v => by
+    show v.re * v.im - v.im * v.re = 0
+    ring) hX
   have hre : (d : ℂ) * ((hypVolume D).toReal + V.im * I) = d * V := by
     have h2 := congrArg re hVX
     have h5 : ((k : ℂ) * (Real.pi ^ 2 * I)).re = 0 := by

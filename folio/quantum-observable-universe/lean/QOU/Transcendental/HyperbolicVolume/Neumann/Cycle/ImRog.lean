@@ -20,8 +20,6 @@ noncomputable def imCls : CModPiSq →+ ℝ :=
     show ((k • (Real.pi : ℂ) ^ 2 : ℂ)).im = 0
     rw [zsmul_eq_mul, show (k : ℂ) * (Real.pi : ℂ) ^ 2 = ((k * Real.pi ^ 2 : ℝ) : ℂ) by push_cast; ring, ofReal_im]
 
-theorem imCls_cls (w : ℂ) : imCls (cls w) = w.im := rfl
-
 /-- The alternating form `Re u · Im v − Im u · Re v`. -/
 noncomputable def reIm : ℂ →+ ℂ →+ ℝ :=
   AddMonoidHom.mk' (fun u => AddMonoidHom.mk' (fun v => u.re * v.im - u.im * v.re) fun v w => by simp only [add_re, add_im]; ring) fun u u' => by
@@ -29,18 +27,17 @@ noncomputable def reIm : ℂ →+ ℂ →+ ℝ :=
     show (u + u').re * v.im - (u + u').im * v.re = (u.re * v.im - u.im * v.re) + (u'.re * v.im - u'.im * v.re)
     simp only [add_re, add_im]; ring
 
-theorem reIm_apply (u v : ℂ) : reIm u v = u.re * v.im - u.im * v.re := rfl
-
 /-- **The imaginary part of the Rogers dilogarithm** is the Bloch–Wigner function, and a term that is an alternating form in the two logarithms
 `a = log z + pπi` and `b = -log (1 - z) + qπi`. -/
 theorem im_rog {z a b : ℂ} (h : IsLift (z, a, b)) : imCls (rog (z, a, b)) = blochD z + 1 / 2 * reIm a b := by
+  have imCls_cls : ∀ w : ℂ, imCls (cls w) = w.im := fun _ => rfl
   obtain ⟨h0, h1, ⟨p, hp⟩, q, hq⟩ := h
   simp only at h0 h1 hp hq
   have ha : a.re = Real.log ‖z‖ ∧ a.im = arg z + p * Real.pi := by
     rw [hp]; constructor <;> simp [log_re, log_im]
   have hb : b.re = -Real.log ‖1 - z‖ ∧ b.im = -arg (1 - z) + q * Real.pi := by
     rw [hq]; constructor <;> simp [log_re, log_im]
-  rw [reIm_apply, ha.1, ha.2, hb.1, hb.2]
+  rw [show reIm a b = a.re * b.im - a.im * b.re from rfl, ha.1, ha.2, hb.1, hb.2]
   have half : ∀ w : ℂ, (w / 2).im = w.im / 2 := fun w => by
     rw [show w / 2 = ((1 / 2 : ℝ) : ℂ) * w by push_cast; ring, im_ofReal_mul]; ring
   have hpi : ((Real.pi : ℂ) ^ 2 / 6).im = 0 := by
