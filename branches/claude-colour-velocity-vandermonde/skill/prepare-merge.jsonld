@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/prepare-merge.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/colour-velocity-vandermonde",
+    "sha": "b65af6c4f9255f7315aa6a410f0fe1d84d73f85a",
+    "pr": "claude/colour-velocity-vandermonde",
+    "run": "52034079773"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/prepare-merge",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "prepare-merge",
+      "title": "/prepare-merge",
+      "description": "Full pre-merge workflow — rebase onto upstream, integrate new content, one-voice review, 100% Lean, then request a Copilot review",
+      "instructionsPath": "skills/local/prepare-merge.md",
+      "instructionLines": 23,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

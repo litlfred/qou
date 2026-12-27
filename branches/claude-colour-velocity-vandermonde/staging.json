@@ -1,0 +1,28 @@
+{
+  "branch": "claude/colour-velocity-vandermonde",
+  "sha": "b65af6c",
+  "built": "2026-12-27T01:46:59Z (built locally by an agent)",
+  "pr": "20319",
+  "prUrl": "https://github.com/litlfred/qou/pull/20319",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/colour-velocity-vandermonde",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/b65af6c4f9255f7315aa6a410f0fe1d84d73f85a",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.html",
+    "en/beans/qou-pbs7/index.html",
+    "en/beans/qou-sw44/index.html",
+    "en/beans/qou-thch/index.html",
+    "en/beans/qou-tr22/index.html",
+    "en/beans/qou-xwim/index.html",
+    "en/beans/qou-yk72/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-baryon-product-from-alt/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-baryon-product-from-alt/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-second-doublet-rung-not-fixed/index.html"
+  ]
+}

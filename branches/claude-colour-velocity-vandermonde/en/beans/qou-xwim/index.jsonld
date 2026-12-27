@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xwim",
+  "dcterms:title": "Prove the 3D PL Schönflies theorem (Alexander 1924) in Lean: a PL 2-sphere in S³ bounds PL 3-balls on both sides",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T00:00:31Z",
+  "dcterms:modified": "2026-12-27T01:02:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xwim--prove-the-3d-pl-sch%C3%B6nflies-theorem-alexander-1924.md"
+  },
+  "dcterms:description": "Item 1 of f3lk, the sphere form of 'split', needs the 3D PL Schönflies theorem (alexander1924). It is also on the path to the converse in #8902 (qou-bxeb): a PL isotopy gives Δ-moves. The statement must be over PL complexes, with no hypotheses beyond the source's.\n\nClaimed 2026-12-27 00:02Z by 'Prove volume additivity over blocks', by agreement with 'Build knot-theory Lean layer', which holds f3lk.\n\n## Done when\nThe Lean theorem compiles with standard axioms only, a second reader signs it against Alexander 1924, and f3lk item 1 uses it.\n\n\n\n## 2026-12-27 01:02Z\nSteps 1 to 4 of 6 are proved. The plane-cutting step and the final theorem remain."
+}
