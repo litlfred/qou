@@ -125,6 +125,8 @@ export default chapter({
         "markov-trace-factorization-proof",
         "skein-polynomial-transfer-matrix",
         "skein-polynomial-transfer-matrix-proof",
+        "skein-polynomial-sign",
+        "skein-polynomial-sign-proof",
         "beta-decay-transfer-matrix",
         "beta-decay-transfer-matrix-proof",
         "photon-vertex-sl2",

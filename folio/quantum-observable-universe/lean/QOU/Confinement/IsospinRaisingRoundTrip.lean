@@ -52,6 +52,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 namespace QOU.QuarkState.IsospinRaisingRoundTrip
 
@@ -148,12 +149,6 @@ theorem trace_fin_three (X : Module.End K (Fin 3 → K)) :
     trace X = ent X 0 0 + ent X 1 1 + ent X 2 2 := by
   rw [trace, trace_eq_sum, Fin.sum_univ_three]
 
-
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-theorem inverse_eq_of_mul_eq_one' {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
 /-! ## `V ⊗ V`: basis `uu, ud, du, dd` -/
 
@@ -437,7 +432,7 @@ theorem inverse_mul_inverse_sq (hD : IsUnit (q ^ 4 + 4 * q ^ 2 + 1)) :
       q ^ 2 * Ring.inverse (q ^ 4 + 4 * q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel _ (hq.pow 2)
   have eD := Ring.mul_inverse_cancel _ hD
-  apply inverse_eq_of_mul_eq_one'
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   linear_combination (Ring.inverse (q ^ 2) * q ^ 2) * eD + e
 
 /-- **Label C, the normalised `T⁺` round trip, on the chirality grading.** -/
@@ -550,7 +545,7 @@ theorem qtrace_J1 (hb : IsUnit (b2 q)) :
   have h1 : trace (1 : Module.End K (Fin 3 → K)) = 3 := by
     simp [trace_fin_three, ent_one]; norm_num
   have hd : Ring.inverse (qtr (q := q) 1 1 1 1) = Ring.inverse (b2 q) ^ 3 := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     simp only [qtr]; rw [h1]; unfold b2 at eb ⊢
     · linear_combination (-q^5*Ring.inverse q^2*Ring.inverse (q
         + Ring.inverse q)^3 - 3*q^4*Ring.inverse q^3*Ring.inverse (q
@@ -571,7 +566,7 @@ theorem qtrace_J1 (hb : IsUnit (b2 q)) :
         + Ring.inverse q) + Ring.inverse q^2*Ring.inverse (q + Ring.inverse q)^2
         + Ring.inverse q*Ring.inverse (q + Ring.inverse q) + 1)) * eb
   have hr : Ring.inverse ((q ^ 2 + 1) ^ 2) = Ring.inverse (b2 q) ^ 2 * Ring.inverse q ^ 2 := by
-    apply inverse_eq_of_mul_eq_one'
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     unfold b2 at eb ⊢
     · linear_combination (-2*q^2*Ring.inverse q^2*Ring.inverse (q
         + Ring.inverse q)^2 - q*Ring.inverse q^3*Ring.inverse (q + Ring.inverse q)^2
