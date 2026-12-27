@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T18:32:00Z
+updated_at: 2026-12-27T19:05:00Z
 parent: qou-1qhv
 ---
 
@@ -34,3 +34,6 @@ t-z range is done except: 7 keys registered by PR #20913 (ward1950, weinberg-tre
 
 ## 2026-12-27T18:32Z — range claim extended, thread "Drain stability epic, fourth sibling"
 Claimed: keys s back through p (71 dangling keys at origin/main 18:30Z), working backwards toward the exposition thread. Same PR #20804, same verification rule.
+
+## 2026-12-27 batch 4 (PR #20804 @ fca84fb8f3)
+9 new s-entries (symanzik1983, sylvester1852, swan1971, super-kamiokande2020, sugahara-toki1994, stone2014, stephens-simon1972, snyder-tingley2009, seiberg-witten1994) and 7 retargets to existing entries (pasquier-saleur1990, pimsner-popa-1986, ram1991, ram1997, reshetikhin1991 x2, rolfsen). Dangling 415 -> 399. Skipped so far: sumino2009 (PLB 671 paper not found), sobiczewski-litvinov2014 (the PRC 89 024311 title not verified; their PRC 90 017302 is a different paper).
