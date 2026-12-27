@@ -17,13 +17,13 @@
     "papers/quantum-observable-universe/blocks/conj-b1-soft-sharpness-theorem",
     "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
-    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "cites": [
     "references/borel1986",
     "references/suslin1991",
-    "references/bloch2000",
-    "references/milnor1982"
+    "references/bloch2000"
   ],
   "text": "b1-soft-sharpness-theorem-proof.md",
   "provenance": "authored"

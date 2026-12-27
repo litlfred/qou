@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/ideal-tetrahedron-relabelling-invariance-proof",
+    "path": "folio/quantum-observable-universe/q-geometry/ideal-tetrahedron-relabelling-invariance-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2b96d41bd6a6",
+          "ts": "c013b8804b71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
+        "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
+      }
+    ]
+  }
+}

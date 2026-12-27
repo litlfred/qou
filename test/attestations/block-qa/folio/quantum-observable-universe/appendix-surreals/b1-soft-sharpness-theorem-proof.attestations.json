@@ -718,6 +718,22 @@
         "reviewed_sha": "9c6c2b0a33afdb8de90ff960696388b5ecdf5688",
         "evidence": "Full-text read; no non-speakable syntax construction present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "485bad083dad",
+          "ts": "d60ddc743cf0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
+        "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
+      }
     ]
   }
 }

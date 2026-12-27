@@ -16,10 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flat-tetrahedron-zero-volume"
   ],
-  "cites": [
-    "references/milnor1982",
-    "references/zagier1986"
-  ],
   "text": "flat-tetrahedron-zero-volume-proof.md",
   "provenance": "authored"
 }
