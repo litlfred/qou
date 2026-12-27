@@ -114,3 +114,8 @@ one. If the tetrahedron's factor is a Turaev–Viro weight, it is `[2]²/[4]`, a
 `q⁻¹·[4]/[2]²`, a braiding-type factor. Open item 1 is now conditional on open item 2 rather than
 open on its own. The factor is not a single 6j symbol, so how `[2]²/[4]` arises inside a state sum
 is still to be shown.
+
+## T7 (2026-12-27): S-matrix reading, preregistered (Addendum T7)
+- P7a holds: [2]^2/[4] = S_{0,1/2}^2/(S_{00} S_{1/2,1/2}), so it is <unknot>^2/<Hopf> for spin 1/2, exactly.
+- P7b holds: [4]/(q[2]^2) is q^-1 times the inverse ratio. q^-1 is not an integer power of the spin-1/2 twist q^{3/2} (in the q^{1/2} normalisation used here), so no single framing change produces it.
+- Scope: an identification, not a derivation. Nothing here shows why N44's tetrahedron carries the inverse spin-1/2 linking factor. Witness: smatrix-reading.json.
