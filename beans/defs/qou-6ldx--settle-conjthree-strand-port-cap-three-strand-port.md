@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T13:25:11Z
+updated_at: 2026-12-27T13:43:37Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -86,3 +86,11 @@ a 3-factor exists, every largest <=3-bond placement is one. 3-factors exist 4He.
 1, 6, 1818, 409591 to 16O). So equal-energy ground states give P2. Uniform mixture over ground
 states splits unevenly: 16O 5-5 bonds 0.73, 5-9 0.40, 9-9 0.20 vs even 0.60/0.33. Even split
 stays a separate premise. Untested: unequal pp/nn/pn energies, non-uniform ground-state weight.
+
+## 2026-12-27 14:20Z — unequal pp/nn/pn bond strengths (probe unequal_bond_strengths)
+Preregistered sweep r = w_pn/w_like in 1/4..4 plus Coulomb rows. Max-weight <=3-bond
+placements: 4He, 16O saturate at all r; 12C for r < 2; 8Be only for 1/2 < r < 3/2 (exact
+ties at the boundaries). U2 failed at 8Be. Post hoc: production's isospin bond energies
+give d_pn/d_pp = 3.3139 (canonical_sign=True, proton q0); there 8Be (11 bonds) and 12C
+(17) do not saturate. So P2 in the placement reading conflicts with production's
+isospin energies at 8Be/12C. No Lean (no general condition found). Scope (a).
