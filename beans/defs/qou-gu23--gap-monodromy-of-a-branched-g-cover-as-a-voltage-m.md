@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-27T03:05:07Z
+updated_at: 2026-12-27T11:13:32Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -126,3 +126,5 @@ Remaining:
 - feed regularLocus_covering into it for Bring (ContinuousConstSMul from hhol);
 - edges and vertices (vertex fibre |G|/|G_p|);
 - glue the lifts and build the homeomorphism realization(T̃) ≃ₜ M.
+
+2026-12-27 11:15Z: Pushed to PR #20427 at 0162a9bf90. It adds the edge lifts (card_edgeLifts_regular), the vertex count (card_fibre_mul_card_stabilizer) and the holomorphic case (exists_triangulation_cellLifts): every face and edge lifts in |G| ways for a finite holomorphic action, which is Bring's case with G = S5. PR #20552 proves the BranchTriangulable field at v4.32. Still open: gluing the lifts into a homeomorphism realization(T~) -> M, and the alternating Euler count.
