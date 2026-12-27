@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/2693bd82a395f89a639803d3a3c70fe4b51d4a7a}{\texttt{2693bd82a}})}
+\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/9e1dacd4e6cac8a4f36f434d0ab1843bacbff627}{\texttt{9e1dacd4e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/2693bd82a395f89a639803d3a3c70fe4b51d4a7a}{\texttt{2693bd82a}})}
+{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/9e1dacd4e6cac8a4f36f434d0ab1843bacbff627}{\texttt{9e1dacd4e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -416,7 +416,6 @@ Every open problem treated in Chapters 2 through 9 asks whether a global propert
 \sectionannot{sec:collatz-framing}
 \phantomsection\label{sec:collatz-intro}
 \textbf{Rung 1a position and scope.} Stepping up from Rung 0's \hyperref[rem:lacunary-qseries-logical-bridge]{finite-stage decidability and lacunary $q$-series dichotomy}, Rung 1a asks the simplest unbounded discrete orbit-reachability question on the zero-strand Laurent skein ring $\mathcal{S}(q) =\allowbreak{} \mathbb{Z}[q^{\pm 1}]$. Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves the classical Collatz conjecture \cite{collatz1937,lagarias2010}, and nothing here reduces classical Collatz to a simpler problem. The underlying algebraic system is a partial affine $[2]_q$-division map $\mathcal{C}_q$ on $\mathbb{Z}[q^{\pm 1}]$: for $[2]_q = q + 1$ and $[3]_q = q^2 + q + 1$,
-
 \[
 \mathcal{C}_q(P) =
 \begin{cases}
@@ -459,7 +458,6 @@ undefined when $P(-1) \notin \{0, -1\}$. An element whose entire forward orbit s
   \blockannot[compiled]{def:collatz-contact-boundary}{QOU.Core.collatz_contact_boundary}{speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.md}
   \uses{conj:q-collatz, quantum-observable-universe:def:two-q-adic-valuation}
 For a domain-stable element $P \in \mathbb{Z}[q^{\pm 1}]$ whose forward $\mathcal{C}_q$-orbit takes odd steps at indices $i_1 < i_2 < \cdots$, define the \textbf{orbit $[2]_q$-contact average} (when the limit exists) by
-
 \[
 \langle v_{[2]} \rangle(P) := \lim_{M \to \infty} \frac{1}{M} \sum_{m=1}^{M} v_{[2]}\!\bigl(\mathcal{C}_q(P_{i_m})\bigr),
 \]
@@ -527,7 +525,6 @@ Status & Proved contraction for $q > 3/4$ & Heuristic only; does not constrain p
   \blockannot[drafted]{conj:p-vs-np-boundary}{QOU.InformationTheory.PvsNPBoundary.boundary_dichotomy}{speculative-open-problems/p-vs-np-framing/p-vs-np-boundary.md}
   \uses{sec:p-vs-np-boundary-intro, quantum-observable-universe:conj:p-bandwidth-bound, quantum-observable-universe:def:polynomial-observable-subcategory, quantum-observable-universe:def:computational-boundary, quantum-observable-universe:rem:aether-gm-torsion}
 \emph{Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971,freedman2003}, and let $\mathcal{H}_c(L, q) =\allowbreak{} \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence}
-
 \[
   \mathrm{P} = \mathrm{NP} \Longleftrightarrow \mathcal{H}_c(L, q) = \varnothing \text{ for every NP link family } L,
 \]
@@ -667,7 +664,6 @@ Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in th
 \begin{enumerate}
   \item \textbf{Finite-field curve zetas versus the Riemann zeta function.} For a smooth projective curve of genus $g$ over a finite field $\mathbb{F}_{p^r}$, Weil's theorem \cite{weil1948} constrains the Frobenius eigenvalues $\alpha_1, \dots, \alpha_{2g}$ on $H^1$ to $\vert \alpha_i\vert  = p^{r/2}$, equivalently $\mathrm{Re}(\rho_i) = 1/2$ under $\alpha_i = p^{r\rho_i}$. For Bring's genus-four curve $\mathcal{B}$, whose Jacobian is isogenous to $E^4$ for the elliptic curve $E : y^2 + xy + y = x^3 - x - 2$ (Cremona $50\mathrm{a}1$), assembling the local curve zeta functions across good primes gives, up to finitely many Euler factors,
 \end{enumerate}
-
 \[
   \zeta_{\mathcal{B}}(s) = \frac{\zeta(s)\,\zeta(s - 1)}{L(E, s)^4}.
 \]
@@ -774,7 +770,6 @@ The speculative $q$-BSD dictionary compares three representation-theoretic const
 \begin{enumerate}
   \item \textbf{Weak $q$-BSD.} \emph{The analytic order of vanishing of $L(\mathcal{E}_q, s)$ at $s = 1$ equals the categorical rank:}
 \end{enumerate}
-
 \[
 \mathrm{ord}_{s=1} L(\mathcal{E}_q, s) = r_q.
 \]
@@ -782,7 +777,6 @@ The speculative $q$-BSD dictionary compares three representation-theoretic const
 \begin{enumerate}
   \item \textbf{Full $q$-BSD.} \emph{The leading coefficient satisfies}
 \end{enumerate}
-
 \[
 \frac{L^{(r_q)}(\mathcal{E}_q, 1)}{[r_q]_q!} = \frac{\Omega_q \cdot \mathrm{Reg}_q(\mathcal{E}_q) \cdot |\mathrm{Sha}_q(\mathcal{E}_q)| \cdot \displaystyle\prod_{\mathfrak{m}} c_{\mathfrak{m}}(q)}{|\mathcal{E}_q(\mathbf{1})_{\mathrm{tors}}|^2_q},
 \]
@@ -850,13 +844,11 @@ This section fixes the objects on which the rest of the chapter is stated. The a
 Let $q \in \mathbb{C}^\times$ with $\vert q\vert  \neq 1$ (aether deformation parameter). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
 
 A \textbf{\defterm{q-local-system}{$q$-local system}} of rank $n$ on $\mathbb{C}^\times$ is a matrix $A \in \mathrm{GL}_n(\mathcal{O})$. It is read as the $q$-difference equation
-
 \[
   s(qz) = A(z)\, s(z), \qquad s \colon \mathbb{C}^\times \to \mathbb{C}^n .
 \]
 
 A \textbf{gauge transformation} is a matrix $g \in \mathrm{GL}_n(\mathcal{O})$. It acts on $q$-local systems by
-
 \[
   g \cdot A = \sigma_q(g)\, A\, g^{-1}.
 \]
@@ -871,7 +863,6 @@ For a connected complex reductive group $G$, a $G$-valued $q$-local system is de
   \blockannot[compiled]{def:q-flat-connection}{QOU.QLanglands.flat_gauge}{speculative-open-problems/q-geometric-langlands/q-flat-connection.md}
   \uses{def:q-local-system}
 Let $A$ be a $q$-local system of rank $n$ (\hyperref[def:q-local-system]{$q$-local system}). The \textbf{\defterm{q-flat-connection}{$q$-flat connection}} of $A$ is the $q$-difference operator
-
 \[
   \nabla_A = \sigma_q - A \colon \mathcal{O}^n \longrightarrow \mathcal{O}^n, \qquad (\nabla_A s)(z) = s(qz) - A(z)\,s(z).
 \]
@@ -897,7 +888,6 @@ Let $\Sigma_4$ be Bring's surface, the genus-four Riemann surface whose group of
   \item It is built from the categorical data alone, with no choice of handlebody filling.
   \item For every simple closed curve $\gamma$ with Wilson loop $W_\gamma \in A_{\Sigma_4}$, the twisted averages
 \end{enumerate}
-
 \[
 T_k(\gamma) \;=\; \sum_{j=0}^{4} \zeta_5^{-jk}\, \omega\bigl(c^{j} \cdot W_\gamma\bigr), \qquad k \in \mathbb{Z}/5,
 \]
@@ -917,7 +907,6 @@ Building on the moduli of $q$-local systems, the $q$-Hecke operator is construct
   \blockannot[compiled]{def:q-hecke-operator}{QOU.QHeckeOperator}{speculative-open-problems/q-geometric-langlands/q-hecke-operator.md}
   \uses{quantum-observable-universe:prop:braid-action-tensor, def:q-local-system}
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with brane curve $X$ and quantum gauge group $G_q$ (quantum gauge group). Let $x \in X$ be a closed point and $\lambda$ a dominant coweight of $G_q$. The \textbf{\defterm{q-hecke-operator}{$q$-Hecke operator}} $\mathbf{T}_{x,\lambda}^{(q)}$ is the integral transform
-
 \[
   \mathbf{T}_{x,\lambda}^{(q)} \colon
   \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q})
@@ -939,7 +928,6 @@ Here, $\mathrm{Hecke}_{x,\lambda}^{(q)}$ parametrises pairs $(\mathcal{P}, \math
   \blockannot[compiled]{def:q-hecke-eigensheaf}{QOU.QHeckeEigensheaf}{speculative-open-problems/q-geometric-langlands/q-hecke-eigensheaf.md}
   \uses{def:q-hecke-operator}
 A $q$-$\mathcal{D}$-module $\mathcal{M}$ on $\mathrm{Bun}_{G_q}(X)$ is a \textbf{\defterm{q-hecke-eigensheaf}{$q$-Hecke eigensheaf}} with eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ if it admits functorial isomorphisms
-
 \[
   \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})
   \simeq
@@ -972,7 +960,7 @@ By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathrm{Rep}(\che
 
 The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
 
-The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto\allowbreak{} V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ (fibre-functor rigidity) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic. $\square$
+The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto\allowbreak{} V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ (fibre-functor rigidity) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic.
 \end{proof}
 
 \section{The $q$-Geometric Langlands conjecture}
@@ -1014,7 +1002,6 @@ the fibre functor alone does not.
   \blockannot[compiled]{def:q-langlands-dual}{QOU.QLanglandsDual}{speculative-open-problems/q-geometric-langlands/q-langlands-dual.md}
   \uses{quantum-observable-universe:def:quantum-gauge-group, quantum-observable-universe:def:quantum-su2}
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with quantum gauge group $G_q$. The \textbf{\defterm{q-langlands-dual}{$q$-Langlands dual group}} of $G_q$ is
-
 \[
   \check{G}_q = G_{q^{-1}}^{\vee},
 \]
@@ -1026,12 +1013,10 @@ where $(-)^\vee$ denotes the classical Langlands dual.
   \blockannot[compiled]{def:q-oper}{QOU.QOper}{speculative-open-problems/q-geometric-langlands/q-oper.md}
   \uses{def:q-flat-connection, def:q-langlands-dual}
 Let $\check{G}_q$ be the $q$-Langlands dual group (\hyperref[def:q-langlands-dual]{q-Langlands dual}) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A \textbf{\defterm{q-oper}{$q$-oper}} on $X$ is a $q$-flat connection (\hyperref[def:q-flat-connection]{q-flat connection})
-
 \[
   (\mathcal{P}_{\check{G}_q}, \nabla_q)
 \]
 on a $\check{G}_q$-bundle $\mathcal{P}_{\check{G}_q} \to X$, equipped with a $\check{B}_q$-reduction $\mathcal{P}_{\check{B}_q} \subset \mathcal{P}_{\check{G}_q}$. This data must satisfy the \textbf{$q$-oper condition}: the $q$-connection $\nabla_q$ is strictly transverse to the Borel reduction. Specifically, for each simple root $\alpha_i$ of $\check{G}_q$, the component of $\nabla_q$ along $\check{\mathfrak{g}}_{-\alpha_i}$ must not vanish:
-
 \[
   \mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q)
   \neq 0.
@@ -1059,7 +1044,6 @@ $q$ then deforms that equivalence across the non-torsion locus of the
 aether.  With this anchor in hand, the
 \textbf{$q$-Geometric Langlands correspondence} asserts the existence of
 an equivalence of $\infty$-categories:
-
 \[
   \mathbb{L}_q \colon
   \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))
@@ -1160,7 +1144,7 @@ $q$-flatness is the vanishing of the connection-dependent part $\mathcal{F}_q^{\
 By (H-tr), $\mathrm{tr}$ induces an isomorphism $H^2(\mathcal{S}, \mathbb{G}_m)/n \cong\allowbreak{} \mathbb{Z}/n$ sending $\kappa_0 \bmod n$ to $\chi(A) \bmod n$. So $\kappa_0 \bmod n = 0$ if and only if $n \mid \chi(A)$. Without (H-tr) the trace alone would not determine the class. The complementary subgroup structure $\kappa_n = \kappa_0 + \delta_n$ prevents cancellation.
 
 \textbf{Item (4).}
-The set $\{n : n \mid \chi(A)\}$ has exactly $d(\vert \chi(A)\vert )$ elements, where $d$ is the divisor function. This set is finite. Its complement in $\mathbb{Z}_{>0}$ has density $1$. $\square$
+The set $\{n : n \mid \chi(A)\}$ has exactly $d(\vert \chi(A)\vert )$ elements, where $d$ is the divisor function. This set is finite. Its complement in $\mathbb{Z}_{>0}$ has density $1$.
 \end{proof}
 
 \begin{proposition}[{Kummer filtration on $q$-local systems of rank one}]
@@ -1205,7 +1189,7 @@ The point is that $P$ generates $\mathcal{D}$ under the action, so a linear func
 
 \emph{Uniqueness.} A linear transformation $\eta \colon L \to L'$ satisfies $\eta_{a \cdot P} = a \otimes \eta_P$, up to the linearity isomorphisms of $L$ and $L'$. By naturality its values at the objects $a \cdot P$ determine all its values. So $\eta$ is determined by $\eta_P$, and the condition $e' \circ \eta_P = e$ fixes $\eta_P$.
 
-\emph{Existence.} Put $\varphi =\allowbreak{} e'^{-1} \circ e \colon L(P) \to\allowbreak{} L'(P)$, and define $\eta_{a \cdot P}$ as $a \otimes \varphi$, again up to the linearity isomorphisms. This is natural for morphisms that come from $\mathcal{A}$, and these are all morphisms between the objects $a \cdot P$. So $\eta$ extends to all of $\mathcal{D}$ along any choice of isomorphisms $a \cdot P \simeq D$, and the extension does not depend on the choice. It is linear because the linearity isomorphisms are associative. The same construction with $\varphi^{-1}$ gives an inverse, by uniqueness. $\square$
+\emph{Existence.} Put $\varphi =\allowbreak{} e'^{-1} \circ e \colon L(P) \to\allowbreak{} L'(P)$, and define $\eta_{a \cdot P}$ as $a \otimes \varphi$, again up to the linearity isomorphisms. This is natural for morphisms that come from $\mathcal{A}$, and these are all morphisms between the objects $a \cdot P$. So $\eta$ extends to all of $\mathcal{D}$ along any choice of isomorphisms $a \cdot P \simeq D$, and the extension does not depend on the choice. It is linear because the linearity isomorphisms are associative. The same construction with $\varphi^{-1}$ gives an inverse, by uniqueness.
 \end{proof}
 
 \begin{proposition}[{The fibre functor does not determine a linear equivalence}]
@@ -1227,7 +1211,7 @@ Let $T$ be the tensor product with the line $R_\lambda$ of weight $\lambda$. It 
 
 It is linear because the tensor product is associative, and it is an equivalence because the product with $R_{-\lambda}$ is an inverse. The fibre functor forgets the weight, so it does not see the shift, and $\tau \circ T \simeq \tau$.
 
-An isomorphism from $T$ to the identity would give an isomorphism between $T(\mathbf{1}) = R_\lambda$ and $\mathbf{1} = R_0$. But $\lambda \neq 0$, so every morphism between these lines is zero, and in a non-zero ring zero is not invertible. $\square$
+An isomorphism from $T$ to the identity would give an isomorphism between $T(\mathbf{1}) = R_\lambda$ and $\mathbf{1} = R_0$. But $\lambda \neq 0$, so every morphism between these lines is zero, and in a non-zero ring zero is not invertible.
 \end{proof}
 
 \begin{conjecture}[{Normalisation of the $q$-Langlands correspondence}]
@@ -1235,7 +1219,6 @@ An isomorphism from $T$ to the identity would give an isomorphism between $T(\ma
   \blockannot[drafted]{conj:q-gl-fiber-functor}{}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor.md}
   \uses{conj:q-geometric-langlands, prop:normalised-linear-equivalence, prop:fibre-functor-not-normalisation}
 Assume the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture}, and let $\mathbb{L}_q$ be linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. There is an object $\mathcal{P}_q$ of $\mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))$, constructed from the automorphic side alone, with
-
 \[
   \mathbb{L}_q(\mathcal{P}_q) \simeq \mathcal{O}_{\mathrm{LocSys}_{\check{G}_q}(X)}.
 \]
@@ -1243,7 +1226,6 @@ Assume the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conject
 At $q = 1$ the corresponding object is the vacuum Poincaré sheaf, which normalises the Langlands functor by its first Whittaker coefficient \cite{gaitsgory-raskin2024-glc1}.
 
 \textbf{What follows.} Given $\mathcal{P}_q$, the equivalence is determined by its values:
-
 \[
   \mathrm{Hom}\bigl(\mathcal{E},\, \mathbb{L}_q(\mathcal{M})\bigr)
   \simeq
@@ -1277,13 +1259,11 @@ This section turns to the spectral side of the conjecture and the canonical obje
   \blockannot[drafted]{conj:q-oper-hecke}{HeckeTemperleyLieb.q_oper_hecke}{speculative-open-problems/q-geometric-langlands/q-oper-hecke.md}
   \uses{def:q-oper, conj:q-geometric-langlands}
 $q$-Hecke eigensheaves are constructed explicitly from $q$-opers. Every $q$-oper $(\mathcal{P}_{\check{G}_q}, \nabla_q) \in \mathrm{Op}_{\check{G}_q}(X)$ defines a point $\nabla_q \in \mathrm{LocSys}_{\check{G}_q}(X)$. The $q$-Geometric Langlands equivalence (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}) maps the corresponding skyscraper sheaf $\delta_{\nabla_q}$ to a $q$-Hecke eigensheaf $\mathcal{M}_{\nabla_q}$ on $\mathrm{Bun}_{G_q}(X)$:
-
 \[
   \mathcal{M}_{\nabla_q} = \mathbb{L}_q^{-1}(\delta_{\nabla_q}).
 \]
 
 The eigenvalue $q$-local system is the $q$-oper connection itself. For each point $x \in X$ and dominant weight $\lambda$, the Hecke action yields
-
 \[
   \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}_{\nabla_q})
   \simeq
@@ -1294,14 +1274,14 @@ The eigenvalue $q$-local system is the $q$-oper connection itself. For each poin
 The transversality condition defining the $q$-oper ensures that $\mathcal{M}_{\nabla_q}$ is irreducible as a $q$-$\mathcal{D}$-module. Transversality to the Borel subgroup prevents the existence of non-trivial sub-$q$-$\mathcal{D}$-modules.
 \end{conjecture}
 
-\begin{proof}[{Proof (sketch): Proof sketch: $q$-opers produce eigensheaves}]
+\begin{proof}[{Proof (sketch): $q$-opers produce eigensheaves}]
   \label{prf:q-oper-hecke-sketch}
   \blockannot[drafted]{prf:q-oper-hecke-sketch}{}{speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.md}
 The $q$-oper $\nabla_q$ defines a point in $\mathrm{LocSys}_{\check{G}_q}(X)$. Under the conjectured equivalence $\mathbb{L}_q$ (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}), its pre-image $\mathcal{M}_{\nabla_q} =\allowbreak{} \mathbb{L}_q^{-1}(\delta_{\nabla_q})$ is a $q$-$\mathcal{D}$-module on $\mathrm{Bun}_{G_q}$. Hecke compatibility (property (1) of the conjecture) immediately ensures that $\mathcal{M}_{\nabla_q}$ is an eigensheaf with eigenvalue $\nabla_q$.
 
 To prove irreducibility, suppose $\mathcal{N} \subset \mathcal{M}_{\nabla_q}$ is a non-zero sub-$q$-$\mathcal{D}$-module. The equivalence $\mathbb{L}_q$ maps $\mathcal{N}$ to a non-zero subsheaf of $\delta_{\nabla_q}$. Because skyscraper sheaves are simple, $\mathbb{L}_q(\mathcal{N}) =\allowbreak{} \delta_{\nabla_q}$. The equivalence then forces $\mathcal{N} =\allowbreak{} \mathcal{M}_{\nabla_q}$.
 
-Alternatively, irreducibility follows directly from the $q$-oper transversality condition. A proper sub-$q$-$\mathcal{D}$-module would induce a $\nabla_q$-invariant sub-bundle compatible with the Borel reduction. This contradicts the non-vanishing requirement $\mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q) \neq\allowbreak{} 0$. $\square$
+Alternatively, irreducibility follows directly from the $q$-oper transversality condition. A proper sub-$q$-$\mathcal{D}$-module would induce a $\nabla_q$-invariant sub-bundle compatible with the Borel reduction. This contradicts the non-vanishing requirement $\mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q) \neq\allowbreak{} 0$.
 \end{proof}
 
 \section{Classical limit and physical interpretation}
@@ -1385,7 +1365,6 @@ Tannaka--Krein duality bridges these two perspectives. The category of localized
 To measure the arithmetic weight of fundamental defects in a quantum observable universe, the classical von Mangoldt function is deformed.
 
 Define the \defterm{q-von-mangoldt-function}{$q$-von Mangoldt function} over the maximal ideals $\mathfrak{m}$ of the coordinate ring $\mathcal{O}_q(\mathcal{B})$. Let $N(\mathfrak{m})$ denote the norm of $\mathfrak{m}$, given by the cardinality of its residue field. Set:
-
 \[
 \Lambda_q(\mathfrak{m}) = \begin{cases}
 \dfrac{N(\mathfrak{m})^{\hbar_q} - 1}{\hbar_q} & \text{if } \mathfrak{m} \text{ corresponds to a fundamental defect}, \\[6pt]
@@ -1402,7 +1381,6 @@ A maximal ideal constitutes a fundamental defect if it lies over a prime ideal o
   \uses{def:q-von-mangoldt-function}
 The \defterm{q-chebyshev-function}{$q$-Chebyshev function} is the partial sum of the \hyperref[def:q-von-mangoldt-function]{$q$-von Mangoldt
 function} over the geometry:
-
 \[
 \psi_q(X) = \sum_{\substack{\mathfrak{m} \in \mathrm{MaxSpec}(\mathcal{O}_q(\mathcal{B})) \\ N(\mathfrak{m}) \le X}} \Lambda_q(\mathfrak{m}).
 \]
@@ -1413,7 +1391,6 @@ function} over the geometry:
   \blockannot[spec]{conj:tannaka-krein-isomorphism}{QOU.AlgebraicSubstrate.IsTannakaKreinDual}{speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md}
   \uses{quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-cohomology-group}
 Tannaka--Krein duality establishes a self-duality between two perspectives on the aether:
-
 \[
 \mathrm{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
 \]
@@ -1432,12 +1409,10 @@ Here, $\mathrm{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module r
   \uses{def:q-chebyshev-function, conj:tannaka-krein-isomorphism}
 \textbf{Conjecturally}, the explicit formula expands the geometric defect sum
 $\psi_q(X)$ over the Reeb spectrum:
-
 \[
 \psi_q(X) = X - \sum_{\rho \in \mathrm{Spec}(\xi_q)} \frac{X^\rho}{[\rho]_q} - \ln_q(2\pi\Omega_q)
 \]
 where $[\rho]_q =\allowbreak{} \frac{q^\rho - q^{-\rho}}{q - q^{-1}}$ is the $q$-integer, $\Omega_q$ is the Reeb period, and $\ln_q$ is the $q$-logarithm. The spectrum contains the trivial eigenvalues $\rho = -2k$, $k \ge 1$, weighted like every other eigenvalue. Since $[-\rho]_q = -[\rho]_q$, their part of the sum is
-
 \[
 -\sum_{k \ge 1} \frac{X^{-2k}}{[-2k]_q} = \sum_{k \ge 1} \frac{X^{-2k}}{[2k]_q}.
 \]
@@ -1506,7 +1481,6 @@ For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ f
   \blockannot[compiled]{cor:spectral-half-line}{QOU.AlgebraicSubstrate.spectral_half_line_package}{speculative-open-problems/q-geometric-langlands/spectral-half-line.md}
   \uses{quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-q-zeta-function}
 \emph{Let $Z$ be a local $q$-zeta datum with real $q > 1$ and eight Frobenius eigenvalues $\alpha_1, \ldots, \alpha_8$, satisfying the two Weil inputs of the Hasse--Weil bound: the functional equation pairs each $\alpha_i$ with $q/\alpha_i$, and the Castelnuovo--Severi inequality gives $\vert \alpha_i\vert ^2 \le q$. Let $\rho_1, \ldots, \rho_8 \in \mathbb{C}$ be the eigenvalues of eight eigenvectors of a linear operator $\xi_q$, the intended instance being the Reeb derivation, and write $\mathrm{Spec}(\xi_q) =\allowbreak{} \{\rho_1, \ldots, \rho_8\}$. Assume the} \textbf{Reeb identification hypothesis}
-
 \[
 \alpha_i = q^{\rho_i} \qquad (i = 1, \ldots, 8).
 \]
@@ -1528,7 +1502,6 @@ Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection s
   \blockannot[drafted]{prf:spectral-half-line}{}{speculative-open-problems/q-geometric-langlands/spectral-half-line-proof.md}
   \uses{cor:spectral-half-line, quantum-observable-universe:thm:hasse-weil-bound}
 Everything rests on one fact about real powers: for real $q > 0$ and complex $\rho$, the modulus of $q^{\rho}$ sees only the real part of the exponent,
-
 \[
 |q^{\rho}| = q^{\mathrm{Re}(\rho)}.
 \]
@@ -1563,14 +1536,12 @@ spectral / automorphic interchange.
 For $K$ prime and $n \geq 2$, the cyclotomic Clausen values $\mathrm{Cl}_n(2\pi a/K)$, $1 \leq a \leq K - 1$, span the same $F_{K,n}$-linear space as Dirichlet $L$-values $L(\chi, n)$ for Dirichlet characters $\chi$ mod $K$ with $\chi(-1) = (-1)^{n+1}$, together with $\zeta(n)$ when $n$ is odd. Here $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$ is the field generated by the $K(K-1)$-th roots of unity and the constant $\varepsilon_n$ below, so $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$ for odd $n$ and $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, i)$ for even $n$. This field suffices: the characters mod $K$ take $(K-1)$-th roots of unity as values, so the Gauss sums lie in $\mathbb{Q}(\zeta_K, \zeta_{K-1}) =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$. It need not be the smallest field (at odd $n$ only even characters enter, and for $K = 5$ the coefficients lie in $\mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)$), but $\mathbb{Q}(\zeta_K)$ alone does not suffice in general (the quartic character mod $5$ at even $n$; $K = 3$, $n = 2$).
 
 Here $\mathrm{Cl}_n$ is the standard Clausen function: $\mathrm{Cl}_n(\theta) =\allowbreak{} \sum_{m \geq 1} \cos(m\theta)/m^n$ for odd $n$ and $\sum_{m \geq 1} \sin(m\theta)/m^n$ for even $n$. Let $K \geq 3$ be prime, $n \geq 2$, and let $\chi$ be a non-trivial character mod $K$ with $\chi(-1) = (-1)^{n+1}$. Then
-
 \[
   L(\overline{\chi}, n) \;=\; \frac{\varepsilon_n}{G(\chi)}\, \sum_{a = 1}^{K - 1} \chi(a) \cdot \mathrm{Cl}_n(2\pi a/K),
   \qquad
   \varepsilon_n = \begin{cases} 1, & n \text{ odd},\\ i, & n \text{ even},\end{cases}
 \]
 where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gauss sum. It comes from $\sum_{a} \chi(a) \mathrm{Li}_n(\zeta_K^a) =\allowbreak{} G(\chi)\, L(\overline{\chi}, n)$ by taking real or imaginary parts. For $\chi$ of the opposite parity, $\chi(-1) = (-1)^n$, the sum on the right vanishes identically, so those characters do not appear. Inverting via character orthogonality, for $1 \leq a \leq K - 1$:
-
 \[
   \mathrm{Cl}_n(2\pi a/K)
   \;=\;
@@ -1578,13 +1549,11 @@ where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gau
 \]
 
 Each $\mathrm{Cl}_n(2\pi a/K)$ is therefore an $F_{K,n}$-linear combination of these $L$-values, and vice versa. At $K = 5$, $n = 3$ the only non-trivial even character is the quadratic character $\left(\tfrac{\cdot}{5}\right)$, with $G = \sqrt{5}$, and the depth-3 combination it isolates is
-
 \[
   \mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5) \;=\; \frac{\sqrt{5}}{2}\, L\!\left(\left(\tfrac{\cdot}{5}\right), 3\right) \;\approx\; 0.955723.
 \]
 
 The companion sine sums give the opposite-parity values. At $K = 4$ the sine sum at $n = 3$ gives the Dirichlet beta value
-
 \[
   \beta(3) \;=\; L(\chi_4, 3) \;=\; \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \frac{\pi^3}{32},
 \]
@@ -1593,22 +1562,19 @@ where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \ch
 The numerical verification, the $N=5$ instance, the analytic-number-theory bridge, the Catalan-constant instance, and cross-references are recorded in the \hyperref[rem:cyclotomic-l-value-decomposition-details]{details note}.
 \end{proposition}
 
-\begin{proof}[{Gauss-sum Fourier coefficients of a character, termwise summation against $m^{-n}$, parity split, and character orthogonality}]
+\begin{proof}[{Proof: Gauss-sum Fourier coefficients of a character, termwise summation against $m^{-n}$, parity split, and character orthogonality}]
   \label{prf:cyclotomic-l-value-decomposition}
   \blockannot[drafted]{prf:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-proof.md}
   \uses{prop:cyclotomic-l-value-decomposition, quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
 Write $\zeta = \zeta_K = e^{2\pi i/K}$ and let $\chi$ be a non-trivial character mod the prime $K$. The whole argument rests on one finite fact: the function $a \mapsto \chi(a)$ on $\mathbb{Z}/K$ has Fourier coefficients that are multiples of the single Gauss sum $G(\chi)$.
 
 \emph{The finite step.} For $m$ prime to $K$, the map $a \mapsto b = am$ permutes the non-zero residues, and $\chi(a) =\allowbreak{} \chi(b)\,\overline{\chi}(m)$, so
-
 \[
   \sum_{a = 1}^{K - 1} \chi(a)\,\zeta^{am} \;=\; \overline{\chi}(m) \sum_{b = 1}^{K - 1} \chi(b)\,\zeta^{b} \;=\; \overline{\chi}(m)\,G(\chi).
 \]
-
 For $K \mid m$ every $\zeta^{am}$ is $1$ and the sum is $\sum_a \chi(a) = 0$, because $\chi$ is non-trivial; since $\overline{\chi}(m) = 0$ there too, the formula $\sum_a \chi(a)\zeta^{am} =\allowbreak{} \overline{\chi}(m)\,G(\chi)$ holds for every $m \geq 1$.
 
 \emph{Summing against $m^{-n}$.} For $n \geq 2$ the series $\mathrm{Li}_n(\zeta^a) =\allowbreak{} \sum_{m \geq 1} \zeta^{am}/m^n$ converge absolutely, so the finite sum over $a$ can be taken inside the sum over $m$:
-
 \[
   \sum_{a = 1}^{K - 1} \chi(a)\,\mathrm{Li}_n(\zeta^a)
   \;=\; \sum_{m \geq 1} \frac{1}{m^n} \sum_{a} \chi(a)\,\zeta^{am}
@@ -1619,7 +1585,6 @@ For $K \mid m$ every $\zeta^{am}$ is $1$ and the sum is $\sum_a \chi(a) = 0$, be
 \emph{The parity split.} Write $\mathrm{Li}_n(\zeta^a) =\allowbreak{} C_n(a) +\allowbreak{} i\,S_n(a)$ with $C_n(a) = \sum_m \cos(2\pi am/K)/m^n$ and $S_n(a) = \sum_m \sin(2\pi am/K)/m^n$. Replacing $a$ by $K - a$ fixes $C_n$ and changes the sign of $S_n$, while it multiplies $\chi(a)$ by $\chi(-1)$. So if $\chi$ is even, $\sum_a \chi(a) S_n(a) = 0$, and if $\chi$ is odd, $\sum_a \chi(a) C_n(a) = 0$. For odd $n$ the Clausen function is $C_n$ and the matching characters are even: the left side above is $\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$, which gives the displayed formula with $\varepsilon_n = 1$. For even $n$ the Clausen function is $S_n$ and the matching characters are odd: the left side is $i\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$, which gives the formula with $\varepsilon_n = i$. For a character of the other parity the same symmetry makes $\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$ vanish, which is why such characters do not appear.
 
 \emph{Inversion.} The trivial character contributes $\sum_{a = 1}^{K - 1}\mathrm{Li}_n(\zeta^a) =\allowbreak{} \sum_m m^{-n}\bigl(\sum_{a = 0}^{K - 1}\zeta^{am} -\allowbreak{} 1\bigr) =\allowbreak{} K \cdot K^{-n}\zeta(n) -\allowbreak{} \zeta(n) =\allowbreak{} (K^{1 - n} -\allowbreak{} 1)\,\zeta(n)$, a real number; its real part is the cosine sum (odd $n$) and its imaginary part, the sine sum (even $n$), is $0$. Character orthogonality, $\sum_\chi \overline{\chi}(a)\chi(b) =\allowbreak{} (K -\allowbreak{} 1)\,\delta_{ab}$ for $a, b$ prime to $K$, then recovers each value from its character sums:
-
 \[
   \mathrm{Cl}_n(2\pi a/K) \;=\; \frac{1}{K - 1}\sum_{\chi} \overline{\chi}(a) \sum_{b} \chi(b)\,\mathrm{Cl}_n(2\pi b/K),
 \]
@@ -1734,7 +1699,6 @@ supplies its modular mechanism.
 \emph{Writing the Hecke parameter as $q = e^{2\pi i \tau}$ for a complex
 parameter $\tau \in \mathbb{H}$ in the upper half-plane, the modular
 $S$-transform $\tau \mapsto -1/\tau$ induces the analytic continuation}
-
 \[
   q  \;\longmapsto\;  \tilde q \;:=\; \exp\!\bigl(-2\pi i / \tau\bigr).
 \]
@@ -1890,7 +1854,6 @@ The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1}
 For Type $A_{n-1}$, the Langlands dual is self-dual at the algebra level. The parameter inversion $q \to q^{-1}$ produces a non-trivial $\mathbb{Z}/2$ duality. The $H_n(q)$ algebra possesses a natural Langlands-dual perspective at $q^{-1}$ that connects to the reverse-limit at $q \to \infty$ and to Type-B folding for non-simply-laced extensions. It supplies a categorical origin for the symmetric/antisymmetric mass-tower decomposition, equating matter with Langlands-dual antimatter.
 
 \textbf{What is proved for Type $A_{n-1}$, for every $n$.} Present $H_n(q)$ over a commutative ring in which $q$ is a unit by generators $T_1, \dots, T_{n-1}$ with $(T_i - q)(T_i + 1) = 0$, the braid relations and far commutation. Two algebra isomorphisms $H_n(q^{-1}) \xrightarrow{\sim} H_n(q)$, both linear over the ground ring, exist for every $n$:
-
 \[
   T_i \mapsto -q^{-1} T_i
   \qquad\text{and}\qquad
@@ -1935,7 +1898,6 @@ Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in th
 \begin{enumerate}
   \item \textbf{Inside QOU ($q(x) > 1$, $n \ge 2$ interacting strands), the local gap is derived from bulk quantum pressure, not postulated.} In QOU, $q = 1$ ($P(1) = 0$, $\Delta_1 = 0$) occurs only at degenerate conformal horizon or aeon boundaries, whereas every physical quantum-observable patch carries a spatially and cosmologically varying local deformation field $q(x) > 1$ ($q_0 \approx 1.10998$ locally in the observed solar and galactic patch, rising in high-curvature gravitational cusps where $q(x) > q_0$). At $n = 1$ strand ($B_1 = \{1\}$, $H_1(q(x)) \cong R$), no braid crossings exist and no crossing gap arises. As soon as $n \ge 2$ strands interact in $H_n(q(x))$ or $\mathrm{TL}_n([2]_{q(x)})$, nonzero local Madelung bulk quantum pressure (discrete quantum pressure, quantum-pressure unification)
 \end{enumerate}
-
 \[
   P\bigl(q(x)\bigr) \;:=\; -Q_{\mathrm{bulk}}\bigl(q(x)\bigr) \;=\; \bigl(q(x) + q(x)^{-1}\bigr) - 2 \;=\; \frac{\bigl(q(x) - 1\bigr)^2}{q(x)} \;=\; q(x)\,\hbar_{q(x)}^2 \;>\; 0
 \]
@@ -1956,7 +1918,7 @@ Let $R$ be a commutative ring and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} 
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of the commutative-ring quantum-pressure derivation of the two-strand crossing gap}]
+\begin{proof}[{Proof (Lean verified) of the commutative-ring quantum-pressure derivation of the two-strand crossing gap}]
   \label{prf:ym-two-strand-quantum-pressure-gap}
   \blockannot[drafted]{prf:ym-two-strand-quantum-pressure-gap}{QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap}{speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap-proof.md}
   \uses{prop:ym-two-strand-quantum-pressure-gap}
@@ -1968,7 +1930,7 @@ For item 2, multiplying $P_{\mathrm{press}} = q + q^{-1} - 2$ by $q$ and substit
 
 For item 3, expanding $P_{\mathrm{press}}(P_{\mathrm{press}} +\allowbreak{} 4) =\allowbreak{} (q +\allowbreak{} q^{-1} -\allowbreak{} 2)(q +\allowbreak{} q^{-1} +\allowbreak{} 2) =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} 4$ and subtracting $4(q \cdot q^{-1} - 1) = 0$ recovers $(q - q^{-1})^2 = h_q^2$.
 
-For item 4, substituting $(q -\allowbreak{} 1)^2 =\allowbreak{} q \cdot P_{\mathrm{press}}$ from item 2 into $\Delta_q^{(2)} = h_q (q - 1)^2$ yields $\Delta_q^{(2)} =\allowbreak{} q \cdot h_q \cdot P_{\mathrm{press}}$. Squaring that expression and replacing $h_q^2$ by $P_{\mathrm{press}}(P_{\mathrm{press}} +\allowbreak{} 4)$ from item 3 gives $\bigl(\Delta_q^{(2)}\bigr)^2 =\allowbreak{} q^2 \cdot h_q^2 \cdot P_{\mathrm{press}}^2 =\allowbreak{} q^2 \cdot P_{\mathrm{press}}^3(P_{\mathrm{press}} +\allowbreak{} 4)$. Finally, substituting $P_{\mathrm{press}} =\allowbreak{} q \cdot \hbar_q^2$ from item 2 into $\Delta_q^{(2)} =\allowbreak{} q \cdot h_q \cdot P_{\mathrm{press}}$ gives the cleared chiral-pressure relation $\Delta_q^{(2)} =\allowbreak{} q^2 \cdot h_q \cdot \hbar_q^2$. $\square$
+For item 4, substituting $(q -\allowbreak{} 1)^2 =\allowbreak{} q \cdot P_{\mathrm{press}}$ from item 2 into $\Delta_q^{(2)} = h_q (q - 1)^2$ yields $\Delta_q^{(2)} =\allowbreak{} q \cdot h_q \cdot P_{\mathrm{press}}$. Squaring that expression and replacing $h_q^2$ by $P_{\mathrm{press}}(P_{\mathrm{press}} +\allowbreak{} 4)$ from item 3 gives $\bigl(\Delta_q^{(2)}\bigr)^2 =\allowbreak{} q^2 \cdot h_q^2 \cdot P_{\mathrm{press}}^2 =\allowbreak{} q^2 \cdot P_{\mathrm{press}}^3(P_{\mathrm{press}} +\allowbreak{} 4)$. Finally, substituting $P_{\mathrm{press}} =\allowbreak{} q \cdot \hbar_q^2$ from item 2 into $\Delta_q^{(2)} =\allowbreak{} q \cdot h_q \cdot P_{\mathrm{press}}$ gives the cleared chiral-pressure relation $\Delta_q^{(2)} =\allowbreak{} q^2 \cdot h_q \cdot \hbar_q^2$.
 \end{proof}
 
 \phantomsection\label{rem:ym-quantum-pressure-and-bogomolny}\begin{identification}[{Categorical quantum-pressure objects versus four-dimensional Wightman Yang--Mills data}]
@@ -1995,7 +1957,6 @@ Comparing QOU's local $q(x) > 1$ categorical kinematics against the classical fo
   \item \textbf{Hilbert-completion existence.} \emph{There exists a connection $\nabla$ critical for $\mathfrak{S}_{q(x)}[\nabla]$ whose vacuum functional $\Omega_0$ extends to a reflection-positive sesquilinear inner product on a Hilbert completion $\mathcal{H}_{q(x)}$.}
   \item \textbf{All-strand transfer-operator gap.} \emph{Every non-vacuum excitation $\varrho \colon \mathbf{1} \to A$ in the spectrum of the full multi-strand transfer operator $\mathcal{T}_{q(x)} \colon \mathrm{End}_{\mathbf{C}}(A_n) \to\allowbreak{} \mathrm{End}_{\mathbf{C}}(A_n)$ satisfies}
 \end{enumerate}
-
 \[
   \mathfrak{m}(\varrho) \;\geq\; \Delta_{q(x)} \;>\; 0,
 \]
@@ -2098,7 +2059,6 @@ In arithmetic topology a prime corresponds to a knot, the Legendre symbol to a l
 Two obstructions bound its content. First, the Jones polynomial at $q = i$ already encodes linking numbers modulo $2$ and the Arf invariant, so an evaluation at that root may reproduce a classical invariant rather than a new one. Second, the dictionaries differ: arithmetic topology assigns a knot to a single prime, whereas the continued-fraction construction assigns a lens space to a pair. The rule defining $\Lambda$ must therefore be fixed from the continued-fraction tangle data alone before any comparison with Rédei symbols; a rule chosen because it reproduces them would be selection against the target.
 
 Two facts fix what this asks. First, the value at $q = i$ is classical. For a three-component link $L$ whose pairwise linking numbers vanish, the coefficient of $z^4$ in the Conway polynomial is $\bar\mu_L(123)^2$ \cite{cochran1985}, the Arf invariant of $L$ is that coefficient modulo $2$ \cite{hoste1984}, and $V_L(i) =\allowbreak{} (-\sqrt 2)^{c-1}(-1)^{\mathrm{Arf}(L)}$ for a proper link with $c$ components \cite{murakami1986}. Together,
-
 \[
   V_L(i) \;=\; 2\,(-1)^{\bar\mu_L(123)},
 \]
@@ -2110,13 +2070,11 @@ so the unlink gives $2$ and the Borromean rings give $-2$. With the dictionary o
   \blockannot[drafted]{conj:two-bridge-shell-volume}{}{speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md}
   \uses{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}
 For coprime integers $1 \le q < N$ let $b(N, q)$ be the two-bridge link whose rational tangle has slope $N/q$, i.e. whose continued fraction $N/q = [a_1; a_2, \dots, a_n]$ is a word in the Stern–Brocot generators of the Stern–Brocot Lawvere-cut proposition. Write $\mathrm{Vol}(b(N,q))$ for the hyperbolic volume of its complement, set to $0$ when the complement is not hyperbolic, and define the \emph{shell average}
-
 \[
 \overline{\mathcal{V}}(N) \;=\; \frac{1}{N} \sum_{\substack{1 \le q < N \\ \gcd(q, N) = 1}} \mathrm{Vol}\bigl(b(N, q)\bigr).
 \]
 
 \textbf{Conjecture (speculative).} \emph{The limit}
-
 \[
 c_{\mathrm{SB}} \;=\; \lim_{N \to \infty} \frac{\overline{\mathcal{V}}(N)}{\dfrac{\varphi(N)}{N}\,\log N}
 \]
@@ -2126,12 +2084,10 @@ c_{\mathrm{SB}} \;=\; \lim_{N \to \infty} \frac{\overline{\mathcal{V}}(N)}{\dfra
 \textbf{What is known}
 
 The order of magnitude is not conjectural. The complement of $b(N, q)$ is hyperbolic unless $q \equiv \pm 1 \pmod N$, in which case $b(N, q)$ is a $(2, N)$ torus link. For a hyperbolic two-bridge link whose reduced alternating diagram has $t$ twist regions, Futer's appendix to \cite{gueritaud2006} gives
-
 \[
 2 v_3\, t - 2.7066 \;<\; \mathrm{Vol} \;<\; 2 v_8\,(t - 1),
 \]
 with $v_3 \approx 1.01494$ and $v_8 \approx 3.66386$ the volumes of the regular ideal tetrahedron and octahedron. The twist number $t$ is the length $n$ of the continued fraction with positive partial quotients, up to a bounded correction at the ends. Porter's theorem gives the mean of $n$ over $q$ coprime to $N$ as $\frac{12 \log 2}{\pi^2} \log N +\allowbreak{} O(1)$. Together these give, for all large $N$,
-
 \[
 1.7107 \;\lesssim\; \frac{\overline{\mathcal{V}}(N)}{\dfrac{\varphi(N)}{N}\,\log N} \;\lesssim\; 6.1756,
 \]

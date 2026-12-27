@@ -305,7 +305,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/2693bd82a395f89a639803d3a3c70fe4b51d4a7a}{\texttt{2693bd82a}})}
+\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/9e1dacd4e6cac8a4f36f434d0ab1843bacbff627}{\texttt{9e1dacd4e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -328,7 +328,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/2693bd82a395f89a639803d3a3c70fe4b51d4a7a}{\texttt{2693bd82a}})}
+{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/9e1dacd4e6cac8a4f36f434d0ab1843bacbff627}{\texttt{9e1dacd4e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -413,7 +413,7 @@ The one-parameter subgroups $H_i$ are commutative, there is at least one of them
 \end{quote}
 \end{theorem}
 
-\begin{proof}[{Proof (Lean verified): Proof of Theorem 1.0.1}]
+\begin{proof}[{Proof (Lean verified) of Theorem 1.0.1}]
   \label{prf:main-equivalence}
   \blockannot[drafted]{prf:main-equivalence}{}{leitner2005-formal-groups/introduction/main-equivalence-proof.md}
   \uses{thm:main-equivalence, def:fgl1, def:spl1, prop:skew-poisson-from-group, rem:strong-multiplicativity-descends, prop:integration, prop:spl1-to-fg1, prop:morphism-to-skew-poisson}
@@ -428,7 +428,6 @@ $F$ is skew-Poisson if and only if there is a homomorphism $\varphi\colon G\to G
 \end{quote}
 
 Take letters $\eta\in X_i$ and $\zeta\in X_{i'}$. If $i = i'$, both sides of the skew-Poisson condition vanish by internal symmetry. If $i < i'$, then $j_i < j_{i'}$, and both sides vanish because the brackets are skewed (erratum E6.7). If $i > i'$, then $j_i > j_{i'}$, so \hyperref[lem:commutator-lemma]{Lemma 6.2.6} applies in $D' = \mathrm{Dist}(G')$, and there
-
 \[
 \tilde\star'_1(\tilde F\eta, \tilde F\zeta) = F(\eta)F(\zeta) - F(\zeta)F(\eta).
 \]
@@ -445,7 +444,7 @@ For $\star_1 = \pi_<$ and $\star'_1 = \pi_{<'}$ the two directions are Propositi
 
 \emph{Step 4: $\Pi$ is essentially surjective.} Let $A = (\{H_i\}, x, \star_1)$ be an object of SPL1. By Proposition 6.2.13 some $G$ integrates $\star_1$. On letters $\eta > \zeta$ both $\pi_<(\eta,\zeta)$ and $\star_1(\eta,\zeta)$ are the commutator $\eta\zeta - \zeta\eta$ in $\mathrm{Dist}(G)$, written in the basis $\delta^I_<$, so they agree. Off letters the two could differ, but neither the relations nor the morphisms see that. So $G$ integrates both, and Step 1, applied to the identity homomorphism $G\to G$ and the identities $H_i\to H_i$, shows that the identity family is a morphism $\Pi(G)\to A$ and a morphism $A\to\Pi(G)$. They are inverse to each other, so $\Pi(G)\cong A$.
 
-Therefore $\Pi$ is an equivalence. A quasi-inverse sends an object of SPL1 to a group that integrates it. The isomorphism of Step 4 is one of the two natural isomorphisms that erratum E1.3 asks for, and the other, between $G$ and the group integrated from its own $\pi_<$, is the homomorphism that Step 1 attaches to the identity family. $\square$
+Therefore $\Pi$ is an equivalence. A quasi-inverse sends an object of SPL1 to a group that integrates it. The isomorphism of Step 4 is one of the two natural isomorphisms that erratum E1.3 asks for, and the other, between $G$ and the group integrated from its own $\pi_<$, is the homomorphism that Step 1 attaches to the identity family.
 \end{proof}
 
 \phantomsection\label{intro-coordinates}
@@ -456,7 +455,6 @@ The second main result relates the categories SPL1 and FG1, where we are essenti
 \sectionannot{sec:intro-algebra}
 \phantomsection\label{ex:abelian-p-lie}\phantomsection\label{intro-distributions}
 For a formal group $G$ over an arbitrary commutative algebra $k$ we have two associated bialgebras, namely $k[[G]]$, the bialgebra of formal functions, and its continuous linear dual, which we identify as the bialgebra of distributions $\mathrm{Dist}(G)$ supported at the identity (c.f. \cite{dieudonne1973} II.10, \cite{jantzen2003} I.7, \cite{demazuregabriel1980} II.4.6). One knows that $\mathrm{Dist}(G)$ has a filtration by the $k$-sub-bialgebras
-
 \[
 \mathrm{Dist}_n(G) := \mathrm{Hom}_k(k[[G]]/\mathfrak{m}^{n+1}, k) = k \oplus \mathrm{Dist}^+_n(G),
 \qquad
@@ -469,7 +467,6 @@ If we consider the associated graded $\mathrm{Gr}\,\mathrm{Dist}(G)$, we may for
 
 \phantomsection\label{intro-skewed-bracket}
 In order to sketch how skewed-Poisson structures naturally arise, let us turn to a brief consideration in characteristic zero of the Lie algebra $\mathfrak{g}$ with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then $S\mathfrak{g}$ carries the Kostant–Kirillov–Souriau (KKS) Poisson bracket $\{\ ,\ \}_{\mathfrak{g}} \colon S\mathfrak{g}\otimes S\mathfrak{g} \to\allowbreak{} S\mathfrak{g}$, which is defined according to the bi-derivation law and
-
 \[
 \{x, y\}_{\mathfrak{g}} := [x, y]_{\mathfrak{g}} \quad \text{for } x, y \in \mathfrak{g} \hookrightarrow S\mathfrak{g}. \tag{1.0.3}
 \]
@@ -477,20 +474,17 @@ In order to sketch how skewed-Poisson structures naturally arise, let us turn to
 Let us denote by $\mathfrak{g}_a$ the affine variety $\mathfrak{g}$ together with the (additive) vector space structure obtained via the diagonal map. As above, we denote by $k[[\hat{\mathfrak{g}}_a]]$ the ring of formal functions of $\hat{\mathfrak{g}}_a$, the completion at $0$ of $\mathfrak{g}_a$. We may identify $k[[\hat{\mathfrak{g}}_a]] =\allowbreak{} \widehat{S(\mathfrak{g}^*)}$ as the completion of the symmetric algebra $S(\mathfrak{g}^*)$ with respect to the ideal $\mathfrak{g}^* \subseteq S(\mathfrak{g}^*)$. Then one has the canonical identification $\mathrm{Dist}(\hat{\mathfrak{g}}_a) =\allowbreak{} \mathrm{Hom}_c(k[[\hat{\mathfrak{g}}_a]], k) =\allowbreak{} \mathrm{Hom}_c(\widehat{S(\mathfrak{g}^*)}, k) =\allowbreak{} S\mathfrak{g}$.
 
 To describe the skewed-Poisson structure $\pi_<$, we recall the deformation theory which relates $U\mathfrak{g}$ with $S\mathfrak{g}$ (c.f. \cite{gerstenhaber1964}, \cite{gerstenhaberschack1988}, \cite{gerstenhaberschack1992}, \cite{gerstenhaber1963}) in the zero characteristic setting. The Poincaré–Birkhoff–Witt (PBW) Theorem says that $U\mathfrak{g}$ and $S\mathfrak{g}$ are isomorphic as $k$-modules, although the isomorphism it provides is non-canonical. One method of obtaining an isomorphism is to consider the symmetrization map (c.f. \cite{cannasdasilvaweinstein1999} 1.2, \cite{cortinas2000}) from $S\mathfrak{g}$ into the tensor (free associative) algebra $T\mathfrak{g}$:
-
 \[
 S\mathfrak{g} \to T\mathfrak{g}, \qquad a_1 a_2 \cdots a_n \mapsto \frac{1}{n!}\sum_{\sigma\in\Sigma_n} a_{\sigma(1)}\cdots a_{\sigma(n)}.
 \]
 
 Here $\Sigma_n$ denotes the symmetric group on $\{1,\dots,n\}$. For a parameter $\lambda$, we obtain a family of algebras $U\mathfrak{g}_\lambda :=\allowbreak{} T\mathfrak{g}/(xy -\allowbreak{} yx -\allowbreak{} \lambda[x,y])$. Denoting by $\cdot$ the multiplication in $S\mathfrak{g}$ and $\star_\lambda$ the multiplication in $U\mathfrak{g}_\lambda$ we have the first-order deformation
-
 \[
 f \star_\lambda g \equiv f\cdot g + \lambda\,\tfrac12\{f, g\} \pmod{\lambda^2}
 \]
 under the $k$-module isomorphism between $U\mathfrak{g}$ and $S\mathfrak{g}$ given by the symmetrization map. One says that $U\mathfrak{g}_\lambda$, with this choice of a PBW-basis, integrates $\tfrac12\{\ ,\ \}$.
 
 The presence of the $\frac{1}{n!}$'s in the symmetrization map should cause concern in any attempt to generalize the use of $\frac12\{\ ,\ \}$ to the positive characteristic situation. To this end, we recall a second method for proving the PBW Theorem (c.f. \cite{serre1965} LA.4.3, \cite{mora1994} 8.2, \cite{degraaf2000} 6.2). This involves the choice of a basis $\mathfrak{g} =\allowbreak{} k\langle x\rangle =\allowbreak{} k\langle x_1,\dots,x_n\rangle$ ordered by $x_i < x_{i+1}$ from which we obtain the deformation
-
 \[
 f \star_\lambda g \equiv f\cdot g + \lambda\,\pi_<(f, g) \pmod{\lambda^2}.
 \]
@@ -502,7 +496,6 @@ Here $\pi_<$ is the bi-derivation on $S\mathfrak{g}$ obtained from
 \qquad x_i, x_j \in \mathfrak{g} \hookrightarrow S\mathfrak{g},
 \]
 so that, for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$, and $\epsilon_k$ the multi-index with $0$s everywhere except a $1$ in the $k$-th slot,
-
 \[
 \pi_<(x^I, x^J) = \sum_{i>j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j].
 \]
@@ -515,14 +508,12 @@ We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respec
 
 \phantomsection\label{intro-strong-multiplicativity}
 In zero characteristic, one says a Poisson structure $\{\ ,\ \}$ on the bialgebra of formal functions $k[[G]]$ of a formal group is multiplicative if the co-multiplication map $m \colon k[[G]] \to\allowbreak{} k[[G]]\,\hat\otimes\,k[[G]]$ is a Poisson map, where $\hat\otimes$ denotes the completed tensor product with respect to the ideal $(1\otimes\mathfrak{m}, \mathfrak{m}\otimes 1)$, and $k[[G]]\,\hat\otimes\,k[[G]]$ is given the product Poisson structure (c.f. \cite{luweinstein1990}, \cite{korogodskisoibelman1998} 1.3.2). That is to say, if $\tau \colon A\otimes B \to\allowbreak{} B\otimes A$ is the transposition map,
-
 \[
 m\circ\{\ ,\ \} \overset{\mathrm{REQ}}{=} \bigl(\{\ ,\ \}\otimes\mu + \mu\otimes\{\ ,\ \}\bigr)\circ(1\otimes\tau\otimes 1)\circ m\otimes m,
 \]
 where $\mu$ denotes the multiplication of functions for $k[[G]]$. For the last item in our list of equivalences in the zero characteristic situation, we note that $\mathrm{Lie}(G)^*$ with the co-multiplication arising from the diagonal map is isomorphic to $\mathbb{G}_a^n$ and carries the KKS-bracket (c.f. \cite{korogodskisoibelman1998} Ex. 3.2.7). One checks directly that the KKS bracket is multiplicative and all such multiplicative Poisson structures on $\mathbb{G}_a^n$ arise in this fashion.
 
 In the positive characteristic situation, if $H$ is a commutative formal group, we will need that a skewed Poisson structure $\pi_<$ on $\mathrm{Dist}(H)$ satisfies the strong multiplicativity condition
-
 \[
 \Delta\circ\tilde\pi_< \overset{\mathrm{REQ}}{=} \bigl(\tilde\pi_<\otimes\cdot + \cdot\otimes\tilde\pi_< + \tilde\pi_<\otimes\tilde\pi_<\bigr)\circ(1\otimes\tau\otimes 1)\circ\Delta\otimes\Delta \tag{1.0.4}
 \]
@@ -548,7 +539,6 @@ In this section we recall the language of deformation theory (c.f. \cite{cannasd
 \textbf{Definition 2.1.1.} Assume that $A$ is a $k$-algebra. Denote the multiplication of $A$ by $\cdot$. Let $n \in \mathbb{Z}_{\ge 1}\cup\{\infty\}$, and denote $k[\lambda]/\lambda^\infty :=\allowbreak{} k[[\lambda]]$. Denote also $A[\lambda]/\lambda^{n+1} :=\allowbreak{} A\otimes_k k[\lambda]/\lambda^{n+1}$.
 
 \textbf{2.1.1.1} Suppose that for $1 \le i < n+1$ there is a series $\star_i$ of $k[\lambda]/\lambda^{n+1}$-linear maps $\star_i \colon A[\lambda]/\lambda^{n+1}\otimes A[\lambda]/\lambda^{n+1} \to\allowbreak{} A[\lambda]/\lambda^{n+1}$ such that
-
 \[
 \star_\lambda := \cdot + \sum_{1\le i<n+1}\lambda^i\star_i
 \]
@@ -600,7 +590,6 @@ If $B$ is a weak formal deformation of $A$ with respect to $\iota$, then the fir
   \blockannot[compiled]{def:weak-deformation-data}{Leitner2005.Thesis.IsWeakDeformationData}{leitner2005-formal-groups/deformation-theory/weak-deformation-data.md}
   \uses{def:weak-deformation}
 \textbf{Definition 2.1.5.} Let $B$ be a weak deformation of $A$ with respect to $A$. Denote the multiplication of $A$ by $\cdot$, and of $B$ by $\star$. We call, for $a_1, a_2 \in A$,
-
 \[
 \pi_\iota(a_1, a_2) := q\Bigl(\tfrac{1}{\lambda}\bigl(\iota(a_1)\star\iota(a_2) - \iota(a_2)\star(a_1)\bigr)\Bigr) \in A
 \]
@@ -615,12 +604,10 @@ the \emph{first order} or \emph{weak deformation data} of $B$. We may also say t
 \end{quote}
 
 \textbf{Corrected definition (this edition, errata E2.5, E2.6).} Let $B$ be a weak formal deformation of $A$ with respect to $\mathcal{A}$ (\hyperref[def:weak-deformation]{Definition 2.1.4}) such that
-
 \[
 \lambda c = 0 \implies c \in \lambda B \qquad (c\in B),
 \]
 which holds in particular when $B$ has no $\lambda$-torsion. For $a_1, a_2\in A$ the commutator $\iota(a_1)\star\iota(a_2) -\allowbreak{} \iota(a_2)\star\iota(a_1)$ lies in $\ker q = \lambda B$, since $q$ is multiplicative, $q\circ\iota = \mathrm{id}_A$ and $A$ is commutative; write it as $\lambda c$ and put
-
 \[
 \pi_\iota(a_1,a_2) := q(c).
 \]
@@ -636,7 +623,6 @@ As indicated in the introduction, the motivation for our results in the positive
 
 \phantomsection\label{rem:kks-natural}\phantomsection\label{skewed-bracket-formula}
 We recall from the Introduction that choosing an ordered basis $\mathfrak{g} =\allowbreak{} k\langle x\rangle =\allowbreak{} k\langle x_1 <\allowbreak{} \dots <\allowbreak{} x_n\rangle$, we also considered in zero characteristic infinitesimal deformation data $\pi_<$ given by
-
 \[
 \pi_<(x^I, x^J) = \sum_{\alpha>\beta} I_\alpha J_\beta\, x^{I-\epsilon_\alpha}\cdot x^{J-\epsilon_\beta}\cdot[x_\alpha, x_\beta], \tag{2.2.2}
 \]
@@ -649,14 +635,13 @@ where $\epsilon_\alpha$ is the multi-index with zeros everywhere except a $1$ in
 \textbf{Proposition 2.2.3.} Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Let $\pi_<$ be as in (2.2.2) for the choice of an ordered basis $\mathfrak{g} =\allowbreak{} k\langle x_1 <\allowbreak{} \dots <\allowbreak{} x_n\rangle$. Then $\pi_<$ is a bi-derivation on $S\mathfrak{g}$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 2.2.3}]
+\begin{proof}[{Proof (Lean verified) of Proposition 2.2.3}]
   \label{prf:skewed-biderivation}
   \blockannot[drafted]{prf:skewed-biderivation}{}{leitner2005-formal-groups/deformation-theory/skewed-biderivation-proof.md}
   \uses{prop:skewed-biderivation}
 Let us denote by $\cdot$ the multiplication of $S\mathfrak{g}$. We note that $S\mathfrak{g}$ has a $k$-basis given by $S\mathfrak{g} = k\langle x^I\rangle$ where $I$ ranges over all multi-indices $I = (I_1,\dots,I_n)$ and we denote $x^I = x_1^{I_1}\cdots x_n^{I_n}$. Then $x^I\cdot x^J = x^{I+J}$ for multi-indices $I$ and $J$ where $I + J = (I_1+J_1,\dots,I_n+J_n)$.
 
 Let $I$, $J$ and $K$ be multi-indices. We show that $\pi_<$ is a derivation in the left slot. On the one hand we have
-
 \[
 \pi_<(x^I\cdot x^J, x^K) = \pi_<(x^{I+J}, x^K) = \sum_{i>j}(I+J)_i K_j\, x^{I+J-\epsilon_i}\cdot x^{K-\epsilon_j}\cdot[x_i, x_j]
 \]
@@ -670,10 +655,10 @@ x^I\cdot\pi_<(x^J, x^K) + x^J\cdot\pi_<(x^I, x^K)
 \end{aligned}
 \]
 
-A similar argument shows that $\pi_<$ is a derivation in the right slot. $\square$
+A similar argument shows that $\pi_<$ is a derivation in the right slot.
+\end{proof}
 
 \emph{Editor's note.} The argument uses no division, so the hypothesis that $k$ is a $\mathbb{Q}$-algebra is not needed for this proposition.
-\end{proof}
 
 \begin{lemma}[{Lemma 2.2.4}]
   \label{lem:skewed-cohomologous}
@@ -682,7 +667,7 @@ A similar argument shows that $\pi_<$ is a derivation in the right slot. $\squar
 \textbf{Lemma 2.2.4.} Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Then $\pi_<$ as in (2.2.2) and the KKS-Poisson bracket are co-homologous.
 \end{lemma}
 
-\begin{proof}[{Proof (Lean verified): Proof of Lemma 2.2.4}]
+\begin{proof}[{Proof (Lean verified) of Lemma 2.2.4}]
   \label{prf:skewed-cohomologous}
   \blockannot[drafted]{prf:skewed-cohomologous}{}{leitner2005-formal-groups/deformation-theory/skewed-cohomologous-proof.md}
   \uses{lem:skewed-cohomologous, rem:hochschild, prop:skewed-biderivation}
@@ -700,42 +685,34 @@ We leave it to the reader to check, whenever $2$ is invertible, the difference o
 \textbf{Proof (this edition, erratum E2.8).} Only two facts are used: $2$ is invertible in $k$, and the bracket is alternating, $[x_\alpha,x_\alpha]=0$ and $[x_\beta,x_\alpha]=\allowbreak{}-[x_\alpha,x_\beta]$. Write $\partial_\alpha$ for $\partial/\partial x_\alpha$ on $S\mathfrak{g}=k[x_1,\dots,x_n]$, and regard each $[x_\alpha,x_\beta]\in\mathfrak{g}$ as a linear element of $S\mathfrak{g}$. In this notation $\pi_<\allowbreak{}(a,b)=\allowbreak{}\sum_{\beta<\alpha}\partial_\alpha a\,\partial_\beta b\,[x_\alpha,x_\beta]$ and $\{a,b\}=\allowbreak{}\sum_{\alpha,\beta}\partial_\alpha a\,\partial_\beta b\,[x_\alpha,x_\beta]$.
 
 \emph{Step 1: the difference is a symmetric second-order form.} Put
-
 \[
 d_{\alpha\beta}:=\begin{cases}\tfrac12[x_\alpha,x_\beta] & \beta<\alpha,\\ \tfrac12[x_\beta,x_\alpha] & \alpha<\beta,\\ 0 & \alpha=\beta.\end{cases}
 \]
-
 Then $d_{\alpha\beta}=d_{\beta\alpha}$. Compare the $(\alpha,\beta)$ terms of $\pi_<-\frac12\{\ ,\ \}$. For $\beta<\alpha$ the coefficient of $\partial_\alpha a\,\partial_\beta b$ is $[x_\alpha,x_\beta]-\allowbreak{}\frac12[x_\alpha,x_\beta]=\allowbreak{}d_{\alpha\beta}$. For $\alpha<\beta$ it is $-\frac12[x_\alpha,x_\beta]=\allowbreak{}\frac12[x_\beta,x_\alpha]=\allowbreak{}d_{\alpha\beta}$. For $\alpha=\beta$ it is $-\frac12[x_\alpha,x_\alpha]=0$. So
-
 \[
 D(a,b):=\pi_<(a,b)-\tfrac12\{a,b\}=\sum_{\alpha,\beta}d_{\alpha\beta}\,\partial_\alpha a\,\partial_\beta b .
 \]
 
 \emph{Step 2: the cochain.} Define the $k$-linear map $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$, $\varphi(a):=\allowbreak{}\frac12\sum_{\alpha,\beta}d_{\alpha\beta}\,\partial_\alpha\partial_\beta a$. By the Leibniz rule applied twice,
-
 \[
 \partial_\alpha\partial_\beta(ab)=a\,\partial_\alpha\partial_\beta b+\partial_\alpha a\,\partial_\beta b+\partial_\beta a\,\partial_\alpha b+b\,\partial_\alpha\partial_\beta a .
 \]
-
 Multiply by $\frac12 d_{\alpha\beta}$ and sum. The two middle terms give $\frac12\sum d_{\alpha\beta}(\partial_\alpha a\,\partial_\beta b+\allowbreak{}\partial_\beta a\,\partial_\alpha b)$, and after exchanging the names $\alpha,\beta$ in the second sum and using $d_{\beta\alpha}=d_{\alpha\beta}$ this is $\sum d_{\alpha\beta}\,\partial_\alpha a\,\partial_\beta b=\allowbreak{}D(a,b)$. Hence
-
 \[
 \varphi(ab)=a\,\varphi(b)+\varphi(a)\,b+D(a,b).
 \]
 
 \emph{Step 3: the coboundary.} With the convention of \hyperref[rem:hochschild]{Remark 2.1.3}, $(\delta_\cdot\varphi)(a,b)=\allowbreak{}a\varphi(b)-\allowbreak{}\varphi(ab)+\allowbreak{}\varphi(a)b$. Step 2 gives $\delta_\cdot\varphi=-D$, that is,
-
 \[
 \pi_<-\tfrac12\{\ ,\ \}=-\delta_\cdot\varphi ,
 \]
 so $\pi_<$ and $\frac12\{\ ,\ \}$ are cohomologous.
 
 \emph{Step 4: the thesis's formula.} On a monomial, $\partial_\alpha\partial_\beta x^I=\allowbreak{}I_\alpha I_\beta\,x^{I-\epsilon_\alpha-\epsilon_\beta}$ for $\alpha\ne\beta$, and the diagonal terms carry $d_{\alpha\alpha}=0$. The terms $(\alpha,\beta)$ and $(\beta,\alpha)$ are equal, so
-
 \[
 \varphi(x^I)=\sum_{i_1<i_2}d_{i_1i_2}\,I_{i_1}I_{i_2}\,x^{I-\epsilon_{i_1}-\epsilon_{i_2}}=-\tfrac12\sum_{i_1<i_2}I_{i_1}I_{i_2}\,x^{I-\epsilon_{i_1}-\epsilon_{i_2}}\,[x_{i_1},x_{i_2}],
 \]
-which is the map displayed above (it vanishes when $\vert I\vert \le1$, in particular at $I=\epsilon_i$). This is the argument of the Lean proof \texttt{Poisson\allowbreak{}Algebra.\allowbreak{}skewed\allowbreak{}Bracket\_\allowbreak{}cohomologous}: \texttt{skewed\allowbreak{}Defect} is $d$, \texttt{skewed\allowbreak{}Cochain} is $\varphi$, and \texttt{skewed\allowbreak{}Bracket\_\allowbreak{}sub\_\allowbreak{}half\_\allowbreak{}kks\allowbreak{}Bracket} is Step 1. $\square$
+which is the map displayed above (it vanishes when $\vert I\vert \le1$, in particular at $I=\epsilon_i$). This is the argument of the Lean proof \texttt{Poisson\allowbreak{}Algebra.\allowbreak{}skewed\allowbreak{}Bracket\_\allowbreak{}cohomologous}: \texttt{skewed\allowbreak{}Defect} is $d$, \texttt{skewed\allowbreak{}Cochain} is $\varphi$, and \texttt{skewed\allowbreak{}Bracket\_\allowbreak{}sub\_\allowbreak{}half\_\allowbreak{}kks\allowbreak{}Bracket} is Step 1.
 \end{proof}
 
 \begin{proposition}[{Proposition 2.2.5}]
@@ -749,14 +726,13 @@ In particular we have the following.
 We will obtain the integration of $\pi_<$ in the following chapter using Gröbner–Shirshov basis techniques (\hyperref[cor:pbw]{Corollary 3.2.2}).
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 2.2.5}]
+\begin{proof}[{Proof (Lean verified) of Proposition 2.2.5}]
   \label{prf:cohomologous}
   \blockannot[drafted]{prf:cohomologous}{}{leitner2005-formal-groups/deformation-theory/cohomologous-proof.md}
   \uses{prop:cohomologous, lem:skewed-cohomologous, def:deformation}
 The thesis gives no proof (erratum E2.9). The idea is that the two brackets differ by a coboundary, and a coboundary is what a change of variable $a \mapsto a - \lambda\varphi(a)$ does to the first coefficient of a product. So a deformation with one infinitesimal is carried to a deformation with the other. The argument works to every order $n \le \infty$, and it uses only that $2$ is invertible in $k$ and that the bracket is alternating.
 
 \textbf{The map $\varphi$.} By \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4} there is a $k$-linear $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$ with
-
 \[
 \pi_<(a,b) - \tfrac12\{a,b\} = \varphi(ab) - a\varphi(b) - \varphi(a)b .
 \]
@@ -764,7 +740,6 @@ The thesis gives no proof (erratum E2.9). The idea is that the two brackets diff
 At $a = b = 1$ both brackets vanish, so $\varphi(1) = 0$.
 
 \textbf{Transport.} Let $\star_\lambda$ be a deformation of order $n$ with $\star_1 = \frac12\{\ ,\ \}$. Extend $f := \mathrm{id} - \lambda\varphi$ to power series in $\lambda$. It is invertible, because a series $u$ can be recovered from $w = u - \lambda\varphi(u)$ one coefficient at a time: $u_0 = w_0$ and $u_{N+1} = w_{N+1} + \varphi(u_N)$. In particular, if $f(u)$ and $f(v)$ agree modulo $\lambda^{n+1}$, then so do $u$ and $v$. Define
-
 \[
 a\,\hat\star_\lambda\,b := f^{-1}\big(f(a)\star_\lambda f(b)\big).
 \]
@@ -774,19 +749,18 @@ a\,\hat\star_\lambda\,b := f^{-1}\big(f(a)\star_\lambda f(b)\big).
 \emph{Unit.} Since $\varphi(1) = 0$ we have $f(1) = 1$, so $1\,\hat\star_\lambda\,a =\allowbreak{} f^{-1}(f(a)) =\allowbreak{} a$, and likewise on the right.
 
 \emph{Infinitesimal.} Modulo $\lambda^2$ we have $f^{-1} =\allowbreak{} \mathrm{id} +\allowbreak{} \lambda\varphi$, so the coefficient of $\lambda$ in $a\,\hat\star_\lambda\,b$ is
-
 \[
 \tfrac12\{a,b\} + \varphi(ab) - \varphi(a)b - a\varphi(b) = \pi_<(a,b).
 \]
 
 For finite $n$, drop the coefficients of $\hat\star_\lambda$ above $\lambda^n$. This does not change the products modulo $\lambda^{n+1}$. So $\pi_<$ integrates to order $n$.
 
-\textbf{The converse.} Exchanging the two brackets replaces $\varphi$ by $-\varphi$, and the same argument carries a deformation with infinitesimal $\pi_<$ to one with infinitesimal $\frac12\{\ ,\ \}$. $\square$
+\textbf{The converse.} Exchanging the two brackets replaces $\varphi$ by $-\varphi$, and the same argument carries a deformation with infinitesimal $\pi_<$ to one with infinitesimal $\frac12\{\ ,\ \}$.
+\end{proof}
 
 \begin{quote}
 \textbf{Erratum E2.9.} The thesis prints no proof. The erratum transports along $\mathrm{id} + \lambda\varphi$, which is the inverse of $f$ to first order and gives the same argument read in the other direction.
 \end{quote}
-\end{proof}
  \clearpage
 \chapter{Gröbner–Shirshov Bases}
 \label{chap:groebner-shirshov-bases}
@@ -822,7 +796,6 @@ Assume for the remainder of this section that $A$ is an associative unital $k$-a
 \textbf{3.1.1.6} If $(\mathcal{B}, <)$ is an admissible system, and $0 \ne f\in A$, then we say that $\beta\in\mathcal{B}$ \emph{divides} $f$, and write $\beta\mid f$, if there are $u, v\in\mathcal{B}$ and $\lambda\in k_0$ such that $\lambda\,\mathrm{LT}(u\cdot\beta\cdot v) =\allowbreak{} \mathrm{LT}(f)$.
 
 \textbf{3.1.1.7} Suppose that $A$ has an admissible system $(\mathcal{B}, <)$ and let $I$ be a (two-sided) ideal in $A$. Suppose that $I$ has a set of generators $G =\allowbreak{} \{g_\gamma \mid \gamma\in\Gamma\}$ for some index set $\Gamma$. Then we say that $G$ is a \emph{Gröbner–Shirshov basis} with respect to $(\mathcal{B}, <)$ if for every $h\in I$ we have a representation
-
 \[
 h = \sum_{j\in J}\lambda_j\, u_j\cdot g_{\gamma_j}\cdot v_j
 \]
@@ -861,7 +834,7 @@ The thesis gives no proof; it is the main theorem of \cite{leitnerpawloski2004}.
 \end{quote}
 \end{theorem}
 
-\begin{proof}[{Proof (Lean verified): Proof of Theorem 3.1.2}]
+\begin{proof}[{Proof (Lean verified) of Theorem 3.1.2}]
   \label{prf:division}
   \blockannot[drafted]{prf:division}{}{leitner2005-formal-groups/groebner-shirshov-bases/division-theorem-proof.md}
   \uses{thm:division, def:admissible-system}
@@ -878,7 +851,7 @@ The difference is $0$ or has a smaller leading monomial. As $<$ is a well orderi
 
 \textbf{Uniqueness: $I\cap\tilde O(G) = 0$.} Suppose $0\ne f\in I\cap\tilde O(G)$, and put $\beta := \mathrm{LM}(f)$. Since $G$ is a Gröbner–Shirshov basis, $f = \sum_j\lambda_j w_j$ with $w_j =\allowbreak{} u_j\cdot g_{\gamma_j}\cdot v_j$ and $\mathrm{LM}(w_j)\le\beta$ whenever $w_j\ne0$. A term with $\mathrm{LM}(w_j)<\beta$ does not contain $\beta$. The coefficient of $\beta$ in $f$ is not zero, so $\mathrm{LM}(w_j) = \beta$ for some $j$, and $\beta$ is not normal. But $f\in\tilde O(G)$ is a combination of normal monomials only, and $\beta$ is one of them. This is a contradiction.
 
-The two parts give 2, $A = I\oplus\tilde O(G)$. The projection of $A$ onto $\tilde O(G)$ along $I$ then induces the isomorphism $A/I\simeq\tilde O(G)$ of 1, and the classes of the normal monomials form a basis of $A/I$. $\square$
+The two parts give 2, $A = I\oplus\tilde O(G)$. The projection of $A$ onto $\tilde O(G)$ along $I$ then induces the isomorphism $A/I\simeq\tilde O(G)$ of 1, and the classes of the normal monomials form a basis of $A/I$.
 \end{proof}
 
 \begin{theorem}[{Theorem 3.1.3 (Buchberger)}]
@@ -894,7 +867,7 @@ The thesis gives no proof; see \cite{leitnerpawloski2004}. The proof below is of
 \end{quote}
 \end{theorem}
 
-\begin{proof}[{Proof (Lean verified): Proof of Theorem 3.1.3}]
+\begin{proof}[{Proof (Lean verified) of Theorem 3.1.3}]
   \label{prf:buchberger-criterion}
   \blockannot[drafted]{prf:buchberger-criterion}{}{leitner2005-formal-groups/groebner-shirshov-bases/buchberger-proof.md}
   \uses{thm:buchberger-criterion, def:admissible-system, thm:division}
@@ -907,7 +880,6 @@ We may take $k\ne0$. A \emph{product} is an element $w = u\cdot g\cdot v$ with $
 \textbf{If.} Suppose that every S-polynomial has zero remainder. Every element of $I$ is a finite combination of products, so it lies in some $L(\beta)$. We show by induction on $\beta$, along the well ordering, that every $0\ne h\in L(\beta)$ lies in $L(\mathrm{LM}(h))$. Clearly $\mathrm{LM}(h)\le\beta$, and if they are equal there is nothing to prove. So let $\mathrm{LM}(h)<\beta$. The task is to rewrite $h$ with products below $\beta$.
 
 Write $h = \sum_x c_x w_x$ with non-zero products $w_x$ in $L(\beta)$, and let $T$ be the set of those $x$ with $\mathrm{LM}(w_x) = \beta$. If $T$ is empty, then $h\in L(\beta')$ for some $\beta'<\beta$, and the induction hypothesis applies. Otherwise fix $x_0\in T$. As $G$ is unital, $\mu_x := \mathrm{LC}(w_x)$ is a unit for every $x\in T$. Put
-
 \[
 S_x := \mu_x^{-1}w_x - \mu_{x_0}^{-1}w_{x_0}\qquad(x\in T).
 \]
@@ -915,12 +887,11 @@ S_x := \mu_x^{-1}w_x - \mu_{x_0}^{-1}w_{x_0}\qquad(x\in T).
 Both terms have leading term $\beta$. By the condition above this says that $\mu_x^{-1}\,\mathrm{LT}(u\cdot\mathrm{LT}(g)\cdot v)$ is the same for $w_x$ and $w_{x_0}$, so $S_x$ is an S-polynomial in the sense of 3.1.1.9. Its leading terms cancel, so $S_x = 0$ or $\mathrm{LM}(S_x)<\beta$, and by assumption $S_x\in L(\mathrm{LM}(S_x))$ in the second case.
 
 The coefficient of $\beta$ in $h$ is $0$, and only the $w_x$ with $x\in T$ contribute to it, so $\sum_{x\in T}c_x\mu_x = 0$. Hence
-
 \[
 \sum_{x\in T}c_xw_x = \sum_{x\in T}c_x\mu_x\,S_x + \Bigl(\sum_{x\in T}c_x\mu_x\Bigr)\mu_{x_0}^{-1}w_{x_0} = \sum_{x\in T}c_x\mu_x\,S_x .
 \]
 
-So $h$ is a combination of the products $w_x$ with $x\notin T$ and of the $S_x$. These are finitely many elements, each of which lies in $L(\beta')$ for some $\beta'<\beta$. Taking the largest of these $\beta'$ we get $h\in L(\beta')$ with $\beta'<\beta$, and the induction hypothesis gives $h\in L(\mathrm{LM}(h))$. $\square$
+So $h$ is a combination of the products $w_x$ with $x\notin T$ and of the $S_x$. These are finitely many elements, each of which lies in $L(\beta')$ for some $\beta'<\beta$. Taking the largest of these $\beta'$ we get $h\in L(\beta')$ with $\beta'<\beta$, and the induction hypothesis gives $h\in L(\mathrm{LM}(h))$.
 \end{proof}
 
 \phantomsection\label{rem:free-algebras}\begin{proposition}[{Proposition 3.1.5}]
@@ -940,7 +911,7 @@ every monomial that occurs as $\mathrm{LM}(f)$ for some $f\in I$ occurs as $\mat
 In that case $A/I\cong O(I)$ is a free $k$-module. Over a field the condition always holds. It cannot be dropped: for $A = k$ with $\mathcal{B} = \{1\}$ and $I = ck$ it holds exactly when $c = 0$ or $c$ is a unit, so it fails for $2\mathbb{Z}\subset\mathbb{Z}$.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.1.5}]
+\begin{proof}[{Proof (Lean verified) of Proposition 3.1.5}]
   \label{prf:field-normal-forms}
   \blockannot[drafted]{prf:field-normal-forms}{}{leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms-proof.md}
   \uses{prop:field-normal-forms, def:admissible-system}
@@ -954,7 +925,7 @@ We prove the statement over a commutative ring $k$ (this edition). Over a field 
 
 If $A = I\oplus O(I)$, the projection onto $O(I)$ gives $A/I\cong O(I)$, which is free on its monomials.
 
-\textbf{The example.} Let $A = k$, $\mathcal{B} = \{1\}$ and $I = ck$ with $c\ne0$. The only monomial is $1$, and it is the leading monomial of $c$. The condition asks for an element of $ck$ equal to $1$, so it holds exactly when $c$ is a unit. $\square$
+\textbf{The example.} Let $A = k$, $\mathcal{B} = \{1\}$ and $I = ck$ with $c\ne0$. The only monomial is $1$, and it is the leading monomial of $c$. The condition asks for an element of $ck$ equal to $1$, so it holds exactly when $c$ is a unit.
 \end{proof}
 
 \begin{proposition}[{Proposition 3.1.6}]
@@ -968,14 +939,13 @@ We also have the following (\cite{li2002} 2.4 Prop. 4.2).
 \textbf{Over a commutative ring (this edition).} Let $k$ be any commutative ring, let $I$ be a two-sided ideal of $A$, and let $G\subseteq I$ be unital (3.1.1.8). If for every $0\ne f\in I$ the monomial $\mathrm{LM}(f)$ is divisible by $\mathrm{LM}(g)$ for some $g\in G$, that is, $\mathrm{LM}(f) =\allowbreak{} \mathrm{LM}(u\cdot\mathrm{LM}(g)\cdot v)$ with $u, v\in\mathcal{B}$, then $G$ generates $I$ and is a Gröbner–Shirshov basis for $I$. The converse holds when no product of basis monomials vanishes, as in the free algebra $TX$. Over a field a set $G$ with $0\notin G$ is always unital, and the proposition is this statement with the equality of the two ideals read as divisibility.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.1.6}]
+\begin{proof}[{Proof (Lean verified) of Proposition 3.1.6}]
   \label{prf:field-gs-criterion}
   \blockannot[drafted]{prf:field-gs-criterion}{}{leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion-proof.md}
   \uses{prop:field-gs-criterion, def:admissible-system, thm:division}
 We prove the statement over a commutative ring $k$ (this edition). Over a field we first remove $0$ from $G$, which changes neither the ideal generated by $G$ nor its leading monomials.
 
 \textbf{Leading monomials of products.} Let $g\in G$, $\beta := \mathrm{LM}(g)$ and $u, v\in\mathcal{B}$ with $u\cdot\beta\cdot v\ne0$. We claim that $u\cdot g\cdot v\ne0$ and $\mathrm{LM}(u\cdot g\cdot v) =\allowbreak{} \mathrm{LM}(u\cdot\beta\cdot v)$. Write $g =\allowbreak{} \mu\beta +\allowbreak{} \sum_{\beta'<\beta}c_{\beta'}\beta'$, where $\mu$ is a unit because $G$ is unital. Then
-
 \[
 u\cdot g\cdot v = \mu\,u\cdot\beta\cdot v + \sum_{\beta'<\beta}c_{\beta'}\,u\cdot\beta'\cdot v .
 \]
@@ -983,13 +953,12 @@ u\cdot g\cdot v = \mu\,u\cdot\beta\cdot v + \sum_{\beta'<\beta}c_{\beta'}\,u\cdo
 By 3.1.1.4(a) each $u\cdot\beta'\cdot v$ is $0$ or has a leading monomial smaller than $\mathrm{LM}(u\cdot\beta\cdot v)$. The first term keeps its leading monomial, since $\mu$ is a unit, and nothing in the sum can cancel it.
 
 \textbf{The criterion.} Let $0\ne f\in I$. By assumption $\mathrm{LM}(f) =\allowbreak{} \mathrm{LM}(u\cdot\mathrm{LM}(g)\cdot v)$ for some $g\in G$ and $u, v\in\mathcal{B}$. By the claim, $w := u\cdot g\cdot v$ is not $0$ and $\mathrm{LM}(w) = \mathrm{LM}(f)$. As $G$ is unital, $\mathrm{LC}(w)$ is a unit. So
-
 \[
 f' := f - \mathrm{LC}(f)\,\mathrm{LC}(w)^{-1}\,w
 \]
 is $0$ or has a smaller leading monomial than $f$. It lies in $I$ again, because $G\subseteq I$ and $I$ is an ideal. We repeat this with $f'$. The process ends, since $<$ is a well ordering, and it writes $f$ as a combination of products $u\cdot g\cdot v$ whose leading monomials are at most $\mathrm{LM}(f)$. So $G$ generates $I$, and by 3.1.1.7 it is a Gröbner–Shirshov basis for $I$.
 
-\textbf{The converse.} Let $G$ be a Gröbner–Shirshov basis for $I$ and let $0\ne f\in I$. In a representation of $f$ as in 3.1.1.7 some product $u\cdot g\cdot v$ must contain $\mathrm{LM}(f)$, and as its leading monomial is at most $\mathrm{LM}(f)$, the two are equal. If no product of basis monomials vanishes, the claim gives $\mathrm{LM}(f) =\allowbreak{} \mathrm{LM}(u\cdot\mathrm{LM}(g)\cdot v)$. $\square$
+\textbf{The converse.} Let $G$ be a Gröbner–Shirshov basis for $I$ and let $0\ne f\in I$. In a representation of $f$ as in 3.1.1.7 some product $u\cdot g\cdot v$ must contain $\mathrm{LM}(f)$, and as its leading monomial is at most $\mathrm{LM}(f)$, the two are equal. If no product of basis monomials vanishes, the claim gives $\mathrm{LM}(f) =\allowbreak{} \mathrm{LM}(u\cdot\mathrm{LM}(g)\cdot v)$.
 \end{proof}
 
 \section{PBW for $U\mathfrak{g}$}
@@ -1003,12 +972,10 @@ We now illustrate the connection between Gröbner–Shirshov bases and the Jacob
   \blockannot[compiled]{prop:jacobi-gs}{Leitner2005.Thesis.prop_3_2_1}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs.md}
   \uses{thm:buchberger-criterion, rem:free-algebras}
 \textbf{Proposition 3.2.1.} Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing ($[x,x] = 0$) $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\allowbreak{}\mathfrak{g}$. Choose a basis $\mathfrak{g} =\allowbreak{} k\langle x_\alpha\rangle_{\alpha\in A}$, finite or infinite, and suppose that $A$ is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
-
 \[
 J := (xy - yx - [x, y] \mid x, y\in\mathfrak{g})
 \]
 and impose a graded lexicographic ordering on $T\mathfrak{g}$ via $<$ with $\deg(x_\alpha) = 1$ for $\alpha\in A$. Identifying $\mathfrak{g}$ with its image in $T\mathfrak{g}$, the set
-
 \[
 G := \{g_{\alpha,\beta} := x_\alpha x_\beta - x_\beta x_\alpha - [x_\alpha, x_\beta] \mid \alpha, \beta\in A,\ \alpha > \beta\}
 \]
@@ -1019,21 +986,19 @@ is a Gröbner–Shirshov basis for $J$ if and only if $[\ ,\ ]$ satisfies the Ja
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.2.1}]
+\begin{proof}[{Proof (Lean verified) of Proposition 3.2.1}]
   \label{prf:jacobi-gs}
   \blockannot[drafted]{prf:jacobi-gs}{}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs-proof.md}
   \uses{prop:jacobi-gs, thm:buchberger-criterion}
 Call a pair of adjacent letters $x_\alpha x_\beta$ with $\alpha > \beta$ in a word a \emph{descent}. It is the leading word of $g_{\alpha,\beta}$, whose leading coefficient is $1$. The elements $xy - yx - [x,y]$ are bilinear in $x, y$ and vanish for $x = y$, so $G$ generates $J$. Hence $G$ is a Gröbner–Shirshov basis for $J$ exactly when the leading word of every nonzero element of $J$ contains a descent. The argument below treats finite and infinite bases together.
 
 \textbf{A Gröbner–Shirshov basis forces the Jacobi identity.} In any associative algebra the commutator satisfies the Jacobi identity. Modulo $J$ the bracket of $\mathfrak{g}$ is the commutator, so the Jacobi sum
-
 \[
 j = [[x_\alpha,x_\beta],x_\gamma] + [[x_\beta,x_\gamma],x_\alpha] + [[x_\gamma,x_\alpha],x_\beta]
 \]
 lies in $J$. It also lies in $\mathfrak{g}$, so its words have one letter and none contains a descent. Hence $j = 0$. The Jacobi sum is trilinear, so it vanishes on all of $\mathfrak{g}$.
 
 \textbf{The Jacobi identity gives a normal form.} Rewrite a word at a descent by
-
 \[
 u\,x_\alpha x_\beta\,v \;\longrightarrow\; u\,x_\beta x_\alpha\,v + u\,[x_\alpha,x_\beta]\,v .
 \]
@@ -1047,7 +1012,8 @@ The words of the last term are shorter, and the first word has the same length a
   \item \emph{They overlap}, in $u\,x_kx_jx_i\,v$ with $k > j > i$. Rewriting $x_kx_j$ first leads through $x_jx_kx_i$ and $x_jx_ix_k$ to $x_ix_jx_k$; rewriting $x_jx_i$ first leads through $x_kx_ix_j$ and $x_ix_kx_j$ to the same word. By induction every step is allowed. The bracket terms collected on the way differ by commutators of the form $yx - xy$ with $y\in\mathfrak{g}$, which by induction may be replaced by $[y,x]$. The difference is the Jacobi sum of $x_k, x_j, x_i$ placed between $u$ and $v$, which is zero. The computation is displayed below.
 \end{itemize}
 
-\textbf{The normal form gives a Gröbner–Shirshov basis.} By the claim $\mathrm{nf}$ vanishes on $J$. Let $f\in J$ be nonzero with leading word $w$, and suppose $w$ contains no descent. Then $\mathrm{nf}(w) = w$. Every other word $w'$ of $f$ is smaller than $w$, and $\mathrm{nf}(w')$ involves only words at most $w'$, because each rewriting step lowers the word in the graded lexicographic order. So the coefficient of $w$ in $\mathrm{nf}(f)$ is its coefficient in $f$, which is not zero, contradicting $\mathrm{nf}(f) = 0$. Hence $w$ contains a descent. $\square$
+\textbf{The normal form gives a Gröbner–Shirshov basis.} By the claim $\mathrm{nf}$ vanishes on $J$. Let $f\in J$ be nonzero with leading word $w$, and suppose $w$ contains no descent. Then $\mathrm{nf}(w) = w$. Every other word $w'$ of $f$ is smaller than $w$, and $\mathrm{nf}(w')$ involves only words at most $w'$, because each rewriting step lowers the word in the graded lexicographic order. So the coefficient of $w$ in $\mathrm{nf}(f)$ is its coefficient in $f$, which is not zero, contradicting $\mathrm{nf}(f) = 0$. Hence $w$ contains a descent.
+\end{proof}
 
 \textbf{The thesis's computation.} We note that by \hyperref[rem:free-algebras]{Remark 3.1.4} if $k$ is not a field then $g_{\alpha,\beta}$ is unital Gröbner–Shirshov as $\mathrm{LC}(g_{\alpha,\beta}) = 1$. By \hyperref[thm:buchberger-criterion]{Buchberger's Theorem}, $G$ is a Gröbner–Shirshov basis if and only if the S-polynomials vanish. We see that we only need to ensure the vanishing of the following S polynomial, for $k > j > i$:
 
@@ -1070,7 +1036,6 @@ which is the Jacobi identity.
 \begin{quote}
 \textbf{Erratum E3.7.} Gap: the "only if" direction is left implicit. It is proved above; in terms of S-polynomials, it holds because the remainder is the Jacobiator, an element of $\mathfrak{g}$, and elements of degree $\le 1$ are already in normal form, so a nonzero Jacobiator is a nonzero remainder.
 \end{quote}
-\end{proof}
 
 \begin{corollary}[{Corollary 3.2.2 (PBW)}]
   \label{cor:pbw}
@@ -1079,7 +1044,7 @@ which is the Jacobi identity.
 \textbf{Corollary 3.2.2} [PBW]. Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$, equipped with a $k$-linear Lie bracket $[\ ,\ ]$. Let $\{x_\alpha\}_{\alpha\in A}$ be an ordered $k$-basis, finite or infinite, for $\mathfrak{g}$. Then the universal enveloping algebra $U\mathfrak{g}$ has a $k$-basis of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$ and $w_i\in\{x_\alpha\}_{\alpha\in A}$. In particular, $U\mathfrak{g}$ is isomorphic as a $k$-module to $S\mathfrak{g}$.
 \end{corollary}
 
-\begin{proof}[{Proof (Lean verified): Proof of Corollary 3.2.2}]
+\begin{proof}[{Proof (Lean verified) of Corollary 3.2.2}]
   \label{prf:pbw}
   \blockannot[drafted]{prf:pbw}{}{leitner2005-formal-groups/groebner-shirshov-bases/pbw-proof.md}
   \uses{prop:jacobi-gs, thm:division}
@@ -1089,20 +1054,18 @@ The universal enveloping algebra is $U\mathfrak{g} = T\mathfrak{g}/J$, with $J$ 
 
 \textbf{They are independent.} Let $f$ be a combination of non-decreasing words that lies in $J$. If $f\ne 0$, its leading word contains a descent by \hyperref[prop:jacobi-gs]{Proposition 3.2.1}, since the bracket satisfies the Jacobi identity. A non-decreasing word has no descent, so $f = 0$.
 
-\textbf{The symmetric algebra.} Apply the result to the module $\mathfrak{g}$ with the zero bracket, whose enveloping algebra is $S\mathfrak{g}$. The same words form a basis of $S\mathfrak{g}$, and matching the two bases gives the isomorphism of $k$-modules $U\mathfrak{g}\cong S\mathfrak{g}$. $\square$
+\textbf{The symmetric algebra.} Apply the result to the module $\mathfrak{g}$ with the zero bracket, whose enveloping algebra is $S\mathfrak{g}$. The same words form a basis of $S\mathfrak{g}$, and matching the two bases gives the isomorphism of $k$-modules $U\mathfrak{g}\cong S\mathfrak{g}$.
+\end{proof}
 
 \emph{Editor's note.} The thesis derives the corollary from \hyperref[prop:jacobi-gs]{Proposition 3.2.1} and \hyperref[thm:division]{Theorem 3.1.2}.
-\end{proof}
 
 \phantomsection\label{rem:pbw-freeness}\phantomsection\label{ug-lambda}
 Let $\mathfrak{g}$ be a free module over a commutative ring with unity $k$ with a $k$-linear Lie bracket $[\ ,\ ]$. Denote by $\mathfrak{g}_\lambda$ the $k[\lambda]$-module $\mathfrak{g}_\lambda :=\allowbreak{} \mathfrak{g}\otimes k[\lambda]$. Then $\mathfrak{g}_\lambda$ has a $k[\lambda]$-linear Lie bracket given by $[\ ,\ ]_\lambda := \lambda[\ ,\ ]$. Denote by $T\mathfrak{g}_\lambda$ the free associative $k[\lambda]$-algebra on $\mathfrak{g}_\lambda$, and form the quotient $k[\lambda]$-algebra
-
 \[
 U\mathfrak{g}_\lambda := T\mathfrak{g}_\lambda/(xy - yx - [x, y]_\lambda \mid x, y\in\mathfrak{g}_\lambda).
 \]
 
 If we choose an ordered basis $\{x_\alpha\}_{\alpha\in A}$ for $\mathfrak{g}$, and assign $\deg(x_\alpha) = 1$, then by \hyperref[cor:pbw]{Corollary 3.2.2} we see that $U\mathfrak{g}_\lambda$ has a basis as a $k[\lambda]$-module consisting of finite length words $w = w_1w_2\cdots w_n$ with $w_i \le w_{i+1}$. In particular we have $U\mathfrak{g}_\lambda =\allowbreak{} k[\lambda]\langle x^I\rangle$. Here $I = (I_\alpha)_{\alpha\in A}$ ranges over all (finite) multi-indices in $A$. If we denote by $\mathrm{supp}(I) :=\allowbreak{} \{\alpha\in A \mid I_\alpha \ne 0\}$, then we have $\#\mathrm{supp}(I) < \infty$ and we may write $\mathrm{supp}(I) =\allowbreak{} \{\alpha_i\in A \mid 1\le\allowbreak{} i\le\allowbreak{}\#\mathrm{supp}(I),\ \alpha_i <\allowbreak{} \alpha_{i+1}\}$. Then $x^I$ denotes the (finite) ordered product
-
 \[
 x^I = x_{\alpha_1}^{I_{\alpha_1}} x_{\alpha_2}^{I_{\alpha_2}}\cdots x_{\alpha_{\#\mathrm{supp}(I)}}^{I_{\alpha_{\#\mathrm{supp}(I)}}}.
 \]
@@ -1114,21 +1077,19 @@ Let us denote by $\cdot$ the multiplication of $S\mathfrak{g}_\lambda$, the free
   \blockannot[compiled]{prop:ug-first-order}{PoissonAlgebra.ordSym_mul}{leitner2005-formal-groups/groebner-shirshov-bases/ug-first-order.md}
   \uses{ug-lambda, skewed-bracket-formula, prop:skewed-biderivation}
 \textbf{Proposition 3.2.3.} The multiplication $\star_\lambda$ of $U\mathfrak{g}_\lambda$ satisfies
-
 \[
 x^I\star_\lambda x^J \equiv x^I\cdot x^J + \lambda\,\pi_<(x^I, x^J) \pmod{\lambda^2} \tag{3.2.3.1}
 \]
 where $\pi_<$ is as in (2.2.2) (\hyperref[skewed-bracket-formula]{display}).
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.2.3}]
+\begin{proof}[{Proof (Lean verified) of Proposition 3.2.3}]
   \label{prf:ug-first-order}
   \blockannot[drafted]{prf:ug-first-order}{}{leitner2005-formal-groups/groebner-shirshov-bases/ug-first-order-proof.md}
   \uses{prop:ug-first-order, prop:skewed-biderivation}
 We first recall (\hyperref[prop:skewed-biderivation]{Proposition 2.2.3}) that $\pi_<$ is a bi-derivation. We prove the validity of (3.2.3.1) by induction on $m =\allowbreak{} \mathrm{len}(I) +\allowbreak{} \mathrm{len}(J)$ where for a multi-index $I$ with finite support $\mathrm{supp}(I)$, we have (\hyperref[rem:free-algebras]{Remark 3.1.4}) $\mathrm{len}(I) =\allowbreak{} \sum_{\alpha\in\mathrm{supp}(I)} I_\alpha$.
 
 It is clear that (3.2.3.1) is true for $0\le m\le 2$. Let us suppose that (3.2.3.1) holds for $\mathrm{len}(I) +\allowbreak{} \mathrm{len}(J) \le\allowbreak{} m$ and suppose that we have two multi-indices $R$ and $S$ such that $\mathrm{len}(R) +\allowbreak{} \mathrm{len}(S) =\allowbreak{} m+\allowbreak{}1$. If either $\mathrm{len}(R) = m+1$ or $\mathrm{len}(S) = m+1$ one verifies immediately the validity of (3.2.3.1). Let us suppose $\mathrm{len}(R)\le m$. Then we may write $S = S' + \epsilon_\alpha$ where if $\beta\in\mathrm{supp}(S')$ then $\beta\le\alpha$. Then, as $\mathrm{len}(S') +\allowbreak{} \mathrm{len}(\epsilon_\alpha) =\allowbreak{} \mathrm{len}(S)\le\allowbreak{} m$ we have by our induction hypothesis
-
 \[
 x^{S'}\star_\lambda x^{\epsilon_\alpha} \equiv x^{S'}\cdot x^{\epsilon_\alpha} + \lambda\,\pi_<(x^{S'}, x^{\epsilon_\alpha}) \equiv x^{S'+\epsilon_\alpha} + \lambda\cdot 0 \equiv x^S \pmod{\lambda^2}.
 \]
@@ -1170,7 +1131,6 @@ We will make use of the following.
 \textbf{3.2.4.3} Suppose that $A$ is generated as a $k$-algebra by commutative $k$-sub-algebras $A_i$. We say that $\star_1$ has \emph{internal symmetry} with respect to the $A_i$'s if $\star_1(A_i, A_i) = 0$.
 
 \textbf{3.2.4.4} Suppose that $A$ is a commutative $k$-algebra with multiplication $\cdot$. Suppose further that $A$ is a $k$-co-algebra with co-multiplication $\Delta$. Then we say that $\star_1$ is \emph{strongly multiplicative} if
-
 \[
 \Delta\circ\star_1 \overset{\mathrm{REQ}}{=} (\star_1\otimes\cdot + \cdot\otimes\star_1 + \star_1\otimes\star_1)\circ(1\otimes\tau\otimes 1)\circ\Delta\otimes\Delta
 \]
@@ -1201,7 +1161,6 @@ In this section we briefly recall the notion and language of smooth connected fo
 \textbf{Definition 4.1.1.}
 
 \textbf{4.1.1.1} An \emph{$n$-dimensional formal group law} is a system of power series $F = \{F_i\}_{i=1}^n$ in $k[[x_1,\dots,x_n,y_1,\dots,y_n]] =\allowbreak{} k[[x, y]]$ of the form
-
 \[
 F_i(x, y) = x_i + y_i + \sum_{J,K} c^i_{J,K}\, x^J y^K
 \]
@@ -1337,7 +1296,6 @@ In this section we will assume that $G$ is a smooth finite dimensional connected
 \textbf{4.2.6.1} We say that a $k$-co-algebra $(C, \Delta, \eta)$ is \emph{co-commutative} if $\Delta\circ\tau = \Delta$ where $\tau\colon C\otimes C\to C\otimes C$ is the transposition map $\tau(a\otimes b) = b\otimes a$.
 
 \textbf{4.2.6.2} Suppose that $A$ is a free $k$-module such that for some indexing set $\mathcal{A}$ we have a $k$-basis given by some $\varphi_I$ as $I$ ranges over all multi-indices (with finite support) in the indexing set $\mathcal{A}$. Let $A$ be a $k$-bi-algebra with a co-commutative co-multiplication $\Delta$. We say that $A$ has a \emph{sequence of divided powers} (DVPS) $\{\varphi_I\}$ if
-
 \[
 \Delta(\varphi_I) = \sum_{J+K=I}\varphi_J\otimes\varphi_K.
 \]
@@ -1369,14 +1327,13 @@ The thesis gives no proof; it is cited from \cite{dieudonne1973}. The proof belo
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 4.2.7}]
+\begin{proof}[{Proof (Lean verified) of Proposition 4.2.7}]
   \label{prf:cartier-duality}
   \blockannot[drafted]{prf:cartier-duality}{}{leitner2005-formal-groups/formal-groups/cartier-duality-proof.md}
   \uses{prop:cartier-duality, def:dvps, def:co-group-object}
 We prove the statement in the reading of erratum E4.12, over any commutative ring $k$. A co-group object is then a power series ring $R = k[[x_i\mid i\in\mathcal{A}]]$ with continuous algebra maps $\Delta_R\colon R\to\allowbreak{} R\,\hat\otimes\,R$ and $\mathrm{inv}\colon R\to R$ and the augmentation $f\mapsto f(0)$. On the other side stands a Hopf algebra $U$ with a basis $\{\varphi_I\}$ of divided powers, $\varphi_0 = 1$, and co-unit $\varphi_I\mapsto\delta_{I,0}$. The idea is that one pairing carries each structure map of $U$ to a structure map of $R$, and each axiom to an axiom.
 
 \textbf{The pairing.} Let $U$ be the free module on symbols $\varphi_I$ and $R = k[[x_i]]$, with the same index set $\mathcal{A}$, and put
-
 \[
 \Bigl\langle\sum_I a_I\varphi_I,\ \sum_I f_Ix^I\Bigr\rangle := \sum_I a_If_I .
 \]
@@ -1386,7 +1343,6 @@ The sum is finite because an element of $U$ has finitely many coefficients. The 
 \textbf{Linear maps.} Let $U'$ and $R'$ be another such pair. A linear map $\Phi\colon U\to U'$ is given by arbitrary elements $\Phi(\varphi_I)\in U'$. A continuous linear map $\psi\colon R'\to R$ is given by its coefficients $f'\mapsto\psi(f')_I$, which are arbitrary elements of $R'^{*c} = U'$. So transposition, $\langle\Phi(\mu), f'\rangle =\allowbreak{} \langle\mu,\psi(f')\rangle$, is a bijection between the two kinds of maps, and it reverses composition.
 
 \textbf{Co-multiplication of $U$ and multiplication of $R$.} For $f, g\in R$ the rule $\Delta\varphi_I =\allowbreak{} \sum_{J+K=I}\varphi_J\otimes\varphi_K$ gives
-
 \[
 \langle\Delta\varphi_I, f\otimes g\rangle = \sum_{J+K=I}f_Jg_K = (fg)_I = \langle\varphi_I, fg\rangle .
 \]
@@ -1410,7 +1366,6 @@ the two antipode identities & the two co-inverse identities \\
 \end{adjustbox}
 
 For example, $\mu$ respects $\Delta$ if and only if $\Delta_R(fg) =\allowbreak{} \Delta_R(f)\Delta_R(g)$, because by the previous step
-
 \[
 \langle\Delta(\mu\nu), f\otimes g\rangle = \langle\mu\nu, fg\rangle = \langle\mu\otimes\nu,\Delta_R(fg)\rangle,
 \qquad
@@ -1420,7 +1375,7 @@ for all $\mu,\nu\in U$ and $f, g\in R$. The other lines are the same computation
 
 \textbf{Morphisms.} In the same way a linear map $\Phi\colon U\to U'$ respects co-multiplications and co-units if and only if its transpose $\psi\colon R'\to R$ is an algebra map, and $\Phi$ respects products, units and antipodes if and only if $\psi$ respects $\Delta$, the augmentations and $\mathrm{inv}$. So transposition is a bijection on morphisms.
 
-\textbf{Conclusion.} The two assignments $U\mapsto U^{*}$ and $R\mapsto R^{*c}$ are contravariant functors, inverse to each other up to the isomorphisms $U\cong(U^{*})^{*c}$ and $R\cong(R^{*c})^{*}$ given by the pairing, which are natural. This is the asserted equivalence, between bialgebras with divided powers (with antipode) and the opposite of the category of co-group objects, which is the category of formal groups. Finally $\langle\mu\nu-\allowbreak{}\nu\mu, f\rangle =\allowbreak{} \langle\mu\otimes\nu-\allowbreak{}\nu\otimes\mu,\Delta_R(f)\rangle$ shows that $U$ is commutative if and only if $R$ is co-commutative, while $U$ is always co-commutative. This is the point of the erratum. $\square$
+\textbf{Conclusion.} The two assignments $U\mapsto U^{*}$ and $R\mapsto R^{*c}$ are contravariant functors, inverse to each other up to the isomorphisms $U\cong(U^{*})^{*c}$ and $R\cong(R^{*c})^{*}$ given by the pairing, which are natural. This is the asserted equivalence, between bialgebras with divided powers (with antipode) and the opposite of the category of co-group objects, which is the category of formal groups. Finally $\langle\mu\nu-\allowbreak{}\nu\mu, f\rangle =\allowbreak{} \langle\mu\otimes\nu-\allowbreak{}\nu\otimes\mu,\Delta_R(f)\rangle$ shows that $U$ is commutative if and only if $R$ is co-commutative, while $U$ is always co-commutative. This is the point of the erratum.
 \end{proof}
 
 \phantomsection\label{rem:additive-basis-of-dist}\begin{definition}[{Definition 4.2.9 (Additive basis, total degree)}]
@@ -1457,7 +1412,6 @@ We denote the co-multiplication of $k[[G]]$ by $m$ and the co-multiplication of 
 \textbf{5.1.2.1} We define for $a\in\mathbb{Z}_{\ge 0}$ the \emph{$p$-factorial} as the (finite) product $a!_p := \prod_{r\ge 0} a_r!$, where again the $a_r$'s are defined by $a$'s $p$-adic expansion. For a multi-index, $I!_p := \prod_i (I_i)!_p$.
 
 \textbf{5.1.2.2} Let $G$ be a formal group over $k$ a commutative $\mathbb{F}_p$-algebra. Let $x_< = \{x_1 < \dots < x_n\}$ be the choice of an ordered coordinate system for $G$. For a multi-index $I$, we define $\delta^I_{x_<} := \delta^I_<$ to be the ordered product
-
 \[
 \delta^I_< := \prod_{1\le i\le n}\Bigl(\prod_{r\ge 0}\underbrace{\delta_{x_i^{p^r}}\cdots\delta_{x_i^{p^r}}}_{I_i^r\text{-times}}\Bigr)
 \]
@@ -1494,7 +1448,7 @@ Here $\mathrm{LM}(f)$ is the leading monomial of $f$ and $\mathrm{LC}(f)$ is the
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 5.1.3}]
+\begin{proof}[{Proof (Lean verified) of Proposition 5.1.3}]
   \label{prf:change-of-basis}
   \blockannot[drafted]{prf:change-of-basis}{}{leitner2005-formal-groups/deformations-and-ga/change-of-basis-proof.md}
   \uses{prop:change-of-basis, def:multiplicative-basis, def:additive-basis}
@@ -1507,7 +1461,7 @@ $\delta^I_<\allowbreak{} = I!_p\,\delta_{x^I} +\allowbreak{} (\text{terms of tot
 
 \emph{Step 3: triangular with unit diagonal gives a basis.} Argue by induction on the total degree $n$. Every $\delta_{x^J}$ with $\vert J\vert  = n$ equals $(J!_p)^{-1}\delta^J_<$ minus terms of degree $< n$, and by the inductive hypothesis those lie in the span of the $\delta^K_<$. So the $\delta^K_<$ span $\mathrm{Dist}(G)$. The same triangularity shows they are linearly independent: in a nontrivial relation, look at a term of top degree and its leading coefficient, which is a unit times a nonzero scalar. Therefore $\{\delta^I_<\}$ is a $k$-basis.
 
-\emph{Step 4: the algorithm.} Line 5 subtracts $\gamma^<_{I,J}\delta^J_<$ with $\gamma^<\allowbreak{}_{I,J} =\allowbreak{} \mathrm{LC}(f)/J!_p$ (erratum E5.5), which by Step 1 cancels the leading term of $f$ exactly and changes only terms of lower order. So the leading monomial strictly decreases in the graded lexicographic order. That order is a well-order on multi-indices of bounded degree, so the loop ends, with the output $\delta_I =\allowbreak{} \sum_J \gamma^<\allowbreak{}_{I,J}\delta^J_<\allowbreak{}$ as stated. $\square$
+\emph{Step 4: the algorithm.} Line 5 subtracts $\gamma^<_{I,J}\delta^J_<$ with $\gamma^<\allowbreak{}_{I,J} =\allowbreak{} \mathrm{LC}(f)/J!_p$ (erratum E5.5), which by Step 1 cancels the leading term of $f$ exactly and changes only terms of lower order. So the leading monomial strictly decreases in the graded lexicographic order. That order is a well-order on multi-indices of bounded degree, so the loop ends, with the output $\delta_I =\allowbreak{} \sum_J \gamma^<\allowbreak{}_{I,J}\delta^J_<\allowbreak{}$ as stated.
 \end{proof}
 
 \phantomsection\label{rem:change-of-basis-remarks}\section{$\mathrm{Dist}(G)$ as a quotient}
@@ -1526,16 +1480,16 @@ $I =\allowbreak{} \bigl(\eta^p -\allowbreak{} R_<\allowbreak{}(\eta),\ \eta\zeta
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 5.2.2}]
+\begin{proof}[{Proof (Lean verified) of Proposition 5.2.2}]
   \label{prf:dist-presentation}
   \blockannot[drafted]{prf:dist-presentation}{}{leitner2005-formal-groups/deformations-and-ga/dist-presentation-proof.md}
   \uses{prop:dist-presentation, prop:field-normal-forms, prop:field-gs-criterion}
-The only new assertion is that we have a Gröbner–Shirshov basis for the ideal $I$ generated by the $F_\eta$'s and $G_{\eta,\zeta}$'s. However this follows immediately from \hyperref[prop:field-normal-forms]{Proposition 3.1.5} and \hyperref[prop:field-gs-criterion]{Proposition 3.1.6} as our above discussion shows that $(\mathrm{LM}(F_\eta), \mathrm{LM}(G_{\eta,\zeta})) =\allowbreak{} (\mathrm{LM}(f) \mid f\in I)$, for otherwise we would not have our multiplicative basis. $\square$
+The only new assertion is that we have a Gröbner–Shirshov basis for the ideal $I$ generated by the $F_\eta$'s and $G_{\eta,\zeta}$'s. However this follows immediately from \hyperref[prop:field-normal-forms]{Proposition 3.1.5} and \hyperref[prop:field-gs-criterion]{Proposition 3.1.6} as our above discussion shows that $(\mathrm{LM}(F_\eta), \mathrm{LM}(G_{\eta,\zeta})) =\allowbreak{} (\mathrm{LM}(f) \mid f\in I)$, for otherwise we would not have our multiplicative basis.
+\end{proof}
 
 \begin{quote}
 \textbf{Erratum E5.8.} Gap: part 1 is called "not new", but nothing earlier states it. The argument the proof compresses is: the relations hold in $\mathrm{Dist}(G)$ (they define $R_<$ and $\pi_<$), so $X\to\mathrm{Dist}(G)$ induces a surjection $TX/I\to\mathrm{Dist}(G)$ (surjective by 5.1.1.4); $\mathrm{LM}(F_\eta) = \eta^p$ and $\mathrm{LM}(G_{\eta,\zeta}) =\allowbreak{} \eta\zeta$, because $R_<(\eta)$ and $\pi_<(\eta,\zeta)$ have lower degree (5.1.4.2) and $\eta\zeta > \zeta\eta$; so $TX/I$ is spanned by the words with non-decreasing letters and every exponent $< p$; these map to the multiplicative basis of \hyperref[prop:change-of-basis]{Proposition 5.1.3}, which is linearly independent; hence the surjection is injective, and no element of $I$ has a leading monomial outside the ideal generated by the $\eta^p$ and $\eta\zeta$, which is the Gröbner–Shirshov property by Proposition 3.1.6. The phrase "for otherwise we would not have our multiplicative basis" is this last step.
 \end{quote}
-\end{proof}
 
 \phantomsection\label{rem:s-polynomials}%
  \clearpage
@@ -1656,7 +1610,6 @@ For this section, we denote by $G$ a 1-geometric formal group and fix $\{H_i\}_{
   \blockannot[compiled]{prop:commutative-model}{Leitner2005.Thesis.DistCommutativeModel.commutative_model}{leitner2005-formal-groups/commutative-approximation/commutative-model.md}
   \uses{rem:no-biderivation, thm:buchberger-criterion, def:multiplicative-basis}
 \textbf{Proposition 6.2.2.} Let $(H_i\hookrightarrow G)$ be a generating family for a 1-geometric formal group $G$. Choose a 1-geometric coordinate system $x = \{x_1,\dots,x_n\}$. Adopting the notation of (Rmk. 2), we define the $k$-algebra
-
 \[
 C_x := TX/(F_\eta,\ \eta\zeta - \zeta\eta \mid \eta,\zeta\in X) = SX/(F_\eta \mid \eta\in X).
 \]
@@ -1668,14 +1621,14 @@ Then $C_x$ is isomorphic as a $k$-module to $\mathrm{Dist}(G)$.
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.2}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.2.2}]
   \label{prf:commutative-model}
   \blockannot[drafted]{prf:commutative-model}{}{leitner2005-formal-groups/commutative-approximation/commutative-model-proof.md}
   \uses{prop:commutative-model, thm:buchberger-criterion}
-Let us choose an ordering for our coordinate system $x_< = \{x_1 < \dots < x_n\}$. If we assign $\deg(\delta_{x_i^{p^r}}) := p^r$ and use a graded lexicographic ordering as in \hyperref[rem:free-algebras]{Remark 3.1.4}, then we have a monomial ordering on $SX$ and the leading monomial of $F_\eta$ is $\mathrm{LM}(F_\eta) = \eta^p$. By Buchberger's Theorem, one sees immediately that the $F_\eta$ form a Gröbner–Shirshov basis for the ideal they generate. Thus we can conclude that $C_x$ can be identified with $\mathrm{Dist}(G)$ as a $k$-module via the $k\langle\delta^I_<\rangle$ basis. $\square$
+Let us choose an ordering for our coordinate system $x_< = \{x_1 < \dots < x_n\}$. If we assign $\deg(\delta_{x_i^{p^r}}) := p^r$ and use a graded lexicographic ordering as in \hyperref[rem:free-algebras]{Remark 3.1.4}, then we have a monomial ordering on $SX$ and the leading monomial of $F_\eta$ is $\mathrm{LM}(F_\eta) = \eta^p$. By Buchberger's Theorem, one sees immediately that the $F_\eta$ form a Gröbner–Shirshov basis for the ideal they generate. Thus we can conclude that $C_x$ can be identified with $\mathrm{Dist}(G)$ as a $k$-module via the $k\langle\delta^I_<\rangle$ basis.
+\end{proof}
 
 \emph{Editor's note.} "One sees immediately": in the commutative algebra $SX$ the leading monomials $\eta^p$ of distinct $F_\eta$ are powers of distinct variables, hence coprime, and S-polynomials of polynomials with coprime leading monomials reduce to zero (Buchberger's first criterion). The normal monomials are those with every exponent $< p$, which correspond to the multiplicative basis.
-\end{proof}
 
 \phantomsection\label{rem:tensor-decomposition}\begin{definition}[{Definition 6.2.4 (Skew Poisson; strictly non-commutative, redefined)}]
   \label{def:skew-poisson}
@@ -1690,7 +1643,6 @@ Due to (Rmk. 1) we will need to redefine the notion for a deformation to be skew
 (a) the set $\{F_\eta,\ G_{\eta,\zeta} :=\allowbreak{} \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \iota_<\allowbreak{}(\star_1(\eta,\zeta)) \mid \eta >\allowbreak{} \zeta\in X\}$ forms a Gröbner–Shirshov basis for the ideal it generates in $TX$;
 
 (b) recalling the multiplicative basis of (Def. 2), we have that the bi-derivation law
-
 \[
 \star_1(\delta^I_<\cdot\delta^J_<, \delta^K_<) = \delta^I_<\cdot\star_1(\delta^J_<, \delta^K_<) + \star_1(\delta^I_<, \delta^K_<)\cdot\delta^J_< \tag{6.2.4.1.1}
 \]
@@ -1710,7 +1662,6 @@ Denote by $q$ the quotient map $q\colon TX\to C_x$.
   \blockannot[compiled]{prop:skew-poisson-from-group}{Leitner2005.Thesis.DistSkewPoisson.skew_poisson_from_group}{leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group.md}
   \uses{prop:commutative-model, def:skew-poisson, rem:dist-quotient-setup}
 \textbf{Proposition 6.2.5.} Adopt the assumptions and notations of \hyperref[prop:commutative-model]{Proposition 6.2.2} and (Def. 2). Denote the multiplication of $C_x$ by $\cdot$. We define for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$ the following $k$-linear map on $C$:
-
 \[
 \pi_<(\delta^I_<, \delta^J_<) := \sum_{(i,r)>(j,s)} I_i^r J_j^s\,\delta_<^{I-p^r\epsilon_i}\cdot\delta_<^{J-p^s\epsilon_j}\cdot\pi_<(\delta_{x_i^{p^r}}, \delta_{x_j^{p^s}}).
 \]
@@ -1728,7 +1679,7 @@ Here $\pi_<\allowbreak{}(\delta_{x_i^{p^r}}, \delta_{x_j^{p^s}}) :=\allowbreak{}
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.5}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.2.5}]
   \label{prf:skew-poisson-from-group}
   \blockannot[drafted]{prf:skew-poisson-from-group}{}{leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group-proof.md}
   \uses{prop:skew-poisson-from-group}
@@ -1753,19 +1704,17 @@ The assertion follows as each term is assumed to be a bi-derivation by our induc
 \end{quote}
 
 \textbf{Proof (this edition).} \emph{The bi-derivation law.} The formula that defines $\pi_<$ is the formula for a bi-derivation in the letters, and this gives both laws at once. Let $P = k[X]$ be the polynomial ring on the letters and $q\colon P\to C_x$ the quotient map. There is exactly one $k$-bilinear map $B\colon P\times P\to C_x$ that is a derivation along $q$ in each argument and has $B(\eta,\zeta) = \pi_<(\eta,\zeta)$ on letters. For monomials $M_I = \prod\eta_{i,r}^{I_i^r}$ and $M_J$, written with $\eta_{i,r} = \delta_{x_i^{p^r}}$, the Leibniz rules give
-
 \[
 B(M_I, M_J) = \sum_{(i,r),(j,s)} I_i^r J_j^s\,q(M_I/\eta_{i,r})\,q(M_J/\eta_{j,s})\,\pi_<(\eta_{i,r},\eta_{j,s}).
 \]
 
 If all exponents are below $p$, then $q(M_I) = \delta^I_<$, and this is the definition of $\pi_<(\delta^I_<,\delta^J_<)$. Now suppose $\binom{I+J}{I}\ne 0$ in $k$. By Lucas' theorem no carry occurs when $I$ and $J$ are added in base $p$. So the exponents of $M_IM_J = M_{I+J}$ are the digits of $I+J$, all below $p$, and
-
 \[
 \pi_<(\delta^I_<\cdot\delta^J_<,\delta^K_<) = B(M_IM_J, M_K) = \delta^I_<\,B(M_J, M_K) + B(M_I, M_K)\,\delta^J_<,
 \]
 which is (6.2.4.1.1). The right-slot law is the same computation in the other argument.
 
-\emph{The other assertions.} The relations $F_\eta$, $G_{\eta,\zeta}$ form a Gröbner–Shirshov basis by \hyperref[prop:dist-presentation]{Proposition 5.2.2}; this is condition (a) of \hyperref[def:skew-poisson]{Definition 6.2.4}. Two letters $\eta,\zeta\in X_i$ commute in $\mathrm{Dist}(G)$ because $H_i$ is commutative, so $\pi_<$ vanishes on $X_i\times X_i$. By the formula it then vanishes on $C_{x_i}\times C_{x_i}$, which is internal symmetry. It is skewed by definition. It is strictly non-commutative because for $\eta\ne\zeta$ one of $\pi_<(\eta,\zeta)$ and $\pi_<(\zeta,\eta)$ is zero, so if they are equal both are. Finally, the products $\eta\zeta$ and $\zeta\eta$ in $\mathrm{Dist}(G)$ have the same leading term, so on letters $\pi_<$ lowers the degree by at least one. In each term of the formula two letters are removed and one such value is put in, so $\pi_<$ is filtered. $\square$
+\emph{The other assertions.} The relations $F_\eta$, $G_{\eta,\zeta}$ form a Gröbner–Shirshov basis by \hyperref[prop:dist-presentation]{Proposition 5.2.2}; this is condition (a) of \hyperref[def:skew-poisson]{Definition 6.2.4}. Two letters $\eta,\zeta\in X_i$ commute in $\mathrm{Dist}(G)$ because $H_i$ is commutative, so $\pi_<$ vanishes on $X_i\times X_i$. By the formula it then vanishes on $C_{x_i}\times C_{x_i}$, which is internal symmetry. It is skewed by definition. It is strictly non-commutative because for $\eta\ne\zeta$ one of $\pi_<(\eta,\zeta)$ and $\pi_<(\zeta,\eta)$ is zero, so if they are equal both are. Finally, the products $\eta\zeta$ and $\zeta\eta$ in $\mathrm{Dist}(G)$ have the same leading term, so on letters $\pi_<$ lowers the degree by at least one. In each term of the formula two letters are removed and one such value is put in, so $\pi_<$ is filtered.
 \end{proof}
 
 \begin{lemma}[{Lemma 6.2.6 (Commutators of ordered words)}]
@@ -1773,13 +1722,12 @@ which is (6.2.4.1.1). The right-slot law is the same computation in the other ar
   \blockannot[compiled]{lem:commutator-lemma}{Leitner2005.Thesis.DistCommutator.commutator_lemma}{leitner2005-formal-groups/commutative-approximation/commutator-lemma.md}
   \uses{prop:dist-presentation}
 \textbf{Lemma 6.2.6.} Adopt the notation and assumptions of \hyperref[prop:dist-presentation]{Proposition 5.2.2}. Extend $\pi_<\colon X\times X\to TX$ to $TX\otimes TX\to TX$ by the bi-derivation law and denote it by $\tilde\pi_<$. Let $f = f_1\cdots f_m$ and $g = g_1\cdots g_{m'}$ be words in $X$. Suppose that $\min(f) :=\allowbreak{} \min_i f_i\ge\allowbreak{}\max(g) :=\allowbreak{} \max_j g_j$. Then
-
 \[
 fg - gf - \tilde\pi_<(f, g)\equiv 0 \pmod I. \tag{6.2.6.1}
 \]
 \end{lemma}
 
-\begin{proof}[{Proof (Lean verified): Proof of Lemma 6.2.6}]
+\begin{proof}[{Proof (Lean verified) of Lemma 6.2.6}]
   \label{prf:commutator-lemma}
   \blockannot[drafted]{prf:commutator-lemma}{}{leitner2005-formal-groups/commutative-approximation/commutator-lemma-proof.md}
   \uses{lem:commutator-lemma}
@@ -1806,18 +1754,15 @@ where the middle line holds by the induction hypothesis and the fact that $\max(
 \emph{Base.} If $f$ or $g$ is a constant, both sides of (6.2.6.1) vanish. If $f = \eta$ and $g = \zeta$ are letters with $\eta\ge\zeta$: for $\eta > \zeta$ the left side is the generator $G_{\eta,\zeta}$ of $I$; for $\eta = \zeta$ it is $\eta\eta -\allowbreak{} \eta\eta -\allowbreak{} \pi_<\allowbreak{}(\eta,\eta) =\allowbreak{} 0$, as $\pi_<(\eta,\eta) = 0$.
 
 \emph{Step, $\mathrm{len}(g)\ge 2$.} Write $g = g'\zeta$ with $\zeta\in X$. Then $\max(g')\le\max(g)\le\min(f)$ and $\zeta\le\max(g)\le\min(f)$, so the induction hypothesis applies to $(f, g')$ and $(f,\zeta)$, and
-
 \[
 \tilde\pi(f, g'\zeta) = g'\,\tilde\pi(f,\zeta) + \tilde\pi(f, g')\,\zeta \equiv g'(f\zeta - \zeta f) + (fg' - g'f)\zeta = fg - gf .
 \]
 
 \emph{Step, $\mathrm{len}(g) = 1$ and $\mathrm{len}(f)\ge 2$.} Write $g = \eta$ and $f = \theta f'$ with $\theta\in X$. Then $\min(f')\ge\min(f)\ge\eta$ and $\theta\ge\min(f)\ge\eta$, so the induction hypothesis applies to $(f',\eta)$ and $(\theta,\eta)$, and
-
 \[
 \tilde\pi(\theta f',\eta) = \theta\,\tilde\pi(f',\eta) + \tilde\pi(\theta,\eta)\,f' \equiv \theta(f'\eta - \eta f') + (\theta\eta - \eta\theta)f' = fg - gf .
 \]
-
-This covers every pair with $\mathrm{len}(f) +\allowbreak{} \mathrm{len}(g)\ge\allowbreak{} 3$, which closes the induction. The Lean proof \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}Dist\allowbreak{}Commutator.\allowbreak{}commutator\_\allowbreak{}lemma} follows these steps, with \texttt{pi\allowbreak{}W} the right-slot law and \texttt{pi\allowbreak{}Left} the left-slot law. $\square$
+This covers every pair with $\mathrm{len}(f) +\allowbreak{} \mathrm{len}(g)\ge\allowbreak{} 3$, which closes the induction. The Lean proof \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}Dist\allowbreak{}Commutator.\allowbreak{}commutator\_\allowbreak{}lemma} follows these steps, with \texttt{pi\allowbreak{}W} the right-slot law and \texttt{pi\allowbreak{}Left} the left-slot law.
 \end{proof}
 
 \phantomsection\label{rem:strong-multiplicativity-descends}\phantomsection\label{rem:s-polynomials-revisited}\begin{proposition}[{Proposition 6.2.9 (The family $B_\lambda$)}]
@@ -1825,7 +1770,6 @@ This covers every pair with $\mathrm{len}(f) +\allowbreak{} \mathrm{len}(g)\ge\a
   \blockannot[compiled]{prop:weak-deformation-family}{Leitner2005.Thesis.DistWeakFamily.weak_deformation_family}{leitner2005-formal-groups/commutative-approximation/weak-deformation-family.md}
   \uses{prop:skew-poisson-from-group, def:weak-deformation, def:weak-deformation-data, prop:ug-first-order, prop:dist-presentation}
 \textbf{Proposition 6.2.9.} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}. Denote by $T_\lambda X$ the free associative $k[\lambda]$-algebra on $X$ for some indeterminate $\lambda$. Consider the quotient $k[\lambda]$-algebra
-
 \[
 B_{\lambda,<} := T_\lambda X/\bigl(F_\eta := \eta^p - R_<(\eta),\ G_{\eta,\zeta,\lambda} := \eta\zeta - \zeta\eta - \lambda\pi_<(\eta,\zeta) \bigm| \eta > \zeta\in X\bigr).
 \]
@@ -1842,7 +1786,6 @@ Then:
 so that $B_\lambda$ gives a weak deformation of $C_x$.
 
 \textbf{Corrected statement (this edition, errata E6.18, E2.6).} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}, and let $B_\lambda := B_{\lambda,<}$ be the quotient of the free associative $k[[\lambda]]$-algebra $k[[\lambda]]\langle X\rangle$ (not completed) by the ideal generated by
-
 \[
 F_\eta := \eta^p - R_<(\eta),\qquad G_{\eta,\zeta,\lambda} := \eta\zeta - \zeta\eta - \lambda\,\iota_<\pi_<(\eta,\zeta) \qquad (\eta > \zeta\in X).
 \]
@@ -1869,16 +1812,16 @@ The relations of $\mathrm{Dist}(G)$ at $\lambda = 1$ always form a Gröbner-Shir
 (4) At $\lambda = 1$ the relations are those of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, so evaluation maps $B^{\mathrm{pol}}_\lambda$ onto $\mathrm{Dist}(G)$ and sends $\delta^I_<$ to $\delta^I_<$, a basis of $\mathrm{Dist}(G)$. The kernel is found as in (2), with $\lambda - 1$ in place of $\lambda$. $\square$
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.9}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.2.9}]
   \label{prf:weak-deformation-family}
   \blockannot[drafted]{prf:weak-deformation-family}{}{leitner2005-formal-groups/commutative-approximation/weak-deformation-family-proof.md}
   \uses{prop:weak-deformation-family, prop:ug-first-order}
-We cannot in general show that $B_\lambda$ has a basis given by the $\{\delta^I_<\}$. However, as $\star_1$ is assumed to be filtered, an easy inductive argument shows that repeated application of the relation $G_{\eta,\zeta,\lambda}$ whenever the ordering $<$ is not preserved for adjacent $\eta$ and $\zeta$ in a word and of the relation $F_{\eta,\lambda}$ whenever $\eta^p$ appears in the word allows one to see that this set is a spanning set for $B_\lambda$. For the second assertion, we denote by $\star_\lambda$ the multiplication of $B_{\lambda,<}$, and $\cdot$ the multiplication in $C_x$. Then an argument completely analogous to that of \hyperref[prop:ug-first-order]{Proposition 3.2.3} shows that $\star_\lambda\equiv\allowbreak{}\cdot +\allowbreak{} \lambda\pi_<\allowbreak{} \pmod{\lambda^2}$, so that $\pi_<$ weakly integrates to $B_{\lambda,<}$ and is thus our desired strictly-non-commutative skewed-Poisson structure. The last two statements are clear. $\square$
+We cannot in general show that $B_\lambda$ has a basis given by the $\{\delta^I_<\}$. However, as $\star_1$ is assumed to be filtered, an easy inductive argument shows that repeated application of the relation $G_{\eta,\zeta,\lambda}$ whenever the ordering $<$ is not preserved for adjacent $\eta$ and $\zeta$ in a word and of the relation $F_{\eta,\lambda}$ whenever $\eta^p$ appears in the word allows one to see that this set is a spanning set for $B_\lambda$. For the second assertion, we denote by $\star_\lambda$ the multiplication of $B_{\lambda,<}$, and $\cdot$ the multiplication in $C_x$. Then an argument completely analogous to that of \hyperref[prop:ug-first-order]{Proposition 3.2.3} shows that $\star_\lambda\equiv\allowbreak{}\cdot +\allowbreak{} \lambda\pi_<\allowbreak{} \pmod{\lambda^2}$, so that $\pi_<$ weakly integrates to $B_{\lambda,<}$ and is thus our desired strictly-non-commutative skewed-Poisson structure. The last two statements are clear.
+\end{proof}
 
 \begin{quote}
 \textbf{Erratum E6.18 (settled).} Several notations slip in this proof. "$\star_1$ is assumed to be filtered" refers to $\pi_<$ (filtered by Proposition 6.2.5), "$F_{\eta,\lambda}$" is $F_\eta$ (no $\lambda$ enters the $p$-power relation), and $B_\lambda$, $B_{\lambda,<}$ are the same algebra. In the relation $G_{\eta,\zeta,\lambda}$, $\pi_<(\eta,\zeta)$ is the element $\iota_<\pi(\eta,\zeta)$ of $TX$ while in (2) $\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: \hyperref[def:weak-deformation]{Definition 2.1.4} asks for a $k[[\lambda]]$-algebra and $B_\lambda$ is a $k[\lambda]$-algebra (one should complete), and since the proof cannot show that the $\delta^I_<$ form a basis, $B_\lambda$ may have $\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to \hyperref[def:weak-deformation-data]{Definition 2.1.5}). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. \textbf{Settled 2026-11-29 (delegated by the author):} The notational readings above are adopted, $B_\lambda$ is completed to a $k[[\lambda]]$-algebra, and the proposition is read under the no-$\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8. \textbf{Revised 2026-12-22:} two points of this settlement are corrected. $B_\lambda$ is the quotient of $k[[\lambda]]\langle X\rangle$ and is \emph{not} completed, because in the completion the infinitely many $\delta^I_<$ no longer span. The first order data, being a commutator, is the antisymmetric bracket $\pi_<(a,b) - \pi_<(b,a)$, which agrees with $\pi_<$ on letters $\eta > \zeta$. The $\lambda$-torsion hypothesis is a real restriction: it fails for the affine group, see \hyperref[rem:erratum-e6-18-lean]{Erratum E6.18, formalised}.
 \end{quote}
-\end{proof}
 
 \phantomsection\label{rem:bialgebra-on-cx}\begin{lemma}[{Lemma 6.2.11 (Products of one-dimensional groups)}]
   \label{lem:product-lemma}
@@ -1887,28 +1830,26 @@ We cannot in general show that $B_\lambda$ has a basis given by the $\{\delta^I_
 \textbf{Lemma 6.2.11.} Suppose that $G = \prod_i H_i$ is a product of one-dimensional formal groups over $k$. Choose a coordinate $x_i$ for $H_i$ so that we have a coordinate system $x = \{x_1,\dots,x_n\}$ for $G$. Then, in $\mathrm{Dist}(G)$ we have $\delta_I\cdot\delta_J =\allowbreak{} \delta_{I+J}$ whenever $I$ and $J$ are multi-indices of the form $I =\allowbreak{} (I_1, I_2,\dots,I_{i_0}, 0,\dots,0)$ and $J =\allowbreak{} (0,\dots,0, J_{i_0+1},\dots,J_n)$.
 \end{lemma}
 
-\begin{proof}[{Proof (Lean verified): Proof of Lemma 6.2.11}]
+\begin{proof}[{Proof (Lean verified) of Lemma 6.2.11}]
   \label{prf:product-lemma}
   \blockannot[drafted]{prf:product-lemma}{}{leitner2005-formal-groups/commutative-approximation/product-lemma-proof.md}
   \uses{lem:product-lemma}
 By assumption, we may write $m(x_i) =\allowbreak{} x_i\otimes 1 +\allowbreak{} 1\otimes x_i +\allowbreak{} \sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b$. We compute
-
 \[
 \delta_I\cdot\delta_J = \sum_K\langle\delta_I\cdot\delta_J, x^K\rangle\,\delta_K = \sum_K\Bigl\langle\delta_I\otimes\delta_J,\ \prod_{i=1}^n\Bigl(x_i\otimes 1 + 1\otimes x_i + \sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b\Bigr)^{K_i}\Bigr\rangle\,\delta_K.
 \]
 
 Consider the term
-
 \[
 \Bigl(x_i\otimes 1 + 1\otimes x_i + \sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b\Bigr)^{K_i} = \sum_{d_i+e_i=K_i} x_i^{d_i}\otimes x_i^{e_i} + \sum_{f_i=1}^{K_i}\binom{K_i}{f_i}\Bigl(\sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b\Bigr)^{f_i}(x_i\otimes 1 + 1\otimes x_i)^{K_i - f_i}.
 \]
 
-If $i\le i_0$, in order that the pairing $\langle\ ,\ \rangle\ne 0$, we cannot have any terms in the above expression of the form $x_i^m\otimes x_i^{m'}$ for $m'\ge 1$. Recalling $c^i_{a,b} = 0$ if $a = 0$ or $b = 0$, this implies that none of the terms of the form $(\sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b)^{f_i}$ can contribute as $f_i\ge 1$. Thus we only need to check the contribution of terms of the form $\sum_{d_i+e_i=K_i} x_i^{d_i}\otimes x_i^{e_i}$. Here we must have $e_i = 0$, and so $d_i = K_i$. Then, as $m(x_j)$ does not contribute any terms of the form $x_i^m\otimes 1$ for $j\ne i$ we conclude that $K_i = I_i$. When $i > i_0$, we cannot have any terms in the above expression of the form $x_i^m\otimes x_i^{m'}$ for $m\ge 1$. A similar argument shows that $d_i = 0$ and $e_i = K_i = J_i$. $\square$
+If $i\le i_0$, in order that the pairing $\langle\ ,\ \rangle\ne 0$, we cannot have any terms in the above expression of the form $x_i^m\otimes x_i^{m'}$ for $m'\ge 1$. Recalling $c^i_{a,b} = 0$ if $a = 0$ or $b = 0$, this implies that none of the terms of the form $(\sum_{a,b} c^i_{a,b}\, x_i^a\otimes x_i^b)^{f_i}$ can contribute as $f_i\ge 1$. Thus we only need to check the contribution of terms of the form $\sum_{d_i+e_i=K_i} x_i^{d_i}\otimes x_i^{e_i}$. Here we must have $e_i = 0$, and so $d_i = K_i$. Then, as $m(x_j)$ does not contribute any terms of the form $x_i^m\otimes 1$ for $j\ne i$ we conclude that $K_i = I_i$. When $i > i_0$, we cannot have any terms in the above expression of the form $x_i^m\otimes x_i^{m'}$ for $m\ge 1$. A similar argument shows that $d_i = 0$ and $e_i = K_i = J_i$.
+\end{proof}
 
 \begin{quote}
 \textbf{Erratum E6.20.} The expansion is missing binomial coefficients: the first sum is $\sum_{d_i+e_i=K_i}\binom{K_i}{d_i}x_i^{d_i}\otimes x_i^{e_i}$. Harmless: the only term used, $d_i = K_i$, $e_i = 0$ (or $d_i = 0$), has coefficient $1$, so the conclusion stands.
 \end{quote}
-\end{proof}
 
 \phantomsection\label{rem:identify-gc}\begin{proposition}[{Proposition 6.2.13 (Integration)}]
   \label{prop:integration}
@@ -1919,7 +1860,7 @@ We are now ready for the converse.
 \textbf{Proposition 6.2.13.} Let $(H_i, x_i, \star_1)_{1\le i\le n}$ be an object of SPL1. Denote by $H = \prod_i H_i$, and by $I$ the ideal generated by $F_\eta := \eta^p - \iota_<(R_\eta)$ and $G_{\eta,\zeta} :=\allowbreak{} \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \star_1(\eta,\zeta)$ for $\eta > \zeta\in X$. Then $D := TX/I$ is isomorphic as a $k$-module to $\mathrm{Dist}(H)$ and weakly integrates the first order deformation given by $\star_1$. Moreover, we may realize $D$ as the distribution bialgebra of a not necessarily commutative formal group.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.13}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.2.13}]
   \label{prf:integration}
   \blockannot[drafted]{prf:integration}{}{leitner2005-formal-groups/commutative-approximation/integration-proof.md}
   \uses{prop:integration, lem:commutator-lemma, rem:bialgebra-on-cx}
@@ -1951,7 +1892,6 @@ The fourth line follows as $\delta_{x_j^c}\delta_{x_i^a} =\allowbreak{} \delta_{
 \textbf{Proof (this edition, errata E6.21 and E6.22 settled).} Write $X = \bigsqcup_i X_i$ with $X_i =\allowbreak{} \{\delta_{x_i^{p^r}} \mid r\ge\allowbreak{} 0\}$, ordered as in \hyperref[prop:dist-presentation]{Proposition 5.2.2}: first by $i$, then by $r$. Congruences in $TX\otimes TX$ are modulo $I\otimes TX + TX\otimes I$.
 
 \emph{Step 1: the module structure.} By condition 6.2.4.1(a) of \hyperref[def:skew-poisson]{Definition 6.2.4}, the $F_\eta$ and $G_{\eta,\zeta}$ form a Gröbner–Shirshov basis of $I$. Since $\star_1$ is filtered, the leading monomial of $G_{\eta,\zeta}$ is $\eta\zeta$. So the normal words, which give a $k$-basis of $D$, are the non-decreasing words with every exponent below $p$, namely $w_1w_2\cdots w_n$ with $w_i$ such a word in $X_i$ alone. Inside the commutative sub-bialgebra $\mathrm{Dist}(H_i)$, the normal words $w_i$ and the divided powers $\delta_{x_i^a}$, $a\ge0$, are related by the triangular change of basis $\Gamma_<$ of \hyperref[rem:change-of-basis-remarks]{Remark 5.1.4}. Hence the ordered products
-
 \[
 \delta_I := \delta_{x_1^{I_1}}\,\delta_{x_2^{I_2}}\cdots\delta_{x_n^{I_n}}\in D
 \]
@@ -1960,21 +1900,18 @@ form a $k$-basis of $D$, indexed like the basis of $\mathrm{Dist}(H) =\allowbrea
 \emph{Step 2: the coproduct descends.} This is the computation printed above. $\Delta$ is the algebra map $TX\to TX\otimes TX$ extending the coproducts of the $\mathrm{Dist}(H_i)$. It kills $F_\eta$ because $\mathrm{Dist}(H_i)$ is a sub-bialgebra. For $\eta > \zeta$ in different $X_i$ it kills $G_{\eta,\zeta}$ by the displayed congruences together with strong multiplicativity. For $\eta > \zeta$ in the same $X_i$, internal symmetry gives $\star_1(\eta,\zeta) = 0$. The coproducts of $\eta$ and $\zeta$ then lie in $\mathrm{Dist}(H_i)\otimes\mathrm{Dist}(H_i)$, which is commutative, so $\Delta$ kills $\eta\zeta - \zeta\eta$.
 
 \emph{Step 3: the counit.} Let $\varepsilon\colon D\to k$ be the linear map with $\varepsilon(\delta_I) = 1$ for $I = 0$ and $0$ otherwise, in the basis of Step 1. By the formula for $\Delta(\delta_I)$ in Step 4, which does not use $\varepsilon$, it is a counit for $\Delta$. It is also multiplicative, with no further condition on $\star_1$. Put $m(A,B) =\allowbreak{} \varepsilon(\delta_A\delta_B)$. Since $\varepsilon =\allowbreak{} (\varepsilon\otimes\varepsilon)\circ\Delta$ and $\Delta$ is multiplicative,
-
 \[
 m(A,B) = \sum_{A'+A''=A,\ B'+B''=B} m(A',B')\,m(A'',B'').
 \]
-
 We show that $m(A,B) = 0$ when $A$ and $B$ are not both $0$, by induction on $\vert A\vert  + \vert B\vert $. If one of $A$, $B$ is $0$, this is the definition of $\varepsilon$. Otherwise the terms with $(A',B') = (0,0)$ and with $(A'',B'') = (0,0)$ each give $m(A,B)$, and every other term vanishes by induction. So $m(A,B) = 2\,m(A,B)$, that is, $m(A,B) = 0$. Hence $D$ is a bialgebra with counit $\varepsilon$.
 
 \emph{Step 4: the divided power sequence.} $\Delta$ is an algebra map and $\Delta(\delta_{x_i^a}) =\allowbreak{} \sum_{b+c=a}\delta_{x_i^b}\otimes\delta_{x_i^c}$ in the sub-bialgebra $\mathrm{Dist}(H_i)$. So
-
 \[
 \Delta(\delta_I) = \prod_{i=1}^n\ \sum_{A_i+B_i=I_i}\delta_{x_i^{A_i}}\otimes\delta_{x_i^{B_i}} = \sum_{A+B=I}\delta_A\otimes\delta_B ,
 \]
 because multiplication in $D\otimes D$ is componentwise and keeps the factors in the order $i = 1,\dots,n$ in each tensor slot. No commutation relation is used; this is the point of \hyperref[rem:bialgebra-on-cx]{Remark 6.2.10}, 6.2.10.2. The formula is symmetric in $A$ and $B$, so $\Delta$ is co-commutative, and with Step 1 $(D,\{\delta_I\})$ is a DVPS-bialgebra (\hyperref[def:dvps]{Definition 4.2.6}).
 
-\emph{Step 5: the formal group.} By Cartier duality, \hyperref[prop:cartier-duality]{Proposition 4.2.7} in the form settled by erratum E4.12, $D = \mathrm{Dist}(G)$ for the formal group $G$ with $k[[G]] = D^{*c}$. The sub-bialgebras $\mathrm{Dist}(H_i)\subseteq D$ dualise to homomorphisms of formal groups $H_i\to G$. The multiplication map $\mu\colon\bigotimes_i\mathrm{Dist}(H_i)\to\allowbreak{} D$, $a_1\otimes\dots\otimes a_n\mapsto\allowbreak{} a_1\cdots a_n$, is a coalgebra map, because $\Delta$ is multiplicative. It is also a $k$-module isomorphism, since it sends $\delta_{x_1^{I_1}}\otimes\dots\otimes\delta_{x_n^{I_n}}$ to the basis element $\delta_I$. Its dual is therefore an isomorphism of profinite algebras $k[[G]]\to\allowbreak{}\widehat\bigotimes_i k[[H_i]] =\allowbreak{} k[[\prod_i H_i]]$, that is, an isomorphism of formal varieties $\varphi\colon\prod_iH_i\to G$, which is the product of the inclusions. Restricted to the $i$-th factor, $\mu$ is the inclusion $\mathrm{Dist}(H_i)\subseteq D$, so $\varphi$ restricts to the inclusion $H_i\hookrightarrow G$. This is \hyperref[def:one-geometric]{Definition 6.1.1}: $G$ is 1-geometric with generating family the $H_i$, as erratum E6.22 requires. $\square$
+\emph{Step 5: the formal group.} By Cartier duality, \hyperref[prop:cartier-duality]{Proposition 4.2.7} in the form settled by erratum E4.12, $D = \mathrm{Dist}(G)$ for the formal group $G$ with $k[[G]] = D^{*c}$. The sub-bialgebras $\mathrm{Dist}(H_i)\subseteq D$ dualise to homomorphisms of formal groups $H_i\to G$. The multiplication map $\mu\colon\bigotimes_i\mathrm{Dist}(H_i)\to\allowbreak{} D$, $a_1\otimes\dots\otimes a_n\mapsto\allowbreak{} a_1\cdots a_n$, is a coalgebra map, because $\Delta$ is multiplicative. It is also a $k$-module isomorphism, since it sends $\delta_{x_1^{I_1}}\otimes\dots\otimes\delta_{x_n^{I_n}}$ to the basis element $\delta_I$. Its dual is therefore an isomorphism of profinite algebras $k[[G]]\to\allowbreak{}\widehat\bigotimes_i k[[H_i]] =\allowbreak{} k[[\prod_i H_i]]$, that is, an isomorphism of formal varieties $\varphi\colon\prod_iH_i\to G$, which is the product of the inclusions. Restricted to the $i$-th factor, $\mu$ is the inclusion $\mathrm{Dist}(H_i)\subseteq D$, so $\varphi$ restricts to the inclusion $H_i\hookrightarrow G$. This is \hyperref[def:one-geometric]{Definition 6.1.1}: $G$ is 1-geometric with generating family the $H_i$, as erratum E6.22 requires.
 \end{proof}
 
 \section{Morphisms}
@@ -1994,23 +1931,20 @@ Suppose that $G$ is a 1-geometric formal group with a generating family $H_i\hoo
 \textbf{Proposition 6.3.1.} Let $G$ be 1-geometric with a generating family $(H_i\hookrightarrow G)$ of one parameter subgroups. Let $x$ and $y$ be a choice of geometric coordinate systems for $G$ such that $x_i$ and $y_i$ are coordinates for $H_i$. Impose an ordering $H_1 < \dots < H_n$ on our generating family of one parameter subgroups. We then have an induced ordering on the coordinate systems $x_< = \{x_1 < \dots < x_n\}$ and $y_< = \{y_1 < \dots < y_n\}$. Consider the associated skew-Poisson structures $\pi_{x_<}$ and $\pi_{y_<}$ on $C_x$ and $C_y$. Then there is an induced isomorphism of $k$-DVPS-bialgebras $f\colon\mathrm{Dist}(H_{x_<})\to\allowbreak{}\mathrm{Dist}(H_{y_<})$ which is skew-Poisson.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.1}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.3.1}]
   \label{prf:change-of-coordinates}
   \blockannot[drafted]{prf:change-of-coordinates}{}{leitner2005-formal-groups/commutative-approximation/change-of-coordinates-proof.md}
   \uses{prop:change-of-coordinates, lem:commutator-lemma, prop:dist-presentation, prop:skew-poisson-from-group}
 We have already discussed the isomorphism of $\mathrm{Dist}(H_{x_<})$ and $\mathrm{Dist}(H_{y_<})$ as DVPS-bialgebras in \hyperref[rem:tensor-decomposition]{Remark 6.2.3}. As $x_i$ and $y_i$ are two choices of a coordinate for $H_i$ we may write $y_i = \varphi_i(x_i)\in k[[x_i]]$. Then $f$ is obtained as the product of the $f_i$, the transpose of $\varphi_i$, so that on our usual choice of generators $\delta_{x_i^{p^r}}$ for $\mathrm{Dist}(H_{x_<})$ we may write
-
 \[
 f(\delta_{x_i^{p^r}}) = f_i(\delta_{x_i^{p^r}}) = \sum_{m\ge 0}\langle\delta_{x_i^{p^r}}, \varphi_i(x_i^m)\rangle\,\delta^{\epsilon_i m}_{y_<} = \sum_{m\ge 0} c^{i,r}_m\,\delta^{\epsilon_i m}_{y_<}.
 \]
 
 Denote by $\star$ the multiplication of $\mathrm{Dist}(G)$. For $\eta > \zeta\in X$ we have $\pi_{x_<}(\eta,\zeta) =\allowbreak{} \eta\star\zeta -\allowbreak{} \zeta\star\eta$ and $\pi_{x_<}(\zeta,\eta) = 0$, so that
-
 \[
 f\circ\tilde\pi_{x_<}(\eta,\zeta)\equiv f(\eta\star\zeta - \zeta\star\eta)\equiv f(\eta)f(\zeta) - f(\zeta)f(\eta), \qquad f\circ\tilde\pi_{x_<}(\zeta,\eta)\equiv f(0)\equiv 0 \pmod{I'}
 \]
 where $I'$ is the ideal $(G_{\eta,\zeta}, F_\eta \mid \eta >\allowbreak{} \zeta\in Y)$ as in \hyperref[lem:commutator-lemma]{Lemma 6.2.6} for $Y :=\allowbreak{} \{\delta_{y_i^{p^r}} \mid 1\le\allowbreak{} i\le\allowbreak{} n,\ r\ge\allowbreak{} 0\}$. Because the ordering $<$ is preserved for both coordinate systems we may apply Lemma 6.2.6 to obtain
-
 \[
 \tilde\pi_{y_<}(f(\eta), f(\zeta))\equiv f(\eta)f(\zeta) - f(\zeta)f(\eta), \qquad \tilde\pi_{y_<}(f(\eta), f(\zeta))\equiv 0 \pmod{I'}
 \]
@@ -2038,7 +1972,7 @@ so that the induced map $f$ is skew-Poisson. $\square$
   \item If $i < j$, both brackets vanish on the pairs of letters that occur, since these are increasing. Both sides are $0$.
 \end{itemize}
 
-So $f$ is skew-Poisson. The same argument applies to $f^{-1}$. $\square$
+So $f$ is skew-Poisson. The same argument applies to $f^{-1}$.
 \end{proof}
 
 \begin{proposition}[{Proposition 6.3.2 (Morphisms of SPL1 integrate)}]
@@ -2048,12 +1982,11 @@ So $f$ is skew-Poisson. The same argument applies to $f^{-1}$. $\square$
 \textbf{Proposition 6.3.2.} Let $F\colon(\mathrm{Dist}(\prod_i H_i), x, \pi_<\allowbreak{})\to\allowbreak{}(\mathrm{Dist}(\prod_j H'_j), x', \pi_{<'})$ be a morphism of SPL1. Denote by $G$ and $G'$ the formal groups obtained respectively by \hyperref[prop:integration]{Proposition 6.2.13}. Then $F$ induces a formal group homomorphism $F\colon G\to G'$ such that $F\colon(G, \{H_i\})\to\allowbreak{}(G', \{H'_j\})$ is a morphism of FG1.
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.2}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.3.2}]
   \label{prf:spl1-to-fg1}
   \blockannot[drafted]{prf:spl1-to-fg1}{}{leitner2005-formal-groups/commutative-approximation/spl1-to-fg1-proof.md}
   \uses{prop:spl1-to-fg1, lem:commutator-lemma}
 We take $X$ and $X'$ corresponding to $x$ and $x'$ as usual. Then the map $X\hookrightarrow\mathrm{Dist}(\prod_i H_i)\xrightarrow{F}\mathrm{Dist}(\prod_j H'_j)\xrightarrow{\iota_<} TX'$ induces a map $\tilde F\colon TX\to TX'$. Let $D$ (respectively $D'$) denote the quotient of $TX$ (respectively $TX'$) as in Proposition 6.2.13 by the ideal $I$ (respectively $I'$). Then we need to check that $\tilde F$ descends to $D\to D'$ by checking that $\tilde F$ vanishes on $F_\eta$ and $G_{\eta,\zeta}$ for $\eta > \zeta\in X$. From the assumption that there exists $j_i$ such that the square formed by $F\colon\prod_i H_i\to\prod_j H'_j$, $F_i\colon H_i\to H'_{j_i}$ and the inclusions commutes, it follows that $\tilde F(\delta_{x_i^{p^r}})$ may be expressed as a sum of products of terms of the form $\delta_{x'^{p^s}_{j_i}}$. Moreover, we have assumed the ability to choose the $j_i$ such that $i < i'$ implies $j_i <' j_{i'}$. Thus by \hyperref[lem:commutator-lemma]{Lemma 6.2.6} we have that
-
 \[
 \tilde F(\eta\zeta - \zeta\eta)\equiv\tilde F(\eta)\tilde F(\zeta) - \tilde F(\zeta)\tilde F(\eta)\equiv\tilde\pi_{<'}(\tilde F(\eta), \tilde F(\zeta)) \pmod{I'}
 \]
@@ -2065,7 +1998,7 @@ and by the assumption that $F$ was skew-Poisson, we have $\tilde F(\eta\zeta -\a
 
 \textbf{The gap closed (this edition).} For $\eta > \zeta$ in the same $X_i$ the relation $G_{\eta,\zeta}$ is $\eta\zeta - \zeta\eta$, by internal symmetry. It is killed by $\tilde F$ modulo $I'$, because $\tilde F(\eta)$ and $\tilde F(\zeta)$ lie in the image of the commutative algebra $\mathrm{Dist}(H'_{j_i})$. So $\tilde F$ descends.
 
-Let $\Psi\colon\mathrm{Dist}(G)\to\allowbreak{}\mathrm{Dist}(G')$ be the algebra map $D\to D'$ just obtained. On $\mathrm{Dist}(H_i)$ it is $F_i$: both are multiplicative there and agree on the letters $\delta_{x_i^{p^r}}$, whose products span $\mathrm{Dist}(H_i)$. The two maps $\Delta\circ\Psi$ and $(\Psi\otimes\Psi)\circ\Delta$ are algebra maps on $\mathrm{Dist}(G)$, so it is enough to compare them on letters. There $\Delta\delta_{x_i^m} =\allowbreak{} \sum_{a+b=m}\delta_{x_i^a}\otimes\delta_{x_i^b}$ lies in $\mathrm{Dist}(H_i)\otimes\mathrm{Dist}(H_i)$, where $\Psi = F_i$ respects $\Delta$. The counits are compared the same way. So $\Psi$ is a bialgebra map, and by Cartier duality it is $\varphi_*$ for one homomorphism $\varphi\colon G\to G'$, with $\varphi_j =\allowbreak{} \sum_I\langle\Psi(\delta_{x^I}), x'_j\rangle\,x^I$. Since $\Psi = F_i$ on $\mathrm{Dist}(H_i)$, the restriction of $\varphi$ to $H_i$ is $F_i$, which is the commutative square. $\square$
+Let $\Psi\colon\mathrm{Dist}(G)\to\allowbreak{}\mathrm{Dist}(G')$ be the algebra map $D\to D'$ just obtained. On $\mathrm{Dist}(H_i)$ it is $F_i$: both are multiplicative there and agree on the letters $\delta_{x_i^{p^r}}$, whose products span $\mathrm{Dist}(H_i)$. The two maps $\Delta\circ\Psi$ and $(\Psi\otimes\Psi)\circ\Delta$ are algebra maps on $\mathrm{Dist}(G)$, so it is enough to compare them on letters. There $\Delta\delta_{x_i^m} =\allowbreak{} \sum_{a+b=m}\delta_{x_i^a}\otimes\delta_{x_i^b}$ lies in $\mathrm{Dist}(H_i)\otimes\mathrm{Dist}(H_i)$, where $\Psi = F_i$ respects $\Delta$. The counits are compared the same way. So $\Psi$ is a bialgebra map, and by Cartier duality it is $\varphi_*$ for one homomorphism $\varphi\colon G\to G'$, with $\varphi_j =\allowbreak{} \sum_I\langle\Psi(\delta_{x^I}), x'_j\rangle\,x^I$. Since $\Psi = F_i$ on $\mathrm{Dist}(H_i)$, the restriction of $\varphi$ to $H_i$ is $F_i$, which is the commutative square.
 \end{proof}
 
 \begin{proposition}[{Proposition 6.3.3 (Morphisms of FG1 give morphisms of SPL1)}]
@@ -2073,13 +2006,12 @@ Let $\Psi\colon\mathrm{Dist}(G)\to\allowbreak{}\mathrm{Dist}(G')$ be the algebra
   \blockannot[compiled]{prop:morphism-to-skew-poisson}{Leitner2005.Thesis.DistMorphism.morphism_to_skew_poisson}{leitner2005-formal-groups/commutative-approximation/fg1-to-spl1.md}
   \uses{def:fg1, def:spl1, prop:change-of-coordinates, lem:commutator-lemma}
 \textbf{Proposition 6.3.3.} Let $F\colon(G, \{H_i\})\to(G' \{H'_j\})$ be a morphism of FG1. Let $H_1 < \dots < H_n$ and $H'_1 <' \dots <' H'_{n'}$ be a choice of a compatible ordering relative to a choice of $j_i$ such that the square formed by $F_0\colon G\to G'$, $F_i\colon H_i\to H'_{j_i}$ and the inclusions commutes. Let $x_i$ (respectively $y_j$) be a choice of coordinates for the $H_i$ (respectively $H'_j$). Then we have an induced morphism of SPL1
-
 \[
 \Bigl(\mathrm{Dist}\bigl(\prod_i H_i\bigr), x, \pi_<\Bigr)\to\Bigl(\mathrm{Dist}\bigl(\prod_j H'_j\bigr), y, \pi_{<'}\Bigr).
 \]
 \end{proposition}
 
-\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.3}]
+\begin{proof}[{Proof (Lean verified) of Proposition 6.3.3}]
   \label{prf:morphism-to-skew-poisson}
   \blockannot[drafted]{prf:morphism-to-skew-poisson}{}{leitner2005-formal-groups/commutative-approximation/fg1-to-spl1-proof.md}
   \uses{prop:morphism-to-skew-poisson, prop:change-of-coordinates}
@@ -2101,7 +2033,7 @@ Denote $X =\allowbreak{} \{\delta_{x_i^{p^r}} \mid 1\le\allowbreak{} i\le\allowb
   \item If $i < i'$, then $\star_1(\eta,\zeta) = 0$ because $\pi_<$ vanishes on increasing pairs. Every letter $a$ of $\tilde F\eta$ is below every letter $b$ of $\tilde F\zeta$, so $\star'_1(a, b) = 0$, and by the bi-derivation law $\tilde\star'_1(\tilde F\eta,\tilde F\zeta) =\allowbreak{} 0$.
 \end{itemize}
 
-So $F$ is skew-Poisson. With the descent of $F$ shown above, it is a morphism of SPL1. $\square$
+So $F$ is skew-Poisson. With the descent of $F$ shown above, it is a morphism of SPL1.
 \end{proof}
 
 \phantomsection\label{ex:upper-triangular}\phantomsection\label{rem:change-of-ordering}\phantomsection\label{sec:special-linear-group}\phantomsection\label{ex:sl2-coordinates}\phantomsection\label{ex:sl2-commutators} \clearpage
@@ -2125,13 +2057,11 @@ The second generalization would be to drop the assumption that $k$ is a field an
 
 \phantomsection\label{ex:non-commutative-one-dimensional}\phantomsection\label{p-adic-lift}
 We referred to our $\pi_<$ as a skewed-Poisson structure, where the skewing comes from a choice of an ordered coordinate system. In the above analysis, one might conjecture that $\pi_<$ "wants" to respect $p$-powers due to the presence of $p!$'s in computing both $\eta^p$ and $\pi_<(\eta^p, f)$. Perhaps if we formally adjoin a parameter "$p$" to $k$, we can consider a two-parameter family of deformations by $\lambda$ and $p$ such that our skewed-Poisson $\pi_<$ lifts to a bi-derivation. For example, we may consider working over $k = \mathbb{F}_p$, so that adjoining the formal parameter $p$ would mean that we are working over $\mathbb{Z}_p$, the Witt vectors of $\mathbb{F}_p$, where we know that $\mathfrak{g}_c$ lifts to $\mathbb{Z}_p$ (c.f. \cite{lazard1975} VII.7). The structure of $\mathrm{Dist}(G)$ over a $\mathbb{Z}_p$-algebra is similar to that structure over an $\mathbb{F}_p$-algebra, except that one must replace the relations $F_\eta$ above by relations of the form
-
 \[
 F'_\eta := p!\,\eta^p - R_\eta,\qquad \eta\in X.
 \]
 
 If one works over an algebraically closed field, and considers the case where $G$ is generated by one-dimensional subgroups, then the $R_{x_i^{p^r}}$ take a particularly nice form. If $H_i$ is a (one-dimensional) formal group, it is determined up to isomorphism by its height $h$, in which case we have (c.f. \cite{dieudonne1973} III.6.2)
-
 \[
 \delta_{x_i^{p^r}}^{\,p} = 0 \quad (r < h-1),\qquad
 \delta_{x_i^{p^r}}^{\,p} = \delta_{x_i^{p^{r-(h-1)}}} \quad (r\ge h-1).

@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 49,
+  "total_pages": 48,
   "outputs": [
     {
       "slug": "introduction",
@@ -70,7 +70,7 @@
       "title": "Yang\u2013Mills Mass Gap Framing (Rung 3a)",
       "pages": [
         39,
-        42
+        41
       ],
       "path": "yang-mills-framing.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "cross-problem-unification",
       "title": "The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone)",
       "pages": [
-        43,
-        44
+        42,
+        43
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        45,
-        49
+        44,
+        48
       ],
       "path": "glossary.pdf"
     },
