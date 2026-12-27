@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T18:55:52Z
+updated_at: 2026-12-27T22:54:34Z
 parent: qou-5vkl
 ---
 
@@ -81,3 +81,16 @@ Finding (measured on the closed proof, not a refutation):
 - Shared prerequisite for both routes: the flow group law g(s+t) = g s ∘ g t. The present `flow_add_manifold` takes `IsFieldOn`, which includes `hI`. A boundary version needs ODE uniqueness inside a half-space chart.
 - Also needed for the interior route: the interior of a simply connected manifold with boundary is simply connected (a collar argument; not in Mathlib).
 - Next step: the flow group law with boundary.
+
+## 2026-12-27 ~23Z: boundary building blocks so far, and where the interior hypothesis enters the closed proof
+
+Proved (lean-direct exit 0, sorry-free, PR 20814, `KhesinClosed/Boundary/`): InteriorChart, NullBoundary, FiniteVolume, CurveUnique (`curve_eq_of_smooth`, `flow_add_of_smooth`), OrbitsAway (`orbitsIn`, `orbitsIn_invariant`), InteriorOpen (`isOpen_interiorPoints`), ChartBallOn (`exists_inChart_ball_on`).
+
+The global hypothesis `hI` is consumed directly by these leaf lemmas. Each one needs an "on K" version for the orbits-away route:
+- Chart radius and net lemmas: `exists_chart_radius`, `exists_chart_ball`, `exists_net_chart`, `exists_inChart_ball` (done as `_on`).
+- Linking-number theory: `exists_link_disc`, `exists_wind`, `link_small_symm`, `link_err`, `exists_cells`, `cell_dom`. Discs that span loops must stay in the interior, which needs the interior to be simply connected (a collar argument, not in Mathlib).
+- Legs: `Legs.exists_moves` (moves between any two points of an open set W).
+- Crossings: `ae_mcross_bent`, `exists_smoothChart` at disc points (FiniteCrossings), `target_mem_nhds (hI x₀)` in the Gauge files.
+- Downstream, `split_one`, `split_oneP`, `scatter_cone_orbit` and `mean_dbl` only pass `hI` along.
+
+Plan, in order: the "on K" versions of the chart-radius and net lemmas; then Legs restricted to the interior; then the linking-number theory, which is the hard part (it needs the interior simply connected).
