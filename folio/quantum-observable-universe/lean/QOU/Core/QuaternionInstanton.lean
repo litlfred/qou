@@ -1,4 +1,6 @@
-import QOU.Core.InnerInstanton
+import QOU.Core.DerivationInstanton
+import QOU.Core.GroupAlgebraQuantumUniverse
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
 /-!
@@ -8,7 +10,7 @@ import Mathlib.GroupTheory.SpecificGroups.Quaternion
 whose curvature is not zero, over every commutative ring in which `8 ≠ 0`.
 
 The object is the group algebra of `Q₈ × S₄` and the connection is `∇ a = ∑ₘ [Xₘ, a] ⊗ dxₘ`
-(`QOU.InnerInstanton`) with
+(`QOU.DerivationInstanton`) with
 
 `Xₘ = qₘ E + qₘ⁻¹ F`, `(q₀, q₁, q₂, q₃) = (1, i, j, k)` in `Q₈`,
 
@@ -22,8 +24,8 @@ so on cyclically.
 
 **The nilpotents.** Let `u, v` generate the Klein four-group in `S₄` and let the three-cycle `s`
 permute `u, v, uv`. The products `(1 ± u)(1 ± v)` are pairwise orthogonal and each squares to four
-times itself. Put `E = (1 - u)(1 + v) s` and `F = (1 + u)(1 - v) s`. Moving `s` to the right permutes
-the three products other than `(1 + u)(1 + v)` cyclically, so `E²`, `F²` and `F E` vanish and
+times itself. Put `E = (1 - u)(1 + v) s` and `F = (1 + u)(1 - v) s`. Moving `s` to the right
+permutes the three products other than `(1 + u)(1 + v)` cyclically, so `E²`, `F²` and `F E` vanish and
 `E F = 4 (1 - u)(1 + v) s²`.
 
 The gauge field is constant, so this is not the instanton of Belavin, Polyakov, Schwartz and
@@ -36,7 +38,7 @@ open CategoryTheory MonoidalCategory Equiv
 
 namespace QOU.QuaternionInstanton
 
-open QOU.GroupAlgebraQuantumUniverse QOU.InnerInstanton
+open QOU.GroupAlgebraQuantumUniverse QOU.DerivationInstanton
 
 universe w
 
@@ -209,44 +211,48 @@ theorem field_commutator (m n : Fin 4) :
   exact commutator_eq h1 h2 h3 (nE_qe R _) (nF_qe R _) (nE_qe R _) (nF_qe R _) (nE_qe R _)
     (nF_qe R _) (nE_qe R _) (nF_qe R _)
 
+/-- The derivations `Dₘ a = [Xₘ, a]`. -/
+noncomputable def der (m : Fin 4) : (frob R Grp).obj ⟶ (frob R Grp).obj := adM (field R m)
+
+theorem der_isDer (m : Fin 4) : IsDer (frob R Grp) (der R m) := mulM_adM (field R m)
+
+/-- The commutator `[Dₘ, Dₙ]` is the commutator with `(qₘ qₙ⁻¹ - qₙ qₘ⁻¹) E F`. -/
+theorem comm_der (m n : Fin 4) : comm (der R m) (der R n) =
+    adM ((qe R (quat m * (quat n)⁻¹) - qe R (quat n * (quat m)⁻¹)) * (nE R * nF R)) := by
+  rw [← field_commutator]
+  exact adM_comp_sub (field R m) (field R n)
+
 /-- The self-duality equations: `1 · i⁻¹ - i · 1 = j k⁻¹ - k j⁻¹`, and cyclically. -/
-theorem field_selfDual : electric (field R) = magnetic (field R) := by
-  funext k
-  fin_cases k
-  · change field R 0 * field R 1 - field R 1 * field R 0 =
-      field R 2 * field R 3 - field R 3 * field R 2
-    rw [field_commutator, field_commutator,
-      show quat 0 * (quat 1)⁻¹ = quat 2 * (quat 3)⁻¹ by decide,
-      show quat 1 * (quat 0)⁻¹ = quat 3 * (quat 2)⁻¹ by decide]
-  · change field R 0 * field R 2 - field R 2 * field R 0 =
-      field R 3 * field R 1 - field R 1 * field R 3
-    rw [field_commutator, field_commutator,
-      show quat 0 * (quat 2)⁻¹ = quat 3 * (quat 1)⁻¹ by decide,
-      show quat 2 * (quat 0)⁻¹ = quat 1 * (quat 3)⁻¹ by decide]
-  · change field R 0 * field R 3 - field R 3 * field R 0 =
-      field R 1 * field R 2 - field R 2 * field R 1
-    rw [field_commutator, field_commutator,
-      show quat 0 * (quat 3)⁻¹ = quat 1 * (quat 2)⁻¹ by decide,
-      show quat 3 * (quat 0)⁻¹ = quat 2 * (quat 1)⁻¹ by decide]
+theorem der_selfDual : comm (der R 0) (der R 1) = comm (der R 2) (der R 3) ∧
+    comm (der R 0) (der R 2) = comm (der R 3) (der R 1) ∧
+      comm (der R 0) (der R 3) = comm (der R 1) (der R 2) := by
+  simp only [comm_der]
+  rw [show quat 0 * (quat 1)⁻¹ = quat 2 * (quat 3)⁻¹ by decide,
+    show quat 1 * (quat 0)⁻¹ = quat 3 * (quat 2)⁻¹ by decide,
+    show quat 0 * (quat 2)⁻¹ = quat 3 * (quat 1)⁻¹ by decide,
+    show quat 2 * (quat 0)⁻¹ = quat 1 * (quat 3)⁻¹ by decide,
+    show quat 0 * (quat 3)⁻¹ = quat 1 * (quat 2)⁻¹ by decide,
+    show quat 3 * (quat 0)⁻¹ = quat 2 * (quat 1)⁻¹ by decide]
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- **The quaternion instanton** on the group algebra of `Q₈ × S₄`. -/
 noncomputable def instanton : CategoricalInstanton (frob R Grp) :=
-  InnerInstanton.instanton (field R) (field_selfDual R)
+  DerivationInstanton.instanton (der R) (der_isDer R) (der_selfDual R)
 
-/-- The coefficient of `[X₀, X₁] j - j [X₀, X₁]` at `(k⁻¹, s²)` is `8`. -/
+/-- The coefficient of `[[X₀, X₁], j]` at `(k⁻¹, s²)` is `8`. -/
 theorem coeff_eq : lift R Grp (fun g => if g = ((quat 3)⁻¹, sP * sP) then (1 : R) else 0)
-    (ad (electric (field R) 0) (qe R (quat 2))) = 8 := by
-  have h : electric (field R) 0 = (qe R (quat 1)⁻¹ - qe R (quat 1)) *
-      (4 * ((1 - pe R uP) * (1 + pe R vP) * (pe R sP * pe R sP))) := by
-    rw [← (nilpotents_group R).2.2.2]
-    change field R 0 * field R 1 - field R 1 * field R 0 = _
-    rw [field_commutator, show quat 0 * (quat 1)⁻¹ = (quat 1)⁻¹ by decide,
+    ((comm (der R 0) (der R 1)).hom (qe R (quat 2))) = 8 := by
+  have h : comm (der R 0) (der R 1) = adM ((qe R (quat 1)⁻¹ - qe R (quat 1)) *
+      (4 * ((1 - pe R uP) * (1 + pe R vP) * (pe R sP * pe R sP)))) := by
+    rw [comm_der, (nilpotents_group R).2.2.2, show quat 0 * (quat 1)⁻¹ = (quat 1)⁻¹ by decide,
       show quat 1 * (quat 0)⁻¹ = quat 1 by decide]
-  have h2 : ad (electric (field R) 0) (qe R (quat 2)) = (4 : R) •
+  have h2 : (comm (der R 0) (der R 1)).hom (qe R (quat 2)) = (4 : R) •
       ((qe R (quat 1)⁻¹ - qe R (quat 1)) * ((pe R 1 - pe R uP) * (pe R 1 + pe R vP) *
         (pe R sP * pe R sP)) * qe R (quat 2) - qe R (quat 2) * ((qe R (quat 1)⁻¹ - qe R (quat 1)) *
           ((pe R 1 - pe R uP) * (pe R 1 + pe R vP) * (pe R sP * pe R sP)))) := by
-    rw [ad_apply, h, show (pe R 1 : A R Grp) = 1 from rfl, Algebra.smul_def, map_ofNat]
+    rw [h]
+    refine (adM_apply _ _).trans ?_
+    rw [show (pe R 1 : A R Grp) = 1 from rfl, Algebra.smul_def, map_ofNat]
     have key : ∀ a b c : A R Grp, a * (4 * b) * c - c * (a * (4 * b)) =
         4 * (a * b * c - c * (a * b)) := fun a b c => by noncomm_ring
     exact key _ _ _
@@ -259,8 +265,9 @@ theorem coeff_eq : lift R Grp (fun g => if g = ((quat 3)⁻¹, sP * sP) then (1 
 /-- **The quaternion instanton is not flat**: its curvature is non-zero when `8 ≠ 0` in `R`. -/
 -- Ref: [belavin-polyakov-schwartz-tyupkin1975]
 theorem curvature_ne_zero (h8 : (8 : R) ≠ 0) : (instanton R).curvature ≠ 0 := fun h0 => by
-  have h := ad_electric_eq_zero (field R) (field_selfDual R) h0 0 (qe R (quat 2))
-  exact h8 ((coeff_eq R).symm.trans (by rw [h, map_zero]))
+  have h := comm_eq_zero (der R) (der_isDer R) (der_selfDual R) h0
+  have h1 : (comm (der R 0) (der R 1)).hom (qe R (quat 2)) = 0 := by rw [h]; rfl
+  exact h8 ((coeff_eq R).symm.trans ((congrArg _ h1).trans (map_zero _)))
 
 /-- **Categorical instantons exist** (`prop:categorical-instanton-exists`).
 

@@ -1,10 +1,10 @@
 *Flat connections.* The star is linear, so it fixes the zero two-form: if $F_\nabla = 0$ then $\star_q F_\nabla = 0 = F_\nabla$. For the zero connection both sides of the Leibniz rule are zero, and its square is zero. On $A = \mathbf{1}$ there is no other connection, because a derivation kills the unit. Curvature therefore needs a larger algebra.
 
-*Constant gauge fields.* Let $A = R[G]$ for a finite group $G$, and let $\mathrm{d}x_0, \dots, \mathrm{d}x_3$ be the basis of $\Omega^1$. Four elements $X_0, \dots, X_3$ of $A$ define $\nabla a = \sum_m [X_m, a] \otimes \mathrm{d}x_m$. A commutator is a derivation, so the Leibniz rule holds. This is the covariant derivative of a gauge field that is the same at every point of four-space, so no derivatives of the field appear in its square, and the Jacobi identity gives
+*Constant gauge fields.* Let $\mathrm{d}x_0, \dots, \mathrm{d}x_3$ be the basis of $\Omega^1$. Four derivations $D_0, \dots, D_3$ of $A$ define $\nabla a = \sum_m D_m a \otimes \mathrm{d}x_m$, and the Leibniz rule for $\nabla$ is the one for the $D_m$. This is the covariant derivative of a gauge field that is the same at every point of four-space, so squaring it leaves only commutators:
 $$
-  F_\nabla(a) = \sum_{m<n} \big[[X_m, X_n], a\big] \otimes \mathrm{d}x_m \wedge \mathrm{d}x_n .
+  F_\nabla(a) = \sum_{m<n} [D_m, D_n](a) \otimes \mathrm{d}x_m \wedge \mathrm{d}x_n .
 $$
-The Euclidean star exchanges $\mathrm{d}x_0 \wedge \mathrm{d}x_1$ with $\mathrm{d}x_2 \wedge \mathrm{d}x_3$, and cyclically in $1, 2, 3$. So $\nabla$ is an instanton as soon as $[X_0, X_1] = [X_2, X_3]$, $[X_0, X_2] = [X_3, X_1]$ and $[X_0, X_3] = [X_1, X_2]$.
+The Euclidean star exchanges $\mathrm{d}x_0 \wedge \mathrm{d}x_1$ with $\mathrm{d}x_2 \wedge \mathrm{d}x_3$, and cyclically in $1, 2, 3$. So $\nabla$ is an instanton exactly when $[D_0, D_1] = [D_2, D_3]$, $[D_0, D_2] = [D_3, D_1]$ and $[D_0, D_3] = [D_1, D_2]$. In a group algebra take $D_m = [X_m, \cdot\,]$ for four elements $X_m$. By the Jacobi identity $[D_m, D_n] = [[X_m, X_n], \cdot\,]$, so it is enough to solve the same equations for the $X_m$.
 
 *A solution from the quaternions.* Put $(q_0, q_1, q_2, q_3) = (1, i, j, k)$ in $Q_8$ and $X_m = q_m E + q_m^{-1} F$, where $E, F \in R[S_4]$ satisfy $E^2 = F^2 = FE = 0$. As $E$ and $F$ commute with the $q_m$, only the product $EF$ survives, and
 $$

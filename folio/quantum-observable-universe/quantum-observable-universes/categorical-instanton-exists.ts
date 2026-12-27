@@ -15,7 +15,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Formerly conj:categorical-instanton-exists (bean qou-vqbn). Lean: `lean/QOU/Core/CategoricalInstanton.lean` (`CategoricalInstanton.ofFlat`, `CategoricalInstanton.exists`), `lean/QOU/Core/InnerInstanton.lean` and `lean/QOU/Core/QuaternionInstanton.lean` (`field_selfDual`, `curvature_ne_zero`). The descent of the classical instanton is conj:categorical-instanton-bpst.",
+      body: "Formerly conj:categorical-instanton-exists (bean qou-vqbn). Lean: `lean/QOU/Core/CategoricalInstanton.lean` (`CategoricalInstanton.ofFlat`, `CategoricalInstanton.exists`), `lean/QOU/Core/DerivationInstanton.lean` (`curvature_component`, `selfDual_iff`) and `lean/QOU/Core/QuaternionInstanton.lean` (`der_selfDual`, `curvature_ne_zero`). The descent of the classical instanton is conj:categorical-instanton-bpst.",
     },
   ],
 });
