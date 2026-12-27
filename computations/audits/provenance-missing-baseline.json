@@ -33,8 +33,6 @@
   "probes/one_density_three_radii/one-density-three-radii.witness.json",
   "probes/permutahedron_sweep/dense-permutahedron-sweep.witness.json",
   "probes/weyl_surface_size/weyl-surface.witness.json",
-  "qbeta-route75-multiknot-gluing-symbolic.witness.json",
-  "qbeta-route76-modstd-reach.witness.json",
   "witness-staleness-triage.witness.json"
  ]
 }
