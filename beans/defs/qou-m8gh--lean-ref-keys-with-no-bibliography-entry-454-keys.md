@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T22:05:52Z
+updated_at: 2026-12-27T22:12:46Z
 parent: qou-1qhv
 ---
 
@@ -107,3 +107,6 @@ Still unverified (9): reyes-carocca-2022, magnus1935, sakharov1966, milnor1994, 
 ## 2026-12-27 22:20Z claim: keys a and 0-9 (slice 3 thread)
 PR #21032 also adds schubert1949 and hellstrom2002 (OpenAlex). Dangling at main+#21032 is 406. Minus what #20804 adds, 194 are left: about 68 in g-c (backlog thread), 47 in b (exposition thread), 28 in a and 0-9, and about 51 unverified leftovers in h-z.
 CLAIM: thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQZ67MeFA4zAtxcXqzU5Abn) takes the 28 keys in a and 0-9. They go to PR #21032.
+
+## 2026-12-27 22:40Z result: a and 0-9 range (slice 3 thread)
+PR #21032 now adds 78 keys. This batch: 27 keys, 22 from Crossref and 5 arXiv. Dangling at main+#21032 is 379. Left in my range: aczel1966 (book, no record found). The backlog thread confirms it has stopped g-c at 185 and left books plus the bad citations guichon1988, cirigliano-et-al2023 and conj:pentagon-uv-commutation. Claim on a/0-9 released.
