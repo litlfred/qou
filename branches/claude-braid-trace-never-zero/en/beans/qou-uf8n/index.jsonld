@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uf8n",
+  "dcterms:title": "GAP: Habiro head divisibility for Frobenius non-vanishing at every prime",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T18:05:00Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uf8n--gap-habiro-head-divisibility-for-frobenius-non-van.md"
+  },
+  "dcterms:description": "From qou-lwyo: non-vanishing of frobenius_at p at every prime reduces to whether a0 + a1(1-zeta) is divisible by (1-zeta)(1-zeta^2) in Z[zeta_2p], for the first two Habiro coefficients of the atomic Markov trace. Not closed and no instance given there. Done when: the divisibility is decided from the coefficient data and, if it fails for every p, the non-vanishing is stated and proved in Lean.\n\nOpened by the 13a sweep (qou-7sin) because qou-lwyo is completed while this residue had no live tracker."
+}

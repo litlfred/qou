@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-slice-sqlite/v1",
+  "slice": "kg",
+  "file": "kg.2546f1fde3a6b3507cf9afa67e2a60adcd8fb8871aa4d2e059af393eac6f3ad3.sqlite3",
+  "schemaVersion": 2,
+  "sha256": "2546f1fde3a6b3507cf9afa67e2a60adcd8fb8871aa4d2e059af393eac6f3ad3",
+  "bytes": 4427776,
+  "contentDigest": "c8ecdafb461272d89d6f3da427ceea6140509b51b52beb94e6426e32e73cba90",
+  "sqliteVersion": "3.53.4",
+  "pageSize": 4096,
+  "fts5": {
+    "table": "kg_fts",
+    "rowsOf": "nodes",
+    "columns": [
+      "name",
+      "title",
+      "summary",
+      "description"
+    ],
+    "contentless": true,
+    "detail": "full"
+  },
+  "payloadPath": "payload/sha256/",
+  "payloads": {
+    "mode": "published",
+    "count": 409,
+    "bytes": 4478320
+  },
+  "rows": {
+    "nodes": 4625,
+    "edges": 14352,
+    "dangling": 122
+  },
+  "duplicateIds": [],
+  "findings": [],
+  "overBudget": false,
+  "search": {
+    "noun": "node",
+    "title": "The whole knowledge graph",
+    "placeholder": "e.g. \"todo manager\" or payload",
+    "select": "SELECT n.iri AS key, coalesce(n.title, n.name, n.iri) AS title, coalesce(n.type, '') || ' · ' || n.iri AS meta, n.payload_sha256 AS payload, n.summary AS snippet FROM nodes n",
+    "alias": "n",
+    "like": "coalesce(n.title, n.name, n.iri)",
+    "body": "markdown"
+  },
+  "source": {
+    "graph": "kg",
+    "path": "kg-export (bun run cat kg:export)"
+  }
+}
