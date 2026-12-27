@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleChart
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleNeg.DivNegField
+import QOU.BraidsAndKnots.NeumannFrames.DivNegField
 
 /-!
 # The negative of a field with a pole

@@ -3,7 +3,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffMixedField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSphereField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffQuat
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldComp
-import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldNeg
+import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
@@ -37,7 +37,7 @@ theorem poleField_of_comp {ψ : ℝ → ℝ} (k γ : SL2C) {s₁ s₂ s₃ s₄ 
     (h.contDiffAt i j).differentiableAt (by norm_num)
   have e1 := mixedField_of_comp γ 1 hφ (hd hβ') (hd hβ) h (hd (hβ'.inv_mul hσ')) (hd (hβ.inv_mul hσ)) h2 i
   have e2 := sphereField_of_comp (ψ := ψ) (X' := fun q => quat (k * ((σ' q)⁻¹ * β' q))) (X := fun q => quat (k * ((σ q)⁻¹ * β q))) hφ
-    (fun i => (contDiffAt_quat ((hβ'.inv_mul hσ').mul_left k).contDiffAt i).differentiableAt (by norm_num))
+    (fun i => (((hβ'.inv_mul hσ').mul_left k).contDiffAt_quat i).differentiableAt (by norm_num))
     (h2.mono fun q hq => by simp only [hq, one_mul]) i
   simp only [poleField, mul_add, Finset.sum_add_distrib]
   rw [e1]

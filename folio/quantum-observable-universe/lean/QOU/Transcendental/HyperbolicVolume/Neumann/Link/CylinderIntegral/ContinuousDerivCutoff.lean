@@ -16,6 +16,6 @@ namespace QOU.HyperbolicVolume.Neumann
 
 open MeasureTheory Set Filter Topology Function
 
-theorem continuous_deriv_cutoff : Continuous (deriv cutoff) := contDiff_cutoff.continuous_deriv (by norm_num)
+theorem continuous_deriv_cutoff : Continuous (deriv cutoff) := contDiff_cutoff.1.continuous_deriv (by norm_num)
 
 end QOU.HyperbolicVolume.Neumann

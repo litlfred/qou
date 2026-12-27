@@ -1,6 +1,6 @@
 import QOU.Core.EquivariantExtension
 import QOU.Transcendental.HyperbolicVolume.Neumann.BumpMotion
-import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffEntries
+import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtInvEntry
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.InvariantBump
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame

@@ -4,12 +4,10 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
-import QOU.Transcendental.HyperbolicVolume.Neumann.CurveNull.ContDiffSmulOrigin
+import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
 
 /-!
 # `contDiff_mul_left`
-
-Archimedean step: T1 contDiff_mul_left
 -/
 
 set_option autoImplicit false
@@ -17,7 +15,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.SlTwoEntries
-open MeasureTheory Set
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 open QOU.Core.PoincareOrigin
 

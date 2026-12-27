@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
 import QOU.Transcendental.HyperbolicVolume.Neumann.Discrete
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSmul
 

@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.GnomonDet
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftConst
-import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.RadialIntegral
 import Mathlib.MeasureTheory.Function.Jacobian
 import QOU.Transcendental.HyperbolicVolume.Neumann.RegularValue.ExistsRegularValueFamily

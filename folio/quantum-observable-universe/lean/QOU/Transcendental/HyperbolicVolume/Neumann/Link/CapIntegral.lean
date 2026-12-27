@@ -46,7 +46,7 @@ theorem exists_integral_cap {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 
   let O : Set (Fin 3 → ℝ) := {p | p ∈ Ω ∧ quat (u p) 0 ≠ 0}
   have hx : ∀ p ∈ Ω, ContinuousAt (fun q => quat (u q) 0 ^ 2) p := fun p hp => by
     obtain ⟨β, hβ⟩ := hlift p hp
-    exact ((contDiffAt_quat hβ.contDiffAt 0).continuousAt.pow 2).congr (hβ.same.mono fun q hq => (hsq hq).symm)
+    exact ((hβ.contDiffAt_quat 0).continuousAt.pow 2).congr (hβ.same.mono fun q hq => (hsq hq).symm)
   have hO : IsOpen O := isOpen_iff_mem_nhds.2 fun p ⟨hp, h0⟩ => by
     filter_upwards [hΩ.mem_nhds hp, (hx p hp).eventually_ne (pow_ne_zero 2 h0)] with q h1 h2 using ⟨h1, fun h3 => h2 (by simp [h3])⟩
   let G : (Fin 3 → ℝ) → Fin 3 → ℝ := fun p => gnomon (u p)
@@ -161,7 +161,7 @@ theorem exists_integral_cap {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 
       · obtain ⟨β, hβ⟩ := hlift p hpΩ
         have h1 : ContinuousAt (fun q => ((1 - P (quat (β q) 0) : ℝ) : ℂ) * density β q) p :=
           (Complex.continuous_ofReal.continuousAt.comp (continuousAt_const.sub (hPc.continuousAt.comp
-            (contDiffAt_quat hβ.contDiffAt 0).continuousAt))).mul (continuousAt_density hβ.contDiffAt)
+            (hβ.contDiffAt_quat 0).continuousAt))).mul (continuousAt_density hβ.contDiffAt)
         refine h1.congr ?_
         filter_upwards [hΩ.mem_nhds hpΩ, hβ.eventually, hβ.same] with q h2 h3 h4
         rw [hf q h2, hκ q h2 β h3, hPq h4]

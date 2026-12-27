@@ -47,7 +47,7 @@ theorem exists_integral_of_regular {Γ : Subgroup SL2C} [Countable Γ] {D : Set 
   let O : Set (Fin 3 → ℝ) := {p | p ∈ upperHalfSpace ∧ quat (u p) 0 ≠ 0}
   have hx : ∀ p ∈ upperHalfSpace, ContinuousAt (fun q => quat (u q) 0 ^ 2) p := fun p hp => by
     obtain ⟨β, hβ⟩ := hlift p hp
-    exact ((contDiffAt_quat hβ.contDiffAt 0).continuousAt.pow 2).congr (hβ.same.mono fun q hq => (hsq hq).symm)
+    exact ((hβ.contDiffAt_quat 0).continuousAt.pow 2).congr (hβ.same.mono fun q hq => (hsq hq).symm)
   have hO : IsOpen O := isOpen_iff_mem_nhds.2 fun p ⟨hp, h0⟩ => by
     filter_upwards [hopen.mem_nhds hp, (hx p hp).eventually_ne (pow_ne_zero 2 h0)] with q h1 h2 using ⟨h1, fun h3 => h2 (by simp [h3])⟩
   let G : (Fin 3 → ℝ) → Fin 3 → ℝ := fun p => gnomon (u p)

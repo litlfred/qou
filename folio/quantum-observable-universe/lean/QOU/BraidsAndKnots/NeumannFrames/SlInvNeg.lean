@@ -3,7 +3,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffMixedField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSphereField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffQuat
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldComp
-import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldNeg
+import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul

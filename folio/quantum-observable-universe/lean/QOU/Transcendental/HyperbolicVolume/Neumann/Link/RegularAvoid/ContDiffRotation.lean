@@ -1,7 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnLimit
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
 import QOU.Transcendental.HyperbolicVolume.Neumann.RegularValue
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.ContDiffHalfCircle
+import QOU.BraidsAndKnots.NeumannFrames.ContDiffHalfCircle
 
 /-!
 # `contDiff_rotation`

@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftOfContDiff
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContinuousDensity
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleBound
@@ -31,7 +32,7 @@ theorem bd_smooth (hK : IsCompact K) {β : (Fin 3 → ℝ) → SL2C} (hβ : ∀ 
   · refine Bd.of_continuousOn hK fun y hy => ContinuousAt.continuousWithinAt ?_
     exact ((ContinuousLinearMap.apply ℝ ℂ (Pi.single m (1 : ℝ) : Fin 3 → ℝ)).continuous.continuousAt).comp
       ((hβ y hy i j).fderiv_right (m := 1) (by norm_num)).continuousAt
-  · exact Bd.of_continuousOn hK fun y hy => (contDiffAt_logDeriv (hβ y hy) m i).continuousAt.continuousWithinAt
+  · exact Bd.of_continuousOn hK fun y hy => ((IsLift.of_contDiffAt (hβ y hy)).contDiffAt_logDeriv m i).continuousAt.continuousWithinAt
   · exact Bd.of_continuousOn hK fun y hy => (continuousAt_density (hβ y hy)).continuousWithinAt
 
 end QOU.HyperbolicVolume.Neumann

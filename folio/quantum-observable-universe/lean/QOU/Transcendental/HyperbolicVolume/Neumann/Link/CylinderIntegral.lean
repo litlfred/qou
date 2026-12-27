@@ -68,11 +68,10 @@ theorem integral_cylinder {a : ℝ → ℝ → ℂ} (ha : Continuous (uncurry a)
       gcongr
   have h7 : ∫ r in Ioi (0 : ℝ), 2 * r * deriv cutoff (r ^ 2) = 1 := by
     have h8 : ∀ r : ℝ, HasDerivAt (fun r => cutoff (r ^ 2)) (2 * r * deriv cutoff (r ^ 2)) r := fun r => by
-      have := ((contDiff_cutoff.differentiable (by norm_num) (r ^ 2)).hasDerivAt.comp r (hasDerivAt_pow 2 r))
+      have := ((contDiff_cutoff.1.differentiable (by norm_num) (r ^ 2)).hasDerivAt.comp r (hasDerivAt_pow 2 r))
       refine this.congr_deriv ?_
       simp; ring
-    have h9 : Tendsto (fun r : ℝ => cutoff (r ^ 2)) atTop (𝓝 1) := tendsto_const_nhds.congr' (by
-      filter_upwards [eventually_ge_atTop 2] with r hr using (cutoff_of_ge (by nlinarith)).symm)
+    have h9 : Tendsto (fun r : ℝ => cutoff (r ^ 2)) atTop (𝓝 1) := contDiff_cutoff.2.comp (tendsto_pow_atTop two_ne_zero)
     have := integral_Ioi_of_hasDerivAt_of_nonneg' (a := 0) (fun r _ => h8 r)
       (fun r hr => mul_nonneg (mul_nonneg two_pos.le (le_of_lt hr)) (deriv_cutoff_nonneg _)) h9
     rw [this, cutoff_of_le (by norm_num), sub_zero]

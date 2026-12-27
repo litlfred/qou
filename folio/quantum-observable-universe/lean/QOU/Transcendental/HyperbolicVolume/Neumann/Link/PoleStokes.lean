@@ -81,7 +81,7 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
       filter_upwards [Iio_mem_nhds (show s < 1 / 4 by rw [hs]; norm_num)] with u hu
       show cutoff _ / u = 0
       rw [cutoff_of_le (by linarith [show u < 1 / 4 from hu]), zero_div]
-    · exact ((contDiff_cutoff.of_le (by norm_num)).comp (contDiff_const.mul contDiff_id)).contDiffAt.div contDiffAt_id hs
+    · exact ((contDiff_cutoff.1.of_le (by norm_num)).comp (contDiff_const.mul contDiff_id)).contDiffAt.div contDiffAt_id hs
   let G : t → (Fin 3 → ℝ) → ℝ := fun p x => F p x * lam (Φ x)
   have hG : ∀ p, ContDiffOn ℝ 1 (G p) upperHalfSpace := fun p => (hF p).mul (hlam.comp_contDiffOn hΦ)
   have hGΓ : ∀ p, ∀ γ : Γ, ∀ x, G p (γ • x) = G p x := fun p γ x => by simp only [G, hFΓ, hΦΓ]

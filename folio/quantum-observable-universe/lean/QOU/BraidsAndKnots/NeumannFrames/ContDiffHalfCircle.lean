@@ -5,15 +5,13 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.IsUnitaryEx
 
 /-!
 # `contDiff_halfCircle`
-
-Archimedean step: T1 contDiff_halfCircle
 -/
 
 set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Filter Topology Set
+open Set
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm QOU.Core.SphereForm
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
 

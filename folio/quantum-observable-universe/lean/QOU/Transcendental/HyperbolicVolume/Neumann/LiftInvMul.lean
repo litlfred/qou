@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.MixedField
-import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffLogDeriv
 
 /-!

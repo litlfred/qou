@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftOfContDiff
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TorusIntegral
@@ -29,8 +30,8 @@ theorem continuousAt_turn {ψ : ℝ → ℝ} (hψ : Continuous ψ) (k : SL2C) {b
   have f1 : ContinuousAt (Prod.fst : (Fin 3 → ℝ) × ℝ → _) (y, θ) := continuous_fst.continuousAt
   have hc : ∀ {f : (Fin 3 → ℝ) → ℂ}, ContinuousAt f y → ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => f z.1) (y, θ) := fun h =>
     ContinuousAt.comp_of_eq h f1 rfl
-  have lb : ∀ m i, ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => logDeriv b z.1 m i) (y, θ) := fun m i => hc (contDiffAt_logDeriv hb m i).continuousAt
-  have lg : ∀ m i, ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => logDeriv g z.1 m i) (y, θ) := fun m i => hc (contDiffAt_logDeriv hg m i).continuousAt
+  have lb : ∀ m i, ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => logDeriv b z.1 m i) (y, θ) := fun m i => hc ((IsLift.of_contDiffAt hb).contDiffAt_logDeriv m i).continuousAt
+  have lg : ∀ m i, ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => logDeriv g z.1 m i) (y, θ) := fun m i => hc ((IsLift.of_contDiffAt hg).contDiffAt_logDeriv m i).continuousAt
   have hu : ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => (halfCircle z.2 : ℂ)) (y, θ) := (continuous_halfCircle.comp continuous_snd).continuousAt
   have hu' : ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => star (halfCircle z.2 : ℂ)) (y, θ) := continuous_star.continuousAt.comp hu
   have ge : ∀ i j, ContinuousAt (fun z : (Fin 3 → ℝ) × ℝ => (k * g z.1) i j) (y, θ) := fun i j => hc (hkg i j).continuousAt

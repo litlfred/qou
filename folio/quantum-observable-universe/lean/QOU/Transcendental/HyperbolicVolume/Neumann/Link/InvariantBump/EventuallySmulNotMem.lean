@@ -1,7 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Discrete
 import QOU.Transcendental.HyperbolicVolume.Neumann.SmulCoordPt
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.InvariantBump.ContDiffAtSmul
+import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtSmul
 
 /-!
 # `eventually_smul_notMem`

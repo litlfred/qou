@@ -1,7 +1,7 @@
 import QOU.Core.SphereRotate
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleField
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivMulInv
-import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleFieldSwap.SphereCoeffConjInv
 
 /-!

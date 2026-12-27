@@ -24,7 +24,7 @@ theorem div_poleField {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) {k : SL2C} (h
       2 * ((1 - radialFactor ψ (quat (k * ((σ p)⁻¹ * β p)) 0) : ℝ) : ℂ) * density (fun q => (σ q)⁻¹ * β q) p := by
   have hv := hβ.inv_mul hσ
   have hw := hv.mul_left k
-  have hX := contDiffAt_quat hw.contDiffAt
+  have hX := hw.contDiffAt_quat
   have hwu : ∀ᶠ q in 𝓝 p, IsUnitary (k * ((σ q)⁻¹ * β q)) := hu.mono fun q hq => hk.mul hq
   have h1 : div (mixedField β fun q => (σ q)⁻¹ * β q) p = 2 * density σ p - 2 * density β p + 2 * density (fun q => (σ q)⁻¹ * β q) p := by
     have h2 := density_mul_inv hβ.contDiffAt hv.contDiffAt
@@ -42,7 +42,7 @@ theorem div_poleField {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) {k : SL2C} (h
     simp only [div, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     have a1 := ((contDiffAt_mixedField hβ.contDiffAt hv.contDiffAt i).differentiableAt le_rfl).hasFDerivAt
-    have a2 := ((contDiffAt_sphereField hψ hX i).differentiableAt le_rfl).hasFDerivAt
+    have a2 := ((IsLift.contDiffAt_sphereField hψ hw i).differentiableAt le_rfl).hasFDerivAt
     refine (congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℂ => T (Pi.single i 1)) (a1.add (a2.const_mul 4)).fderiv).trans ?_
     simp
   rw [h5, h1, h4]

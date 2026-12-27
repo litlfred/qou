@@ -30,7 +30,7 @@ noncomputable def smoothAction (Γ : Subgroup SL2C) : SmoothAction Γ halfOpens 
   mapsTo γ p hp := (mobiusSMul_mem_iff (γ : SL2C) p).2 hp
   one_act p _ := one_smul _ p
   mul_act γ δ p _ := mul_smul γ δ p
-  contDiffOn γ p hp := ((contDiffAt_poincareExt (γ : SL2C) p hp).congr_of_eventuallyEq (by
+  contDiffOn γ p hp := ((contDiffAt_poincareExt (γ : SL2C) p hp).1.congr_of_eventuallyEq (by
     filter_upwards [halfOpens.isOpen.mem_nhds hp] with q hq using mobiusSMul_of_mem hq)).contDiffWithinAt
 
 /-- **The divergence theorem on `ℍ³/Γ`.** Let the 2-form of the vector field `W` be invariant under `Γ`, with support in the translates of

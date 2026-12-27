@@ -70,12 +70,12 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       exact (h1.add h2).congr_fderiv (by ext; simp)
     have hdχ : ∀ y, HasFDerivAt (fun y => (χ ε y : ℂ)) (Complex.ofRealCLM.comp ((deriv cutoff (axisSq y / ε ^ 2) * (ε ^ 2)⁻¹) •
         ((2 * y 1) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) 1 + (2 * y 2) • ContinuousLinearMap.proj 2))) y := fun y => by
-      have h1 := (contDiff_cutoff.differentiable (by norm_num) (axisSq y / ε ^ 2)).hasDerivAt.comp_hasFDerivAt y
+      have h1 := (contDiff_cutoff.1.differentiable (by norm_num) (axisSq y / ε ^ 2)).hasDerivAt.comp_hasFDerivAt y
         (((hdq y).mul_const (ε ^ 2)⁻¹).congr_of_eventuallyEq (f₁ := fun y => axisSq y / ε ^ 2) (Eventually.of_forall fun q => div_eq_mul_inv _ _))
       refine (Complex.ofRealCLM.hasFDerivAt.comp y h1).congr_fderiv ?_
       ext; simp; ring
     have hχ : ContDiff ℝ 1 fun y => (χ ε y : ℂ) := Complex.ofRealCLM.contDiff.comp
-      ((contDiff_cutoff.of_le (by norm_num)).comp ((((contDiff_apply ℝ ℝ 1).pow 2).add ((contDiff_apply ℝ ℝ 2).pow 2)).div_const _))
+      ((contDiff_cutoff.1.of_le (by norm_num)).comp ((((contDiff_apply ℝ ℝ 1).pow 2).add ((contDiff_apply ℝ ℝ 2).pow 2)).div_const _))
     let W : (Fin 3 → ℝ) → Fin 3 → ℂ := fun y i => (χ ε y : ℂ) * V y i
     have hW : ∀ i, ContDiff ℝ 1 fun q => W q i := fun i => contDiff_iff_contDiffAt.2 fun y => by
       by_cases hy : axisSq y = 0
@@ -117,7 +117,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
     refine tendsto_integral_filter_of_dominated_convergence (fun y => ‖div V y‖) ?_ ?_ hVi.norm ?_
     · filter_upwards [hεp] with ε hε
       refine AEStronglyMeasurable.mul (Continuous.aestronglyMeasurable ?_) hVm
-      exact Complex.continuous_ofReal.comp (contDiff_cutoff.continuous.comp (continuous_axisSq.div_const _))
+      exact Complex.continuous_ofReal.comp (contDiff_cutoff.1.continuous.comp (continuous_axisSq.div_const _))
     · refine Eventually.of_forall fun ε => Eventually.of_forall fun y => ?_
       rw [norm_mul]
       exact mul_le_of_le_one_left (norm_nonneg _) (hχ1 ε y)

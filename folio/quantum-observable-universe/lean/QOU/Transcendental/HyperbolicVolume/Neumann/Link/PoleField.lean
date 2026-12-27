@@ -3,7 +3,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffMixedField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSphereField
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffQuat
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldComp
-import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldNeg
+import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
@@ -30,6 +30,6 @@ open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing QOU.Co
 theorem contDiffAt_poleField {ψ : ℝ → ℝ} (hψ : ContDiff ℝ 1 ψ) (k : SL2C) {s s' β σ : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ}
     (hβ : IsLift s p β) (hσ : IsLift s' p σ) (i : Fin 3) : ContDiffAt ℝ 1 (fun q => poleField ψ k β σ q i) p :=
   (contDiffAt_mixedField hβ.contDiffAt (hβ.inv_mul hσ).contDiffAt i).add
-    (contDiffAt_const.mul (contDiffAt_sphereField hψ (contDiffAt_quat ((hβ.inv_mul hσ).mul_left k).contDiffAt) i))
+    (contDiffAt_const.mul (IsLift.contDiffAt_sphereField hψ ((hβ.inv_mul hσ).mul_left k) i))
 
 end QOU.HyperbolicVolume.Neumann

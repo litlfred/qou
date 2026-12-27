@@ -3,15 +3,12 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.MixedField
 
 /-!
 # The logarithmic derivative of a constant
-
-Archimedean step: T3 logDeriv_const
 -/
 
 set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Filter Topology
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.SlTwoForm
 open QOU.Core.SlTwoEntries
 

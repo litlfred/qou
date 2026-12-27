@@ -4,7 +4,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
-import QOU.Transcendental.HyperbolicVolume.Neumann.CurveNull.ContDiffMulLeft
+import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 
 /-!
 # The curve of the base points of a path of frames
