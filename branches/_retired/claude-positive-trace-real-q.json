@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-positive-trace-real-q",
+  "branch": "claude/positive-trace-real-q",
+  "pr": 20538,
+  "prClosedAt": "2026-12-27T11:17:51Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:10:59Z",
+    "commit": "78e5c63d789849ea858ea16eadef1a4779d5d696",
+    "base": "ab9b127b8002d31a357c893564c8b4c361937a4e",
+    "builder": "agent"
+  }
+}
