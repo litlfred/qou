@@ -8,7 +8,7 @@ import Mathlib.Data.Set.Finite.Basic
 /-!
 # QOU.BringsSurface.ReyesCaroccaWeierstrass — Reyes-Carocca, Theorem 2 (transitive action on simple Weierstrass points)
 
--- Ref: [arxiv-2211.08164v2] S. Reyes-Carocca, *Infinitely many Riemann surfaces with a transitive
+-- Ref: [reyescarocca2022] S. Reyes-Carocca, *Infinitely many Riemann surfaces with a transitive
 -- action on the Weierstrass points*, §4, Theorem 2, pp. 6–7 (family `𝒦₃` and its exclusions: §2).
 
 **Scope.** For a compact Riemann surface `X` of genus `g > 2`: `Aut(X)` acts transitively on the
