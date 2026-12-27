@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:58:00Z
+updated_at: 2026-12-27T18:39:39Z
 parent: qou-1qhv
 ---
 
@@ -49,3 +49,7 @@ silverman1986, silverman1994, silverman2009, springer2009, polishchuk-positselsk
 
 ## 2026-12-27 batch 8 (PR #20804 @ 21e3dcf139)
 rouquier2008, raynaud1970, rothe2012, ring-schuck1980, peskin-schroeder1995, serre-tate1968. Dangling 379 -> 373.
+
+## 2026-12-27 batch 9 (thread fourth sibling, PR #20804, 25a8813fb6)
+Added steinitz1910, sikivie1980, schaffner1994, rsz2013, ram2003 (volume left out: Lean says 260, arXiv says 230), stanford1999, serre1980, sga7-ix. Dangling 373 -> 365.
+Still unverified in s-p: sumino2009, sobiczewski-litvinov2014, schwinger1980, scheerbaum1976, riska1989, rayleigh1879, sagawa2007, seifert1950, sachs1947, suzuki1990, schutzenberger1953, riley2021-nicer, the rocamaza2013 PRC 87 site.
