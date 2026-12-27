@@ -1,14 +1,13 @@
 ---
 # qou-q04o
-$schema: bean/1.0.0
 title: Prove conj Borel-variable = loop proper-time (R2-core primary)
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T11:53:43Z
-updated_at: 2026-12-22T09:47:09Z
+updated_at: 2026-12-27T09:16:17Z
 parent: b9cj
 ---
 
@@ -35,3 +34,8 @@ Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/proje
 
 ## 2026-12-22 — re-homed (owner card R3)
 Moved from qou-frzo to b9cj beside qou-5el3 (R2-core opt 1): its object is the alpha_EM loop measure, not resurgence.
+
+
+
+## 2026-12-27 09:17Z claimed
+Claimed by 'Derive shell closures and magic numbers'; starting from main, since PR 8233 was closed unmerged.
