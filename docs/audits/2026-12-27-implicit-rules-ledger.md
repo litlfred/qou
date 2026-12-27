@@ -17,9 +17,9 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Ruled | litlfred chose it; it is an assumption, not a result | 8 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
-| Reading | an interpretation; nothing is proved from it | 3 |
-| Open | used without a derivation and without a ruling | 20 |
-| Total | | 37 |
+| Reading | an interpretation; nothing is proved from it | 4 |
+| Open | used without a derivation and without a ruling | 23 |
+| Total | | 41 |
 
 ## Mass laws
 
@@ -44,39 +44,43 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 12 | Each nucleon has its own aether factor | two-nucleon counts | Open | One factor would force label = isospin. Excluded only if distant nucleons can be prepared independently. | qou-imr6 | Pauli ladder |
 | 13 | Two nucleons in one level change sign when exchanged | two-nucleon counts | Open | Follows from the strands at q = 1. For other q the strand exchange gives −q² and −q⁻². | qou-imr6 | Pauli ladder |
 | 14 | Length over which a bond acts | N47 | Named choice | Counted in the register already. | qou-djv9 | N table |
-| 15 | Exponential fall-off of a bond with distance | F37; `CrossingStrandBondRangeHypothesis`; `conj:folded-yukawa-shell-term` | Open | Kept as a named Lean hypothesis (ruling of 2026-12-04); results using it are Conditional. | qou-imr5 | none |
-| 16 | The bond is its own energy, with strength c > 0 | first-principles derivation only | Ruled | Adopted 2026-12-27 02:53Z. The value of c is free. One spinor strand per nucleon gives zero force; the crossing clock gives neither the sign nor the size. | qou-imr5 | first principles |
-| 17 | Isospin 0 lies lowest | first-principles derivation only | Derived | Given c > 0. The main term also rises with the isospin label for every real q > 0, q ≠ 1 (`value_step`). That isospin 0 comes with label 1 needs the exchange sign above. | qou-imr5 | this note |
+| 15 | Exponential fall-off of a bond with distance | F37; `CrossingStrandBondRangeHypothesis`; `conj:folded-yukawa-shell-term` | Open | Kept as a named Lean hypothesis (ruling of 2026-12-04); results using it are Conditional. Unequal weights conflict with word independence for every q ≠ 1, because the squares of the crossings already force the energy to be central (first-principles thread, Lean compiled there, not on main). | qou-imr5 | none |
+| 16 | The bond is its own energy, with strength c > 0 | first-principles derivation only | Ruled | Adopted 2026-12-27 02:53Z. The value of c is free. The ratios between nuclei hold at q = 1 only; see the row on fall-off. One spinor strand per nucleon gives zero force; the crossing clock gives neither the sign nor the size. | qou-imr5 | first principles |
+| 17 | Isospin 0 lies lowest | first-principles derivation only | Derived | Given c > 0. The main term rises with the isospin label for every real q > 0, q ≠ 1 (`value_step`), but that helps only if one spinor strand circles both nucleons; with one each it has no pair term. That isospin 0 comes with label 1 needs the exchange sign above. | qou-imr5 | this note |
 | 18 | The pair term of strands 1 and 3 is the positive lift σ₁σ₂σ₁ (this replaces the choice of a side past strand 2) | splitting the interaction into two- and three-strand terms, issue #20421 | Open | The total needs no side, and is proved unique up to scale. A bond carried past strand 2 by conjugation needs both sides equally and a different weight. See "The side of a loop" below. | qou-imr1 | this note, n-body |
 | 19 | Time is counted by crossings (crossing clock) | first-principles derivation only | Ruled | Adopted 2026-12-26 23:22Z for that derivation. | qou-imr7 | first principles |
 | 20 | The energy of n bodies is the logarithm of the trace | mass tower, N18 | Ruled | Adopted 2026-12-26 21:40Z. No postulate forces the logarithm. | qou-nyo9 | n-body |
 | 21 | The fifth N64 coordinate is time, and a whole nucleon moves in it | first-principles derivation only | Ruled | Adopted 2026-12-27 03:02Z. N64 as written calls no coordinate time. | qou-imr7 | first principles |
-| 22 | The photon field exists as a field on the lattice | first-principles derivation only | Ruled | Adopted 2026-12-26 21:38Z. | qou-imr8 | first principles |
+| 22 | The photon field exists as a field on the lattice | first-principles derivation only | Ruled | Adopted 2026-12-26 21:38Z. In that derivation the crossing clock has since taken its place; other threads still use the field. | qou-imr8 | first principles |
 | 23 | The photon field couples linearly | first-principles derivation only | Open | No postulate gives the coupling. | qou-imr8 | Coulomb and α |
 | 24 | Nucleon sites sit on the field's lattice with d = 2a | first-principles derivation only | Reading | Doubted in the derivation itself. | qou-imr8 | first principles |
+| 25 | A strand keeps its current when it crosses another | first-principles derivation only | Open | "Two nucleons share one space" rests on it. | qou-imr6 | first principles |
+| 26 | Each nucleon has its own spinor strand | first-principles derivation only | Open | Argued by hand from separate places; not ruled. | qou-imr6 | first principles |
+| 27 | All nine strand pairs of two nucleons are at the distance of the nucleons, and the bond is counted strand by strand | first-principles derivation only | Reading | A reading of the ruling of 2026-12-04 on the bond range. | qou-imr5 | first principles |
+| 28 | The bond has the same strength inside a nucleon | first-principles derivation only | Open | Needed only if the energy is averaged over words. | qou-imr5 | first principles |
 
 ## Fine-structure constant
 
 | # | Rule | Where it sits | Status | What is known | Bean | Thread |
 |---|---|---|---|---|---|---|
-| 25 | The carriers are the torus knots of genus 4 | F36; `prop:force-carrier-bring-uniqueness` | Open | The classification is proved; that carriers must saturate the genus is not. | qou-imr4 | Coulomb and α |
-| 26 | The dimension a carrier contributes is its crossing number (9 and 10), and the factors multiply | F36; `prop:em-coupling-projection` | Open | One strand per cycle gives 8 strands to both knots and 1/[9]² (PR #20436). The Haar integral on the knots' own strands gives [3][4]. | qou-imr4 | Coulomb and α |
-| 27 | Zero mode 2/(3π), Habiro factor and prefactor q in 1/α | `conj:em-coupling-bring-zero-mode`, `conj:alpha-em-two-loop-bloch-schwinger`, F7 | Open | The blocks say themselves that these are chosen. | qou-rfj2 | 1/α two-loop |
-| 28 | Size of the Coulomb coefficient | ruling of 2026-11-22 | Ruled | Taken as given; no route derives it. | qou-okca | Coulomb and α |
+| 29 | The carriers are the torus knots of genus 4 | F36; `prop:force-carrier-bring-uniqueness` | Open | The classification is proved; that carriers must saturate the genus is not. | qou-imr4 | Coulomb and α |
+| 30 | The dimension a carrier contributes is its crossing number (9 and 10), and the factors multiply | F36; `prop:em-coupling-projection` | Open | One strand per cycle gives 8 strands to both knots and 1/[9]² (PR #20436). The Haar integral on the knots' own strands gives [3][4]. | qou-imr4 | Coulomb and α |
+| 31 | Zero mode 2/(3π), Habiro factor and prefactor q in 1/α | `conj:em-coupling-bring-zero-mode`, `conj:alpha-em-two-loop-bloch-schwinger`, F7 | Open | The blocks say themselves that these are chosen. | qou-rfj2 | 1/α two-loop |
+| 32 | Size of the Coulomb coefficient | ruling of 2026-11-22 | Ruled | Taken as given; no route derives it. | qou-okca | Coulomb and α |
 
 ## Geometry
 
 | # | Rule | Where it sits | Status | What is known | Bean | Thread |
 |---|---|---|---|---|---|---|
-| 29 | Which Bring coordinate is singled out | N64's split, basepoint (1,1,1,1,−4), generation rays, proton match | Ruled | One coordinate for all four, 2026-12-27 04:22Z (PR #20440). S₅-invariant data cannot pick one. | qou-geoj | Bring epic |
-| 30 | Which ruling of the quadric is the degree-3 map | Bring pages | Open | Odd permutations swap the two. | qou-geon | Bring epic |
-| 31 | Which icosahedral axis and orientation carries the arctan chart and the surviving ℤ₅ | Bring pages | Open | Not derived. | qou-geon | Bring epic |
-| 32 | Chirality unit on the cone, and simplex or dual-simplex basepoint | audit 2026-12-04-bring-su2-weyl-deformation-duality | Open | S₅ does not fix this bit (Addenda 3 and 4). | qou-geon | Bring epic |
-| 33 | Full S₅ instead of A₅, and least genus, in the χ = −6 chain | Bring pages | Open | Not derived. | qou-geon | Bring epic |
-| 34 | Which real place of ℚ(√5) is the sphere and which the surface | Bring pages | Open | √5 ↦ −√5 swaps them. | qou-geon | Bring epic |
-| 35 | SU(2)/U(1) is the sphere of directions in space | reading, not in the paper | Reading | No derivation. | qou-geok | Bring epic |
-| 36 | Which Podleś sphere belongs to Bring's surface | `PodlesStrongGrading`; probe `bring_podles_parameter` | Open | The Lean uses the standard sphere; the probe finds the equatorial one. | qou-geoe | Bring epic |
-| 37 | The full twist is the Reeb holonomy | Reeb pages | Reading | A modelling statement. | qou-geom | Bring epic |
+| 33 | Which Bring coordinate is singled out | N64's split, basepoint (1,1,1,1,−4), generation rays, proton match | Ruled | One coordinate for all four, 2026-12-27 04:22Z (PR #20440). S₅-invariant data cannot pick one. | qou-geoj | Bring epic |
+| 34 | Which ruling of the quadric is the degree-3 map | Bring pages | Open | Odd permutations swap the two. | qou-geon | Bring epic |
+| 35 | Which icosahedral axis and orientation carries the arctan chart and the surviving ℤ₅ | Bring pages | Open | Not derived. | qou-geon | Bring epic |
+| 36 | Chirality unit on the cone, and simplex or dual-simplex basepoint | audit 2026-12-04-bring-su2-weyl-deformation-duality | Open | S₅ does not fix this bit (Addenda 3 and 4). | qou-geon | Bring epic |
+| 37 | Full S₅ instead of A₅, and least genus, in the χ = −6 chain | Bring pages | Open | Not derived. | qou-geon | Bring epic |
+| 38 | Which real place of ℚ(√5) is the sphere and which the surface | Bring pages | Open | √5 ↦ −√5 swaps them. | qou-geon | Bring epic |
+| 39 | SU(2)/U(1) is the sphere of directions in space | reading, not in the paper | Reading | No derivation. | qou-geok | Bring epic |
+| 40 | Which Podleś sphere belongs to Bring's surface | `PodlesStrongGrading`; probe `bring_podles_parameter` | Open | The Lean uses the standard sphere; the probe finds the equatorial one. | qou-geoe | Bring epic |
+| 41 | The full twist is the Reeb holonomy | Reeb pages | Reading | A modelling statement. | qou-geom | Bring epic |
 
 ## Routes to the 12 that failed (2026-12-27)
 
