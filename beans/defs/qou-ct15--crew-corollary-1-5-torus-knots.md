@@ -29,3 +29,4 @@ Plan, for every T(s,t) with 1 < s < t coprime (the source has T(2,2u+1) and T(3,
 - [ ] The cited-result audit lists the claim as proved.
 - 2026-12-27. Corollary 1.5 proved in Lean for all coprime 1 < s < t (`costin_garoufalidis_torus_knot`), standard axioms; the hypothesis is proved for the trefoil. 16 ratchets clean, preflight pass, KG pass. Owner card posted; patch saved in the project files (cited-results/crew-1-5/patch).
 - 2026-12-27. Rebased on main 52879153e9 (branch head 1963758008, not pushed); 151 modules recompiled, 0 failures; KG pass. Next candidate for this lane: arxiv-2509.02354v2#theorem:4.5 and #theorem:4.7 (factorisation of the holonomy braiding at a root of unity).
+- 2026-12-27. Owner card tapped "Open it, merge when checks pass" (DR-3388). Pull request #20757, head 15c8189efa, handed to the merge steward.
