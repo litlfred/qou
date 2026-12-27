@@ -43,6 +43,5 @@
   ],
   "leanRef": "qou:QOU.QuantumObservableUniverse",
   "text": "quantum-observable-universe.md",
-  "leanSource": "quantum-observable-universe.lean",
   "provenance": "authored"
 }
