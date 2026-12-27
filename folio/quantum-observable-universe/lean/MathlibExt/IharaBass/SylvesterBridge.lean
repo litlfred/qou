@@ -2,6 +2,7 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-!
 # The Weinstein–Aronszajn identity for linear maps between coordinate spaces
@@ -12,6 +13,11 @@ For `X : Rᵏ → Rⁱ` and `Y : Rⁱ → Rᵏ` and a scalar `c`,
 This is the only place where the Ihara–Bass development touches coordinates: Mathlib proves
 the identity for matrices (`charpoly_mul_comm'`), and the linear-map form is read off through
 `LinearMap.toMatrix'`. Every statement that uses it is about `Module.End`.
+
+The file also holds the other coordinate facts the development needs: `det(c • 1) = cⁿ`, the
+determinant of the edge-swap block map, the trace as a diagonal sum, that the determinant
+commutes with a change of ring (`det_intertwines`), and that the coefficient of `Y` in
+`det(1 + Y g)` is `tr g`.
 -/
 
 namespace IharaBass
@@ -65,11 +71,48 @@ theorem det_one_add_smul_funLeft_swap {O E : Type*} [Fintype O] [DecidableEq O] 
 /-- The trace of an endomorphism of `R^ι` is the sum of its diagonal entries. -/
 theorem trace_eq_sum_diag (f : Module.End R (ι → R)) :
     LinearMap.trace R (ι → R) f = ∑ i, f (Pi.single i 1) i := by
-  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι), LinearMap.toMatrix_eq_toMatrix',
-    Matrix.trace]
-  simp only [Matrix.diag_apply, LinearMap.toMatrix'_apply]
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι), LinearMap.toMatrix_eq_toMatrix']
+  show ∑ i, LinearMap.toMatrix' f i i = _
+  simp only [LinearMap.toMatrix'_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [show (Pi.single i (1 : R) : ι → R) = fun j' => if j' = i then 1 else 0 from
     funext fun j => Pi.single_apply i 1 j]
+
+section ChangeOfRing
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- `f' : End S' (ι → S')` is the image of `f : End S (ι → S)` under the ring map `φ`. -/
+def Intertwines {S S' : Type*} [CommRing S] [CommRing S'] (φ : S →+* S')
+    (f : Module.End S (ι → S)) (f' : Module.End S' (ι → S')) : Prop :=
+  ∀ x : ι → S, f' (φ ∘ x) = φ ∘ f x
+
+theorem toMatrix'_eq_map_of_intertwines {S S' : Type*} [CommRing S] [CommRing S']
+    {φ : S →+* S'} {f : Module.End S (ι → S)} {f' : Module.End S' (ι → S')}
+    (h : Intertwines φ f f') : LinearMap.toMatrix' f' = (LinearMap.toMatrix' f).map φ := by
+  ext i j
+  have hs : (φ ∘ fun j' => if j' = j then (1 : S) else 0) = fun j' => if j' = j then 1 else 0 := by
+    funext k; by_cases hk : k = j <;> simp [hk]
+  show _ = φ _
+  rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply, ← hs, h]
+  rfl
+
+/-- The determinant commutes with a change of ring. -/
+theorem det_intertwines {S S' : Type*} [CommRing S] [CommRing S'] {φ : S →+* S'}
+    {f : Module.End S (ι → S)} {f' : Module.End S' (ι → S')} (h : Intertwines φ f f') :
+    LinearMap.det f' = φ (LinearMap.det f) := by
+  rw [← LinearMap.det_toMatrix', ← LinearMap.det_toMatrix', toMatrix'_eq_map_of_intertwines h,
+    RingHom.map_det]
+  rfl
+
+/-- The coefficient of `Y` in `det(1 + Y g)` is `tr g`. -/
+theorem coeff_det_one_add_X_smul_one_of_intertwines {S : Type*} [CommRing S]
+    {g : Module.End S (ι → S)} {g' : Module.End S[X] (ι → S[X])} (h : Intertwines C g g') :
+    (LinearMap.det (1 + (X : S[X]) • g')).coeff 1 = LinearMap.trace S (ι → S) g := by
+  rw [← LinearMap.det_toMatrix', map_add, map_smul, Module.End.one_eq_id, LinearMap.toMatrix'_id,
+    toMatrix'_eq_map_of_intertwines h, Matrix.coeff_det_one_add_X_smul_one,
+    LinearMap.trace_eq_matrix_trace S (Pi.basisFun S ι), LinearMap.toMatrix_eq_toMatrix']
+
+end ChangeOfRing
 
 end IharaBass
