@@ -412,11 +412,11 @@ their three points of contact are Weierstrass points; all planes
 their points of contact is a Weierstrass point. These are orbits of `S₅` with 20, 20, 20 and 60
 elements, which are disjoint, so there are 120 planes.
 
-Cited result: s40879-023-00706-0#proposition:5.6 (part; missing: that there are no other
-tritangent planes)
+Cited result: s40879-023-00706-0#proposition:5.6 (part; the rest, that there are no other
+tritangent planes, is `BringTritangentPlanes.tritangents_eq` in `QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean`)
 
-Cited result: s40879-023-00706-0#corollary:5.7 (part; missing: that the odd theta
-characteristics correspond to these planes) -/
+Cited result: s40879-023-00706-0#corollary:5.7 (part; the rest, that the odd theta
+characteristics correspond to these planes, is `RiemannRoch.IsBring.tritangent_theta` in the same file) -/
 theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     (∀ l ∈ ({planeOne β γ, planeOne γ α, planeOne α β} : Set (Fin 5 → K)), ∀ τ : Perm (Fin 5),
       ∃ w, IsTritangent (fun k => l (τ k)) w ∧ ∀ i, IsHyperflex (w i)) ∧
