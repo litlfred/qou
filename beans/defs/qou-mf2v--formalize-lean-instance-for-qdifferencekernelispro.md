@@ -2,7 +2,7 @@
 # qou-mf2v
 $schema: bean/1.0.0
 title: Formalize Lean instance for QDifferenceKernelIsProlongationSymbol (Unconditional Closure)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -46,3 +46,6 @@ The class cannot get a contentful instance. The binding terms (normalised, unnor
 
 ## 2026-12-27 14:36Z
 Owner tapped "Replace it, merge when checks pass" 13:53Z. PR litlfred/qou#20769, head cb09da4322b, handed to the merge manager. Follow-up if wanted: own blocks for the proved side remarks of the retired conjecture.
+
+## 2026-12-27: #20769 merged; follow-on
+With finite-rank periods and a polynomial kernel in G(qx) = R(x) G(x), at most one body order is non-zero (Lean QCalculus/PolynomialKernelMonomial.lean, periods_monomial). So conj:binding-manybody-eq-jet-filtration cannot keep its q-difference clause next to its anchors at n = 2 and n = 4. Branch claude/binding-periods-qdifference; owner card pending.
