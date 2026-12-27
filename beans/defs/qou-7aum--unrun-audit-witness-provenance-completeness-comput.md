@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-27T22:47:44Z
+updated_at: 2026-12-27T23:18:31Z
 parent: qou-trd0
 ---
 
@@ -185,3 +185,9 @@ Not tried: no producer on disk for 4he-binding-full-pipeline, codata-2022-valida
 
 ### 2026-12-27 22:50Z — claimed slice (thread "Drain public release and backlog epics", PR #20804)
 By agreement with the epic owner thread: 4he-binding-full-pipeline, dense-permutahedron-sweep, the chi-*-h3/h6/h9 caches, alpha-cluster-recursion. Producer fixes only; witnesses never hand-edited.
+
+### 2026-12-27 23:20Z — slice results (thread "Drain public release and backlog epics", PR #20804 5576aebbb3, f179763fd0)
+- Stamped with unchanged payload: chi-proton-h3, chi-neutron-h3, chi-deuteron-h6 (per_irrep_pole_atom.py cache writer now stamps; chi strings identical after a from-scratch rebuild), alpha/alpha-cluster-recursion (deprecated producer crashed on mpf format and wrote beside itself; fixed), dense-permutahedron-sweep (Rust bench prints scriptFile+commitSha; exact fields equal, timings re-measured).
+- 4he-binding-full-pipeline: to provenance-acknowledged-floor.json, per docs/audits/2026-08-30-tier-a-producers-status.md.
+- Baseline 49 -> 40 on my branch (6 mine + 3 already drained on main). Expect a merge conflict with PR #20787 on provenance-missing-baseline.json: take the union of removals.
+- chi-helium-3-h9 / chi-tritium-h9: rebuilding from scratch, about 12 min per partition now (recorded 353 s total), so hours.
