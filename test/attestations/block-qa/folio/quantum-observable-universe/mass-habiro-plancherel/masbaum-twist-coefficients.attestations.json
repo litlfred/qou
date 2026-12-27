@@ -40,6 +40,54 @@
         "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
         "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QCalculus.MasbaumTwist.masbaum_theorem_3_2) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
         "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "e28f421408a6",
+          "ts": "79a5a2f1843a",
+          "lean": "ce805a518bcd",
+          "lean_statement": "087dc8affa2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "12cf1e0c67e36f50e2c7000d9bb2f3d058b9034d",
+        "evidence": "Parts 1 and 2: masbaum_theorem_3_2, unchanged. Part 3: meridian_mul_jw and twist_mul_jw, with cap_hopfK for the closed loop, curl for -A^3 and twist_val for the full twist. Part 4: omega_mul_jw for every N >= m. Part 5: omega_unique with d 0 = 1. In the Lean n + 1 is the number of strands; same commutative ring and the same hypothesis that every {n} is a unit."
+      },
+      {
+        "field_hash": {
+          "md": "b3d5f5ff1021",
+          "ts": "bd4412df02bb",
+          "lean": "ce805a518bcd",
+          "lean_statement": "087dc8affa2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "702eff44506515e510c016d0083cb8ec1e1e9602",
+        "evidence": "Parts 1 and 2: masbaum_theorem_3_2. Part 3: meridian_mul_jw and twist_mul_jw, with cap_hopfK for the closed loop (defined by the recursion, as on the page), curl and twist_val. Part 4: omega_mul_jw. Part 5: omega_unique. The paragraph after part 5 now states Masbaum's definition of omega and of its powers; it is commentary on the proved parts."
+      },
+      {
+        "field_hash": {
+          "md": "b3d5f5ff1021",
+          "ts": "bd4412df02bb",
+          "lean": "ce805a518bcd",
+          "lean_statement": "087dc8affa2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8184c7d9cccfaad0e7b44a3eef68cd0ba0ac12cf",
+        "evidence": "Main merged in; statement, proof and Lean reread, unchanged by the merge."
       }
     ]
   }

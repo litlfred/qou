@@ -3276,6 +3276,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
   { id: "leibniz-clarke1717" },
   { id: "temperley-lieb1971" },
+  { id: "bhmv1992" },
   { id: "bhmv1995" },
   { id: "gelfand-naimark1943" },
   { id: "segal1947" },
@@ -3350,6 +3351,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
   { id: "mesland-rennie2024" },
+  { id: "majid2017-hodge-braided-fourier" },
+  { id: "zampini2012-hodge-quantum-spheres" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
