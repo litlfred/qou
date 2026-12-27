@@ -16,6 +16,8 @@ parent: qou-imr0
 
 2026-12-27, first-principles thread: also not derived are that a strand keeps its current at a crossing, and that each nucleon has its own spinor strand.
 
+2026-12-27 10:52Z, first-principles thread (chain.md 5ag): **new open statement, not derived and not ruled:** for nucleons in one place, the full twist of the whole word, acting on isospin and on the second label together, is 1; that is, turning the nucleus once does the same as turning each nucleon once. If the second label twists the same way and q has infinite order, it gives (T, S) = (1/2, 1/2), (1, 0) and (0, 1), (1/2, 1/2), (0, 0) for one to four nucleons and none beyond (`TrivialTwist.lean`, that thread, not on main). It always holds at q = 1. It is weaker than the pair-by-pair exchange sign and does not depend on the word. Open: why it should hold, why the second label braids and that it is spin, and nucleons in different places.
+
 ## Done when
 
 Both statements are derived for real q, or ruled named choices.
