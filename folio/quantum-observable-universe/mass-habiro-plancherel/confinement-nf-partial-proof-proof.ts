@@ -4,6 +4,7 @@ export default proof({
   label: "prf:confinement-nf-partial-proof",
   title: "Proof of the LP-duality steps toward confinement → NF-structure forcing",
   uses: [
+    "prop:ordered-ring-farkas",
     "thm:lp-duality-ordered-ring",
     "prop:confinement-nf-partial-proof",
     "def:lp-duality-hypothesis-class",
