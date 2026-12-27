@@ -1704,6 +1704,7 @@ import MathlibExt.ThreeSymmetricRightEnd
 import MathlibExt.ThreeSymmetricIsotropy
 import MathlibExt.ThreeSymmetricSubalgebra
 import MathlibExt.ThreeSymmetricSu3
+import MathlibExt.ThreeSymmetricSu3List
 import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.ThreeTermForm
 import MathlibExt.TiltingSl2.Summand

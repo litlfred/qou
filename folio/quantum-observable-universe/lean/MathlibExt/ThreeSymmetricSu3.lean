@@ -271,26 +271,23 @@ theorem isRealForm_su3 (h3 : (3 : K) ≠ 0) : IsRealForm (R := R) tr (su3 R K hR
     have h5 : 2 * j * s i = 0 := by linear_combination h4 + j * h1
     exact (mul_eq_zero.1 h5).resolve_left (mul_ne_zero h2 hj0)
 
-include hinj hfix hstar h2 in
-/-- A Lie subalgebra of `𝔰𝔲(3)` of rank less than eight has rank at most four. Over a field these
-are the proper subalgebras. The hypothesis `hpos` says that the sum of the nine norms `a* a` is
-anisotropic, as for `ℂ` over `ℝ`. -/
-theorem finrank_subalgebra_su3_le (h3 : (3 : K) ≠ 0)
-    (hpos : ∀ a : Fin 3 → Fin 3 → K, ∑ i, ∑ k, star (a i k) * a i k = 0 → a = 0)
-    (H : LieSubalgebra R (su3 R K hR)) (hH : finrank R H < 8) : finrank R H ≤ 4 := by
-  have : IsDomain R := hinj.isDomain (algebraMap R K)
-  have : NoZeroSMulDivisors R (su3 R K hR) := ⟨fun {c x} h => by
+include hinj in
+theorem noZeroSMulDivisors_su3 : NoZeroSMulDivisors R (su3 R K hR) := ⟨fun {c x} h => by
     refine or_iff_not_imp_left.2 fun hc => Subtype.ext (entry_ext fun i k => ?_)
     have h1 : c • x.1 = 0 := congrArg Subtype.val h
     have h4 := congrArg (entry i k) h1
     rw [← algebraMap_smul K c, map_smul, map_zero, smul_eq_mul] at h4
     exact ((mul_eq_zero.1 h4).resolve_left fun h0 => hc (hinj (by rw [h0, map_zero]))).trans
       (map_zero _).symm⟩
-  have h8 := finrank_su3 hR hinj hfix hstar h2
-  have hL := isRealForm_su3 hR hfix hstar h2 h3
-  have hV : finrank K (Fin 3 → K) = 3 := by simp
-  have h2R : (2 : R) ≠ 0 := fun h => h2 (by
-    rw [← map_ofNat (algebraMap R K), h, map_zero])
+
+omit [IsDomain K] in
+include hinj hfix in
+/-- The form `-tr (x y)` on `𝔰𝔲(3)` is symmetric and invariant, and it has its values in `R`. If the
+sum of the nine norms `a* a` is anisotropic, then so is the form. -/
+theorem exists_form_su3
+    (hpos : ∀ a : Fin 3 → Fin 3 → K, ∑ i, ∑ k, star (a i k) * a i k = 0 → a = 0) :
+    ∃ B : LinearMap.BilinForm R (su3 R K hR), (∀ x y, B x y = B y x) ∧
+      (∀ x y z : su3 R K hR, B ⁅x, y⁆ z = -B y ⁅x, z⁆) ∧ ∀ x, B x x = 0 → x = 0 := by
   have htr : ∀ x y : su3 R K hR, tr (x.1 * y.1) =
       -∑ i, ∑ k, star (entry k i x.1) * entry k i y.1 := fun x y => by
     rw [tr_apply, ← Finset.sum_neg_distrib]
@@ -328,17 +325,7 @@ theorem finrank_subalgebra_su3_le (h3 : (3 : K) ≠ 0)
       change -tr (x.1 * (c • y.1)) = _
       rw [mul_smul_comm, ← algebraMap_smul K c, map_smul, smul_eq_mul, mul_neg]))
   have hB : ∀ x y, algebraMap R K (B x y) = -tr (x.1 * y.1) := hb
-  have hcomm : ∀ x y : su3 R K hR, ⁅x, y⁆ = 0 → x.1 * y.1 = y.1 * x.1 := fun x y h =>
-    sub_eq_zero.1 (congrArg Subtype.val h)
-  have hmap : ∀ W : Submodule R (su3 R K hR),
-      finrank R (W.map (su3 R K hR).toSubmodule.subtype) = finrank R W := fun W =>
-    Submodule.finrank_map_subtype_eq _ W
-  have hle : ∀ W : Submodule R (su3 R K hR),
-      W.map (su3 R K hR).toSubmodule.subtype ≤ (su3 R K hR).toSubmodule := fun W => by
-    rintro _ ⟨x, _, rfl⟩
-    exact x.2
-  refine finrank_subalgebra_le (B := B) h2R (fun x y => hinj ?_) (fun x y z => hinj ?_)
-    (fun x hx => ?_) h8 (fun z hz => ?_) (fun W hW => ?_) H hH
+  refine ⟨B, fun x y => hinj ?_, fun x y z => hinj ?_, fun x hx => ?_⟩
   · rw [hB, hB, tr_mul_comm]
   · rw [map_neg, hB, hB]
     change -tr ((x.1 * y.1 - y.1 * x.1) * z.1) = - -tr (y.1 * (x.1 * z.1 - z.1 * x.1))
@@ -349,13 +336,55 @@ theorem finrank_subalgebra_su3_le (h3 : (3 : K) ≠ 0)
     rw [hx, map_zero, htr, neg_neg, Finset.sum_comm] at h1
     have h4 := hpos (fun i k => entry i k x.1) h1.symm
     exact Subtype.ext (entry_ext fun i k => (congrFun (congrFun h4 i) k).trans (map_zero _).symm)
-  · rw [← hmap]
-    refine hL.finrank_centralizer_le_four hV z.2 (fun h => hz (Subtype.ext h)) (hle _) ?_
-    rintro _ ⟨x, hx, rfl⟩
-    exact hcomm x z (hx z (Submodule.mem_span_singleton_self z))
-  · rw [← hmap]
-    refine hL.finrank_centralizer_le_one hV h2 (hle W) (by rwa [hmap]) (hle _) ?_
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨w, hw, rfl⟩
-    exact hcomm x w (hx w hw)
+
+include hfix hstar h2 in
+/-- What commutes with a submodule of `𝔰𝔲(3)` of rank at least three has rank at most one. -/
+theorem finrank_centralizer_su3_le_one (h3 : (3 : K) ≠ 0) (W : Submodule R (su3 R K hR))
+    (hW : 3 ≤ finrank R W) : finrank R (centralizerOf W) ≤ 1 := by
+  have hL := isRealForm_su3 hR hfix hstar h2 h3
+  have hV : finrank K (Fin 3 → K) = 3 := by simp
+  have hcomm : ∀ x y : su3 R K hR, ⁅x, y⁆ = 0 → x.1 * y.1 = y.1 * x.1 := fun x y h =>
+    sub_eq_zero.1 (congrArg Subtype.val h)
+  have hmap : ∀ W : Submodule R (su3 R K hR),
+      finrank R (W.map (su3 R K hR).toSubmodule.subtype) = finrank R W := fun W =>
+    Submodule.finrank_map_subtype_eq _ W
+  have hle : ∀ W : Submodule R (su3 R K hR),
+      W.map (su3 R K hR).toSubmodule.subtype ≤ (su3 R K hR).toSubmodule := fun W => by
+    rintro _ ⟨x, _, rfl⟩
+    exact x.2
+  rw [← hmap]
+  refine hL.finrank_centralizer_le_one hV h2 (hle W) (by rwa [hmap]) (hle _) ?_
+  rintro _ ⟨x, hx, rfl⟩ _ ⟨w, hw, rfl⟩
+  exact hcomm x w (hx w hw)
+
+include hinj hfix hstar h2 in
+/-- A Lie subalgebra of `𝔰𝔲(3)` of rank less than eight has rank at most four. Over a field these
+are the proper subalgebras. The hypothesis `hpos` says that the sum of the nine norms `a* a` is
+anisotropic, as for `ℂ` over `ℝ`. -/
+theorem finrank_subalgebra_su3_le (h3 : (3 : K) ≠ 0)
+    (hpos : ∀ a : Fin 3 → Fin 3 → K, ∑ i, ∑ k, star (a i k) * a i k = 0 → a = 0)
+    (H : LieSubalgebra R (su3 R K hR)) (hH : finrank R H < 8) : finrank R H ≤ 4 := by
+  have : IsDomain R := hinj.isDomain (algebraMap R K)
+  have := noZeroSMulDivisors_su3 hR hinj
+  have hL := isRealForm_su3 hR hfix hstar h2 h3
+  have hV : finrank K (Fin 3 → K) = 3 := by simp
+  have h2R : (2 : R) ≠ 0 := fun h => h2 (by
+    rw [← map_ofNat (algebraMap R K), h, map_zero])
+  obtain ⟨B, hsymm, hinv, han⟩ := exists_form_su3 hR hinj hfix hpos
+  have hcomm : ∀ x y : su3 R K hR, ⁅x, y⁆ = 0 → x.1 * y.1 = y.1 * x.1 := fun x y h =>
+    sub_eq_zero.1 (congrArg Subtype.val h)
+  have hmap : ∀ W : Submodule R (su3 R K hR),
+      finrank R (W.map (su3 R K hR).toSubmodule.subtype) = finrank R W := fun W =>
+    Submodule.finrank_map_subtype_eq _ W
+  have hle : ∀ W : Submodule R (su3 R K hR),
+      W.map (su3 R K hR).toSubmodule.subtype ≤ (su3 R K hR).toSubmodule := fun W => by
+    rintro _ ⟨x, _, rfl⟩
+    exact x.2
+  refine finrank_subalgebra_le (B := B) h2R hsymm hinv han (finrank_su3 hR hinj hfix hstar h2)
+    (fun z hz => ?_) (finrank_centralizer_su3_le_one hR hfix hstar h2 h3) H hH
+  rw [← hmap]
+  refine hL.finrank_centralizer_le_four hV z.2 (fun h => hz (Subtype.ext h)) (hle _) ?_
+  rintro _ ⟨x, hx, rfl⟩
+  exact hcomm x z (hx z (Submodule.mem_span_singleton_self z))
 
 end MathlibExt.ThreeSymmetric.Commutant
