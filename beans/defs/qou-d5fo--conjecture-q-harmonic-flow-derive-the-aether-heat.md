@@ -8,7 +8,7 @@ tags:
     - conjecture
     - tracking
 created_at: 2026-12-07T23:56:49Z
-updated_at: 2026-12-27T09:28:42Z
+updated_at: 2026-12-27T09:42:03Z
 parent: qou-qx5g
 ---
 
@@ -18,3 +18,10 @@ Tracks conj:q-harmonic-flow (folio/quantum-observable-universe/quantum-observabl
 
 ## 2026-12-27 09:30Z claimed
 Claimed by 'Derive shell closures and magic numbers'.
+
+
+
+## 2026-12-27 09:42Z settled in the negative
+With q in the coefficients read at the field itself, ∂ₜq = −Δ_q q is not the gradient flow of any action, for any pointwise metric on field values: one base bond and one fibre bond at a common point force (q−1)² to be constant. This holds for the form as written and for the divergence form, on finitely many points, with the drift term absent on those two bonds. No continuum limit was taken.
+What survives: with q held fixed in the coefficients it is a gradient flow exactly when the operator is symmetric, but then it is def:q-heat-equation. The base part q⁻²Δ alone is a gradient flow for the metric q² dq². Transport metrics are not excluded, but by hand they work for every convex energy, so they select nothing.
+Lean: QOU/Core/QHarmonicFlowAction. Note: docs/audits/2026-12-27-q-harmonic-flow-action.md. Commit 7218843871 (batch 2); bundle /mnt/project-files/q-harmonic-flow-2026-12-27/batch2.bundle. Retirement goes on the text-fix owner card; keep this bean open.
