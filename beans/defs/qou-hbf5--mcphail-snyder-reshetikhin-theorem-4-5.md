@@ -1,0 +1,20 @@
+---
+# qou-hbf5
+$schema: bean/1.0.0
+title: 'McPhail-Snyder and Reshetikhin, Theorem 4.5: the holonomy braiding factors into four quantum dilogarithms'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lean
+    - cited-result
+    - stabilization
+created_at: 2026-12-27T13:25:00Z
+updated_at: 2026-12-27T13:25:00Z
+parent: qou-sfms
+---
+
+Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). Claim `arxiv-2509.02354v2#theorem:4.5`.
+
+- 2026-12-27. Proved in Lean over any commutative ring in which N and 1 - omega^j are units (`MathlibExt/HolonomyBraiding`): the R-matrix intertwines the automorphism of the Weyl algebra and is unique up to a scalar; both factorisations; the negative matrix is the inverse. Erratum: three prefactors at a negative crossing have the wrong sign in the source.
+- Theorem 4.7 (holonomy Yang-Baxter equation) is not covered: its scalar rests on a determinant formula and on the complex Chern-Simons invariant of tangles, proved in arXiv papers of McPhail-Snyder. Up to a scalar it would follow from the uniqueness here.
