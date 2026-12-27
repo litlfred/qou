@@ -19,3 +19,5 @@ Done when: either (a) rank naturality is derived from how the aether category is
 Source: structural gap audit 2026-12-07 (thread "Audit QOU for remaining structural gaps"; doc https://claude.ai/artifact/P1Ajfn69jUYY4i5jsLomqk), read on main afc93dfbd. Owner 2026-12-07 21:02Z: "Make sure there's an agent dispatch to try to address these gaps and that they are in a milestone, one of the existing ones".
 
 Closed post-merge: landed on origin/main in PR #13313 (1741ba3f1d7).
+
+2026-12-27: option (a) holds now: rank two is derived for a free fibre of finite rank (thm:channel-ranks), and conj:fibre-rank-naturality is in the recycle bin (PR #20331).
