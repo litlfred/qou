@@ -49,6 +49,11 @@ Passes
     OK                     producer resolves and compiles
     NO_PRODUCER_FIELD      witness names no producer at all
     PRODUCER_NOT_FOUND     names one that is not in the tree
+    PRODUCER_RETIRED       names one that is not in the tree but sits in the
+                           fsh-guts store (the mounted `fsh-guts/` or the
+                           `cat/cat-harness/fsh-guts` branch): retired on
+                           purpose, with the witness kept. Reported, never
+                           blocking (qou-cdvx, 2026-12-27)
     SYNTAX_ERROR           names one that does not parse
 
 **Smoke** (`--smoke`; bounded, executes producers). Per witness, additionally:
@@ -201,6 +206,60 @@ def resolve(ref: str, wdir: Path | None = None) -> Path | None:
     return None
 
 
+_FSH_GUTS_REFS = ("origin/cat/cat-harness/fsh-guts", "cat/cat-harness/fsh-guts")
+_fsh_guts_listing: list[str] | None = None
+
+
+def _fsh_guts_paths() -> list[str]:
+    """Every file path in the fsh-guts store, mounted copy and branch.
+
+    The store is branch-mounted (qou.json `fsh-guts`), and the mount is skipped
+    when `fsh-guts/` already holds the few files main tracks there, so the
+    branch is read with `git ls-tree` as well. Empty when neither is reachable.
+    """
+    global _fsh_guts_listing
+    if _fsh_guts_listing is not None:
+        return _fsh_guts_listing
+    paths: set[str] = set()
+    mount = ROOT / "fsh-guts"
+    if mount.is_dir():
+        paths.update(str(p.relative_to(ROOT)) for p in mount.rglob("*")
+                     if p.is_file())
+    for ref in _FSH_GUTS_REFS:
+        try:
+            out = subprocess.run(
+                ["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", ref],
+                capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if out.returncode == 0:
+            paths.update(out.stdout.splitlines())
+            break
+    _fsh_guts_listing = sorted(paths)
+    return _fsh_guts_listing
+
+
+def retired_copy(ref: str) -> str | None:
+    """The fsh-guts path of a producer retired there, or None.
+
+    Matches on the referenced path when it has one, else on the file name;
+    an ambiguous bare name (several retired copies) is not claimed.
+    """
+    ref = ref.strip()
+    if " " in ref and ref.split()[0].endswith((".py", ".rs", ".lean")):
+        ref = ref.split()[0]
+    ref = ref.lstrip("./")
+    name = Path(ref).name
+    if not name.endswith((".py", ".rs", ".lean")):
+        return None
+    hits = [p for p in _fsh_guts_paths() if Path(p).name == name]
+    if "/" in ref:
+        exact = [p for p in hits if p.endswith("/" + ref)]
+        if exact:
+            hits = exact
+    return hits[0] if len(hits) == 1 else None
+
+
 def strip_ephemeral(obj):
     """Deep-copy with ephemeral keys removed, for the DIFFERS comparison."""
     if isinstance(obj, dict):
@@ -236,6 +295,9 @@ def static_verdict(wpath: Path) -> tuple[str, str, Path | None]:
         return "PRODUCER_FIELD_IS_PROSE", ref, None
     path = resolve(ref, wpath.parent)
     if path is None:
+        retired = retired_copy(ref)
+        if retired is not None:
+            return "PRODUCER_RETIRED", retired, None
         return "PRODUCER_NOT_FOUND", ref, None
     if path.suffix != ".py":
         # Rust and Lean producers are legitimate; this audit can locate them
@@ -348,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  witnesses examined : {len(rows)}")
     for k in ("OK", "NON_PYTHON_PRODUCER", "NO_PRODUCER_FIELD",
               "PRODUCER_FIELD_IS_PROSE", "PRODUCER_NOT_FOUND",
-              "SYNTAX_ERROR", "PARSE_ERROR"):
+              "PRODUCER_RETIRED", "SYNTAX_ERROR", "PARSE_ERROR"):
         if tally.get(k):
             print(f"    {k:<20s} {tally[k]:5d}")
 
@@ -363,6 +425,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"        {r['detail']}")
         if not args.list and len(hard) > 20:
             print(f"    ... and {len(hard) - 20} more (--list)")
+
+    retired_rows = [r for r in rows if r["static"] == "PRODUCER_RETIRED"]
+    if retired_rows:
+        print("\n  RETIRED — the producer is in fsh-guts, the witness is kept "
+              "(not blocking):")
+        for r in retired_rows:
+            print(f"    {r['witness']}")
+            print(f"        {r['detail']}")
 
     smoke_tally: dict[str, int] = {}
     crashed = []
