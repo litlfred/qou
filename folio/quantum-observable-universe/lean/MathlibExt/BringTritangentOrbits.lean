@@ -25,7 +25,7 @@ open Equiv Finset BringCyclicFixedPoints BringWeierstrassPoints
 variable {K : Type*} [Field K]
 
 /-- The plane `Σ lₖ xₖ = 0` in `{Σ xₖ = 0}`, as a set of vectors. -/
-def plane (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
+def plane {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
 
 /-- Two forms that give the same plane differ by a scalar and a multiple of `Σ xₖ`. -/
 theorem exists_of_plane_eq {l l' : Fin 5 → K} (hl : ¬ ∃ m, ∀ k, l k = m)
@@ -300,7 +300,7 @@ theorem planeOne_ne_planeTwo (τ τ' : Perm (Fin 5)) :
 
 omit h30 h in
 /-- The planes that `S₅` obtains from the plane of `l`. -/
-def orbit (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
+def orbit {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
   Set.range fun τ : Perm (Fin 5) => plane fun k => l (τ k)
 
 omit h30 h in
