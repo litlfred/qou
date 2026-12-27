@@ -18,7 +18,8 @@ zero, and only the centre of the group sees the surface.
   handles. This is Riemann's bilinear relation, obtained from
   `bring_yekutieli_nonabelian_stokes`.
 
-For a differential `ω` and its Hodge dual the pairing of periods is the area `∫ |ω|²`. That the
+When `b` is the Hodge dual of the complex conjugate of `a`, the pairing of periods is the area
+`∫ |a|²`. That the
 gauge couplings are read from it is a premise and is not used here. No measured value enters.
 -/
 
@@ -116,12 +117,15 @@ theorem stokes_area_on_bring :
     (∀ a b : Fin 60 → R,
       (∀ f, ((pentagonCycle f).map (signedVal a)).sum = 0) →
       (∀ f, ((pentagonCycle f).map (signedVal b)).sum = 0) →
+      (∀ f, faceHolonomy (fun e => edge (a e) (b e)) (pentagonCycle f)
+        = stokesE13 (faceHolonomy (fun e => edge (a e) (b e)) (pentagonCycle f)).w) ∧
       ∑ f : Fin 24, (faceHolonomy (fun e => edge (a e) (b e)) (pentagonCycle f)).w
         = ∑ j : Fin 4,
           (((handleLoopA j).map (signedVal a)).sum * ((handleLoopB j).map (signedVal b)).sum
             - ((handleLoopB j).map (signedVal a)).sum
               * ((handleLoopA j).map (signedVal b)).sum)) := by
-  refine ⟨triangle_centre, tetrahedron_centre, fun a b ha hb => ?_⟩
+  refine ⟨triangle_centre, tetrahedron_centre, fun a b ha hb => ⟨fun f => ?_, ?_⟩⟩
+  · exact Unipotent3.ext ((holonomy_x a b _).1.trans (ha f)) ((holonomy_x a b _).2.trans (hb f)) rfl
   rw [bring_area _ (fun f => (holonomy_x a b _).1.trans (ha f))
     (fun f => (holonomy_x a b _).2.trans (hb f))]
   simp only [handleHolA, handleHolB, (holonomy_x a b _).1, (holonomy_x a b _).2]

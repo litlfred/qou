@@ -95,6 +95,11 @@ theorem commutant (h2 : IsRegular (2 : R)) (f : R × R → R × R)
   conv_lhs => rw [e, hadd, hsmul, hsmul, hx]
   ext <;> simp [mulX, t0] <;> ring
 
+/-- The conjugation is a charged map, and the neutral map is multiplication by `2x - d`. -/
+theorem conj_eq_charged (v : R × R) :
+    conj d v = charged d ((1, 0) : R × R) v ∧ neutral d v = (2 : R) • mulX d v - d • v := by
+  constructor <;> ext <;> simp [conj, charged, neutral, mul, mulX, mulXinv] <;> ring
+
 /-- `prop:weak-triplet-quadratic-extension`: the items of the proposition together. -/
 theorem weak_triplet_quadratic_extension :
     (∀ v, conj d (mulX d v) = mulXinv d (conj d v) ∧
@@ -106,8 +111,9 @@ theorem weak_triplet_quadratic_extension :
         = (e.2 * f.1 - e.1 * f.2) • neutral d v) ∧
     (IsRegular (2 : R) → ∀ f : R × R → R × R, (∀ v w, f (v + w) = f v + f w) →
       (∀ (c : R) v, f (c • v) = c • f v) → (∀ v, f (mulX d v) = mulX d (f v)) →
-      (∀ v, f (conj d v) = conj d (f v)) → ∃ s : R, ∀ v, f v = s • v) :=
+      (∀ v, f (conj d v) = conj d (f v)) → ∃ s : R, ∀ v, f v = s • v) ∧
+    (∀ v, conj d v = charged d ((1, 0) : R × R) v ∧ neutral d v = (2 : R) • mulX d v - d • v) :=
   ⟨fun v => ⟨conj_mulX d v, conj_neutral d v⟩,
-    fun e f v => ⟨neutral_charged d e v, charged_charged d e f v⟩, commutant d⟩
+    fun e f v => ⟨neutral_charged d e v, charged_charged d e f v⟩, commutant d, conj_eq_charged d⟩
 
 end QOU.StandardModel.QuadraticExtensionTriplet

@@ -14,6 +14,8 @@ The charges of the five strands are the zero-sum vectors `y : Fin 5 → R`, on w
 action on the holomorphic differentials of Bring's surface. The area `∫ |ω|²` of a differential
 does not change under the symmetries of the surface, so it is an invariant symmetric form.
 
+* `form_eq`: an invariant symmetric form is `2 B(x, y) = (∑ xᵢ yᵢ) B(r, r)`, so it is unique up to
+  scale.
 * `form_ratio`: every invariant symmetric form `B` has `10 B(T, T) = 6 B(Y, Y)` and
   `2 B(T, Y) = 0`, where `T = 6 T₃ = (0,0,0,3,-3)` and `Y = 6 × hypercharge = (-2,-2,-2,3,3)`.
   When `2` is regular this is `|T₃|² : |Y|² = 3 : 5` and no mixing (`form_ratio_of_regular`).
@@ -101,6 +103,12 @@ theorem twist_eq (i j : Fin 5) (h : i ≠ j) (v : Fin 5 → R) :
     · subst hj; simp [hi]; ring
     · simp [hi, hj, swap_apply_of_ne_of_ne hi hj]
 
+/-- The sum of the products. -/
+def dotForm (x y : Fin 5 → R) : R := x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 + x 4 * y 4
+
+theorem dotForm_values : dotForm (T : Fin 5 → R) T = 18 ∧ dotForm (Y : Fin 5 → R) Y = 30 := by
+  constructor <;> simp [dotForm, T, Y] <;> norm_num
+
 section
 variable {B : (Fin 5 → R) → (Fin 5 → R) → R} (hB : InvariantForm B)
 include hB
@@ -139,13 +147,36 @@ theorem root_norm (i : Fin 5) (h3 : i ≠ 3) (h4 : i ≠ 4) :
     rwa [twist_root 3 i 3 4 h3.symm, swap_apply_left,
       swap_apply_of_ne_of_ne (by decide : (4 : Fin 5) ≠ 3) h4.symm] at e
 
-omit hB in
-theorem T_eq : (T : Fin 5 → R) = (3 : R) • root 3 4 := by
-  funext k; fin_cases k <;> simp [T, root]
-
-omit hB in
-theorem Y_eq : (Y : Fin 5 → R) = root 3 0 + root 3 1 + root 3 2 + root 4 0 + root 4 1 + root 4 2 := by
-  funext k; fin_cases k <;> simp [Y, root] <;> ring
+/-- **An invariant symmetric form is unique up to scale.** Twice its value is the sum of the
+products of the charges, times the length of one root. -/
+theorem form_eq {x y : Fin 5 → R} (hx : ZeroSum x) (hy : ZeroSum y) :
+    2 * B x y = dotForm x y * B (root 3 4) (root 3 4) := by
+  have z := zeroSum_root (R := R)
+  have e : x = (-x 0) • root 4 0 + (-x 1) • root 4 1 + (-x 2) • root 4 2 + x 3 • root 3 4 := by
+    unfold ZeroSum at hx
+    funext k
+    fin_cases k <;> simp [root]
+    linear_combination hx
+  have S : B x y = -x 0 * B (root 4 0) y + -x 1 * B (root 4 1) y + -x 2 * B (root 4 2) y
+      + x 3 * B (root 3 4) y := by
+    conv_lhs => rw [e]
+    rw [hB.add _ _ _ ((((z 4 0).smul _).add ((z 4 1).smul _)).add ((z 4 2).smul _))
+        ((z 3 4).smul _) hy,
+      hB.add _ _ _ (((z 4 0).smul _).add ((z 4 1).smul _)) ((z 4 2).smul _) hy,
+      hB.add _ _ _ ((z 4 0).smul _) ((z 4 1).smul _) hy,
+      hB.smul _ _ _ (z 4 0) hy, hB.smul _ _ _ (z 4 1) hy, hB.smul _ _ _ (z 4 2) hy,
+      hB.smul _ _ _ (z 3 4) hy]
+  have p := two_mul_root hB 3 4 (by decide) hy
+  have p0 := two_mul_root hB 4 0 (by decide) hy
+  have p1 := two_mul_root hB 4 1 (by decide) hy
+  have p2 := two_mul_root hB 4 2 (by decide) hy
+  rw [(root_norm hB 0 (by decide) (by decide)).2] at p0
+  rw [(root_norm hB 1 (by decide) (by decide)).2] at p1
+  rw [(root_norm hB 2 (by decide) (by decide)).2] at p2
+  unfold ZeroSum at hx
+  rw [S, dotForm]
+  linear_combination -x 0 * p0 - x 1 * p1 - x 2 * p2 + x 3 * p
+    - y 4 * B (root 3 4) (root 3 4) * hx
 
 /-- **Bring's symmetry fixes the ratio.** For every invariant symmetric form, with `T = 6 T₃` and
 `Y` six times hypercharge: `2 B(T,T) = 18 a`, `2 B(Y,Y) = 30 a` and `2 B(T,Y) = 0`, where `a` is
@@ -153,44 +184,10 @@ the length of one root. -/
 theorem form_ratio :
     2 * B T T = 18 * B (root 3 4) (root 3 4) ∧ 2 * B Y Y = 30 * B (root 3 4) (root 3 4) ∧
       2 * B T Y = 0 := by
-  have z := zeroSum_root (R := R)
-  have hY : ZeroSum (Y : Fin 5 → R) := zeroSum_Y
-  have hT : ZeroSum (T : Fin 5 → R) := zeroSum_T
-  have L : ∀ v, ZeroSum v → B T v = 3 * B (root 3 4) v := fun v hv => by
-    rw [T_eq, hB.smul _ _ _ (z 3 4) hv]
-  have S : B Y Y = B (root 3 0) Y + B (root 3 1) Y + B (root 3 2) Y + B (root 4 0) Y
-      + B (root 4 1) Y + B (root 4 2) Y := by
-    conv_lhs => rw [show B Y Y = B (root 3 0 + root 3 1 + root 3 2 + root 4 0 + root 4 1
-      + root 4 2) Y by rw [← Y_eq]]
-    rw [hB.add _ _ _ (((((z 3 0).add (z 3 1)).add (z 3 2)).add (z 4 0)).add (z 4 1)) (z 4 2) hY,
-      hB.add _ _ _ ((((z 3 0).add (z 3 1)).add (z 3 2)).add (z 4 0)) (z 4 1) hY,
-      hB.add _ _ _ (((z 3 0).add (z 3 1)).add (z 3 2)) (z 4 0) hY,
-      hB.add _ _ _ ((z 3 0).add (z 3 1)) (z 3 2) hY, hB.add _ _ _ (z 3 0) (z 3 1) hY]
-  have a := fun i (h : i ≠ 3) (h' : i ≠ 4) => root_norm hB i h h'
-  have p := fun i j (h : i ≠ j) => two_mul_root hB i j h hY
-  have t := two_mul_root hB 3 4 (by decide) hT
-  have m := p 3 4 (by decide)
-  have p30 := p 3 0 (by decide); have p31 := p 3 1 (by decide); have p32 := p 3 2 (by decide)
-  have p40 := p 4 0 (by decide); have p41 := p 4 1 (by decide); have p42 := p 4 2 (by decide)
-  rw [(a 0 (by decide) (by decide)).1] at p30
-  rw [(a 1 (by decide) (by decide)).1] at p31
-  rw [(a 2 (by decide) (by decide)).1] at p32
-  rw [(a 0 (by decide) (by decide)).2] at p40
-  rw [(a 1 (by decide) (by decide)).2] at p41
-  rw [(a 2 (by decide) (by decide)).2] at p42
-  have y0 : (Y : Fin 5 → R) 0 = -2 := rfl
-  have y1 : (Y : Fin 5 → R) 1 = -2 := rfl
-  have y2 : (Y : Fin 5 → R) 2 = -2 := rfl
-  have y3 : (Y : Fin 5 → R) 3 = 3 := rfl
-  have y4 : (Y : Fin 5 → R) 4 = 3 := rfl
-  have t3 : (T : Fin 5 → R) 3 = 3 := rfl
-  have t4 : (T : Fin 5 → R) 4 = -3 := rfl
-  simp only [y0, y1, y2, y3, y4] at p30 p31 p32 p40 p41 p42 m
-  simp only [t3, t4] at t
-  refine ⟨?_, ?_, ?_⟩
-  · rw [L T hT]; linear_combination 3 * t
-  · rw [S]; linear_combination p30 + p31 + p32 + p40 + p41 + p42
-  · rw [L Y hY]; linear_combination 3 * m
+  rw [form_eq hB zeroSum_T zeroSum_T, form_eq hB zeroSum_Y zeroSum_Y,
+    form_eq hB zeroSum_T zeroSum_Y, dotForm_values.1, dotForm_values.2]
+  refine ⟨rfl, rfl, ?_⟩
+  simp [dotForm, T, Y]
 
 /-- When `2` is regular: `5 |T₃|² = 3 |Y|²`, and the two charges do not mix. -/
 theorem form_ratio_of_regular (h2 : IsRegular (2 : R)) : 5 * B T T = 3 * B Y Y ∧ B T Y = 0 := by
@@ -208,9 +205,6 @@ theorem weak_angle (h2 : IsRegular (2 : R)) (hr : IsRegular (B Y Y)) (g2 g2' : R
 
 end
 
-/-- The sum of the products. -/
-def dotForm (x y : Fin 5 → R) : R := x 0 * y 0 + x 1 * y 1 + x 2 * y 2 + x 3 * y 3 + x 4 * y 4
-
 theorem dotForm_invariant : InvariantForm (dotForm (R := R)) where
   symm x y _ _ := by unfold dotForm; ring
   add x y z _ _ _ := by simp only [dotForm, Pi.add_apply]; ring
@@ -218,9 +212,6 @@ theorem dotForm_invariant : InvariantForm (dotForm (R := R)) where
   swap i j x y h _ _ := by
     simp only [dotForm, twist, Perm.sign_swap h, swap_inv]
     fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | (simp [swap_apply_def]; ring)
-
-theorem dotForm_values : dotForm (T : Fin 5 → R) T = 18 ∧ dotForm (Y : Fin 5 → R) Y = 30 := by
-  constructor <;> simp [dotForm, T, Y] <;> norm_num
 
 /-- The sum of the products with weight `w` on the colour strands and `v` on the isospin
 strands. -/
@@ -299,6 +290,7 @@ theorem fixed_by_even_colour_isospin (y : Fin 5 → R) (h0 : ZeroSum y)
 /-- `prop:weak-charge-lengths`: the items of the proposition together. -/
 theorem weak_charge_lengths :
     (∀ B : (Fin 5 → R) → (Fin 5 → R) → R, InvariantForm B →
+      (∀ x y, ZeroSum x → ZeroSum y → 2 * B x y = dotForm x y * B (root 3 4) (root 3 4)) ∧
       (2 * B T T = 18 * B (root 3 4) (root 3 4) ∧ 2 * B Y Y = 30 * B (root 3 4) (root 3 4) ∧
         2 * B T Y = 0) ∧
       (IsRegular (2 : R) → (5 * B T T = 3 * B Y Y ∧ B T Y = 0) ∧
@@ -312,7 +304,7 @@ theorem weak_charge_lengths :
         y = y 3 • root 3 4) ∧
       ∀ y : Fin 5 → R, ZeroSum y → twist (Equiv.swap 0 1 * Equiv.swap 1 2) y = y →
         twist (Equiv.swap 0 1 * Equiv.swap 3 4) y = y → (3 : R) • y = y 3 • Y) :=
-  ⟨fun _ hB => ⟨form_ratio hB, fun h2 => ⟨form_ratio_of_regular hB h2,
+  ⟨fun _ hB => ⟨fun _ _ hx hy => form_eq hB hx hy, form_ratio hB, fun h2 => ⟨form_ratio_of_regular hB h2,
       fun hr g2 g2' h => weak_angle hB h2 hr g2 g2' h⟩⟩,
     ⟨dotForm_invariant, dotForm_values⟩, weighted_ratio_iff,
     ⟨fixed_by_isospin_swap, fixed_by_even_colour_isospin⟩⟩

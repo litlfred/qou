@@ -1,4 +1,4 @@
-The idea is that $E$ has two kinds of $R$-linear maps built from its own structure. Multiplications keep the two roots $x$ and $x^{-1}$ in place, and a multiplication after the conjugation exchanges them. The first kind contains the neutral member of the triplet, the second kind the charged members.
+The idea is that $E$ has two kinds of $R$-linear maps built from its own structure. Multiplications commute with multiplication by $x$, and the conjugation exchanges $x$ with $x^{-1}$. The neutral map is of the first kind. The charged maps are conjugation followed by a multiplication.
 
 *Item 1.* The conjugation respects products, so $c(xv) = c(x)\,c(v) = x^{-1} c(v)$. The element $x - x^{-1}$ goes to its negative, which gives the second equation.
 
@@ -7,4 +7,4 @@ $$
   (e_1 f_0 - e_0 f_1)\,x + (e_0 f_1 - e_1 f_0)\,x^{-1} = (e_1 f_0 - e_0 f_1)(x - x^{-1}).
 $$
 
-*Item 3.* A map that commutes with multiplication by $x$ is determined by its value $m = m_0 + m_1 x$ at $1$, because $1$ and $x$ span $E$; it is multiplication by $m$. Since $c(1) = 1$, commuting with $c$ gives $\bar m = m$. The coefficient of $x$ in $\bar m = m_0 + d\,m_1 - m_1 x$ is $-m_1$. So $2m_1 = 0$, hence $m_1 = 0$ and $m = m_0 \in R$. $\square$
+*Item 3.* A map that commutes with multiplication by $x$ is determined by its value $m = m_0 + m_1 x$ at $1$, because $1$ and $x$ span $E$; it is multiplication by $m$. Since $c(1) = 1$, commuting with $c$ gives $\bar m = m$. The coefficient of $x$ in $\bar m = m_0 + d\,m_1 - m_1 x$ is $-m_1$. So $2m_1 = 0$, hence $m_1 = 0$ and $m = m_0 \in R$. The last remark of the item is $x - x^{-1} = x - (d - x) = 2x - d$. $\square$
