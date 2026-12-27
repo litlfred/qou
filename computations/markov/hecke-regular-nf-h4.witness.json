@@ -311,5 +311,14 @@
     0
    ]
   ]
- }
+ },
+ "scriptFile": "hecke_regular_nf_table.py",
+ "scriptHash": "48de1915a14b",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+ "engine": "python",
+ "computedAt": "2026-12-27T14:31:19.681356+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
