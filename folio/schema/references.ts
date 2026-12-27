@@ -1322,6 +1322,12 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bufetov 2020 (ASEP and Hecke algebras) ──────────────────
   { id: "bufetov2020" },
+  { id: "borodin-corwin-sasamoto2014" },
+  { id: "tracy-widom2008-asep" },
+  { id: "corteel-williams2011" },
+  { id: "cantini-degier-wheeler2015" },
+  { id: "radford1994" },
+  { id: "carlson1916" },
 
   // ── Hoefsmit 1974 (seminormal Hecke representations) ──────────
   { id: "hoefsmit1974" },
