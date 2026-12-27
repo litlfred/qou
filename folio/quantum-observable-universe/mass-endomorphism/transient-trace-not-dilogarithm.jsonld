@@ -23,7 +23,7 @@
     "topological-decomposition",
     "quantum-dilogarithm"
   ],
-  "leanRef": "qou:QOU.Torsion.TransientTraceNotDilog.transient_trace_not_dilog",
+  "leanRef": "qou:QOU.Torsion.JetLevelTrace.transient_trace_not_dilog",
   "text": "transient-trace-not-dilogarithm.md",
   "provenance": "authored"
 }

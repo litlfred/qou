@@ -1,4 +1,7 @@
-import QOU.LiftingDescent.JetLevelTrace
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Data.Nat.Cast.Order.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -13,8 +16,11 @@ facts do not fit together:
 
 * no additive function of the cycle takes positive values at both `ϱ` and `-ϱ`
   (`additive_not_pos`), whatever the coordinates are;
-* on a jet level two centres of the same rank have the same transient trace
-  (`trTrans_eq_of_rank_eq`), while two different coordinates have different dilogarithms.
+* on a jet level the transient trace is the rank times the descended trace, so two centres of the
+  same rank have the same transient trace, while two different coordinates have different
+  dilogarithms (`equal_multiples_not_dilog`).
+
+The statement for the traces of a jet level is `JetLevelTrace.transient_trace_not_dilog`.
 
 Two functions are called the quantum dilogarithm, and both are covered.
 
@@ -31,7 +37,7 @@ set_option autoImplicit false
 
 namespace QOU.Torsion.TransientTraceNotDilog
 
-open Finset QOU.Torsion.JetLevelTrace
+open Finset
 
 /-! ## The algebraic half -/
 
@@ -46,28 +52,6 @@ theorem additive_not_pos {M K : Type*} [AddGroup M] [CommRing K] [LinearOrder K]
   rintro ⟨h1, h2⟩
   rw [map_neg, h1] at h2
   linarith
-
-section Jet
-
-variable {R A ι : Type*} [CommRing R] [CommRing A] [Algebra R A] [Module.Free R A]
-  [Module.Finite R A] [Fintype ι] [DecidableEq ι] {d : ι → ℕ}
-
-/-- On a jet level, centres of the same rank have the same transient trace, for every cycle. -/
-theorem trTrans_eq_of_rank_eq (x : Jet A d) {i j : ι} (h : d i = d j) :
-    trTrans (R := R) x i = trTrans (R := R) x j := by
-  rw [trTrans_eq, trTrans_eq, h]
-
-/-- The transient trace on a jet level, as an additive function of the cycle. -/
-noncomputable def trTransHom (i : ι) : Jet A d →+ R where
-  toFun x := trTrans (R := R) x i
-  map_zero' := by
-    rw [trTrans_eq, trDesc_eq, Prod.fst_zero, LinearMap.mulLeft_zero_eq_zero, map_zero, mul_zero]
-  map_add' x y := by
-    have h : LinearMap.mulLeft R (x.1 + y.1) = LinearMap.mulLeft R x.1 + LinearMap.mulLeft R y.1 :=
-      LinearMap.ext fun a => add_mul _ _ _
-    simp only [trTrans_eq, trDesc_eq, Prod.fst_add, h, map_add, mul_add]
-
-end Jet
 
 /-! ## The two dilogarithms are positive and strictly increasing -/
 
@@ -324,27 +308,22 @@ theorem IsQuantumDilog.strictMonoOn {F : K → K} (hF : IsQuantumDilog F) :
     obtain ⟨Q, hQ, hv⟩ := h z hz.1 hz.2
     exact prod_strictMono hp0 hp1 hw.1.le hwz hz.2 hP hQ hu hv
 
-/-- **No additive readout of the cycle is a quantum dilogarithm.** Whatever coordinates in `(0, 1]`
-are attached to `ϱ` and to `-ϱ`, the identification fails for one of them. -/
+/-- **No additive readout of the cycle is a quantum dilogarithm.** Whatever coordinates in
+`(0, 1]` are attached to `ϱ` and to `-ϱ`, the identification fails for one of them. -/
 theorem additive_not_dilog {M : Type*} [AddGroup M] (f : M →+ K) {F : K → K}
     (hF : IsQuantumDilog F) (x : M) {z z' : K} (hz : z ∈ Set.Ioc (0 : K) 1)
     (hz' : z' ∈ Set.Ioc (0 : K) 1) : ¬ (f x = F z ∧ f (-x) = F z') :=
   additive_not_pos f x (hF.pos hz.1 hz.2) (hF.pos hz'.1 hz'.2)
 
-/-- **`prop:transient-trace-not-dilogarithm`.** Let `F` be a quantum dilogarithm.
-1. No additive readout `f` of the cycle equals `F` of a coordinate in `(0, 1]` at both `ϱ` and `-ϱ`.
-2. On a jet level, two centres of the same rank with different coordinates in `(0, 1]` never both
-have transient trace equal to `F` of their coordinate, for any cycle. -/
-theorem transient_trace_not_dilog {R A ι : Type*} [CommRing R] [CommRing A] [Algebra R A]
-    [Module.Free R A] [Module.Finite R A] [Fintype ι] [DecidableEq ι] {d : ι → ℕ} (φ : R →+* K)
-    {F : K → K} (hF : IsQuantumDilog F) :
-    (∀ {M : Type*} [AddGroup M] (f : M →+ K) (x : M), ∀ z ∈ Set.Ioc (0 : K) 1,
-      ∀ z' ∈ Set.Ioc (0 : K) 1, ¬ (f x = F z ∧ f (-x) = F z')) ∧
-    (∀ (x : Jet A d) (i j : ι), d i = d j → ∀ z ∈ Set.Ioc (0 : K) 1, ∀ z' ∈ Set.Ioc (0 : K) 1,
-      z ≠ z' → ¬ (φ (trTrans (R := R) x i) = F z ∧ φ (trTrans (R := R) x j) = F z')) := by
-  refine ⟨fun f x z hz z' hz' => additive_not_dilog f hF x hz hz', ?_⟩
-  rintro x i j hij z hz z' hz' hne ⟨h1, h2⟩
-  rw [trTrans_eq_of_rank_eq x hij, h2] at h1
+/-- **Equal multiples of one value are not dilogarithms of different coordinates.** If the readouts at
+two centres are the same multiple `d` of one value `s`, they do not both equal `F` of their
+coordinates, unless the coordinates agree. -/
+theorem equal_multiples_not_dilog {R : Type*} [CommRing R] (φ : R →+* K) {F : K → K}
+    (hF : IsQuantumDilog F) {d₁ d₂ : ℕ} (hd : d₁ = d₂) (s : R) {z z' : K}
+    (hz : z ∈ Set.Ioc (0 : K) 1) (hz' : z' ∈ Set.Ioc (0 : K) 1) (hne : z ≠ z') :
+    ¬ (φ (d₁ * s) = F z ∧ φ (d₂ * s) = F z') := by
+  rintro ⟨h1, h2⟩
+  rw [hd, h2] at h1
   exact hne (hF.strictMonoOn.injOn hz' hz h1).symm
 
 end QOU.Torsion.TransientTraceNotDilog
