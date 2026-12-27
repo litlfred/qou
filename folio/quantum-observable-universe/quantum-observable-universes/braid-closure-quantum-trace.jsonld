@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-braid-closure-quantum-trace",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:braid-closure-quantum-trace",
+  "kind": "theorem",
+  "title": "The closure of a braid is its quantum trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braid-closure-quantum-trace"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/turaev1988"
+  ],
+  "tags": [
+    "braid",
+    "hecke-algebra",
+    "markov-trace",
+    "quantum-trace",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.BraidClosureQuantumTrace.braid_closure_is_quantum_trace",
+  "text": "braid-closure-quantum-trace.md",
+  "provenance": "authored"
+}

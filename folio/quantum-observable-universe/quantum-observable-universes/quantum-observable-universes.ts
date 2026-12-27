@@ -314,6 +314,8 @@ export default chapter({
         "markov-axioms-primitive",
         "jones-markov-trace",
         "jones-markov-trace-proof",
+        "braid-closure-quantum-trace",
+        "braid-closure-quantum-trace-proof",
         "vertex-operator",
         "vertex-operator-modes",
       ],
