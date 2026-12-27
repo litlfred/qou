@@ -1,8 +1,7 @@
 ---
 # qou-y6b1
-$schema: bean/1.0.0
-title: 'Derive hypothesis (D) of lem:topological-mass-cat-descended and the mass reading of the descended trace'
-status: todo
+title: Derive hypothesis (D) of lem:topological-mass-cat-descended and the mass reading of the descended trace
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - mass-endomorphism
     - descent
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-14T23:39:21Z
+updated_at: 2026-12-27T08:03:56Z
 parent: qou-mfx1
 ---
 
@@ -23,3 +22,8 @@ A proof of (D) from the definition of the base-level descent, and a precise stat
 
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
+
+
+
+## 2026-12-27 08:04Z claimed
+Claimed by 'Derive shell closures and magic numbers'.
