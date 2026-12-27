@@ -82,7 +82,7 @@ theorem eq_of_sum_mul_eq_zero {ζ : R} (hζ : IsPrimitiveRoot ζ 5) {a : Fin 5 �
   have hz : ∀ σ : Perm (Fin 5), ∑ i, a i * v (σ i) = 0 := fun σ => by
     refine h (fun i => v (σ i)) (fun e => ?_) ?_ ?_ ?_
     · have h0 := congrFun e (σ⁻¹ 0)
-      simp only [Perm.apply_inv_self, Pi.zero_apply, v] at h0
+      simp only [Perm.inv_def, Equiv.apply_symm_apply, Pi.zero_apply, v] at h0
       simp at h0
     · refine (Equiv.sum_comp σ v).trans ?_
       simpa using hs 1 one_pos (by norm_num)

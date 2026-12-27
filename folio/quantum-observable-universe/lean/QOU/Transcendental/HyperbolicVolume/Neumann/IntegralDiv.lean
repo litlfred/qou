@@ -26,11 +26,11 @@ noncomputable def div (W : (Fin 3 → ℝ) → Fin 3 → ℂ) (p : Fin 3 → ℝ
 theorem integral_div_eq_zero {W : (Fin 3 → ℝ) → Fin 3 → ℂ} (hW : ∀ i, ContDiff ℝ 1 fun q => W q i)
     (hc : ∀ i, HasCompactSupport fun q => W q i) : Integrable (div W) ∧ ∫ p, div W p = 0 := by
   have h1 : ∀ i, Integrable fun p => fderiv ℝ (fun q => W q i) p (Pi.single i 1) := fun i =>
-    (((hW i).continuous_fderiv le_rfl).clm_apply continuous_const).integrable_of_hasCompactSupport ((hc i).fderiv_apply ℝ _)
+    (((hW i).continuous_fderiv (by simp)).clm_apply continuous_const).integrable_of_hasCompactSupport ((hc i).fderiv_apply ℝ _)
   refine ⟨integrable_finset_sum _ fun i _ => h1 i, (integral_finset_sum _ fun i _ => h1 i).trans (Finset.sum_eq_zero fun i _ => ?_)⟩
   have := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume) (f := fun _ : Fin 3 → ℝ => (1 : ℂ)) (g := fun q => W q i)
     (v := Pi.single i 1) (by simp) (by simpa using h1 i) (by simpa using (hW i).continuous.integrable_of_hasCompactSupport (hc i))
-    (differentiable_const _) ((hW i).differentiable le_rfl)
+    (fun x _ => differentiableAt_const _) (fun x _ => (hW i).differentiable (by simp) x)
   simpa using this
 
 end QOU.HyperbolicVolume.Neumann

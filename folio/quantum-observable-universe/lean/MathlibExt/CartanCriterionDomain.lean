@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
-import Mathlib.Algebra.Lie.Derivation.AdjointAction
+import Mathlib.Algebra.Lie.Derivation.Basic
 import MathlibExt.CartanCriterion
 
 /-!
