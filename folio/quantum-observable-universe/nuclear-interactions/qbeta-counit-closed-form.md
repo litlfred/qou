@@ -2,7 +2,7 @@
 $$
   \mathrm{NF}(N) \;=\; \bigl(\sigma_0(\sigma_1 - h)\bigr)^{3}\,(\sigma_0 + d_{01})(\sigma_0 + d_{02})(\sigma_1 + d_{12})\,(\sigma_0\sigma_1)^{3},
 $$
-made of the Borromean core, the three [typed quark-pair crossings](#def:typed-crossing-operator) (shift $0$ for $uu$, $-h/2$ for $ud$, $-h$ for $dd$), and the gluon on all three strand pairs, over a commutative ring in which $2$, $q$ and $q - 1$ are invertible, with $h = q - q^{-1}$. Let $\Delta = \mathrm{NF}(n) - \mathrm{NF}(p)$ for the :refterm[neutron]{#categorical-neutron} $[u,d,d]$ and the :refterm[proton]{#categorical-proton} $[u,u,d]$, let $\varepsilon$ be the coordinate-sum functional $\sigma \mapsto 1$ on the normal-form basis (see the scope section below; it is *not* a counit), and let $\mathfrak{E}_0 = m_e/(q(q-1))$ be the per-Hecke-step energy scale. Then*
+made of the Borromean core, the three [typed quark-pair crossings](#def:typed-crossing-operator) (shift $0$ for $uu$, $-h/2$ for $ud$, $-h$ for $dd$), and the full twist, a full wrap of all three strand pairs, over a commutative ring in which $2$, $q$ and $q - 1$ are invertible, with $h = q - q^{-1}$. Let $\Delta = \mathrm{NF}(n) - \mathrm{NF}(p)$ for the :refterm[neutron]{#categorical-neutron} $[u,d,d]$ and the :refterm[proton]{#categorical-proton} $[u,u,d]$, let $\varepsilon$ be the coordinate-sum functional $\sigma \mapsto 1$ on the normal-form basis (see the scope section below; it is *not* a counit), and let $\mathfrak{E}_0 = m_e/(q(q-1))$ be the per-Hecke-step energy scale. Then*
 $$
   \varepsilon(\Delta) = \frac{h\,(h^6 + h^5 - 5h^3 - 9h^2 - 10h - 4)}{4}
 $$
@@ -14,9 +14,9 @@ $$
 $$
 *where $P_{12}(q) = q^{12} + q^{11} - 6q^{10} - 10q^9 + 6q^8 + 15q^7 - 6q^6 - 15q^5 + 6q^4 + 10q^3 - 6q^2 - q + 1$.*
 
-**The gluon on all strands**
+**The full twist**
 
-A gluon pair on strands $i$ and $j$ is the pure-braid generator $A_{ij}$, the full wrap of those two strands: $A_{12} = \sigma_0^2$, $A_{23} = \sigma_1^2$ and $A_{13} = \sigma_1\sigma_0^2\sigma_1^{-1}$. Taking the gluon on every pair of the three strands gives
+A pair wrap on strands $i$ and $j$ is the pure-braid generator $A_{ij}$, the full wrap of those two strands: $A_{12} = \sigma_0^2$, $A_{23} = \sigma_1^2$ and $A_{13} = \sigma_1\sigma_0^2\sigma_1^{-1}$. Taking the wrap on every pair of the three strands gives
 $$
   A_{12}A_{13}A_{23} \;=\; \sigma_0^2\cdot\sigma_1\sigma_0^2\sigma_1 \;=\; (\sigma_0\sigma_1)^3,
 $$

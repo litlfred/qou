@@ -5,7 +5,7 @@ export default proposition({
   title: "The content sum of a two-row shape is the quantum Casimir of the paired spin module",
   lean: { ref: "qou:QOU.Nuclear.TwoRowSpinDuality.jm_spectral" },
   proofs: ["prf:two-row-content-spin-casimir"],
-  uses: ["prop:uqsu4-casimir-from-full-twist", "prop:full-twist-two-row-isospin"],
+  uses: ["prop:quantum-schur-weyl-duality", "prop:uqsu4-casimir-from-full-twist", "prop:full-twist-two-row-isospin"],
   cites: ["jimbo1986"],
   tags: ["schur-weyl", "casimir", "two-row", "quantum-group"],
   authorNotes: [

@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-22T18:04:27.321Z",
         "reviewed_sha": "76d1762cfc6cf28b84e3c55cf81b6386cba3474d",
         "notes": "Part 1 is negForm and reflected_negForm; part 2 is indefAether, reflected_a₀, reflected_a₁ and neither_sign_positive. The haploid remark after the statement is not part of the claim."
+      },
+      {
+        "field_hash": {
+          "md": "c6389b64154b",
+          "ts": "0d0cb4fe5429",
+          "lean": "5db1a7264942",
+          "lean_statement": "ffad4141d3fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "03c9bcf2edb8882765a2eeac1a3eba678f8c7b9b",
+        "evidence": "unchanged Lean ref",
+        "notes": "Only the link to reflection positivity changed; statement and proof as reviewed before."
       }
     ]
   }

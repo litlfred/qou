@@ -14,18 +14,21 @@
   "kind": "definition",
   "title": "Gluon",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quark"
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
+    "papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp"
   ],
   "tags": [
     "gluon",
-    "jucys-murphy",
-    "hecke-algebra",
-    "seminormal"
+    "octet",
+    "quantum-group",
+    "inactive-pair"
   ],
   "defines": [
-    "gluon"
+    "gluon",
+    "gluon-octet"
   ],
-  "leanRef": "qou:QOU.StandardModel.Particles.IsGluon",
+  "leanRef": "qou:QuantumWeight.QWt.isCompl_ker_cup",
   "text": "gluon.md",
   "provenance": "authored"
 }

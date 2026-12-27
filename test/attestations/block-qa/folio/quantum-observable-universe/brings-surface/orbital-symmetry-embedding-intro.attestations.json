@@ -236,6 +236,22 @@
         "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
         "evidence": "full-text read; no nonspeakable construction found"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0149c1d1e664",
+          "ts": "2efed380ad97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b7b2c9b5ed5ca8da6113a1115a3223b211d27069",
+        "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording without the Lean list and this branch's statement about real q; text and Lean agree."
+      }
     ]
   }
 }
