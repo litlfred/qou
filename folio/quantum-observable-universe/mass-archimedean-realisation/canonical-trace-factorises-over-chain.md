@@ -40,7 +40,7 @@ $$
 At 200 bits, with $q$ from the fifty-digit aether value, the full $H_{3A}$ Markov trace
 of the canonical word agrees with $\prod_k \mathrm{tr}_M(\mathrm{intra}_k)\prod_i (z + d_i)$
 to $\sim 10^{-60}$ at $A = 2, 3, 4$. The three constants $-\log(z+d)$ reproduce the
-binding arc's bond constants -- measured there in $H_6$ -- to all sixty digits.
+binding arc's bond constants (measured there in $H_6$) to all sixty digits.
 
 **Consequence for the binding gap**
 

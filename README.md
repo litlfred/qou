@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1547 | 1530 | **1530 sorry-free (98.9%)** |
-| | Conjectures (open) | 318 | 275 | **205 class-axiomatised (64.5%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1553 | 1535 | **1535 sorry-free (98.8%)** |
+| | Conjectures (open) | 316 | 274 | **205 class-axiomatised (64.9%)** |
 | | Definitions | 360 | 354 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -770,6 +770,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.InvariantComplex` | `InvariantComplex.lean` |
 | `MathlibExt.InvariantsFromCharacter` | `InvariantsFromCharacter.lean` |
 | `MathlibExt.InvariantTensor` | `InvariantTensor.lean` |
+| `MathlibExt.InvariantTraceField` | `InvariantTraceField.lean` |
+| `MathlibExt.InvariantTraceFieldFigureEight` | `InvariantTraceFieldFigureEight.lean` |
+| `MathlibExt.InvariantTraceFieldFiveTwo` | `InvariantTraceFieldFiveTwo.lean` |
 | `MathlibExt.InvariantTrilinearSchur` | `InvariantTrilinearSchur.lean` |
 | `MathlibExt.InverseCosetFunction` | `InverseCosetFunction.lean` |
 | `MathlibExt.InvMonomialDet` | `InvMonomialDet.lean` |

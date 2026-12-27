@@ -1,6 +1,6 @@
 A torus knot $T(2, 2g+1)$ is fibered: its complement is an open book whose pages are
 Seifert surfaces of genus $g$ sharing the knot as binding, with monodromy of order
-$2(2g+1)$ and a unimodular Seifert form, so $H_1(\text{page})$ is self-dual -- a frame
+$2(2g+1)$ and a unimodular Seifert form, so $H_1(\text{page})$ is self-dual: a frame
 with a dual frame. Since the [cohomological embedding criterion](#prop:cohomological-embedding)
 that fixes the genus of [Bring's surface](#def:brings-surface) is
 $\operatorname{rank} H_1(\mathrm{Seifert}(T_{2,s})) = (s-1)/2 \le g$ at the
@@ -19,7 +19,7 @@ $(2, 2g+1, \infty)$ triangle orbifold, $\mathrm{PSL}(2,\mathbb{R})/\Delta(2, 2g+
 the link of the Bring cone is, canonically, the unit tangent bundle of Bring's
 curve, $\mathrm{PSL}(2,\mathbb{R})/\Gamma_4$ (Bézout gives the canonical
 embedding degree $6 = 2g - 2$). Both therefore carry the global left-invariant
-frame $\{X, Y, V\}$ -- geodesic, horocyclic, fibre rotation -- and two Reeb
+frame $\{X, Y, V\}$ (geodesic, horocyclic, fibre rotation) and two Reeb
 flows: $V$, whose orbits are the Seifert circles transverse to the pages, and
 $X$, whose closed orbits are closed geodesics of the base. This is the
 concrete form of the coordinate frame the osculating-circle pencil of a plane
