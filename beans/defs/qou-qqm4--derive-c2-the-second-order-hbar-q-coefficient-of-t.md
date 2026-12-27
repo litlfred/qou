@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T19:40:29Z
+updated_at: 2026-12-27T13:28:01Z
 parent: qou-v2om
 targets:
     - 'prop:pn-averaging-uniqueness'
@@ -2080,3 +2080,5 @@ Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the r
 
 ## 2026-12-22T19:40:29Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is unchanged from the previous note.
+
+- 2026-12-27T13:28Z: the value t = 1/2 - delta/4 has least kinetic action for a half turn of the pair (`prop:pn-weight-least-action`, issue #20701, PR #20733; owner tap 2026-12-27 12:24:14Z "Add theorem, state assumption"). Still open: the rule that crossings are averaged by the shares, and the formula for delta in q.

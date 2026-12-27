@@ -9,7 +9,7 @@ tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-27T11:50:20Z
+updated_at: 2026-12-27T13:28:02Z
 parent: qou-0uga
 ---
 
@@ -41,3 +41,5 @@ Top level of the register worked through: PR 18345 (N20 and the dependency links
 - 2026-12-26T22:26Z (thread "Narrow the open N-table derivation gaps"): owner tapped "Merge it" for PR #20033 (ready, waits for the merge manager), "Add clause, retire N63" and "Make it a definition" (N70). Issue #20191 carries both; count 15 to 13. Patch on top of #20033: /mnt/project-files/n-table-gaps-2026-12-23/n63-n70-pr/.
 
 - 2026-12-27T11:50Z: PR #20033 merged. PR #20613 (issue #20191) opened: N63 into N64, N70 a definition, count 15 to 13. It also corrects the n = 10 colour weight (owner tap 2026-12-27 10:59:48Z "Correct text, add proofs"): the Bring resolvent is not a normalised colour weight for q > 1. Open: a derivation of the coefficient 1/2 - delta/4.
+
+- 2026-12-27T13:28Z: PR #20613 merged (N63 into N64, N70 a definition, 13 counted).
