@@ -184,17 +184,17 @@
     {
      "path": "folio/quantum-observable-universe/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295/folio/quantum-observable-universe/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction"
+     "href": "https://github.com/litlfred/qou/tree/427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295/folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction"
     }
    ]
   }
