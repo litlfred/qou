@@ -10,7 +10,7 @@ $$
   s_{xy} = q\, e_x \otimes e_y + e_y \otimes e_x, \qquad
   a_{xy} = e_x \otimes e_y - q\, e_y \otimes e_x \qquad (x < y).
 $$
-The vectors $s_{xy}$ with $x \le y$ are a basis of $\mathrm{Sym}^2_q V$, the vectors $a_{xy}$ with $x < y$ are a basis of $\Lambda^2_q V$, and $V \otimes V$ is the direct sum of the two.
+The vectors $s_{xy}$ with $x \le y$ are a basis of $\mathrm{Sym}^2_q V$, the vectors $a_{xy}$ with $x < y$ are a basis of $\Lambda^2_q V$, and $V \otimes V$ is the direct sum of the two. This uses that $q^2 + 1$ is a unit: since $s_{xy} - q\,a_{xy} = (q^2 + 1)\, e_y \otimes e_x$, the vectors $s_{xy}$ and $q\, a_{xy}$ coincide when $q^2 = -1$.
 
 *Let $M \subset V \otimes V$ be an $R$-submodule. It is preserved by $\Delta E$ and $\Delta F$, for all pairs of neighbouring colours, if and only if there are ideals $I$ and $J$ of $R$ with*
 $$
