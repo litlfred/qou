@@ -8,9 +8,9 @@ each point: a unitary basis `e₀, e₁, e₂, J e₀, J e₁, J e₂` with `P e
 `P e₂ e₀ = μ e₁` and `μ > 0` (`exists_isAdapted`). Here `P x y = (∇_x J) y`. The other files of this
 series take such a basis (`IsAdapted`) as a hypothesis.
 
-The proof takes a unit vector `e₀`, a unit vector `e₁` orthogonal to `e₀` and `J e₀`, and a unit
-vector `z` orthogonal to these and to `J e₁`. The vector `P e₀ e₁` lies in the plane of `z` and
-`J z`, and `e₂` is the unit vector in its direction. If `P e₀ e₁` were zero, then `P` would be zero.
+The proof takes a unit vector `e₀` and a unit vector `e₁` orthogonal to `e₀` and `J e₀`. The vector
+`P e₀ e₁` is orthogonal to `e₀, J e₀, e₁, J e₁`, and `e₂` is the unit vector in its direction. If
+`P e₀ e₁` were zero, then `P` would be zero.
 
 ## References
 
@@ -24,16 +24,41 @@ open Module
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {g : LinearMap.BilinForm ℝ V}
   {J : Module.End ℝ V} {P : V →ₗ[ℝ] V →ₗ[ℝ] V}
 
+/-- The inner product of a positive form. -/
+@[reducible] def coreOfForm (B : LinearMap.BilinForm ℝ V) (hB : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < B x x) : InnerProductSpace.Core ℝ V where
+  inner x y := B x y
+  conj_inner_symm x y := hB y x
+  re_inner_nonneg x := by
+    by_cases h : x = 0
+    · simp [h]
+    · exact (hpos x h).le
+  add_left x y z := by simp
+  smul_left x y r := by simp
+  definite x h := by
+    by_contra hx
+    exact (hpos x hx).ne' h
+
+/-- Every nonzero vector has a positive multiple of length one. -/
+theorem exists_unit_smul (hB : ∀ x y, g x y = g y x) (hpos : ∀ x, x ≠ 0 → 0 < g x x) {x : V}
+    (hx : x ≠ 0) : ∃ c : ℝ, 0 < c ∧ c * (c * g x x) = 1 := by
+  letI := (coreOfForm g hB hpos).toNormedAddCommGroup
+  letI := InnerProductSpace.ofCore (coreOfForm g hB hpos)
+  have h1 : ‖x‖ ≠ 0 := norm_ne_zero_iff.2 hx
+  refine ⟨‖x‖⁻¹, inv_pos.2 (norm_pos_iff.2 hx), ?_⟩
+  have h2 : g x x = ‖x‖ ^ 2 := real_inner_self_eq_norm_sq x
+  rw [h2, sq, inv_mul_cancel_left₀ h1, inv_mul_cancel₀ h1]
+
 /-- A unit vector orthogonal to fewer vectors than the dimension. -/
-theorem exists_unit_orth [FiniteDimensional ℝ V] (hpos : ∀ x, x ≠ 0 → 0 < g x x) {m : ℕ}
-    (u : Fin m → V) (hm : m < finrank ℝ V) : ∃ z, g z z = 1 ∧ ∀ i, g (u i) z = 0 := by
+theorem exists_unit_orth [FiniteDimensional ℝ V] (hB : ∀ x y, g x y = g y x)
+    (hpos : ∀ x, x ≠ 0 → 0 < g x x) {m : ℕ} (u : Fin m → V) (hm : m < finrank ℝ V) :
+    ∃ z, g z z = 1 ∧ ∀ i, g (u i) z = 0 := by
   have hk := LinearMap.ker_ne_bot_of_finrank_lt (f := LinearMap.pi fun i => g (u i))
     (by rwa [finrank_fin_fun])
   obtain ⟨z, hz, hz0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
-  have h1 := hpos z hz0
-  refine ⟨(√(g z z))⁻¹ • z, ?_, fun i => ?_⟩
-  · rw [map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← mul_inv,
-      Real.mul_self_sqrt h1.le, inv_mul_cancel₀ h1.ne']
+  obtain ⟨c, -, hc⟩ := exists_unit_smul hB hpos hz0
+  refine ⟨c • z, ?_, fun i => ?_⟩
+  · rw [map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul, hc]
   · have : g (u i) z = 0 := congrFun hz i
     rw [map_smul, this, smul_zero]
 
@@ -134,60 +159,53 @@ theorem exists_isAdapted [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6)
     (hpos : ∀ x, x ≠ 0 → 0 < g x x) (hP0 : P ≠ 0) :
     ∃ μ : ℝ, 0 < μ ∧ ∃ b : Basis (Fin 3 ⊕ Fin 3) ℝ V, IsAdapted g J P μ b := by
   have s0 : ∀ x, g x (J x) = 0 := fun x => by have := hgJ x x; rw [hsymm] at this; linarith
-  have JJ : ∀ x y, g (J x) (J y) = g x y := fun x y => by rw [hgJ, hJ, map_neg, neg_neg]
-  obtain ⟨x, hx, -⟩ := exists_unit_orth hpos ![] (by omega)
-  obtain ⟨y, hy, hy'⟩ := exists_unit_orth hpos ![x, J x] (by omega)
-  obtain ⟨z, hz, hz'⟩ := exists_unit_orth hpos ![x, J x, y, J y] (by omega)
+  obtain ⟨x, hx, -⟩ := exists_unit_orth hsymm hpos ![] (by omega)
+  obtain ⟨y, hy, hy'⟩ := exists_unit_orth hsymm hpos ![x, J x] (by omega)
   have y0 : g x y = 0 := hy' 0
   have y1 : g (J x) y = 0 := hy' 1
-  have a0 : g x z = 0 := hz' 0
-  have a1 : g (J x) z = 0 := hz' 1
-  have a2 : g y z = 0 := hz' 2
-  have a3 : g (J y) z = 0 := hz' 3
-  have flipJ : ∀ {u v}, g (J u) v = 0 → g u (J v) = 0 := fun {u v} h => by
-    rw [hgJ] at h; linarith
-  obtain ⟨α, hα⟩ : ∃ α, g (P x y) z = α := ⟨_, rfl⟩
-  obtain ⟨β, hβ⟩ : ∃ β, g (P x y) (J z) = β := ⟨_, rfl⟩
-  by_cases h0 : α ^ 2 + β ^ 2 = 0
+  by_cases h0 : P x y = 0
   · -- then `P` is zero
-    have α0 : α = 0 := by nlinarith [sq_nonneg α, sq_nonneg β]
-    have β0 : β = 0 := by nlinarith [sq_nonneg α, sq_nonneg β]
+    obtain ⟨z, hz, hz'⟩ := exists_unit_orth hsymm hpos ![x, J x, y, J y] (by omega)
     obtain ⟨b, hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, z])
-      (fun i => by fin_cases i <;> assumption) y0 y1 a0 a1 a2 a3 (hβ.trans β0)
+      (fun i => by fin_cases i <;> assumption) y0 y1 (hz' 0) (hz' 1) (hz' 2) (hz' 3)
+      (by change g (P x y) (J z) = 0; rw [h0]; simp)
     refine (hP0 ?_).elim
     have hP' : ∀ u v, P u v = 0 := fun u v => by
       by_contra hne
       have k := cross_cross hb hJ hgJ hP (fun w => (self_eq_neg ℝ V).1 (hP w w)) hPJ u u v
-      rw [show g (P (![x, y, z] 0) (![x, y, z] 1)) (![x, y, z] 2) = 0 from hα.trans α0, sq,
-        zero_mul, zero_smul] at k
+      rw [show g (P (![x, y, z] 0) (![x, y, z] 1)) (![x, y, z] 2) = 0 by
+        change g (P x y) z = 0; rw [h0]; simp, sq, zero_mul, zero_smul] at k
       have k2 := hPg u (P u v) v
       rw [k, map_zero, LinearMap.zero_apply] at k2
       have := hpos _ hne
       linarith
     exact LinearMap.ext₂ hP'
-  · have hq : 0 < α ^ 2 + β ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm h0)
-    obtain ⟨μ, hμ, hμ2⟩ : ∃ μ, 0 < μ ∧ μ ^ 2 = α ^ 2 + β ^ 2 :=
-      ⟨√(α ^ 2 + β ^ 2), Real.sqrt_pos.2 hq, Real.sq_sqrt hq.le⟩
-    have hi : μ⁻¹ * μ = 1 := inv_mul_cancel₀ hμ.ne'
-    let t := μ⁻¹ • (α • z + β • J z)
-    have ht : ∀ u, g u z = 0 → g u (J z) = 0 → g u t = 0 := fun u h1 h2 => by
-      simp [t, h1, h2]
-    have htt : g t t = 1 := by
-      simp only [t, map_smul, map_add, LinearMap.smul_apply, LinearMap.add_apply, smul_eq_mul, hz,
-        JJ, s0, hsymm (J z) z]
-      linear_combination (-μ⁻¹ ^ 2) * hμ2 + (μ⁻¹ * μ + 1) * hi
-    have hJt : J t = μ⁻¹ • (α • J z - β • z) := by
-      simp only [t, map_smul, map_add, hJ]; module
-    obtain ⟨b, hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, t])
-      (fun i => by fin_cases i <;> assumption) y0 y1 (ht _ a0 (flipJ a1))
-      (ht _ a1 ((JJ x z).trans a0)) (ht _ a2 (flipJ a3)) (ht _ a3 ((JJ y z).trans a2)) (by
-        change g (P x y) (J t) = 0
-        rw [hJt]
-        simp only [map_smul, map_sub, smul_eq_mul, hα, hβ]; ring)
-    refine ⟨μ, hμ, b, ?_⟩
-    convert hb using 1
-    change μ = g (P x y) t
-    simp only [t, map_smul, map_add, smul_eq_mul, hα, hβ]
-    linear_combination μ⁻¹ * hμ2 - μ * hi
+  · -- the third vector has the direction of `P x y`
+    obtain ⟨c, hc, hc1⟩ := exists_unit_smul hsymm hpos h0
+    have z2 : ∀ x y, g y (P x y) = 0 := fun x y => by
+      have := hPg x y y; rw [hsymm] at this; linarith
+    have z1 : ∀ x y, g x (P x y) = 0 := fun x y => by rw [hP, map_neg, z2, neg_zero]
+    have z2' : ∀ x y, g (J y) (P x y) = 0 := fun x y => by
+      have h1 := hPg x y (J y)
+      have h2 := hgJ (P x y) y
+      rw [hPJ, map_neg, LinearMap.neg_apply] at h1
+      rw [hsymm]; linarith
+    have z1' : ∀ x y, g (J x) (P x y) = 0 := fun x y => by rw [hP, map_neg, z2', neg_zero]
+    obtain ⟨b, hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, c • P x y])
+      (fun i => by
+        fin_cases i
+        · exact hx
+        · exact hy
+        · change g (c • P x y) (c • P x y) = 1
+          rw [map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul, hc1]) y0 y1
+      (by change g x (c • P x y) = 0; rw [map_smul, z1, smul_zero])
+      (by change g (J x) (c • P x y) = 0; rw [map_smul, z1', smul_zero])
+      (by change g y (c • P x y) = 0; rw [map_smul, z2, smul_zero])
+      (by change g (J y) (c • P x y) = 0; rw [map_smul, z2', smul_zero])
+      (by change g (P x y) (J (c • P x y)) = 0; rw [map_smul, map_smul, s0, smul_zero])
+    refine ⟨_, ?_, b, hb⟩
+    change 0 < g (P x y) (c • P x y)
+    rw [map_smul]
+    exact mul_pos hc (hpos _ h0)
 
 end MathlibExt.ThreeSymmetric

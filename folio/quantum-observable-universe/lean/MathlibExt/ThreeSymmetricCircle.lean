@@ -1,3 +1,4 @@
+import MathlibExt.ThreeSymmetricAdapted
 import MathlibExt.ThreeSymmetricCompactSeven
 import MathlibExt.ThreeSymmetricLeftInvariant
 import MathlibExt.ThreeSymmetricSo3
@@ -33,21 +34,6 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
   {br : E →ₗ[ℝ] E →ₗ[ℝ] E} (anti : ∀ x y, br x y = -br y x)
   (jacobi : ∀ x y z, br x (br y z) = br (br x y) z + br y (br x z))
   (inv : ∀ x y z, B (br x y) z = -B y (br x z))
-
-/-- The inner product of a positive form. -/
-@[reducible] def coreOfForm (B : LinearMap.BilinForm ℝ E) (hB : ∀ x y, B x y = B y x)
-    (hpos : ∀ x, x ≠ 0 → 0 < B x x) : InnerProductSpace.Core ℝ E where
-  inner x y := B x y
-  conj_inner_symm x y := hB y x
-  re_inner_nonneg x := by
-    by_cases h : x = 0
-    · simp [h]
-    · exact (hpos x h).le
-  add_left x y z := by simp
-  smul_left x y r := by simp
-  definite x h := by
-    by_contra hx
-    exact (hpos x hx).ne' h
 
 include hB hpos anti jacobi inv in
 /-- `commutator_complement` for a vector space with a positive form. -/

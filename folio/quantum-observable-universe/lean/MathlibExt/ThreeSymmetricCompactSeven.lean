@@ -83,18 +83,23 @@ theorem exists_top_plane {A : V →ₗ[ℝ] V} (hA : ∀ x y, ⟪A x, y⟫_ℝ =
     rw [h1] at h2
     exact (mul_pos_iff_of_pos_right huu).1 h2
   -- normalise
-  let l := Real.sqrt t
-  have hl : 0 < l := Real.sqrt_pos.2 htpos
-  have hl2 : l ^ 2 = t := Real.sq_sqrt htpos.le
-  let k := (Real.sqrt ⟪u, u⟫_ℝ)⁻¹
-  have hk : k ^ 2 * ⟪u, u⟫_ℝ = 1 := by
-    rw [inv_pow, Real.sq_sqrt huu.le, inv_mul_cancel₀ huu.ne']
   have hAA : A (A u) = -(t • (u : V)) := by
     have := congrArg Subtype.val hTu
     change -(A (A u)) = t • (u : V) at this
     rw [← this, neg_neg]
   have hAuu : ⟪A u, A u⟫_ℝ = t * ⟪(u : V), u⟫_ℝ := by
     rw [hA, hAA, inner_neg_right, neg_neg, real_inner_smul_right]
+  have nu : ‖(u : V)‖ ≠ 0 := norm_ne_zero_iff.2 fun e => hu0 (Subtype.ext e)
+  have nA : ‖A u‖ ≠ 0 := norm_ne_zero_iff.2 fun e => hBu (Subtype.ext e)
+  let k := ‖(u : V)‖⁻¹
+  let l := ‖A u‖ * k
+  have hl : 0 < l := mul_pos (norm_pos_iff.2 (norm_ne_zero_iff.1 nA))
+    (inv_pos.2 (norm_pos_iff.2 (norm_ne_zero_iff.1 nu)))
+  have hk : k ^ 2 * ⟪(u : V), u⟫_ℝ = 1 := by
+    rw [real_inner_self_eq_norm_sq, ← mul_pow, inv_mul_cancel₀ nu, one_pow]
+  have hl2 : l ^ 2 = t := by
+    rw [mul_pow, ← real_inner_self_eq_norm_sq, hAuu, mul_assoc, mul_comm ⟪(u : V), u⟫_ℝ, hk,
+      mul_one]
   refine ⟨k • (u : V), S.smul_mem _ u.2, (l⁻¹ * k) • A u, S.smul_mem _ (hS _ u.2), l, hl, ?_, ?_,
     ?_, ?_, fun z hz => ?_⟩
   · rw [real_inner_smul_left, real_inner_smul_right, ← mul_assoc, ← sq]
