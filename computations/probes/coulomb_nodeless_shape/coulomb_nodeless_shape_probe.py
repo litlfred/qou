@@ -68,11 +68,23 @@ def f_of(Z):
     return shell_f(rs, ws)[0]
 
 
+REGISTERED_INPUTS = "d4ab7822f0ba25501a3f0bc3fe60906322e00bd5"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    global hahn_exton_on_lattice, shell_f, alpha_em_hbar_c_mev_fm, nuclear_radius_fm
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import pinned_inputs  # noqa: E402
+    qb = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/probes/coulomb_shape_factor_qbessel_probe.py",
+                                 "coulomb_shape_factor_qbessel_probe_pinned")
+    hahn_exton_on_lattice, shell_f = qb.hahn_exton_on_lattice, qb.shell_f
+    ce = pinned_inputs.module_at(REGISTERED_INPUTS, "computations/coulomb_energy.py", "coulomb_energy_pinned")
+    alpha_em_hbar_c_mev_fm, nuclear_radius_fm = ce.alpha_em_hbar_c_mev_fm, ce.nuclear_radius_fm
     fz = {Z: f_of(Z) for Z in range(2, 51)}
     for Z in range(2, 51):
         print(Z, mp.nstr(fz[Z], 8))
-    ame = json.loads((COMP / "data" / "ame2020.json").read_text(), parse_float=str)["entries"]
+    ame = json.loads(pinned_inputs.text_at(REGISTERED_INPUTS, "computations/data/ame2020.json"),
+                     parse_float=str)["entries"]
     B = {(int(e["Z"]), int(e["A"])): mp.mpf(e["binding_energy_total_keV"]) / 1000 for e in ame}
     aHc = alpha_em_hbar_c_mev_fm()
 
@@ -99,9 +111,9 @@ def main():
     w.add_data("f_uniform_ball", mp.nstr(BALL, 30))
     w.add_data("f_nodeless", {str(Z): mp.nstr(v, 30) for Z, v in fz.items()})
     w.add_data("mirrors", {k: {kk: mp.nstr(vv, 12) for kk, vv in v.items()} for k, v in mirrors.items()})
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="coulomb_nodeless_shape/PREREGISTRATION.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="coulomb_nodeless_shape/PREREGISTRATION.md")
     w.save()
 
 
