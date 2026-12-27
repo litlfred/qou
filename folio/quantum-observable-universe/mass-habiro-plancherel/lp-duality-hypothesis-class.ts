@@ -26,9 +26,6 @@ export default definition({
   uses: [
     "prop:operator-selection-lp",
   ],
-  cites: [
-    "schrijver1986theory",
-  ],
   lean: {
     ref: "qou:QOU.BraidKnot.HasFiniteLPDuality",
     validation: "stub",

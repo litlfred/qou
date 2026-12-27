@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-laplace-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-laplace-obstruction",
+  "kind": "proposition",
+  "title": "No product on endomorphisms of finite rank makes the Laplace transform multiplicative",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-laplace",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-laplace-obstruction"
+  ],
+  "tags": [
+    "laplace",
+    "convolution",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.Core.LaplaceProductObstruction.generator_eq_zero",
+  "text": "categorical-laplace-obstruction.md",
+  "provenance": "authored"
+}
