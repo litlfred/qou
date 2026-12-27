@@ -145,8 +145,6 @@ exists. $\square$
 commutative ring in which $q$ and every $q^{2k} - 1$, $k \neq 0$, are invertible. Over $\mathbb{R}$
 the coupling can be symmetrised as in (ii).
 
-*$R$-matrix reading.* For $\ell(\lambda) \le 2$ these matrices are the evaluations of the $U_q(\mathfrak{sl}_2)$ $R$-matrix on the corresponding Schur–Weyl summand \cite{jimbo1986}, which is how they enter the crossings of braid and knot diagrams.
-
 The classical Young seminormal form (Young \cite{young1901}, Rutherford
 \cite{rutherford1948}) represents the symmetric group $S_n$ on the basis
 of standard Young tableaux with diagonal entry $1/\rho$ for the

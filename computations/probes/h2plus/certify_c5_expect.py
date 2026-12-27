@@ -37,6 +37,7 @@ import certify_c5_residual as C5  # noqa: E402
 from certified_ritz import xi_moment, eta_moment  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
 from codata_2022_source import MASS_RATIO_P_E  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 MU = F(str(mp.nstr(MASS_RATIO_P_E, 30))) / 2
 INP = json.loads((HERE / "h2plus-inputs.json").read_text())
@@ -113,7 +114,7 @@ if __name__ == "__main__":
     from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
     t0 = time.time()
     if len(sys.argv) > 1:
-        print(json.dumps(certify(sys.argv[1], sys.argv[2]), indent=1), time.time() - t0)
+        print(json.dumps(certify(sys.argv[1], sys.argv[2]), indent=1, default=_mpf_strict_json_default), time.time() - t0)
     else:
         workers = min(len(C5.POINTS), os.cpu_count() or 1)
         if workers <= 1:
@@ -133,8 +134,8 @@ if __name__ == "__main__":
                     "independent",
                     reason="reads no value of q0: exact rational H2+ C5.2 expectation-value intervals in atomic units",
                 ),
-                indent=2,
+                indent=2,default=_mpf_strict_json_default
             )
             + "\n"
         )
-        print(json.dumps(out, indent=1))
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

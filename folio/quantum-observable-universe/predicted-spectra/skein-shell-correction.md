@@ -1,4 +1,4 @@
-The Skein binding Lagrangian ([Skein binding Lagrangian](#def:skein-binding-lagrangian)) derives the smooth, liquid-drop nuclear binding energy directly from the :refterm[categorical action]{#categorical-action}. This derivation predicts that :refterm[neutron]{#categorical-neutron} excess grows with $p$. However, it misses the shell structure. Nuclei exhibit anomalously high binding at the stability pairs $\{2, 8, 20, 28, 50, 82, 126\}$. Shell corrections demand a discrete term in the binding energy. This escapes the smooth continuous formula.
+The Skein binding Lagrangian ([Skein binding Lagrangian](#def:skein-binding-lagrangian)) derives the smooth, liquid-drop nuclear binding energy from the :refterm[categorical action]{#categorical-action}. This derivation predicts that :refterm[neutron]{#categorical-neutron} excess grows with $p$. It misses the shell structure. Nuclei exhibit anomalously high binding at the stability pairs $\{2, 8, 20, 28, 50, 82, 126\}$. Shell corrections need a discrete term in the binding energy, which the smooth formula does not contain.
 
 **The gap in the derivation.**
 

@@ -1,7 +1,7 @@
 Each factor is non-zero on the domain: $\lvert q^{-k} z\rvert
 < q^{-k} \cdot q = q^{\,1-k} \leq 1$ for $k \geq 1$, so
 $1 - q^{-k} z \neq 0$
-([quantum dilogarithm](#conj:quantum-dilogarithm)). Writing
+([quantum dilogarithm](#def:quantum-dilogarithm-disambiguation)). Writing
 $a_k = q^{-k} z$, the geometric series $\sum_{k \geq 1} \lvert a_k\rvert
 = \lvert z\rvert \sum_{k\geq 1} q^{-k}$ converges since $q > 1$. On the
 domain every denominator obeys the uniform lower bound
@@ -21,10 +21,9 @@ $\lvert g_k\rvert$ once $\lvert g_k\rvert$ is small, so the series
 $\sum_k \log(1 + g_k)$ converges. The product is the exponential of its
 sum, and an exponential is never $0$. $\square$
 
-*This is the **convergence half** of the brane-tower programme — the
-claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that
-survives the refutation of the level-selection rule $n_\star$. It
-establishes that $\Phi_q$ is a genuine analytic object on $\lvert z\rvert
+*This is the **convergence half** of the claim of
+[brane tower in $z$-Habiro](#conj:brane-tower-z-habiro). It
+establishes that $\Phi_q$ is an analytic object on $\lvert z\rvert
 < q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
 target.*
 

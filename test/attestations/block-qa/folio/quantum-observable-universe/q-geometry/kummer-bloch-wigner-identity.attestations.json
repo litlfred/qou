@@ -375,6 +375,23 @@
           "reviewed_at": "2026-12-07T19:16:15.829Z",
           "md": "32d3d997a1ec"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bfb94b10599c",
+          "ts": "19a831f4f4eb",
+          "lean": "849e4b1f5d01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Knot.KummerRadial.kummer (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KummerRadial/Kummer.lean). Lean: for Im z > 0, D(z) = Im Li2(z) + log|z| arg(1 - z). The edit retitles the proof paragraph ('The idea of the proof'), drops 'in disguise', and changes a dash to 'given in'; the hypothesis Im z > 0 and the radial argument are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

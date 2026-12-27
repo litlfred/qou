@@ -112,6 +112,7 @@ export default chapter({
         "h2-molecular-braid-table-data",
         "h2-covalent-channel-interference",
         "h2-lp-dual-binding",
+        "h2-lp-dual-binding-proof",
         "h2-bond-length-interpretation",
       ],
     }),
@@ -142,8 +143,9 @@ export default chapter({
         "co2-computation-intro",
         "co2-molecular-braid",
         "co2-molecular-braid-remark",
-        "co2-linear-geometry-and-d0",
         "co2-lp-dual-binding",
+        "co2-lp-dual-binding-proof",
+        "co2-linear-geometry-and-d0",
         "co2-lp-dual-shadow-prices",
         "co2-vsepr-and-per-bond-energy",
         "co2-double-bond-symmetry",
@@ -152,15 +154,15 @@ export default chapter({
 
     // ── §6. CH₄: tetrahedral methane ────────────────────────────────
     section({
-      title: "Methane: tetrahedral bonding from braid optimization",
+      title: "Methane: four equal bonds",
       label: "sec:ch4-computation",
       blocks: [
         "ch4-computation-intro",
         "ch4-molecular-braid",
         "ch4-molecular-braid-remark",
-        "ch4-tetrahedral-from-phi1",
         "ch4-lp-dual-binding",
-        "ch4-tetrahedral-symmetry",
+        "ch4-lp-dual-binding-proof",
+        "ch4-hydrogen-interactions",
       ],
     }),
 
@@ -207,6 +209,7 @@ export default chapter({
         "benzene-molecular-braid",
         "benzene-molecular-braid-remark",
         "benzene-threading-emergence",
+        "benzene-threading-emergence-proof",
         "benzene-threading-selection",
         "benzene-bond-equalization",
         "benzene-assembly-spine",

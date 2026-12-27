@@ -147,6 +147,8 @@ export default chapter({
       label: "sec:particles-defined-weak-higgs",
       blocks: [
         "pd-weak-bosons-guide",
+        "weak-triplet-vertex",
+        "weak-triplet-vertex-proof",
         "w-boson",
         "z-boson",
         "pd-higgs-guide",

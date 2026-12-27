@@ -1,4 +1,5 @@
 import QOU.MassTheory.MTower.CableSymmetriserTrace
+import MathlibExt.QStep
 
 /-!
 # The two forms of the cable symmetriser agree, and the `sl_N` value of its trace
@@ -26,6 +27,8 @@ Then, writing `[n] = Σ_{i<n} q^{n−1−i} q̄^i` (`q q̄ = 1`, the balanced `q
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.CableSymmetriser
+
+open QStep (qIntSym)
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.DisjointBlockTrace
   QOU.MathlibExt.HeckeSandwichReduces QOU.MathlibExt.OcneanuExpectationLadder
@@ -142,36 +145,33 @@ theorem colour_cable_cut_trace [BraidedTower T] (OE : OcneanuExpectation T) (q h
 
 /-! ## The `sl_N` value -/
 
-/-- The balanced `q`-integer `[n] = Σ_{i<n} q^{n−1−i} q̄^i`. -/
-def qint (q qi : R) (n : ℕ) : R := ∑ i ∈ range n, q ^ (n - 1 - i) * qi ^ i
-
-theorem qint_succ (q qi : R) (n : ℕ) : qint q qi (n + 1) = q ^ n + qi * qint q qi n := by
-  unfold qint
-  rw [Finset.sum_range_succ', Finset.mul_sum, add_comm]
+theorem qint_succ (q qi : R) (n : ℕ) : qIntSym q qi (n + 1) = q ^ n + qi * qIntSym q qi n := by
+  unfold qIntSym
+  rw [Finset.sum_range_succ, Finset.mul_sum, add_comm]
   refine congrArg₂ (· + ·) (by simp) (sum_congr rfl fun i hi => ?_)
   have hi' := mem_range.1 hi
-  rw [show n + 1 - 1 - (i + 1) = n - 1 - i by omega, pow_succ]
+  rw [show n + 1 - 1 - i = n - 1 - i + 1 by omega, pow_succ]
   ring
 
 /-- One factor: `[N] · (1 + z q [m+1]_{q²}) = q^{m+1} [N+m+1]` whenever `[N] z = q^N`. -/
-theorem slN_step (q qi z : R) (hq : q * qi = 1) (N : ℕ) (hz : qint q qi N * z = q ^ N) :
-    ∀ m, qint q qi N * (1 + z * q * ∑ j ∈ range (m + 1), q ^ (2 * j))
-      = q ^ (m + 1) * qint q qi (N + m + 1)
+theorem slN_step (q qi z : R) (hq : q * qi = 1) (N : ℕ) (hz : qIntSym q qi N * z = q ^ N) :
+    ∀ m, qIntSym q qi N * (1 + z * q * ∑ j ∈ range (m + 1), q ^ (2 * j))
+      = q ^ (m + 1) * qIntSym q qi (N + m + 1)
   | 0 => by
     rw [show N + 0 + 1 = N + 1 from rfl, qint_succ]
     simp only [range_one, sum_singleton, mul_zero, pow_zero, mul_one, zero_add, pow_one]
-    linear_combination q * hz - qint q qi N * hq
+    linear_combination q * hz - qIntSym q qi N * hq
   | m + 1 => by
     have ih := slN_step q qi z hq N hz m
     rw [sum_range_succ, show N + (m + 1) + 1 = (N + m + 1) + 1 by omega, qint_succ]
-    linear_combination ih + q ^ (2 * (m + 1) + 1) * hz - q ^ (m + 1) * qint q qi (N + m + 1) * hq
+    linear_combination ih + q ^ (2 * (m + 1) + 1) * hz - q ^ (m + 1) * qIntSym q qi (N + m + 1) * hq
 
 /-- **The `sl_N` value of the trace, without division.** If `[N] · z = q^N`, then
 `[N]^k · tr(P_k) = Π_{m<k} q^{m+1} [N+m+1]` `= q^{k(k+1)/2} [N+1] ⋯ [N+k]`. -/
 theorem tr_sym_slN [BraidedTower T] (q qi h : R) (hqq : q * qi = 1)
     (hq : ∀ m, T.g m * T.g m = h • T.g m + 1) (hqh : q * h + 1 = q * q) (N : ℕ)
-    (hz : qint q qi N * T.z = q ^ N) (b k : ℕ) :
-    qint q qi N ^ k * T.tr (Sym T q b k) = ∏ m ∈ range k, q ^ (m + 1) * qint q qi (N + m + 1) := by
+    (hz : qIntSym q qi N * T.z = q ^ N) (b k : ℕ) :
+    qIntSym q qi N ^ k * T.tr (Sym T q b k) = ∏ m ∈ range k, q ^ (m + 1) * qIntSym q qi (N + m + 1) := by
   rw [tr_sym q h hq hqh, ← card_range k, ← prod_const, card_range, ← prod_mul_distrib]
   exact prod_congr rfl fun m _ => slN_step q qi T.z hqq N hz m
 

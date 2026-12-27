@@ -2,7 +2,7 @@
 Each :refterm[photon]{#photon} is the Hecke algebra element $\gamma = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. The derivation uses the 3-term specialization $\varphi_{01} = 0$.
 
 **Step 1: expand the product $\gamma_1 \cdot \gamma_2$.**
-Their product NF in $H_3(q)$ yields terms $L_+$ and $L_-$ exclusively from cross-color products.
+Their product NF in $H_3(q)$ yields terms $L_+ = \sigma_0\sigma_1$ and $L_- = \sigma_1\sigma_0$. At $\varphi_{01} = 0$ they come only from cross-color products. For $\varphi_{01} \neq 0$ the chiral vertex also contributes, since $\sigma_0\sigma_1^{-1} = L_+ - h\sigma_0$.
 
 **Quark creation: step-by-step reduction of $L_+ \cdot e^-$.**
 The word $L_+ = \sigma_0\sigma_1$ applied to the :refterm[electron]{#electron-knot} word $e^- = \sigma_0\sigma_1\sigma_0$ reduces to:

@@ -10,6 +10,5 @@ If discharged, the joint action gives:
 3. **Sharpness of the depth correspondence via representation theory.** The correspondence's
  sharpness condition (image generates $\mathcal{P}_n / \mathcal{P}_{n-1}$
  non-trivially) reduces to non-vanishing of certain
- $G_{\mathrm{mot}} \rtimes B_n$-invariants — a representation-
- theoretic question, much more tractable than
- transcendence-theoretic ones.
+ $G_{\mathrm{mot}} \rtimes B_n$-invariants, a question in
+ representation theory rather than in transcendence theory.

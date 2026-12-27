@@ -1,8 +1,7 @@
 The :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$ acts on the three embeddings of the $5_2$
 trace field by exchanging the complex-conjugate pair $\xi_1 \leftrightarrow
 \bar{\xi_1}$ and fixing the real embedding $\xi_3$. That single observation
-fixes where a bar-odd datum can live, and it is stated separately from the
-identity it follows from.
+fixes where a bar-odd datum can live.
 
 **The even and odd channels are geometrically distinguishable**
 
