@@ -774,8 +774,6 @@ export default chapter({
         "phi-q-resums-trace-series",
         "phi-q-resums-trace-series-table-data",
         "markov-axiom-recursive-ascent-remark",
-        "rem-c3-s-imq-decay-projection",
-        "rem-qstar-decay-sector-q0",
         "rem-ohtsuki-tower-bar-parity",
         "adjoint-torsion-derivative-duality-prior-art",
         "full-pole-structure-mass-trace-interpretation",
