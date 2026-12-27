@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Exact
+import Mathlib.LinearAlgebra.TensorProduct.Basic
 import QOU.BraidsAndKnots.CupRingPiece
 
 /-!
@@ -335,5 +336,129 @@ noncomputable def pieceEquiv (E : Fin n → Fin n → R) (d : ℕ) : Q E d ≃�
     ((toPiece E d).quotKerEquivOfSurjective (toPiece_surjective E d))
 
 end Bridge
+
+/-! ## Base change
+
+For an `R`-algebra `S`, the pieces over `S` of the pushed-forward relation map onto
+`S ⊗[R] Q E d`. -/
+
+section BaseChange
+
+open TensorProduct
+
+variable {S : Type*} [CommRing S] [Algebra R S]
+
+/-- Pushing the coefficients into `S`. -/
+noncomputable def push (d : ℕ) : T n R d →ₗ[R] T n S d :=
+  Finsupp.mapRange.linearMap (Algebra.linearMap R S)
+
+theorem push_single (d : ℕ) (w : Fin d → Fin n) (c : R) :
+    push (S := S) d (Finsupp.single w c) = Finsupp.single w (algebraMap R S c) :=
+  Finsupp.mapRange_single (hf := map_zero _)
+
+theorem push_snocMap (j : Fin n) (d : ℕ) (t : T n R d) :
+    push (S := S) (d + 1) (snocMap j d t) = snocMap j d (push d t) := by
+  induction t using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
+  | single w c =>
+    simp [push_single, snocMap, Finsupp.mapDomain_single]
+
+theorem push_ellMap (E : Fin n → Fin n → R) (j : Fin n) (d : ℕ) (t : T n R d) :
+    push (S := S) (d + 1) (ellMap E j d t) =
+      ellMap (fun i j => algebraMap R S (E i j)) j d (push d t) := by
+  simp only [ellMap, LinearMap.coeFn_sum, Finset.sum_apply, map_sum, LinearMap.smul_apply,
+    map_smul, push_snocMap, algebraMap_smul]
+
+theorem push_cupMap (E : Fin n → Fin n → R) (d : ℕ) (t : T n R d) :
+    push (S := S) (d + 2) (cupMap E d t) =
+      cupMap (fun i j => algebraMap R S (E i j)) d (push d t) := by
+  simp only [cupMap, LinearMap.coeFn_sum, Finset.sum_apply, map_sum, LinearMap.comp_apply,
+    push_snocMap, push_ellMap]
+
+theorem push_I (E : Fin n → Fin n → R) (d : ℕ) {t : T n R d} (ht : t ∈ I E d) :
+    push (S := S) d t ∈ I (fun i j => algebraMap R S (E i j)) d := by
+  match d with
+  | 0 => simp only [I, Submodule.mem_bot] at ht ⊢; rw [ht, map_zero]
+  | 1 => simp only [I, Submodule.mem_bot] at ht ⊢; rw [ht, map_zero]
+  | d + 2 =>
+    rw [I_succ_succ, Submodule.mem_sup] at ht
+    obtain ⟨y, hy, z, ⟨c, rfl⟩, rfl⟩ := ht
+    rw [map_add, I_succ_succ]
+    refine add_mem (Submodule.mem_sup_left ?_)
+      (Submodule.mem_sup_right ⟨push d c, (push_cupMap E d c).symm⟩)
+    have key : (⨆ j, (I E (d + 1)).map (snocMap j (d + 1))) ≤
+        ((⨆ j, (I (fun i j => algebraMap R S (E i j)) (d + 1)).map (snocMap j (d + 1))).restrictScalars
+          R).comap (push (d + 2)) := by
+      refine iSup_le fun j => ?_
+      rintro _ ⟨s, hs, rfl⟩
+      rw [Submodule.mem_comap, Submodule.restrictScalars_mem, push_snocMap]
+      exact Submodule.mem_iSup_of_mem j ⟨_, push_I E (d + 1) hs, rfl⟩
+    exact key hy
+
+/-- **Over `S` the ideal is spanned by the pushed ideal over `R`.** -/
+theorem I_le_span_push (E : Fin n → Fin n → R) (d : ℕ) :
+    I (fun i j => algebraMap R S (E i j)) d ≤ Submodule.span S (push d '' (I E d : Set (T n R d))) := by
+  match d with
+  | 0 => simp [I]
+  | 1 => simp [I]
+  | d + 2 =>
+    rw [I_succ_succ, sup_le_iff, iSup_le_iff]
+    refine ⟨fun j => ?_, ?_⟩
+    · rw [Submodule.map_le_iff_le_comap]
+      refine (I_le_span_push E (d + 1)).trans ?_
+      rw [Submodule.span_le]
+      rintro _ ⟨s, hs, rfl⟩
+      rw [SetLike.mem_coe, Submodule.mem_comap, ← push_snocMap]
+      exact Submodule.subset_span ⟨_, snocMap_I E j (d + 1) ⟨s, hs, rfl⟩, rfl⟩
+    · rintro _ ⟨c, rfl⟩
+      induction c using Finsupp.induction_linear with
+      | zero => simp
+      | add x y hx hy => rw [map_add]; exact add_mem hx hy
+      | single w c =>
+        have : (Finsupp.single w c : T n S d) = c • push d (Finsupp.single w (1 : R)) := by
+          rw [push_single, map_one, Finsupp.smul_single, smul_eq_mul, mul_one]
+        rw [this, map_smul, ← push_cupMap]
+        refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, ?_, rfl⟩)
+        rw [I_succ_succ]
+        exact le_sup_right (a := ⨆ j, (I E (d + 1)).map (snocMap j (d + 1)))
+          ⟨Finsupp.single w (1 : R), rfl⟩
+
+/-- The comparison map `T_S d → S ⊗ Q_R d`, `single w c ↦ c ⊗ [w]`. -/
+noncomputable def cmp (E : Fin n → Fin n → R) (d : ℕ) : T n S d →ₗ[S] S ⊗[R] Q E d :=
+  Finsupp.linearCombination S fun w => (1 : S) ⊗ₜ Submodule.Quotient.mk (Finsupp.single w 1)
+
+theorem cmp_push (E : Fin n → Fin n → R) (d : ℕ) (t : T n R d) :
+    cmp (S := S) E d (push d t) = (1 : S) ⊗ₜ Submodule.Quotient.mk t := by
+  induction t using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [map_add, map_add, hx, hy, Submodule.Quotient.mk_add, tmul_add]
+  | single w c =>
+    rw [push_single, cmp, Finsupp.linearCombination_single, algebraMap_smul, ← tmul_smul,
+      ← Submodule.Quotient.mk_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
+
+/-- **The pieces over `S` map onto `S ⊗[R] Q E d`.** -/
+noncomputable def baseChange (E : Fin n → Fin n → R) (d : ℕ) :
+    Q (fun i j => algebraMap R S (E i j)) d →ₗ[S] S ⊗[R] Q E d :=
+  (I _ d).liftQ (cmp E d) <| (I_le_span_push E d).trans <| Submodule.span_le.2 <| by
+    rintro _ ⟨t, ht, rfl⟩
+    rw [SetLike.mem_coe, LinearMap.mem_ker, cmp_push,
+      (Submodule.Quotient.mk_eq_zero _).2 ht, tmul_zero]
+
+theorem baseChange_surjective (E : Fin n → Fin n → R) (d : ℕ) :
+    Function.Surjective (baseChange (S := S) E d) := by
+  intro x
+  induction x using TensorProduct.induction_on with
+  | zero => exact ⟨0, map_zero _⟩
+  | tmul s x =>
+    obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+    refine ⟨s • Submodule.Quotient.mk (push d t), ?_⟩
+    rw [map_smul, baseChange, Submodule.liftQ_apply, cmp_push, smul_tmul', smul_eq_mul, mul_one]
+  | add x y hx hy =>
+    obtain ⟨a, rfl⟩ := hx
+    obtain ⟨b, rfl⟩ := hy
+    exact ⟨a + b, map_add _ _ _⟩
+
+end BaseChange
 
 end QOU.BraidsAndKnots.CupRingKoszulTail
