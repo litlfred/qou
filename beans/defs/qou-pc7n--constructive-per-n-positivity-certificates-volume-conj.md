@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T16:01:29Z
+updated_at: 2026-12-27T16:24:46Z
 parent: qou-dk7p
 ---
 
@@ -124,3 +124,8 @@ The small-N certificates (8₁₈ and 10₁₂₃ at N = 4, 5) are in litlfred/q
 
 ## 2026-12-27 16:02Z
 litlfred/qou#20759 (the small-N certificates) is merged. The uniform-in-N part is still open and free.
+
+
+
+## 2026-12-27 16:25Z claimed: the uniform-in-N part
+Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).

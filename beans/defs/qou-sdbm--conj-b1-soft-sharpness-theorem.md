@@ -1,18 +1,15 @@
 ---
 # qou-sdbm
-$schema: bean/1.0.0
-title: 'Prove or refute conj:b1-soft-sharpness-theorem (non-vanishing depth-2 regulator)'
+title: Prove or refute conj:b1-soft-sharpness-theorem (non-vanishing depth-2 regulator)
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T16:23:44Z
+updated_at: 2026-12-27T16:24:45Z
 parent: qou-vwtg
-targets:
-    - 'conj:b1-soft-sharpness-theorem'
-    - 'conj:depth-2-identification-bloch-suslin'
 ---
 
 folio/quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem.ts was demoted from prop: to conj: on 2026-12-08 (owner card 2026-12-08). Its Lean (QOU.AppendixSurreals.B1SoftSharpnessTheorem.b1_soft_sharpness) combines two hypothesis fields of an uninstantiated context class.
@@ -25,3 +22,8 @@ qou-d61q is resolved and a Lean statement over a formal model of tau_arch proves
 2026-12-27: proved as `QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero` on the same branch as qou-d61q; same card.
 
 2026-12-27: same PR #20866. Complete this bean when it merges.
+
+
+
+## 2026-12-27 16:25Z
+Proved and approved by the owner; in litlfred/qou#20866, which is with the merge thread. Close this bean when that PR merges.

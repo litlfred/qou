@@ -1,6 +1,5 @@
 ---
 # qou-rsid
-$schema: bean/1.0.0
 title: 'q-RH: identify the Reeb derivation xi_q with an operator whose spectrum is the Frobenius exponents (HasReebSpectralCoords instance)'
 status: todo
 type: task
@@ -10,10 +9,8 @@ tags:
     - q-riemann-hypothesis
     - lean-formalisation
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-27T13:22:54Z
+updated_at: 2026-12-27T16:24:45Z
 parent: qou-4fqg
-targets:
-    - 'cor:spectral-half-line'
 ---
 
 Successor of `qou-qspc` (completed 2026-11-28 via PR #10077), which built the carrier but did not close the identification. Filed 2026-12-18 by fix14 thread f6 (owner's "Fix all 14 (standing rule)" card), because `cor:spectral-half-line` still cited the completed bean for an open hypothesis.
@@ -31,3 +28,8 @@ A sorry-free, ring-first Lean instance (or theorem constructing one) of `HasReeb
 2026-12-26 (Wenzl thread): owner card chose option A. Periodic reading refuted for every Weil datum with algebraic q and one algebraic eigenvalue (so every curve over a finite field), conditional only on the cited class GelfondSchneider (a 1934 theorem, not in Mathlib). Lean QOU/Transcendental/BringsSurface/ReebPeriodicGelfondSchneider.lean, PR #19894, issue #19892. Bean stays open: the non-periodic identification of the Reeb derivation is unresolved.
 
 2026-12-27: PR #20625 merged (6056ea3c94). The Gelfond-Schneider theorem is proved in Lean, the class `GelfondSchneider` is removed, and `not_periodic_hasReebSpectralCoords_of_algebraic` has no hypothesis from transcendence theory and holds for any index. Issue #20539 is closed.
+
+
+
+## 2026-12-27 16:25Z
+Gelfond–Schneider is now proved on main (litlfred/qou#20625 merged), so this bean no longer depends on an assumed theorem. Reported by 'Clear stalled milestone items, part 1'.
