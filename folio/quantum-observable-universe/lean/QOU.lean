@@ -848,6 +848,7 @@ import HeckeTemperleyLieb.LinkSkeinModule
 import HeckeTemperleyLieb.MacdonaldTelescope
 import HeckeTemperleyLieb.MalcevQuillenAndJucysMurphyDeformation
 import HeckeTemperleyLieb.MarkovGramRealSymm
+import HeckeTemperleyLieb.MarkovPrefactorResummation
 import HeckeTemperleyLieb.MarkovTraceAtOne
 import HeckeTemperleyLieb.MarkovTraceClassicalLimit
 import HeckeTemperleyLieb.MarkovTraceOnHecke
@@ -940,6 +941,7 @@ import HeckeTemperleyLieb.SymmetrySignAmGm
 import HeckeTemperleyLieb.SytAdmissible
 import HeckeTemperleyLieb.TLExceptionalEight
 import HeckeTemperleyLieb.TLExceptionalModules
+import HeckeTemperleyLieb.TLTypeDDuality
 import HeckeTemperleyLieb.TLExceptionalSix
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
@@ -1182,6 +1184,7 @@ import MathlibExt.DeckInvolution
 import MathlibExt.DemazureOperator
 import MathlibExt.DetPairSums
 import MathlibExt.DimensionZero
+import MathlibExt.DiracWeitzenbock
 import MathlibExt.DirectionalWronskian
 import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
@@ -1223,6 +1226,7 @@ import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
 import MathlibExt.StableBlochMap
 import MathlibExt.SuslinTheorem
+import MathlibExt.LinIndepScalarMember
 import MathlibExt.PrimitiveDecomposable
 import MathlibExt.TensorGL
 import MathlibExt.RationalKProduct
@@ -1477,6 +1481,7 @@ import MathlibExt.CasimirRoots.RootConnection
 import MathlibExt.CasimirRoots.RootVectors
 import MathlibExt.CasimirRoots.SemisimpleConnection
 import MathlibExt.CasimirRoots.SemisimpleRootVectors
+import MathlibExt.GradedQuantumTorus
 import MathlibExt.LocalizationDerivation
 import MathlibExt.LieRankOneRoots
 import MathlibExt.LieRegularCartanAbelian
@@ -2545,14 +2550,12 @@ import QOU.Confinement.lp_dual_stability
 import QOU.Confinement.neutron_qvalue_symbolic
 import QOU.Confinement.nucleon_ordering_factorization
 import QOU.Confinement.operator_selection_lp
-import QOU.Confinement.positron_correction
 import QOU.Confinement.qbeta_channel_split
 import QOU.Confinement.qbeta_counit_vs_trace
 import QOU.Confinement.qbeta_energy_scale
 import QOU.Confinement.qbeta_tower_bound
 import QOU.Confinement.silver_ratio_beta_decay_null
 import QOU.Confinement.transfer_matrix_identities
-import QOU.Confinement.tritium_qvalue_symbolic
 import QOU.Core.A2MomentSkeletonWitness
 import QOU.Core.A4InterfaceMagnitudeAlgebra
 import QOU.Core.AdelicMassPlaces
@@ -3703,7 +3706,9 @@ import QOU.InformationTheory.q_gl_fiber_functor
 import QOU.InformationTheory.q_gl_obstruction_calc
 import QOU.Interactions
 import QOU.Leptons.CoendGenerationSplitting
+import QOU.Lichnerowicz.BergerSphere
 import QOU.Lichnerowicz.DolbeaultDiracSquare
+import QOU.Lichnerowicz.ReebClifford
 import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
@@ -4549,6 +4554,7 @@ import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Nuclear.ChargePlacementMirrorLaw
 import QOU.Nuclear.LevelAverageCharge
 import QOU.Nuclear.ChargePerSiteNumbering
+import QOU.Nuclear.PairChargeForced
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
@@ -5105,6 +5111,7 @@ import QOU.Observations.MassReadingForced
 import QOU.Observations.MesonElectronMassCoincidence
 import QOU.Observations.MesonElectronSeparatingInvariants
 import QOU.Observations.MolecularOrderingSelection
+import QOU.Observations.MolecularSelectionStatements
 import QOU.Observations.NeutralPairResponse
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
@@ -7125,6 +7132,11 @@ import QOU.Transcendental.RadoBridge.FaceLiftRegular
 import QOU.Transcendental.RadoBridge.EdgeMap
 import QOU.Transcendental.RadoBridge.EdgeLiftRegular
 import QOU.Transcendental.RadoBridge.HolomorphicCellLifts
+import QOU.Transcendental.RadoBridge.SliceNhd
+import QOU.Transcendental.RadoBridge.LiftCornerLimit
+import QOU.Transcendental.RadoBridge.CornerBasis
+import QOU.Transcendental.RadoBridge.FaceClosure
+import QOU.Transcendental.RadoBridge.FaceExtend
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5

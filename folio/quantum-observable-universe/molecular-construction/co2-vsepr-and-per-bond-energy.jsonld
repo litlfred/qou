@@ -12,11 +12,11 @@
   ],
   "label": "rem:co2-vsepr-and-per-bond-energy",
   "kind": "remark",
-  "title": "VSEPR as $\\Phi_1$ minimisation; per-bond energy by bond order",
+  "title": "Repulsion on a sphere and per-bond energy by bond order",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-co2-molecular-braid"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-co2-lp-dual-binding",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-co2-lp-dual-binding",
   "tags": [
     "CO2",
     "VSEPR",

@@ -6,7 +6,7 @@ import QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures.Kas
 The algebraic part of this module lives in `QOU.Core.GrothendieckPeriodDownstreamConjectures` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `gpc_all_three_qou_volumes_transcendental` (kept with it, because their statements or proofs are analytic or use it: `hyperbolicVolumeIndependenceOfGPC`, `singleVolumeIrrationalOfGPC`, `borelZagierQOUOfGPC`, `singleVolumeIrrationalityOfGPC`, `borelZagierQouVolumesOfGPC`, `gpc_four_periods_qLinearIndependent`, `bringFigureEightDepth2_grouplike_transcendental_of_gpc`, `kashaevSurreal_volume_transcendental_of_gpc`, `schanuel_torsion_log_transcendental`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `gpc_all_three_qou_volumes_transcendental` (kept with it, because their statements or proofs are analytic or use it: `hyperbolicVolumeIndependenceOfGPC`, `singleVolumeIrrationalOfGPC`, `borelZagierQOUOfGPC`, `singleVolumeIrrationalityOfGPC`, `gpc_four_periods_qLinearIndependent`, `bringFigureEightDepth2_grouplike_transcendental_of_gpc`, `kashaevSurreal_volume_transcendental_of_gpc`, `schanuel_torsion_log_transcendental`). Every declaration whose statement and proof are algebraic lives in Core.
 
 The earlier steps of this file are a chain of modules under `GrothendieckPeriodDownstreamConjectures/`, one
 archimedean step each (issue #12834).
