@@ -1,4 +1,4 @@
-The mass-endomorphism conjecture states that the :refterm[Hecke mass element]{#hecke-mass-element} $\Phi_{\mathrm{mass}}$ admits a closed-form NF decomposition. Its **transient (brane-tower) component** is the sum
+The brane-tower model represents the **transient component** of the :refterm[Hecke mass element]{#hecke-mass-element} $\Phi_{\mathrm{mass}}$ by the sum
 
 $$
   \Phi_{\mathrm{mass}}^{\mathrm{trans}}(\beta)

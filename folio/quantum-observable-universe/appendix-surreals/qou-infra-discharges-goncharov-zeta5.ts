@@ -8,6 +8,7 @@ export default conjecture({
   uses: [
     "prop:depth-2-identification-bloch-suslin",
     "rem:conway-kt-vol-injectivity-test",
+    "thm:complex-volume-rogers",
   ],
   cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021", "neumann2004"],
   tags: [

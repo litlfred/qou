@@ -21,6 +21,34 @@
         },
         "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
         "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bad75eaedbdff98fb73d2434918d379fd7288965",
+        "evidence": "Page, Lean ref and notes read again after main added the complex volume theorem to the same block"
+      },
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "52bc60b0a1d1cd0692432f5a5eb70b5df735d3b9",
+        "evidence": "Page, Lean ref and notes read again after main added the complex volume theorem to the same block"
       }
     ]
   }
