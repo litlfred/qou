@@ -160,3 +160,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 - 2026-12-27: owner confirmed merging #20378 and #20411. The last seven pages on the fitted c_3 are retired in PR #20431 (issue #20429, head 5e77d774212, stacked on #20411); wording card pending.
 
 - 2026-12-27: owner approved PR #20431; with the merge thread.
+
+2026-12-27: bond-order-eq-jet-degree-proof sketch settled by disproof, conjecture retired, PR 20471 (qou-t3bo).

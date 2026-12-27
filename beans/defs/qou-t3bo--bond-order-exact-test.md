@@ -2,7 +2,7 @@
 # qou-t3bo
 $schema: bean/1.0.0
 title: Exact test of body order equals jet degree for the deuteron and 4He
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -31,3 +31,6 @@ Next honest step, once #14997 lands: add the map n ↦ levels (or a gr_n defined
 
 ## 2026-12-22 — re-checked (thread "Define and report the T3 braid conjectures")
 Blocker 1 clears when PR #14997 merges (owner tapped "Merge all three" 10:59Z; handed to the merge steward). Blocker 2 is met by the statement in #14997: the level map n -> j(n) is part of the conjecture (existential), so the test is "for each n, is V_n equal to tr_M(T_w eps_j) for some level j", with no map chosen after the fact. Blocker 3 remains: no canonical electron-free core word for A = 2 and 4 (owner call qou-99qc). Stays todo until that word is fixed.
+
+## 2026-12-27 — settled: false for pure braids, conjecture retired
+Lean proof (clusterTerm_ne_tr_mul_idempotent): for a nucleus built from a pure braid with A >= 2 no W_n (except n = A odd) is the trace on a central idempotent, for q near 1. No core word is needed. Exact deuteron check agrees. Owner chose "Bin it, add nothing"; PR 20471, issue 20470. Disproof kept in fsh-guts retired-blocks/bond-order-jet-degree. Not covered: non-pure words.
