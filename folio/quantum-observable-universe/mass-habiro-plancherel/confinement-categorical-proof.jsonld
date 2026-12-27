@@ -14,6 +14,7 @@
   "kind": "proof",
   "title": "Proof of Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle",
     "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
   ],

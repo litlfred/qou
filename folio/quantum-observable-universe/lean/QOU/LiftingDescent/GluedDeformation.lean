@@ -32,7 +32,7 @@ open CategoryTheory Opposite TopologicalSpace CentralExtension.Cech MathlibExt.A
 
 variable {X : Type u} [TopologicalSpace X] {I : Type w} {R : Type w} [CommRing R]
   {𝔞 : Ideal R} {𝒪 : (Opens X)ᵒᵖ ⥤ CommAlgCat.{w} R}
-  {U : I → Opens X} {D D' : ∀ i, Deformation 𝔞 𝒪 (U i)}
+  {B : Set (Opens X)} {U : I → Opens X} {D D' : ∀ i, Deformation 𝔞 𝒪 (U i) B}
 
 theorem map_map_ring (A : (Opens X)ᵒᵖ ⥤ AlgCat.{w} R) {S T V : Opens X} (f : T ⟶ S) (g : V ⟶ T)
     (x : A.obj (op S)) : (A.map g.op).hom ((A.map f.op).hom x) = (A.map (g ≫ f).op).hom x := by
@@ -137,7 +137,7 @@ theorem OverlapMaps.glued_hasGluing (M : OverlapMaps U D) (hD : ∀ i, HasGluing
 /-! ### Item 2: untwisted deformations with the same twisted deformation are isomorphic -/
 
 /-- A family of isomorphisms of local deformations over the cover, the identity modulo `𝔞`. -/
-structure LocalIso (U : I → Opens X) (D D' : ∀ i, Deformation 𝔞 𝒪 (U i)) where
+structure LocalIso (U : I → Opens X) (D D' : ∀ i, Deformation 𝔞 𝒪 (U i) B) where
   /-- The isomorphism over `T ⊆ Uᵢ`. -/
   θ (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) : (D i).A.obj (op T) ≃ₐ[R] (D' i).A.obj (op T)
   π_θ (i : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (x : (D i).A.obj (op T)) :
@@ -181,8 +181,8 @@ def TwistedDeformation.untwistEquiv (G : TwistedDeformation U D)
   g_θ i j k _ p q r := congrArg (D i).val (hb i j k p q r).symm
 
 /-- Conjugation by a gauge element, as an automorphism. -/
-def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝔞 𝒪 V) {T : (Opens X)ᵒᵖ} (u : D.gauges.obj T) :
-    D.A.obj T ≃ₐ[R] D.A.obj T :=
+def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝔞 𝒪 V B) {T : (Opens X)ᵒᵖ}
+    (u : D.gauges.obj T) : D.A.obj T ≃ₐ[R] D.A.obj T :=
   { D.conj u with
     invFun := D.conj u⁻¹
     left_inv := fun x => by
@@ -198,7 +198,8 @@ def Deformation.conjEquiv {V : Opens X} (D : Deformation 𝔞 𝒪 V) {T : (Open
 equivalent: some local isomorphisms, the identity modulo `𝔞`, commute with the gluing maps on the
 nose, so they glue to an isomorphism of the global algebras. -/
 theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
-    {G' : TwistedDeformation U D'} (e : TwistedGaugeEquiv G G') (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U)
+    {G' : TwistedDeformation U D'} (e : TwistedGaugeEquiv G G') (hU : MeetsIn B U)
+    (K : ∀ n, SplitsOne (layer 𝔞 𝒪 n) U B)
     (hG : ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
       G.g i j k p q r = 1)
     (hG' : ∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
@@ -213,7 +214,7 @@ theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
     intro i j k T p q r
     refine (D i).val_injective ((e.θ i p).injective ?_)
     rw [← e.g_θ, hG', Deformation.val_one, Deformation.val_one, map_one]
-  obtain ⟨v, hv⟩ := G.exists_intertwiner K 1 e.b h1 hb
+  obtain ⟨v, hv⟩ := G.exists_intertwiner hU K 1 e.b h1 hb
   let c : ∀ (i : I) ⦃T : Opens X⦄ (_ : T ⟶ U i), (D i).gauges.obj (op T) :=
     fun i T a => (D i).gauges.map a.op (v i)
   refine ⟨⟨fun i T a => ((D i).conjEquiv (c i a)).trans (e.θ i a), ?_, ?_⟩, ?_⟩
@@ -235,14 +236,48 @@ theorem TwistedGaugeEquiv.exists_localIso {G : TwistedDeformation U D}
 
 /-! ### The two items together -/
 
-/-- **Global gluing** (Yekutieli, Thm 7.2 and Cor 7.5, on a fixed cover). Suppose the Čech
-complexes on `U` of the layers `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` are contractible.
+/-- **Global gluing** (Yekutieli, Thm 7.2 and Cor 7.5, on a fixed cover). Suppose the members of
+`U` and their double and triple intersections are in `B`, and the Čech cocycles on `U` with values
+in the layers `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` split.
 
 1. Every twisted deformation `G` is twisted gauge equivalent to an untwisted one, `H`. The overlap
    maps of `H` compose on the nose. Its glued presheaf of algebras is a sheaf when the local
    algebras are sheaves on the `Uᵢ`. Inside `Uₖ` it is the `k`-th local algebra, compatibly with
    restriction and with the overlap maps.
 2. Two untwisted deformations that are twisted gauge equivalent are gauge equivalent. -/
+theorem global_gluing_of_splits (hU : MeetsIn B U) (K₁ : ∀ n, SplitsOne (layer 𝔞 𝒪 n) U B)
+    (K₂ : ∀ n, SplitsTwo (layer 𝔞 𝒪 n) U B) :
+    (∀ {D : ∀ i, Deformation 𝔞 𝒪 (U i) B} (G : TwistedDeformation U D),
+      ∃ (H : TwistedDeformation U D) (_ : TwistedGaugeEquiv G H),
+        (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+          H.g i j k p q r = 1) ∧
+        H.IsStrict ∧
+        ((∀ i, HasGluing (U i) (D i).A) → HasGluing ⊤ H.glued) ∧
+        ∃ e : ∀ (k : I) ⦃T : Opens X⦄ (_ : T ⟶ U k),
+            H.glued.obj (op T) ≃ₐ[R] (D k).A.obj (op T),
+          (∀ (k : I) ⦃T S : Opens X⦄ (f : T ⟶ S) (a : S ⟶ U k) (s : H.glued.obj (op S)),
+            e k (f ≫ a) ((H.glued.map f.op).hom s) = ((D k).A.map f.op).hom (e k a s)) ∧
+          ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (s : H.glued.obj (op T)),
+            e i p s = H.ψ i j p q (e j q s)) ∧
+    ∀ {D D' : ∀ i, Deformation 𝔞 𝒪 (U i) B} {G : TwistedDeformation U D}
+      {G' : TwistedDeformation U D'} (_ : TwistedGaugeEquiv G G'),
+      (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+        G.g i j k p q r = 1) →
+      (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+        G'.g i j k p q r = 1) →
+      ∃ F : LocalIso U D D', ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j)
+        (x : (D j).A.obj (op T)), G'.ψ i j p q (F.θ j q x) = F.θ i p (G.ψ i j p q x) := by
+  refine ⟨fun G => ?_, fun e hG hG' => e.exists_localIso hU K₁ hG hG'⟩
+  obtain ⟨b, hb⟩ := G.exists_untwisted hU K₂
+  have hs := G.isStrict_change b hb
+  exact ⟨G.untwist b hb, G.untwistEquiv b hb, fun _ _ _ _ _ _ _ => rfl, hs,
+    (G.change b).glued_hasGluing, fun k _ a => OverlapMaps.sectionsEquiv hs k a,
+    fun k _ _ f a s => OverlapMaps.sectionsEquiv_restrict hs k f a s,
+    fun i j _ p q s => OverlapMaps.sectionsEquiv_overlap hs i j p q s⟩
+
+/-- **Global gluing over a contractible Čech complex.** The two items of `global_gluing_of_splits`
+hold, over all open sets, if the Čech complexes on `U` of the layers `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` are
+contractible. -/
 theorem global_gluing (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U) :
     (∀ {D : ∀ i, Deformation 𝔞 𝒪 (U i)} (G : TwistedDeformation U D),
       ∃ (H : TwistedDeformation U D) (_ : TwistedGaugeEquiv G H),
@@ -263,13 +298,7 @@ theorem global_gluing (K : ∀ n, Contraction (layer 𝔞 𝒪 n) U) :
       (∀ (i j k : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
         G'.g i j k p q r = 1) →
       ∃ F : LocalIso U D D', ∀ (i j : I) ⦃T : Opens X⦄ (p : T ⟶ U i) (q : T ⟶ U j)
-        (x : (D j).A.obj (op T)), G'.ψ i j p q (F.θ j q x) = F.θ i p (G.ψ i j p q x) := by
-  refine ⟨fun G => ?_, fun e hG hG' => e.exists_localIso K hG hG'⟩
-  obtain ⟨b, hb⟩ := G.exists_untwisted K
-  have hs := G.isStrict_change b hb
-  exact ⟨G.untwist b hb, G.untwistEquiv b hb, fun _ _ _ _ _ _ _ => rfl, hs,
-    (G.change b).glued_hasGluing, fun k _ a => OverlapMaps.sectionsEquiv hs k a,
-    fun k _ _ f a s => OverlapMaps.sectionsEquiv_restrict hs k f a s,
-    fun i j _ p q s => OverlapMaps.sectionsEquiv_overlap hs i j p q s⟩
+        (x : (D j).A.obj (op T)), G'.ψ i j p q (F.θ j q x) = F.θ i p (G.ψ i j p q x) :=
+  global_gluing_of_splits (.univ U) (fun n => (K n).splitsOne) fun n => (K n).splitsTwo
 
 end QOU.LiftingDescent
