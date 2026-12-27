@@ -105,12 +105,15 @@ theorem thermalStep_chargeStep_comm_of_preserves (ℬ : ℤ → Submodule R A) [
 
 /-! ### Thermal (Wick) step: weight `−1`, iterates, and the chart coordinate
 
-Used by `QOU.Observations.CoulombReebReturn`.  The thermal step multiplies Reeb weight `−1` by
+Used by `QOU.Observations.CoulombReebReturn`.  In the first four theorems `𝒜` is the grading that
+defines the thermal step, which on `O_q(SU(2))` is the thermal weight `(ℓ + r)/2`; in the last one
+it is the left torus weight `ℓ`.  The thermal step multiplies weight `−1` by
 `q²`; a bar image `ā = q² a` of such an element is its thermal step; the thermal step iterated
 `j` times is the step at `q^{-2j}` and undoes the step up at `q²`; and the chart coordinate
-`Z = y x⁻¹` (doubled weight `−2`) is moved by `q²` by the step at `q⁻¹` per doubled unit. -/
+`Z = y x⁻¹` (left weight `−2`, right weight `0`, so thermal weight `−1`) is moved by `q²` by the step
+at `q⁻¹` per unit of left weight, which on right weight `0` is the thermal step. -/
 
-/-- The thermal step multiplies Reeb weight `−1` by `q²`. -/
+/-- The thermal step multiplies thermal weight `−1` by `q²`. -/
 theorem thermalStep_weight_neg_one {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a : A} (ha : a ∈ 𝒜 (-1)) :
     thermalStep 𝒜 qU a = ((qU : R) ^ 2) • a := by
@@ -118,8 +121,8 @@ theorem thermalStep_weight_neg_one {R A : Type*} [CommRing R] [Ring A] [Algebra 
   congr 1
   simp [zpow_neg, zpow_one, inv_inv]
 
-/-- **The Wick return is one thermal step of the Reeb return.**  If a Reeb-weight `−1` element
-`a` has bar image `ā = q² a` (as `α` has, `alpha_bar_eq`), then `ā = σ_q a`. -/
+/-- **The Wick return is one thermal step of the Reeb return.**  If an element `a` of
+thermal weight `−1` has bar image `ā = q² a` (as `α` has, `alpha_bar_eq`), then `ā = σ_q a`. -/
 theorem wick_return_eq_thermal {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜] (qU : Rˣ) {a abar : A} (ha : a ∈ 𝒜 (-1))
     (hbar : abar = ((qU : R) ^ 2) • a) : abar = thermalStep 𝒜 qU a := by
