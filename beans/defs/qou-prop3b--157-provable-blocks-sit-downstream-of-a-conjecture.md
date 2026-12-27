@@ -2,13 +2,13 @@
 # qou-prop3b
 $schema: bean/1.0.0
 title: 'CORRECTED: 34 propagation violators, not ~150 — my screen inverted the answer; 9 platform scripts unrunnable'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T19:34:58Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -550,3 +550,6 @@ Owner "Yes, add the carrier class". class FibrePolynomialGrowth (FibreRankGrowth
 
 ## 2026-12-20 platform half re-checked (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
 None of the nine scripts calls a bare `requirePaper()` any more. Six moved to folio-assistant-sci/pipeline/ (conditional-class-banner-audit, conjectural-propagation-audit/-sweep, generate-index, validate-references, wall-violations-sweep). prune-transitive-deps and qa-agent-drain-queue take `--paper`, and audit-wiring no longer needs a paper. What remains is the content half: 182 violators, which trace to unclassed conjectures. Each one needs a carrier class or the owner's call, as with N46 in PR 15808.
+
+## 2026-12-27 19:40Z claimed
+Claimed by thread "Drain stability beans, slice 4 of 5" (session https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX), on coordinator request: group the violators by the conjecture they need a carrier class for, draft the mechanical classes, one owner card for the rest.
