@@ -2633,9 +2633,6 @@ import QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents
 import QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords
 import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
-import QOU.EightfoldWay.GenerationCrossingClosure
-import QOU.EightfoldWay.GenerationFullTwist
-import QOU.EightfoldWay.GenerationTowerLevel
 import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
@@ -2661,13 +2658,10 @@ import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
-import QOU.EightfoldWay.MesonMassFromDefinition
 import QOU.EightfoldWay.MesonOctetTracelessSplit
 import QOU.EightfoldWay.MesonQuotientGenusReading
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.MesonRatioSelectionStatus
-import QOU.EightfoldWay.MesonIsospinEnergy
-import QOU.EightfoldWay.MesonShuntMass
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
