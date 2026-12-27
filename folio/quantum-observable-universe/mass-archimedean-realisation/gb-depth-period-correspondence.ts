@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: ["prop:curvature-rank-no-gb-stratification", 
     "prop:q-dilogarithm-exists",
-    "conj:categorical-laplace-unique",
+    "prop:categorical-laplace-unique",
     "prop:categorical-laplace-dual",
     "def:q-resolvent",
     "lem:surreal-squeeze",
