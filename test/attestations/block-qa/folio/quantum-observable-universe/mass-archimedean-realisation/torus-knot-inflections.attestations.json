@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "4e9724c184926b800abc5af9fba44e33beb03a15",
         "evidence": "Read again after the second reader's correction: item 3 now counts the inflections for 0 <= t < 2 pi, which holds for every p, q; the last sentence names the two circle relations and positivity of products, the hypotheses of inflection_point_iff."
+      },
+      {
+        "field_hash": {
+          "md": "9a6ed8a13c1a",
+          "ts": "787c483db2fe",
+          "lean": "40bb2c8f8ab3",
+          "lean_statement": "3b03a44a2249"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
+        "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
       }
     ]
   }

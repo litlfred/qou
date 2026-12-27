@@ -286,8 +286,6 @@ export default chapter({
         "surreal-notation-cheat-sheet",
         "surreal-notation-cheat-sheet-table-data",
         "q-from-epsilon-rationale",
-        "joint-galois-braid-discharged",
-        "joint-galois-braid-discharged-proof",
         "classical-limit-implications-intro",
         "two-filtration-bridge-small-cases",
         "two-filtration-bridge-small-cases-table-data",

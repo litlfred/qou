@@ -3,7 +3,12 @@
 # (https://litlfred.github.io/qou/branches/) and retire closed previews.
 #
 #   bash scripts/preview-index-publish.sh [--by "<who>"] [--session <url>] [--active-since <iso>]
-#                                         [--no-checks] [--dry-run]
+#                                         [--train <file>] [--no-checks] [--dry-run]
+#
+# --train gives the merge train (schemas/merge-train/merge-train.schema.json):
+# merge order across repositories, what each PR waits on, and blockers. The
+# board shows it and branches/index.jsonld records it. Without --train the
+# train already on the board is kept.
 #
 # --session claims the board for the active merge manager: the page shows
 # "Active merge manager: <by>, active since <time>, last refresh <time>"
@@ -28,6 +33,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --by) BY="$2"; shift 2 ;;
     --session) EXTRA+=(--manager-session "$2"); shift 2 ;;
+    --train) EXTRA+=(--train "$2"); shift 2 ;;
     --active-since) EXTRA+=(--active-since "$2"); shift 2 ;;
     --no-checks) EXTRA+=(--no-checks); shift ;;
     --dry-run) DRY=true; shift ;;

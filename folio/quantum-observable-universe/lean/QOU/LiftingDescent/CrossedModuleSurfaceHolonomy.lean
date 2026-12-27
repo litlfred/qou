@@ -100,10 +100,10 @@ theorem classFn_factors_through_feedback {R : Type*} (f : H → R)
   obtain ⟨z, hz, rfl⟩ := exists_center_mul_of_feedback_eq C hΦ
   exact (hf z hz h).symm
 
-/-- **`prop:crossed-module-inertia-central`**, all items: the kernel of the feedback is central; two
-elements with the same feedback differ by a central factor; the twisting by `Φ h` is conjugation by
-`h`; and a function that is unchanged by central factors depends only on the feedback. -/
-theorem crossed_module_inertia_central :
+/-- **The four parts of the statement on the inertia subgroup of a crossed module:** the kernel of
+the feedback is central; elements with the same feedback differ by a central factor; the twisting by
+`Φ h` is conjugation by `h`; a function that does not see central factors depends on `Φ h` only. -/
+theorem inertia_central :
     C.Φ.ker ≤ Subgroup.center H ∧
     (∀ h h' : H, C.Φ h = C.Φ h' → ∃ z ∈ Subgroup.center H, h' = z * h) ∧
     (∀ h h' : H, C.Ψ (C.Φ h) h' = h * h' * h⁻¹) ∧

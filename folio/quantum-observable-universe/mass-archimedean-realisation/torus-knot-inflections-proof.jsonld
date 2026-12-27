@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-knot-inflections"
   ],
-  "leanRef": "qou:QOU.Mass.TorusKnotInflections.cross_eq",
+  "leanRef": "qou:QOU.Mass.TorusKnotInflections.torus_knot_inflections",
   "text": "torus-knot-inflections-proof.md",
   "provenance": "authored"
 }

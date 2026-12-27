@@ -6,4 +6,5 @@ export default proof({
   uses: ["prop:hadron-exists", "prop:positive-braid-genus", "def:hadron"],
   cites: ["alexander1924"],
   lean: { ref: "qou:QOU.HadronExists.hadron_exists_stable" },
+  citedSteps: [{ cite: "alexander1924" }],
 });

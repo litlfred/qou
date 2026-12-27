@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.RingTheory.PowerSeries.Basic
@@ -27,6 +28,8 @@ Generic commutative ring `R` with `q * qi = 1`; no division, no measured value.
 set_option autoImplicit false
 
 namespace QOU.FluidDynamics.ReebSpectralTransform
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_two)
 
 open PowerSeries
 
@@ -108,34 +111,30 @@ theorem BackscatterLengthIsCompton.length_eq {q qi : R} [BackscatterLengthIsUnit
 
 /-! ### Item 1: one-sided (forward-hit) response -/
 
-/-- Cumulative shell sum `1 + q + … + qᵖ`. -/
-def shellSum (q : R) (p : ℕ) : R := ∑ k ∈ Finset.range (p + 1), q ^ k
-
 /-- One-sided response series: forward propagator `(1 − X)⁻¹` (shells accumulate) times the
 dilation propagator `(1 − qX)⁻¹`. -/
-noncomputable def oneSided (q : R) : PowerSeries R := PowerSeries.mk (shellSum q)
+noncomputable def oneSided (q : R) : PowerSeries R := PowerSeries.mk fun p => qIntPoly q (p + 1)
 
 /-- The one-sided response inverts `(1 − X)(1 − qX)`: poles at `1` and `qi` only. -/
 theorem one_sided_response (q : R) : (1 - X) * (1 - C q * X) * oneSided q = 1 := by
   ext n
-  have key : ∀ m : ℕ, shellSum q (m + 2) - (1 + q) * shellSum q (m + 1) + q * shellSum q m = 0 := by
+  have key : ∀ m : ℕ, qIntPoly q (m + 3) - (1 + q) * qIntPoly q (m + 2) + q * qIntPoly q (m + 1) = 0 := by
     intro m
-    simp only [shellSum, Finset.sum_range_succ]
+    simp only [qIntPoly, Finset.sum_range_succ]
     ring
   have e : (1 - X) * (1 - C q * X) = 1 - C (1 + q) * X + C q * X ^ 2 := by
     simp only [map_add, map_one]; ring
   rw [e, add_mul, sub_mul, one_mul, mul_assoc, mul_assoc, map_add, map_sub, coeff_C_mul,
     coeff_C_mul, coeff_X_pow_mul']
   rcases n with _ | _ | n
-  · simp [oneSided, shellSum, coeff_one]
-  · simp [oneSided, shellSum, coeff_one, coeff_succ_X_mul, Finset.sum_range_succ]
+  · simp [oneSided, qIntPoly, coeff_one]
+  · simp [oneSided, qIntPoly, coeff_one, coeff_succ_X_mul, Finset.sum_range_succ]
   · simp [oneSided, coeff_one, coeff_succ_X_mul]
     linear_combination key n
 
 /-- The profile normalised to `1` at the unit shell: `profile p · (1 + q) = ∑_{k ≤ p} q^k`
 (for `p = 1` the right side is `1 + q`). -/
-theorem profile_unit (q : R) : shellSum q 1 = 1 + q := by
-  simp [shellSum, Finset.sum_range_succ]
+theorem profile_unit (q : R) : qIntPoly q 2 = 1 + q := qIntPoly_two q
 
 /-- The pole at `z = 1` is fixed by duality `z ↦ 1/z` (symbol of `1 − X` is its own reflection
 up to a unit); the dilation pole `qi` maps to `q`. Statement: the dual symmetric response
@@ -198,16 +197,16 @@ Compton length) times the one-sided shell sum. Only the forward-hit response ent
 class StepRatioRule (R : Type*) [CommRing R] (q : R) where
   U : R
   len : ℕ → R
-  len_eq : ∀ p, len p = U * shellSum q p
+  len_eq : ∀ p, len p = U * qIntPoly q (p + 1)
 
 /-- Length ratios are unit-free (cross-multiplied, division-free): `len p · S p' = len p' · S p`. -/
 theorem ratio_unit_free {q : R} [StepRatioRule R q] (p p' : ℕ) :
-    StepRatioRule.len (q := q) p * shellSum q p' = StepRatioRule.len (q := q) p' * shellSum q p := by
+    StepRatioRule.len (q := q) p * qIntPoly q (p' + 1) = StepRatioRule.len (q := q) p' * qIntPoly q (p + 1) := by
   rw [StepRatioRule.len_eq, StepRatioRule.len_eq]; ring
 
 /-- Ratio to the unit shell: `len p · (1 + q) = len 1 · S p` (the `H2`-referenced ratio). -/
 theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
-    StepRatioRule.len (q := q) p * (1 + q) = StepRatioRule.len (q := q) 1 * shellSum q p := by
+    StepRatioRule.len (q := q) p * (1 + q) = StepRatioRule.len (q := q) 1 * qIntPoly q (p + 1) := by
   have := ratio_unit_free (q := q) p 1
   rwa [profile_unit] at this
 
@@ -216,7 +215,7 @@ theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
 theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameUnitReading R q qi]
     (h : StepRatioRule.U (q := q) = QFrameUnitReading.step (q := q) (qi := qi)) (p : ℕ) :
     StepRatioRule.len (q := q) p
-      = (q + qi - 2) * QFrameUnitReading.unit0 (q := q) (qi := qi) * shellSum q p := by
+      = (q + qi - 2) * QFrameUnitReading.unit0 (q := q) (qi := qi) * qIntPoly q (p + 1) := by
   rw [StepRatioRule.len_eq, h, step_eq_pressure]
 
 /-! ### Why one-sided: two first-order causal laws, and the mirror pole changes the profile -/
@@ -267,7 +266,7 @@ theorem mirror_first_coeff_diff (q qi : R) (R' : PowerSeries R)
     (h : (1 - C q * X) * (1 - C qi * X) * R' = 1) :
     coeff 1 R' - coeff 1 (oneSided q) = qi - 1 := by
   rw [mirror_first_coeff q qi R' h]
-  simp [oneSided, shellSum, Finset.sum_range_succ]
+  simp [oneSided, qIntPoly, Finset.sum_range_succ]
   ring
 
 end QOU.FluidDynamics.ReebSpectralTransform
