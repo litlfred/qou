@@ -1849,6 +1849,9 @@
   "QOU/LiftingDescent/H3BraneTowerScaffold.lean": {
    "stage": 3
   },
+  "QOU/LiftingDescent/JetLevelTrace.lean": {
+   "stage": 3
+  },
   "QOU/LiftingDescent/JetProlongation.lean": {
    "stage": 3
   },
