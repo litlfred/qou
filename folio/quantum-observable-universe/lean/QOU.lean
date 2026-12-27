@@ -1690,6 +1690,7 @@ import MathlibExt.TetrahedronFold
 import MathlibExt.TetrahedronLengths
 import MathlibExt.ThreeSymmetric
 import MathlibExt.ThreeSymmetricComplex
+import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
 import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew

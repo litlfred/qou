@@ -270,8 +270,8 @@ variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] [StarRing K] [IsD
 
 /-- **The possible isotropy algebras in Lemma 5.1 of Butruille.** A subalgebra of `𝔰𝔲(3)` of rank
 less than eight has rank at most four. In rank at most two it is abelian. In rank three only
-dependent elements commute. In rank four there is a central element `c ≠ 0`, and only dependent elements
-commute in its orthogonal complement for an invariant form `B` without isotropic vectors. -/
+dependent elements commute. In rank four there is a central element `c ≠ 0`, and only dependent
+elements commute in its orthogonal complement for an invariant form `B` without isotropic vectors. -/
 theorem subalgebra_su3 (hR : ∀ r : R, star (algebraMap R K r) = algebraMap R K r)
     (hinj : Function.Injective (algebraMap R K))
     (hfix : ∀ s : K, star s = s → ∃ r : R, algebraMap R K r = s)
