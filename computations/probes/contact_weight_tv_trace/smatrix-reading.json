@@ -1,0 +1,12 @@
+{
+  "T": "(q**3 + q)/(q**4 + 1)",
+  "O": "(q**4 + 1)/(q**4 + q**2)",
+  "S_ratio": "(q**3 + q)/(q**4 + 1)",
+  "hopf_over_unknot_norm": "(q**6 + q**4 + q**2 + 1)/q**3",
+  "P7a_T_equals_S_ratio": true,
+  "O_times_S_ratio": "1/q",
+  "P7b_O_is_qinv_times_inverse_ratio": true,
+  "theta_half": "q**(3/2)",
+  "P7b_qinv_is_a_twist_power": false,
+  "note": "q^-1 is not an integer power of theta_{1/2}=q^{3/2}; no single framing change gives it."
+}

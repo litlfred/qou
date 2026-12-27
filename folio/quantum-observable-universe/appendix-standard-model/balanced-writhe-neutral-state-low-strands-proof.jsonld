@@ -14,8 +14,12 @@
   "kind": "proof",
   "title": "Proof that no balanced-writhe neutral state exists on two or three strands",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands",
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "cites": [
+    "references/magnus-peluso1969"
   ],
   "leanRef": "qou:QOU.StandardModel.BalancedWritheNeutralState.balanced_writhe_neutral_state_package",
   "leanVerified": true,
