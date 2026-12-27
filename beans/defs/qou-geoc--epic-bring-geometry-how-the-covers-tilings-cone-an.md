@@ -96,6 +96,7 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geoq` (high) Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them
 - `qou-geor` (low) Bring geometry: unmerged pieces found by the audit, to salvage or close
 - `qou-geot` (high, in progress) Tie ħ to q through the loops on Bring's surface
+- `qou-geou` (high, in progress) Match ħ and q on the circle that Bring and the Podleś sphere share
 - `qou-geos` (normal) Pictures of the covers, their tilings and how they connect
 
 ## Tracked elsewhere
