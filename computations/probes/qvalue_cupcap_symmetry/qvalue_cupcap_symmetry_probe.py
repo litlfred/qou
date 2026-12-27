@@ -25,6 +25,7 @@ import coulomb_energy as ce  # noqa: E402
 import certified_cut as cc  # noqa: E402
 from pauli_ladder_conditional import ladder, t1_pair_bonus  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps(60)
 Q_MEAS = {"A3": mp.mpf("0.018591"), "A6": mp.mpf("3.5051")}  # AME2020, comparison boundary only
@@ -87,7 +88,7 @@ def main():
     out = {"constants": {k: mp.nstr(v, 20) for k, v in consts.items()}, "shift_dB": {}, "rows": {}}
     for key, (par, dau) in nuc.items():
         out["shift_dB"][key] = {a: mp.nstr(dB_arm(a, par, dau), 15) for a in arms}
-    print("shift in dB:", json.dumps(out["shift_dB"], indent=1))
+    print("shift in dB:", json.dumps(out["shift_dB"], indent=1, default=_mpf_strict_json_default))
 
     a3 = json.loads((HERE.parent / "qvalue_cupcap_a3/qvalue_cupcap_a3.out.json").read_text())["rows"]
     for rk, r in a3.items():

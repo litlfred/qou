@@ -14,4 +14,4 @@ $$
 
 Then these data assemble into a [categorical $q$-connection](#def:categorical-q-connection) whose $q$-connection morphism is $\nabla_q$.
 
-The existence is by construction: $\nabla_q$ is defined by the formula above. That $\nabla$ is a :refterm[categorical connection]{#categorical-connection} ([existence of categorical connections](#prop:categorical-connection-exists)), and any property of $\nabla_q$ beyond its formula, are not part of this statement.
+Existence holds by construction, since $\nabla_q$ is defined by the formula above. The statement does not assert that $\nabla$ is a :refterm[categorical connection]{#categorical-connection} ([existence of categorical connections](#prop:categorical-connection-exists)), nor any property of $\nabla_q$ beyond its formula.

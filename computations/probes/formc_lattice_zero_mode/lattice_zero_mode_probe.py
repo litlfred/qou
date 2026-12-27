@@ -33,6 +33,7 @@ for p in (ROOT / "computations", ROOT / "computations" / "substrate",
     sys.path.insert(0, str(p))
 
 from qou_substrate.constants import Q_50_DIGIT_STR, q_at  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 QDPS, PDPS = 30, 80
 T_STAR = 400
@@ -230,7 +231,7 @@ def main():
         "L4_root_IR": ir,
         "wall_seconds": int(time.time() - T0),
     }
-    (HERE / "lattice-zero-mode.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "lattice-zero-mode.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     log("done")
 
 
