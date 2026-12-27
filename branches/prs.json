@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:30:16Z",
- "generatedBy": "preview-index.yml run 52174143669",
+ "generatedAt": "2026-12-27T21:40:31Z",
+ "generatedBy": "preview-index.yml run 52175434421",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,35 @@
   }
  },
  "prs": [
+  {
+   "number": 21023,
+   "title": "Prove the branch integers and the reflection sum of the 5_2 cubic for the dilogarithm",
+   "stage": "draft",
+   "labels": [],
+   "head": "8516f5f107eec00a107aa49d15c10b66159bd321",
+   "branch": "claude/five-two-branch-data-g0novz",
+   "updatedAt": "2026-12-27T21:40:12Z",
+   "createdAt": "2026-12-27T21:40:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "bfb4a6cf1a981f43731a2fd8785af5c6c03a51a7",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T21:32:47Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
   {
    "number": 21021,
    "title": "Repair a broken import and the Serre-fibration file it needs",
@@ -229,23 +258,6 @@
    "thread": {}
   },
   {
-   "number": 20935,
-   "title": "Horizon area from corpus objects: the entropy conjecture gets content, five areas fail",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "87543563ba7bdecc098785dc128d9412ef055c08",
-   "branch": "claude/project-thread-lapbr7",
-   "updatedAt": "2026-12-27T21:04:57Z",
-   "createdAt": "2026-12-27T18:26:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGmUDSqnZjxQ5XmAfxZ4mYf"
-   }
-  },
-  {
    "number": 21005,
    "title": "Prove that traceless transients vanish at every jet level",
    "stage": "draft",
@@ -380,23 +392,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "93181838a1305b83c57dcbbc959e1d8d4251e244",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T20:32:10Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
   },
   {
