@@ -3,8 +3,13 @@
 Exact arithmetic modulo a prime at random q (two draws). A zero is a zero modulo the prime; a
 non-zero is a proof. No measured value, no fit.
 """
-import itertools, json, random
+import itertools
+import json
+import random
+from pathlib import Path
+
 import numpy as np
+from qou_substrate.witness import WitnessBuilder
 
 P = 134217689  # prime below 2^27: sums of 144 products stay below 2^63
 inv = lambda a: pow(int(a) % P, P - 2, P)
@@ -158,9 +163,15 @@ def main():
                                           "degree 3": sum(d3.values()), "classical 3": 220,
                                           "colour singlets": multiplets(sing)}
         out["runs"].append(run)
-    with open("independent-spin.witness.json", "w") as f:
-        json.dump(out, f, indent=1)
+    runs = [{k: v for k, v in r.items() if k != "q"} for r in out["runs"]]
+    w = WitnessBuilder("independent-spin", output_dir=Path(__file__).parent)
+    w.add_data("results", out)
+    assert runs[0] == runs[1], "the two random values of q disagree"
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "q is random modulo a prime; no physical value is read"})
     print(json.dumps(out, indent=1))
 
 
-main()
+if __name__ == "__main__":
+    main()

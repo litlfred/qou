@@ -1,153 +1,191 @@
 {
- "prime": 134217689,
- "runs": [
-  {
-   "q": 18034066,
-   "A3 identity +": 0,
-   "A3 identity -": 0,
-   "A3 flip +": 0,
-   "A3 flip -": 0,
-   "A3 same +": 0,
-   "A3 same -": 4,
-   "A3 inverse +": 20,
-   "A3 inverse -": 0,
-   "B3 symmetric": {
-    "1": {
-     "1/2,1/2": 1
-    },
-    "2": {
-     "0/2,0/2": 1,
-     "2/2,2/2": 1
-    },
-    "3": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    },
-    "4": {
-     "0/2,0/2": 1,
-     "2/2,2/2": 1,
-     "4/2,4/2": 1
-    }
-   },
-   "A5 exterior": {
-    "1": {
-     "1/2,1/2": 1
-    },
-    "2": {
-     "0/2,2/2": 1,
-     "2/2,0/2": 1
-    },
-    "3": {
-     "1/2,1/2": 1
-    },
-    "4": {
-     "0/2,0/2": 1
-    },
-    "5": {}
-   },
-   "exclusion, colour like isospin": {
-    "degree 2": 66,
-    "classical 2": 66,
-    "degree 3": 188,
-    "classical 3": 220,
-    "colour singlets": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    }
-   },
-   "exclusion, colour like spin": {
-    "degree 2": 66,
-    "classical 2": 66,
-    "degree 3": 188,
-    "classical 3": 220,
-    "colour singlets": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    }
-   }
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T01:38:31.861304+00:00",
+  "commitSha": "218bc2128d8acaab8a3867beeb2307ba54127457",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "independent-spin",
+  "scriptFile": "independent_spin_probe.py",
+  "scriptHash": "5e7d4655eafd",
+  "scriptCommitSha": "9b59fe075cb16c154121c21a0c80a68cc8cc93b1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
-  {
-   "q": 128316750,
-   "A3 identity +": 0,
-   "A3 identity -": 0,
-   "A3 flip +": 0,
-   "A3 flip -": 0,
-   "A3 same +": 0,
-   "A3 same -": 4,
-   "A3 inverse +": 20,
-   "A3 inverse -": 0,
-   "B3 symmetric": {
-    "1": {
-     "1/2,1/2": 1
-    },
-    "2": {
-     "0/2,0/2": 1,
-     "2/2,2/2": 1
-    },
-    "3": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    },
-    "4": {
-     "0/2,0/2": 1,
-     "2/2,2/2": 1,
-     "4/2,4/2": 1
-    }
-   },
-   "A5 exterior": {
-    "1": {
-     "1/2,1/2": 1
-    },
-    "2": {
-     "0/2,2/2": 1,
-     "2/2,0/2": 1
-    },
-    "3": {
-     "1/2,1/2": 1
-    },
-    "4": {
-     "0/2,0/2": 1
-    },
-    "5": {}
-   },
-   "exclusion, colour like isospin": {
-    "degree 2": 66,
-    "classical 2": 66,
-    "degree 3": 188,
-    "classical 3": 220,
-    "colour singlets": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    }
-   },
-   "exclusion, colour like spin": {
-    "degree 2": 66,
-    "classical 2": 66,
-    "degree 3": 188,
-    "classical 3": 220,
-    "colour singlets": {
-     "1/2,1/2": 1,
-     "3/2,3/2": 1
-    }
-   }
-  }
- ],
- "A1_A2": {
-  "1": {
-   "isospin 3/2 x states": 1,
-   "isospin 1/2 x states": 0
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
-  "2": {
-   "isospin 3/2 x states": 4,
-   "isospin 1/2 x states": 2
+  "invocation": {
+    "argv": [
+      "computations/probes/independent_spin/independent_spin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/independent_spin/independent_spin_probe.py"
   },
-  "3": {
-   "isospin 3/2 x states": 10,
-   "isospin 1/2 x states": 8
+  "data": {
+    "results": {
+      "prime": 134217689,
+      "runs": [
+        {
+          "q": 18034066,
+          "A3 identity +": 0,
+          "A3 identity -": 0,
+          "A3 flip +": 0,
+          "A3 flip -": 0,
+          "A3 same +": 0,
+          "A3 same -": 4,
+          "A3 inverse +": 20,
+          "A3 inverse -": 0,
+          "B3 symmetric": {
+            "1": {
+              "1/2,1/2": 1
+            },
+            "2": {
+              "0/2,0/2": 1,
+              "2/2,2/2": 1
+            },
+            "3": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            },
+            "4": {
+              "0/2,0/2": 1,
+              "2/2,2/2": 1,
+              "4/2,4/2": 1
+            }
+          },
+          "A5 exterior": {
+            "1": {
+              "1/2,1/2": 1
+            },
+            "2": {
+              "0/2,2/2": 1,
+              "2/2,0/2": 1
+            },
+            "3": {
+              "1/2,1/2": 1
+            },
+            "4": {
+              "0/2,0/2": 1
+            },
+            "5": {}
+          },
+          "exclusion, colour like isospin": {
+            "degree 2": 66,
+            "classical 2": 66,
+            "degree 3": 188,
+            "classical 3": 220,
+            "colour singlets": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            }
+          },
+          "exclusion, colour like spin": {
+            "degree 2": 66,
+            "classical 2": 66,
+            "degree 3": 188,
+            "classical 3": 220,
+            "colour singlets": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            }
+          }
+        },
+        {
+          "q": 128316750,
+          "A3 identity +": 0,
+          "A3 identity -": 0,
+          "A3 flip +": 0,
+          "A3 flip -": 0,
+          "A3 same +": 0,
+          "A3 same -": 4,
+          "A3 inverse +": 20,
+          "A3 inverse -": 0,
+          "B3 symmetric": {
+            "1": {
+              "1/2,1/2": 1
+            },
+            "2": {
+              "0/2,0/2": 1,
+              "2/2,2/2": 1
+            },
+            "3": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            },
+            "4": {
+              "0/2,0/2": 1,
+              "2/2,2/2": 1,
+              "4/2,4/2": 1
+            }
+          },
+          "A5 exterior": {
+            "1": {
+              "1/2,1/2": 1
+            },
+            "2": {
+              "0/2,2/2": 1,
+              "2/2,0/2": 1
+            },
+            "3": {
+              "1/2,1/2": 1
+            },
+            "4": {
+              "0/2,0/2": 1
+            },
+            "5": {}
+          },
+          "exclusion, colour like isospin": {
+            "degree 2": 66,
+            "classical 2": 66,
+            "degree 3": 188,
+            "classical 3": 220,
+            "colour singlets": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            }
+          },
+          "exclusion, colour like spin": {
+            "degree 2": 66,
+            "classical 2": 66,
+            "degree 3": 188,
+            "classical 3": 220,
+            "colour singlets": {
+              "1/2,1/2": 1,
+              "3/2,3/2": 1
+            }
+          }
+        }
+      ],
+      "A1_A2": {
+        "1": {
+          "isospin 3/2 x states": 1,
+          "isospin 1/2 x states": 0
+        },
+        "2": {
+          "isospin 3/2 x states": 4,
+          "isospin 1/2 x states": 2
+        },
+        "3": {
+          "isospin 3/2 x states": 10,
+          "isospin 1/2 x states": 8
+        },
+        "4": {
+          "isospin 3/2 x states": 20,
+          "isospin 1/2 x states": 20
+        }
+      }
+    }
   },
-  "4": {
-   "isospin 3/2 x states": 20,
-   "isospin 1/2 x states": 20
-  }
- }
+  "q0Anchor": "independent",
+  "q0AnchorReason": "q is random modulo a prime; no physical value is read"
 }
