@@ -244,6 +244,7 @@ import BraidKnotOctonion.QSchurUpperBound
 import BraidKnotOctonion.QSchurWeightIdempotent
 import BraidKnotOctonion.QuantumGLHighestWeight
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
+import BraidKnotOctonion.QuantumMatrixHighestWeight
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
@@ -700,6 +701,7 @@ import BraidKnotOctonion.Topology.PL.TriangleParam
 import BraidKnotOctonion.Topology.PL.TwistedBand
 import BraidKnotOctonion.Topology.PL.Unknot
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
+import BraidKnotOctonion.TraceFreeCasimir
 import BraidKnotOctonion.TransitionMomentCharacter
 import BraidKnotOctonion.TwistKnotDiagram
 import BraidKnotOctonion.TwistKnotStrings
@@ -2012,6 +2014,9 @@ import QOU.BraidsAndKnots.Braiding.WordAlexander
 import QOU.BraidsAndKnots.Brunnian
 import QOU.BraidsAndKnots.BurauB3Faithful
 import QOU.BraidsAndKnots.CFromColorFlavorSwap
+import QOU.BraidsAndKnots.CasimirKZWeight
+import QOU.BraidsAndKnots.CasimirPairRest
+import QOU.BraidsAndKnots.CasimirPairShift
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ChiralTwistTransfer
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
@@ -6816,6 +6821,8 @@ import QOU.Transcendental.BraidsAndKnots.BraidVolume.TwoStrands
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.Values
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.WordMoves
 import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.HorizontalSections
+import QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.TraceFreeKZ
 import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence
 import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence.Cl3DiffEqSqrt5L3Chi5
 import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence.CosDiffEqChi5
