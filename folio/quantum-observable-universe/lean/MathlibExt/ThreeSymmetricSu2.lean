@@ -15,7 +15,7 @@ The proof has three steps.
 
 1. The difference `S` between the Levi-Civita connection and the 3-symmetric connection is an
    equivariant map from `𝔪` to `𝔰𝔲(3)`. The weights of `t` leave six parameters for `S`
-   (`IsAdapted.entry_eq_zero`).
+   (`entry_eq_zero`).
 2. The part of the Jacobi identity in `𝔪` contains the bracket given by `S` and the curvature. The
    curvature has values in `𝔥`, so it drops out of the components that involve `e 2`.
 3. The remaining equations for the six parameters give the sum of squares
@@ -37,9 +37,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {g : LinearMap.BilinForm R M} {J : Module.End R M} {P : M →ₗ[R] M →ₗ[R] M} {μ : R}
 
 /-- The components of an equivariant map `𝔪 → 𝔰𝔲(3)` that the weights exclude. -/
-theorem IsAdapted.entry_eq_zero {b : Basis (Fin 3 ⊕ Fin 3) R M} (h : IsAdapted g J P μ b)
-    (hJ : ∀ x, J (J x) = -x) (hgJ : ∀ x y, g (J x) y = -g x (J y))
-    {A : Module.End R M} (hAg : ∀ x y, g (A x) y = -g x (A y)) (hAJ : ∀ x, A (J x) = J (A x))
+theorem entry_eq_zero {b : Basis (Fin 3 ⊕ Fin 3) R M} (hJ : ∀ x, J (J x) = -x)
+    (hgJ : ∀ x y, g (J x) y = -g x (J y)) {A : Module.End R M}
+    (hAg : ∀ x y, g (A x) y = -g x (A y)) (hAJ : ∀ x, A (J x) = J (A x))
     {α : Fin 3 → R} (hα : ∀ i, A (b (Sum.inl i)) = α i • J (b (Sum.inl i)))
     {S : M →ₗ[R] Module.End R M} (hSJ : ∀ x y, S x (J y) = J (S x y))
     (hS : ∀ x y, A (S x y) = S (A x) y + S x (A y)) (i j k : Fin 3)
@@ -234,7 +234,7 @@ theorem IsHermitianPair.sq_add_sq_of_su2 {t r : L} (ht : π t = 0) (hr : π r = 
     · change _ = (1 : R) • J (b (Sum.inl 0)); rw [one_smul]; exact t0'
     · change _ = (-1 : R) • J (b (Sum.inl 1)); rw [neg_smul, one_smul]; exact t1'
     · change _ = (0 : R) • J (b (Sum.inl 2)); rw [zero_smul]; exact t2'
-  have ent := h.entry_eq_zero hJ hgJ (fun x y => hp.form t x y ht) (aJ ht) hα (S := S) hSJ
+  have ent := entry_eq_zero (b := b) hJ hgJ (fun x y => hp.form t x y ht) (aJ ht) hα (S := S) hSJ
     (hSinv ht)
   have z00 := (ent 0 0 0 fun r hr => by simpa using hr).1
   have z10 := (ent 0 1 0 fun r hr => c3 r (by simp at hr; linear_combination -hr)).1

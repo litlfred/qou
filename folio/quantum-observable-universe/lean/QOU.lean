@@ -1815,6 +1815,7 @@ import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
 import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew
+import MathlibExt.ThreeSymmetricSo3
 import MathlibExt.ThreeSymmetricSphere
 import MathlibExt.ThreeSymmetricSphereUnique
 import MathlibExt.ThreeSymmetricEinstein

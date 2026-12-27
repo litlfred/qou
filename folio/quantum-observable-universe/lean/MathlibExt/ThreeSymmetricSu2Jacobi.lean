@@ -5,7 +5,8 @@ import MathlibExt.ThreeSymmetricEinstein
 
 An `𝔰𝔲(2)`-equivariant map from `𝔪 = ℂ² ⊕ ℂ` to `𝔰𝔲(3)` has six real parameters `a, b, c, d, p, q`.
 Together with the nearly Kähler tensor `P` it gives a bracket on `𝔪`. This file proves that the
-Jacobi identity for this bracket implies `μ ^ 2 * (p ^ 2 + q ^ 2 + μ ^ 2) = 0` (`IsAdapted.su2_jacobi`).
+Jacobi identity for this bracket implies `μ ^ 2 * (p ^ 2 + q ^ 2 + μ ^ 2) = 0`
+(`IsAdapted.su2_jacobi`).
 `ThreeSymmetricSu2` uses this to show that `𝔰𝔲(2)` is not an isotropy algebra.
 -/
 
