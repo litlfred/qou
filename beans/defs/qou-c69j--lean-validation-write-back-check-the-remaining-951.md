@@ -2,7 +2,7 @@
 # qou-c69j
 $schema: bean/1.0.0
 title: 'Lean validation write-back: check the remaining 951 not_checked blocks'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-12-22T11:07:41Z
 updated_at: 2026-12-27T14:20:00Z
@@ -26,3 +26,6 @@ PR #17409 merged (b8c4dc88b1d).
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
+Blocked here: lean-validation-sync.py needs oleans built from current main. The cache branch lake-cache/qou-v4-24-0 is still 7c61a1b (2026-11-21), five weeks behind, and this container has no Lean toolchain and 4 cores, so a rebuild is not practical in a drain slice. Needs a cache reseed from current main first (lean-cache-manager lane), then `--write`. Claim released.

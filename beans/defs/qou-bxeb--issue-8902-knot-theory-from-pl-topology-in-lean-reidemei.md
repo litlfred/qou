@@ -2,7 +2,7 @@
 # qou-bxeb
 $schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -51,3 +51,6 @@ Claimed by thread 'Drain the open-conjectures backlog lane'. Re-measured on main
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
+Not worked: remaining stages (PL isotopy converse via Moise-Bing, Reidemeister theorem, Markov theorem) are long Lean programmes; stage 6 Alexander is done per the 12-24 note. Claim released.

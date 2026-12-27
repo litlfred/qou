@@ -2,7 +2,7 @@
 # qou-b3sp
 $schema: bean/1.0.0
 title: 'Issue #8809: Derive the −12 m_e constant in the proton identity'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -58,3 +58,6 @@ The 12 is still a fitted input, and this is now a theorem about the attempts: a 
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
+Not worked: still held by the owner for accuracy (2026-12-23 ruling: a card before any PR, since it changes how a predicted value is derived). Claim released.

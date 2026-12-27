@@ -2,7 +2,7 @@
 # qou-bi43
 $schema: bean/1.0.0
 title: 'PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -128,3 +128,6 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
+Not worked: a math derivation (mu-p isotypic chi-block port) on a theme card; out of scope for a chore drain. Claim released.
