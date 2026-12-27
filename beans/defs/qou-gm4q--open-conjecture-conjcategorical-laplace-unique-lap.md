@@ -1,13 +1,13 @@
 ---
 # qou-gm4q
 title: Open conjecture conj:categorical-laplace-unique — Laplace transform is the Frobenius-pairing mate of the coproduct
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-08T00:26:42Z
-updated_at: 2026-12-27T16:49:38Z
+updated_at: 2026-12-27T18:02:15Z
 parent: qou-u3jb
 ---
 
@@ -21,3 +21,8 @@ Block categorical-laplace-transform-unique (now conj:categorical-laplace-unique)
 
 ## 2026-12-27 16:50Z claimed
 Claimed by session_01Qmmkt8gPmgevR6mdNNhScP for the categorical Laplace uniqueness, Fourier existence and Fourier uniqueness on moment sequences. For gm4q, this includes the follow-up that rebuilds the structure on MonoidAlgebra after PR #16125.
+
+
+
+## 2026-12-27 18:02Z: litlfred/qou#20895 merged
+conj:categorical-laplace-unique, conj:categorical-fourier-exists and conj:categorical-fourier-unique are now proved, as propositions under the same names with prop:.
