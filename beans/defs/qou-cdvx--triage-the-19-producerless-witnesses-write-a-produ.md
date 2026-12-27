@@ -2,7 +2,7 @@
 # qou-cdvx
 $schema: bean/1.0.0
 title: 'Triage the 19 producerless witnesses: write a producer, or retire — evidence per witness, no corpus-wide convention change'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of th
 
 ## 2026-12-27 14:50Z — thread "Drain stability beans, slice 2 of 5"
 PR #20799 (issue #20797): audit now reports producers retired to fsh-guts as PRODUCER_RETIRED (not blocking); chi_4he witness gets scriptFile. PRODUCER_NOT_FOUND 3 -> 0. Left open: q-beta-predicted.witness.json is still cited by q-beta-chirality-jet-evaluation.ts and mass-comparison-table.ts authorNotes; retiring it needs an owner content call.
+
+2026-12-27 14:44Z: PR #20799 merged. Left open for the owner decision on q-beta-predicted.witness.json. Claim released.

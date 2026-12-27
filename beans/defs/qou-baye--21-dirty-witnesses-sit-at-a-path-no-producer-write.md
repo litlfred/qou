@@ -2,7 +2,7 @@
 # qou-baye
 $schema: bean/1.0.0
 title: 21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -247,3 +247,5 @@ Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of th
 
 ## 2026-12-27 14:50Z — thread "Drain stability beans, slice 2 of 5"
 Re-measured on main 801f7d798f: none of the 20 named orphan witnesses exist. Six baseline rows still named deleted witnesses; PR #20799 drains them and fixes header counts (740 files / 14145 fields). Completes once #20799 merges.
+
+2026-12-27 14:44Z: PR #20799 merged. Done.
