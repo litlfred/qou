@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T17:32:14Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -219,3 +219,6 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 17:10Z (thread "Drain stability beans, slice 1")
 PR #20831: ElectronCountRigidity docstring now quotes the refreshed witness (3.8e8 separation, best real 5.9999999974); scriptFile added to 9 witnesses whose computation/producer field names an existing script. Measured on main: 392 witnesses carry no provenance field at all, 41 name a producer that does not resolve to a file, 2 more named scripts the provenance audit rejects (markov-trace-two-row-tower, lean-axiom-field-and-mathlib-gap-audit), left alone. Remaining: the 392 + 41, which need per-witness tracing.
+
+## 2026-12-27 17:40Z share claimed (thread "Drain stability beans, slice 4 of 5")
+Coordinator asked slice 4 to take a share. Slice 4 takes the TRACING of the 392 witnesses with no provenance field: find each producer by the script that names the witness file, and write a ledger (witness, producer, evidence). Slice 1 keeps the 41 unresolved producer names and any witness edits; slice 4 hands the ledger over rather than editing witnesses.
