@@ -1894,6 +1894,7 @@ import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
 import MathlibExt.TwistedGroupAlgebra.Simple
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UnitModulus
+import MathlibExt.UnitScalars
 import MathlibExt.UnitarySumNorm
 import MathlibExt.UnitsExtend
 import MathlibExt.UniversalUnit
