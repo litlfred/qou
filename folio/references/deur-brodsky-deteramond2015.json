@@ -29,5 +29,10 @@
   "page": "528",
   "DOI": "10.1016/j.physletb.2015.09.063",
   "URL": "https://doi.org/10.1016/j.physletb.2015.09.063",
-  "note": "arXiv:1409.5488"
+  "note": "arXiv:1409.5488",
+  "library": {
+    "docId": "arxiv-1409.5488v3",
+    "dir": "library/arxiv-1409.5488v3",
+    "stage": "candidates"
+  }
 }

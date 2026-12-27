@@ -3273,6 +3273,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
   { id: "leibniz-clarke1717" },
   { id: "temperley-lieb1971" },
+  { id: "bhmv1992" },
   { id: "bhmv1995" },
   { id: "gelfand-naimark1943" },
   { id: "segal1947" },
