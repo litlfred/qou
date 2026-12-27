@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.ArnoldSphere.SphereField
 import QOU.Transcendental.MathlibExt.ArnoldSphere.DecayHelicity
+import QOU.Transcendental.MathlibExt.ArnoldSphere.DecayHelicity.HelicityDecay
 
 /-!
 # The potential and the field in stereographic coordinates
