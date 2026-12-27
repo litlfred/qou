@@ -48,3 +48,6 @@ Pull request #20609 opened 2026-12-27 at e271f83b1d and handed to the merge queu
 
 ## 2026-12-27 11:39Z audit done
 The class BorelZagierQouVolumes took free real numbers, so any three independent numbers satisfied it. The owner chose to retire it; it is in fsh-guts. The right statement, QOUVolumesLinIndep, was already in Lean and stays open. The paper's claim that linear independence implies irrationality was false; it is corrected in litlfred/qou#20609 (merge queue). Close this bean when that merges.
+
+## 2026-12-27 — PR 20609 merged
+The class BorelZagierQouVolumes is retired and the four texts are corrected on main (f41fe76ab8). Issue #20542 closed. The conjecture itself, linear independence of the volumes over Q (QOUVolumesLinIndep), stays open. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
