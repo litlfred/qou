@@ -33,3 +33,8 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 
 ## 2026-12-27 05:45Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' to audit the carrier.
+
+## 2026-12-27, audit (thread "Prove Bloch group and Borel regulator results")
+- The class `BorelZagierQouVolumes` has an instance (volumes 1, t, t^2 with t the Liouville number), proved in Lean. It says nothing about the hyperbolic volumes. The block already points to the right statement, `QOU.Transcendental.Volumes.QOUVolumesLinIndep`, which stays open.
+- The text is wrong where it says that linear independence implies irrationality (single-volume-irrationality, borel-zagier-qou-volumes, the chapter introduction, and the 2026-11-28 audit note "at least as hard as the irrationality of G"). One of three independent numbers can be rational.
+- Corrections are prepared; the owner has a card. No pull request is open.
