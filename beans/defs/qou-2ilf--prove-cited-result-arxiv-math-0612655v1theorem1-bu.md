@@ -63,3 +63,8 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 - h = u(1) and h = 0: not computed.
 
 2026-12-27 (4): on branch claude/project-thread-e5cdx0-nk12: h = su(2) is excluded (ThreeSymmetricSu2) and h = so(3) determines g after a change of complement (ThreeSymmetricSo3). Open: h = u(1) and h = 0, then the manifold part.
+
+Plan for the two open cases (not proved yet):
+- h = u(1): g = h + [g, g] is proved. If [g, g] has dimension 6, then h meets it in 0, so [g, g] is a second complement and the case reduces to h = 0. Otherwise g is perfect of dimension 7, and no compact Lie algebra is.
+- h = 0: g is perfect of dimension 6 with an invariant inner product. Show g = so(3) + so(3), then use ThreeSymmetricLedgerObataUnique (nearlyKahler_unique).
+- So what is missing is the classification of perfect real Lie algebras with an invariant inner product in dimensions 6 and 7, and the existence of the invariant inner product (compactness, from the Einstein property).
