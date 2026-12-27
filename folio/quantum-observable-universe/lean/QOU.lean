@@ -1814,6 +1814,7 @@ import MathlibExt.TannakaUniversal
 import MathlibExt.TapeBlocks
 import MathlibExt.TauRhoHodgeLiftInterface
 import MathlibExt.SlTwoTripleComplement
+import MathlibExt.SlTwoTripleDimensionSeven
 import MathlibExt.SlTwoTripleDimensionSix
 import MathlibExt.SlTwoTripleExists
 import MathlibExt.SlTwoTripleMorozov
@@ -1840,6 +1841,8 @@ import MathlibExt.ThreeSymmetricComplex
 import MathlibExt.ThreeSymmetricComplexify
 import MathlibExt.ThreeSymmetricDerivation
 import MathlibExt.ThreeSymmetricNoCompact
+import MathlibExt.ThreeSymmetricPerfectSeven
+import MathlibExt.ThreeSymmetricIsotropyCircle
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
 import MathlibExt.ThreeSymmetricSchur

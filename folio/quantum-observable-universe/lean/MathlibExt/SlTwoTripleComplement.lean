@@ -129,9 +129,9 @@ theorem triple_basis_indep {v : Fin 3 → L} (hv : LinearIndependent ℂ v)
   · fin_cases i <;> assumption
   · exact Fintype.linearIndependent_iff.1 hv _ hc i
 
-/-- The complement has dimension 3. -/
-theorem finrank_tripleCompl [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) :
-    finrank ℂ (tripleCompl h e f) = 3 := by
+/-- The dimension of the complement. -/
+theorem finrank_tripleCompl_add [Module.Finite ℂ L] :
+    finrank ℂ (tripleCompl h e f) + 3 = finrank ℂ L := by
   let π : L →ₗ[ℂ] ℂ × ℂ × ℂ := (𝐁 e).prod
     ((𝐁 f).prod (𝐁 h))
   have k : LinearMap.ker π = tripleCompl h e f := by
@@ -156,21 +156,29 @@ theorem finrank_tripleCompl [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) :
       simp only [map_add, map_smul, smul_eq_mul, a3, a4, mul_zero, zero_add,
         div_mul_cancel₀ _ hκ]
   have := π.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.2 s, finrank_top, k, h6, finrank_prod, finrank_prod,
+  rw [LinearMap.range_eq_top.2 s, finrank_top, k, finrank_prod, finrank_prod,
     finrank_self] at this
   omega
 
-/-- A primitive vector in the complement has weight at most 2. -/
-theorem weight_le_two [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) {z : L} {n : ℕ}
-    (hz : z ∈ tripleCompl h e f) (P : IsSl2Triple.HasPrimitiveVectorWith t z (n : ℂ)) : n ≤ 2 := by
-  by_contra! hlt
-  let v : Fin 4 → L := fun i => ((toEnd ℂ L L f) ^ (i : ℕ)) z
+/-- The complement has dimension 3 if the Lie algebra has dimension 6. -/
+theorem finrank_tripleCompl [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) :
+    finrank ℂ (tripleCompl h e f) = 3 := by
+  have := finrank_tripleCompl_add t hκ
+  omega
+
+omit hκ in
+/-- The weight of a primitive vector in the complement is less than the dimension of the
+complement. -/
+theorem weight_lt_finrank [Module.Finite ℂ L] {z : L} {n : ℕ}
+    (hz : z ∈ tripleCompl h e f) (P : IsSl2Triple.HasPrimitiveVectorWith t z (n : ℂ)) :
+    n < finrank ℂ (tripleCompl h e f) := by
+  let v : Fin (n + 1) → L := fun i => ((toEnd ℂ L L f) ^ (i : ℕ)) z
   have mem : ∀ k : ℕ, ((toEnd ℂ L L f) ^ k) z ∈ tripleCompl h e f := fun k => by
     induction k with
     | zero => exact hz
     | succ k ih => rw [pow_succ', Module.End.mul_apply]; exact (lie_mem_tripleCompl t ih).2.1
   have li : LinearIndependent ℂ v :=
-    (toEnd ℂ L L h).eigenvectors_linearIndependent' (fun i : Fin 4 => (n : ℂ) - 2 * (i : ℕ))
+    (toEnd ℂ L L h).eigenvectors_linearIndependent' (fun i : Fin (n + 1) => (n : ℂ) - 2 * (i : ℕ))
       (fun i j hij => Fin.ext (by
         have : ((i : ℕ) : ℂ) = (j : ℕ) := by
           simp only at hij; linear_combination (-1 / 2 : ℂ) * hij
@@ -178,27 +186,25 @@ theorem weight_le_two [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) {z : L} {n 
         Module.End.hasEigenvector_iff.2 ⟨Module.End.mem_eigenspace_iff.2
           (P.lie_h_pow_toEnd_f _), P.pow_toEnd_f_ne_zero_of_eq_nat rfl (by omega)⟩
   have h4 := finrank_span_eq_card li
+  rw [Fintype.card_fin] at h4
   have le : Submodule.span ℂ (Set.range v) ≤ tripleCompl h e f :=
     Submodule.span_le.2 (by rintro _ ⟨i, rfl⟩; exact mem i)
   have := Submodule.finrank_mono le
-  rw [h4, finrank_tripleCompl t hκ h6, Fintype.card_fin] at this
   omega
 
-/-- The complement contains a primitive vector of weight 0, 1 or 2, and weight 0 occurs only if `e`
-acts by zero. -/
-theorem exists_primitive [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) (hn : IsNilpotent (ad ℂ L e)) :
-    ∃ (n : ℕ) (z : L), n ≤ 2 ∧ z ∈ tripleCompl h e f ∧
+omit hκ in
+/-- The complement contains a primitive vector whose weight `n` is the largest one: the power
+`n + 1` of `ad e` is zero on the complement. -/
+theorem exists_primitive_max (hQ : tripleCompl h e f ≠ ⊥) (hn : IsNilpotent (ad ℂ L e)) :
+    ∃ (n : ℕ) (z : L), z ∈ tripleCompl h e f ∧
       IsSl2Triple.HasPrimitiveVectorWith t z (n : ℂ) ∧
-      (n = 0 → ∀ x ∈ tripleCompl h e f, ⁅e, x⁆ = 0) := by
-  have h3 := finrank_tripleCompl t hκ h6
+      ∀ x ∈ tripleCompl h e f, ((ad ℂ L e) ^ (n + 1)) x = 0 := by
   have he := t.lie_h_e_smul ℂ
   obtain ⟨N, hN⟩ := hn
   -- the last power of `ad e` that is not zero on the complement
   have ex : ∃ n, ∀ x ∈ tripleCompl h e f, ((ad ℂ L e) ^ n) x = 0 := ⟨N, fun x _ => by rw [hN]; rfl⟩
-  have n0 : ¬ ∀ x ∈ tripleCompl h e f, ((ad ℂ L e) ^ 0) x = 0 := fun k => by
-    have : tripleCompl h e f = ⊥ := (Submodule.eq_bot_iff _).2 fun x hx => k x hx
-    rw [this, finrank_bot] at h3
-    omega
+  have n0 : ¬ ∀ x ∈ tripleCompl h e f, ((ad ℂ L e) ^ 0) x = 0 := fun k =>
+    hQ ((Submodule.eq_bot_iff _).2 fun x hx => k x hx)
   obtain ⟨n, h1, h2⟩ := Nat.exists_not_and_succ_of_not_zero_of_exists n0 ex
   push_neg at h1
   obtain ⟨x, hx, hz⟩ := h1
@@ -214,10 +220,21 @@ theorem exists_primitive [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) (hn : Is
     ⟨hz, wt, by
       have := h2 _ hx
       rwa [pow_succ', Module.End.mul_apply] at this⟩
-  refine ⟨n, _, ?_, mem n, P, fun k y hy => ?_⟩
-  · exact weight_le_two t hκ h6 (mem n) P
-  · have := h2 y hy
-    rwa [k, zero_add, pow_one] at this
+  exact ⟨n, _, mem n, P, h2⟩
+
+/-- The complement contains a primitive vector of weight 0, 1 or 2, and weight 0 occurs only if `e`
+acts by zero. -/
+theorem exists_primitive [Module.Finite ℂ L] (h6 : finrank ℂ L = 6) (hn : IsNilpotent (ad ℂ L e)) :
+    ∃ (n : ℕ) (z : L), n ≤ 2 ∧ z ∈ tripleCompl h e f ∧
+      IsSl2Triple.HasPrimitiveVectorWith t z (n : ℂ) ∧
+      (n = 0 → ∀ x ∈ tripleCompl h e f, ⁅e, x⁆ = 0) := by
+  have h3 := finrank_tripleCompl t hκ h6
+  obtain ⟨n, z, hz, P, h2⟩ := exists_primitive_max t (fun k => by
+    rw [k, finrank_bot] at h3; omega) hn
+  have := weight_lt_finrank t hz P
+  refine ⟨n, z, by omega, hz, P, fun k y hy => ?_⟩
+  have := h2 y hy
+  rwa [k, zero_add, pow_one] at this
 
 end
 
