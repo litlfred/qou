@@ -220,6 +220,7 @@ export default chapter({
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
         "lamb-self-energy-real-state",
+        "lamb-higher-order-terms",
         "substrate-parameter-locality",
       ],
     }),
