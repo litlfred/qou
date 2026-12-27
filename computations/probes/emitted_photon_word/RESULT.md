@@ -26,6 +26,13 @@ elements). With mirrors: 6 (no neutral part).
 **Answer under the preregistered rule: it pops out only as a neutral part, not exactly.** The vertex photon does not pop
 out even as a neutral part. The last test was added after the first run.
 
+## What a failure of P1 rules out
+
+It rules out the photon of `def:photon`, which commutes with isospin. It does not rule out a physical photon: the
+electromagnetic current has a part of isospin 0 and a part of isospin 1. The photon strands never carry a net `I₃`: the
+nucleon gains one unit, the lepton strand loses it, and every crossing preserves the sum. So what leaves is neutral, and
+"carries isospin" above means total isospin only. How much of it has isospin 0, 1, 2 or 3 has not been computed.
+
 ## Expected and found
 
 P1 fails: expected (85 %). P2 holds for some word: not expected (25 %). P3: 45 %, holds.
