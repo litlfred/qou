@@ -460,6 +460,20 @@ So the sign asks for spin and isospin to be braided **differently**. The frame c
 
 **Free or missing now:** t, D_c, and this one choice.
 
+### 5.18 The axioms do not say which of the two follows colour
+
+**The axioms hold either way.** Read colour, spin and isospin as three separate factors, each with its own crossing. In one factor, replace every crossing by its inverse and the twist by its inverse. The result is again a balanced braided category. Its aether is the same object with the coproduct turned over by one inverse crossing, which is again a Hopf algebra, and the Haar integral and the frame coaction carry over. The order on braid words is the mirror image of the old one, so it stays well-founded. So both answers to the question of §5.17 satisfy the four axioms of `quantum-universe`, and **no argument from those axioms alone can decide it.** (Hand argument, no Lean. It assumes that the three factors are separate.)
+
+**The other places that could decide it do not.**
+
+- The quantum group is given alike for spin and isospin (`nucleon-q-tensor-element`), and a coproduct allows both directions.
+- `colour-singlet-exterior-flavour-symmetric` writes flavour with colour, but it treats flavour as a single factor and says nothing about spin.
+- `up-quark-properties` makes the direction of a crossing the mark of handedness and flavour separate data. This leans towards spin following colour, but it is a description and proves nothing.
+
+**What opposite directions mean.** For the two-state crossing, reversing it is the same as reading it at 1/q instead of q, with the two strands exchanged. The two values are the two roots of x² - δx + 1 = 0. So the Fermi rule asks one of spin and isospin to be read at the root q and the other at the root 1/q.
+
+**So this is a new statement to be chosen, or to be derived from something outside the axioms.** Which nucleon pair is bound must not be the reason for the choice.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
