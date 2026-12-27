@@ -7,7 +7,7 @@ import QOU.Transcendental.LayeredGluing.FoldedVolume
 # LayeredGluing: the statement of the volume conjecture for 2-bridge knots
 
 `TwoBridgeVolumeConjecture w` says: if the complement of a polygonal knot `K ⊂ ℝ³ ⊂ S³` is homeomorphic to the folded layers of `w`, then
-`(2π/N) log |J_N(K; e^{2πi/N})|` tends to the hyperbolic volume `foldedVolume w`. Here `J_N` is the coloured Jones polynomial `colouredJonesR3`, equal to `1` on the
+`(2π/N) log |J_N(K; e^{2πi/N})|` tends to the hyperbolic volume of `w`, the number `v` with `IsFoldedVolume w v`. Here `J_N` is the coloured Jones polynomial `colouredJonesR3`, equal to `1` on the
 unknot, and at these points it is Kashaev's invariant (`murakami_murakami`).
 
 **Status: open.** This file states the conjecture and proves no case of it. Both sides are defined: the volume by `folded_volume`, and the space of the layers is a
@@ -31,11 +31,11 @@ noncomputable def fourthRoot (N : ℕ) : ℂˣ := Units.mk0 (Complex.exp ((Real.
 
 /-- **The volume conjecture for the 2-bridge knot of the word `w`** (open; bean qou-b5h9). -/
 def TwoBridgeVolumeConjecture {m : ℕ} (w : Fin (m + 1) → Bool) : Prop :=
-  ∀ (K : QOU.MathlibExt.PL.PolygonalLink ℝ (Fin 3 → ℝ)) (hK : LinkClass.card ⟦K⟧ = 1),
+  ∀ (v : ℝ), IsFoldedVolume w v → ∀ (K : QOU.MathlibExt.PL.PolygonalLink ℝ (Fin 3 → ℝ)) (hK : LinkClass.card ⟦K⟧ = 1),
     Nonempty (((linkInSphere K)ᶜ : Set S3) ≃ₜ Glue.Space (Glue.ofGluing (folded w)) ℝ 2) →
       Filter.Tendsto (fun N : ℕ => (2 * Real.pi / ((N + 1 : ℕ) : ℝ)) *
         Real.log ‖colouredJonesR3 (N + 1) (fourthRoot (N + 1)) ⟨⟦K⟧, hK ▸ Nat.one_pos⟩‖)
-        Filter.atTop (nhds (foldedVolume w))
+        Filter.atTop (nhds v)
 
 /-- **The volume conjecture for the knot 8₁₁** (open; bean qou-b5h9). -/
 def EightElevenVolumeConjecture : Prop := TwoBridgeVolumeConjecture eightEleven
