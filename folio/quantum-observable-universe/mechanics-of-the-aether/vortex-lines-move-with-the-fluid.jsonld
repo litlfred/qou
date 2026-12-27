@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vortex-lines-move-with-the-fluid",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vortex-lines-move-with-the-fluid",
+  "kind": "proposition",
+  "title": "Vortex lines move with an ideal fluid",
+  "cites": [
+    "references/helmholtz1858"
+  ],
+  "tags": [
+    "fluid-dynamics",
+    "vortex",
+    "conservation"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortexLine_flow",
+  "text": "vortex-lines-move-with-the-fluid.md",
+  "provenance": "authored"
+}

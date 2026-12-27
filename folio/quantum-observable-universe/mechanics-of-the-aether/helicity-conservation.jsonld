@@ -17,12 +17,12 @@
     "papers/quantum-observable-universe/blocks/rem-braid-fluid",
     "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
     "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
-    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/prop-vortex-lines-move-with-the-fluid"
   ],
   "cites": [
     "references/moffatt-ricca-helicity",
     "references/komendarczyk2008",
-    "references/moffatt1969",
     "references/alexander1923",
     "references/markov1936",
     "references/birman1974"
