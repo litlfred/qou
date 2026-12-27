@@ -308,9 +308,8 @@ theorem table_forced {ω r y : R} (hω : ω ^ 2 + ω + 1 = 0) {A B : Tab3 R} (hs
   · simp only [mul3, Fin.sum_univ_three, Fin.isValue, hrow, h0] at h
     linear_combination h
 
-/-- The whole conclusion of `prop:su2-level-four-local-modules` in one statement. Given the
-cited input (the three local modules `𝟙, f₊, f₋` and the resolved entries `(S_ff ± x)/2`), the
-resolved table has: the entries `r ω`, `r ω²`; `x² = -1`; `S² = C`; `S S̄ = 1`;
+/-- The properties of the resolved table, in one statement; `forced_modular_data` shows that the table is forced.
+The resolved table has: the entries `r ω`, `r ω²`; `x² = -1`; `S² = C`; `S S̄ = 1`;
 `(S T)³ = x S²`; and the Verlinde fusion `f₊ ⊗ f₊ = f₋`, `f₊ ⊗ f₋ = 𝟙`, so
 `Hom(𝟙, f₊ ⊗ f₊) = 0`. -/
 theorem local_module_modular_data (ω r : R) (hω : ω ^ 2 + ω + 1 = 0) (hr : 3 * r ^ 2 = 1) :
