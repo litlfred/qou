@@ -3331,6 +3331,12 @@
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "stage": 4
   },
+  "QOU/Nuclear/BondWordB10Characters.lean": {
+   "stage": 3
+  },
+  "QOU/Nuclear/BondWordB10Kernels.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/BondWordOptions.lean": {
    "stage": 3
   },
