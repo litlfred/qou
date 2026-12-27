@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T06:29:39Z
+updated_at: 2026-12-27T07:09:30Z
 parent: b9cj
 ---
 
@@ -23,3 +23,8 @@ Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
 
 ## 2026-12-27 06:31Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations': define the blocks and selections at generic q, then state the orthogonality as a non-vacuous Prop; the definitions go on an owner card.
+
+
+
+## 2026-12-27 07:09Z done locally, waiting on the owner card
+Defined in Lean: the nuclear braid; the blocks, as cell modules over a linearly ordered commutative ring with q > 0 a unit; and both selections. The orthogonality is the named Prop TraceOrthogonal. It requires both dominant blocks to exist, so an empty decomposition cannot satisfy it. It is proved for every nucleus and every q > 0. Refuted: the clause that PSD-dominant partitions have three or more rows. For one proton and one neutron at q > 1 the block is (2,1). The ratchets, the KG check and the preflight pass.
