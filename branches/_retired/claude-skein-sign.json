@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-skein-sign",
+  "branch": "claude/skein-sign",
+  "pr": 20330,
+  "prClosedAt": "2026-12-27T01:45:29Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T02:33:20Z",
+    "commit": "d60b6ad61cf17605981b563641ebe6e9c52adb2f",
+    "base": "db2e9b722ad1421b593e8aa7153bf2e7070a8786",
+    "builder": "agent"
+  }
+}
