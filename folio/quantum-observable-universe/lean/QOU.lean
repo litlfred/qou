@@ -5824,6 +5824,7 @@ import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
+import QOU.StandardModel.VertexInsertion
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
