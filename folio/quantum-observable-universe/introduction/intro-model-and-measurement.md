@@ -3,7 +3,7 @@ Everything described so far is mathematics. The words *:refterm[electron]{#elect
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
-one — the CODATA \cite{codata2022} fundamental constants, the Particle Data Group
+one: the CODATA \cite{codata2022} fundamental constants, the Particle Data Group
 tables, the AME2020 \cite{ame2020} atomic-mass evaluation. Those comparisons are the
 empirical claims, and the [Physical Observations](#chap:observations)
 chapter collects them.
@@ -25,15 +25,15 @@ of freedom of the first cohomology of the genus-four state space
 - the charged-pion mass $m_{\pi^\pm}$ fixes the one remaining
   *orthogonal* class, the :refterm[meson]{#categorical-meson} scale.
 
-Nothing else is fitted. In particular no object — a knot, a partition,
-a truncation order — is chosen because it reproduces a measured value;
+Nothing else is fitted. In particular no object (a knot, a partition,
+a truncation order) is chosen because it reproduces a measured value;
 such a choice would be a fourth calibration in disguise
 ([calibration discipline](#def:three-calibration-discipline);
 [epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)).
 Because $m_e$ sets the unit by fiat, an absolute mass in MeV carries no
 information beyond the dimensionless ratio behind it, so the
 comparisons are made on ratios, binding energies, decay $Q$-values and
-mass splittings; the same boundary separates dimensionless $\mathbb{Q}(q)$
+mass splittings. The same boundary separates dimensionless $\mathbb{Q}(q)$
 clock grains and state-space moduli from empirical Compton and SI
 Planck length bridges ([stratified spacetime, length, and distance scales](#rem:spacetime-length-distance-layers)).
 

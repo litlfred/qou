@@ -52,7 +52,7 @@ open Equiv Finset BringCyclicFixedPoints BringWeierstrassPoints
 variable {K : Type*} [Field K]
 
 /-- The plane `Σ lₖ xₖ = 0` contains the tangent line of the curve at `p`. -/
-def TangentAt (l p : Fin 5 → K) : Prop :=
+def TangentAt {K : Type*} [CommRing K] (l p : Fin 5 → K) : Prop :=
   ∀ x : Fin 5 → K, ∑ k, x k = 0 → ∑ k, p k * x k = 0 → ∑ k, p k ^ 2 * x k = 0 → ∑ k, l k * x k = 0
 
 /-- The plane `Σ lₖ xₖ = 0` meets Bring's curve exactly in the three different points `[w 0]`,
@@ -100,10 +100,10 @@ theorem IsTritangent.comp {l : Fin 5 → K} {w : Fin 3 → Fin 5 → K} (h : IsT
 /-! ## The two kinds of planes -/
 
 /-- The form `β x₃ - γ x₄`. -/
-def planeOne (β γ : K) : Fin 5 → K := ![0, 0, 0, β, -γ]
+def planeOne {K : Type*} [CommRing K] (β γ : K) : Fin 5 → K := ![0, 0, 0, β, -γ]
 
 /-- The form `h(α) x₂ + h(β) x₃ + h(γ) x₄` with `h(X) = (X - 1)(X + 4)`. -/
-def planeTwo (α β γ : K) : Fin 5 → K :=
+def planeTwo {K : Type*} [CommRing K] (α β γ : K) : Fin 5 → K :=
   ![0, 0, (α - 1) * (α + 4), (β - 1) * (β + 4), (γ - 1) * (γ + 4)]
 
 /-- The points of contact of `planeOne β γ`. -/

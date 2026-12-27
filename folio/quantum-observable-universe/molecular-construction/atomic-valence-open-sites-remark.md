@@ -1,3 +1,5 @@
+For the four atoms of this chapter the [valence formula](#def:atomic-valence-open-sites) gives:
+
 | Atom | $Z$ | Config | $v(Z)$ | Open sites |
 |:-----|:----|:-------|:-------|:-----------|
 | H | 1 | $1s^1$ | 1 | 1 |

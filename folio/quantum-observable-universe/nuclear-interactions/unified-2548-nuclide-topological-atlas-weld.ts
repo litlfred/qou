@@ -14,7 +14,7 @@ export default theorem({
     "thm:droplet-isobaric-and-davies-nix-slope-laws",
     "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
     "prop:cottingham-np-split",
-    "prop:tritium-qvalue-symbolic",
+    "def:Q-value-transition",
   ],
   cites: [
     "wigner1937",

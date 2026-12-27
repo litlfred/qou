@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
     "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
     "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
-    "papers/quantum-observable-universe/blocks/prop-tritium-qvalue-symbolic"
+    "papers/quantum-observable-universe/blocks/def-Q-value-transition"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-unified-2548-nuclide-topological-atlas-weld"

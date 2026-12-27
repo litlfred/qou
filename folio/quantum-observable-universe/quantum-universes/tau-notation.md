@@ -1,4 +1,4 @@
-The forgetful functor is denoted $\tau$ to avoid conflict with differential-form notation ($\omega_i$, $\omega_V$). The choice of $\tau$ carries physical and mathematical resonances:
+The forgetful functor is denoted $\tau$ to avoid conflict with differential-form notation ($\omega_i$, $\omega_V$). The letter has three further associations:
 
 - **Tannakian reconstruction.** The letter $\tau$ recalls the Tannaka--Krein theorem reconstructing the gauge group $G = \mathrm{Aut}^{\otimes}(\tau)$.
 - **Trace / integration.** In von Neumann algebras, a faithful normal state is denoted $\tau$. The forgetful functor underlies the Frobenius integration $\int_A$, whose notation is fixed in [Quantum Observable Universes](#chap:qou).

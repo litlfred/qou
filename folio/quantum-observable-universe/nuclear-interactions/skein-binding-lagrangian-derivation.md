@@ -3,7 +3,7 @@ The :refterm[canonical binding Lagrangian]{#skein-binding-lagrangian} is the :re
 The :refterm[categorical Lagrangian]{#categorical-lagrangian} $\mathcal{L}_q = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi$ decomposes via the Frobenius--Hopf structure into gravity, gauge, and matter sectors. When the state $\psi$ is a multi-nucleon Hopf link, the evaluation of the topological trace yields the nuclear binding terms exactly, without phenomenological liquid-drop fitting.
 
 **1. The factorised log-trace chain proxy and JSJ volume extrapolation.**
-The binding is modelled on the Jaco-Shalen-Johannson (JSJ) decomposition of the $A$-nucleon knot complement. The leading mass term is volume-additive. The factorised log-trace chain proxy for the binding is Conditional on the factorised-log-sum ansatz; it is not a central limit theorem:
+The binding is modelled on the Jaco-Shalen-Johannson (JSJ) decomposition of the $A$-nucleon knot complement. The leading mass term is volume-additive. The factorised log-trace chain proxy for the binding is conditional on the factorised-log-sum ansatz; it is not a central limit theorem:
 $$
   \mathcal{L}_{\mathrm{qCLT}} = \alpha \sum_i \ln\lvert V_i\rvert,
 $$

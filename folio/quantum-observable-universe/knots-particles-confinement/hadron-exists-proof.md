@@ -60,12 +60,22 @@ $\sigma_1^{-3}\sigma_2^{-2}\sigma_3^{-3} \in B_4$: the strands $1, 2$ close to o
 component through $\sigma_1^{-3}$, the strands $3, 4$ to the other through
 $\sigma_3^{-3}$, and the two components meet only in the clasp $\sigma_2^{-2}$.
 The same cone count, from the same point, has again a single crossing pair, of
-sign $-1$, among its $42 \times 42$ pairs. Deleting either component leaves the closure of $\sigma_1^{-3}$ on two
-strands, a left-handed trefoil, so the components have the constituents' knot
-type. This identification is part of the narrative only: the Lean proves the
-primality of the closure of $\sigma_1^{-3}$ in $B_2$ and the linking number and
-non-splitness of the $B_4$ closure, but not the knot type of the $B_4$ closure's
-components.
+sign $-1$, among its $42 \times 42$ pairs.
+
+Each component, taken alone, is a left-handed trefoil. The component through
+strands $1, 2$ consists of exactly the pieces of those two strands and their
+closing arcs. Through the clasp $\sigma_2^{-2}$, strand $2$ makes a short
+excursion to position $3$ and back, and once the other component is
+removed nothing stands in its way. Pull that excursion straight while every
+other vertex stays fixed. On each piece of the braid the two strands either
+move by a common translation or keep their order in depth, so they never meet
+along the way. The end of the motion is the closure of $\sigma_1^{-3}$ on two
+strands, the left-handed trefoil. The component through strands $3, 4$ is
+treated in the same way, with its closing arcs lowered to the levels of
+strands $1, 2$ during the same straight-line motion, which carries
+$\sigma_3^{-3}$ onto $\sigma_1^{-3}$. A straight-line motion of a polygonal
+link that stays embedded is a sequence of Δ-moves, so the components have the
+constituents' knot type.
 
 A split link has linking number $0$. Suppose the link is Δ-equivalent to one
 whose components lie on the two sides of a horizontal plane. Coning from a point
@@ -74,11 +84,20 @@ component never crosses it, and the count is $0$. The linking number is
 invariant, so it would be $0$ for the original link too, while it is $-1$. Hence
 neither closure is split. This is the sense of non-split in the formal
 statement: no Δ-equivalent link has its components in two groups on the two
-sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron)
-because a polygonal $2$-sphere in space bounds a ball [@alexander1924], which an
-isotopy can shrink into a half-space, and a PL isotopy is a sequence of
-Δ-moves [@reidemeister1932]. These two classical facts are cited, not formalised
-here; the Lean theorem is about the plane form.
+sides of a plane. It agrees with the sphere wording of the [definition](#def:hadron).
+One direction is immediate: if a plane separates the groups, the surface of a
+large box on one side of the plane separates them too. For the other direction,
+let a polyhedral $2$-sphere miss the link and have parts of the link on both
+sides. By Alexander's theorem [@alexander1924] the sphere bounds a polyhedral
+ball. A piecewise-linear homeomorphism of space carries that ball onto a
+tetrahedron, and it carries Δ-equivalent links to Δ-equivalent links, because
+a Δ-move's triangle can be cut along the pieces of the homeomorphism into small
+triangles with affine images. In the picture where the ball is a tetrahedron,
+lift the tetrahedron, and the part of the link inside it, above every other
+part of the link by a motion whose displacement shortens distances. Each edge
+then moves along straight lines without meeting another edge, which is a
+sequence of Δ-moves. Carried back, the link is Δ-equivalent to one that a
+horizontal plane splits.
 
 *The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,

@@ -4,4 +4,4 @@ With the [decay functional](#def:decay-functional-weight-trace) of N33 (the per-
 
 **A factor the scale must carry.** Moving the pivot $K$ past the lowering operator gives $KFK^{-1} = q^{-2}F$, and the quantum trace of $K^{\otimes 3}$ on $V^{\otimes 3}$ is $[2]^3$, not $2^3$. A decay functional evaluated with the pivotal trace and normalised classically therefore carries the factor $q^{-2}([2]/2)^3$, so "scaled by $E_0$ and by no other factor" holds only once that factor is either inside the decay functional or named in the scale.
 
-The earlier reading R1, $Q_\beta = |\varepsilon|\,E_0$, is kept as a labelled backup. The two readings cannot both hold with one scale: together they force $m_e = 0$.
+The reading R1, $Q_\beta = |\varepsilon|\,E_0$, is kept as a labelled backup. The two readings cannot both hold with one scale: together they force $m_e = 0$.
