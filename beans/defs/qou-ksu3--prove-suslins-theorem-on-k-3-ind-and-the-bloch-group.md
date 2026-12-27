@@ -1,7 +1,6 @@
 ---
 # qou-ksu3
-$schema: bean/1.0.0
-title: "Prove Suslin's theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position"
+title: 'Prove Suslin''s theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position'
 status: completed
 type: task
 priority: normal
@@ -9,7 +8,7 @@ tags:
     - lean
     - surreals
 created_at: 2026-12-26T00:00:00Z
-updated_at: 2026-12-27T05:45:00Z
+updated_at: 2026-12-27T05:44:13Z
 parent: qou-c6tz
 ---
 
@@ -73,3 +72,9 @@ ratchet against main `2ae30659f3` is clean. 39 new files in `MathlibExt`, with c
 ## 2026-12-27, done
 On main in four pull requests: #20380, #20414, #20442, #20457 (merge `f643c3b666`). Issue #20328 closed.
 `KTheory.RationalKInd R 3` is by definition `H_3(GL(R); ℚ)` modulo block sums and the classes of `GL_1(R)`.
+
+
+
+## 2026-12-27 05:44Z closed
+On main via litlfred/qou#20380, #20414, #20442 and #20457; the main result is SuslinTheorem.suslinEquiv (MathlibExt/SuslinTheorem.lean).
+Caveat: K_3^ind(R) ⊗ Q is defined there as H_3(GL(R); Q) modulo block sums and the classes of units. Its agreement with K_3 modulo Milnor symbols is not proved; an owner card asks whether to prove it next.
