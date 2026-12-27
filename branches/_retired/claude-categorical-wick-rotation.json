@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-categorical-wick-rotation",
+  "branch": "claude/categorical-wick-rotation",
+  "pr": 20327,
+  "prClosedAt": "2026-12-27T01:45:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T02:12:56Z",
+    "commit": "91eee7efac499397c523d8c54083ffc00a8fec61",
+    "base": "1ad128060c87a37084d62083aa6e8066ab295fdb",
+    "builder": "agent"
+  }
+}
