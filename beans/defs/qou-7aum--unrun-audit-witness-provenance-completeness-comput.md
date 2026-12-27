@@ -168,3 +168,8 @@ Numbers MOVED on re-run, so these were not committed and each needs an owner or 
 Over 200 s: m1-opp-sign-large-n, rev-excess-scaling-exponent, rev-e-infinity-block-sup-relaxation, rev-e-infinity-xbot-relaxation, one-density-three-radii.
 Broken: chi_4he_binding_lossless.py (traceback at import). markov_trace_two_row_tower_probe needs positional args z n.
 Not tried: no producer on disk for 4he-binding-full-pipeline, codata-2022-validation-masses (published data), alpha-cluster-recursion (_deprecated), dense-permutahedron-sweep, or the chi-*-h3/h6/h9 caches (the producer is unclear).
+
+### 2026-12-27 17:35Z — thread "Drain stability epic, second sibling" (PR #20787)
+- Mover closed-web-qilp: aggregate glob also read later state-<chart>-K files; fixed to herm only (dfb3ef4749). Reproduces.
+- Mover sublemma-2-1-deuteron-branching: stale since 2026-08-24, before owner ruling 2026-09-05 (qou-hu1f, 7db032fb48) interleaving the nucleon word. Only chi^(2,1) moves; new value confirmed by an independent 2-dim Hecke rep. Refreshed (cf417d5c26). No owner choice needed: the ruling already decides it.
+- Provenance missing 37 -> 35. Long producers (12) re-running in background (/tmp/wt).
