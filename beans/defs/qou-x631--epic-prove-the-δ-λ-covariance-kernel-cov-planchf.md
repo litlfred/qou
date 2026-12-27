@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T19:55:42Z
-updated_at: 2026-12-27T07:09:44Z
+updated_at: 2026-12-27T07:21:18Z
 parent: b9cj
 ---
 
@@ -177,3 +177,8 @@ Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
 
 ## 2026-12-27 07:10Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations': prove T₃(k) ≤ 0 for all k, or find the first k where it fails.
+
+
+
+## 2026-12-27 07:21Z no longer blocks GAP-A-3
+Not proved and not refuted: T₃(k) is negative for every k from 3 to 46 (exact run), and no new route was found beyond the 16 already eliminated. The premise is out of date: the growth bound does not need T₃ ≤ 0. QOU.Mass.WStd.wStd_sq_lower proves k!/(81·2^k) ≤ w_std(k)² for every k ≥ 3, with standard axioms only, and prop:tower-geometric-lower-bound already uses it. litlfred/qou#20489 corrects the comments in four Lean files and changes no code. An owner card asks whether to park the sign question (recommended), try the log f version, or keep going.
