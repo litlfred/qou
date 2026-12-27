@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qcz14/",
     "dcterms:identifier": "qcz14",
-    "dcterms:title": "TIER B: achievable q-Collatz-on-QOU Lean formalization gaps"
+    "dcterms:title": "q-Collatz on ℤ[q^{±1}]: convergence of domain-stable orbits (the finite Lean gaps are all closed)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cj317--conjecture-qcollatz.md"

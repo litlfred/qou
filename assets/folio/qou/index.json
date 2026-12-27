@@ -45164,8 +45164,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/ClosureLinkingNumber.lean",
-          "bytes": 26634,
-          "size": "26.0 KB"
+          "bytes": 26756,
+          "size": "26.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/ComponentType.lean",
@@ -45753,8 +45753,38 @@
           "size": "9.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Alexander.lean",
+          "bytes": 3449,
+          "size": "3.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/BallPair.lean",
           "bytes": 8377,
+          "size": "8.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Box.lean",
+          "bytes": 15540,
+          "size": "15.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/BoxChoice.lean",
+          "bytes": 13193,
+          "size": "12.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/BoxGerm.lean",
+          "bytes": 21857,
+          "size": "21.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/BoxSide.lean",
+          "bytes": 13165,
+          "size": "12.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/BoxSurgery.lean",
+          "bytes": 8392,
           "size": "8.2 KB"
         },
         {
@@ -45763,9 +45793,19 @@
           "size": "7.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Cone.lean",
+          "bytes": 14685,
+          "size": "14.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/ConeExtension.lean",
           "bytes": 10394,
           "size": "10.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Corners.lean",
+          "bytes": 16807,
+          "size": "16.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Crossing.lean",
@@ -45778,14 +45818,49 @@
           "size": "28.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Cylinder.lean",
+          "bytes": 34213,
+          "size": "33.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Disc.lean",
-          "bytes": 24092,
-          "size": "23.5 KB"
+          "bytes": 25364,
+          "size": "24.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Drum.lean",
+          "bytes": 10050,
+          "size": "9.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/FacetPush.lean",
           "bytes": 22322,
           "size": "21.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Filled.lean",
+          "bytes": 18459,
+          "size": "18.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/FlatArea.lean",
+          "bytes": 23560,
+          "size": "23.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/FlatRegion.lean",
+          "bytes": 14875,
+          "size": "14.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Flow.lean",
+          "bytes": 15314,
+          "size": "15.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Germ.lean",
+          "bytes": 21943,
+          "size": "21.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/GlueBalls.lean",
@@ -45794,13 +45869,63 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/GlueDisc.lean",
-          "bytes": 14272,
-          "size": "13.9 KB"
+          "bytes": 16870,
+          "size": "16.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/HomeoDelta.lean",
+          "bytes": 18435,
+          "size": "18.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Interior.lean",
+          "bytes": 15386,
+          "size": "15.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/LatticeShift.lean",
+          "bytes": 5312,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Layer.lean",
+          "bytes": 22094,
+          "size": "21.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Layers.lean",
+          "bytes": 22338,
+          "size": "21.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/LevelNest.lean",
+          "bytes": 9143,
+          "size": "8.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/MoveSphere.lean",
+          "bytes": 3510,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/NewSurface.lean",
+          "bytes": 13639,
+          "size": "13.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/NoCorner.lean",
+          "bytes": 21867,
+          "size": "21.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/PLOn.lean",
           "bytes": 8674,
           "size": "8.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/PlaneDisc.lean",
+          "bytes": 14645,
+          "size": "14.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Polyline.lean",
@@ -45813,9 +45938,44 @@
           "size": "11.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Prism.lean",
+          "bytes": 6488,
+          "size": "6.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/PrismSphere.lean",
+          "bytes": 9125,
+          "size": "8.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/PrismStandard.lean",
+          "bytes": 17949,
+          "size": "17.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Rim.lean",
+          "bytes": 30186,
+          "size": "29.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Separator.lean",
+          "bytes": 14296,
+          "size": "14.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Shift.lean",
           "bytes": 8823,
           "size": "8.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/ShiftDelta.lean",
+          "bytes": 8167,
+          "size": "8.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/SideCuts.lean",
+          "bytes": 10842,
+          "size": "10.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/SimplexBoundary.lean",
@@ -45838,9 +45998,64 @@
           "size": "11.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/SplitFlow.lean",
+          "bytes": 16306,
+          "size": "15.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/SplitSphere.lean",
+          "bytes": 9077,
+          "size": "8.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Stack.lean",
+          "bytes": 9247,
+          "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/StarBox.lean",
+          "bytes": 26907,
+          "size": "26.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/StarDisc.lean",
+          "bytes": 8836,
+          "size": "8.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Subdivision.lean",
+          "bytes": 7427,
+          "size": "7.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Surgery.lean",
           "bytes": 14910,
           "size": "14.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Sync.lean",
+          "bytes": 43762,
+          "size": "42.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/ThinDrum.lean",
+          "bytes": 23467,
+          "size": "22.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Tubes.lean",
+          "bytes": 21846,
+          "size": "21.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/VectorMove.lean",
+          "bytes": 9204,
+          "size": "9.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Schoenflies/Walls.lean",
+          "bytes": 6364,
+          "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/AffineImage.lean",
@@ -46094,8 +46309,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/PlaneRegion.lean",
-          "bytes": 18102,
-          "size": "17.7 KB"
+          "bytes": 20352,
+          "size": "19.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/PlaneSection.lean",
@@ -62604,8 +62819,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 928772,
-          "size": "907.0 KB"
+          "bytes": 931251,
+          "size": "909.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",

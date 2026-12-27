@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bn62",
+  "dcterms:title": "Banica 1998, Corollary 6.2: amenability of C(G_q), from Proposition 6.1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T09:10:00Z",
+  "dcterms:modified": "2026-12-27T09:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bn62--banica-1998-proposition-6-1-and-corollary-6-2.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-math-9804015v2#corollary:6.2`, cited by `QOU/Transcendental/MathlibExt/Kesten/Banica.lean`.\n\n## Done when\n\n- [ ] Proposition 6.1: an isomorphism of fusion rings with u to v; dim f(r) >= dim r, and the three equivalent conditions\n- [ ] A commutative Woronowicz algebra is amenable\n- [ ] Corollary 6.2 from these, with the isomorphism R+(C(G_q)) = R+(C(G)) of the paper's references [22], [23] as an explicit hypothesis, labelled as such\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

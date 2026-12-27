@@ -15,7 +15,7 @@
   "dcterms:isPartOf": {
     "@id": "../qcz15/",
     "dcterms:identifier": "qcz15",
-    "dcterms:title": "TIER C: q-Collatz-on-QOU derivation gaps (map from QOU, obstruction, Kummer)"
+    "dcterms:title": "q-Collatz on Hecke algebras: a lift of the map and its Markov trace (C12)"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz17--C8-derive-map-from-qou.md"
