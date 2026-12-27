@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
         "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
+      },
+      {
+        "field_hash": {
+          "md": "931de839864c",
+          "ts": "1c51626a232b",
+          "lean": "8ae03b6d8517",
+          "lean_statement": "5f347c3ff55e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a03580fdfbc9e8b7b9c10140fedb0258b20b1d69",
+        "evidence": "lean.ref names one theorem that states every item of the page, now with the exceptional map of part 4 named; standard axioms only"
       }
     ]
   }
