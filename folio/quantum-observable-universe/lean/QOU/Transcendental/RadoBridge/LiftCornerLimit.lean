@@ -40,7 +40,6 @@ theorem exists_tendsto_lift {G M X : Type*} [Group G] [Finite G] [MulAction G M]
     (hFf : ∀ p ∈ S, Quotient.mk _ (F p) = f p)
     (hbasis : ∀ W ∈ 𝓝 c, ∃ N ∈ 𝓝 c, N ⊆ W ∧ IsPreconnected (N ∩ S)) :
     ∃ y : M, Quotient.mk _ y = f c ∧ Tendsto F (𝓝[S] c) (𝓝 y) := by
-  classical
   obtain ⟨x, hx⟩ := Quotient.exists_rep (f c)
   have hπ : IsOpenMap (Quotient.mk (MulAction.orbitRel G M)) := isOpenMap_quotient_mk'_mul
   -- a point lies over `π U` iff some translate of it lies in `U`
