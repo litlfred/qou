@@ -27,10 +27,11 @@ from `a` copies of `𝟑` and `b` copies of `𝟑̄`:
 
     triality a b = a − b   in ℤ/3,      contains a singlet  ↔  triality a b = 0
 
-The **equivalence** is the model, cited from standard `SU(3)` representation
-theory, exactly as `Sym2GateMultiplicity.sym2SingletCount` is the model there —
-Mathlib has no `SU(3)` type, so the count is stated as a definition and labelled
-as one.  Everything below the definition is *derived*.
+The **equivalence** is proved in `MathlibExt/MixedInvariants`: a nonzero
+invariant form in `a` vectors and `b` covectors exists iff `a ≡ b` modulo the
+rank, over every nonzero commutative ring (`exists_invariant_iff`) and for the
+special unitary group over `ℂ` (`exists_specialUnitary_invariant_iff`).  This
+file starts from the definition `triality a b = 0`.
 
 ## What is proved
 
