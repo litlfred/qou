@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-27T05:59:56Z
+updated_at: 2026-12-27T11:08:49Z
 parent: qou-2tzh
 ---
 
@@ -213,3 +213,6 @@ Label improves staggering (mirror placement miss 4.02 → 3.57) and is neutral o
 
 ## 2026-12-27 06:02Z
 Not re-dispatched: G2 is done (§3l).
+
+## 2026-12-27 — contact-counted Wigner term tested (PR https://github.com/litlfred/qou/pull/20541)
+The channel-split Wigner energy, contact-counted exactly, leaves only the odd-odd shape (D(λ) = 20) in the double difference: D_W = 6Aκ_W/(3A²+12A−20), with κ_W = (32/3)(b_pair − b_like) = 5.15 MeV. It has the right sign but is 13–18× below D_AME at all 13 nuclei (A = 10–58), and it falls too steeply (×4.64 against ×3.10). Scope (a). Not excluded: a larger pn/like gap, uneven contact counting. Lean QOU/Nuclear/WignerOddOddDoubleDifference.lean; audit docs/audits/2026-12-27-wigner-contact-count-oddodd.md. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
