@@ -285,6 +285,8 @@ export default chapter({
         "one-loop-prefactor-provenance-context",
         "two-bridge-one-loop-torsion",
         "two-bridge-one-loop-torsion-proof",
+        "figure-eight-one-loop-asymptotics",
+        "figure-eight-one-loop-asymptotics-proof",
         "stokes-dt-bps-bridge",
         "aomega-fourone-dt-count",
         "aomega-fourone-dt-count-proof",

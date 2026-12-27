@@ -16,7 +16,7 @@ $\tilde f$ is a transseries in the sense of Berarducci–Mantova
 (or, for asymptotic-in-$n$ series, at $n = \omega$) to a finite element
 of $\mathbf{No}$, and $\mathrm{st}$ projects that element to
 $\mathbb{R}$. Selecting the real single-valued representative is
-precisely what $\mathrm{st}$ does to the finite surreal value:
+what $\mathrm{st}$ does to the finite surreal value:
 
 $$
   \mathrm{st}\bigl(\tilde f\,\big|_{\,\varepsilon}\bigr)
@@ -36,13 +36,13 @@ Three consequences:
 1. **Directionality of the citation graph.** Resurgence-side blocks and
    witnesses (the alien datum, Borel-singularity probes, saddle
    transseries) may cite this result when they take a real value of a
-   resummed series; the surreal appendix no longer needs to restate the
+   resummed series; the surreal appendix does not restate the
    analytic machinery.
 2. **The Kashaev application.** In the
    [surreal Kashaev statement](#conj:kashaev-surreal) the map
    $\mathrm{st}$ applied to
    $2\pi \log |J_K(\zeta_\omega, \omega)| / \omega$ is the median
-   resummation of the Kashaev transseries at the root of unity — the
+   resummation of the Kashaev transseries at the root of unity. This is the
    asymptotic-limit content of the volume conjecture in resummation
    form.
 3. **Scope.** The identification is language-level: it names one

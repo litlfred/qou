@@ -15,7 +15,8 @@
   "title": "Provenance of the 1-loop prefactor law: literature, measurements, closed forms and what is open",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-one-loop-prefactor-provenance",
-    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion"
+    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-one-loop-asymptotics"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-one-loop-prefactor-provenance",
   "cites": [
