@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-19T13:44:13Z
-updated_at: 2026-12-22T11:20:29Z
+updated_at: 2026-12-27T10:55:00Z
 parent: qou-rtxm
 ---
 
@@ -21,3 +21,5 @@ Claimed by thread "Prove the n = 2 Koszul dual ranks" (coordinator pick after th
 ## Progress 2026-12-26
 PR litlfred/qou#19759 (owner tap): HomogeneousGrading moved to MathlibExt (+ degRank), CupAlgebraHilbertInstance now T2; both baseline rows removed. CupChangeOfGenerators stays T4 on purpose: Zhang over an algebraically closed field (isotropic vector from a quadratic root), the field is the content.
 - 2026-12-26: PR #19759 MERGED.
+
+- 2026-12-27 (owner card 10:46Z, "Keep everything held"): PR 20177 also holds CupRingKoszulTail.lean and CupRingDetUnit.lean (Zhang for an invertible table: free over local rings, projective over any ring; head 8b5f01e7bc). NOT admitted. Re-run scripts/strangler-ratchet-diff.py when the ring-first work lands and report to the owner. Possible route, as in #19759: move the generic Koszul-tail and local-freeness part to lean/MathlibExt/ (not scanned). The bridge and field-input part would still be a new QOU T3 file.
