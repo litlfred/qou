@@ -102,7 +102,8 @@ theorem energy_hasDerivAt (sol : GalerkinSol T S ν lam) (t : ℝ) :
     HasDerivAt sol.energy (-(2 * ν) * sol.enstrophy t) t := by
   have h := HasDerivAt.fun_sum (u := S) (fun n hn =>
     ((hasDerivAt_pow 2 (sol.a t n)).comp t (sol.deriv n hn t)).const_mul (T.w n))
-  have hc := galerkin_energy_conservation T S (sol.a t) (by norm_num)
+  have hc := galerkin_energy_conservation T S (sol.a t)
+    (mem_nonZeroDivisors_of_ne_zero (by norm_num))
   have hfun : sol.energy =
       fun y => ∑ n ∈ S, T.w n * ((fun x => x ^ 2) ∘ fun s => sol.a s n) y := by
     funext y; simp [energy, Function.comp]
@@ -194,14 +195,14 @@ theorem partA_fails_on_truncation {N : ℕ} {q q₀ : ℝ} (hq : 1 < q) (hqq₀ 
 
 /-- On the single mode `{n}` the Kraichnan transfer vanishes
     (`fₙ + fₙ − 2fₙ = 0`), so `aₙ(t) = c·e^{−νλₙ t}` solves the system. -/
-noncomputable def singleMode (w f : ℕ → ℝ) (hw : ∀ n, w n ≠ 0) (n : ℕ)
+noncomputable def singleMode (w : ℕ → ℝˣ) (f : ℕ → ℝ) (n : ℕ)
     (ν : ℝ) (lam : ℕ → ℝ) (c : ℝ) :
-    GalerkinSol (kraichnan w f hw) {n} ν lam where
+    GalerkinSol (kraichnan w f) {n} ν lam where
   a t m := if m = n then c * Real.exp (-(ν * lam n) * t) else 0
   deriv m hm t := by
     rw [Finset.mem_singleton] at hm
     subst hm
-    have htr : transfer (kraichnan w f hw) {m}
+    have htr : transfer (kraichnan w f) {m}
         (fun k => if k = m then c * Real.exp (-(ν * lam m) * t) else 0) m = 0 := by
       simp only [transfer, Finset.sum_singleton, kraichnan]
       split_ifs <;> ring

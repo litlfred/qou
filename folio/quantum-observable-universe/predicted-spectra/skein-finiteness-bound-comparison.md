@@ -1,1 +1,0 @@
-The shell closures at the magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ create stability islands beyond $A_{\max}$ that re-stabilise the Skein polynomial of [the finiteness bound](#prop:skein-finiteness-bound), so the physical nuclear chart extends to $A \sim 300$.
