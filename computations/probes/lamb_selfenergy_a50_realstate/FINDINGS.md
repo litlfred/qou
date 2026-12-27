@@ -52,7 +52,77 @@ are evidence about the setup, not results.
    whole-amplitude level (the subtraction function, as for T₁(0,Q²) in the a_e and
    proton-polarisability sum rules).
 
+## Stage 2b (2026-12-27): the dispersion in the photon virtuality x = k²
+
+Addendum 2 of the preregistration moved the dispersion variable from the energy s to
+x = k² = −q² at ν = 0. There R has one cut, on x < 0, made of two real
+two-particle states: e+γ for 0 < t < 4 and e⁺e⁻ pairs for t ≥ 4 (t = −x, m = 1).
+
+**P2b-i holds** (committed, `stage2b_virtuality_dispersion.py`, mpmath 30 digits).
+With the literature R used only as a check object, the once-subtracted
+dispersion R(x) = (x/π)∫ Im R/(t(t+x)) dt with R(0) = 0 reproduces R to
+1.0·10⁻¹⁴ (x = 0.25) and 2.8·10⁻¹⁴ (x = 2). No second subtraction is needed.
+
+**P2b-ii holds in scratch arithmetic** (float64 with exact sympy traces; scripts kept
+outside `computations/` at `/mnt/project-files/lamb-realstate-scratch/`, h6, h13, h14).
+The cut was computed from real states only, by Cutkosky cuts of the two vertex
+insertions, the spanning photon and the external self-energy, with no literature
+formula. Agreement with Im R of the literature, by range of t:
+
+| range of t | real states | agreement | limited by |
+|---|---|---|---|
+| 10⁻³ to 4 | e+γ only | 10⁻¹² to 10⁻¹⁴ | float64 |
+| 10⁻⁷ to 10⁻³ | e+γ only | 10⁻⁸ to 10⁻¹² | photon mass λ (error ~ λ/t; λ → 0 converges) |
+| 4 to 100 | e+γ and e⁺e⁻ | 10⁻⁸ to 10⁻¹¹ | finite-difference derivative of the pair cut |
+| 100 to 300 | e+γ and e⁺e⁻ | 10⁻⁷ to 3·10⁻⁶ | angular quadrature |
+| just above 4 (t − 4 = 10⁻⁸) | e⁺e⁻ threshold, Im ≈ −2/√(t−4) | 2·10⁻⁷ | as above |
+
+Below the pair threshold the real e+γ states alone give the whole cut. Above it the
+spanning photon contributes through a squared propagator, which the scratch code
+handles as the M²-derivative of the pair cut at electron mass M; its overall weight
+(2 relative to the vertex pair cut) was checked against the literature cut at
+t = 6, 20, 50 and then held fixed. **The Cutkosky derivation of that weight is not
+yet written; until it is, the pair-cut weight is a checked step, not a derived one.**
+
+## Stage 3 in scratch arithmetic (P3, P4 at the arithmetic's limit, not at the preregistered 20 digits)
+
+Feeding only the real-state cut into the stage 2b dispersion:
+
+| k | R/α from real states | k²L/π (literature) | relative gap |
+|---|---|---|---|
+| 0.1 | −0.0115779209 | −0.0115778292 | 7.9·10⁻⁶ |
+| 0.5 | −0.1280472203 | −0.1280450413 | 1.7·10⁻⁵ |
+| 1.01 | −0.2823342276 | −0.2823265107 | 2.7·10⁻⁵ |
+| 2 | −0.4686144650 | −0.4685936869 | 4.4·10⁻⁵ |
+| 10 | −0.8065476299 | −0.8064163244 | 1.6·10⁻⁴ |
+
+The gap grows with k because the large-t tail beyond t = 300 is taken as its limit
+1/3; it is the quadrature, not the physics.
+
+Final integral, the same pipeline run twice (h12):
+
+| input cut | low-k constant (−5/9 = −0.555556) | A₅₀/π |
+|---|---|---|
+| literature Im R | −0.5555844 | 2.9574231 |
+| real states only | −0.5555844 | 2.9574235 |
+| target 139/32 − 2 ln 2 | | 2.9574556 |
+
+The real-state input and the literature input agree to 1.3·10⁻⁷, and both sit
+1.1·10⁻⁵ from the target; that shared gap is the quadrature (it is the same with
+the literature cut).
+
 ## Where this leaves the falsifiers
+
+- **F1 is not triggered** at the arithmetic used: the virtuality cut is made of real
+  e+γ and e⁺e⁻ states only, and one subtraction (the charge, R(0) = 0) fixes the
+  rest. The s-dispersion of stage 2a needed subtraction constants; in x they are
+  not needed.
+- **F2, F3 are not triggered at the scratch precision (10⁻⁵).** The preregistered
+  precision (20 digits for P3) is **not yet reached**; that needs the mpmath port.
+- Open: the Cutkosky derivation of the spanning photon's pair-cut weight.
+
+## Historical: stage 2a status before the change of variable
+
 
 - F1 (a contribution not fixed by real states) is **not yet triggered and not yet
   cleared.** The subtraction constants are analytic functions of q² at fixed s below
@@ -63,8 +133,11 @@ are evidence about the setup, not results.
   alone, in this form, do not give the term.
 - F2, F3: not yet tested.
 
-## Next step (stage 2b)
+## Next steps
 
-Compute the two subtraction constants of the vertex and spanning insertions from
-their e⁺e⁻ pair discontinuities in q², with exact or 40-digit arithmetic, and test
-whether that needs anything beyond on-shell conditions.
+1. Derive the spanning photon's pair-cut weight from Cutkosky with a squared propagator.
+2. Port the real-state cut (e+γ and e⁺e⁻) to mpmath at ≥ 30 digits, replace the
+   finite-difference derivative by the exact M² derivative, and test P3 at 20 digits
+   and P4.
+3. If P4 holds at that precision, state the result in Lean as a conditional theorem
+   on premises R-a…R-e (ask the owner before the math PR).
