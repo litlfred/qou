@@ -2267,6 +2267,7 @@ import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
 import QOU.BringsSurface.BringLiftingObstructionRoutes
 import QOU.BringsSurface.BringM1bM3ProposalVet
+import QOU.BringsSurface.BringModTwo
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
 import QOU.BringsSurface.BringQuadric
 import QOU.BringsSurface.BringQuotientClassification

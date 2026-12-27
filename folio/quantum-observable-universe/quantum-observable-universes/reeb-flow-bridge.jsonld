@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
     "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
+    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/prop-brings-coordinate-ring-collapse"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
   "tags": [

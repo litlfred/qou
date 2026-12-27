@@ -6,7 +6,7 @@ export default definition({
   lean: { ref: "qou:QOU.BringsSurface.QVonMangoldtFunction",
     validation: "not_checked",
   },
-  uses: ["quantum-observable-universe:def:brings-coordinate-ring", "quantum-observable-universe:def:aether-parameter-planck"],
+  uses: ["quantum-observable-universe:def:brings-coordinate-ring", "quantum-observable-universe:prop:brings-coordinate-ring-collapse", "quantum-observable-universe:def:aether-parameter-planck"],
   defines: ["q-von-mangoldt-function"],
   tags: [
     "von-mangoldt",

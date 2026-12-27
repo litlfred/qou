@@ -373,6 +373,8 @@ export default chapter({
       blocks: [
         "substrate-preamble",
         "brings-coordinate-ring",
+        "brings-coordinate-ring-collapse",
+        "brings-coordinate-ring-collapse-proof",
         "categorical-reeb-brings",
         "substrate-parameter-planck",
         "rigid-dualizing-complex",

@@ -25,3 +25,5 @@ $$
 $$
 
 where $\mathcal{O}_q(\mathbb{P}^4)$ is the quantum polynomial ring with relations $x_i x_j = q x_j x_i$ for $i < j$.
+
+At $q = 1$ this is the homogeneous coordinate ring of $\mathcal{B}$, the ring of the cone over the curve. For most other $q$ it is not the ring of any curve: by [the collapse proposition](#prop:brings-coordinate-ring-collapse) it is a finite module once $q$, $1 - q$ and $1 + q$ are invertible.
