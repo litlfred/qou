@@ -122,6 +122,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "lean/QOU/MassTheory/parity_violation_skein.lean:230 parity_violation_skein_of_hecke (sorry-free, ordered comm ring, q positive unit): Hecke relation factors as (sigma-q)(sigma+q^-1)=0, sigma^-1 satisfies the Hecke relation at q^-1, and SkeinParityInvariant q (mirrored crossing-coefficient vector (-q^-1,q) proportional to (q,-q^-1)) iff q=1, via q^4=1. Matches the statement (invariant iff q=1, q>0) and each step of the narrative proof (eigenvalue swap, c=-q^-2 and c=-q^2, q^4=1); the L0 coefficient is dropped in both, harmlessly since it gives no extra constraint at q=1.",
         "notes": "Housekeeping: the sibling particles-defined/parity-violation-skein.lean also declares QOU.Archimedean.parity_violation_skein (same fully-qualified name as the legacy context-projection theorem in the library file), a clash if both are imported; the library one is self-assuming (class fields) and should not be cited."
+      },
+      {
+        "field_hash": {
+          "md": "652130abfeb4",
+          "ts": "d300a000f181",
+          "lean": "863506108e74",
+          "lean_statement": "e21f3e23cc17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "920f9196f5197f6b47720d9d7d6137b673f3ca67",
+        "evidence": "Re-reviewed 2026-12-27 after the (H) restatement. An independent review found the narrative compared the whole relation while parity_violation_skein_of_hecke checks the symmetric-channel weights (q,-q^-1) (SkeinParityInvariant iff q^4=1, iff q=1 on the positive ray). The proof was rewritten to that argument, the whole-relation comparison kept as a remark marked not formalised; then checked against skeinCoeffs/skeinMirror/skeinParityInvariant_iff_pow_four/_iff_eq_one."
       }
     ],
     "milnor-amalgamated-flow": [
