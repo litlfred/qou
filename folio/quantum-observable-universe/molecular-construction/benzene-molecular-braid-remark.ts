@@ -7,6 +7,6 @@ export default remark({
   tags: ["definition-commentary"],
   uses: [
     "def:benzene-molecular-braid",
-    "conj:benzene-threading-emergence",
+    "prop:benzene-threading-emergence",
   ],
 });

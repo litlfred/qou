@@ -14,7 +14,7 @@ where:
 
 - $J_q^2(K) = [j]_q [j+1]_q$ is the $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)),
 - $p_q(\beta)$ is the $q$-momentum (writhe) ([q-momentum](#def:q-momentum)),
-- $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\beta))$ is the :refterm[categorical action]{#categorical-action} — the Markov trace of the braid in the Hecke algebra $H_n(R, q)$,
+- $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\beta))$ is the :refterm[categorical action]{#categorical-action}, the Markov trace of the braid in the Hecke algebra $H_n(R, q)$,
 - $\hbar_q = 1 - q^{-1}$ is the :refterm[quantum Planck constant]{#quantum-planck-constant},
 - $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ is the $q$-number.
 
