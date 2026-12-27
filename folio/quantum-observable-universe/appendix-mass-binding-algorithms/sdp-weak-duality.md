@@ -1,4 +1,4 @@
-Let $R$ be a linearly ordered commutative ring, for instance $\mathbb{Z}$, $\mathbb{Q}$ or $\mathbb{R}$. Let $n, m$ be natural numbers, let $\langle Y, Z \rangle = \operatorname{tr}(Y Z)$ for $n \times n$ matrices over $R$, and call an $n \times n$ matrix $M$ positive semidefinite, $M \succeq 0$, when it is symmetric and $v^{\top} M v \ge 0$ for every $v \in R^n$. Fix $n \times n$ matrices $C, A_1, \ldots, A_m$ over $R$ and $b \in R^m$, and consider the primal program
+Let $R$ be a linearly ordered commutative ring in which the product of two positive elements is positive, for instance $\mathbb{Z}$, $\mathbb{Q}$ or $\mathbb{R}$. Let $n, m$ be natural numbers, let $\langle Y, Z \rangle = \operatorname{tr}(Y Z)$ for $n \times n$ matrices over $R$, and call an $n \times n$ matrix $M$ positive semidefinite, $M \succeq 0$, when it is symmetric and $v^{\top} M v \ge 0$ for every $v \in R^n$. Fix $n \times n$ matrices $C, A_1, \ldots, A_m$ over $R$ and $b \in R^m$, and consider the primal program
 $$
   \min\; \langle C, X \rangle \quad\text{subject to}\quad \langle A_i, X \rangle = b_i \ (1 \le i \le m), \quad X \succeq 0,
 $$
