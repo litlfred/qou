@@ -121,3 +121,7 @@ Owner tapped "Replace it, merge when checks pass" 12:13Z. PR litlfred/qou#20711,
 
 ### Next step (same thread, after #20711 merges): conj:topological-decomposition-mass
 Claim to prove or refute: m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i). The mass is additive in ϱ, so m(ϱ) + m(-ϱ) = 0. If the decomposition holds at ϱ and -ϱ with N ≥ 1 coordinates in (0, 1], then Hol(ϱ_0) + Hol(-ϱ_0) = -(positive sums) < 0. This is impossible when Hol is odd, and when Hol is a non-negative number (a norm). Not yet in Lean. To check: whether the text allows -ϱ as a vortex; if only braid images are vortices, use σ^{-n}, n odd, where the Markov trace is unbounded below.
+
+
+## 2026-12-27 ("Drain the exposition backlog lane"): conj:topological-decomposition-mass refuted
+#20711 merged 13:10Z. m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i) is false. Reversal: an additive mass gives a positive total at ϱ and -ϱ. Trefoils: mass t + t³ - t⁴ = 1 - (1-t)(1-t³) < 1 = mass of the unknot, for t = q^{±2}, while dilogarithms only add mass. Lean: QOU/LiftingDescent/MassNotHolonomyPlusDilog.lean (reversal_not_split, trefoil_not_split), standard axioms. Assumption: the unknot is its own core with no dilogarithm terms. Not excluded: signed coefficients. Branch claude/mass-holonomy-dilog; owner card pending; after the tap: retire topological-mass-conjecture{,-proof} and open the PR. The remaining parts of this bean stay free.
