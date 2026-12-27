@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T11:52:35Z
+updated_at: 2026-12-27T11:53:30Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,8 @@ Steps 1 to 4 of 6 are proved. The plane-cutting step and the final theorem remai
 
 ## 2026-12-27 11:52Z
 The theorem is merged in litlfred/qou#20555 ('every polyhedral 2-sphere in space bounds a ball, by a homeomorphism with compact support'). f3lk's item 1 is reported proved. Close once the Alexander 1924 second-reader sign-off is recorded.
+
+
+
+## 2026-12-27 11:54Z one condition left
+No sign-off against Alexander 1924 yet. The second reader found the statement sound but could not open the paper, because the sites that hold it are unreachable from here (litlfred/qou#20285). The reader's points 1 and 3 are answered by PR 20555; point 2 (other ordered fields) has an estimate on the issue. Keep open until someone with access to the paper signs.
