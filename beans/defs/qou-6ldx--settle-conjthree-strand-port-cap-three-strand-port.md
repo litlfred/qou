@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T12:32:33Z
+updated_at: 2026-12-27T13:25:11Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -78,3 +78,11 @@ upper bound U at every nucleus (e.g. 12C: T_max 8, M_min 10.77, P 14.17, U 16.67
 weight, the face version of the open edge rule. U is an upper bound only and is not in Lean.
 Still open: fractional optimum vs P, least-corner vs geometric-mean rule, saturation d > 3,
 split among bonds.
+
+## 2026-12-27 13:40Z — saturation derived (equal energy); split uneven (PR 20743)
+Literature: Tutte f-factors (1952), Schrijver ch. 31-33, Lovasz-Plummer ch. 10. Preregistered
+probe computations/probes/port_saturation_split/. Lean PortSaturation.saturated_of_ge_full: if
+a 3-factor exists, every largest <=3-bond placement is one. 3-factors exist 4He..40Ca (counts
+1, 6, 1818, 409591 to 16O). So equal-energy ground states give P2. Uniform mixture over ground
+states splits unevenly: 16O 5-5 bonds 0.73, 5-9 0.40, 9-9 0.20 vs even 0.60/0.33. Even split
+stays a separate premise. Untested: unequal pp/nn/pn energies, non-uniform ground-state weight.
