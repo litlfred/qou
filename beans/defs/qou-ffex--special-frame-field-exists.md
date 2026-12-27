@@ -1,10 +1,10 @@
 ---
 # qou-ffex
 title: 'Every cusped hyperbolic 3-manifold has a special singular frame field'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-27T21:04:00Z
-updated_at: 2026-12-27T22:45:06Z
+updated_at: 2026-12-27T23:21:51Z
 parent: qou-rtxm
 ---
 
@@ -25,3 +25,5 @@ Facts needed about the cusps: disjoint horoballs, stabiliser = parabolics, rank 
 2026-12-27: proved in Lean with no hypothesis left. exists_isChernSimons (every discrete torsion-free subgroup of SL(2,C) of finite covolume), Surgery.exists_isChernSimons, figureEight_exists_chernSimons. Pages: def:special-singular-frame-field, thm:chern-simons-exists with proof. Branch claude/chern-simons-existence-2026-12-27, head 3c84951402, issue #21008. All checks pass; waits for the owner's card and for PR #21004.
 
 2026-12-27: PR #21047, approved by litlfred 22:43:45Z, in the merge queue at e4e14f4d16.
+
+Merged as PR 21047 (merge commit a106f1eefe, 2026-12-27 23:17Z). Issue 21008 closed.
