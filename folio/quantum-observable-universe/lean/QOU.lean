@@ -15897,5 +15897,5 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
-import MathlibExt.FibredGerbe.ClassUnique
+import MathlibExt.LaurentGroupLike
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree

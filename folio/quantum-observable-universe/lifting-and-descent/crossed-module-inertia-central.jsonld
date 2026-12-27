@@ -28,7 +28,7 @@
     "surface-holonomy",
     "group-theory"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.inertia_central",
+  "leanRef": "qou:QOU.LiftingDescent.CrossedModuleSurfaceHolonomy.crossed_module_inertia_central",
   "text": "crossed-module-inertia-central.md",
   "provenance": "authored"
 }

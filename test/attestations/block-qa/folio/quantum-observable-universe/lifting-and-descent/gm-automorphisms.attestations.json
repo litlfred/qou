@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-26T09:32:41.560622Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "GmAutomorphisms.lean over a domain: isGroupLike_iff (group-like nonzero iff T k), algHom_T_eq_of_isGroupLike (endomorphism is q -> q^k), eq_one_or_neg_one_of_surjective (k = +-1), isGroupLike_T. Proof argument (diagonal support, idempotent coefficients in a domain; image spanned by q^{kn}) is the Lean's. Minor: existence of the maps q -> q^k and that q -> q^-1 is an automorphism are asserted, not in Lean (standard; Mathlib LaurentPolynomial.invert). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "5f59384341ca",
+          "ts": "830dbde8741e",
+          "lean": "f9e3db234fa8",
+          "lean_statement": "927f9207b367"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
+        "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
       }
     ]
   }
