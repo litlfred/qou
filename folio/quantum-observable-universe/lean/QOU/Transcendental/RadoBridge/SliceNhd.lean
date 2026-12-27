@@ -39,7 +39,6 @@ theorem exists_slice_nhd {G M : Type*} [Group G] [Finite G] [MulAction G M] [Top
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧
       (∀ g ∈ MulAction.stabilizer G x, ∀ y ∈ U, g • y ∈ U) ∧
       (∀ g : G, ∀ y ∈ U, g • y ∈ U → g • x = x) := by
-  classical
   haveI := Fintype.ofFinite G
   obtain ⟨V₀, hV₀V, hV₀o, hxV₀⟩ := mem_nhds_iff.1 hV
   have hsep : ∀ g : G, ∃ A B : Set M, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ g • x ∈ B ∧
