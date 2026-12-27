@@ -10016,6 +10016,7 @@ import QOU.Transcendental.MassTheory.VolumeTriple.LinIndep
 import QOU.Transcendental.MassTheory.VolumeTriple.Transcendental
 import QOU.Transcendental.MassTheory.VolumeTriple.VolFiveTwoBlochEq
 import QOU.Transcendental.MassTheory.WStdSuperExponentialReal
+import QOU.Transcendental.MassTheory.WindingSectorsFigureEight
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.BallBound
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ContRFOn
@@ -15505,5 +15506,6 @@ import MathlibExt.CurvePieces.Joined
 import MathlibExt.CurvePieces.OrbitLoops
 import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
+import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
