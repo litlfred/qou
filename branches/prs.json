@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:12:29Z",
- "generatedBy": "preview-index.yml run 52157736201",
+ "generatedAt": "2026-12-27T19:14:41Z",
+ "generatedBy": "preview-index.yml run 52157742553",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -39,6 +39,40 @@
  },
  "prs": [
   {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3db9e00ce72b4da69dcc09cf268b0d33859b5f6a",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T19:13:19Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 20966,
+   "title": "site: Simulations folder under Folders",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b463090ad230a4c7b0a65533c4ce5e6b17036ab8",
+   "branch": "claude/project-thread-hrqgay",
+   "updatedAt": "2026-12-27T19:13:15Z",
+   "createdAt": "2026-12-27T19:12:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9FcNAWMeU7zwchcvm3Ltti"
+   }
+  },
+  {
    "number": 20948,
    "title": "Prove that Borel's regulator on K\u2083 is the Bloch\u2013Wigner function",
    "stage": "merge",
@@ -53,23 +87,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c04eb5bdd7372dcc7c6f3a20e391581d519cf509",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T19:11:48Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
