@@ -933,6 +933,10 @@ import MathlibExt.AffineSimplicialEmbedding
 import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AffineTower
 import MathlibExt.AffineTowerStrands
+import MathlibExt.AlternatingChains
+import MathlibExt.AlternatingClasses
+import MathlibExt.AlternatingConfigurations
+import MathlibExt.AlternatingCoordinates
 import MathlibExt.AlternatingInsertion
 import MathlibExt.AlternatingMapShift
 import MathlibExt.AlternatingPairing
@@ -977,6 +981,8 @@ import MathlibExt.CellularAlgebra
 import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
+import MathlibExt.CentralKill
+import MathlibExt.CentralKillSemidirect
 import MathlibExt.ChainNaturality
 import MathlibExt.CharacterSecondMoment
 import MathlibExt.ChartCell
@@ -1123,6 +1129,10 @@ import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.SingleLinkHolonomy
 import MathlibExt.FiniteGeneratingSubset
+import MathlibExt.LineConfiguration
+import MathlibExt.LineHomology
+import MathlibExt.LineStabilizer
+import MathlibExt.ManyUnits
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
