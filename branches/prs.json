@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T20:22:33Z",
- "generatedBy": "Merge the queue of ready qou PRs",
- "checksIncluded": true,
+ "generatedAt": "2026-12-27T20:43:42Z",
+ "generatedBy": "preview-index.yml run 52168665002",
+ "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -34,6 +34,119 @@
  },
  "prs": [
   {
+   "number": 20964,
+   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3c621e2877b6a30be89f53a8a98e8d772f823083",
+   "branch": "claude/torus-knot-coloured-jones-g0novz",
+   "updatedAt": "2026-12-27T20:40:23Z",
+   "createdAt": "2026-12-27T19:11:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "93181838a1305b83c57dcbbc959e1d8d4251e244",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T20:32:10Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21001,
+   "title": "Drop two readings refuted by the mass-not-multiple-of-(q \u2212 1) result",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "53c85d8e2da6d6586e350935140dc5326b812c08",
+   "branch": "claude/defsync-photon-threading-2026-12-27",
+   "updatedAt": "2026-12-27T20:31:17Z",
+   "createdAt": "2026-12-27T20:30:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20828,
+   "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4de036ad437cf9366bb55d2e20e7dbd8afd0ca83",
+   "branch": "claude/project-thread-7h87pd",
+   "updatedAt": "2026-12-27T20:30:23Z",
+   "createdAt": "2026-12-27T15:07:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
+   }
+  },
+  {
+   "number": 20840,
+   "title": "alpha: move the remaining Form B producers to Form C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "678b71587d4482574e263d0ceb5cee41f09273aa",
+   "branch": "claude/project-thread-h70ah0",
+   "updatedAt": "2026-12-27T20:28:24Z",
+   "createdAt": "2026-12-27T15:19:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
+   }
+  },
+  {
+   "number": 20999,
+   "title": "The pn pair term is not shared over production's surface (qou-8d6i)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eaa14c5c0efac95d360ca0fda0ec098569b20a46",
+   "branch": "claude/8d6i-surface-shared-pair-17984023253888",
+   "updatedAt": "2026-12-27T20:23:50Z",
+   "createdAt": "2026-12-27T20:23:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "51ea7f8741d60dfc73c91439bfa84970568a8a48",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-27T20:22:12Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
+  {
    "number": 20915,
    "title": "The closure of a braid is its quantum trace, over every commutative ring",
    "stage": "merge",
@@ -51,29 +164,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20840,
-   "title": "alpha: move the remaining Form B producers to Form C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cf3cfdd56adb3d3cc95ec70166f601c49befdf11",
-   "branch": "claude/project-thread-h70ah0",
-   "updatedAt": "2026-12-27T20:16:33Z",
-   "createdAt": "2026-12-27T15:19:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -176,52 +266,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20828,
-   "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "560130cfc442032e84ac3dbaf238a6ac897bdd1a",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-27T20:13:14Z",
-   "createdAt": "2026-12-27T15:07:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "20dcc32a0fb41f16e560c8ced88becc97d556a97",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-27T20:12:20Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
    },
    "checks": {
     "preflight": "",
@@ -413,29 +457,6 @@
    "thread": {}
   },
   {
-   "number": 20983,
-   "title": "Row F37: when the fall-off of a bond is exponential, with proof and Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cddcbc57ab162e8e53cebd615b48ea662c9908c5",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T19:57:52Z",
-   "createdAt": "2026-12-27T19:43:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20988,
    "title": "Prove that crossings do not multiply the mass, and retire the crossing expansion",
    "stage": "merge",
@@ -511,44 +532,6 @@
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
    },
    "preview": "claude-project-thread-rx1cfx",
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20964,
-   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "3c621e2877b6a30be89f53a8a98e8d772f823083",
-   "branch": "claude/torus-knot-coloured-jones-g0novz",
-   "updatedAt": "2026-12-27T19:48:18Z",
-   "createdAt": "2026-12-27T19:11:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "9b685a2da7910ecb2bb171db14393e058ea0eee2",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T19:47:03Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
