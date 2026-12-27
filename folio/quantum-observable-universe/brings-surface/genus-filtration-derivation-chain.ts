@@ -11,7 +11,7 @@ export default remark({
     "genus",
     "hecke",
   ],
-  uses: ["thm:channel-ranks", "conj:fibre-polynomial-growth", "prop:genus-filtration-ideal", "rem:torus-evaluation-block-rank"],
+  uses: ["thm:channel-ranks", "conj:fibre-polynomial-growth", "prop:genus-filtration-ideal", "rem:torus-evaluation-block-rank", "lem:hecke-genus-curvature"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "Rank two is proved for a free fibre of finite rank (thm:channel-ranks), so nothing here rests on conj:fibre-rank-naturality, which is retired. Supersedes the 2026-12-06 and 2026-12-07 notes." },
     { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". Step 1: dim V = 2 is given by named choice N46; the volume axiom with the dagger condition and det = 1 then gives G ⊆ SU(2). Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R7." },

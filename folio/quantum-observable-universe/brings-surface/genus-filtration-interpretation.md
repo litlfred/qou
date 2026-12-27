@@ -1,17 +1,12 @@
-The non-nilpotence $d_q^2 \alpha = q^{-1}(1-q^{-1}) \omega_V \wedge_q [\xi, \alpha]$ provides the differential-geometric mechanism.
+The Hecke coefficient also has a differential-geometric reading. The horizontal component of $d_q^2\alpha$ is $q^{-1}(1-q^{-1})\, \omega_V \wedge \iota_\xi d\alpha$ ([the components of $d_q^2$](#prop:categorical-dq-squared-curvature)), so it multiplies each term of $\alpha$ by its weight.
 
-Associate to $T_{2,p}$ the form $\alpha_p = a_p(u) \cdot \omega_T \in \Omega^1(A)$, where $\omega_T$ is the Hecke $1$-form. The :refterm[weight decomposition]{#weight-decomposition} assigns degree $k$ in $u$ to the $k$-th Seifert cycle.
+Associate to $T_{2,p}$ the form $\alpha_p = \sum_k c_k\,\beta_k$, where $a_p = \sum_k c_k u^k$ and $\beta_k$ is a form of weight $k$. The :refterm[weight decomposition]{#weight-decomposition} is read as assigning the weight $k$ to the $k$-th Seifert cycle.
 
-1. **At genus level $k \leq g$:** The component $c_k u^k \omega_T$ maps to $H^1(\Sigma_g)$. The obstruction vanishes on the horizontal subcomplex, absorbed by $H^2(\Sigma_g)$ pairing.
-2. **At genus level $k = g + 1$:** The component $c_{g+1} u^{g+1} \omega_T$ lacks a target in $H^1(\Sigma_g)$. The obstruction
+1. **At genus level $k \leq g$:** the $k$-th cycle has a place on $\Sigma_g$.
+2. **At genus level $k = g + 1$:** the $(g+1)$-st cycle has no place on $\Sigma_g$. Its term of the curvature is
    $$
-     d_q^2(c_{g+1} u^{g+1} \omega_T)
-     = q^{-1}(1-q^{-1})(g+1) c_{g+1} u^{g+1} \omega_V \wedge_q \omega_T
+     q^{-1}(1-q^{-1})\,(g+1) \binom{\frac{p-1}{2} + g + 1}{2g+2}\, \omega_V \wedge \beta_{g+1}
    $$
-   is a nonzero class in $\Omega^2(A)$ that does not pair to zero against $H_2(\Sigma_g)$.
-3. **The obstruction class.** The $d_q^2$-obstruction descends to the obstruction class:
-   $$
-     \kappa(T_{2,p})
-     = (g+1) \cdot q^{-1}(1-q^{-1}) \cdot [\omega_V \wedge_q \omega_T] \in H^2(\Sigma_g, \mathbb{Z})
-   $$
-   which is nonzero for $q \neq 1$. At $q = 1$, all obstructions vanish.
+   by [the level-by-level curvature](#lem:hecke-genus-curvature). It is nonzero for $p \geq 2g + 3$ when $q \neq 1$, over an integral domain of characteristic zero with $M$ torsion-free and $\omega_V \wedge \beta_{g+1} \neq 0$. At $q = 1$ it vanishes.
+
+The reading of levels as Seifert cycles is an interpretation. No cohomology class on $\Sigma_g$ is constructed from these terms here.

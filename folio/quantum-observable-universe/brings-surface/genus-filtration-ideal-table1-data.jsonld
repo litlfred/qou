@@ -12,9 +12,10 @@
   ],
   "label": "tbl:genus-filtration-ideal-table1-data",
   "kind": "table",
-  "title": "Admitted torus knots and period-matrix rank by ambient surface genus",
+  "title": "Admitted torus knots and evaluation-matrix rank by ambient surface genus",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal"
+    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
+    "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank"
   ],
   "tags": [
     "extracted-table"

@@ -12,9 +12,11 @@
   ],
   "label": "rem:genus-filtration-ideal-derivation",
   "kind": "remark",
-  "title": "Derivation: Hecke completeness, Chebyshev degree, and the obstruction ideal",
+  "title": "Derivation: counting torus knots, Chebyshev degree, and the obstruction ideal",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal"
+    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
+    "papers/quantum-observable-universe/blocks/lem-hecke-genus-curvature",
+    "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
   "cites": [
