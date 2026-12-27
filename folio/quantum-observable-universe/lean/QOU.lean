@@ -1246,7 +1246,6 @@ import MathlibExt.PlaneCrossRatio
 import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
-import MathlibExt.PresheafCentralExtensionClass
 import MathlibExt.RetractEndomorphisms
 import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
@@ -15897,6 +15896,5 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
-import MathlibExt.HabiroKnot.ColourSum
-import MathlibExt.HabiroKnot.Knot
+import MathlibExt.FibredGerbe.ClassUnique
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree

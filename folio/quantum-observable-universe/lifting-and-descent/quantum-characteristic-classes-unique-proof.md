@@ -1,21 +1,17 @@
-The class does not depend on choices because every choice that can be changed is changed either by a section of the central kernel or by conjugation. The first changes the cocycle $c$ by a Čech coboundary, and the second does not change it at all.
+Two morphisms of $\mathfrak{G}'$ with the same source, the same target and the same image in $\mathfrak{G}$ differ by a unique section of $\mathcal{B}$, because $\mathcal{B}$ is the kernel of $\pi$ on automorphisms. This section is central: it commutes with every morphism of $\mathfrak{G}'$. Every choice in the construction is compared by such a section, and centrality turns the comparison into a coboundary.
 
-*Item 1.* Let $\xi$ and $\xi'$ be two choices of lifts on the same cover. Both lie over the same $g_{\alpha\beta}$, so on each double overlap $\beta_{\alpha\beta} = \xi'_{\alpha\beta}\,\xi_{\alpha\beta}^{-1}$ maps to the identity and is a section of $\mathcal{B}$. Write $\xi' = \beta\,\xi$ and move the central factors $\beta$ to the front:
+*Item 1.* On a triple overlap both $\xi_{\beta\gamma}\,\xi_{\alpha\beta}$ and $\xi_{\alpha\gamma}$ are morphisms $y_\alpha \to y_\gamma$ with image $\theta_\gamma^{-1}\theta_\alpha$, so they differ by a unique section $c_{\alpha\beta\gamma}$ of $\mathcal{B}$. Since the $\xi$ are compatible with restriction and $c$ is unique, $c$ is compatible with restriction as well. On a quadruple overlap compute $\xi_{\gamma\delta}\,\xi_{\beta\gamma}\,\xi_{\alpha\beta}$ in two ways, and move the central sections to the front:
 $$
-  c'_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}\; c_{\alpha\beta\gamma} = (\delta\beta)_{\alpha\beta\gamma}\; c_{\alpha\beta\gamma} .
+  c_{\alpha\beta\gamma}\,c_{\alpha\gamma\delta}\;\xi_{\alpha\delta} \;=\; \xi_{\gamma\delta}\,\xi_{\beta\gamma}\,\xi_{\alpha\beta} \;=\; c_{\beta\gamma\delta}\,c_{\alpha\beta\delta}\;\xi_{\alpha\delta} .
 $$
-So the two cocycles are cohomologous.
+This is the cocycle identity.
 
-*Item 3.* Pass to the common refinement $\{V_j\}$. Restricting $g$ and $\xi$ to it restricts $c$, so we may write $g$, $g'$, $\xi$, $\xi'$ for the restrictions. An isomorphism between the objects is a family of sections $h_j$ of $\mathcal{G}$ over $V_j$ with $h_j\, g_{jk} = g'_{jk}\, h_k$. By hypothesis $h_j$ is the image of a section $\tilde h_j$ of $\mathcal{E}$. Put $\xi''_{jk} = \tilde h_j\, \xi_{jk}\, \tilde h_k^{-1}$. This is a lift of $h_j\, g_{jk}\, h_k^{-1} = g'_{jk}$, and in its cocycle the inner factors cancel:
+*Item 2, for one family of local lifts.* Let $\xi$ and $\xi'$ be two choices of isomorphisms between the same $y_\alpha$. They have the same images, so $\xi'_{\alpha\beta} = \beta_{\alpha\beta}\,\xi_{\alpha\beta}$ for sections $\beta_{\alpha\beta}$ of $\mathcal{B}$, and
 $$
-  \xi''_{jk}\,\xi''_{kl}\,(\xi''_{jl})^{-1} = \tilde h_j\,\bigl(\xi_{jk}\,\xi_{kl}\,\xi_{jl}^{-1}\bigr)\,\tilde h_j^{-1} = c_{jkl},
+  c'_{\alpha\beta\gamma} = c_{\alpha\beta\gamma}\;\beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1} .
 $$
-because $c_{jkl}$ is central. So $\xi''$ and $\xi'$ are two lifts of the same cocycle $g'$, with cocycles $c$ and $c'$, and item 1 applies.
+So $c$ and $c'$ are cohomologous.
 
-*Item 2.* Let the refinement $V_j \subseteq U_{\rho(j)} \cap U_{\rho'(j)}$ be given by two maps $\rho$ and $\rho'$. The cocycle identity for $g$ gives
-$$
-  g_{\rho'(j)\rho(j)}\; g_{\rho(j)\rho(k)} = g_{\rho'(j)\rho(k)} = g_{\rho'(j)\rho'(k)}\; g_{\rho'(k)\rho(k)} ,
-$$
-so $h_j = g_{\rho'(j)\rho(j)}$ is an isomorphism between the two restrictions of $g$. It lifts to $\tilde h_j = \xi_{\rho'(j)\rho(j)}$, and item 3 applies.
+*Item 2, for a refinement.* Let $V_j \to U_{\rho(j)}$ be a refinement with local lifts $z_j$ over $V_j$, and let $p_j \colon z_j \to y_{\rho(j)}|_{V_j}$ be isomorphisms compatible with the maps to $x$. Then $p_k^{-1}\,\xi_{\rho(j)\rho(k)}\,p_j$ are isomorphisms on the overlaps for the $z_j$. In the product of two of them the inner $p$ cancel, and a central section passes through the outer ones, so their cocycle is the restriction of $c$.
 
-*The class.* By items 1 to 3 the cocycles attached to one object agree up to coboundaries on a common refinement, so they define one element of the Čech group, the direct limit of the groups of the covers. Its image in $H^2(\mathcal{S}, \mathcal{B})$ is $\kappa_n$ \cite{yekutieli2010}. $\square$
+*Item 2, in general.* Take two covers with local lifts $y_\alpha$ and $y'_\mu$. Where both are defined, $\pi(y_\alpha)$ and $\pi(y'_\mu)$ are isomorphic, through $x$. Isomorphisms lift locally from $\mathfrak{G}$ to $\mathfrak{G}'$, so there is a common refinement $\{V_j\}$ on which $y_{\rho(j)}$ and $y'_{\rho'(j)}$ are both isomorphic to one object $z_j$, compatibly with the maps to $x$. By the preceding step the restrictions of $c$ and $c'$ to $\{V_j\}$ are cocycles of isomorphisms between the same local lifts $z_j$, and by the step before it they are cohomologous. So $c$ and $c'$ have the same class in the direct limit. This is the argument of \cite[Lemma 4.12]{yekutieli2010}. $\square$

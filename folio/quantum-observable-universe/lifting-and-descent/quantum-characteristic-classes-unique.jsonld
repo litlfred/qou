@@ -24,7 +24,7 @@
     "characteristic-classes",
     "cohomology"
   ],
-  "leanRef": "qou:MathlibExt.CentralExtensionClass.obstruction_class_unique",
+  "leanRef": "qou:MathlibExt.FibredGerbe.CentralExtension.obstructionClass_wellDefined",
   "text": "quantum-characteristic-classes-unique.md",
   "leanSource": "quantum-characteristic-classes-unique.lean",
   "provenance": "authored"
