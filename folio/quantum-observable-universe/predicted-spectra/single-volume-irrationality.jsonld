@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence"
   ],
+  "cites": [
+    "references/calegari-dimitrov-tang2024"
+  ],
   "tags": [
     "tier:famous",
     "irrationality",

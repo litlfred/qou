@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-isobaric-line-with-wigner-term",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:isobaric-line-with-wigner-term",
+  "kind": "proposition",
+  "title": "Binding along an isobar with an isospin factor $4ZN/A^2$ is strictly concave, and $\\beta^-$ decay is allowed below one threshold in $Z$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isobaric-line-with-wigner-term"
+  ],
+  "cites": [
+    "references/wigner1937"
+  ],
+  "tags": [
+    "beta-decay",
+    "isobar",
+    "binding-energy",
+    "wigner-supermultiplet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.isobaric_beta_exothermic_iff",
+  "text": "isobaric-line-with-wigner-term.md",
+  "provenance": "authored"
+}

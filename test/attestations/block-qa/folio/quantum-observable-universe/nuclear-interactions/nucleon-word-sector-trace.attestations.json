@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/nucleon-word-sector-trace",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/nucleon-word-sector-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "71c442b460c0",
+          "ts": "d0f8ed7cb9c7",
+          "lean": "ffe29037f1bc",
+          "lean_statement": "80c675aeef3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, multiplied by $q^6$: `NucleonSectorCount.three_sub_trace`, `trace_le_three` (`QOU/Nuclear/NucleonSectorCountRigidity.lean`), with the trace itself from `NucleonWeightSpaceTwoTerm.trace_borromeanV3A` and `trace_borromeanV3B`; positivity `NPSplittingSign.trace_pos_of_polyP`."
+      }
+    ]
+  }
+}

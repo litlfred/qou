@@ -486,8 +486,8 @@ include H hS
 /-- **Theorem 4.5.** Let `w` be a reduced word of the longest element in types `A` to `F` that is simply braided for `i`, and let `c` be labels of the positive
 roots. In `B(∞)`, Kashiwara's operator `f̃_i` maps the class of the PBW monomial of `c` to the class of the PBW monomial that the bracketing rule gives,
 and no other data on `w` have this class.
-Cited result: arxiv-1606.01978v2#theorem:4.5 (part; missing:
-the type `G`) -/
+The source does not consider type `G₂` (its introduction, p. 2), so this is the theorem as it states it.
+Cited result: arxiv-1606.01978v2#theorem:4.5 -/
 theorem theorem_4_5 {w : List I} (hw : Long C w) {L : List (Block I)} (h : Simply C i w L) (c : (I → ℤ) → ℕ) :
     cls S q (fun i => (k i).f) 1 ((k i).f (PP hL G (labels C w c))) = cls S q (fun i => (k i).f) 1 (PP hL G (labels C w (rule C i L c))) ∧
       ∀ z : List (I × ℕ), z.map Prod.fst = w →

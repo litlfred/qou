@@ -22,7 +22,7 @@ $$
 
 This is the *$5_2$ saddle sum rule*.
 
-**What the statement says**
+**Content of the statement**
 
 The left-hand side is the dilogarithm potential evaluated at the three roots
 of the saddle cubic at once — the geometric shape parameter $a$, its complex
@@ -92,7 +92,7 @@ regular. The $5_2$ analysis does not reduce to the $4_1$ argument for another
 reason: the $4_1$ squeeze rests on positivity of
 $\langle 4_1\rangle_N$, which $\langle 5_2\rangle_N$ does not have.
 
-**What this does and does not establish**
+**Scope**
 
 It establishes an exact, parameter-free relation among the three values of the shape parameter of a
 chiral hyperbolic knot — the analogue, for $5_2$, of the closures available for

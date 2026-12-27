@@ -152,7 +152,7 @@
   },
   {
    "id": "higgs-boson",
-   "name": "Higgs boson",
+   "name": "Higgs doublet",
    "tex": "H",
    "family": "scalar",
    "strands": 2,
@@ -169,8 +169,8 @@
   },
   {
    "id": "higgs-field",
-   "name": "Higgs field",
-   "tex": "\\Phi",
+   "name": "Higgs mass mechanism",
+   "tex": "\\mathfrak{K}_H",
    "family": "scalar",
    "strands": 3,
    "word": "s0 s1^-1 s0 s1^-1",

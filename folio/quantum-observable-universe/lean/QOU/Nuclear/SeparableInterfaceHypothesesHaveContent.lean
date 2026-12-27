@@ -31,7 +31,7 @@ that shape, each machine-checked below:
    the channel ratio is *any* element of the base ring — with positivity preserved over `ℝ`,
    so the escape is not an artefact of admitting unphysical negative weights. In
    particular the measured two-nucleon asymmetry `33.7055` is attainable
-   (`measured_asymmetry_attainable`).
+   (`distinct_positive_scalars_reach_any_ratio`).
 
 **Why this is worth stating.** Bean `qou-brng` (2026-09-04) records the equal-scalars
 hypothesis as *"the residue"* of the channel-asymmetry question and names its next step

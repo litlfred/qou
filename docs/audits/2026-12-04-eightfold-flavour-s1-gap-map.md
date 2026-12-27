@@ -138,13 +138,23 @@ at the proton pin `q₀` (data for comparison only):
 | Level 7, explicit data (2026-12-18): over any field with a primitive 7th root `ζ`, `T = diag(ζ², ζ, ζ⁴)` and `S = δ⁻¹(ζ^{3ab} − ζ^{−3ab})`, `δ² = −7`, satisfy `S² = T⁷ = (ST)³ = (ST⁴)⁴ = 1` (the PSL(2,7) relations, Coxeter–Moser, cited), and `(tr T − tr T⁻¹)² = −7`, so the 3 is not self-dual. Still cited, not formalised: the congruence property (Ng–Schauenburg) and the identification with the rank-3 modular category `SO(3)₅` (Rowell–Stong–Wang). Open: why flavour uses the conductor-7 category | `ConductorSevenModular.psl27_relations`, `trace_T_ne_trace_T_inv` (new) | proved (data); cited (link); open (selection) |
 | Level 7 as a braid representation and irreducible (2026-12-18): `σ₁ ↦ T`, `σ₂ ↦ STS` satisfies the braid relation with `σ₁⁷ ↦ 1` (a representation of `B₃/⟨⟨σ₁⁷⟩⟩` on the complex 3); the commutant of `⟨S, T⟩` is the scalars (Schur), so the 3 is absolutely irreducible | `ConductorSevenModular.braid_rep_level_seven`, `braid_of_modular`, `commutant_scalar` (new) | proved |
 | T6 closed from the definitions (2026-12-18; restated over `Module.End` 2026-12-19 by owner ruling): for an `R`-module `V` with bilinear form `B`, the tangent point `1 + εA` on `V[ε]` preserves the `R[ε]`-extension of `B` iff `A` is `B`-skew, so any `𝔤 ⊆ End(V)` of tangent vectors of a form-preserving `G` lies in `skewAdjointLieSubalgebra B` (which is `𝔰𝔭` when `B = J`). Remaining outside Lean: only the identification of the categorical Tannaka group with a group of `R[ε]`-points and of `Lie(G)` with dual-number tangents (definitions, Demazure–Gabriel II §4) | `AtomicityTangentForm.tangent_preserves_iff`, `selfDualToSkewAdjoint_of_tangent` (new) | proved |
-| T4 evidence at `SL₂` (diagonal torus tangent space `K·diag(1,−1)`): the matrix proof was retired to fsh-guts on 2026-12-19 (`retired-lean/confinement/`) with the restatement over `Module.End`; the general rank statement is on PR 15656 | — | retired (restate pending) |
+| T4 evidence at `SL₂` (diagonal torus tangent space `K·diag(1,−1)`): the matrix proof was retired to fsh-guts on 2026-12-19 (`retired-lean/confinement/`) with the restatement over `Module.End`; the general rank statement over `Module.End` merged with PR 15656 (types A and B) | `QOU.Confinement` rank files (PR 15656) | proved (restated) |
 
 The order flips only the GMO sign; the orientation flips both. With deg-lex fixed, one bit
 `χ` decides both signs and locks them (`GMO > 0 ↔ Λ > Σ⁰`). Owner card 2026-12-04:
 *"Record both, adopt neither"*: both are theorems; the reversed one has both data signs, with
-magnitudes ≈ 4× (GMO) and 2× (Σ⁰ − Λ) short. Orders with `s` between `u` and `d` need the
-non-simple-root `U_q(sl₃)` coproduct and were not run.
+magnitudes ≈ 4× (GMO) and 2× (Σ⁰ − Λ) short.
+
+**All four flavour orders (2026-12-19, PR 15895).** The orders with `s` between `u` and `d`
+were run through the non-simple root `sl₂` of `U_q(sl₃)` (`MurphyOctetMiddleOrders.lean`,
+`[CommRing R]`, sorry-free; note
+[`2026-12-19-gmo-middle-orders.md`](2026-12-19-gmo-middle-orders.md)). Across all eight
+order × orientation cells the Λ–Σ⁰ order is fixed by the orientation alone for every
+`q > 1` (forward: Λ above Σ⁰; reversed: Σ⁰ above Λ), so `χ` is exactly the Λ–Σ⁰ bit and the
+GMO sign is `χ` combined with the order. The lock `GMO > 0 ↔ Λ > Σ⁰` holds only for
+deg-lex (and for `d<s<u` reversed, and forward below `q² = 2+√6`). Magnitudes stay short in
+every cell: `|GMO|/(Ξ−N) ≤ 0.0185` against 0.068, `(Σ⁰−Λ)/(Ξ−N) ≤ 0.111` against 0.203.
+No order or orientation is chosen. Scope (a).
 
 ## 6. N = 3: the next attack
 

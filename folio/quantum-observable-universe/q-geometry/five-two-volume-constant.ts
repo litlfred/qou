@@ -12,7 +12,7 @@ export default proposition({
     "bloch-wigner",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FiveTwoVolume.VOL_5_2_two_forms",
+    ref: "qou:QOU.Knot.FiveTwoVolume.five_two_volume_constant",
     validation: "leanok",
   },
   uses: [
@@ -24,6 +24,7 @@ export default proposition({
   cites: [
     "mostow1968","thurston1978", "neumann-zagier1985", "culler2024", "ohtsuki2016", "riley1972", "ratcliffe"],
   authorNotes: [
+    { kind: "note", date: "2026-12-26", body: "lean.ref repointed from `VOL_5_2_two_forms` (item 1 only) to the bundle `five_two_volume_constant` in the new one-step module `lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant/FiveTwoVolumeConstantItems.lean`, which states the defining properties of $y_1$ (`fiveTwoShape_cubic`, `fiveTwoShape_im_pos`) and items 1–4: `VOL_5_2_two_forms`; `fiveTwoShape_angles_sum` and `fiveTwoShape_law_of_sines`; the three shapes (tetrahedra 0 and 2 by `rfl`, `fiveTwoTriangulation_middle_shape`) with `fiveTwoTriangulation_volume`; `edge_zero`, `edge_one`, `edge_two`. Agreement review restale-review-r2 (2026-12-26) failed the block for naming only item 1. Compiled with lean-direct in a rebuilt overlay of the 378-module cone (exit 0); axioms propext, Classical.choice, Quot.sound. Statement text unchanged." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"Since $|y_1| > 1$ ([shape bounds](#lem:five-two-shape-bounds)), the :refterm[power series]{#power-series} of $\\mathrm{Li}_2$ does not converge at $y_1$, which is why item 1 uses the continued function.\" The point now closes lem:five-two-shape-bounds." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status: \"The volume conjecture for $5_2$ \\cite{ohtsuki2016} is not formalised.\"" },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"The formalisation proves the edge equations at $y_1$; it does not state the converse.\"" },

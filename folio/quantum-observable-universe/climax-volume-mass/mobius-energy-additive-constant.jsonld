@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mobius-energy-additive-constant",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mobius-energy-additive-constant",
+  "kind": "remark",
+  "title": "The additive constant in the classical limit of the Möbius energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mobius-energy"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-mobius-energy",
+  "tags": [
+    "mobius-energy",
+    "classical-limit",
+    "normalisation"
+  ],
+  "text": "mobius-energy-additive-constant.md",
+  "provenance": "authored"
+}

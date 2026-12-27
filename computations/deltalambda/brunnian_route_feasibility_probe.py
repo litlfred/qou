@@ -36,9 +36,12 @@ import _path_bridge  # noqa: F401,E402
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
 
 def main() -> int:
+    set_compute_dps()  # the admixture d is an mpf; at dps 15 it is binary64
     print("=" * 82)
     print(" Is the Brunnian route out of the μ₃ trace-convention question available?")
     print("=" * 82)
@@ -70,7 +73,7 @@ def main() -> int:
             "n_interface_admixed": len(iface_admix),
             "is_braid_group_element": bool(is_braid),
             "brunnian_well_defined": bool(is_braid),
-            "admixed_d_values": sorted({round(f[1], 12) for f in admix}),
+            "admixed_d_values": [mp.nstr(d, 30) for d in sorted({f[1] for f in admix})],
         }
         print()
 

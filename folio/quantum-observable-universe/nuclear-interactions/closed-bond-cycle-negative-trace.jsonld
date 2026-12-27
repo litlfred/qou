@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-closed-bond-cycle-negative-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-bond-cycle-negative-trace",
+  "kind": "proposition",
+  "title": "A bond that closes a cycle can make the trace of a bonded word negative",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle",
+    "papers/quantum-observable-universe/blocks/prop-bonded-tree-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-bond-cycle-negative-trace"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "markov-trace",
+    "cup-cap",
+    "cycle"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.tr_ggE_neg",
+  "text": "closed-bond-cycle-negative-trace.md",
+  "provenance": "authored"
+}

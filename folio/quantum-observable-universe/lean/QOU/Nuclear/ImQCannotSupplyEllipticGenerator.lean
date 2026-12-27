@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.FieldSimp
@@ -60,8 +61,8 @@ theorem no_complex_q_gives_real_subunit_character {x y κ : K} (hx : 1 < x)
   have hx0 : 0 < x := lt_trans one_pos hx
   have hxne : x ≠ 0 := ne_of_gt hx0
   have hform : (x / 2) * (1 + 1 / (x ^ 2 + (0 : K) ^ 2)) = (x + x⁻¹) / 2 := by
-    field_simp
-    ring
+    rw [show (0 : K) ^ 2 = 0 by ring, add_zero, one_div, ← inv_pow]
+    linear_combination (x⁻¹ / 2) * mul_inv_cancel₀ hxne
   rw [hform]
   exact kd_holonomy_cannot_realise_subunit_correction hx0 hκ
 

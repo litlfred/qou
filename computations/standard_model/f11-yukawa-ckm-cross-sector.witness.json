@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:17:01.509284+00:00",
-  "commitSha": "99db81155ce167abddfc62a31aa120be9f1ea00e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T11:21:19.452013+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
   "assertions": [
     {
       "name": "sympy_all_27_stage_t2_identities_zero_defect",
@@ -42,7 +42,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Theorem 6: 3.0437 < [3]_q < 3.0438 and 9.2641 < c_10 < 9.2643"
+      "source": "Evaluation at the input q_0 (no Lean): 3.0437 < [3]_q < 3.0438 and 9.2641 < c_10 < 9.2643"
     },
     {
       "name": "f16_jucys_murphy_axial_increments_strictly_increasing",
@@ -58,7 +58,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "Theorems 8-9: D_14(q_0) > 0, D_16(q_0) < 0, and 256 s_0^4 < 1"
+      "source": "Evaluation at the input q_0 of the hypotheses of Theorems 8-9: D_14(q_0) > 0, D_16(q_0) < 0, and 256 s_0^4 < 1"
     },
     {
       "name": "f21_hyperbolic_square_and_nakayama_exclusion",
@@ -70,10 +70,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 211,
+  "durationMs": 15,
   "computation": "f11-yukawa-ckm-cross-sector",
   "scriptFile": "f11_yukawa_ckm_cross_sector_probe.py",
-  "scriptHash": "4ec04dba96be",
+  "scriptHash": "e7468a836a9a",
   "scriptCommitSha": "99db81155ce167abddfc62a31aa120be9f1ea00e",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -114,7 +114,7 @@
     "measurement_based_pass_fail_gates": 0,
     "measured_literals_in_model": 0,
     "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F11YukawaCkmCrossSectorBridge.lean",
-    "lean_sha256": "477376d3d4de6e5c5e327bfbbdb1be0822efea4478c2f46c3626dac300908749",
+    "lean_sha256": "256b680c0e0332c1d9e235541f3a09bf23e96f9dd73881ab892dfc7d38088d37",
     "lean_theorem_count": 12,
     "precision_config": {
       "flint_dps": 105,
@@ -142,14 +142,14 @@
         "thm5_f16_inc3_poly_in_Q": true,
         "thm5_f16_inc4_poly_in_Q": true,
         "thm5_f9_skew_cayley_step_det_identity": true,
-        "thm6_proton_pin_sharp_rational_enclosure": true,
+        "q0_evaluation_colour_norm_enclosure": true,
         "thm7_f18_parametric_weights_kill_111": true,
         "thm7_f18_parametric_circularity_1320_nh_minus_nhstar": true,
         "thm7_f18_recovers_115_333_218_at_nhstar_1": true,
         "thm7_f18_noncircular_weinberg_ratio_monotonicity": true,
         "thm8_f19_f2_n64_sweedler_bulk_gap_lock": true,
-        "thm8_f19_256_s4_lt_1_at_q_1110": true,
-        "thm9_n70_bring_pole_bracket_D14_pos_D16_neg": true,
+        "q0_evaluation_256_s4_lt_1_at_q_1110": true,
+        "q0_evaluation_bring_pole_D14_pos_D16_neg": true,
         "thm10_f21_hyperbolic_square_identity": true
       },
       "all_zero_defects": true,

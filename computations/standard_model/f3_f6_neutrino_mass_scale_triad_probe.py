@@ -18,6 +18,11 @@ Strict precision, anti-fit, and Owner Ruling #23 / #19239 §4 invariants:
     Planck, DESI DR1/DR2, KATRIN, Project 8, KamLAND-Zen, and LEGEND/nEXO comparisons are
     strictly diagnostic with full Gold-Standard `qou.comparison_boundary_experimental.v1`
     provenance.
+
+Measured inputs: the arm nufit60_dm31_anchored_f3_bring_pmns takes the NuFIT 6.0 splitting
+Delta m^2_31 as its mass scale and is not a prediction. The arm
+qou_zero_fit_f6_optiona_d5_seesaw reads m_3 from the F6 Option A witness and inherits the
+inputs listed there.
 """
 
 from __future__ import annotations
@@ -345,6 +350,10 @@ def main() -> int:
         # (i) Pure zero-fit QOU F6 Option-A d=5 chi_R seesaw (m_nu3 = 55.889 meV)
         # (ii) NuFIT 6.0 Delta m^2_31-anchored F3 + Bring PMNS (sqrt(2.513e-3 eV^2) = 50.130 meV)
         m_atm_optA_a, m_atm_optA_m = arb(m3_optA_meV_s), mp.mpf(m3_optA_meV_s)
+        m3_run_s = json.loads((_ROOT / "computations/probes/neutrino_scale_running/out.json").read_text("utf-8"))[
+            "predictions_chapter_arm"
+        ]["m3_with_running_meV"]
+        m_atm_run_a, m_atm_run_m = arb(m3_run_s), mp.mpf(m3_run_s)
         m_atm_nufit_a = (arb(dm31_nufit_eV2_s) * arb(1000000)).sqrt()
         m_atm_nufit_m = mp.sqrt(mp.mpf(dm31_nufit_eV2_s) * mp.mpf(1000000))
         track(m_atm_optA_a, m_atm_optA_m)
@@ -373,6 +382,12 @@ def main() -> int:
                 "Pure zero-fit QOU F3 + F6 Option-A d=5 chi_R seesaw (m_nu3 = 55.889 meV) + Bring PMNS",
                 m_atm_optA_a,
                 m_atm_optA_m,
+            ),
+            (
+                "f6_optiona_d5_seesaw_with_running",
+                "The same F3 + F6 Option-A d=5 seesaw with the Weinberg operator run from its heavy mass to M_Z (m_nu3 = %s meV)",
+                m_atm_run_a,
+                m_atm_run_m,
             ),
             (
                 "nufit60_dm31_anchored_f3_bring_pmns",
@@ -647,6 +662,12 @@ def main() -> int:
 
         all_ok = all(a.passed for a in wb.assertions)
         if not args.no_write_witness:
+            wb.add_caveat(
+                "Measured inputs: the arm nufit60_dm31_anchored_f3_bring_pmns takes the NuFIT 6.0 "
+                "splitting Delta m^2_31 as its mass scale and is not a prediction. The arm "
+                "qou_zero_fit_f6_optiona_d5_seesaw reads m_3 from the F6 Option A witness and inherits "
+                "the inputs listed there."
+            )
             out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_a)})
             print(f"Wrote certified witness: {out_path}")
 

@@ -238,9 +238,8 @@ theorem no_order_144 (hg : genus k E = 4) {G : Subgroup (E ≃ₐ[k] E)} [Finite
 over an algebraically closed field of characteristic 0. A finite group of automorphisms has at most
 120 elements, and if it has 120 elements, the curve is Bring's curve.
 
-Cited result: s40879-023-00706-0#proposition:2.11 (part; missing: that the automorphism group of
-each curve of genus 4 is finite, and the link from Riemann surfaces to function fields; that the
-automorphism group of Bring's curve is `S₅` is `autEquivPerm'`) -/
+The statement for every compact Riemann surface, with its whole automorphism group, is
+`RiemannSurfaceField.card_biholo_genus_four`. -/
 theorem card_le_of_genus_four (hg : genus k E = 4) (G : Subgroup (E ≃ₐ[k] E)) [Finite G] :
     Nat.card G ≤ 120 ∧ (Nat.card G = 120 → ∃ x t : E, IsBringModel k x t) := by
   rcases Nat.lt_or_ge (Nat.card G) 120 with hn | hn

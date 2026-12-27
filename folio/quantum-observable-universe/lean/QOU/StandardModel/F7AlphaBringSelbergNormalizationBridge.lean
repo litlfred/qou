@@ -37,7 +37,7 @@ the remaining open normalization premises of dynamical UV atom **`F7`** (`fake_r
 3. **`f7_tree_framing_ladder_and_neighbor_separation`:**
    Proves exact strict 5-step geometric separation across `r ∈ {-2, -1, 0, +1, +2}`:
    `qi² [9][10] < qi [9][10] < [9][10] < q [9][10] < q² [9][10]`, with adjacent step ratio `q > 1`
-   (`> 10.9%` per step for `1109/1000 < q`), plus classical separation `90 - 78 = 12 > 0` from the
+   (relative step exactly `q - 1`), plus classical separation `90 - 78 = 12 > 0` from the
    nearest 605-candidate runner-up `(r = +2, k = 6, m = 13)`.
 4. **`f7_unified_bring_schwinger_loop_ladder_and_prefactor_uniqueness`:**
    Unifies the 0L/1L/2L/3L Bring–Schwinger–Selberg prefactors via ONE universal per-loop factor
@@ -127,11 +127,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exact False.elim (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle) hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -163,7 +158,7 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
 private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
     0 < qi ∧ qi < 1 := by
   have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hinv]; norm_num)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
   have h1 : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
   have hqi1 : qi < 1 := by nlinarith
   exact ⟨hqi0, hqi1⟩
@@ -185,7 +180,7 @@ private lemma qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) (n 
     h_mul_qInt_eq q qi hinv (n + 1)
   have hgt : 1 < q ^ (n + 1) := pow_gt_one_of_gt_one hq n
   have hlt : qi ^ (n + 1) < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 n
-  exact pos_of_mul_pos_left hh (by rw [hmul]; linarith)
+  exact pos_of_mul_pos_right (by rw [hmul]; linarith) hh.le
 
 end OrderedHelpers
 
@@ -381,16 +376,16 @@ Over ANY strictly ordered commutative ring with `1 < q`, `q * qi = 1`:
 1. The five framing candidates `q^r [9]_q [10]_q` (`r = -2, -1, 0, +1, +2`) are STRICTLY ORDERED
    with uniform geometric ratio `q > 1`:
    `qi² P < qi P < P < q P < q² P` (`P = [9]_q [10]_q > 0`);
-2. Whenever `1109 < 1000 * q`, every adjacent framing step exceeds `10.9%` (`109 * P < 1000 * (q P - P)`).
+2. The relative size of one framing step is exactly `q - 1`: `t * P < q P - P` exactly when `t < q - 1`.
 3. Classical separation from the nearest 605-candidate runner-up `(r = +2, k = 6, m = 13)`:
    `9 * 10 - 6 * 13 = 12 > 0`. -/
 theorem f7_tree_framing_ladder_and_neighbor_separation
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) (hq_pin : 1109 < 1000 * q) :
+    {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
     let P := qInt q qi 9 * qInt q qi 10
     (0 < P) ∧
     (qi ^ 2 * P < qi * P ∧ qi * P < P ∧ P < q * P ∧ q * P < q ^ 2 * P) ∧
-    (109 * P < 1000 * (q * P - P)) ∧
+    (∀ t : R, t * P < q * P - P ↔ t < q - 1) ∧
     ((9 : ℤ) * 10 - 6 * 13 = 12) := by
   intro P
   have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
@@ -414,10 +409,9 @@ theorem f7_tree_framing_ladder_and_neighbor_separation
       have e : q ^ 2 = q * q := by ring
       linarith
     exact mul_lt_mul_of_pos_right hlt hP
-  have hstep : 109 * P < 1000 * (q * P - P) := by
-    have hdiff : 1000 * (q * P - P) = (1000 * q - 1000) * P := by ring
-    rw [hdiff]
-    exact mul_lt_mul_of_pos_right (by linarith) hP
+  have hstep : ∀ t : R, t * P < q * P - P ↔ t < q - 1 := fun t => by
+    rw [show q * P - P = (q - 1) * P by ring]
+    exact mul_lt_mul_iff_left₀ hP
   exact ⟨hP, ⟨h1, h2, h3, h4⟩, hstep, by norm_num⟩
 
 end PartA1_TreeNormalization
@@ -572,7 +566,7 @@ theorem f7_three_loop_quartic_convergence_and_ratio_bound
         (A3 * (A3 ^ 2 + A3 * A2 + A2 ^ 2 - T * (A3 + A2) - H)) * (A3 - A2)
             = A3 * (A3 - A2) * (A3 ^ 2 + A3 * A2 + A2 ^ 2 - T * (A3 + A2) - H) := by ring
         _ = c3 := hsec
-    have hsub := pos_of_mul_pos_left hprod_pos (by rw [hrew]; exact hc3_pos)
+    have hsub := pos_of_mul_pos_right (by rw [hrew]; exact hc3_pos) hprod_pos.le
     linarith
   have henv : A3 * (T ^ 2 - H) * (A3 - A2) ≤ c3 := by
     have hnonneg : 0 ≤ A3 * (A3 - A2) := mul_nonneg (le_of_lt hA3_pos) (le_of_lt (by linarith))
@@ -620,7 +614,7 @@ theorem f7_three_loop_quartic_convergence_and_ratio_bound
         (18768 * A2) * (A2 - 10000000000000 * (A3 - A2))
             = (18768 * A2) * A2 - (18768 * A2) * (10000000000000 * (A3 - A2)) := by ring
         _ > 0 := by linarith
-    have hfin := pos_of_mul_pos_left hcoeff_pos hdiff_pos
+    have hfin := pos_of_mul_pos_right hdiff_pos hcoeff_pos.le
     linarith
   exact ⟨hsec, hA3_gt_A2, henv, hsub_bound⟩
 
@@ -670,7 +664,7 @@ theorem f7_nonperturbative_sdual_instanton_alpha_shielding_nogo
       linarith
     have h2 : (5680 * c_inst) * E6_ppb < 1 * E6_ppb := by linarith
     have h3 : 0 < E6_ppb * (1 - 5680 * c_inst) := by linarith
-    have h4 := pos_of_mul_pos_left hE6_pos h3
+    have h4 := pos_of_mul_pos_right h3 hE6_pos.le
     linarith
   have h925 : 925 * sig1_ppb < E6_ppb := by linarith
   have hA2 : 18769 < A ^ 2 := by

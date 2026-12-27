@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coulomb-asymmetry-factors-not-hook-products",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coulomb-asymmetry-factors-not-hook-products",
+  "kind": "proposition",
+  "title": "The Coulomb and asymmetry factors are not hook products",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-beta-stability"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-coulomb-asymmetry-factors-not-hook-products"
+  ],
+  "tags": [
+    "nuclear",
+    "coulomb-energy",
+    "asymmetry-energy",
+    "quantum-integers",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.hook_product_obstruction_for_coulomb_and_asymmetry",
+  "text": "coulomb-asymmetry-factors-not-hook-products.md",
+  "provenance": "authored"
+}

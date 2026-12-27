@@ -49,7 +49,7 @@ variable {R : Type*} [Field R]
 /-! ### Two strands: `Π`, the weight, and the two partial traces -/
 
 /-- The Jimbo crossing `Ř` of `OverStrandWeight` as an operator on `C² ⊗ C²`. -/
-def RchE (q : R) : Module.End R (Fin 4 → R) := kop (QOU.QuarkState.OverStrandWeight.Rch q)
+noncomputable def RchE (q : R) : Module.End R (Fin 4 → R) := kop (QOU.QuarkState.OverStrandWeight.Rch q)
 
 /-- `Π = (X ⊗ X) ∘ swap` on `C² ⊗ C²`, basis `e₀₀, e₀₁, e₁₀, e₁₁`: `e₀₀ ↔ e₁₁`, the rest fixed. -/
 def PiTwo : Module.End R (Fin 4 → R) := kop ![![0, 0, 0, 1], ![0, 1, 0, 0], ![0, 0, 1, 0], ![1, 0, 0, 0]]

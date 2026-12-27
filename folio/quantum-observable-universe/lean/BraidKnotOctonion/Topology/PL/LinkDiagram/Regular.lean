@@ -103,8 +103,8 @@ lemma seg_eq {x y : Fin 3 → ℝ} (hy : y ∈ L.carrier) (hxy : x ≠ y) (h : p
 
 /-- **The two edges over a double point cross.** -/
 theorem crosses {x y : Fin 3 → ℝ} {p q : L.Vtx} (hx : x ∈ L.seg p) (hy : y ∈ L.seg q) (hxy : x ≠ y) (h : pr x = pr y) :
-    Crosses (L.pt p) (L.pt (L.succ p)) (L.pt q) (L.pt (L.succ q)) ∨
-      Crosses (L.pt q) (L.pt (L.succ q)) (L.pt p) (L.pt (L.succ p)) := by
+    PlaneCrosses (L.pt p) (L.pt (L.succ p)) (L.pt q) (L.pt (L.succ q)) ∨
+      PlaneCrosses (L.pt q) (L.pt (L.succ q)) (L.pt p) (L.pt (L.succ p)) := by
   have hpq : p ≠ q := by rintro rfl; exact hxy (hL.inj hx hy h)
   have hv := hL.ne_vert (seg_sub p hx) (seg_sub q hy) hxy h
   have h2 : pr x ∈ segment ℝ (L.pt q) (L.pt (L.succ q)) := h ▸ pr_mem_segment hy
@@ -182,7 +182,7 @@ theorem Fine.exists_shadow_vert (h : L.Fine) [Fintype L.doublePoints] [Decidable
       ∀ x, x.1 ∈ segment ℝ (D.r (D.a x)) (D.r (D.σ (D.a x))) ∧ x.1 ∈ segment ℝ (D.r (D.c x)) (D.r (D.σ (D.c x))) := by
   have hL := h.reg
   have key : ∀ z : L.doublePoints, ∃ p q x y, x ∈ L.seg p ∧ y ∈ L.seg q ∧ x ≠ y ∧ pr x = z.1 ∧ pr y = z.1 ∧
-      Crosses (L.pt p) (L.pt (L.succ p)) (L.pt q) (L.pt (L.succ q)) := by
+      PlaneCrosses (L.pt p) (L.pt (L.succ p)) (L.pt q) (L.pt (L.succ q)) := by
     rintro ⟨z, x, hx, y, hy, hxy, h1, h2⟩
     obtain ⟨p, hp⟩ := exists_seg hx
     obtain ⟨q, hq⟩ := exists_seg hy
