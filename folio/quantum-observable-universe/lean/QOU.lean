@@ -897,6 +897,9 @@ import HeckeTemperleyLieb.TLExceptionalModules
 import HeckeTemperleyLieb.TLExceptionalSix
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
+import HeckeTemperleyLieb.TLPositiveTraceComplex
+import HeckeTemperleyLieb.TLPositiveTraceRealParameter
+import HeckeTemperleyLieb.TLPositiveTraceReality
 import HeckeTemperleyLieb.TLVertexBraiding
 import HeckeTemperleyLieb.TemperleyLiebClosure
 import HeckeTemperleyLieb.TemperleyLiebDeltaRule
