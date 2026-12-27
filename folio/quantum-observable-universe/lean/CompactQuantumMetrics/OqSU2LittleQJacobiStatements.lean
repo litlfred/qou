@@ -25,8 +25,8 @@ theorem little_q_jacobi_basis_statement
     (∀ m n : ℕ, m ≠ n → haarState q (ev q (jacobiPoly q m) * ev q (jacobiPoly q n)) = 0) ∧
     (∀ n, haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) ≠ 0) :=
   ⟨lap_ev_jacobiPoly q,
-    fun n => ⟨jacobiPoly_mem q n, coeff_jacobiPoly_ne_zero q (not_root_of_isUnit_one_sub hu) n⟩,
+    fun n => ⟨jacobiPoly_mem q n, (coeff_jacobiPoly_isUnit_of_one_sub q hu n).ne_zero⟩,
     jacobiPoly_span q hu, fun _ _ h => haarState_jacobiPoly_orthogonal q hu h,
-    haarState_jacobiPoly_sq_ne_zero q hu⟩
+    fun n => (haarState_jacobiPoly_sq_isUnit q hu n).ne_zero⟩
 
 end QOU.AlgebraicSubstrate.OqSU2

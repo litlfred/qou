@@ -304,6 +304,22 @@
         "reviewed_at": "2026-12-22T23:10:30.605Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:36:51Z",
+        "reviewed_sha": "f7981fe678e30547aa69a9cf930fe5199853d824",
+        "field_hash": {
+          "md": "53a5f3a221f9",
+          "ts": "8f16bb3d5cd9",
+          "proof_md": "8c4cd60ccb00"
+        },
+        "result": "pass",
+        "evidence": "The lemma and the last computation of the proof were compared with su2_emergence_volume_determinant_of_preserves; the consequence for a group is gauge_group_special_linear_of_preserves. A first reading at 7849b9ed61 found that the opening claimed too much for quantum observable universes; it is gone. The remark, marked as not proved, was checked by hand: an automorphism that preserves E preserves E - E^T, c^2 = (2 - delta) det E for delta = Tr(E^-1 E^T), det E is a unit, so c is not a zero divisor if 2 - delta is not one; for delta = 2 the exchange of the two basis vectors preserves the symmetric form and has determinant -1. The Lean was compiled at 7849b9ed61 (no error, no sorry; only propext, Classical.choice and Quot.sound) and no Lean file changed up to this commit."
       }
     ],
     "proof-rater-strategy-clarity": [

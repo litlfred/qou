@@ -12,10 +12,9 @@
   ],
   "label": "rem:ohtsuki-tower-bar-parity",
   "kind": "remark",
-  "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\mathrm{Re}\\,\\mathfrak{V}$ (mass), odd rungs are $\\mathrm{Im}\\,\\mathfrak{V}$ (the bar-odd $S$)",
+  "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\mathrm{Re}\\,\\mathfrak{V}$ (mass), odd rungs are $\\mathrm{Im}\\,\\mathfrak{V}$ (the bar-odd part)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-im-q-physical-role",
-    "papers/quantum-observable-universe/blocks/rem-c3-s-imq-decay-projection"
+    "papers/quantum-observable-universe/blocks/rem-im-q-physical-role"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-im-q-physical-role",
   "cites": [
@@ -26,7 +25,6 @@
     "ohtsuki-tower",
     "complex-volume",
     "bar-parity",
-    "c3-bar-odd",
     "q-beta",
     "candidate-iii",
     "deuteron-binding",
