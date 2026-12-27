@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "436414c1af7495b1d18fc9952a2e2fed1860d62d",
         "evidence": "One remark added on roots of unity; statement unchanged against stable_iff and piece_le_iff"
+      },
+      {
+        "field_hash": {
+          "md": "cd863e5d515b",
+          "ts": "46ae903cdfc3",
+          "lean": "e3d5579de412",
+          "lean_statement": "dfd814903524"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ceaa304b7c86ef55de2a8c41918aa9745552c86d",
+        "evidence": "One explanatory sentence on q^2+1 added; statement unchanged against stable_iff and piece_le_iff"
       }
     ]
   }
