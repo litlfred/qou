@@ -511,6 +511,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
   { id: "baranovsky-ginzburg1996" },
 
+  // ── Bogopolski–Sviridov 2008 ──────────────────────────────────
+  { id: "bogopolski-sviridov2008" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 

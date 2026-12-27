@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutral-braids-from-borromean",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-braids-from-borromean",
+  "kind": "proposition",
+  "title": "The Borromean braid builds every zero-linking pure three-braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutral-braids-from-borromean"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "borromean",
+    "braid-word",
+    "pure-braid",
+    "commutator",
+    "lean-proved"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.NeutralTiles.commutator_twists",
+  "text": "neutral-braids-from-borromean.md",
+  "provenance": "authored"
+}

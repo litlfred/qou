@@ -115,6 +115,8 @@ export default chapter({
             "f-bor-borromean-observable-normaliser",
             "proton-normaliser-kl-coordinate",
             "borromean-word-minimal",
+            "neutral-braids-from-borromean",
+            "neutral-braids-from-borromean-proof",
             "borromean-character-fibre",
             "virtual-subword",
           ],
