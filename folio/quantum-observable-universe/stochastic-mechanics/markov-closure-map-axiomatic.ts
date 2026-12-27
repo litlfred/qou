@@ -3,9 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:markov-closure-map-axiomatic",
   title:
-    "Two-axiom factorisation of the three-strand Markov closure to the Hopf link",
-  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
-  uses: ["rem:F3-eps6-leading-eq-neg-2b-cubed"],
+    "The closure of $\\sigma_1^2$ is the Hopf link, with Jones value $-2$ at $q = 1$",
+  uses: [],
   cites: ["jones1985"],
   tags: [
     "lean-infrastructure",

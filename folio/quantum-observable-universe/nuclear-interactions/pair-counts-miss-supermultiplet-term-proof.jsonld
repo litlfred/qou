@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pair-counts-miss-supermultiplet-term"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSU4.pairClass_not_su4_even",
+  "leanRef": "qou:QOU.Nuclear.PairClassEnergyRing.pairClass_not_su4_even",
   "text": "pair-counts-miss-supermultiplet-term-proof.md",
   "provenance": "authored"
 }

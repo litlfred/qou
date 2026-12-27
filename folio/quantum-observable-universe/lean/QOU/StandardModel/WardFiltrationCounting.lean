@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import BraidKnotOctonion.TwoFiltrationBridge
+import Mathlib.Combinatorics.Young.YoungDiagram
 
 /-!
 # QOU.Resurgence.WardFiltrationCounting — Ward↔filtration counting probe + carriers
@@ -9,11 +9,6 @@ Owner's insight (formalize-first scaffold): gauge-invariance order-by-order
 these align with the **jet / Gröbner–Shirshov length filtration** better than
 bare perturbative order — because the GS length carries the Hecke word-structure.
 The test that decides whether this CLOSES a derivation gap (`Δ_λ`, `c_k`):
-
-* **(B.2) Filtration-coincidence carrier** — the OPEN conjecture that the three
-  ℕ-filtrations (`d_GB`, jet/iterated-integral `dII`, perturbative order)
-  coincide, threaded **conditionally on `[TwoFiltrationBridge]`** (§3b-cond).
-  Content-bearing (an equality of ℕ-maps), no instance — genuinely open.
 
 * **(B.3) The counting probe** — a fully **decidable, sorry-free** `Nat`
   computation: at each body/jet order `n`, `#(Ward-free bar-invariant Stokes
@@ -40,7 +35,6 @@ residual gap to two categoricity questions (sign / orbit-magnitude), both open.
 namespace QOU.Resurgence
 
 open scoped BigOperators
-open QOU.BraidKnot
 
 /-! ## (B.3) The Ward-free vs Δ_λ counting probe — decidable, proved -/
 
@@ -99,32 +93,6 @@ always at least one uncaptured sign DOF, so the counting NEVER closes the full
 theorem chiralPairs_pos (n : ℕ) (h2 : 2 ≤ n) (h8 : n ≤ 8) :
     0 < chiralPairs n := by
   interval_cases n <;> decide
-
-/-! ## (B.2) Ward↔filtration coincidence carrier — conditional on the bridge (§3b-cond) -/
-
-/-- **Ward↔filtration coincidence** (OPEN conjecture carrier, §3b-cond).
-Threads the (conditional) `TwoFiltrationBridge` as an instance hypothesis and
-posits that the **perturbative (Ward) order** `pertOrder` coincides with the
-bridge's iterated-integral / jet depth `dII` on every partition-cell.
-Content-bearing (an equality of ℕ-valued maps — falsifiable), **not** `True`;
-**no instance is provided** — the coincidence is genuinely open. -/
-class WardFiltrationCoincidence [TwoFiltrationBridge] where
-  /-- The perturbative (Ward / Slavnov–Taylor) order of a partition-cell. -/
-  pertOrder : YoungDiagram → ℕ
-  /-- **The conjecture**: perturbative order = jet / iterated-integral depth. -/
-  coincide : ∀ μ : YoungDiagram, pertOrder μ = TwoFiltrationBridge.dII μ
-
-/-- **Conditional consequence (proved sorry-free from the two hypotheses).**
-Under the bridge + the coincidence, a self-conjugate cell's *perturbative* order
-is exactly `2` (the real Bloch–Wigner depth).  This is **derived** — it composes
-the bridge dichotomy (`self-conj ↦ dII = 2`) with `coincide`; it is not assumed.
-(Non-degeneracy per §3b-cond item 5: the class carries the hypotheses, the
-theorem derives a new conclusion from them.) -/
-theorem selfconj_pertOrder_two [TwoFiltrationBridge] [W : WardFiltrationCoincidence]
-    (μ : YoungDiagram) (hμ : μ.transpose = μ) :
-    W.pertOrder μ = 2 := by
-  rw [W.coincide μ]
-  exact (TwoFiltrationBridge.bridge μ).1 hμ
 
 /-! ## (Sign source / PROBE-4) The imaginary Stokes phase as the chirality sign -/
 

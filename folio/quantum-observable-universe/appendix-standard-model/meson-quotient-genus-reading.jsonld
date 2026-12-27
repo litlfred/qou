@@ -15,10 +15,10 @@
   "title": "The meson as a Bring quotient: genus 1 and the 1/p torus scale (a reading)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-torus-genus-index-reading",
-    "papers/quantum-observable-universe/blocks/prop-parabolic-pair-family"
+    "papers/quantum-observable-universe/blocks/prop-parabolic-pair-family",
+    "papers/quantum-observable-universe/blocks/prop-bring-quotient-genus"
   ],
   "cites": [
-    "references/chevalley-weil1934",
     "references/braden-disney-hogg-2022"
   ],
   "tags": [

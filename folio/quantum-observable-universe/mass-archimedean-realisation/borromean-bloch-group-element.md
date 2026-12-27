@@ -67,7 +67,7 @@ $$
 
 with regulator $r_2[\mathcal{B}_3] = 8 \cdot D(i) = 8\,\mathrm{Cl}_2(\pi/2)
 = 8G$ (Catalan's constant; see
-[Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)).  This is
+[Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)).  This is
 the $\zeta_4$ row of the
 [transcendental-accounting table](../appendix-surreals/transcendental-accounting-table-data.md);
 the figure-eight sits in the $\zeta_6$ row with

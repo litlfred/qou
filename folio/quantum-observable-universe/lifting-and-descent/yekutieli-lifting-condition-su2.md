@@ -1,20 +1,26 @@
-One verifies the [Quantum lifting condition](#def:yekutieli-lifting-condition) for $G = \mathrm{SU}(2)$ in [SU(2) as a QOU](#ex:qou-su2).
+One verifies the [Quantum lifting condition](#def:yekutieli-lifting-condition) for line bundles on $\mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$, the base of the Hopf fibration of [SU(2) as a QOU](#ex:qou-su2).
 
-**The site.** Let $\mathcal{S} = \mathbb{CP}^1$ with the analytic topology. The space $\mathbb{CP}^1 \cong \mathrm{SU}(2)/\mathrm{U}(1)$ is the flag variety of maximal tori in $\mathrm{SU}(2)$.
+**The site.** Let $\mathcal{S} = \mathbb{CP}^1$ with the analytic topology.
 
-**The gerbe.** The Hopf fibration $\pi \colon \mathrm{SU}(2) \to \mathbb{CP}^1$, a principal $\mathrm{U}(1)$-bundle, defines a gerbe $\mathfrak{G}$ on $\mathcal{S}$. Objects over an open $U \subseteq \mathbb{CP}^1$ are local lifts of $\pi$. Morphisms are bundle isomorphisms. The banding sheaf $\mathcal{B} = \mathcal{O}_{\mathbb{CP}^1}^{\times}$ is the sheaf of nowhere-vanishing holomorphic functions.
-
-**The obstruction class.** The exponential sequence $0 \to \mathbb{Z} \to \mathcal{O} \to \mathcal{O}^{\times} \to 0$ on $\mathbb{CP}^1$ yields the connecting homomorphism:
+**The extension.** The exponential sequence
 $$
+  0 \longrightarrow \underline{\mathbb{Z}} \longrightarrow \mathcal{O} \xrightarrow{\; f \mapsto e^{2\pi i f} \;} \mathcal{O}^{\times} \longrightarrow 1
+$$
+is a central extension of sheaves of groups, since all three are abelian. Let $\mathfrak{G}$ be the gerbe of $\mathcal{O}^{\times}$-torsors on $\mathcal{S}$, that is, of holomorphic line bundles, and let $\mathfrak{G}'$ be the gerbe of $\mathcal{O}$-torsors. The map $\mathfrak{G}' \to \mathfrak{G}$ induced by the exponential is a central extension of gerbes banded by $\mathcal{B} = \underline{\mathbb{Z}}$.
+
+**The obstruction class.** The long exact sequence contains
+$$
+  H^1(\mathbb{CP}^1, \mathcal{O})
+  \longrightarrow
   H^1(\mathbb{CP}^1, \mathcal{O}^{\times})
-  \xrightarrow{c_1}
+  \xrightarrow{\; c_1 \;}
   H^2(\mathbb{CP}^1, \mathbb{Z})  \cong  \mathbb{Z}.
 $$
-The obstruction to lifting a line bundle $L$ on $\mathbb{CP}^1$ to the total space of the gerbe is its first Chern class $\kappa(L) = c_1(L) \in H^2(\mathbb{CP}^1, \mathbb{Z}) \cong \mathbb{Z}$. This class lives in $H^2$ with $\mathbb{Z}$ coefficients, the image of $H^1(\mathbb{CP}^1, \mathcal{O}^{\times})$ under $c_1$. It does not live in $H^2(\mathbb{CP}^1, \mathcal{O}^{\times})$, which is zero by the same exponential sequence.
+A line bundle $L$ lifts to an $\mathcal{O}$-torsor exactly when its class comes from $H^1(\mathbb{CP}^1, \mathcal{O})$, and by exactness that happens exactly when $\kappa(L) = c_1(L) \in H^2(\mathbb{CP}^1, \mathcal{B})$ vanishes. This is the condition.
 
-**Verification.** The condition requires that $L$ admits a lift if and only if $\kappa(L) = 0$. For $\mathbb{CP}^1$:
+**The lifts.** Since $H^1(\mathbb{CP}^1, \mathcal{O}) = 0$, the only line bundle that lifts is the trivial one:
 
-- The tautological line bundle $\mathcal{O}(-1)$ has $c_1 = -1 \neq 0$. It does not lift.
-- The trivial bundle $\mathcal{O}$ has $c_1 = 0$. It lifts via the constant section.
+- The tautological line bundle $\mathcal{O}(-1)$, the line bundle associated with the Hopf fibration, has $c_1 = -1 \neq 0$. It does not lift.
+- The trivial bundle has $c_1 = 0$. It lifts to the trivial $\mathcal{O}$-torsor.
 
-The group $H^2(\mathbb{CP}^1, \mathbb{Z}) \cong \mathbb{Z}$ is torsion-free. The condition $\kappa(L) = 0$ is necessary and sufficient for a lift. The Quantum lifting condition holds for $\mathrm{SU}(2)$.
+The band matters. For an extension banded by $\mathcal{O}^{\times}$ the obstruction group is $H^2(\mathbb{CP}^1, \mathcal{O}^{\times}) = 0$, and every object lifts ([lifting for SU(2)](#ex:yekutieli-lifting-su2)).

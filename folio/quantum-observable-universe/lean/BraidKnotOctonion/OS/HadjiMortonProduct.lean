@@ -28,7 +28,9 @@ open Polynomial _root_.MathlibExt _root_.MathlibExt.MeridianDeterminant QOU.Schu
 
 universe r
 
-/-- **Hadji–Morton, Theorem 3.5.** -/
+/-- **Hadji–Morton, Theorem 3.5.**
+
+Cited result: arxiv-math-0408078v2#theorem:3.5 -/
 theorem hadji_morton_product : ∃ d : YoungDiagram × YoungDiagram → YoungDiagram × YoungDiagram →
       (YoungDiagram × YoungDiagram) →₀ ℕ,
     ∀ {R : Type r} [CommRing R] {s v : Rˣ} {δ : R}
