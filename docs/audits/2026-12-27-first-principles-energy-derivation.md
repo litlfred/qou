@@ -157,7 +157,29 @@ Closed loops help, and the tetrahedron is best. Near q = 1 the differences are s
 
 **(d) Which nucleons touch** should not be put in. The arrangement becomes a variable of the program, with one nucleon per site, and the least energy selects it.
 
-**Open:** the strength of the source, the length of an edge against the distance between nucleons, and what opposes the pull.
+**Open:** the strength of the source, the length of an edge against the distance between nucleons, and what opposes the pull (§5.7).
+
+### 5.7 The program chooses the arrangement, and what opposes the pull
+
+All computed on the face-centred network; scripts `arrangement.py` and `motion_shape.py` in the thread's folder. No measured value was used.
+
+**Pull alone.** With the arrangement free and one nucleon per site, a search at q = 1.1 and 2.5 gives compact clusters at both: 1, 3, 6, 8, 12, 18 and 36 touching pairs for A = 2, 3, 4, 5, 6, 8 and 13. Three nucleons form a triangle, four a tetrahedron, six an octahedron, thirteen a centre with its twelve neighbours. The search is random with three starts, so these are the best found, not proved least.
+
+**Repulsion between charges.** Take the field of the same network without the shunt, 1/(8πr), with every site carrying the mean charge, and strength c against the pull. For 43 and 141 nucleons, at q = 1.1 and 2.5:
+
+| q | A | stretching starts to pay at c about | the round cluster is already unbound above c |
+|---|---|---|---|
+| 1.1 | 141 | 0.99 | 0.72 |
+| 2.5 | 43 | 0.46 to 0.50 | 0.33 |
+| 2.5 | 141 | 0.29 to 0.33 | 0.23 |
+
+So in these cases the repulsion pulls the cluster apart before it changes its shape. **Charge repulsion with this pull does not explain deformed bound nuclei.**
+
+**Motion.** Let nucleons be waves on a region of the network with walls, at most four per level, and let the region change its stretch at fixed size. The least energy of motion is round for 4, 16, 40 and 80 nucleons. It is stretched for 8, 20, 24, 28 and 56, and flattened for 12. The gain over round is up to 7 percent for 8 nucleons and about 2 percent for 20 to 28 (regions of 321 and 555 sites agree on these signs). **So motion does make the shape change with the number of nucleons, and it comes from the topology of the graph through the levels of its Laplacian.**
+
+Assumed for motion: the hop is the network's own (one unit per edge, as in the owner's network view), four nucleons per level, and walls at the edge of the region. The four per level is tied to the exclusion statement that is still open.
+
+**What the program then is.** Variables: the braid of each nucleon and the arrangement. Objective: crossings, minus the pressure pull on the graph, plus motion on the graph. Two constants are open: the strength of the pull and the energy of a hop, each against the energy of a crossing. A result of the thread "Prove so(N) and sp(N) braid relations" fits this: if bonds treat like nucleons alike, an additive readout of the atom trace is only quadratic in Z and N (reported as proved in Lean there, not checked here), so surface and shell effects need the graph or its levels.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
@@ -233,7 +255,7 @@ So real q is the better setting for the pull too. Equal sources attract in the G
 
 ## 9. Open statements, in order of effect
 
-1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The direction is a pull weighted by quantum pressure on the nucleon graph (§5.6); its strength is open.
+1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The direction is a pull weighted by quantum pressure on the nucleon graph (§5.6), with motion on the same graph (§5.7). The strength of each is open.
 2. **The constant ε/κ,** the energy of one crossing against the action.
 3. **Isospin in the q-ILP,** in a form that does not bind neutrons.
 4. **Places and distance in the q-ILP,** for range, motion and Coulomb.
