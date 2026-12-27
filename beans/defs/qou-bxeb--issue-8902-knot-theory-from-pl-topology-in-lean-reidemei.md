@@ -74,3 +74,6 @@ QOU/Transcendental/BraidKnotOctonion/PLSliceSegment.lean: IsPL.exists_bendLines_
 
 ## 2026-12-27 20:05Z step 3b
 PLImageStraight.lean (image link under injective edge-straight map) and PLStripDeltaEquiv.lean (deltaEquiv_imageStraight_of_preconnected), sorry-free, PR #20817 (7464faf203). Left in step 3: instantiate W (refined vertex lists from 2a/2b), g = H_t, edge condition from 3a, on a strip.
+
+## 2026-12-27 20:40Z step 3c
+BraidKnotOctonion/PLRefine.lean: refinement words keep simplicity and carrier; refineFn continuous in the parameter (PR #20817, a5ee4071c7). Next 3d: instantiate on a strip from the isotopy.
