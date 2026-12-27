@@ -29,3 +29,19 @@ Estimate: step 2 one session, step 3 one session, step 4 one or two sessions, st
 ## Why not reuse the C¹ bridge
 
 `PLC1Bridge` proves the C¹ case through inscribed polygons with a fixed sample set. A PL track bends along lines that move with time, so no fixed sample set follows the curve, and closeness alone does not keep an inscribed polygon simple near a bend. Steps 2–4 track the moving bends exactly instead.
+
+## Progress, 2026-12-27 19:20Z
+
+- Step 1: `BraidKnotOctonion/PLEdgeTrack.lean` (edge track is PL).
+- Step 2a: `BraidKnotOctonion/PLCrossTimes.lean` (lines keep their order between crossing times).
+- Step 2b: `BraidKnotOctonion/PLBendLines.lean` (`IsPL.exists_bendLines`).
+- Step 3a: `QOU/Transcendental/BraidKnotOctonion/PLSliceSegment.lean` (`IsPL.exists_bendLines_segment`:
+  a continuous PL map sends each bend-free slice segment onto the straight segment between its ends).
+
+Step 3b, next. On an open strip of times containing no crossing time of the bend lines, refine each
+edge at the bend points `(r - u t)/v` that fall inside it (their number and order are constant on the
+strip by 2a). The refined vertex lists `V t` are continuous in `t` (track composed with affine bend
+points), and by 3a `polyOf (V t i)` traces `H_t` of component `i`, so it is simple and the components
+are disjoint (`H_t` is a homeomorphism): `Realizes (V t) (H_t L)`. Then `deltaEquiv_of_preconnected`
+on the strip. Points to check: coincident refined vertices (a bend point on an original vertex), and
+`Polygon.IsSimple` for a polygon with collinear consecutive vertices.
