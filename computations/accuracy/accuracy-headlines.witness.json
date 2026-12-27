@@ -430,6 +430,11 @@
         "agreement": "not-compared",
         "pull_sigma": null
       },
+      "h_lamb_derived_chain": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "14.3735"
+      },
       "high_energy_folding_rebound": {
         "derivation_status": "conditional",
         "agreement": "not-compared",
