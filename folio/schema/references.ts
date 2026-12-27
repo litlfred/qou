@@ -4829,6 +4829,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ree1958" },
   { id: "atiyah1971" },
   { id: "johnson1980" },
+  { id: "bloch-nordsieck1937" },
+  { id: "glauber1951" },
+  { id: "pusz-woronowicz1989" },
+  { id: "bozejko-speicher1994" },
   { id: "majid1998-braided-reconstruction" },
 ];
 
