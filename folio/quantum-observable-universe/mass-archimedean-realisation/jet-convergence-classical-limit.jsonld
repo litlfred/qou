@@ -20,7 +20,9 @@
     "references/ivanov-olshanski2003",
     "references/feray-meliot2012",
     "references/kerov1996",
-    "references/fulman2003"
+    "references/fulman2003",
+    "references/shao-su2006",
+    "references/fulman2005-inductive"
   ],
   "tags": [
     "convergence",

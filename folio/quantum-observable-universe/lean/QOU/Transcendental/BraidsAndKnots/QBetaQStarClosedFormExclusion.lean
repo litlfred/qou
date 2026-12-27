@@ -44,18 +44,18 @@ the external dilog value above.
 `q*` is the root of `Φ(q) = R` with `R = Q_codata / m_e` a ratio of two
 **measured** CODATA inputs. Numerically `Φ'(q*) = −3.63 ≠ 0`,
 sign-definite on a neighbourhood of `q*` (verified to 50 dps in the
-probe), so `Φ` is strictly monotone there. `qstarRootStrictMonoInAnchor`
+probe), so `Φ` is strictly decreasing there. `qstarRootStrictAntiInAnchor`
 proves the mathematical consequence: **the root strictly tracks the
-anchor** (a larger measured `R` gives a strictly larger `q*`). A
+anchor** (a larger measured `R` gives a strictly smaller `q*`). A
 constant does not vary with its argument; therefore `q*` is not an
 experiment-independent constant — it moves with the neutron β-decay
 Q-value, with `dq*/dQ_β = 1/(m_e·Φ'(q*)) = −0.539` (a falsifiable lever:
 a more precise `Q_β` sharpens `q*`).
 
-`StrictMonoOn Φ I` is the numerically-verified **hypothesis** (`Φ' ≠ 0`,
-sign-definite near `q*`); it is NOT proved in Lean here (that needs the
+`StrictAntiOn Φ I` is the numerically-verified **hypothesis** (`Φ' < 0`
+near `q*`); it is NOT proved in Lean here (that needs the
 full derivative computation). The theorem is the sorry-free *implication*
-"if `Φ` is strictly monotone then the root tracks the anchor" — the
+"if `Φ` is strictly decreasing then the root tracks the anchor" — the
 conditional-proved ≠ premise-established discipline applies: this proves
 the invariant's consequence, not the monotonicity premise (which the
 probe establishes numerically).
@@ -81,29 +81,29 @@ noncomputable def qstarShape (vol41 q : ℝ) : ℝ :=
   QA * Real.cos (alpha - b * hbar ^ 2 / 2) * (1 - u ^ 2) * (1 - vol41 * u ^ 3)
 
 /-- **Exclusion invariant (scope-(b)).** If the closed-form shape `Φ` is
-strictly monotone on an interval `I` containing the roots, then the
+strictly decreasing on a set `I` containing the roots, then the
 S-channel-zero landmark strictly tracks the experimental anchor:
-a strictly larger measured anchor `Φ q₂` gives a strictly larger root
+a strictly larger measured anchor `Φ q₂` gives a strictly smaller root
 `q₂`. Hence `q*` is a non-constant function of the measured input
 `R = Q_codata/m_e`, i.e. NOT an experiment-independent closed-form
 mathematical constant.
 
-The `StrictMonoOn Φ I` hypothesis is the numerically-verified fact
-`Φ'(q*) ≠ 0` (sign-definite near `q*`, 50 dps); the implication is
+The `StrictAntiOn Φ I` hypothesis is the numerically-verified fact
+`Φ' < 0` near `q*` (`Φ'(q*) = -3.63`, 50 dps); the implication is
 sorry-free. -/
-theorem qstarRootStrictMonoInAnchor
-    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictMonoOn Φ I)
+theorem qstarRootStrictAntiInAnchor
+    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictAntiOn Φ I)
     {q₁ q₂ : ℝ} (h1 : q₁ ∈ I) (h2 : q₂ ∈ I)
-    (hanchor : Φ q₁ < Φ q₂) : q₁ < q₂ :=
-  (hΦ.lt_iff_lt h1 h2).mp hanchor
+    (hanchor : Φ q₁ < Φ q₂) : q₂ < q₁ :=
+  not_le.mp fun hle => not_le.mpr hanchor (hΦ.antitoneOn h1 h2 hle)
 
 /-- Corollary: the landmark is *uniquely* determined by the anchor — two
 roots of the same measured anchor coincide. This is the non-trivial
-direction (it uses the strict-monotone injectivity `StrictMonoOn.injOn`,
+direction (it uses the injectivity of a strictly decreasing function, `StrictAntiOn.injOn`,
 so `q*` is a well-defined single-valued function of `Q_codata/m_e`, and by
-`qstarRootStrictMonoInAnchor` a genuinely varying one). -/
+`qstarRootStrictAntiInAnchor` a genuinely varying one). -/
 theorem qstarRootUniqueInAnchor
-    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictMonoOn Φ I)
+    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictAntiOn Φ I)
     {q₁ q₂ : ℝ} (h1 : q₁ ∈ I) (h2 : q₂ ∈ I)
     (he : Φ q₁ = Φ q₂) : q₁ = q₂ :=
   hΦ.injOn h1 h2 he

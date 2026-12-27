@@ -8,7 +8,7 @@ $$
   \mathrm{Vol}(\mathcal{B}_3) \notin \mathbb{Q}.
 $$
 
-*Remark.* This conjecture remains open. No hyperbolic 3-manifold volume has ever been proven irrational. The figure-eight volume $2\,\mathrm{Cl}_2(\pi/3)$ evaluates the Clausen function at a rational multiple of $\pi$. Its irrationality reduces to the irrationality of $\mathrm{Cl}_2(\pi/3) = \sum_{k=1}^{\infty} \sin(k\pi/3)/k^2$. This represents a Dirichlet $L$-value at $s = 2$ for the character $\chi_{-3}$. This evaluation remains unknown.
+*Remark.* This conjecture remains open. No hyperbolic 3-manifold volume has ever been proven irrational. The figure-eight volume $2\,\mathrm{Cl}_2(\pi/3)$ evaluates the Clausen function at a rational multiple of $\pi$. Its irrationality reduces to the irrationality of $\mathrm{Cl}_2(\pi/3) = \sum_{k=1}^{\infty} \sin(k\pi/3)/k^2$. This number is $\tfrac{3\sqrt3}{4}\,L(2, \chi_{-3})$. Calegari, Dimitrov and Tang proved that $L(2, \chi_{-3})$ is irrational \cite{calegari-dimitrov-tang2024}, but because of the factor $\sqrt3$ this does not decide whether $\mathrm{Cl}_2(\pi/3)$ is irrational.
 
 Ap\'ery (1978) proved $\zeta(3) \notin \mathbb{Q}$, but $\zeta(3)$ is not a hyperbolic volume of this kind: the regular ideal tetrahedron has volume $\mathrm{Cl}_2(\pi/3) = 1.01494\ldots$ (half the figure-eight volume), while $4\zeta(3) = 4.808\ldots$. The Borromean volume is $\mathrm{Vol}(\mathcal{B}_3) = 8G$ with $G$ Catalan's constant, so its irrationality is the open irrationality of $G$. Knot complement volumes sum Bloch--Wigner dilogarithm values $D(z_i)$ at algebraic arguments. The arithmetic of these sums lies beyond current methods.
 

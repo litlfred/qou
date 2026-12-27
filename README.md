@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1483 | 1466 | **1466 sorry-free (98.9%)** |
-| | Conjectures (open) | 344 | 301 | **225 class-axiomatised (65.4%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1489 | 1472 | **1472 sorry-free (98.9%)** |
+| | Conjectures (open) | 344 | 301 | **226 class-axiomatised (65.7%)** |
 | | Definitions | 359 | 352 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -356,6 +356,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BrionVertexCones` | `BrionVertexCones.lean` |
 | `MathlibExt.CanonicalAnticommutation` | `CanonicalAnticommutation.lean` |
 | `MathlibExt.CarrierCrossingQuantisation` | `CarrierCrossingQuantisation.lean` |
+| `MathlibExt.CartanCriterion` | `CartanCriterion.lean` |
 | `MathlibExt.CategoricalPolyJets` | `CategoricalPolyJets.lean` |
 | `MathlibExt.CauchyBinet` | `CauchyBinet.lean` |
 | `MathlibExt.CausalSite` | `CausalSite.lean` |
