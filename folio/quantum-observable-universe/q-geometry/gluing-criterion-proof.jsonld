@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gluing-criterion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gluing-criterion",
+  "kind": "proof",
+  "title": "Proof: counting the angles, developing the tetrahedra, and closing the cusps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion"
+  ],
+  "text": "gluing-criterion-proof.md",
+  "provenance": "authored"
+}
