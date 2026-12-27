@@ -305,7 +305,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/a526fdaa2ef2b597101c102ab5cf32b194eddeed}{\texttt{a526fdaa2}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -328,7 +328,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/a526fdaa2ef2b597101c102ab5cf32b194eddeed}{\texttt{a526fdaa2}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
 \end{center}
 
 \vspace{0.8em}
@@ -507,7 +507,7 @@ so that, for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$, and 
 \pi_<(x^I, x^J) = \sum_{i>j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j].
 \]
 
-We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac{12}{\{}x^I, x^J\} =\allowbreak{} \frac{12}{\sum}_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[prop:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
+We will refer to $\pi_<$ as the skewed version of $\frac12\{\ ,\ \}$ with respect to the ordered basis $x$. For comparison, $\frac12\{x^I, x^J\} =\allowbreak{} \frac12\sum_{i,j} I_i J_j\, x^{I-\epsilon_i}\cdot x^{J-\epsilon_j}\cdot [x_i, x_j]$. In the zero characteristic setting, one can check directly (Ch. 2) that $\pi_<$ and $\frac12\{\ ,\ \}$ are co-homologous in the sense of Hochschild cohomology (\hyperref[prop:cohomologous]{Proposition 2.2.5}), and thus may be thought of as equivalent. Here $\pi_<$ and $\frac12\{\ ,\ \}$ measure the non-commutativity of the generators $\mathfrak{g}$ of $U\mathfrak{g}$. In the positive characteristic setting, there will be an analogous measurement $\pi_<$ of the non-commutativity.
 
 \begin{quote}
 \textbf{Erratum E1.4.} Typographical: the thesis writes the tensor algebra as "$TG$" in the symmetrization map; it is $T\mathfrak{g}$.
@@ -694,7 +694,7 @@ We leave it to the reader to check, whenever $2$ is invertible, the difference o
 \]
 
 \begin{quote}
-\textbf{Erratum E2.8.} Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac{12}{[}x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac{12}{\sum}_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac{12}{\{}\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
+\textbf{Erratum E2.8.} Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac12[x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac12\sum_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac12\{\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
 \end{quote}
 
 \textbf{Proof (this edition, erratum E2.8).} Only two facts are used: $2$ is invertible in $k$, and the bracket is alternating, $[x_\alpha,x_\alpha]=0$ and $[x_\beta,x_\alpha]=\allowbreak{}-[x_\alpha,x_\beta]$. Write $\partial_\alpha$ for $\partial/\partial x_\alpha$ on $S\mathfrak{g}=k[x_1,\dots,x_n]$, and regard each $[x_\alpha,x_\beta]\in\mathfrak{g}$ as a linear element of $S\mathfrak{g}$. In this notation $\pi_<\allowbreak{}(a,b)=\allowbreak{}\sum_{\beta<\alpha}\partial_\alpha a\,\partial_\beta b\,[x_\alpha,x_\beta]$ and $\{a,b\}=\allowbreak{}\sum_{\alpha,\beta}\partial_\alpha a\,\partial_\beta b\,[x_\alpha,x_\beta]$.
@@ -705,19 +705,19 @@ We leave it to the reader to check, whenever $2$ is invertible, the difference o
 d_{\alpha\beta}:=\begin{cases}\tfrac12[x_\alpha,x_\beta] & \beta<\alpha,\\ \tfrac12[x_\beta,x_\alpha] & \alpha<\beta,\\ 0 & \alpha=\beta.\end{cases}
 \]
 
-Then $d_{\alpha\beta}=d_{\beta\alpha}$. Compare the $(\alpha,\beta)$ terms of $\pi_<-\frac12\{\ ,\ \}$. For $\beta<\alpha$ the coefficient of $\partial_\alpha a\,\partial_\beta b$ is $[x_\alpha,x_\beta]-\allowbreak{}\frac{12}{[}x_\alpha,x_\beta]=\allowbreak{}d_{\alpha\beta}$. For $\alpha<\beta$ it is $-\frac{12}{[}x_\alpha,x_\beta]=\allowbreak{}\frac{12}{[}x_\beta,x_\alpha]=\allowbreak{}d_{\alpha\beta}$. For $\alpha=\beta$ it is $-\frac12[x_\alpha,x_\alpha]=0$. So
+Then $d_{\alpha\beta}=d_{\beta\alpha}$. Compare the $(\alpha,\beta)$ terms of $\pi_<-\frac12\{\ ,\ \}$. For $\beta<\alpha$ the coefficient of $\partial_\alpha a\,\partial_\beta b$ is $[x_\alpha,x_\beta]-\allowbreak{}\frac12[x_\alpha,x_\beta]=\allowbreak{}d_{\alpha\beta}$. For $\alpha<\beta$ it is $-\frac12[x_\alpha,x_\beta]=\allowbreak{}\frac12[x_\beta,x_\alpha]=\allowbreak{}d_{\alpha\beta}$. For $\alpha=\beta$ it is $-\frac12[x_\alpha,x_\alpha]=0$. So
 
 \[
 D(a,b):=\pi_<(a,b)-\tfrac12\{a,b\}=\sum_{\alpha,\beta}d_{\alpha\beta}\,\partial_\alpha a\,\partial_\beta b .
 \]
 
-\emph{Step 2: the cochain.} Define the $k$-linear map $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$, $\varphi(a):=\allowbreak{}\frac{12}{\sum}_{\alpha,\beta}d_{\alpha\beta}\,\partial_\alpha\partial_\beta a$. By the Leibniz rule applied twice,
+\emph{Step 2: the cochain.} Define the $k$-linear map $\varphi\colon S\mathfrak{g}\to\allowbreak{} S\mathfrak{g}$, $\varphi(a):=\allowbreak{}\frac12\sum_{\alpha,\beta}d_{\alpha\beta}\,\partial_\alpha\partial_\beta a$. By the Leibniz rule applied twice,
 
 \[
 \partial_\alpha\partial_\beta(ab)=a\,\partial_\alpha\partial_\beta b+\partial_\alpha a\,\partial_\beta b+\partial_\beta a\,\partial_\alpha b+b\,\partial_\alpha\partial_\beta a .
 \]
 
-Multiply by $\frac12 d_{\alpha\beta}$ and sum. The two middle terms give $\frac{12}{\sum} d_{\alpha\beta}(\partial_\alpha a\,\partial_\beta b+\allowbreak{}\partial_\beta a\,\partial_\alpha b)$, and after exchanging the names $\alpha,\beta$ in the second sum and using $d_{\beta\alpha}=d_{\alpha\beta}$ this is $\sum d_{\alpha\beta}\,\partial_\alpha a\,\partial_\beta b=\allowbreak{}D(a,b)$. Hence
+Multiply by $\frac12 d_{\alpha\beta}$ and sum. The two middle terms give $\frac12\sum d_{\alpha\beta}(\partial_\alpha a\,\partial_\beta b+\allowbreak{}\partial_\beta a\,\partial_\alpha b)$, and after exchanging the names $\alpha,\beta$ in the second sum and using $d_{\beta\alpha}=d_{\alpha\beta}$ this is $\sum d_{\alpha\beta}\,\partial_\alpha a\,\partial_\beta b=\allowbreak{}D(a,b)$. Hence
 
 \[
 \varphi(ab)=a\,\varphi(b)+\varphi(a)\,b+D(a,b).
@@ -1431,7 +1431,7 @@ for all $\mu,\nu\in U$ and $f, g\in R$. The other lines are the same computation
 
 \textbf{4.2.9.1} Let $G$ be a formal group over $k$ and $x = \{x_1,\dots,x_n\}$ a coordinate system for $G$. Then the basis $\{\delta_I\}$ of $\mathrm{Dist}(G)$ appearing in \hyperref[rem:additive-basis-of-dist]{Remark 4.2.8} is called the \emph{additive basis} (or privileged basis) of $\mathrm{Dist}(G)$ with respect to $x$.
 
-\textbf{4.2.9.2} Let $G$ be a formal group over $k$ and let $\{\delta_I\}$ be some choice of an additive basis for $\mathrm{Dist}(G)$ with respect to $x = \{x_1,\dots,x_n\}$. We define the \emph{total degree} of $\delta_I$ to be $\vert \delta_I\vert :=\allowbreak{} \sum_{1\le i\le n} I_i$.
+\textbf{4.2.9.2} Let $G$ be a formal group over $k$ and let $\{\delta_I\}$ be some choice of an additive basis for $\mathrm{Dist}(G)$ with respect to $x = \{x_1,\dots,x_n\}$. We define the \emph{total degree} of $\delta_I$ to be $\vert \delta_I\vert  :=\allowbreak{} \sum_{1\le i\le n} I_i$.
 \end{definition}
 
 \phantomsection\label{rem:filtration-by-degree}%
@@ -1521,7 +1521,7 @@ $\delta^I_<\allowbreak{} = I!_p\,\delta_{x^I} +\allowbreak{} (\text{terms of tot
 
 \begin{enumerate}
   \item $\mathrm{Dist}(G)$ is isomorphic as a $k$-algebra to the quotient algebra $TX/I$ where
-$I =\allowbreak{} \bigl(\eta^p -\allowbreak{} R_<\allowbreak{}(\eta),\ \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \pi_<\allowbreak{}(\eta,\zeta) \bigm\vert \eta >\allowbreak{} \zeta\in X\bigr)$.
+$I =\allowbreak{} \bigl(\eta^p -\allowbreak{} R_<\allowbreak{}(\eta),\ \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \pi_<\allowbreak{}(\eta,\zeta) \bigm\vert  \eta >\allowbreak{} \zeta\in X\bigr)$.
   \item If $F_\eta := \eta^p - R_<(\eta)$ and $G_{\eta,\zeta} :=\allowbreak{} \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \pi_<\allowbreak{}(\eta,\zeta)$ and if we assign $\deg(\delta_{x_i^{p^r}}) := p^r$ and use the graded lexicographic ordering on $TX$ as in \hyperref[rem:free-algebras]{Remark 3.1.4} which arises from the ordering $\delta_{x_i^{p^r}} <\allowbreak{} \delta_{x_i^{p^s}}$ if $r < s$ and $\delta_{x_i^{p^r}} <\allowbreak{} \delta_{x_j^{p^s}}$ if $i < j$, then we have a monomial ordering on $TX$ such that the set of $F_\eta$ and $G_{\eta,\zeta}$ for $\eta > \zeta$ forms a Gröbner–Shirshov basis for the ideal $I$.
 \end{enumerate}
 \end{proposition}
@@ -2172,9 +2172,9 @@ E2.6 \emph{(settled)}. \hyperref[def:weak-deformation-data]{Definition 2.1.5 (Fi
 
 E2.7. \hyperref[rem:kks-natural]{Remark 2.2.1 (Why a Poisson bracket)}: In 2.2.1.2 the third line is printed with $\star_1(a, a\cdot b)$; it is $\star_1(c, a\cdot b)$, the third term of $\delta_\cdot\star_1(c,a,b)$. With that correction the sum of the three lines is the displayed last line: using skew-symmetry and commutativity, the terms $\star_1(a,b\cdot c) -\allowbreak{} \star_1(a,c\cdot b)$, $\star_1(a\cdot c,b) -\allowbreak{} \star_1(c\cdot a,b)$ and $c\cdot\star_1(a,b) -\allowbreak{} \star_1(a,b)\cdot c$ cancel, $\star_1(a,c)\cdot b -\allowbreak{} \star_1(c,a)\cdot b =\allowbreak{} 2\star_1(a,c)\cdot b$, and $\star_1(c,a\cdot b) =\allowbreak{} -\star_1(a\cdot b,c)$. (Checked by the editor.) The opening sentence lacks "a" before "commutative $k$-algebra".
 
-E2.8. \hyperref[prf:skewed-cohomologous]{Proof of Lemma 2.2.4}: Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac{12}{[}x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac{12}{\sum}_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac{12}{\{}\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
+E2.8. \hyperref[prf:skewed-cohomologous]{Proof of Lemma 2.2.4}: Gap: the check is left to the reader. The editor's check: $D := \pi_< - \frac12\{\ ,\ \}$ is a bi-derivation with $D(x_i, x_j) =\allowbreak{} -\frac12[x_{\min(i,j)}, x_{\max(i,j)}]$ for $i\ne j$ and $D(x_i,x_i) = 0$, so $D$ is symmetric, $D(a,b) =\allowbreak{} \sum_{i,j} d_{ij}\,\partial_i a\,\partial_j b$ with $d_{ij} = D(x_i,x_j)$. For $\varphi =\allowbreak{} \frac12\sum_{i,j} d_{ij}\partial_i\partial_j$ one has $\varphi(ab) =\allowbreak{} a\varphi(b) +\allowbreak{} \varphi(a)b +\allowbreak{} D(a,b)$, hence $\delta_\cdot\varphi =\allowbreak{} -D =\allowbreak{} \frac12\{\ ,\ \} -\allowbreak{} \pi_<\allowbreak{}$ with the sign convention of \hyperref[rem:hochschild]{Remark 2.1.3}, and $\varphi$ is exactly the map displayed above. So the claim holds, with "the difference" read as $\frac12\{\ ,\ \} - \pi_<$. Also, $\varphi$ is a map $S\mathfrak{g} \to S\mathfrak{g}$ (the thesis writes $A \to A$), and "$\mathbb{Q}$-algebra" in the statement can be weakened to "$2$ invertible", as the proof says.
 
-E2.9. \hyperref[prop:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac{12}{\{}\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
+E2.9. \hyperref[prop:cohomologous]{Proposition 2.2.5}: Gap: no proof is given. The standard argument: by \hyperref[lem:skewed-cohomologous]{Lemma 2.2.4}, $\pi_<\allowbreak{} = \frac12\{\ ,\ \} -\allowbreak{} \delta_\cdot\varphi$, so $f = \mathrm{id} + \lambda\varphi$ is an equivalence between the infinitesimal deformations $\cdot + \lambda\pi_<$ and $\cdot + \lambda\frac12\{\ ,\ \}$ (2.1.3.4), and transporting a deformation $\star_\lambda$ along $f$, $a\,\hat\star_\lambda\, b :=\allowbreak{} f(f^{-1}(a)\star_\lambda f^{-1}(b))$, turns an integration of either into an integration of the other. Here $f$ is invertible over $k[[\lambda]]$ because $f_0 = \mathrm{id}$.
 
 \textbf{Gröbner–Shirshov Bases}
 
@@ -2230,7 +2230,7 @@ E4.12 \emph{(settled)}. \hyperref[prop:cartier-duality]{Proposition 4.2.7 (Carti
 
 \textbf{Deformations and $\mathbb{G}_a^n$}
 
-E5.1. \hyperref[rem:multiplicative-basis-setup]{Remark 5.1.1 (Products in the additive basis)}: In 5.1.1.3 the coefficient of $\delta_{x_i^{p^{r+1}}}$ is printed $p!$. Iterating (5.1.1.1.2) gives $\prod_{j=1}^{p-1}\binom{(j+1)p^r}{p^r} =\allowbreak{} \frac{(p^{r+1})!}{((p^{r})!)^{p}}$, which is $p!$ only for $r = 0$. The conclusion is unaffected: the factor $j = p-1$ is $\binom{p^{r+1}}{p^r}\equiv\allowbreak{}\binom{p}{1}\equiv\allowbreak{} 0 \pmod p$ by Lucas' theorem, so the coefficient vanishes in $k$ for every $r$. (Checked by the editor.)
+E5.1. \hyperref[rem:multiplicative-basis-setup]{Remark 5.1.1 (Products in the additive basis)}: In 5.1.1.3 the coefficient of $\delta_{x_i^{p^{r+1}}}$ is printed $p!$. Iterating (5.1.1.1.2) gives $\prod_{j=1}^{p-1}\binom{(j+1)p^r}{p^r} =\allowbreak{} \frac{(p^{r+1})!}{((p^r)!)^p}$, which is $p!$ only for $r = 0$. The conclusion is unaffected: the factor $j = p-1$ is $\binom{p^{r+1}}{p^r}\equiv\allowbreak{}\binom{p}{1}\equiv\allowbreak{} 0 \pmod p$ by Lucas' theorem, so the coefficient vanishes in $k$ for every $r$. (Checked by the editor.)
 
 E5.2. \hyperref[rem:multiplicative-basis-setup]{Remark 5.1.1 (Products in the additive basis)}: The product formula is cited as "(Eqn. 5.1.1.1.2)" but carries no number in the thesis; it is numbered here. "(Rmk. 4.2.9)" is \hyperref[def:additive-basis]{Definition 4.2.9}; "(Rmk. 2)" is \hyperref[rem:coordinates-and-laws]{Remark 4.1.8}, 4.1.8.2; "(Def. 1)" is \hyperref[def:formal-group-law]{Definition 4.1.1}, condition (a). Typographical: "if follows". In 5.1.1.2 the dilation is of the coordinates of $k[[G]]$, not "for $\mathrm{Dist}(G)$".
 

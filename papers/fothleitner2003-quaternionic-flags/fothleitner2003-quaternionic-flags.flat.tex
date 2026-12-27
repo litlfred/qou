@@ -305,7 +305,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/a526fdaa2ef2b597101c102ab5cf32b194eddeed}{\texttt{a526fdaa2}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/a526fdaa2ef2b597101c102ab5cf32b194eddeed}{\texttt{a526fdaa2}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
 \end{center}
 
 \vspace{0.8em}
@@ -805,7 +805,7 @@ where $\rho=\vert v\vert =\sqrt{v\bar v}$. In fact, the identification of $S^4$ 
 To compute $\aleph$ at $x$, we identify $\mathrm{T}_x\mathrm{Sp}(2)$ with $\mathrm{T}_e\mathrm{Sp}(2)$ by right translations so that we have $\Lambda^R=\Lambda$ and $\Lambda^L$ is simply conjugation of $\Lambda$ by $k_x$. We have thus expressed $\aleph=\allowbreak{}f(v)\,\partial_{v_1}\wedge\partial_{v_2}\wedge\partial_{v_3}\wedge\partial_{v_4}$ in terms of the coordinates $v=v_1+v_2 i+v_3 j+v_4 k$.
 
 \phantomsection\label{hp1-radial-factor}
-We would like more natural coordinates for $\mathbb{H}$, namely if $v=\allowbreak{}\rho\cdot\exp(\theta_1 i)\exp(\theta_2 j)\exp(\theta_3 k)\in\mathbb{H}$, then we have $\aleph =\allowbreak{} \frac{g(\rho)}{\rho^{3}}\,\partial_\rho\wedge\Theta$, for $\Theta=\allowbreak{}\partial_{\theta_1}\wedge\partial_{\theta_2}\wedge\partial_{\theta_3}$, the $\mathrm{Sp}(1)$-invariant $3$-vector field on $\mathrm{Sp}(1)\simeq S^3$. To find $g(\rho)$, we divide $\aleph$ by its value at $v=0$, the South pole. After a computer assisted computation we see that $g(\rho)=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$. Thus we have proved that:
+We would like more natural coordinates for $\mathbb{H}$, namely if $v=\allowbreak{}\rho\cdot\exp(\theta_1 i)\exp(\theta_2 j)\exp(\theta_3 k)\in\mathbb{H}$, then we have $\aleph =\allowbreak{} \frac{g(\rho)}{\rho^3}\,\partial_\rho\wedge\Theta$, for $\Theta=\allowbreak{}\partial_{\theta_1}\wedge\partial_{\theta_2}\wedge\partial_{\theta_3}$, the $\mathrm{Sp}(1)$-invariant $3$-vector field on $\mathrm{Sp}(1)\simeq S^3$. To find $g(\rho)$, we divide $\aleph$ by its value at $v=0$, the South pole. After a computer assisted computation we see that $g(\rho)=\allowbreak{}\frac{1+3\rho^4}{(1+\rho^2)^3}$. Thus we have proved that:
 
 \textbf{Proposition 4.2.} \emph{The invariant quatrisson structure on $S^4\simeq\mathbb{HP}^1$ is given by}
 
@@ -819,13 +819,13 @@ We would like more natural coordinates for $\mathbb{H}$, namely if $v=\allowbrea
 \aleph = \frac{(1+\rho^2)(1+3\rho^4)}{\rho^3}\,\partial_\rho\wedge\Theta .
 \]
 
-\emph{In particular we have that} $\aleph =\allowbreak{} \frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}\,\chi$.
+\emph{In particular we have that} $\aleph =\allowbreak{} \frac{1+3\rho^4}{(1+\rho^2)^3}\,\chi$.
 
 \begin{quote}
-\textbf{Erratum E4.2 (settled by the author 2026-12-04: Proposition 4.2 is right).} The two displays of Proposition 4.2 agree with each other (Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}aleph\_\allowbreak{}eq\_\allowbreak{}ratio\_\allowbreak{}mul\_\allowbreak{}chi}), but the sentence before it does not: with $\aleph=\allowbreak{}\frac{g(\rho)}{\rho^{3}}\partial_\rho\wedge\Theta$, Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$, and the printed $g(\rho)=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$ is the ratio $\aleph/\chi$. The two differ at every $\rho\ne 0$ (Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}printed\_\allowbreak{}g\_\allowbreak{}ne}). The value of $\aleph/\chi$ itself is proved below.
+\textbf{Erratum E4.2 (settled by the author 2026-12-04: Proposition 4.2 is right).} The two displays of Proposition 4.2 agree with each other (Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}aleph\_\allowbreak{}eq\_\allowbreak{}ratio\_\allowbreak{}mul\_\allowbreak{}chi}), but the sentence before it does not: with $\aleph=\allowbreak{}\frac{g(\rho)}{\rho^3}\partial_\rho\wedge\Theta$, Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$, and the printed $g(\rho)=\allowbreak{}\frac{1+3\rho^4}{(1+\rho^2)^3}$ is the ratio $\aleph/\chi$. The two differ at every $\rho\ne 0$ (Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}printed\_\allowbreak{}g\_\allowbreak{}ne}). The value of $\aleph/\chi$ itself is proved below.
 \end{quote}
 
-\textbf{Corrected sentence (this edition, erratum E4.2).} After a computer assisted computation we see that $g(\rho)=(1+\rho^2)(1+3\rho^4)$, so that $\aleph/\chi =\allowbreak{} \frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$.
+\textbf{Corrected sentence (this edition, erratum E4.2).} After a computer assisted computation we see that $g(\rho)=(1+\rho^2)(1+3\rho^4)$, so that $\aleph/\chi =\allowbreak{} \frac{1+3\rho^4}{(1+\rho^2)^3}$.
 
 \textbf{Proof of the factor (this edition).} Put $r=(1+\rho^2)^{-1/2}$. Translate the tangent space at $\Sigma k_x$ from the right to $\mathfrak{sp}_2/\mathfrak{s}\simeq\allowbreak{}\mathbb{H}$, where a matrix is read off by its entry $u$ at $(1,2)$. There the invariant field $\chi$ is a constant multiple of the volume element $\omega$ of $\mathbb{H}$, and $\aleph$ is the image of $\mathrm{Ad}_{k_x}\Lambda-\Lambda$, a multiple of $\omega$ that depends on $v$. Multiplying out $k_xXk_x^*$ for the matrix $X\in\mathfrak{sp}_2$ with entry $u$ at $(1,2)$, entry $-\bar u$ at $(2,1)$ and zero diagonal gives, modulo the diagonal,
 
@@ -833,13 +833,13 @@ We would like more natural coordinates for $\mathbb{H}$, namely if $v=\allowbrea
 \mathrm{Ad}_{k_x}\colon u\mapsto-r^2(\bar vu\bar v+\bar u).
 \]
 
-Write $v=\rho w$ with $\vert w\vert =1$, and $u=wy$. Then $\bar vu\bar v+\allowbreak{}\bar u=\allowbreak{}(\rho^2y+\allowbreak{}\bar y)\bar w$. Multiplication by a unit quaternion on either side has determinant $1$. The map $y\mapsto\rho^2y+\bar y$ multiplies $1$ by $\rho^2+1$ and each of $i,j,k$ by $\rho^2-1$. So $\mathrm{Ad}_{k_x}$ has determinant $r^8(\rho^2+\allowbreak{}1)(\rho^2-\allowbreak{}1)^3=\allowbreak{}\frac{(\rho^{2}-1)^{3}}{(\rho^{2}+1)^{3}}$ on $\mathbb{H}$, and the coefficient of $\omega$ in $\aleph$ is
+Write $v=\rho w$ with $\vert w\vert =1$, and $u=wy$. Then $\bar vu\bar v+\allowbreak{}\bar u=\allowbreak{}(\rho^2y+\allowbreak{}\bar y)\bar w$. Multiplication by a unit quaternion on either side has determinant $1$. The map $y\mapsto\rho^2y+\bar y$ multiplies $1$ by $\rho^2+1$ and each of $i,j,k$ by $\rho^2-1$. So $\mathrm{Ad}_{k_x}$ has determinant $r^8(\rho^2+\allowbreak{}1)(\rho^2-\allowbreak{}1)^3=\allowbreak{}\frac{(\rho^2-1)^3}{(\rho^2+1)^3}$ on $\mathbb{H}$, and the coefficient of $\omega$ in $\aleph$ is
 
 \[
 \frac{(\rho^2-1)^3-(\rho^2+1)^3}{(1+\rho^2)^3}=-2\,\frac{1+3\rho^4}{(1+\rho^2)^3}.
 \]
 
-At the South pole $v=0$ it is $-2$. Dividing by this value gives $\aleph/\chi=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$, as in Proposition 4.2. $\square$
+At the South pole $v=0$ it is $-2$. Dividing by this value gives $\aleph/\chi=\allowbreak{}\frac{1+3\rho^4}{(1+\rho^2)^3}$, as in Proposition 4.2. $\square$
 
 Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2} proves this for every $v\in\mathbb{H}$, and over any commutative ring $K$ in place of $\mathbb{R}$, for $v$ in the quaternions over $K$ with $r\in K$ such that $r^2(1+\vert v\vert ^2)=1$; and \texttt{aleph\allowbreak{}R\_\allowbreak{}kv} gives the coefficient. The formula for $\chi$ in the coordinates $\rho,\theta_1,\theta_2,\theta_3$ is not in Lean.
 
@@ -1100,7 +1100,7 @@ F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\m
 \emph{Step 1: reduction to rotations.} The cell of $s_a$ is $\Sigma\{R^{a}_\theta:0<\allowbreak{}\theta\le\allowbreak{}\pi/2\}\Sigma$, where $R^a_\theta$ is the real rotation in rows $a,a+1$. This follows from the decomposition $\mathrm{Sp}(2)=\allowbreak{}\Sigma_2\{R_\theta\}\Sigma_2$. By the Iwasawa decomposition, the cell of $s_as_b$ is the product of the two cells. In $\Sigma R^1_\theta\Sigma R^2_\phi\Sigma$ the middle factor moves to the outside, because $\mathrm{diag}(a,b,c)=\allowbreak{}\mathrm{diag}(a,a,c)\,\mathrm{diag}(1,1,v^{-1})\,\mathrm{diag}(1,v,v)$ with $v=a^{-1}b$. The rank of $\kappa$ is invariant under $\Sigma$ on both sides.
 
 \emph{Step 2: the rank at a real point.} For $O\in\mathrm{SO}(3)$ split $\mathfrak{sp}_3=\allowbreak{}\mathfrak{so}_3\oplus\allowbreak{}\mathrm{Sym}^2\mathbb{R}^3\otimes\mathrm{Im}\,\mathbb{H}$. The identity part of $\mathrm{Sym}^2$ drops out; put $V=\mathrm{Sym}^2_0\mathbb{R}^3$. The volume element of $S\otimes\mathrm{Im}\,\mathbb{H}$ is the cube $S^3\in\mathrm{Sym}^3V\otimes\bigwedge^3\mathrm{Im}\,\mathbb{H}$ (Cauchy decomposition). The image of $\kappa(O)$ is invariant under $\mathrm{Sp}(1)$ acting on $\mathrm{Im}\,\mathbb{H}$, so it has the form (its $\mathfrak{so}_3$ part) $\oplus\,U\otimes\mathrm{Im}\,\mathbb{H}$. Hence
-$\operatorname{rank}\kappa(O)=\allowbreak{}\dim\operatorname{span}\{F_1,F_2,F_3\}+\allowbreak{}3\dim U,\qquad F_k=\allowbreak{}\sum_r[OE_rO^{\mathsf{T}}]_k\,(OS_rO^{\mathsf{T}})^3-\allowbreak{}S_k^3,$
+$\operatorname{rank}\kappa(O)=\allowbreak{}\dim\operatorname{span}\{F_1,F_2,F_3\}+\allowbreak{}3\dim U,\qquad F_k=\allowbreak{}\sum_r[OE_rO^{\mathsf T}]_k\,(OS_rO^{\mathsf T})^3-\allowbreak{}S_k^3,$
 where $E_r,S_r$ are the antisymmetric and symmetric unit matrices of the pair $r$, and $U$ is the space of essential variables of the cubics $F_k$.
 
 \emph{Step 3: exact ranks.} Put $t=\tan\theta/2$ and $u=\tan\phi/2$ in $(0,1]$; all entries are then rational.
@@ -1407,7 +1407,7 @@ E3.1 \emph{(settled)}. \hyperref[rem:rank-divisible-by-four-withdrawn]{Lemma 3.6
 
 E4.1. \hyperref[sp2-commutator-table]{The commutator relations of $\mathfrak{sp}_2$}: $[S_x,E]=-2H_x$ (printed $2H_x$) and $[S_x,H_x]=2E$ (printed $-2E$). Proposition 4.1 is unaffected.
 
-E4.2 \emph{(settled)}. \hyperref[hp1-radial-factor]{The radial factor}: the sentence before Proposition 4.2 gives $g(\rho)=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. \textbf{Settled 2026-12-04 by the author:} Proposition 4.2 is right; the sentence before it is corrected. The ratio $\aleph/\chi$ in Proposition 4.2 is proved in this edition (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2}); the paper found it by a computer calculation.
+E4.2 \emph{(settled)}. \hyperref[hp1-radial-factor]{The radial factor}: the sentence before Proposition 4.2 gives $g(\rho)=\allowbreak{}\frac{1+3\rho^4}{(1+\rho^2)^3}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. \textbf{Settled 2026-12-04 by the author:} Proposition 4.2 is right; the sentence before it is corrected. The ratio $\aleph/\chi$ in Proposition 4.2 is proved in this edition (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2}); the paper found it by a computer calculation.
 
 E4.3 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-hp1]{Proposition 4.1}: the proof takes $[\kappa,\kappa]=0$ from $\bigwedge^7\chi(\mathrm{Sp}(2))=0$, but $\dim\mathrm{Sp}(2)=10$. The proposition holds: every term of $[\Lambda,\Lambda]$ has six factors taken from four vectors. A proof is supplied. Lean proves the statement translated to the identity: $\mathrm{Ad}_g[\Lambda,\Lambda]-\allowbreak{}[\Lambda,\Lambda]=\allowbreak{}0$, and the invariance of $\kappa$ under $\Sigma$ on both sides (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1}). \textbf{Settled 2026-12-22 by the author.}
 
