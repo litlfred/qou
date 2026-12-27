@@ -1225,7 +1225,13 @@ So the premise for 3/8 needs isospin to cross with colour **if both kinds of pai
 
 **A second route agrees on spin.** `computations/probes/independent_spin/RESULT.md` finds a two-state label on each strand beside isospin, the other leg of the frame coaction. It shows that the label must cross with the inverse of isospin's crossing. This supports Fermi's rule of §5.17 from another side. That the label is ordinary spin is not adopted (owner, 2026-12-27).
 
-**Status.** *If* one crossing acts on all five labels, isospin crosses with colour and spin against it. If colour and isospin strands may not trade labels, the direction is not derived. The other points above are conditions too. No route found picks spin. The ruling to leave the choice open stands until the owner changes it, and both cases are carried.
+**Does a block of the paper define one crossing on all five labels, trade term included? No.**
+
+- `hecke-sign-channel-is-fermi` states the standard crossing for any number of labels and applies its sign channel to the pairs of the five. It is a statement about states of two strands, and it says itself that the choice of channel is an input. It does not set up the five-label crossing as the crossing of matter.
+- The named choice N34 goes the other way. Its joint volume form removes all twelve modes that turn a colour strand into an isospin strand.
+- N34 also names the open question directly: with one common scale for V and W, one bit s = ±1 is left, the direction of the weak crossing relative to colour. `LagrangianBraidingUniqueness` (Lean, `chirality_bit_dichotomy`) shows that the equations are consistent for both signs. N34 ties s = +1, the same direction, to sin²θ = 3/8 (its a = 3/4), and it is a reading and not a derivation.
+
+**Status.** That isospin crosses with colour is **not derived**. It is an assumption, the same one that the mixing angle already makes (s = +1 in N34). The five-label computation above shows what would derive it, a crossing that lets colour and isospin strands trade labels, and the paper excludes that trade. No route found picks spin. The ruling to leave the choice open stands until the owner changes it, and both cases are carried.
 
 **Consequence.** If isospin crosses with colour, neither the strand-order sum nor the exchange of quarks in §5.17 can be what binds the deuteron and not two neutrons, since both favour two neutrons. The ruled bond e = q - σ is not affected: it acts on isospin alone, and its preference for isospin 0 does not use this choice.
 
