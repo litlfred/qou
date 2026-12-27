@@ -147,7 +147,7 @@ theorem Lp_eq (q c a b : R) (hq : q ≠ 0) :
         0, 0, q⁻¹ * (1 + a * a * c) * (1 + a * b * c);
         (1 + a * b * c) ^ 2, 0, (q - q⁻¹) * q⁻¹ * (1 + a * a * c) * (1 + a * b * c)] := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Lp, A₁, A₂Inv, dP12, dP23, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [Lp, A₁, A₂Inv, dP12, dP23, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem Ln_eq (q c a b : R) (hq : q ≠ 0) :
     Ln q c a b =
@@ -156,7 +156,7 @@ theorem Ln_eq (q c a b : R) (hq : q ≠ 0) :
           (q - q⁻¹) * (1 + a * b * c) ^ 2;
         0, q * (1 + b * b * c) * (1 + a * b * c), 0] := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Ln, B₁, B₂Inv, dN12, dN23, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [Ln, B₁, B₂Inv, dN12, dN23, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 /-- `trace (L³) = Σ L_ij L_jk L_ki` for a `3 × 3` matrix. -/
 theorem trace_pow_three (L : Matrix (Fin 3) (Fin 3) R) :
@@ -194,8 +194,56 @@ theorem trace_dressed_split (q c a b : R) (hq : q ≠ 0) :
   rw [Mn, Mp, trace_pow_three, trace_pow_three, Ln_eq q c a b hq, Lp_eq q c a b hq]
   simp only [Fin.sum_univ_three, G, Gc0, Gc1, Gc2]
   simp [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
-  field_simp
-  ring
+  rw [eq_div_iff (pow_ne_zero 6 hq)]
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (-(a*b*c + 1)^3*(3*q^10*a^6*c^3
+      + 9*q^10*a^4*c^2 - 6*q^10*a^3*b^3*c^3 - 18*q^10*a^2*b^2*c^2
+      + 9*q^10*a^2*c - 18*q^10*a*b*c - 3*q^10 - 3*q^9*a^6*c^3*q⁻¹ - 9*q^9*a^4*c^2*q⁻¹
+      + 15*q^9*a^3*b^3*c^3*q⁻¹ + 45*q^9*a^2*b^2*c^2*q⁻¹ - 9*q^9*a^2*c*q⁻¹ + 45*q^9*a*b*c*q⁻¹
+      + 12*q^9*q⁻¹ + 2*q^8*a^6*c^3*q⁻¹^2 - 3*q^8*a^6*c^3
+      + 6*q^8*a^4*c^2*q⁻¹^2 - 9*q^8*a^4*c^2 - 20*q^8*a^3*b^3*c^3*q⁻¹^2
+      + 15*q^8*a^3*b^3*c^3 - 12*q^8*a^2*b^4*c^3 - 60*q^8*a^2*b^2*c^2*q⁻¹^2 + 33*q^8*a^2*b^2*c^2
+      + 6*q^8*a^2*c*q⁻¹^2 - 9*q^8*a^2*c - 24*q^8*a*b^3*c^2 - 60*q^8*a*b*c*q⁻¹^2
+      + 21*q^8*a*b*c - 12*q^8*b^2*c - 18*q^8*q⁻¹^2 - 3*q^7*a^6*c^3*q⁻¹^3
+      + 2*q^7*a^6*c^3*q⁻¹ - 9*q^7*a^4*c^2*q⁻¹^3 + 6*q^7*a^4*c^2*q⁻¹
+      + 15*q^7*a^3*b^3*c^3*q⁻¹^3 - 20*q^7*a^3*b^3*c^3*q⁻¹ + 18*q^7*a^2*b^4*c^3*q⁻¹
+      + 45*q^7*a^2*b^2*c^2*q⁻¹^3 - 42*q^7*a^2*b^2*c^2*q⁻¹ - 9*q^7*a^2*c*q⁻¹^3 + 6*q^7*a^2*c*q⁻¹
+      + 36*q^7*a*b^3*c^2*q⁻¹ + 45*q^7*a*b*c*q⁻¹^3 - 24*q^7*a*b*c*q⁻¹ + 18*q^7*b^2*c*q⁻¹
+      + 12*q^7*q⁻¹^3 + 3*q^6*a^6*c^3*q⁻¹^4 - 3*q^6*a^6*c^3*q⁻¹^2 + 2*q^6*a^6*c^3
+      + 3*q^6*a^5*b*c^3 + 9*q^6*a^4*c^2*q⁻¹^4 - 9*q^6*a^4*c^2*q⁻¹^2
+      + 9*q^6*a^4*c^2 - 6*q^6*a^3*b^3*c^3*q⁻¹^4 + 15*q^6*a^3*b^3*c^3*q⁻¹^2 - 20*q^6*a^3*b^3*c^3
+      + 6*q^6*a^3*b*c^2 - 12*q^6*a^2*b^4*c^3*q⁻¹^2
+      + 18*q^6*a^2*b^4*c^3 - 18*q^6*a^2*b^2*c^2*q⁻¹^4
+      + 33*q^6*a^2*b^2*c^2*q⁻¹^2 - 42*q^6*a^2*b^2*c^2 + 9*q^6*a^2*c*q⁻¹^4 - 9*q^6*a^2*c*q⁻¹^2
+      + 12*q^6*a^2*c - 3*q^6*a*b^5*c^3 - 24*q^6*a*b^3*c^2*q⁻¹^2
+      + 30*q^6*a*b^3*c^2 - 18*q^6*a*b*c*q⁻¹^4
+      + 21*q^6*a*b*c*q⁻¹^2 - 24*q^6*a*b*c - 3*q^6*b^4*c^2 - 12*q^6*b^2*c*q⁻¹^2
+      + 12*q^6*b^2*c - 3*q^6*q⁻¹^4 - q^5*a^6*c^3*q⁻¹^5
+      + 3*q^5*a^6*c^3*q⁻¹^3 - 3*q^5*a^6*c^3*q⁻¹ - 3*q^5*a^4*c^2*q⁻¹^5
+      + 9*q^5*a^4*c^2*q⁻¹^3 - 9*q^5*a^4*c^2*q⁻¹ + q^5*a^3*b^3*c^3*q⁻¹^5 - 6*q^5*a^3*b^3*c^3*q⁻¹^3
+      + 15*q^5*a^3*b^3*c^3*q⁻¹ + 3*q^5*a^2*b^4*c^3*q⁻¹^3 - 12*q^5*a^2*b^4*c^3*q⁻¹
+      + 3*q^5*a^2*b^2*c^2*q⁻¹^5 - 15*q^5*a^2*b^2*c^2*q⁻¹^3
+      + 33*q^5*a^2*b^2*c^2*q⁻¹ - 3*q^5*a^2*c*q⁻¹^5 + 9*q^5*a^2*c*q⁻¹^3 - 9*q^5*a^2*c*q⁻¹
+      + 6*q^5*a*b^3*c^2*q⁻¹^3 - 24*q^5*a*b^3*c^2*q⁻¹ + 3*q^5*a*b*c*q⁻¹^5 - 12*q^5*a*b*c*q⁻¹^3
+      + 21*q^5*a*b*c*q⁻¹ + 3*q^5*b^2*c*q⁻¹^3 - 12*q^5*b^2*c*q⁻¹ - q^4*a^6*c^3*q⁻¹^4
+      + 3*q^4*a^6*c^3*q⁻¹^2 - 3*q^4*a^6*c^3 - 3*q^4*a^4*c^2*q⁻¹^4
+      + 9*q^4*a^4*c^2*q⁻¹^2 - 9*q^4*a^4*c^2 + q^4*a^3*b^3*c^3*q⁻¹^4 - 6*q^4*a^3*b^3*c^3*q⁻¹^2
+      + 15*q^4*a^3*b^3*c^3 + 3*q^4*a^2*b^4*c^3*q⁻¹^2 - 12*q^4*a^2*b^4*c^3
+      + 3*q^4*a^2*b^2*c^2*q⁻¹^4 - 15*q^4*a^2*b^2*c^2*q⁻¹^2
+      + 33*q^4*a^2*b^2*c^2 - 3*q^4*a^2*c*q⁻¹^4 + 9*q^4*a^2*c*q⁻¹^2 - 9*q^4*a^2*c
+      + 6*q^4*a*b^3*c^2*q⁻¹^2 - 24*q^4*a*b^3*c^2 + 3*q^4*a*b*c*q⁻¹^4 - 12*q^4*a*b*c*q⁻¹^2
+      + 21*q^4*a*b*c + 3*q^4*b^2*c*q⁻¹^2 - 12*q^4*b^2*c - q^3*a^6*c^3*q⁻¹^3
+      + 3*q^3*a^6*c^3*q⁻¹ - 3*q^3*a^4*c^2*q⁻¹^3 + 9*q^3*a^4*c^2*q⁻¹
+      + q^3*a^3*b^3*c^3*q⁻¹^3 - 6*q^3*a^3*b^3*c^3*q⁻¹ + 3*q^3*a^2*b^4*c^3*q⁻¹
+      + 3*q^3*a^2*b^2*c^2*q⁻¹^3 - 15*q^3*a^2*b^2*c^2*q⁻¹ - 3*q^3*a^2*c*q⁻¹^3 + 9*q^3*a^2*c*q⁻¹
+      + 6*q^3*a*b^3*c^2*q⁻¹ + 3*q^3*a*b*c*q⁻¹^3 - 12*q^3*a*b*c*q⁻¹
+      + 3*q^3*b^2*c*q⁻¹ - q^2*a^6*c^3*q⁻¹^2 + 3*q^2*a^6*c^3 - 3*q^2*a^4*c^2*q⁻¹^2 + 9*q^2*a^4*c^2
+      + q^2*a^3*b^3*c^3*q⁻¹^2 - 6*q^2*a^3*b^3*c^3 + 3*q^2*a^2*b^4*c^3
+      + 3*q^2*a^2*b^2*c^2*q⁻¹^2 - 15*q^2*a^2*b^2*c^2 - 3*q^2*a^2*c*q⁻¹^2 + 9*q^2*a^2*c
+      + 6*q^2*a*b^3*c^2 + 3*q^2*a*b*c*q⁻¹^2 - 12*q^2*a*b*c
+      + 3*q^2*b^2*c - q*a^6*c^3*q⁻¹ - 3*q*a^4*c^2*q⁻¹ + q*a^3*b^3*c^3*q⁻¹
+      + 3*q*a^2*b^2*c^2*q⁻¹ - 3*q*a^2*c*q⁻¹ + 3*q*a*b*c*q⁻¹ - a^6*c^3 - 3*a^4*c^2 + a^3*b^3*c^3
+      + 3*a^2*b^2*c^2 - 3*a^2*c + 3*a*b*c)) * e
 
 /-- Undressed (`c = 0`): the traces agree, as PR #9453 proves for every single element. -/
 theorem trace_dressed_split_zero_of_c (q a b : R) (hq : q ≠ 0) :
@@ -266,8 +314,9 @@ theorem photonFactorisationDefect_one_zero (q c a b : R) (hq : q ≠ 0) :
   rw [Lp_eq q c a b hq]
   simp [photonPair, pow_succ, Matrix.mul_apply, Matrix.sub_apply, Matrix.add_apply,
     Matrix.one_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*a*c*q⁻¹*(a^2*c + 1)*(a*c*b + 1)^3*(q^2*q⁻¹ + q - 2*q⁻¹)*(a^2*c*b + a
+      + b)) * (mul_inv_cancel₀ hq)
 
 /-- **The ruled photon factorisation forces `a·c = 0`** (away from the degenerate loci). -/
 theorem ac_eq_zero_of_photon_factorisation (q c a b : R) (hq : q ≠ 0) (hq1 : q ^ 2 - 1 ≠ 0)
@@ -304,8 +353,63 @@ theorem trace_photonPair_split (q c a b : R) (hq : q ≠ 0) :
   rw [Ln_eq q c a b hq, Lp_eq q c a b hq]
   simp [photonPair, H, trace, Matrix.mul_apply, Matrix.sub_apply, Matrix.add_apply,
     Matrix.one_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  rw [eq_div_iff (pow_ne_zero 6 hq)]
+  have e := mul_inv_cancel₀ hq
+  · linear_combination (-(a*b*c + 1)*(4*q^10*a^5*b*c^3 + 4*q^10*a^4*c^2 - 6*q^10*a^3*b^3*c^3
+      + 8*q^10*a^3*b*c^2 - 18*q^10*a^2*b^2*c^2
+      + 8*q^10*a^2*c - 14*q^10*a*b*c - 2*q^10 - 7*q^9*a^5*b*c^3*q⁻¹ - 7*q^9*a^4*c^2*q⁻¹
+      + 15*q^9*a^3*b^3*c^3*q⁻¹ - 14*q^9*a^3*b*c^2*q⁻¹ + 45*q^9*a^2*b^2*c^2*q⁻¹ - 14*q^9*a^2*c*q⁻¹
+      + 38*q^9*a*b*c*q⁻¹ + 8*q^9*q⁻¹ + 8*q^8*a^5*b*c^3*q⁻¹^2 - 7*q^8*a^5*b*c^3
+      + 8*q^8*a^4*c^2*q⁻¹^2 - 7*q^8*a^4*c^2 - 20*q^8*a^3*b^3*c^3*q⁻¹^2 + 15*q^8*a^3*b^3*c^3
+      + 16*q^8*a^3*b*c^2*q⁻¹^2 - 14*q^8*a^3*b*c^2 - 8*q^8*a^2*b^4*c^3 - 60*q^8*a^2*b^2*c^2*q⁻¹^2
+      + 37*q^8*a^2*b^2*c^2
+      + 16*q^8*a^2*c*q⁻¹^2 - 10*q^8*a^2*c - 16*q^8*a*b^3*c^2 - 52*q^8*a*b*c*q⁻¹^2
+      + 18*q^8*a*b*c - 8*q^8*b^2*c - 12*q^8*q⁻¹^2 - 7*q^7*a^5*b*c^3*q⁻¹^3
+      + 8*q^7*a^5*b*c^3*q⁻¹ - 7*q^7*a^4*c^2*q⁻¹^3 + 8*q^7*a^4*c^2*q⁻¹
+      + 15*q^7*a^3*b^3*c^3*q⁻¹^3 - 20*q^7*a^3*b^3*c^3*q⁻¹ - 14*q^7*a^3*b*c^2*q⁻¹^3
+      + 16*q^7*a^3*b*c^2*q⁻¹ + 12*q^7*a^2*b^4*c^3*q⁻¹
+      + 45*q^7*a^2*b^2*c^2*q⁻¹^3 - 48*q^7*a^2*b^2*c^2*q⁻¹ - 14*q^7*a^2*c*q⁻¹^3 + 10*q^7*a^2*c*q⁻¹
+      + 24*q^7*a*b^3*c^2*q⁻¹ + 38*q^7*a*b*c*q⁻¹^3 - 22*q^7*a*b*c*q⁻¹ + 12*q^7*b^2*c*q⁻¹
+      + 8*q^7*q⁻¹^3 + 4*q^6*a^5*b*c^3*q⁻¹^4 - 7*q^6*a^5*b*c^3*q⁻¹^2 + 8*q^6*a^5*b*c^3
+      + 4*q^6*a^4*c^2*q⁻¹^4 - 7*q^6*a^4*c^2*q⁻¹^2 + 8*q^6*a^4*c^2 - 6*q^6*a^3*b^3*c^3*q⁻¹^4
+      + 15*q^6*a^3*b^3*c^3*q⁻¹^2 - 20*q^6*a^3*b^3*c^3
+      + 8*q^6*a^3*b*c^2*q⁻¹^4 - 14*q^6*a^3*b*c^2*q⁻¹^2
+      + 16*q^6*a^3*b*c^2 - 8*q^6*a^2*b^4*c^3*q⁻¹^2
+      + 12*q^6*a^2*b^4*c^3 - 18*q^6*a^2*b^2*c^2*q⁻¹^4
+      + 37*q^6*a^2*b^2*c^2*q⁻¹^2 - 48*q^6*a^2*b^2*c^2 + 8*q^6*a^2*c*q⁻¹^4 - 10*q^6*a^2*c*q⁻¹^2
+      + 10*q^6*a^2*c - 16*q^6*a*b^3*c^2*q⁻¹^2 + 24*q^6*a*b^3*c^2 - 14*q^6*a*b*c*q⁻¹^4
+      + 18*q^6*a*b*c*q⁻¹^2 - 22*q^6*a*b*c - 8*q^6*b^2*c*q⁻¹^2
+      + 12*q^6*b^2*c - 2*q^6*q⁻¹^4 - q^5*a^5*b*c^3*q⁻¹^5
+      + 4*q^5*a^5*b*c^3*q⁻¹^3 - 7*q^5*a^5*b*c^3*q⁻¹ - q^5*a^4*c^2*q⁻¹^5
+      + 4*q^5*a^4*c^2*q⁻¹^3 - 7*q^5*a^4*c^2*q⁻¹ + q^5*a^3*b^3*c^3*q⁻¹^5 - 6*q^5*a^3*b^3*c^3*q⁻¹^3
+      + 15*q^5*a^3*b^3*c^3*q⁻¹ - 2*q^5*a^3*b*c^2*q⁻¹^5
+      + 8*q^5*a^3*b*c^2*q⁻¹^3 - 14*q^5*a^3*b*c^2*q⁻¹
+      + 2*q^5*a^2*b^4*c^3*q⁻¹^3 - 8*q^5*a^2*b^4*c^3*q⁻¹
+      + 3*q^5*a^2*b^2*c^2*q⁻¹^5 - 16*q^5*a^2*b^2*c^2*q⁻¹^3
+      + 37*q^5*a^2*b^2*c^2*q⁻¹ - 2*q^5*a^2*c*q⁻¹^5 + 7*q^5*a^2*c*q⁻¹^3 - 10*q^5*a^2*c*q⁻¹
+      + 4*q^5*a*b^3*c^2*q⁻¹^3 - 16*q^5*a*b^3*c^2*q⁻¹ + 2*q^5*a*b*c*q⁻¹^5 - 9*q^5*a*b*c*q⁻¹^3
+      + 18*q^5*a*b*c*q⁻¹ + 2*q^5*b^2*c*q⁻¹^3 - 8*q^5*b^2*c*q⁻¹ - q^4*a^5*b*c^3*q⁻¹^4
+      + 4*q^4*a^5*b*c^3*q⁻¹^2 - 7*q^4*a^5*b*c^3 - q^4*a^4*c^2*q⁻¹^4
+      + 4*q^4*a^4*c^2*q⁻¹^2 - 7*q^4*a^4*c^2 + q^4*a^3*b^3*c^3*q⁻¹^4 - 6*q^4*a^3*b^3*c^3*q⁻¹^2
+      + 15*q^4*a^3*b^3*c^3 - 2*q^4*a^3*b*c^2*q⁻¹^4 + 8*q^4*a^3*b*c^2*q⁻¹^2 - 14*q^4*a^3*b*c^2
+      + 2*q^4*a^2*b^4*c^3*q⁻¹^2 - 8*q^4*a^2*b^4*c^3
+      + 3*q^4*a^2*b^2*c^2*q⁻¹^4 - 16*q^4*a^2*b^2*c^2*q⁻¹^2
+      + 37*q^4*a^2*b^2*c^2 - 2*q^4*a^2*c*q⁻¹^4 + 7*q^4*a^2*c*q⁻¹^2 - 10*q^4*a^2*c
+      + 4*q^4*a*b^3*c^2*q⁻¹^2 - 16*q^4*a*b^3*c^2 + 2*q^4*a*b*c*q⁻¹^4 - 9*q^4*a*b*c*q⁻¹^2
+      + 18*q^4*a*b*c + 2*q^4*b^2*c*q⁻¹^2 - 8*q^4*b^2*c - q^3*a^5*b*c^3*q⁻¹^3
+      + 4*q^3*a^5*b*c^3*q⁻¹ - q^3*a^4*c^2*q⁻¹^3 + 4*q^3*a^4*c^2*q⁻¹
+      + q^3*a^3*b^3*c^3*q⁻¹^3 - 6*q^3*a^3*b^3*c^3*q⁻¹ - 2*q^3*a^3*b*c^2*q⁻¹^3
+      + 8*q^3*a^3*b*c^2*q⁻¹ + 2*q^3*a^2*b^4*c^3*q⁻¹
+      + 3*q^3*a^2*b^2*c^2*q⁻¹^3 - 16*q^3*a^2*b^2*c^2*q⁻¹ - 2*q^3*a^2*c*q⁻¹^3 + 7*q^3*a^2*c*q⁻¹
+      + 4*q^3*a*b^3*c^2*q⁻¹ + 2*q^3*a*b*c*q⁻¹^3 - 9*q^3*a*b*c*q⁻¹
+      + 2*q^3*b^2*c*q⁻¹ - q^2*a^5*b*c^3*q⁻¹^2 + 4*q^2*a^5*b*c^3 - q^2*a^4*c^2*q⁻¹^2
+      + 4*q^2*a^4*c^2 + q^2*a^3*b^3*c^3*q⁻¹^2 - 6*q^2*a^3*b^3*c^3 - 2*q^2*a^3*b*c^2*q⁻¹^2
+      + 8*q^2*a^3*b*c^2 + 2*q^2*a^2*b^4*c^3
+      + 3*q^2*a^2*b^2*c^2*q⁻¹^2 - 16*q^2*a^2*b^2*c^2 - 2*q^2*a^2*c*q⁻¹^2 + 7*q^2*a^2*c
+      + 4*q^2*a*b^3*c^2 + 2*q^2*a*b*c*q⁻¹^2 - 9*q^2*a*b*c
+      + 2*q^2*b^2*c - q*a^5*b*c^3*q⁻¹ - q*a^4*c^2*q⁻¹ + q*a^3*b^3*c^3*q⁻¹ - 2*q*a^3*b*c^2*q⁻¹
+      + 3*q*a^2*b^2*c^2*q⁻¹ - 2*q*a^2*c*q⁻¹ + 2*q*a*b*c*q⁻¹ - a^5*b*c^3 - a^4*c^2
+      + a^3*b^3*c^3 - 2*a^3*b*c^2 + 3*a^2*b^2*c^2 - 2*a^2*c + 2*a*b*c)) * e
 
 /-! ## 4. Conjecture C2′ (replacement for C2), stated, not asserted -/
 

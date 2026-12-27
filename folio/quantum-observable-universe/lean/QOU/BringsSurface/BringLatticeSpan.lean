@@ -196,7 +196,7 @@ end CommRing
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- For a hyperbolic trace `T > 2` with `N = 1`, the sequence is nonnegative and strictly
 increasing. -/
@@ -216,6 +216,18 @@ theorem seqB_succ_pos {T : R} (hT : 2 < T) (n : ℕ) : 0 < seqB T 1 (n + 1) := b
   obtain ⟨h0, h1⟩ := seqB_mono hT n
   linarith
 
+end Ordered
+
+section Bring
+
+/-! ## 3. Bring's `(2,5,4)` triangle group
+
+Hypotheses of this section: `s, u` are unit-norm and `T s = 0`, `T u = φ`, `T(su) = r`, with
+`φ² = φ + 1` and `r² = 2`. These are the traces of a lift to `SL(2)` of the generators
+`X ↦ s`, `Y ↦ u` of `Γ(2,5,4)` (Kattan–Singerman's presentation, `XYZ = 1`). -/
+
+variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+
 /-- **Positive powers of two hyperbolic elements with a non-degenerate commutator span.**
 Let `x, y` have `N = 1`, `T > 2`, and `N(xy − yx) ≠ 0`. If a submonoid `S` contains some
 positive power of `x` and some positive power of `y`, then `S` spans `M₂(R)`. -/
@@ -230,18 +242,6 @@ theorem span_eq_top_of_hyperbolic_powers {S : Submonoid (SplitBringCone R)}
   have hδ := seqB_succ_pos hTy n
   refine IsUnit.mk0 _ ?_
   exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero hβ.ne' hδ.ne')) hxy
-
-end Ordered
-
-section Bring
-
-/-! ## 3. Bring's `(2,5,4)` triangle group
-
-Hypotheses of this section: `s, u` are unit-norm and `T s = 0`, `T u = φ`, `T(su) = r`, with
-`φ² = φ + 1` and `r² = 2`. These are the traces of a lift to `SL(2)` of the generators
-`X ↦ s`, `Y ↦ u` of `Γ(2,5,4)` (Kattan–Singerman's presentation, `XYZ = 1`). -/
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **The trace data force the `(2,5,4)` relations**: `s² = −1`, `u⁵ = −1`, `(su)⁴ = −1`,
 i.e. `X² = Y⁵ = (XY)⁴ = 1` in `PSL(2)`. Generic `[CommRing K]`. -/

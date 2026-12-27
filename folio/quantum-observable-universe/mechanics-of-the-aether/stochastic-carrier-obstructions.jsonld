@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-stochastic-carrier-obstructions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:stochastic-carrier-obstructions",
+  "kind": "proposition",
+  "title": "Two carriers of the crossing that cannot be made stochastic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-crossing-stochastic-tick"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-stochastic-carrier-obstructions"
+  ],
+  "cites": [
+    "references/kuniba-maruyama-okado2016",
+    "references/kuniba-maruyama-okado2016-multispecies-totally",
+    "references/bellingeri2004"
+  ],
+  "tags": [
+    "tetrahedron-equation",
+    "stochastic-matrix",
+    "surface-braid-group",
+    "exclusion-process"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.KMOThreeDRGauge.no_stochastic_gauge_of_opposite_diag",
+  "text": "stochastic-carrier-obstructions.md",
+  "provenance": "authored"
+}

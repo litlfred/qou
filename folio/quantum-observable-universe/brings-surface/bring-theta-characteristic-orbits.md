@@ -1,0 +1,9 @@
+*Let $H = \mathbb{F}_2^4 \times \mathbb{F}_2^4$ with the action of $S_5$ of [the theta model](#prop:bring-h1-theta-model), and let $Q(u, v) = u \cdot v$.*
+
+1. *$Q$ takes the value $1$ on $120$ elements of $H$. They form four orbits of $S_5$, of sizes $20, 20, 20, 60$. No element with $Q = 1$ is fixed by a $5$-cycle.*
+2. *$Q$ takes the value $0$ on $136$ elements. They form ten orbits, of sizes $1, 5, 5, 5, 10, 10, 10, 30, 30, 30$. Exactly one element with $Q = 0$, namely $0$, is fixed by a given $5$-cycle, and it is fixed by all of $S_5$.*
+3. *For every $g \geq 1$, $2^{g - 1}(2^g - 1) + 2^{g - 1}(2^g + 1) = 2^{2g}$. For $g = 4$ the two terms are $120$ and $136$.*
+
+An element $b \in H$ stands for the quadratic form $Q + \omega(b, \cdot)$, whose Arf invariant is $Q(b)$. In this way the elements with $Q = 1$ and $Q = 0$ correspond to the odd and even theta characteristics of the curve, and the orbit sizes are those found by Braden and Disney-Hogg \cite{braden-disney-hogg-2022}. An odd theta characteristic of a canonical curve of genus $4$ in $\mathbb{P}^3$ is a plane that touches the curve in three points. So the $120$ tritangent planes of Bring's curve have stabilisers of order $6$, for three orbits, and $2$, for the fourth. The number $120$ is also the order of $S_5$, but the action on the planes is neither free nor transitive.
+
+> **Scope.** Lean checks the orbits of the maps on $H$ induced by one $5$-cycle and one transposition, which generate $S_5$. The passage from $H$ to theta characteristics and tritangent planes is classical and is not formalised. No reading of the three points of contact as a three-quark interaction is proved. The Lean development has a premise class with that name in view, but it records only the four orbit sizes and the number $3$, and no instance is declared.

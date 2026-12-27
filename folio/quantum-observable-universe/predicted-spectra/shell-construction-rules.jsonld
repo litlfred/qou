@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Construction rules for nuclear shells from the torus knot hierarchy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+    "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
   "tags": [

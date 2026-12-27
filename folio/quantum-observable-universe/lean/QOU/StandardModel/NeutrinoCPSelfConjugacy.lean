@@ -216,7 +216,7 @@ theorem no_linear_L_BYT3 :
   simp [Qu, Qd, uc, Lnu] at h1 h2 h3 h5
   linarith
 
-/-- On the doublets `L = B − 2Y` (that is `Y = B − L` in the `Q = T₃ + Y/2` normalisation). -/
+/-- On the doublets `L = B − 2Y` (with `Q = T₃ + Y`), that is `2Y = B − L`. -/
 theorem L_doublets : ∀ s ∈ [Qu, Qd, Lnu, Le], s.L = s.B - 2 * s.Y := by
   simp only [List.mem_cons, List.not_mem_nil, or_false]
   rintro s (rfl | rfl | rfl | rfl) <;> simp [Qu, Qd, Lnu, Le] <;> norm_num

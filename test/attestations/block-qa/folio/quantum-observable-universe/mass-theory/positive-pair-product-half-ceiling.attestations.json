@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/positive-pair-product-half-ceiling",
+    "path": "folio/quantum-observable-universe/mass-theory/positive-pair-product-half-ceiling"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "64f66e83a1f7",
+          "ts": "231640ec3a28",
+          "lean": "69fc228e99a8",
+          "lean_statement": "25db57fa1756"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Matches pairSum_lt_half_sq and sq_sum_eq; the fitted value is outside the proof and its normalisation is stated."
+      }
+    ]
+  }
+}

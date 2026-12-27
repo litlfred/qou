@@ -833,7 +833,7 @@ def main() -> int:
             else "0",
             "1",
             "0",
-            source="ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket",
+            source="ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff",
         )
         wb.add_assertion(
             "two_loop_taylor_ode_step_doubling_convergence",

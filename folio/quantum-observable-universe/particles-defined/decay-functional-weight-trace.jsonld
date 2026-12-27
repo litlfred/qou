@@ -24,7 +24,7 @@
   "defines": [
     "decay-functional"
   ],
-  "leanRef": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional",
+  "leanRef": "qou:QOU.Nuclear.BetaDecayConjectureAudit.decayFunctional",
   "text": "decay-functional-weight-trace.md",
   "provenance": "authored"
 }

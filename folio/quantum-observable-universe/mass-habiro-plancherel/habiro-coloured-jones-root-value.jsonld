@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-habiro-coloured-jones-root-value",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:habiro-coloured-jones-root-value",
+  "kind": "proposition",
+  "title": "The colour-$N$ cyclotomic sum at a root of $\\Phi_N$ is the value of one Habiro element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-habiro-cyclotomic-series"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-habiro-coloured-jones-root-value"
+  ],
+  "cites": [
+    "references/habiro2008",
+    "references/lovejoy-osburn"
+  ],
+  "tags": [
+    "habiro-ring",
+    "cyclotomic-expansion",
+    "coloured-jones",
+    "kashaev-invariant",
+    "root-of-unity",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QCalculus.HabiroSeries.evalRoot_coloredJones",
+  "text": "habiro-coloured-jones-root-value.md",
+  "provenance": "authored"
+}

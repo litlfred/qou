@@ -32,7 +32,7 @@ $\xi_1 - \bar{\xi_1} = z\sqrt{-23}$ with $z \in \mathbb{Q}(\xi_3)$ irrational.
 channel is confined to $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$, and both factors are
 read off from the trace field: its real embedding and its discriminant.**
 
-**Why $5_2$ rather than $4_1$**
+**Choice of $5_2$ over $4_1$**
 
 For an amphichiral knot the mirror is the knot itself, so the Jones polynomial
 satisfies $J_{K^{*}}(q) = J_K(q^{-1}) = J_K(q)$ and the bar-odd part vanishes
@@ -42,7 +42,7 @@ empty for a structural reason.
 $5_2$ is chiral. Its bar-odd channel is not forced to vanish, which is why it is
 the knot the odd-channel question has to be asked on.
 
-**What is and is not settled**
+**Settled and open parts**
 
 Settled: the *location*. A bar-odd datum with rational coefficients assembled
 from the conjugate pair lies in $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$. This is a

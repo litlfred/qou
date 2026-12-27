@@ -274,8 +274,9 @@ noncomputable def ewHabiroNormP (p q : K) : K :=
 /-- The vev loop sign `σ = -1`: the custodial `SU(2)_L × SU(2)_R` bidoublet closure
 (`QOU.StandardModel.ElectroweakVevCustodialClosure`, PR #18917). By owner ruling 2026-12-24
 22:35Z ("promote the σ = -1 custodial", superseding the 2026-12-19 `σ = +1` ruling): the
-custodial bidoublet `Φ = V_L ⊗ V_R` is hypercharge-neutral (`Y(Φ) = 0`, discharging Obstruction 1:
-`VevDoubletLoopClosure.eps_closure_hypercharge`) and preserves the untwisted N13 pivotal Markov
+on the custodial bidoublet `Φ = V_L ⊗ V_R` hypercharge acts as the Cartan `T_3^R` and the `ε_R` closure
+is invariant under it (`epsBilinear_cartan_hypercharge_invariant`), discharging Obstruction 1:
+`VevDoubletLoopClosure.eps_closure_hypercharge`; it also preserves the untwisted N13 pivotal Markov
 trace `+[2]_q` on `V_L` (discharging Obstruction 2: `VevPivotalTwist`), yielding `σ = -1` and
 a globally unique positive fixed-point cubic root. -/
 def ewLoopSign : K := -1

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gm-automorphisms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gm-automorphisms",
+  "kind": "proposition",
+  "title": "The automorphisms of the multiplicative group are $\\pm 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-aether-parameter-formal-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gm-automorphisms"
+  ],
+  "tags": [
+    "multiplicative-group",
+    "group-like",
+    "bar-involution",
+    "automorphism"
+  ],
+  "leanRef": "qou:FormalGroups.GmAut.eq_one_or_neg_one_of_surjective",
+  "text": "gm-automorphisms.md",
+  "provenance": "authored"
+}

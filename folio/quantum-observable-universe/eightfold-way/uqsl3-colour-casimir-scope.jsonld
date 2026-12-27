@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-uqsl3-colour-casimir-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:uqsl3-colour-casimir-scope",
+  "kind": "remark",
+  "title": "The classical colour Casimir is 8/3; centrality is relative to the relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsl3-colour-casimir"
+  ],
+  "tags": [
+    "eightfold-way",
+    "colour",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sl3Casimir.threeCasimir_fundamental",
+  "text": "uqsl3-colour-casimir-scope.md",
+  "provenance": "authored"
+}

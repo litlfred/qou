@@ -30,7 +30,7 @@ $$
   n(n + 1) \;+\; n(n + 1)\,\varepsilon \;+\; \frac{n(n + 1)(2n^2 + 2n - 1)}{6}\,\varepsilon^2 \;+\; O(\varepsilon^3).
 $$
 
-**Why $\varepsilon = 0$ transcendence lifts automatically to $q = 1 + \varepsilon$**
+**Automatic lift of $\varepsilon = 0$ transcendence to $q = 1 + \varepsilon$**
 
 Because $\mathbb{Q}[[\varepsilon]][[X]]$ is an integral domain, any hypothetical nonzero polynomial relation $\sum_{j=0}^d A_j(\varepsilon, X) F(\varepsilon, X)^j = 0$ with $A_j \in \mathbb{Q}[\varepsilon, X]$ can be divided by the highest common power $\varepsilon^r$ dividing every coefficient $A_j$. After stripping $\varepsilon^r$, at least one reduced coefficient $\widetilde{A}_{j_0}(0, X) \in \mathbb{Q}[X]$ is nonzero, and applying the ring homomorphism $\mathrm{ev}_{\varepsilon=0}$ projects the relation onto $\sum_{j=0}^d \widetilde{A}_j(0, X) F(0, X)^j = 0$ in $\mathbb{Q}[[X]]$. Thus formal transcendence of $\exp(X)$ immediately forces perturbative transcendence of the $q$-exponential $\exp_{1+\varepsilon}(X)$, and any classical Siegel $E$-function transcendence input for $J_\nu^{\mathrm{S}}(X)$ lifts without extra differential-Galois work to $\mathcal{J}_\nu(\varepsilon, X)$.
 

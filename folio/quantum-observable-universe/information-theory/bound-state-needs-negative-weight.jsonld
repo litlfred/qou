@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bound-state-needs-negative-weight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bound-state-needs-negative-weight",
+  "kind": "proposition",
+  "title": "Necessary conditions for a knot gas to bind at zero pressure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-bound-knot-gas-law-stiffness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bound-state-needs-negative-weight"
+  ],
+  "tags": [
+    "equation-of-state",
+    "bound-state",
+    "hecke-algebra",
+    "lattice-gas"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.LatticeBondNoGo.bound_weight_negative",
+  "text": "bound-state-needs-negative-weight.md",
+  "provenance": "authored"
+}

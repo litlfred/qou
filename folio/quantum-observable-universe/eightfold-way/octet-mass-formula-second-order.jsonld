@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-octet-mass-formula-second-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:octet-mass-formula-second-order",
+  "kind": "proposition",
+  "title": "At second order the octet mass formulas constrain nothing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting",
+    "papers/quantum-observable-universe/blocks/rem-decuplet-equal-spacing"
+  ],
+  "cites": [
+    "references/okubo1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "baryon",
+    "mass-formula",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.Eightfold.GellMannOkuboSecondOrder.gmo_second_order",
+  "text": "octet-mass-formula-second-order.md",
+  "provenance": "authored"
+}

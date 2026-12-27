@@ -18,8 +18,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T15:04:01.000741+00:00",
+ "computedAt": "2026-12-26T16:56:01.362498+00:00",
  "scriptFile": "stbranch_probe.py",
- "scriptHash": "37ff2d194ad4",
- "commitSha": "b0726072995cbf332c101148173ffa0ac594b196"
+ "scriptHash": "e17dbd01561f",
+ "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
 }

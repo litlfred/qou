@@ -24,7 +24,7 @@ The multiplicities are not interchangeable. The symmetric $\cosh$ weight carries
 
 The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: a hypercharge cannot be read off the writhe alongside $Q$, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
 
-**No hypercharge from the writhe.** If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
+**No hypercharge from the writhe.** If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is the Gell-Mann--Nishijima (strong) hypercharge $Y_s = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
 
 **No braid element or invariant pair coupling gives a Coulomb pair term.** Place two nucleon blocks on six strands, each carrying the core $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$ on its three strands, and let $\Pi_a$ project a block onto the sector with $a$ up strands. For an insertion $X$ set
 
@@ -41,10 +41,10 @@ with $K = \mathrm{diag}(q, q^{-1})$ and block charge $Q = a - 1$. A *Coulomb pai
 3. *Invariant couplings.* The charge factor of a Gaudin or Knizhnik–Zamolodchikov coupling between the blocks is an invariant symmetric form $\Omega_{AB}$. Its weight-changing part has zero sector trace for every $q$, and its Cartan part is symmetric under the reflection $u \leftrightarrow d$, which exchanges the proton–proton and neutron–neutron sectors. A Coulomb form with equal $pp$ and $nn$ values has $\kappa = 0$. The $q$-deformed pair Casimir compatible with the braiding, and the monodromy of the connection, also give equal $pp$ and $nn$ values, as identities over $\mathbb{Q}(q)$ at $n = 6$; both are fixed by the same symmetry, which exchanges the proton pair and the neutron pair. The pair Casimir with the opposite coproduct gives unequal values; that coproduct does not commute with the braiding.
 4. *Distance.* Spectator strands placed between the two blocks leave every nucleon shift exactly unchanged (measured for up to three spectators). Strand counting carries no distance, so a $1/r$ law needs a metric input that the braid and the trace do not provide.
 
-**What a Coulomb pair term requires.** Give each strand the charge $Q = T_3 + B/2$ with baryon number $B = \tfrac{1}{3}$, so that $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$ and a block with $a$ up strands has charge $a - 1$. In $\mathfrak{gl}(2)$ this is $Q = \tfrac{1}{2}h + \tfrac{1}{6}\cdot 1$, so $Q \otimes Q$ contains the cross term $(h \otimes 1 + 1 \otimes h)/12$, which no invariant form contains, and it separates $pp$ from $nn$. The invariant form with this Cartan shape is the unbroken neutral exchange $g^2\,T_3T_3' + g'^2\,(Y/2)(Y'/2)$, and it splits identically as
+**What a Coulomb pair term requires.** Give each strand the charge $Q = T_3 + B/2$ with baryon number $B = \tfrac{1}{3}$, so that $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$ and a block with $a$ up strands has charge $a - 1$. In $\mathfrak{gl}(2)$ this is $Q = \tfrac{1}{2}h + \tfrac{1}{6}\cdot 1$, so $Q \otimes Q$ contains the cross term $(h \otimes 1 + 1 \otimes h)/12$, which no invariant form contains, and it separates $pp$ from $nn$. The invariant form with this Cartan shape is the unbroken neutral exchange $g^2\,T_3T_3' + g'^2\,YY'$, with weak hypercharge $Y$ normalised by $Q = T_3 + Y$, and it splits identically as
 
 $$
-  g^2\,T_3T_3' + g'^2\,\tfrac{Y}{2}\tfrac{Y'}{2}
+  g^2\,T_3T_3' + g'^2\,YY'
   = e^2\,QQ' + g_Z^2\,(T_3 - s^2 Q)(T_3' - s^2 Q'),
 $$
 

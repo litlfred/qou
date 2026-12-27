@@ -1,0 +1,551 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath + sympy 1.14.0",
+  "computedAt": "2026-12-26T11:21:19.588693+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "assertions": [
+    {
+      "name": "thm1_genus4_exact_two_element_torus_knot_double_writhe_9_10",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.torus_knot_genus_four_exact_two_element_classification"
+    },
+    {
+      "name": "thm2_thm6_thm7_sympy_exact_cabling_splus_cg_and_lift_identities",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.consecutive_qint_product_structural_factorization_and_clebsch"
+    },
+    {
+      "name": "thm3_thm5_dual_flint_mpmath_n9_and_r1_exhaustion_brackets",
+      "computed": "5.52256143799885270984427743348726275788819461694958398557479e-113",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "Evaluation at the input q_0 (no Lean); strict ladder: AlphaIndexNineAndPrefactorQSelectionBridge.prefactor_ladder_strict_monotonicity"
+    },
+    {
+      "name": "thm6_em_ew_cross_sector_bar_invariance_115dps",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.em_ew_shared_hecke_symmetrizer_splus_unification"
+    },
+    {
+      "name": "thm7_cardano_form_c_and_dyson_radiative_lift_exact_residual",
+      "computed": "3.21404525651254570788915637555659852406327659922816963215564e-105",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-95",
+      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.alpha_em_dyson_resummed_and_form_c_radiative_lift_lock"
+    },
+    {
+      "name": "thm8_half_crossing_obstruction_2_honest_sector_count_audit",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-90",
+      "source": "AlphaIndexNineAndPrefactorQSelectionBridge.sector_count_half_crossing_obstruction_commring"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "alpha-index9-prefactor-q-selection",
+  "scriptFile": "alpha_index9_prefactor_q_selection_probe.py",
+  "scriptHash": "47d748765259",
+  "scriptCommitSha": "03d6d317238fbd7e7ded4bce2121857ee275fe6c",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/alpha_index9_prefactor_q_selection_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/alpha_index9_prefactor_q_selection_probe.py"
+  },
+  "description": "Pure Stage-T2 [CommRing R] classification, unification, exhaustion, and obstruction audit of index 9 ([9]_q [10]_q) and prefactor q in alpha_EM^-1: exact two-element Bring genus-4 torus-knot double-writhe pair (9, 10) from {T(2,9), T(3,5)}; H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM and EW; strict ladders in n and r evaluated at the input q_0; closed-form trigonometric Cardano Form-C positive radiative lift; and honest HalfCrossing Obstruction 1 & 2 accounting (fake_retirements=0).",
+  "data": {
+    "audit_metadata_and_zero_fit_contract": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "work_dps": 115,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_assertions": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaIndexNineAndPrefactorQSelectionBridge.lean",
+      "lean_theorem_count": 10,
+      "numeric_engines": [
+        "python-flint (arb ball arithmetic)",
+        "mpmath (with mp.workdps)",
+        "SymPy"
+      ]
+    },
+    "genus_torus_knot_classification_and_double_writhe": {
+      "genus_1_to_6_census": [
+        {
+          "genus": 1,
+          "count": 1,
+          "knots": [
+            {
+              "m": 2,
+              "n": 3,
+              "writhe": 3
+            }
+          ],
+          "writhes": [
+            3
+          ],
+          "is_two_element_consecutive_writhe_pair": false
+        },
+        {
+          "genus": 2,
+          "count": 1,
+          "knots": [
+            {
+              "m": 2,
+              "n": 5,
+              "writhe": 5
+            }
+          ],
+          "writhes": [
+            5
+          ],
+          "is_two_element_consecutive_writhe_pair": false
+        },
+        {
+          "genus": 3,
+          "count": 2,
+          "knots": [
+            {
+              "m": 2,
+              "n": 7,
+              "writhe": 7
+            },
+            {
+              "m": 3,
+              "n": 4,
+              "writhe": 8
+            }
+          ],
+          "writhes": [
+            7,
+            8
+          ],
+          "is_two_element_consecutive_writhe_pair": true
+        },
+        {
+          "genus": 4,
+          "count": 2,
+          "knots": [
+            {
+              "m": 2,
+              "n": 9,
+              "writhe": 9
+            },
+            {
+              "m": 3,
+              "n": 5,
+              "writhe": 10
+            }
+          ],
+          "writhes": [
+            9,
+            10
+          ],
+          "is_two_element_consecutive_writhe_pair": true
+        },
+        {
+          "genus": 5,
+          "count": 1,
+          "knots": [
+            {
+              "m": 2,
+              "n": 11,
+              "writhe": 11
+            }
+          ],
+          "writhes": [
+            11
+          ],
+          "is_two_element_consecutive_writhe_pair": false
+        },
+        {
+          "genus": 6,
+          "count": 3,
+          "knots": [
+            {
+              "m": 2,
+              "n": 13,
+              "writhe": 13
+            },
+            {
+              "m": 3,
+              "n": 7,
+              "writhe": 14
+            },
+            {
+              "m": 4,
+              "n": 5,
+              "writhe": 15
+            }
+          ],
+          "writhes": [
+            13,
+            14,
+            15
+          ],
+          "is_two_element_consecutive_writhe_pair": false
+        }
+      ],
+      "two_element_consecutive_writhe_genera_in_1_to_6": [
+        3,
+        4
+      ],
+      "maximal_two_element_consecutive_writhe_genus": 4,
+      "bring_surface_g4_knots": [
+        "T(2,9)",
+        "T(3,5)"
+      ],
+      "bring_surface_g4_double_writhe_pair": [
+        9,
+        10
+      ],
+      "bring_surface_writhe_sum": 19,
+      "bring_surface_b1_seifert_genus_sum": 8,
+      "bring_surface_s5_lock_4_times_90_eq_3_times_120": true
+    },
+    "sympy_exact_ring_identities": {
+      "cabling_qint_9_eq_qint3_times_qint3_q3": true,
+      "cabling_qint_10_eq_qint2_times_qint5_q2": true,
+      "em_tree_hecke_symmetrizer_splus_factorization": true,
+      "clebsch_gordan_9_channel_even_sum": true,
+      "ew_double_nv_hecke_symmetrizer_splus_factorization": true,
+      "em_ew_cross_sector_bar_invariance": true,
+      "markov_weight_strand_curl_q2": true,
+      "markov_weight_em_contraction": true,
+      "markov_weight_ew_contraction": true,
+      "dyson_resummed_radiative_lift_cleared_identity": true,
+      "form_c_cubic_radiative_lift_cleared_identity": true
+    },
+    "dual_flint_mpmath_exhaustion_and_form_c": {
+      "proton_pin_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "in_lean_proton_pin_bracket_1109978_to_1109979_over_1e6": true,
+      "q_int_8_9_10_11_at_q0": {
+        "8": "8.945689817864391069818646559840249950035658998054519425669732732218641456581729724346",
+        "9": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397",
+        "10": "11.89427522820016978504740777238092244938011281391924746506418488888182273522552201082",
+        "11": "13.55464319999504887919772110031716254050547333621518855516326204278294419715576640268"
+      },
+      "consecutive_index_n_scan_at_r_eq_1": [
+        {
+          "n": 6,
+          "n_plus_1": 7,
+          "r": 1,
+          "T_tree_mp": "54.06854994026400005461490023681272638787355187442167056925459070903934008039635014016",
+          "T_tree_arb_mid": "54.06854994026400005461490023681272638787355187442167056925459070903934008039635014016",
+          "T_tree_arb_rad": "9.809767623560498404633504e-114",
+          "T0_mp": "54.28075653105319383564007858797607887058616473540894583425148050111786914390865218694",
+          "A_form_c_cardano_mp": "54.28222962443678772127959571822313191557979705053770809968250979696419264411606564846",
+          "A_form_c_cardano_arb_mid": "54.28222962443678772127959571822313191557979705053770809968250979696419264411606564846",
+          "A_form_c_cardano_arb_rad": "2.114000324416425517311153e-112",
+          "radiative_lift_A_minus_T_tree": "0.2136796841727876666646954814104055277062451761160375304279190879248525637197155083025",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "8.121413879410077514476879e-114",
+          "cardano_cubic_residual": "3.158819181800914574360808e-108"
+        },
+        {
+          "n": 7,
+          "n_plus_1": 8,
+          "r": 1,
+          "T_tree_mp": "75.71601757242232795426066006192459395106584548093869833999047342067701099396967561715",
+          "T_tree_arb_mid": "75.71601757242232795426066006192459395106584548093869833999047342067701099396967561715",
+          "T_tree_arb_rad": "1.771389465468318647288090e-113",
+          "T0_mp": "75.92822416321152173528583841308794643377845834192597360498736321275554005748197766394",
+          "A_form_c_cardano_mp": "75.92927746639084809887748797234007072449427341792383962757824149911648395782107812902",
+          "A_form_c_cardano_arb_mid": "75.92927746639084809887748797234007072449427341792383962757824149911648395782107812902",
+          "A_form_c_cardano_arb_rad": "5.825458623370963174828705e-112",
+          "radiative_lift_A_minus_T_tree": "0.2132598939685201446168279104154767734284279369851412875877680784394729638514025118652",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "1.461854498293813952605838e-113",
+          "cardano_cubic_residual": "1.692978183077008031439836e-107"
+        },
+        {
+          "n": 8,
+          "n_plus_1": 9,
+          "r": 1,
+          "T_tree_mp": "102.9047977120198094218539480102717383923649226037974717874641209865802598369831054165",
+          "T_tree_arb_mid": "102.9047977120198094218539480102717383923649226037974717874641209865802598369831054165",
+          "T_tree_arb_rad": "2.834470600468224770961589e-113",
+          "T0_mp": "103.1170043028090032028791263614350908750775354647847470524610107786587889004954074632",
+          "A_form_c_cardano_mp": "103.1177799754856007171560404236341940024183155231900819294588357095668033412303069456",
+          "A_form_c_cardano_arb_mid": "103.1177799754856007171560404236341940024183155231900819294588357095668033412303069456",
+          "A_form_c_cardano_arb_rad": "1.427772293954549011922778e-111",
+          "radiative_lift_A_minus_T_tree": "0.2129822634657912953020924133624556100533929193926101419947147229865435042472015291744",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "2.436424163823023254343064e-113",
+          "cardano_cubic_residual": "7.630620272514786252578099e-107"
+        },
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": 1,
+          "T_tree_mp": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "T_tree_arb_mid": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "T_tree_arb_rad": "4.104861342022010268841908e-113",
+          "T0_mp": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+          "A_form_c_cardano_mp": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "A_form_c_cardano_arb_mid": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "A_form_c_cardano_arb_rad": "3.133652133617279122433193e-111",
+          "radiative_lift_A_minus_T_tree": "0.2127903201131763768247234772134224420374600503497704655333449075416913149533009473871",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "3.573422106940434106369827e-113",
+          "cardano_cubic_residual": "2.952919744899763689563294e-106"
+        },
+        {
+          "n": 10,
+          "n_plus_1": 11,
+          "r": 1,
+          "T_tree_mp": "178.9536961475556124755308495685900240124422770668528194144968162796074058419041225968",
+          "T_tree_arb_mid": "178.9536961475556124755308495685900240124422770668528194144968162796074058419041225968",
+          "T_tree_arb_rad": "5.701690355353160029295004e-113",
+          "T0_mp": "179.1659027383448062565560279197533764951548899278400946794937060716859349054164246436",
+          "A_form_c_cardano_mp": "179.1663492308130835678262904546688861311539354187341312292952589329090061936692924448",
+          "A_form_c_cardano_arb_mid": "179.1663492308130835678262904546688861311539354187341312292952589329090061936692924448",
+          "A_form_c_cardano_arb_rad": "6.329940516875831873724058e-111",
+          "radiative_lift_A_minus_T_tree": "0.2126530832574710922954408860788621187116583518813118147984426533016003517651698480176",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "4.547991772469643408107052e-113",
+          "cardano_cubic_residual": "1.018231801513468755864400e-105"
+        },
+        {
+          "n": 11,
+          "n_plus_1": 12,
+          "r": 1,
+          "T_tree_mp": "231.1376234571860471480491427537721243772402430746600411526063529875925937539786995695",
+          "T_tree_arb_mid": "231.1376234571860471480491427537721243772402430746600411526063529875925937539786995695",
+          "T_tree_arb_rad": "7.432795606991999329894291e-113",
+          "T0_mp": "231.3498300479752409290743211049354768599528559356473164176032427796711228174910016163",
+          "A_form_c_cardano_mp": "231.3501758429270263850760502526683943842125413152600308556639764639669225509183951198",
+          "A_form_c_cardano_arb_mid": "231.3501758429270263850760502526683943842125413152600308556639764639669225509183951198",
+          "A_form_c_cardano_arb_rad": "1.199183865464696372623598e-110",
+          "radiative_lift_A_minus_T_tree": "0.2125523857409792370269074988962700069722982405999897030576234763743287969396955502935",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "5.522561437998852709844277e-113",
+          "cardano_cubic_residual": "3.214045256512545707889156e-105"
+        }
+      ],
+      "prefactor_exponent_r_scan_at_n_eq_9": [
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": -2,
+          "T_tree_mp": "100.0497422888156916887638111450392242049139797962113867709098584220829481978381588423",
+          "T_tree_arb_mid": "100.0497422888156916887638111450392242049139797962113867709098584220829481978381588423",
+          "T_tree_arb_rad": "3.364986474096583836231290e-113",
+          "T0_mp": "100.2619488796048854697889894962025766876265926571986620359067482141614772613504608891",
+          "A_form_c_cardano_mp": "100.2627466327466568892502515566398737955612004214453016816492062868207409964275313814",
+          "A_form_c_cardano_arb_mid": "100.2627466327466568892502515566398737955612004214453016816492062868207409964275313814",
+          "A_form_c_cardano_arb_rad": "1.582233000249749788715545e-111",
+          "radiative_lift_A_minus_T_tree": "0.2130043439309652004864404116006495906472206252339149107393478647377927985893725390679",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "2.598852441411224804632601e-113",
+          "cardano_cubic_residual": "7.995388704060162238094320e-107"
+        },
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": -1,
+          "T_tree_mp": "111.0530711503805320803519424591670576206678348904569028446393164637451304081939209323",
+          "T_tree_arb_mid": "111.0530711503805320803519424591670576206678348904569028446393164637451304081939209323",
+          "T_tree_arb_rad": "3.386904995801358641216796e-113",
+          "T0_mp": "111.2652777411697258613771208103304101033804477514441781096362062558236594717062229791",
+          "A_form_c_cardano_mp": "111.2659966266054451765782347426235630708607444702591069942398222011659026038087301602",
+          "A_form_c_cardano_arb_mid": "111.2659966266054451765782347426235630708607444702591069942398222011659026038087301602",
+          "A_form_c_cardano_arb_rad": "1.866731749280293692942183e-111",
+          "radiative_lift_A_minus_T_tree": "0.2129254762249130962262922834565054501929095798022041496005057374207721956148092278971",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "3.086137274175829455501214e-113",
+          "cardano_cubic_residual": "1.160940048026841009594546e-106"
+        },
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": 0,
+          "T_tree_mp": "123.2665305256876380454625718757400930826289578483717529203639484505682080795247022728",
+          "T_tree_arb_mid": "123.2665305256876380454625718757400930826289578483717529203639484505682080795247022728",
+          "T_tree_arb_rad": "3.405200180129143510738465e-113",
+          "T0_mp": "123.4787371164768318264877502269034455653415707093590281853608382426467371430370043196",
+          "A_form_c_cardano_mp": "123.4793849155635642050961873947458247934136067367255114162478076174408943228121446892",
+          "A_form_c_cardano_arb_mid": "123.4793849155635642050961873947458247934136067367255114162478076174408943228121446892",
+          "A_form_c_cardano_arb_rad": "2.234807883222901636910124e-111",
+          "radiative_lift_A_minus_T_tree": "0.2128543898759261596336155190057317107846488883537584958838591668726862432874424164379",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "3.086137274175829455501214e-113",
+          "cardano_cubic_residual": "1.710454495897297051625977e-106"
+        },
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": 1,
+          "T_tree_mp": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "T_tree_arb_mid": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "T_tree_arb_rad": "4.104861342022010268841908e-113",
+          "T0_mp": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+          "A_form_c_cardano_mp": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "A_form_c_cardano_arb_mid": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+          "A_form_c_cardano_arb_rad": "3.133652133617279122433193e-111",
+          "radiative_lift_A_minus_T_tree": "0.2127903201131763768247234772134224420374600503497704655333449075416913149533009473871",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "3.573422106940434106369827e-113",
+          "cardano_cubic_residual": "2.952919744899763689563294e-106"
+        },
+        {
+          "n": 9,
+          "n_plus_1": 10,
+          "r": 2,
+          "T_tree_mp": "151.8708314507957757158289585469322612514223162837284976020033959266448422781651560743",
+          "T_tree_arb_mid": "151.8708314507957757158289585469322612514223162837284976020033959266448422781651560743",
+          "T_tree_arb_rad": "4.833763298208549455112861e-113",
+          "T0_mp": "152.0830380415849694968541368980956137341349291447157728670002857187233713416774581210",
+          "A_form_c_cardano_mp": "152.0835640275635125575384130524731639034734306311180810095390951540611106682760946149",
+          "A_form_c_cardano_arb_mid": "152.0835640275635125575384130524731639034734306311180810095390951540611106682760946149",
+          "A_form_c_cardano_arb_rad": "4.239127980948861280497964e-111",
+          "radiative_lift_A_minus_T_tree": "0.2127325767677368417094545055409026520511143473895834075356992274162683901109385406254",
+          "strict_positive_lift_T_lt_T0_lt_A": true,
+          "dual_flint_mp_diff": "3.573422106940434106369827e-113",
+          "cardano_cubic_residual": "4.916473389715941437492027e-106"
+        }
+      ],
+      "em_ew_shared_hecke_symmetrizer_unification": {
+        "S_plus_eq_1_plus_q2": "2.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+        "T_EM_eq_q_q9_q10": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+        "EW_2Nv_eq_q_q2_q4_q6_q8": "524.2003276413339063558748165625657442145290473606672380229426028336447476666777748576",
+        "cross_sector_ratio_T_EM_over_2Nv_at_q": "0.2610132074301166248154842548608153692377370324447747578751708145120026358205476939772",
+        "cross_sector_ratio_T_EM_over_2Nv_at_qi": "0.2610132074301166248154842548608153692377370324447747578751708145120026358205476939772",
+        "cross_sector_bar_invariance_residual": "0.0"
+      },
+      "form_c_q0_parameters": {
+        "z0_eq_2_over_3pi": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+        "H_eq_q2_over_8pi": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+        "h2_eq_q_minus_qi_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+        "delta_B3_eq_zeta3_minus_li3_q_inv2": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+        "c2_eq_H_delta_B3_over_8pi": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+        "A_form_c_canonical_n9_r1": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "P_eff_eq_A_minus_T_over_T": "0.001555220944575914809595851420576984999963626093949552273504303748083412551011445145291"
+      },
+      "dyson_multiplicative_radiative_lift_checks": [
+        {
+          "kappa_fraction": "0/1",
+          "P_param": "0.001555220944575914809595851420576984999963626093949552273504303748083412551011445145291",
+          "one_minus_P_kappa": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "cleared_dyson_residual": "0.0",
+          "strict_lift_A_gt_T_tree": true
+        },
+        {
+          "kappa_fraction": "1/2",
+          "P_param": "0.001554012528159950947433488415539651147101062663159368043750892227054386011091879599855",
+          "one_minus_P_kappa": "0.9992229937359200245262832557922301744264494686684203159781245538864728069944540602001",
+          "cleared_dyson_residual": "3.248565551764031005790751e-114",
+          "strict_lift_A_gt_T_tree": true
+        },
+        {
+          "kappa_fraction": "1/1",
+          "P_param": "0.001552805988180234009252818230492945569112984243046799598008199816807936279390768775037",
+          "one_minus_P_kappa": "0.9984471940118197659907471817695070544308870157569532004019918001831920637206092312250",
+          "cleared_dyson_residual": "0.0",
+          "strict_lift_A_gt_T_tree": true
+        }
+      ],
+      "dual_flint_mpmath_certification": {
+        "max_flint_vs_mpmath_diff": "5.522561437998852709844277e-113",
+        "max_flint_arb_radius": "2.585152502493536003940056e-110",
+        "max_cardano_cubic_residual": "3.214045256512545707889156e-105"
+      }
+    },
+    "half_crossing_obstructions_and_honest_closure": {
+      "obstruction_1_integer_framing_even_powers_only": "For every ordered [CommRing R] with 1 < q and q * qi = 1, forall m : Z, zpowUnit q qi (2 * m) != q; closed-link integer framing theta^m = q^(2m) cannot produce q^1.",
+      "obstruction_2_ew_counts": {
+        "nCarriers": 3,
+        "nPairs": 3,
+        "nComponents": 6,
+        "nCrossings": 18,
+        "genus": 6
+      },
+      "obstruction_2_em_counts": {
+        "nCarriers": 2,
+        "nPairs": 1,
+        "nComponents": 2,
+        "nCrossings": 19,
+        "genus": 8
+      },
+      "obstruction_2_no_tested_count_is_one_in_both_sectors": true,
+      "honest_closure_status": {
+        "fake_retirements": 0,
+        "index_9_and_10_status": "Exhaustively narrowed to the unique two-element Bring genus-4 torus-knot double-writhe spectrum {T(2,9), T(3,5)} -> (9, 10); irreducible bridge premise is reading the EM tree spectral pair from this genus-4 writhe pair.",
+        "prefactor_q_status": "Unified with EW 2 N_v via the single shared H_2(q) symmetrizer eigenvalue S_+ = 1 + q^2 = q [2]_q (collapsing two independent choices into ONE chiral framing bit); irreducible bridge premise remains selecting this single chiral symmetrizer bit since Obstructions 1 & 2 exclude integer closed-link framing and naive sector counts."
+      }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published experimental metrology recorded strictly for passive zero-fit comparison; NEVER used in selection or pass/fail assertions.",
+      "passive_zero_fit_form_c_comparison": {
+        "A_form_c_canonical_n9_r1": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "codata2022_value": "137.035999177000",
+        "codata2022_uncertainty": "2.10000000000000e-8",
+        "delta_A_minus_codata2022": "-3.304239315129171118345099e-9",
+        "relative_ppb_vs_codata2022": "-0.0241121992394",
+        "z_score_sigma_vs_codata2022": "-0.157344729292"
+      },
+      "benchmarks": {
+        "alpha_em_inv_0_CODATA2022": {
+          "value": "137.035999177000",
+          "uncertainty": "2.10000000000000e-8",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (Tiesinga et al., NIST; loaded via qou_substrate.codata)"
+        },
+        "alpha_em_inv_0_Rb2020": {
+          "value": "137.035999206",
+          "uncertainty": "0.000000011",
+          "unit": "dimensionless",
+          "citation": "Morel et al., Nature 588 (2020) 61 (LKB Rb-87 atom-recoil)"
+        },
+        "alpha_em_inv_0_Cs2018": {
+          "value": "137.035999046",
+          "uncertainty": "0.000000027",
+          "unit": "dimensionless",
+          "citation": "Parker et al., Science 360 (2018) 191 (Cs-133 atom-recoil)"
+        },
+        "alpha_em_inv_0_Fan2023_ae": {
+          "value": "137.035999166",
+          "uncertainty": "0.000000015",
+          "unit": "dimensionless",
+          "citation": "Fan et al., PRL 130 (2023) 071801 (Northwestern Penning trap a_e)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 115,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T22:59:13Z",
+        "reviewed_sha": "a97d39e98e5f08b608b5dd7cf5a4abf1c3579738",
+        "field_hash": {
+          "md": "eefe64cbed5e",
+          "ts": "cc00ca6991cf",
+          "proof_md": "f4baed622549"
+        },
+        "result": "pass",
+        "evidence": "The Lean was compiled at f431307722 (86 modules and the block, no error, no sorry); no Lean file changed up to a97d39e98e (git diff). universeOfUnit, universe_with_given_loop_value, old_objects, rational_example and TLRect.loop_sq_sub_four depend only on propext, Classical.choice and Quot.sound. Item 1 is universeOfUnit, a term of the structure QuantumObservableUniverse; items 2, 3 and 4 are universe_with_given_loop_value, with the equality of item 4 in loop_sq_sub_four; item 5 is old_objects; the example is rational_example. Not vacuous: the example applies the construction to the witness of the existence proposition over the rationals. The structure carries neither measurability nor chirality; the text claims only the other conditions, proves chirality for a^2 != 1 and marks the remark on measurability as not proved. Steps 1 to 8 of the proof were read against the Lean and checked by hand. A first reading at f431307722 found one false sentence after item 5 (it claimed all conditions on the loop value of the theorem on maps between strands; over the complex numbers a primitive cube root of unity a gives delta = 1 and S_2(delta) = 0). It now claims only the condition on delta^2 - 4, which is correct. The added sentence that the further conditions hold for the rationals and a = 2 is checked by hand, not in Lean: S_j(delta) = (-1)^j (4^j + ... + 4^-j) is nonzero with alternating signs, so the differences S_j - S_{j-1} are nonzero too."
+      }
+    ]
+  }
+}

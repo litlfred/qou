@@ -208,6 +208,32 @@ theorem logOnePlus_subst_mulLaw :
       intro h; apply ha
       have := congrArg (fun d => d (0, ())) h; simpa using this
 
+/-- `k · L_k = (−1)^{k+1}` for `k ≥ 1`: the coefficients of `log(1 + t)` with the denominator
+cleared. -/
+theorem natCast_mul_coeff_logOnePlus (k : ℕ) (hk : k ≠ 0) :
+    (k : K) * PowerSeries.coeff k (logOnePlus (K := K)) = (-1) ^ (k + 1) := by
+  rw [coeff_formalLog_one_add_X _ hk, ← map_natCast (algebraMap ℚ K), ← map_mul]
+  have hk' : (k : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hk
+  rw [mul_div_cancel₀ _ hk']
+  simp
+
+/-- **`prop:gm-formal-logarithm`, items 1–3.** (1) `log(fg) = log f + log g`, `log 1 = 0` and
+`log(fⁿ) = n log f` for series with unit constant term; (2) `L = log(1 + t)` has constant term `0`
+and `k · L_k = (−1)^{k+1}` for `k ≥ 1`; (3) `L(X + Y + XY) = L(X) + L(Y)` in `K⟦X, Y⟧`. -/
+theorem gm_formal_logarithm :
+    (∀ f g : PowerSeries K, IsUnit (PowerSeries.constantCoeff f) →
+        IsUnit (PowerSeries.constantCoeff g) → formalLog (f * g) = formalLog f + formalLog g) ∧
+      formalLog (1 : PowerSeries K) = 0 ∧
+      (∀ f : PowerSeries K, IsUnit (PowerSeries.constantCoeff f) → ∀ n : ℕ,
+        formalLog (f ^ n) = (n : PowerSeries K) * formalLog f) ∧
+    (PowerSeries.coeff 0 (logOnePlus (K := K)) = 0 ∧
+      ∀ k : ℕ, k ≠ 0 → (k : K) * PowerSeries.coeff k (logOnePlus (K := K)) = (-1) ^ (k + 1)) ∧
+    PowerSeries.subst (xx + yy + xx * yy : S) (logOnePlus (K := K)) =
+      PowerSeries.subst (xx : S) (logOnePlus (K := K)) +
+        PowerSeries.subst (yy : S) (logOnePlus (K := K)) :=
+  ⟨fun _ _ hf hg => formalLog_mul hf hg, formalLog_one, fun _ hf n => formalLog_pow hf n,
+    ⟨coeff_logOnePlus_zero, natCast_mul_coeff_logOnePlus⟩, logOnePlus_subst_mulLaw⟩
+
 end RatAlgebra
 
 end

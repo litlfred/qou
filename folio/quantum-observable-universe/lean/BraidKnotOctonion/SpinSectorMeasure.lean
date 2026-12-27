@@ -80,18 +80,22 @@ theorem ocneanuWeight_twoRow_conventionD (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 
   set S := ∑ i ∈ range (d + 1), (q ^ 2) ^ i with hS
   have hqk : q ^ (k + d + k) ≠ 0 := pow_ne_zero _ hq
   have hden : (q ^ 2 + 1) ^ (k + d + k) ≠ 0 := pow_ne_zero _ hq21
-  have hsum : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have hdiff : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+  have hsum : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
+  have hdiff : q - q⁻¹ = (q ^ 2 - 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
   rw [hsum, hdiff, div_pow, inv_pow, ← one_div]
-  field_simp
-  have e1 : q ^ (k + d + k) = q ^ k * q ^ d * q ^ k := by rw [pow_add, pow_add]
-  have e2 : q ^ (d + 1) = q ^ d * q := pow_succ q d
-  have e3 : (q ^ 2) ^ k = q ^ k * q ^ k := by rw [← pow_mul, mul_comm, pow_mul, sq]
-  have e4 : (q ^ 2) ^ (d + 1) = q ^ d * q ^ d * q ^ 2 := by
-    rw [← pow_mul, show 2 * (d + 1) = d + d + 2 by ring, pow_add, pow_add]
-  rw [e4] at hgeo
-  rw [e1, e2, e3]
-  linear_combination (-(q ^ k * q ^ k) * (q ^ d * q)) * hgeo
+  have eY0 : (q ^ k) ^ 2 * q ^ (d + 1) * q⁻¹ = q ^ (k + d + k) := by
+    have h0 : q ^ (k + d + k) * q = (q ^ k) ^ 2 * q ^ (d + 1) := by ring
+    linear_combination (-q⁻¹) * h0 + q ^ (k + d + k) * mul_inv_cancel₀ hq
+  have eY : (q ^ k) ^ 2 * q ^ (d + 1) * q⁻¹ * (q ^ (k + d + k))⁻¹ = 1 := by
+    rw [eY0]; exact mul_inv_cancel₀ hqk
+  have eD : (q ^ 2 + 1) ^ (k + d + k) * ((q ^ 2 + 1) ^ (k + d + k))⁻¹ = 1 := mul_inv_cancel₀ hden
+  have eZ : q ^ (d + 1) * (q ^ (d + 1))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
+  simp only [div_eq_mul_inv, one_mul]
+  linear_combination (-(q ^ k) ^ 2 * ((q ^ 2 + 1) ^ (k + d + k))⁻¹ * (q ^ 2 + 1) ^ (k + d + k)
+      * q⁻¹ * (q ^ (k + d + k))⁻¹) * hgeo
+    + (q ^ (d + 1) - (q ^ (d + 1))⁻¹) * eD + ((q ^ 2 + 1) ^ (k + d + k)*q ^ (d + 1)*((q ^ 2 + 1) ^ (k + d + k))⁻¹ - (q ^ 2 + 1) ^ (k + d + k)*((q ^ 2 + 1) ^ (k + d + k))⁻¹*(q ^ (d + 1))⁻¹) * eY + ((q ^ 2 + 1) ^ (k + d + k)*(q ^ k)^2*((q ^ 2 + 1) ^ (k + d + k))⁻¹*(q ^ (k + d + k))⁻¹*q⁻¹) * eZ
 
 /-- **The Markov measure on the two-row shape `(m, k)` at convention D.**
 
@@ -128,8 +132,8 @@ theorem qint_numerator_eq_sum (q : R) (hq : q ≠ 0) (j : ℕ) :
       · simp
     rw [hstep, mul_add, ← mul_assoc, mul_comm (q - q⁻¹) q, mul_assoc, ← ih]
     rw [pow_succ, pow_succ]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
 
 theorem sector_sum_at_one (j : ℕ) :
     ∑ i ∈ range j, (1 : R) ^ (j - 1 - i) * (1 : R)⁻¹ ^ i = j := by

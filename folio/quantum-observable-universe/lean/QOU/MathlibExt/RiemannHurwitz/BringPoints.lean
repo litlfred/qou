@@ -205,12 +205,37 @@ theorem bring_cases {ζ : k} (hζ : IsPrimitiveRoot ζ 5) {v : Fin 5 → k} (h :
     obtain ⟨⟨⟨ha, hb⟩, hc0⟩, hd⟩ := h0
     have key : a * b ^ 4 - a ^ 3 * b * d + b ^ 3 * d ^ 2 + a ^ 2 * d ^ 3 = 0 := by
       linear_combination b ^ 2 * hc - a ^ 2 * b * hq - d * (b * c - a * d) * hq
+    have ea := mul_inv_cancel₀ ha
+    have eb := mul_inv_cancel₀ hb
+    have ed := mul_inv_cancel₀ hd
     refine ⟨b ^ 3 / (d * a ^ 2), a / b, d / 5, ?_, fun i => ?_⟩
-    · field_simp; linear_combination key
-    · have hw : b ^ 3 / (d * a ^ 2) * (a / b) ^ 2 = b / d := by field_simp
-      have hcd : c = -(a / b * d) := by field_simp; linear_combination hq
+    · simp only [div_eq_mul_inv, mul_inv, mul_pow, ← inv_pow]
+      · linear_combination (-a^4*b^5*b⁻¹^5*d⁻¹^3*a⁻¹^6*(a^2*b - a*d^2 + d*b*c)) * hq
+          + (a^4*b^7*b⁻¹^5*d⁻¹^3*a⁻¹^6) * hc + (-(a*a⁻¹
+          + 1)*(a^9*d*b^6*b⁻¹^5*d⁻¹^3*a⁻¹^8 - a^9*b^6*b⁻¹^5*d⁻¹^2*a⁻¹^8
+          + a^7*d*b^6*b⁻¹^5*d⁻¹^3*a⁻¹^6 - a^7*b^6*b⁻¹^5*d⁻¹^2*a⁻¹^6 - a^5*b^6*b⁻¹^5*d⁻¹^2*a⁻¹^4
+          - a^4*d^2*b^8*b⁻¹^5*d⁻¹^3*a⁻¹^6 + a^4*b^3*d⁻¹*a⁻¹^6 + a^4*a⁻¹^4 + a^2*b^3*d⁻¹*a⁻¹^4
+          + a^2*a⁻¹^2 + b^3*d⁻¹*a⁻¹^2 + 1)) * ea
+          + (-a^6*a⁻¹^6*(a^5*d*b^6*b⁻¹^5*d⁻¹^3*a⁻¹^4 - a^5*b^6*b⁻¹^5*d⁻¹^2*a⁻¹^4 + b^3*d⁻¹*a⁻¹^2
+          + 1)*(b^4*b⁻¹^4 + b^3*b⁻¹^3 + b^2*b⁻¹^2 + b*b⁻¹ + 1)) * eb
+          + (a^6*b^5*b⁻¹^5*a⁻¹^6*(a^5*b^6*b⁻¹^5*d⁻¹^2*a⁻¹^4 - d^2*d⁻¹^2 - d*b^3*d⁻¹^2*a⁻¹^2
+          - d*d⁻¹ - b^3*d⁻¹*a⁻¹^2 - 1)) * ed
+    · have hw : b ^ 3 / (d * a ^ 2) * (a / b) ^ 2 = b / d := by
+        simp only [div_eq_mul_inv, mul_inv, mul_pow, ← inv_pow]
+        linear_combination b * d⁻¹ * (a * a⁻¹ + 1) * (b * b⁻¹) ^ 2 * ea + b * d⁻¹ * (b * b⁻¹ + 1) * eb
+      have hcd : c = -(a / b * d) := by
+        rw [div_eq_mul_inv]
+        · linear_combination (b⁻¹) * hq + (-c) * eb
+      have e5 := mul_inv_cancel₀ h5
       refine mul_left_cancel₀ h5 ?_
-      rw [hinv i, ← bringLin_eq, bringLin, hw, hcd]; field_simp; ring
+      rw [hinv i, ← bringLin_eq, bringLin, hw, hcd]; simp only [div_eq_mul_inv]
+      · linear_combination (5*ζ^(i:ℕ)*5⁻¹*(-ζ^(3*(i:ℕ))*a + 5*ζ^(2*(i:ℕ))*d*b*5⁻¹*d⁻¹ - ζ^(2*(i:ℕ))*b
+          + 5*ζ^(i:ℕ)*a*d^2*5⁻¹*b⁻¹*d⁻¹ - ζ^(i:ℕ)*a*d^2*b⁻¹*d⁻¹ - 5*ζ^(i:ℕ)*a*d*5⁻¹*b⁻¹ + ζ^(i:ℕ)*a*d*b⁻¹
+          + 5*d*5⁻¹ - d)) * eb + (-5*ζ^(i:ℕ)*b*5⁻¹*b⁻¹*(ζ^(3*(i:ℕ))*a + ζ^(2*(i:ℕ))*b
+          + 5*ζ^(i:ℕ)*a*d*5⁻¹*b⁻¹ - ζ^(i:ℕ)*a*d*b⁻¹ - 5*d*5⁻¹ + d)) * ed
+          + (ζ^(i:ℕ)*(-ζ^(3*(i:ℕ))*a - 5*ζ^(2*(i:ℕ))*d*b^2*5⁻¹*b⁻¹*d⁻¹ + 5*ζ^(2*(i:ℕ))*d*b*5⁻¹*d⁻¹ - ζ^(2*(i:ℕ))*b
+          + 5*ζ^(i:ℕ)*a*d^2*5⁻¹*b⁻¹*d⁻¹ - 5*ζ^(i:ℕ)*a*d*5⁻¹*b⁻¹ + ζ^(i:ℕ)*a*d*b⁻¹ - 5*d^2*b*5⁻¹*b⁻¹*d⁻¹
+          + 5*d*5⁻¹ - d)) * e5
 
 /-- The values of the coordinates from those of the eigen-coordinates. -/
 theorem value_bl {ν : E → ℤ} (hn : IsNormVal ν)

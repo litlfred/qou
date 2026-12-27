@@ -44,6 +44,8 @@ for _p in (
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import _path_bridge  # noqa: E402,F401
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  AME2020 (reference-literal ratchet)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -389,7 +391,7 @@ def main() -> None:
         B_d_qou_hi = mp.mpf(
             deut_arms["reeb_unimodular_dipole_q9_smooth"]["B_2H_pred_MeV"]
         )
-        B_d_ame2020 = mp.mpf("2.22456614")
+        B_d_ame2020 = AME_B_DEUTERON_MEV_VALIDATION
 
         # External NN effective-range & Solar Fusion II benchmarks
         a_pp_exp_fm = mp.mpf("-7.8196")

@@ -511,7 +511,9 @@ theorem chiral_qTetrahedron_stiffening_closed_forms {K : Type*}
     simp [φ_fp]
   have hratio : F_perp.effCond 0 1 / Q4_perp.effCond 0 2 = 2 * (1 + two_q) / (2 + two_q) := by
     rw [hC_fp, hC_qp]
-    field_simp [htwo_ne, h1_ne, h2_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*(2 + two_q)⁻¹*(two_q*two_q⁻¹ - 1)) * htwo_eq + (2*(2 + two_q)⁻¹*(q
+        + qinv + 1)) * (mul_inv_cancel₀ htwo_ne)
   refine ⟨hc01, hc02, hc12, hC_fw, hC_qp, hC_fp, hratio, ?_⟩
   rw [hratio, lt_div_iff₀ h2_pos]
   linarith
@@ -1102,8 +1104,8 @@ theorem cayley_qTetrahedron_hinge_energy_closed_form {K : Type*}
   have hclosed : 8 * (stepTwo q qinv) ^ 2 / (1 + (stepTwo q qinv / 2) ^ 2) ^ 2 =
       128 * (stepTwo q qinv) ^ 2 / (qIntSym q qinv 2) ^ 4 := by
     rw [hdenom]
-    field_simp [htwo_ne]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   refine ⟨hzero, hrat.trans hclosed, ?_⟩
   rw [hrat, hclosed]
   exact div_pos (mul_pos (by norm_num) (sq_pos_of_pos h_pos)) (pow_pos htwo_pos 4)

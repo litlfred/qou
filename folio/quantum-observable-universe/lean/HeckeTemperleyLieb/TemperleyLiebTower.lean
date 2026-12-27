@@ -126,79 +126,44 @@ theorem qint_three_term_pair (q r X Y : R) (hqr : q * r = 1) :
     (X * q ^ 2 - Y * r ^ 2) + (X - Y) = (q + r) * (X * q - Y * r) := by
   linear_combination (-(X - Y)) * hqr
 
-end Recursion
-
-section BranchingQuotient
-
-variable {R : Type*} [Field R]
-
-/-- **Branching coherence of the Markov trace, at every level of the tower.**
-
-`y₍ₙ₊₁₋ₖ,ₖ₎ + y₍ₙ₋ₖ,ₖ₊₁₎ = y₍ₙ₋ₖ,ₖ₎` — the two ways of adding a box to a
-two-row Young diagram, summing to the weight one level down. With the closed
-form `y = [m]/[2]ⁿ` and `m = n − 2k + 1` this is exactly the recursion above
-divided through by `[2]ⁿ⁺¹`.
-
-Stated with `D = [2] = q + r` and the three numerators abstracted, so it is
-visibly the same identity: nothing about `SU(2)`, about `q₀`, or about the
-convention enters.
-
-`D ≠ 0` is genuinely needed, not defensive: `q · r = 1` together with `q + r = 0`
-forces `q² = −1`, which no ordered field admits but `ℂ` does, and there the
-statement is false (`0 = (Xq − Yr)/P`). At the physical `q₀ > 0`,
-`D = q + q⁻¹ ≥ 2`. -/
-theorem markov_branching_general (q r X Y D P : R) (hqr : q * r = 1)
-    (hD : D = q + r) (hDne : D ≠ 0) (hP : P ≠ 0) :
-    ((X * q ^ 2 - Y * r ^ 2) + (X - Y)) / (D * P) = (X * q - Y * r) / P := by
+/-- **Branching coherence over a commutative ring.** The ring form of
+`markov_branching_general`, with `D` and `P` units and division through `Ring.inverse`. -/
+theorem markov_branching_general_ring (q r X Y D P : R) (hqr : q * r = 1)
+    (hD : D = q + r) (hDu : IsUnit D) (hPu : IsUnit P) :
+    ((X * q ^ 2 - Y * r ^ 2) + (X - Y)) * Ring.inverse (D * P)
+      = (X * q - Y * r) * Ring.inverse P := by
   rw [qint_three_term_pair q r X Y hqr, ← hD]
-  exact mul_div_mul_left _ _ hDne
+  have h1 : D * P * Ring.inverse (D * P) = 1 := Ring.mul_inverse_cancel _ (hDu.mul hPu)
+  have h2 : P * Ring.inverse P = 1 := Ring.mul_inverse_cancel _ hPu
+  linear_combination (X * q - Y * r) * (Ring.inverse P * h1 - D * Ring.inverse (D * P) * h2)
 
-/-! ### Normalisation -/
+/-- **`[2]³ = [4] + 2[2]` over a commutative ring**, with `q` a unit and `q⁻¹ = Ring.inverse q`. -/
+theorem qdim_normalisation_three_ring (q : R) (hq : IsUnit q) :
+    (q + Ring.inverse q) ^ 3
+      = (q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3) + 2 * (q + Ring.inverse q) := by
+  linear_combination (3 * q + 3 * Ring.inverse q) * Ring.mul_inverse_cancel q hq
 
-/-- **The `SU(2)` Markov trace normalises at three strands: `[2]³ = [4] + 2[2]`.**
+/-- **`[2]⁴ = [5] + 3[3] + 2[1]` over a commutative ring.** -/
+theorem qdim_normalisation_four_ring (q : R) (hq : IsUnit q) :
+    (q + Ring.inverse q) ^ 4
+      = (q ^ 4 + q ^ 2 + 1 + Ring.inverse q ^ 2 + Ring.inverse q ^ 4)
+        + 3 * (q ^ 2 + 1 + Ring.inverse q ^ 2) + 2 * 1 := by
+  linear_combination (4 * q ^ 2 + 6 * (q * Ring.inverse q + 1) + 4 * Ring.inverse q ^ 2) *
+    Ring.mul_inverse_cancel q hq
 
-This is `tr_M(1) = 1` with the closed-form weights: `y₍₃₎·1 + y₍₂,₁₎·2 = 1`
-means `[4] + 2[2] = [2]³`, the multiplicities `1, 2` being `dim (3)` and
-`dim (2,1)`. Equivalently it is the `q`-dimension of `V^⊗3` for the 2-dimensional
-`V`, decomposed as `V₃ ⊕ 2 V₁`.
+/-- **`[5] + [3] = [2]·[4]` over a commutative ring.** -/
+theorem branch_four_to_three_sym_ring (q : R) (hq : IsUnit q) :
+    (q ^ 4 + q ^ 2 + 1 + Ring.inverse q ^ 2 + Ring.inverse q ^ 4)
+        + (q ^ 2 + 1 + Ring.inverse q ^ 2)
+      = (q + Ring.inverse q) * (q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3) := by
+  linear_combination (-(q ^ 2 + Ring.inverse q ^ 2) - 2) * Ring.mul_inverse_cancel q hq
 
-Written on `q` and `q⁻¹` with the `q`-integers expanded; the certificate uses
-only `q · q⁻¹ = 1`. -/
-theorem qdim_normalisation_three (q : R) (hq : q ≠ 0) :
-    (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + 2 * (q + q⁻¹) := by
-  linear_combination (3 * q + 3 * q⁻¹) * mul_inv_cancel₀ hq
+/-- **`[3] + [1] = [2]²` over a commutative ring.** -/
+theorem branch_four_to_three_mixed_ring (q : R) (hq : IsUnit q) :
+    (q ^ 2 + 1 + Ring.inverse q ^ 2) + 1 = (q + Ring.inverse q) ^ 2 := by
+  linear_combination (-2 : R) * Ring.mul_inverse_cancel q hq
 
-/-- **…and at four strands: `[2]⁴ = [5] + 3[3] + 2[1]`.**
-
-`y₍₄₎·1 + y₍₃,₁₎·3 + y₍₂,₂₎·2 = 1`, with `dim (4) = 1`, `dim (3,1) = 3`,
-`dim (2,2) = 2`. The three-row and four-row blocks contribute nothing because
-their weights are zero — which is precisely why the count closes on `1 + 3 + 2`
-shapes rather than all five partitions of 4. -/
-theorem qdim_normalisation_four (q : R) (hq : q ≠ 0) :
-    (q + q⁻¹) ^ 4
-      = (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
-        + 3 * (q ^ 2 + 1 + q⁻¹ ^ 2) + 2 * 1 := by
-  linear_combination (4 * q ^ 2 + 6 * (q * q⁻¹ + 1) + 4 * q⁻¹ ^ 2) * mul_inv_cancel₀ hq
-
-/-- **`[5] + [3] = [2]·[4]`** — the branching `y₍₃₎[H₃] = y₍₄₎ + y₍₃,₁₎`,
-after clearing `[2]⁴`. An instance of `qint_three_term_pair` at `m = 3`. -/
-theorem branch_four_to_three_sym (q : R) (hq : q ≠ 0) :
-    (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) + (q ^ 2 + 1 + q⁻¹ ^ 2)
-      = (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by
-  linear_combination (-(q ^ 2 + q⁻¹ ^ 2) - 2) * mul_inv_cancel₀ hq
-
-/-- **`[3] + [1] = [2]²`** — the branching `y₍₂,₁₎[H₃] = y₍₃,₁₎ + y₍₂,₂₎`.
-An instance at `m = 1`. Note the right-hand side is `[2]·[2]`, so this is the
-`m = 1` case of the same recursion, not a separate fact.
-
-Needs `q ≠ 0`: expanding `(q + q⁻¹)²` produces the cross term `2·q·q⁻¹`, and
-`ring` alone treats `q⁻¹` as an atom, so `2 + q² + q⁻² = 2·q·q⁻¹ + q² + q⁻²`
-does not close without it. -/
-theorem branch_four_to_three_mixed (q : R) (hq : q ≠ 0) :
-    (q ^ 2 + 1 + q⁻¹ ^ 2) + 1 = (q + q⁻¹) ^ 2 := by
-  linear_combination (-2 : R) * mul_inv_cancel₀ hq
-
-end BranchingQuotient
+end Recursion
 
 section CatalanCount
 
@@ -350,7 +315,7 @@ end Pinning
 
 section PinningOrdered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The scaling factor is strictly positive, so it can be cancelled. -/
 theorem antisym_scale_pos (q : R) : 0 < (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
@@ -358,67 +323,53 @@ theorem antisym_scale_pos (q : R) : 0 < (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
   have h2 : (0 : R) < q ^ 4 + q ^ 2 + 1 := by positivity
   exact mul_pos h1 h2
 
-/-- **Convention D kills the antisymmetriser.** `z(q²+1) = q³ ⟹ y₍₁³₎ = 0`. -/
-theorem conventionD_kills_antisymmetriser (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
+/-- **Convention D kills the antisymmetriser, over an ordered commutative ring**, on a formal
+inverse pair `q · r = 1`. The ring form of `conventionD_kills_antisymmetriser`. -/
+theorem conventionD_kills_antisymmetriser_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
     (hz : z * (q ^ 2 + 1) = q ^ 3)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     y₁₃ = 0 := by
-  have hqr : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hf := y_antisym_factorisation q q⁻¹ z y₃ y₂₁ y₁₃ hqr h1 h2 h3
+  have hf := y_antisym_factorisation q r z y₃ y₂₁ y₁₃ hqr h1 h2 h3
   rw [hz, sub_self, mul_zero] at hf
   rcases mul_eq_zero.mp hf with h | h
   · exact h
   · exact absurd h (ne_of_gt (antisym_scale_pos q))
 
-/-- **…and only convention D or the trivial branch does.** The converse: if the
-antisymmetric weight vanishes then `z = q` or `z(q²+1) = q³`. Together with
-`conventionD_kills_antisymmetriser` this is an iff, and it is what excludes
-convention C by derivation — `1/(q^{1/2}+q^{-1/2})` is neither root. -/
-theorem antisym_vanishes_only_at_two_roots (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
-    (hy : y₁₃ = 0)
+/-- **…and only convention D or the trivial branch does**, over an ordered commutative ring. -/
+theorem antisym_vanishes_only_at_two_roots_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
+    (hq : 0 < q) (hy : y₁₃ = 0)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     z = q ∨ z * (q ^ 2 + 1) = q ^ 3 := by
-  have hqr : q * q⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hq)
-  have hf := y_antisym_factorisation q q⁻¹ z y₃ y₂₁ y₁₃ hqr h1 h2 h3
+  have hf := y_antisym_factorisation q r z y₃ y₂₁ y₁₃ hqr h1 h2 h3
   rw [hy, zero_mul] at hf
   have h0 : q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) = 0 := hf.symm
   rcases mul_eq_zero.mp h0 with hA | hB
   · rcases mul_eq_zero.mp hA with hq2 | hzq
-    · exact absurd hq2 (pow_ne_zero 2 (ne_of_gt hq))
+    · exact absurd hq2 (pow_pos hq 2).ne'
     · exact Or.inl (by linarith)
   · exact Or.inr (by linarith)
 
-/-- **The trivial branch is not a competitor.** At `z = q` the whole trace
-collapses: `y₍₂,₁₎ = 0` and `y₍₃₎ = 1`, i.e. the one-dimensional character. It
-carries no mixed-symmetry block, hence no isospin structure — `μ₊` and `μ₋`
-degenerate to `1` and `0`. So it is a Markov trace only in the empty sense.
-
-Consequence, and the point of this section: **convention D is the UNIQUE
-non-trivial Markov trace on `H₃(q)` whose radical contains the three-strand
-antisymmetriser.** -/
-theorem z_eq_q_forces_trivial (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q) (hz : z = q)
+/-- **The trivial branch is not a competitor**, over an ordered commutative ring. -/
+theorem z_eq_q_forces_trivial_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1) (hq : 0 < q)
+    (hz : z = q)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     y₃ = 1 ∧ y₂₁ = 0 ∧ y₁₃ = 0 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hqr : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
-  -- `z = q` is the left root, so the antisymmetric weight vanishes
-  have hf := y_antisym_factorisation q q⁻¹ z y₃ y₂₁ y₁₃ hqr h1 h2 h3
+  have hf := y_antisym_factorisation q r z y₃ y₂₁ y₁₃ hqr h1 h2 h3
   rw [hz, sub_self, mul_zero, zero_mul] at hf
   have h13 : y₁₃ = 0 := by
     rcases mul_eq_zero.mp hf with h | h
     · exact h
     · exact absurd h (ne_of_gt (antisym_scale_pos q))
-  -- and the branch relation then forces the mixed weight to vanish too
-  have hb := singlet_branch_pair q q⁻¹ z y₃ y₂₁ y₁₃ h1 h2
+  have hb := singlet_branch_pair q r z y₃ y₂₁ y₁₃ h1 h2
   rw [hz, sub_self, h13, add_zero] at hb
-  have hinv : (0 : R) < q⁻¹ := inv_pos.mpr hq
-  have hs : (0 : R) < q + q⁻¹ := by linarith
+  have hinv : (0 : R) < r := pos_of_mul_pos_right (by rw [hqr]; exact one_pos) hq.le
+  have hs : (0 : R) < q + r := by linarith
   have h21 : y₂₁ = 0 := by
     rcases mul_eq_zero.mp hb with hc | hc
     · exact absurd hc (ne_of_gt hs)
@@ -426,41 +377,27 @@ theorem z_eq_q_forces_trivial (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q) (hz : 
   refine ⟨?_, h21, h13⟩
   rw [h21, h13] at h1; linarith
 
-/-- **The closed-form mixed weight under convention D.** `y₍₂,₁₎ = q²/(q²+1)²`,
-which is `1/[2]_q²`, which is `μ₋`, which is `μ_pp · μ_nn`. Four descriptions of
-`0.24729788674803459841` that were previously related only by measurement.
-
-Derived rather than asserted: the pinning kills `y₍₁³₎`, then
-`singlet_branch_pair` reads off `(q + q⁻¹) y₍₂,₁₎ = q − z`. -/
-theorem y_mixed_conventionD (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+/-- **The closed-form mixed weight under convention D**, over an ordered commutative ring. -/
+theorem y_mixed_conventionD_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
     (hz : z * (q ^ 2 + 1) = q ^ 3)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     y₂₁ * (q ^ 2 + 1) ^ 2 = q ^ 2 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have h13 : y₁₃ = 0 :=
-    conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ hq0 hz h1 h2 h3
-  have hb := singlet_branch_pair q q⁻¹ z y₃ y₂₁ y₁₃ h1 h2
+  have h13 : y₁₃ = 0 := conventionD_kills_antisymmetriser_pair q r z y₃ y₂₁ y₁₃ hqr hz h1 h2 h3
+  have hb := singlet_branch_pair q r z y₃ y₂₁ y₁₃ h1 h2
   rw [h13, add_zero] at hb
-  -- `(q + q⁻¹) y₂₁ = q − z`, and `z(q²+1) = q³` gives `q − z = q/(q²+1)`
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
-  have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
-  linear_combination (q ^ 2 + 1) * q * hb - q * hz - y₂₁ * (q ^ 2 + 1) * hqq
+  linear_combination (q ^ 2 + 1) * q * hb - q * hz - y₂₁ * (q ^ 2 + 1) * hqr
 
-/-- **The closed-form symmetric weight under convention D.**
-`y₍₃₎ = (q⁴+1)/(q²+1)²`, which is `[4]_q/[2]_q³`, `0.50540422650393080319`.
-Immediate from the mixed weight and `tr_M(1) = 1`. -/
-theorem y_sym_conventionD (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+/-- **The closed-form symmetric weight under convention D**, over an ordered commutative ring. -/
+theorem y_sym_conventionD_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
     (hz : z * (q ^ 2 + 1) = q ^ 3)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     y₃ * (q ^ 2 + 1) ^ 2 = q ^ 4 + 1 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have h13 : y₁₃ = 0 :=
-    conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ hq0 hz h1 h2 h3
-  have h21 := y_mixed_conventionD q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3
+  have h13 : y₁₃ = 0 := conventionD_kills_antisymmetriser_pair q r z y₃ y₂₁ y₁₃ hqr hz h1 h2 h3
+  have h21 := y_mixed_conventionD_pair q r z y₃ y₂₁ y₁₃ hqr hz h1 h2 h3
   have : y₃ = 1 - 2 * y₂₁ := by rw [h13] at h1; linarith
   rw [this]
   nlinarith [h21]
@@ -478,74 +415,56 @@ determined, by `conventionD_unique_nontrivial` below. -/
 def IsConventionD {R : Type*} [CommRing R] (q z : R) : Prop :=
   z * (q ^ 2 + 1) = q ^ 3
 
-/-- The divided form, for reading off the value. -/
-theorem isConventionD_iff_eq_div (q z : R) :
-    IsConventionD q z ↔ z = q ^ 3 / (q ^ 2 + 1) := by
-  have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
-  rw [IsConventionD, eq_div_iff hs]
+/-- **`q − z` is the Temperley–Lieb loop reciprocal, over a commutative ring**, on a formal
+inverse pair `q · r = 1`. The ring form of `loop_reciprocal`. -/
+theorem loop_reciprocal_pair {R : Type*} [CommRing R] (q r z : R) (hqr : q * r = 1)
+    (hD : IsConventionD q z) : (q - z) * (q + r) = 1 := by
+  rw [IsConventionD] at hD
+  linear_combination (1 - q ^ 2 + z * q) * hqr - r * hD
 
-/-- **`prop:convention-d-kills-antisymmetriser`, assembled.** For the Wedderburn weights of a
-Markov trace on `H₃(q)` normalised by `tr(1) = 1`, `tr(σ) = z`, `tr(σ₀σ₁) = z²`, and `q > 0`:
-`y₍₁³₎ = 0` iff `z = q` or `z(q²+1) = q³`; and `z = q` forces `(y₃, y₂₁, y₁₃) = (1, 0, 0)`. -/
-theorem antisym_vanishes_iff_two_roots (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+/-- **`prop:convention-d-kills-antisymmetriser`, assembled, over an ordered commutative ring.** -/
+theorem antisym_vanishes_iff_two_roots_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
+    (hq : 0 < q)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     (y₁₃ = 0 ↔ z = q ∨ z * (q ^ 2 + 1) = q ^ 3) ∧
       (z = q → y₃ = 1 ∧ y₂₁ = 0 ∧ y₁₃ = 0) := by
-  refine ⟨⟨fun hy => antisym_vanishes_only_at_two_roots q z y₃ y₂₁ y₁₃ hq hy h1 h2 h3, ?_⟩,
-    fun hz => z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3⟩
+  refine ⟨⟨fun hy => antisym_vanishes_only_at_two_roots_pair q r z y₃ y₂₁ y₁₃ hqr hq hy h1 h2 h3,
+    ?_⟩, fun hz => z_eq_q_forces_trivial_pair q r z y₃ y₂₁ y₁₃ hqr hq hz h1 h2 h3⟩
   rintro (hz | hz)
-  · exact (z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3).2.2
-  · exact conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hz h1 h2 h3
+  · exact (z_eq_q_forces_trivial_pair q r z y₃ y₂₁ y₁₃ hqr hq hz h1 h2 h3).2.2
+  · exact conventionD_kills_antisymmetriser_pair q r z y₃ y₂₁ y₁₃ hqr hz h1 h2 h3
 
-/-! ### Characterisation -/
-
-/-- **THE SHARPEST FORM. Convention D ⟺ the antisymmetriser dies and the
-mixed-symmetry block survives.**
-
-Both directions, from the three normalisations alone:
-
-  * `→` D kills `y₍₁³₎` (`conventionD_kills_antisymmetriser`) and leaves
-    `y₍₂,₁₎ (q²+1)² = q² ≠ 0` (`y_mixed_conventionD`).
-  * `←` `y₍₁³₎ = 0` admits only `z = q` or D
-    (`antisym_vanishes_only_at_two_roots`), and `z = q` forces `y₍₂,₁₎ = 0`
-    (`z_eq_q_forces_trivial`), contradicting survival. So D.
-
-Read the right-hand side as "the trace factors through Temperley–Lieb **and is
-not the one-dimensional character**". Convention D is exactly that, and nothing
-else is. This is the statement to cite; the rest of the section is its scaffolding. -/
-theorem conventionD_unique_nontrivial (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+/-- **Convention D ⟺ the antisymmetriser dies and the mixed-symmetry block survives**, over
+an ordered commutative ring. The ring form of `conventionD_unique_nontrivial`. -/
+theorem conventionD_unique_nontrivial_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
+    (hq : 0 < q)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     IsConventionD q z ↔ (y₁₃ = 0 ∧ y₂₁ ≠ 0) := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
   constructor
   · intro hD
-    refine ⟨conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ hq0 hD h1 h2 h3, ?_⟩
+    refine ⟨conventionD_kills_antisymmetriser_pair q r z y₃ y₂₁ y₁₃ hqr hD h1 h2 h3, ?_⟩
     intro hzero
-    have hm := y_mixed_conventionD q z y₃ y₂₁ y₁₃ hq hD h1 h2 h3
+    have hm := y_mixed_conventionD_pair q r z y₃ y₂₁ y₁₃ hqr hD h1 h2 h3
     rw [hzero, zero_mul] at hm
-    exact absurd hm.symm (by positivity)
+    exact absurd hm.symm (pow_pos hq 2).ne'
   · rintro ⟨h13, h21⟩
-    rcases antisym_vanishes_only_at_two_roots q z y₃ y₂₁ y₁₃ hq h13 h1 h2 h3 with hzq | hD
-    · exact absurd (z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hzq h1 h2 h3).2.1 h21
+    rcases antisym_vanishes_only_at_two_roots_pair q r z y₃ y₂₁ y₁₃ hqr hq h13 h1 h2 h3 with
+      hzq | hD
+    · exact absurd (z_eq_q_forces_trivial_pair q r z y₃ y₂₁ y₁₃ hqr hq hzq h1 h2 h3).2.1 h21
     · exact hD
 
-/-- **Convention C is excluded**, by derivation rather than by ruling. If the
-antisymmetriser survives — `y₍₁³₎ ≠ 0`, which is C's situation with
-`y₍₁³₎ = 0.0227449` — then `z` is not convention D. (CONVENTION-C:
-KEEP_HISTORICAL -- the hypothesis of this theorem IS C's nonzero weight.)
-Contrapositive of the
-forward direction above. -/
-theorem not_conventionD_of_antisym_survives (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+/-- **Convention C is excluded**, over an ordered commutative ring. -/
+theorem not_conventionD_of_antisym_survives_pair (q r z y₃ y₂₁ y₁₃ : R) (hqr : q * r = 1)
     (hsurv : y₁₃ ≠ 0)
     (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
-    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (h2 : q * y₃ + (q - r) * y₂₁ - r * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + r ^ 2 * y₁₃ = z ^ 2) :
     ¬ IsConventionD q z := fun hD =>
-  hsurv (conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hD h1 h2 h3)
+  hsurv (conventionD_kills_antisymmetriser_pair q r z y₃ y₂₁ y₁₃ hqr hD h1 h2 h3)
 
 end PinningOrdered
 
@@ -837,6 +756,203 @@ section LoopParameter
 
 variable {R : Type*} [Field R]
 
+/-! ### Field corollaries of the ring forms above
+
+The branching and normalisation identities (`Recursion`) and the convention-D pinning
+(`PinningOrdered`, over an ordered commutative ring on a formal inverse pair `q · r = 1`),
+specialised to a field with `r = q⁻¹`. -/
+
+/-- **Branching coherence of the Markov trace, at every level of the tower.**
+
+`y₍ₙ₊₁₋ₖ,ₖ₎ + y₍ₙ₋ₖ,ₖ₊₁₎ = y₍ₙ₋ₖ,ₖ₎` — the two ways of adding a box to a
+two-row Young diagram, summing to the weight one level down. With the closed
+form `y = [m]/[2]ⁿ` and `m = n − 2k + 1` this is exactly the recursion above
+divided through by `[2]ⁿ⁺¹`.
+
+Stated with `D = [2] = q + r` and the three numerators abstracted, so it is
+visibly the same identity: nothing about `SU(2)`, about `q₀`, or about the
+convention enters.
+
+`D ≠ 0` is genuinely needed, not defensive: `q · r = 1` together with `q + r = 0`
+forces `q² = −1`, which no ordered field admits but `ℂ` does, and there the
+statement is false (`0 = (Xq − Yr)/P`). At the physical `q₀ > 0`,
+`D = q + q⁻¹ ≥ 2`. -/
+theorem markov_branching_general (q r X Y D P : R) (hqr : q * r = 1)
+    (hD : D = q + r) (hDne : D ≠ 0) (hP : P ≠ 0) :
+    ((X * q ^ 2 - Y * r ^ 2) + (X - Y)) / (D * P) = (X * q - Y * r) / P := by
+  have h := markov_branching_general_ring q r X Y D P hqr hD (Ne.isUnit hDne) (Ne.isUnit hP)
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+
+/-! ### Normalisation -/
+
+/-- **The `SU(2)` Markov trace normalises at three strands: `[2]³ = [4] + 2[2]`.**
+
+This is `tr_M(1) = 1` with the closed-form weights: `y₍₃₎·1 + y₍₂,₁₎·2 = 1`
+means `[4] + 2[2] = [2]³`, the multiplicities `1, 2` being `dim (3)` and
+`dim (2,1)`. Equivalently it is the `q`-dimension of `V^⊗3` for the 2-dimensional
+`V`, decomposed as `V₃ ⊕ 2 V₁`.
+
+Written on `q` and `q⁻¹` with the `q`-integers expanded; the certificate uses
+only `q · q⁻¹ = 1`. -/
+theorem qdim_normalisation_three (q : R) (hq : q ≠ 0) :
+    (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + 2 * (q + q⁻¹) := by
+  simpa only [Ring.inverse_eq_inv'] using qdim_normalisation_three_ring q (Ne.isUnit hq)
+
+/-- **…and at four strands: `[2]⁴ = [5] + 3[3] + 2[1]`.**
+
+`y₍₄₎·1 + y₍₃,₁₎·3 + y₍₂,₂₎·2 = 1`, with `dim (4) = 1`, `dim (3,1) = 3`,
+`dim (2,2) = 2`. The three-row and four-row blocks contribute nothing because
+their weights are zero — which is precisely why the count closes on `1 + 3 + 2`
+shapes rather than all five partitions of 4. -/
+theorem qdim_normalisation_four (q : R) (hq : q ≠ 0) :
+    (q + q⁻¹) ^ 4
+      = (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
+        + 3 * (q ^ 2 + 1 + q⁻¹ ^ 2) + 2 * 1 := by
+  simpa only [Ring.inverse_eq_inv'] using qdim_normalisation_four_ring q (Ne.isUnit hq)
+
+/-- **`[5] + [3] = [2]·[4]`** — the branching `y₍₃₎[H₃] = y₍₄₎ + y₍₃,₁₎`,
+after clearing `[2]⁴`. An instance of `qint_three_term_pair` at `m = 3`. -/
+theorem branch_four_to_three_sym (q : R) (hq : q ≠ 0) :
+    (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) + (q ^ 2 + 1 + q⁻¹ ^ 2)
+      = (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by
+  simpa only [Ring.inverse_eq_inv'] using branch_four_to_three_sym_ring q (Ne.isUnit hq)
+
+/-- **`[3] + [1] = [2]²`** — the branching `y₍₂,₁₎[H₃] = y₍₃,₁₎ + y₍₂,₂₎`.
+An instance at `m = 1`. Note the right-hand side is `[2]·[2]`, so this is the
+`m = 1` case of the same recursion, not a separate fact.
+
+Needs `q ≠ 0`: expanding `(q + q⁻¹)²` produces the cross term `2·q·q⁻¹`, and
+`ring` alone treats `q⁻¹` as an atom, so `2 + q² + q⁻² = 2·q·q⁻¹ + q² + q⁻²`
+does not close without it. -/
+theorem branch_four_to_three_mixed (q : R) (hq : q ≠ 0) :
+    (q ^ 2 + 1 + q⁻¹ ^ 2) + 1 = (q + q⁻¹) ^ 2 := by
+  simpa only [Ring.inverse_eq_inv'] using branch_four_to_three_mixed_ring q (Ne.isUnit hq)
+
+/-! ### Normalisation, branching and convention D over an ordered field -/
+
+/-- **Convention D kills the antisymmetriser.** `z(q²+1) = q³ ⟹ y₍₁³₎ = 0`. -/
+theorem conventionD_kills_antisymmetriser [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
+    (hz : z * (q ^ 2 + 1) = q ^ 3)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    y₁₃ = 0 :=
+  conventionD_kills_antisymmetriser_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq) hz h1 h2 h3
+
+/-- **…and only convention D or the trivial branch does.** The converse: if the
+antisymmetric weight vanishes then `z = q` or `z(q²+1) = q³`. Together with
+`conventionD_kills_antisymmetriser` this is an iff, and it is what excludes
+convention C by derivation — `1/(q^{1/2}+q^{-1/2})` is neither root. -/
+theorem antisym_vanishes_only_at_two_roots [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (hy : y₁₃ = 0)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    z = q ∨ z * (q ^ 2 + 1) = q ^ 3 :=
+  antisym_vanishes_only_at_two_roots_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hq hy h1 h2 h3
+
+/-- **The trivial branch is not a competitor.** At `z = q` the whole trace
+collapses: `y₍₂,₁₎ = 0` and `y₍₃₎ = 1`, i.e. the one-dimensional character. It
+carries no mixed-symmetry block, hence no isospin structure — `μ₊` and `μ₋`
+degenerate to `1` and `0`. So it is a Markov trace only in the empty sense.
+
+Consequence, and the point of this section: **convention D is the UNIQUE
+non-trivial Markov trace on `H₃(q)` whose radical contains the three-strand
+antisymmetriser.** -/
+theorem z_eq_q_forces_trivial [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q) (hz : z = q)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    y₃ = 1 ∧ y₂₁ = 0 ∧ y₁₃ = 0 :=
+  z_eq_q_forces_trivial_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hq hz h1 h2 h3
+
+/-- **The closed-form mixed weight under convention D.** `y₍₂,₁₎ = q²/(q²+1)²`,
+which is `1/[2]_q²`, which is `μ₋`, which is `μ_pp · μ_nn`. Four descriptions of
+`0.24729788674803459841` that were previously related only by measurement.
+
+Derived rather than asserted: the pinning kills `y₍₁³₎`, then
+`singlet_branch_pair` reads off `(q + q⁻¹) y₍₂,₁₎ = q − z`. -/
+theorem y_mixed_conventionD [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (hz : z * (q ^ 2 + 1) = q ^ 3)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    y₂₁ * (q ^ 2 + 1) ^ 2 = q ^ 2 :=
+  y_mixed_conventionD_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hz h1 h2 h3
+
+/-- **The closed-form symmetric weight under convention D.**
+`y₍₃₎ = (q⁴+1)/(q²+1)²`, which is `[4]_q/[2]_q³`, `0.50540422650393080319`.
+Immediate from the mixed weight and `tr_M(1) = 1`. -/
+theorem y_sym_conventionD [LinearOrder R] [IsStrictOrderedRing R] (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (hz : z * (q ^ 2 + 1) = q ^ 3)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    y₃ * (q ^ 2 + 1) ^ 2 = q ^ 4 + 1 :=
+  y_sym_conventionD_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hz h1 h2 h3
+
+/-- The divided form, for reading off the value. -/
+theorem isConventionD_iff_eq_div [LinearOrder R] [IsStrictOrderedRing R] (q z : R) :
+    IsConventionD q z ↔ z = q ^ 3 / (q ^ 2 + 1) := by
+  have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
+  rw [IsConventionD, eq_div_iff hs]
+
+/-- **`prop:convention-d-kills-antisymmetriser`, assembled.** For the Wedderburn weights of a
+Markov trace on `H₃(q)` normalised by `tr(1) = 1`, `tr(σ) = z`, `tr(σ₀σ₁) = z²`, and `q > 0`:
+`y₍₁³₎ = 0` iff `z = q` or `z(q²+1) = q³`; and `z = q` forces `(y₃, y₂₁, y₁₃) = (1, 0, 0)`. -/
+theorem antisym_vanishes_iff_two_roots [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (y₁₃ = 0 ↔ z = q ∨ z * (q ^ 2 + 1) = q ^ 3) ∧
+      (z = q → y₃ = 1 ∧ y₂₁ = 0 ∧ y₁₃ = 0) :=
+  antisym_vanishes_iff_two_roots_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hq h1 h2 h3
+
+/-! ### Characterisation -/
+
+/-- **THE SHARPEST FORM. Convention D ⟺ the antisymmetriser dies and the
+mixed-symmetry block survives.**
+
+Both directions, from the three normalisations alone:
+
+  * `→` D kills `y₍₁³₎` (`conventionD_kills_antisymmetriser`) and leaves
+    `y₍₂,₁₎ (q²+1)² = q² ≠ 0` (`y_mixed_conventionD`).
+  * `←` `y₍₁³₎ = 0` admits only `z = q` or D
+    (`antisym_vanishes_only_at_two_roots`), and `z = q` forces `y₍₂,₁₎ = 0`
+    (`z_eq_q_forces_trivial`), contradicting survival. So D.
+
+Read the right-hand side as "the trace factors through Temperley–Lieb **and is
+not the one-dimensional character**". Convention D is exactly that, and nothing
+else is. This is the statement to cite; the rest of the section is its scaffolding. -/
+theorem conventionD_unique_nontrivial [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    IsConventionD q z ↔ (y₁₃ = 0 ∧ y₂₁ ≠ 0) :=
+  conventionD_unique_nontrivial_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hq h1 h2 h3
+
+/-- **Convention C is excluded**, by derivation rather than by ruling. If the
+antisymmetriser survives — `y₍₁³₎ ≠ 0`, which is C's situation with
+`y₍₁³₎ = 0.0227449` — then `z` is not convention D. (CONVENTION-C:
+KEEP_HISTORICAL -- the hypothesis of this theorem IS C's nonzero weight.)
+Contrapositive of the
+forward direction above. -/
+theorem not_conventionD_of_antisym_survives [LinearOrder R] [IsStrictOrderedRing R]
+    (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (hsurv : y₁₃ ≠ 0)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    ¬ IsConventionD q z :=
+  not_conventionD_of_antisym_survives_pair q q⁻¹ z y₃ y₂₁ y₁₃ (mul_inv_cancel₀ hq.ne') hsurv
+    h1 h2 h3
+
 /-- **`q − z` is the Temperley–Lieb loop reciprocal.** Under convention D,
 `(q − z)(q + q⁻¹) = 1`, i.e. `q − z = 1/δ` with `δ = [2]_q`.
 
@@ -845,9 +961,8 @@ Combined with the Markov property `tr_M(x·e_n) = (q − z)·tr_M(x)` for
 Temperley–Lieb trace — the sharpest form of the `Hₙ/rad ≅ TLₙ` statement that
 does not require constructing `TLₙ`. -/
 theorem loop_reciprocal (q z : R) (hq : q ≠ 0) (hD : IsConventionD q z) :
-    (q - z) * (q + q⁻¹) = 1 := by
-  rw [IsConventionD] at hD
-  linear_combination (1 - q ^ 2 + z * q) * mul_inv_cancel₀ hq - q⁻¹ * hD
+    (q - z) * (q + q⁻¹) = 1 :=
+  loop_reciprocal_pair q q⁻¹ z (mul_inv_cancel₀ hq) hD
 
 end LoopParameter
 

@@ -152,6 +152,7 @@ theorem leftLine_mirror (h1 : |q| ≠ 1) (hq : q ≠ 0) :
 /-- An index character sends `σ⁻¹` to `q⁻¹`. -/
 theorem index_flip (χ : A →ₐ[K] K) (hχ : χ σ = q) : χ (flip q σ) = q⁻¹ := by
   unfold Helicity.flip
+  simp only [Ring.inverse_eq_inv']
   rw [map_sub, hχ, map_smul, map_one, smul_eq_mul, mul_one]
   ring
 

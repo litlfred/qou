@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-finite-q-product-shift-and-weyl-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:finite-q-product-shift-and-weyl-square",
+  "kind": "proposition",
+  "title": "The shift equation of finite q-products and the square of a q-commuting sum",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-finite-q-product-shift-and-weyl-square"
+  ],
+  "cites": [
+    "references/faddeev_kashaev1994"
+  ],
+  "tags": [
+    "quantum-dilogarithm",
+    "q-pochhammer",
+    "weyl-algebra"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.qPochhammerTrunc_functional_eq_and_depth3",
+  "text": "finite-q-product-shift-and-weyl-square.md",
+  "provenance": "authored"
+}

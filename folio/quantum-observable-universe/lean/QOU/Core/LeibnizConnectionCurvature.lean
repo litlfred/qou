@@ -21,9 +21,10 @@ differential `δ : Ω¹ ⟶ Ω²` of constant one-forms.
   `F(a·s) = a·F(s)`.
 
 Forms are the free `A`-valued forms `A ⊗ Ω¹` of `CategoricalConnection`, with the right action
-fixed by the braiding; `Ω²`, `w` and `δ` are free parameters. Tying them to a first-order
-calculus (`QOU.CategoricalConnection.UniversalCalculus.FirstOrderCalculus`) and its exterior
-algebra is not done here. In a non-symmetric braided category the antisymmetry `β ≫ w = −w`
+fixed by the braiding; `Ω²`, `w` and `δ` are free parameters. `A ⊗ Ω¹` is a bimodule, and when
+the forms `a·∇b` span it, it is a first-order calculus
+(`QOU.LeibnizConnection.toFirstOrderCalculus`, in the Lean of
+`prop:categorical-connection-exists-braided`). Tying `Ω²` to its exterior algebra is not done. In a non-symmetric braided category the antisymmetry `β ≫ w = −w`
 forces `β² ≫ w = w`, a real restriction.
 -/
 

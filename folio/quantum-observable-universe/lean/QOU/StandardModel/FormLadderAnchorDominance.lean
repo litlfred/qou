@@ -20,11 +20,10 @@ facts behind `computations/alpha-em-form-ladder.witness.json`:
 ```
 
 with two recorded fixed points (proton- and muon-anchored).  **The recorded
-decimals live in the companion `FormLadderAnchorDominanceChecks.lean`, not
-here** (bean `qou-08zf`, 2026-09-03): they are witness output and CODATA, i.e.
-empirical inputs, and the owner's standing preference is that formal
-mathematics carry none.  This file is the mathematics; the companion is
-recorded-witness arithmetic that *instantiates* it.
+decimals are in the witness `computations/alpha-em-form-ladder.witness.json`,
+not in Lean**: they are witness output and CODATA, i.e. empirical inputs, and
+formal mathematics carries none (owner card 2026-12-26).  This file is the
+mathematics.
 
 ## Part 1 — the ladder's integers need no minimal-strand convention
 
@@ -66,15 +65,13 @@ neighbouring `δ_q` rule genuinely had.
 * `degenerate_correction_is_vacuous` — the one escape, `s = 0`, does equalise
   them, by discarding the prediction entirely.  Named so the exclusion is not
   over-claimed.
-* The instantiation on the recorded values — `predictions_differ`,
-  `anchor_gap_dominates_proton_residual` (gap more than `40×` the
-  proton-anchored residual), `leading_term_residual_dwarfs_full_form` (the
-  leading term **alone** misses by more than `5·10⁵×` the full form's
-  proton-anchored residual; quoting `q[9]_q[10]_q`'s residual as the
+* On the recorded values (prose, from the witness) the two predictions differ,
+  the anchor gap is about `47×` the proton-anchored residual, and the leading
+  term **alone** misses by more than `5·10⁵×` the full form's
+  proton-anchored residual.  Quoting `q[9]_q[10]_q`'s residual as the
   framework's α_EM accuracy is a category error of about six orders of
-  magnitude, and this file exists partly because that error was made in
-  session and had to be retracted) — is in
-  `QOU.AlphaEM.FormLadder.Checks` (`FormLadderAnchorDominanceChecks.lean`).
+  magnitude, and this file exists partly because that error was once made
+  and had to be retracted.
 
 ## Honest scope
 
@@ -84,9 +81,8 @@ carries **three unproved classes**; the result is **anchor-dependent** (which is
 Part 2's subject, not its refutation); and no coefficient is fitted.  What is
 proved is (i) an arithmetic property of the torus crossing number, and (ii) the
 structural consequence for *any* two anchor predictions — stated over a generic
-commutative ring / integral domain, per §7c; the recorded decimals enter only
-in the companion, as explicit `def`s of measured data, never as derived
-quantities.
+commutative ring / integral domain, per §7c; the recorded decimals are prose
+and never enter a statement.
 
 Part 1 is generic and convention-free (`ℕ`, `min`).  The genus term is stated
 **division-free over an arbitrary commutative ring** — no `π`, no `Real`, and no
