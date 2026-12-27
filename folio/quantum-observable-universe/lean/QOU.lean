@@ -4520,6 +4520,7 @@ import QOU.Nuclear.CKMWebPortCapAndModeSum
 import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
 import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Nuclear.ChargePlacementMirrorLaw
+import QOU.Nuclear.LevelAverageCharge
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
