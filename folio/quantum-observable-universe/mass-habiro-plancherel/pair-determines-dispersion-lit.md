@@ -42,7 +42,7 @@ and the forward implication already follows from the steps $k = 0$ and $k = 1$. 
 
 **Knot type is not the deciding datum**
 
-No source assigns a dispersion family to a knot by the geometry of its complement. The colored Jones function of every knot satisfies a linear $q$-recursion in the colour \cite{garoufalidis-le-2005}, and the colored Jones function of a torus knot is a finite Gaussian sum \cite{rosso-jones1993}. The shape of the colour recursion does not separate torus knots from hyperbolic ones:
+No source assigns a dispersion family to a knot by the geometry of its complement. The colored Jones function of every knot satisfies a linear $q$-recursion in the colour \cite{garoufalidis-le-2005}, and the colored Jones function of a torus knot is [a finite Gaussian sum](#thm:torus-knot-coloured-jones) \cite{rosso-jones1993}. The shape of the colour recursion does not separate torus knots from hyperbolic ones:
 
 | knot | minimal homogeneous recursion order in the colour |
 |---|---|

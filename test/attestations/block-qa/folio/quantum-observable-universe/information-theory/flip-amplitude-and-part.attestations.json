@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/information-theory/flip-amplitude-and-part",
+    "path": "folio/quantum-observable-universe/information-theory/flip-amplitude-and-part"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "572c2b5c5734",
+          "ts": "75a51bb126a0",
+          "lean": "9f34701bcd41",
+          "lean_statement": "3b6a44c5862e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cf771db63a38371c6628e40bf0c0e452a54e25a",
+        "evidence": "Compared with ToffoliFlipAndPart.lean, compiled with Lean 4.24.0. Lean carries 8 P. Item 1: flip_expansion (neutron to proton, target 3) and flip_and_part (both directions, all three targets). Item 2: flip_cleared, flip_ne_zero, flip_first_order. Item 3: braid_at_one, sigma_at_one. Item 4: Braided.conserves on n strands, toffoli_not_braided, not_gate_not_braided. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "572c2b5c5734",
+          "ts": "75a51bb126a0",
+          "lean": "9f34701bcd41",
+          "lean_statement": "3b6a44c5862e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
+        "evidence": "Compared with ToffoliFlipAndPart.lean, compiled with Lean 4.24.0. Lean carries 8 P. Item 1: flip_expansion (neutron to proton, target 3) and flip_and_part (both directions, all three targets). Item 2: flip_cleared, flip_ne_zero, flip_first_order. Item 3: braid_at_one, sigma_at_one. Item 4: Braided.conserves on n strands, toffoli_not_braided, not_gate_not_braided. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ length filtration** on the NF basis.
 
 **Statement**
 
-**Proposition (conditional on [Mass endomorphism conjecture](#conj:mass-endomorphism)).**
+**Proposition.**
 *Let $\beta$ be the braid representative of a particle in $H_3(R, q)$, with normal-form basis $\{\gamma = \mathbf{1},\ \sigma_0,\ \sigma_1,\ L_+ = \sigma_0\sigma_1,\ L_- = \sigma_1\sigma_0,\ e^- = \sigma_0\sigma_1\sigma_0\}$, and write $\Phi_{\mathrm{mass}}(\beta) = \Phi^{\mathrm{desc}}(\beta) + \Phi^{\mathrm{trans}}(\beta)$ for its descended and transient parts. Assume:*
 
 1. *(Level-$0$ filtration.) The fibre functor carries the descended summand $\mathrm{im}\,\hat\tau_0$ into $H_1(q) = \mathrm{span}\{\gamma\}$ and the transient summand $\ker\hat\tau_0$ into $\mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}$.*

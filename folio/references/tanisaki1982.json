@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tanisaki1982",
+  "type": "article-journal",
+  "title": "Defining ideals of the closures of the conjugacy classes and representations of the Weyl groups",
+  "author": [
+    {
+      "family": "Tanisaki",
+      "given": "T."
+    }
+  ],
+  "container-title": "Tôhoku Mathematical Journal",
+  "volume": "34",
+  "issue": "4",
+  "page": "575-585",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  }
+}

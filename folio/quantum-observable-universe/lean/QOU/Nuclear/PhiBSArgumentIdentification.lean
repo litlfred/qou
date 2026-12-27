@@ -28,7 +28,7 @@ The archimedean fibre `b`-map `fibreB(q₀) = √(ln q₀ / 2π)`, Faddeev `Φ_b
 `SArgumentIdentification`, and intermediate-value zero-crossing theorems live in
 `QOU.Transcendental.Nuclear.PhiBSArgumentIdentificationReal` in the same namespace.
 
--- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence; conj:binding-qbeta-complex-volume
+-- Ref: [leitner2026] rem:faddeev-function-decay-phase; conj:binding-qbeta-complex-volume
 -- Ref: [faddeev1995] L. D. Faddeev, Lett. Math. Phys. 34 (1995), 249–254.
 -/
 
