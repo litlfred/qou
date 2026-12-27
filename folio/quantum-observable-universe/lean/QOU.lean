@@ -15381,3 +15381,4 @@ import MathlibExt.CurvePieces.OrbitLoops
 import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.EndCocycleTransfer
+import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
