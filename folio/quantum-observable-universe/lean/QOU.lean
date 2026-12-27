@@ -480,6 +480,9 @@ import BraidKnotOctonion.Topology.PL.PieceInjectiveOfSimple
 import BraidKnotOctonion.Topology.PL.PolygonSample
 import BraidKnotOctonion.Topology.PL.RegularProjection
 import BraidKnotOctonion.Topology.PL.SampleInjective
+import BraidKnotOctonion.Topology.PL.Schoenflies.FacetPush
+import BraidKnotOctonion.Topology.PL.Schoenflies.PolytopeCut
+import BraidKnotOctonion.Topology.PL.Schoenflies.Shift
 import BraidKnotOctonion.Topology.PL.Seifert.AffineImage
 import BraidKnotOctonion.Topology.PL.Seifert.BandCoordinates
 import BraidKnotOctonion.Topology.PL.Seifert.BandEdges
