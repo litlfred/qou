@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T20:45:22Z
+updated_at: 2026-12-27T22:35:20Z
 parent: qou-uisz
 ---
 
@@ -23,3 +23,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 2026-12-27: resolved by counterexample and theorem. The factorisation fails on every cell of dimension two or more; `thm:joint-galois-braid-cells` gives the exact law for both braid actions over a commutative ring. PR #21028, issue #21027. Close when it merges.
 
 2026-12-27: PR #21028 merged (7b2fa41249). Done.
+
+
+
+## 2026-12-27 22:35Z: litlfred/qou#21028 merged
+The central factorisation fails on every cell of dimension two or more. thm:joint-galois-braid-cells gives the exact law for conjugation and for left multiplication, over a commutative ring in which the Hecke algebra splits. The b₁ status table is updated. The false conjecture and the conditional proposition are in fsh-guts.

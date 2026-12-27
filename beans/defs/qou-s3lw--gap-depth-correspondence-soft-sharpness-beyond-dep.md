@@ -1,13 +1,13 @@
 ---
 # qou-s3lw
 title: 'GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T20:45:21Z
+updated_at: 2026-12-27T22:35:20Z
 parent: qou-uisz
 ---
 
@@ -25,3 +25,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 
 ## 2026-12-27T20:44Z
 Part (a) merged in litlfred/qou#20985 (04f0ec68b7): prop:single-valued-polylog-sign. The figure-8 re-check needs no change. Still open: odd n >= 3 at shapes that are not roots of unity, the identification of the depth-n component with D_n for n >= 3, and part (b), of period-conjecture type. No session is working on this bean now.
+
+
+
+## 2026-12-27 22:35Z claimed: the rest of part (a)
+Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD): identify the depth-n component with D_n for n ≥ 3.
