@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:55Z
-updated_at: 2026-12-27T10:52:19Z
+updated_at: 2026-12-27T12:15:08Z
 parent: qou-n4nr
 ---
 
@@ -87,3 +87,8 @@ Correction to the 2026-11-22 note: `VdVWhiteheadLemma4` is no longer open. `QOU.
 
 ## 2026-12-27 10:53Z claimed
 Claimed by 'Build knot-theory Lean layer': the statement for every presentation of the link, through its Markov layer.
+
+
+
+## 2026-12-27 12:15Z
+Done: litlfred/qou#20690 (whiteheadLink_volume_conjecture_of_braidLink), with the merge manager. Close when it merges.
