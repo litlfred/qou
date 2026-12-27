@@ -215,8 +215,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1628 | 1611 | **1611 sorry-free (99%)** |
-| | Conjectures (open) | 286 | 247 | **184 class-axiomatised (64.3%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1640 | 1623 | **1623 sorry-free (99%)** |
+| | Conjectures (open) | 281 | 242 | **180 class-axiomatised (64.1%)** |
 | | Definitions | 369 | 363 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -614,6 +614,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FilteredSkewNoetherian` | `FilteredSkewNoetherian.lean` |
 | `MathlibExt.FiniteGeneratingSubset` | `FiniteGeneratingSubset.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
+| `MathlibExt.FiniteOrderTrace` | `FiniteOrderTrace.lean` |
 | `MathlibExt.FirstCoordinateShift` | `FirstCoordinateShift.lean` |
 | `MathlibExt.FiveTwoCubicRational` | `FiveTwoCubicRational.lean` |
 | `MathlibExt.FiveTwoCubicSignature` | `FiveTwoCubicSignature.lean` |
@@ -985,6 +986,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.OddGeometricKernel` | `OddGeometricKernel.lean` |
 | `MathlibExt.OddProducts` | `OddProducts.lean` |
 | `MathlibExt.OfModuleAsModule` | `OfModuleAsModule.lean` |
+| `MathlibExt.OnePointInversion` | `OnePointInversion.lean` |
 | `MathlibExt.OneSubPrimitiveRoot` | `OneSubPrimitiveRoot.lean` |
 | `MathlibExt.OpenInduction` | `OpenInduction.lean` |
 | `MathlibExt.OrbitArgument` | `OrbitArgument.lean` |
@@ -1279,6 +1281,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SchlafliAlgebra` | `SchlafliAlgebra.lean` |
 | `MathlibExt.SeifertVanKampen` | `SeifertVanKampen.lean` |
 | `MathlibExt.SelfDualSES` | `SelfDualSES.lean` |
+| `MathlibExt.SemilinearActionCenter` | `SemilinearActionCenter.lean` |
 | `MathlibExt.SemilinearSemisimple` | `SemilinearSemisimple.lean` |
 | `MathlibExt.SeparatedGauss` | `SeparatedGauss.lean` |
 | `MathlibExt.SeparatedHeight` | `SeparatedHeight.lean` |
@@ -1582,6 +1585,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GarsiaProcesi.*` | `4 files` |
 | `MathlibExt.GaussianComparison.*` | `12 files` |
 | `MathlibExt.GrobnerShirshov.*` | `1 files` |
+| `MathlibExt.HabiroKnot.*` | `6 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.HolonomyBraiding.*` | `7 files` |
 | `MathlibExt.Hyperbolic.*` | `3 files` |
@@ -1603,6 +1607,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ModularBranching.*` | `10 files` |
 | `MathlibExt.OneLoopTorsion.*` | `12 files` |
 | `MathlibExt.Order.*` | `1 files` |
+| `MathlibExt.OrderedRing.*` | `1 files` |
 | `MathlibExt.PadicPolylog.*` | `3 files` |
 | `MathlibExt.PBWCrystal.*` | `41 files` |
 | `MathlibExt.PimsnerPopa.*` | `6 files` |
@@ -1636,7 +1641,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TetrahedronIndex.*` | `3 files` |
 | `MathlibExt.TiltingSl2.*` | `8 files` |
 | `MathlibExt.Toric.*` | `5 files` |
-| `MathlibExt.TorusJones.*` | `4 files` |
+| `MathlibExt.TorusJones.*` | `5 files` |
 | `MathlibExt.TwistedGroupAlgebra.*` | `14 files` |
 | `MathlibExt.TwistedTorsion.*` | `6 files` |
 | `MathlibExt.WeightedGraph.*` | `5 files` |

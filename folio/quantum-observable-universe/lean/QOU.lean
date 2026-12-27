@@ -133,6 +133,7 @@ import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
+import BraidKnotOctonion.HabiroColourSum
 import BraidKnotOctonion.HabiroElementOfKnot
 import BraidKnotOctonion.HabiroEveryKnot
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
@@ -943,6 +944,7 @@ import HeckeTemperleyLieb.SkeinModuleSpanning
 import HeckeTemperleyLieb.SkeinTraceValues
 import HeckeTemperleyLieb.Sl3AltFirstColumn
 import HeckeTemperleyLieb.Sl3JimboTower
+import HeckeTemperleyLieb.StochasticCarrierObstructions
 import HeckeTemperleyLieb.ThreeStrandCharacters
 import HeckeTemperleyLieb.Sl3MarkovUniqueness
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
@@ -1385,6 +1387,7 @@ import MathlibExt.GridNonabelianStokes
 import MathlibExt.CurveDifferential.Derivation
 import MathlibExt.CurveDifferential.PlaneCurve
 import MathlibExt.CurveDifferential.Points
+import MathlibExt.CurveDifferential.Residue
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.GroupCohomologyDuality
@@ -1608,6 +1611,7 @@ import MathlibExt.OrderedConeCocyclePerm
 import MathlibExt.OrderedConeCrossing
 import MathlibExt.OrderedConeFaces
 import MathlibExt.OrderedConeProjective
+import MathlibExt.OrderedRing.PositiveForms
 import MathlibExt.Orientability
 import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
@@ -1920,6 +1924,7 @@ import MathlibExt.TwistedGroupAlgebra.QuasiMatrix
 import MathlibExt.TwistedGroupAlgebra.Simple
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UnitModulus
+import MathlibExt.UnitScalars
 import MathlibExt.UnitarySumNorm
 import MathlibExt.UnitsExtend
 import MathlibExt.UniversalUnit
@@ -4608,6 +4613,8 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.StackingFourStates
+import QOU.Nuclear.StraightContactsFCC
 import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
@@ -7227,9 +7234,11 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebContractionZ
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTransverse
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit.IntegralCirclePullback
+import QOU.Transcendental.BringsSurface.CartanJet.ClassicalJetExactness
 import QOU.Transcendental.BringsSurface.CartanJet.CommutingFamily
 import QOU.Transcendental.BringsSurface.CartanJet.CommutingLimit
 import QOU.Transcendental.BringsSurface.CartanJet.CurveVelocity
+import QOU.Transcendental.BringsSurface.CartanJet.CyclePeriod
 import QOU.Transcendental.BringsSurface.CartanJet.JetIntegral
 import QOU.Transcendental.BringsSurface.CartanJet.JetLevel
 import QOU.Transcendental.BringsSurface.CartanJet.JetTower
@@ -15938,6 +15947,7 @@ import QOU.MassTheory.DescendedIntegrand
 import QOU.MassTheory.DilogVolumeNotBinding
 import QOU.MassTheory.IsospinCasimirTraceFive
 import QOU.MassTheory.ProtonResidualPartitionSum
+import QOU.MassTheory.QProductZerosNotCusps
 import QOU.MassTheory.StaircaseShellWeight
 import QOU.MassTheory.TraceLinearNotAdditive
 import QOU.MassTheory.ThirdLepton
@@ -15979,7 +15989,10 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import QOU.Transcendental.MassTheory.QProductZerosNotCusps
 import QOU.Transcendental.MassTheory.TendstoBlochD
+import QOU.Transcendental.MassTheory.TorusInflectionCount
+import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
@@ -15995,5 +16008,6 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree

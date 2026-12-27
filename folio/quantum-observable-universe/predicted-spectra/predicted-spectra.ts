@@ -455,6 +455,7 @@ export default chapter({
         "gauge-conformal-invariance-interpretation",
         "three-phase-balmer-cutoff",
         "gabriels-horn-differential-redshift-comparison",
+        "lrd-throat-sim",
         "outro-predicted-spectra",
       ],
     }),

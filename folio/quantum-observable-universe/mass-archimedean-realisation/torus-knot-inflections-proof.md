@@ -10,4 +10,4 @@ The coefficient of $e_2$ is $rqC\cdot\bigl(-(rq^2C + p^2\rho)\bigr) - (-rqS)(-rq
 
 The $e_1$ coefficient has only one factor that can vanish, $S$. This is why inflections can occur only on the two equators of the torus, where $C = \pm 1$. The $e_2$ coefficient then decides between them: it vanishes when $rq^2 + p^2(1 + rC)C = 0$. On the outer equator, $C = 1$, the left side is a sum of positive terms. There the curve bends towards the axis because of both rotations. On the inner equator, $C = -1$, the two rotations bend the curve in opposite directions, and the condition is $rq^2 = p^2(1 - r)$, that is $(p^2 + q^2)\,r = p^2$. In this case the $e_3$ coefficient is $p(1-r)\bigl(p^2(1-r) - rq^2\bigr) = 0$ as well.
 
-The solutions of $\cos qt = -1$ with $0 \le t < 2\pi$ are $t = (2k+1)\pi/q$ with $0 \le k < q$. $\square$
+It remains to count. The cosine of $x$ is $-1$ exactly when $x = \pi + 2k\pi$ with an integer $k$, so $\cos qt = -1$ means $t = (2k+1)\pi/q$. For $0 \le t < 2\pi$ this requires $0 \le (2k+1)\pi < 2\pi q$, that is $k \ge 0$ and $2k + 1 < 2q$, which is $0 \le k < q$. Different $k$ give different $t$, so there are exactly $q$ inflections. $\square$
