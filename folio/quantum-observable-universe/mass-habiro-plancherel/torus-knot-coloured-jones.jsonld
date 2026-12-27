@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "The coloured Jones polynomials of the torus knots",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion"
+    "papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-torus-knot-coloured-jones"

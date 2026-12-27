@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descended-level-zero",
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
-    "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model"
+    "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model",
+    "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion"
   ],
   "cites": [
     "references/habiro2008"
