@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.FreeGroup.Reduce
 import Mathlib.Tactic
 
 /-!
@@ -19,10 +20,9 @@ Borromean braid `(σ₀σ₁⁻¹)³` closes to a link whose bracket differs fro
 have writhe `0`, so the unnormalised bracket already separates them.
 
 This is the first brick of the link-invariant library that will close
-crossing-minimality (enumerate pure 3-braids of length `≤ 6`, compute each
-bracket, confirm the minimal nontrivial Brunnian closure is the Borromean — the
-"enumerate in Python, assert in Lean" plan; the full enumeration will use
-`native_decide` for speed, documented as such). See
+crossing-minimality: `borromean_crossing_minimal` enumerates the 3-braid words of
+length `< 6` and computes the brackets of the pure words with unlinked pairs. The
+kernel evaluates everything. See
 `docs/workplans/2026-06-17-lean-link-invariant-library.md`.
 -/
 
@@ -151,7 +151,7 @@ set_option maxRecDepth 100000 in
     `B₃` being non-abelian). -/
 theorem borromean_link_nontrivial : bracket borromean ≠ bracket unlink3 := by decide
 
-/-! ## Brick 2 — crossing-minimality by enumerate-then-assert (`native_decide`)
+/-! ## Brick 2 — crossing-minimality by enumeration in the kernel
 
 The last residual of the Brunnian confinement selection: the Borromean is *the*
 **crossing-minimal** nontrivial Brunnian 3-braid. Realising the author's
@@ -177,13 +177,15 @@ Two decidable invariants combine:
   makes this lower bound *safer* (it under-counts nontrivial links, never over-
   counts, so `nontrivialBrunnian w = false` is never a false negative).
 
-`native_decide` is required (not kernel `decide`): ~1365 words × a Laurent-
-polynomial bracket each is far beyond kernel reduction (brick 1's single bracket
-took ~45 s). `native_decide` compiles the decision procedure, adding the axioms
-`Lean.ofReduceBool` + `Lean.trustCompiler` — trusting the Lean compiler, the same
-trust class as the Python enumeration oracle
-([`b3_brunnian_minimality_enumeration.py`](../../../../../computations/probes/b3_brunnian_minimality_enumeration.py));
-the two verdicts agree (minimal `= 6`), which is the audit. -/
+The kernel evaluates the enumeration (`decide +kernel`). There are 1365 words, but
+only 33 of them are pure and Brunnian, and only for these is a bracket computed.
+The Python enumeration
+([`b3_brunnian_minimality_enumeration.py`](../../../../../computations/probes/b3_brunnian_minimality_enumeration.py))
+gives the same minimum, 6.
+
+`mk_eq_one_of_length_lt_six` says more, and it needs no link invariant: a word with
+fewer than six letters that is pure and Brunnian cancels to the empty word, so its
+closure is the unlink. -/
 
 /-- Underlying strand permutation of a 3-braid word (each position holds a
     strand; `σ₁` swaps positions 0,1; `σ₂` swaps positions 1,2). The closure has
@@ -247,9 +249,7 @@ def wordsBelow6 : List (List (Nat × Bool)) := (List.range 6).flatMap allWords
 
 set_option maxRecDepth 10000 in
 /-- **Crossing-minimality of the Borromean confinement operator** (machine-
-    checked by `native_decide`; axioms `Lean.ofReduceBool` + `Lean.trustCompiler`,
-    i.e. trusting the Lean compiler — cross-checked against the Python enumeration
-    oracle, both yielding minimal crossing number `= 6`). Among 3-braid closures
+    checked in the kernel, no axioms). Among 3-braid closures
     (the framework's 3-quark setting):
 
     1. the Borromean braid `(σ₁σ₂⁻¹)³` is pure, Brunnian and nontrivial (a valid
@@ -262,13 +262,34 @@ set_option maxRecDepth 10000 in
     [`prop:confinement-operator-selection`](../../../quantum-observable-universe/particle-interactions/confinement-operator-selection.md)'s
     topological selection. Scope: 3-braid closures and braid-word crossing number
     (the framework's setting), not full link-theoretic uniqueness; nontriviality
-    is the Jones invariant — a sufficient, not complete, certificate, which only
-    strengthens the lower bound. -/
+    is the Jones invariant — a sufficient, not complete, certificate.
+    `mk_eq_one_of_length_lt_six` gives the lower bound without it. -/
 theorem borromean_crossing_minimal :
     nontrivialBrunnian borromean = true ∧
     borromean.length = 6 ∧
     wordsBelow6.all (fun w => !nontrivialBrunnian w) = true := by
-  native_decide
+  decide +kernel
+
+/-- `allWords n` contains every word with `n` letters `σ₁^±`, `σ₂^±`. -/
+theorem mem_allWords : ∀ {w : List (ℕ × Bool)}, (∀ l ∈ w, l.1 = 1 ∨ l.1 = 2) → w ∈ allWords w.length
+  | [], _ => List.mem_singleton.2 rfl
+  | (i, s) :: w, h => by
+    refine List.mem_flatMap.2 ⟨w, mem_allWords fun l hl => h l (List.mem_cons_of_mem _ hl), ?_⟩
+    rcases h _ List.mem_cons_self with h | h <;> obtain rfl : i = _ := h <;> cases s <;> simp
+
+/-- **A 3-braid word with fewer than six letters that is pure and Brunnian cancels to the empty word.** So the braid is the
+identity and its closure is the unlink: no 3-braid with fewer than six crossings closes to a nontrivial Brunnian link with three
+components.
+
+The signs add up to `0`, so the number of letters is even. Let the word have two or four letters, and let no neighbours cancel. In
+`σᵢᵐ` and `σᵢᵐσⱼⁿ` the exponent `m` is the total sign of a pair of strands, so it is `0`. In `σᵢᵏσⱼᵐσᵢˡ` the exponent `m` is even,
+because the strands return to their places, so it is `±2`, and it is the total sign of a pair. Four alternating letters permute the
+strands by the square of a 3-cycle. -/
+theorem mk_eq_one_of_length_lt_six {w : List (ℕ × Bool)} (hw : ∀ l ∈ w, l.1 = 1 ∨ l.1 = 2) (h : w.length < 6)
+    (hp : isPure w = true) (hb : brunnian w = true) : FreeGroup.mk w = 1 := by
+  have key : ∀ v ∈ wordsBelow6, isPure v = true → brunnian v = true → FreeGroup.reduce v = [] := by decide +kernel
+  rw [← FreeGroup.toWord_eq_nil_iff, FreeGroup.toWord_mk]
+  exact key w (List.mem_flatMap.2 ⟨_, List.mem_range.2 h, mem_allWords hw⟩) hp hb
 
 /-! ## Library validation + reuse — the figure-eight knot `4₁`
 
