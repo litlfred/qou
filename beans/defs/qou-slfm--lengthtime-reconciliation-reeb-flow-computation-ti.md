@@ -8,7 +8,7 @@ priority: high
 tags:
     - needs-owner-ok
 created_at: 2026-11-23T21:31:08Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-27T18:15:00Z
 parent: qou-s028
 ---
 
@@ -69,3 +69,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 
 ## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
 Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: the open premise LCQHorizonPunctureAreaConjecture is research; PR 9240 is held for the owner math-PR gate. Left in-progress under the epic owner for tracking; no new compute run.
+
+## 2026-12-27 18:15Z — owner chose "One research pass on an area" (card 18:12Z)
+Pass: literature (LQG puncture area, Kaul–Majumdar, Carlip) first, preregistration, then try to define the horizon area A from corpus objects independently of the three laws, and restate LCQHorizonPunctureAreaConjecture so it has content. A chosen area unit is a fit (forbidden). PR to the owner. Fallback offered on the card if negative: retire the class to fsh-guts (needs owner consent at that point). Bean stays open (Rule 13a).
