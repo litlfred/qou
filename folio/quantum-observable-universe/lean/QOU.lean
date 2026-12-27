@@ -845,6 +845,7 @@ import HeckeTemperleyLieb.LinkSkeinModule
 import HeckeTemperleyLieb.MacdonaldTelescope
 import HeckeTemperleyLieb.MalcevQuillenAndJucysMurphyDeformation
 import HeckeTemperleyLieb.MarkovGramRealSymm
+import HeckeTemperleyLieb.MarkovPrefactorResummation
 import HeckeTemperleyLieb.MarkovTraceAtOne
 import HeckeTemperleyLieb.MarkovTraceClassicalLimit
 import HeckeTemperleyLieb.MarkovTraceOnHecke
