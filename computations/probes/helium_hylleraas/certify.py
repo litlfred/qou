@@ -53,6 +53,10 @@ def main():
         certs.append(cert)
     wit["exact_certificates"] = {"method": "Sylvester inertia of H - E S by exact LDL^T",
                                  "width": str(WIDTH), "intervals": certs}
+    # The certificate is exact rational arithmetic on the helium Hylleraas matrices and reads no q0;
+    # it rewrites the witness in place, so keep the producer's stamp (bean qou-po7i).
+    if wit.get("q0Anchor") != "independent":
+        raise SystemExit("helium-hylleraas.witness.json lost its q0Anchor 'independent' stamp; re-run hylleraas.py first")
     json.dump(wit, open("helium-hylleraas.witness.json", "w"), indent=1)
 
 
