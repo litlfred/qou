@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import certify_c3_levels as C3  # noqa: E402
 import certify_c3_lower as L  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 CACHE = HERE / "c3-levels.json"
 WIT = HERE / "h2plus-certified-c3.witness.json"
@@ -98,8 +99,8 @@ def assemble():
                           {"name": "exploratory_bo_dvr_levels_inside", "passed": inside}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
     WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants"), indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+        reason="reads no value of q0: certified H2+ rovibrational levels in atomic units and CODATA 2022 constants"), indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":
@@ -114,7 +115,7 @@ if __name__ == "__main__":
             fcntl.flock(lk, fcntl.LOCK_EX)
             tab = json.loads(CACHE.read_text()) if CACHE.exists() else {}
             tab[N] = row
-            CACHE.write_text(json.dumps(tab, indent=1) + "\n")
+            CACHE.write_text(json.dumps(tab, indent=1, default=_mpf_strict_json_default) + "\n")
         print(N, row["seconds"], flush=True)
     else:
         assemble()

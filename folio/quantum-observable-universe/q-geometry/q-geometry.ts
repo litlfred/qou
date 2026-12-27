@@ -93,6 +93,7 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "podles-surviving-axis-figure",
         "reeb-clifford-weitzenbock",
         "reeb-clifford-weitzenbock-proof",
         "categorical-lichnerowicz",
@@ -100,6 +101,8 @@ export default chapter({
         "categorical-lichnerowicz-proof",
         "dolbeault-reading-square",
         "dolbeault-reading-square-proof",
+        "twisted-dolbeault-square",
+        "twisted-dolbeault-square-proof",
         "categorical-lichnerowicz-dolbeault",
       ],
     }),

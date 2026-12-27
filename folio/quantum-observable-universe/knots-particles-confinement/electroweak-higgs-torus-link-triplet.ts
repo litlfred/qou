@@ -12,6 +12,7 @@ export default identification({
     "prop:electroweak-triplet-bring-embedding",
     "thm:ew-triplet-far-commuting-minimal",
     "thm:ew-triplet-charge-spin-from-involution",
+    "prop:higgs-doublet-one-strand",
     "def:spin-involution",
     "prop:force-carrier-bring-uniqueness",
     "prop:torus-knot-genus-four-unique",

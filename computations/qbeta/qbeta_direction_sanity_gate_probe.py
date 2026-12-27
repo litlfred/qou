@@ -2,7 +2,7 @@
 """qbeta_direction_sanity_gate_probe.py — verify the §4(d) direction-
 sanity formalize-first gate for the Q_β c_k precision ladder.
 
-Sibling probe to `rem:q-beta-direction-sanity-gate`. Codifies the
+Sibling probe to `q-beta-direction-sanity-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E). Codifies the
 §4(d) formalize-first invariant from
 `docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md` +
 `docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md`:

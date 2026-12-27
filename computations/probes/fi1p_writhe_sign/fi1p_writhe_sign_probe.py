@@ -3,6 +3,7 @@ import json, pathlib
 from mpmath import mp, mpf, log
 from qou_substrate.constants import M_E_MEV_STR, Q_50_DIGIT_STR
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 q = mpf(Q_50_DIGIT_STR); h = q - 1 / q; z = q**3 / (q**2 + 1)
 me = mpf(M_E_MEV_STR); alpha = me / (q * (q - 1)); wr = log(1 - h)
@@ -22,5 +23,5 @@ res = dict(
                 P3=abs(split_flip - split_prod) < mpf("1e-30"),
                 P4=min(dL(t) for t in ts) > 0))
 res["checks"] = {k: bool(v) for k, v in res["checks"].items()}
-print(json.dumps(res, indent=1))
-pathlib.Path(__file__).with_name("fi1p-writhe-sign.result.json").write_text(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+pathlib.Path(__file__).with_name("fi1p-writhe-sign.result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
