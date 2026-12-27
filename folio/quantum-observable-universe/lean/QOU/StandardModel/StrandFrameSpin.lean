@@ -1,7 +1,6 @@
 import CompactQuantumMetrics.OqMatQdet
 import QOU.StandardModel.NucleonCovariantAxial
-import Mathlib.RingTheory.Coalgebra.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+import MathlibExt.TensorChannelLegs
 
 /-!
 # `QOU.StandardModel.StrandFrameSpin`: the second leg of the frame coaction as a spin
@@ -9,10 +8,12 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 The frame coaction of a strand `V` has matrix coefficients `x i j` in the function algebra. The leg
 `i` carries isospin. This file studies the leg `j`, over any commutative ring.
 
+The two general statements below are in `MathlibExt/TensorChannelLegs.lean`.
+
 **Backwards.** Let `S` be an extra factor of a strand and let `v` be fixed by the exchange
 "`σ` on isospin, `s` on `S`". Then on the part of `v` in the channel `σ = a`, the map `s` acts by
-`a⁻¹` (`channel_inverse`). So if `v` meets both channels `q` and `-q⁻¹`, `s` has both eigenvalues
-`q⁻¹` and `-q`; a factor of rank one, where `s` is a scalar, forces `[2] = 0` (`rank_one_excluded`).
+`a⁻¹` (`TensorProduct.channel_inverse`). So if `v` meets both channels `q` and `-q⁻¹`, `s` has both eigenvalues
+`q⁻¹` and `-q`; a factor of rank one, where `s` is a scalar, forces `[2] = 0` (`TensorProduct.rank_one_excluded`).
 
 **Forwards.** The product of the function algebra already has this exchange: crossing the isospin
 legs of two coefficients equals crossing their second legs (`cross_isospin_eq_cross_spin`, the FRT
@@ -22,7 +23,7 @@ The nucleon `u ⊗ u + [3] w ⊗ w` goes to `2 q [2] [3] • qdet * x 1 1` (`rea
 half and second leg one half. On the whole block the product is the pairing with that nucleon
 (`read_block_eq_form`).
 
-**Independence.** Operators acting through the two legs commute (`legs_commute`). The central element
+**Independence.** Operators acting through the two legs commute (`Coalgebra.legs_commute`). The central element
 `-1` acts by `-1` on each generator and on `qdet * x i j` (`neg_one_x`, `neg_one_qdet_mul`).
 
 That the second leg is ordinary spin is a reading. It is not proved here.
@@ -32,93 +33,9 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.StrandFrameSpin
 
-open TensorProduct QOU.AlgebraicSubstrate.OqMat QOU.StandardModel.NucleonCovariantAxial
+open QOU.AlgebraicSubstrate.OqMat QOU.StandardModel.NucleonCovariantAxial
 
 variable {R : Type*} [CommRing R]
-
-section Backwards
-
-variable {M S : Type*} [AddCommGroup M] [Module R M] [AddCommGroup S] [Module R S]
-
-/-- If `v` is fixed by `σ ⊗ s` and `π σ = a π`, then `s` acts by `a⁻¹` on the part `(π ⊗ 1) v`. -/
-theorem channel_inverse (σ π : M →ₗ[R] M) (s : S →ₗ[R] S) (a : Rˣ) (v : M ⊗[R] S)
-    (hπ : π ∘ₗ σ = (a : R) • π) (hv : TensorProduct.map σ s v = v) :
-    s.lTensor M (π.rTensor S v) = ((a⁻¹ : Rˣ) : R) • π.rTensor S v := by
-  have h1 : π.rTensor S (TensorProduct.map σ s v) = (a : R) • s.lTensor M (π.rTensor S v) := by
-    have : π.rTensor S ∘ₗ TensorProduct.map σ s = (a : R) • (s.lTensor M ∘ₗ π.rTensor S) := by
-      refine TensorProduct.ext' fun m t => ?_
-      have := LinearMap.congr_fun hπ m
-      simp only [LinearMap.comp_apply, LinearMap.smul_apply] at this
-      simp [this, smul_tmul']
-    exact LinearMap.congr_fun this v
-  rw [hv] at h1
-  have h2 := congrArg (fun t => ((a⁻¹ : Rˣ) : R) • t) h1
-  simp only [smul_smul, a.inv_mul, one_smul] at h2
-  exact h2.symm
-
-/-- **Rank one is excluded.** If `s` is a scalar and `v` meets both channels `q` and `-q⁻¹` in parts
-that no non-zero scalar kills, then `q + q⁻¹ = 0`. -/
-theorem rank_one_excluded (q c : Rˣ) (σ π ρ : M →ₗ[R] M) (v : M ⊗[R] S)
-    (hπ : π ∘ₗ σ = (q : R) • π) (hρ : ρ ∘ₗ σ = ((-q⁻¹ : Rˣ) : R) • ρ)
-    (hv : TensorProduct.map σ ((c : R) • LinearMap.id) v = v)
-    (h1 : ∀ r : R, r • π.rTensor S v = 0 → r = 0) (h2 : ∀ r : R, r • ρ.rTensor S v = 0 → r = 0) :
-    two q = 0 := by
-  have e1 := channel_inverse σ π _ q v hπ hv
-  have e2 := channel_inverse σ ρ _ (-q⁻¹) v hρ hv
-  rw [LinearMap.lTensor_smul, LinearMap.smul_apply, LinearMap.lTensor_id, LinearMap.id_apply,
-    ← sub_eq_zero, ← sub_smul] at e1 e2
-  have c1 := h1 _ e1
-  have c2 := h2 _ e2
-  simp only [inv_neg, inv_inv, Units.val_neg] at c2
-  unfold two
-  linear_combination c2 - c1
-
-end Backwards
-
-section Independence
-
-variable {A : Type*} [AddCommGroup A] [Module R A] [Coalgebra R A]
-
-/-- `a ↦ χ(a₁) a₂`, an operator acting through the first leg. -/
-noncomputable def onFirst (χ : A →ₗ[R] R) : A →ₗ[R] A :=
-  (TensorProduct.lid R A).toLinearMap ∘ₗ χ.rTensor A ∘ₗ Coalgebra.comul
-
-/-- `a ↦ a₁ ψ(a₂)`, an operator acting through the second leg. -/
-noncomputable def onSecond (ψ : A →ₗ[R] R) : A →ₗ[R] A :=
-  (TensorProduct.rid R A).toLinearMap ∘ₗ ψ.lTensor A ∘ₗ Coalgebra.comul
-
-/-- **The two legs act independently.** -/
-theorem legs_commute (χ ψ : A →ₗ[R] R) (a : A) :
-    onFirst χ (onSecond ψ a) = onSecond ψ (onFirst χ a) := by
-  let G : A ⊗[R] (A ⊗[R] A) →ₗ[R] A :=
-    (TensorProduct.lid R A).toLinearMap ∘ₗ
-      TensorProduct.map χ ((TensorProduct.rid R A).toLinearMap ∘ₗ ψ.lTensor A)
-  have hl : ∀ t : A ⊗[R] A, onFirst χ (TensorProduct.rid R A (ψ.lTensor A t)) =
-      G (TensorProduct.assoc R A A A (Coalgebra.comul.rTensor A t)) := by
-    intro t
-    refine TensorProduct.induction_on t (by simp) (fun x y => ?_) (fun s t hs ht => by
-      simp only [map_add, hs, ht])
-    have : ∀ s : A ⊗[R] A, ψ y • TensorProduct.lid R A (χ.rTensor A s) =
-        G (TensorProduct.assoc R A A A (s ⊗ₜ[R] y)) := by
-      intro s
-      refine TensorProduct.induction_on s (by simp) (fun x z => ?_) (fun s t hs ht => by
-        simp only [map_add, smul_add, add_tmul, hs, ht])
-      simp [G, smul_smul, mul_comm]
-    have h := this (Coalgebra.comul x)
-    simpa only [onFirst, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.lTensor_tmul,
-      rid_tmul, map_smul, LinearMap.rTensor_tmul] using h
-  have hr : ∀ t : A ⊗[R] A, onSecond ψ (TensorProduct.lid R A (χ.rTensor A t)) =
-      G (Coalgebra.comul.lTensor A t) := by
-    intro t
-    refine TensorProduct.induction_on t (by simp) (fun x y => ?_) (fun s t hs ht => by
-      simp only [map_add, hs, ht])
-    simp [G, onSecond]
-  have h1 := hl (Coalgebra.comul a)
-  have h2 := hr (Coalgebra.comul a)
-  rw [Coalgebra.coassoc_apply] at h1
-  exact h1.trans h2.symm
-
-end Independence
 
 section Forwards
 
@@ -130,7 +47,7 @@ def cross (q : Rˣ) {n : ℕ} (i k a b : Fin n) : R :=
   else (if a = k ∧ b = i then 1 else 0) + if i < k ∧ a = i ∧ b = k then skein q else 0
 
 /-- Crossing the isospin legs `i, k` of `x i j * x k l`, written out. -/
-theorem sum_cross_left {n : ℕ} (i k : Fin n) {B : Type*} [AddCommGroup B] [Module R B]
+theorem sum_cross_left {n : ℕ} (i k : Fin n) {B : Type*} [Ring B] [Algebra R B]
     (f : Fin n → Fin n → B) :
     ∑ a, ∑ b, cross q i k a b • f a b =
       if i = k then (q : R) • f i k else f k i + if i < k then skein q • f i k else 0 := by
@@ -308,8 +225,6 @@ end Forwards
 
 end QOU.StandardModel.StrandFrameSpin
 
-#print axioms QOU.StandardModel.StrandFrameSpin.rank_one_excluded
-#print axioms QOU.StandardModel.StrandFrameSpin.legs_commute
 #print axioms QOU.StandardModel.StrandFrameSpin.cross_isospin_eq_cross_spin
 #print axioms QOU.StandardModel.StrandFrameSpin.read_nucleon
 #print axioms QOU.StandardModel.StrandFrameSpin.read_block_eq_form

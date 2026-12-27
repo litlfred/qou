@@ -1,6 +1,6 @@
 # Result: a spin that acts independently of isospin
 
-2026-12-27. Plan: `PREREGISTRATION.md`. Lean: `QOU/StandardModel/StrandFrameSpin.lean` (commutative ring, no `sorry`). No measured value is used.
+2026-12-27. Plan: `PREREGISTRATION.md`. Lean: `QOU/StandardModel/StrandFrameSpin.lean` and `MathlibExt/TensorChannelLegs.lean` (commutative ring, no `sorry`). No measured value is used.
 
 **Verdict.** The paper already holds a two-state label on each strand, separate from isospin, that has the properties the nucleon needs. It is
 the second leg of the strand's frame coaction. That it is the spin of ordinary space is a reading, not derived. It fixes the
@@ -47,6 +47,10 @@ The energy operator acts through the isospin leg, so by `legs_commute` it does n
 | Proton-neutron pull | the pair with isospin 0 has second leg 1, the pair with isospin 1 has 0 | any energy that joins the last proton and last neutron, beyond isospin |
 
 The middle row is modulo a prime at two random `q`, for the exchange of B on nucleons, which is assumed.
+
+**Follow-up in the proton-neutron thread** (its result, not proved in Lean; I checked the weights of the state and the values at `q = 1` by hand). The nucleon state found in B gives the
+bond `q - sigma` between one strand of each of two nucleons a definite value, larger for isospin 0 than for isospin 1 (2/3 and 4/9 at `q = 1`). With exclusion
+between nucleons and an attractive bond energy between orbits, both assumed, an unpaired proton and neutron get an extra pull. Its size is open.
 
 ## What is added, and limits
 
