@@ -518,6 +518,22 @@
         "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
         "evidence": "full-block agent read (proof); prose parses aloud; noun-chain density normal for technical register"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d438272d4640",
+          "ts": "663929aca7ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "833116da4907b53ceb9a2c60bfd3622407f20222",
+        "evidence": "Lean compiled with exit 0 (axioms propext, Classical.choice, Quot.sound); page read against the Lean statement on 2026-12-27"
+      }
     ]
   }
 }
