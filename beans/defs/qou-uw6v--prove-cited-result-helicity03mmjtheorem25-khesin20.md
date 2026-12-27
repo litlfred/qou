@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T17:30:00Z
+updated_at: 2026-12-27T17:40:00Z
 parent: qou-5vkl
 ---
 
@@ -89,3 +89,9 @@ What `KhesinCorrected.ShortPathsTheoremCompact` asks, measured on main:
 - Reuse: 134 files in `KhesinClosed/` take `hI : ∀ x, extChartAt I x x ∈ interior (range I)`. Each lemma that uses it for a chart ball around a point needs a half-ball version at boundary points.
 - Literature: Vogel math/0011159 (read 2026-12-27) treats closed M with H¹ = H² = 0 only. No held source proves the boundary case. Not held, worth ingesting before deriving: Cantarella, DeTurck and Gluck on the Biot–Savart operator for domains with boundary (J. Math. Phys. 2001), and Arnold 1974 (domains in R³).
 Next honest step: prove `ShortPathsTheorem` on closed M first (the proof of Theorem25 should carry most of it), then the half-ball chart lemmas. Multi-week; it is a math change, so a pull request waits for litlfred's card.
+
+
+## 2026-12-27T17:40Z plan for the closed case, and the gap in it (thread "Drain stability beans, slice 5 of 5")
+`ShortPathsTheorem` is stated for an ARBITRARY linking form `K`, and `IsLinkingForm` asks only: measurability, integrability on products of continuous fields, and "the double integral of K over two closed piecewise C¹ curves is their linking number". The proved `khesin_metric` does not use a given `K`; it builds its own kernel (`exists_mid_limit`, path system `midPath`).
+Route: N(T,p) = ∫ K over the box (linking clause). Split off the short-path strips; `IsShortPaths.small` kills them in L¹. The rest is a two-parameter orbit average of f(x,y) = K(x,y)(ξx, ξy), which converges in L¹ by the mean ergodic theorem for the product flow. So a limit `lam_K` exists.
+Gap: the clause ∫ lam_K = helicity. For the built kernel it is proved. For an arbitrary `K`, the obvious transfer compares K with the built kernel along `midPath`-closed orbits (both integrate to the same integer). That needs `midPath` to be short for `K`, i.e. `IsShortPaths ν K g midPath`. That does not follow from `IsLinkingForm` alone: K may have any integrable singularity. Possible repairs, none chosen: add `HasInverseSquareBound` to `ShortPathsTheorem` (as `GeodesicsAreShort` already has), or prove the helicity identity for every `IsLinkingForm` by another route. Changing the statement is a math change and needs litlfred's card. Not started in Lean.
