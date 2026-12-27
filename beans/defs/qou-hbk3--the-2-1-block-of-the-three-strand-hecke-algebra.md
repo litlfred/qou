@@ -1,14 +1,14 @@
 ---
 # qou-hbk3
 title: "The (2,1) block of the Hecke algebra on three strands: two identifications the pages leave unproved"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T12:07:00Z
-updated_at: 2026-12-27T12:07:00Z
+updated_at: 2026-12-27T17:42:00Z
 parent: qou-5vkl
 targets:
     - 'rem:hecke-hook-idempotent-photon-pair'

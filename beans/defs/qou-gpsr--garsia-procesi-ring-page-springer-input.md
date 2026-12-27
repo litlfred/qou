@@ -1,14 +1,14 @@
 ---
 # qou-gpsr
 title: "The Garsia–Procesi ring carries Springer's representation: a page for the proved theorem, in place of a citation"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T13:36:00Z
-updated_at: 2026-12-27T13:36:00Z
+updated_at: 2026-12-27T17:42:00Z
 parent: qou-5vkl
 targets:
     - 'prf:delta-lambda-dt-index-unification'

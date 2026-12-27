@@ -1,14 +1,14 @@
 ---
 # qou-revu
 title: "Toffoli circuits compute every reversible function: the group they generate, and the extra wire"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T13:19:00Z
-updated_at: 2026-12-27T13:19:00Z
+updated_at: 2026-12-27T17:42:00Z
 parent: qou-5vkl
 targets:
     - 'prf:q-game-of-life'

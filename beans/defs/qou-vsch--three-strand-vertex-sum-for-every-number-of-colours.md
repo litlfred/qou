@@ -1,14 +1,14 @@
 ---
 # qou-vsch
 title: 'Three-strand vertex sum as a character sum, for every number of colours and all weights'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T11:04:00Z
-updated_at: 2026-12-27T11:04:00Z
+updated_at: 2026-12-27T17:42:00Z
 parent: qou-5vkl
 targets:
     - 'prop:vertex-sum-is-weighted-character-sum'
