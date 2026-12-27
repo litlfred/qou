@@ -2,7 +2,7 @@
 # qou-dewl
 $schema: bean/1.0.0
 title: Prove cited result arxiv-2505.00799v2#corollary:1.6 (mcspirit-rolen2025) in Lean
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -33,3 +33,5 @@ McSpiritRolenCor16 is stated relative to an abstract ResurgenceTheory R, because
 
 ## 2026-12-23 lane 3: owner adopted Fantini-Rella's definition (owner-rulings row); reading it
 Fantini-Rella (arXiv 2404.11550v3, ingested as library/arxiv-2404.11550v3) Def 3.2 needs the Stokes constants to be the coefficients of L-functions, and their Def 3.1 makes an L-series a Dirichlet series with an Euler product (multiplicative coefficients). McSpirit-Rolen sec 3.1 (Type 4) give the Stokes constant at the rational point -d/c (N | c) as C * a_m * zeta_c^(a m), poles only at m >= 1. For Tunnell's weight-3/2 cusp form eta(8z)eta(16z)theta(2z) on Gamma0(128): a(3)=2, a(11)=-2, a(33)=4 (a(3)a(11) = -4), and a(5)=a(7)=0, a(35)=-4. So under the literal definition clause (a) of Cor 1.6 fails; it holds only if 'L-function' is read without the Euler product. Asked the owner which reading to formalise.
+
+2026-12-27 06:40Z: claimed by lane R5-N1 (thread "Prove cited quantum-group results in Lean") together with qou-ub28: clause (a) first, then (c) and (b).
