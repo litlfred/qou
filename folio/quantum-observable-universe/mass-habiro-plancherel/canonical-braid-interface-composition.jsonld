@@ -27,7 +27,7 @@
   "defines": [
     "canonical-braid-interface-composition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.InterfaceComposition",
+  "leanRef": "qou:QOU.BraidKnot.InterfaceComposition",
   "text": "canonical-braid-interface-composition.md",
   "provenance": "authored"
 }

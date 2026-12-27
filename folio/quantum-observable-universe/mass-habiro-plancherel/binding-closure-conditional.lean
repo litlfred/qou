@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
 # QOU.Mass.binding_closure_conditional — rigorous-conditional binding closure
 
-Conditional on the grading identity (input C) and the per-term mass
+Conditional on the body-order series (input C) and the per-term mass
 identity (input B), the per-isotope
 binding closes to `m_e · Σ_n a_D^{(n)}`. This upgrades the many-body
 conjecture (`conj:binding-manybody-eq-jet-filtration`) to a §3b-cond
@@ -12,9 +12,9 @@ conjecture (`conj:binding-manybody-eq-jet-filtration`) to a §3b-cond
 class instance.
 
 The class `BindingClosureInput` bundles the two structural inputs:
-* `body_is_series` — obligation **(C)**, the body-order = jet-graded
-  decomposition (`conj:bond-order-eq-jet-degree`, a conjecture since
-  2026-11-21; assumed here);
+* `body_is_series` — obligation **(C)**, the binding is a finite body-order
+  series (open, assumed here; `conj:bond-order-eq-jet-degree` is about the
+  trace, not the binding, and does not supply it);
 * `term_id` — obligation **(B)**, the per-term mass identity
   `B_n = m_e · a_D^{(n)}` (the open input).
 
@@ -33,8 +33,8 @@ namespace QOU.Mass
 
 open scoped BigOperators
 
-/-- **Conditional inputs (§3b-cond class).** The grading identity (C)
-    (`conj:bond-order-eq-jet-degree`) and the per-term mass identity (B),
+/-- **Conditional inputs (§3b-cond class).** The body-order series (C)
+    and the per-term mass identity (B),
     both open; an instance supplies both. -/
 class BindingClosureInput where
   /-- Highest body order retained. -/
@@ -47,7 +47,7 @@ class BindingClosureInput where
   bodyTerm : ℕ → ℝ
   /-- The total binding `B(K)`. -/
   total : ℝ
-  /-- (C) — open (`conj:bond-order-eq-jet-degree`): binding is the body-order (= jet-graded) series. -/
+  /-- (C) — open: the binding is the finite body-order series. -/
   body_is_series : total = ∑ n ∈ Finset.range maxOrder, bodyTerm n
   /-- (B) — open: each body term is `m_e` times the `n`-th SW period. -/
   term_id : ∀ n, bodyTerm n = m_e * swPeriod n
