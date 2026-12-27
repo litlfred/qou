@@ -1605,6 +1605,7 @@ import MathlibExt.ThreeSymmetricOctonion
 import MathlibExt.ThreeSymmetricTwistorUnique
 import MathlibExt.ThreeSymmetricLedgerObataUnique
 import MathlibExt.ThreeSymmetricSphereProduct
+import MathlibExt.ThreeSymmetricRightEnd
 import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.ThreeTermForm
 import MathlibExt.TiltingSl2.Summand
