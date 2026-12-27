@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:12:40Z",
- "generatedBy": "preview-index.yml run 52179251778",
+ "generatedAt": "2026-12-27T22:14:40Z",
+ "generatedBy": "preview-index.yml run 52179269755",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,90 @@
  },
  "prs": [
   {
+   "number": 21037,
+   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
+   "branch": "claude/q-product-zeros-not-cusps",
+   "updatedAt": "2026-12-27T22:13:17Z",
+   "createdAt": "2026-12-27T22:06:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21035,
+   "title": "The staircase formula for the shell magnitude is zero: replace the conjecture with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "ed9c6c0eca4e820f61823b6ecf7d0f2baa895c24",
+   "branch": "claude/staircase-shell-weight-vanishes",
+   "updatedAt": "2026-12-27T22:13:05Z",
+   "createdAt": "2026-12-27T22:05:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21017,
+   "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "51e8fcddeb87646f55b536545d98ce16450ad23a",
+   "branch": "claude/proton-residual-not-partition-sum",
+   "updatedAt": "2026-12-27T22:13:04Z",
+   "createdAt": "2026-12-27T21:12:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21040,
+   "title": "Fix two library records that stop the site publish job",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "7f3e4ae1dc5abdc847ce134a11db8d66767f6237",
+   "branch": "claude/fix-two-outline-records",
+   "updatedAt": "2026-12-27T22:13:03Z",
+   "createdAt": "2026-12-27T22:13:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21032,
+   "title": "references(qou-m8gh): add 49 citation keys the backlog pass could not verify",
+   "stage": "ready",
+   "labels": [],
+   "head": "8850ec60a4e631e2adc9a6e608f77a0c1212d2fe",
+   "branch": "claude/m8gh-unverified-keys-2026-12-27",
+   "updatedAt": "2026-12-27T22:12:42Z",
+   "createdAt": "2026-12-27T21:54:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21023,
    "title": "Prove the branch integers and the reflection sum of the 5_2 cubic for the dilogarithm",
    "stage": "merge",
@@ -47,23 +131,6 @@
    }
   },
   {
-   "number": 21037,
-   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
-   "branch": "claude/q-product-zeros-not-cusps",
-   "updatedAt": "2026-12-27T22:06:38Z",
-   "createdAt": "2026-12-27T22:06:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 20994,
    "title": "frobenius_repose: exact and mpmath solves instead of float64",
    "stage": "ready",
@@ -77,36 +144,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    }
-  },
-  {
-   "number": 21035,
-   "title": "The staircase formula for the shell magnitude is zero: replace the conjecture with a theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "ed9c6c0eca4e820f61823b6ecf7d0f2baa895c24",
-   "branch": "claude/staircase-shell-weight-vanishes",
-   "updatedAt": "2026-12-27T22:05:29Z",
-   "createdAt": "2026-12-27T22:05:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21032,
-   "title": "references(qou-m8gh): add 49 citation keys the backlog pass could not verify",
-   "stage": "ready",
-   "labels": [],
-   "head": "80208a30f6e9edc1f3279c371106cc3134848470",
-   "branch": "claude/m8gh-unverified-keys-2026-12-27",
-   "updatedAt": "2026-12-27T22:05:24Z",
-   "createdAt": "2026-12-27T21:54:54Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20804,
@@ -218,24 +255,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
-   "number": 21017,
-   "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "51e8fcddeb87646f55b536545d98ce16450ad23a",
-   "branch": "claude/proton-residual-not-partition-sum",
-   "updatedAt": "2026-12-27T21:48:51Z",
-   "createdAt": "2026-12-27T21:12:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
