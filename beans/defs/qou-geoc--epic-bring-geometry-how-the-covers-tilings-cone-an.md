@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T07:00:00Z
+updated_at: 2026-12-27T15:30:00Z
 parent: b9cj
 targets:
     - 'conj:klein-bring-icosahedral-bridge'
@@ -118,6 +118,8 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geot` (high, in progress) Tie ħ to q through the loops on Bring's surface
 - `qou-geou` (high, completed) Match ħ and q on the circle that Bring and the Podleś sphere share
 - `qou-geos` (normal, in progress) Pictures of the covers, their tilings and how they connect
+- `qou-geov` (normal, completed) A varying q is seen only through its average
+- `qou-geow` (normal, in progress) Where a closed braid sits on Bring's surface
 
 ## Tracked elsewhere
 
