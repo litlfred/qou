@@ -21348,6 +21348,28 @@
     "title": "Cluster transformations, the tetrahedron equation and three-dimensional gauge theories"
   },
   {
+    "id": "cochran1985",
+    "type": "article-journal",
+    "title": "Concordance invariance of coefficients of Conway's link polynomial",
+    "author": [
+      {
+        "family": "Cochran",
+        "given": "Tim D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "82",
+    "issue": "3",
+    "page": "527-541"
+  },
+  {
     "id": "codata2022",
     "type": "dataset",
     "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2022",
@@ -40053,6 +40075,29 @@
     "note": "Cited in rem:transport-material-boundary. Not ingested in library/; bibliographic details not yet checked against the source."
   },
   {
+    "id": "giedt2007",
+    "type": "article-journal",
+    "title": "Power-counting theorem for staggered fermions",
+    "author": [
+      {
+        "family": "Giedt",
+        "given": "Joel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "DOI": "10.1016/j.nuclphysb.2007.05.012",
+    "URL": "https://arxiv.org/abs/hep-lat/0606003",
+    "number": "arXiv:hep-lat/0606003",
+    "note": "ACCESS: arXiv PDF read 2026-12-26, sections 3.2 and 3.3 (Reisz's lattice power-counting theorem and the Reisz-Luescher conditions V1, V2, L1, L2, C1, C2). Cited for rem in thm:lattice-weight-cut: vertices and propagator denominators depend on a only through k a and m a. Light ingest, nothing placed in library/."
+  },
+  {
     "id": "gijswijt-schrijver-tanaka2006",
     "type": "article-journal",
     "title": "New upper bounds for nonbinary codes based on the Terwilliger algebra and semidefinite programming",
@@ -47638,6 +47683,28 @@
     "URL": "https://arxiv.org/abs/2301.00125",
     "number": "arXiv:2301.00125",
     "note": "PDF library/arxiv-2301.00125v3/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+  },
+  {
+    "id": "hoste1984",
+    "type": "article-journal",
+    "title": "The Arf invariant of a totally proper link",
+    "author": [
+      {
+        "family": "Hoste",
+        "given": "Jim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "container-title": "Topology and its Applications",
+    "volume": "18",
+    "issue": "2-3",
+    "page": "163-177"
   },
   {
     "id": "arxiv-1809.03383v2",
@@ -67967,6 +68034,27 @@
     "note": "arXiv:hep-ph/9308276"
   },
   {
+    "id": "morishita2002",
+    "type": "article-journal",
+    "title": "On certain analogies between knots and primes",
+    "author": [
+      {
+        "family": "Morishita",
+        "given": "Masanori"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "550",
+    "page": "141-167"
+  },
+  {
     "id": "morishita2012",
     "type": "book",
     "title": "Knots and Primes: An Introduction to Arithmetic Topology",
@@ -69378,6 +69466,28 @@
       }
     ],
     "note": "PDF library/1172-5/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "murakami1986",
+    "type": "article-journal",
+    "title": "A recursive calculation of the Arf invariant of a link",
+    "author": [
+      {
+        "family": "Murakami",
+        "given": "Hitoshi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "container-title": "Journal of the Mathematical Society of Japan",
+    "volume": "38",
+    "issue": "2",
+    "page": "335-338"
   },
   {
     "id": "murakami2000yokota",
@@ -90395,6 +90505,27 @@
     },
     "URL": "https://arxiv.org/abs/2201.03593",
     "note": "arXiv:2201.03593. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI not recorded. Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+  },
+  {
+    "id": "weisz2010",
+    "type": "article",
+    "title": "Renormalization and lattice artifacts",
+    "author": [
+      {
+        "family": "Weisz",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1004.3462",
+    "number": "arXiv:1004.3462",
+    "note": "ACCESS: arXiv PDF read 2026-12-26, section 4.2 (Symanzik's effective action, stated there as a conjecture; coefficients depend on the spacing only weakly, logarithmically). Cited in thm:lattice-weight-cut. Light ingest, nothing placed in library/."
   },
   {
     "id": "wenzl1988",

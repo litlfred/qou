@@ -10433,6 +10433,22 @@
       "dcterms:identifier": "https://doi.org/10.1063/1.1733573"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cochran1985",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Concordance invariance of coefficients of Conway's link polynomial",
+      "dcterms:creator": [
+        "Cochran, Tim D."
+      ],
+      "dcterms:issued": "1985",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "82",
+      "bibo:issue": "3",
+      "bibo:pages": "527-541"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/codata2022",
       "@type": [
         "fabio:Work",
@@ -19753,6 +19769,21 @@
       "bibo:doi": "10.1088/0953-8984/21/39/395502"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/giedt2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Power-counting theorem for staggered fermions",
+      "dcterms:creator": [
+        "Giedt, Joel"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:doi": "10.1016/j.nuclphysb.2007.05.012",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-lat/0606003"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gijswijt-schrijver-tanaka2006",
       "@type": [
         "fabio:Work",
@@ -23519,6 +23550,22 @@
       "dcterms:issued": "2022",
       "dcterms:isPartOf": "arXiv",
       "dcterms:identifier": "https://arxiv.org/abs/2301.00125"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hoste1984",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Arf invariant of a totally proper link",
+      "dcterms:creator": [
+        "Hoste, Jim"
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Topology and its Applications",
+      "bibo:volume": "18",
+      "bibo:issue": "2-3",
+      "bibo:pages": "163-177"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hoyer2024",
@@ -33198,6 +33245,21 @@
       "bibo:pages": "131-173"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/morishita2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On certain analogies between knots and primes",
+      "dcterms:creator": [
+        "Morishita, Masanori"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "550",
+      "bibo:pages": "141-167"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/morishita2012",
       "@type": [
         "fabio:Work",
@@ -33898,6 +33960,22 @@
       "dcterms:creator": [
         "Murakami, Hitoshi"
       ]
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/murakami1986",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A recursive calculation of the Arf invariant of a link",
+      "dcterms:creator": [
+        "Murakami, Hitoshi"
+      ],
+      "dcterms:issued": "1986",
+      "dcterms:isPartOf": "Journal of the Mathematical Society of Japan",
+      "bibo:volume": "38",
+      "bibo:issue": "2",
+      "bibo:pages": "335-338"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/murakami2000yokota",
@@ -44377,6 +44455,19 @@
       ],
       "dcterms:issued": "2022",
       "dcterms:identifier": "https://arxiv.org/abs/2201.03593"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/weisz2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Renormalization and lattice artifacts",
+      "dcterms:creator": [
+        "Weisz, Peter"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:identifier": "https://arxiv.org/abs/1004.3462"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/wenzl1988",

@@ -39,9 +39,10 @@
     "cyclic-cosmology"
   ],
   "defines": [
-    "aeon-boundary"
+    "aeon-boundary",
+    "horizon-approach"
   ],
-  "leanRef": "qou:QOU.aeonBoundary",
+  "leanRef": "qou:QOU.AeonInheritance.boundary",
   "text": "aeon-boundary.md",
   "leanSource": "aeon-boundary.lean",
   "provenance": "authored"
@@ -79,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:aeon-boundary">en/quantum-observable-universe/#def:aeon-boundary</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition II.18.82</span> <strong>Boundary of an aeon.</strong> Let <code class="language-math math-inline">\mathcal{A}</code> be an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aeon">aeon</a> —a connected component of <code class="language-math math-inline">\mathrm{Bun}^{\circ}(\mathbb{P}(V))</code>.</p>
-<p>The <strong><dfn class="defterm" id="term-aeon-boundary">boundary</dfn></strong> <code class="language-math math-inline">\partial\mathcal{A}</code> of an aeon is the set of objects <code class="language-math math-inline">\mathcal{Y} \in \mathrm{Bun}(\mathbb{P}(V))</code> that are limits of diagrams in <code class="language-math math-inline">\mathcal{A}</code> but do not themselves lie in <code class="language-math math-inline">\mathrm{Bun}^{\circ}</code>:</p>
+<p>The <strong><dfn class="defterm" id="term-aeon-boundary">boundary</dfn></strong> <code class="language-math math-inline">\partial\mathcal{A}</code> of an aeon is the set of objects <code class="language-math math-inline">\mathcal{Y} \in \mathrm{Bun}(\mathbb{P}(V))</code> that are limits of cofiltered diagrams in <code class="language-math math-inline">\mathcal{A}</code> but do not themselves lie in <code class="language-math math-inline">\mathrm{Bun}^{\circ}</code>:</p>
 <pre><code class="language-math math-display">  \partial\mathcal{A}
   = 
   \overline{\mathcal{A}} \setminus \mathcal{A}^{\circ}
@@ -87,7 +88,15 @@ addEventListener("DOMContentLoaded", () => {
   \bigl\{
     \mathcal{Y} : \Gamma(\mathcal{Y}, A_0) = 0
   \bigr\}.</code></pre>
-<p>Each boundary object represents a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-jet-horizon">jet horizon</a> or a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-big-bang-state">big bang state</a> . One defines the boundary datum at <code class="language-math math-inline">\mathcal{Y} \in \partial\mathcal{A}</code> as the colimit of the degree <code class="language-math math-inline">\geq 1</code> data over all diagrams in <code class="language-math math-inline">\mathcal{A}</code> approaching <code class="language-math math-inline">\mathcal{Y}</code>. This is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-cmb-boundary-datum">CMB boundary datum</a> <code class="language-math math-inline">\mathrm{CMB}(\partial\mathcal{A})</code> .</p>
+<p>Each boundary object represents a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-jet-horizon">jet horizon</a> or a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-big-bang-state">big bang state</a>.</p>
+<p>An <strong><dfn class="defterm" id="term-horizon-approach">approach</dfn></strong> of <code class="language-math math-inline">\mathcal{A}</code> to <code class="language-math math-inline">\mathcal{Y} \in \partial\mathcal{A}</code> is a cofiltered diagram <code class="language-math math-inline">(\mathcal{X}_j)</code> of objects of <code class="language-math math-inline">\mathcal{A}</code> with limit <code class="language-math math-inline">\mathcal{Y}</code>. The boundary datum of <code class="language-math math-inline">\mathcal{A}</code> at <code class="language-math math-inline">\mathcal{Y}</code> along the approach is computed inside <code class="language-math math-inline">\mathcal{A}</code> alone, as the colimit of the degree <code class="language-math math-inline">\geq 1</code> data:</p>
+<pre><code class="language-math math-display">  \partial\mathcal{A}\big|_{\mathcal{Y}}
+  =
+  \bigl(
+    \operatorname{colim}_j \Gamma(\mathcal{X}_j, A_1/A_0),\;
+    \operatorname{colim}_j \Gamma(\mathcal{X}_j, A_2/A_0)
+  \bigr).</code></pre>
+<p>When <code class="language-math math-inline">A_1</code> and <code class="language-math math-inline">A_2</code> are continuous along the approach, it does not depend on the approach and equals the value of <code class="language-math math-inline">(A_1/A_0, A_2/A_0)</code> at <code class="language-math math-inline">\mathcal{Y}</code>. This value is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-cmb-boundary-datum">CMB boundary datum</a> <code class="language-math math-inline">\mathrm{CMB}_{\mathcal{A}}(\mathcal{Y})</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -101,8 +110,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aeon</li><li>papers/quantum-observable-universe/blocks/def-big-bang-state</li><li>papers/quantum-observable-universe/blocks/def-cmb-boundary-datum</li></ul></dd>
 <dt>cites</dt><dd>references/penrose2010</dd>
 <dt>tags</dt><dd><ul><li>aeon</li><li>jet-horizon</li><li>boundary</li><li>big-bang</li><li>cyclic-cosmology</li></ul></dd>
-<dt>defines</dt><dd>aeon-boundary</dd>
-<dt>leanRef</dt><dd>qou:QOU.aeonBoundary</dd>
+<dt>defines</dt><dd><ul><li>aeon-boundary</li><li>horizon-approach</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AeonInheritance.boundary</dd>
 <dt>text</dt><dd>aeon-boundary.md</dd>
 <dt>leanSource</dt><dd>aeon-boundary.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

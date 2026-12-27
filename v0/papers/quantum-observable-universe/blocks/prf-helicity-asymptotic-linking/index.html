@@ -74,7 +74,6 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>Segment against segment.</em> For two straight lines <code class="language-math math-inline">x+su</code> and <code class="language-math math-inline">y+tv</code> the integral of <code class="language-math math-inline">|K\cdot(u\times v)|</code> over the whole plane of <code class="language-math math-inline">(s,t)</code> is at most <code class="language-math math-inline">\tfrac12</code>: seen from one line, the other sweeps out at most half of the sphere of directions.</li>
 </ul>
 <p>Together the parts with a segment are at most <code class="language-math math-inline">k(S+T)+c</code> in <code class="language-math math-inline">L^1(D\times D)</code>, and after division by <code class="language-math math-inline">ST</code> they tend to zero. The same bounds show that the linking integral converges absolutely for almost all pairs <code class="language-math math-inline">(x,y)</code>. <code class="language-math math-inline">\square</code></p>
-<p>In Lean: <code>MathlibExt.AsymptoticLinking.asymptotic_linking</code>. The steps are <code>exists_flow</code>, <code>volume_preserving_flow</code>, <code>helicity_eq_gauss</code>, <code>exists_tendsto_avg₂</code>, and <code>lintegral_lines_le</code> for the two segments.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

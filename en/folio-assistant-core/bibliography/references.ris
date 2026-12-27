@@ -10386,6 +10386,19 @@ ID  - sun-yagi2022-cluster-tetrahedron
 TI  - Cluster transformations, the tetrahedron equation and three-dimensional gauge theories
 ER  - 
 
+TY  - JOUR
+ID  - cochran1985
+AU  - Cochran, Tim D.
+TI  - Concordance invariance of coefficients of Conway's link polynomial
+T2  - Inventiones Mathematicae
+PY  - 1985
+DA  - 1985
+VL  - 82
+IS  - 3
+SP  - 527
+EP  - 541
+ER  - 
+
 TY  - GEN
 ID  - codata2022
 AU  - CODATA Task Group on Fundamental Constants
@@ -19415,6 +19428,17 @@ DO  - 10.1088/0953-8984/21/39/395502
 ER  - 
 
 TY  - JOUR
+ID  - giedt2007
+AU  - Giedt, Joel
+TI  - Power-counting theorem for staggered fermions
+T2  - Nuclear Physics B
+PY  - 2007
+DA  - 2007
+DO  - 10.1016/j.nuclphysb.2007.05.012
+UR  - https://arxiv.org/abs/hep-lat/0606003
+ER  - 
+
+TY  - JOUR
 ID  - gijswijt-schrijver-tanaka2006
 AU  - Gijswijt, Dion
 AU  - Schrijver, Alexander
@@ -23014,6 +23038,19 @@ T2  - arXiv
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2301.00125
+ER  - 
+
+TY  - JOUR
+ID  - hoste1984
+AU  - Hoste, Jim
+TI  - The Arf invariant of a totally proper link
+T2  - Topology and its Applications
+PY  - 1984
+DA  - 1984
+VL  - 18
+IS  - 2-3
+SP  - 163
+EP  - 177
 ER  - 
 
 TY  - GEN
@@ -32248,6 +32285,18 @@ UR  - https://arxiv.org/abs/hep-ph/9308276
 AB  - The most general chiral Lagrangian for electroweak interactions with the complete set of SU(2)L × U(1)Y invariant operators up to dimen- sion four is considered. The two-point and three-point functions with external gauge ﬁelds are derived from this eﬀective chiral Lagrangian to one-loop order in a generic Rξ-gauge. The same set of Green’s functions are paralelly studied in the renormalizable standard model to one-loop order, in a Rξ-gauge and in the large Higgs mass limit. An appropri- ate set of matching conditions connecting the Green’s functions of the two theories allows us to derive, systematically, the values of the chi- ral Lagrangian coeﬃcients corresponding to the large Higgs mass limit of the standard model. These chiral parameters represent the non- decoupling eﬀects of a heavy Higgs particle and incorporate both the leading logarithmic dependence on MH and the next to leading constant contributions. Some phenomenological implications are also discussed. FTUAM 93/24 July 1993 ∗e–mail:herrero@vm1.sdi.uam.es †e–mail: meruiz@vm1.sdi.uam.es, meruiz@slacvm.bitnet
 ER  - 
 
+TY  - JOUR
+ID  - morishita2002
+AU  - Morishita, Masanori
+TI  - On certain analogies between knots and primes
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 2002
+DA  - 2002
+VL  - 550
+SP  - 141
+EP  - 167
+ER  - 
+
 TY  - BOOK
 ID  - morishita2012
 AU  - Morishita, Masanori
@@ -32953,6 +33002,19 @@ TY  - JOUR
 ID  - murakami-rims1172-5
 AU  - Murakami, Hitoshi
 TI  - Optimistic calculations about the Witten-Reshetikhin-Turaev invariants of closed three-manifolds obtained from the figure-eight knot by integral Dehn surgeries
+ER  - 
+
+TY  - JOUR
+ID  - murakami1986
+AU  - Murakami, Hitoshi
+TI  - A recursive calculation of the Arf invariant of a link
+T2  - Journal of the Mathematical Society of Japan
+PY  - 1986
+DA  - 1986
+VL  - 38
+IS  - 2
+SP  - 335
+EP  - 338
 ER  - 
 
 TY  - JOUR
@@ -43694,6 +43756,15 @@ TI  - Feynman Integrals
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2201.03593
+ER  - 
+
+TY  - JOUR
+ID  - weisz2010
+AU  - Weisz, Peter
+TI  - Renormalization and lattice artifacts
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1004.3462
 ER  - 
 
 TY  - JOUR

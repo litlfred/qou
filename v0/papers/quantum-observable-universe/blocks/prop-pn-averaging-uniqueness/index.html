@@ -36,7 +36,7 @@
     "no-fitting",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.BraidKnot.pn_averaging_unique",
+  "leanRef": "qou:QOU.BraidKnot.pn_averaging_bar_statement",
   "text": "pn-averaging-uniqueness.md",
   "leanSource": "pn-averaging-uniqueness.lean",
   "provenance": "authored"
@@ -73,11 +73,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-pn-averaging-uniqueness</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:pn-averaging-uniqueness">en/quantum-observable-universe/#prop:pn-averaging-uniqueness</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.10.29</span> <strong>Bar-invariant p-n interface averagings.</strong> <em>Let <code class="language-math math-inline">R</code> be a field, <code class="language-math math-inline">q \in R</code> with <code class="language-math math-inline">q \neq 0</code> and <code class="language-math math-inline">q^{2}+1 \neq 0</code>, and write <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and <code class="language-math math-inline">h = q - q^{-1}</code>. For a function <code class="language-math math-inline">c</code>, consider the p-n interface averaging <code class="language-math math-inline">\sigma_{c} = z - c\,h</code>. Then <code class="language-math math-inline">\sigma_c</code> is bar-invariant at <code class="language-math math-inline">q</code>,</em></p>
+<p><span class="fa-block-kind">Proposition II.10.29</span> <strong>Bar-invariant p-n interface averagings.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">q \in R</code> and <code class="language-math math-inline">q^{2}+1</code> be invertible, and write <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and <code class="language-math math-inline">h = q - q^{-1}</code>. For a function <code class="language-math math-inline">c</code>, consider the p-n interface averaging <code class="language-math math-inline">\sigma_{c} = z - c\,h</code>. Then <code class="language-math math-inline">\sigma_c</code> is bar-invariant at <code class="language-math math-inline">q</code>,</em></p>
 <pre><code class="language-math math-display">  \sigma_{c}(q) = \sigma_{c}(q^{-1}),</code></pre>
-<p><em>if and only if <code class="language-math math-inline">\bigl(c(q) + c(q^{-1}) - 1\bigr)\,h = 0</code>. In particular, if <code class="language-math math-inline">c</code> is constant and <code class="language-math math-inline">h \neq 0</code>, bar-invariance forces <code class="language-math math-inline">2c = 1</code>: the uniform form <code class="language-math math-inline">z - h/2</code> is the only bar-invariant member with constant coefficient.</em></p>
+<p><em>if and only if <code class="language-math math-inline">\bigl(c(q) + c(q^{-1}) - 1\bigr)\,h = 0</code>. In particular, a constant <code class="language-math math-inline">c</code> is bar-invariant if and only if <code class="language-math math-inline">(2c - 1)\,h = 0</code>. If <code class="language-math math-inline">h</code> is not a zero divisor this forces <code class="language-math math-inline">2c = 1</code>: the uniform form <code class="language-math math-inline">z - h/2</code> is the only bar-invariant member with constant coefficient.</em></p>
 <p><strong>Proof</strong></p>
-<p>Under the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> one has <code class="language-math math-inline">\overline{h} = -h</code> and <code class="language-math math-inline">\overline{z} = z - h</code>, since <code class="language-math math-inline">q^{-3}/(q^{-2}+1) = 1/(q(q^{2}+1)) = z - h</code>. Hence <code class="language-math math-inline">\overline{\sigma_c} = z - h + \overline{c}\,h</code>, and <code class="language-math math-inline">\sigma_c - \overline{\sigma_c} = (c + \overline{c} - 1)\,h</code>. For constant <code class="language-math math-inline">c</code> this is <code class="language-math math-inline">(2c-1)\,h</code>, which vanishes with <code class="language-math math-inline">h \neq 0</code> only when <code class="language-math math-inline">2c = 1</code>. <code class="language-math math-inline">\square</code></p>
+<p>Under the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> one has <code class="language-math math-inline">\overline{h} = -h</code> and <code class="language-math math-inline">\overline{z} = z - h</code>, since <code class="language-math math-inline">q^{-3}/(q^{-2}+1) = 1/(q(q^{2}+1)) = z - h</code>. Hence <code class="language-math math-inline">\overline{\sigma_c} = z - h + \overline{c}\,h</code>, and <code class="language-math math-inline">\sigma_c - \overline{\sigma_c} = -(c + \overline{c} - 1)\,h</code>. For constant <code class="language-math math-inline">c</code> this is <code class="language-math math-inline">-(2c-1)\,h</code>; when <code class="language-math math-inline">h</code> is not a zero divisor it vanishes only if <code class="language-math math-inline">2c = 1</code>. <code class="language-math math-inline">\square</code></p>
 <p>The result does not single out a canonical averaging. A <code class="language-math math-inline">q</code>-dependent coefficient with <code class="language-math math-inline">c + \overline{c} = 1</code> is also bar-invariant, so uniqueness holds only among constant coefficients.</p>
 <p><strong>Setting</strong></p>
 <p>The QOU mass identity at <code class="language-math math-inline">A \geq 2</code> contracts a per-interface averaging functional <code class="language-math math-inline">\sigma_{pn}</code> across the p-n boundary slice. The two production candidates are the uniform bar-invariant form <code class="language-math math-inline">z - h/2</code> and the Bring color-tube weighted form <code class="language-math math-inline">z - h(1/2 - \delta/4)</code>.</p>
@@ -101,17 +101,11 @@ convention lies outside its hypotheses. This does not say the colour weighting
 is wrong, and it does not by itself bear on which convention should be
 canonical.</p>
 </blockquote>
-<p><strong>The closed-form weight</strong></p>
-<p>The weight <code class="language-math math-inline">w(t, t', q) = 1/(1 - h_q \cdot q^{10})</code> is the <a href="../../../../../en/quantum-observable-universe/#def:bring-resolvent">Bring resolvent</a> <code class="language-math math-inline">F_{10}</code>. It is chosen, not derived; the exponent is read off as follows:</p>
-<ul>
-<li>Bring's surface has genus <code class="language-math math-inline">g = 4</code>.</li>
-<li>The genus-4 force-carrier pair is <code class="language-math math-inline">\{T(2,9), T(3,5)\}</code>.</li>
-<li><code class="language-math math-inline">\alpha_{\text{shift}}(T_{p,k}) = k \cdot (p-1)</code>. For <code class="language-math math-inline">T(3,5)</code>, <code class="language-math math-inline">\alpha_{\text{shift}}(T(3,5)) = 10</code>.</li>
-<li>The Bring color-tube weight uses this exponent, <code class="language-math math-inline">q^{10}</code>.</li>
-</ul>
+<p><strong>The coefficient in use</strong></p>
+<p>The Bring resolvent <code class="language-math math-inline">F_n</code> <a href="../../../../../en/quantum-observable-universe/#prop:bring-resolvent-not-average-weight">is not a normalised weight for <code class="language-math math-inline">q > 1</code>, for any <code class="language-math math-inline">n</code></a>, and does not enter the averaging. The coefficient in use is <code class="language-math math-inline">\tfrac12 - \delta/4</code>, which is chosen, not derived. It is bar-invariant exactly when <code class="language-math math-inline">\delta\,h^2 = 0</code>. Whether the averaging must be bar-invariant is an assumption, not a theorem.</p>
 <p>The following are proved: <code class="language-math math-inline">\overline{z} = z - h</code> for <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>,
-the bar-invariance criterion, the uniqueness among constant coefficients, and
-the bar-invariance of <code class="language-math math-inline">z - h/2</code>. In addition, two averagings with the same
+the bar-invariance criterion, the uniqueness among constant coefficients,
+the bar-invariance of <code class="language-math math-inline">z - h/2</code>, and the criterion <code class="language-math math-inline">\delta\,h^2 = 0</code> for the coefficient <code class="language-math math-inline">\tfrac12 - \delta/4</code>. In addition, two averagings with the same
 9-pair colour weight agree. Choosing that weight is open.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -126,7 +120,7 @@ the bar-invariance of <code class="language-math math-inline">z - h/2</code>. In
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-pn-averaging-uniqueness</dd>
 <dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
 <dt>tags</dt><dd><ul><li>normalization</li><li>frobenius</li><li>no-fitting</li><li>uniqueness</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.BraidKnot.pn_averaging_unique</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.pn_averaging_bar_statement</dd>
 <dt>text</dt><dd>pn-averaging-uniqueness.md</dd>
 <dt>leanSource</dt><dd>pn-averaging-uniqueness.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
