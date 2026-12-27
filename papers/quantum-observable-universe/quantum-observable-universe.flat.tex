@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/4f03196b926f918061150ac671b41117448338a5}{\texttt{4f03196b9}})}
+\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/50cf4fc8df042ba0b44a5dddc9d1af6c755e9978}{\texttt{50cf4fc8d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/4f03196b926f918061150ac671b41117448338a5}{\texttt{4f03196b9}})}
+{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/50cf4fc8df042ba0b44a5dddc9d1af6c755e9978}{\texttt{50cf4fc8d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -32112,7 +32112,7 @@ $c^{\vert V\vert } \det(1 -\allowbreak{} uB) =\allowbreak{} \det(1 +\allowbreak{
 $(1 -\allowbreak{} u^2)^{\vert V\vert } \det(1 -\allowbreak{} uB) =\allowbreak{} (1 -\allowbreak{} u^2)^{\vert E\vert /2} \det\bigl((1 -\allowbreak{} u^2) -\allowbreak{} uA +\allowbreak{} u^2 D\bigr).$
 \end{enumerate}
 
-Write $Z_\Gamma(u) = \det(1 - uB)^{-1}$. By a theorem of Ihara and Bass, not formalised here, this is the Ihara zeta function $\prod_{[P]}(1 - u^{\ell(P)})^{-1}$, the product over primitive closed non-backtracking tailless walks up to rotation [@ihara1966; @bass1992]. Part (2) is Bass's form of Ihara's theorem, $Z_\Gamma(u)^{-1} =\allowbreak{} (1 -\allowbreak{} u^2)^{\vert E\vert /2 - \vert V\vert } \det\bigl(1 -\allowbreak{} uA +\allowbreak{} u^2(D -\allowbreak{} 1)\bigr)$ in $R[[u]]$, where $1 - u^2$ is invertible, with $\vert E\vert /2$ the number of undirected edges, written so that no negative power of $1 - u^2$ appears; it holds over every commutative ring, not only over $\mathbb{C}$. For a $(k+1)$-regular graph, $D = k + 1$ and the second determinant factors over the spectrum of $A$ into the quadratics $1 - \mu u + k u^2$, which is the form used in \hyperref[prop:bring-vertex-graph-ramanujan]{the Ramanujan property of the Bring vertex graph}.
+Write $Z_\Gamma(u) = \det(1 - uB)^{-1}$. This is the Ihara zeta function $\prod_{[P]}(1 - u^{\ell(P)})^{-1}$, \hyperref[prop:ihara-euler-product]{the product over primitive closed non-backtracking tailless walks up to rotation} [@ihara1966; @bass1992]. Part (2) is Bass's form of Ihara's theorem, $Z_\Gamma(u)^{-1} =\allowbreak{} (1 -\allowbreak{} u^2)^{\vert E\vert /2 - \vert V\vert } \det\bigl(1 -\allowbreak{} uA +\allowbreak{} u^2(D -\allowbreak{} 1)\bigr)$ in $R[[u]]$, where $1 - u^2$ is invertible, with $\vert E\vert /2$ the number of undirected edges, written so that no negative power of $1 - u^2$ appears; it holds over every commutative ring, not only over $\mathbb{C}$. For a $(k+1)$-regular graph, $D = k + 1$ and the second determinant factors over the spectrum of $A$ into the quadratics $1 - \mu u + k u^2$, which is the form used in \hyperref[prop:bring-vertex-graph-ramanujan]{the Ramanujan property of the Bring vertex graph}.
 \end{proposition}
 
 \begin{proof}[{Proof of the Ihara–Bass determinant formula}]
@@ -32144,7 +32144,7 @@ If $c$ is a non-zero-divisor then so is $c^{\vert E\vert }$, and so is its facto
 $\operatorname{tr}(B^n) =\allowbreak{} N_n, \qquad N_n =\allowbreak{} \#\{\text{closed non-backtracking walks of length } n\},$
 \emph{where the trace is that of $B^n$ as an endomorphism of $R^E$ and $N_n$ is read in $R$.}
 
-For $n \ge 1$, because the walk ends on the edge it started from, the last turn, from $e_{n-1}$ back to $e_0$, is also non-backtracking; so $N_n$ counts the closed walks that are both non-backtracking and tailless, each with a marked starting edge. These are the numbers in the walk form of the Ihara zeta function, $\exp \sum_{n \ge 1} N_n u^n / n \in \mathbb{Q}[[u]]$ [@ihara1966; @bass1992]. Over a $\mathbb{Q}$-algebra the identity $\log \det(1 -\allowbreak{} uB)^{-1} =\allowbreak{} \sum_{n \ge 1} \operatorname{tr}(B^n)\, u^n / n$ then shows that this series equals $Z_\Gamma(u) = \det(1 - uB)^{-1}$ of \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula}, which is how the determinant in \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula} becomes a statement about closed walks; that last step, and the regrouping of walks into primitive classes, are classical and not formalised here.
+For $n \ge 1$, because the walk ends on the edge it started from, the last turn, from $e_{n-1}$ back to $e_0$, is also non-backtracking; so $N_n$ counts the closed walks that are both non-backtracking and tailless, each with a marked starting edge. These are the numbers in the walk form of the Ihara zeta function, $\exp \sum_{n \ge 1} N_n u^n / n \in \mathbb{Q}[[u]]$ [@ihara1966; @bass1992]. Over a $\mathbb{Q}$-algebra the identity $\log \det(1 -\allowbreak{} uB)^{-1} =\allowbreak{} \sum_{n \ge 1} \operatorname{tr}(B^n)\, u^n / n$ then shows that this series equals $Z_\Gamma(u) = \det(1 - uB)^{-1}$ of \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula}, which is how the determinant in \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula} becomes a statement about closed walks. \hyperref[prop:ihara-euler-product]{The exponential form and the product over primitive walks} are proved below.
 \end{proposition}
 
 \begin{proof}[{Proof that traces of the Hashimoto operator count closed walks}]
@@ -32171,7 +32171,7 @@ a sum of $1$'s, one for each closed non-backtracking walk of length $n$. This is
 \emph{Let $R$ be a commutative ring and let $\Gamma$ and its Hashimoto operator $B$ be as in \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula}. Write $\det(1 -\allowbreak{} uB) =\allowbreak{} \sum_{m \ge 0} c_m u^m$ in $R[u]$, with $B$ acting on $R[u]^E$, and let $N_k$ be the number of closed non-backtracking walks of length $k$, as in \hyperref[prop:hashimoto-trace-walk-count]{the trace formula for the Hashimoto operator}, read in $R$. Then for every $m \ge 1$}
 $m\, c_m +\allowbreak{} \sum_{k=1}^{m} c_{m-k}\, N_k =\allowbreak{} 0.$
 
-Since $c_0 = 1$, the identity determines every coefficient of $\det(1 - uB)$ from the walk counts whenever the positive integers are invertible in $R$; over any $R$, $c_1 = -N_1$ and $2c_2 = N_1^2 - N_2$. No logarithm and no division appear in the statement, and it is proved over every commutative ring. Over a $\mathbb{Q}$-algebra the recursion is equivalent to $\det(1 -\allowbreak{} uB) =\allowbreak{} \exp\bigl(-\sum_{k \ge 1} N_k u^k / k\bigr)$ in $R[[u]]$, which says that $\det(1 - uB)^{-1}$ is the walk form of the Ihara zeta function [@ihara1966; @bass1992]; that equivalence is classical and not formalised here.
+Since $c_0 = 1$, the identity determines every coefficient of $\det(1 - uB)$ from the walk counts whenever the positive integers are invertible in $R$; over any $R$, $c_1 = -N_1$ and $2c_2 = N_1^2 - N_2$. No logarithm and no division appear in the statement, and it is proved over every commutative ring. Over a $\mathbb{Q}$-algebra the recursion is equivalent to $\det(1 -\allowbreak{} uB) =\allowbreak{} \exp\bigl(-\sum_{k \ge 1} N_k u^k / k\bigr)$ in $R[[u]]$, which says that $\det(1 - uB)^{-1}$ is the walk form of the Ihara zeta function [@ihara1966; @bass1992]. \hyperref[prop:ihara-euler-product]{This form and the product over primitive walks} follow from the recursion.
 \end{proposition}
 
 \begin{proof}[{Proof of Newton's identities for the Ihara determinant}]
@@ -32193,6 +32193,52 @@ using $\operatorname{tr}(B^{k}) = N_{k}$ from \hyperref[prop:hashimoto-trace-wal
 \emph{Reading off one coefficient.} For $m \ge 1$ apply this with $m - 1$ in place of $m$, so that $u^{m}$ divides $P' + P \sum_{k=0}^{m-1} N_{k+1} u^k$, and take the coefficient of $u^{m-1}$, which is therefore $0$. In $P'$ it is $m c_m$. In $P\,N_{k+1}u^k$ it is $c_{m-1-k}N_{k+1}$. So $m c_m +\allowbreak{} \sum_{k=0}^{m-1} c_{m-(k+1)} N_{k+1} =\allowbreak{} 0$, which is the identity with $k+1$ in place of $k$. No inverse of an element of $R$ is used, so the identity holds over every commutative ring. $\square$
 \end{proof}
 
+\begin{proposition}[{The Euler product of the Ihara zeta function}]
+  \label{prop:ihara-euler-product}
+  \blockannot[compiled]{prop:ihara-euler-product}{IharaBass.Graph.ihara_euler_product}{quantum-observable-universe/brings-surface/ihara-euler-product.md}
+  \uses{prop:ihara-bass-formula, prop:hashimoto-trace-walk-count, prop:ihara-newton-identities}
+\emph{Let $R$ be a commutative ring, $I$ a finite set, and $b(i, j) \in R$ for $i, j \in I$. Let $K$ be the operator $(Kx)(i) = \sum_j b(i, j)\, x(j)$ on $R^I$. A closed walk of length $n \ge 1$ is a sequence $(i_0, \dots, i_{n-1})$ in $I$, continued with period $n$, and its weight is $b(i_0, i_1)\, b(i_1, i_2) \cdots b(i_{n-1}, i_0)$. It is primitive if $n$ is its least period. Let $\mathcal{P}$ be the set of primitive closed walks up to rotation. For $P \in \mathcal{P}$ let $\ell(P)$ be the length and $w(P)$ the weight.}
+
+\begin{enumerate}
+  \item \emph{In $R[[u]]$,}
+$\det(1 -\allowbreak{} uK) =\allowbreak{} \prod_{P \in \mathcal{P}} \bigl(1 -\allowbreak{} w(P)\, u^{\ell(P)}\bigr).$
+  \item \emph{Let $\Gamma$ be a finite graph with the Hashimoto operator $B$, as in \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula}. Then in $R[[u]]$}
+$\det(1 -\allowbreak{} uB) =\allowbreak{} \prod_{P} \bigl(1 -\allowbreak{} u^{\ell(P)}\bigr),$
+\emph{the product over the primitive closed walks up to rotation in which each edge may follow the one before it, that is, the walks without backtracking and without a tail.}
+  \item \emph{Let $R$ contain $\mathbb{Q}$, and let $N_k$ be the number of \hyperref[prop:hashimoto-trace-walk-count]{closed non-backtracking walks} of length $k$. Then in $R[[u]]$}
+$\det(1 -\allowbreak{} uK) =\allowbreak{} \exp\Bigl(-\sum_{k \ge 1} \operatorname{tr}(K^k)\, \frac{u^k}{k}\Bigr), \qquad \det(1 -\allowbreak{} uB) =\allowbreak{} \exp\Bigl(-\sum_{k \ge 1} N_k\, \frac{u^k}{k}\Bigr).$
+\end{enumerate}
+
+\emph{There are finitely many walks of each length. The infinite products mean that, for every $N$, the coefficients of $1, u, \dots, u^N$ are those of the product over any finite set of primitive walks that contains all those of length at most $N$.}
+
+Item 2 is the theorem of Ihara and Bass that $\det(1 - uB)^{-1}$ is the Ihara zeta function $\prod_P (1 - u^{\ell(P)})^{-1}$ [@ihara1966; @bass1992]. Ihara proved it for regular graphs, and Hashimoto and Bass for all finite graphs. It explains the name: primitive walks play the part of prime numbers in Euler's product for the Riemann zeta function. If no edge is its own reverse, then a primitive walk and its reverse are always different, and both count. Loops, multiple edges and vertices with one edge are allowed. With other weights $b$, item 1 also covers the zeta functions that attach a variable to each pair of consecutive edges.
+\end{proposition}
+
+\begin{proof}[{Proof: closed walks sorted by primitive walks, and Newton's recursion}]
+  \label{prf:ihara-euler-product}
+  \blockannot[drafted]{prf:ihara-euler-product}{}{quantum-observable-universe/brings-surface/ihara-euler-product-proof.md}
+  \uses{prop:ihara-euler-product}
+Traces of powers count all closed walks, and the product knows only the primitive ones. Every closed walk is a primitive walk run through several times. This one remark connects the two sides, and Newton's recursion turns it into the product formula.
+
+\emph{Closed walks and the shift.} A closed walk of length $n$ is a sequence $x \colon \mathbb{N} \to I$ with $x(i + n) = x(i)$. So it is a point $x$ with $T^n x = x$ for the shift $(Tx)(i) = x(i + 1)$. Rotating the walk is applying $T$. Hence a primitive closed walk up to rotation is a periodic orbit of $T$, and its length is the number of points of the orbit. As in \hyperref[prop:hashimoto-trace-walk-count]{the count for the Hashimoto operator}, $\operatorname{tr}(K^n)$ is the sum $Z_n$ of the weights of the closed walks of length $n$ (\texttt{trace\_\allowbreak{}ker\allowbreak{}End\_\allowbreak{}pow}).
+
+\emph{Sorting by orbits.} Let $T^n x = x$, and let $P$ be the orbit of $x$. Then $\ell(P)$ divides $n$, and the weight of $x$ over $n$ steps is $w(P)^{n / \ell(P)}$, because the steps run $n / \ell(P)$ times through the orbit. The orbit has $\ell(P)$ points. So (\texttt{periodic\_\allowbreak{}sum\_\allowbreak{}eq})
+$Z_n =\allowbreak{} \sum_{\ell(P) \mid n} \ell(P)\, w(P)^{n / \ell(P)}.$
+
+\emph{The recursion for the product.} Let $Q =\allowbreak{} \prod_{P \in S} (1 -\allowbreak{} w(P) u^{\ell(P)})$ for a finite set $S$ that contains all $P$ with $\ell(P) \le N$. For one factor $F = 1 - a u^\ell$ we have $u F' =\allowbreak{} -\ell a u^\ell =\allowbreak{} -F \cdot \ell \sum_{k \ge 1} a^k u^{k \ell}$. By the Leibniz rule the series add up over the factors, so
+$u\, Q' +\allowbreak{} Q \sum_{P \in S} \ell(P) \sum_{k \ge 1} w(P)^k u^{k \ell(P)} =\allowbreak{} 0.$
+For $1 \le n \le N$ the coefficient of $u^n$ in the double sum is $Z_n$. So the coefficients $q_m$ of $Q$ satisfy (\texttt{euler\_\allowbreak{}newton})
+$m\, q_m +\allowbreak{} \sum_{k = 1}^{m} q_{m - k}\, Z_k =\allowbreak{} 0 \qquad (m \le\allowbreak{} N).$
+
+\emph{The recursion for the determinant.} The coefficients $c_m$ of $\det(1 - uK)$ satisfy the same recursion. This is \hyperref[prop:ihara-newton-identities]{Newton's identity}, and its proof works for every operator $K$, not only for $B$ (\texttt{kernel\_\allowbreak{}newton}).
+
+\emph{Comparison.} Both polynomials have the constant term $1$. If $m r = 0$ implies $r = 0$ in $R$ for all $m \ge 1$, then the recursion determines $q_m$ from the coefficients before it, so $q_m = c_m$ for $m \le N$. This need not hold in $R$. For example, over a field with $p$ elements the recursion says nothing about $c_p$. So we first take the most general weights: the ring $\mathbb{Z}[X_{ij}]$, with $b(i, j) = X_{ij}$. It has no zero divisors and characteristic $0$, so item 1 holds there. The ring homomorphism $\mathbb{Z}[X_{ij}] \to R$ with $X_{ij} \mapsto b(i, j)$ carries both sides to the two sides over $R$. This proves item 1 (\texttt{det\_\allowbreak{}kernel\_\allowbreak{}eq\_\allowbreak{}prod}). In particular the coefficients $q_m$ with $m \le N$ do not depend on the choice of $S$, so the infinite product makes sense.
+
+\emph{Item 2.} Let $b(e, f) = 1$ if $f$ may follow $e$, and $b(e, f) = 0$ otherwise. Then $K = B$. A primitive walk has the weight $1$ if each of its edges may follow the one before it. Otherwise it has the weight $0$ and its factor is $1$. So the product runs over the non-backtracking walks (\texttt{ihara\_\allowbreak{}euler\_\allowbreak{}product}).
+
+\emph{Item 3.} Let $L =\allowbreak{} \sum_{k \ge 1} \operatorname{tr}(K^k) u^k / k$. By the chain rule, $E = \exp(-L)$ satisfies $u E' + E \cdot u L' = 0$, and $u L' =\allowbreak{} \sum_{k \ge 1} \operatorname{tr}(K^k) u^k$. So the coefficients of $E$ satisfy the same recursion, with the constant term $1$. In a ring that contains $\mathbb{Q}$ the recursion determines them, so $E = \det(1 - uK)$ (\texttt{det\allowbreak{}Poly\_\allowbreak{}eq\_\allowbreak{}exp}). For $K = B$ the traces are the numbers $N_k$ (\texttt{ihara\_\allowbreak{}exp}). $\square$
+\end{proof}
+
 \begin{proposition}[{The Bring vertex graph is Ramanujan}]
   \label{prop:bring-vertex-graph-ramanujan}
   \blockannot[compiled]{prop:bring-vertex-graph-ramanujan}{QOU.Brings.GraphRamanujan.ramanujan}{quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan.md}
@@ -32206,7 +32252,7 @@ using $\operatorname{tr}(B^{k}) = N_{k}$ from \hyperref[prop:hashimoto-trace-wal
   \item \emph{For such a $\mu$ as in (2), every complex root $u$ of $1 - \mu u + 3u^2$ satisfies $\vert u\vert ^2 = 1/3$.}
 \end{enumerate}
 
-A connected $(k+1)$-regular graph is \emph{Ramanujan} when every eigenvalue other than $\pm(k+1)$ has absolute value at most $2\sqrt{k}$ [@lubotzky-phillips-sarnak1988]. Here $k = 3$, so (2) and (3) say that $\Gamma$ is connected and Ramanujan, with room to spare: the bound $2\sqrt 3 \approx 3.46$ is met by $\vert \mu\vert  \le 3$. By \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula} [@ihara1966; @bass1992], the reciprocal Ihara zeta function $\det(1 - uB)$ of a $4$-regular graph is $(1 -\allowbreak{} u^2)^{\vert E\vert /2 - \vert V\vert } \det(I -\allowbreak{} Au +\allowbreak{} 3u^2 I)$, where $\vert E\vert $ counts directed edges; for $\Gamma$ the exponent is $60 - 30 = 30$. Its identification with the Euler product over primitive closed walks is cited. So each eigenvalue $\mu$ contributes a factor $1 - \mu u + 3u^2$, and (4) is the graph analogue of the Riemann hypothesis: the zeros coming from the non-trivial spectrum lie on the circle $\vert u\vert  = 3^{-1/2}$.
+A connected $(k+1)$-regular graph is \emph{Ramanujan} when every eigenvalue other than $\pm(k+1)$ has absolute value at most $2\sqrt{k}$ [@lubotzky-phillips-sarnak1988]. Here $k = 3$, so (2) and (3) say that $\Gamma$ is connected and Ramanujan, with room to spare: the bound $2\sqrt 3 \approx 3.46$ is met by $\vert \mu\vert  \le 3$. By \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula} [@ihara1966; @bass1992], the reciprocal Ihara zeta function $\det(1 - uB)$ of a $4$-regular graph is $(1 -\allowbreak{} u^2)^{\vert E\vert /2 - \vert V\vert } \det(I -\allowbreak{} Au +\allowbreak{} 3u^2 I)$, where $\vert E\vert $ counts directed edges; for $\Gamma$ the exponent is $60 - 30 = 30$. Its inverse is \hyperref[prop:ihara-euler-product]{the Euler product over primitive closed walks}. Each eigenvalue $\mu$ contributes a factor $1 - \mu u + 3u^2$, and (4) is the graph analogue of the Riemann hypothesis: the zeros coming from the non-trivial spectrum lie on the circle $\vert u\vert  = 3^{-1/2}$.
 \end{proposition}
 
 \begin{proof}[{Proof that the Bring vertex graph is Ramanujan}]
@@ -34716,12 +34762,99 @@ where:
   \item Each $\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$ evaluates the categorical trace restricted to the component of the transient complement $\mathcal{A}^{\mathrm{trans}} =\allowbreak{} \ker\hat{\tau}_n$ localised at the $i$-th blow-up centre $p_i$ (\hyperref[def:brane-boundary]{brane boundary}). The localisation remains well-defined because the kernels of $\mathfrak{d}_{n+1}$ at distinct blow-up centres form disjoint submodules of $\mathrm{End}_{\mathbf{C}}(A_{n+1})$.
 \end{enumerate}
 
-The idempotent splitting $\mathrm{End}_{\mathbf{C}}(A_{n+1}) =\allowbreak{} \mathcal{A}^{\mathrm{desc}} \oplus\allowbreak{} \mathcal{A}^{\mathrm{trans}}$ (\hyperref[prop:descent-eigenspaces]{\refterm{descent} eigenspaces}) and the linearity of the categorical trace split the trace value additively, before norms are taken. The triangle inequality then gives the upper bound $\mathfrak{m}(\varrho) \le\allowbreak{} \lVert \mathrm{tr}_{\mathrm{desc}}(\varrho) \rVert +\allowbreak{} \sum_{i=1}^{N} \lVert \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) \rVert$ (\hyperref[prop:topological-mass-upper-bound]{topological mass upper bound}). The conjecture is that equality holds. Equality does not follow from orthogonality of the splitting with respect to the Frobenius norm. Orthogonality gives $\lVert \alpha \rVert^2 =\allowbreak{} \lVert \hat{\tau}_n(\alpha) \rVert^2 +\allowbreak{} \lVert \alpha -\allowbreak{} \hat{\tau}_n(\alpha) \rVert^2$, an additivity of squared norms, not of norms. For two non-zero orthogonal pieces the triangle inequality is in fact strict. The conjectured equality is equality in the triangle inequality, and it holds if and only if the descended trace value and all transient trace values lie pairwise on a common ray: for real values, they share a sign; for complex values, they share a phase. Whether the categorical trace values do so is the open content of the conjecture.
+The idempotent splitting $\mathrm{End}_{\mathbf{C}}(A_{n+1}) =\allowbreak{} \mathcal{A}^{\mathrm{desc}} \oplus\allowbreak{} \mathcal{A}^{\mathrm{trans}}$ (\hyperref[prop:descent-eigenspaces]{\refterm{descent} eigenspaces}) and the linearity of the categorical trace split the trace value additively, before norms are taken. The triangle inequality then gives the upper bound $\mathfrak{m}(\varrho) \le\allowbreak{} \lVert \mathrm{tr}_{\mathrm{desc}}(\varrho) \rVert +\allowbreak{} \sum_{i=1}^{N} \lVert \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) \rVert$ (\hyperref[prop:topological-mass-upper-bound]{topological mass upper bound}). The conjecture is that equality holds. Equality does not follow from orthogonality of the splitting with respect to the Frobenius norm. Orthogonality gives $\lVert \alpha \rVert^2 =\allowbreak{} \lVert \hat{\tau}_n(\alpha) \rVert^2 +\allowbreak{} \lVert \alpha -\allowbreak{} \hat{\tau}_n(\alpha) \rVert^2$, an additivity of squared norms, not of norms. For two non-zero orthogonal pieces the triangle inequality is in fact strict. The conjectured equality is equality in the triangle inequality, and it holds if and only if the descended trace value and all transient trace values lie pairwise on a common ray: for real values, they share a sign; for complex values, they share a phase. If this is asked of every cycle, the trace values must be proportional to each other (\hyperref[prop:topological-mass-proportional]{proportional pieces}). On a finite jet level they are, and the equality holds there (\hyperref[prop:topological-mass-jet-level]{jet level}). What stays open is the tower over an algebra of infinite rank, where the trace first needs a regularisation.
 
 For the archimedean form of the bound---where the descended trace yields the holonomy $\mathrm{Hol}_{\nabla_A}$ and each transient trace yields the quantum dilogarithm $\Phi_q(z_i)$---see \hyperref[prf:topological-mass]{archimedean proof}.
 
 \textbf{Archimedean specialisation.} The categorical mass $\mathrm{categoricalMass} : R \to\allowbreak{} \mathbb{R}$ forms the post-$\tau$ archimedean realisation of the generic mass decomposition over a normed ground ring. It constitutes an $R\to\mathbb{R}$ norm evaluation at $q_0$ and is intrinsically wall-crossing.
 \end{conjecture}
+
+\begin{proposition}[{Exact splitting for every cycle forces proportional pieces}]
+  \label{prop:topological-mass-proportional}
+  \blockannot[compiled]{prop:topological-mass-proportional}{QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity}{quantum-observable-universe/mass-endomorphism/topological-mass-proportional.md}
+  \uses{prop:topological-mass-upper-bound}
+\emph{Let $f_0, f_1, \ldots, f_N$ be $R$-linear functions of the cycle $\varrho$ with values in a commutative ring $R$: $f_0(\varrho) =\allowbreak{} \mathrm{tr}_{\mathrm{desc}}(\varrho)$ is the descended trace, and $f_i(\varrho) =\allowbreak{} \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)$ is the transient trace at the centre $p_i$. Let $\vert \cdot\vert $ be an absolute value on $R$: it takes values in an ordered abelian group, vanishes only at $0$, is even, and satisfies the triangle inequality. Suppose that}
+
+\[
+  \Bigl| \sum_{i=0}^{N} f_i(\varrho) \Bigr| = \sum_{i=0}^{N} \bigl| f_i(\varrho) \bigr|
+\]
+
+\emph{holds for every combination $a\,\varrho + b\,\varrho'$ of two cycles, with $a, b \in R$. Then:}
+
+\begin{enumerate}
+  \item \emph{$f_i(\varrho)\,f_j(\varrho') =\allowbreak{} f_j(\varrho)\,f_i(\varrho')$ for all $i, j$: the pieces are proportional.}
+  \item \emph{If $f_i(\varrho)$ is not a zero divisor and $f_j(\varrho) = 0$, then $f_j(\varrho') = 0$.}
+\end{enumerate}
+
+So the mass can split exactly for every cycle only if each transient trace is a fixed multiple of the descended trace. In particular, if some purely descended cycle has a trace that is not a zero divisor, every transient trace is zero.
+
+The equality is therefore not a property of idempotent splittings in general. In the two-strand Hecke algebra, with $T^2 = (q - q^{-1})\,T + 1$, take the trace of left multiplication, and as descent the Markov conditional expectation onto the scalars, $T \mapsto q^3/(q^2+1)$. The cycle $T + T^{-1}$ has trace $0$, while its descended part is $(q^4+1)/(q\,(q^2+1))$, which is not zero for real $q > 0$. There the inequality is strict.
+\end{proposition}
+
+\begin{proof}[{Proof that exact splitting forces proportional pieces}]
+  \label{prf:topological-mass-proportional}
+  \blockannot[drafted]{prf:topological-mass-proportional}{}{quantum-observable-universe/mass-endomorphism/topological-mass-proportional-proof.md}
+  \uses{prop:topological-mass-proportional}
+If the pieces were not proportional, two of them could be made to cancel against each other by a suitable combination of cycles, and cancellation is what the equality forbids. The proof writes that combination down.
+
+\emph{From all pieces to two.} Suppose the equality holds for a cycle, and choose two indices $i \ne j$. Bound the total by grouping $f_i + f_j$ together and leaving the other pieces alone:
+
+\[
+  \sum_k |f_k| = \Bigl| \sum_k f_k \Bigr| \le |f_i + f_j| + \sum_{k \ne i, j} |f_k| .
+\]
+
+The other pieces cancel, which leaves $\vert f_i\vert  +\allowbreak{} \vert f_j\vert  \le\allowbreak{} \vert f_i +\allowbreak{} f_j\vert $. No two pieces can cancel, even partly.
+
+\emph{A combination that cancels.} Put $D =\allowbreak{} f_i(\varrho) f_j(\varrho') -\allowbreak{} f_j(\varrho) f_i(\varrho')$. The combination
+
+\[
+  \zeta = \bigl( f_i(\varrho') + f_j(\varrho') \bigr)\,\varrho - \bigl( f_i(\varrho) + f_j(\varrho) \bigr)\,\varrho'
+\]
+is chosen so that $f_i(\zeta) + f_j(\zeta) = 0$. Expanding gives $f_i(\zeta) = D$ and $f_j(\zeta) = -D$. By the first step, $\vert D\vert  +\allowbreak{} \vert {-D}\vert  \le\allowbreak{} \vert 0\vert  =\allowbreak{} 0$, so $D = 0$. This is item 1.
+
+\emph{Item 2.} With $f_j(\varrho) = 0$, item 1 reads $f_i(\varrho)\,f_j(\varrho') = 0$, and $f_i(\varrho)$ can be cancelled. $\blacksquare$
+\end{proof}
+
+\begin{proposition}[{The mass splits exactly on a finite jet level}]
+  \label{prop:topological-mass-jet-level}
+  \blockannot[compiled]{prop:topological-mass-jet-level}{QOU.Torsion.JetLevelTrace.jet_level_mass}{quantum-observable-universe/mass-endomorphism/topological-mass-jet-level.md}
+  \uses{prop:topological-mass-upper-bound, def:descent-involution, def:recursive-brane-tower}
+\emph{Let $A$ be a commutative algebra, finite and free as a module over a commutative ring $R$. Let $A' =\allowbreak{} A \oplus\allowbreak{} \bigoplus_{i=1}^{N} \Omega_i$ be one step of the \refterm{brane} tower (\hyperref[def:recursive-brane-tower]{recursive brane tower}) cut at first order: the product of any two elements of $\bigoplus_i \Omega_i$ is zero, and the differentials $\Omega_i$ at the centre $p_i$ are free over $A$ of rank $d_i$. Let $\hat{\tau}$ be the \hyperref[def:descent-involution]{descent projection} of $A' \to A$, and let $\varrho \in A'$ act by left multiplication. Then:}
+
+\begin{enumerate}
+  \item \emph{$\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) =\allowbreak{} d_i\,\mathrm{tr}_{\mathrm{desc}}(\varrho)$ for every $i$.}
+  \item \emph{For every ring homomorphism $\varphi$ from $R$ to an ordered ring,}
+\end{enumerate}
+
+\[
+  \bigl| \varphi(\mathrm{tr}\,\varrho) \bigr| = \bigl| \varphi(\mathrm{tr}_{\mathrm{desc}}(\varrho)) \bigr| + \sum_{i=1}^{N} \bigl| \varphi(\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)) \bigr| .
+\]
+
+\emph{Here $\mathrm{tr}$ is the trace of the $R$-linear map $x \mapsto \varrho\,x$ on $A'$.}
+
+So on a finite jet level the \hyperref[conj:topological-mass]{conjectured splitting} holds for the trace value, for every cycle. Each transient term is a whole multiple of the descended term. It adds no value of its own, such as a quantum dilogarithm. When $A$ has infinite rank over $R$, these traces do not exist, and the proposition says nothing.
+\end{proposition}
+
+\begin{proof}[{Proof that the mass splits exactly on a finite jet level}]
+  \label{prf:topological-mass-jet-level}
+  \blockannot[drafted]{prf:topological-mass-jet-level}{}{quantum-observable-universe/mass-endomorphism/topological-mass-jet-level-proof.md}
+  \uses{prop:topological-mass-jet-level}
+A cycle acts on the new differentials exactly as it acts on $A$, once for each free generator. So the new part of the trace is a number of copies of the old one, with nothing left over that could change its sign.
+
+\emph{The blocks of left multiplication.} Write $\varrho = (a, \omega)$ with $a \in A$ and $\omega \in \bigoplus_i \Omega_i$. Since products of differentials vanish,
+
+\[
+  \varrho \cdot (b, \eta) = (a\,b,\; a\,\eta + b\,\omega) .
+\]
+
+On the summand $A$, the diagonal block is multiplication by $a$. On each free generator of each $\Omega_i$, a copy of $A$, the diagonal block is again multiplication by $a$. The element $\omega$ appears only off the diagonal, where it sends $A$ into the differentials.
+
+\emph{The descended trace.} The descent projection keeps the block from $A$ to $A$. Its trace is $\mathrm{tr}_A(a)$, the trace of multiplication by $a$ on $A$.
+
+\emph{The transient trace at $p_i$.} The rest of the map splits over the centres: the part at $p_i$ is what $\varrho$ does to $\Omega_i$, together with what it sends from $A$ into $\Omega_i$. The second piece is off the diagonal and has trace zero. The first is $d_i$ copies of multiplication by $a$, up to off-diagonal terms. Its trace is $d_i\,\mathrm{tr}_A(a)$, which is item 1.
+
+\emph{The equality.} All the pieces are non-negative multiples of the single value $\mathrm{tr}_A(a)$. The total trace is $\bigl( 1 +\allowbreak{} \sum_i d_i \bigr)\,\mathrm{tr}_A(a)$. Applying $\varphi$ and the absolute value takes the non-negative integers out of each term, and both sides of item 2 equal $\bigl( 1 +\allowbreak{} \sum_i d_i \bigr)\,\vert \varphi(\mathrm{tr}_A(a))\vert $. $\blacksquare$
+\end{proof}
 
 \begin{conjecture}[{Conjectural Topological Decomposition of Mass}]
   \label{conj:topological-decomposition-mass}
@@ -66292,9 +66425,9 @@ route.
 \label{sec:hoefsmit-binding-genfun-closure}
 \sectionannot{sec:hoefsmit-binding-genfun-closure}
 \phantomsection\label{prose:hoefsmit-binding-genfun-closure-intro}
-The \hyperref[prop:diagonal-insertion-trace-expansion]{diagonal-insertion expansion} produces binding as a series of jet coefficients, while nuclear binding is naturally organised by cluster size. This section conjectures that the two gradings are the same, and proves what a $q$-difference equation for the resulting generating function would and would not allow.
+The \hyperref[prop:diagonal-insertion-trace-expansion]{diagonal-insertion expansion} produces binding as a series of jet coefficients, while nuclear binding is naturally organised by cluster size. This section conjectures that the binding is a series in which the two gradings agree, and proves what a $q$-difference equation for the resulting generating function would and would not allow.
 
-The identification is a definition followed by two conjectures. The \hyperref[def:jet-prefix-block-idempotent]{jet-prefix block idempotents} cut an atomic braid into prefixes by whole \refterm{wedderburn-decomposition}{Wedderburn blocks} of the confinement filtration; \hyperref[conj:bond-order-eq-jet-degree]{bond order equals jet degree} asserts that an $n$-nucleon cluster lies in jet degree $n$ and that the graded pieces are the $n$-body contributions to the trace; and the \hyperref[conj:binding-manybody-eq-jet-filtration]{many-body series} writes the binding as a sum of body-order terms, each a residue of a prolonged Seiberg–Witten differential. A context remark separates the obligations these conjectures leave open.
+The comparison rests on a definition and a conjecture. The \hyperref[def:jet-prefix-block-idempotent]{jet-prefix block idempotents} cut an atomic braid into prefixes by whole \refterm{wedderburn-decomposition}{Wedderburn blocks} of the confinement filtration; the \hyperref[conj:binding-manybody-eq-jet-filtration]{many-body series} writes the binding as a sum of body-order terms, each a residue of a prolonged Seiberg–Witten differential.
 
 The proved results concern the generating function $G(x;q) = \sum_n B_n x^n$. If $G$ satisfies a $q$-difference equation of depth $d$, the \hyperref[prop:binding-genfun-qdifference]{binding recurrence} shows that the body terms obey a linear recurrence with $n$-dependent coefficients, so their growth is determined by the equation rather than fitted, with a differential equation in the confluent limit $q \to 1$. The \hyperref[prop:q-difference-rational-obstruction-and-hypertranscendence]{rational obstruction} shows that the basic equations of this kind, Euler's $q$-exponential, Jackson's $q$-Gamma and the quantum logarithm and dilogarithm relations, have no rational solutions. Finally, the \hyperref[prop:delta-lambda-dt-index-unification]{sign-dimension unification} identifies $\Delta_\lambda =\allowbreak{} (-1)^{n(\lambda)}\dim V_\lambda$ both as an Euler characteristic of graded pieces and as a geometric sign, for every $n$.
 
@@ -66343,38 +66476,10 @@ The terms add up to the logarithm of the whole trace, $\sum_{n=1}^{A} V_n =\allo
 Without a logarithm, the same data are the cell factors $\prod_{T \subseteq S} \mathrm{tr}_M(\mathcal{B}_T)^{(-1)^{\vert S\vert  - \vert T\vert }}$, which are defined wherever the traces are units.
 \end{definition}
 
-\begin{conjecture}[{Body order equals jet degree: the n-nucleon cluster sits at jet vertical degree n}]
-  \label{conj:bond-order-eq-jet-degree}
-  \blockannot[spec]{conj:bond-order-eq-jet-degree}{QOU.Mass.bodyorder_eq_jet_total}{quantum-observable-universe/mass-habiro-plancherel/bond-order-eq-jet-degree.md}
-  \uses{prop:gb-spectral-sequence, def:jet-prefix-block-idempotent, def:cluster-n-body-term}
-Let $\mathcal{B}_K$ be the canonical \refterm{atomic-braid}{atomic braid} of a \refterm{stable-nucleus}{nucleus} with $A$
-nucleons — each nucleon a $3$-strand block, assembled by
-the canonical atomic braid word — and equip $H_{3A}(q)$ with the confinement filtration by Wedderburn blocks, with graded pieces cut out by the block idempotents $\varepsilon_j$ of the
-\hyperref[def:jet-prefix-block-idempotent]{jet-level prefix}. Then the
-body-order decomposition of the trace coincides, term by term, with the
-filtration: there is a level map $n \mapsto j(n)$ such that
-
-\[
-W_n \;=\; \mathrm{tr}_M\bigl(T_w\,\varepsilon_{j(n)}\bigr), \qquad 1 \le n \le A,
-\]
-where $T_w$ is the image of $\mathcal{B}_K$ and $W_n$ is the \emph{trace cluster term}, the cluster (Möbius) expansion of the Markov traces themselves:
-
-\[
-W_n \;=\; \sum_{|S| = n} \; \sum_{\varnothing \neq T \subseteq S} (-1)^{|S| - |T|}\, \mathrm{tr}_M(\mathcal{B}_T),
-\]
-with $S$ running over sets of nucleons and $\mathcal{B}_T$ the sub-braid on the nucleons of $T$. It is not the \hyperref[def:cluster-n-body-term]{$n$-body term} $V_n$, which expands the logarithm of the trace, so the conjecture makes no statement about binding energies. In words: the sub-braid spanning an $n$-nucleon cluster contributes only at confinement level $j(n)$, and the graded piece at that level carries exactly the trace cluster term. Summed over $n$ the identity says only that both sides add up to the total trace; the content is in the single terms.
-
-Both sides are defined; the level map $j(n)$ is part of the conjecture. For each nucleus the statement is finite, to be tested exactly for the deuteron and ${}^4\mathrm{He}$.
-
-The obligation-(C) identification, the exhaustiveness of the cluster
-decomposition, and the physical framing are collected in
-\hyperref[rem:bond-order-eq-jet-degree-context]{the bond-order context}.
-\end{conjecture}
-
 \begin{conjecture}[{Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$}]
   \label{conj:binding-manybody-eq-jet-filtration}
   \blockannot[spec]{conj:binding-manybody-eq-jet-filtration}{QOU.Mass.BindingManyBodyJetFiltration}{quantum-observable-universe/mass-habiro-plancherel/binding-manybody-jet-filtration.md}
-  \uses{conj:bond-order-eq-jet-degree, prop:sw-period-residue-sum, conj:mi-sw-abelianisation, conj:magic-A-binding-formula}
+  \uses{prop:sw-period-residue-sum, conj:mi-sw-abelianisation, conj:magic-A-binding-formula}
 The per-isotope binding energy of the canonical braid $\mathcal{B}_K$ is the
 \textbf{body-order series}
 
@@ -66715,7 +66820,7 @@ Specializing $d = 1$ and $C_{\mathrm{num}}(X) = X$ (for which $C_{\mathrm{num}}(
 For clause (4), fix $q \in \mathbb{Q}$ with $0 < q < 1$ (so $q^n < 1$ for every $n \ge 1$, making $q \in \mathbb{Q}^\times$ non-torsion) and suppose $P, Q \in \mathbb{Q}[X]$ with $Q \neq 0$ agree on cuts with one of the three stage families. On the quantum-logarithm disc $\vert w\vert  < 1$, the stage identity $(1 -\allowbreak{} w)(L_{1,q}^{(n)}(w) -\allowbreak{} L_{1,q}^{(n)}(q w)) =\allowbreak{} w -\allowbreak{} w^{n+1}$ implies $L_{1,q}(w) \sim\allowbreak{} L_{1,q}(q w) +\allowbreak{} w / (1 -\allowbreak{} w)$ as located cuts because $\vert w\vert ^{n+1}/(1 - w) \to 0$. Along any geometric test sequence $w_m = c\,q^{m+2}$ ($c \neq 0$, with $c = -(1 - q)/2$ in the Euler case and $c = 1$ in the $q$-Gamma and quantum-logarithm cases), the points $w_m$ are pairwise distinct and lie inside the respective rational patch together with $q w_m$. Let $B(X) = Q(X) Q(q X) \neq 0$ and let $D(X)$ denote the corresponding cleared difference residual ($P(X) Q(q X) - (1 - X) P(q X) Q(X)$, $P(q X) Q(X) - (1 - X) P(X) Q(q X)$, or $(1 -\allowbreak{} X)(P(X) Q(q X) -\allowbreak{} P(q X) Q(X)) -\allowbreak{} X Q(X) Q(q X)$). At every $m \ge 0$, either $B(w_m) = 0$ or cut transitivity equates the two constant limits and forces $D(w_m) = 0$; hence $(B D)(w_m) = 0$ for all $m \ge 0$. Because a non-zero polynomial over $\mathbb{Q}$ has finitely many roots, $B D = 0$, and $B \neq 0$ forces $D = 0$. In the inhomogeneous case this immediately contradicts clause (2). In the Euler and $q$-Gamma cases clause (1) forces $P = 0$; choosing $m \ge 0$ with $Q(w_m) \neq 0$ then forces the stage family at $w_m$ to agree with $0$, contradicting negative-argument non-vanishing for $E$ and contradicting $G(q^{m+2}) \sim\allowbreak{} \prod_{j=1}^{m+1} (1 -\allowbreak{} q^j) >\allowbreak{} 0$ (derived inductively from $G(q) \sim 1$ and $G(q a) \sim (1 - a) G(a)$) for $G$. $\qquad\blacksquare$
 \end{proof}
 
-\phantomsection\label{rem:bond-order-eq-jet-degree-context}\begin{proposition}[{$\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality}]
+\begin{proposition}[{$\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality}]
   \label{prop:delta-lambda-dt-index-unification}
   \blockannot[compiled]{prop:delta-lambda-dt-index-unification}{QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional}{quantum-observable-universe/mass-habiro-plancherel/delta-lambda-dt-index-unification.md}
 \emph{Let $\lambda$ be a partition, written as a weakly decreasing list, with
@@ -67587,9 +67692,8 @@ B(K) \;=\; 2\pi i\,m_e\sum_{n}\;\sum_{p\,\in\,E_n}
 \]
 by \hyperref[prop:sw-period-residue-sum]{the residue form of the period}.
 
-Both inputs are hypotheses here, and both are open. The conjecture that
-\hyperref[conj:bond-order-eq-jet-degree]{body order equals jet degree} concerns the expansion of the trace,
-not of the binding, so it does not supply input (C). The choice of
+Both inputs are hypotheses here, and both are open. The cluster expansion of the trace
+concerns the trace and not the binding, so it does not supply input (C). The choice of
 the subsets $E_n$ is not settled by the residue form and has to be made separately.
 \end{theorem}
 
@@ -70194,7 +70298,7 @@ In the ladder product $\prod_{k \ge 2}(1 +\allowbreak{} c_k\,u_{\text{ladder}}^k
 \phantomsection\label{prose:qbeta-bar-even-kernel-magnitude-gates-intro}
 The previous sections propose that a single \refterm{habiro-ring}{Habiro} kernel generates the ladder coefficients $c_k$. Before searching for that kernel, this section states the tests a candidate must pass, so that wrong candidates are rejected by algebra and coarse magnitude checks rather than by fitting.
 
-The algebraic test comes first. The \hyperref[prop:q-beta-bar-even-kernel-invariant]{bar-even kernel proposition} shows that the electromagnetic kernel $[2]_q(1 - h^2\alpha)$ is bar-even, but that the second correction factor $1 - b^2\hbar_q^4$ of the ladder is not, in either of two readings, so bar-evenness cannot be imposed on the whole ladder.
+The algebraic test comes first. The \hyperref[prop:q-beta-bar-even-kernel-invariant]{bar-even kernel proposition} shows that the electromagnetic kernel $[2]_q(1 - h^2\alpha)$ is bar-even, but that the second correction factor $1 - b^2\hbar_q^4$ of the ladder is not, in either of two readings, so bar-evenness cannot be imposed on the whole ladder. The \hyperref[prop:bar-even-ladder-variable]{ladder-variable proposition} says why: a bar-even kernel is a clean ladder in $q\,u$, not in $u$.
 
 The magnitude test follows. The \hyperref[prop:order-of-magnitude-screen]{order-of-magnitude screen} defines a symmetric multiplicative band and proves its order properties. A second prose block places these tests in a programme. The section closes with the \hyperref[prop:q-beta-c-k-leading-bias-correction-identity]{bias-correction identity}, an exact ring identity for removing the leading bias when coefficients are extracted jointly from data.
 
@@ -70216,7 +70320,7 @@ The magnitude test follows. The \hyperref[prop:order-of-magnitude-screen]{order-
   \item \emph{The N=2 factor is not even in $t := q - 1$ either: $\hbar_q^4 =\allowbreak{} t^4 -\allowbreak{} 4t^5 +\allowbreak{} t^6\,\dfrac{10 + 20t + 15t^2 + 4t^3}{(1+t)^4}$ exactly.}
 \end{enumerate}
 
-The aether variable $u$ has a double zero at $q = 1$. Bar-evenness is the property under which an expansion in integer powers of $u$ is expected to avoid a $\sqrt{u}$ branch; items 2 and 3 record that the N=2 factor of the $\mathfrak{Q}_\beta$ ladder does not have it, in either reading.
+The aether variable $u$ has a double zero at $q = 1$, but it is not bar-even itself: $q \mapsto q^{-1}$ sends it to $q^2 u$. Items 2 and 3 show the effect on the N=2 factor of the $\mathfrak{Q}_\beta$ ladder, which is not bar-even in either reading. The variable that goes with bar-evenness is $q\,u$ (\hyperref[prop:bar-even-ladder-variable]{ladder variable}).
 \end{proposition}
 
 \begin{proof}[{Proof of $\mathfrak{Q}_\beta$ precision-ladder $\bar{}$-even discriminant}]
@@ -70236,6 +70340,41 @@ The three items turn on one contrast. The symmetric quantum integers and $h^2$ a
 and $b^2 \neq 0$, $\hbar_q \neq 0$ for $q \neq 1$ with $[3]_q \neq 0$.
 
 \emph{Item 3.} With $q = 1 + t$, $\hbar_q = t/(1+t)$, so $(1+t)^4\hbar_q^4 = t^4$. Subtracting $(t^4 - 4t^5)(1+t)^4$ leaves $t^6(10 + 20t + 15t^2 + 4t^3)$, because $(1 -\allowbreak{} 4t)(1+\allowbreak{}t)^4 =\allowbreak{} 1 -\allowbreak{} 10t^2 -\allowbreak{} 20t^3 -\allowbreak{} 15t^4 -\allowbreak{} 4t^5$. This is the stated remainder. The coefficient $b^2$ also depends on $t$, requiring its first two Taylor coefficients. At $q = 1$, $b^2(1) = [3]_1/[2]_1^2 = 3/4$. Since $b^2$ is bar-even, $f(q) = b^2(q)$ satisfies $f(q^{-1}) = f(q)$, and differentiating at $q = 1$ gives $f'(1) = -f'(1)$, so $b^2 = 3/4 + O(t^2)$. The $t^5$ coefficient of $b^2\hbar_q^4$ is therefore $\tfrac34 \cdot (-4) = -3 \neq 0$, and the factor $1 - b^2\hbar_q^4$ has an odd-degree term. $\blacksquare$
+\end{proof}
+
+\begin{proposition}[{A kernel is bar-even exactly when its ladder is clean in $q\,u$, not in $u$}]
+  \label{prop:bar-even-ladder-variable}
+  \blockannot[compiled]{prop:bar-even-ladder-variable}{QOU.MassTheory.BarEvenLadderVariable.bar_even_ladder_variable}{quantum-observable-universe/mass-habiro-plancherel/bar-even-ladder-variable.md}
+  \uses{prop:q-beta-bar-even-kernel-invariant}
+\emph{Let $u = b(q)\,\hbar_q^2$ be the ladder variable, with $b(q)^2 = [3]_q/[2]_q^2$ and $\hbar_q = 1 - q^{-1}$, and expand all functions of $q$ as power series in $t = q - 1$ over a field of characteristic zero that contains $b(1) = \sqrt3/2$. Say that a kernel $R(q)$ has a \textbf{clean ladder} in a variable $v$ if $R = \prod_{k\ge1}(1 + c_k v^k)$ with coefficients $c_k$ that do not depend on $q$.}
+
+\begin{enumerate}
+  \item \emph{If $R$ has a clean ladder in $u$ and is bar-even, then $R$ is constant. The same holds if $R$ is even in $t$ instead of bar-even.}
+  \item \emph{If $R(1) = 1$, then $R$ is bar-even exactly when it has a clean ladder in $q\,u = b(q)\,(q + q^{-1} - 2)$.}
+\end{enumerate}
+
+The condition on the coefficients matters. If the $c_k$ may depend on $q$, any kernel close to $1$ is a ladder with a single factor, and the word "clean" says nothing.
+
+Item 1 applies to the $\mathfrak{Q}_\beta$ ladder. A ladder in $u$ that begins $1 - u^2$, with coefficients independent of $q$, is never bar-even. By item 2, a bar-even kernel has a ladder in $u$ of a different kind, with $c_k(q) = c_k\,q^k$.
+\end{proposition}
+
+\begin{proof}[{Proof that bar-evenness is detected by the variable $q\,u$}]
+  \label{prf:bar-even-ladder-variable}
+  \blockannot[drafted]{prf:bar-even-ladder-variable}{}{quantum-observable-universe/mass-habiro-plancherel/bar-even-ladder-variable-proof.md}
+  \uses{prop:bar-even-ladder-variable}
+The bar involution reverses $t = q - 1$ to first order: it sends $t$ to $q^{-1} - 1 = -t + O(t^2)$. A function that it fixes should therefore be a series in some fixed variable with a double zero at $q = 1$. The variable $u$ has the double zero, but it is not fixed. Since $b$ is bar-even and $\hbar_q$ goes to $-q\,\hbar_q$, the involution sends $u$ to $q^2 u$. The product $q\,u$ is fixed, because $q^{-1}\cdot q^2 u = q\,u$. That difference is the whole content of the proposition.
+
+\emph{A clean ladder is a clean series.} Multiplying out $\prod_{k\ge1}(1 + c_k v^k)$ gives a power series in $v$ with constant term $1$ and coefficients independent of $q$. Conversely, given such a series, choose $c_1, c_2, \ldots$ in turn: once $c_1, \ldots, c_{k-1}$ are fixed, the coefficient of $v^k$ in the product is $c_k$ plus a known quantity, so $c_k$ is determined. It is enough to treat series.
+
+\emph{Item 1.} Let $R = f_0 + f_k u^k + \cdots$ be a clean series in $u$ that is not constant, with $f_k \ne 0$ its first coefficient after $f_0$. Apply the involution. The coefficients do not change, and $u^k$ becomes $q^{2k}u^k$, so if $R$ is fixed then
+
+\[
+  0 = f_k\,(q^{2k} - 1)\,u^k + O(t^{2k+2}).
+\]
+
+Here $u^k$ begins with $b(1)^k t^{2k}$ and $q^{2k} - 1$ begins with $2k\,t$, so the coefficient of $t^{2k+1}$ is $2k\,b(1)^k f_k$. It is not zero, a contradiction. For evenness in $t$ the argument is the same. Because $b$ is bar-even, it has no term linear in $t$, so $u = b(1)\,(t^2 - 2t^3) + O(t^4)$. Replacing $t$ by $-t$ changes $u^k$ by $4k\,b(1)^k t^{2k+1} + O(t^{2k+2})$, and again $f_k = 0$.
+
+\emph{Item 2.} Write $v = q\,u$. If $R$ is a series in $v$ with constant coefficients, it is bar-even because $v$ is. For the converse, let $R$ be bar-even. Subtract its value at $q = 1$. The difference is bar-even and vanishes at $t = 0$. Its coefficient of $t$ changes sign under the involution, so that coefficient is zero as well, and the difference is divisible by $t^2$. Since $v$ is $t^2$ times a series whose constant term $b(1)$ is not zero, the difference equals $v\,R_1$ for some series $R_1$, and $R_1$ is again bar-even because $v$ is. Repeat with $R_1$. After $n$ steps, $R$ is a polynomial in $v$ with constant coefficients, up to a multiple of $v^n$. As $n$ grows this gives the series, and when $R(1) = 1$ the first paragraph turns it into a ladder. $\blacksquare$
 \end{proof}
 
 \begin{proposition}[{The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$: monotone in the threshold, multiplicative, conditional rejection, finite-ladder bound, and the threshold-free direction obstruction}]
@@ -70317,7 +70456,7 @@ Because the Frobenius collapse $T_\beta = S\cdot\mathbf{1}$ (\hyperref[prop:t-be
 
 \begin{enumerate}
   \item \textbf{Classical vanishing:} In the \refterm{classical-limit-functor}{classical limit} $q \to 1$, the ratio $\mathfrak{Q}_\beta/E_0$ vanishes (\hyperref[prop:q-beta-over-e0-classical-vanishing]{$S(q) = \mathfrak{Q}_\beta(q)/E_0(q)$ vanishes at the classical point $q = 1$}).
-  \item \textbf{Bar-even kernel invariance:} The kernel modifying the bar-odd carrier must itself be bar-even under $q \mapsto q^{-1}$ so that the expansion proceeds in integer powers of $u = b\,\hbar_q^2$ (\hyperref[prop:q-beta-bar-even-kernel-invariant]{$\mathfrak{Q}_\beta$ precision-ladder $\bar{}$-even discriminant}).
+  \item \textbf{Bar-even kernel invariance:} A kernel that is bar-even under $q \mapsto q^{-1}$ expands in integer powers of $q\,u = b\,(q + q^{-1} - 2)$, not of $u = b\,\hbar_q^2$. A ladder in $u$ that begins $1 - u^2$, with coefficients independent of $q$, is never bar-even (\hyperref[prop:bar-even-ladder-variable]{ladder variable}, \hyperref[prop:q-beta-bar-even-kernel-invariant]{$\mathfrak{Q}_\beta$ precision-ladder $\bar{}$-even discriminant}).
   \item \textbf{Habiro $q$-difference and Jackson $q$-Bessel recursion:} Any kernel in the \refterm{habiro-ring}{Habiro ring} satisfies a finite-order $q$-difference equation, inducing a $C$-finite contiguity recurrence on $c_k$ bridged to the per-block $z$-recursion (\hyperref[conj:q-beta-c-k-recursion-from-habiro-q-difference]{$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation}, \hyperref[prop:qbeta-z-recursion-to-ck-recursion-bridge]{Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence}).
   \item \textbf{Magnitude screen:} The size of a candidate is compared with a target up to a chosen factor (\hyperref[prop:order-of-magnitude-screen]{The order-of-magnitude screen $\mathrm{Scr}_\lambda(t,x)$}).
 \end{enumerate}
@@ -72407,37 +72546,7 @@ The conjecture provides three predictions.
 \end{enumerate}
 \end{conjecture}
 
-\phantomsection\label{rem:sdp-degeneracy-at-metallic-coincidence}\phantomsection\label{rem:universal-braid-branching-comparison}\phantomsection\label{rem:hecke-convergence-bound}\phantomsection\label{rem:volume-perturbation-formula}\phantomsection\label{rem:z-habiro-ring-remark}\phantomsection\label{rem:two-row-projection-remark}\phantomsection\label{rem:he4-channel-active-set}\phantomsection\label{rem:diagonal-insertion-cycle-factorization-convergence}\phantomsection\label{rem:jet-prefix-gb-filtration-evidence}\phantomsection\label{rem:nuclear-body-order-tjon-band-prior-art}\phantomsection\label{rem:q-difference-hypertranscendence-galois-remark}\begin{proof}[{Proof (sketch; Lean verified): Argument sketch: body order equals jet degree}]
-  \label{prf:bond-order-eq-jet-degree-sketch}
-  \blockannot[drafted]{prf:bond-order-eq-jet-degree-sketch}{}{quantum-observable-universe/mass-habiro-plancherel/bond-order-eq-jet-degree-proof.md}
-  \uses{conj:bond-order-eq-jet-degree, prop:gb-spectral-sequence}
-\emph{Heuristic (not a proof).} The two steps below use the word-length filtration, while the \hyperref[conj:bond-order-eq-jet-degree]{conjecture} uses the filtration by Wedderburn blocks. No relation between the two is proved, and Step 1 is an expectation.
-
-\emph{Step 1 — the cluster sub-braid sits at its jet degree.} The canonical
-\refterm{atomic-braid}{atomic braid} word builds $\mathcal{B}_K$ by concatenating one
-$3$-strand block per nucleon and inserting the inter-nucleon crossings. Adding
-a nucleon to an $(n-1)$-cluster appends its block and the crossings binding it
-to the cluster, raising the Gröbner--Shirshov normal-form length by a fixed
-increment (\hyperref[prop:gb-spectral-sequence]{Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$}). Reading
-this length through the jet-prefix order
-(\hyperref[def:jet-prefix-block-idempotent]{jet-level prefix}) suggests placing the
-$n$-nucleon cluster sub-word at jet vertical degree $n$. A fixed increment of word length does not by itself give this: it would need the blocks that meet the sub-word to be the ones at level $n$.
-
-\emph{Step 2 — the graded component is the cluster term.} The \refterm{su2-basis}{standard basis}
-splits the length filtration, so the associated graded $\mathrm{gr}_n$ is
-spanned by exactly the normal forms of filtration degree $n$, i.e. the $n$-nucleon cluster contributions to the trace. No
-contribution escapes a finite cluster degree (every sub-word has finite GS
-length), so the filtration is exhaustive.
-
-\emph{What would follow.} Granting both steps, summing the graded components reconstructs the trace, and by
-Steps 1--2 the degree-$n$ component equals the trace cluster term $W_n$:
-$\sum_n W_n=\sum_n\mathrm{gr}_n$. In
-\hyperref[conj:bond-order-eq-jet-degree]{Body order equals jet degree} the
-graded match (Steps 1--2) and exhaustiveness are the hypotheses, and
-the body-order = jet-graded sum identity follows from them.
-\end{proof}
-
-\phantomsection\label{rem:springer-fibre-convention-scope}\begin{proposition}[{Complete flags fixed by a nilpotent matrix}]
+\phantomsection\label{rem:sdp-degeneracy-at-metallic-coincidence}\phantomsection\label{rem:universal-braid-branching-comparison}\phantomsection\label{rem:hecke-convergence-bound}\phantomsection\label{rem:volume-perturbation-formula}\phantomsection\label{rem:z-habiro-ring-remark}\phantomsection\label{rem:two-row-projection-remark}\phantomsection\label{rem:he4-channel-active-set}\phantomsection\label{rem:diagonal-insertion-cycle-factorization-convergence}\phantomsection\label{rem:jet-prefix-gb-filtration-evidence}\phantomsection\label{rem:nuclear-body-order-tjon-band-prior-art}\phantomsection\label{rem:q-difference-hypertranscendence-galois-remark}\phantomsection\label{rem:springer-fibre-convention-scope}\begin{proposition}[{Complete flags fixed by a nilpotent matrix}]
   \label{prop:nilpotent-fixed-flag-count}
   \blockannot[compiled]{prop:nilpotent-fixed-flag-count}{QOU.Springer.card_fullFlag}{quantum-observable-universe/mass-habiro-plancherel/nilpotent-fixed-flag-count.md}
 Let $\lambda'_0\ge\lambda'_1\ge\dots$ be the column lengths of a partition $\lambda$ of $n$, let $n(\lambda)=\allowbreak{}\sum_i(i-\allowbreak{}1)\lambda_i=\allowbreak{}\sum_j\binom{\lambda'_j}{2}$, and let $f^\lambda$ be the number of standard Young tableaux of shape $\lambda$. A nilpotent $N$ on $V$ has type $\lambda$ if $\dim N^jV-\dim N^{j+1}V=\lambda'_j$ for all $j$.
@@ -127539,6 +127648,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:bar-involution-plancherel]{prop} & Bar and transpose invariance of the Plancherel weights & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.PlancherelWeightBar/QOU.SchurWeyl.PlancherelWeightBar.bar_involution_plancherel}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Plancherel\allowbreak{}Weight\allowbreak{}Bar.\allowbreak{}bar\_\allowbreak{}involution\_\allowbreak{}plancherel}} \\
 \hyperref[prop:joint-galois-braid-figure-8-verified]{prop} & Bar intertwines the braid action on the figure-8 cell with its barred braid action & Ch 29 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.HoefsmitBarSelfDual/QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Hoefsmit\allowbreak{}Bar\allowbreak{}Self\allowbreak{}Dual.\allowbreak{}figure\_\allowbreak{}8\_\allowbreak{}bar\_\allowbreak{}equivariant}} \\
 \hyperref[prop:q-beta-bar-even-kernel-invariant]{prop} & Bar-evenness of the $\alpha_{\mathrm{EM}}$ kernel and failure of bar-evenness for the N=2 factor of the $\mathfrak{Q}_\beta$ ladder & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant/QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant.q_beta_bar_even_kernel_invariant}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}QBeta\allowbreak{}Bar\allowbreak{}Even\allowbreak{}Kernel\allowbreak{}Invariant.\allowbreak{}q\_\allowbreak{}beta\_\allowbreak{}bar\_\allowbreak{}even\_\allowbreak{}kernel\_\allowbreak{}invariant}} \\
+\hyperref[prop:bar-even-ladder-variable]{prop} & A kernel is bar-even exactly when its ladder is clean in $q\,u$, not in $u$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BarEvenLadderVariable/QOU.MassTheory.BarEvenLadderVariable.bar_even_ladder_variable}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Bar\allowbreak{}Even\allowbreak{}Ladder\allowbreak{}Variable.\allowbreak{}bar\_\allowbreak{}even\_\allowbreak{}ladder\_\allowbreak{}variable}} \\
 \hyperref[prop:pn-averaging-uniqueness]{prop} & Bar-invariant p-n interface averagings & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.PnAveragingUniqueness/QOU.BraidKnot.pn_averaging_unique}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}pn\_\allowbreak{}averaging\_\allowbreak{}unique}} \\
 \hyperref[prop:phi-b-bar-parity-decomposition]{prop} & Bar-parity (sinh/cosh) decomposition under the bar involution & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.PhiBBarParityDecomposition/QOU.MassTheory.Backing.PhiBBarParityDecomposition.phi_b_bar_parity_decomposition}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Phi\allowbreak{}BBar\allowbreak{}Parity\allowbreak{}Decomposition.\allowbreak{}phi\_\allowbreak{}b\_\allowbreak{}bar\_\allowbreak{}parity\_\allowbreak{}decomposition}} \\
 \hyperref[prop:frakD-energy-decomposition]{prop} & Bar-parity energy decomposition: retained ($\cosh$) $\oplus$ emitted ($\sinh$, the $\mathfrak{D}$ channel) & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.FrakDEnergyDecomposition/QOU.MassTheory.FrakD.bar_parity_decomposition}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Frak\allowbreak{}D.\allowbreak{}bar\_\allowbreak{}parity\_\allowbreak{}decomposition}} \\
@@ -128391,6 +128501,8 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:hecke-1d-irrep-closed-form-character]{prop} & Universal closed form for 1-d Hecke irrep characters: $\chi^{(n)}_q(\beta) =\allowbreak{} q^w \cdot ([2]_q/2)^m$ and $\chi^{(1^n)}_q(\beta) =\allowbreak{} (-q^{-1})^w \cdot (-[2]_q/2)^m$ for typed braids of any $n$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.Hecke1dIrrepClosedFormCharacter/QOU.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Hecke1d\allowbreak{}Irrep.\allowbreak{}hecke\_\allowbreak{}1d\_\allowbreak{}irrep\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}character}} \\
 \hyperref[prop:first-step-causal-glide-and-spiroid-opening]{prop} & Universal first-step causal glide and $q$-spiroid opening & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CausalGlideAndSpiroidOpening/QOU.Core.CausalGlideAndSpiroidOpening.universal_first_step_causal_glide_and_spiroid_opening}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Causal\allowbreak{}Glide\allowbreak{}And\allowbreak{}Spiroid\allowbreak{}Opening.\allowbreak{}universal\_\allowbreak{}first\_\allowbreak{}step\_\allowbreak{}causal\_\allowbreak{}glide\_\allowbreak{}and\_\allowbreak{}spiroid\_\allowbreak{}opening}} \\
 \hyperref[prop:cyclotomic-dimension-upper-bound]{prop} & Upper bound for the cyclotomic polylogarithm dimension count at a prime & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.CyclotomicDimensionUpperBound/QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le_pred}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Cyclotomic\allowbreak{}Dimension\allowbreak{}Upper\allowbreak{}Bound.\allowbreak{}finrank\_\allowbreak{}new\allowbreak{}Span\_\allowbreak{}le\_\allowbreak{}pred}} \\
+\hyperref[prop:topological-mass-jet-level]{prop} & The mass splits exactly on a finite jet level & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.JetLevelTrace/QOU.Torsion.JetLevelTrace.jet_level_mass}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Jet\allowbreak{}Level\allowbreak{}Trace.\allowbreak{}jet\_\allowbreak{}level\_\allowbreak{}mass}} \\
+\hyperref[prop:topological-mass-proportional]{prop} & Exact splitting for every cycle forces proportional pieces & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassEqualityRigidity/QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Mass\allowbreak{}Equality\allowbreak{}Rigidity.\allowbreak{}mass\_\allowbreak{}equality\_\allowbreak{}rigidity}} \\
 \hyperref[prop:topological-mass-upper-bound]{prop} & Upper bound for the topological decomposition of mass & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.TopologicalMassUpperBound/QOU.Torsion.TopologicalMassBoundData.mass_le}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Topological\allowbreak{}Mass\allowbreak{}Bound\allowbreak{}Data.\allowbreak{}mass\_\allowbreak{}le}} \\
 \hyperref[prop:upstream-mathlib-additions]{prop} & Upstream Mathlib additions: complex dilogarithm via tsum + BW formula + $\mathrm{Cl}_2$ oddness & Formal Verification Architecture, MathlibExt, and Reservoir Libraries & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.UpstreamMathlibAdditions/QOU.Archimedean.UpstreamAdditions.upstream_mathlib_additions}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Upstream\allowbreak{}Additions.\allowbreak{}upstream\_\allowbreak{}mathlib\_\allowbreak{}additions}} \\
 \hyperref[prop:n-equals-1-vacuous-magic]{prop} & Vacuous primality at $n = 1$ & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AlgebraicPrimality/QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Algebraic\allowbreak{}Primality.\allowbreak{}one\_\allowbreak{}is\allowbreak{}Algebraically\allowbreak{}Prime}} \\
@@ -128565,7 +128677,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:binding-scale-catalan]{conj} & Binding energy scale $\alpha = m_e \times 8G$ & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingScaleCatalan/QOU.BindingScale.bindingScale_value}{\texttt{QOU.\allowbreak{}Binding\allowbreak{}Scale.\allowbreak{}binding\allowbreak{}Scale\_\allowbreak{}value}} \\
 \hyperref[conj:binding-manybody-eq-jet-filtration]{conj} & Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.BindingManybodyJetFiltration/QOU.Mass.BindingManyBodyJetFiltration}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Binding\allowbreak{}Many\allowbreak{}Body\allowbreak{}Jet\allowbreak{}Filtration}} \\
 \hyperref[conj:bring-hyperbolic-knot-bloch-decomposition]{conj} & Bloch-group decomposition of $2/(3\pi)$ from $S_5$-equivariantly embeddable hyperbolic knots in Bring's surface & Ch 32 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.BringHyperbolicKnotBlochDecomposition/QOU.Archimedean.bring_hyperbolic_decomposition}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}bring\_\allowbreak{}hyperbolic\_\allowbreak{}decomposition}} \\
-\hyperref[conj:bond-order-eq-jet-degree]{conj} & Body order equals jet degree: the n-nucleon cluster sits at jet vertical degree n & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.BondOrderEqJetDegree/QOU.Mass.bodyorder_eq_jet_total}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}bodyorder\_\allowbreak{}eq\_\allowbreak{}jet\_\allowbreak{}total}} \\
 \hyperref[conj:aeon-boundary-inheritance]{conj} & Boundary-data inheritance across adjacent aeons (CCC-2) & Ch 30 & — \\
 \hyperref[conj:braid-boost-inertial-equivalence]{conj} & Braid-boost inertial equivalence & Ch 30 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CategoricalHamiltonianLegendre/QOU.Core.CategoricalHamiltonianLegendre.BraidBoostInertialEquivalence}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Categorical\allowbreak{}Hamiltonian\allowbreak{}Legendre.\allowbreak{}Braid\allowbreak{}Boost\allowbreak{}Inertial\allowbreak{}Equivalence}} \\
 \hyperref[conj:physics-sm-infrared-completeness-branch]{conj} & Branch I Hypothesis: Infrared Completeness of the $27$-Term Massive-Neutrino Physics Standard Model Relative to QOU's Flat Low-Energy Projection & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.StandardModelCompletenessAndObstructions/QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmInfraredCompleteAgainstQou}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Standard\allowbreak{}Model\allowbreak{}Completeness\allowbreak{}And\allowbreak{}Obstructions.\allowbreak{}Physics\allowbreak{}Sm\allowbreak{}Infrared\allowbreak{}Complete\allowbreak{}Against\allowbreak{}Qou}} \\
