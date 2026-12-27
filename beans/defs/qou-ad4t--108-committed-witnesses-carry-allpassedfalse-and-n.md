@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:48:35Z
+updated_at: 2026-12-27T19:07:15Z
 parent: qou-5vkl
 ---
 
@@ -530,3 +530,5 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
 2026-12-27: precision PR litlfred/qou#20959 (issue #20958) fixes binding_color_vs_charge (parent + perknot) to canonical dps; values agree on shared prefix. Open: frobenius_repose (needs mpf NF route) and shell_sign_test (float64 grid-solver chain in shell_coulomb_attribution) need rewrites. Raw-float64 ratchet reports 7 NEW dirty witnesses on main: bond_motion_share x6, pair_word_two_nucleon_states.
 
 2026-12-27: frobenius_repose blocked on infra: solve_frobenius_dual_lp is float64-only, no mpf LP solver in corpus (G, t, NF have exact routes). Recorded on issue #20958.
+
+2026-12-27 19:3xZ slice 4 (PR #20785 af99f7885d): audits group done. 16 re-run: q0-anchor-consistency and q0-hardcoded-pin now GREEN (the latter: contradiction sweep now excludes computations/audits/ like its off-pin sweep; 14 AUDIT_SELF). Draining: fitted-labelled 8->5, witness-provenance 85->46. 8 closure gates red by design (content-block-label, float64-leak, guarded-off, hardcoded-literal, i1, i2, validation-as-input, lean-ref 1324/1327; lean-ref producer >15 min, not refreshed). Flag: braid-encoding tr_M routes 0.629 vs closed form still disagree; canonical-a-k "differs" assertion mis-encoded (abs(dI-1)=1+-0.5, value 0.49); hardcoded-q0-literal-families and muon-pin-three-values findings resolved (red now stale in meaning; bin candidates). Table /mnt/project-files/ad4t-slice4-2026-12-27/audits.md.
