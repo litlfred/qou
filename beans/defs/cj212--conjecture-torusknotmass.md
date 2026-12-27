@@ -1,14 +1,13 @@
 ---
 # cj212
-$schema: bean/1.0.0
 title: 'Conjecture carrier: TorusKnotMass (TorusKnotMass.lean) — §3b, framework/substrate §3b carrier'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-15T02:32:36Z
+updated_at: 2026-12-27T05:20:50Z
 parent: qou-v2om
 ---
 
@@ -30,3 +29,8 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
 The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
+
+
+
+## 2026-12-27 05:22Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier.
