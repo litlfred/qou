@@ -307,7 +307,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/f9ca232898d7a6ce0c400871e1867b24e7a62e14}{\texttt{f9ca23289}})}
+\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/59b1e584c740d4e2ee7f9b235baaad81669611d8}{\texttt{59b1e584c}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/f9ca232898d7a6ce0c400871e1867b24e7a62e14}{\texttt{f9ca23289}})}
+{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/59b1e584c740d4e2ee7f9b235baaad81669611d8}{\texttt{59b1e584c}})}
 \end{center}
 
 \vspace{0.8em}
@@ -468,16 +468,7 @@ where $v_{[2]}(R) =\allowbreak{} \max\{k \ge\allowbreak{} 0 : [2]_q^k \mid R\}$ 
 \textbf{Convention and bound.} Because the odd branch $\mathcal{C}_q(P) =\allowbreak{} ([3]_q P +\allowbreak{} 1)/[2]_q$ already performs one division by $[2]_q$, $v_{[2]}(\mathcal{C}_q(P))$ counts additional even steps \emph{after} that built-in division. On the fundamental cycle $q^{-1} \mapsto\allowbreak{} 1 +\allowbreak{} q^{-1} =\allowbreak{} q^{-1}[2]_q \mapsto\allowbreak{} q^{-1}$ of \hyperref[conj:q-collatz]{the $q$-Collatz conjecture}, each odd step is followed by one even step, so $\langle v_{[2]} \rangle = 1$, and degree accounting shows $\limsup \langle v_{[2]} \rangle \le\allowbreak{} 1$ on every domain-stable orbit with infinitely many odd steps (\hyperref[sec:collatz-intro]{chapter introduction}). Thus $\langle v_{[2]} \rangle(P)$ does not separate convergent from divergent orbits.
 \end{definition}
 
-\begin{conjecture}[{Withdrawn contact-threshold reformulation of $q$-Collatz}]
-  \label{conj:collatz-contact-boundary}
-  \blockannot[stubbed]{conj:collatz-contact-boundary}{QOU.BringsSurface.collatz_contact_boundary}{speculative-open-problems/collatz-framing/collatz-contact-boundary.md}
-  \uses{conj:q-collatz, def:collatz-contact-boundary, quantum-observable-universe:def:two-q-adic-valuation, quantum-observable-universe:def:reeb-bundle}
-\textbf{Negative record (threshold $\langle v_{[2]} \rangle \ge 2$ fails on the attractor).} The proposed biconditional — that a domain-stable orbit under \hyperref[conj:q-collatz]{the $q$-Collatz map} converges if and only if its \hyperref[def:collatz-contact-boundary]{orbit contact average} satisfies $\langle v_{[2]} \rangle(P) \ge 2$ — fails on the positive attractor.
-
-That biconditional fails on the attractor itself: the fundamental cycle $\{q^{-1}, 1 + q^{-1}\}$ converges trivially while having $\langle v_{[2]} \rangle = 1 < 2$. The threshold $2$ double-counted the division by $[2]_q$ already built into the odd branch $([3]_q P + 1)/[2]_q$; subtracting that built-in division lowers the classical heuristic threshold to $1$, and every domain-stable orbit with infinitely many odd steps satisfies $\limsup \langle v_{[2]} \rangle \le\allowbreak{} 1$ by polynomial degree accounting (\hyperref[sec:collatz-intro]{chapter introduction}). Meanwhile, the divisibility $2 \mid \chi_{\mathrm{eu}}$ (annihilating the level-$2$ Kummer class) and the real inequalities $[2]_q < [3]_q < [2]_q^2$ for $q > 0$ hold unconditionally, and neither constrains orbit convergence.
-\end{conjecture}
-
-\phantomsection\label{rem:collatz-parity-to-divisor}\phantomsection\label{rem:collatz-three-forms}\section{Valuation-descent refutation on $D_\infty$, Eisenstein backward-tree norms, and the $q = 1$ Steiner band}
+\phantomsection\label{rem:collatz-contact-boundary}\phantomsection\label{rem:collatz-parity-to-divisor}\phantomsection\label{rem:collatz-three-forms}\section{Valuation-descent refutation on $D_\infty$, Eisenstein backward-tree norms, and the $q = 1$ Steiner band}
 \label{sec:collatz-descent-and-cycle-walls}
 \sectionannot{sec:collatz-descent-and-cycle-walls}
 \phantomsection\label{sec:collatz-walls-intro}
@@ -1527,7 +1518,7 @@ For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ f
   \item \emph{$\sum_{i=1}^{8} \mathrm{Re}(\rho_i) =\allowbreak{} 4 =\allowbreak{} g$, the genus of Bring's curve; this part uses the functional equation and not the Castelnuovo--Severi inequality.}
 \end{enumerate}
 
-The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean \texttt{qou-\allowbreak{}rsid}). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. It cannot be satisfied by a periodic operator, one with $\xi_q^{\Omega} = 1$ for some integer $\Omega \ge 1$, when $q$ and one $\alpha_i$ are algebraic numbers, as they are for every curve over a finite field. Periodicity and item 1 force each $\rho_i$ to be a primitive sixth root of unity, which is algebraic and not real, and the Gelfond--Schneider theorem \cite{waldschmidt2009-auxiliary-functions-transcendence} then makes $q^{\rho_i}$ transcendental. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert  =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert $, giving square-root scaling.
+The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean \texttt{qou-\allowbreak{}rsid}). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. It cannot be satisfied by a periodic operator, one with $\xi_q^{\Omega} = 1$ for some integer $\Omega \ge 1$, when $q$ and one $\alpha_i$ are algebraic numbers, as they are for every curve over a finite field. Periodicity and item 1 force each $\rho_i$ to be a primitive sixth root of unity, which is algebraic and not real, and the Gelfond--Schneider theorem \cite{waldschmidt2009-auxiliary-functions-transcendence}, which is proved in Lean here (\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Gelfond\allowbreak{}Schneider.\allowbreak{}transcendental\_\allowbreak{}cpow}), then makes $q^{\rho_i}$ transcendental. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert  =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert $, giving square-root scaling.
 
 Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection symmetry behind it and violate the line. But it is weaker in a useful direction. It is a single real number, the real part of the trace of $\xi_q$ on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. So it is a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
 \end{corollary}
@@ -2098,13 +2089,20 @@ Navier--Stokes ($q$-model) & Fixed enstrophy rate (no $\delta$) & $\asymp \varep
   \uses{quantum-observable-universe:prop:stern-brocot-lawvere-cuts}
 For coprime integers $p_1, p_2 \ge 2$, the continued fraction of $p_2/p_1$ is a word in the Stern–Brocot generators of the Stern–Brocot Lawvere-cut proposition; closing the associated rational tangle gives the two-bridge link $b(p_2, p_1)$, whose double branched cover is the lens space $L(p_2, p_1)$. The tridiagonal matrix of partial quotients has determinant $\pm p_2$, its inverse gives the linking form $\pm p_1^{\pm 1}/p_2$ of $L(p_2, p_1)$, and for odd primes this form determines the Legendre symbol $(p_1/p_2)$; exchanging $p_1$ and $p_2$ recovers quadratic reciprocity. All of this is classical.
 
-\textbf{Conjecture (speculative).} \emph{There is a three-component link $\Lambda(p_1, p_2, p_3)$, constructed from the continued fractions of the three ratios of distinct odd primes $p_1, p_2, p_3$ by a rule fixed independently of the primes, such that an evaluation of its $\mathrm{SU}_q(2)$ (Jones--Kauffman) invariant at a root of unity recovers the Rédei triple symbol $[p_1, p_2, p_3]$ whenever that symbol is defined, and whose $q$-dependence away from that root refines it.}
+\textbf{Conjecture (speculative).} \emph{Let $D$ be a fixed diagram of a three-component link with three distinguished crossings, one between each pair of components. For distinct primes $p_1, p_2, p_3 \equiv 1 \pmod 4$ with $(p_i/p_j) = 1$ for all $i \ne j$, let $\Lambda(p_1, p_2, p_3)$ be $D$ with the three distinguished crossings replaced by the rational tangles of $p_2/p_1$, $p_3/p_2$ and $p_1/p_3$. Then there is such a $D$ for which every $\Lambda(p_1, p_2, p_3)$ is algebraically split and its Jones polynomial satisfies $V_{\Lambda}(i) = 2\,[p_1, p_2, p_3]$, and whose $q$-dependence away from $q = i$ refines the Rédei symbol.}
 
 \textbf{Status and obstructions}
 
 In arithmetic topology a prime corresponds to a knot, the Legendre symbol to a linking number modulo $2$, and the Rédei symbol to Milnor's triple linking number, whose model is the Borromean rings. Kim's arithmetic Chern--Simons theory \cite{kim2020-arith-cs1} and the abelian arithmetic multi-prime entanglement entropy construction of Chung, Kim, Kim, Park, and Yoo \cite{chung-kim-kim-park-yoo2024}---the arithmetic counterpart of multi-boundary link entanglement in three-dimensional Chern--Simons gauge theory \cite{balasubramanian-fliss-leigh-parrikar2017}---use finite gauge groups; no quantum-group invariant of primes is known, so the conjecture is stated on the topological side only.
 
 Two obstructions bound its content. First, the Jones polynomial at $q = i$ already encodes linking numbers modulo $2$ and the Arf invariant, so an evaluation at that root may reproduce a classical invariant rather than a new one. Second, the dictionaries differ: arithmetic topology assigns a knot to a single prime, whereas the continued-fraction construction assigns a lens space to a pair. The rule defining $\Lambda$ must therefore be fixed from the continued-fraction tangle data alone before any comparison with Rédei symbols; a rule chosen because it reproduces them would be selection against the target.
+
+Two facts fix what this asks. First, the value at $q = i$ is classical. For a three-component link $L$ whose pairwise linking numbers vanish, the coefficient of $z^4$ in the Conway polynomial is $\bar\mu_L(123)^2$ \cite{cochran1985}, the Arf invariant of $L$ is that coefficient modulo $2$ \cite{hoste1984}, and $V_L(i) =\allowbreak{} (-\sqrt 2)^{c-1}(-1)^{\mathrm{Arf}(L)}$ for a proper link with $c$ components \cite{murakami1986}. Together,
+
+\[
+  V_L(i) \;=\; 2\,(-1)^{\bar\mu_L(123)},
+\]
+so the unlink gives $2$ and the Borromean rings give $-2$. With the dictionary of arithmetic topology, in which the Rédei symbol is $(-1)$ to the power of a triple linking number \cite{morishita2002}, the open part of the conjecture is the choice of $D$ and the $q$-refinement, not the value at $q = i$. Second, the diagram $D$ cannot be dropped: a rational tangle whose fraction has odd numerator and odd denominator connects its ends like a single crossing, so any sum of the three tangles of ratios of odd primes closes to a knot, never to a three-component link.
 \end{conjecture}
 
 \begin{conjecture}[{Shell-averaged volume of two-bridge links with fixed numerator}]
@@ -2230,6 +2228,11 @@ Hee-Joong Chung, Dohyeong Kim, Minhyong Kim, Jeehoon Park, and Hwajong Yoo.
 \newblock {\em Communications in Number Theory and Physics}, 18(3):579--609,
   2024.
 
+\bibitem{cochran1985}
+Tim~D. Cochran.
+\newblock {Concordance invariance of coefficients of Conway's link polynomial}.
+\newblock {\em Inventiones Mathematicae}, 82(3):527--541, 1985.
+
 \bibitem{collatz1937}
 Lothar Collatz.
 \newblock {On the motivation and origin of the $(3n+1)$-problem}.
@@ -2304,6 +2307,11 @@ Kazuo Habiro.
   spheres}.
 \newblock {\em Inventiones Mathematicae}, 171(1):1--81, 2008.
 
+\bibitem{hoste1984}
+Jim Hoste.
+\newblock {The Arf invariant of a totally proper link}.
+\newblock {\em Topology and its Applications}, 18(2-3):163--177, 1984.
+
 \bibitem{jaeger1990}
 F.~Jaeger, D.~L. Vertigan, and D.~J.~A. Welsh.
 \newblock {On the computational complexity of the Jones and Tutte polynomials}.
@@ -2349,6 +2357,18 @@ Frederick Leitner.
 Leonard Lewin.
 \newblock {\em {Polylogarithms and Associated Functions}}.
 \newblock North Holland, 1981.
+
+\bibitem{morishita2002}
+Masanori Morishita.
+\newblock {On certain analogies between knots and primes}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  550:141--167, 2002.
+
+\bibitem{murakami1986}
+Hitoshi Murakami.
+\newblock {A recursive calculation of the Arf invariant of a link}.
+\newblock {\em Journal of the Mathematical Society of Japan}, 38(2):335--338,
+  1986.
 
 \bibitem{murakami-murakami2001}
 Hitoshi Murakami and Jun Murakami.
