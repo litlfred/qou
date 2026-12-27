@@ -156,6 +156,8 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 /-- The rays above the axis, with the positive half of the axis. -/
 def Up (v : R × R) : Prop := 0 < v.2 ∨ v.2 = 0 ∧ 0 < v.1
 
+instance (v : R × R) : Decidable (Up v) := inferInstanceAs (Decidable (_ ∨ _ ∧ _))
+
 theorem Up.add {v w : R × R} (hv : Up v) (hw : Up w) : Up (v + w) := by
   rcases hv with hv | ⟨hv, hv'⟩ <;> rcases hw with hw | ⟨hw, hw'⟩
   · exact Or.inl (add_pos hv hw)
@@ -192,9 +194,8 @@ variable (R) in
 /-- A ray, recorded as the number of crossings so far and a ray above the axis. -/
 abbrev Ray : Type _ := ℤ × {v : R × R // Up v}
 
-open Classical in
 /-- Apply `f` and add one to the count when the image is below the axis. -/
-noncomputable def turn (f : R × R → R × R) (hf : ∀ v, v ≠ 0 → f v ≠ 0) (s : Ray R) : Ray R :=
+def turn (f : R × R → R × R) (hf : ∀ v, v ≠ 0 → f v ≠ 0) (s : Ray R) : Ray R :=
   if hu : Up (f s.2.1) then (s.1, ⟨f s.2.1, hu⟩)
   else (s.1 + 1, ⟨-f s.2.1, (not_up_iff (hf _ (up_ne_zero s.2.2))).1 hu⟩)
 
@@ -218,7 +219,6 @@ theorem turn_iterate (hneg : ∀ v, f (-v) = -f v) (k : ℕ) (hk : ∀ v, f^[k] 
     (stay : ∀ v, Up v → Up (-f v) → ∀ j, 1 ≤ j → j ≤ k → Up (-f^[j] v))
     (n : ℤ) (v : R × R) (hv : Up v) :
     (turn f hf)^[k] (n, ⟨v, hv⟩) = (n + 1, ⟨v, hv⟩) := by
-  classical
   have hk0 : 0 < k := by
     rcases Nat.eq_zero_or_pos k with rfl | h
     · have h1 : v = -v := hk v

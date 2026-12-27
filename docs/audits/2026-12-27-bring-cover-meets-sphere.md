@@ -86,7 +86,7 @@ are the 30 four-cycles in the same way.
   rotation (the Reeb flow), with the geodesic flow and with both horocycle flows, hence with the Laplacians built
   from them.
 - In ⟨x, y, w | x² = y⁴ = w⁵ = xyw⟩ the element h = xyw is central (`h_central`) and has infinite order
-  (`h_infinite_order`). The proof counts how often a rotated ray crosses the axis, and does not use
+  (`real_rotations`). The proof counts how often a rotated ray crosses the axis, and does not use
   Milnor's paper.
 - By hand: h covers one full turn of the fibre. The full twist Δ² of B₃ goes to −1 in SL(2,ℤ), which is the same
   generator of the centre of the universal cover of SL₂(ℝ). So "full twist = one turn of the Reeb fibre" holds inside that group.
