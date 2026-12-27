@@ -43,14 +43,68 @@
   }
  },
  "compute": {
+  "computations/citation_anchored_literal_validator.py": {
+   "compute:rootfinder": "not a root finder call: the word sits in a regex that recognises citation-anchored literals"
+  },
   "computations/exact_algebraic.py": {
    "compute:rootfinder": "the exact replacement itself: its docstrings name the root finders it replaces, and its self-test compares the exact cut with one findroot value"
   },
+  "computations/probes/canonical_ordering_dof_probe.py": {
+   "compute:rootfinder": "not a saddle location: argmin/argmax over the finite set of nucleon orderings, an exact discrete comparison"
+  },
+  "computations/probes/collision_open_issues_canonical_rho_gamow_probe.py": {
+   "compute:rootfinder": "not a saddle location: global minimizers over a finite state set, an exact discrete comparison"
+  },
+  "computations/probes/fivetwo_saddle_values.py": {
+   "compute:rootfinder": "comment only: says the region is cut exactly, not a polyroots iterate"
+  },
+  "computations/probes/kashaev_argmax_probe.py": {
+   "compute:rootfinder": "not a root finder: discrete argmax of the Kashaev product, exact at floor(5N/6) and proved in Lean (KashaevArgmax/KashaevProdLeArgmax.lean, kashaevProd_le_argmax); the probe only checks it"
+  },
+  "computations/probes/kashaev_log_asymptotic_probe.py": {
+   "compute:rootfinder": "not a root finder: the argmax angle is exact, 5pi/6 - r pi/(6N), proved in Lean (KashaevLogAsymptotic/ArgmaxAngleEq.lean and siblings); the probe only checks it"
+  },
+  "computations/probes/qbeta_5two_route36_vside_nonvacuity_probe.py": {
+   "compute:rootfinder": "the crossing value is exact: r is the unique real root of r^5 - r^3 + 1 (Vieta argument in G3), with c = r(1+r)/2 and t = 1/r^2; the bisection only locates the arc phase to cross-check r; other hits are comments about polyroots"
+  },
+  "computations/probes/qbeta_5two_route38_hej_pair_wrap_probe.py": {
+   "compute:rootfinder": "comments only: say the roots are reproduced branch-for-branch, not read off polyroots"
+  },
+  "computations/probes/qbeta_5two_route40_distribution_factors_probe.py": {
+   "compute:rootfinder": "comparison only: polyroots is the independent check of a coefficient-order identity, not a saddle location"
+  },
+  "computations/probes/qbeta_phib_saddle_fluctuation_complex_meridian_probe.py": {
+   "compute:rootfinder": "import name only: qbeta_c3_barodd_gluing_newton_solve.vol_of_m takes the shape as a certified root of the explicit gluing quartic m^4 z^4 - (m^4+m^2) z^3 + m^2 z^2 - 1 (certified_roots.poly_roots), no Newton iteration"
+  },
+  "computations/qbeta/qbeta_c3_phib_quantum_saddle_probe.py": {
+   "compute:rootfinder": "import name only: vol_of_m takes the shape as a certified root of the explicit gluing quartic (certified_roots.poly_roots), no Newton iteration"
+  },
+  "computations/qbeta/qbeta_c3_phib_saddle_state_integral_probe.py": {
+   "compute:rootfinder": "import name only: vol_of_m takes the shape as a certified root of the explicit gluing quartic (certified_roots.poly_roots), no Newton iteration"
+  },
   "computations/qbeta/qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py": {
    "compute:rootfinder": "not a saddle location: q* is where S(q), extracted from the measured Q_beta, changes sign, so it is an inverse of measured data and has no exact form"
+  },
+  "computations/qbeta/qbeta_phib_2loop_deformed_gluing_and_f1_feed.py": {
+   "compute:rootfinder": "import name only: solve_shape/vol_of_m take the shape as a certified root of the explicit gluing quartic (certified_roots.poly_roots), no Newton iteration"
+  },
+  "computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py": {
+   "compute:rootfinder": "import name only: vol_of_m takes the shape as a certified root of the explicit gluing quartic (certified_roots.poly_roots), no Newton iteration"
+  },
+  "computations/qbeta/qbeta_sp2_diagonal_crossing_probe.py": {
+   "compute:rootfinder": "not a saddle location: q* is where S(q), extracted from the measured Q_beta, changes sign, so it is an inverse of measured data and has no exact form"
+  },
+  "computations/standard_model/muon_gap_borel_pade_and_hvp_scheme_probe.py": {
+   "compute:rootfinder": "docstring only: states the probe uses no iterative root finders"
+  },
+  "computations/standard_model/resurgent_41_state_integral_test_probe.py": {
+   "compute:rootfinder": "not a saddle location: sign-change zeros of the q-series G_0, enclosed by bisection on arb balls"
   }
  },
  "paper": {
+  "folio/quantum-observable-universe/introduction/intro-named-choices.md": {
+   "paper:numeric": "not a saddle location: the N28 row names the Lorentzian saddle nabla_Pal(H) by its defining conditions; its decimals are a defect ratio 2(H+3)/(H+2) and error ratios evaluated at q0"
+  },
   "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md": {
    "paper:numeric": "no saddle is located here: 'sub-saddle' names a scattering channel and the number is a scattering length set beside a measured value"
   }
