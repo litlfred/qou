@@ -29,7 +29,7 @@ variable [Fintype ι₁] [Fintype ι₂]
 `∏_v |det g_v| · ∏_w |det g_w|²`. -/
 noncomputable def placesTrace : PlacesLie V W →ₗ[ℝ] ℝ :=
   (∑ v, LinearMap.trace ℝ (V v) ∘ₗ LinearMap.proj v).coprod
-    ((2 : ℝ) • ∑ w, reTrace (W w) ∘ₗ LinearMap.proj w)
+    ((2 : ℝ) • ∑ w, complexReTrace (W w) ∘ₗ LinearMap.proj w)
 
 /-- The weighted trace is a trace form for the pair of the infinite places. -/
 theorem isTraceForm_places : IsTraceForm (placesK V W)

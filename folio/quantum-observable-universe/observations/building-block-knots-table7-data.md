@@ -8,5 +8,5 @@
 | $u,d$ (quarks) | $T_{2,3}$ | $3$ | $0$ | $3q$ | $3\mathfrak{E}_{\times}$ | (bound; see below) |
 | $c$ | $T_{2,5}$ | $5$ | $0$ | $5q = 5.550$ | $5\mathfrak{E}_{\times}$ | $5\mathfrak{E}_{\times}\mu_0$ |
 | $\mathfrak{K}_H$ (Higgs mass mechanism) | $4_1$ | $4$ | $2.0299$ | $4\mathfrak{E}_{\times}$ | $\mathrm{Vol}/\hbar_q^2 + 4\mathfrak{E}_{\times}$ | mass mechanism |
-| Proton $\mathfrak{p}$ | $\mathcal{B}_3(u,u,d) \oplus \mathcal{L}_H$ | — | $7.328$ | (internal) | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ | $746\mu_0$ |
-| :refterm[Neutron]{#categorical-neutron} $\mathfrak{n}$ | $\mathcal{B}_3(u,d,d) \oplus \mathcal{L}_H$ | — | $7.328$ | (internal) | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 + \delta_{\mathrm{Skein}}$ | $747\mu_0$ |
+| Proton $\mathfrak{p}$ | $\mathcal{B}_3(u,u,d) \oplus \mathcal{L}_H$ | — | $7.328$ | (internal) | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ | [proton relation](#conj:proton-borromean-assembly) |
+| :refterm[Neutron]{#categorical-neutron} $\mathfrak{n}$ | $\mathcal{B}_3(u,d,d) \oplus \mathcal{L}_H$ | — | $7.328$ | (internal) | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 + \delta_{\mathrm{Skein}}$ | proton mass $+\ \delta_{\mathrm{Skein}}$ |

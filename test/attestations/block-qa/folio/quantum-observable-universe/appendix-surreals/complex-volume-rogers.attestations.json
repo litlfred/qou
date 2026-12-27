@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-rogers",
+    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-rogers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "32ca031f9c80",
+          "ts": "a3eb98d73586"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e69bd0c19080d655eb97d0b77fc065690c26212",
+        "evidence": "Items 1 to 3 are the parts of complexVolume_eq_rogers; the definitions of the extended pre-Bloch group, the Dehn map, R, Neumann's equation and the surgery were compared with FThat, PreBloch.dehn, rogersPQ, IsSolution and Surgery"
+      }
+    ]
+  }
+}

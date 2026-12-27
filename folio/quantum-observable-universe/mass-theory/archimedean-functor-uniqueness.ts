@@ -28,7 +28,7 @@ export default proposition({
   ],
   uses: [
     "def:quantum-dilogarithm-volume",
-    "conj:mass-endomorphism",
+    "def:mass-identity",
     "conj:cosimplicial-crossed-groupoid",
   ],
   cites: [

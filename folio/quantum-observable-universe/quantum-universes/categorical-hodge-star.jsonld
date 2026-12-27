@@ -25,7 +25,7 @@
   "defines": [
     "categorical-hodge-star"
   ],
-  "leanRef": "qou:QOU.CatHodgeInvolution",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.star",
   "text": "categorical-hodge-star.md",
   "leanSource": "categorical-hodge-star.lean",
   "provenance": "authored"

@@ -1,0 +1,62 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-quant-ph-0301040v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "pdf_sha256": "377bac7435aee33c7a468e38c2215b57f3f37ccb3bc090b7b130ae77da0ba900",
+    "file": "arxiv-quant-ph-0301040v1.pdf"
+  },
+  "provenance": {
+    "title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal",
+    "authors": "Dorit Aharonov",
+    "arxiv": {
+      "id": "quant-ph/0301040",
+      "version": "1",
+      "primary_class": "quant-ph",
+      "stamp_date": "9 Jan 2003"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "theorem": 2
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1",
+      "name": "Kitaev",
+      "statement": null,
+      "section_file": null,
+      "section_title": "3 Universality",
+      "pages": "3",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean."
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "2",
+      "name": null,
+      "statement": "The Toffoli and Hadamard gates are computationally universal: they simulate every quantum circuit within any error, with one more qubit and polylogarithmic overhead (our wording).",
+      "section_file": null,
+      "section_title": "4 Proof",
+      "pages": "3",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Formalised with an explicit size bound: `QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_universality`.",
+      "fair_use": "short statement in our own words identifying a result this folio formalises; read the source for the full statement"
+    }
+  ]
+}
