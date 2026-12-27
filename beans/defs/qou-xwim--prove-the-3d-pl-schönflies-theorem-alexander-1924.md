@@ -1,0 +1,18 @@
+---
+# qou-xwim
+title: 'Prove the 3D PL Schönflies theorem (Alexander 1924) in Lean: a PL 2-sphere in S³ bounds PL 3-balls on both sides'
+status: in-progress
+type: task
+tags:
+    - lean-formalisation
+created_at: 2026-12-27T00:00:31Z
+updated_at: 2026-12-27T00:00:31Z
+parent: qou-5vkl
+---
+
+Item 1 of f3lk, the sphere form of 'split', needs the 3D PL Schönflies theorem (alexander1924). It is also on the path to the converse in #8902 (qou-bxeb): a PL isotopy gives Δ-moves. The statement must be over PL complexes, with no hypotheses beyond the source's.
+
+Claimed 2026-12-27 00:02Z by 'Prove volume additivity over blocks', by agreement with 'Build knot-theory Lean layer', which holds f3lk.
+
+## Done when
+The Lean theorem compiles with standard axioms only, a second reader signs it against Alexander 1924, and f3lk item 1 uses it.
