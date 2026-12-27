@@ -89,6 +89,23 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "evidence": "Items 1-3 against q_beta_bar_even_kernel_invariant; item 3's explicit remainder is its fourth conjunct with remE, and the same fraction is hbar_pow_four_jet. Reviewed by the thread that made the edit, not independently."
+      },
+      {
+        "field_hash": {
+          "md": "84526bddb2f8",
+          "ts": "f23913689479",
+          "lean": "f57bcd4b21bd",
+          "lean_statement": "b68b3607f4c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e4879ee04a98ed4ae622c43f21ca4e429ebe92b0",
+        "evidence": "Items 1 to 3 are unchanged and match q_beta_bar_even_kernel_invariant. Only the closing remark changed: it now says the involution sends u to q^2 u, which follows from hbar_bar and the bar-evenness of b^2, and points to the ladder-variable proposition.",
+        "notes": "Review by the authoring agent, 2026-12-27, not an independent one."
       }
     ],
     "milnor-amalgamated-flow": [

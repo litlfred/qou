@@ -12,7 +12,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/Newton.lean` (`ihara_newton`, from the congruence `ihara_newton_dvd`), proved in Module.End form by a Taylor shift and a truncated geometric inverse modulo u^(m+1), with `trace_hashimoto_pow` and two change-of-ring lemmas in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean` (`det_intertwines`, `coeff_det_one_add_X_smul_one_of_intertwines`). The exponential form over a Q-algebra is stated in the commentary and not formalised.",
+      body: "Lean, sorry-free, no axiom beyond Lean's standard three: `MathlibExt/IharaBass/Newton.lean` (`ihara_newton`, from the congruence `ihara_newton_dvd`), a corollary of `kernel_newton` in `MathlibExt/IharaBass/KernelNewton.lean`, which holds for every operator and is proved in Module.End form by a Taylor shift and a truncated geometric inverse modulo u^(m+1), with `trace_hashimoto_pow` and two change-of-ring lemmas in the bridge `MathlibExt/IharaBass/SylvesterBridge.lean` (`det_intertwines`, `coeff_det_one_add_X_smul_one_of_intertwines`). The exponential form over a Q-algebra is prop:ihara-euler-product.",
     },
   ],
 });
