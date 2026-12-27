@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:14:24Z
-updated_at: 2026-12-27T16:20:00Z
+updated_at: 2026-12-27T17:14:51Z
 parent: qou-5vkl
 ---
 
@@ -329,3 +329,11 @@ On origin/main 527b0f187b in a throwaway worktree, PYTHONPATH=computations, ≤4
 - Failed. Guards working by design: 3 qbeta Habiro probes (AmDifferenceInvalid), probe-convention-d-vs-c-borromean (the raw-float64 guard), y-lambda-tower-infra (its 1e-60 gate). Missing package here: matplotlib, snappy. Real defects: finite-q-volume-conjecture-probe (NameError vol41), probe-collective-binding-residual (unpack), habiro-q-difference-mode-solve (sympy PolynomialError), term6-habiro-residue-mpfr-50dps (li2q series diverges at |z|=1.08). No message: derived-chi-catalogue-bridge-factor-omega, ground-state-ordering-a3, qbeta-udeform-map-constraint, qbeta-closed-form-wiring-n4-to-n10.
 - Timeout: codata-2022-validation-masses, helium4-mu4-cluster-moment, gs-filtration-binding-components, nh-basis-shift, gram-qtrace-hutchinson-probe.
 Which ruling caused each move (C to D, proton pin, CODATA 2022, ordering) is not separated here.
+
+## 2026-12-27 — mover attribution (slice-3 thread)
+
+All 22 moved witnesses were re-run at 11 dates on main plus 4 commits around the 09-05 word fix. Full table: /mnt/project-files/slice3/mover-attribution.md. Nothing committed.
+- Isolated to a ruling: constit-factor-residual-phase5k (10 flips) ← no-float64 fix of its input phase5c (d64559214e, 09-13). derive-binding-bond-type (1 flip) ← interleaved beta_Bor atom word (7db032fb48, 09-05). probe-convention-d-vs-c-borromean (1 flip) ← the C→D cascade (08-09).
+- Window only: binding-reeb, probe-4f, both habiro producers (C→D 08-19 vs word 09-06 not separated: the producers crashed in between), qbeta-udeform.
+- Metadata-only movers: binding-ghost, chi bridge and qbeta-markov compute at mpmath's 15-digit default on main.
+- Crashes: 2 plain bugs fixed in PR 20870 (issue 20869). habiro_q_difference_mode_solve needs redesign: the input denominator is (u^4+1)^2, not (u^2+1). mass_formula_6term stops at the li2q |z|>=1 guard (correct behaviour).
