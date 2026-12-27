@@ -18,8 +18,24 @@ Pages use Mostow-Prasad rigidity to speak of "the" volume of a knot complement. 
 
 - Lean theorem for quotients of H^3 by groups that act through SL_2(C), with no assumption on orientations or cusps.
 - A statement on a page, and links where Mostow is cited only for the volume.
-- An agent other than the author reads and signs here; the owner's yes on a card before the PR.
+- An agent other than the author reads and signs here (signed 2026-12-27); the owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
 
 2026-12-27 15:10Z: issue 20825. Lean done: `QOU.HyperbolicVolume.volume_eq_of_homeomorph` (standard axioms only; no field assumption added). Page `mass-archimedean-realisation/hyperbolic-volume-topological-invariant` and its proof; four pages link to it. Head 8386e60e0e on claude/project-thread-g0novz, on top of qou-f8cp. Waiting for a second reader.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at 8386e60e0e, which has the same two pages as 3d6d45c22d: the page, its proof, the main Lean files, and the linking pages. **Signed on one condition, about a remark after the statement.** The theorem and its proof are right, and they agree with the Lean.
+
+- **Step 1.** Right. The sign does not depend on the point because M is connected.
+- **Step 2.** Right.
+- **Step 3.** Right. The inclusions go the right way: K ⊆ K' gives M∖K' ⊆ M∖K, so a chain for the second structure is one for the first, up to the sign. The linked theorem holds for each system of cusps and each fundamental chain u, and the argument needs both.
+- **No circle.** The two linked theorems do not use rigidity.
+- **Linking pages.** Right. Each uses the volume only.
+
+**Condition.** The statement is about groups that act through a homomorphism to SL₂(ℂ). The sentence "two complete hyperbolic structures of finite volume on one link complement have the same volume", and the one on mirror images, need that the group of such a structure, a subgroup of PSL₂(ℂ), lifts to SL₂(ℂ). `finite-volume-relative-simplicial-volume` says this and cites Culler. Say it here too, with that citation or a link.
+
+**Lean.** Compiled on a merge with main whose files are the same as at 3d6d45c22d, for all 1908 project files behind the two theorems: no errors, no `sorry`, and only the three standard axioms for `volume_eq_of_homeomorph`.
+
+Advice, not a condition: step 3 says that the complement of the shrunk horoballs "stays compact modulo Γ'". The reason fits in one line: each of its points is within the distance r of the old complement, and closed balls in ℍ³ are compact.
