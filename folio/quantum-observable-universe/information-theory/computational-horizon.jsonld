@@ -29,7 +29,7 @@
   "defines": [
     "computational-horizon"
   ],
-  "leanRef": "qou:QOU.InformationTheory.ComputationalHorizon",
+  "leanRef": "qou:QOU.ComputationalHorizon",
   "text": "computational-horizon.md",
   "leanSource": "computational-horizon.lean",
   "provenance": "authored"
