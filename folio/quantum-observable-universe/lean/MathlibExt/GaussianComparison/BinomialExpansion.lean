@@ -23,7 +23,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 /-- The binomial polynomials up to degree `n` span the polynomials of degree at most `n`. -/
 theorem exists_binP_expansion (n : ℕ) (f : ℚ[X]) (hf : f.natDegree ≤ n) :
     ∃ s : ℕ → ℚ, (∀ k, n < k → s k = 0) ∧ f = ∑ k ∈ range (n + 1), C (s k) * binP k 0 := by
-  have hb : ∀ k, (binP k 0).coeff k = (k.factorial : ℚ)⁻¹ := by
+  have hb : ∀ k, (k.factorial : ℚ) * (binP k 0).coeff k = 1 := by
     intro k
     have hm : (∏ i ∈ range k, (X - C ((0 : ℚ) + i))).Monic := monic_prod_of_monic _ _ fun i _ =>
       monic_X_sub_C _
@@ -32,20 +32,19 @@ theorem exists_binP_expansion (n : ℕ) (f : ℚ[X]) (hf : f.natDegree ≤ n) :
       simp only [natDegree_X_sub_C, sum_const, card_range, smul_eq_mul, mul_one]
     have := hm.coeff_natDegree
     rw [hd] at this
-    rw [binP, coeff_C_mul, this, mul_one]
+    rw [← coeff_C_mul, factorial_mul_binP, this]
   induction n generalizing f with
   | zero =>
     refine ⟨fun k => if k = 0 then f.coeff 0 else 0, fun k hk => if_neg hk.ne', ?_⟩
     rw [eq_C_of_natDegree_le_zero hf]
     simp [binP]
   | succ n ih =>
-    have hfac : ((n + 1).factorial : ℚ) ≠ 0 := by exact_mod_cast (n + 1).factorial_ne_zero
     obtain ⟨s, hs, e⟩ := ih (f - C (f.coeff (n + 1) * (n + 1).factorial) * binP (n + 1) 0) (by
       rw [natDegree_le_iff_coeff_eq_zero]
       intro N hN
       rw [coeff_sub, coeff_C_mul]
       rcases (Nat.succ_le_of_lt hN).eq_or_lt with h | h
-      · rw [← h, hb, mul_assoc, mul_inv_cancel₀ hfac, mul_one, sub_self]
+      · rw [← h, mul_assoc, hb, mul_one, sub_self]
       · rw [coeff_eq_zero_of_natDegree_lt (hf.trans_lt h),
           coeff_eq_zero_of_natDegree_lt ((natDegree_binP_le _ _).trans_lt h), mul_zero, sub_zero])
     refine ⟨fun k => if k = n + 1 then f.coeff (n + 1) * (n + 1).factorial else s k,

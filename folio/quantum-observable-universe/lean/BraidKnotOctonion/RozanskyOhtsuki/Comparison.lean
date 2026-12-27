@@ -35,8 +35,11 @@ theorem shiftLin_apply (m : ℕ → F) (v : ℚ) (f : Polynomial ℚ) :
 
 theorem shiftLin_binP (m : ℕ → F) (v : ℚ) (k : ℕ) :
     shiftLin m v (binP k 0) = lin m (binP k v) := by
-  rw [shiftLin_apply, binP, binP, Polynomial.mul_comp, Polynomial.C_comp, Polynomial.prod_comp]
-  congr 2
+  rw [shiftLin_apply]
+  congr 1
+  refine mul_left_cancel₀ (C_factorial_ne_zero k) ?_
+  rw [factorial_mul_binP, ← Polynomial.C_comp (p := Polynomial.X - Polynomial.C v),
+    ← Polynomial.mul_comp, factorial_mul_binP, Polynomial.prod_comp]
   refine prod_congr rfl fun i _ => ?_
   rw [Polynomial.sub_comp, Polynomial.X_comp, Polynomial.C_comp, zero_add, Polynomial.C_add]
   ring

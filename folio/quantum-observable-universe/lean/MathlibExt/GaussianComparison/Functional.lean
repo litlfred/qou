@@ -103,12 +103,24 @@ theorem near_lin (hV : ∀ f, ev p t f ∈ V) {m : ℕ → E} (hodd : ∀ l, Odd
   simp only [Subring.subtype_apply]
   ring
 
-/-- The binomial polynomial `(X - v choose k)`. -/
-noncomputable def binP (k : ℕ) (v : ℚ) : ℚ[X] :=
-  C ((k.factorial : ℚ)⁻¹) * ∏ i ∈ range k, (X - C (v + i))
+/-- The binomial polynomial `(X - v choose k)`, in the binomial ring `ℚ[X]`. -/
+noncomputable def binP (k : ℕ) (v : ℚ) : ℚ[X] := Ring.choose (X - C v) k
+
+theorem C_factorial_ne_zero (k : ℕ) : (C (k.factorial : ℚ) : ℚ[X]) ≠ 0 :=
+  C_ne_zero.2 (by exact_mod_cast k.factorial_ne_zero)
+
+/-- The defining property of the binomial polynomial, without denominators. -/
+theorem factorial_mul_binP (k : ℕ) (v : ℚ) :
+    C (k.factorial : ℚ) * binP k v = ∏ i ∈ range k, (X - C (v + i)) := by
+  have h1 := Ring.descPochhammer_eq_factorial_smul_choose (X - C v : ℚ[X]) k
+  rw [← aeval_eq_smeval, aeval_def, eval₂_eq_eval_map, algebraMap_int_eq, descPochhammer_map,
+    descPochhammer_eval_eq_prod_range, nsmul_eq_mul] at h1
+  rw [binP, C_eq_natCast, ← h1]
+  exact prod_congr rfl fun i _ => by rw [C_add, C_eq_natCast, sub_sub]
 
 theorem natDegree_binP_le (k : ℕ) (v : ℚ) : (binP k v).natDegree ≤ k := by
-  refine (natDegree_C_mul_le _ _).trans ((natDegree_prod_le _ _).trans ?_)
+  rw [← natDegree_C_mul (p := binP k v) (C_ne_zero.1 (C_factorial_ne_zero k)), factorial_mul_binP]
+  refine (natDegree_prod_le _ _).trans ?_
   simp only [natDegree_X_sub_C, sum_const, card_range, smul_eq_mul, mul_one, le_refl]
 
 theorem eval_binP (k : ℕ) (a v : ℤ) :
@@ -118,7 +130,8 @@ theorem eval_binP (k : ℕ) (a v : ℤ) :
   have h2 := congrArg (Int.cast (R := ℚ)) h1
   push_cast at h2
   have h3 : (k.factorial : ℚ) ≠ 0 := by exact_mod_cast k.factorial_ne_zero
-  rw [binP, eval_mul, eval_C, eval_prod, inv_mul_eq_iff_eq_mul₀ h3, ← h2]
+  refine mul_left_cancel₀ h3 ?_
+  rw [← eval_C_mul, factorial_mul_binP, eval_prod, ← h2]
   exact prod_congr rfl fun i _ => by simp [sub_sub]
 
 /-- For `k < p` the binomial polynomial has `p`-integral coefficients. -/
@@ -127,9 +140,12 @@ noncomputable def binO (p : ℕ) [Fact p.Prime] (k : ℕ) (v : ratAt p) : (ratAt
 
 theorem map_binO {k : ℕ} (hk : k < p) (v : ratAt p) :
     (binO p k v).map (ratAt p).subtype = binP k v := by
-  rw [binO, binP, Polynomial.map_mul, map_C, Polynomial.map_prod]
-  rw [show (ratAt p).subtype (invF p k) = _ from coe_invF hk]
-  congr 1
+  have h1 : (k.factorial : ℚ) * (ratAt p).subtype (invF p k) = 1 := by
+    have := congrArg (ratAt p).subtype (factorial_mul_invF hk)
+    rwa [map_mul, map_natCast, map_one] at this
+  refine mul_left_cancel₀ (C_factorial_ne_zero k) ?_
+  rw [factorial_mul_binP, binO, Polynomial.map_mul, map_C, Polynomial.map_prod, ← mul_assoc, ← C_mul,
+    h1, C_1, one_mul]
   exact prod_congr rfl fun i _ => by
     rw [Polynomial.map_sub, map_X, map_C]; simp
 
@@ -160,15 +176,17 @@ theorem coeff_binP_prime {h : ℕ} (hh : p = 2 * h + 1) (v : ratAt p) :
       push_cast at h5
       linear_combination h5 / 2
     rw [sum_add_distrib, h4]; simp; ring
-  rw [binP, coeff_C_mul, h2, h3]
+  have h8 : ((2 * h).factorial : ℚ) * (invF p (2 * h) : ratAt p) = 1 := by
+    have := congrArg (ratAt p).subtype (factorial_mul_invF (p := p) (n := 2 * h) (by omega))
+    rwa [map_mul, map_natCast, map_one] at this
+  refine mul_left_cancel₀ (a := (p.factorial : ℚ)) (by exact_mod_cast p.factorial_ne_zero) ?_
+  rw [← coeff_C_mul, factorial_mul_binP, h2, h3]
   push_cast
-  rw [coe_invF (by omega)]
   have h6 : (p.factorial : ℚ) = p * (2 * h).factorial := by
     conv_lhs => rw [hh, Nat.factorial_succ, ← hh]
     push_cast; ring
-  have h7 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  rw [h6, mul_inv]
-  linear_combination (-(v + h) * ((2 * h).factorial : ℚ)⁻¹) * mul_inv_cancel₀ h7
+  rw [h6]
+  linear_combination p * ((v : ℚ) + h) * h8
 
 /-- `∑ (a - v choose p)` over the residues `a` of least absolute value. -/
 theorem sum_choose_prime {h : ℕ} (hh : p = 2 * h + 1) (v : ℤ) :

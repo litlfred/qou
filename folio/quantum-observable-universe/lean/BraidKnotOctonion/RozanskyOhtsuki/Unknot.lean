@@ -90,8 +90,8 @@ theorem atExp_T (n : ℤ) : atExp (𝐓 n) = rescale (2 * (n : ℚ)) (exp ℚ) :
 /-- The coefficients of `sinh (a h)`. -/
 theorem coeff_sinh (a : ℚ) (n : ℕ) :
     coeff n (C (1 / 2 : ℚ) * (rescale a (exp ℚ) - rescale (-a) (exp ℚ))) =
-      if Odd n then a ^ n * ((n.factorial : ℕ) : ℚ)⁻¹ else 0 := by
-  rw [coeff_C_mul, map_sub, coeff_rescale, coeff_rescale, coeff_exp, neg_pow]
+      if Odd n then a ^ n * coeff n (exp ℚ) else 0 := by
+  rw [coeff_C_mul, map_sub, coeff_rescale, coeff_rescale, neg_pow]
   split_ifs with h
   · rw [h.neg_one_pow]; simp; ring
   · rw [(Nat.not_odd_iff_even.1 h).neg_one_pow]; simp
@@ -99,7 +99,7 @@ theorem coeff_sinh (a : ℚ) (n : ℕ) :
 /-- The expansion of `[2 b + 1]` at `q = e^{2h}`. -/
 theorem coeff_atExp_qInt {g : ℤ[T;T⁻¹]} {b : ℤ} (hg : g * (𝐓 1 - 1) = 𝐓 (b + 1) - 𝐓 (-b))
     {w : ℚ⟦X⟧} (hw : w * sinhSeries = X) (n : ℕ) :
-    coeff n (atExp g) = ∑ m ∈ range (n + 1), (if 2 * m ≤ n then ((2 * m + 1).factorial : ℚ)⁻¹ *
+    coeff n (atExp g) = ∑ m ∈ range (n + 1), (if 2 * m ≤ n then coeff (2 * m + 1) (exp ℚ) *
       coeff (n - 2 * m) w else 0) * (2 * (b : ℚ) + 1) ^ (2 * m + 1) := by
   set a : ℚ := 2 * b + 1 with ha
   set S : ℚ⟦X⟧ := C (1 / 2 : ℚ) * (rescale a (exp ℚ) - rescale (-a) (exp ℚ)) with hS
@@ -143,7 +143,7 @@ noncomputable section
 /-- The coloured Jones polynomial `[α] = sin (π α / K) / sin (π / K)` of the unknot. -/
 def unknot : ColouredJones Unit where
   J β := (exists_qInt (β ())).choose
-  D m n := if 2 * m () ≤ n then ((2 * m () + 1).factorial : ℚ)⁻¹ *
+  D m n := if 2 * m () ≤ n then coeff (2 * m () + 1) (exp ℚ) *
     coeff (n - 2 * m ()) exists_inv_sinh.choose else 0
   bound m n h i := by
     by_contra hcon
