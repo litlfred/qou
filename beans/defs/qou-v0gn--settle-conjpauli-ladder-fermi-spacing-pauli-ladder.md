@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
-updated_at: 2026-12-27T01:00:00Z
+updated_at: 2026-12-27T02:40:00Z
 parent: qou-dtrs
 ---
 
@@ -44,3 +44,9 @@ Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-
 
 - PR #20166 is merged. PR #20323 (issue #20321, owner approved the merge 00:53:07Z): `QOU/Nuclear/BondMovesProton.lean` and `docs/audits/2026-12-27-bond-moves-proton.md`. The bond e = q - sigma moves a proton between nucleons (graph Laplacian at q = 1); the fall with distance is conditional on N47 and `CrossingStrandBondRangeHypothesis`.
 - Still open: a whole nucleon stepping to an empty site. A hop, a cost and a sign are not fixed; the paper has no definition of an empty site.
+
+## 2026-12-27 second note from thread "Derive the Pauli ladder spacing"
+
+- PR #20323 is merged. PR #20352 (issue #20350, owner approved the merge 02:25:49Z): an empty site read as the unit object 1 has one hop up to a number, with no energy, and gives no position in space.
+- Owner, 02:25:26Z: the hydrogen motion hypothesis (energy of motion = network power, `prop:rydberg-scale-balance`) is **not** used for nucleons; keep looking for a derivation.
+- Not in the repo: every requirement checked holds for every strength K of a network motion energy, K = 0 included (`/mnt/project-files/empty-site-2026-12-27/WHAT-CAN-FIX-MOTION.md`). Bean stays open.
