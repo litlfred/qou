@@ -41,19 +41,19 @@
       },
       {
         "field_hash": {
-          "md": "797c380ed9f5",
-          "ts": "5a9020e585e1",
+          "md": "8d61a6050870",
+          "ts": "f7453114681e",
           "lean": "be27a328c1f8",
           "lean_statement": "34506ec62290"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:voice-restale-review-2026-12-27",
+          "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
-        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "Item 1 names the two classes by their tetrahedra (link to prop:five-two-four-ideal-tetrahedra) instead of 'layered'; formulas unchanged and equal to five_two_comparison_statement: 2[theta]+2[eps] = 3[y]+2([y]+[1-y]), 6([y]+[1-y])=0; items 2, 3 unchanged."
       }
     ]
   }

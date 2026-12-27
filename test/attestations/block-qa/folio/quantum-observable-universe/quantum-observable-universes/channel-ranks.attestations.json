@@ -26,19 +26,19 @@
       },
       {
         "field_hash": {
-          "md": "0e20efdd23b4",
-          "ts": "0b96cff0ecda",
+          "md": "e36de563b896",
+          "ts": "be9480cd628f",
           "lean": "75975b69def0",
           "lean_statement": "80bf3bf8e1ad"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:voice-restale-review-2026-12-27",
+          "id": "agent:claude-opus-5-6",
           "version": "v1"
         },
-        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
-        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+        "reviewed_tree": "9e756c7864f884a71e14a8fb09b5fe76abdadb66",
+        "evidence": "Items 1 to 3 and the example are unchanged and match channel_ranks. Only the sentence on every rank changed: it now links prop:fibre-functors-from-forms (exists_fibre_complex, exists_fibre_of_root) in place of a citation, and names the crossing of the Temperley-Lieb category."
       }
     ]
   }

@@ -1,12 +1,12 @@
-*Reduction to the real numbers.* An archimedean ordered field is, with its order, a subfield of $\mathbb{R}$. All terms of the statement lie in $K$, and $\varepsilon$ is also a positive real number. So it is enough to prove the statement for $K = \mathbb{R}$. There we show that the limits $E = \lim E_n$, $G(k) = \lim G_n(k)$ and $H(r,k) = p^{r+k}G(r+k)$ exist and that $\sum_{k \in \mathbb{Z}} H(r,k)H(k,s) = \delta_{rs}E^2$ converges. Then the statement follows: choose $M_0$ such that for $M \ge M_0$ the sum over $-M \le k < M$ differs from its limit by at most $\varepsilon/2$, and for this $M$ choose $n_0$ such that the finite expression for $n \ge n_0$ differs from its limit by at most $\varepsilon/2$.
+*Reduction to the real numbers.* An archimedean ordered field is, with its order, a subfield of $\mathbb{R}$. All terms of the statement lie in $K$, and $\varepsilon$ is also a positive real number. So it is enough to prove the statement for $K = \mathbb{R}$. There one shows that the limits $E = \lim E_n$, $G(k) = \lim G_n(k)$ and $H(r,k) = p^{r+k}G(r+k)$ exist and that $\sum_{k \in \mathbb{Z}} H(r,k)H(k,s) = \delta_{rs}E^2$ converges. Then the statement follows: choose $M_0$ such that for $M \ge M_0$ the sum over $-M \le k < M$ differs from its limit by at most $\varepsilon/2$, and for this $M$ choose $n_0$ such that the finite expression for $n \ge n_0$ differs from its limit by at most $\varepsilon/2$.
 
 *Step 1: the functions $e$ and $\Phi$.* The quotient $|e_{i+1}(w)/e_i(w)| = Q^i|w|/(1 - Q^{i+1})$ tends to zero for $w \ne 0$, so $\sum_i |e_i(w)|$ converges. Let $e(w) = \sum_i e_i(w)$ and $E = e(Q)$. Since $0 < Q < 1$, the double series
 $$
   \Phi(b, z) = \sum_{i, j \ge 0} Q^{ij}\,e_i(b)\,e_j(z)
 $$
-converges absolutely, and $\Phi(b, z) = \Phi(z, b) = \sum_i e_i(b)\,e(Q^iz)$, because $Q^{ij}e_j(z) = e_j(Q^iz)$. Hence $G(k) = t^k\,\Phi(Qt^2, Q^{k+1})$ exists. With $A = \sum_i |e_i(1)|$ we have $|e(w)| \le A$ and $|\Phi(b,z)| \le A^2$ if $|w|, |b|, |z| \le 1$.
+converges absolutely, and $\Phi(b, z) = \Phi(z, b) = \sum_i e_i(b)\,e(Q^iz)$, because $Q^{ij}e_j(z) = e_j(Q^iz)$. Hence $G(k) = t^k\,\Phi(Qt^2, Q^{k+1})$ exists. With $A = \sum_i |e_i(1)|$ one has $|e(w)| \le A$ and $|\Phi(b,z)| \le A^2$ if $|w|, |b|, |z| \le 1$.
 
-From $(1 - Q^i)\,e_i(w) = -w\,Q^{i-1}e_{i-1}(w)$ we get $e_i(w) - e_i(Qw) = -w\,e_{i-1}(Qw)$, so
+From $(1 - Q^i)\,e_i(w) = -w\,Q^{i-1}e_{i-1}(w)$ one gets $e_i(w) - e_i(Qw) = -w\,e_{i-1}(Qw)$, so
 $$
   e(w) = (1 - w)\,e(Qw) .
 $$
@@ -25,11 +25,11 @@ $$
 $$
 So $G$ satisfies the equation of [the window identity](#prop:lattice-jacobi-window-identity) with $Q = p^2$.
 
-*Step 3: the two ends of the lattice.* For $k \ge 0$ we have $|G(k)| \le t^kA^2$. For $k \to +\infty$ the factor $\Phi(Qt^2, Q^{k+1})$ tends to $\Phi(Qt^2, 0)$, because $\Phi$ is continuous in $z$. So $G(k)$ converges, to $0$ if $t < 1$. For $k = -j-1$ with $j \ge 0$ we use $e(Q^{i-j}) = 0$ for $i \le j$:
+*Step 3: the two ends of the lattice.* For $k \ge 0$ one has $|G(k)| \le t^kA^2$. For $k \to +\infty$ the factor $\Phi(Qt^2, Q^{k+1})$ tends to $\Phi(Qt^2, 0)$, because $\Phi$ is continuous in $z$. So $G(k)$ converges, to $0$ if $t < 1$. For $k = -j-1$ with $j \ge 0$ one uses $e(Q^{i-j}) = 0$ for $i \le j$:
 $$
   G(-j-1) = t^{-j-1}\sum_{i \ge 0} e_i(Qt^2)\,e(Q^{i-j}) = t^{-j-1}\sum_{i > j} e_i(Qt^2)\,e(Q^{i-j}) .
 $$
-Here $|e(Q^{i-j})| \le A$ and $|e_i(Qt^2)| \le Q^{i(i+1)/2}\,t^{2i}/(Q;Q)_\infty$. For $i > j$ we have $t^{2i} \le t^{2(j+1)}$. So with a constant $B$ that depends only on $Q$
+Here $|e(Q^{i-j})| \le A$ and $|e_i(Qt^2)| \le Q^{i(i+1)/2}\,t^{2i}/(Q;Q)_\infty$. For $i > j$ one has $t^{2i} \le t^{2(j+1)}$. So with a constant $B$ that depends only on $Q$
 $$
   |G(-j-1)| \le B\,t^{\,j+1}\,Q^{(j+1)(j+2)/2} \qquad (j \ge 0) . \tag{3}
 $$
@@ -43,4 +43,4 @@ $$
 $$
 By Step 3, $u(k) \to 0$ for $k \to \pm\infty$. The sum over $k \in \mathbb{Z}$ gives $N(pt) = N(t)$, hence $N(t) = N(p^mt)$ for all $m \ge 0$. Put $\tau = p^mt$ and let $m \to \infty$. By the bounds of Step 3 the terms with $k \ge 1$ contribute at most $\sum_{k \ge 1} Q^k\tau^{2k}A^4$ to $N(\tau)$, and the terms with $k = -j-1$ at most $\sum_{j \ge 0} Q^{-j-1}B^2\tau^{2(j+1)}Q^{(j+1)(j+2)}$. Both are at most a constant times $\tau^2$ and tend to zero. The term $k = 0$ is $\Phi(Q\tau^2, Q)^2$. It tends to $\Phi(0, Q)^2 = e(Q)^2 = E^2$. So $N(t) = E^2$.
 
-*Conclusion.* We have $H(r,k)H(k,s) = p^{r+s}\,Q^k\,G(k+r)\,G(k+s)$. For $r \ne s$ the sum over $k$ is zero by Step 4. For $r = s$ it is $\sum_k Q^{k+r}G(k+r)^2 = N(t) = E^2$. $\square$
+*Conclusion.* One has $H(r,k)H(k,s) = p^{r+s}\,Q^k\,G(k+r)\,G(k+s)$. For $r \ne s$ the sum over $k$ is zero by Step 4. For $r = s$ it is $\sum_k Q^{k+r}G(k+r)^2 = N(t) = E^2$. $\square$

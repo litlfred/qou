@@ -8,7 +8,7 @@ $$
 $$
 Multiply by $q^2+1$ or by its square and use $(q^2+1)p = q$ and $(q^2+1)z = q^3$. In an ordered ring $(q^2+1)^2 > 0$, so the last two traces have the signs of $-q^3$ and $-q$. The last identity holds because $(q^2+1)^2\,q\,\mathrm{tr}(E_0E_1E_0) = (q^2+1)\,q^2 = (q^2+1)^2\,(q^2+1)\,\mathrm{tr}(E_0E_1)$, and $(q^2+1)^2$ can be cancelled in an ordered ring.
 
-*(b)* We have $e_1\sigma = q e_1 - (q + q^{-1})e_1 = -q^{-1}e_1$ and in the same way $e_1\sigma^{-1} = -q\,e_1$. So
+*(b)* One has $e_1\sigma = q e_1 - (q + q^{-1})e_1 = -q^{-1}e_1$ and in the same way $e_1\sigma^{-1} = -q\,e_1$. So
 $$
   e_0e_1\,\sigma e_0\sigma^{-1} = -q^{-1}\,e_0e_1e_0\,\sigma^{-1} = -q^{-1}\,e_0\,(q^{-1} - e_1) = q^{-1}\,e_0e_1 - q^{-2}\,e_0 .
 $$
