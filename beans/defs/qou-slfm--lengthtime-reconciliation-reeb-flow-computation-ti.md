@@ -72,3 +72,6 @@ Re-read against main 801f7d798f. Nothing an agent can close here without an owne
 
 ## 2026-12-27 18:15Z — owner chose "One research pass on an area" (card 18:12Z)
 Pass: literature (LQG puncture area, Kaul–Majumdar, Carlip) first, preregistration, then try to define the horizon area A from corpus objects independently of the three laws, and restate LCQHorizonPunctureAreaConjecture so it has content. A chosen area unit is a fit (forbidden). PR to the owner. Fallback offered on the card if negative: retire the class to fsh-guts (needs owner consent at that point). Bean stays open (Rule 13a).
+
+## 2026-12-27 19:00Z — result, thread "Define horizon area for the entropy conjecture" (PR #20935, issue #20934)
+Scope-(a) negative, class now has content. `QOU/Core/HorizonCorpusArea.lean` (sorry-free): `LCQHorizonCorpusAreaConjecture` fixes the area N·a₀ first and uses corpus ħ_q, c_q, G_q; it holds iff a₀ = 4qs (corpusConjecture_iff). Five pre-registered corpus areas (q⁻², q⁻¹ħ_q, 1, q⁻¹, q) are all ≤ q for q > 1, so with 4s > 1 (s = ln 2) none passes at any q > 1 (corpusArea_candidates_refuted); an N² area never passes. Probe: needed s is 0.03–0.36 of ln 2. Prereg bafa157ac4. Five papers ingested. Open: a corpus area > q per puncture; retiring the old empty class needs owner consent. PR waits on owner OK (math PR). Stays open (conjecture open).
