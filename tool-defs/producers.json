@@ -171,16 +171,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/audit_delta_S_chain.py",
-      "witnesses": [
-        "computations/delta-S-chain-audit.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/audits/brundan_kleshchev_audit.py",
       "witnesses": [
         "computations/audits/brundan-kleshchev-audit.witness.json"
@@ -2255,10 +2245,7 @@
         "computations/q-beta-operator-valued-N3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/typed-b3-sub-braid-extraction.ts"
+        "folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts"
       ],
       "scriptExists": true
     },
@@ -3674,16 +3661,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/qbeta/qbeta_decay_sdp_extended_ck.py",
-      "witnesses": [
-        "computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate-proof.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/qbeta/qbeta_direction_sanity_gate_probe.py",
       "witnesses": [
         "computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json"
@@ -3755,16 +3732,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/qbeta/qbeta_precision_ladder_n5.py",
-      "witnesses": [
-        "computations/qbeta/qbeta-precision-ladder-n5.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py",
       "witnesses": [
         "computations/qbeta/qbeta-q-eq-one-shadow-gate-probe.witness.json"
@@ -3781,16 +3748,6 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-habiro-plancherel/q-bessel-c-k-recurrence-cfinite.ts"
-      ],
-      "scriptExists": true
-    },
-    {
-      "script": "computations/qbeta/qbeta_radius_of_convergence_gate_probe.py",
-      "witnesses": [
-        "computations/qbeta/qbeta-radius-of-convergence-gate-probe.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate.ts"
       ],
       "scriptExists": true
     },

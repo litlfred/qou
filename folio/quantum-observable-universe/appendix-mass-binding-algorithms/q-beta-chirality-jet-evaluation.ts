@@ -10,7 +10,7 @@ export default algorithm({
   title:
     "Two-Term Lagrangian Chirality Trace and Tiered $\\mathfrak{Q}_\\beta$ Jet Evaluation ($\\mathcal{L}_1\\text{--}\\mathcal{L}_2$)",
   uses: [
-    "rem:q-beta-categorical-precision-ladder",
+    "def:qbeta-d-frame-ck-ladder",
     "def:jet-prefix-block-idempotent",
     "def:three-calibration-discipline",
   ],
