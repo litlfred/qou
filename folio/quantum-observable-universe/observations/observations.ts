@@ -154,6 +154,8 @@ export default chapter({
         "folded-yukawa-well-volume-and-matching-proof",
         "bond-fall-off-along-a-line",
         "bond-fall-off-along-a-line-proof",
+        "bond-layer-and-point-response",
+        "bond-layer-and-point-response-proof",
         "coulomb-cell-fibre-steps",
         "fcc-site-sum-ball-limit-conjectures",
         "watson-fcc-thomson-blob-coulomb",

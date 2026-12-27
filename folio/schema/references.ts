@@ -1116,6 +1116,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1995" },
   { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
@@ -1371,6 +1372,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Mostow 1968 (rigidity for hyperbolic manifolds) ───────────
   { id: "mostow1968" },
+
+  // ── Meyerhoff 1986 (Chern–Simons invariant of cusped manifolds) ─
+  { id: "meyerhoff1986" },
 
   // ── Gromov 1982 (Volume and bounded cohomology) ───────────────
   { id: "gromov1982" },
@@ -3273,6 +3277,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
   { id: "leibniz-clarke1717" },
   { id: "temperley-lieb1971" },
+  { id: "bhmv1992" },
   { id: "bhmv1995" },
   { id: "gelfand-naimark1943" },
   { id: "segal1947" },
