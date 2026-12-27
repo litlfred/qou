@@ -2,14 +2,14 @@
 # qou-faxu
 $schema: bean/1.0.0
 title: 'Nucleon colour tower: coloured Jones J_k of the 3-braid closures for all k, and closureJones3 = Ocneanu trace'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:51:01Z
-updated_at: 2026-12-14T23:39:23Z
+updated_at: 2026-12-27T00:50:00Z
 parent: qou-0uga
 ---
 
@@ -18,3 +18,7 @@ Block prop:mtower-nucleon-colour-recurrence-and-jtp (mass-theory). On 2026-12-11
 ## Fill-lean 2026-12-26 (qou PR #19951, W10)
 
 Item 1 done: colour-one polynomials = q^(15-2e) ocneanuRankTrace of the lift words (nucleon_colour_one_from_ocneanu_trace), block item (3). Remaining: item 2 (colour-k Jones for k>=2 and the degree laws).
+
+## Claimed 2026-12-27 00:50Z (thread "Fill in Lean for the Vol drain beans", worker W17)
+
+Item 2: colour-k coloured Jones of the 3-braid closures and the extreme-degree laws.

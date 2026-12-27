@@ -2,14 +2,14 @@
 # qou-j4cz
 $schema: bean/1.0.0
 title: 'Prove or refute that the Molien-weighted residue functional extracts the high-tower (k >= 4) mass contribution (conj:plancherel-term-7-formulation)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:30:59Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-27T00:50:00Z
 parent: b9cj
 ---
 
@@ -34,3 +34,7 @@ Definition: m^{>=4}_tau(x) := log|tau(E_{>=4} x)|, E_{>=4} = sum of the cell-dep
 ## 2026-12-26 (qou PR #20090, W12/W13)
 
 Definition B added (def:deep-block-trace-mass, deepTrace_spec). prop:plancherel-term-7-rescaling proved: alpha forced to 1/W_{>=4}; identity fails for one-signed deep values with two deep blocks, so refuted for n>=5. conj:plancherel-term-7-formulation retired to fsh-guts (retired-blocks/mass-habiro-plancherel-2026-12-26) on owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMBLuufrnV6C1jniNANF6p1Z ("Retire it and fix dependents"); dependents fixed. Open: table1 Term 7 prefactor cell (m_e 8G) awaiting owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4GCenG8gPQV9GfHFMM7spa.
+
+## Completed 2026-12-27
+
+Refuted: definition B and the rescaling proposition (qou PR #20090) show the deep-block identity fails for n >= 5; the conjecture is retired and its dependents fixed. Owner card "Mark it refuted, add caveats" (2026-12-26 21:09Z) applied in PR #20156: the Term 7 prefactor cell is marked refuted, with caveats on conj:gravity-spectral-prefactor (qou-yy58) and conj:binding-scale-catalan (qou-asae). Catalan constant defined by its series in PRs #20182, #20295.
