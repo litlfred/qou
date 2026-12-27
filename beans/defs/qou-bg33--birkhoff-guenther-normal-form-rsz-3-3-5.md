@@ -23,3 +23,5 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 
 2026-12-27: all 16 ratchets, KG check and paper preflight pass on base f70490f3bc; card posted. The same branch links two claims already proved on main (cspaper#theorem:1, DeTurck and co-authors remark 1).
+
+2026-12-27: Opened as PR 20877 (head 434ede1984), handed to the merge thread.

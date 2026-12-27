@@ -21,3 +21,5 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 
 2026-12-27: the ratchets first found one local `classical` and four infinite sums with no rate; repaired (`phi_convergesTo`, `realTheta_convergesTo`, `integral_inv_theta`). All 16 ratchets, KG check, preflight pass on base d569c86276. Card posted to litlfred.
+
+2026-12-27: Opened as PR 20873 (head 7ec70f9341), handed to the merge thread.
