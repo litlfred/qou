@@ -6,7 +6,8 @@ takes the statement as a free `Prop`, so it says nothing about the objects.
 
 **Outcome.** With the half turn the claim is false. With the reflection that Osterwalder and Schrader
 use, it can be stated on the objects, and it is a theorem for `O_q(SU(2))` with its Haar state. What is
-left open is the step from there to the aether's own pairing and to `ℝ⁴`.
+left open is the step to `ℝ⁴`. The aether's own pairing is treated in
+[2026-12-27-aether-form-is-haar-average.md](2026-12-27-aether-form-is-haar-average.md).
 
 Lean: `QOU/Core/ThermalReflectionPositivity.lean`, over an ordered commutative ring in which `q` and
 every `q^n − 1` (`n > 0`) are units. No fraction and no measured value.
@@ -54,8 +55,7 @@ the Haar positivity and in having the right `Θ`.
 
 ## What stays open
 
-- That the aether's Frobenius pairing is this form. `prop:haploid-aether-q-system` says its form is not
-  identified with the Reeb-reflection form (bean qou-t3wz).
+- The aether's own pairing: settled in [2026-12-27-aether-form-is-haar-average.md](2026-12-27-aether-form-is-haar-average.md).
 - The step to Euclidean fields on `ℝ⁴`: positions, locality, Euclidean covariance and the limit under
   `τ_arch`. The circle here carries time only.
 - The star used is linear over the ordered ring. The conjugate-linear one is `starC`
@@ -66,7 +66,7 @@ the Haar positivity and in having the right `Θ`.
 - New definition: insertions, `Θ`, the half circle and reflection positivity on the thermal circle.
 - New proposition: items 1 to 3, for `O_q(SU(2))` and the Haar state.
 - Retire the conjecture as stated with its free-`Prop` class and its "aether `C*`-Frobenius positivity"
-  axiom to fsh-guts. Keep as a conjecture only the open identification and descent, with bean qou-t3wz.
+  axiom to fsh-guts. Keep as a conjecture only the descent to `ℝ⁴`, once it has a statement.
 - Correct the sentences that identify `Z ↦ −Z` with time reflection, here and in the pointer to
   `rem:reeb-u1-five-roles`. The owner row of 2026-12-13 on N64 depends on this conjecture and should
   then point to the open part.

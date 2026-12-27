@@ -715,6 +715,8 @@ import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
+import CompactQuantumMetrics.OqSU2ComoduleHaar
+import CompactQuantumMetrics.OqSU2ComoduleThermal
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import CompactQuantumMetrics.OqSU2Dualizing
 import CompactQuantumMetrics.OqSU2HaarSpinHalf
@@ -8083,6 +8085,7 @@ import QOU.Core.VectorAction
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
 import QOU.Core.QHarmonicFlowAction
+import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills
 import QOU.Core.TwistedYangMills
