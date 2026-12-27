@@ -25,4 +25,20 @@ The straightened map of the universal cover and the lift of the homeomorphism ar
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
+
+## Second reading, 2026-12-27, by "Prove cited formal-group results in Lean"
+
+Read: `SignedVolume.lean` (b0154513723094c9…), `ExistsIdealVertices.lean` (f979bdb5cb825fda…), `SumBlochD.lean` (0698d4023387799c…), against sections 2 and 3 of the source (library/arxiv-math-0305275v1) and the definitions on main. **The first two statements are the source's result for the holonomy: signed volumes of the straightened tetrahedra add up to Vol(M).** Signed for that case, with the remarks below.
+
+- Hypotheses. `p` is a covering of the glued space by H³ whose fibres are the orbits of a free action, so the glued space is Γ\H³; it is a homeomorphism only, and no tetrahedron is assumed geodesic. `WellFormed` (odd face pairings) says that all tetrahedra are labelled along one orientation; every ideal triangulation of an oriented M can be labelled so. Hausdorff is part of "manifold". `CuspSystem` is the thick-thin decomposition; for finite volume it is `Kleinian.exists_cuspSystem`, on main. Nothing further is assumed.
+- Ends. The horoballs are disjoint, so `hend` fixes the cusp of each vertex; distinct cusps have distinct ideal points. This is the source's straightening of the identity of H³. `exists_idealVertices` proves that such cusps exist, to every depth.
+- Degenerate tetrahedra. If two vertices agree or all four lie on a circle, `iVol` is 0, as in the source.
+- Sign. One sign for the whole sum is right: relabelling every tetrahedron by the same transposition keeps the gluing well formed and changes the sign of every term. Vol(M) > 0 then decides the sign.
+
+Remarks:
+1. The result is in section 3 of the source (volume = straight volume, volume of the holonomy = Vol(M), and the sum over the moduli). Section 2 defines straightenings and proves that the natural one has degree 1. The citations of "§2" should say section 3.
+2. `sum_blochD_triangulation` assumes for every tetrahedron a z with vertices (∞, 0, 1, z), so the first three vertices are different. A tetrahedron where two of them agree has no such z. "Any ideal triangulation" in its docstring needs this condition; the `iVol` form does not.
+3. `prop:thurston-volume-additivity` speaks of shapes that solve the gluing and completeness equations. That is not enough: another solution of the same equations (a Galois conjugate, such as the real root for 5_2) belongs to another representation, and its sum is not the volume. The theorem is about the shapes of the lifted tetrahedra, that is of the hyperbolic structure. The text should say so when it cites this theorem.
+
+I read the statements and definitions. I did not compile the files or run the checks.
