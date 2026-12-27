@@ -1,5 +1,7 @@
 # Why the left line has a doublet and the right line a singlet
 
+**Condition.** Every result here assumes that weak isospin acts on every strand. litlfred, 27 December, sees no reason for that in general. `2026-12-27-isospin-under-insertion.md` drops the assumption: the parity rule then counts only the strands that are acted on.
+
 Bean `qou-wkcd`. It continues `docs/audits/2026-11-15-weak-chirality-doublet-singlet.md`. The left line is the owner's: the eigenline of the positive crossing with |eigenvalue| > 1.
 
 **Answer.** There are two candidates for the `su(2)`.
