@@ -622,7 +622,7 @@ theorem nimberDepthVector_char_p_and_card (p n : ℕ) [NeZero p] :
   ext i
   simp [Pi.smul_apply, nsmul_eq_mul]
 
-/-- **Upgraded `OnPModularHecke` (`appendix-surreals/on-p-modular-hecke.md`, `0` self-`id` vacuity):**
+/-- **Upgraded `OnPModularHecke` (`0` self-`id` vacuity; ruled out for `n = 1` by `prop:infinitesimal-relaxations-collapse`):**
 Given a family of modular Kazhdan–Lusztig cell carriers `Cell : ℕ → Type` equipped with a
 `(ZMod p)ˣ`-action `frobCell` and cell complexity depth `cellDepth`, asserts at every strand rank `n`
 a bijection `φ : Cell n ≃ NimberDepthVector p n` intertwining `frobCell` with coordinatewise `(ZMod p)ˣ`
