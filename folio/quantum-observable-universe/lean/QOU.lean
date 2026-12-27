@@ -6937,6 +6937,11 @@ import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
 import QOU.Transcendental.BringsSurface.BranchVoltage
+import QOU.Transcendental.BringsSurface.BringForms.ExistsResidue
+import QOU.Transcendental.BringsSurface.BringForms.FormMem
+import QOU.Transcendental.BringsSurface.BringForms.PullbackForm
+import QOU.Transcendental.BringsSurface.BringForms.Representation
+import QOU.Transcendental.BringsSurface.BringForms.ResidueOfLift
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.Transcendental.BringsSurface.BringSurfaceExists
@@ -11852,6 +11857,7 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CardBiholoLe
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.ContinuousAtOfOrd
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordCongr
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.CoordFunChart
+import QOU.Transcendental.MathlibExt.RiemannSurfaceField.DerivProportional
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EqOfHasValue
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EqOfValues
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.EventuallyCodiscrete
@@ -13856,6 +13862,9 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.BringResidueForm
+import MathlibExt.BringResidueForm.PowerSums
+import MathlibExt.BringResidueForm.Words
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient
