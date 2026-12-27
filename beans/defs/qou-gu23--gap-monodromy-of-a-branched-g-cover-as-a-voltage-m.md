@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-27T11:58:43Z
+updated_at: 2026-12-27T12:46:21Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -134,3 +134,7 @@ Remaining:
 
 ## 2026-12-27 gluing step, PR #20619
 This PR proves that a lift of a face minus its corners extends to the closed face (`exists_extend_lift`). It rests on slice neighbourhoods, the corner limit of a lift, convex corner neighbourhoods, and the fact that a face is the closure of the face minus its corners. All are sorry-free. Still open: glue the extended face lifts into a homeomorphism onto M, and the Euler count.
+
+
+## 2026-12-27 PR #20698 merged
+`exists_closedFaceLifts` is proved: each face of the Radó triangulation of M/G has a continuous lift of its closed face to M that lies over the face, stays regular away from the corners, and whose G-translates cover M. It is sorry-free. Still open: translates meet only along shared edges and corners (the homeomorphism onto M), and the Euler count.
