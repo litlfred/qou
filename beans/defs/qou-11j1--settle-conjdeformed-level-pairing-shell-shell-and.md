@@ -38,3 +38,4 @@ Part taken: remove the numerical premises c1bP inherits from production's LN rul
 Smooth cutoff one shell period wide (PR #20115): outcome X. The edge oscillation is gone, but a smooth log-like drift of ~0.01 Δ̄ per step remains, from a density mismatch far from λ. The window stays a named constant. Also: a labelled He-4-dropped Q_α row (owner card, PR #20042).
 
 - 2026-12-26 21:4xZ: restated conj:deformed-level-pairing-shell as Conditional on premises W (±10 window), G (window-renormalised strength), Δ (3w/√A gap), on the owner tap 21:11:49Z. PR litlfred/qou#20153 (ready).
+- 2026-12-27: stage 25 (order-6 quantile reference) outcome N: the order-0 offset (~2 spacings, near and far alike) is removed, but the per-entry window drift stays at 0.71x. The drift is shell fluctuation, not far-level bias. PR litlfred/qou#20304 (records). Premise W stays named (#20153 merged).
