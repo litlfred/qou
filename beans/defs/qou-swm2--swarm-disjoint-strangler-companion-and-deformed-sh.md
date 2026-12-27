@@ -2,7 +2,7 @@
 # qou-swm2
 $schema: bean/1.0.0
 title: 'Swarm: disjoint strangler, companion-paper completeness & deformed-shell nuclear drain (2026-12-15)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:50:00Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -168,3 +168,7 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 ## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-27T14:50:00Z completed (thread "Drain swarm handover epics")
+
+The swarm this bean tracked stopped at heartbeat #79 (2026-12-17 23:10Z, end of the +12h merge grant; 227 PRs merged). Its two open children are now completed (qou-n18r, qou-nt68: the catalogue and block follow-ups are on main 801f7d798f). The seven milestone backlogs it drained keep their own beans. Finished as a record; reopen if that swarm restarts.
