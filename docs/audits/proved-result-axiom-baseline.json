@@ -2,17 +2,10 @@
  "$comment": "Drain-only baseline of scripts/proved-result-axiom-audit.py. Keys are <paper>|<block label>; values the static-tier reasons. Shrink with --update; never hand-add an entry.",
  "counts": {
   "cone-native-decide": 1,
-  "ref-is-module": 1,
-  "ref-not-proof": 6
+  "ref-is-module": 1
  },
  "baseline": {
-  "leitner2005-formal-groups|prop:cartier-duality": "ref-not-proof",
-  "quantum-observable-universe|prop:braid-action-tensor": "ref-not-proof",
   "quantum-observable-universe|prop:confinement-operator-selection": "cone-native-decide",
-  "quantum-observable-universe|prop:crossing-energy-pair-cancellation": "ref-is-module",
-  "quantum-observable-universe|prop:knot-indexed-convolution-grid-hoefsmit": "ref-not-proof",
-  "quantum-observable-universe|thm:equivariant-hodge-moduli-three-parameters": "ref-not-proof",
-  "unital-groebner-bases|lem:ugb-adic-topological-basis": "ref-not-proof",
-  "unital-groebner-bases|thm:ugb-hadic-groebner": "ref-not-proof"
+  "quantum-observable-universe|prop:crossing-energy-pair-cancellation": "ref-is-module"
  }
 }

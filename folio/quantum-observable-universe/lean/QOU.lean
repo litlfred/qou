@@ -4944,6 +4944,7 @@ import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
+import QOU.StandardModel.CkmLinkingChargeLadder
 import QOU.StandardModel.CkmMirrorWeightLines
 import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.CliffordTraces
