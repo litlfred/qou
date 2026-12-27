@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T01:02:02Z
+updated_at: 2026-12-27T11:52:35Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +22,8 @@ The Lean theorem compiles with standard axioms only, a second reader signs it ag
 
 ## 2026-12-27 01:02Z
 Steps 1 to 4 of 6 are proved. The plane-cutting step and the final theorem remain.
+
+
+
+## 2026-12-27 11:52Z
+The theorem is merged in litlfred/qou#20555 ('every polyhedral 2-sphere in space bounds a ball, by a homeomorphism with compact support'). f3lk's item 1 is reported proved. Close once the Alexander 1924 second-reader sign-off is recorded.
