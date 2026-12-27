@@ -408,8 +408,9 @@ In the paper the crossing acts on isospin and not on spin (§5.13), so it does b
 - **The size of the difference is then derived,** and it vanishes at q = 1. With the sign that favours the deuteron, the ratio is x = (d + 9h)/(d + 15h): 0.76 at q = 1.1, 0.66 at q = 1.5, and never below 5/8.
 - **The sign is not.** The crossing and its inverse give opposite signs. If both count equally, as the mirror symmetry of the crossing count suggests, the difference cancels.
 - Whether 0.76 is small enough is open. The bound of 0.55 in §5.14 was for a pull on one corner, not between neighbours.
+- **With the paper's own crossings the sign comes out wrong.** The energy of item 2 is (2t²/3D_c) times the sum, over one strand from each nucleon, of (swap of spins)(swap of isospins); this gives back all four entries of the table. The sum of the spin swaps alone is 5 for spin 1 and 3 for spin 0. Put a positive crossing in place of the isospin swap, with q on the symmetric pair and -1/q on the antisymmetric one. The pull becomes d/6 - 5h/2 for spin 1 and d/6 - 3h/2 for spin 0. So for q > 1 the deuteron is pulled less than two neutrons, and it is pushed apart once q passes √(8/7) = 1.069. `up-quark-properties` says that every quark carries positive crossings and that reversing them is parity. If the exchanged strand crosses in that same direction (our assumption, the paper does not say), this crossing cannot be what favours the deuteron.
 
-**Still missing:** t/D_c, the cost of a coloured corner, and a reason to prefer one direction of the crossing.
+**Still missing:** t and D_c. A search of the paper's blocks on hopping, coloured states and the crossing energy found no statement that fixes either of them. A spin difference with the right sign is missing too.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
