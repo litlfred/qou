@@ -215,7 +215,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1525 | 1508 | **1508 sorry-free (98.9%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1526 | 1509 | **1509 sorry-free (98.9%)** |
 | | Conjectures (open) | 326 | 282 | **206 class-axiomatised (63.2%)** |
 | | Definitions | 358 | 352 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
@@ -1016,6 +1016,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PositiveTraceGns` | `PositiveTraceGns.lean` |
 | `MathlibExt.PosSemidefDiagZero` | `PosSemidefDiagZero.lean` |
 | `MathlibExt.PowerMapHomology` | `PowerMapHomology.lean` |
+| `MathlibExt.PowerSeriesChainRule` | `PowerSeriesChainRule.lean` |
 | `MathlibExt.PowerSeriesHensel` | `PowerSeriesHensel.lean` |
 | `MathlibExt.PowerSeriesOperators` | `PowerSeriesOperators.lean` |
 | `MathlibExt.PowerSeriesTruncation` | `PowerSeriesTruncation.lean` |
@@ -1500,7 +1501,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GrobnerShirshov.*` | `1 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.Hyperbolic.*` | `3 files` |
-| `MathlibExt.IharaBass.*` | `4 files` |
+| `MathlibExt.IharaBass.*` | `8 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
 | `MathlibExt.KashaevJones.*` | `18 files` |
 | `MathlibExt.Kesten.*` | `1 files` |
