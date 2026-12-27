@@ -8,7 +8,7 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-27T03:24:17Z
+updated_at: 2026-12-27T04:15:46Z
 related: [qou-4jgs]
 parent: qou-q4oa
 ---
@@ -71,3 +71,5 @@ PR #20307 is at eb1154a3c1 on main 5097262c3c. Independent reading finished 2026
 Owner answered 2026-12-27 02:15Z "Yes, correct all five" (DR-3017). Commit 3ac59316fd on local/vac, stacked on PR #20307, is written, read independently (no objection left) and passes the KG check, preflight and the 16 ratchets. It opens as its own PR once #20307 is on main (merge train 457). Copy: /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/vac.bundle and vac.md.
 
 PR #20307 merged 2026-12-27 03:13Z (11bf02e982). The five approved corrections are PR #20397, head e3d616a581, all checks pass, ready to merge. Close this bean when #20397 is merged.
+
+PR #20397 merged 2026-12-27 04:09Z (1a0939d386). All 11 items and the five older mistakes are fixed or ruled on main. Left before closing: the "Done when" asks for the translation catalogues to match, and the .po/.pot files still carry the old text of items 4 and 7 and of prop:vacuum-state (6 files each); they need the next catalogue refresh.
