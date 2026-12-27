@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T05:20:50Z
+updated_at: 2026-12-27T06:29:20Z
 parent: qou-v2om
 ---
 
@@ -35,3 +35,8 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 
 ## 2026-12-27 05:22Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier.
+
+
+
+## 2026-12-27 06:29Z audit result
+He4DemandClosure is only a predicate on a list of numbers. The real statement is now a Lean theorem over ordered commutative rings: with the recorded operators, helium-4 has zero demand if 5h² ≤ 2, and does not if 3h² ≥ 2. Recommendation: remove the carrier. An owner card for the PR is pending.

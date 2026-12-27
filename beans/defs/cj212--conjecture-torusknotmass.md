@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T05:20:50Z
+updated_at: 2026-12-27T06:29:20Z
 parent: qou-v2om
 ---
 
@@ -34,3 +34,8 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 
 ## 2026-12-27 05:22Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier.
+
+
+
+## 2026-12-27 06:29Z audit result
+TorusKnotMass is always inhabited and has no content. Its growth heuristic fails for torus knots, and its ratio 6/5 disagrees with the paper's Higgs formula. Recommendation: retire it to fsh-guts. An owner card for the PR is pending.
