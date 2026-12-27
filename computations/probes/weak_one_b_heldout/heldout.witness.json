@@ -102,13 +102,13 @@
  },
  "sanity_dRC_q0_vs_witness": {
   "5/3": "-1.06e-73",
-  "sharedG": "-1.77e-73"
+  "sharedG": "-2.12e-73"
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T11:06:57.385313+00:00",
+ "computedAt": "2026-12-27T11:42:11.592575+00:00",
  "scriptFile": "heldout_probe.py",
  "scriptHash": "8a95a9dc4e0b",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "commitSha": "6d258825632107161cd495d9da146bebb3469339"
 }

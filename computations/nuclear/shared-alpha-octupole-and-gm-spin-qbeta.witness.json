@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T10:53:59.094376+00:00",
-  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
+  "computedAt": "2026-12-27T11:39:49.687322+00:00",
+  "commitSha": "6d258825632107161cd495d9da146bebb3469339",
   "assertions": [
     {
       "name": "stage_t2_shared_a4_peel_octupole_p4_and_lande_gm_identities_exact",
@@ -33,8 +33,8 @@
   "durationMs": 4,
   "computation": "shared-alpha-octupole-and-gm-spin-qbeta",
   "scriptFile": "shared_alpha_octupole_and_gm_spin_qbeta_probe.py",
-  "scriptHash": "457dfdabbf5b",
-  "scriptCommitSha": "b23c0eb7fcf4cf5bd0d344d289ba51f69c43db7f",
+  "scriptHash": "7dbee64a54ec",
+  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -44,6 +44,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
@@ -58,7 +60,7 @@
   "parameters": {
     "work_dps": 110,
     "output_dps": 85,
-    "duration_ms": 23868
+    "duration_ms": 24101
   },
   "data": {
     "anti_fit_protocol": {

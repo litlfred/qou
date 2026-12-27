@@ -1379,7 +1379,7 @@ def main() -> int:
     ew_bare_tree = q0 * qn(4) * qn(6) * qn(8)
     t_ew = ew_bare_tree * (q2_bal / two) + one / mp.pi
     h_hab = q2_bal / (eight * mp.pi)
-    # Form-C EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
         (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )

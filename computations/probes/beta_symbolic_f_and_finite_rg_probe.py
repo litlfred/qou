@@ -471,9 +471,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── Zero-fit Bring-Schwinger electroweak scales at proton-pinned q_0 ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    alpha_em = _solve_real_cubic_closed_form(
-        (h0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
-    )
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the Form B cubic
+    # plus the c2 = H (zeta(3) - Li3(q^-2)) / (8 pi) alpha^3 term; shared solver.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from alpha_em_form_c import alpha_form_c
+    alpha_em = alpha_form_c(q0)
     a2pi = alpha_em / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi

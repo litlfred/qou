@@ -73,7 +73,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     CAP_PORTS,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_c_alpha,
+    solve_form_b_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -513,7 +513,7 @@ def main() -> int:
     w_face = b_pair * rho_q1
     w_tet = b_pair * (rho_q1 ** 2)
     w_hinge = w_tet * eta_tv
-    _alpha_em = solve_form_c_alpha(q0)
+    _alpha_em = solve_form_b_alpha(q0)
 
     fcc_pts = build_fcc_shell_ordering(max(needed_a) + 4)
     root_cache: dict[tuple[int, int], mp.mpf] = {}
