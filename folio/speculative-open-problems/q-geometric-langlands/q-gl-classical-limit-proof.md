@@ -8,4 +8,4 @@ Each component of the $q$-Geometric Langlands correspondence represents a contin
 
 **$q$-Opers.** The transversality condition is $q$-independent and persists at $q = 1$, where $q$-opers become classical opers.
 
-Because each ingredient converges and the equivalence $\mathbb{L}_q$ is uniquely determined by the fibre functor ([fibre-functor mediation](#conj:q-gl-fiber-functor)), the limit $\mathbb{L}_1 = \mathbb{L}_{\mathrm{BD}}$ emerges as the unique equivalence compatible with classical Hecke operators and the identity fibre functor. $\square$
+These limits concern the ingredients one at a time. They do not show that the family $\mathbb{L}_q$ itself has a limit. If a limit exists, is linear for the Hecke action and sends the vacuum Poincaré sheaf to $\mathcal{O}$, then for a torus it is the classical equivalence, by the [uniqueness of a normalised linear equivalence](#prop:normalised-linear-equivalence).
