@@ -1345,6 +1345,13 @@ import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
 import MathlibExt.LieRankBaseChange
 import MathlibExt.CartanCriterion
+import MathlibExt.CartanCriterionDomain
+import MathlibExt.CasimirRoots.KohnoLemma
+import MathlibExt.CasimirRoots.RootConnection
+import MathlibExt.CasimirRoots.RootVectors
+import MathlibExt.CasimirRoots.SemisimpleConnection
+import MathlibExt.CasimirRoots.SemisimpleRootVectors
+import MathlibExt.LocalizationDerivation
 import MathlibExt.LieRegularCartanAbelian
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
