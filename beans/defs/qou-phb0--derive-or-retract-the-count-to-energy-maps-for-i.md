@@ -1,12 +1,11 @@
 ---
 # qou-phb0
-$schema: bean/1.0.0
 title: Derive or retract the count-to-energy maps for isospin weight count and nucleon shells
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-15T12:21:28Z
+updated_at: 2026-12-27T08:07:34Z
 parent: qou-qdpz
 ---
 
@@ -29,3 +28,8 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 ## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 RE-SCOPED, stays open: letter-independent; the count-to-energy maps are still hypotheses.
 Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-27 08:08Z claimed
+Claimed by 'Derive shell closures and magic numbers': derive FlavourCountEnergy and the shell energy map, or record each route as closed.
