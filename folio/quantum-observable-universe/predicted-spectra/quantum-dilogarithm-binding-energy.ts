@@ -13,7 +13,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.Archimedean.quantum_dilogarithm_volume",
     validation: "not_checked",
   },
-  uses: ["def:quantum-dilogarithm-volume", "conj:topological-mass-formula"],
+  uses: ["def:quantum-dilogarithm-volume", "def:volume-scale"],
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Tracked by bean `qou-mfv6`." },
   ],

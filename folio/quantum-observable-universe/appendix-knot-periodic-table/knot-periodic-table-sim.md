@@ -1,5 +1,5 @@
 Interactive periodic table visualizing the knot-theoretic nuclear
-shell structure predicted by the topological mass formula and
+shell structure read from the linking constraints and
 Borromean binding conditions.  Elements are arranged by nuclear shell
 rows (stability pairs) and :refterm[proton]{#categorical-proton} sub-shell filling order
 (Mayer--Jensen).  Controls allow switching between nuclear sub-shell,
@@ -26,7 +26,7 @@ volumes is in
 
 1. **Default**: knot-centric layout with electron block coloring
 2. **Magic numbers**: shell closures from linking number constraints
-3. **Binding energy**: $B/A$ gradient (topological mass formula)
+3. **Binding energy**: $B/A$ gradient
 4. **Alpha clusters**: $k_\alpha$ sub-link count (Borromean decomposition)
 5. **:refterm[Transfer matrix]{#transfer-matrix-operator}**: Skein polynomial numerator span bound $(A-1)(A+3)$, denominator dividing $(q^2+1)^{A-1}$
 6. **Shell eigenvalues**: $\lambda_+^n$ at outermost electron shell

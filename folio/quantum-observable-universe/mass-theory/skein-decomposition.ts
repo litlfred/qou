@@ -1,10 +1,10 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:topological-mass-formula",
+  interprets: "def:volume-scale",
   label: "rem:skein-decomposition",
   title: "Skein Decomposition and Topological Mass Ratios",
-  uses: ["conj:topological-mass-formula"],
+  uses: ["def:volume-scale"],
   tags: ["mass", "topology", "skein"],
   rendered: [],
 

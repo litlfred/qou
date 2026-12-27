@@ -1,4 +1,4 @@
-Under the [topological mass conjecture](#conj:topological-mass-formula), the nuclear binding energy is the [quantum dilogarithm volume](#def:quantum-dilogarithm-volume) of the Markov trace, normalized by $\hbar_q^2$:
+It is conjectured that the nuclear binding energy is the [quantum dilogarithm volume](#def:quantum-dilogarithm-volume) of the Markov trace, normalized by $\hbar_q^2$:
 
 $$
   \mathfrak{E}_{\mathrm{bind}}(p, n)

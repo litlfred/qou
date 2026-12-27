@@ -9,7 +9,7 @@ export default remark({
     "thm:wedderburn-mass-formula",
     "def:motivic-mass-measure",
     "ident:mass-endomorphism-tower",
-    "conj:topological-mass-formula",
+    "def:volume-scale",
     "def:archimedean-realization-functor",
   ],
 });
