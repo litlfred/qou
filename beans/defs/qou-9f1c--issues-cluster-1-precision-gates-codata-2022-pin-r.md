@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-27T17:30:00Z
 parent: qou-xip2
 ---
 
@@ -79,3 +79,7 @@ Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics 
 ## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
 
 Full precision-gates.sh on main 801f7d798f: RED on q0-anchor refill (2 NEW), never-raises-dps (3 NEW), raw-float64, reference-literal, witness shape guard (a side-effect of the gates rewriting audit witnesses in a fresh container), mpf json encoder (116 NEW candidates), docstring label carriers, y_lambda conflation. q0 flip is 0. The small reds are being worked now by PR #20591 (bean qou-2tcm) and PR #20785 (bean qou-po7i), so not duplicated here. Issues #9104 and #8010 stay open (not 100% done).
+
+## 2026-12-27T17:30:00Z — thread "Drain stability epic, fourth sibling"
+
+Re-measured on main 29edf2a17e and fixed three reds on PR #20804: docstring-label gate 1 → 0 (re-pointed five citations of the conjecture retired by PR 20769), reference-literal ratchet 3 NEW → 1 (AME literals in spin_isospin_pair_ratio), mpf json encoder 2 NEW → 1 (wigner_contact_count_oddodd). Left: bond-motion probes (PR #20543 retires them); complex_q0_alpha_test:71 is a false positive (the literal is Re q_c, not q0).
