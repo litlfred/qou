@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "cites": [
-    "references/alexander1924",
-    "references/reidemeister1932"
+    "references/alexander1924"
   ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
