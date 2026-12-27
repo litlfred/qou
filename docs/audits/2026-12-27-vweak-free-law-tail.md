@@ -37,7 +37,7 @@ a hidden selection against the target?
 ## Run
 
 Preregistered first (`computations/eightfold_way/vweak_free_law_tail/PREREGISTRATION.md`,
-commit `e1683aa58d2`), then `probe.py`. The run uses mpmath at 60 digits with the proton pin
+commit `e1683aa58d2`), then `probe.py`. The first run used mpmath at 60 digits; the committed run uses exact arithmetic (Fractions, a certified rational π bracket, root cuts of width 10⁻⁴⁰, as the strangler requires) and agrees to all 30 printed digits. Proton pin
 `q₀ = 1.10997858275138080759`. No measured value enters a root.
 
 | arm | self-energy | N |
