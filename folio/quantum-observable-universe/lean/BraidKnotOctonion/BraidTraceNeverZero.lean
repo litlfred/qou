@@ -1,125 +1,157 @@
 import BraidKnotOctonion.MassClassRingHom
-import Mathlib.Algebra.CharZero.Defs
+import BraidKnotOctonion.BraidTraceWtrace
 
 /-!
-# The Markov trace of a braid is never zero
+# The mass of a braid class is `1` at a primitive sixth root of unity, so it is never zero
 
-At `q = 1` the braiding of two strands is the exchange of two tensor factors. The operator of a braid
-is then a permutation of the basis states, and its trace is the number of states that the permutation
-fixes. A constant state is always fixed, so this number is not zero. A trace that vanished in the
-ground ring would vanish at `q = 1` as well. So no braid has trace zero (`braidTrace_ne_zero`) and no
-braid class has mass zero (`massClass_ne_zero`), whatever link it closes to.
+The Hecke algebra has the one-dimensional representation `σ_a ↦ -q⁻¹`. It is multiplicative and it
+does not see a strand without crossings, so it is a Markov trace, with parameter `-q⁻¹`. The Markov
+trace of the mass has parameter `q³ (1 + q²)⁻¹`. If `q² - q + 1 = 0` then `1 + q² = q` and `q³ = -1`,
+and the two parameters are both `q²`. A Markov trace is determined by its parameter, so there the
+two traces agree (`braidTrace_eq_signRep`), and the framing factors turn the value into `1`
+(`massClass_eq_one`).
+
+A mass that is zero in the ground ring stays zero under every ring homomorphism. So a ground ring
+that maps to a nontrivial ring with `q² - q + 1 = 0` contains no braid class of mass zero
+(`massClass_ne_zero`) and no braid of trace zero (`braidTrace_ne_zero`).
 -/
 
 set_option autoImplicit false
 
 namespace QOU.Torsion.BraidTraceNeverZero
 
-open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.QuantumTrace
-open QOU.IwahoriHecke.RMatrix QOU.MathlibExt.SkeinRelation
+open QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion QOU.SchurWeyl.HeckeCoset
+open QOU.SchurWeyl.JimboActionKernel QOU.IwahoriHecke.BraidTraceWtrace
+open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.Balanced
 open QOU.IwahoriHecke.JonesNormalisation QOU.IwahoriHecke.BraidGroup
 open QOU.Torsion.MassTraceMarkov QOU.Torsion.MassTraceMarkovClass QOU.Torsion.MassClassRingHom
 
-variable {S : Type*} [CommRing S] {m : ℕ}
+section SignRep
 
-/-- The operator that permutes the tensor factors by `σ`. -/
-def permOp (σ : Equiv.Perm (Fin (m + 1))) :
-    Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) S :=
-  Matrix.of fun f g => if f = g ∘ σ then 1 else 0
+variable {S : Type*} [CommRing S] (q qi : S)
 
-theorem permOp_one : (permOp 1 : Matrix (Fin (m + 1) → Fin 2) _ S) = 1 := by
-  ext f g
-  simp [permOp, Matrix.one_apply]
+/-- The one-dimensional representation `σ_a ↦ -q⁻¹` of the Hecke algebra. -/
+noncomputable def signRep (n : ℕ) : Hecke S q qi n →ₐ[S] S :=
+  Hecke.lift S q qi n (fun _ => -qi)
+    (fun _ => by simp only [smul_eq_mul]; ring)
+    (fun _ _ => rfl) (fun _ _ _ => rfl)
 
-theorem permOp_mul (σ τ : Equiv.Perm (Fin (m + 1))) :
-    (permOp σ * permOp τ : Matrix (Fin (m + 1) → Fin 2) _ S) = permOp (τ * σ) := by
-  ext f g
-  simp only [permOp, Matrix.mul_apply, Matrix.of_apply, mul_ite, mul_one, mul_zero]
-  rw [Finset.sum_ite_eq' Finset.univ (g ∘ τ)]
-  simp [Equiv.Perm.coe_mul, Function.comp_assoc]
+@[simp] theorem signRep_σ (n : ℕ) (i : Fin n) :
+    signRep q qi n (Hecke.σ S q qi n i) = -qi :=
+  Hecke.lift_σ _ _ _ _ _ _ _ _ i
 
-/-- At `q = 1` the braiding of strand `a` exchanges two neighbouring tensor factors. -/
-theorem strandBraid_one (a : Fin m) :
-    (strandBraid 1 1 a : Matrix _ _ S) = permOp (Equiv.swap a.castSucc a.succ) := by
-  have hne : a.castSucc ≠ a.succ := by simp [Fin.ext_iff]
-  ext f g
-  have key : f = g ∘ Equiv.swap a.castSucc a.succ ↔
-      (∀ k, k ≠ a.castSucc → k ≠ a.succ → f k = g k) ∧
-        f a.castSucc = g a.succ ∧ f a.succ = g a.castSucc := by
-    constructor
-    · rintro rfl
-      exact ⟨fun k h1 h2 => by simp [Equiv.swap_apply_of_ne_of_ne h1 h2], by simp, by simp⟩
-    · rintro ⟨h, h1, h2⟩
-      funext k
-      by_cases hk : k = a.castSucc
-      · subst hk; simpa using h1
-      by_cases hk' : k = a.succ
-      · subst hk'; simpa using h2
-      · simpa [Equiv.swap_apply_of_ne_of_ne hk hk'] using h k hk hk'
-  simp only [strandBraid, braidAt, embedPair_apply, rCheck_apply, permOp, Matrix.of_apply, key,
-    ite_and, Prod.mk.injEq]
-  split_ifs <;> simp_all
+theorem signRep_heckeIncl (n : ℕ) (x : Hecke S q qi n) :
+    signRep q qi (n + 1) (heckeIncl S q qi n x) = signRep q qi n x := by
+  have h : (signRep q qi (n + 1)).comp (heckeIncl S q qi n) = signRep q qi n :=
+    Hecke.hom_ext S q qi n fun i => by
+      rw [AlgHom.comp_apply, heckeIncl_σ, signRep_σ, signRep_σ]
+  exact DFunLike.congr_fun h x
 
-/-- At `q = 1` the operator of a word permutes the tensor factors. -/
-theorem hol_one (ℓs : List (Fin m × Bool)) :
-    ∃ σ : Equiv.Perm (Fin (m + 1)), (hol 1 1 ℓs : Matrix _ _ S) = permOp σ := by
-  induction ℓs with
-  | nil => exact ⟨1, by simp [permOp_one]⟩
-  | cons ℓ ℓs ih =>
-    obtain ⟨σ, hσ⟩ := ih
-    refine ⟨σ * Equiv.swap ℓ.1.castSucc ℓ.1.succ, ?_⟩
-    have ht : (transport 1 1 ℓ : Matrix _ _ S) = strandBraid 1 1 ℓ.1 := by
-      unfold transport
-      split_ifs <;> simp [negCrossing]
-    rw [hol_cons, hσ, ht, strandBraid_one, permOp_mul]
+/-- The representation `σ_a ↦ -q⁻¹` is a Markov trace, with parameter `z = -q⁻¹`. -/
+noncomputable def signTrace {z : S} (hz : z = -qi) :
+    MarkovTraceFamily S q qi z where
+  tr n := (signRep q qi n).toLinearMap
+  tr_one n := by simp
+  tr_cyclic n x y := by simp [mul_comm]
+  tr_incl n x := signRep_heckeIncl q qi n x
+  tr_markov n x := by
+    simp only [AlgHom.toLinearMap_apply, map_mul, signRep_heckeIncl]
+    rw [signRep_σ, mul_comm, hz]
 
-/-- The trace of a permutation of the factors counts the fixed states, and there is at least one. -/
-theorem trace_permOp (σ : Equiv.Perm (Fin (m + 1))) :
-    ∃ N : ℕ, 0 < N ∧ Matrix.trace (permOp σ : Matrix (Fin (m + 1) → Fin 2) _ S) = N := by
-  refine ⟨(Finset.univ.filter fun f : Fin (m + 1) → Fin 2 => f = f ∘ σ).card,
-    Finset.card_pos.mpr ⟨fun _ => 0, by simp [funext_iff]⟩, ?_⟩
-  simp [Matrix.trace, permOp, Finset.sum_boole]
+variable {q qi} {m : ℕ}
 
-variable {R : Type*} [CommRing R] (q qi wi : R)
+/-- If `q² - q + 1 = 0`, the trace of a braid is its image under `σ_a ↦ -q⁻¹`. -/
+theorem braidTrace_eq_signRep (hqi : q * qi = 1) (h6 : q ^ 2 - q + 1 = 0) (β : BraidGroupN m) :
+    braidTrace q qi hqi (wt q) (Ring.inverse (1 + q ^ 2)) β
+      = signRep q qi m (heckeImageOf hqi β) := by
+  have h1 : 1 + q ^ 2 = q := by linear_combination h6
+  have hu : IsUnit (q ^ 2 + 1) := ⟨⟨q, qi, hqi, by rw [mul_comm, hqi]⟩, by rw [add_comm, h1]⟩
+  have hinv : Ring.inverse (q ^ 2 + 1) * q = 1 := by
+    have h := Ring.inverse_mul_cancel _ hu
+    linear_combination h - Ring.inverse (q ^ 2 + 1) * h6
+  have hz : q ^ 3 * Ring.inverse (q ^ 2 + 1) = -qi := by
+    linear_combination q ^ 2 * hinv + qi * (q + 1) * h6 - q ^ 2 * hqi
+  rw [braidTrace_eq_jimboTraceOf]
+  exact markovTrace_unique (jimboMarkovOf q qi hqi hu) (signTrace q qi hz) m
+    (heckeImageOf hqi β)
 
-/-- **The trace of a braid is never zero.** `R` is a ground ring that can be evaluated at `q = 1` in
-characteristic zero. -/
-theorem braidTrace_ne_zero [CharZero S] (φ : R →+* S) (hφ : φ q = 1) (hqi : q * qi = 1)
-    (w : Fin 2 → R) (hw : (1 + q ^ 2) * wi = 1) (h0 : w 0 = 1) (h1 : w 1 = q ^ 2)
-    (β : BraidGroupN m) : braidTrace q qi hqi w wi β ≠ 0 := by
+/-- The writhe factor times the image of a braid under `σ_a ↦ -q⁻¹`. -/
+noncomputable def framedSign (hqi : q * qi = 1) (β : BraidGroupN m) : S :=
+  ((writheFactor q qi hqi ^ braidWritheZ β : Sˣ) : S) * signRep q qi m (heckeImageOf hqi β)
+
+theorem framedSign_mul (hqi : q * qi = 1) (β γ : BraidGroupN m) :
+    framedSign hqi (β * γ) = framedSign hqi β * framedSign hqi γ := by
+  simp only [framedSign, heckeImageOf, braidWritheZ_mul, zpow_add, map_mul, Units.val_mul]
+  ring
+
+theorem framedSign_one (hqi : q * qi = 1) : framedSign hqi (1 : BraidGroupN m) = 1 := by
+  have h : braidWritheZ (1 : BraidGroupN m) = 0 := by simp [braidWritheZ]
+  simp [framedSign, heckeImageOf, h]
+
+/-- If `q² - q + 1 = 0`, every crossing contributes `q⁻² · (-q⁻¹) = -q⁻³ = 1`. -/
+theorem framedSign_gen (hqi : q * qi = 1) (h6 : q ^ 2 - q + 1 = 0) (a : Fin m) :
+    framedSign hqi (braidGen (coxA m) a) = 1 := by
+  have h : heckeImageOf hqi (braidGen (coxA m) a) = Hecke.σ S q qi m a := by
+    rw [heckeImageOf, heckeRep_braidGen_val, AlgEquiv.symm_apply_eq, skeinCoxAEquivOf_σ]
+  rw [framedSign, h, signRep_σ, braidWritheZ_gen, zpow_one, val_writheFactor]
+  linear_combination (-qi ^ 3) * (q + 1) * h6 + ((q * qi) ^ 2 + q * qi + 1) * hqi
+
+theorem framedSign_eq_one (hqi : q * qi = 1) (h6 : q ^ 2 - q + 1 = 0) (β : BraidGroupN m) :
+    framedSign hqi β = 1 := by
   obtain ⟨ℓs, rfl⟩ := exists_wordBraid β
-  intro h
-  have hφi : φ qi = 1 := by
-    have := congrArg φ hqi
-    rwa [map_mul, hφ, one_mul, map_one] at this
-  have hsw : (siteWeight (φ ∘ w) : Matrix (Fin (m + 1) → Fin 2) _ S) = 1 := by
-    have : φ ∘ w = fun _ => 1 := by
-      funext i
-      fin_cases i <;> simp [h0, h1, hφ]
-    rw [this]
-    simp [siteWeight]
-  obtain ⟨σ, hσ⟩ := hol_one (S := S) ℓs
-  obtain ⟨N, hN, htr⟩ := trace_permOp (S := S) σ
-  have h2 : (2 : S) * φ wi = 1 := by
-    have := congrArg φ hw
-    rw [map_mul, map_add, map_pow, hφ, map_one, one_pow] at this
-    rwa [← one_add_one_eq_two]
-  have e := congrArg φ h
-  rw [braidTrace_wordBraid, map_mul, map_pow, trace_map, (φ.mapMatrix).map_mul, siteWeight_map,
-    hol_map, hsw, one_mul, hφ, hφi, hσ, htr, map_zero] at e
-  have : (N : S) = 0 := by
-    have e' : (2 : S) ^ (m + 1) * (φ wi ^ (m + 1) * N) = 0 := by rw [e, mul_zero]
-    rwa [← mul_assoc, ← mul_pow, h2, one_pow, one_mul] at e'
-  exact hN.ne' (by exact_mod_cast this)
+  induction ℓs with
+  | nil => simpa [wordBraid] using framedSign_one (m := m) hqi
+  | cons ℓ ℓs ih =>
+    have hw : wordBraid (ℓ :: ℓs) = letterBraid ℓ * wordBraid ℓs := by simp [wordBraid]
+    rw [hw, framedSign_mul, ih, mul_one]
+    have hg := framedSign_gen hqi h6 ℓ.1
+    unfold letterBraid
+    split_ifs
+    · exact hg
+    · have h := framedSign_mul hqi (braidGen (coxA m) ℓ.1)⁻¹ (braidGen (coxA m) ℓ.1)
+      rwa [inv_mul_cancel, framedSign_one, hg, mul_one, eq_comm] at h
 
-/-- **The mass of a braid class is never zero.** -/
-theorem massClass_ne_zero [CharZero S] (φ : R →+* S) (hφ : φ q = 1) (hqi : q * qi = 1)
+/-- **At a primitive sixth root of unity every braid class has mass `1`.** The ring is any
+commutative ring in which `q² - q + 1 = 0`. -/
+theorem massClass_eq_one {wi : S} (hqi : q * qi = 1) (h6 : q ^ 2 - q + 1 = 0) (w : Fin 2 → S)
+    (hw : (1 + q ^ 2) * wi = 1) (h0 : w 0 = 1) (h1 : w 1 = q ^ 2) (c : BraidClass) :
+    massClass q qi wi hqi w hw h0 h1 c = 1 := by
+  obtain ⟨m, ℓs, rfl⟩ := exists_word_of_braidClass c
+  have hwt : w = wt q := by
+    funext i
+    fin_cases i <;> simp [wt, h0, h1]
+  have hwi : wi = Ring.inverse (1 + q ^ 2) := by
+    have hu : IsUnit (1 + q ^ 2) := ⟨⟨_, wi, hw, by rw [mul_comm, hw]⟩, rfl⟩
+    linear_combination (-wi) * Ring.inverse_mul_cancel _ hu + Ring.inverse (1 + q ^ 2) * hw
+  have hs : strandFactor q qi wi hqi hw = 1 := by
+    ext
+    rw [val_strandFactor, Units.val_one]
+    linear_combination qi * h6 + hqi
+  rw [massClass_classOf, jonesFn, hs, one_pow, Units.val_one, one_mul, hwt, hwi,
+    braidTrace_eq_signRep hqi h6]
+  exact framedSign_eq_one hqi h6 _
+
+end SignRep
+
+variable {R S : Type*} [CommRing R] [CommRing S] [Nontrivial S] (q qi wi : R)
+
+/-- **The mass of a braid class is never zero**, in any ground ring that maps to a nontrivial ring
+in which `q² - q + 1 = 0`. -/
+theorem massClass_ne_zero (φ : R →+* S) (hφ : φ q ^ 2 - φ q + 1 = 0) (hqi : q * qi = 1)
     (w : Fin 2 → R) (hw : (1 + q ^ 2) * wi = 1) (h0 : w 0 = 1) (h1 : w 1 = q ^ 2)
     (c : BraidClass) : massClass q qi wi hqi w hw h0 h1 c ≠ 0 := by
-  obtain ⟨m, ℓs, rfl⟩ := exists_word_of_braidClass c
   intro h
-  rw [massClass_classOf, jonesFn, mul_assoc] at h
-  rw [Units.mul_right_eq_zero, Units.mul_right_eq_zero] at h
-  exact braidTrace_ne_zero q qi wi φ hφ hqi w hw h0 h1 _ h
+  have e := congrArg φ h
+  rw [map_massClass, massClass_eq_one _ hφ, map_zero] at e
+  exact one_ne_zero e
+
+/-- **The trace of a braid is never zero**, under the same hypotheses. -/
+theorem braidTrace_ne_zero {m : ℕ} (φ : R →+* S) (hφ : φ q ^ 2 - φ q + 1 = 0) (hqi : q * qi = 1)
+    (w : Fin 2 → R) (hw : (1 + q ^ 2) * wi = 1) (h0 : w 0 = 1) (h1 : w 1 = q ^ 2)
+    (β : BraidGroupN m) : braidTrace q qi hqi w wi β ≠ 0 := by
+  intro h
+  refine massClass_ne_zero q qi wi φ hφ hqi w hw h0 h1
+    (QOU.MathlibExt.MarkovMoves.classOf artinTower ⟨m, β⟩) ?_
+  rw [massClass_classOf, jonesFn, h, mul_zero]
 
 end QOU.Torsion.BraidTraceNeverZero

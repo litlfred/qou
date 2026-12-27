@@ -1,21 +1,15 @@
-The idea is to look at $q = 1$. There a crossing forgets which strand passes over, so a braid acts only through the permutation of its strands, and the trace becomes a count that cannot be zero.
+The idea is to find one value of $q$ at which the trace becomes a product over the crossings. A product of units cannot be zero.
 
-**The crossing at $q = 1$.** Let $V = R^{2}$ have basis $e_0, e_1$. The R-matrix $\check R$ multiplies $e_i \otimes e_i$ by $q$, exchanges $e_0 \otimes e_1$ and $e_1 \otimes e_0$, and adds the multiple $q - q^{-1}$ of the identity on one of these two vectors. At $q = 1$ the first factor is $1$ and the last term is $0$. So $\check R$ exchanges the two tensor factors. This exchange is its own inverse, and therefore a positive and a negative crossing act in the same way.
+**A trace that is a product.** The Hecke relation $\sigma^{2} = (q - q^{-1})\sigma + 1$ has the roots $q$ and $-q^{-1}$. So there is a one-dimensional representation $\chi$ of the Hecke algebra with $\chi(\sigma_i) = -q^{-1}$ for every $i$; the braid relations hold because numbers commute. The map $\chi$ has all the properties of a Markov trace. It is $1$ on the identity, and $\chi(xy) = \chi(yx)$. A new strand without crossings does not change it. A new strand with one crossing multiplies it by $z_\chi = -q^{-1}$.
 
-**A braid at $q = 1$.** Let $\beta$ be a braid on $n$ strands. It is a word in the crossings, so at $q = 1$ it acts on $V^{\otimes n}$ by a permutation $\sigma$ of the $n$ factors. A basis vector of $V^{\otimes n}$ is a colouring $f \colon \{1, \dots, n\} \to \{0, 1\}$ of the strands. The permutation sends basis vectors to basis vectors, so the trace of the operator is the number
+**Where it is the trace of the mass.** The Markov trace $\mathrm{tr}_M$ has the same properties, with $z = q^{3}/(1 + q^{2})$ in place of $z_\chi$. Suppose that $q^{2} - q + 1 = 0$. Then $1 + q^{2} = q$, and $q^{3} + 1 = (q+1)(q^{2} - q + 1) = 0$. Hence $z = q^{2}$, and $-q^{-1} = q^{2}$ as well. The two parameters agree. A Markov trace is determined by its parameter, because every element of the Hecke algebra reduces to fewer strands by the rules above. So $\mathrm{tr}_M = \chi$ on every number of strands.
 
-$$
-  N(\beta) = \#\{\, f : f = f \circ \sigma \,\}
-$$
-
-of colourings that $\sigma$ leaves unchanged. The colouring that gives every strand the colour $0$ is one of them. Hence $N(\beta) \geq 1$.
-
-**The trace.** The normalised Markov trace weights the colour $0$ by $1$ and the colour $1$ by $q^{2}$, and divides by $(1 + q^{2})^{n}$. At $q = 1$ both weights are $1$ and the divisor is $2^{n}$. All operations in the trace are sums and products, so $\varphi$ passes through them, and
+**Part 1.** For a braid $\beta$ with writhe $w$ this gives $\mathrm{tr}_M(\beta) = (-q^{-1})^{w}$. The mass multiplies the trace by $q^{-2w}$ and by a power of $[2]_q = (1 + q^{2})q^{-1}$. Here $[2]_q = 1$, so
 
 $$
-  2^{n} \, \varphi(\mathrm{tr}_M(\beta)) = N(\beta) .
+  \mathfrak{m}([\beta]) = q^{-2w}\,(-q^{-1})^{w} = (-q^{-3})^{w} = 1 .
 $$
 
-If $\mathrm{tr}_M(\beta)$ were zero, the positive integer $N(\beta)$ would be zero in $S$. This is impossible in characteristic zero.
+The framing correction cancels each crossing exactly, whether it is positive or negative.
 
-**The mass.** The mass of the class of $\beta$ is $\mathrm{tr}_M(\beta)$ multiplied by powers of $q$ and of $1 + q^{2}$. These are units of $R$, and multiplication by a unit does not turn a nonzero element into zero. So $\mathfrak{m}([\beta]) \neq 0$. $\square$
+**Part 2.** The mass is built from $q$, $q^{-1}$ and $(1+q^{2})^{-1}$ by sums and products. Therefore $\varphi$ sends the mass over $R$ to the mass over the target ring, which is $1$ by part 1. If the mass over $R$ were $0$, its image would be $0$, and $0 = 1$ in a nontrivial ring is impossible. The mass is a multiple of $\mathrm{tr}_M(\beta)$, so the trace is not zero either. $\square$

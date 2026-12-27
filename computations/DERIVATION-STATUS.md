@@ -34,7 +34,7 @@ for each crossing.
 | prop:figure-eight-branching-rule | χ(4₁,λ) = (f³+f¹¹¹-f²¹) - f²¹·h² | SymPy symbolic + induction |
 | prop:universal-braid-branching | χ(K,λ) = Σ f^{λ/μ}·χ_K^μ for any K,λ | Induction on k + Pieri |
 | prop:eigenvalue-product-expansion | ln\|Λ_sym\| = ℓ₂A²/4 + ℓTA - ℓT - ℓ₂T² | Direct eigenvalue algebra |
-| prop:braid-trace-never-zero | tr_M(β) ≠ 0 for every braid | at q = 1 a braid permutes the strands (Lean) |
+| prop:braid-trace-never-zero | tr_M(β) ≠ 0 for every braid | at q = e^{iπ/3} the mass of every braid is 1 (Lean) |
 | prop:six-term-mass-formula-complete | B_{4₁} = (1-h²)B_bulk + z²[3]/[2]·B_C + z·B_ex | Wedderburn-Artin channels |
 
 ## BW Mass Formula: 11 terms at k=5
