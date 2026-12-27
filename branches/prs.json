@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:28:14Z",
- "generatedBy": "preview-index.yml run 52174019759",
+ "generatedAt": "2026-12-27T21:30:16Z",
+ "generatedBy": "preview-index.yml run 52174143669",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
