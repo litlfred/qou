@@ -14,6 +14,9 @@
   "kind": "definition",
   "title": "Meson (categorical)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
@@ -30,7 +33,7 @@
   "defines": [
     "categorical-meson"
   ],
-  "leanRef": "qou:QOU.Torsion.CategoricalMeson",
+  "leanRef": "qou:QOU.StandardModel.Particles.MesonPairState.state",
   "text": "categorical-meson.md",
   "leanSource": "categorical-meson.lean",
   "provenance": "authored"

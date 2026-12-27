@@ -44,14 +44,10 @@ top of the depth range. The pairing $Z^{(k)} \times Z^{(k)} \to R$ is
 non-degenerate on each stratum separately — each stratum is **self**-dual,
 and there is no Poincaré-type pairing across distinct strata.
 
-*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* By
-[cor: quantum dilogarithm](#conj:quantum-dilogarithm), the level-$i$
-torsion-volume contribution to the mass is
-$\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) = \Phi_q(z_i)$. Since the
-mass functional is centre-valued by
-[categorical mass = Markov trace](#prop:categorical-mass-markov), the
-$\Phi_q(z_i)$-action on $Z(A)$ via the Markov pairing factors through
-$Z(A)$. Decomposing along the depth grading,
+*Step 2 (existence of $\phi_q^{(k)}(z_i)$).* Take
+the scalar $\Phi_q(z_i)$, acting on $Z(A)$ by multiplication. It is not a
+transient trace ([proposition](#prop:transient-trace-not-dilogarithm)).
+Decomposing along the depth grading,
 
 $$
   \Phi_q(z_i) \cdot \mathrm{id}_{Z(A)}
@@ -76,7 +72,7 @@ where
 $\dim_q V_\lambda = [n]_q! \,/\, \prod_{\square \in \lambda} [h(\square)]_q$
 and $[h]_q = (q^h - q^{-h})/(q - q^{-1})$ is the symmetric quantum
 integer
-([Hoefsmit pipeline](#conj:hoefsmit-scattering-pipeline)).
+([Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form)).
 
 (b) The hook lengths $h(\square)$ for $\square \in \lambda$ define
 the partition's max-hook depth in $Z(A)$. Here

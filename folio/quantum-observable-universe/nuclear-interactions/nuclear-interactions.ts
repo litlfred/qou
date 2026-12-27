@@ -478,11 +478,10 @@ export default chapter({
     }),
 
     section({
-      title: "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure",
+      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
       blocks: [
         "atomic-braid-mass-crossing-locality-cpt-intro",
-        "q-holonomy-locality-derivation",
         "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
         "c-from-color-flavor-swap",
@@ -611,6 +610,10 @@ export default chapter({
         "tetrahedral-simplicial-network-saturation-proof",
         "fcc-tetrahedron-two-proton-sites",
         "fcc-tetrahedron-two-proton-sites-proof",
+        "four-states-on-every-close-packing",
+        "four-states-on-every-close-packing-proof",
+        "straight-contacts-force-fcc",
+        "straight-contacts-force-fcc-proof",
         "simplicial-jm4-topological-regime-boundary",
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
@@ -728,7 +731,6 @@ export default chapter({
         "commutative-crossing-energy-table2-data",
         "weight-identification-consequences",
         "e-minus-one",
-        "geom-universality",
         "q-zero-stokes-region-identification",
         "tetrahedron-edge-q-weyl-bridge",
         "tetrahedron-edge-q-weyl-bridge-proof",

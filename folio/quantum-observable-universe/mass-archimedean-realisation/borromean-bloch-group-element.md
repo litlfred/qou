@@ -12,7 +12,7 @@ $$
   0,
 $$
 
-which IS the Bloch-Wigner / Rogers Pentagon identity for the
+which is the Bloch-Wigner / Rogers Pentagon identity for the
 dilogarithm \cite[§1.1.4, §2.3.1]{kirillov1995}.  Bloch–Suslin showed $B(\mathbb{C}) \otimes \mathbb{Q}
 \cong K_3^{\text{ind}}(\mathbb{C}) \otimes \mathbb{Q}$. Walter D. Neumann \cite[§1, §14]{neumann2004} lifts the Bloch–Wigner map to an isomorphism $\lambda : H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z}) \xrightarrow{\sim} \widehat{\mathcal{B}}(\mathbb{C})$ onto the extended Bloch group, proves that the Rogers-dilogarithm homomorphism $R : \widehat{\mathcal{B}}(\mathbb{C}) \to \mathbb{C}/\pi^2\mathbb{Z}$ satisfies $(R \circ \lambda)([M]) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr)$ as the universal Cheeger–Chern–Simons class, and constructs the fundamental class $[M] \in H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z})$ for every complete finite-volume non-compact hyperbolic $3$-manifold (§14; surveyed in \cite[§3]{arxiv-2304.12545v1}).
 
@@ -36,11 +36,9 @@ $$
 $$
 
 where $\Lambda$ is the **Lobachevsky function**.  So hyperbolic volume
-IS a regulator evaluation, per
+is a regulator evaluation, per
 [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period).  The two
-normalisations differ by both an argument doubling and a factor $2$;
-keeping one function's coefficient while writing the other's name is
-a recurring slip.
+normalisations differ by both an argument doubling and a factor $2$.
 
 **The Borromean Bloch-group element**
 

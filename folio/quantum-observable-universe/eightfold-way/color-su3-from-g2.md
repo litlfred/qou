@@ -1,22 +1,27 @@
 *The discrete color symmetry $\mathrm{PSL}(2,7)$ arises from the octonionic
 automorphism group $G_2$ via the Fano plane, whose incidence structure
-encodes the octonion multiplication table.  The :refterm[octonion algebra]{#octonion-algebra} is taken
+encodes the octonion multiplication table: it is
+[a quotient of a subgroup of order $1344$ of $G_2$, and this quotient does not split](#prop:fano-symmetries-lift-to-octonions).
+The :refterm[octonion algebra]{#octonion-algebra} is taken
 as an external input: it is not constructed from the categorical :refterm[aether]{#aether},
 and the attempt to connect the two --- the bridge group
 $S_4 \subset S_5 \cap \mathrm{PSL}(2,7)$ carrying local Fano data from the
 Bring surface to the Klein quartic --- is refuted below.*
 
-> **Scope.** Two steps are proved in full. First, in the Frobenius--Schur
+> **Scope.** Four steps are proved in full. First, in the Frobenius--Schur
 > singlet count for $\mathrm{Sym}^2$ \cite{frobenius-schur1906}, taken as the
 > model, a three-dimensional object that passes the $\mathrm{Sym}^2$ gate
 > contains a complex-type irreducible. Second, the Günaydin--Gürsey colour
 > triple is of complex type: it carries no nonzero $\mathfrak{su}(3)$-invariant
 > bilinear pairing, so $\mathbf{3} \not\cong \bar{\mathbf{3}}$ and
-> $\mathrm{Sym}^2(\mathbf{3})$ has no singlet. The rest --- the lift of Fano
-> collineations to $G_2$ (a standard input), the $S_4$ bridge facts, the
-> competitor pencil, the marked-pair exclusion and the
-> $\mathrm{PSL}(2,7)$ character data --- is established by the arguments of the
-> proof and by exact-arithmetic computation.
+> $\mathrm{Sym}^2(\mathbf{3})$ has no singlet. Third,
+> [the lift of the Fano collineations and the action of a point stabiliser](#prop:fano-symmetries-lift-to-octonions).
+> Fourth, [the pencil of $S_4$-invariant quartics, its singular members, and
+> the absence of an $S_4$-stable pair of points](#prop:octahedral-quartic-pencil). The rest --- the
+> comparison with the Fermat curve, the count of isomorphism classes in the
+> pencil, the geometry of the pinch and the $\mathrm{PSL}(2,7)$ character
+> data --- is established by the arguments of the proof and by
+> exact-arithmetic computation.
 
 **The $S_4$ bridge mechanism.**
 The Bring surface $\Sigma_4$ (genus 4) has automorphism group $S_5$.
@@ -31,8 +36,7 @@ The group $S_4$ is the maximal common subgroup:
 The point stabilizer $S_4$ preserves the *local Fano structure*
 at the fixed point: the 3 lines through that point, encoding the 3
 octonion multiplication triples involving the corresponding imaginary
-unit.  Computationally verified
-:
+unit.  [The following is proved](#prop:fano-symmetries-lift-to-octonions):
 
 - $S_4$ acts transitively on the 3 lines through the fixed point,
 - $S_4$ acts transitively on the 4 lines not through the fixed point,
@@ -77,8 +81,8 @@ short of the Klein quartic, because at least one other genus-3 curve
 satisfies both conditions.
 
 **The competitor set is in fact infinite.**  Fermat is not an
-isolated coincidence.  The $S_4$-invariant ternary quartics form a
-two-dimensional space, so the genus-3 curves admitting $S_4$ contain an
+isolated coincidence.  The $S_4$-invariant ternary quartics form
+[a two-dimensional space](#prop:octahedral-quartic-pencil), so the genus-3 curves admitting $S_4$ contain an
 entire *pencil*
 
 $$
@@ -90,8 +94,7 @@ partition), smooth --- hence of genus $3$ --- for every $t$ outside
 $\{2,\, -2,\, -1\}$, with Fermat the single member $t = 0$.  The
 fibres of $t \mapsto [C_t]$ in moduli are finite, so
 infinitely many pairwise non-isomorphic genus-3 curves carry a faithful
-$S_4$ action.  All of this is machine-verified in exact rational
-arithmetic, and only
+$S_4$ action.  For the last step only
 *finiteness* of the automorphism group is used --- the sharp Hurwitz
 bound is deliberately avoided here, for the reason given above.  The
 $S_4$ bridge therefore fails not only to choose between two
@@ -123,11 +126,9 @@ permuting it gives a homomorphism $S_4 \to S_2$ whose kernel has index $1$ or
 $2$, hence is $S_4$ itself or the unique index-2 subgroup $A_4$.  Either way
 the line through $p$ is an invariant $1$-dimensional subspace of
 $\mathbb{C}^3$.  But the $3$-dimensional representation of $S_4$ is absolutely
-irreducible, and so is its restriction to $A_4$ --- each verified two
-independent ways, by commutant dimension and by character norm
-.  An absolutely irreducible
-representation has no invariant line over any extension field, so no such
-pair exists: $S_4$ has *no orbit of size $\le 2$* on $\mathbb{P}^2$ at
+irreducible, and so is its restriction to $A_4$. So no such
+pair exists: $S_4$ has
+[*no orbit of size $\le 2$*](#prop:octahedral-quartic-pencil) on $\mathbb{P}^2$ at
 all.
 
 Consequently, under the three premises this chain itself asserts --- one
@@ -150,8 +151,7 @@ excluded --- but either is a different claim from the one made here.  What
 the argument does not touch at all is the Bring surface: it constrains the
 target, not the source.
 
-**Status:** the $S_4$ bridge mechanism is computationally verified
- --- that
+**Status:** the $S_4$ bridge mechanism is proved --- that
 is, $S_4$ does act on the local Fano data as claimed.  The genus degeneration
 step is a different matter, and it is no longer unproved but excluded: as shown
 above, under its own three premises it is *excluded*.  A pinch of the
@@ -162,7 +162,7 @@ target, a multi-node or separating pinch, or a non-faithful $S_4$ --- and
 saying which.
 
 **$\mathrm{PSL}(2,7)$ representation theory.**
-Computationally verified:
+It is classical that
 the group $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3, \mathbb{F}_2)$ has
 6 conjugacy classes and 6 irreducible representations of dimensions
 
@@ -182,8 +182,13 @@ The physical interpretation:
 | $3$ | fundamental | color triplet ($q$) |
 | $\bar{3}$ | conjugate | color antitriplet ($\bar{q}$) |
 | $6$ | $\mathrm{Sym}^2(\mathbf{3})$ | no singlet $\Rightarrow$ complex type |
-| $7$ | natural on $\mathrm{Im}(\mathbb{O})$ | imaginary octonions |
+| $7$ | irreducible of degree $7$ | dimension of $\mathrm{Im}(\mathbb{O})$ |
 | $8$ | adjoint of $\mathrm{SU}(3)_{\mathrm{c}}$ | gluon octet |
+
+The row for $7$ is not the permutation action on the seven imaginary units. The
+group is $2$-transitive on them, so that action is $1 \oplus 6$. With the signs of the
+octonion product it is [not an action of $\mathrm{PSL}(2,7)$ but of a group of
+order $1344$](#prop:fano-symmetries-lift-to-octonions).
 
 The 3 and $\bar{3}$ are complex conjugate (not self-dual), matching
 the Günaydin--Gürsey decomposition

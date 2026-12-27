@@ -2,4 +2,4 @@ The closure of $\sigma_1^2$ is the positive Hopf link $L_+^{\mathrm{Hopf}}$, and
 
 At $q = 1 + \varepsilon$, the $\varepsilon^{2n}$ coefficients of $\mathrm{tr}_M(\sigma_1^2) - 1$ are $-1/4$, $-1/8$, $+1/16$ for $n = 2, 3, 4$ (see [Table 2](#tbl:trm-hopf-sigma1-sq-closed-form-table2-data)).
 
-This closed form is the simplest nontrivial derived Markov trace in the framework.
+It is the simplest nontrivial Markov trace computed in this paper.

@@ -12,7 +12,7 @@
   ],
   "label": "prop:tait-cap-upper-bound",
   "kind": "proposition",
-  "title": "The Tait bond cap bounds every properly three-edge-coloured simple graph",
+  "title": "The Tait bond cap is the largest size of a properly three-edge-coloured simple graph",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-collision-fusion-bond-gaps"
   ],
@@ -26,7 +26,7 @@
     "bond-graph",
     "extremal-graph-theory"
   ],
-  "leanRef": "qou:ToricConicOpt.TaitCapBound.card_le_nTait",
+  "leanRef": "qou:ToricConicOpt.TaitCapBound.tait_cap",
   "text": "tait-cap-upper-bound.md",
   "provenance": "authored"
 }

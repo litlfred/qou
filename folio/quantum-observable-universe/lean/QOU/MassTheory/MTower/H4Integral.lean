@@ -11,7 +11,7 @@ re-checked here by Lean.
 
 `Y₄ = q⁻⁶ Σ_w q^{ℓ(w)} T_w` has coefficients `qi^{6 − ℓ(w)}`, so it is integral. It satisfies:
 * `Y4_right`: `Y₄ σᵢ = q Y₄`.
-* `Y4_left`: `σᵢ Y₄ = q Y₄`, as model products (`mulNF (σᵢ) Y₄`, via `mulNF_ms_e0`).
+* `Y4_left`: `σᵢ Y₄ = q Y₄`, as model products (`wordMulNF (σᵢ) Y₄`, via `wordMulNF_ms_e0`).
 * **`Y4_sq`**: `Y₄² = [2][3][4] Y₄`, with
   `[2][3][4] = (q + qi)(q² + 1 + qi²)(q³ + q + qi + qi³)`. So `Y₄ / ([2][3][4]) = P₄` wherever that
   product is a unit.
@@ -408,17 +408,17 @@ theorem Y4_ml2 : ml (q - qi) 2 (Y4 qi) = q • Y4 qi := by
   · simp [Y4, ml, ml0, ml1, ml2, len] <;> linear_combination (0) * hqi
 
 /-- **`σᵢ Y₄ = q Y₄`** as a model product. -/
-theorem Y4_left (i : Fin 3) : mulNF (q - qi) (ms (q - qi) i e0) (Y4 qi) = q • Y4 qi := by
-  rw [mulNF_ms_e0]
+theorem Y4_left (i : Fin 3) : wordMulNF (q - qi) (ms (q - qi) i e0) (Y4 qi) = q • Y4 qi := by
+  rw [wordMulNF_ms_e0]
   fin_cases i
   · exact Y4_ml0 q qi hqi
   · exact Y4_ml1 q qi hqi
   · exact Y4_ml2 q qi hqi
 
 /-- **`Y₄² = [2][3][4] Y₄`** over the ground ring. -/
-theorem Y4_sq : mulNF (q - qi) (Y4 qi) (Y4 qi) =
+theorem Y4_sq : wordMulNF (q - qi) (Y4 qi) (Y4 qi) =
     ((q + qi) * (q ^ 2 + 1 + qi ^ 2) * (q ^ 3 + q + qi + qi ^ 3)) • Y4 qi := by
-  rw [mulNF_eigen (q - qi) q _ _ (Y4_right q qi hqi)]
+  rw [wordMulNF_eigen (q - qi) q _ _ (Y4_right q qi hqi)]
   congr 1
   simp [Y4, len, Fin.sum_univ_succ]
   linear_combination (2*q ^ 4 + 4*q ^ 3*qi + 4*q ^ 2*qi ^ 2 + q ^ 2 + 4*q*qi ^ 3 + 2*q*qi + 2*qi ^ 4 + qi ^ 2) * hqi

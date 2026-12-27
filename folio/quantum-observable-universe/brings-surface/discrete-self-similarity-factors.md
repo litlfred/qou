@@ -1,4 +1,4 @@
-*Let $K$ be an ordered commutative ring, let the multiplicative monoid of $K$ act on sets $E$ and $F$, let $E$ carry an addition, and let $u\colon K\times E \to F$, $T \in K$ and $x_0 \in E$. Call $\lambda > 0$ in $K$ a factor of $u$ if*
+*Let $K$ be an ordered commutative ring in which the product of two positive elements is positive, let the multiplicative monoid of $K$ act on sets $E$ and $F$, let $E$ carry an addition, and let $u\colon K\times E \to F$, $T \in K$ and $x_0 \in E$. Call $\lambda > 0$ in $K$ a factor of $u$ if*
 $$
   \lambda\,u\bigl(T - \lambda^2(T-t),\ x_0 + \lambda y\bigr) = u(t,\ x_0 + y) \qquad\text{for all } t < T \text{ and } y \in E .
 $$

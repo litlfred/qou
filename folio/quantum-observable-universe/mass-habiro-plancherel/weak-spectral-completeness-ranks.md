@@ -95,19 +95,7 @@ multiplicities $(4, 2, 1, 3, 3, 1, 2, 4)$. It is a partial trace over
 the $20$ pure seminormal vectors; the full trace of
 $\sigma_1^4\sigma_3^6\sigma_5^8$ on $\bigoplus_{\lambda \vdash 6} V_\lambda$
 weights the same eigenvalues by the joint ranks $(11, 9, \ldots, 9, 11)$
-instead. The pure trace is
-
-$$
-  \mathrm{tr}_{\rm pure}\bigl(\sigma_1^4 \sigma_3^6 \sigma_5^8\bigr)
-  \;=\;
-  4\bigl(q^{18} + q^{-18}\bigr) +
-  2\bigl(q^{10} + q^{-10}\bigr) +
-  \bigl(q^{6} + q^{-6}\bigr) +
-  3\bigl(q^{2} + q^{-2}\bigr)
-  \;\in\; R.
-$$
-
-This expression is **bar-self-dual** under
+instead. The pure trace displayed above is **bar-self-dual** under
 $\iota \colon q \mapsto q^{-1}$.
 The duality is automatic from the disjoint-strand-pair
 construction: the two eigenvalues $q^{2k}, q^{-2k}$ of each
@@ -118,8 +106,8 @@ the duality.
 The Plancherel-weighted form
 $\mathcal{N}_{\rm sym}^{\rm Plancherel} = q^4 (1 + q^2 + q^4)/3$
 is **not** bar-self-dual and differs from $\mathrm{tr}_{\rm pure}$
-by a factor of $\sim 22$ at $q_0$. It is retained only as a
-legacy/degenerate reference; the cell-content trace is operative.
+by a factor of $\sim 22$ at $q_0$. It serves only as a
+reference; the cell-content trace is the operative quantity.
 
 **Open downstream question — the weak-scale crossing count**
 

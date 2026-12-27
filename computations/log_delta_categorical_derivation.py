@@ -16,7 +16,7 @@ The unified mass formula (prop:unified-curvature-rank-mass-formula):
 where:
   - α_k is the structural prefactor (α_0=α_1=α_3=1, α_2=z_mark²,
     α_{k≥4} = m_e · 8·G_Catalan, per
-    prop:plancherel-term-7-formulation)
+    `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E))
   - ~w_λ = dim_q² V_λ / [n]_q! is the q-deformed Wedderburn weight
   - The block-restricted Frobenius integral ∫_{A_λ} ρ(β_K) · 1
     factorizes as χ^λ(β_K) · dim_q V_λ (Schur-Weyl pairing)
@@ -35,7 +35,7 @@ This script:
      categorical closure (PR #787's diagnostic was correct).
 
 Ref: prop:unified-curvature-rank-mass-formula
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: docs/audits/2026-05-19-deprecated-but-valid-scripts-catalog.md
      (item 1: unified mass formula revival)
 """
@@ -94,7 +94,7 @@ def depth(lam: list[int]) -> int:
 
 def alpha_k(k: int) -> mp.mpf:
     """Structural prefactor α_k per prop:unified-curvature-rank-mass-formula
-    + prop:plancherel-term-7-formulation."""
+    + `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)."""
     z_mark = Q0**3 / (Q0**2 + 1)
     G = mp.catalan
     if k == 0: return mp.mpf(1)

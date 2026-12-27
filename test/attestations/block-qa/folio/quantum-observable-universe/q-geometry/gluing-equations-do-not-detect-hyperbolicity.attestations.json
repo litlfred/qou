@@ -110,6 +110,24 @@
         },
         "reviewed_tree": "1e9af53c46ee204a1f47a8138c831e4ad76e940f",
         "evidence": "Only the introduction changed (a citation became a link). Statement compared again with flat_solution_not_hyperbolic: the four face pairings are partner/perm of flatGluing (123->213, 023->013, 013->012, 012->320), shapes -1 and 2, edge equations, flat, volume 0, and the glued space is not hyperbolic of finite volume."
+      },
+      {
+        "field_hash": {
+          "md": "d7a85b138e77",
+          "ts": "ee1dceacd61d",
+          "lean": "7341cd66cdcb",
+          "lean_statement": "2acc275ec44f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.flat_solution_not_hyperbolic (read from folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GluingEquationsDoNotDetectHyperbolicity.lean). Lean: the trefoil gluing has shapes -1 and 2, satisfies the edge equations, is flat with volume 0, and the glued space is not hyperbolic of finite volume. The edit states 'the equations are not a test of hyperbolicity' directly instead of 'it is tempting to treat ...', and writes 'exact solutions of the edge equations' for 'genuine solutions'; the claims are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "trap-negation-contrast": [

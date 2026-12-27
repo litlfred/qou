@@ -35,6 +35,5 @@
   ],
   "leanRef": "qou:QOU.Hadron",
   "text": "hadron.md",
-  "leanSource": "hadron.lean",
   "provenance": "authored"
 }

@@ -97,14 +97,15 @@ unity. This identifies the second row's content with a standard
 resurgence construction; it does not touch the third row, which
 remains the genuine geometric input.
 
-The resummation step of the second row is proved for two families. For
+The resummation step of the second row is proved for all torus knots. For
 a Habiro element $\Phi_K$ with formal series
 $F_K(x) = \Phi_K(e^{-1/x})$, the Costin--Garoufalidis conjecture asks
 that the Borel transform be resurgent and that the median resummation
 $S^{\mathrm{med}}_K$ have radial limits recovering $\Phi_K$ at roots of
-unity \cite[§1, Conj. 1.1]{crew2023}; it is proved for the torus knots
-$T(2,2u+1)$ and $T(3,2^k)$, which include the trefoil
-\cite[Cor. 1.5, via Thm. 1.4 and eq. (1.22)]{crew2023}. Torus knots have
+unity \cite[§1, Conj. 1.1]{crew2023}. It was proved for the torus knots
+$T(2,2u+1)$ and $T(3,2^k)$, which include the trefoil, in
+\cite[Cor. 1.5, via Thm. 1.4 and eq. (1.22)]{crew2023}, and it holds
+[for every torus knot](#thm:torus-knot-kashaev-resurgence). Torus knots have
 zero hyperbolic volume, so these cases bear on the second row only and
 say nothing about the $\mathrm{Vol}$-identity of the third row; $4_1$
 is outside the proved class.
@@ -182,15 +183,12 @@ conjecture. The QOU relevance is concentrated at $4_1$ because it is
 the first hyperbolic closure, so any appearance of a hyperbolic volume
 in the paper's formulas is backed, at $4_1$, by a proved equality
 rather than a conjectural limit. The aether deformation parameter $q_0$ is pinned
-by the proton anchor ($\mathrm{Cal}_q$); the earlier muon anchor
-$\mathfrak{m}_\mu = \mathfrak{m}_e \cdot \mathrm{Vol}(4_1)/\hbar_q^2$
-is superseded and is not used here.
+by the proton anchor ($\mathrm{Cal}_q$).
 
 **What $\mathrm{st}$ discards: the $\omega$-grade of the remainder**
 
-The sections above are thorough about what $\mathrm{st}$ *is* and say
-nothing about what it *throws away*. For $4_1$ the discarded quantity can
-be named exactly, and it is not a benign tail.
+For $4_1$ the quantity that $\mathrm{st}$ discards can be named exactly,
+and it is not a benign tail.
 
 Following the surreal-equality bookkeeping of the
 [blow-up calculus](#def:surreal-blowup-calculus), write the pre-standard-part

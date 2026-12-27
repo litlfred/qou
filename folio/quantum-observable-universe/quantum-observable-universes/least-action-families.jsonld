@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Which minimisations in the paper the least-action principle covers",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-positive-word-degree",
     "papers/quantum-observable-universe/blocks/conj-least-action-principle",
     "papers/quantum-observable-universe/blocks/def-dequantised-action",
     "papers/quantum-observable-universe/blocks/prop-max-plus-composition",
