@@ -11,7 +11,7 @@ Mathematically, the sum over histories arises from inserting $M \to \infty$ time
 On an $n$-strand tensor power $V^{\otimes n}$ of the rank-$2$ fundamental module $V$, the :refterm[braid group]{#braid-group} representation factors through the Iwahori--Hecke quotient $H_n(R, q)$ and exhibits a three-tier algebraic structure rather than a single all-braid $1 \times 1$ eigenbasis:
 
 1. **Local-crossing folded-history sum.** Expanding a braid word $W$ of crossing length $L$ in the local permutation basis $\{T_u\}_{u \in S_n}$ via the balanced skein relation $\sigma_i^2 = h_A \sigma_i + 1$ ($h_A = q - q^{-1}$) generates a discrete sum over up to $2^{\lfloor L/2 \rfloor}$ positively and negatively folded Coxeter walks weighted by $(\pm h_A)^m$ according to fold count $m$ \cite{ram2006}.
-2. **Schur--Weyl and Ocneanu two-row block collapse.** Under $U_q(\mathfrak{sl}_2) \times H_n(R, q)$ Schur--Weyl duality at generic $q$, $V^{\otimes n}$ decomposes into $\lfloor n/2 \rfloor + 1$ irreducible bimodule summands indexed by **two-row Young partitions** $\lambda = (n-k, k) \vdash n$ ($0 \le k \le \lfloor n/2 \rfloor$),
+2. **Schur--Weyl and Ocneanu two-row block collapse.** Under $U_q(\mathfrak{sl}_2) \times H_n(R, q)$ [Schur--Weyl duality](#prop:quantum-schur-weyl-duality) at generic $q$, $V^{\otimes n}$ decomposes into $\lfloor n/2 \rfloor + 1$ irreducible bimodule summands indexed by **two-row Young partitions** $\lambda = (n-k, k) \vdash n$ ($0 \le k \le \lfloor n/2 \rfloor$),
    $$
      V^{\otimes n} \cong \bigoplus_{k=0}^{\lfloor n/2 \rfloor} V_{(n-k,k)} \otimes S_{(n-k,k)},
      \qquad

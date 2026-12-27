@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-obstruction",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-obstruction"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d006033f4e3a",
+          "ts": "57955b45ad69",
+          "lean": "69612f53a1a5",
+          "lean_statement": "35444e05b6b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "238bf42c298bd9202eb104dd76550e53f0922b0c",
+        "evidence": "QOU.Core.LaplaceProductObstruction.generator_eq_zero",
+        "notes": "Domain, monic relation of X, nondegenerate trace; conclusion X=0. Same argument as Lean."
+      }
+    ]
+  }
+}
