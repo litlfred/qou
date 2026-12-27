@@ -1,0 +1,31 @@
+# PL ambient isotopy gives Δ-equivalence: plan and step 1
+
+**Date:** 2026-12-27 · Bean `qou-bxeb` (GitHub #8902, owner decision 2026-11-21: build knot theory down to PL topology with no cited topological theorem) · Lean infrastructure; no paper content, no numbers.
+
+## What is open
+
+`AmbientIsotopic.deltaEquiv_of_moiseBing` (`QOU/Transcendental/BraidKnotOctonion/PLMoiseGap.lean`) takes two hypotheses: `MoiseBing E` (cited, Moise 1952 / Bing 1954) and `hPL`, the converse of `DeltaEquiv.plAmbientIsotopic`:
+
+    ∀ L L', PLAmbientIsotopic L L' → DeltaEquiv L L'.
+
+This plan is for `hPL`. It is the classical reduction in Burde–Zieschang, *Knots*, §1.A, and Rolfsen, *Knots and Links*, ch. 1.
+
+## What the repository already has
+
+- `PolygonalLink.deltaEquiv_of_preconnected` (`PLPerturb/DeltaEquivOfPreconnected.lean`): vertex lists of a fixed shape that vary continuously over a preconnected space, and realise a link at every point, give Δ-equivalent links.
+- `AmbientIsotopy.deltaEquiv_of_inscribed` (`PLC1Bridge.lean`): the assembly from the start link to the end link through inscribed polygons, using `deltaEquiv_of_reaches_all` for subdivision at the two ends.
+- `IsPL` (`BraidKnotOctonion/PLMaps.lean`): affine on finitely many polyhedra covering the space, closed under composition, products, sums, `max`, `min`.
+
+## Steps
+
+1. **The edge track is PL.** For an edge `[a, b]` of the link and a PL track `f`, the map `(t, s) ↦ f (t, a + s • (b - a))` is PL on the plane. **Done:** `BraidKnotOctonion/PLEdgeTrack.lean` (`IsPL.edgeTrack`, `IsPL.edgeSlice`), over any ordered field, `lean`-direct exit 0, sorry-free.
+2. **Critical times.** A PL map of the plane is affine on finitely many convex polygons. Their edges lie on finitely many lines. The critical times are `0`, `1`, the `t`-coordinates of the pairwise intersections of these lines, and the vertical lines among them. Between two consecutive critical times every other line is the graph of an affine function `s = α(t)`, and these graphs do not cross. Needs a finite-arrangement lemma in Lean. This is the heaviest step.
+3. **Open strips.** On an open interval between consecutive critical times, the vertex list `V t` (the images of the points `α(t)` on every edge, in order) realises `H_t(L)` exactly, because the curve is affine between them. It is simple and its components are disjoint because `H_t` is a homeomorphism. `deltaEquiv_of_preconnected` on the open interval gives Δ-equivalence across the strip.
+4. **Gluing at a critical time.** At a critical time several `α` meet and vertices merge. Drop all but one vertex of each merged cluster. Near the critical time, the polygon through the shortened list is close to the limit polygon, so it is Δ-equivalent to it (`eventually_deltaEquiv_realizes`). The dropped vertices lie in small triangles disjoint from the rest of the link, so removing them is a Δ-move each. A lemma "removing a vertex whose triangle is small and disjoint from the rest is a Δ-move" is needed if it is not already on main.
+5. **Assembly.** Chain the finitely many strips and critical times from `t = 0` (`H_0 = id`) to `t = 1`, and finish with `deltaEquiv_of_reaches_all` as in `deltaEquiv_of_inscribed`.
+
+Estimate: step 2 one session, step 3 one session, step 4 one or two sessions, step 5 short.
+
+## Why not reuse the C¹ bridge
+
+`PLC1Bridge` proves the C¹ case through inscribed polygons with a fixed sample set. A PL track bends along lines that move with time, so no fixed sample set follows the curve, and closeness alone does not keep an inscribed polygon simple near a bend. Steps 2–4 track the moving bends exactly instead.
