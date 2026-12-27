@@ -29,6 +29,8 @@ export default remark({
     "prop:a2-from-three-strands",
     "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",
+    "prop:fano-symmetries-lift-to-octonions",
+    "prop:octahedral-quartic-pencil",
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
