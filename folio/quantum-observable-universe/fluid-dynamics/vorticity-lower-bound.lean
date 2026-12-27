@@ -28,7 +28,7 @@ namespace QOU.FluidDynamics
     time-integral divergence, and `tStar` the collision time.  The
     inequalities are the bar-odd collapse signature of the
     anti-parallel filament collision. -/
-class VorticityLowerBoundContext (bkmIntegralDiverges : Prop) where
+class VorticityBlowupContext (bkmIntegralDiverges : Prop) where
   /-- Collision (blow-up) time `T*`. -/
   tStar : ℝ
   /-- Universal lower constant `c₁ > 0` (independent of `q`). -/
@@ -77,14 +77,14 @@ class VorticityLowerBoundContext (bkmIntegralDiverges : Prop) where
     blow-up signature of `conj:ns-counterexample`.
 
     *Derived* from the three directional hypotheses of
-    `VorticityLowerBoundContext` (it composes them; it does not
+    `VorticityBlowupContext` (it composes them; it does not
     assume its own conclusion).
 
     Ref: [leitner2026] §Fluid dynamics / Vorticity lower bound,
          conj:vorticity-lower-bound -/
 def vorticity_lower_bound_conditional
     {bkmIntegralDiverges : Prop}
-    [ctx : VorticityLowerBoundContext bkmIntegralDiverges] :
+    [ctx : VorticityBlowupContext bkmIntegralDiverges] :
     (∀ t : ℝ, t < ctx.tStar →
         ctx.c₁ * Real.sqrt (ctx.tStar - t) ≤ ctx.dist t ∧
           ctx.dist t ≤ ctx.c₂ * Real.sqrt (ctx.tStar - t)) ∧

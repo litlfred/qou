@@ -46,19 +46,19 @@ structure ConfinedParticleTy where
     finer level), folding (to a coarser level), or dressing
     (attach an electron shell). -/
 -- Ref: [leitner2026] braids-and-knots/confinement-category
-inductive ConfMorphism : ConfinedParticleTy → ConfinedParticleTy → Type where
+inductive ConfTyMorphism : ConfinedParticleTy → ConfinedParticleTy → Type where
   /-- Unfold `P` to a finer representation `P'` (strand count grows). -/
-  | unfold : ∀ (P P' : ConfinedParticleTy), ConfMorphism P P'
+  | unfold : ∀ (P P' : ConfinedParticleTy), ConfTyMorphism P P'
   /-- Fold `P` to a coarser representation `P'` (strand count shrinks). -/
-  | fold   : ∀ (P P' : ConfinedParticleTy), ConfMorphism P P'
+  | fold   : ∀ (P P' : ConfinedParticleTy), ConfTyMorphism P P'
   /-- Dress `P_bare` with an electron shell (strand count grows by Z). -/
   | dress  : ∀ (P_bare P_dressed : ConfinedParticleTy)
-               (shellName : String), ConfMorphism P_bare P_dressed
+               (shellName : String), ConfTyMorphism P_bare P_dressed
 
 /-- Identity morphism on any object — concrete pick. -/
 -- Ref: [leitner2026] braids-and-knots/confinement-category
-def ConfId : ∀ (P : ConfinedParticleTy), ConfMorphism P P :=
-  fun P => ConfMorphism.unfold P P
+def ConfId : ∀ (P : ConfinedParticleTy), ConfTyMorphism P P :=
+  fun P => ConfTyMorphism.unfold P P
 
 /-- Composition of confinement morphisms — concrete pick: preserve
     the morphism *kind* of the outer-applied morphism `g`, with new
@@ -69,14 +69,14 @@ def ConfId : ∀ (P : ConfinedParticleTy), ConfMorphism P P :=
     failed the identity law for `dress`/`fold` morphisms. -/
 -- Ref: [leitner2026] braids-and-knots/confinement-category
 def ConfComp {P Q R : ConfinedParticleTy}
-    (g : ConfMorphism Q R) (_f : ConfMorphism P Q) : ConfMorphism P R :=
+    (g : ConfTyMorphism Q R) (_f : ConfTyMorphism P Q) : ConfTyMorphism P R :=
   match g with
-  | ConfMorphism.unfold _ _    => ConfMorphism.unfold P R
-  | ConfMorphism.fold _ _      => ConfMorphism.fold P R
-  | ConfMorphism.dress _ _ s   => ConfMorphism.dress P R s
+  | ConfTyMorphism.unfold _ _    => ConfTyMorphism.unfold P R
+  | ConfTyMorphism.fold _ _      => ConfTyMorphism.fold P R
+  | ConfTyMorphism.dress _ _ s   => ConfTyMorphism.dress P R s
 
 /-- The right-identity law `ConfComp f (ConfId P) = f` for every `f`. -/
-theorem ConfComp_right_id (P Q : ConfinedParticleTy) (f : ConfMorphism P Q) :
+theorem ConfComp_right_id (P Q : ConfinedParticleTy) (f : ConfTyMorphism P Q) :
     ConfComp f (ConfId P) = f := by
   cases f <;> rfl
 
@@ -87,7 +87,7 @@ theorem ConfComp_right_id (P Q : ConfinedParticleTy) (f : ConfMorphism P Q) :
 -- Ref: [leitner2026] braids-and-knots/confinement-category
 theorem ConfinementCategory
     (P Q R S : ConfinedParticleTy)
-    (f : ConfMorphism P Q) (g : ConfMorphism Q R) (h : ConfMorphism R S) :
+    (f : ConfTyMorphism P Q) (g : ConfTyMorphism Q R) (h : ConfTyMorphism R S) :
     ConfComp h (ConfComp g f) = ConfComp (ConfComp h g) f := by
   cases h <;> cases g <;> rfl
 

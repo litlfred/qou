@@ -28,7 +28,7 @@ namespace QOU.Torsion
     The boundary carries four key properties that constrain the
     geometry and topology of the descent tower. -/
 -- Ref: [leitner2026] §3
-structure BraneBoundaryStructure (R : Type*) [CommRing R] where
+structure BraneBoundaryModuleData (R : Type*) [CommRing R] where
   /-- The module at level n. -/
   M_n : Type*
   /-- The module at level n-1. -/
@@ -59,15 +59,15 @@ structure BraneBoundaryStructure (R : Type*) [CommRing R] where
   tau_idem : tau ∘ₗ tau = tau
   tau_preserves_boundary : ∀ x ∈ boundary, tau x ∈ boundary
 
-attribute [instance] BraneBoundaryStructure.instN
-attribute [instance] BraneBoundaryStructure.instModN
-attribute [instance] BraneBoundaryStructure.instPrev
-attribute [instance] BraneBoundaryStructure.instModPrev
+attribute [instance] BraneBoundaryModuleData.instN
+attribute [instance] BraneBoundaryModuleData.instModN
+attribute [instance] BraneBoundaryModuleData.instPrev
+attribute [instance] BraneBoundaryModuleData.instModPrev
 
 /-- The boundary is non-trivial when the restriction is not injective. -/
 -- Ref: [leitner2026] §3
 theorem boundary_nontrivial {R : Type*} [CommRing R]
-    (bbs : BraneBoundaryStructure R)
+    (bbs : BraneBoundaryModuleData R)
     (h : ¬ Function.Injective bbs.restriction) :
     bbs.boundary ≠ ⊥ := by
   -- `boundary` is a data field (defaulted to `ker restriction` but not
@@ -80,7 +80,7 @@ theorem boundary_nontrivial {R : Type*} [CommRing R]
 /-- The involution restricted to the boundary is still idempotent. -/
 -- Ref: [leitner2026] §3
 theorem tau_boundary_idem {R : Type*} [CommRing R]
-    (bbs : BraneBoundaryStructure R)
+    (bbs : BraneBoundaryModuleData R)
     (x : bbs.M_n) (hx : x ∈ bbs.boundary) :
     bbs.tau (bbs.tau x) = bbs.tau x := by
   have h := bbs.tau_idem

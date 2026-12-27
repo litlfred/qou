@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Observations.local_substrate_q
 
 
 /-!
@@ -28,32 +29,7 @@ LaTeX label: `prop:local-aether-q`
 
 namespace QOU.Experimental
 
-/-- **Local substrate parameter determination**.
 
-    The substrate parameter q is determined by requiring that the
-    lepton mass ratio prediction matches the CODATA value.
-
-    q is the unique real root > 1 of:
-    `(1 - q⁻¹)² = Vol(4₁) / (m_μ/m_e)` -/
--- Ref: CODATA 2018, [leitner2026] §11
-structure LocalAetherQ where
-  /-- Hyperbolic volume of the figure-eight knot.
-      `Vol(4₁) = 2 Cl₂(π/3) = 6 Λ(π/3)` — two regular ideal
-      tetrahedra, each of volume `Cl₂(π/3) = 3 Λ(π/3)`. -/
-  vol_figure_eight : ℝ
-  /-- The CODATA muon-electron mass ratio. -/
-  muon_electron_ratio : ℝ
-  /-- The derived substrate parameter. -/
-  q : ℝ
-  /-- q > 1. -/
-  q_gt_one : 1 < q
-  /-- The defining equation: `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`. -/
-  defining_eq : (1 - q⁻¹) ^ 2 = vol_figure_eight / muon_electron_ratio
-  -- The field `q_approx` (a measured decimal window on `q`) is
-  -- retired (owner card 2026-12-11, "Restate symbolic, retire windows"); the copy is in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. `q` is fixed by `defining_eq`.
-
-@[deprecated LocalAetherQ (since := "2026-11-27")]
-abbrev LocalSubstrateQ := @LocalAetherQ
 
 /-- Uniqueness: the equation `(1 - q⁻¹)² = c` for `c > 0` has a
     unique solution `q > 1`.

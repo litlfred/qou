@@ -46,7 +46,7 @@ def q_inv_param : R_q := LaurentPolynomial.T (-1)
     The substrate parameter q mediates between geometric (gravity)
     and quantum (Schrödinger) descriptions. -/
 -- Ref: [leitner2026] §1
-structure MainCommutativeDiagram where
+structure MainCommutativeDiagramValues where
   /-- The substrate parameter q. -/
   q : R_q
   /-- The inverse indeterminate `q⁻¹`. Over `R_q = ℤ[q, q⁻¹]` the
@@ -80,11 +80,11 @@ structure MainCommutativeDiagram where
 
     Commutativity is **derived** from the three arrow equations, not
     assumed: it was formerly a fourth field `commutativity` of
-    `MainCommutativeDiagram`, which made this statement a restatement
+    `MainCommutativeDiagramValues`, which made this statement a restatement
     of its own hypothesis. The chain is
     `(1 − q⁻¹)·einstein = (1 − q⁻¹)·jet = section = schrodinger`. -/
 -- Ref: [leitner2026] §1
-theorem diagram_commutes (d : MainCommutativeDiagram) :
+theorem diagram_commutes (d : MainCommutativeDiagramValues) :
     (1 - d.qInv) * d.einsteinValue = d.schrodingerValue := by
   rw [← d.euler_lagrange, ← d.q_linearisation, d.parallel_transport]
 

@@ -11,6 +11,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic
+import QOU.Core.SubstrateParameter
 
 
 /-!
@@ -64,68 +65,13 @@ abbrev R_q := LaurentPolynomial ℤ
 noncomputable def q_param : R_q := LaurentPolynomial.T 1
 noncomputable def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- **Substrate parameter** (categorical): the fibre coordinate `q ∈ k×`
-    on the one-parameter family of operators interpolating between
-    the full differential `d` and the vertical differential `π_V ∘ d`.
 
-    When the quantum universe is fibred over a space `M`, the substrate
-    parameter becomes a field `q : M → R_q`.  This is the **formal**
-    modulus field over the (un-ordered, non-field) ground ring `R_q`;
-    the archimedean properties (`q(p) > 0`, `q(p) ≥ 1`, not a root of
-    unity) live on `ArchimedeanAetherField` below, after the
-    substrate→archimedean wall (AGENTS.md §7c).
 
-    LaTeX: `\label{def:aether-parameter}` -/
-structure AetherParameter (M : Type*) where
-  /-- The categorical substrate field `q : M → R_q`.
-      Records the local value of the `End(𝟙) ≅ R_q`-element at each
-      point `p`. -/
-  field : M → R_q
-
-@[deprecated AetherParameter (since := "2026-11-27")]
-abbrev SubstrateParameter := @AetherParameter
-
-/-- **Archimedean substrate field**: the realisation of the substrate
-    parameter as a genuine real field `q : M → ℝ` at and around the
-    substrate value `q₀ ≈ 1.1097`, obtained by specialising the
-    categorical `R_q`-field through `ι : R_q → ℝ, q ↦ q₀`.
-
-    It carries the single archimedean axiom — the **classicality bound**
-    `q(p) ≥ 1` — from which positivity, invertibility, and the
-    non-negativity of the quantum Planck displacement are derived.
-
-    * `q(p) = 1` is the classical limit (`ℏ_q = 0`);
-    * `q(p) > 1` is the quantum regime (the physical substrate sits here,
-      `q₀ ≈ 1.1097`). -/
-structure ArchimedeanAetherField (M : Type*) where
-  /-- The archimedean substrate field `q : M → ℝ`. -/
-  field : M → ℝ
-  /-- Classicality bound: `q(p) ≥ 1` at every point. -/
-  field_ge_one : ∀ p, 1 ≤ field p
-  /-- `q₀(p)` is never a root of unity.
-
-      Added to match the library declaration, which has carried it all along
-      and whose consumers use it (bean `qou-6ome`). It is genuinely
-      independent of the classicality bound — `q = 1` satisfies `1 ≤ q` and
-      *is* a root of unity — so it is a field rather than something the bound
-      derives, unlike positivity.
-
-      Flagged rather than adopted silently: `substrate-parameter.md` states the
-      substrate parameter as `q ∈ End(𝟙)` and says nothing about roots of
-      unity, so this is a library-side assumption the block does not yet
-      justify. Whether the block should state it is an owner call. -/
-  not_root_of_unity : ∀ (p : M) (k : ℕ), k ≥ 1 → field p ^ k ≠ 1
-
-@[deprecated ArchimedeanAetherField (since := "2026-11-27")]
-abbrev ArchimedeanSubstrateField := @ArchimedeanAetherField
 
 namespace ArchimedeanAetherField
 
 variable {M : Type*} (qf : ArchimedeanAetherField M) (p : M)
 
-/-- The substrate field is strictly positive (from `q(p) ≥ 1 > 0`). -/
-theorem field_pos : 0 < qf.field p :=
-  zero_lt_one.trans_le (qf.field_ge_one p)
 
 /-- The interpolation coefficient `q(p)⁻¹` is well-defined: `q(p) ≠ 0`. -/
 theorem field_ne_zero : qf.field p ≠ 0 :=
