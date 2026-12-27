@@ -18,6 +18,7 @@ import BraidKnotOctonion.BorromeanThreeCuspNZHessian
 import BraidKnotOctonion.BorromeanTowerConvergence
 import BraidKnotOctonion.BorromeanTraceConventionSplit
 import BraidKnotOctonion.BraidActionSemisimple
+import BraidKnotOctonion.BraidClosureQuantumTrace
 import BraidKnotOctonion.BraidedClosure
 import BraidKnotOctonion.BraidedQuantumDimension
 import BraidKnotOctonion.BraidedSlide
