@@ -37,7 +37,7 @@ cross-anchor `q0_comparison` at both `q_p` and `q_mu`):
            opposite sign and `112x` too large);
         5. non-covariant modulus-flipped two-term pin `+|tr_conn(p, V^3)|`
            (shifts `q_p` by `+11.17 ppb` and degrades Form C `1 / alpha_EM` to
-           `+75.97 ppb`).
+           `+76.31 ppb`).
 
   (c) Exact 4D Worldline QED 1-Loop Fermion Self-Energy Asymptotic:
       Direct 80-dps quadrature of the intrinsic-clock Schwinger proper-time
@@ -555,7 +555,7 @@ def main() -> int:
             "post_coupled_mmu_resid_ppb": fmt(resid_coupled_ppb),
             "reabsorbed_fraction_exact": fmt(reabsorbed_exact),
             "reabsorbed_fraction_linear_slope_ratio": fmt(reabsorbed_linear_theorem),
-            "shift_alpha_formB_inv_ppb": fmt(shift_ainv_coupled_ppb),
+            "shift_alpha_formC_inv_ppb": fmt(shift_ainv_coupled_ppb),
         },
     )
     wb.add_data(
@@ -579,7 +579,7 @@ def main() -> int:
                 "ct3_induced_mu_p_residual_ppb": fmt(mup_with_ct3_ppb),
                 "ct4_e21_projected_adjacent_crossing_keV": fmt(ct4_qadj_e21_kev),
                 "ct5_modulus_flipped_two_term_q_p_shift_ppb": fmt(shift_qp_ct5_two_term_ppb),
-                "ct5_modulus_flipped_formB_alpha_inv_resid_ppb": fmt(ainv_two_term_resid_ppb),
+                "ct5_modulus_flipped_formC_alpha_inv_resid_ppb": fmt(ainv_two_term_resid_ppb),
             },
         },
     )
@@ -630,7 +630,7 @@ def main() -> int:
         source="87.18% of universal muon dressing re-absorbed into q_p via Borromean constituent",
     )
     wb.add_assertion(
-        name="coupled_repinning_pulls_formB_alpha_inv_neg_69p19_ppb",
+        name="coupled_repinning_pulls_formC_alpha_inv_neg_69p19_ppb",
         computed=fmt(shift_ainv_coupled_ppb),
         expected="-69.18536117",
         tolerance=mp.mpf("1e-5"),
