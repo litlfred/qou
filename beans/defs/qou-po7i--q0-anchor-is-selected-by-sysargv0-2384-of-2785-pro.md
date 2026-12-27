@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-5vkl
 ---
 
@@ -322,3 +322,7 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 4 of 5" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ).
+
+## 2026-12-27 PR #20785 (thread "Drain stability beans, slice 4 of 5")
+Ratchet on main 801f7d798f: 125 NEW undeclared. Two causes. (1) The stamp regex missed `q0_stamped(`, so 46 NEW (and 45 baseline) self-stamped producers were reported; regex fixed. (2) 64 NEW producers declared physical_proton: each witness names its producer and carries the proton q0 and no muon value (stamping only; no value moves). After: NEW 14, undeclared 1383, baseline 1598 not grown.
+Left, each needs reading (no guessing): cell_expansion/{fm_three_body,ope_pair,pauli_ladder}_cells_a4, probes/beta_bond_class_split/dump_cell_counts, bond_scaling_crossover/bond_scaling_probe, f18_higgs_doublet_count (exact integers: stamp independent), he4_pairing_double_count/he4_dropped_row_probe, helium_hylleraas/certify, qvalue_cupcap_a3, qvalue_cupcap_a6, retired_rho_relabel_2026_12_25/current_rho_rows, rho_mass_2026_12_26/{t1_t2_t3,t4_rerun}, v23_size_gap/s5_spin_split_rescore.
