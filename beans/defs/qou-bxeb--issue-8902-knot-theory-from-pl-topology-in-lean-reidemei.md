@@ -80,3 +80,6 @@ BraidKnotOctonion/PLRefine.lean: refinement words keep simplicity and carrier; r
 
 ## 2026-12-27 21:05Z steps 3c-3d(ii)
 PLRefine.lean, PLSubsegmentImage.lean, PLRefineStraight.lean, all sorry-free (PR #20817, up to 7615f28ca1). Next 3d(iii): sorted cut list on a strip, then the strip assembly; see plan doc.
+
+## 2026-12-27 23:05Z step 3d(iii)
+BraidKnotOctonion/PLSortedCuts.lean sorry-free (PR #20817, 1f55be6e07). Next 3e: word from cut lists (validity: openSegment from strict order; straightness from 3a+3d(i)) and the strip assembly.
