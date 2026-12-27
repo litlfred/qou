@@ -300,8 +300,9 @@ def IsPlaneSplitLink (L : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop :=
 /-- **A split link**: a link Δ-equivalent to one split by a horizontal plane. In the classical
 language, a 2-sphere in the complement separates the components into two nonempty groups: a
 PL 2-sphere in `ℝ³` bounds a ball (Alexander), and an isotopy shrinks that ball into a
-half-space. That equivalence is cited, not proved here; this definition is the one the theorems
-below are about. -/
+half-space. The direction from the sphere to the plane is proved in `Schoenflies/SplitSphere.lean`
+(`Triangles.TriSphere.isSplitLink`); the other direction is cited, not proved. This definition is the one
+the theorems below are about. -/
 def IsSplitLink (L : PolygonalLink ℝ (Fin 3 → ℝ)) : Prop :=
   ∃ L', DeltaEquiv L L' ∧ IsPlaneSplitLink L'
 
