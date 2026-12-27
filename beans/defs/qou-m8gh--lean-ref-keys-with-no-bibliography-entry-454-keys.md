@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:27:01Z
+updated_at: 2026-12-27T20:14:10Z
 parent: qou-1qhv
 ---
 
@@ -95,3 +95,6 @@ Claimed by thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKF
 
 ## 2026-12-27 g..c progress
 PR #20804 commits 50079bc58a (24 retargets), 9ce4a907c6 (21 arXiv-checked entries), c9c4c665e4 (6 more). Dangling 255 -> 202. Flagged: cirigliano-et-al2023 (PRL 131 061801 is a CMS paper), garoufalidis-le2005 (Lean Invent. Math. 161 vs existing G&T entry), deligne-milne1982 (chapter vs volume entry), feng-rowell-ming2022 (CMP vs existing arXiv entry; not checked). Still open in c..g: mostly pre-arXiv physics and books. Range still claimed.
+
+## 2026-12-27 g..c progress (batches 24-25)
+Batches 24-25 on PR #20804 (a3ba80521c): 10 more entries, dgg1975 retargeted. Dangling 196 -> 185. Not added (page found was the wrong paper or showed no data): guichon1988 (found NPA 497, Lean cites PLB 200), glashow1961, garoufalidis2015 (Res. Math. Sci. 2 paper unidentified). Books and catalogue-only items remain in the c-g range.
