@@ -1,6 +1,6 @@
 **The two sums.** By induction on $n$, $3\sum_{N \le n}(N+1)(N+2) = (n+1)(n+2)(n+3)$ and $4\sum_{N \le n}N(N+1)(N+2) = n(n+1)(n+2)(n+3)$. The first says $3A = (x-1)x(x+1) = x^3 - x$. Dividing the second by the first gives $\langle N \rangle = \tfrac34n$, so $\langle N \rangle + \tfrac32 = \tfrac34(n+2)$.
 
-**The bounds.** From $x^3 - y^3 = x$ we get $x > y$, because $x > 0$, and
+**The bounds.** From $x^3 - y^3 = x$ one gets $x > y$, because $x > 0$, and
 $$
   x - y = \frac{x}{x^2 + xy + y^2} .
 $$

@@ -93,6 +93,20 @@ end Is
 
 variable {tri : T → Fin 3 → E}
 
+variable (𝕜) in
+/-- `P ∪ Q` with boundary `D` arises from `P` with boundary `C` and `Q` with boundary `C'` by joining them along an arc: the
+arcs `m`, `l` and `n` have the same two ends, `C = m ∪ l`, `C' = m ∪ n` and `D = l ∪ n`. -/
+def Joins (P Q C C' D : Set E) : Prop :=
+  ∃ (m l n : Set E) (a c : E), a ≠ c ∧ C = m ∪ l ∧ C' = m ∪ n ∧ D = l ∪ n ∧ IsBallPair 𝕜 1 m {a, c} ∧
+    IsBallPair 𝕜 1 l {a, c} ∧ IsBallPair 𝕜 1 n {a, c} ∧ m ∩ l ⊆ {a, c} ∧ m ∩ n ⊆ {a, c} ∧ P ∩ Q ⊆ m
+
+omit [DecidableEq E] in
+/-- Two discs joined along an arc form a disc. -/
+lemma Joins.isBallPair {P Q C C' D : Set E} (h : Joins 𝕜 P Q C C' D) (hP : IsBallPair 𝕜 2 P C)
+    (hQ : IsBallPair 𝕜 2 Q C') : IsBallPair 𝕜 2 (P ∪ Q) D := by
+  obtain ⟨m, l, n, a, c, -, rfl, rfl, rfl, hm, hl, hn, h1, h2, h3⟩ := h
+  exact hP.glue hQ hm hl hn h1 h2 h3
+
 namespace IsTriangulated
 
 omit [DecidableEq T] in
@@ -208,50 +222,59 @@ lemma mem_of_is {t : T} {a b c : E} (ht : Is tri t a b c) :
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- One triangle is a disc. -/
-lemma disc_one (h : IsTriangulated 𝕜 tri) (t : T) : IsCycle (bd tri {t}) ∧
-      IsBallPair 𝕜 2 (area 𝕜 tri {t}) (edgeUnion 𝕜 (bd tri {t})) := by
-  obtain ⟨a, b, c, ht⟩ : ∃ a b c, Is tri t a b c := ⟨_, _, _, 0, rfl, rfl, rfl⟩
+omit [FiniteDimensional 𝕜 E] in
+/-- The boundary of one triangle. -/
+lemma bd_one (h : IsTriangulated 𝕜 tri) {t : T} {a b c : E} (ht : Is tri t a b c) :
+    bd tri {t} = insert (c, a) (pathEdges [a, b, c]).toFinset := by
   obtain ⟨hab, hbc, hca⟩ := h.ne ht
   have hd : dirs tri {t} = {(a, b), (b, c), (c, a)} := by
     have := dirs_insert (X := ∅) ht
     rw [insert_empty_eq] at this
     rw [this]
     simp [dirs]
-  have hb : bd tri {t} = insert (c, a) (pathEdges [a, b, c]).toFinset := by
-    ext ⟨x, y⟩
-    rw [mem_bd, hd]
-    simp only [pathEdges_cons_cons, pathEdges_singleton, List.toFinset_cons, List.toFinset_nil,
-      Finset.mem_insert, Finset.mem_singleton, Prod.swap_prod_mk, Prod.mk.injEq, insert_empty_eq]
-    constructor
-    · rintro ⟨h1, -⟩; tauto
-    · intro h1
-      refine ⟨by tauto, ?_⟩
-      have h1' : (x = a ∧ y = b) ∨ (x = b ∧ y = c) ∨ (x = c ∧ y = a) := by tauto
-      rcases h1' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-        rintro (⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩) <;>
-        first
-        | exact hab h2 | exact hab h2.symm | exact hbc h2 | exact hbc h2.symm
-        | exact hca h2 | exact hca h2.symm | exact hab h3 | exact hab h3.symm
-        | exact hbc h3 | exact hbc h3.symm | exact hca h3 | exact hca h3.symm
-  refine ⟨IsCycle.of_path (m := [b]) (by simp) (by simp [hab, hbc, Ne.symm hca]) hb, ?_⟩
-  have e1 : area 𝕜 tri {t} = convexHull 𝕜 (range (tri t)) := by simp [area]
-  rw [e1, hb, edgeUnion_insert, edgeUnion_pathEdges]
-  convert h.ball ht using 1
+  ext ⟨x, y⟩
+  rw [mem_bd, hd]
+  simp only [pathEdges_cons_cons, pathEdges_singleton, List.toFinset_cons, List.toFinset_nil,
+    Finset.mem_insert, Finset.mem_singleton, Prod.swap_prod_mk, Prod.mk.injEq, insert_empty_eq]
+  constructor
+  · rintro ⟨h1, -⟩; tauto
+  · intro h1
+    refine ⟨by tauto, ?_⟩
+    have h1' : (x = a ∧ y = b) ∨ (x = b ∧ y = c) ∨ (x = c ∧ y = a) := by tauto
+    rcases h1' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      rintro (⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩) <;>
+      first
+      | exact hab h2 | exact hab h2.symm | exact hbc h2 | exact hbc h2.symm
+      | exact hca h2 | exact hca h2.symm | exact hab h3 | exact hab h3.symm
+      | exact hbc h3 | exact hbc h3.symm | exact hca h3 | exact hca h3.symm
+
+omit [FiniteDimensional 𝕜 E] in
+lemma edgeUnion_one (h : IsTriangulated 𝕜 tri) {t : T} {a b c : E} (ht : Is tri t a b c) :
+    edgeUnion 𝕜 (bd tri {t}) = segment 𝕜 a b ∪ (segment 𝕜 b c ∪ segment 𝕜 c a) := by
+  rw [bd_one h ht, edgeUnion_insert, edgeUnion_pathEdges]
   simp only [polyline_cons_cons, polyline_singleton, union_empty]
   rw [union_comm, union_assoc]
+
+/-- One triangle is a disc. -/
+lemma disc_one (h : IsTriangulated 𝕜 tri) (t : T) : IsCycle (bd tri {t}) ∧
+      IsBallPair 𝕜 2 (area 𝕜 tri {t}) (edgeUnion 𝕜 (bd tri {t})) := by
+  obtain ⟨a, b, c, ht⟩ : ∃ a b c, Is tri t a b c := ⟨_, _, _, 0, rfl, rfl, rfl⟩
+  obtain ⟨hab, hbc, hca⟩ := h.ne ht
+  refine ⟨IsCycle.of_path (m := [b]) (by simp) (by simp [hab, hbc, Ne.symm hca]) (bd_one h ht), ?_⟩
+  have e1 : area 𝕜 tri {t} = convexHull 𝕜 (range (tri t)) := by simp [area]
+  rw [e1, edgeUnion_one h ht]
+  exact h.ball ht
 
 /-- Adding an ear to a disc gives a disc. -/
 lemma disc_ear
     (h : IsTriangulated 𝕜 tri) {X : Finset T} {t : T} {a b c : E}
-    (ih : IsCycle (bd tri X) ∧
-      IsBallPair 𝕜 2 (area 𝕜 tri X) (edgeUnion 𝕜 (bd tri X)))
+    (hcyc : IsCycle (bd tri X))
     (ht : Is tri t a b c) (hba : (b, a) ∈ bd tri X)
     (hc : c ∉ verts tri X)
     (hbd : bd tri (insert t X) = insert (b, c) (insert (c, a) ((bd tri X).erase (b, a)))) :
     IsCycle (bd tri (insert t X)) ∧
-      IsBallPair 𝕜 2 (area 𝕜 tri (insert t X)) (edgeUnion 𝕜 (bd tri (insert t X))) := by
-  obtain ⟨hcyc, hball⟩ := ih
+      Joins 𝕜 (area 𝕜 tri X) (convexHull 𝕜 (range (tri t))) (edgeUnion 𝕜 (bd tri X))
+        (segment 𝕜 a b ∪ (segment 𝕜 b c ∪ segment 𝕜 c a)) (edgeUnion 𝕜 (bd tri (insert t X))) := by
   obtain ⟨hab, hbc, hca⟩ := h.ne ht
   obtain ⟨ma, mb, mc⟩ := mem_of_is ht
   obtain ⟨m, hm, hn, hC⟩ := hcyc a b hba
@@ -284,8 +307,7 @@ lemma disc_ear
     simp only [Finset.mem_insert, List.toFinset_append, Finset.mem_union, List.mem_toFinset,
       List.mem_singleton]
     tauto
-  · rw [hC, edgeUnion_insert, edgeUnion_pathEdges] at hball
-    have harc : IsBallPair 𝕜 1 (polyline 𝕜 l) {a, b} := isBallPair_polyline hn (h.embedded hld)
+  · have harc : IsBallPair 𝕜 1 (polyline 𝕜 l) {a, b} := isBallPair_polyline hn (h.embedded hld)
     have hside : IsBallPair 𝕜 1 (segment 𝕜 b a) {a, b} := by
       rw [segment_symm]; exact isBallPair_segment hab
     have hn2 : (b :: ([c] ++ [a])).Nodup := by simp [hbc, hca, hab.symm]
@@ -297,14 +319,10 @@ lemma disc_ear
       exacts [ht.rot.edge (Finset.mem_singleton_self t), ht.rot.rot.edge (Finset.mem_singleton_self t)]
     have hother : IsBallPair 𝕜 1 (polyline 𝕜 (b :: ([c] ++ [a]))) {a, b} := by
       rw [pair_comm]; exact isBallPair_polyline hn2 (h.embedded htd)
-    have hY : IsBallPair 𝕜 2 (convexHull 𝕜 (range (tri t)))
-        (segment 𝕜 b a ∪ polyline 𝕜 (b :: ([c] ++ [a]))) := by
-      have := h.ball ht
-      rw [segment_symm 𝕜 a b] at this
-      simpa using this
-    have hg := hball.glue hY hside harc hother
-      (by rw [segment_symm]; exact closing_inter_polyline hm hn (h.seg ma mb hld))
-      (by rw [pair_comm]; exact closing_inter_polyline (by simp) hn2 (h.seg mb ma htd))
+    refine ⟨segment 𝕜 b a, polyline 𝕜 l, polyline 𝕜 (b :: ([c] ++ [a])), a, b, hab,
+      by rw [hC, edgeUnion_insert, edgeUnion_pathEdges], by rw [segment_symm 𝕜 a b]; simp, ?_, hside, harc, hother,
+      (by rw [segment_symm]; exact closing_inter_polyline hm hn (h.seg ma mb hld)),
+      (by rw [pair_comm]; exact closing_inter_polyline (by simp) hn2 (h.seg mb ma htd)),
       (by
         rintro z ⟨h1, h2⟩
         obtain ⟨u, hu, hz⟩ := mem_iUnion₂.mp h1
@@ -317,23 +335,21 @@ lemma disc_ear
         · simp
         · simp
         · obtain ⟨k, hk⟩ := h4
-          exact absurd (mem_verts.2 ⟨u, hu, k, hk⟩) hc)
-    rw [area_insert, hbd, herase, edgeUnion_insert, edgeUnion_insert, edgeUnion_pathEdges]
-    convert hg using 1
+          exact absurd (mem_verts.2 ⟨u, hu, k, hk⟩) hc)⟩
+    rw [hbd, herase, edgeUnion_insert, edgeUnion_insert, edgeUnion_pathEdges]
     simp only [List.singleton_append, polyline_cons_cons, polyline_singleton, union_empty]
     rw [← union_assoc, union_comm]
 
 /-- Filling a corner of a disc gives a disc. -/
 lemma disc_fill
     (h : IsTriangulated 𝕜 tri) {X : Finset T} {t : T} {a b c : E}
-    (ih : IsCycle (bd tri X) ∧
-      IsBallPair 𝕜 2 (area 𝕜 tri X) (edgeUnion 𝕜 (bd tri X)))
+    (hcyc : IsCycle (bd tri X))
     (ht : Is tri t a b c) (htX : t ∉ X) (hba : (b, a) ∈ bd tri X)
     (hcb : (c, b) ∈ bd tri X)
     (hbd : bd tri (insert t X) = insert (c, a) (((bd tri X).erase (b, a)).erase (c, b))) :
     IsCycle (bd tri (insert t X)) ∧
-      IsBallPair 𝕜 2 (area 𝕜 tri (insert t X)) (edgeUnion 𝕜 (bd tri (insert t X))) := by
-  obtain ⟨hcyc, hball⟩ := ih
+      Joins 𝕜 (area 𝕜 tri X) (convexHull 𝕜 (range (tri t))) (edgeUnion 𝕜 (bd tri X))
+        (segment 𝕜 a b ∪ (segment 𝕜 b c ∪ segment 𝕜 c a)) (edgeUnion 𝕜 (bd tri (insert t X))) := by
   obtain ⟨hab, hbc, hca⟩ := h.ne ht
   obtain ⟨ma, mb, mc⟩ := mem_of_is ht
   obtain ⟨m, hm, hn, hC⟩ := hcyc a b hba
@@ -415,8 +431,7 @@ lemma disc_fill
   have hside : IsBallPair 𝕜 1 (segment 𝕜 c a) {a, c} := by
     rw [segment_symm]; exact isBallPair_segment hca.symm
   have ep : polyline 𝕜 (c :: ([b] ++ [a])) = segment 𝕜 c b ∪ segment 𝕜 b a := by simp
-  have hball' : IsBallPair 𝕜 2 (area 𝕜 tri X) (polyline 𝕜 (c :: ([b] ++ [a])) ∪ polyline 𝕜 l) := by
-    convert hball using 1
+  have eC : edgeUnion 𝕜 (bd tri X) = polyline 𝕜 (c :: ([b] ++ [a])) ∪ polyline 𝕜 l := by
     rw [hC, edgeUnion_insert, hpath, List.toFinset_append, ep]
     have : edgeUnion 𝕜 ((pathEdges l).toFinset ∪ [(c, b)].toFinset) =
         polyline 𝕜 l ∪ segment 𝕜 c b := by
@@ -427,14 +442,7 @@ lemma disc_fill
     ext z
     simp only [mem_union]
     tauto
-  have hY : IsBallPair 𝕜 2 (convexHull 𝕜 (range (tri t)))
-      (polyline 𝕜 (c :: ([b] ++ [a])) ∪ segment 𝕜 c a) := by
-    convert h.ball ht using 1
-    rw [ep, segment_symm 𝕜 c b, segment_symm 𝕜 b a]
-    ext z
-    simp only [mem_union]
-    tauto
-  have hg := hball'.glue hY hsides harc hside
+  refine ⟨polyline 𝕜 (c :: ([b] ++ [a])), polyline 𝕜 l, segment 𝕜 c a, a, c, hca.symm, eC, ?_, ?_, hsides, harc, hside,
     (by
       rw [ep]
       rintro z ⟨h1 | h1, h2⟩
@@ -442,10 +450,10 @@ lemma disc_fill
         exact Or.inr this
       · rw [segment_symm] at h1
         have := segment_inter_polyline hbl (h.seg ma mb hld') ⟨h1, h2⟩
-        exact Or.inl this)
+        exact Or.inl this),
     (by
       rw [inter_comm, pair_comm]
-      exact closing_inter_polyline (by simp) hn2 (hseg2 mc ma))
+      exact closing_inter_polyline (by simp) hn2 (hseg2 mc ma)),
     (by
       rintro z ⟨h1, h2⟩
       obtain ⟨u, hu, hz⟩ := mem_iUnion₂.mp h1
@@ -477,17 +485,24 @@ lemma disc_fill
         rcases h5 with rfl | rfl | rfl
         · simp
         · simp
-        · exact absurd h4 hcu)
-  rw [area_insert, hbd, herase, edgeUnion_insert, edgeUnion_pathEdges, union_comm (segment 𝕜 c a)]
-  exact hg
+        · exact absurd h4 hcu)⟩
+  · rw [ep, segment_symm 𝕜 c b, segment_symm 𝕜 b a]
+    ext z
+    simp only [mem_union]
+    tauto
+  · rw [hbd, herase, edgeUnion_insert, edgeUnion_pathEdges, union_comm]
 
 /-- **A shellable set of triangles is a disc**, bounded by its boundary edges. -/
 theorem isBallPair_of_shell (h : IsTriangulated 𝕜 tri) {X : Finset T} (hX : Shell tri X) :
     IsCycle (bd tri X) ∧ IsBallPair 𝕜 2 (area 𝕜 tri X) (edgeUnion 𝕜 (bd tri X)) := by
   induction hX with
   | one t => exact disc_one h t
-  | ear X t a b c _ ht _ hba hc hbd ih => exact disc_ear h ih ht hba hc hbd
-  | fill X t a b c _ ht htX hba hcb hbd ih => exact disc_fill h ih ht htX hba hcb hbd
+  | ear X t a b c _ ht _ hba hc hbd ih =>
+    obtain ⟨h1, h2⟩ := disc_ear h ih.1 ht hba hc hbd
+    exact ⟨h1, area_insert (𝕜 := 𝕜) tri t X ▸ h2.isBallPair ih.2 (h.ball ht)⟩
+  | fill X t a b c _ ht htX hba hcb hbd ih =>
+    obtain ⟨h1, h2⟩ := disc_fill h ih.1 ht htX hba hcb hbd
+    exact ⟨h1, area_insert (𝕜 := 𝕜) tri t X ▸ h2.isBallPair ih.2 (h.ball ht)⟩
 
 /-- **A connected triangulated surface with a boundary and Euler characteristic one is a disc**, bounded
 by its boundary edges. (`Shelling.eul` is twice the Euler characteristic.) -/

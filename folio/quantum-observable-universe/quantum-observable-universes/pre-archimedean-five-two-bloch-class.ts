@@ -17,6 +17,12 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-27",
+      body:
+        "Remark changed (issue #20490, bean qou-ff52): the triangulation by four tetrahedra, cited until now, is proved in `prop:five-two-four-ideal-tetrahedra` (`QOU.Archimedean.FiveTwoFourTetrahedra.four_tetrahedra_tile`); its edge equations are the rows of item 3. The former wording called the rows gluing rows of the layered triangulation of the Farey word RL (probe, bean qou-yvyd); the proved gluing has the same shapes and the same two equations, but that the two gluings are the same is not claimed.",
+    },
+    {
+      kind: "status",
       date: "2026-12-15",
       body:
         "Lean: `QOU/MassTheory/FiveTwoShapeBlochClass.lean` (namespace `QOU.Archimedean.FiveTwoShapeBloch`), sorry-free, lean-direct exit 0; axioms `propext`, `Classical.choice`, `Quot.sound`. The archimedean step is in `QOU/Transcendental/MassTheory/FiveTwoShapeRegulator.lean` (`regulator_fiveTwoClass`: D(3[y]) = VOL_5_2) and `FiveTwoShapeRegulator/SixEps.lean` (`VOL_5_2_eq_six_blochD`: VOL_5_2 = 6 D(ε)), one archimedean step each.",

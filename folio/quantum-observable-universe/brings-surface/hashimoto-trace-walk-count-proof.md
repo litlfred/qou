@@ -2,7 +2,7 @@ The operator $B$ takes one step along the graph, and taking its $n$-th power tak
 
 *One step.* By definition, $(Bx)(e) = \sum_{f} [f \text{ may follow } e]\, x(f)$, where $[P]$ is $1$ if $P$ holds and $0$ otherwise. So $B$ moves the value of $x$ from each edge $f$ back to every edge $e$ that $f$ may follow.
 
-*$n$ steps.* We claim that for every $x \in R^E$ and every edge $e$,
+*$n$ steps.* The claim is that for every $x \in R^E$ and every edge $e$,
 $$(B^n x)(e) = \sum_{(e_1, \dots, e_n)} [(e, e_1, \dots, e_n) \text{ is non-backtracking}]\; x(e_n),$$
 the sum running over all $n$-tuples of edges. For $n = 0$ both sides are $x(e)$. For the step from $n$ to $n + 1$, write $B^{n+1} x = B(B^n x)$. By the one-step formula and the claim for $n$, $(B^{n+1}x)(e)$ is the sum over $f$ and over $(e_1, \dots, e_n)$ of $[f \text{ may follow } e]\,[(f, e_1, \dots, e_n) \text{ is non-backtracking}]\, x(e_n)$. A walk $(e, f, e_1, \dots, e_n)$ is non-backtracking exactly when $f$ may follow $e$ and $(f, e_1, \dots, e_n)$ is non-backtracking, and its last edge is $e_n$. Renaming $(f, e_1, \dots, e_n)$ as an $(n+1)$-tuple gives the claim for $n + 1$.
 
