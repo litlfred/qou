@@ -1,10 +1,10 @@
 # FCC on a covering of Bring's surface, with a quadratic extension (2026-12-27)
 
-**Scope:** this note, probe scripts and an inventory. No paper text, Lean, number or scorecard row changes. No measured value is used. q is constant.
+**Scope:** this note, probe scripts, an inventory and one Lean file, `QOU/Nuclear/SixLoopFccCover.lean`. No paper text, number or scorecard row changes. No measured value is used. q is constant.
 
-**Owner's words and choices.** 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it"*. Card taps: *"Work out both"* (13:52), *"Covering with quadratic extension"* (14:00).
+**Owner's words and choices.** 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it"*. Card taps: *"Work out both"* (13:52), *"Covering with quadratic extension"* (14:00), *"Open it, merge when green"* for the Lean file (14:15).
 
-Status words: **Lean** = proved in a file that compiles without `sorry` but is not in the repository yet; **by hand** = short argument here; **computed** = script in `computations/probes/fcc_covering_bring/`; **reading** = a physical name, not derived.
+Status words: **Lean** = proved in `SixLoopFccCover.lean`, without `sorry`; **by hand** = short argument here; **computed** = script in `computations/probes/fcc_covering_bring/`; **reading** = a physical name, not derived.
 
 ## Verdict
 
@@ -20,14 +20,14 @@ Periodic graphs as abelian covers of finite graphs are standard (Sunada, *Topolo
 
 ## 1. The covering
 
-Draw six loops through one point of a surface so that they bound one face. One vertex, six edges and one face give genus 3. Bring's surface has genus 4, so one handle is left over. Send the loops to the six pairs of FCC contact vectors. The boundary of the face runs along each loop once each way, so the vectors cancel, and the map from the first homology to the FCC lattice is well defined. It defines a covering whose sheets are the FCC sites, and the loops lift to the contacts.
+Draw six loops through one point of a surface so that they bound one face. One vertex, six edges and one face give genus 3. Bring's surface has genus 4: the fourth handle sits inside the face, which is then a torus with one hole and not a disc. The Lean file is about the loops alone and not about Bring's surface. The construction uses only the genus, so it works on any surface of genus 3 or more. Send the loops to the six pairs of FCC contact vectors. The boundary of the face runs along each loop once each way, so the vectors cancel, and the map from the first homology to the FCC lattice is well defined. It defines a covering whose sheets are the FCC sites, and the loops lift to the contacts.
 
 | Statement | Status |
 |---|---|
 | One vertex, one face, genus 3 | Lean, `one_vertex`, `one_face`, `euler_genus_three` |
 | Every lifted face closes | Lean, `lifted_face_closes` |
 | Lifted loops are exactly the pairs at squared distance 2 | Lean, `contact_iff`, `dir_injective` |
-| The drawing and the covering exist as surfaces | by hand (standard) |
+| The fourth handle, and the drawing and the covering as surfaces | by hand (standard) |
 | Six explicit loops on the {5,4} tiling, each at most 6 edges | computed, `six_loops.json` |
 
 The system of loops is not unique, and nothing here selects one.

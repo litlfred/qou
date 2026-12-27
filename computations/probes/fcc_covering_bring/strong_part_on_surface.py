@@ -6,7 +6,6 @@ from collections import Counter
 ROOT=sys.argv[1]
 for p in ("computations","computations/substrate","tools/qou-substrate/python"): sys.path.insert(0,f"{ROOT}/{p}")
 import _path_bridge, mpmath as mp
-mp.mp.dps=40
 import tetrahedral_3d_simplicial_binding as T
 from q_parameter import q_at
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION
