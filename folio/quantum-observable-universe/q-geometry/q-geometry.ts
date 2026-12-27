@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "reeb-clifford-weitzenbock",
+        "reeb-clifford-weitzenbock-proof",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
