@@ -74,8 +74,9 @@ theorem signType_iff [IsDomain R] [CharZero R] (f : MvPolynomial (Fin 3) R) :
 the sign-type polynomials in three variables are the symmetric multiples of the Vandermonde.
 (2) In any commutative ring with a derivation `δ` and `δ z = 1`, if `a, b, c` are the roots of
 the colour tube cubic at `z`, then `V(a,b,c)² = -E(z)` and
-`E(z)² · V(δa, δb, δc) = s(z) · V(a, b, c)`. (3) Over `K(z)`, `K` a field of characteristic zero,
-the Galois group of the cubic is the full symmetric group of its three roots. -/
+`E(z)² · V(δa, δb, δc) = s(z) · V(a, b, c)`. (3) Over `K(z)`, `K` a unique factorisation
+domain of characteristic zero, the Galois group of the cubic is the full symmetric group of its
+three roots. -/
 theorem baryon_integrand :
     (∀ (R : Type*) [CommRing R] [IsDomain R] [CharZero R] (f : MvPolynomial (Fin 3) R),
       (∀ σ : Equiv.Perm (Fin 3),
@@ -84,11 +85,11 @@ theorem baryon_integrand :
     (∀ (S : Type*) [CommRing S] (δ : Derivation ℤ S S) (z a b c : S), δ z = 1 →
       IsRoots z a b c →
       V a b c ^ 2 = -E z ∧ E z ^ 2 * V (δ a) (δ b) (δ c) = s z * V a b c) ∧
-    (∀ (K : Type*) [Field K] [CharZero K],
+    (∀ (K : Type*) [CommRing K] [IsDomain K] [UniqueFactorizationMonoid K] [CharZero K],
       Nat.card ((P K).rootSet (P K).SplittingField) = 3 ∧
       Function.Bijective (Polynomial.Gal.galActionHom (P K) (P K).SplittingField)) :=
   ⟨fun _ _ _ _ f => signType_iff f,
     fun _ _ δ _ _ _ _ hz h => ⟨h.vandermonde_sq, h.velocity_vandermonde δ hz⟩,
-    fun _ _ _ => galois_full⟩
+    fun _ _ _ _ _ => galois_full⟩
 
 end QOU.BringsSurface.BaryonIntegrand

@@ -9,21 +9,21 @@ import QOU.BringsSurface.ColourTubeVelocity
 /-!
 # The Galois group of the colour tube cubic
 
-Let `K` be a field of characteristic zero and `z` the variable of `K(z)`. The colour tube cubic
+Let `K` be a unique factorisation domain of characteristic zero (a field, or `ℤ`), and let `K(z)`
+be the field of fractions of `K[z]`. The colour tube cubic
 `P = c³ + (4z+1) c² + (6z²+3z+1) c + (4z³+3z²+2z+1)` over `K(z)`
 
 * has no root in `K(z)` (`no_root`), because the plane cubic contains no line;
 * has a discriminant that is not a square (`disc_not_sq`), because it is squarefree;
 * so its Galois group is the full symmetric group of its three roots (`galois_full`).
 
-For `K = ℂ` this is the monodromy group of the three colour sheets.
 -/
 
 namespace QOU.BringsSurface.ColourTubeGalois
 
 open Polynomial ColourTubeVelocity
 
-variable (K : Type*) [Field K]
+variable (K : Type*) [CommRing K] [IsDomain K]
 
 /-- The colour tube cubic over a commutative ring, at the parameter `z`. -/
 noncomputable def cubic {F : Type*} [CommRing F] (z : F) : F[X] :=
@@ -45,8 +45,9 @@ theorem eval₂_cubic {F A : Type*} [CommRing F] [CommRing A] (f : F →+* A) (z
 variable {K}
 
 /-- The colour tube cubic over `K(z)`. -/
-noncomputable abbrev P (K : Type*) [Field K] : (RatFunc K)[X] := cubic (RatFunc.X : RatFunc K)
+noncomputable abbrev P (K : Type*) [CommRing K] [IsDomain K] : (RatFunc K)[X] := cubic (RatFunc.X : RatFunc K)
 
+omit [IsDomain K] in
 /-- The plane cubic `x³ + (z+1)x² + (z²+z+1)x + (z³+z²+z+1) = 0` contains no line `x = az + b`. -/
 theorem no_line [CharZero K] (a b : K)
     (h : ∀ t : K, (a * t + b) ^ 3 + (t + 1) * (a * t + b) ^ 2 + (t ^ 2 + t + 1) * (a * t + b) +
@@ -56,17 +57,17 @@ theorem no_line [CharZero K] (a b : K)
   have h2 := h (-1)
   have h3 := h 2
   have e0 : b ^ 3 + b ^ 2 + b + 1 = 0 := by linear_combination h0
-  have e2 : 3 * a ^ 2 * b + a ^ 2 + 2 * a * b + a + b + 1 = 0 := by
-    linear_combination (1 / 2 : K) * h1 + (1 / 2 : K) * h2 - h0
-  have e3 : a ^ 3 + a ^ 2 + a + 1 = 0 := by
-    linear_combination (1 / 6 : K) * h3 - (1 / 2 : K) * h1 - (1 / 6 : K) * h2 + (1 / 2 : K) * h0
-  have e1 : 3 * a * b ^ 2 + 2 * a * b + a + b ^ 2 + b + 1 = 0 := by
-    linear_combination (1 / 2 : K) * h1 - (1 / 2 : K) * h2 - e3
-  have : (1 : K) = 0 := by
-    linear_combination (-6*a*b/5 - 2*a/5 + 9*b^2/5 - b/5) * e3 +
-      (2*a^2/5 + 3*a/5 - 12*b^2/5 - 8*b/5 - 2/5) * e2 +
-      (-3*a^2/5 + 12*a*b/5 + 2*a/5 + 4*b/5 - 1/5) * e1 + (8/5 : K) * e0
-  exact one_ne_zero this
+  have e2 : 2 * (3 * a ^ 2 * b + a ^ 2 + 2 * a * b + a + b + 1) = 0 := by
+    linear_combination h1 + h2 - 2 * h0
+  have e3 : 6 * (a ^ 3 + a ^ 2 + a + 1) = 0 := by
+    linear_combination h3 - 3 * h1 - h2 + 3 * h0
+  have e1 : 6 * (3 * a * b ^ 2 + 2 * a * b + a + b ^ 2 + b + 1) = 0 := by
+    linear_combination 3 * h1 - 3 * h2 - e3
+  have : (30 : K) = 0 := by
+    linear_combination (-6 * a * b - 2 * a + 9 * b ^ 2 - b) * e3 +
+      3 * (2 * a ^ 2 + 3 * a - 12 * b ^ 2 - 8 * b - 2) * e2 +
+      (-3 * a ^ 2 + 12 * a * b + 2 * a + 4 * b - 1) * e1 + 48 * e0
+  exact (by norm_num : (30 : K) ≠ 0) this
 
 /-- No polynomial solves the cubic. -/
 theorem no_polynomial_root [CharZero K] (p : K[X])
@@ -101,7 +102,7 @@ theorem no_polynomial_root [CharZero K] (p : K[X])
   simpa using this
 
 /-- The colour tube cubic has no root in `K(z)`. -/
-theorem no_root [CharZero K] (r : RatFunc K) :
+theorem no_root [UniqueFactorizationMonoid K] [CharZero K] (r : RatFunc K) :
     ¬ (cubic (RatFunc.X : RatFunc K)).IsRoot r := by
   intro hr
   have hr' : r ^ 3 + (4 * RatFunc.X + 1) * r ^ 2 + (6 * RatFunc.X ^ 2 + 3 * RatFunc.X + 1) * r +
@@ -119,7 +120,7 @@ theorem no_root [CharZero K] (r : RatFunc K) :
   exact hr'
 
 /-- The colour tube cubic is irreducible over `K(z)`. -/
-theorem cubic_irreducible [CharZero K] : Irreducible (cubic (RatFunc.X : RatFunc K)) := by
+theorem cubic_irreducible [UniqueFactorizationMonoid K] [CharZero K] : Irreducible (cubic (RatFunc.X : RatFunc K)) := by
   have hm := cubic_monic (RatFunc.X : RatFunc K)
   have hn := cubic_natDegree (RatFunc.X : RatFunc K)
   rw [hm.irreducible_iff_natDegree']
@@ -157,16 +158,20 @@ theorem disc_not_sq_polynomial [CharZero K] (t : K[X]) : t ^ 2 ≠ -E (X : K[X])
     linear_combination
       -(-9888 * X ^ 4 - 9288 * X ^ 3 + 2092 * X ^ 2 + 2182 * X + 2342) * h' -
       (1648 * X ^ 5 + 1960 * X ^ 4 + 725 * X ^ 3 + 1310 * X ^ 2 - 215 * X - 1228) * hd'
-  have h80 : (8000 : K) ≠ 0 := by norm_num
-  have hunit : IsUnit t := isUnit_of_mul_isUnit_left (hu ▸ isUnit_C.mpr h80.isUnit)
-  have h0 := natDegree_eq_zero_of_isUnit hunit
+  have h80 : (C 8000 : K[X]) ≠ 0 := C_ne_zero.mpr (by norm_num)
+  have ht : t ≠ 0 := fun h0 => h80 (by rw [← hu, h0, zero_mul])
+  have hw := right_ne_zero_of_mul (hu ▸ h80)
+  have h0 : t.natDegree = 0 := by
+    have := congrArg natDegree hu
+    rw [natDegree_mul ht hw, natDegree_C] at this
+    omega
   have h6 : (E (X : K[X])).natDegree = 6 := by unfold E; compute_degree!
   have := congrArg natDegree h
   rw [natDegree_pow, h0, natDegree_neg, h6] at this
   omega
 
 /-- The discriminant is not a square in `K(z)`. -/
-theorem disc_not_sq [CharZero K] (r : RatFunc K) : r ^ 2 ≠ -E (RatFunc.X : RatFunc K) := by
+theorem disc_not_sq [UniqueFactorizationMonoid K] [CharZero K] (r : RatFunc K) : r ^ 2 ≠ -E (RatFunc.X : RatFunc K) := by
   intro h
   have hE : -E (RatFunc.X : RatFunc K) = algebraMap K[X] (RatFunc K) (-E X) := by
     simp [E, RatFunc.algebraMap_X, map_ofNat]
@@ -214,18 +219,19 @@ theorem exists_roots [CharZero K] :
   rw [hmap] at hprod'
   exact ⟨a, b, c, isRoots_of_cubic_eq hprod'⟩
 
-instance splits_P : Fact ((P K).Splits (algebraMap (RatFunc K) (P K).SplittingField)) :=
+instance splits_P (K : Type*) [CommRing K] [IsDomain K] : Fact ((P K).Splits (algebraMap (RatFunc K) (P K).SplittingField)) :=
   ⟨SplittingField.splits _⟩
 
 /-- **The Galois group of the colour tube cubic over `K(z)` is the full symmetric group** of its
-three roots, for every field `K` of characteristic zero. -/
-theorem galois_full [CharZero K] :
+three roots, for every unique factorisation domain `K` of characteristic zero. -/
+theorem galois_full [UniqueFactorizationMonoid K] [CharZero K] :
     Nat.card ((P K).rootSet
       (P K).SplittingField) = 3 ∧
     Function.Bijective (Gal.galActionHom (P K)
       (P K).SplittingField) := by
-  haveI : CharZero (RatFunc K) := charZero_of_injective_algebraMap
-    (FaithfulSMul.algebraMap_injective K (RatFunc K))
+  haveI : CharZero (RatFunc K) := charZero_of_injective_ringHom
+    (f := (algebraMap K[X] (RatFunc K)).comp C)
+    ((RatFunc.algebraMap_injective K).comp C_injective)
   have hirr : Irreducible (P K) := cubic_irreducible
   have hsep : (P K).Separable := hirr.separable
   have hs := SplittingField.splits (P K)

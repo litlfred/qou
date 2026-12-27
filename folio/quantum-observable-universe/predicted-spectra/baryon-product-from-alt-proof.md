@@ -22,18 +22,18 @@ The two products are symmetric in the roots, so they are polynomials in the coef
 
 **(3) The Galois group.** A subgroup of $\mathrm{S}_3$ whose order is divisible by $2$ and by $3$ is all of $\mathrm{S}_3$. We show that $3$ divides the order because the cubic is irreducible, and that $2$ divides it because the discriminant is not a square.
 
-*The cubic is irreducible.* A cubic that factors has a root, so it is enough to show that $F(z, x)$ has no root $x$ in $K(z)$. As $F$ is monic in $x$ with coefficients in $K[z]$, such a root is a polynomial $x(z)$. If its degree were $d \geq 2$, the term $x^3$ of degree $3d$ could not cancel, since the other terms have degree at most $2d + 1$. So $x = \alpha z + \beta$, and the curve $F = 0$ contains a line. Setting each coefficient of $F(z, \alpha z + \beta)$ equal to zero gives
+*The cubic is irreducible.* A cubic that factors has a root, so it is enough to show that $F(z, x)$ has no root $x$ in $K(z)$. The ring $K[z]$ has unique factorisation, so it is integrally closed. As $F$ is monic in $x$ with coefficients in $K[z]$, such a root is therefore a polynomial $x(z)$. If its degree were $d \geq 2$, the term $x^3$ of degree $3d$ could not cancel, since the other terms have degree at most $2d + 1$. So $x = \alpha z + \beta$, and the curve $F = 0$ contains a line. Setting each coefficient of $F(z, \alpha z + \beta)$ equal to zero gives
 $$
   \alpha^3 + \alpha^2 + \alpha + 1 = 0, \qquad
   3\alpha^2\beta + \alpha^2 + 2\alpha\beta + \alpha + \beta + 1 = 0,
 $$
-and the same two equations with $\alpha$ and $\beta$ exchanged. A combination of the four left sides with coefficients in $\mathbb{Q}[\alpha, \beta]$ equals $1$, so they have no common solution. Hence the cubic is irreducible, and $3$ divides the order of its Galois group.
+and the same two equations with $\alpha$ and $\beta$ exchanged. A combination of the four left sides with coefficients in $\mathbb{Z}[\alpha, \beta]$ equals $5$, so they have no common solution. Hence the cubic is irreducible, and $3$ divides the order of its Galois group.
 
-*The discriminant is not a square.* If $-E = r^2$ with $r \in K(z)$, then $r$ is integral over $K[z]$, hence a polynomial. It divides $E$ and also the derivative $E' = -2 r r'$. But $E$ and $E'$ have no common factor, because $u E + v E' = 8000$ with
+*The discriminant is not a square.* If $-E = r^2$ with $r \in K(z)$, then $r$ is integral over $K[z]$, hence a polynomial. It divides $E$ and also the derivative $E' = -2 r r'$. But $u E + v E' = 8000$ with
 $$
   u = -9888z^4 - 9288z^3 + 2092z^2 + 2182z + 2342, \qquad
   v = 1648z^5 + 1960z^4 + 725z^3 + 1310z^2 - 215z - 1228 .
 $$
-So $r$ is constant, which contradicts the degree $6$ of $E$.
+So $r$ divides a nonzero constant and is itself constant, which contradicts the degree $6$ of $E$.
 
 Finally, a field automorphism sends $V(a,b,c)$ to a square root of the same element $-E$, that is, to $\pm V(a,b,c)$. If all automorphisms fixed $V(a,b,c)$, it would lie in $K(z)$ and $-E$ would be a square there. So some automorphism changes the sign of $V(a,b,c) \neq 0$. Its odd powers change the sign too, so its order is even, and $2$ divides the order of the group. $\square$

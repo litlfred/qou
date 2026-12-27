@@ -23,7 +23,7 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-27", body: "Promoted from conjecture to proposition (bean qou-skf0). The statement now gives the explicit formula E^2 lambda = s V(a,b,c), proved over every commutative ring, and replaces the monodromy computation by the Galois group over K(z), proved for every field of characteristic 0. That the baryon has sign type is stated as the definition of the integrand. Nothing here uses `conj:atom-word-mass-derivation`, which was the reason for the cascade demotion of 2026-11-20. The notes below describe the earlier versions." },
+    { kind: "status", date: "2026-12-27", body: "Promoted from conjecture to proposition (bean qou-skf0). The statement now gives the explicit formula E^2 lambda = s V(a,b,c), proved over every commutative ring, and replaces the monodromy computation by the Galois group over K(z), proved for every unique factorisation domain K of characteristic 0. That the baryon has sign type is stated as the definition of the integrand. Nothing here uses `conj:atom-word-mass-derivation`, which was the reason for the cascade demotion of 2026-11-20. The notes below describe the earlier versions." },
     {
       kind: "caveat",
       date: "2026-11-28",

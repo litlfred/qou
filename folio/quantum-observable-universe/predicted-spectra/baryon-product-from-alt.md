@@ -19,6 +19,6 @@ $$
 $$
 This holds in every commutative ring with a derivation $\delta$ and an element $z$ with $\delta z = 1$ over which the cubic splits as $(\mathbf{c} - a)(\mathbf{c} - b)(\mathbf{c} - c)$.
 
-3. **Galois group.** Let $K$ be a field of characteristic $0$. The Galois group of the colour tube cubic over $K(z)$ is the full symmetric group $\mathrm{S}_3$ of its three roots.
+3. **Galois group.** Let $K$ be a unique factorisation domain of characteristic $0$, for example $\mathbb{Z}$ or a field, and let $K(z)$ be the field of fractions of $K[z]$. The Galois group of the colour tube cubic over $K(z)$ is the full symmetric group $\mathrm{S}_3$ of its three roots.
 
 By item 2 the baryon integrand is a rational function of $z$ times the square root of the discriminant. By item 3 that square root is not itself a rational function: some symmetry of the sheets changes its sign, so the sign type is different from the trivial one. That the baryon is described by the sign type is the definition of $\lambda_{\mathrm{baryon}}$ and not a consequence of these facts.

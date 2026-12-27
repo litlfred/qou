@@ -66,6 +66,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1602670d1126",
+          "ts": "86f4e311b597"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) over a domain of characteristic 0 the polynomials in three variables on which permutations act by sign are V times a symmetric polynomial; (2) for the roots of the colour tube cubic and a derivation with delta z = 1, V(a,b,c)^2 = -E and E^2 V(velocities) = s V(a,b,c), in every commutative ring; (3) the Galois group of the cubic over K(z), K a unique factorisation domain of characteristic 0, is S_3. Lean: baryon_integrand is the conjunction of the same three statements, with the roots given by Vieta's relations and the Galois action on the three roots shown bijective onto all permutations. The narrative proof follows the Lean: divisibility by x_j - x_i, pairwise differences of implicit derivatives, no line on the cubic, the Bezout identity with constant 8000, and an automorphism of even order.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:42:27.000Z",
+        "reviewed_sha": "1b2e082d4fa931931d2138134b3be523ff9b4747",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -725,6 +741,22 @@
         "notes": "The author's own reading, not an independent one.",
         "reviewed_at": "2026-12-27T00:38:54.000Z",
         "reviewed_sha": "ad6e886f8e092d51a5087907661d41d9bb935c01",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1602670d1126",
+          "ts": "86f4e311b597"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) over a domain of characteristic 0 the polynomials in three variables on which permutations act by sign are V times a symmetric polynomial; (2) for the roots of the colour tube cubic and a derivation with delta z = 1, V(a,b,c)^2 = -E and E^2 V(velocities) = s V(a,b,c), in every commutative ring; (3) the Galois group of the cubic over K(z), K a unique factorisation domain of characteristic 0, is S_3. Lean: baryon_integrand is the conjunction of the same three statements, with the roots given by Vieta's relations and the Galois action on the three roots shown bijective onto all permutations. The narrative proof follows the Lean: divisibility by x_j - x_i, pairwise differences of implicit derivatives, no line on the cubic, the Bezout identity with constant 8000, and an automorphism of even order.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:42:27.000Z",
+        "reviewed_sha": "1b2e082d4fa931931d2138134b3be523ff9b4747",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
