@@ -153,7 +153,8 @@ theorem AB_pow_four : (A * B) ^ 4 = 1 := by decide
 theorem presentation_rel : (B * A ^ 3 * B * A ^ 2) ^ 2 = 1 := by decide
 
 /-- The automorphism `A` of order 5 has no invariant homology: its powers sum to zero. -/
-theorem A_geom_sum : ∑ i ∈ Finset.range 5, A ^ i = 0 := by decide
+theorem A_geom_sum (j l : Fin 8) : ∑ m ∈ Finset.range 5, (A ^ m) j l = 0 := by
+  revert j l; decide
 
 /-- The rank of a sublattice of `H₁(Bring, ℤ) ^ k` that is stable under the automorphism `A` of
 order 5 is divisible by 4. -/
@@ -169,11 +170,15 @@ theorem four_dvd_finrank_of_stable {k : ℕ} (L : AddSubgroup (Fin k → Fin 8 �
       intro x
       funext i
       rw [pow_succ', pow_succ', Module.End.mul_apply, ih]
-      rw [hc0, Matrix.mulVec_mulVec]
+      simp only [hc0]
+      simp
   have hc : ∑ i ∈ Finset.range 5, c ^ i = 0 := by
     refine LinearMap.ext fun x => funext fun i => ?_
-    simp only [LinearMap.sum_apply, Finset.sum_apply, hpow, ← Matrix.sum_mulVec, A_geom_sum]
-    simp
+    funext j
+    simp only [LinearMap.sum_apply, Finset.sum_apply, hpow]
+    change ∑ m ∈ Finset.range 5, ∑ l, (A ^ m) j l * x i l = 0
+    rw [Finset.sum_comm]
+    simp only [← Finset.sum_mul, A_geom_sum, zero_mul, Finset.sum_const_zero]
   have hL' : ∀ x ∈ AddSubgroup.toIntSubmodule L, c x ∈ AddSubgroup.toIntSubmodule L := hL
   haveI : Fact (Nat.Prime 5) := ⟨by decide⟩
   refine Module.End.sub_one_dvd_finrank_int_of_geom_sum_eq_zero (p := 5) (c.restrict hL') ?_
