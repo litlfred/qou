@@ -2,7 +2,7 @@
 # qou-ccun
 $schema: bean/1.0.0
 title: "Categorical connections form an affine space over a module over End(1)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,7 +18,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21022.
 
 ## Done when
 - [x] Lean and page.
-- [ ] Second reading (signed 2026-12-27); owner card; merged.
+- [x] Second reading (signed 2026-12-27); owner card; merged.
 
 ## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
 

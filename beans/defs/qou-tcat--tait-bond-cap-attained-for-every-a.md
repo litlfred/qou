@@ -2,7 +2,7 @@
 # qou-tcat
 $schema: bean/1.0.0
 title: "Tait bond cap attained for every number of vertices"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,7 +18,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7).
 
 ## Done when
 - [x] Lean.
-- [ ] Page and proof; second reading (signed 2026-12-27, on one condition); owner card.
+- [x] Page and proof; second reading (signed 2026-12-27, on one condition); owner card.
 
 2026-12-27: widened to six pages (issue #21014): also prop:hecke-crossing-stochastic-tick, prop:stochastic-carrier-obstructions, prop:crossing-changes-on-two-strand-ladder, prop:discrete-self-similarity-factors, prop:bring-length-spectrum-traces. Lean and pages done, standard axioms; head 0356e9a0f98a614d2b101b72eadd490ffbde9757 on claude/project-thread-g0novz. Card and second reading asked.
 
