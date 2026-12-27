@@ -73,3 +73,7 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 ## 2026-12-26T23:45Z — 20261 open; q-difference and Bring cluster drafted
 - PR 20261 (q-Hankel and Todd, 5 results) is open on the owner's tap of 23:19Z; it merges after 20195.
 - Branch claude/nuclear-kg-backfill-qdiff-2026-12-26, stacked on 20261: prop:state-integral-lattice-finite-rank, prop:binding-lift-series-at-infinity-degree, prop:bring-stable-sublattice-ranks. The last one refutes conj:magic-numbers-bring (stable lattices have rank divisible by 4). 3 modules covered, 11 labelled. PR waits for the owner card.
+
+## 2026-12-27T03:10Z — 20362 open; Coulomb and isospin cluster drafted
+- PR 20362 (state-integral lattice, series at infinity, Bring lattice ranks) is open on the owner's tap of 02:27Z. Merge order: 20195, 20261, 20362. The merge manager is outside this project; the PRs are marked ready.
+- Branch claude/nuclear-kg-backfill-coulomb-2026-12-27, stacked on 20362: 4 results in a new section of nuclear-interactions (sec:coulomb-isospin-tensor), from CoulombIsospinChannel, CoulombMirrorCartanLinear, CoulombShellShapeFactor and TensorCouplingCannotUnbindSinglet; 26 modules labelled. PR waits for the owner card.
