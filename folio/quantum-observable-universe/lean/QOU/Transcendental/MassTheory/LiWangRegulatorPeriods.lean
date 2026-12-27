@@ -3,7 +3,7 @@ import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.XiHolonomyPowTrivial
 /-!
 # QOU.MassTheory.LiWangRegulatorPeriods — Li–Wang, Theorem 3.3 (periods of the regulator form on the A-polynomial curve)
 
--- Ref: [arxiv-math-0604057v2] W. Li, Q. Wang, *Volume conjecture, regulator and SL₂(ℂ)-character
+-- Ref: [li-wang2006] W. Li, Q. Wang, *Volume conjecture, regulator and SL₂(ℂ)-character
 -- variety of a knot*, §3.3, Theorem 3.3, pp. 5–6 (with (3.6), Prop. 3.2 and Lemma 3.4).
 
 **Scope.** `K` is a hyperbolic knot, `D_K` the zero locus of its A-polynomial `A(l, m)`, `Y` an
