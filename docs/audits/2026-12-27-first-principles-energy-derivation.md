@@ -766,9 +766,32 @@ So the pull needs no light strand and no preferred direction of loops, only posi
 
 **3. Strings.** In a chain whose energy is the sum of Temperley-Lieb projectors, a flipped place hops with amplitude 1 and two neighbouring ones feel a diagonal term of size q + 1/q (standard for the XXZ chain; sign and regime as for its bound states). **So there the crossing itself fixes pull/hop = q + 1/q, with nothing free.** On a line the threshold is 2, so a pair is bound for every q ≠ 1. On the face-centred lattice the threshold is 7.80, and q + 1/q is 2.01 at q = 1.1. So the same rule does not bind there near q = 1.
 
-**4. A pion vertex that depends on spin** needs the open choice of §5.18 and was not worked out.
+**4. A pion vertex that depends on spin** is worked out in §5.32.
 
-**What this changes.** Crowding is the first pull whose sign follows with no preferred direction. Its size depends on the four choices above. It does not separate the deuteron from two neutrons; the loops of §5.29 could.
+**What this changes.** Crowding is the first pull whose sign follows with no preferred direction. Its size depends on the four choices above. It does not separate the deuteron from two neutrons; the loops of §5.29 or the vertex of §5.32 could.
+
+### 5.32 A pion-type vertex: spin tied to direction
+
+The owner, 14:43 UTC: *"Try all"*. This is the fourth idea of §5.31. The other thread has the second and third.
+
+**What was already in this repository.** `2026-12-04-g5-exchange-sign-tensor.md` shows that a coupling of spin to direction does nothing to two neutrons, for every q, and that it needs two separate crossings between the nucleon pair and a pair of strands standing for the direction. A bond letter, or one crossing, contains none of it. `2026-09-03-tensor-coupling-cannot-unbind-singlet.md` has the classical version in Lean.
+
+**What is new: the threshold on the face-centred lattice** (`pion_vertex.py`). A field of isospin 1 has the range of the active pair, m² = q + 1/q - 2. It couples to a nucleon through τᵃ Σ_d (σ·d) φᵃ(x + d), summed over the twelve contacts d. Exchanging it once between two nucleons at rest gives an energy of strength λ. Nucleons hop with amplitude K and never share a corner. The least λ that binds:
+
+| q | Deuteron | Two neutrons |
+|---|---|---|
+| 1.1 | **8.0 to 8.1 K** | about 310 to 330 K |
+| 1.5 | **8.2 to 8.3 K** | about 90 K |
+
+*Control:* the same program gives 7.80 K for the plain pull between neighbours, the exact value of §5.19. The numbers are extrapolated from four pair sizes, and the ranges are the spread between two fits.
+
+- **Between those two values exactly the deuteron is bound.** The window is a factor of about 40 at q = 1.1, where the exchange difference of §5.28 had a window of under one percent.
+- **The part that depends on direction does the work.** At equal binding (0.2 K), that part alone binds the deuteron at 9.3 K, against 11.0 K for the whole, and never binds two neutrons. The part without direction is the same for both pairs and needs 391 K.
+- **The open choice of §5.18 is not used.** Only spin can be tied to a direction in space, so the favoured pair is the deuteron, whichever of spin and isospin crosses with colour.
+
+**Derived and chosen.** *Derived, given the vertex:* which pair is favoured, and the thresholds. *Chosen:* the vertex itself, that its field has isospin 1 and the range of the active pair, one exchange with nucleons at rest, ordinary (q = 1) spin matrices, and the strength λ, which stays free. No word of the q-ILP between two nucleons has been shown to contain the two crossings with a direction.
+
+**The missing statement.** *Which strands carry the direction of a contact, and does the least word of two touching nucleons cross them twice?* The vertex follows only if it does.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
