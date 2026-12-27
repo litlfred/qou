@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogThreeGoncharov
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SingleValuedEqBlochRamakrishnan
 import QOU.Transcendental.MassTheory.DepthNPolylogLimit.TendstoCorrectedQPolylog
 

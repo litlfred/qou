@@ -1,4 +1,6 @@
 import QOU.Transcendental.MathlibExt.Polylog.Sign
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormExpMul
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.OneSubMemSlitPlane
 
 /-!
 # `SingleValued`, `tendsto_polylog_boundary`
@@ -18,16 +20,6 @@ noncomputable def boundaryPolylog : ℕ → ℂ → ℂ
   | 0, u => u / (1 - u)
   | 1, u => -Complex.log (1 - u)
   | m + 2, u => polylog (m + 2) u
-
-theorem norm_exp_mul_of_norm_one {u : ℂ} (hu : ‖u‖ = 1) (t : ℝ) : ‖Complex.exp t * u‖ = Real.exp t := by
-  rw [norm_mul, hu, mul_one, Complex.norm_exp_ofReal]
-
-theorem one_sub_mem_slitPlane {u : ℂ} (hu : ‖u‖ = 1) (h1 : u ≠ 1) : 1 - u ∈ slitPlane := by
-  rw [mem_slitPlane_iff, sub_re, one_re, sub_im, one_im, zero_sub, neg_ne_zero]
-  by_contra h
-  push_neg at h
-  have h2 : u.re ≤ 1 := hu ▸ re_le_norm u
-  exact h1 (Complex.ext (by rw [one_re]; linarith [h.1]) (by rw [one_im, h.2]))
 
 /-- `Li_m` is continuous along the radius at every point `u ≠ 1` of the unit circle. -/
 theorem tendsto_polylog_boundary (m : ℕ) {u : ℂ} (hu : ‖u‖ = 1) (h1 : u ≠ 1) :

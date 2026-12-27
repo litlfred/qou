@@ -31,24 +31,26 @@ theorem radial_expansion_iff {n : ℕ} {c : ℕ → ℝ} (hc0 : c 0 = 1) :
       (fun t : ℝ => reflectedPolylog n c (Complex.exp t * u) - p.eval t) =o[𝓝[≠] 0] fun t : ℝ => t ^ n) ↔
     ∃ b : ℕ → ℝ, b 0 = 1 ∧ ∀ z : ℂ, reflectedPolylog n c z =
       ∑ i ∈ (Finset.range n).filter Even, b i * Real.log ‖z‖ ^ i * singleValued (n - i) z := by
+  have he : ∀ k : ℕ, (k.factorial : ℝ) * (1 / (k.factorial : ℝ)) = 1 := fun k => mul_one_div_cancel (by exact_mod_cast k.factorial_ne_zero)
   constructor
   · intro h
     have hS : ∀ k < n, Odd k → ∑ r ∈ Finset.range (k + 1), c r * (1 / ((k - r).factorial : ℝ)) = 0 := fun k hk ho => by
       obtain ⟨u, hu, h1, h2⟩ := exists_svPart_boundaryPolylog_ne_zero (n := n) (m := n - k) (by omega) (by
         rw [Nat.even_sub hk.le]; have := Nat.not_even_iff_odd.2 ho; tauto)
       have h3 := coeff_radialPoly_odd_of_expansion hu h1 (h u hu h1) ho hk.le
-      rw [coeff_radialPoly n c u hk.le, sum_filter_le hk, if_neg hk.ne', add_zero] at h3
+      rw [radialPoly, MathlibExt.coeff_sum_monomial, if_pos hk.le, radialCoeff, MathlibExt.sum_filter_le hk, if_neg hk.ne', add_zero] at h3
       exact (mul_eq_zero.1 h3).resolve_left h2
-    have hE := MathlibExt.coeff_eq_sum_even_of_exp_mul (K := ℝ) (c := c) (n := n) (by simpa using hS)
     refine ⟨fun i => ∑ s ∈ Finset.range (i + 1), c s * (1 / ((i - s).factorial : ℝ)), by simp [hc0], ?_⟩
     have hE' : ∀ r < n, c r = ∑ i ∈ (Finset.range (r + 1)).filter Even,
         (∑ s ∈ Finset.range (i + 1), c s * (1 / ((i - s).factorial : ℝ))) * ((-1) ^ (r - i) / ((r - i).factorial : ℝ)) := fun r hr => by
-      simpa using hE r hr
+      rw [MathlibExt.eq_sum_even_of_convolution (e := fun k => 1 / (k.factorial : ℝ)) (MathlibExt.sum_alternating_mul he) hS r hr]
+      simp only [div_eq_mul_one_div ((-1 : ℝ) ^ _)]
     refine reflectedPolylog_eq_sum hE' fun hne => ?_
     have h3 := coeff_radialPoly_odd_of_expansion (u := -1) (by simp) (by norm_num [Complex.ext_iff]) (h (-1) (by simp) (by norm_num [Complex.ext_iff]))
       (Nat.not_even_iff_odd.1 hne) le_rfl
-    rw [coeff_radialPoly n c _ le_rfl, sum_filter_le_self, if_pos rfl, Nat.sub_self,
-      svPart_boundaryPolylog_zero hne (by simp) (by norm_num [Complex.ext_iff]), svPart_one, if_neg hne, mul_one] at h3
+    have h1n : svPart n 1 = 1 := by rw [svPart, if_neg hne]; simp
+    rw [radialPoly, MathlibExt.coeff_sum_monomial, if_pos le_rfl, radialCoeff, MathlibExt.sum_filter_le_self, if_pos rfl, Nat.sub_self,
+      svPart_boundaryPolylog_zero hne (by simp) (by norm_num [Complex.ext_iff]), h1n, mul_one] at h3
     have h4 : ∑ r ∈ Finset.range n, c r * (1 / ((n - r).factorial : ℝ)) =
         ∑ i ∈ (Finset.range n).filter Even, (∑ s ∈ Finset.range (i + 1), c s * (1 / ((i - s).factorial : ℝ))) * (1 / ((n - i).factorial : ℝ)) := by
       set b : ℕ → ℝ := fun i => ∑ s ∈ Finset.range (i + 1), c s * (1 / ((i - s).factorial : ℝ))
@@ -68,13 +70,13 @@ theorem radial_expansion_iff {n : ℕ} {c : ℕ → ℝ} (hc0 : c 0 = 1) :
       have h1 := Finset.mem_range.1 h1
       have ho : Odd (n - i) := by
         rw [Nat.odd_sub h1.le]; simp [h2, Nat.not_even_iff_odd.1 hne]
-      have h6 := sum_neg_one_pow_real' (k := n - i) (by omega)
+      have h6 := MathlibExt.sum_alternating_mul_lt he (k := n - i) (by omega)
       rw [ho.neg_one_pow] at h6
       conv_lhs => rw [show n = i + (n - i) by omega, Finset.sum_range_add]
       rw [Finset.sum_eq_zero (s := Finset.range i), zero_add]
       · have h7 : ∀ r ∈ Finset.range (n - i), (if i ≤ i + r then b i * ((-1) ^ (i + r - i) / ((i + r - i).factorial : ℝ)) *
-            (1 / ((i + (n - i) - (i + r)).factorial : ℝ)) else 0) = b i * (((-1) ^ r / (r.factorial : ℝ)) * (1 / ((n - i - r).factorial : ℝ))) := fun r hr => by
-          rw [if_pos (Nat.le_add_right _ _), Nat.add_sub_cancel_left, show i + (n - i) - (i + r) = n - i - r by omega, mul_assoc]
+            (1 / ((i + (n - i) - (i + r)).factorial : ℝ)) else 0) = b i * (((-1) ^ r * (1 / (r.factorial : ℝ))) * (1 / ((n - i - r).factorial : ℝ))) := fun r hr => by
+          rw [if_pos (Nat.le_add_right _ _), Nat.add_sub_cancel_left, show i + (n - i) - (i + r) = n - i - r by omega, mul_assoc, div_eq_mul_one_div ((-1 : ℝ) ^ r)]
         rw [Finset.sum_congr rfl h7, ← Finset.mul_sum, h6]; ring
       · intro r hr
         rw [if_neg (by have := Finset.mem_range.1 hr; omega)]
