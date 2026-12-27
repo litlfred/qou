@@ -14,12 +14,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Status | Meaning | Rules |
 |---|---|---|
 | Derived | follows from other rows or rulings; the row says which | 2 |
-| Ruled | litlfred chose it; it is an assumption, not a result | 8 |
+| Ruled | litlfred chose it; it is an assumption, not a result | 9 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 4 |
-| Open | used without a derivation and without a ruling | 28 |
-| Total | | 46 |
+| Open | used without a derivation and without a ruling | 29 |
+| Total | | 48 |
 
 ## Mass laws
 
@@ -86,6 +86,8 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 44 | SU(2)/U(1) is the sphere of directions in space | reading, not in the paper | Reading | No derivation. | qou-geok | Bring epic |
 | 45 | Which Podleś sphere belongs to Bring's surface | `PodlesStrongGrading`; probe `bring_podles_parameter` | Open | The Lean uses the standard sphere; the probe finds the equatorial one. | qou-geoe | Bring epic |
 | 46 | The full twist is the Reeb holonomy | Reeb pages | Reading | A modelling statement. | qou-geom | Bring epic |
+| 47 | On Bring's surface, q acts only in the time step, and the aether shares one space with the classical surface | not in a paper block | Ruled | Adopted 2026-12-27 05:32Z. A choice of setting: the construction works for any two graded algebras and does not tie ħ to q. That one strand has weight 1/2 on Bring's cone (the canonical bundle has weight 1) needs a further condition, not ruled. | qou-geot | ħ and q |
+| 48 | The size of the pentagon tiling | not in a paper block | Open | litlfred, 05:24Z: *"Tiling is not happening at plank scale but subplank.... Time steps of wick rotations"*; 05:31Z: *"Use h_q^2 for tiling length of wick?"* Nothing found in the paper fixes it. With edge = ħ_q² an edge is ħ_q of a step; with tile area = ħ_q² it is about 0.85 of a step of size ħ_q. 05:34Z: *"See what we can lean prove/derrive....maybe formalize as conjecure?"* As stated it is a choice of unit, because the scale is free. The round metric gives (π/8)(ħ_q/ln q)² instead, which agrees at one q only. Not fitted. | qou-geot | ħ and q |
 
 ## Routes to the 12 that failed (2026-12-27)
 
