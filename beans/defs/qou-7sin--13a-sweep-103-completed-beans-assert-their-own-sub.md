@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:13:32Z
-updated_at: 2026-12-22T15:15:52Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -170,3 +170,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: process/tooling. Verdict: open; process or tooling; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

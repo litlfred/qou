@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-23T23:11:32Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,6 @@ Read against Biane, arXiv math/0006111v2, Definition 1.3 and pp. 2 to 4. **No fr
 
 
 2026-12-23 lane 3: the Kerov-vs-(1.1) gap is addressed by lane 2's proof (https://github.com/litlfred/qou/issues/18566), awaiting an independent reading. Leave open until it merges.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

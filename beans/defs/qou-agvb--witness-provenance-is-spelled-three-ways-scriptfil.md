@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-24T00:50:23Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -213,3 +213,6 @@ No committed value has been changed. The owner card on how to refresh them is pe
 
 ## 2026-12-24 no owner question left on the 51 moved values (thread "Clear stalled milestone items, part 1")
 Measured on main 6dec31ca1a8. The owner already answered: card tap 2026-12-22 22:07:01Z, "Refresh, work items for bugs" (docs/coordination/owner-rulings.md). PR #17734 merged 2026-12-22 23:18Z refreshed 45 of them, with the six flipped preregistered verdicts recorded. The bug items qou-mece, qou-ca27, qou-rpl3 and qou-pa02 are completed; only qou-b56c (bpp-a-dependence-bound, retire or re-baseline) is open and has its own question. The 17 files held on 2026-12-19 all carry scriptFile on main. Left over: ElectronCountRigidity.lean lines 36-37 still quote the old 806421x and 6.0000012400 in the docstring, and the scriptFile spelling work of 2026-12-22.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

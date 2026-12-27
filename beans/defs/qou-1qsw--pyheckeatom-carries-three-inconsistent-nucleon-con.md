@@ -2,13 +2,13 @@
 # qou-1qsw
 $schema: bean/1.0.0
 title: pyhecke.atom carries THREE inconsistent nucleon constructions (nets differ by 24%) and different consumers read different ones
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T16:24:57Z
-updated_at: 2026-12-24T07:48:16Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -1113,3 +1113,6 @@ Claimed by 'Prove the n-body action sector is local' (refill after litlfred aske
 
 ## 2026-12-24 07:45Z claim released
 Released to the first-principles chain ('Derive the energies from first principles'). Owner, 07:39Z: "Rather this all should be derived. You are not starting from first principles." Resolve this inside that chain, not as a separate fix.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

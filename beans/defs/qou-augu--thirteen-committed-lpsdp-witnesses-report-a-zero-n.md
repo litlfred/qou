@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T12:19:51Z
-updated_at: 2026-12-24T07:33:21Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 targets:
     - 'prop:operator-selection-lp'
@@ -448,3 +448,6 @@ y0 = 0 exactly everywhere; no solver artefact. Forced in every case:
 - 1 (co-bond-order) has no net constraint; y0 "0" is a placeholder.
 confinement-lp, lp-duality-check, frobenius-repose: no witness on main.
 Audit: docs/audits/2026-12-26-zero-net-dual-witnesses.md. No printed number changes.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

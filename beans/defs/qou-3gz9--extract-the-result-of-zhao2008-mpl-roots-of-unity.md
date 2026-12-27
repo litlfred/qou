@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T07:32:19Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 targets:
     - 'rem:transcendental-accounting'
@@ -45,3 +45,6 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Co
 - 2026-12-24: PR #18586 merged (1053ddeab7).
 
 2026-12-24 07:35Z: the library row for proposition:1 is on main (PR 18601). Only the mathematical remainder named above is left.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

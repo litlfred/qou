@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-24T14:54:24Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -195,3 +195,6 @@ The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-r
 
 - **PR #18862** (`ee4cf50eef`, MERGED): drained 6 `Q0_INDEPENDENT_NO_REASON` + 30 `Q0_ANCHOR_MISSING` producers.
 - **PR #18865** (`dc4983e72f`, MERGED): stamped 4 NEW `q0Anchor` producers alongside restoring `nonexact-compute-audit --check` to EXIT 0.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

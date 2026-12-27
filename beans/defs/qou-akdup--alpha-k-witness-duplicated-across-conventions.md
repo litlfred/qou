@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-23T17:26:24Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -162,3 +162,6 @@ It had the same payload as the alpha/ copy. h4_markov_weights_closed_form.py rea
 
 ## 2026-12-23 re-measure (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
 On origin/main 25f7442672: both root copies are gone; only computations/alpha/alpha-k-jones-markov-h{3,4,12} remain; codata_reconciliation.py and h4_markov_weights_closed_form.py read alpha/. Still open, unchanged: computations/alpha-k-h3-{0..3}.derivation.json keep C-frame leaves (alpha-k-h3-2 target_value 0.24932079597942414) and cite the bare h3 witness name. Not closed.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.

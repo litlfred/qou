@@ -7,7 +7,7 @@ type: task
 tags:
     - cited-result
 created_at: 2026-12-23T23:46:22Z
-updated_at: 2026-12-23T23:46:22Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -18,3 +18,6 @@ Thread "Complete the mass theory results, I–P", https://claude.ai/code/session
 
 ## 2026-12-23 23:55Z reassigned (swarm manager)
 Duplicate work: "Work the backlog, lane 2 of 3 (evening)" had already proved at 23:11Z that Kerov's formula is the only solution of Biane's eq. (1.1) (issue https://github.com/litlfred/qou/issues/18566); its independent reading is still to come. Lane 2 holds this bean. "Complete the mass theory results, I–P" releases it.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
