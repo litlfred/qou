@@ -1,5 +1,3 @@
-**Ground-state ordering: the eigenvalue heuristic and what the sweep found**
-
 The eigenvalue argument below suggests the interleaving rule; an exhaustive
 search refutes it.
 
@@ -28,11 +26,9 @@ Each $T_{pp}$ contributes dominant eigenvalue $+q \approx 1.110$
 decay factors, which suggests destructive interference driving
 $|\hat{V}_i|$ below $1$ at most generators, whereas a sorted chain
 front-loads pure growth.  Since $T_{pn}$ has zero trace, its
-contributions were expected to average to zero over many chain
+contributions would average to zero over many chain
 steps, making the mixed crossings neutral spacers between the
 binding $T_{nn}$ and anti-binding $T_{pp}$ contributions.
-
-**The exhaustive sweep below refutes this heuristic.**
 
 **Result of the exhaustive sweep**
 
@@ -44,8 +40,8 @@ electron tail appended.
 The interleaved, tail-packed arrangement is the minimiser in a minority
 of cases and the strict maximiser in a comparable number.  At $A = 5$,
 $Z = 1$ it is the strict worst of all five arrangements on both
-readouts, while the sorted arrangement — which the rule reserves for
-$A \leq 3$ — is the minimiser.  The excess neutrons of the minimising
+readouts, while the sorted arrangement, which the rule reserves for
+$A \leq 3$, is the minimiser.  The excess neutrons of the minimising
 arrangement head-pack rather than tail-pack.  Full tallies and the
 proved counterexample are in
 [the proposition](#prop:ground-state-ordering).
@@ -59,7 +55,7 @@ depends on the crossing coefficients only as a multiset, and there is no
 interference pattern at the level of individual matrices is, at the level
 of the readout, a product of eigenfactors whose ordering is immaterial.
 The only thing that varies between arrangements is *which multiset* sits
-at *which position* — and the resulting $\Phi_q$ is not extremised by
+at *which position*, and the resulting $\Phi_q$ is not extremised by
 alternation.
 
 This also explains an exact degeneracy the heuristic cannot account for:
@@ -79,7 +75,7 @@ $\Phi_q$ does not apply.
 
 For $A > 16$ exhaustive search over $\binom{A}{Z}$ arrangements was not
 attempted, and no closed-form rule for the minimiser is available.  The
-sweep's minimising family — an interleaved block at an interior offset,
+sweep's minimising family (an interleaved block at an interior offset,
 with the excess neutrons split between a head run and a four-neutron
-tail — is an empirical description over $A \leq 16$, not a derived
+tail) is an empirical description over $A \leq 16$, not a derived
 construction.

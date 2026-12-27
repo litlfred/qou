@@ -1,4 +1,4 @@
-One discretizes the continuous Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) at the Big Bang. Here the :refterm[aether deformation parameter]{#aether-parameter} $q \to \infty$ and the quantum Planck constant $\hbar_q = 1 - q^{-1} \to 1$ ([quantum Planck constant](#def:quantum-planck-constant)). This limits defines a **Planck step**—the minimal dynamical time unit of the QOU. Time is discrete at the origin.
+One discretizes the continuous Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) at the Big Bang. Here the :refterm[aether deformation parameter]{#aether-parameter} $q \to \infty$ and the quantum Planck constant $\hbar_q = 1 - q^{-1} \to 1$ ([quantum Planck constant](#def:quantum-planck-constant)). This limit defines a **Planck step**, the minimal dynamical time unit of the QOU. Time is discrete at the origin.
 
 **Algebraic normalization.**
 The $q$-deformed Reeb flow rotates the affine coordinate $Z$ of a state ([aether radial coordinate](#prop:aether-radial-coordinate)):
@@ -30,7 +30,7 @@ The Planck step acts as the polynomial iteration $f_q(z) = z^2 + c(q)$ ([Julia s
 | Physical | $q = q_0$ ([local aether $q$](#prop:local-aether-q)) | $0.0988$ | $\approx 10.1$ | The :refterm[Planck time]{#planck-time} |
 | Classical | $q \to 1$ | $\to 0$ | $\to \infty$ | No Reeb period; time freezes |
 
-At the Big Bang, $t_P \to 1$. One Planck step exactly equals one unit. The continuous Reeb flow is merely the $\mathbb{R}$-shadow of this discrete iteration. There is no sub-step resolution.
+At the Big Bang, $t_P \to 1$. One Planck step exactly equals one unit. The continuous Reeb flow is the $\mathbb{R}$-shadow of this discrete iteration. There is no sub-step resolution.
 
 **One Planck length of flow.**
 After one Planck step, the Reeb flow displaces a state by exactly one Planck length:
@@ -42,7 +42,7 @@ $$
   =  1.
 $$
 
-This is the **normalised total** --- one full Reeb circuit, an angular displacement carrying no length scale --- and it evaluates to $1$ over any field precisely because $\hbar_q = 1 - q^{-1}$ is its per-step share (see [share versus total](#rem:planck-length-share-vs-total)). It represents the full circuit, whereas [the Planck information unit](#sec:planck-info-unit) scales with the per-step share $\hbar_q$. The angular velocity $\hbar_q$ changes with $q$. At the Big Bang, the fiber is traversed at maximum speed ($\hbar_q = 1$). Near heat death, the rotation halts.
+This is the **normalised total** (one full Reeb circuit, an angular displacement carrying no length scale), and it evaluates to $1$ over any field precisely because $\hbar_q = 1 - q^{-1}$ is its per-step share (see [share versus total](#rem:planck-length-share-vs-total)). It represents the full circuit, whereas [the Planck information unit](#sec:planck-info-unit) scales with the per-step share $\hbar_q$. The angular velocity $\hbar_q$ changes with $q$. At the Big Bang, the fiber is traversed at maximum speed ($\hbar_q = 1$). Near heat death, the rotation halts.
 
 **Discrete time at the Big Bang.**
 The Big Bang initial state is a formal sum $\mathcal{S}_0 = \sum_i (p_i, H_i)$. It specifies fiber data without horizontal transport. The **first Planck step** $\phi_1^q$ applies horizontal transport for the first time. It connects neighboring fibers, initiates the $q$-connection, and begins information propagation across the :refterm[brane]{#brane}.

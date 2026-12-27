@@ -1,4 +1,4 @@
-Knots and links are written as closures of braids. Torus knots and links are denoted $T_{m,n}$, and the mirror image, obtained by braid inversion or crossing reversal, is $T_{m,n}^{\sigma} = T_{m,-n}$. A knot isotopic to its mirror, such as the figure-eight $4_1$, is amphichiral. Oriented torus knots and links $T_{2,n}$ with $n \neq 0$ are not: $T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$. An unoriented unknot is amphichiral, and a framing can still distinguish its two orientations.
+Knots and links are written as closures of braids. Torus knots and links are denoted $T_{m,n}$, and the mirror image, obtained by braid inversion or crossing reversal, is $T_{m,n}^{\sigma} = T_{m,-n}$. A knot isotopic to its mirror, such as the figure-eight $4_1$, is amphichiral. Oriented torus knots and links $T_{2,n}$ with $n \neq 0$ are not: $T_{2,4} \neq T_{2,-4}$ and $T_{2,5} \neq T_{2,-5}$. An unoriented unknot is amphichiral, and a framing can still distinguish its two orientations.
 
 See [Table 2](#tbl:knot-notation-convention-table2-data).
 

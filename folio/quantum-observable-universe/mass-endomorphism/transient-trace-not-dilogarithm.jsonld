@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transient-trace-not-dilogarithm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transient-trace-not-dilogarithm",
+  "kind": "proposition",
+  "title": "The transient trace is not a quantum dilogarithm",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound",
+    "papers/quantum-observable-universe/blocks/prop-topological-mass-jet-level",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
+  "tags": [
+    "mass",
+    "topological-decomposition",
+    "quantum-dilogarithm"
+  ],
+  "leanRef": "qou:QOU.Torsion.JetLevelTrace.transient_trace_not_dilog",
+  "text": "transient-trace-not-dilogarithm.md",
+  "provenance": "authored"
+}
