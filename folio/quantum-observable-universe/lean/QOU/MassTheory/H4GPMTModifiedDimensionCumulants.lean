@@ -534,7 +534,7 @@ theorem sRow3GPMT_H4_four_both_terms_posR [LinearOrder R] [IsStrictOrderedRing R
   have hd211 : dMod211 q < 0 := dMod211_neg_of_posR q hq hq2 hq41
   have hd1111 : 0 < dMod1111 q := dMod1111_pos_of_posR q hq hq2 hq41 hq421
   unfold sRow3GPMT_H4
-  refine ⟨by linarith, hd1111, by linarith⟩
+  refine ⟨by linarith, hd1111, by show 0 < -3 * dMod211 q + dMod1111 q; linarith⟩
 
 /-- Exact rational closed form of the per-partition GPMT-weighted `A = 4` stratum:
 `sRow3GPMT_H4 q 4 = q^3 (3 q^8 + 6 q^6 + 10 q^4 + 6 q^2 + 3) / ((q^2 + 1)^3 (q^4 + 1) (q^4 + q^2 + 1))`. -/

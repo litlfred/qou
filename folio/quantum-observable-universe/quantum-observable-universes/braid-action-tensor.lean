@@ -420,7 +420,7 @@ open QOU.MathlibExt.Braid in
 4. on `(V ⊗ V) ⊗ V` the braid relation is the Yang–Baxter equation for `c_{V,V}`, which holds. -/
 theorem braid_action_tensor_spec (V : C) (m : ℕ) :
     (∀ i : Fin m, braid_action_tensor V m (σ i) = genAut V m i ∧
-        (braid_action_tensor V m (σ i)).hom = sig V (m + 1) i) ∧
+        (braid_action_tensor V m (σ i)).asIso.hom = sig V (m + 1) i) ∧
     (∀ ρ : BraidGroup m →* Aut (tensorPow V (m + 1)),
         (∀ i : Fin m, ρ (σ i) = genAut V m i) → ρ = braid_action_tensor V m) ∧
     (∀ i j : ℕ, i + 2 ≤ j →

@@ -79,9 +79,9 @@ theorem weight_ratio {k l : E} {U U' : E → G} (h : ∀ j, j ≠ k → U j = U'
           (mul_le_mul_of_nonneg_right h1 (hf _).le).trans (hr _ _)⟩
   have hpow : r ^ common N k l = ∏ p, r ^ (N k p * N l p) := (prod_pow_eq_pow_sum _ _ _).symm
   rw [hpow, ← prod_mul_distrib, ← prod_mul_distrib, ← prod_mul_distrib]
-  exact ⟨prod_le_prod (fun p _ => by have := hκ p; have := hf (hol p (upd l g U)); positivity)
+  exact ⟨prod_le_prod₀ (fun p _ => by have := hκ p; have := hf (hol p (upd l g U)); positivity)
       fun p _ => (key p).1,
-    prod_le_prod (fun p _ => by have := hf (hol p (upd l g U')); positivity) fun p _ => (key p).2⟩
+    prod_le_prod₀ (fun p _ => by have := hf (hol p (upd l g U')); positivity) fun p _ => (key p).2⟩
 
 /-- The matrix of influences. -/
 def inf (N : E → P → ℕ) (m : ℕ) (c : ℝ) (k l : E) : ℝ :=

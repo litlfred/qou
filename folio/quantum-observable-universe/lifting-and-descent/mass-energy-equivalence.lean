@@ -55,7 +55,7 @@ noncomputable def energy (q m : ℝ) : ℝ :=
 theorem speedOfLightSq_eq_lightconeSpeed_sq (q : ℝ) :
     speedOfLightSq q = lightconeSpeed q ^ 2 := by
   unfold speedOfLightSq lightconeSpeed
-  rw [div_pow, one_pow]
+  rw [Ring.inverse_eq_inv', one_div, inv_pow]
 
 /-- **Exact Calculus Conjugate Momentum (`∂L/∂v = p`)** on the `c_q` causal cone. -/
 theorem worldline_momentum_hasDerivAt (m_in q v : ℝ)
