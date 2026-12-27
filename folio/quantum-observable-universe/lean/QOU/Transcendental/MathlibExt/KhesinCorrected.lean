@@ -16,8 +16,9 @@ not proved.
   for shortest geodesics if the linking numbers exist for almost all pairs.
 * `GeodesicsAreShort`: a linking form exists (§3.4, after Definition 3.13) for which shortest
   geodesics are short paths (Theorem 3.16, Vogel).
-* `ShortPathsTheorem`: the theorem for any system of short paths, given a linking form.
-* `LimitsAgree`: the limit is the same for all linking forms and all systems of short paths.
+* `ShortPathsTheorem`: the theorem for any system of short paths, given a linking form with the
+  bound `1/r²` for some Riemannian metric.
+* `LimitsAgree`: the limit is the same for all such linking forms and all systems of short paths.
 
 For shortest geodesics the linking numbers can fail to exist for a set of pairs of positive
 measure. Take the Hopf field on `S³`, and a metric that is flat on a ball in which the orbits come
@@ -299,21 +300,27 @@ def GeodesicsAreShort : Prop :=
       ∀ (ξ : Field I M) (g : ℝ → M → M) (c : M → M → ℝ → M), IsSetting μ ν ξ g →
         IsGeodesicSystem G c → IsShortPaths ν K g c
 
-/-- **The theorem for short paths**, given a linking form. The limit does not depend on the
-paths. -/
+/-- **The theorem for short paths**, given a linking form with the bound `1/r²` for some
+Riemannian metric. The limit does not depend on the paths. The bound is part of the hypothesis
+(owner ruling 2026-12-27, bean `qou-uw6v`): `IsLinkingForm` alone allows any integrable
+singularity, and the proof compares `K` with a kernel built from a fixed system of paths, which is
+short for `K` only under such a bound. `GeodesicsAreShort` carries the same bound. -/
 def ShortPathsTheorem : Prop :=
-  ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M) (K : Kernel I M),
-    IsSetting μ ν ξ g → IsLinkingForm μ ν K →
+  ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M) (K : Kernel I M)
+    (G : Metric2 I M),
+    IsSetting μ ν ξ g → IsLinkingForm μ ν K → IsMetric G → HasInverseSquareBound G K →
     ∃ lam : M × M → ℝ, Integrable lam (ν.prod ν) ∧
       (∀ α, IsPotential μ ξ α → ∫ p, lam p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
       ∀ (c : M → M → ℝ → M) (N : ℝ × ℝ → M × M → ℤ), IsShortPaths ν K g c →
         (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) → MeanLimit ν N lam
 
-/-- **The limit does not depend on the linking form or on the paths.** -/
+/-- **The limit does not depend on the linking form or on the paths**, among linking forms with
+the bound `1/r²` (as in `ShortPathsTheorem`). -/
 def LimitsAgree : Prop :=
   ∀ (μ : ThreeForm I M) (ν : Measure M) (ξ : Field I M) (g : ℝ → M → M) (K K' : Kernel I M)
-    (c c' : M → M → ℝ → M) (N N' : ℝ × ℝ → M × M → ℤ) (lam lam' : M × M → ℝ),
-    IsSetting μ ν ξ g → IsLinkingForm μ ν K → IsLinkingForm μ ν K' →
+    (G : Metric2 I M) (c c' : M → M → ℝ → M) (N N' : ℝ × ℝ → M × M → ℤ) (lam lam' : M × M → ℝ),
+    IsSetting μ ν ξ g → IsLinkingForm μ ν K → IsLinkingForm μ ν K' → IsMetric G →
+    HasInverseSquareBound G K → HasInverseSquareBound G K' →
     IsShortPaths ν K g c → IsShortPaths ν K' g c' →
     (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) →
     (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c' T p (N' T p)) →
