@@ -36,6 +36,5 @@
   ],
   "leanRef": "qou:QOU.BraidsKnots.ArchimedeanRealizationFunctor",
   "text": "archimedean-realization-functor.md",
-  "leanSource": "archimedean-realization-functor.lean",
   "provenance": "authored"
 }

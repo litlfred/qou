@@ -39,16 +39,10 @@ are a property of `C`, and only the latter carries the eightfold way.
 
 * Formalised: the Clebsch–Gordan spin bookkeeping (`cgSpins`), its parity
   invariant, the dimension recursion (`dimSeq`) and its consequences.
-* Cited, not formalised: that the single-fibre category has the
-  `Rep(SL_q(2))` fusion rules at the substrate `q₀` (generic, not a root of
-  unity), and that a monoidal exact fibre functor preserves the decomposition.
-  These are the hypotheses under which the theorems below say anything about
-  QOU; the theorems themselves are unconditional combinatorics.
-* Cited, not formalised: the existence of fibre functors of every dimension
-  `n ≥ 2` on `Rep(SL_q(2))` (Bichon 2003, `B(E)` for `E ∈ GL_n` with
-  `tr(E⁻¹Eᵗ) = −q − q⁻¹`).  Their existence is what makes the theorem
-  non-vacuous: a 3-dimensional fibre functor *does* exist, and it still gives
-  `V^{⊗3} ≅ 21 ⊕ 3 ⊕ 3`, never `10 ⊕ 8 ⊕ 8 ⊕ 1`.
+* Proved elsewhere, in `HeckeTemperleyLieb/FormFibre`, with no fusion rules and no condition on the loop value: every direct summand of
+  `V^{⊗3}` goes to a module of rank `r n` or `n³ - r n`, `r ≤ 2`, under every monoidal linear functor from the Temperley–Lieb category
+  (`FormFibre.rank_summand`, `FormFibre.no_summand_of_rank_one`), and such functors exist for every rank (`FormFibre.exists_fibre`,
+  `FormFibre.exists_fibre_three_le`). This file adds the ranks of the three summands when the fusion rules hold.
 
 Base ring: everything here is integer combinatorics (§7c: no `ℝ`).
 -/

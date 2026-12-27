@@ -14,15 +14,16 @@
   "kind": "proposition",
   "title": "Shape fields of hyperbolic knot triangulations, with the edge and cusp equations verified exactly",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
+    "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hyperbolic-knot-shape-fields"
   ],
   "cites": [
     "references/thurston1978",
-    "references/neumann-zagier1985",
-    "references/martelli2016"
+    "references/neumann-zagier1985"
   ],
   "tags": [
     "hyperbolic-volume",

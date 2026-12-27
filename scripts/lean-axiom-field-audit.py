@@ -15,8 +15,9 @@ proposition-valued field, the "axiom fields" the name refers to):
                               RESULT type names the carrier; a theorem counts
                               because it is how a `Prop`-valued carrier is
                               built), and not every builder is a toy;
-               toy_only    -- every builder's name says toy / trivial / vacuum /
-                              dummy / stub / placeholder;
+               toy_only    -- every builder's name marks it as one: it starts
+                              with toy / trivial / dummy / stub / placeholder,
+                              or contains toy, trivialModel or trivialWitness;
                conditional_only -- every builder takes another carrier
                               as an instance binder, or a free `Prop`
                               variable, so it only says "if X then this";
@@ -26,6 +27,11 @@ proposition-valued field, the "axiom fields" the name refers to):
                quantifier (=, ≠, <, ≤, ↔, ∧, ∨, ¬, ∀, ∃, Prop). Heuristic.
   consumers    other declarations whose signature names the carrier
                (instance binders and argument types), builders excluded.
+  role         assumption (a class, or a `: Prop` structure with no explicit
+               data in its header: an unbuilt one is an open claim) or record
+               (any other structure, passed as an ordinary argument: an unbuilt
+               one means no worked example, not an assumption). Heuristic; see
+               role().
   collision    the short name is declared more than once in `folio/`, so the
                builder and consumer counts for it are pooled across the
                declarations and are an upper bound.
@@ -72,7 +78,14 @@ NAMESPACE = re.compile(r"^namespace\s+([\w.']+)")
 END = re.compile(r"^end(?:\s+([\w.']+))?\s*$")
 FIELD = re.compile(r"^\s+(?:\(\s*)?([^\W\d][\w']*)\s*(?:\{[^}]*\}\s*|\[[^\]]*\]\s*|\([^)]*\)\s*)*:\s*(.*)$")
 PROPSHAPE = re.compile(r"=|≠|<|≤|>|≥|↔|∧|∨|¬|∀|∃|\bProp\b|\bTrue\b|\bFalse\b")
-TOY = re.compile(r"toy|trivial|vacuum|dummy|stub|placeholder", re.I)
+# A toy builder is named for being one: `trivialModel`, `toyInstance`,
+# `habiroMotivicCoherenceTrivialWitness`, `trivialError` ... . NOT a bare
+# "trivial" or "vacuum" anywhere in the name: `compositionsTrivial_iff`
+# (trivial compositions, a Groebner-Shirshov term) and `toVerlindeVacuumRow`
+# (the physical vacuum) are real constructions, and matching them made the
+# 2026-12-19 run count real classes as toy-only.
+TOY = re.compile(r"^(?:[\w.']*\.)?(?:toy|trivial|dummy|stub|placeholder)|toy|dummy|placeholder"
+                 r"|trivial_?(?:model|witness|instance)", re.I)
 AXIOM = re.compile(rf"^{MODS}axiom\s")
 OPAQUE = re.compile(rf"^{MODS}opaque\s")
 SORRY = re.compile(r"(?<![\w.'])sorry(?![\w'])")
@@ -120,6 +133,46 @@ def block(lines: list[str], i: int) -> int:
 def signature(body: str) -> str:
     m = re.search(r":=|\bwhere\b", body)
     return body[:m.start()] if m else body
+
+
+def explicit_data_binders(sig: str) -> list[str]:
+    """Types of the explicit `( ... : T)` binders of a carrier header that are
+    not themselves types (`Type*`, `Sort u`, `Type u` ...)."""
+    hdr = sig[:len(sig) - len(result_type(sig))] if result_type(sig) else sig
+    out, depth, start = [], 0, -1
+    for k, ch in enumerate(hdr):
+        if ch == "(":
+            if depth == 0:
+                start = k + 1
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0 and start >= 0:
+                inner = hdr[start:k]
+                if ":" in inner:
+                    t = inner.split(":", 1)[1].strip()
+                    if not re.match(r"(Type|Sort)\b", t):
+                        out.append(t)
+    return out
+
+
+def role(kind: str, short: str, sig: str) -> str:
+    """Heuristic split of a carrier into
+         assumption -- a `class` (instance search makes it a standing
+                       assumption), or a `structure ... : Prop` with no explicit
+                       data in its header (it is one proposition). An unbuilt
+                       one is an open claim or a gap: what this audit tracks.
+         record     -- any other `structure`: a record type, or a property of
+                       explicit data in its header (`structure IsDegree (f : X
+                       → Y)`), passed as an ordinary argument. An unbuilt one
+                       means no worked example is in the tree, NOT that a claim
+                       is being assumed."""
+    if kind == "class":
+        return "assumption"
+    is_prop = bool(re.search(r":\s*Prop\b", result_type(sig)))
+    if is_prop and not explicit_data_binders(sig):
+        return "assumption"
+    return "record"
 
 
 def result_type(sig: str) -> str:
@@ -194,7 +247,8 @@ def scan():
                             props += 1
                 if props:
                     carriers.append({"name": full, "short": short, "kind": kind, "file": rel,
-                                     "line": i + 1, "prop_fields": props, "fields": fields})
+                                     "line": i + 1, "prop_fields": props, "fields": fields,
+                                     "role": role(kind, short, sig)})
                 sigs.append((rel, i + 1, name, sig, kind, short))
                 continue
             sigs.append((rel, i + 1, name, sig, kind, None))
@@ -251,6 +305,9 @@ def selftest(carriers) -> list[str]:
     bad += [f"{n}: expected uninhabited, got {sorted(by.get(n, {'missing'}))}"
             for n in UNINHABITED_CONTROLS
             if not by.get(n) or by[n] - {"uninhabited", "conditional_only"}]
+    roles = {c["short"]: c["role"] for c in carriers}
+    bad += [f"{n}: expected role assumption, got {roles.get(n)}"
+            for n in UNINHABITED_CONTROLS if roles.get(n) != "assumption"]
     return bad
 
 
@@ -269,7 +326,12 @@ def main() -> int:
     for c in carriers:
         counts[c["status"]] += 1
     uninh = [c for c in carriers if c["status"] != "inhabited"]
+    by_role = defaultdict(int)
+    for c in carriers:
+        if c["status"] == "uninhabited":
+            by_role[c["role"]] += 1
     print(f"carriers {len(carriers)}: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    print("  uninhabited by role: " + ", ".join(f"{k} {v}" for k, v in sorted(by_role.items())))
     print(f"  prop fields on non-inhabited carriers: {sum(c['prop_fields'] for c in uninh)}")
     print(f"  consumers of non-inhabited carriers:   {sum(c['consumers'] for c in uninh)}")
     print(f"standalone: axiom {standalone['axiom']}, opaque {standalone['opaque']}, sorry {standalone['sorry']}")
@@ -283,6 +345,7 @@ def main() -> int:
             "commitSha": sha,
             "computedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "counts": dict(sorted(counts.items())),
+            "uninhabited_by_role": dict(sorted(by_role.items())),
             "carriers_total": len(carriers),
             "standalone": standalone,
             "calibration_failures": bad,

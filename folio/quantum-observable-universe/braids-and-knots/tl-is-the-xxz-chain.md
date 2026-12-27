@@ -1,4 +1,4 @@
-The production Markov trace is the $\mathrm{SU}_q(2)$ / Temperley--Lieb one: a fibre of quantum dimension $[N]_q$ forces the Ocneanu parameter to satisfy $z\,[N]_q = q^{N}$, and at $N = 2$ this is the convention in use. What that fixes is an *algebra*; the present remark records what that algebra is as a mechanics.
+The Markov trace used in this paper is the $\mathrm{SU}_q(2)$ / Temperley--Lieb one: a fibre of quantum dimension $[N]_q$ forces the Ocneanu parameter to satisfy $z\,[N]_q = q^{N}$, and at $N = 2$ this is the convention in use. That fixes an *algebra*. This remark records what the algebra is as a mechanics.
 
 It is the algebra of an open spin chain. Let $e_i$ be the Temperley--Lieb generator on neighbouring factors of $V^{\otimes n}$, with $V$ the two-dimensional fibre. By [the proposition on the open chain](#prop:temperley-lieb-sum-open-xxz-chain), for every number of sites $n$,
 

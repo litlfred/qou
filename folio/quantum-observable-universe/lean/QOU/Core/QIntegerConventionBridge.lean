@@ -11,6 +11,7 @@ import MathlibExt.HomogeneousCoordinates
 import HeckeTemperleyLieb.GroundRing
 import HeckeTemperleyLieb.TLRootOfUnitySMatrixNondegenerate
 import QOU.Core.QGaussianMoments
+import MathlibExt.QStep
 
 /-!
 # Unifying `[CommRing R]` Quantum-Integer Convention Bridge (`D1`–`D4`, Bean `qou-qint`)
@@ -32,7 +33,7 @@ distinguish and relate the corpus's two quantum-integer conventions:
 1. **`D4` — Symmetric $\mathfrak{sl}_2$ Weight Sum & Division-Free Skein Quotient (`§1`):**
    - `qIntBalUnit_eq_qIntBalHom` & `qIntBalUnit_eq_qIntHom`: the symmetric $\mathfrak{sl}_2$ weight
      sum `∑_{m=0}^{k-1} q^{k - 1 - 2m}` coincides over any `[CommRing R]` with the homogeneous
-     binary form `qIntHom (q : R) (↑q⁻¹ : R) k`.
+     binary form `qIntSym (q : R) (↑q⁻¹ : R) k`.
    - `skein_mul_qIntBalUnit`: exact division-free quotient identity
      `((q : R) - (↑q⁻¹ : R)) * qIntBalUnit q k = (q : R) ^ k - (↑q⁻¹ : R) ^ k`.
 
@@ -70,6 +71,8 @@ distinguish and relate the corpus's two quantum-integer conventions:
 set_option autoImplicit false
 
 namespace QOU.Core.QIntegerConventionBridge
+
+open QStep (qIntSym)
 
 open scoped BigOperators
 open HomogeneousCoordinates
@@ -112,21 +115,21 @@ theorem qIntBalUnit_eq_qIntBalHom (q : Rˣ) (k : ℕ) :
   refine Finset.sum_congr rfl fun m hm => ?_
   exact unit_zpow_weight_eq_mul_pow q (Finset.mem_range.mp hm)
 
-/-- `qIntBalHom` coincides with `HomogeneousCoordinates.qIntHom`. -/
+/-- `qIntBalHom` coincides with `QStep.qIntSym`. -/
 theorem qIntBalHom_eq_qIntHom (q qi : R) (k : ℕ) :
-    qIntBalHom q qi k = qIntHom q qi k := by
+    qIntBalHom q qi k = qIntSym q qi k := by
   rw [qIntHom_symm]
-  unfold qIntBalHom qIntHom
+  unfold qIntBalHom qIntSym
   refine Finset.sum_congr rfl fun m _ => mul_comm _ _
 
-/-- `qIntBalUnit` coincides with `qIntHom (q : R) (↑q⁻¹ : R) k`. -/
+/-- `qIntBalUnit` coincides with `qIntSym (q : R) (↑q⁻¹ : R) k`. -/
 theorem qIntBalUnit_eq_qIntHom (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k = qIntHom (q : R) (↑q⁻¹ : R) k := by
+    qIntBalUnit q k = qIntSym (q : R) (↑q⁻¹ : R) k := by
   rw [qIntBalUnit_eq_qIntBalHom, qIntBalHom_eq_qIntHom]
 
-/-- `qIntGeo` coincides with the `w = 1` affine chart `qIntHom q 1 k`. -/
+/-- `qIntGeo` coincides with the `w = 1` affine chart `qIntSym q 1 k`. -/
 theorem qIntGeo_eq_qIntHom (q : R) (k : ℕ) :
-    qIntGeo q k = qIntHom q 1 k := by
+    qIntGeo q k = qIntSym q 1 k := by
   rw [qIntHom_one]
   rfl
 

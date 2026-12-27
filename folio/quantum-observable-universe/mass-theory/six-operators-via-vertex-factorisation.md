@@ -1,4 +1,4 @@
-The factorisation property asserts that every Hecke generator acts entirely on $\mathcal{S}_p$ and every braid word evaluates inside $\mathcal{R}_p$. The six canonical knot operators provide concrete geometric instances of this claim. The six elements of $S_3$ supply named geometric instances of the vertex-factorisation claim, each carrying a fully explicit Reeb-flow trajectory and boundary permutation.
+The factorisation property asserts that every Hecke generator acts entirely on $\mathcal{S}_p$ and every braid word evaluates inside $\mathcal{R}_p$. The six canonical knot operators, one for each element of $S_3$, supply named geometric instances of this claim, each with an explicit Reeb-flow trajectory and boundary permutation.
 
 **One-to-one dictionary.**
 See [Table](#tbl:six-operators-via-vertex-factorisation-table-data).

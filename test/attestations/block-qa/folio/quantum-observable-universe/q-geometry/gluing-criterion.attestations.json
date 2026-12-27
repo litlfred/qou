@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/gluing-criterion",
+    "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "51d12421d440",
+          "ts": "c8a51cedf628",
+          "lean": "c18370cfddd4",
+          "lean_statement": "090cff7e07fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1e9af53c46ee204a1f47a8138c831e4ad76e940f",
+        "evidence": "Compared with gluing_criterion: hypotheses (paired faces, odd vertex maps, connected, no reversed edge, n flags on n different edges, IsShape with Im z>0, edgeProd=1) are the setting of the page; item 1 = EdgeEquations conclusion, item 2 = IsHyperbolicAtlas with IsIdealTet angles arg z, item 3 = curveProd clause for every spanning set and the finite-volume clause, item 4 = the two holonomy clauses with IsSimpleCurve, Cusp and crossings not in boundaries; item 5 = edgeProd_fiveTwo with keys of ftGluing (2,1,4),(2,2,2),(2,3,0) and fiveTwo_complete. Complete means IsCompleteAtlas, as the page defines it. Proof page follows the Lean files named in it."
+      },
+      {
+        "field_hash": {
+          "md": "1920abe264ac",
+          "ts": "76271ac00b30",
+          "lean": "b465c06be996",
+          "lean_statement": "d152e8d0859b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3d9a29353b53d216fc14c618c23f97dfd6bd4b59",
+        "evidence": "Compared after the second reader's corrections. Items 1-4 with gluing_criterion: hypotheses WellFormed, connected, n flags on different edges, IsShape, edgeProd = 1; NoReversedEdge is now proved (noReversedEdge_of_wellFormed) and gone from page and Lean. Item 1 = EdgeEquations. Item 2 = IsHyperbolicAtlas A with IsIdealTet and arguments. Item 3 = the statement for all spanning S with curveProd = 1, and IsCompleteAtlasOfFiniteVolume A: the covering of A itself with a measurable set of finite volume mapped onto X, as the page says. Item 4 = the two statements with holonomy of logarithms. Item 5 = edgeProd_fiveTwo and fiveTwo_complete, which now gives finite volume. Not weaker than the page anywhere."
+      },
+      {
+        "field_hash": {
+          "md": "1920abe264ac",
+          "ts": "5601ce487986",
+          "lean": "b465c06be996",
+          "lean_statement": "d152e8d0859b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "413e6c3241b05154a4ed3fd5becf772c360af47b",
+        "evidence": "Compared again after the Lean modules were split: gluing_criterion is unchanged and states items 1 to 4; edgeProd_fiveTwo now holds over every commutative ring and with fiveTwo_complete states item 5. The proof text is unchanged except that Lean names moved to the note."
+      }
+    ]
+  }
+}

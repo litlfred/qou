@@ -26,11 +26,12 @@ namespace QOU.MathlibExt.PL
 
 open Set Shelling Topology
 
-/-- **A simplex shrinks inside a small neighbourhood of itself** to any of its points. All points that are a little outside of the
-simplex stay fixed. -/
+/-- **A simplex shrinks inside a small neighbourhood of itself** to any of its points. On the simplex the end map is a similarity with
+this point as its centre. All points that are a little outside of the simplex stay fixed. -/
 theorem exists_shrink {ι : Type} [Fintype ι] (b : AffineBasis ι ℝ (Fin 3 → ℝ)) {p : Fin 3 → ℝ} (hp : p ∈ convexHull ℝ (range b)) {ε : ℝ}
     (hε : 0 < ε) {U : Set (Fin 3 → ℝ)} (hU : U ∈ 𝓝 p) :
-    ∃ F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow F {x | ∃ i, b.coord i x ≤ -ε} ∧ F 1 '' convexHull ℝ (range b) ⊆ U := by
+    ∃ F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow F {x | ∃ i, b.coord i x ≤ -ε} ∧ F 1 '' convexHull ℝ (range b) ⊆ U ∧
+      ∃ μ : ℝ, 0 < μ ∧ ∀ x ∈ convexHull ℝ (range b), F 1 x = p + μ • (x - p) := by
   set A := convexHull ℝ (range b) with hA
   have hAc := (Set.finite_range b).isCompact_convexHull
   obtain ⟨R, hR⟩ := hAc.isBounded.subset_closedBall p
@@ -56,9 +57,10 @@ theorem exists_shrink {ι : Type} [Fintype ι] (b : AffineBasis ι ℝ (Fin 3 �
     convert this using 2
     rw [cut, mul_neg_one]
   obtain ⟨L, hL, hb⟩ := Tame.exists_common hv
-  set τ := (L + 1)⁻¹ with hτ
+  set τ := (L + 2)⁻¹ with hτ
   have hτ0 : 0 < τ := by positivity
-  have hτ1 : τ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+  have hτ2 : τ < 1 := inv_lt_one_of_one_lt₀ (by linarith)
+  have hτ1 : τ ≤ 1 := hτ2.le
   obtain ⟨F, h1, h2⟩ := exists_flow (v := fun x j => cut (g x) (p j - x j) * τ) (fun j => ((hv j).mul_const τ).1) (c := L * τ)
     (by positivity) (by rw [hτ, ← div_eq_mul_inv, div_lt_one (by positivity)]; linarith)
     (fun j x y => by
@@ -88,7 +90,7 @@ theorem exists_shrink {ι : Type} [Fintype ι] (b : AffineBasis ι ℝ (Fin 3 �
   obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.1 hU
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hδ (by linarith : 0 < R + 1)) (by linarith : 1 - τ < 1)
   obtain ⟨G, h5, h6⟩ := h1.exists_iterate N
-  refine ⟨G, h5.mono fun x hx => ?_, ?_⟩
+  refine ⟨G, h5.mono fun x hx => ?_, ?_, (1 - τ) ^ N, pow_pos (by linarith) N, fun x hx => by rw [h6, (h4 N x hx).1]⟩
   · funext j
     have : cut (g x) (p j - x j) = 0 := by rw [gO x hx, cut, neg_zero]; exact max_eq_left (min_le_left _ _)
     simp only [this, zero_mul, Pi.zero_apply]
@@ -254,7 +256,7 @@ theorem Triangles.TriSphere.exists_split_flow (hQ : Q.TriSphere) :
     rcases (Finset.fold_min_lt _).1 h6 with h7 | ⟨i, -, h7⟩
     · linarith
     · exact ⟨i, h7⟩
-  obtain ⟨F₁, f₁, m₁⟩ := exists_shrink b hp0 hε (U := H.symm ⁻¹' {y | c < F₂ 1 y 2}) (cH'.continuousAt.preimage_mem_nhds near)
+  obtain ⟨F₁, f₁, m₁, -⟩ := exists_shrink b hp0 hε (U := H.symm ⁻¹' {y | c < F₂ 1 y 2}) (cH'.continuousAt.preimage_mem_nhds near)
   have o₁ : IsOpen (H ⁻¹' {x | ∃ i, b.coord i x < -ε}) := by
     refine IsOpen.preimage cH ?_
     rw [Set.setOf_exists]

@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2955",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts",
+  "decides": "Open a third pull request that merges 5 more definitions of [n]?",
+  "statement": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts: five more Lean files use the shared sum QStep.qIntSym. Every result keeps its value; no paper text or predicted value changes.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5y4s1VeZwgTQMfZEexJiZk"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2014",
+      "quote": "Open it, merge when green"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2014",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Leave out the α files",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ]
+}

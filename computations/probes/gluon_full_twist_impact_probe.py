@@ -22,6 +22,7 @@ import mpmath as mp
 
 from pyhecke.atom import build_atom_nf_mp, pn_interface_offset
 from pyhecke.gram import _q0_50dps_str, hm_mp, tr_m_mp
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 DPS = 50
 GLUONS = {"sigma0^2": [0, 0], "full_twist": [0, 1, 0, 1, 0, 1]}
@@ -120,9 +121,9 @@ def main():
                                  "the proton pin (stem not under ideal_muon, QOU_Q0_ANCHOR unset)")
         path = os.path.join(os.path.dirname(__file__), "gluon-full-twist-impact.witness.json")
         with open(path, "w") as f:
-            json.dump(out, f, indent=2)
+            json.dump(out, f, indent=2, default=_mpf_strict_json_default)
             f.write("\n")
-        print(json.dumps(out, indent=2))
+        print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
 
 if __name__ == "__main__":
     main()

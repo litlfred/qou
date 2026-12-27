@@ -246,7 +246,8 @@ neutron's fraction and the `σ⁻¹` branch the proton's: the split is
 **cross-weighted**, the shape a barycentric lever arm takes.
 
 🛑 This is an **algebraic identity**, not a derivation. It re-expresses `δ/4`
-in the corpus's own quantities and supplies no mechanism; what it buys is that
+in the corpus's own quantities and supplies no mechanism (one is proposed, under a
+stated averaging rule, in `PreTranscription.T2LeastActionPairWeight`); what it buys is that
 the open coefficient now has a name and a candidate reading that can be tested.
 The test is `massFraction_like_pair`, immediately below, and it fails. -/
 theorem tPN_eq_proton_mass_fraction (mp mn : ℝ) (hpos : mp + mn ≠ 0) :

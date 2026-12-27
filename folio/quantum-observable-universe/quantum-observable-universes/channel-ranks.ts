@@ -12,14 +12,14 @@ export default theorem({
     "def:quantum-observable-universe",
     "prop:transcription-fibre-rank-two",
     "thm:crossing-from-loop-value",
+    "prop:fibre-functors-from-forms",
   ],
-  cites: ["bichon2003"],
   tags: ["fundamental-object", "braiding", "loop-value", "fibre-functor"],
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-27",
-      body: "Proved over any commutative ring. Lean: items 1 and 2 are channels_of_self_dual (MathlibExt/FormChannels.lean, MathlibExt/QuantumSL2/CrossingChannels.lean), item 3 is channel_ranks, condition (N) for the ranks n^2 - 1 and 1 is rankNaturality_iff, and the example is channel_ranks_super; there the grading group is the weight lattice of QOU/Core/QFaithfulObservableUniverseWitness.lean, and the two vectors have the weights 0 and (1, 0). The Lean structure of a quantum observable universe does not carry two-strand chirality, so it is a hypothesis there. The statement that every rank n >= 2 occurs is cited, not proved.",
+      body: "Proved over any commutative ring. Lean: items 1 and 2 are channels_of_self_dual (MathlibExt/FormChannels.lean, MathlibExt/QuantumSL2/CrossingChannels.lean), item 3 is channel_ranks, condition (N) for the ranks n^2 - 1 and 1 is rankNaturality_iff, and the example is channel_ranks_super; there the grading group is the weight lattice of QOU/Core/QFaithfulObservableUniverseWitness.lean, and the two vectors have the weights 0 and (1, 0). The Lean structure of a quantum observable universe does not carry two-strand chirality, so it is a hypothesis there. The statement that every rank n >= 2 occurs is prop:fibre-functors-from-forms, item 3.",
     },
   ],
 });

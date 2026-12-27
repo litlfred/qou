@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-photon-electron-minimal-pair",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-electron-minimal-pair",
+  "kind": "proof",
+  "title": "Proof that the photon vertex and the electron word are a minimal pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-electron-minimal-pair"
+  ],
+  "text": "photon-electron-minimal-pair-proof.md",
+  "provenance": "authored"
+}

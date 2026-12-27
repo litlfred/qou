@@ -16,12 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
-    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
+    "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
   "cites": [
     "references/neumann-reid",
-    "references/martelli2016",
     "references/mostow1968"
   ],
   "tags": [
