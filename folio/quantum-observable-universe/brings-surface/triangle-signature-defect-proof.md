@@ -19,4 +19,4 @@ So $pqr \le 20\,\delta$ in every case, with equality only at $(2,4,5)$, where $2
 
 *Part (iv).* If $(p,q) = (2,3)$, then $r \ge 7$ as before and $r \ne 7$ by hypothesis, so $r \ge 8$, and $24\,\delta - 6r = 18(r - 8) \ge 0$, with equality exactly at $r = 8$. Otherwise $pqr \le 20\,\delta < 24\,\delta$ by part (v), again strictly.
 
-Every step is an identity or an inequality between integers, and the Lean proof follows the same case split.
+Every step is an identity or an inequality between integers.

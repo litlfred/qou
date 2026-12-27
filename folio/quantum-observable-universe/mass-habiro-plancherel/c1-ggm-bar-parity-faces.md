@@ -37,7 +37,7 @@ without a sign twist, and the twist is forced rather than fitted.
 
 **Conjectural content** is the positive half — that after the $(-1)^{m}$ twist
 the agreement is *exact*, so that the parity is the whole difference and not
-merely a difference. Items 1--3 are established at probe level; the
+merely a difference. Items 1--3 are checked numerically; the
 exact-coefficient identity is open.
 
 **One reading of the positive half is excluded.** The twist inverts *every*
