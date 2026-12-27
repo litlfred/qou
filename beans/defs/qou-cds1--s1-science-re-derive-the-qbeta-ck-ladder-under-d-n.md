@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-27T23:15:00Z
+updated_at: 2026-12-27T23:30:00Z
 parent: qou-wxhi
 targets:
     - 'conj:binding-qbeta-complex-volume'
@@ -9009,3 +9009,6 @@ Doc: docs/audits/2026-12-27-cds1-literature-pass-2.md (PR #20785, commit 18711c5
 
 ## 2026-12-27 23:15Z owner chose Ingest first
 Ingested arXiv:1309.4434 (library/arxiv-1309.4434v1) and nucl-th/0105043 (library/arxiv-nucl-th-0105043v1), commit 2ac54e8f39 on PR #20785. Read in full: g_S = dM_N^QCD/(m_d-m_u) and dg_V ~ -4e-5 are confirmed; neither supplies the factor 2.236. Scope-(a) stands. Next is an owner card: stop probing, or preregister the CVC reading as a Lean class with no instance.
+
+## 2026-12-27 23:30Z owner chose Preregister the CVC reading
+Commit 23188bc8b2 on PR #20785: Lean class QOU.Nuclear.CVCWard.CVCWardReading (no instance) and conj:qbeta-cvc-ward-reading. Open input is now named: the model quark-mass splitting dmq (and whether R2's split is total or strong-only). Bean stays open.
