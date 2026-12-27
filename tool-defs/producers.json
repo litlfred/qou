@@ -3661,16 +3661,6 @@
       "scriptExists": true
     },
     {
-      "script": "computations/qbeta/qbeta_direction_sanity_gate_probe.py",
-      "witnesses": [
-        "computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-direction-sanity-gate.ts"
-      ],
-      "scriptExists": true
-    },
-    {
       "script": "computations/qbeta/qbeta_fmap_phi_b_root_of_unity_reference.py",
       "witnesses": [],
       "blocks": [
@@ -3728,16 +3718,6 @@
         "folio/quantum-observable-universe/mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.ts",
         "folio/quantum-observable-universe/mass-endomorphism/chi-v3-closed-form-proof.ts",
         "folio/quantum-observable-universe/mass-endomorphism/per-block-hopf-jones-absorption-pattern.ts"
-      ],
-      "scriptExists": true
-    },
-    {
-      "script": "computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py",
-      "witnesses": [
-        "computations/qbeta/qbeta-q-eq-one-shadow-gate-probe.witness.json"
-      ],
-      "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-q-eq-one-shadow-gate.ts"
       ],
       "scriptExists": true
     },
