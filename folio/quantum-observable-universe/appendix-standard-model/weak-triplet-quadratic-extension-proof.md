@@ -7,4 +7,4 @@ $$
   (e_1 f_0 - e_0 f_1)\,x + (e_0 f_1 - e_1 f_0)\,x^{-1} = (e_1 f_0 - e_0 f_1)(x - x^{-1}).
 $$
 
-*Item 3.* A map that commutes with multiplication by $x$ is determined by its value $m = m_0 + m_1 x$ at $1$, because $1$ and $x$ span $E$; it is multiplication by $m$. Since $c(1) = 1$, commuting with $c$ gives $\bar m = m$. The coefficient of $x$ in $\bar m = m_0 + d\,m_1 - m_1 x$ is $-m_1$. So $2m_1 = 0$, hence $m_1 = 0$ and $m = m_0 \in R$. The last remark of the item is $x - x^{-1} = x - (d - x) = 2x - d$. $\square$
+*Item 3.* A map that commutes with multiplication by $x$ is determined by its value $m = m_0 + m_1 x$ at $1$, because $1$ and $x$ span $E$; it is multiplication by $m$. Since $c(1) = 1$, commuting with $c$ gives $\bar m = m$. The coefficient of $x$ in $\bar m = m_0 + d\,m_1 - m_1 x$ is $-m_1$. So $2m_1 = 0$, hence $m_1 = 0$ and $m = m_0 \in R$. For the triplet, $W_1 = c$ by definition, and $x - x^{-1} = x - (d - x) = 2x - d$. Applying $c$ twice does nothing, so $W_x W_1$ is multiplication by $x$. A map that commutes with every $W_e$ therefore commutes with $c$ and with multiplication by $x$, and the first part applies. $\square$

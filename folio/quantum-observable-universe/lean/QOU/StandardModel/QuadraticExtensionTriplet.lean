@@ -100,6 +100,17 @@ theorem conj_eq_charged (v : R × R) :
     conj d v = charged d ((1, 0) : R × R) v ∧ neutral d v = (2 : R) • mulX d v - d • v := by
   constructor <;> ext <;> simp [conj, charged, neutral, mul, mulX, mulXinv] <;> ring
 
+/-- Only scalars commute with all charged maps: `W_x W_1` is multiplication by `x`, and `W_1` is
+the conjugation. -/
+theorem commutant_charged (h2 : IsRegular (2 : R)) (f : R × R → R × R)
+    (hadd : ∀ v w, f (v + w) = f v + f w) (hsmul : ∀ (c : R) v, f (c • v) = c • f v)
+    (hW : ∀ e v, f (charged d e v) = charged d e (f v)) : ∃ s : R, ∀ v, f v = s • v := by
+  have hx : ∀ v, mulX d v = charged d (0, 1) (charged d (1, 0) v) := fun v => by
+    ext <;> simp [conj, charged, mul, mulX]
+  have hc : ∀ v, conj d v = charged d (1, 0) v := fun v => (conj_eq_charged d v).1
+  exact commutant d h2 f hadd hsmul (fun v => by rw [hx, hW, hW, ← hx])
+    (fun v => by rw [hc, hW, ← hc])
+
 /-- `prop:weak-triplet-quadratic-extension`: the items of the proposition together. -/
 theorem weak_triplet_quadratic_extension :
     (∀ v, conj d (mulX d v) = mulXinv d (conj d v) ∧
@@ -112,8 +123,11 @@ theorem weak_triplet_quadratic_extension :
     (IsRegular (2 : R) → ∀ f : R × R → R × R, (∀ v w, f (v + w) = f v + f w) →
       (∀ (c : R) v, f (c • v) = c • f v) → (∀ v, f (mulX d v) = mulX d (f v)) →
       (∀ v, f (conj d v) = conj d (f v)) → ∃ s : R, ∀ v, f v = s • v) ∧
-    (∀ v, conj d v = charged d ((1, 0) : R × R) v ∧ neutral d v = (2 : R) • mulX d v - d • v) :=
+    (∀ v, conj d v = charged d ((1, 0) : R × R) v ∧ neutral d v = (2 : R) • mulX d v - d • v) ∧
+    (IsRegular (2 : R) → ∀ f : R × R → R × R, (∀ v w, f (v + w) = f v + f w) →
+      (∀ (c : R) v, f (c • v) = c • f v) →
+      (∀ e v, f (charged d e v) = charged d e (f v)) → ∃ s : R, ∀ v, f v = s • v) :=
   ⟨fun v => ⟨conj_mulX d v, conj_neutral d v⟩,
-    fun e f v => ⟨neutral_charged d e v, charged_charged d e f v⟩, commutant d, conj_eq_charged d⟩
+    fun e f v => ⟨neutral_charged d e v, charged_charged d e f v⟩, commutant d, conj_eq_charged d, commutant_charged d⟩
 
 end QOU.StandardModel.QuadraticExtensionTriplet
