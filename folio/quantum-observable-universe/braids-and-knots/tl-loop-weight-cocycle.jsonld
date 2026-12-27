@@ -12,7 +12,7 @@
   ],
   "label": "prop:tl-loop-weight-cocycle",
   "kind": "proposition",
-  "title": "The loop-weight derivative of Temperley–Lieb multiplication is a Hochschild 2-cocycle",
+  "title": "The loop-weight derivative of Temperley–Lieb multiplication is a Hochschild 2-cocycle, not a coboundary on nonsemisimple blocks",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-glossary-temperley-lieb-algebra"
   ],
@@ -26,10 +26,9 @@
     "temperley-lieb",
     "hochschild-cohomology",
     "deformation",
-    "root-of-unity",
-    "cited-result"
+    "root-of-unity"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightBlocks.loop_weight_class",
   "text": "tl-loop-weight-cocycle.md",
   "provenance": "authored"
 }

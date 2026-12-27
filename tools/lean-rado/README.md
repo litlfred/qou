@@ -5,7 +5,13 @@ many triangles: `MathlibExt.Rado.nonempty_triangulation` in [`Rado/Main.lean`](R
 A compact one has a finite triangulation: `MathlibExt.Rado.nonempty_finiteTriangulation` in
 [`Rado/Compact.lean`](Rado/Compact.lean).
 
-For both theorems `#print axioms` reports `[propext, Classical.choice, Quot.sound]`. There is no `sorry`.
+Any finite set of points (for instance branch values) can be made vertices:
+`MathlibExt.Rado.exists_triangulation_vertices`, and `exists_finite_triangulation_vertices` with
+finitely many triangles on a compact surface, both in [`Rado/Main.lean`](Rado/Main.lean). The
+step is a stellar subdivision of any triangulation at a point (`Triangulation.exists_vertices`
+in [`Rado/Subdivide.lean`](Rado/Subdivide.lean)).
+
+For all these theorems `#print axioms` reports `[propext, Classical.choice, Quot.sound]`. There is no `sorry`.
 
 This is a standalone Lake package on Lean v4.32.2. It needs only Mathlib and
 [`alonamaloh/schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean) (Apache-2.0), required by pinned commit.
@@ -23,7 +29,11 @@ Build: `cd tools/lean-rado && lake exe cache get && lake build`.
 | Segments and cells | `CircleSegments`, `SurfaceSegments`, `ChartSystem`, `ChartRuns`, `ChartCells`, `FaceCells`, `GlobalCells` |
 | Locally finite triangulations and gluing | `LocTriangulation` |
 | Cell structure to triangulation | `Assembly` |
+| Given points as vertices (stellar subdivision) | `Subdivide` |
+| Mod-2 simplicial homology; `#V − #E + #F = b₀ − b₁ + b₂` | `SimplicialHomology` |
 | The theorems | `Compact`, `Main` |
 
-Bean `qou-0nr6`. Still open: topological surfaces (Radó's theorem without a complex structure),
+Bean `qou-0nr6`. Still open (bean `qou-ch2g`): the mod-2 Betti numbers of a triangulation are those
+of the space, so that the combinatorial Euler characteristic equals `2 - 2g`; and
+topological surfaces (Radó's theorem without a complex structure),
 which needs a different way to make the circles meet in finitely many points.
