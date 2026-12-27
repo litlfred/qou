@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295",
-  "sourceCommitSha": "427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295",
-  "sourceTree": "010a1fcf85585c09d9ed59fc73b4d87bfab6ade8",
-  "sourceCommitAt": "2026-12-27T07:02:16Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/d9e0249213135ce993485f7408fdc03d153ede0a",
+  "sourceCommitSha": "d9e0249213135ce993485f7408fdc03d153ede0a",
+  "sourceTree": "883083f6cbb3db3d69abf417fc2eaf5447a44fba",
+  "sourceCommitAt": "2026-12-27T10:44:17Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -52055,7 +52055,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 53622,
+      "fileCount": 53665,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -52443,7 +52443,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 27639,
+      "fileCount": 27682,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -68351,8 +68351,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295",
+    "sha": "d9e0249213135ce993485f7408fdc03d153ede0a",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52074431789"
+    "run": "52097677713"
   }
 }
