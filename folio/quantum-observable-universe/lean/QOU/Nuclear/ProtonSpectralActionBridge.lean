@@ -133,12 +133,6 @@ section OrderedCommRingLayer
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left (le_of_not_gt hnb) (le_of_lt ha)
-  rw [mul_zero] at hmul
-  exact not_lt_of_ge hmul hab
-
 /-- **Split Levi Branch 2 strictly raises proton Y-junction confinement (`branch2_y_junction_exceeds_branch1`).**
 Over any strictly ordered commutative ring with `t · t⁻¹ = 1` and `1 < t`:
 `0 < c₃⁽²⁾ < c₃⁽¹⁾ < 1` and `0 < E_gluon⁽¹⁾(p) < E_gluon⁽²⁾(p)`. -/
@@ -150,10 +144,10 @@ theorem branch2_y_junction_exceeds_branch1 {t ti : R} (ht : t * ti = 1) (ht1 : 1
     yJunctionEnergy (qOf t) (qiOf ti) (c3Branch1 ti) <
       yJunctionEnergy (qOf t) (qiOf ti) (c3Branch2 ti) := by
   have ht_pos : 0 < t := lt_trans zero_lt_one ht1
-  have hti_pos : 0 < ti := pos_of_pos_mul_pos ht_pos (by rw [ht]; exact zero_lt_one)
+  have hti_pos : 0 < ti := pos_of_mul_pos_right (by rw [ht]; exact zero_lt_one) ht_pos.le
   have hti_lt1 : ti < 1 := by
     have hfac : t * (1 - ti) = t - 1 := by linear_combination -ht
-    exact sub_pos.mp (pos_of_pos_mul_pos ht_pos (by rw [hfac]; exact sub_pos.mpr ht1))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hfac]; exact sub_pos.mpr ht1) ht_pos.le)
   have hc2_pos : 0 < c3Branch2 ti := pow_pos hti_pos 84
   have hc1_lt1 : c3Branch1 ti < 1 := pow_lt_one₀ hti_pos.le hti_lt1 (by norm_num)
   have hc2_lt_c1 : c3Branch2 ti < c3Branch1 ti := by

@@ -24,7 +24,7 @@
     "binding",
     "optimal"
   ],
-  "leanRef": "qou:QOU.Observations.h2_lp_dual_binding",
+  "leanRef": "qou:QOU.Molecular.h2_lp_dual_binding",
   "text": "h2-lp-dual-binding.md",
   "provenance": "authored"
 }

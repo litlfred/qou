@@ -30,7 +30,7 @@
     "graded-mikusinski",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TwoFiltrationBridge",
+  "leanRef": "qou:QOU.BraidKnot.TwoFiltrationBridge",
   "text": "two-filtration-bridge.md",
   "provenance": "authored"
 }

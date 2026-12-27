@@ -3007,10 +3007,19 @@
   "QOU/MathlibExt/Plucker/Wronskian.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringContact.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOsculatingDivisor.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringPlaneSections.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {

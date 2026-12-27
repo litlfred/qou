@@ -66,15 +66,6 @@ private lemma nonneg_of_pos_mul_nonneg
     have hneg : a * b < 0 := mul_neg_of_pos_of_neg ha h
     linarith
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases le_or_gt b 0 with h | h
-  · exfalso
-    have hnp : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le h
-    linarith
-  · exact h
-
 /-! ## Section 1: `N50` (`qou-kewy`, `qou-nk50`) — Raw-Normalised Thomas Candidate in `7`-Magic Chamber -/
 
 /-- Spherical nuclear `(nOsc, ell, aligned)` subshell quantum numbers (`N50`). -/
@@ -330,13 +321,13 @@ theorem n50_thomas_in_seven_magic_chamber
       linear_combination -16 * hρ_sq
     have hsq_nn : 0 ≤ (q ^ 2 - 1) ^ 2 := sq_nonneg (q ^ 2 - 1)
     have hprod : 0 < (5 - 4 * ρ) * (5 + 4 * ρ) := by
-      apply pos_of_pos_mul_pos hq4p1_pos
+      refine pos_of_mul_pos_right ?_ hq4p1_pos.le
       rw [hρ_hi_eq]
       linarith
     have hsum_pos : 0 < 5 + 4 * ρ := by linarith
     have hprod_comm : (5 + 4 * ρ) * (5 - 4 * ρ) = (5 - 4 * ρ) * (5 + 4 * ρ) := by ring
     rw [← hprod_comm] at hprod
-    have hsub : 0 < 5 - 4 * ρ := pos_of_pos_mul_pos hsum_pos hprod
+    have hsub : 0 < 5 - 4 * ρ := pos_of_mul_pos_right hprod hsum_pos.le
     linarith
   have hρ_lo : 6 < 5 * ρ := by
     have hρ_lo_eq :
@@ -352,14 +343,14 @@ theorem n50_thomas_in_seven_magic_chamber
       have hnn : 0 ≤ (111 - 100 * q) * (111 + 100 * q) := mul_nonneg (by linarith) (by linarith)
       linarith
     have hprod : 0 < (5 * ρ - 6) * (5 * ρ + 6) := by
-      apply pos_of_pos_mul_pos (by linarith : 0 < 2 * (q ^ 4 + 1))
+      refine pos_of_mul_pos_right ?_ (le_of_lt (by linarith : 0 < 2 * (q ^ 4 + 1)))
       rw [hρ_lo_eq]
       have hp1 : 0 < (3 - 2 * q ^ 2) * (11 * q ^ 2 - 7) := mul_pos (by linarith) (by linarith)
       linarith
     have hsum_pos : 0 < 5 * ρ + 6 := by linarith
     have hprod_comm : (5 * ρ + 6) * (5 * ρ - 6) = (5 * ρ - 6) * (5 * ρ + 6) := by ring
     rw [← hprod_comm] at hprod
-    have hsub : 0 < 5 * ρ - 6 := pos_of_pos_mul_pos hsum_pos hprod
+    have hsub : 0 < 5 * ρ - 6 := pos_of_mul_pos_right hprod hsum_pos.le
     linarith
   have hC_lo : 12 < 185 * C := by
     have h10C : 6 * (q - 1) < 10 * C := by
