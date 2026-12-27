@@ -26,10 +26,11 @@ variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
 theorem y3_closed (hq21 : q ^ 2 + 1 ≠ 0) :
     QOU.QBeta.WeightSpaceMarkov.y3 q = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
   unfold QOU.QBeta.WeightSpaceMarkov.y3
-  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have e : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    linear_combination (-1 : K) * mul_self_mul_inv q
   rw [e]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^2*(q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ - 1) * (mul_inv_cancel₀ hq21)
 
 theorem jimboTrace_p3_eq_y3 (hq21 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     jimboTrace q hq 2 (p3 q hq) = QOU.QBeta.WeightSpaceMarkov.y3 q := by

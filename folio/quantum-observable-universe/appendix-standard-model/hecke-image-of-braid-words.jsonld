@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hecke-image-of-braid-words",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-image-of-braid-words",
+  "kind": "remark",
+  "title": "What is proved about the Hecke image of braid words, and what the realization conjecture adds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+  "tags": [
+    "standard-model",
+    "hecke-algebra",
+    "braid-groupoid",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.braidGroupoidFunctor_laws",
+  "text": "hecke-image-of-braid-words.md",
+  "provenance": "authored"
+}

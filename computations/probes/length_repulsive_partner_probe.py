@@ -2,10 +2,11 @@
 import json, random
 from mpmath import mpf, exp, log, sqrt, lambertw, e as mp_e
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
 set_compute_dps()
 from qou_substrate.constants import q_at
 q = q_at()
-hc = mpf("197.3269804"); me = mpf("0.51099895")
+hc = mpf("197.3269804"); me = mpf(M_E_MEV_STR)
 eps = me / (q * (q - 1))
 lpi = hc / mpf("139.57039"); lamC = hc / me
 ms = {"mN": mpf("938.918"), "mpi": mpf("139.57039")}

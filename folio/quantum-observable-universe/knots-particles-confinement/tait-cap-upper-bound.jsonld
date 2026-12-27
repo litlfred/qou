@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tait-cap-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tait-cap-upper-bound",
+  "kind": "proposition",
+  "title": "The Tait bond cap bounds every properly three-edge-coloured simple graph",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-collision-fusion-bond-gaps"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tait-cap-upper-bound"
+  ],
+  "tags": [
+    "tait-colouring",
+    "edge-colouring",
+    "matching",
+    "bond-graph",
+    "extremal-graph-theory"
+  ],
+  "leanRef": "qou:ToricConicOpt.TaitCapBound.card_le_nTait",
+  "text": "tait-cap-upper-bound.md",
+  "provenance": "authored"
+}

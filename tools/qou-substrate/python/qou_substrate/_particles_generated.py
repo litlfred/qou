@@ -80,7 +80,7 @@ PARTICLES = (
     # defined-in: def:higgs-field
     # lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord defines
     # lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord
-    {'id': 'higgs-field', 'label': 'def:higgs-field', 'symbol': 'Φ', 'kind': 'scalar-boson', 'lean_ref': 'qou:QOU.StandardModel.Particles.higgsFieldWord', 'lean_data': ('qou:QOU.StandardModel.Particles.higgsFieldWord',), 'word': (3, (1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'higgs-field', 'label': 'def:higgs-field', 'symbol': '𝔎_H', 'kind': 'scalar-boson', 'lean_ref': 'qou:QOU.StandardModel.Particles.higgsFieldWord', 'lean_data': ('qou:QOU.StandardModel.Particles.higgsFieldWord',), 'word': (3, (1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:pion
     # lean-ref: qou:QOU.StandardModel.Particles.pionPlus defines
     # lean-ref: qou:QOU.StandardModel.Particles.pionPlus
@@ -176,8 +176,8 @@ FAMILIES = (
     # lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
     {'label': 'def:antiparticle', 'kind': 'operation', 'lean_ref': 'qou:QOU.StandardModel.Particles.antiparticleCP'},
     # defined-in: def:borromean-quark
-    # lean-ref: qou:QOU.ParticleInteractions.BorromeanQuark defines
-    {'label': 'def:borromean-quark', 'kind': 'quark', 'lean_ref': 'qou:QOU.ParticleInteractions.BorromeanQuark'},
+    # lean-ref: qou:QOU.Archimedean.BorromeanBaryon defines
+    {'label': 'def:borromean-quark', 'kind': 'quark', 'lean_ref': 'qou:QOU.Archimedean.BorromeanBaryon'},
     # defined-in: def:hadron
     # lean-ref: qou:QOU.Hadron defines
     {'label': 'def:hadron', 'kind': 'hadron', 'lean_ref': 'qou:QOU.Hadron'},
@@ -203,8 +203,8 @@ FAMILIES = (
     # lean-ref: qou:QOU.Torsion.StableNucleus defines
     {'label': 'def:stable-nucleus', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.Torsion.StableNucleus'},
     # defined-in: def:isotope-word
-    # lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord defines
-    {'label': 'def:isotope-word', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.BraidsAndKnots.IsotopeWord'},
+    # lean-ref: qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope defines
+    {'label': 'def:isotope-word', 'kind': 'nucleus', 'lean_ref': 'qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope'},
     # defined-in: def:atom-word
     # lean-ref: qou:QOU.BraidKnot.AtomWord defines
     {'label': 'def:atom-word', 'kind': 'atom', 'lean_ref': 'qou:QOU.BraidKnot.AtomWord'},

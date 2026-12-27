@@ -137,12 +137,12 @@ theorem categoricalMass_nonneg {M : Type*} (sp : ArchimedeanAetherField M)
     `m_H = E_H / c_q²`, where `c_q = 1/(q-1)`. -/
 theorem mass_eq_energy_div_cq_sq {M : Type*} (sp : ArchimedeanAetherField M)
     (p : M) (hp : HeckeParams) (β : BraidWord)
-    (hq : sp.field p > 1) :
+    (_hq : sp.field p > 1) :
     categoricalMass sp p hp β =
       crossingEnergy sp p hp β / (1 / (sp.field p - 1)) ^ 2 := by
   unfold categoricalMass
-  have hne : sp.field p - 1 ≠ 0 := by linarith
-  field_simp
+  rw [one_div, inv_pow, div_inv_eq_mul]
+  ring
 
 /-- The photon (empty braid) has zero Hecke cost and hence zero mass. -/
 theorem photon_heckeCost_zero (hp : HeckeParams) :

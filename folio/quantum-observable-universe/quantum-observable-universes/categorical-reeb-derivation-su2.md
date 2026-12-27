@@ -1,7 +1,7 @@
-Identifying $\mathrm{SU}(2)$ with the unit three-sphere $S^3 \subset \mathbb{C}^2$, the Hopf fibration $\pi \colon S^3 \to S^2$ is the quotient by the right diagonal circle action $g \mapsto g \cdot \mathrm{diag}(e^{i\psi}, e^{-i\psi})$. The standard contact $1$-form on $S^3$,
+Identifying $\mathrm{SU}(2)$ with the unit three-sphere $S^3 \subset \mathbb{C}^2$, the Hopf fibration $\pi \colon S^3 \to S^2$ is the quotient by the right diagonal circle action $g \mapsto g \cdot \mathrm{diag}(e^{i\psi}, e^{-i\psi})$ on $g = \bigl(\begin{smallmatrix} \alpha & \beta \\ -\bar\beta & \bar\alpha \end{smallmatrix}\bigr)$. The standard contact $1$-form on $S^3$, in the coordinates $(\alpha, \bar\beta)$ that the action rotates in the same direction,
 
 $$
-  \varTheta = \frac{i}{2}\bigl(\bar\alpha\,d\alpha - \alpha\,d\bar\alpha + \bar\beta\,d\beta - \beta\,d\bar\beta\bigr),
+  \varTheta = \frac{i}{2}\bigl(\alpha\,d\bar\alpha - \bar\alpha\,d\alpha + \bar\beta\,d\beta - \beta\,d\bar\beta\bigr),
 $$
 
 satisfies $\varTheta \wedge d\varTheta \neq 0$ everywhere on $S^3$. Its Reeb vector field generates the Hopf circle fibres and induces on $A = \mathcal{O}(\mathrm{SU}(2))$ the derivation $\xi \colon A \to A$ acting on the coordinate generators by

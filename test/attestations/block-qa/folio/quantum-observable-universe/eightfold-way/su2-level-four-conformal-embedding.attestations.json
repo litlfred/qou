@@ -24,6 +24,21 @@
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "evidence": "Statement matches conformal_iff_level_one; narrative proof is a list of Lean names (missing the 3(l+3)=2(4l+2) argument).",
         "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "a17744c40f31",
+          "ts": "948ce7139694"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:10:01.507010Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Read .md, -proof.md and lean/QOU/EightfoldWay/FlavourLevelFourConformal.lean:97 (su2_level_four_conformal_embedding = dynkin_three_dim, conformal_iff_level_one, index_one_never_conformal, no_real_D4_condensation; twist_sq_gt_one for all j>=1 in the same module). Statement items (indices 4/1/0, conformal iff l=1 with c=2, index one never conformal, real q>1 twist^2>1 and q^4[5]_q>5q^4) match; restriction rule and etale criterion are cited, as the Scope line says. The earlier fail (proof a list of Lean names) is resolved: the proof now carries the argument (12l(l+3)=8l(4l+2) -> 3(l+3)=2(4l+2) -> l=1; 5l=-7 for index one; sum-of-squares (q^4-1)^2+q^2(q^2-1)^2, rechecked by hand). lean-direct exit 0; #print axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
