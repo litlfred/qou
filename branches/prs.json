@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:34:48Z",
- "generatedBy": "Merge the queue of ready qou PRs",
- "checksIncluded": true,
+ "generatedAt": "2026-12-27T19:51:17Z",
+ "generatedBy": "preview-index.yml run 52162373540",
+ "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -11,15 +11,20 @@
   "lastRefresh": "2026-12-27T19:34:48Z"
  },
  "previews": {
+  "claude-project-thread-l02lr3": {
+   "commit": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
+   "builtAt": "2026-12-27T19:40:37Z",
+   "newPages": 221
+  },
+  "claude-project-thread-rx1cfx": {
+   "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
+   "builtAt": "2026-12-27T19:31:46Z",
+   "newPages": 236
+  },
   "claude-project-thread-recoqi": {
    "commit": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
    "builtAt": "2026-12-27T18:44:52Z",
    "newPages": 111
-  },
-  "claude-project-thread-l02lr3": {
-   "commit": "8110abb3213546ac05165fe5d073862ce3358dea",
-   "builtAt": "2026-12-27T18:24:41Z",
-   "newPages": 6
   },
   "claude-project-thread-rordpb": {
    "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
@@ -33,6 +38,287 @@
   }
  },
  "prs": [
+  {
+   "number": 20985,
+   "title": "Where the single-valued polylogarithm vanishes, in every weight",
+   "stage": "draft",
+   "labels": [],
+   "head": "b6d8a1518a54c2c4763d71459ecea835e051b97b",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-27T19:49:14Z",
+   "createdAt": "2026-12-27T19:49:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 20983,
+   "title": "Row F37: when the fall-off of a bond is exponential, with proof and Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "cddcbc57ab162e8e53cebd615b48ea662c9908c5",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T19:49:07Z",
+   "createdAt": "2026-12-27T19:43:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 20979,
+   "title": "Prove that the complex volume is a value of the Rogers dilogarithm on the extended Bloch group",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e1410322177224a9324351f50a8ccb5728690ebb",
+   "branch": "claude/complex-volume-rogers-2026-12-27",
+   "updatedAt": "2026-12-27T19:48:58Z",
+   "createdAt": "2026-12-27T19:38:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 20964,
+   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "3c621e2877b6a30be89f53a8a98e8d772f823083",
+   "branch": "claude/torus-knot-coloured-jones-g0novz",
+   "updatedAt": "2026-12-27T19:48:18Z",
+   "createdAt": "2026-12-27T19:11:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20885,
+   "title": "The complement of the Borromean rings: two ideal octahedra, proved",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cb52197e83135303e873b963c4023b087d1f5e9f",
+   "branch": "claude/borromean-complement-g0novz",
+   "updatedAt": "2026-12-27T19:48:17Z",
+   "createdAt": "2026-12-27T16:48:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20971,
+   "title": "Prove that the mass is not a multiple of q \u2212 1, and retire the photon-threading conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "cac3f29545f36e4ae27a593ad2b39acaaa3b0fc1",
+   "branch": "claude/photon-threading-not-mass",
+   "updatedAt": "2026-12-27T19:47:38Z",
+   "createdAt": "2026-12-27T19:19:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "9b685a2da7910ecb2bb171db14393e058ea0eee2",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T19:47:03Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 20955,
+   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
+   "stage": "draft",
+   "labels": [],
+   "head": "a8f0c5ab30712bfed53c72e4bf733e93ccf64a0b",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-27T19:45:23Z",
+   "createdAt": "2026-12-27T18:52:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b3d95dd607d67acabfd74b722eb12d77c9ef25fe",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T19:44:32Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 20891,
+   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "5c9d613f6a19d4190159702a0776b66d82ba3c0f",
+   "branch": "claude/project-thread-recoqi",
+   "updatedAt": "2026-12-27T19:44:31Z",
+   "createdAt": "2026-12-27T16:54:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
+   },
+   "preview": "claude-project-thread-recoqi"
+  },
+  {
+   "number": 20817,
+   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c9762474ad9c0e4cf514a743b0db615170a1ef6",
+   "branch": "claude/project-thread-e2pxws",
+   "updatedAt": "2026-12-27T19:42:21Z",
+   "createdAt": "2026-12-27T14:50:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   }
+  },
+  {
+   "number": 20982,
+   "title": "Rename Lean declarations whose full names were used twice",
+   "stage": "draft",
+   "labels": [],
+   "head": "7a9d6ac278739d48545b63447012391035d88567",
+   "branch": "claude/lean-name-repeats",
+   "updatedAt": "2026-12-27T19:41:20Z",
+   "createdAt": "2026-12-27T19:41:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20981,
+   "title": "Genus and Euler characteristic of a compact Riemann surface, proved without triangulations",
+   "stage": "draft",
+   "labels": [],
+   "head": "507a81a51674a60f9dfe7c7ce5d6e46074629f81",
+   "branch": "claude/genus-from-euler-characteristic-g0novz",
+   "updatedAt": "2026-12-27T19:41:18Z",
+   "createdAt": "2026-12-27T19:41:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20980,
+   "title": "Separate nuclear from weak isospin in seven statements (Coulomb charge, N34/F8, colour conjecture)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6f2feb533dfb65c0be12b69b5ff83ed447cf286e",
+   "branch": "claude/defsync-isospin-statements-2026-12-27",
+   "updatedAt": "2026-12-27T19:39:58Z",
+   "createdAt": "2026-12-27T19:39:58Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20976,
+   "title": "Prove Sauloy's Proposition 4.1 on the Lie algebra of the Stokes sheaf in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "59eb9b265144ae2f174c50529bb342a574679f9c",
+   "branch": "claude/cited-results-sauloy-4-1",
+   "updatedAt": "2026-12-27T19:36:04Z",
+   "createdAt": "2026-12-27T19:35:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 20975,
+   "title": "Prove Dimofte and Garoufalidis's Remark 1.10 on the higher-loop invariants of a triangulation in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bbe7624d07d4089b49f7804d36d9bb215d258922",
+   "branch": "claude/cited-results-dimofte-1-10",
+   "updatedAt": "2026-12-27T19:36:02Z",
+   "createdAt": "2026-12-27T19:34:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 20936,
+   "title": "PR board: merge train in the KG and on the board",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b9612361fdef6ab40172c0c6853426c8a49c81c4",
+   "branch": "claude/project-thread-rx1cfx",
+   "updatedAt": "2026-12-27T19:35:55Z",
+   "createdAt": "2026-12-27T18:33:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
+   },
+   "preview": "claude-project-thread-rx1cfx"
+  },
+  {
+   "number": 20872,
+   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
+   "branch": "claude/five-two-complement-g0novz",
+   "updatedAt": "2026-12-27T19:34:51Z",
+   "createdAt": "2026-12-27T16:29:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
@@ -137,30 +423,6 @@
    }
   },
   {
-   "number": 20971,
-   "title": "Prove that the mass is not a multiple of q \u2212 1, and retire the photon-threading conjecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "859d0eea7f90c5d39f0703b8b5bcf939809437e3",
-   "branch": "claude/photon-threading-not-mass",
-   "updatedAt": "2026-12-27T19:19:33Z",
-   "createdAt": "2026-12-27T19:19:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20959,
    "title": "Binding colour-vs-charge probes at canonical precision",
    "stage": "merge",
@@ -253,44 +515,6 @@
    }
   },
   {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bc2d77efbcbce5a64ceefee749afb58743acbb67",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T19:11:44Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20964,
-   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "1230f3a3d2108e9b0715439d7488c2527d9d9fa5",
-   "branch": "claude/torus-knot-coloured-jones-g0novz",
-   "updatedAt": "2026-12-27T19:11:40Z",
-   "createdAt": "2026-12-27T19:11:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20954,
    "title": "Label proofs that rest on an outside source as \"Proof (cited)\"; one \u25a1 and one heading per proof",
    "stage": "draft",
@@ -363,27 +587,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1682f8a4ca10fe50483b759cf030c0daa6dae6a4",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T19:08:28Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -484,21 +687,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 20955,
-   "title": "Row F8: sin\u00b2\u03b8 = 3/8 rests on one swap factor, not on the volume form",
-   "stage": "draft",
-   "labels": [],
-   "head": "9672ed0e557755a2a4937b99643e60eef2196537",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T18:52:53Z",
-   "createdAt": "2026-12-27T18:52:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
    "number": 20953,
    "title": "KG: schema, diagram, readers and consumers for the reference datasets",
    "stage": "merge",
@@ -537,21 +725,6 @@
    }
   },
   {
-   "number": 20872,
-   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
-   "stage": "draft",
-   "labels": [],
-   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
-   "branch": "claude/five-two-complement-g0novz",
-   "updatedAt": "2026-12-27T18:49:31Z",
-   "createdAt": "2026-12-27T16:29:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20917,
    "title": "Link five more pages to results that the paper now proves",
    "stage": "draft",
@@ -560,18 +733,6 @@
    "branch": "claude/links-to-proofs-2-g0novz",
    "updatedAt": "2026-12-27T18:49:27Z",
    "createdAt": "2026-12-27T18:06:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20885,
-   "title": "The complement of the Borromean rings: two ideal octahedra, proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "cb52197e83135303e873b963c4023b087d1f5e9f",
-   "branch": "claude/borromean-complement-g0novz",
-   "updatedAt": "2026-12-27T18:49:25Z",
-   "createdAt": "2026-12-27T16:48:27Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -593,53 +754,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20891,
-   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "659b3b804b6cb832bfd58d68ae37018de948938f",
-   "branch": "claude/project-thread-recoqi",
-   "updatedAt": "2026-12-27T18:48:06Z",
-   "createdAt": "2026-12-27T16:54:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
-   },
-   "preview": "claude-project-thread-recoqi",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "3f465a508d27d8a638b14df1ae6c9563b729a168",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T18:45:01Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -856,29 +970,6 @@
     "preflight": "ok",
     "qa": "",
     "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20936,
-   "title": "PR board: merge train in the KG and on the board",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c211ac2d9031f69113360a2274c7f502475c7f3a",
-   "branch": "claude/project-thread-rx1cfx",
-   "updatedAt": "2026-12-27T18:35:07Z",
-   "createdAt": "2026-12-27T18:33:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "skip",
-    "build": "run",
     "anyFail": false
    }
   },

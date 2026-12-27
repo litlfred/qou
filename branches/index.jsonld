@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T19:34:48Z",
+  "prov:generatedAtTime": "2026-12-27T19:51:17Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -20,6 +20,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-l02lr3/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-l02lr3/_build-record.json"
+      },
+      "slug": "claude-project-thread-l02lr3",
+      "branch": "claude/project-thread-l02lr3",
+      "commit": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
+      "builtAt": "2026-12-27T19:40:37Z",
+      "newPages": 221,
+      "pr": 20052,
+      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
+      "@id": "./claude-project-thread-rx1cfx/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-rx1cfx/_build-record.json"
+      },
+      "slug": "claude-project-thread-rx1cfx",
+      "branch": "claude/project-thread-rx1cfx",
+      "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
+      "builtAt": "2026-12-27T19:31:46Z",
+      "newPages": 236,
+      "pr": 20936,
+      "title": "PR board: merge train in the KG and on the board"
+    },
     {
       "@id": "./claude-project-thread-recoqi/",
       "@type": [
@@ -36,23 +70,6 @@
       "newPages": 111,
       "pr": 20891,
       "title": "Ordered wave step: how the photon directions relate to the pilot wave"
-    },
-    {
-      "@id": "./claude-project-thread-l02lr3/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-l02lr3/_build-record.json"
-      },
-      "slug": "claude-project-thread-l02lr3",
-      "branch": "claude/project-thread-l02lr3",
-      "commit": "8110abb3213546ac05165fe5d073862ce3358dea",
-      "builtAt": "2026-12-27T18:24:41Z",
-      "newPages": 6,
-      "pr": 20052,
-      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
