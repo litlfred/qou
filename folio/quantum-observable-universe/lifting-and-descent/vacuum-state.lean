@@ -8,7 +8,9 @@ import Mathlib.CategoryTheory.Monoidal.Category
 # QOU.Torsion.vacuum_state — Existence and uniqueness of the vacuum state
 
 Given a QOU (𝒞, A, ω), the Frobenius trace on the direct limit algebra
-𝒜_∞ = lim End_𝒞(Aₙ) is the unique G_q-invariant R-linear functional.
+𝒜_∞ = lim End_𝒞(Aₙ) is the unique normalised R-linear functional compatible with
+descent, when level 0 is spanned by the identity. Invariance under G_q alone
+does not single it out.
 
 ## References
 
@@ -50,10 +52,10 @@ structure FrobeniusTraceSystem (T : AlgebraTower R) where
     algebra is one-dimensional, so any R-linear functional is proportional
     to the Frobenius trace.
 
-    This follows from the QOU axiom Hom(𝟙, Ad(A)) = 0 together with
-    Schur's lemma in the rigid monoidal category 𝒞: the adjoint
-    representation has no invariant vectors, forcing End_𝒞(A₀) ≅ R. -/
--- Ref: [leitner2026] §1, Axiom (QOU3)
+    This is a hypothesis. It holds when End_𝒞(A₀) is spanned by the
+    identity and the trace of the identity is `1` (`schur_of_spanned_by`), which the QOU axiom Hom(𝟙, Ad(A)) = 0 does not imply: for
+    A₀ = 𝒪(SU(2)) it fails (`ex:vacuum-state-su2`). -/
+-- Ref: [leitner2026] §3, Proposition: Vacuum state (hypothesis at level 0)
 structure VanishingCondition (T : AlgebraTower R)
     (ft : FrobeniusTraceSystem (R := R) T) where
   /-- At level 0, any R-linear functional is proportional to the trace. -/
