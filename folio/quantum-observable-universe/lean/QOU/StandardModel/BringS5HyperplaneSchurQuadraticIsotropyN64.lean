@@ -69,17 +69,6 @@ Bring's 4D `A_4` zero-sum hyperplane `W_4 = \{x \in R^5 : \sum_{i=1}^5 x_i = 0\}
 
 namespace QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
 
-/-- Constructive ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## §1. Explicit 5-Coordinate Ambient Space `Vec5 R` & `S_5` 2-Transitivity Classification -/
 
 section AmbientVec5AndTwoTransitivity
@@ -445,7 +434,7 @@ theorem joint_n64_n65_w4_isotropic_dispersion_and_pole
           a ^ 4 * (sumSq2 k) ^ 2 = (row34LatticeMassSq q qi) ^ 2) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hm_pos : 0 < row34LatticeMassSq q qi := by
     unfold row34LatticeMassSq
     exact mul_pos (pow_pos (by linarith) 2) hqi_pos

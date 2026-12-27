@@ -32,7 +32,7 @@
     "50-digit-precision",
     "numerical-witness"
   ],
-  "leanRef": "qou:BraidKnotOctonion.BringTrilogDepth3Witness",
+  "leanRef": "qou:QOU.BraidKnot.BringTrilogDepth3Witness",
   "text": "bring-trilog-depth-3-witness.md",
   "provenance": "authored"
 }
