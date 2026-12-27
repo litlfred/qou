@@ -16,7 +16,8 @@ partner stands aside.
   pair's strand is deleted, has at least eight crossings.
 * `emit_spec`: the core followed by one loop has exactly eight, and it activates the pair whenever one crossing does.
 
-No measured value is used.
+A trivial braid is one that the braid moves of `StrandDeletion.Rel` take to the empty word. The moves may use further strands;
+for three strands this is the same as in `B₃`, because `B₃` embeds in every larger braid group. No measured value is used.
 -/
 
 namespace QOU.ActivationCost
@@ -258,16 +259,18 @@ theorem emit_spec : emit.length = 8 ∧ (∀ x ∈ emit, x.1 < 3) ∧ after quar
   · rw [h1]; exact nucleon_not_trivial
 
 /-- **The least number of crossings that activates a pair is eight.** The first part is the bound. The second gives the word
-that reaches it, with its part that leaves the singlet: that part is zero only if `h (1 - E) x E = 0`. -/
-theorem activation_cost {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {ρ : ℕ × Bool → A} {E : A} {h : R}
-    (hE : E * E = E) (hc : ∀ x : ℕ × Bool, x.1 < 2 → Commute (ρ x) E) (hu : ∀ x, IsUnit (ρ x))
-    (hx : ρ (2, true) * ρ (2, true) = h • ρ (2, true) + 1) :
+that reaches it. With the crossing relation for `σ₂`, its part that leaves the singlet is zero only if
+`h (1 - E) σ₂ E = 0`. -/
+theorem activation_cost {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {ρ : ℕ × Bool → A} {E : A}
+    (hE : E * E = E) (hc : ∀ x : ℕ × Bool, x.1 < 2 → Commute (ρ x) E) (hu : ∀ x, IsUnit (ρ x)) :
     (∀ w : Word, (∀ x ∈ w, x.1 < 3) → after quarks w = quarks → ZeroLinking (del quarks w) →
       ¬ BraidEq (del quarks w) [] → (1 - E) * op ρ w * E ≠ 0 → 8 ≤ w.length) ∧
-    emit.length = 8 ∧ after quarks emit = quarks ∧ ZeroLinking (del quarks emit) ∧ ¬ BraidEq (del quarks emit) [] ∧
-      ((1 - E) * op ρ emit * E = 0 ↔ h • ((1 - E) * ρ (2, true) * E) = 0) := by
-  obtain ⟨e1, -, e3, -, e5, e6⟩ := emit_spec
-  refine ⟨fun w hw hr hz hn ha => eight_le_of_activates hE hc hw hr hz hn ha, e1, e3, e5, e6, ?_⟩
+    emit.length = 8 ∧ (∀ x ∈ emit, x.1 < 3) ∧ after quarks emit = quarks ∧ ZeroLinking (del quarks emit) ∧
+      ¬ BraidEq (del quarks emit) [] ∧
+      ∀ h : R, ρ (2, true) * ρ (2, true) = h • ρ (2, true) + 1 →
+        ((1 - E) * op ρ emit * E = 0 ↔ h • ((1 - E) * ρ (2, true) * E) = 0) := by
+  obtain ⟨e1, e2, e3, -, e5, e6⟩ := emit_spec
+  refine ⟨fun w hw hr hz hn ha => eight_le_of_activates hE hc hw hr hz hn ha, e1, e2, e3, e5, e6, fun h hx => ?_⟩
   have hco : Commute (op ρ nucleon) E := by
     refine Commute.list_prod_left _ _ fun y hy => ?_
     obtain ⟨x, hx', rfl⟩ := List.mem_map.1 hy
