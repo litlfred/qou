@@ -19,7 +19,7 @@
     "mass-identity",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.StrangeDownRatioAnyWord.word_mass_ratio_ne_target",
+  "leanRef": "qou:QOU.EightfoldWay.StrangeDownRatioAnyWord.no_word_gives_strange_down_ratio",
   "text": "strange-down-ratio-no-word.md",
   "provenance": "authored"
 }
