@@ -26,8 +26,8 @@ namespace QOU.Interactions.WedderburnCatalanBridge
 /-- **Certified Lean agreement between `QOU.Interactions.catalan_G`, `8 * catalan_G` (`vol_B3`), and
 `alpha_bind` against the exact Dirichlet series (`qou-zsw6`).** The last bound is relative to the
 electron mass, for every positive value of it. Since `catalan_G` and `catalanDirichletSeries` are
-both aliases of `QOU.Transcendental.Volumes.catalanConstant`, every difference here is `0`; the
-bounds are kept as stated for their importers. -/
+both aliases of `QOU.Transcendental.Volumes.catalanConstant`, every difference here is `0`, so the
+statement now holds trivially; nothing imports it (retiring it to fsh-guts needs the owner). -/
 theorem wedderburn_catalan_and_alpha_bind_error_bounds {m_e : ℝ} (hme : 0 < m_e) :
     |QOU.Interactions.catalan_G - catalanDirichletSeries| < 9 / 10000 ∧
       |8 * QOU.Interactions.catalan_G - 8 * catalanDirichletSeries| < 8 / 1000 ∧

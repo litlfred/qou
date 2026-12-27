@@ -19,7 +19,7 @@ carrier; it is now a definitional alias of the one series definition
 `r₅₀ = 91596559417721901505460351493238411077414937428167 / 10 ^ 50` is kept only as a rational
 approximation, and the theorems of this chain are proved from the series:
 
-1. `wedderburn_catalan_G_eq_rat50` — `|catalan_G − r₅₀| < 1 / 625`, from the Leibniz bracket
+1. `wedderburn_catalan_G_near_rat50` — `|catalan_G − r₅₀| < 1 / 625`, from the Leibniz bracket
    `S₁₄ ≤ G ≤ S₁₅` (the name is kept from the decimal era, when `catalan_G = r₅₀` held by
    definition; the equality is no longer claimed: `r₅₀` is a truncation of `G`, not `G`). The 100-dps cross-check of `r₅₀` against `G`
    (`computations/probes/catalan_g_wedderburn_crosscheck_probe.py`, `|G − r₅₀| ≈ 2.13 × 10⁻⁵¹`)
@@ -33,7 +33,7 @@ approximation, and the theorems of this chain are proved from the series:
 -- Ref: [oeis-A006752] OEIS Foundation, Decimal expansion of Catalan's constant, https://oeis.org/A006752
 -- Ref: [lewin1981] L. Lewin, Polylogarithms and Associated Functions, North-Holland (1981), §1.7.8.
 
-Archimedean step: T3 `wedderburn_catalan_G_eq_rat50`. The remaining 3 statement(s) of this file are one per module in the `WedderburnCatalanBridge/` chain; import `QOU.Transcendental.Confinement.WedderburnCatalanBridge.WedderburnCatalanAndAlphaBindErrorBounds` for all of them.
+Archimedean step: T3 `wedderburn_catalan_G_near_rat50`. The remaining 3 statement(s) of this file are one per module in the `WedderburnCatalanBridge/` chain; import `QOU.Transcendental.Confinement.WedderburnCatalanBridge.WedderburnCatalanAndAlphaBindErrorBounds` for all of them.
 
 -/
 
@@ -52,9 +52,8 @@ noncomputable def catalanDirichletSeries : ℝ :=
 set_option maxHeartbeats 800000 in
 /-- The 50-digit rational `r₅₀` approximates `QOU.Interactions.catalan_G` (the series) to within
 `1/625`: `G` lies in the Leibniz bracket `[S₁₄, S₁₅]` and so does `r₅₀`, whose distance to either
-end is below `1/625`. (Name kept from the decimal carrier, when this was an equality by
-definition.) -/
-theorem wedderburn_catalan_G_eq_rat50 :
+end is below `1/625`. -/
+theorem wedderburn_catalan_G_near_rat50 :
     |QOU.Interactions.catalan_G -
       (91596559417721901505460351493238411077414937428167 : ℝ) / 10 ^ 50| < 1 / 625 := by
   set f : ℕ → ℝ := fun k => ((2 * (k : ℝ) + 1) ^ 2)⁻¹ with hf_def
