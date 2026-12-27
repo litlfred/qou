@@ -77,17 +77,11 @@ class CatalanPrefactor (R : Type u) [CommRing R] where
     The class field `formula` records the binding evaluation.
 
     Reanalysis (2026-05-31, see audit
-    `docs/audits/2026-05-31-binding-magic-A-wireup.md`): the
-    derivation of `ρ_F` was previously framed here as Open Math A,
-    but is structurally answered by
-    `conj:kashaev-density-equals-sdp-multiplicity` (RESOLVED
-    2026-05-24, Rule-14 owner-authorised): `ρ_F = ν_SDP` (joint-
-    tower SDP Wedderburn multiplicity), driver (x) of the canonical
-    13-menu. The class hypothesis below can be replaced (Sprint 2)
-    with a derivation from the SDP-multiplicity Lean class once it
-    is in place. Only the numerical verification
-    `ν_SDP(⁴He) = 2` (joint-tower SDP solver extension) remains
-    open; structural derivation is closed.
+    `docs/audits/2026-05-31-binding-magic-A-wireup.md`, corrected by
+    `docs/audits/2026-12-27-atom-word-mass-derivation.md`): `ρ_F` is
+    not derived. The multiplicity `ν_SDP` once proposed for it has no
+    definition, and its two values were put in by hand. `ρ_F` is
+    therefore an input of the class below.
 
     Remaining R&D follow-up:
     1. Extend joint-tower SDP solver to confirm `ν_SDP(⁴He) = 2`

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binding-series-one-body-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binding-series-one-body-order",
+  "kind": "proposition",
+  "title": "Finite-rank periods with a polynomial $q$-difference kernel have at most one non-zero term",
+  "tags": [
+    "binding",
+    "many-body",
+    "q-difference",
+    "recurrence",
+    "jet-order-filtration"
+  ],
+  "leanRef": "qou:QCalculus.PolynomialKernel.periods_monomial",
+  "text": "binding-series-one-body-order.md",
+  "provenance": "authored"
+}

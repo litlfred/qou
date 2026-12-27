@@ -38,7 +38,10 @@ scripts/site-step.sh:
                          meta.altFile), which the platform's page leaves out, and a
                          button that opens the live simulator in a side panel on
                          every such figure made by one and on every sim: block
-                         (simulators/lib/sim-side-panel.js). Idempotent.
+                         (simulators/lib/sim-side-panel.js). index.html loads a
+                         block when the reader reaches it, from <slug>/blocks/*.json
+                         (a translation: <slug>/i18n/<loc>/blocks/), so those files
+                         get the same as index.hydrated.html. Idempotent.
   --simulators SITE      every tracked file under simulators/ copied to
                          SITE/simulators/ with its directories (so a page's
                          ./pkg/ WebAssembly and ./three.min.js resolve), and
@@ -292,6 +295,25 @@ def figure_inserts(slug: str) -> dict[str, tuple[str, str | None]]:
 
 def figures(site: Path) -> int:
     shown = buttons = 0
+    tag = '<script src="../../simulators/lib/sim-side-panel.js" defer></script>'
+
+    def add(label: str, body: str, at: int, inserts: dict) -> str:
+        """The block's HTML with its picture and button at `at`, unless it has them."""
+        nonlocal shown, buttons
+        html_, img = inserts.get(label, ("", None))
+        if not html_ or at < 0 or "data-sim-open=" in body or (img and re.search(r'<img [^>]*' + re.escape(Path(img).stem), body)):
+            return body
+        buttons += "data-sim-open=" in html_
+        if img:
+            shown += 1
+            (site / img).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / img, site / img)
+        return body[:at] + "\n" + html_ + body[at:]
+
+    def after_paragraph(body: str) -> int:
+        end = body.find("</p>")
+        return end + 4 if end >= 0 else -1
+
     for slug, _title in built_papers(site):
         inserts = figure_inserts(slug)
         for page in sorted(site.glob(f"*/{slug}/index*.html")):
@@ -300,24 +322,25 @@ def figures(site: Path) -> int:
             parts = re.split(r'(?=<a id="[a-z]+:[^"]+"></a>)', text)
             for i, part in enumerate(parts):
                 m = re.match(r'<a id="([^"]+)"></a>', part)
-                html_, img = inserts.get(m.group(1), ("", None)) if m else ("", None)
-                end = part.find("</p>")
-                if not html_ or end < 0 or "data-sim-open=" in part or (img and re.search(r'<img [^>]*' + re.escape(Path(img).stem), part)):
-                    continue
-                parts[i] = part[: end + 4] + "\n" + html_ + part[end + 4:]
-                buttons += "data-sim-open=" in html_
-                if img:
-                    shown += 1
-                    (site / img).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(ROOT / img, site / img)
+                if m:
+                    parts[i] = add(m.group(1), part, after_paragraph(part), inserts)
             new = "".join(parts)
-            if new == text:
-                continue
-            tag = '<script src="../../simulators/lib/sim-side-panel.js" defer></script>'
+            # every page of the paper needs the panel: its blocks may come later
             if tag not in new:
                 at = new.rfind("</body>")
                 new = new[:at] + tag + "\n" + new[at:] if at >= 0 else new + tag + "\n"
-            page.write_text(new, encoding="utf-8")
+            if new != text:
+                page.write_text(new, encoding="utf-8")
+        for file in sorted([*site.glob(f"{slug}/blocks/*.json"), *site.glob(f"{slug}/i18n/*/blocks/*.json")]):
+            blocks = json.loads(file.read_text(encoding="utf-8"))
+            new_blocks = {}
+            for label, body in blocks.items():
+                box = re.match(r"\s*<div[^>]*>", body)
+                # a figure's picture goes above its text, a simulator's button below its first paragraph
+                at = after_paragraph(body) if label.startswith("sim:") else box.end() if box else 0
+                new_blocks[label] = add(label, body, at, inserts)
+            if new_blocks != blocks:
+                file.write_text(json.dumps(new_blocks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"site-extras: {shown} figure picture(s) and {buttons} simulator button(s) put on the paper pages")
     return 0
 

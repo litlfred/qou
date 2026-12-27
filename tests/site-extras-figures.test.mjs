@@ -19,6 +19,15 @@ test("figures get their picture and simulators their button, once", () => {
       page,
       `<html><body>${block("fig:bring-closed-surface-braid", "FIG")}${block("sim:bring-braids-3d", "SIM")}${block("def:brings-surface", "DEF")}</body></html>`,
     );
+    const lazy = join(site, "quantum-observable-universe/blocks");
+    mkdirSync(lazy, { recursive: true });
+    const chunk = join(lazy, "000.json");
+    const blocks = {
+      "fig:bring-closed-surface-braid": "<div>\n<p>FIG</p></div>",
+      "sim:bring-braids-3d": "<p>SIM</p><p>more</p>",
+      "def:brings-surface": "<p>DEF</p>",
+    };
+    writeFileSync(chunk, JSON.stringify(blocks));
     const run = () => execFileSync("python3", ["-I", join(root, "scripts/site-extras.py"), "--figures", site]);
     run();
     const html = readFileSync(page, "utf8");
@@ -32,8 +41,15 @@ test("figures get their picture and simulators their button, once", () => {
     }
     assert.ok(!def.includes("data-sim-open"));
     assert.equal(html.split("sim-side-panel.js").length, 2);
+    // the blocks index.html loads on demand
+    const filled = readFileSync(chunk, "utf8");
+    const got = JSON.parse(filled);
+    assert.match(got["fig:bring-closed-surface-braid"], /^<div>\n<p class="qou-figure"><img .*data-sim-open=.*<p>FIG<\/p><\/div>$/s);
+    assert.match(got["sim:bring-braids-3d"], /^<p>SIM<\/p>\n<p class="qou-sim">.*<p>more<\/p>$/s);
+    assert.equal(got["def:brings-surface"], blocks["def:brings-surface"]);
     run();
     assert.equal(readFileSync(page, "utf8"), html);
+    assert.equal(readFileSync(chunk, "utf8"), filled);
   } finally {
     rmSync(site, { recursive: true, force: true });
   }

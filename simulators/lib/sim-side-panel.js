@@ -15,7 +15,8 @@
   const css = `
 .qou-sim-open{font:inherit;min-height:48px;padding:8px 18px;border-radius:10px;border:0;background:#1f4e9e;color:#fff;cursor:pointer}
 .qou-sim-open:focus-visible,.qou-side :focus-visible{outline:3px solid #f0a03a;outline-offset:2px}
-.qou-side{position:fixed;inset:0;z-index:10000;background:#0006;display:flex;justify-content:flex-end}
+.qou-side{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0006;display:flex;justify-content:flex-end}
+.qou-side::backdrop{background:none}
 .qou-side>div{display:flex;flex-direction:column;width:min(100%,max(60vw,720px));background:#fff;color:#16181c;box-shadow:0 0 24px #0008}
 .qou-side[data-dark]>div{background:#12151a;color:#e6e8eb}
 .qou-side header{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px}
@@ -43,10 +44,11 @@
 
   function close() {
     if (!open) return;
-    open.panel.remove();
-    document.documentElement.style.overflow = open.overflow;
-    open.from.focus();
+    const { panel, from, overflow } = open;
     open = null;
+    panel.remove();
+    document.documentElement.style.overflow = overflow;
+    from.focus();
   }
 
   function show(from) {
@@ -56,10 +58,9 @@
     url.searchParams.set("theme", dark ? "dark" : "light");
     const make = (tag, props) => Object.assign(document.createElement(tag), props);
     const title = from.dataset.simTitle || "Simulator";
-    const panel = make("div", { className: "qou-side" });
+    // a modal dialog lies above everything on the page, the site's banner too
+    const panel = make("dialog", { className: "qou-side", onclose: close });
     panel.toggleAttribute("data-dark", dark);
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-modal", "true");
     panel.setAttribute("aria-label", title);
     const head = make("header", {});
     const quit = make("button", { type: "button", textContent: "Close", onclick: close });
@@ -71,6 +72,7 @@
     open = { panel, from, overflow: document.documentElement.style.overflow };
     document.documentElement.style.overflow = "hidden";
     document.body.append(panel);
+    panel.showModal();
     fit();
     quit.focus();
   }
@@ -80,7 +82,6 @@
     const b = e.target.closest && e.target.closest("[data-sim-open]");
     if (b) { e.preventDefault(); show(b); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   if (view) for (const type of ["resize", "scroll"]) view.addEventListener(type, fit);
   window.QouSimSidePanel = { show, close };
 })();
