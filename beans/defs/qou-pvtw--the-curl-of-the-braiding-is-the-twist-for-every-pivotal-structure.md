@@ -53,3 +53,5 @@ Advice, not conditions:
 ## 2026-12-27T16:45Z: the condition is met
 
 Head bb26c63c5b8d95496d5a96815d405396202b0e2a. `lean.ref` now names `T0CharacterTwist.pivotal_structures_are_twists`, which states all five items. Both suggestions for the proof text are in.
+
+**Condition settled, read at bb26c63c5b.** `T0CharacterTwist.pivotal_structures_are_twists` states all five items of the page: the bijection with both formulas, the positive curl and stabilisation, the dual of the negative curl, the ribbon condition, and the example. It compiles without error or `sorry`, and `lean.ref` names it. Both changes to the proof text are right.
