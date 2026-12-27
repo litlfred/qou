@@ -9,6 +9,7 @@ import QOU.Nuclear.NeutralExchangeSplit
 import QOU.Nuclear.CoulombNeedsZRemoval
 import QOU.MassTheory.QuarkChargeReduction
 import Mathlib.Data.Real.Basic
+import QOU.Core.RingInverse
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
@@ -250,13 +251,6 @@ Over a commutative ring, `q⁻¹` is `Ring.inverse q` and `(q² + 1)⁻¹` is `R
 (the field inverses over a field, by `Ring.inverse_eq_inv`); nonvanishing hypotheses become
 `IsUnit`. Moved from the Transcendental file (per-theorem strangler, milestone `qou-tnz0`). -/
 
-/-- A right inverse is the `Ring.inverse`. -/
-theorem ringInverse_eq_of_mul_eq_one {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) :
-    Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
-
 /-- Convention-D Markov parameter `z_D(q) = q³ (q² + 1)⁻¹`. -/
 noncomputable def zD {R : Type*} [CommRing R] (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
@@ -272,7 +266,7 @@ theorem zDBar_eq (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
     zDBar q = Ring.inverse q * Ring.inverse (q ^ 2 + 1) := by
   have h1 := Ring.mul_inverse_cancel q hq
   have h2 := Ring.mul_inverse_cancel _ hq21
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   linear_combination ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) * h1 + h2
 
 /-- `[2]_q⁻¹ = (q + q⁻¹)⁻¹ = q (q² + 1)⁻¹`. -/
@@ -280,7 +274,7 @@ theorem inverse_q_add_inv (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (q ^ 2 + 1) := by
   have h1 := Ring.mul_inverse_cancel q hq
   have h2 := Ring.mul_inverse_cancel _ hq21
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   linear_combination Ring.inverse (q ^ 2 + 1) * h1 + h2
 
 /-- `(q + q⁻¹) · q (q² + 1)⁻¹ = 1`. -/
@@ -298,7 +292,7 @@ theorem q_add_inv_isUnit (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
 /-- `((q + q⁻¹)^N)⁻¹ = (q (q² + 1)⁻¹)^N`. -/
 theorem inverse_q_add_inv_pow (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) (N : ℕ) :
     Ring.inverse ((q + Ring.inverse q) ^ N) = (q * Ring.inverse (q ^ 2 + 1)) ^ N := by
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   rw [← mul_pow, q_add_inv_mul_eq_one hq hq21, one_pow]
 
 /-- `(q⁻² + 1)⁻¹ = q² (q² + 1)⁻¹`. -/
@@ -306,7 +300,7 @@ theorem inverse_inv_sq_add_one (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse (Ring.inverse q ^ 2 + 1) = q ^ 2 * Ring.inverse (q ^ 2 + 1) := by
   have h1 := Ring.mul_inverse_cancel q hq
   have h2 := Ring.mul_inverse_cancel _ hq21
-  apply ringInverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   linear_combination ((q * Ring.inverse q + 1) * Ring.inverse (q ^ 2 + 1)) * h1 + h2
 
 end UnitAlgebra
@@ -721,7 +715,7 @@ theorem alphaSix_add_betaSix (q : F) (hq : IsUnit q) (hden : IsUnit (alphaSixDen
   have hpal := (alphaSixDen_palindromic_and_factored q hq).1
   have hinv : Ring.inverse (alphaSixDen (Ring.inverse q)) =
       q ^ 14 * Ring.inverse (alphaSixDen q) := by
-    apply ringInverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination Ring.inverse (alphaSixDen q) * hpal + hd
   have hsum : alphaSixNum q + q ^ 14 * alphaSixNum (Ring.inverse q) = alphaSixDen q := by
     unfold alphaSixNum alphaSixDen
@@ -737,7 +731,7 @@ theorem alphaSix_at_one (h2 : IsUnit (2 : F)) : alphaSix (1 : F) = Ring.inverse 
   have hden : alphaSixDen (1 : F) = -8 := by unfold alphaSixDen; norm_num
   have hnum : alphaSixNum (1 : F) = -4 := by unfold alphaSixNum; norm_num
   have hinv8 : Ring.inverse (-8 : F) = -(Ring.inverse 2) ^ 3 := by
-    apply ringInverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     linear_combination (2 * Ring.inverse (2 : F) + 1 + 0) * (2 * Ring.inverse (2 : F)) * hi
       + hi - (0 : F) * hi
   unfold alphaSix

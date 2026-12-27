@@ -92,13 +92,6 @@ private lemma inv_unit_bounds {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) :
     linarith
   exact ⟨hqi_pos, by linarith, by linarith⟩
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exfalso
-    have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact not_lt_of_ge h1 hax
-  · exact hpos
-
 private lemma neg_of_mul_neg_left {a x : R} (ha : 0 < a) (hax : a * x < 0) : x < 0 := by
   rcases lt_or_ge x 0 with hneg | hge
   · exact hneg
@@ -426,7 +419,7 @@ theorem q_deformed_offset_exclusion_no_go
       rw [hmul]
       have hs : 0 ≤ 10 * (10 * q - 11) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
       linarith
-    have hsub : 0 < 100 * h - 19 := pos_of_mul_pos_left (by linarith) hpos
+    have hsub : 0 < 100 * h - 19 := pos_of_mul_pos_right hpos (le_of_lt (by linarith))
     linarith
   have hh2_lo : 361 < 10000 * h ^ 2 := by
     have hsq : 19 * 19 < (100 * h) * (100 * h) :=

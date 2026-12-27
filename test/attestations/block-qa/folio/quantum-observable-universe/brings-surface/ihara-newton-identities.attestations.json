@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/ihara-newton-identities",
+    "path": "folio/quantum-observable-universe/brings-surface/ihara-newton-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e48999225777",
+          "ts": "68d977f8a80e",
+          "lean": "6f8cc2d26640",
+          "lean_statement": "cd93a2246599"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "65d8079d51f95c6a99221036cf4fed8328bc7a74",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_newton (MathlibExt/IharaBass/Newton.lean, sorry-free) and the bridge lemmas newton_coeff_relOp, newton_det_one_sub_X_smul, derivative_det: det, ring, index ranges, N_k and m >= 1 match; every proof step (Jacobi via Leibniz+Cramer, uP' formula, truncated geometric series, remainder identity, coefficient extraction) checked. No math errors; fixed wording nits (c_1, c_2 hold over any R; exp in R[[u]]; matrix of B made explicit)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e48999225777",
+          "ts": "68d977f8a80e",
+          "lean": "6f8cc2d26640",
+          "lean_statement": "cd93a2246599"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "65d8079d51f95c6a99221036cf4fed8328bc7a74",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_newton (MathlibExt/IharaBass/Newton.lean, sorry-free) and the bridge lemmas newton_coeff_relOp, newton_det_one_sub_X_smul, derivative_det: det, ring, index ranges, N_k and m >= 1 match; every proof step (Jacobi via Leibniz+Cramer, uP' formula, truncated geometric series, remainder identity, coefficient extraction) checked. No math errors; fixed wording nits (c_1, c_2 hold over any R; exp in R[[u]]; matrix of B made explicit)."
+      }
+    ]
+  }
+}
