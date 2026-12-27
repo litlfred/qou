@@ -1173,9 +1173,44 @@ By hand, with the numbers of `strand_orders_q.py`. One nucleon per corner, so to
 
 - The favoured pair is the deuteron when spin crosses with colour, and two neutrons when isospin does. The ratio at q = 1.1 and 1.3 agrees with the one-quark contact of the alpha and beta thread (0.3117 and 0.0178).
 - **So the separation is much stronger on neighbouring corners than at one place** (0.31 against 0.87 at q = 1.1). There is no pull without a spread of the quarks.
+- **This order of the pairs is not the same for the mirror image** (added after `strand_orders_q.py` was run at 1/q). With q replaced by 1/q and spin crossing with colour, the one-quark swap gives 0.072 for the deuteron and 0.230 for two neutrons, so the favoured pair flips. The one-place ratios of §5.45 are the same at q and 1/q. Antiparticles are read at 1/q (N32), so taken alone the one-quark swap would bind antinuclei differently from nuclei. It is therefore not a sound rule until the two directions are combined.
 - **Missing:** the overlap s. It is the same unknown as the strand step t and the cost D_c of §5.15. The step from weight to energy is missing too.
 - **The one motion rule available makes this source too weak.** To first order s is a small multiple of t/D_c. The N64 motion relation with M = 3m gives K = t/3 (§5.22), and K = 6t³/D_c² (§5.15) then gives t/D_c = 1/√18 = 0.24. This is not a rare step, so the formulas are at their limit. The energy pull is then D_c/(27t) = 0.16 K at q = 1, about 50 times below the 7.80 K a deuteron needs. So either strands do not move by that rule or the binding pull is not the swapping of quarks.
 - *Comparison with §5.17:* there the pull came from the energy of strand steps and had the ratio 0.325/0.436 = 0.75 at q = 1.1. The two mechanisms are different and should not be added without a derivation.
+
+### 5.47 Does spin or isospin cross with colour? Routes tried
+
+*Asked by the owner to be derived (16:29 UTC). The deuteron, or any other measured fact, is not used.*
+
+**What cannot decide.** Spin and isospin are both two-state labels with the same crossing. Exchanging the two names turns one case into the other. So **no condition that treats spin and isospin alike can decide.** This covers:
+
+| Test | Result |
+|---|---|
+| Does the nucleon exist, with -1/q per neighbouring crossing? | Both cases, at every q tried (§5.45) |
+| Braid relation | Both cases |
+| Eigenvalues of the quark crossing | The same list in both cases: {q, -1/q} times {1, -q², -1/q²}. Two eigenvalues only is impossible in either case for q² ≠ 1 |
+| Twist of a quark | The spin and isospin twists cancel in both cases, and the colour twist is left |
+
+A decision needs a rule that ties one of the two labels to colour.
+
+**The five strands do tie isospin to colour.** In `neutral-lepton-fixes-charges`, `hecke-sign-channel-is-fermi` and `even-strand-generation` a strand carries one of five labels, three for colour and two for isospin, and one crossing acts on all five. A left-handed quark is a wedge of one colour strand and one isospin strand, in the -1/q channel.
+
+> **Computed (`five_strand_quark.py`, q = 1.05, 1.1, 1.3).** The crossing of two such quarks, a cable of two strands over two, restricted to quark × quark, equals (colour crossing) × (isospin crossing) in the **same** direction, with factor 1 and no remainder. With isospin reversed it does not fit (misfit 0.16 at q = 1.1). The order of the labels does not matter.
+
+The reason is that one crossing on five labels restricts to the standard crossing on the colour labels and on the isospin labels.
+
+**With Fermi's rule of §5.17, spin must then cross against colour.** So this route gives: **isospin crosses with colour, spin against it.** By §5.45 the strand-order sum then favours **two neutrons**, 1.123 against 1.107 at q = 1.1.
+
+**What this rests on:**
+
+- The five labels are an input of the paper, partly derived there (three colour and two isospin labels on five strands).
+- The isospin of the five strands is the weak one and acts on left-handed quarks. The right-handed quarks are wedges of colour labels only. That nuclear isospin is the same label is an assumption here.
+- The cable crossing also has a part that leaves quark × quark, where the two quarks trade a colour strand for an isospin strand. It is dropped.
+- Fermi's rule is used in its weaker form (one common number, not exactly -1).
+
+**The frame and spin.** `spin-not-from-so3-frame` shows that spin one half does not come from the colour sheets, and `eightfold-open-problems` lists the spin factor as not derived. `nucleon-q-tensor-element` gives spin and isospin the same coproduct as separate factors and says nothing about their crossings with colour. No block was found that ties the direction of the spin crossing to colour. *The search covered the blocks on spin, frame, twist and the five strands; it was not a full reading of the paper.*
+
+**Status.** One route decides, and it picks isospin, conditionally on the points above. No route found picks spin. The choice stays open, as ruled, and both cases are carried. If the five-strand route is accepted, the strand-order sum as it stands cannot be what binds the deuteron and not two neutrons.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
