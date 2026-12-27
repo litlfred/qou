@@ -372,6 +372,45 @@ Helium-4's energy is taken from the closed surface, which is good only where it 
 
 **The requirements are now:** empty places; a pull that falls off within a few corners; and a weaker pull on the spin 0 pair, no more than about 0.55 of the other. The q-ILP supplies none of the three yet.
 
+### 5.15 The pull from moving pairs and strands
+
+**What the q-ILP fixes.** An active pair costs two crossings, D = 2ε. The program assigns this to one word in one place, so we read it as the cost of a pair that stays put. **What it does not fix:** the amplitude t for a strand or a pair to step to a neighbouring corner, the amplitude g to emit a pair, and the cost D_c of a corner whose strands are not colourless (at the level of crossings that cost is zero). These three are free below. Everything assumes that steps are rare: t and g much smaller than D and D_c. Nothing is adopted.
+
+**1. A nucleon moves only if all three strands step.** In between, both corners are coloured. To lowest order the hop is
+
+> **K = 6 t³/D_c².**
+
+The 6 is exact (`strand_moves.py`, twelve labels per strand with exclusion).
+
+**2. Neighbouring nucleons pull on each other without any pair.** One strand steps across and one steps back. Exclusion limits this by the labels. The energy, compared with two nucleons that do not touch, in units of t²/D_c (exact in the same program, and by hand):
+
+| Spin, isospin | Energy |
+|---|---|
+| 1, 0 (deuteron) | -2/9 |
+| 0, 1 (two neutrons) | -2/9 |
+| 1, 1 | +62/27 |
+| 0, 0 | +14/3 |
+
+So the two pairs that are symmetric in space are pulled, the other two are pushed apart, and **the pull reaches one edge only**, to this order.
+
+**3. The strength against a hop.** Dividing, **pull/K = D_c/(27 t).** A rarer step means a stronger pull in units of the hop, because the hop needs three steps and the pull two. On the endless tiling a pull between neighbours only binds a pair once it passes 2.7 K (ball of radius 5; the true value is lower, `neighbour_threshold.py`). So a pair binds when t/D_c is below about 1/73.
+
+**4. Active pairs add to it.** With the quark-next-to-the-pair rule of §5.5, two nucleons on one corner release (2/3) g²/D. Each further edge multiplies the pull from a pair by about t/D, so it also falls off fast.
+
+**So the first two requirements of §5.14 follow in form:** a short range and a pull that can beat the hop both come out when steps are rare. The number t/D_c is not derived. This reading puts the pair's cost at one place. The quantum pressure of §5.6 instead takes m² = q + 1/q - 2 as the cost of the pair's lowest state, which gives a long range near q = 1. **The two readings exclude each other unless t is fixed by D = t(4 + m²),** and then steps are not rare.
+
+**5. Spin 0 against spin 1.** The two pulls in the table are equal, and must be:
+
+> **Any energy that treats spin and isospin alike gives the deuteron and the neutron pair the same pull.** Exchanging the two labels turns one pair into the other and leaves the nucleon as it is.
+
+In the paper the crossing acts on isospin and not on spin (§5.13), so it does break this symmetry. As a test, replace the exchange of isospin labels in item 2 by one crossing, σ = h/2 + (d/2)·(swap), with h = q - 1/q and d = q + 1/q. The pulls become d/6 ∓ 5h/2 for spin 1 and d/6 ∓ 3h/2 for spin 0, in units of 2t²/(3D_c).
+
+- **The size of the difference is then derived,** and it vanishes at q = 1. With the sign that favours the deuteron, the ratio is x = (d + 9h)/(d + 15h): 0.76 at q = 1.1, 0.66 at q = 1.5, and never below 5/8.
+- **The sign is not.** The crossing and its inverse give opposite signs. If both count equally, as the mirror symmetry of the crossing count suggests, the difference cancels.
+- Whether 0.76 is small enough is open. The bound of 0.55 in §5.14 was for a pull on one corner, not between neighbours.
+
+**Still missing:** t/D_c, the cost of a coloured corner, and a reason to prefer one direction of the crossing.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
