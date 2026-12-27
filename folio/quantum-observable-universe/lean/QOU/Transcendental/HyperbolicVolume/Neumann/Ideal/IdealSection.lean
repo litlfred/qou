@@ -145,7 +145,7 @@ theorem exists_ideal_section {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3
     rwa [h2, h2] at h1
   · obtain ⟨b, hb, γ, hγ, e⟩ := hj.par
     obtain ⟨T, ρ, hT⟩ := S₀.cusp (toSL2C (H j))⁻¹ ⟨b, hb, γ, hγ, by rwa [inv_inv]⟩
-    obtain ⟨T', hT', hT''⟩ := exists_deep_horoball h (hKc.union S.isCompact_arcs) (union_subset hK S.arcs_subset) hj
+    obtain ⟨T', hT', hT''⟩ := exists_deep_horoball h (hKc.union S.isCompact_arcs) (union_subset hK S.arcs_subset) hj.par
     refine ⟨max T T', lt_max_of_lt_right hT', ρ, fun a b t ht hlt => ?_⟩
     have hp : (![a, b, t] : Fin 3 → ℝ) ∈ upperHalfSpace := ht
     have h1 := hT'' ((toSL2C (H j))⁻¹ • ![a, b, t]) (hsu _ _ hp) (by rw [smul_inv_smul]; exact (le_max_right _ _).trans_lt hlt)

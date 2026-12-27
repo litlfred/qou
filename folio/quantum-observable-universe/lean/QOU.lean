@@ -7871,6 +7871,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.ConeLabelSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.Conformal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.CountablePoints
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DeepHoroball
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DensityLiftSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DiagPow
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.EquivariantLog
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.ExistsLabels

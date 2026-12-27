@@ -22,9 +22,9 @@ local notation "o" => (⟨0, 1, one_pos⟩ : H3)
 
 /-- **A deep horoball** at a cusp misses all translates of a compact set, because a parabolic element moves its points only a little. -/
 theorem exists_deep_horoball {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume) {K : Set (Fin 3 → ℝ)}
-    (hK : IsCompact K) (hKU : K ⊆ upperHalfSpace) {H : SL2} (hc : IsCuspCoord Γ (toSL2C H)) :
+    (hK : IsCompact K) (hKU : K ⊆ upperHalfSpace) {H : SL2} (hc : ∃ b : ℂ, b ≠ 0 ∧ ∃ γ ∈ Γ, SameFrame γ ((toSL2C H)⁻¹ * slMk 1 b 0 1 (by simp) * toSL2C H)) :
     ∃ T : ℝ, 0 < T ∧ ∀ p ∈ upperHalfSpace, T < (toSL2C H • p) 2 → ∀ γ : Γ, γ • p ∉ K := by
-  obtain ⟨b, hb, γ₁, hγ₁, hs⟩ := hc.par
+  obtain ⟨b, hb, γ₁, hγ₁, hs⟩ := hc
   have hsu : ∀ g : SL2C, ∀ p ∈ upperHalfSpace, g • p ∈ upperHalfSpace := fun g p hp => (mobiusSMul_mem_iff g p).2 hp
   -- the powers of the parabolic element in the coordinates of the cusp
   have hpow : ∀ n : ℕ, ∀ p ∈ upperHalfSpace, (⟨(toSL2C H • γ₁ ^ n • p) 0, (toSL2C H • γ₁ ^ n • p) 1⟩ : ℂ) = ⟨(toSL2C H • p) 0, (toSL2C H • p) 1⟩ + n * b ∧

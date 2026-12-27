@@ -85,7 +85,7 @@ theorem TurnSection.exists_ideal_nbhds {Γ : Subgroup SL2C} [Countable Γ] {D : 
       (fun γ p hp => S.equivariant γ γ.2 p ⟨hp.1, hlink p hp.2⟩) hγ a b c (hxH j) fun t ht => ⟨⟨hsu _ _ ht, hK' t ht⟩, (hax j hj t ht).2⟩
     exact ⟨κ, 0, hκ.le, le_rfl, .inl ⟨hj, rfl⟩, fun p hp => hFT p (hO hp).2, hch⟩
   · obtain ⟨T, hT, ρ, hTρ⟩ := hcu j hj
-    obtain ⟨T', hT', hT''⟩ := exists_deep_horoball h hK hKU hj
+    obtain ⟨T', hT', hT''⟩ := exists_deep_horoball h hK hKU hj.par
     have hle : ∀ t : ℝ, 0 < t → (max T T') ^ 2 < t ^ 2 → max T T' < t := fun t ht h2 => lt_of_pow_lt_pow_left₀ 2 ht.le h2
     have hs : 0 ≤ (max T T') ^ 2 := sq_nonneg _
     refine ⟨0, _, le_rfl, hs, .inr ⟨hj, rfl⟩, fun p hp => ?_, exists_ideal_horoball hs (fun a b t ht hlt => ((hTρ a b t ht) ?_).2) (hx j) (hxH j)⟩
