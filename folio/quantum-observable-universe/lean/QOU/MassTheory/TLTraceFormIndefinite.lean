@@ -4,7 +4,7 @@ definite (bean qou-skf0; sketch `prf:frobenius-self-duality-forces-lp-dual-extra
 
 Take two Temperley–Lieb generators `e₁, e₂` with
   `e₁² = δ e₁`, `e₂² = δ e₂`, `e₁ e₂ e₁ = e₁`, `e₂ e₁ e₂ = e₂`,
-and a linear functional `τ` with the Markov-trace values
+and a real-linear functional `τ` (an additive map with `τ(r x) = r τ(x)`) with the Markov-trace values
   `τ(e₁) = τ(e₂) = 1/δ`, `τ(e₁e₂) = τ(e₂e₁) = 1/δ²`.
 For the commutator `x = e₁e₂ − e₂e₁` one has `x² = e₁e₂ + e₂e₁ − δ(e₁ + e₂)`,
 so `τ(x²) = 2/δ² − 2`, which is negative for `δ > 1`.
@@ -45,8 +45,10 @@ theorem commutator_sq {R : Type*} [CommRing R] [Algebra R A] (δ : R) (e₁ e₂
   abel
 
 /-- **The trace form is indefinite.** With the Markov-trace values above and
-`δ > 1`, the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) < 0`. -/
-theorem trace_commutator_sq_neg [Algebra ℝ A] (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[ℝ] ℝ)
+`δ > 1`, the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) < 0`. The functional `τ` is
+an additive map that is real-homogeneous (`hτ`); every real-linear functional is one. -/
+theorem trace_commutator_sq_neg [Algebra ℝ A] (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →+ ℝ)
+    (hτ : ∀ (r : ℝ) (x : A), τ (r • x) = r * τ x)
     (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
     (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂)
     (t₁ : τ e₁ = 1 / δ) (t₂ : τ e₂ = 1 / δ)
@@ -55,7 +57,7 @@ theorem trace_commutator_sq_neg [Algebra ℝ A] (δ : ℝ) (hδ : 1 < δ) (e₁ 
       τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) < 0 := by
   have hval : τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 := by
     rw [commutator_sq δ e₁ e₂ h₁ h₂ h₁₂₁ h₂₁₂]
-    simp only [map_sub, map_add, map_smul, smul_eq_mul, t₁, t₂, t₁₂, t₂₁]
+    simp only [map_sub, map_add, hτ, t₁, t₂, t₁₂, t₂₁]
     have hδ0 : δ ≠ 0 := by linarith
     have h1 : δ * (1 / δ) = 1 := mul_one_div_cancel hδ0
     linear_combination (-2 : ℝ) * h1

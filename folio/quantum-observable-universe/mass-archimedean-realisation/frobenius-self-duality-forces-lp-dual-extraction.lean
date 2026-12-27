@@ -205,6 +205,19 @@ open OperatorSelectionStrongDuality
 variable {A ι κ : Type*} [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A] [Fintype ι]
   [Fintype κ]
 
+omit [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A] in
+/-- A real-linear functional, as an additive real-homogeneous map. -/
+theorem isRealLinear_of_linear {M : Type*} [AddCommGroup M] [Module ℝ M] (f : M →ₗ[ℝ] ℝ) :
+    IsRealLinear (f : M → ℝ) :=
+  ⟨map_add f, fun r y => by simp⟩
+
+omit [Ring A] [Algebra ℝ A] in
+/-- A finite-dimensional real space is spanned by a basis. -/
+theorem finitelySpanned_of_finiteDimensional {M : Type*} [AddCommGroup M] [Module ℝ M]
+    [FiniteDimensional ℝ M] : FinitelySpanned M :=
+  ⟨_, Module.finBasis ℝ M, fun y =>
+    ⟨fun k => (Module.finBasis ℝ M).repr y k, ((Module.finBasis ℝ M).sum_repr y).symm⟩⟩
+
 /-- The values of the program on its feasible set. -/
 def values (t : A →ₗ[ℝ] ℝ) (Θ : A) (a : ι → A) (b : κ → A) (n : ℝ) : Set ℝ :=
   {r | ∃ y, Feasible t a b n y ∧ r = t (Θ * y)}
@@ -221,7 +234,7 @@ theorem constraints_nonneg_iff (t : A →ₗ[ℝ] ℝ) (a : ι → A) (b : κ �
 
 omit [FiniteDimensional ℝ A] [Fintype ι] [Fintype κ] in
 theorem values_eq (t : A →ₗ[ℝ] ℝ) (Θ : A) (a : ι → A) (b : κ → A) (n : ℝ) :
-    values t Θ a b n = primalValues (obs t Θ) (obs t 1) (constraints t a b) n := by
+    values t Θ a b n = primalValues (obs t Θ) (obs t 1) (fun k => constraints t a b k) n := by
   ext r
   simp only [values, primalValues, Feasible, obs_apply, one_mul, constraints_nonneg_iff,
     and_assoc]
@@ -231,13 +244,18 @@ theorem values_eq (t : A →ₗ[ℝ] ℝ) (Θ : A) (a : ι → A) (b : κ → A)
 theorem dualCone_eq_genCone (t : A →ₗ[ℝ] ℝ) (hnd : ∀ a : A, (∀ b, t (a * b) = 0) → a = 0)
     (b : κ → A) : dualCone t b = genCone (K := ℝ) b := by
   refine Set.Subset.antisymm (fun c hc => ?_) (genCone_subset_dualCone t b)
-  obtain ⟨u₀, v, hv, hc', -⟩ := dual_of_lowerBound_functional (obs t c) 0
-    (fun j => obs t (b j)) 0 0 0 rfl (fun j => by simp)
+  obtain ⟨u₀, v, hv, hc', -⟩ := dual_of_lowerBound_functional finitelySpanned_of_finiteDimensional
+    (obs t c) (fun _ => 0) (fun j => obs t (b j)) (isRealLinear_of_linear _)
+    ⟨fun _ _ => (add_zero 0).symm, fun r _ => (mul_zero r).symm⟩
+    (fun j => isRealLinear_of_linear _) 0 0 0 rfl (fun j => by simp)
     (fun y _ hy => hc y fun j => by simpa using hy j)
   refine ⟨v, hv, obs_injective t hnd ?_⟩
-  rw [hc']
   refine LinearMap.ext fun x => ?_
-  simp [LinearMap.sum_apply, Finset.sum_mul, map_sum, smul_eq_mul]
+  have hx := congrFun hc' x
+  simp only [Pi.add_apply, Pi.smul_apply, Finset.sum_apply, smul_eq_mul, mul_zero,
+    zero_add] at hx
+  rw [hx]
+  simp [Finset.sum_mul, map_sum, smul_eq_mul]
 
 /-- **The operator-selection LP on a Frobenius algebra: strong duality, the dual
 on `A`, shadow prices.** If the program is feasible and bounded below, there are
@@ -259,9 +277,12 @@ theorem frobenius_lp_dual_extraction (t : A →ₗ[ℝ] ℝ)
       (∀ y, Feasible t a b n y → t (Θ * y) = n * u₀ →
         (∀ i, u i * t (a i * y) = 0) ∧ ∀ j, v j * t (b j * y) = 0) := by
   rw [values_eq] at hbdd ⊢
-  obtain ⟨u₀, w, hw, hc, hglb, hpert, -⟩ := shadow_prices (obs t Θ) (obs t 1)
-    (constraints t a b) n x (by simpa using hx.1)
+  obtain ⟨u₀, w, hw, hcf, hglb, hpert, -⟩ := shadow_prices finitelySpanned_of_finiteDimensional
+    (obs t Θ) (obs t 1) (fun k => constraints t a b k) (isRealLinear_of_linear _)
+    (isRealLinear_of_linear _) (fun k => isRealLinear_of_linear _) n x (by simpa using hx.1)
     ((constraints_nonneg_iff t a b x).2 hx.2) hbdd
+  have hc : obs t Θ = u₀ • obs t 1 + ∑ k, w k • constraints t a b k :=
+    LinearMap.ext fun y => by simpa [Finset.sum_apply, LinearMap.sum_apply] using congrFun hcf y
   have hΘ : Θ = u₀ • 1 + ∑ i, w (Sum.inl i) • a i + ∑ j, w (Sum.inr j) • b j := by
     rw [← dual_constraint_iff t hnd, hc, Fintype.sum_sum_type, add_assoc]
     rfl

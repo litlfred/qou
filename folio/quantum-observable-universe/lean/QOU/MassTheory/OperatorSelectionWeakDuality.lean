@@ -3,8 +3,9 @@ Weak duality and complementary slackness for the operator-selection LP
 (bean qou-skf0; sketch `prf:frobenius-self-duality-forces-lp-dual-extraction`,
 Steps 3–4).
 
-The primal, on a module `V` over an ordered commutative ring (the sketch takes
-`V = TL_n(q)` and the functionals `x ↦ τ(a · x)`):
+The primal, with functionals `V → K` into an ordered commutative ring (the sketch takes
+`V = TL_n(q)` and the functionals `x ↦ τ(a · x)`). The statements need no linearity
+and no structure on `V`, so they hold for linear functionals on a module in particular:
   minimise `cost x` subject to `one x = n` and `g i x ≥ 0` for each block `i`.
 A dual point is `(u₀, u)` with `u ≥ 0` and
   `cost = u₀ • one + Σ u i • g i + s`,
@@ -17,7 +18,8 @@ Strong duality (existence of a dual point attaining the primal optimum) is not
 proved: Mathlib at this pin has the geometric Farkas lemma for cones in Hilbert
 space, not finite-dimensional LP strong duality.
 -/
-import Mathlib.Algebra.Module.Submodule.LinearMap
+import Mathlib.Algebra.BigOperators.Pi
+import Mathlib.Algebra.Group.Action.Pi
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Defs
@@ -27,23 +29,22 @@ namespace QOU.MassTheory.OperatorSelectionWeakDuality
 
 open Finset
 
-variable {K V ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-  [AddCommGroup V] [Module K V] [Fintype ι]
+variable {K V ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Fintype ι]
 
 /-- Primal feasibility. -/
-def PrimalFeasible (one : V →ₗ[K] K) (g : ι → V →ₗ[K] K) (n : K) (x : V) : Prop :=
+def PrimalFeasible (one : V → K) (g : ι → V → K) (n : K) (x : V) : Prop :=
   one x = n ∧ ∀ i, 0 ≤ g i x
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The cost evaluated at a point, split along a dual decomposition. -/
-theorem cost_eq (cost one s : V →ₗ[K] K) (g : ι → V →ₗ[K] K) (u₀ : K) (u : ι → K)
+theorem cost_eq (cost one s : V → K) (g : ι → V → K) (u₀ : K) (u : ι → K)
     (hdual : cost = u₀ • one + ∑ i, u i • g i + s) (x : V) :
     cost x = u₀ * one x + ∑ i, u i * g i x + s x := by
   rw [hdual]
-  simp [LinearMap.add_apply, LinearMap.sum_apply, smul_eq_mul]
+  simp [Finset.sum_apply, smul_eq_mul]
 
 /-- **Weak duality.** -/
-theorem weak_duality (cost one s : V →ₗ[K] K) (g : ι → V →ₗ[K] K) (n u₀ : K) (u : ι → K)
+theorem weak_duality (cost one s : V → K) (g : ι → V → K) (n u₀ : K) (u : ι → K)
     (hu : ∀ i, 0 ≤ u i) (hdual : cost = u₀ • one + ∑ i, u i • g i + s)
     {x : V} (hx : PrimalFeasible one g n x) (hs : 0 ≤ s x) :
     n * u₀ ≤ cost x := by
@@ -54,7 +55,7 @@ theorem weak_duality (cost one s : V →ₗ[K] K) (g : ι → V →ₗ[K] K) (n 
 /-- **Complementary slackness.** At a primal-feasible `x` with zero slack, the
 primal and dual objectives agree exactly when every active price `u i` sits on
 a tight constraint: `u i * g i x = 0` for all `i`. -/
-theorem eq_iff_complementary_slackness (cost one s : V →ₗ[K] K) (g : ι → V →ₗ[K] K)
+theorem eq_iff_complementary_slackness (cost one s : V → K) (g : ι → V → K)
     (n u₀ : K) (u : ι → K) (hu : ∀ i, 0 ≤ u i)
     (hdual : cost = u₀ • one + ∑ i, u i • g i + s)
     {x : V} (hx : PrimalFeasible one g n x) (hs : s x = 0) :
@@ -71,7 +72,7 @@ theorem eq_iff_complementary_slackness (cost one s : V →ₗ[K] K) (g : ι → 
     rw [add_zero]
 
 /-- A feasible pair with equal objectives is optimal on both sides. -/
-theorem optimal_of_eq (cost one s : V →ₗ[K] K) (g : ι → V →ₗ[K] K) (n u₀ : K) (u : ι → K)
+theorem optimal_of_eq (cost one s : V → K) (g : ι → V → K) (n u₀ : K) (u : ι → K)
     (hu : ∀ i, 0 ≤ u i) (hdual : cost = u₀ • one + ∑ i, u i • g i + s)
     (hsnn : ∀ y, PrimalFeasible one g n y → 0 ≤ s y)
     {x : V} (heq : cost x = n * u₀) :
