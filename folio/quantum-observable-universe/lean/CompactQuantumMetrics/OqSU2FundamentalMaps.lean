@@ -27,7 +27,7 @@ the part of that statement for functors that commute with the fibre functor, ove
 
 set_option autoImplicit false
 
-namespace QOU.BringsSurface.QuantumGroupMaps
+namespace QOU.AlgebraicSubstrate.OqSU2.FundamentalMaps
 
 open TensorProduct QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
@@ -166,7 +166,6 @@ theorem gaugeConj_ne_id [Nontrivial R] (hq : IsUnit ((q : R) ^ 2 - 1)) :
   have h1 := congrArg (fun f : OqSU2 R q →ₐ[R] OqSU2 R q => f (β q)) h
   simp only [(gaugeConj_gens q q).2.1, AlgHom.id_apply] at h1
   have h2 : ((q : R) ^ 2 - 1) • β (R := R) q = 0 := by
-    
     have h2 : ((q : R) ^ 2 - 1) • β (R := R) q = ((q : R) * q) • β q - β q := by module
     rw [h2, h1, sub_self]
   have h3 := congrArg (fun x => ((hq.unit⁻¹ : Rˣ) : R) • x) h2
@@ -174,4 +173,4 @@ theorem gaugeConj_ne_id [Nontrivial R] (hq : IsUnit ((q : R) ^ 2 - 1)) :
   rw [hq.val_inv_mul, one_smul] at h3
   exact beta_ne_zero q h3
 
-end QOU.BringsSurface.QuantumGroupMaps
+end QOU.AlgebraicSubstrate.OqSU2.FundamentalMaps

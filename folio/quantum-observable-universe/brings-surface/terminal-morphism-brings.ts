@@ -33,7 +33,7 @@ export default example({
       kind: "status",
       date: "2026-12-27",
       body:
-        "Step 4 claimed that preserving the Haar state makes the morphism unique. That is false: conjugation by a torus point preserves the Haar state and is not the identity (QOU.BringsSurface.QuantumGroupMaps.gaugeConj_zeroWeight, gaugeConj_ne_id). The example now lists all morphisms. Bean qou-olms.",
+        "Step 4 claimed that preserving the Haar state makes the morphism unique. That is false: conjugation by a torus point preserves the Haar state and is not the identity (QOU.AlgebraicSubstrate.OqSU2.FundamentalMaps.gaugeConj_zeroWeight, gaugeConj_ne_id). The example now lists all morphisms. Bean qou-olms.",
     },
   ],
 });
