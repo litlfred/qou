@@ -12,7 +12,7 @@ q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); hb = 1-1/q
 alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10); rho0 = hb**2/alpha
 M = dict(H="1.00782503", N="14.0030740", C="12.0", O="15.9949146", F="18.99840316", Cl="34.96885268", Br="78.9183376", I="126.904473")
 M = {k: mp.mpf(v) for k, v in M.items()}; mu = lambda a, b: a*b/(a+b)
-amu, Eh = mp.mpf("1822.888486"), mp.mpf("219474.6313632")
+amu, Eh = mp.mpf("1822.888486"), mp.mpf(_codata_value("hartree-inverse meter relationship")) / 100
 per = dict(H=1, C=2, N=2, O=2, F=2, Cl=3, Br=4, I=5)
 S = {"H2": ("h2","H","H",1), "HCl": ("hydrogen-chloride","H","Cl",1), "N2": ("nitrogen","N","N",3), "CO": ("carbon-monoxide","C","O",3),
      "O2": ("oxygen","O","O",2), "NO": ("nitric-oxide","N","O",mp.mpf("2.5")), "F2": ("fluorine","F","F",1), "Cl2": ("chlorine","Cl","Cl",1),

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T17:33:10.715632+00:00",
-  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:55:43.529715+00:00",
+  "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f",
   "assertions": [
     {
       "name": "stage_t2_sympy_algebraic_defects_zero",
@@ -22,7 +22,7 @@
     },
     {
       "name": "post_swarm_A1_Yp_within_1sigma_of_PDG_2024",
-      "computed": "0.0008260864127",
+      "computed": "0.0008260819711",
       "expected": "0",
       "passed": true,
       "tolerance": "0.003",
@@ -62,7 +62,7 @@
     },
     {
       "name": "ode_grid_doubling_convergence_below_1e4",
-      "computed": "2.926475328e-5",
+      "computed": "2.92647538e-5",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-4",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 19,
   "computation": "bbn-primordial-helium-bridge",
   "scriptFile": "bbn_primordial_helium_bridge_probe.py",
-  "scriptHash": "f1ab0658ff7a",
-  "scriptCommitSha": "23f154998aa948c258e1752f3d09c159804e43d0",
+  "scriptHash": "f703ddf97792",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -96,8 +96,9 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -196,16 +197,16 @@
         "N_nu": 3,
         "Delta_m_np_MeV": "1.29336788331685",
         "tau_n_s": "878.260807636",
-        "B_d_MeV": "2.22456614",
+        "B_d_MeV": "2.2245662",
         "T_freeze_exact_MeV": "0.711265832583098",
         "Xn_at_0p11MeV": "0.145932427174633",
         "np_ratio_at_0p11MeV": "0.17086754235601",
         "T_burn_midpoint_MeV": "0.0717320379947",
         "t_burn_midpoint_s": "252.690407309",
-        "r_nuc_effective": "0.139064976580998",
-        "Y_p": "0.24417391358728849681",
-        "rel_err_vs_pdg_pct": "-0.33717813",
-        "pull_vs_pdg_sigma": "-0.27536214"
+        "r_nuc_effective": "0.13906497946244",
+        "Y_p": "0.24417391802892339989",
+        "rel_err_vs_pdg_pct": "-0.33717631",
+        "pull_vs_pdg_sigma": "-0.27536066"
       },
       "post_swarm_A1_ReebCoester_Bd_N3": {
         "description": "Post-swarm QOU full zero-fit (Pathway A1 + tau_n + custodial sigma=-1 + Reeb-Coester B_d=2.183 MeV, N_nu=3)",
@@ -260,16 +261,16 @@
         "N_nu": 3,
         "Delta_m_np_MeV": "1.27608943583925",
         "tau_n_s": "959.028716325",
-        "B_d_MeV": "2.22456614",
+        "B_d_MeV": "2.2245662",
         "T_freeze_exact_MeV": "0.713936542869603",
         "Xn_at_0p11MeV": "0.149991359167569",
         "np_ratio_at_0p11MeV": "0.176458628727208",
         "T_burn_midpoint_MeV": "0.0719460746121",
         "t_burn_midpoint_s": "251.078810106",
-        "r_nuc_effective": "0.146008157368333",
-        "Y_p": "0.25481172438357295395",
-        "rel_err_vs_pdg_pct": "4.0047855",
-        "pull_vs_pdg_sigma": "3.2705748"
+        "r_nuc_effective": "0.146008160152577",
+        "Y_p": "0.25481172862353388024",
+        "rel_err_vs_pdg_pct": "4.0047872",
+        "pull_vs_pdg_sigma": "3.2705762"
       },
       "pre_swarm_R2_ReebCoester_Bd_N3": {
         "description": "Pre-swarm QOU R2 baseline (R2 Delta m_np + R2 tau_n + Reeb-Coester B_d=2.183 MeV, N_nu=3)",
@@ -292,67 +293,67 @@
         "N_nu": 2,
         "Delta_m_np_MeV": "1.29336788331685",
         "tau_n_s": "878.260807636",
-        "B_d_MeV": "2.22456614",
+        "B_d_MeV": "2.2245662",
         "T_freeze_exact_MeV": "0.685569334811154",
         "Xn_at_0p11MeV": "0.139056470964394",
         "np_ratio_at_0p11MeV": "0.161516366956331",
         "T_burn_midpoint_MeV": "0.0715186381274",
         "t_burn_midpoint_s": "274.264752746",
-        "r_nuc_effective": "0.129709834743196",
-        "Y_p": "0.22963389492432255009",
-        "rel_err_vs_pdg_pct": "-6.2718796",
-        "pull_vs_pdg_sigma": "-5.122035"
+        "r_nuc_effective": "0.129709837608283",
+        "Y_p": "0.22963389941419367844",
+        "rel_err_vs_pdg_pct": "-6.2718778",
+        "pull_vs_pdg_sigma": "-5.1220335"
       },
       "post_swarm_A1_AME_Bd_N4": {
         "description": "Neutrino-count ablation: N_nu = 4 (Pathway A1 + tau_n + AME B_d)",
         "N_nu": 4,
         "Delta_m_np_MeV": "1.29336788331685",
         "tau_n_s": "878.260807636",
-        "B_d_MeV": "2.22456614",
+        "B_d_MeV": "2.2245662",
         "T_freeze_exact_MeV": "0.733790040185858",
         "Xn_at_0p11MeV": "0.151834887281798",
         "np_ratio_at_0p11MeV": "0.179015718761642",
         "T_burn_midpoint_MeV": "0.0717320379947",
         "t_burn_midpoint_s": "236.646095052",
-        "r_nuc_effective": "0.147298902334284",
-        "Y_p": "0.25677511245690333838",
-        "rel_err_vs_pdg_pct": "4.8061683",
-        "pull_vs_pdg_sigma": "3.9250375"
+        "r_nuc_effective": "0.147298905221283",
+        "Y_p": "0.25677511684345797898",
+        "rel_err_vs_pdg_pct": "4.8061701",
+        "pull_vs_pdg_sigma": "3.9250389"
       },
       "codata_pdg_SM_benchmark_N3": {
         "description": "Comparison boundary: CODATA/PDG Standard Model benchmark (N_nu = 3)",
         "N_nu": 3,
         "Delta_m_np_MeV": "1.29333251",
         "tau_n_s": "878.4",
-        "B_d_MeV": "2.22456614",
+        "B_d_MeV": "2.2245662",
         "T_freeze_exact_MeV": "0.711265410664917",
         "Xn_at_0p11MeV": "0.145939119552551",
         "np_ratio_at_0p11MeV": "0.170876717214928",
         "T_burn_midpoint_MeV": "0.0717320379947",
         "t_burn_midpoint_s": "252.690407309",
-        "r_nuc_effective": "0.1390767759753",
-        "Y_p": "0.24419210172416990019",
-        "rel_err_vs_pdg_pct": "-0.3297544",
-        "pull_vs_pdg_sigma": "-0.26929943"
+        "r_nuc_effective": "0.139076778856554",
+        "Y_p": "0.24419210616542258091",
+        "rel_err_vs_pdg_pct": "-0.32975259",
+        "pull_vs_pdg_sigma": "-0.26929794"
       }
     },
     "sensitivity_derivatives_and_collapse": {
-      "dYp_dDelta_m_np_per_MeV": "-0.275928048531",
-      "dYp_dtau_n_per_s": "0.000205189008722",
-      "dYp_dln_GF": "-0.360418562113",
-      "dYp_dBd_per_MeV": "0.0740289076717",
-      "dYp_dN_nu": "0.0134820225227",
-      "dYp_dln_eta_B": "0.00814628883508",
-      "custodial_sigma_m1_vs_p1_dYp": "-1.6747729197e-6",
-      "pre_swarm_R2_minus_SM_Yp": "0.0106196226594",
-      "post_swarm_A1_minus_SM_Yp": "-1.81881368814e-5",
-      "error_collapse_factor_R2_to_A1_vs_SM": "583.8763326",
+      "dYp_dDelta_m_np_per_MeV": "-0.27592805342",
+      "dYp_dtau_n_per_s": "0.000205189007296",
+      "dYp_dln_GF": "-0.360418559608",
+      "dYp_dBd_per_MeV": "0.0740289028563",
+      "dYp_dN_nu": "0.0134820224701",
+      "dYp_dln_eta_B": "0.00814628854017",
+      "custodial_sigma_m1_vs_p1_dYp": "-1.67477290806e-6",
+      "pre_swarm_R2_minus_SM_Yp": "0.0106196224581",
+      "post_swarm_A1_minus_SM_Yp": "-1.81881364992e-5",
+      "error_collapse_factor_R2_to_A1_vs_SM": "583.8763338",
       "qou_zero_fit_Bd_Yp_bracket": [
         "0.2410259351",
         "0.2492569561"
       ],
       "qou_zero_fit_Bd_Yp_midpoint": "0.2451414456",
-      "ode_grid_doubling_convergence_diff": "2.926475328e-5"
+      "ode_grid_doubling_convergence_diff": "2.92647538e-5"
     }
   },
   "q0Anchor": "proton",

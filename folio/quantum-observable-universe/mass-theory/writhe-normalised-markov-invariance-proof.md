@@ -6,4 +6,4 @@ The normalising factor $a^{-m} b^{-e}$ counts strands with $a$ and crossings wit
 
 *Negative stabilisation.* The quadratic relation gives $\sigma_m^{-1} = \sigma_m - h$, so $\mathrm{tr}_M(X\sigma_m^{-1}) = z\,\mathrm{tr}_M(X) - h\,\mathrm{tr}_M(X) = z_-\,\mathrm{tr}_M(X)$. Now the crossing is negative, and the factor becomes $a^{-(m+1)}b^{-(e-1)} = a^{-m}b^{-e}\,(b^{-1}a)^{-1} = a^{-m}b^{-e}\,z_-^{-1}$, which cancels the $z_-$.
 
-*Isotopy invariance.* Markov's theorem \cite{markov1936} (with a detailed proof in \cite[Thm. 2.3]{birman1974}) says that two braids have isotopic closures exactly when a finite sequence of conjugations, stabilisations and their inverses joins them. Each move keeps $\widehat{\mathrm{tr}}$, so isotopic closures give equal values. $\square$
+*Isotopy invariance.* [Markov's theorem](#prop:markov-theorem) says that two braids have isotopic closures exactly when a finite sequence of conjugations, stabilisations and their inverses joins them. Each move keeps $\widehat{\mathrm{tr}}$, so isotopic closures give equal values. $\square$

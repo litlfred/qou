@@ -16,13 +16,18 @@ One-loop running from a common inverse coupling `uU` through finitely many stage
 `b₁ b₂ b₃` and logs `L s = ln(μ_high/μ_low)/2π`. No measured value enters; every quantity is an
 arbitrary ring element. The common `uU` for all three couplings is a
 premise. In a left-right stage `u1` is `(3/5) α_R⁻¹ + (2/5) α_BL⁻¹`, so there all four couplings meet at `uU`
-and match continuously at `M_R`. An `SU(4)_C` stage is not covered.
+and match continuously at `M_R`. In a Pati-Salam stage `α_BL⁻¹ = α_s⁻¹ = α_4⁻¹`, so the same three
+combinations are read off from `α_R⁻¹`, `α_L⁻¹`, `α_4⁻¹`.
 
 * `colour_period_identity`: `3 α_EM⁻¹ - 8 α_s⁻¹ = Σ C_s L_s`, `C_s = 5 b₁ + 3 b₂ - 8 b₃`.
 * `period_lower_bound`, `period_excluded`: if every `C_s ≤ K`, then `3 α_EM⁻¹ - 8 α_s⁻¹ ≤ K Σ L_s`,
   so a proposed total period `T` with `K T < 3 α_EM⁻¹ - 8 α_s⁻¹` is impossible.
 * `sm_colour_slope`, `lr_colour_slope`: `C = 66 + N_H` for the Standard Model and
   `C = 44 + 2 N_Φ + 2 N_χ + 10 N_Δ` for the left-right model (cleared by `30`).
+* `ps_colour_slope_reduction`, `ps_colour_slope`: a Pati-Salam stage has `C = 3 b_R + 3 b_L - 6 b_4`, which is
+  `44 + 2 N_Φ + 4 N_Δ - 2 N_Σ - 4 N_A` for the contents listed there.
+* `patiSalam_scale_fixed`: with `D` parity, a direct Standard Model to Pati-Salam breaking scale is
+  fixed by the three low-energy couplings, for every Pati-Salam content and every `N_H`.
 * `two_stage_thresholds_unique`: over a domain the three couplings fix both logs and `uU`
   when the slope determinant is nonzero.
 * `intermediate_scale_free`: `α_EM` and `α_s` alone leave the intermediate log arbitrary.
@@ -61,6 +66,29 @@ theorem sm_colour_slope (nH : R) :
 theorem lr_colour_slope (p c d : R) :
     5 * (-12 + 6 * p + 9 * c + 48 * d) + 3 * (-100 + 10 * p + 5 * c + 20 * d) - 8 * (-210)
       = 30 * (44 + 2 * p + 2 * c + 10 * d) := by ring
+
+/-- A Pati-Salam stage has `5 b₁ = 3 b_R + 2 b_4`, `b₂ = b_L`, `b₃ = b_4`, so its colour slope is
+`3 b_R + 3 b_L - 6 b_4`. -/
+theorem ps_colour_slope_reduction (b1 bR bL b4 : R) (h : 5 * b1 = 3 * bR + 2 * b4) :
+    5 * b1 + 3 * bL - 8 * b4 = 3 * bR + 3 * bL - 6 * b4 := by linear_combination h
+
+/-- Pati-Salam model with `D` parity, three generations, slopes cleared by `3`. The scalars are `N_Φ`
+of complex `(1,2,2)`, `N_χ` pairs `(4,2,1) + (4bar,1,2)`, `N_Δ` pairs `(10,3,1) + (10bar,1,3)`,
+`N_Σ` of complex `(15,2,2)`
+and `N_A` real `(15,1,1)`. The `χ` pairs drop out. -/
+theorem ps_colour_slope (p c d s a : R) :
+    6 * (-22 + 12 + p + 2 * c + 20 * d + 15 * s) - 6 * (-44 + 12 + 2 * c + 18 * d + 16 * s + 2 * a)
+      = 3 * (44 + 2 * p + 4 * d - 2 * s - 4 * a) := by ring
+
+/-- At a direct breaking of a `D`-symmetric Pati-Salam stage (`α_R = α_L` there) the Standard Model log `L`
+below it satisfies `44 L = 5 u₁ - 3 u₂ - 2 u₃`. Neither the Pati-Salam content nor `N_H` enters. The
+slopes are the Standard Model ones cleared by `30`. -/
+theorem patiSalam_scale_fixed (vR vL v4 v1 u1 u2 u3 nH L : R) (hD : vR = vL)
+    (hY : 5 * v1 = 3 * vR + 2 * v4)
+    (h1 : 30 * u1 = 30 * v1 + (120 + 3 * nH) * L) (h2 : 30 * u2 = 30 * vL + (-100 + 5 * nH) * L)
+    (h3 : 30 * u3 = 30 * v4 + (-210) * L) :
+    30 * (5 * u1 - 3 * u2 - 2 * u3) = 30 * (44 * L) := by
+  linear_combination 5 * h1 - 3 * h2 - 2 * h3 + 30 * hY + 90 * hD
 
 /-- With `α_EM` and `α_s` given, every intermediate log `LR` extends to a solution, as soon as the
 upper-stage colour slope is invertible. So these two couplings do not fix the intermediate scale. -/

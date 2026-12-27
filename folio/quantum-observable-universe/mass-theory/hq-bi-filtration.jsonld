@@ -30,7 +30,7 @@
   "defines": [
     "hq-bi-filtration"
   ],
-  "leanRef": "qou:QOU.BringsSurface.HqBiFiltration.BiFiltration",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
   "text": "hq-bi-filtration.md",
   "leanSource": "hq-bi-filtration.lean",
   "provenance": "authored"

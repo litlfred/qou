@@ -861,5 +861,10 @@
   "summary": "v2 check 1 passes (main 4.370373053, comparison 4.370800536, certified); helium main ln k0 = 4.47143692434 (checks 2, 3 pass), comparison 6.40274841812 (check 2 fails, +9.3%); predictions 4-5 not evaluated (stop rule)"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "nonrelativistic helium Bethe logarithm in Hartree units; reads no q0. Stamped by hand: the witness also holds the helium and v2 sections written by later steps, which a re-run of bethe.py main() would not rewrite; bethe.py already stamps in source"
+ "q0AnchorReason": "atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-26T21:50:43.682894+00:00",
+ "scriptFile": "bethe.py",
+ "scriptHash": "79bcd96e2a1e",
+ "commitSha": "2c31b1368f3dc7ba8873d72f82aecad8aeeac02e"
 }
