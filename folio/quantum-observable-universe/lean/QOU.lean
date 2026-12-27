@@ -4934,6 +4934,7 @@ import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.QuantumGroup.PodlesFields
 import QOU.QuantumGroup.PodlesForms
+import QOU.QuantumGroup.PodlesChartRotation
 import QOU.QuantumGroup.PodlesSpinorDirac
 import QOU.QuantumGroup.PodlesSpinorModule
 import QOU.QuantumGroup.PodlesSpinorQReeb
@@ -12149,6 +12150,7 @@ import QOU.Transcendental.QCalculus.RogersDilogInflection.RogersL2HalfEqZero
 import QOU.Transcendental.QCalculus.TowerUrsellConnectedReal
 import QOU.Transcendental.QCltNonCommutative
 import QOU.Transcendental.QuantumGroup.ArgLikeArg
+import QOU.Transcendental.QuantumGroup.ReebChartSwapCircle
 import QOU.Transcendental.Radial.BallCountLittleO
 import QOU.Transcendental.Radial.PositivePart
 import QOU.Transcendental.Radial.RadialBound

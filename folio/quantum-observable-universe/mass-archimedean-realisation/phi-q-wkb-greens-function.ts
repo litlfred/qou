@@ -19,7 +19,7 @@ export default conjecture({
     "def:adelic-base-ring",
     "rem:chern-simons-as-knot-invariant",
     "def:phi-q-piece",
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
   ],
   cites: [
     "faddeev1994",
