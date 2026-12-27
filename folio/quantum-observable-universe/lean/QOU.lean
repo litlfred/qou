@@ -11021,6 +11021,7 @@ import QOU.Transcendental.MathlibExt.Kesten.InvariantVectors
 import QOU.Transcendental.MathlibExt.Kesten.Mean
 import QOU.Transcendental.MathlibExt.Kesten.Norm
 import QOU.Transcendental.MathlibExt.Kesten.Operator
+import QOU.Transcendental.MathlibExt.Kesten.PolynomialGrowthAmenable
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
 import QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
