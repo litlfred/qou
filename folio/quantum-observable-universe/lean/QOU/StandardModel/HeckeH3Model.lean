@@ -234,6 +234,54 @@ theorem independent_conjugation_breaks_cube [Nontrivial R] (h : R) :
   have : (1 : R) = 0 := by linear_combination (h ^ 2 + 1) * e3 - h * e5
   exact one_ne_zero this
 
+
+/-! ### `gr H₃` is quadratic on the photons (see `QOU.PhotonQuadraticPresentation`) -/
+
+/-- The element `c₀ + c₁σ₀ + c₂σ₁ + c₃V` of `F₁` in the model. -/
+abbrev f1 (h c₀ c₁ c₂ c₃ : R) : M6 R :=
+  c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h
+
+section Model
+
+variable (h : R)
+
+local notation "a" => heckeL0 h
+local notation "b" => heckeL1 h
+local notation "v" => modelV h
+
+theorem rel_aa : a * a = f1 h 1 h 0 0 := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
+
+theorem rel_ab : a * b = f1 h 0 h 0 1 := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
+
+theorem rel_av : a * v = f1 h (-h) 0 1 h := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
+
+theorem rel_bb : b * b = f1 h 1 0 h 0 := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
+
+theorem rel_vb : v * b = f1 h 0 1 0 0 := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
+
+theorem rel_va : v * a = b * v + h • (b * a) + f1 h (-h) (-h ^ 2) 0 0 := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
+
+theorem rel_vv : v * v = b * a + f1 h (h ^ 2) 0 (-h) (-h ^ 2) := by
+  ext w i; fin_cases i <;> simp [vertex, Module.End.mul_apply] <;> ring
+
+/-- **`gr₂` is free on `ba`, `bv`**: no nonzero combination of them lies in `F₁`. -/
+theorem ba_bv_independent_mod_F1 {c₁ c₂ d₀ d₁ d₂ d₃ : R}
+    (hc : c₁ • (b * a) + c₂ • (b * v) = f1 h d₀ d₁ d₂ d₃) : c₁ = 0 ∧ c₂ = 0 := by
+  have e4 := congrFun (congrArg coord hc) 4
+  have e5 := congrFun (congrArg coord hc) 5
+  simp [coord, te, vertex, Module.End.mul_apply] at e4 e5
+  refine ⟨?_, ?_⟩
+  · linear_combination e4 + h * e5
+  · linear_combination e5
+
+end Model
+
 end QOU.HeckeH3Model
 
 /-!
