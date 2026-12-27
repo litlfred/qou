@@ -15,7 +15,9 @@ Pure Stage-`T2` constructive ring-first formalization (`0 sorry`, `0` custom axi
 `fake_retirements = 0`) uniting QOU's `F4` Plancherel quartic `lambda_Pl = [3]_q^2 / 72`,
 `F18` heavy `(2,1)`-hook doublet `H_2` at `M_{H_2}^{(2)} = M_Z (q^2 - 1)^{-2} ≈ 1.691 TeV`
 (a non-carrier Hecke `(2,1)`-hook state of `H_3(q)` in the ultraviolet threshold sector, not an
-electroweak torus-link carrier; the rung `k_H = 2` is selected against data, not derived),
+electroweak torus-link carrier; `k_H` is a free named integer with `1 ≤ k_H ≤ k_R` that no
+structural route fixes, `rem:second-doublet-rung-not-fixed`, and `k_H = 2` is one display row of
+that scan, not a selection),
 and `F6` UV ladder `(M_{4C}^{(7)}, M_R^{(14)}, M_U^{(20)})`:
 
 1. **Theorem 1 (`ew_1loop_sm_quartic_beta_sign_criterion`):**
