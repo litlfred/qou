@@ -1777,6 +1777,7 @@ import MathlibExt.WeightedGraph.HalfLine
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
 import MathlibExt.CorepresentationDirection
+import MathlibExt.ChannelExclusion
 import MathlibExt.Kesten.TorusCharacters
 import MathlibExt.WeightedProductBound
 import MathlibExt.WronskianHeight

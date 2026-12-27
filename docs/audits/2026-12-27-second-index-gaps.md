@@ -112,7 +112,7 @@ With both gradings the conflict goes: temperature is the sum of the two weights,
 | Gap | Why |
 |---|---|
 | Size of the bond energy | The energy operator reads isospin only, and the label equals it in one aether |
-| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0). With one factor each it can be stated; not done in this note |
+| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0). With one factor each it can be stated, see `2026-12-27-two-nucleons-one-aether-factor-each.md` |
 | Position in space, and range | Section 3: the relative frame is an isospin angle |
 | State of a braid word | By `coeff_dinat` a braid on one leg is the same braid on the other, so the second leg adds no information about the word |
 | Lepton masses | Same reason: no new operator that tells words apart |
