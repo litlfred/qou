@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-braid-trace-never-zero",
+  "branch": "claude/braid-trace-never-zero",
+  "pr": 20903,
+  "prClosedAt": "2026-12-27T18:02:53Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T18:41:59Z",
+    "commit": "28ad7f7268582662b72d378a559cefae05e0742f",
+    "base": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
+    "builder": "agent"
+  }
+}

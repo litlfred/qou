@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T18:30:27Z",
+  "prov:generatedAtTime": "2026-12-27T18:50:08Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -20,6 +20,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-recoqi/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-recoqi/_build-record.json"
+      },
+      "slug": "claude-project-thread-recoqi",
+      "branch": "claude/project-thread-recoqi",
+      "commit": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
+      "builtAt": "2026-12-27T18:44:52Z",
+      "newPages": 111,
+      "pr": 20891,
+      "title": "Ordered wave step: how the photon directions relate to the pilot wave"
+    },
+    {
+      "@id": "./claude-project-thread-h3wejl/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-h3wejl/_build-record.json"
+      },
+      "slug": "claude-project-thread-h3wejl",
+      "branch": "claude/project-thread-h3wejl",
+      "commit": "254bec6576db310f319ed3b6893e280aa0d9e726",
+      "builtAt": "2026-12-27T18:44:30Z",
+      "newPages": 74,
+      "pr": 20816,
+      "title": "Bring's surface in 3D with closed braids: simulator and figure"
+    },
     {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
@@ -36,23 +70,6 @@
       "newPages": 6,
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
-    },
-    {
-      "@id": "./claude-project-thread-h3wejl/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-h3wejl/_build-record.json"
-      },
-      "slug": "claude-project-thread-h3wejl",
-      "branch": "claude/project-thread-h3wejl",
-      "commit": "7e4097def62e69543343d15ae410d545208fdbb3",
-      "builtAt": "2026-12-27T17:05:18Z",
-      "newPages": 50,
-      "pr": 20816,
-      "title": "Bring's surface in 3D with closed braids: simulator and figure"
     },
     {
       "@id": "./claude-project-thread-rordpb/",

@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T18:30:27Z",
- "generatedBy": "Merge the queue of ready qou PRs",
- "checksIncluded": true,
+ "generatedAt": "2026-12-27T18:50:08Z",
+ "generatedBy": "preview-index.yml run 52154978224",
+ "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -11,15 +11,20 @@
   "lastRefresh": "2026-12-27T18:30:27Z"
  },
  "previews": {
+  "claude-project-thread-recoqi": {
+   "commit": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
+   "builtAt": "2026-12-27T18:44:52Z",
+   "newPages": 111
+  },
+  "claude-project-thread-h3wejl": {
+   "commit": "254bec6576db310f319ed3b6893e280aa0d9e726",
+   "builtAt": "2026-12-27T18:44:30Z",
+   "newPages": 74
+  },
   "claude-project-thread-l02lr3": {
    "commit": "8110abb3213546ac05165fe5d073862ce3358dea",
    "builtAt": "2026-12-27T18:24:41Z",
    "newPages": 6
-  },
-  "claude-project-thread-h3wejl": {
-   "commit": "7e4097def62e69543343d15ae410d545208fdbb3",
-   "builtAt": "2026-12-27T17:05:18Z",
-   "newPages": 50
   },
   "claude-project-thread-rordpb": {
    "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
@@ -34,20 +39,121 @@
  },
  "prs": [
   {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "25de85fd3bca53c8273630312dbd7ff903fac071",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T18:28:40Z",
-   "createdAt": "2026-12-27T14:31:43Z",
+   "head": "e954cd9b32adb5376b7cade27d519de1c49c097d",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-27T18:49:52Z",
+   "createdAt": "2026-12-27T14:45:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 20855,
+   "title": "Masbaum's twist theorem: the value at the nodes is proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "bdff296e6552e6badb73c7444b43ab5d0104e5a6",
+   "branch": "claude/masbaum-twist-g0novz",
+   "updatedAt": "2026-12-27T18:49:33Z",
+   "createdAt": "2026-12-27T16:10:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20872,
+   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
+   "stage": "draft",
+   "labels": [],
+   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
+   "branch": "claude/five-two-complement-g0novz",
+   "updatedAt": "2026-12-27T18:49:31Z",
+   "createdAt": "2026-12-27T16:29:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20917,
+   "title": "Link five more pages to results that the paper now proves",
+   "stage": "draft",
+   "labels": [],
+   "head": "e8fb600dd55c16e2c7a1ef54a9392b5f33a627d4",
+   "branch": "claude/links-to-proofs-2-g0novz",
+   "updatedAt": "2026-12-27T18:49:27Z",
+   "createdAt": "2026-12-27T18:06:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20816,
+   "title": "Bring's surface in 3D with closed braids: simulator and figure",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "254bec6576db310f319ed3b6893e280aa0d9e726",
+   "branch": "claude/project-thread-h3wejl",
+   "updatedAt": "2026-12-27T18:49:27Z",
+   "createdAt": "2026-12-27T14:50:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJZyK11qsTbYAMya32vZY3b"
+   },
+   "preview": "claude-project-thread-h3wejl"
+  },
+  {
+   "number": 20885,
+   "title": "The complement of the Borromean rings: two ideal octahedra, proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "cb52197e83135303e873b963c4023b087d1f5e9f",
+   "branch": "claude/borromean-complement-g0novz",
+   "updatedAt": "2026-12-27T18:49:25Z",
+   "createdAt": "2026-12-27T16:48:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20851,
+   "title": "The hyperbolic volume is a topological invariant",
+   "stage": "draft",
+   "labels": [],
+   "head": "22d0fc1ed3c29f4e378bdb5536f76385290674f5",
+   "branch": "claude/volume-topological-invariant-g0novz",
+   "updatedAt": "2026-12-27T18:49:20Z",
+   "createdAt": "2026-12-27T16:05:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19854,
+   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b875c73478769838194475a866b447992882f344",
+   "branch": "claude/project-thread-6y4fbw",
+   "updatedAt": "2026-12-27T18:48:53Z",
+   "createdAt": "2026-12-26T12:28:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
    },
    "checks": {
     "preflight": "",
@@ -57,20 +163,154 @@
    }
   },
   {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "number": 20891,
+   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "659b3b804b6cb832bfd58d68ae37018de948938f",
+   "branch": "claude/project-thread-recoqi",
+   "updatedAt": "2026-12-27T18:48:06Z",
+   "createdAt": "2026-12-27T16:54:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
+   },
+   "preview": "claude-project-thread-recoqi"
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3bcd4ef55de8d0036fb101748a685930a7eb7459",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T18:27:06Z",
-   "createdAt": "2026-12-27T14:45:36Z",
+   "head": "abafcfd2c7c0de67c01cfd5c02c27622f41246de",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T18:48:04Z",
+   "createdAt": "2026-12-27T14:13:28Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b8ede1b0d7f22e857ba5c162753b9c462c03de45",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T18:46:58Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "3f465a508d27d8a638b14df1ae6c9563b729a168",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T18:45:01Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 20945,
+   "title": "docs/audits: move 475 unlinked QA reports and surveys to the state branches",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "14ba14ebc5dd7207827e8d2db3d5b259f4b4911f",
+   "branch": "claude/docs-audits-move-unlinked-2026-12-27",
+   "updatedAt": "2026-12-27T18:44:27Z",
+   "createdAt": "2026-12-27T18:39:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   }
+  },
+  {
+   "number": 20939,
+   "title": "Where production's extra faces come from (qou-6ldx)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "45dd8ea8e2d33506b10e563a0fcdee7b4782e0ff",
+   "branch": "claude/6ldx-face-excess-source-179839538317033",
+   "updatedAt": "2026-12-27T18:44:19Z",
+   "createdAt": "2026-12-27T18:36:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20951,
+   "title": "Correct Murakami and Yokota's limit theorem for the figure-eight knot, with a Lean proof",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6817a375fca5dc7854ec67b4ebd8f28bdf327234",
+   "branch": "claude/cited-results-murakami-yokota-1-2",
+   "updatedAt": "2026-12-27T18:43:14Z",
+   "createdAt": "2026-12-27T18:43:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 20929,
+   "title": "The two scalings of the colour singlet differ by one factor per baryon",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a410d37b987a4c161250b7b305d18662fbcf7a07",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T18:43:08Z",
+   "createdAt": "2026-12-27T18:15:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 20921,
+   "title": "Retire lean-cited-not-proved-audit.py; gate on the platform audit",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d727382ae3eb5823e765a2b3bf022cdd78781b8b",
+   "branch": "claude/retire-cited-not-proved-audit-2026-12-27",
+   "updatedAt": "2026-12-27T18:42:55Z",
+   "createdAt": "2026-12-27T18:08:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    },
    "checks": {
     "preflight": "",
@@ -78,6 +318,214 @@
     "build": "",
     "anyFail": false
    }
+  },
+  {
+   "number": 20950,
+   "title": "memory/: agent-memory traps and stable facts as KG nodes, tagged by process",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1946eea69d24e3ea5cc5eb3487409c957c6f95c2",
+   "branch": "claude/agent-memory-kg-nodes-2026-12-27",
+   "updatedAt": "2026-12-27T18:42:34Z",
+   "createdAt": "2026-12-27T18:42:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   }
+  },
+  {
+   "number": 20942,
+   "title": "fix(probe-4e): read upstream eigenvalues exactly",
+   "stage": "ready",
+   "labels": [],
+   "head": "95ca547ce23fbb4ef2ad542decf8ebdd08c79ba8",
+   "branch": "claude/ad4t-top-level-fixes-2026-12-27",
+   "updatedAt": "2026-12-27T18:42:22Z",
+   "createdAt": "2026-12-27T18:38:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20910,
+   "title": "witness(qou-ad4t): refresh seven qbeta witnesses and two audits that now pass",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a02226655f37c9dbe786e64a84f089767e1bb6d7",
+   "branch": "claude/ad4t-old-c3-refresh-2026-12-27",
+   "updatedAt": "2026-12-27T18:42:21Z",
+   "createdAt": "2026-12-27T17:52:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20948,
+   "title": "Prove that Borel's regulator on K\u2083 is the Bloch\u2013Wigner function",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a2e3b74328c8b4ee5a5b6d19ee0b2d5d14eeb09",
+   "branch": "claude/bloch-wigner-borel-regulator-2026-12-27",
+   "updatedAt": "2026-12-27T18:41:19Z",
+   "createdAt": "2026-12-27T18:41:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "84633e8085aa10ae6f7d4cf7d268b8d69ba7e203",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-27T18:41:15Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
+  {
+   "number": 20947,
+   "title": "Light-ingest outstanding literature (ACCESS lines, 6 new entries, Morrison thesis)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e31638185314669c0f0147f7d760cda26021b9fd",
+   "branch": "claude/project-thread-s1r5l7",
+   "updatedAt": "2026-12-27T18:40:50Z",
+   "createdAt": "2026-12-27T18:40:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20940,
+   "title": "Give the W a mass word in the electroweak identification's slot paragraph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6c0d280ccd925a477aa60b88c9347c5602c32da0",
+   "branch": "claude/defsync-w-ident-2026-12-27",
+   "updatedAt": "2026-12-27T18:40:48Z",
+   "createdAt": "2026-12-27T18:37:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20938,
+   "title": "Retire the dense-matter results that take a hyperbolic volume as the baryon mass",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "0889075f72554de3f1bf8c6842603ce163564872",
+   "branch": "claude/dense-matter-volume-mass",
+   "updatedAt": "2026-12-27T18:40:37Z",
+   "createdAt": "2026-12-27T18:34:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7a3780b49820527a37355e3da23d480cbb48b3a1",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-27T18:39:51Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20935,
+   "title": "Horizon area from corpus objects: the entropy conjecture gets content, five areas fail",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4465e7682770c01765020762933d665b61f4a530",
+   "branch": "claude/project-thread-lapbr7",
+   "updatedAt": "2026-12-27T18:39:04Z",
+   "createdAt": "2026-12-27T18:26:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGmUDSqnZjxQ5XmAfxZ4mYf"
+   }
+  },
+  {
+   "number": 20817,
+   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
+   "stage": "ready",
+   "labels": [],
+   "head": "211b6257de59549d943410fda433ca72ca6ab187",
+   "branch": "claude/project-thread-e2pxws",
+   "updatedAt": "2026-12-27T18:36:28Z",
+   "createdAt": "2026-12-27T14:50:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   }
+  },
+  {
+   "number": 20936,
+   "title": "PR board: merge train in the KG and on the board",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c211ac2d9031f69113360a2274c7f502475c7f3a",
+   "branch": "claude/project-thread-rx1cfx",
+   "updatedAt": "2026-12-27T18:35:07Z",
+   "createdAt": "2026-12-27T18:33:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
+   }
+  },
+  {
+   "number": 20920,
+   "title": "Weitzenb\u00f6ck identity on quantum SU(2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "7a427dd6cf662eb802ad6433e2efa0a262218586",
+   "branch": "claude/suq2-weitzenbock",
+   "updatedAt": "2026-12-27T18:34:51Z",
+   "createdAt": "2026-12-27T18:07:31Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 20844,
@@ -103,50 +551,6 @@
    }
   },
   {
-   "number": 20935,
-   "title": "Horizon area from corpus objects: the entropy conjecture gets content, five areas fail",
-   "stage": "ready",
-   "labels": [],
-   "head": "40f7e4ebb232f02729f531db7e0e6f6e4c38e39c",
-   "branch": "claude/project-thread-lapbr7",
-   "updatedAt": "2026-12-27T18:26:28Z",
-   "createdAt": "2026-12-27T18:26:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGmUDSqnZjxQ5XmAfxZ4mYf"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20855,
-   "title": "Masbaum's twist theorem: the value at the nodes is proved",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "68c9fad9068b3cb82a25a2d430609de361a0f1a0",
-   "branch": "claude/masbaum-twist-g0novz",
-   "updatedAt": "2026-12-27T18:25:53Z",
-   "createdAt": "2026-12-27T16:10:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20933,
    "title": "Lean: no \u03a6_{2p} divides a factor of the atomic Markov trace, every prime p (qou-uf8n)",
    "stage": "ready",
@@ -160,71 +564,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20925,
-   "title": "The slope of the log-mass of a braid class is not a volume over the squared Planck constant",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "38ba58a1429b41b6aa1446950f2645b6ad662732",
-   "branch": "claude/log-mass-slope",
-   "updatedAt": "2026-12-27T18:22:32Z",
-   "createdAt": "2026-12-27T18:09:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20929,
-   "title": "The two scalings of the colour singlet differ by one factor per baryon",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c7606c6ae3a9e0eea274ab7d66b5622e51b4ff5b",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T18:22:31Z",
-   "createdAt": "2026-12-27T18:15:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20930,
-   "title": "Give all six quarks the same flavour weight",
-   "stage": "ready",
-   "labels": [],
-   "head": "86f0978e857b44d5c280e191ba4dd2b390197935",
-   "branch": "claude/six-quark-flavour-label-2026-12-27",
-   "updatedAt": "2026-12-27T18:22:27Z",
-   "createdAt": "2026-12-27T18:16:13Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -273,49 +612,6 @@
    }
   },
   {
-   "number": 20910,
-   "title": "witness(qou-ad4t): refresh seven qbeta witnesses (two old-c_3, five explained moves)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3c937c8b93c0db9ad48c43ef8c050fd1f1fccadc",
-   "branch": "claude/ad4t-old-c3-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T18:21:40Z",
-   "createdAt": "2026-12-27T17:52:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19854,
-   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b875c73478769838194475a866b447992882f344",
-   "branch": "claude/project-thread-6y4fbw",
-   "updatedAt": "2026-12-27T18:21:30Z",
-   "createdAt": "2026-12-26T12:28:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20828,
    "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
    "stage": "merge",
@@ -333,27 +629,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2986ab28abb71c732ffaa226933f9e6127347254",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T18:20:40Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -378,27 +653,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7a3780b49820527a37355e3da23d480cbb48b3a1",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-27T18:20:13Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20908,
    "title": "Rename the meson label in item 3 of prop:gamma-gamma-endpoint-selection",
    "stage": "merge",
@@ -409,72 +663,6 @@
    "branch": "claude/defsync-meson-statement-2026-12-27",
    "updatedAt": "2026-12-27T18:18:09Z",
    "createdAt": "2026-12-27T17:46:20Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20850,
-   "title": "The complement of the figure-eight knot is two ideal tetrahedra",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d813b51d9a6a1d3cd3df95e3e651a4bcf64e25b4",
-   "branch": "claude/figure-eight-complement-g0novz",
-   "updatedAt": "2026-12-27T18:17:57Z",
-   "createdAt": "2026-12-27T16:05:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20827,
-   "title": "Prove the volume formula for ideal tetrahedra",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1bf99f61106365b7feeef6c2f4ae09611ead1895",
-   "branch": "claude/ideal-tetrahedron-volume-g0novz",
-   "updatedAt": "2026-12-27T18:17:39Z",
-   "createdAt": "2026-12-27T15:07:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20916,
-   "title": "Prove the full-twist product formula once, for every monoid",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "39296e8f45ea5215237b6908546015932000c27b",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-27T18:17:12Z",
-   "createdAt": "2026-12-27T18:06:30Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -528,166 +716,6 @@
    }
   },
   {
-   "number": 20878,
-   "title": "Mixing angle: one swap factor in place of the area premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "22e733b4b73d4bb5eb4e9952626cc83fcf5b19cc",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T18:14:08Z",
-   "createdAt": "2026-12-27T16:38:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5a3f6bce04c70d1e63de6037c7acf77a6e6a37c3",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-27T18:13:48Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20898,
-   "title": "Give nuclear isospin its own label, separate from weak isospin",
-   "stage": "ready",
-   "labels": [],
-   "head": "1dc4b76ed17169a11405a85ae252dad125f36886",
-   "branch": "claude/nuclear-isospin-label-2026-12-27",
-   "updatedAt": "2026-12-27T18:12:49Z",
-   "createdAt": "2026-12-27T17:13:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5LPfK9T6DKqiWMxYe"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20927,
-   "title": "Probe: the ruled nucleon bond on FCC contacts",
-   "stage": "ready",
-   "labels": [],
-   "head": "f064fa42cd8ff9956c0d2c01e77e6ab1532b32bf",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-27T18:09:50Z",
-   "createdAt": "2026-12-27T18:09:49Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20921,
-   "title": "Retire lean-cited-not-proved-audit.py; gate on the platform audit",
-   "stage": "ready",
-   "labels": [],
-   "head": "d727382ae3eb5823e765a2b3bf022cdd78781b8b",
-   "branch": "claude/retire-cited-not-proved-audit-2026-12-27",
-   "updatedAt": "2026-12-27T18:08:55Z",
-   "createdAt": "2026-12-27T18:08:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2e2e464a20c47cdf48d7b7e6611ab3b1859757d7",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T18:08:32Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20920,
-   "title": "Weitzenb\u00f6ck identity on quantum SU(2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "aec09a3a92af160bad30a176c57b0513e0ac07b8",
-   "branch": "claude/suq2-weitzenbock",
-   "updatedAt": "2026-12-27T18:07:45Z",
-   "createdAt": "2026-12-27T18:07:31Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20917,
-   "title": "Link five more pages to results that the paper now proves",
-   "stage": "draft",
-   "labels": [],
-   "head": "699279030a94fb4d34b19a1cf3ef9b8541160d7f",
-   "branch": "claude/links-to-proofs-2-g0novz",
-   "updatedAt": "2026-12-27T18:06:38Z",
-   "createdAt": "2026-12-27T18:06:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20915,
    "title": "The closure of a braid is its quantum trace, over every commutative ring",
    "stage": "draft",
@@ -696,30 +724,6 @@
    "branch": "claude/braid-closure-trace-g0novz",
    "updatedAt": "2026-12-27T18:06:22Z",
    "createdAt": "2026-12-27T18:06:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20872,
-   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
-   "stage": "draft",
-   "labels": [],
-   "head": "40b6c54b053bdf93ba1bba4d8c9867a9d02078f0",
-   "branch": "claude/five-two-complement-g0novz",
-   "updatedAt": "2026-12-27T18:05:15Z",
-   "createdAt": "2026-12-27T16:29:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20851,
-   "title": "The hyperbolic volume is a topological invariant",
-   "stage": "draft",
-   "labels": [],
-   "head": "0898a15ff08b88cf1bb6c37cfae66c21ece8fe79",
-   "branch": "claude/volume-topological-invariant-g0novz",
-   "updatedAt": "2026-12-27T18:05:01Z",
-   "createdAt": "2026-12-27T16:05:49Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -736,29 +740,6 @@
    "createdAt": "2026-12-27T18:01:31Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "bb0145759e75197bd4a80f17c6dacb285e024913",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T17:44:57Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -830,47 +811,6 @@
    }
   },
   {
-   "number": 20891,
-   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
-   "branch": "claude/project-thread-recoqi",
-   "updatedAt": "2026-12-27T17:27:41Z",
-   "createdAt": "2026-12-27T16:54:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20816,
-   "title": "Bring's surface in 3D with closed braids: simulator and figure",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "254bec6576db310f319ed3b6893e280aa0d9e726",
-   "branch": "claude/project-thread-h3wejl",
-   "updatedAt": "2026-12-27T17:25:15Z",
-   "createdAt": "2026-12-27T14:50:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJZyK11qsTbYAMya32vZY3b"
-   },
-   "preview": "claude-project-thread-h3wejl"
-  },
-  {
    "number": 20819,
    "title": "owner-rulings: paired merge managers; paused ones monitor PRs",
    "stage": "merge",
@@ -902,18 +842,6 @@
    "branch": "claude/curl-is-twist-g0novz",
    "updatedAt": "2026-12-27T16:48:45Z",
    "createdAt": "2026-12-27T16:48:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20885,
-   "title": "The complement of the Borromean rings: two ideal octahedra, proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "77a5796a39853a89e493397b847a3d61a0a365ba",
-   "branch": "claude/borromean-complement-g0novz",
-   "updatedAt": "2026-12-27T16:48:29Z",
-   "createdAt": "2026-12-27T16:48:27Z",
    "author": "litlfred",
    "thread": {}
   },
