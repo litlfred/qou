@@ -1,16 +1,14 @@
 ---
 # qou-abd7
 title: atom_braid_active_partitions deuteron prediction fails at exact h
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-10-13T00:00:00Z
-updated_at: 2026-12-27T10:46:32Z
+updated_at: 2026-12-27T12:55:21Z
 parent: qou-v2om
-targets:
-    - 'prop:atom-braid-word-commutative'
 ---
 
 **Finding (2026-10-13, owner ruling D on the PR #7788 follow-up, branch
@@ -97,3 +95,10 @@ Leftovers, not touched: computations/atom_braid_active_partitions.py still tests
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z
+Batch 1 (litlfred/qou#20527) is merged.
+
+Closed: the bound is refuted, and the paper had already dropped the claim.

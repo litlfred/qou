@@ -1,14 +1,14 @@
 ---
 # qou-a8bo
 title: Derive the octahedral cell weight b·ρ⁴ or prove a no-go
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:12Z
-updated_at: 2026-12-27T10:46:33Z
+updated_at: 2026-12-27T12:55:21Z
 parent: b9cj
 ---
 
@@ -39,3 +39,10 @@ The isospin energy of one braid word excludes bρ and bρ² for every real q > 0
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z
+Batch 1 (litlfred/qou#20527) is merged.
+
+Closed as a no-go: bρ⁴ has no derivation under the shelling rule. ACCURACY row A6 stays conditional.

@@ -1,7 +1,7 @@
 ---
 # qou-vg0g
 title: 'Conjecture conj:benzene-threading-emergence: prove T(2,6) is the LP-optimal pi configuration'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,11 +9,8 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T10:46:31Z
+updated_at: 2026-12-27T12:55:18Z
 parent: b9cj
-targets:
-    - 'conj:benzene-threading-emergence'
-    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:benzene-threading-emergence (molecular-construction/benzene-threading-emergence). Proved part: the threading-link weight [3]_q > 0 for real q != 0. Open: that T(2,6) minimises Phi_1 over candidate pi-electron configurations in H_120(q) (Lean hypothesis class BenzeneThreadingSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj.
@@ -41,3 +38,8 @@ Condition: the word σ₁…σ₅, with one crossing per neighbour, lies below t
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z closed
+The Lean is merged in litlfred/qou#20527 (batch 1), and the paper outcome in litlfred/qou#20599: the benzene ring lies below three separate pairs, but it is not least among all words of shared pairs.

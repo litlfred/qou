@@ -1,15 +1,12 @@
 ---
 # qou-asae
 title: Prove or refute conj:binding-scale-catalan
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T23:45:00Z
-updated_at: 2026-12-27T10:46:33Z
+updated_at: 2026-12-27T12:55:18Z
 parent: b9cj
-targets:
-    - 'conj:binding-scale-catalan'
-    - 'def:algebraic-quantum-volume'
 ---
 
 Tracking bean for the conjecture block folio/quantum-observable-universe/mass-theory/binding-scale-catalan.ts (Binding energy scale $\\alpha = m_e \\times 8G$), required by result-completeness case (b) (skill result-completeness, issue #13032). Done when the block is proved (narrative proof + agreeing Lean), restated, or refuted with a recorded counterexample. Created by thread 'Drain mass-theory proofs, blocks a–h' (parent claim qou-j5wc).
@@ -36,3 +33,8 @@ Proposal: restate the block as a definition, with the scale as a choice. Wording
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z closed
+The Lean is merged in litlfred/qou#20527 (batch 1), and the paper outcome in litlfred/qou#20599: the 8G scale is a choice, not a derivation.

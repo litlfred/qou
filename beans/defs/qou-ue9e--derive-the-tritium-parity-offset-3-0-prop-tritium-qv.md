@@ -1,7 +1,7 @@
 ---
 # qou-ue9e
 title: Derive the tritium parity offset δ₃ = 0 (prop:tritium-qvalue-symbolic assumes it)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,13 +9,8 @@ tags:
     - nuclear-interactions
     - tracking
 created_at: 2026-12-10T23:59:06Z
-updated_at: 2026-12-27T10:46:32Z
+updated_at: 2026-12-27T12:55:18Z
 parent: qou-v2om
-targets:
-    - 'prop:tritium-qvalue-symbolic'
-    - 'rem:positron-correction'
-    - 'thm:parity-regime-selection'
-    - 'def:spectator-normalization'
 ---
 
 Owner card 2026-12-10 on #13103 (verbatim): "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)".
@@ -55,3 +50,8 @@ The card recommends retiring the proposition, its evaluation and rem:positron-co
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z closed
+The Lean is merged in litlfred/qou#20527 (batch 1), and the paper outcome in litlfred/qou#20599: the tritium offset formula is retired; the tritium Q-value stays not derived.

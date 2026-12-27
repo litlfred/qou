@@ -1,7 +1,7 @@
 ---
 # qou-fycw
 title: 'Conjecture conj:h2-lp-dual-binding: prove the LP-dual selects the interleaved H2 ordering'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,11 +9,8 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:04Z
-updated_at: 2026-12-27T10:46:30Z
+updated_at: 2026-12-27T12:55:17Z
 parent: b9cj
-targets:
-    - 'conj:h2-lp-dual-binding'
-    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:h2-lp-dual-binding (molecular-construction/h2-lp-dual-binding). Open: that the Markov-trace minimiser over strand orderings is the interleaved ordering [p1,e2,p2,e1] and that y_cov* > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.h2_lp_dual_binding. Computation status 'failed' (h2-integer-lp witness allPassed false). Resolve by a proof or a refutation; no fitted or measured inputs in a proof. Filed by qou-jaqj.
@@ -31,3 +28,8 @@ Claimed by 'Derive shell closures and magic numbers'. For every q > 1, the inter
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z closed
+The Lean is merged in litlfred/qou#20527 (batch 1), and the paper outcome in litlfred/qou#20599: the H₂ interleaved ordering is least, for the paper's letters.

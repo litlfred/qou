@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-27T10:46:32Z
+updated_at: 2026-12-27T12:55:19Z
 parent: qou-zfe5
 ---
 
@@ -48,3 +48,8 @@ Blocked: it needs the size and energy gap of a C–H and a C–C bond from the C
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z
+Batch 1 (litlfred/qou#20527) is merged.

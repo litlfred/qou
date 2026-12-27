@@ -9,11 +9,8 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T10:46:31Z
+updated_at: 2026-12-27T12:55:19Z
 parent: b9cj
-targets:
-    - 'conj:co2-lp-dual-binding'
-    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:co2-lp-dual-binding (molecular-construction/co2-lp-dual-binding). Proved part: bond orders (2,2) from the orthogonal-channel program. Open: the selection over electron assignments and the 66-strand orderings (Lean hypothesis class Co2SymmetricSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj.
@@ -36,3 +33,8 @@ O C O and C O O tie, so the ordering does not select the straight shape. Still o
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z
+The bond orders and the O C O / C O O tie are merged (litlfred/qou#20527, #20599). Still open: the selection over electron assignments, which needs a rule for which letters a double bond puts into the chain.

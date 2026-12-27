@@ -9,7 +9,7 @@ tags:
     - chirality
     - weak
 created_at: 2026-11-15T13:00:00Z
-updated_at: 2026-12-27T09:16:02Z
+updated_at: 2026-12-27T12:55:22Z
 parent: qou-qs0e
 blocking:
     - qou-hlx7
@@ -115,3 +115,8 @@ The four-strand doublet was already on main (FlavourDoubletFourStrands.lean), so
 3. D-W2: negative for powers of the full twist. The limit picks the left line but keeps only the one-row shape, so the doublet is lost.
 4. D-W3: on the strands, a second space with an even number of strands is needed; on the multiplicities, none.
 Not derived: that weak isospin acts on the strands, and which side is called left (the owner's definition). Closing on that is the owner's call. File: QOU/Confinement/ChiralityStrandParity.lean; note: docs/audits/2026-12-27-chirality-strand-parity.md. Local commit 332dcb3498; bundle /mnt/project-files/chirality-parity-2026-12-27/batch2.bundle.
+
+
+
+## 2026-12-27 12:55Z
+Weak isospin acts on all strands of a connected braid or on none, not on every strand in general. The q-ILP keeps the total 2T³. Still open: why the left side is the doublet. The owner ruled today that the Higgs doublet is one strand and that σ₀⁸ is only for the mass; that text has its own approved PR, which follows litlfred/qou#20706 (18 notes with Lean, in the merge queue).

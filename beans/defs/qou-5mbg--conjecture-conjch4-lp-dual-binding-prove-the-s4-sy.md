@@ -1,7 +1,7 @@
 ---
 # qou-5mbg
 title: 'Conjecture conj:ch4-lp-dual-binding: prove the S4-symmetric ordering minimises Phi_1 for CH4'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,11 +9,8 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-27T10:46:31Z
+updated_at: 2026-12-27T12:55:17Z
 parent: b9cj
-targets:
-    - 'conj:ch4-lp-dual-binding'
-    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-binding). Open: the S4-symmetric strand ordering in H_26(q) minimises Phi_1 and the symmetry premium y_sym > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.ch4_lp_dual_binding. Filed by qou-jaqj.
@@ -36,3 +33,8 @@ No ordering of distinct strands is symmetric under the hydrogens, and the minimu
 
 ## 2026-12-27 10:46Z
 Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
+
+
+
+## 2026-12-27 12:55Z closed
+The Lean is merged in litlfred/qou#20527 (batch 1), and the paper outcome in litlfred/qou#20599: no ordering treats the four hydrogens alike, and the minimum is not unique (refuted as stated).
