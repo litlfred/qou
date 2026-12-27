@@ -35,5 +35,5 @@ exponential $[k]_q^2$ weights.
 The dissipation term $2\nu_q\sum_k [k]_q^2 |\hat{v}_k|^2$ in
 the energy inequality converges absolutely for $q > 1$ because
 $[k]_q^2 |\hat{v}_k|^2$ decays faster than any geometric
-series.  This absolute convergence — absent at $q = 1$ — is
+series.  This absolute convergence, absent at $q = 1$, is
 the analytic content of the exponential UV cutoff.

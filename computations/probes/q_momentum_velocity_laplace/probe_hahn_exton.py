@@ -10,6 +10,7 @@ from mpmath import mp, mpf, nstr
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.witness import atomic_write_json, q0_stamped
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 q0 = q_at(mp.dps); q = 1 / q0
@@ -83,7 +84,7 @@ def main() -> int:
             }
         res["q0"] = nstr(q0, 12); res["q0^2,q0^3,q0^4"] = [nstr(q0**k, 8) for k in (2, 3, 4)]
     stamped = q0_stamped(res, "proton")
-    print(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
     atomic_write_json(_HERE / "hahn-exton.witness.json", stamped, indent=1)
     return 0
 

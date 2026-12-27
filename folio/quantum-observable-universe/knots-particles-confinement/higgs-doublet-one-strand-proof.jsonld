@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-higgs-doublet-one-strand",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:higgs-doublet-one-strand",
+  "kind": "proof",
+  "title": "Proof that the Higgs doublet is one strand",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-higgs-doublet-one-strand"
+  ],
+  "text": "higgs-doublet-one-strand-proof.md",
+  "provenance": "authored"
+}

@@ -18,7 +18,7 @@ Each EW carrier acts on a single strand-pair. Three carriers need three disjoint
 
 **Refinement: coupling via interface knot**
 
-The disjoint-product framing treats $W, Z, H$ as independent. The corrected EW braid uses an **interface knot** $\bowtie_K \in H_6(q)$ to mediate the coupling, analogous to the inter-nucleon interface in the deuteron derivation. The corrected braid is:
+The disjoint-product framing treats $W, Z, H$ as independent. The coupled EW braid uses an **interface knot** $\bowtie_K \in H_6(q)$ to mediate the coupling, analogous to the inter-nucleon interface in the deuteron derivation. The coupled braid is:
 
 $$
   \beta_{\rm EW}(\bowtie_K)
@@ -35,7 +35,7 @@ On the $20$ standard tableaux of size $6$ on which $\sigma_1, \sigma_3, \sigma_5
 
 **The Plancherel weight is a degenerate special case**
 
-The earlier Plancherel-weighted multiplier framing is incorrect. The structural multiplier is the direct unweighted trace $\mathrm{tr}_{\rm pure}$ over the pure seminormal vectors, which preserves bar-self-duality automatically from the disjoint-strand-pair construction.
+The structural multiplier is the direct unweighted trace $\mathrm{tr}_{\rm pure}$ over the pure seminormal vectors, which preserves bar-self-duality automatically from the disjoint-strand-pair construction.
 
 **Implication for $N_v$ derivation**
 

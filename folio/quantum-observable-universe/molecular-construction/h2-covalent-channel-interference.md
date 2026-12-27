@@ -2,10 +2,10 @@
 
 **Strand orderings**
 
-*The LP dual optimises over all $4! = 24$ permutations of $[\mathfrak{p}_1, e_1, \mathfrak{p}_2, e_2]$. By the symmetry $(\mathfrak{p}_1, e_1) \leftrightarrow (\mathfrak{p}_2, e_2)$, there are 12 distinct orderings. The optimal ordering places the two electron-proton pairs **interleaved**:*
+*There are $4! = 24$ permutations of $[\mathfrak{p}_1, e_1, \mathfrak{p}_2, e_2]$, and 12 up to the symmetry $(\mathfrak{p}_1, e_1) \leftrightarrow (\mathfrak{p}_2, e_2)$. The covalent constraint asks that some electron has a proton on each side. In the **interleaved** ordering the two electron-proton pairs alternate:*
 
 $$
   [\mathfrak{p}_1, e_2, \mathfrak{p}_2, e_1]
 $$
 
-*Each electron is adjacent to the other atom's proton (the covalent partner). This maximises the number of $\sigma^{-1}$ (attractive) crossings in adjacent positions, minimising $\Phi_1$.*
+*Each electron is adjacent to the other atom's proton (the covalent partner). Of the three neighbouring pairs, two are covalent and one is atomic. In $[\mathfrak{p}_1, e_1, \mathfrak{p}_2, e_2]$ it is the other way round.*

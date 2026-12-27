@@ -70,6 +70,7 @@ for _rel in (
 import _path_bridge  # noqa: F401, E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 WORK_DPS = 115
 FLINT_DPS = 115
@@ -928,7 +929,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Run without writing witness JSON")
     args = parser.parse_args()
     summary = run_probe(write_witness=not args.dry_run)
-    print(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2, default=_mpf_strict_json_default))
     return 0 if summary["all_passed"] else 1
 
 

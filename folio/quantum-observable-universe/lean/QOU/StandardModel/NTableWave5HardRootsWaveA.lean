@@ -14,6 +14,7 @@ import Mathlib.Tactic.NormNum
 import QOU.StandardModel.NTableRootReductionN70F18Bridge
 import QOU.StandardModel.N63CouplingCutFiniteness
 import QOU.StandardModel.N63NegativeCouplingUnit
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Wave-5 Hard Structural Roots (Wave A): `N32`, `N63 → N64`, `N5 → N26+N32+N34`, and `N70 → N18+N64`
@@ -87,6 +88,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.NTableWave5HardRootsWaveA
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt map_qInt)
+
 open QOU.StandardModel.NTableRootReductionN70F18Bridge
 open QOU.StandardModel.N63CouplingCutFiniteness
 open QOU.StandardModel.N63NegativeCouplingUnit
@@ -97,55 +100,28 @@ section Section1_N32
 
 variable {R : Type*} [CommRing R]
 
-/-- Balanced Chebyshev quantum integer `[n]_q` defined division-freely via `[0] = 0`, `[1] = 1`,
-`[n+2] = (q + qi) [n+1] - [n]`. -/
-def qIntCheb (δ : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => δ * qIntCheb δ (n + 1) - qIntCheb δ n
-
 /-- Chebyshev companion (symmetric power sum) `T_n(q, qi) = q^n + qi^n`. -/
 def symPowSum (q qi : R) (n : ℕ) : R := q ^ n + qi ^ n
 
 /-- **Theorem 1.1 (`N32` Chebyshev & Frohman–Gelca Deck Parity Laws):**
 Over every commutative ring `R` with `q * qi = 1` and `δ = q + qi`:
-1. `qIntCheb (q + qi) n = qIntCheb (qi + q) n` (every `[n]_q` is deck-even);
+1. `qInt (q + qi) n = qInt (qi + q) n` (every `[n]_q` is deck-even);
 2. `symPowSum qi q n = symPowSum q qi n` (every `q^n + qi^n` is deck-even);
 3. `frohmanGelca qi q n = -frohmanGelca q qi n` (every `W_FG(n)` is deck-odd);
 4. `(frohmanGelca q qi n)² = (symPowSum q qi n)² - 4` and `(q - qi) * frohmanGelca q qi n` are
    strictly deck-even;
 5. `frohmanGelca q qi (2 * n) = symPowSum q qi n * frohmanGelca q qi n` and
-   `(q - qi) * qIntCheb (q + qi) n = frohmanGelca q qi n` for ALL `n : ℕ`. -/
+   `(q - qi) * qInt (q + qi) n = frohmanGelca q qi n` for ALL `n : ℕ`. -/
 theorem n32_chebyshev_qint_and_companion_deck_even (q qi : R) (hq : q * qi = 1) (n : ℕ) :
-    qIntCheb (q + qi) n = qIntCheb (qi + q) n ∧
+    qInt (q + qi) n = qInt (qi + q) n ∧
     symPowSum qi q n = symPowSum q qi n ∧
     frohmanGelca qi q n = -frohmanGelca q qi n ∧
     (frohmanGelca q qi n) ^ 2 = (symPowSum q qi n) ^ 2 - 4 ∧
     (q - qi) * frohmanGelca q qi n = (qi - q) * frohmanGelca qi q n ∧
     frohmanGelca q qi (2 * n) = symPowSum q qi n * frohmanGelca q qi n ∧
-    (q - qi) * qIntCheb (q + qi) n = frohmanGelca q qi n := by
+    (q - qi) * qInt (q + qi) n = frohmanGelca q qi n := by
   have hpow : q ^ n * qi ^ n = 1 := by rw [← mul_pow, hq, one_pow]
-  have hqint : ∀ k : ℕ, (q - qi) * qIntCheb (q + qi) k = frohmanGelca q qi k := by
-    intro k
-    induction k using Nat.strong_induction_on with
-    | h k ih =>
-      match k with
-      | 0 => unfold qIntCheb frohmanGelca; ring
-      | 1 => unfold qIntCheb frohmanGelca; ring
-      | m + 2 =>
-        have ih1 := ih (m + 1) (by omega)
-        have ih0 := ih m (by omega)
-        unfold qIntCheb
-        calc
-          (q - qi) * ((q + qi) * qIntCheb (q + qi) (m + 1) - qIntCheb (q + qi) m)
-              = (q + qi) * ((q - qi) * qIntCheb (q + qi) (m + 1)) -
-                  (q - qi) * qIntCheb (q + qi) m := by ring
-          _ = (q + qi) * frohmanGelca q qi (m + 1) - frohmanGelca q qi m := by rw [ih1, ih0]
-          _ = q ^ (m + 2) - qi ^ (m + 2) + (q * qi - 1) * (q ^ m - qi ^ m) := by
-              unfold frohmanGelca; ring
-          _ = frohmanGelca q qi (m + 2) := by
-              unfold frohmanGelca; rw [hq]; ring
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hqint n⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, sub_mul_qInt q qi hq n⟩
   · rw [add_comm q qi]
   · unfold symPowSum; ring
   · unfold frohmanGelca; ring
@@ -172,7 +148,7 @@ theorem n32_deck_automorphism_fixes_observable_subring (q qi : R) (hq : q * qi =
     (∀ x ∈ Subring.closure ({q + qi} : Set R), σ x = x) ∧
     σ (bulkGap q qi) = bulkGap q qi ∧
     σ ((q - qi) ^ 2) = (q - qi) ^ 2 ∧
-    (∀ n : ℕ, σ (qIntCheb (q + qi) n) = qIntCheb (q + qi) n) ∧
+    (∀ n : ℕ, σ (qInt (q + qi) n) = qInt (q + qi) n) ∧
     (∀ n : ℕ, σ ((frohmanGelca q qi n) ^ 2) = (frohmanGelca q qi n) ^ 2) ∧
     σ (borromeanCore q qi) = borromeanCore q qi ∧
     (∀ T : R, T * T = (q - qi) * T + 1 →
@@ -193,16 +169,8 @@ theorem n32_deck_automorphism_fixes_observable_subring (q qi : R) (hq : q * qi =
     rw [hQ, map_sub, hδ, map_ofNat]
   have hh2_fix : σ ((q - qi) ^ 2) = (q - qi) ^ 2 := by
     rw [map_pow, map_sub, hσq, hσqi]; ring
-  have hqint_fix : ∀ n : ℕ, σ (qIntCheb (q + qi) n) = qIntCheb (q + qi) n := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
-      match n with
-      | 0 => simp [qIntCheb]
-      | 1 => simp [qIntCheb]
-      | m + 2 =>
-        unfold qIntCheb
-        rw [map_sub, map_mul, hδ, ih (m + 1) (by omega), ih m (by omega)]
+  have hqint_fix : ∀ n : ℕ, σ (qInt (q + qi) n) = qInt (q + qi) n := fun n => by
+    rw [map_qInt, hδ]
   have hwfg2_fix : ∀ n : ℕ, σ ((frohmanGelca q qi n) ^ 2) = (frohmanGelca q qi n) ^ 2 := by
     intro n
     unfold frohmanGelca

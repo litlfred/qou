@@ -36,10 +36,10 @@ The bar involution's role remains structural. It organises period classes by the
 
 **Falsifiability**
 
-One proposes a test using a chiral hyperbolic knot $K$ with known $\mathrm{CS}(K) \neq 0$. The simplest such knot is $5_2$, which has $\mathrm{Vol} \approx 2.8281$ and $\mathrm{CS} \approx -0.1530\,\pi^2 \pmod{\pi^2}$. One verifies three points:
+A test uses a chiral hyperbolic knot $K$ with known $\mathrm{CS}(K) \neq 0$. The simplest such knot is $5_2$, which has $\mathrm{Vol} \approx 2.8281$ and $\mathrm{CS} \approx -0.1530\,\pi^2 \pmod{\pi^2}$. It checks three points:
 
 1. The dominant cell of $5_2$ in $H_4(q)$ (or $H_5(q)$) forms a chiral pair, rather than a self-conjugate cell.
 2. The depth-$2$ pairing produces the real $\mathrm{Vol}(5_2)$.
 3. The odd part of the depth-$2$ pairing on the same cell produces the chirality-twisted $\mathrm{CS}(5_2)$.
 
-Discharge remains open. The cell identification at $H_5(q)$ presents the primary technical obstacle.
+The test has not been carried out. The cell identification at $H_5(q)$ presents the primary technical obstacle.

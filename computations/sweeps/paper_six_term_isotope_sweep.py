@@ -1226,7 +1226,7 @@ def q_beta_substrate_cos_tightened_MeV() -> float:
 def q_beta_full_chain_n4_MeV() -> float:
     """Substrate-derived Q_β with the full N=4 categorical chain.
 
-    Per `prop:q-beta-categorical-precision-ladder` + PRs #661, #664,
+    Per `q-beta-categorical-precision-ladder` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) + PRs #661, #664,
     and the retired `kashiwara-jones-c4-categorical` record (see
     docs/audits/2026-10-11-retired-label-records.md §D):
 

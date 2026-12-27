@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import MathlibExt.QStep
 /-!
 # Square bounds on the q-integer `[k]` for `q > 1`
 
@@ -24,35 +25,18 @@ with this sum (both satisfy `(q - q')[k] = q^k - q'^k`); this file does not impo
 -/
 namespace QOU.FluidDynamics.QIntSquareBounds
 
+open QStep (qIntSym qIntSym_succ)
+
 open Finset
 
 section Ring
 variable {R : Type*} [CommRing R] (q q' : R)
 
-/-- The q-integer as a Laurent sum: `[k] = Σ_{j<k} q^{k-1-j} q'^j`. -/
-def qInt (k : ℕ) : R := ∑ j ∈ range k, q ^ (k - 1 - j) * q' ^ j
-
-@[simp] theorem qInt_zero : qInt q q' 0 = 0 := by simp [qInt]
-
-/-- Recurrence `[k+1] = q[k] + q'^k`. -/
-theorem qInt_succ (k : ℕ) : qInt q q' (k + 1) = q * qInt q q' k + q' ^ k := by
-  unfold qInt
-  rw [sum_range_succ, mul_sum]
-  congr 1
-  · refine sum_congr rfl fun j hj => ?_
-    have hj' := mem_range.mp hj
-    have : k + 1 - 1 - j = (k - 1 - j) + 1 := by omega
-    rw [this, pow_succ]; ring
-  · simp
+@[simp] theorem qInt_zero : qIntSym q q' 0 = 0 := by simp [qIntSym]
 
 /-- `(q - q')[k] = q^k - q'^k` (the telescoping identity; it needs no `q q' = 1`). -/
-theorem qInt_mul_sub (k : ℕ) :
-    (q - q') * qInt q q' k = q ^ k - q' ^ k := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [qInt_succ, pow_succ, pow_succ]
-    linear_combination q * ih
+theorem qInt_mul_sub (k : ℕ) : (q - q') * qIntSym q q' k = q ^ k - q' ^ k := by
+  rw [mul_comm]; exact QStep.qIntSym_mul_stepTwo q q' k
 
 end Ring
 
@@ -69,41 +53,41 @@ theorem q'_pos : 0 < q' := by
   linarith
 
 /-- `0 ≤ [k]`. -/
-theorem qInt_nonneg (k : ℕ) : 0 ≤ qInt q q' k := by
+theorem qInt_nonneg (k : ℕ) : 0 ≤ qIntSym q q' k := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
   have hq'0 := q'_pos q q' hq h1
-  unfold qInt
+  unfold qIntSym
   exact sum_nonneg fun j _ => by positivity
 
 /-- `[k] ≤ [k+1]`. -/
-theorem qInt_le_succ (k : ℕ) : qInt q q' k ≤ qInt q q' (k + 1) := by
+theorem qInt_le_succ (k : ℕ) : qIntSym q q' k ≤ qIntSym q q' (k + 1) := by
   have h0 := qInt_nonneg q q' hq h1 k
   have hq'0 := q'_pos q q' hq h1
-  rw [qInt_succ]
-  have : qInt q q' k ≤ q * qInt q q' k := by nlinarith
+  rw [qIntSym_succ]
+  have : qIntSym q q' k ≤ q * qIntSym q q' k := by nlinarith
   have : (0 : R) ≤ q' ^ k := by positivity
   linarith
 
 /-- `q^k ≤ [k+1]`. -/
-theorem pow_le_qInt_succ (k : ℕ) : q ^ k ≤ qInt q q' (k + 1) := by
+theorem pow_le_qInt_succ (k : ℕ) : q ^ k ≤ qIntSym q q' (k + 1) := by
   have hq'0 := q'_pos q q' hq h1
   have h0 := qInt_nonneg q q' hq h1 k
   induction k with
-  | zero => simp [qInt]
+  | zero => simp [qIntSym]
   | succ k ih =>
-    rw [qInt_succ, pow_succ]
+    rw [qIntSym_succ, pow_succ]
     have hk := ih (qInt_nonneg q q' hq h1 k)
     have : (0 : R) ≤ q' ^ (k + 1) := by positivity
     have hq0 : (0 : R) ≤ q := by linarith
     nlinarith [mul_le_mul_of_nonneg_left hk hq0]
 
 /-- `q^{k-1} ≤ [k]` for `k ≥ 1`. -/
-theorem pow_pred_le_qInt (k : ℕ) (hk : 1 ≤ k) : q ^ (k - 1) ≤ qInt q q' k := by
+theorem pow_pred_le_qInt (k : ℕ) (hk : 1 ≤ k) : q ^ (k - 1) ≤ qIntSym q q' k := by
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
   simpa using pow_le_qInt_succ q q' hq h1 m
 
 /-- Lower square bound `q^{2k-2} ≤ [k]^2` for `k ≥ 1`. -/
-theorem pow_le_qInt_sq (k : ℕ) (hk : 1 ≤ k) : q ^ (2 * k - 2) ≤ qInt q q' k ^ 2 := by
+theorem pow_le_qInt_sq (k : ℕ) (hk : 1 ≤ k) : q ^ (2 * k - 2) ≤ qIntSym q q' k ^ 2 := by
   have hl := pow_pred_le_qInt q q' hq h1 k hk
   have hq0 : 0 < q := lt_trans zero_lt_one h1
   have hp : (0 : R) ≤ q ^ (k - 1) := by positivity
@@ -114,12 +98,12 @@ theorem pow_le_qInt_sq (k : ℕ) (hk : 1 ≤ k) : q ^ (2 * k - 2) ≤ qInt q q' 
 omit h1 in
 /-- Upper square bound, denominators cleared: `(q - q')² [k]² ≤ q^{2k} + q'^{2k}`. -/
 theorem sub_sq_mul_qInt_sq_le (k : ℕ) :
-    (q - q') ^ 2 * qInt q q' k ^ 2 ≤ q ^ (2 * k) + q' ^ (2 * k) := by
+    (q - q') ^ 2 * qIntSym q q' k ^ 2 ≤ q ^ (2 * k) + q' ^ (2 * k) := by
   have h := qInt_mul_sub q q' k
   have hpk : (q * q') ^ k = 1 := by rw [hq, one_pow]
-  have e : (q - q') ^ 2 * qInt q q' k ^ 2
+  have e : (q - q') ^ 2 * qIntSym q q' k ^ 2
       = q ^ (2 * k) + q' ^ (2 * k) - 2 * (q * q') ^ k := by
-    rw [show (q - q') ^ 2 * qInt q q' k ^ 2 = ((q - q') * qInt q q' k) ^ 2 by ring, h,
+    rw [show (q - q') ^ 2 * qIntSym q q' k ^ 2 = ((q - q') * qIntSym q q' k) ^ 2 by ring, h,
       mul_pow, pow_mul, pow_mul]
     ring
   rw [e, hpk]
@@ -127,9 +111,9 @@ theorem sub_sq_mul_qInt_sq_le (k : ℕ) :
 
 /-- The statement of the proposition: positivity, monotonicity and both square bounds. -/
 theorem qInt_square_bounds :
-    (∀ k, 0 ≤ qInt q q' k ∧ qInt q q' k ≤ qInt q q' (k + 1) ∧
-      (q - q') ^ 2 * qInt q q' k ^ 2 ≤ q ^ (2 * k) + q' ^ (2 * k)) ∧
-    ∀ k, 1 ≤ k → q ^ (2 * k - 2) ≤ qInt q q' k ^ 2 :=
+    (∀ k, 0 ≤ qIntSym q q' k ∧ qIntSym q q' k ≤ qIntSym q q' (k + 1) ∧
+      (q - q') ^ 2 * qIntSym q q' k ^ 2 ≤ q ^ (2 * k) + q' ^ (2 * k)) ∧
+    ∀ k, 1 ≤ k → q ^ (2 * k - 2) ≤ qIntSym q q' k ^ 2 :=
   ⟨fun k => ⟨qInt_nonneg q q' hq h1 k, qInt_le_succ q q' hq h1 k,
     sub_sq_mul_qInt_sq_le q q' hq k⟩, pow_le_qInt_sq q q' hq h1⟩
 
