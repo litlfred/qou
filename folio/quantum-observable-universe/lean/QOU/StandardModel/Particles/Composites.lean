@@ -113,7 +113,7 @@ def kaonMinus : Meson := ⟨false, strangeQuark, upQuark.anti, rfl, rfl⟩
 
 theorem pionPlus_word : pionPlus.word = pionPlusWord := rfl
 /-- The `π⁻` word is the mirror of the `π⁺` word. The antiparticle is the CP image, the mirror
-word with dual strand weights (owner ruling 2026-12-07), and `Quark.anti` carries the weights. -/
+word with dual strand weights (owner ruling 2026-12-07); `Quark.anti` marks the dual weight. -/
 theorem pionMinus_word : pionMinus.word = crossingReversal pionPlus.word := rfl
 
 /-- The kaon and the pion have the same word; they differ in the antiquark's generation. -/
