@@ -15,7 +15,6 @@
   "title": "Emergence of the gauge group",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-channel-ranks",
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "proofs": [
