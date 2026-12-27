@@ -9,10 +9,7 @@ tags:
     - hadron
     - fix22-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-27T12:00:00Z
-targets:
-    - 'prop:hadron-exists'
-    - 'def:hadron'
+updated_at: 2026-12-27T12:09:22Z
 ---
 
 Tracks the Lean formalisation of rem:hadron-exists-non-split
@@ -63,3 +60,8 @@ The knot-layer thread reports both items proved. The text change waits on the ow
 
 ## 2026-12-27: completed
 PR #20229 merged: both items are proved (trefoil components; the sphere form of "split" via TriSphere.isSplitLink, #20463), and prf:hadron-exists no longer cites either.
+
+
+
+## 2026-12-27 12:09Z
+qou-xwim (3D PL Schönflies) is closed and signed off. Item 1's dependency is met.

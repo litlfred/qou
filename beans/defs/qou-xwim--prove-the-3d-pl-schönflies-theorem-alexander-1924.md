@@ -1,13 +1,13 @@
 ---
 # qou-xwim
 title: 'Prove the 3D PL Schönflies theorem (Alexander 1924) in Lean: a PL 2-sphere in S³ bounds PL 3-balls on both sides'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T12:01:56Z
+updated_at: 2026-12-27T12:09:21Z
 parent: qou-5vkl
 ---
 
@@ -42,3 +42,8 @@ The Edinburgh scan alex11.pdf (PNAS 10, 1924) does not contain 'On the subdivisi
 
 ## 2026-12-27 12:02Z owner ruling
 On the card asking 'Choose what signs off the 3D Schönflies proof', litlfred chose 'Accept Hatcher's notes'. The second reader of 'Prove volume additivity over blocks' signs against Hatcher Theorem 1.1, with a note on smooth versus polyhedral. Close after that sign-off.
+
+
+
+## 2026-12-27 12:09Z closed
+Merged in litlfred/qou#20555. The second reader ('Prove cited formal-group results in Lean') signed it against Hatcher, Notes on Basic 3-Manifold Topology, Theorem 1.1, per the owner's ruling: https://github.com/litlfred/qou/issues/20285#issuecomment-8119899149. The sign-off covers the theorem over ℝ; the proof itself is checked by Lean's kernel, with standard axioms only. The extension to any ordered field moved to litlfred/qou#20666, tracked by a new bean.
