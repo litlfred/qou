@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:45:00Z
-updated_at: 2026-12-27T07:20:44Z
+updated_at: 2026-12-27T07:30:18Z
 parent: b9cj
 ---
 
@@ -19,3 +19,12 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-27 07:21Z claimed
 Claimed by 'Derive shell closures and magic numbers': prove, restate or refute it from the postulates.
+
+
+
+## 2026-12-27 07:30Z refuted as written; the rest is not derived
+1. The block says m_e |Vol_q(B)| = m_e 8G at the physical q. By def:algebraic-quantum-volume, Vol_q(B) is the Markov trace V. Lean (QOU/MassTheory/BorromeanVolumeScale.lean): V ≤ 1 for every real q ≠ 0, and |V| ≤ 4 for 1/2 ≤ q ≤ 2, while 8G > 6.
+2. The volume 8G itself is a theorem (borromean_linkVol on main).
+3. Nothing makes 8G an energy. The volume conjecture gives a growth rate per colour at roots of unity, so qou-v8ct's unit question stays. cal1_unique already fixes the unit of trace-log energies from the electron.
+4. Outside the proofs: ratios of binding energies don't depend on the unit, and the formula misses them (tritium/deuteron 2.34 against 3.81), so no choice of unit repairs it.
+Proposal: restate the block as a definition, with the scale as a choice. Wording in docs/audits/2026-12-27-binding-scale-8g.md; it goes on the text-fix owner card. The work is pushed on claude/project-thread-elq49c (no PR).

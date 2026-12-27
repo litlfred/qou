@@ -8,7 +8,7 @@ tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:12Z
-updated_at: 2026-12-27T07:20:27Z
+updated_at: 2026-12-27T07:30:18Z
 parent: b9cj
 ---
 
@@ -29,3 +29,8 @@ Claimed by 'Derive shell closures and magic numbers': the shelling hypothesis an
 1. Shelling rule. With edge b and face bρ, let w be the weight the rule gives two nucleons that don't touch. Then T·w = b²ρ² for the tetrahedron and W·w³ = b⁴ρ⁴ for the octahedron. If w = 0, the octahedron's weight is 0. With connected orders only, the open chain of three nucleons takes the pair's place, and it cannot have weight 0. With orders that start with a triangle, all have the same back-degrees, so the octahedron is unconstrained.
 2. Tetrahedron. It is bρ² exactly when w = b, so a pair that doesn't touch would weigh as much as a bond. Separately, ρ² = [2][3]/[4] is not a square in ℚ(q), so no rule with rational values gives the face bρ.
 This assumes the rule also gives the weight of the partial sets it passes through. So bρ⁴ has no derivation now. ACCURACY.md row A6 and the binding_one_density_octahedral rows stay conditional; no status was changed. What is missing is a reason why three or four nucleons gain energy beyond their bonds, and the braid tower does not supply one (tower_cell_cumulants). Commented on issue #12801. Suggest closing as a no-go when the PR merges; one owner card covers nine proofs.
+
+
+
+## 2026-12-27 07:30Z addendum
+The isospin energy of one braid word excludes bρ and bρ² for every real q > 0. Four nucleons release twice what three do, which forces ρ = −2 (IsospinCellWeight.lean). It assumes nucleons at rest.
