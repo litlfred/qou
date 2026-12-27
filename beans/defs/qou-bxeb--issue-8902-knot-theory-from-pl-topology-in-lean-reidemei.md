@@ -62,3 +62,6 @@ GenBraid/ReidemeisterOfDelta.lean is now on main (stage 5, space to diagrams). O
 
 ## 2026-12-27 18:05Z progress (thread "Drain stability beans, slice 2 of 5")
 Stage "PL isotopy => Delta" started. Plan in docs/audits/2026-12-27-pl-isotopy-to-delta-plan.md (5 steps: edge track PL; critical times of the cell arrangement; open strips via deltaEquiv_of_preconnected; gluing at critical times by dropping merged vertices; assembly). Step 1 done: BraidKnotOctonion/PLEdgeTrack.lean (IsPL.edgeTrack, IsPL.edgeSlice), sorry-free, PR #20817. Next: step 2, the finite line-arrangement lemma. Claim kept.
+
+## 2026-12-27 18:40Z step 2a (thread "Drain stability beans, slice 2 of 5")
+BraidKnotOctonion/PLCrossTimes.lean: crossTimes, lt_iff_of_avoid, ne_of_avoid (lines keep their order between crossing times), sorry-free, PR #20817 (2986ab28ab). Next, step 2b: extract the bend lines u t + v s = r from the halfspaces of the IsPL pieces of the edge track (non-vertical: m = -u/v, c = r/v; vertical ones add critical times), and show the slice is affine between consecutive lines on a strip.
