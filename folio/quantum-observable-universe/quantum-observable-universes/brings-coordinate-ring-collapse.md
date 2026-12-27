@@ -4,4 +4,4 @@ Let $k$ be a commutative ring and $q \in k$ such that $q$, $1 - q$ and $1 + q$ a
 2. $\mathcal{O}_q(\mathcal{B})$ is a finite $k$-module.
 3. Every ring homomorphism from $\mathcal{O}_q(\mathcal{B})$ to a ring without nonzero nilpotent elements sends all the coordinates to zero.
 
-So the only point of $\mathcal{O}_q(\mathcal{B})$ is the vertex of the cone, and the curve itself is lost.
+So the only point of $\mathcal{O}_q(\mathcal{B})$ is the vertex of the cone, where all the coordinates vanish, and the curve itself is lost. The vertex is a point because no defining relation has a constant term.

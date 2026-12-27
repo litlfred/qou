@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:brings-coordinate-ring-collapse",
-  title: "The non-commutative coordinate ring of Bring's curve collapses when $q \\neq \\pm 1$",
+  title: "The non-commutative coordinate ring of Bring's curve collapses when $q$, $1 - q$ and $1 + q$ are invertible",
   lean: { ref: "qou:QOU.QuantumPowerSum.oqBring_collapse", validation: "leanok" },
   uses: ["def:brings-coordinate-ring"],
   proofs: ["prf:brings-coordinate-ring-collapse"],

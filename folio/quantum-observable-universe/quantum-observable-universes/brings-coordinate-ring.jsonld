@@ -25,7 +25,7 @@
   "defines": [
     "brings-coordinate-ring"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.BringsCoordinateRing",
+  "leanRef": "qou:QOU.QuantumPowerSum.OqBring",
   "text": "brings-coordinate-ring.md",
   "leanSource": "brings-coordinate-ring.lean",
   "provenance": "authored"
