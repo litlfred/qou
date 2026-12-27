@@ -2,7 +2,7 @@
 # qou-lkpv
 $schema: bean/1.0.0
 title: "Link five more pages to results that the paper now proves"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Read at 241d113e38: the five changed sentences, and each statement they link to.
 **`prop:pre-archimedean-figure-eight-bloch-class`:** right. Items 1 and 2 of `thm:figure-eight-complement` give two regular ideal tetrahedra, each of shape ζ₆. The class of Zagier stays cited, as the sentence says.
 
 **Condition settled, read at 413c380479.** The Borromean proof and the sentence after the items of `prop:milnor-triple-number` now claim only what is proved: a bijection of the components that keeps all values, and for three components the value up to sign. The `uses` entry, the divided-power form in the definition and the status note are in.
+
+2026-12-27: merged, PR 20917.
