@@ -1535,8 +1535,9 @@ def main() -> int:
             "Exact (4.5e-84) when written on 2026-12-11. Measured 2026-12-27: Form C alpha (this "
             "probe, PR #20840) accounts for all but 6.04e-13; with Form B patched in, and with fresh "
             "level and deformation caches, the residual is 6.04e-13 (qalpha_150_to_209 +6.0e-13, "
-            "binding_2548 -1.4e-14). Environment matches the 2026-12-11 witness, so the remainder is "
-            "a change in the arm_4 import cone, not yet located."
+            "binding_2548 -1.4e-14). That remainder is the AME2020 vendor fix 844606cc65 (2026-12-20, "
+            "qou-515v), which moved 640 binding_energy_total_keV values by at most 1e-10 keV: with Form B "
+            "and the 2026-12-11 ame2020.json both patched in, the residual is 4.5e-84 again."
         ),
     })
     # Preregistered outcome, recorded (not required): the witness stays green on a negative result.
