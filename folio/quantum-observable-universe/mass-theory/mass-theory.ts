@@ -29,6 +29,8 @@ export default chapter({
         "vacuum-volume-scale-not-mass-proof",
         "hyperbolic-volume-transcendence",
         "hecke-mass-element",
+        "no-volume-mass-element",
+        "no-volume-mass-element-proof",
         "hecke-mass-trace",
         "hecke-generator-poly-reduction",
         "hecke-generator-poly-reduction-proof",

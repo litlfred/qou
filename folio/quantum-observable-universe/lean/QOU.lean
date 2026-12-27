@@ -132,6 +132,7 @@ import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.CrossingGradedMass
 import BraidKnotOctonion.MassLogSlopeNotVolume
+import BraidKnotOctonion.MassNotDivisible
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.LevelOneKLRHecke
@@ -177,6 +178,7 @@ import BraidKnotOctonion.MurphyLemma312
 import BraidKnotOctonion.MurphyLemma39
 import BraidKnotOctonion.MurphySimpleAnyRing
 import BraidKnotOctonion.NeumannZagierParity
+import BraidKnotOctonion.NoVolumeMassElement
 import BraidKnotOctonion.OS.Braiding
 import BraidKnotOctonion.OS.Category
 import BraidKnotOctonion.OS.Datum
@@ -3764,7 +3766,6 @@ import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
 import QOU.InformationTheory.WordEvalCost
 import QOU.InformationTheory.p_bandwidth_bound
-import QOU.InformationTheory.photon_threading_mass
 import QOU.InformationTheory.q_gl_classical_limit
 import QOU.InformationTheory.q_gl_fiber_functor
 import QOU.InformationTheory.q_gl_obstruction_calc
@@ -5346,6 +5347,7 @@ import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
+import QOU.QuantumGroup.SUq2Weitzenbock
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
 import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
@@ -5796,7 +5798,6 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
-import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave

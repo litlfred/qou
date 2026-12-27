@@ -15,7 +15,7 @@
   "title": "Interpretation: pairing fluctuations as a graviton candidate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pairing-gauge-fluctuation-massless",
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-pairing-gauge-fluctuation-massless",
