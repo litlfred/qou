@@ -10,7 +10,7 @@ Status words: **Lean** = proved in `SixLoopFccCover.lean`, without `sorry`; **by
 
 1. The whole FCC contact graph lies without crossings on a covering of Bring's surface with one sheet per FCC site. Nuclei of every size fit.
 2. A quadratic extension can be added so that every contact joins the two sheets q and 1/q. Each site then has two places.
-3. If the sheets are read as proton and neutron, two neutrons share no contact and a proton and a neutron do.
+3. If the sheets are read as proton and neutron, two neutrons share no contact and a proton and a neutron do. **This reading is in doubt** (§3): charge is then not well defined for a nucleon carried round a triangle of contacts.
 4. In that cover no three places are in mutual contact. Triangle and tetrahedron energies must then be counted on the FCC sites, or they vanish.
 5. Following a contact exchanges the sheets, so on this reading one nucleon cannot move to a neighbouring site and keep its charge.
 
@@ -44,11 +44,18 @@ The six loops are independent modulo 2 (one face, intersection form of full rank
 | No three places are in mutual contact | Lean, `no_triangle` |
 | A triangle of FCC sites exchanges the sheets, so this is not two copies | Lean, `triangle_exchanges_sheets` |
 | No such double cover is fixed by S₅ or A₅; exactly three are fixed by the S₄ of one Bring coordinate | computed |
-| Whether the loops can be chosen for one of those three | open |
+| Exactly three other covers are fixed by the S₃ × S₂ that keeps the 3 + 2 split of the hypercharge vector; none is fixed by both groups | computed, `triangle_and_split.py` |
+| Six loops that all exchange the sheets can be chosen for any nonzero cover, so for each of these six | by hand: diffeomorphisms of the surface act transitively on the nonzero classes mod 2 (transitivity of the symplectic group computed) |
 
 This δ is not the paper's q(p), which is real and at least 1 and gives two separate copies.
 
 ## 3. Reading the sheets as proton and neutron
+
+**In doubt: the triangle.** Three contacts round a triangle of FCC sites exchange the sheets an odd number of times. The exchange reverses T₃ and leaves the hypercharge Y alone, so Q = T₃ + Y does not return to its value for a nucleon carried round a triangle.
+
+- *No choice of cover avoids this.* Only the parity matters, and three exchanging contacts are always odd. This includes the three covers with the S₃ × S₂ symmetry.
+- *The two wishes exclude each other.* Let every triangle keep the sheet. Then the signs come from a homomorphism of the FCC lattice to ℤ/2, and at most four of the six contact directions exchange the sheets (computed, 8 patterns). At least 4 of a site's 12 neighbours are then on the same sheet, so two neutrons can share a contact again.
+- *What survives.* A sheet can still be a fixed label of a place: each place has one label, so charge is well defined there, and no nucleon is carried along a contact. Then the contacts say only who may bind. If a contact carries a nucleon, the reading fails unless something else carries the charge.
 
 **What the paper already has.** [`np-split-galois-pairing`](../../folio/quantum-observable-universe/observations/np-split-galois-pairing.md) computes the traces of the proton word on the two nucleon weight sectors as q⁻¹t and q t, with t unchanged by q ↔ q⁻¹. So the two sectors are t times the two roots of x² - [2]x + 1, and the involution of the quadratic extension swaps them. That is a reason to match sheets with nucleon sectors: following a contact exchanges the roots, and so exchanges the sectors. It is not a derivation. There the loop value [2] is constant; here δ must vary over the surface, and no rule says that a nucleon at a place on the sheet q is in the sector with trace q t.
 
