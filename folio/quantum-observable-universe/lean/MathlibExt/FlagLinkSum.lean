@@ -30,8 +30,8 @@ theorem sum_eq_zero {R F : Type*} [CommRing R] (h2 : IsLeftRegular (2 : R)) [Fin
       simp only [hs, hf, Int.cast_neg, neg_mul, sum_neg_distrib] at h1
       linear_combination h1
   have M3 : ∀ x, M (r₃ x) = -M x := fun x => by rw [hM, hM, i3]; ring
-  have a1 := h2 ((key i1 s1 (f := fun x => M x * g' x) fun x => by rw [hM1, g1']).trans (mul_zero _).symm)
-  have a2 := h2 ((key i2 s2 (f := fun x => ρ x * g x) fun x => by rw [hρ, g2]).trans (mul_zero _).symm)
+  have a1 := h2 ((key i1 s1 (f := fun x => M x * g' x) fun x => by beta_reduce; rw [hM1, g1']).trans (mul_zero _).symm)
+  have a2 := h2 ((key i2 s2 (f := fun x => ρ x * g x) fun x => by beta_reduce; rw [hρ, g2]).trans (mul_zero _).symm)
   have a3 : ∑ x, (ε x : R) * (ρ (r₃ x) * g x) = -∑ x, (ε x : R) * (ρ x * g x) := by
     rw [← i3.bijective.sum_comp fun x => (ε x : R) * (ρ (r₃ x) * g x), ← sum_neg_distrib]
     refine sum_congr rfl fun x _ => ?_
@@ -39,7 +39,6 @@ theorem sum_eq_zero {R F : Type*} [CommRing R] (h2 : IsLeftRegular (2 : R)) [Fin
     push_cast
     ring
   have h4 : ∑ x, (ε x : R) * (M x * (g x - g' x)) = 0 := by
-    dsimp only at a1 a2
     calc ∑ x, (ε x : R) * (M x * (g x - g' x)) =
         ∑ x, (ε x : R) * (ρ (r₃ x) * g x) - ∑ x, (ε x : R) * (ρ x * g x) - ∑ x, (ε x : R) * (M x * g' x) := by
           rw [← sum_sub_distrib, ← sum_sub_distrib]
