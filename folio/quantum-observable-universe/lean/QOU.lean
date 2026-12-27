@@ -700,6 +700,19 @@ import BraidKnotOctonion.Topology.PL.StrandPolygon
 import BraidKnotOctonion.Topology.PL.TriangleParam
 import BraidKnotOctonion.Topology.PL.TwistedBand
 import BraidKnotOctonion.Topology.PL.Unknot
+import BraidKnotOctonion.TorusKnotColouredJones.BraidFullTwist
+import BraidKnotOctonion.TorusKnotColouredJones.DoubleBraiding
+import BraidKnotOctonion.TorusKnotColouredJones.FullTwist
+import BraidKnotOctonion.TorusKnotColouredJones.Isotypic
+import BraidKnotOctonion.TorusKnotColouredJones.LaurentTrace
+import BraidKnotOctonion.TorusKnotColouredJones.RossoJones
+import BraidKnotOctonion.TorusKnotColouredJones.Rotation
+import BraidKnotOctonion.TorusKnotColouredJones.TorusKnots
+import BraidKnotOctonion.TorusKnotColouredJones.TorusTrace
+import BraidKnotOctonion.TorusKnotColouredJones.Transport
+import BraidKnotOctonion.TorusKnotColouredJones.TwoStrands
+import BraidKnotOctonion.TorusKnotColouredJones.WeightTraces
+import BraidKnotOctonion.TorusKnotColouredJones.Weights
 import BraidKnotOctonion.TrMHopfSigma1SqClosedForm
 import BraidKnotOctonion.TraceFreeCasimir
 import BraidKnotOctonion.TransitionMomentCharacter
@@ -1211,6 +1224,7 @@ import MathlibExt.FibonacciCurvature
 import MathlibExt.FibredChains
 import MathlibExt.FibredContraction
 import MathlibExt.FibredValue
+import MathlibExt.FiniteOrderTrace
 import MathlibExt.GroupHomologyCoefficients
 import MathlibExt.LevelBlockSum
 import MathlibExt.LineBaseChange
@@ -1254,6 +1268,7 @@ import MathlibExt.PrimitiveDecomposable
 import MathlibExt.TensorGL
 import MathlibExt.RationalKProduct
 import MathlibExt.MilnorSymbolQuotient
+import MathlibExt.TorusJones.ColourOne
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
@@ -7098,6 +7113,7 @@ import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSeriesHalfSubOne
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSubOneLe
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormSubOneLtHalf
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormTpowHalfSubOne
+import QOU.Transcendental.BraidsAndKnots.TorusKnotKashaev
 import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
 import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
@@ -7258,6 +7274,11 @@ import QOU.Transcendental.BringsSurface.QuotientChart
 import QOU.Transcendental.BringsSurface.QuotientProjection
 import QOU.Transcendental.BringsSurface.QuotientRiemannSurface
 import QOU.Transcendental.BringsSurface.RegularLocusCovering
+import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth
+import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.DualValue
+import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.Expansion
+import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.FlipPower
+import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.TendstoRayRealZero
 import QOU.Transcendental.RadoBridge.InterOpenLocPath
 import QOU.Transcendental.RadoBridge.PuncturedLift
 import QOU.Transcendental.RadoBridge.FaceMap
