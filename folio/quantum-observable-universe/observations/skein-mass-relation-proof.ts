@@ -4,7 +4,7 @@ export default proof({
   label: "prf:skein-mass-relation",
   of: "prop:no-skein-mass-relation",
   title: "Proof that the mass functional obeys no skein relation",
-  uses: ["prop:markov-theorem"],
+  uses: ["prop:markov-theorem", "thm:figure-eight-complement"],
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "The skein triple at the first crossing of the figure-eight knot is `QOU.MathlibExt.PL.GeomBraid.figureEight_skein`, and its amphichirality `figureEight_amphichiral`, both for links in space. The three volumes stay inputs." },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"In Lean this step is `QOU.Experimental.no_skein_relation_volume`, over any field, with the three volumes as inputs.\"" },

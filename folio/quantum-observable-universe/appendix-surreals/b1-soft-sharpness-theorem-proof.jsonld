@@ -16,10 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem",
     "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
-    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
-  ],
-  "cites": [
-    "references/milnor1982"
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "text": "b1-soft-sharpness-theorem-proof.md",
   "provenance": "authored"
