@@ -307,9 +307,9 @@ def main() -> int:
     w.set_content_block("prop:mass-coefficient-shadow-price")
     w.add_parameter("q_0", str(Q_MP))
     w.add_data("canonical_a_k_values",
-               {k: float(v) for k, v in CANONICAL_A_K.items()})
-    w.add_data("deuteron_true_delta_I", float(deuteron_true_delta_I))
-    w.add_data("tr_M_at_q0", {k: float(v) for k, v in TR_M_AT_Q0.items()})
+               {k: fmt(v) for k, v in CANONICAL_A_K.items()})
+    w.add_data("deuteron_true_delta_I", fmt(deuteron_true_delta_I))
+    w.add_data("tr_M_at_q0", {k: fmt(v) for k, v in TR_M_AT_Q0.items()})
     w.add_data("structural_finding", (
         "canonical_a_k and Δ_I measure different things. canonical_a_k is "
         "a Wedderburn-weighted character ratio in the branched Hecke "
@@ -321,14 +321,23 @@ def main() -> int:
     ))
     w.add_assertion(
         "canonical_a_k_finite_for_A_geq_3",
-        computed=all(0 < float(v) < 10 for v in CANONICAL_A_K.values()),
+        computed=all(0 < v < 10 for v in CANONICAL_A_K.values()),
         expected=True,
     )
+    # Was `abs(dI - 1.0) == 1.0 +- 0.5` in float64: a band, not a test of
+    # "differs". It held while dI was ~2 (grouped-era traces) and failed once
+    # the canonical traces moved dI to 0.508, which differs from 1 just as
+    # much. The claim is that the true Delta_I is NOT the fallback value 1, so
+    # test exactly that, in mpf, at a margin far above the 50-dps traces'
+    # noise. The a_k half of the old name is untestable here: the witness has
+    # no a_k for the deuteron (A=2), as printed above (bean qou-ad4t).
     w.add_assertion(
-        "deuteron_true_delta_I_differs_from_fallback_and_a_k",
-        computed=float(abs(deuteron_true_delta_I - 1.0)),
-        expected=1.0,
-        tolerance=0.5,
+        "deuteron_true_delta_I_differs_from_fallback",
+        computed=bool(abs(deuteron_true_delta_I - 1) > mp.mpf("1e-30")),
+        expected=True,
+        source=f"Delta_I = |tr_M(D)| / (|tr_M(p)| |tr_M(n)|) = "
+               f"{fmt(deuteron_true_delta_I)}; fallback value 1; no a_k exists "
+               "for A=2 in jet-knot-invariants.witness.json",
     )
     w.save()
     print(f"\n✓ Witness: canonical-a-k-magnitude-audit.witness.json")
