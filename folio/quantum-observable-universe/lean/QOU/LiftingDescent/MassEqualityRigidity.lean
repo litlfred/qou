@@ -68,11 +68,10 @@ theorem isAbs_abs {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing 
 
 theorem IsAbs.sum_le {v : R → S} (hv : IsAbs v) (s : Finset ι) (f : ι → R) :
     v (∑ i ∈ s, f i) ≤ ∑ i ∈ s, v (f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [hv.zero]
-  | insert a s ha ih =>
-    rw [sum_insert ha, sum_insert ha]
+  | cons a s ha ih =>
+    rw [sum_cons, sum_cons]
     exact (hv.add_le _ _).trans (by gcongr)
 
 /-- Equality for the whole family gives equality for each pair. -/
