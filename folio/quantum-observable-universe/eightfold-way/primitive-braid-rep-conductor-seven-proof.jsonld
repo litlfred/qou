@@ -16,11 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
   ],
-  "cites": [
-    "references/blichfeldt1917",
-    "references/schur1911",
-    "references/atlas1985"
-  ],
   "text": "primitive-braid-rep-conductor-seven-proof.md",
   "provenance": "authored"
 }
