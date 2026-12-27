@@ -1,6 +1,6 @@
 The [gravitational constant $G_q$](#def:gravitational-constant) is
 defined from the jet-tower content of a Planck cell.  The key ingredient is the **in-progress braid content**
-of a Planck cell — the sections of the jet tower that are partially
+of a Planck cell: the sections of the jet tower that are partially
 evaluated but not yet resolved to observable knots.  This remark
 records the intended variational role, the in-progress-braid counting, the
 quadratic suppression that produces $S_{\mathrm{cell}}$, and the
@@ -37,7 +37,7 @@ $n_R$: **braids with crossing number $c > n_R$ are partially
 evaluated**.
 
 A :refterm[proton]{#categorical-proton} ($c \sim 18$ for its Borromean linking) at jet level $10$
-is an in-progress section — its braid word $\beta \in B_n$ has
+is an in-progress section: its braid word $\beta \in B_n$ has
 been partially resolved ($10$ of $\sim 18$ $R$-matrix evaluations
 complete) but not yet descended to an observable knot.  These
 in-progress braids are **real sections of $J^k\mathcal{S}$ over
@@ -104,7 +104,7 @@ $$
 $$
 
 **Exact algebraic closure.**
-With the corrected operational entropy $\eta_q = (2q-1)/q^3$
+With the operational entropy $\eta_q = (2q-1)/q^3$
 ([operational entropy](#def:operational-entropy)) and
 $1 - \hbar_q^2 = (2q-1)/q^2$, the series evaluates to
 
@@ -159,7 +159,7 @@ area is the **square** of the linear dimension.  Each :refterm[descent]{#descent
 level $k+1$ to level $k$ projects out a codimension-$2$ shell
 whose area is $\hbar_q^2$ times the previous level.  The linear
 suppression $\hbar_q^k$ would correspond to information on a line
-(codimension $1$) --- but the transient sections are localised to
+(codimension $1$), but the transient sections are localised to
 exceptional divisors of codimension $\geq 2$, giving the quadratic
 exponent.
 

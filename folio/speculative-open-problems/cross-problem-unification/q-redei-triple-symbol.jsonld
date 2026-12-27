@@ -19,7 +19,11 @@
   "cites": [
     "references/kim2020-arith-cs1",
     "references/chung-kim-kim-park-yoo2024",
-    "references/balasubramanian-fliss-leigh-parrikar2017"
+    "references/balasubramanian-fliss-leigh-parrikar2017",
+    "references/cochran1985",
+    "references/hoste1984",
+    "references/murakami1986",
+    "references/morishita2002"
   ],
   "tags": [
     "tier:speculative",
