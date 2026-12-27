@@ -8,4 +8,4 @@ The proof has three steps: count the labels, find the invertible ones, then read
 
 **Conductor.** With $h_j = j(j+2)/(4(k+2))$ and $k = 5$, the denominator is $28$. The weights of $L_0, L_2, L_4$ are $0$, $8/28 = 2/7$ and $24/28 = 6/7$. Each $7h_j$ is an integer and $h_2$ is not, so the twists $e^{2\pi i h_j}$ are seventh roots of unity, not all equal to $1$, and the conductor is $7$.
 
-That the fusion is the truncated Clebsch–Gordan rule is cited (Kirillov–Ostrik), not proved.
+That the fusion is the truncated Clebsch–Gordan rule is [proved separately](#prop:truncated-category-every-root).

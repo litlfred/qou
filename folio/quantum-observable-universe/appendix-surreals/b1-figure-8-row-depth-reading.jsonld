@@ -12,11 +12,12 @@
   ],
   "label": "rem:b1-figure-8-row-depth-reading",
   "kind": "remark",
-  "title": "The figure-8 row of the depth correspondence, given the depth-2 identification",
+  "title": "The figure-8 row of the depth correspondence as a class in $K_3^{\\mathrm{ind}}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem",
     "papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence",
-    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model",
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
   ],
   "cites": [
