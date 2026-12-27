@@ -870,6 +870,51 @@ So the strength g of the ruled bond and the number λ of the channel route are o
 
 **What is still open.** The size of g against the hop K, whether the bond needs contact or has a range, and what spin does. The sheets of the covering are no longer read as proton and neutron, by the same thread, so the two-contact threshold of §5.21 is not needed for that graph.
 
+### 5.37 The size of g
+
+**The starting point.** The thread on alpha and beta decay found that if all contacts are equal, and the order round a triangle must not matter, the only non-trivial contact is one bare crossing (`binding-hints.md`, "Contacts round a triangle"). With spin and isospin crossing in opposite directions, one pass pulls the deuteron by 2 log q and pushes two neutrons by the same. *Question:* is that the ruled bond -g e, and does it give g?
+
+**1. As it stands, no.** The ruled bond gives two neutrons exactly 0, not a push. The difference matters most for helium-4. Below are the lowest contact energies when all nucleons touch and share one space wave, near q = 1, in units of ε, with one pass per tick (`bond_constant.py`):
+
+| What crosses | Two neutrons | Deuteron | Three nucleons | Helium-4 |
+|---|---|---|---|---|
+| spin and isospin, opposite ways | +2 | -2 | 0 | **0** |
+| isospin only | +1 | -1 | 0 | **0** |
+| isospin only, equal nucleons feel nothing (the ruled bond) | 0 | **-2** | -3 | **-6** |
+
+In the first row the energy is -ε[S(S + 1) - T(T + 1)] for any touching group. It is zero whenever spin and isospin are equal, so a compact helium-4 gains nothing.
+
+**2. The ruling supplies what is missing.** That e is 0 on two equal nucleons fixes the common constant. One inverse isospin crossing, measured so that equal nucleons feel nothing, has weight 1 on isospin 1 and size q² on isospin 0. So its logarithm is
+
+> **-(2 log q/[2])·e per pass, which is the ruled bond with g = 2 log q/([2]τ) for one pass per tick τ.**
+
+Then g[2] = 2ε = M/3 for every q, and g tends to ε = M/6 as q goes to 1. The sign g > 0 is the choice of the inverse crossing.
+
+**3. Is it enough?** The deuteron binds on the face-centred lattice when M·l is above:
+
+- **2.4** if a pass takes one tick,
+- **7.3** if its nine crossings take nine ticks, because the pull is then M/27.
+
+At q = 1.1 these are 5 and 13 steps of the N64 lattice, as the other thread found. Two neutrons never bind.
+
+**4. The sign that thread left open.** The crossing has a negative value on both favoured pairs and a positive one on the other two. Two nucleons in a symmetric space wave have antisymmetric labels, so the exchange rule for fermions gives the same factor -1 to both favoured pairs. The sign cancels there, and only the size is left.
+
+**What is given, what is chosen**
+
+| Step | Status |
+|---|---|
+| The bond is e = q - σ, zero on equal nucleons | ruled |
+| A contact is one bare crossing | follows if all contacts are equal and order does not matter; both are assumptions |
+| Only isospin crosses | chosen, to match the ruled bond; the two-way version fails for helium-4 |
+| The energy is the logarithm of the weight, over the time of a pass | the ruling "Trace is weight, log is energy", with the crossing clock for the time |
+| Whether a pass takes 1 or 9 ticks | open |
+
+**The conflict that remains.** M = 6ε counts crossings, and every crossing costs. By that count a pass of two nucleons costs 9ε instead of gaining 2ε. The gain comes from the second rule, the logarithm of a weight, whose unit is κ in §5.1. So in general
+
+> **g[2]/M = (1/3)·(κ log q/ε).**
+
+**The size of g is the ratio κ/ε of §5.1,** the one constant the q-ILP leaves open, and not a new unknown. The value M/3 assumes that both rules run on the same clock, so that κ log q = ε. Nothing found so far proves that. It also remains to be said why a pass is weighed by its logarithm and not charged for its crossings.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
