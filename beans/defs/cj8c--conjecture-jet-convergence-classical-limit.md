@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T03:04:02Z
+updated_at: 2026-12-27T03:48:20Z
 parent: qou-j5ch
 ---
 
@@ -39,3 +39,8 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 
 ## 2026-12-27 03:05Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier: find it on main, test for a trivial instance, check the literature, then prove it, refute it or restate it.
+
+
+
+## 2026-12-27 03:48Z audit result (so(N) thread)
+The class is trivial, and the stated limit is false for every q > 1: the standard channel's share is at most (n−1)/(2n−5) for all nonnegative weights. The expected limit 1/4, 1/2, 1/4 is being proved next. The draft and patch are in /mnt/project-files/six-conjecture-classes/. The owner card for corrections and retirements is pending; keep this bean open until that PR merges.
