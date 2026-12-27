@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T21:41:59Z
+updated_at: 2026-12-27T21:57:17Z
 parent: qou-5vkl
 ---
 
@@ -561,3 +561,8 @@ Green on PR #20831 so far, data byte-identical to the committed run, outcomes un
 Still re-running: deformed_well (~2 h on 4 shared cores), two_strand_range, tensor_arm, square_well, redetrend_shell, radial_plus_shell, depth_and_deformation, surface_gap, thomas_profile. shell-sign-test-extended was already green and is not re-run.
 
 agvb leftovers (not in this bean): 11 witnesses whose traced producer does not mention them or lives outside computations/ — need hand-reading.
+
+## 2026-12-27 22:10Z probe-4c-li6-large-d-scan traced (slice 3)
+Cause: the 2026-09-05 intra-ordering ruling (bean qou-hu1f, commit 7db032fb48; atom_braid_word_3A now emits beta_Bor). Checked directly: shape (10,4,4) with intra_order="grouped" gives min/max -80.6796/+84.0237, matching the July witness to 1e-10; with the current "borromean" order it gives -6.6773/+5.6119, matching today's re-run.
+The PASS is an artifact. The probe compares each shape with a hard-coded rectangle benchmark of -96.52, which is a grouped-word number. The live rectangle witness (probe-4-li6-rectangular-python-targeted, 2026-12-16, current word) gives (6,6,6) min_eig -4.8032. Against that, 2 of the 4 shapes go below the rectangle: (5,5,5,3) at -5.058 and (10,4,4) at -6.677. So the rectangle conjecture is falsified under the current word, not confirmed. The rectangle probe's own threshold of -10 is also a grouped-era number, and that is why it is red.
+Do NOT refresh probe-4c as it stands. Owner card raised in the slice-3 thread.
