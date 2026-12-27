@@ -7,8 +7,9 @@ import QOU.MathlibExt.Antipode
 
 Two readings of the Reeb step sit in the corpus: the Reeb circle as the charge (EM) circle,
 and the Reeb step as the time step. On the grading form of `def:categorical-reeb-derivation`
-(`QOU.Core.ReebWeightGrading`) both are the step `φ_u` (multiply weight `n` by `uⁿ`) for one
-weight derivation `ξ`; they differ only in the unit `u`, which the grading does not supply.
+(`QOU.Core.ReebWeightGrading`) both are a step `φ_u` (multiply weight `n` by `uⁿ`). They differ in
+the unit `u` and, in the two definitions, in the grading: half the sum of the left and right torus
+weights for the thermal step, the right torus weight alone for a charge step.
 
 This file proves the following about that choice, and names the two readings as `chargeStep`
 (`def:reeb-charge-circle`) and `thermalStep` (`def:reeb-thermal-circle`). None uses a numerical
@@ -22,11 +23,11 @@ value of `q`.
   with `1 < u`, or `0 < u < 1`, is never periodic on a nonzero element of nonzero weight.
 * `chargeStep_periodic`, `thermalStep_not_periodic`, `thermalStep_chargeStep_comm`: the charge
   step of finite order is periodic, the thermal step `φ_{q⁻²}` (`1 < q`) is not, and they commute.
+* `thermalStep_chargeStep_comm_of_preserves`: they also commute when they belong to two gradings and
+  the thermal step preserves each charge.
 
-So on a charged sector the periodic reading and the `u = q > 1` reading are different steps.
-They share `ξ`, and with it the weight `n` (the charge label in the EM reading). The weight
-derivation is one generator; a cross term between two independent circles would need a second,
-independent grading, which this setting does not have.
+So on a nonzero weight the periodic reading and the `u = q > 1` reading are different steps, even
+within one grading. The theorems below take one grading unless they name two.
 
 Ref: [leitner2026] `def:categorical-reeb-derivation`, `rem:reeb-u1-five-roles`.
 -/
@@ -87,6 +88,20 @@ theorem thermalStep_of_mem (q : Rˣ) {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
 theorem thermalStep_chargeStep_comm (q ζ : Rˣ) (a : A) :
     thermalStep 𝒜 q (chargeStep 𝒜 ζ a) = chargeStep 𝒜 ζ (thermalStep 𝒜 q a) :=
   step_comm 𝒜 _ _ a
+
+/-- The thermal step of one grading commutes with the charge steps of another, if it preserves each
+charge. The two gradings of `def:reeb-thermal-circle` and `def:reeb-charge-circle` are of this kind,
+since the left and right torus actions commute. -/
+theorem thermalStep_chargeStep_comm_of_preserves (ℬ : ℤ → Submodule R A) [GradedAlgebra ℬ]
+    (q ζ : Rˣ) (h : ∀ (n : ℤ) (a : A), a ∈ ℬ n → thermalStep 𝒜 q a ∈ ℬ n) (a : A) :
+    thermalStep 𝒜 q (chargeStep ℬ ζ a) = chargeStep ℬ ζ (thermalStep 𝒜 q a) := by
+  induction a using DirectSum.Decomposition.inductionOn ℬ with
+  | zero => simp
+  | @homogeneous n x =>
+    simp only [chargeStep]
+    rw [step_apply, stepMap_of_mem ℬ _ x.2, map_smul, step_apply,
+      stepMap_of_mem ℬ _ (h n x x.2)]
+  | add x y hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
 
 /-! ### Thermal (Wick) step: weight `−1`, iterates, and the chart coordinate
 

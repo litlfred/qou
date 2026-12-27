@@ -1235,6 +1235,7 @@ import MathlibExt.FaddeevNotPole
 import MathlibExt.FibreCoend
 import MathlibExt.FibreCoendAntipode
 import MathlibExt.FibreCoendBraided
+import MathlibExt.FibreCoendChannels
 import MathlibExt.FibreCoendFunctional
 import MathlibExt.FibreCoendFunctor
 import MathlibExt.FibreCoendTwist
@@ -1803,6 +1804,8 @@ import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.CorepresentationDirection
+import MathlibExt.ChannelExclusion
 import MathlibExt.CoveringCompHomeomorph
 import MathlibExt.Kesten.TorusCharacters
 import MathlibExt.WeightedProductBound
