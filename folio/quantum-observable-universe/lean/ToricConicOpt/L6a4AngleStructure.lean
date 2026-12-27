@@ -295,4 +295,17 @@ theorem symmetric_point_exists_unique :
   ⟨GA_regularOctahedron, Fixed_regularOctahedron,
    fun _ h hf => unique_symmetric_point h hf⟩
 
+/-- Per-tetrahedron sums, for any feasible point. -/
+theorem tet_sum {x : Pt} (h : GA x) (t : Fin 8) :
+    x (3 * t.val) + x (3 * t.val + 1) + x (3 * t.val + 2) = 1 := by
+  fin_cases t
+  · exact h.tet0
+  · exact h.tet1
+  · exact h.tet2
+  · exact h.tet3
+  · exact h.tet4
+  · exact h.tet5
+  · exact h.tet6
+  · exact h.tet7
+
 end QOU.Knot.L6a4AngleStructure

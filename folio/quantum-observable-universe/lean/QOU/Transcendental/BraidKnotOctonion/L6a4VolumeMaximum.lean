@@ -71,18 +71,8 @@ noncomputable def lineTerm (p x : Pt) (t : Fin 8) (s : ℝ) : ℝ :=
 /-- The volume along the segment. -/
 noncomputable def line (p x : Pt) (s : ℝ) : ℝ := ∑ t, lineTerm p x t s
 
-/-- Per-tetrahedron sums, for any feasible point. -/
-theorem tet_sum {x : Pt} (h : GA x) (t : Fin 8) :
-    x (3 * t.val) + x (3 * t.val + 1) + x (3 * t.val + 2) = 1 := by
-  fin_cases t
-  · exact h.tet0
-  · exact h.tet1
-  · exact h.tet2
-  · exact h.tet3
-  · exact h.tet4
-  · exact h.tet5
-  · exact h.tet6
-  · exact h.tet7
+-- `tet_sum` (the eight per-tetrahedron sums of a feasible point) is algebra on the gluing
+-- data and lives beside `GA`: `QOU.Knot.L6a4AngleStructure.tet_sum`.
 
 -- `pos_on_segment` (convexity over an ordered ring): `QOU.Core.L6a4SegmentLine.pos_on_segment`.
 

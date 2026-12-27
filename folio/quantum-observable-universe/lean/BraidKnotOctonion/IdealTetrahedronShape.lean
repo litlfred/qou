@@ -44,6 +44,13 @@ theorem mobius_im_pos (z : ℂ) (hz : 0 < z.im) :
   simpa [Complex.inv_im, neg_div] using
     ⟨div_pos hz (Complex.normSq_pos.2 h1z), div_pos hz (Complex.normSq_pos.2 hz0)⟩
 
+/-- The same statement under the name the Bloch–Wigner and Lobachevsky files use: the
+second and third shape parameters `1/(1 − z)` and `1 − 1/z` of an ideal tetrahedron
+lie in the upper half plane with `z`. -/
+theorem _root_.BlochWignerLobachevsky.tet_im_pos (z : ℂ) (hz : 0 < z.im) :
+    0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im :=
+  mobius_im_pos z hz
+
 /-! ### Ideal tetrahedra -/
 
 /-- An **ideal tetrahedron**, as its shape parameter.
