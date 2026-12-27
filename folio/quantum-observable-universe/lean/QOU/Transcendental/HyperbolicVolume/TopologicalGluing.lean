@@ -1,4 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.FlatGluingNotHyperbolic
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsIdealVertices
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SumBlochD
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeOfRepresentation
 
 set_option autoImplicit false
 
@@ -20,4 +23,18 @@ The statements are split one per module, in this order:
 * `exists_simplex_lift` (QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsLift)
 * `IsHyperbolicCover.deck_mem_of_lift` (QOU.Transcendental.HyperbolicVolume.TopologicalGluing.DeckMemOfLift)
 * `flatGluing_not_hyperbolic` (QOU.Transcendental.HyperbolicVolume.TopologicalGluing.FlatGluingNotHyperbolic)
+
+If the glued space is a hyperbolic 3-manifold with cusps, the ends of the lifted tetrahedra converge to cusps, and the signed
+volumes of the ideal tetrahedra at these cusps add up to the volume. The tetrahedra are subdivided, the small simplices away
+from the vertices form a cycle relative to the cusps, and this cycle is plus or minus the fundamental class.
+
+* `exists_end`: an end of a tetrahedron lies in one cusp (`ExistsEnd`)
+* `tileCycle`: the relative cycle (`TileCycle`)
+* `exists_sign_halfTile`: it is plus or minus the fundamental class (`HalfTileSign`)
+* `CuspSystem.sum_iVol_triangulation`: the signed volumes add up to the volume (`SignedVolume`)
+* `CuspSystem.exists_idealVertices`: such cusps exist for every ideal triangulation (`ExistsIdealVertices`)
+* `CuspSystem.sum_blochD_triangulation`: the same with the Bloch–Wigner function of the shapes (`SumBlochD`)
+* `CuspSystem.exists_unit_homologous`: two ideal triangulations have homologous cycles, over any commutative ring
+  (`HomologousTriangulations`)
+* `CuspSystem.sum_iVol_eq_triangulations`: so both compute the volume of every representation (`VolumeOfRepresentation`)
 -/
