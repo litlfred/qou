@@ -50,6 +50,14 @@ theorem volumeScale_bar (q hbar hbar' : Lˣ) (hh : (hbar : L) = 1 - ↑q⁻¹) (
       = ((↑q⁻¹ : L) * q) ^ 2 * (volumeScale hbar v * (hbar : L) ^ 2) := by ring
     _ = v := by rw [Units.inv_mul, one_pow, one_mul, volumeScale_mul_sq]
 
+/-- With the loop value `δ = q + q⁻¹`, one has `q ħ² = δ - 2`, so `δ - 2` times the volume scale is
+`q v`. -/
+theorem vacuum_mul_volumeScale (q hbar : Lˣ) (hh : (hbar : L) = 1 - ↑q⁻¹) (v : L) :
+    ((q : L) + ↑q⁻¹ - 2) * volumeScale hbar v = q * v := by
+  have h : (q : L) + ↑q⁻¹ - 2 = q * (hbar : L) ^ 2 := by
+    rw [hh]; linear_combination (2 - (↑q⁻¹ : L)) * (Units.mul_inv q)
+  rw [h, mul_assoc, mul_comm ((hbar : L) ^ 2), volumeScale_mul_sq]
+
 /-- A solution of `m ħ² = v` forces `v` to vanish at `q = 1`. -/
 theorem value_eq_zero (ev : R →+* K) {q qi m v : R}
     (hq : q * qi = 1) (h1 : ev q = 1) (h : m * (1 - qi) ^ 2 = v) : ev v = 0 := by

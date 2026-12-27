@@ -20,4 +20,10 @@ This sum is an area sum turned into a boundary term. It is [the commuting case o
 
 **Mirror images.** The scale does not see handedness. A knot and its mirror image have the same volume, by Mostow–Prasad rigidity, and so the same scale. The invariant that sees handedness is the Chern–Simons invariant, which [changes sign under the mirror](#prop:complex-volume-sign-placement). On the side of $q$, replacing $q$ by $q^{-1}$ sends $\hbar_q$ to $-q\,\hbar_q$. The square removes the sign, and what is left is $\mathfrak{v}_{q^{-1}}(K) = q^{-2}\,\mathfrak{v}_q(K)$.
 
-**What it is used for.** The scale of the figure-eight knot, $\mathfrak{v}_q(4_1) \approx 206.8$ at $q_0$, enters the calibration relations ([calibration inputs](#rem:calibration-inputs)). There a measured mass ratio is set equal to an expression in $\mathfrak{v}_q(4_1)$. Those equalities are inputs, and no result here derives them. The volume scale is not the mass of $K$: the mass is a trace ([mass identity](#def:mass-identity)), and [the two always differ](#prop:volume-scale-not-mass).
+**The vacuum ring.** Let $\delta = q + q^{-1}$ be the loop value. The parameter $q$ is a root of $x^{2} - \delta x + 1$, so it lives in a [quadratic extension of the vacuum ring](#def:aether-parameter), and so does $\hbar_q$. Its square needs the extension only through a factor $q$, because $q\,\hbar_q^{2} = \delta - 2$ ([$q$-integers over the vacuum ring](#prop:q-integers-over-vacuum-ring)). Hence
+
+$$
+  (\delta - 2)\,\mathfrak{v}_q(K) = q\,\mathrm{Vol}(K) .
+$$
+
+**What it is used for.** The scale is not a readout of the model. Readouts are values in the ground ring ([quantum observable universe](#def:quantum-observable-universe)), and [no element of a ground ring that keeps the classical point $q = 1$ equals it](#prop:volume-scale-not-mass). It is seen only through the calibration relations, where a measured mass ratio is set equal to an expression in $\mathfrak{v}_q(4_1) \approx 206.8$ ([calibration inputs](#rem:calibration-inputs)). Those equalities are inputs, and no result here derives them. In particular the volume scale is not the mass of $K$, which is a trace ([mass identity](#def:mass-identity)).
