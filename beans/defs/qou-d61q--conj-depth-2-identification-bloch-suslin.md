@@ -1,14 +1,14 @@
 ---
 # qou-d61q
 title: Prove or refute conj:depth-2-identification-bloch-suslin (tau_arch of G^(2) vs K_3^ind)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T16:24:45Z
+updated_at: 2026-12-27T18:03:57Z
 parent: qou-vwtg
 ---
 
@@ -44,3 +44,5 @@ The ksu3 caveat is resolved: litlfred/qou#20510 (K_3^ind = K_3 modulo Milnor sym
 
 ## 2026-12-27 16:25Z
 Proved and approved by the owner; in litlfred/qou#20866, which is with the merge thread. Close this bean when that PR merges.
+
+2026-12-27: PR #20866 merged into main as 0dff95290e (18:01Z). The corrected statement has a complete Lean proof and a written proof; nothing cited or assumed remains.

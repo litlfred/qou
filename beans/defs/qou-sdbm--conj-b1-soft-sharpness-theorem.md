@@ -1,14 +1,14 @@
 ---
 # qou-sdbm
 title: Prove or refute conj:b1-soft-sharpness-theorem (non-vanishing depth-2 regulator)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T16:24:45Z
+updated_at: 2026-12-27T18:03:57Z
 parent: qou-vwtg
 ---
 
@@ -27,3 +27,5 @@ qou-d61q is resolved and a Lean statement over a formal model of tau_arch proves
 
 ## 2026-12-27 16:25Z
 Proved and approved by the owner; in litlfred/qou#20866, which is with the merge thread. Close this bean when that PR merges.
+
+2026-12-27: PR #20866 merged into main as 0dff95290e (18:01Z). Proved as QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero.
