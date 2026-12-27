@@ -4632,6 +4632,7 @@ import QOU.Nuclear.NPElectronCountHabiro
 import QOU.Nuclear.NPElectronStabilisation
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPHookProjection
+import QOU.Nuclear.NPLoopValueRing
 import QOU.Nuclear.NPPremiseNSuperselection
 import QOU.Nuclear.NPPremiseNTwoStrand
 import QOU.Nuclear.NPSecondOrderClassification
