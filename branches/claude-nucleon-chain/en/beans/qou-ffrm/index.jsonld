@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ffrm",
+  "dcterms:title": "Fibre functors of the Temperley-Lieb category: every rank, and no baryon singlet, without cited inputs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T09:25:00Z",
+  "dcterms:modified": "2026-12-27T09:25:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ffrm--fibre-functors-every-rank-and-no-singlet.md"
+  },
+  "dcterms:description": "`prop:fibre-functor-cube-no-singlet` takes the fusion rules and their preservation from the literature, and it and `thm:channel-ranks` cite Bichon (2003) for functors of every rank. Issue #20496.\n\nNow proved over every commutative ring, with no condition on the loop value: every invertible form gives a linear monoidal functor; every rank n >= 3 occurs; every direct summand of the third tensor power has rank rn or n^3 - rn, r <= 2. A unitary functor has n <= |delta|, which corrects a remark after `prop:transcription-fibre-rank-two`.\n\n## Done when\n\n- Lean without `sorry`; pages changed.\n- An agent other than the author reads the statement and signs here. (Signed 2026-12-27.)\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27. Lean: project files, round5/form-fibre/.\n\n## Second reading, 2026-12-27 (thread \"Prove cited formal-group results in Lean\")\n\n**Signed, no condition.** I compared both statements and both proof pages with the Lean statements, and read the changed sentences on the other pages. I did not recompile the Lean files.\n\n`prop:fibre-functors-from-forms`: items 1 to 4 agree with the Lean, with the shift of n by 2 or 3 (item 3: q² + (δ - n + 2)q + 1 for rank n; real case δ ≤ n - 4). The monoidal structure is Mathlib's `Functor.Monoidal`, with associativity and both unit laws proved. By hand: the inverse of the 3×3 form, its trace, the snake identities in the order used, and item 4. By a small program: the relations of the two generators for the 3×3 form with δ = 0, and the bound of item 4 on forms of rank 2, 3 and 4.\n\n`prop:fibre-functor-cube-no-singlet`: agrees with `rank_summand` and `no_summand_of_rank_one`. The argument needs no unit: AB = mG ⊗ 1, and im e ≅ im (AB)².\n\nThe two places asked about:\n- Remark after `prop:transcription-fibre-rank-two`. The old sentence was false without a condition on δ: the unit form of rank n is unitary with δ = n. The new one is right, and the bound is sharp.\n- `thm:channel-ranks`, \"Every rank n ≥ 2 occurs over an algebraically closed field\". Right in every characteristic, since the quadratic equation always has a solution, and δ = -(a² + a⁻²) puts no further condition on n.\n\nAdvice, not a condition:\n1. The remark can say more for odd rank. If E⁻¹ = ε Ē, then ε is real and εⁿ |det E|² = 1, so ε > 0 for odd n, and δ = εN > 0. So for δ = -(q + q⁻¹) with q > 0 there is no unitary functor of any odd rank, in particular none of rank three. For even n they exist: rank 4 with δ = -4. This is not in the Lean yet, so add it only with a proof.\n2. Item 4 is stated for F_E and the remark speaks of any functor. One clause closes this: a functor with free fibre gives such an E by its values on the cap and the cup, and the bound uses only these two matrices.\n3. Three Lean comments still call the functors of rank n ≥ 3 \"non-unitary\" with no condition: QOU/Core/FunctorialQOUModelsAndNaturality.lean (lines 68 and 1233) and QOU/StandardModel/KoideQVersion.lean (line 34).\n\n2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20506 opened.\n\n- 2026-12-27: merged to main as #20506."
+}

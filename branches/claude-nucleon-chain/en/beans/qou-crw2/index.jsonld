@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-crw2",
+  "dcterms:title": "Crew–Fantini–Goswami–Osburn–Wheeler, Theorems 1.2 and 1.4: resurgence of partial theta series",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T10:35:00Z",
+  "dcterms:modified": "2026-12-27T10:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-crw2--crew-et-al-theorem-1-2-partial-theta-resurgence.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim ids\n`arxiv-2304.07001v3#theorem:1.2`, `#theorem:1.4` (then `#corollary:1.5`), cited in\n`appendix-surreals/habiro-tail-archimedean-action.md`, `kashaev-surreal.md`, `st-is-median-resummation.md`.\nBuilds on the saved median-sum lemmas of the McSpirit–Rolen branch (qou-mr15, not merged).\n\nSource issue found while reading: the radial limits in part (2) need the strange identity (3.9). For\n`M = 5, k_1 = 1, k_2 = 2, b = 5, alpha = 1` the twisted mean `2(e(1/5) - e(4/5))` is not zero, so the partial theta\nseries has no limit there. The remark after the theorem, that the proof does not need the strange identity, holds for part (1).\n\n## Done when\n\n- [ ] inversion formula of the even partial theta series, decay at 0\n- [ ] (1) explicit Borel transform, continued along every path that avoids the singular set\n- [ ] (2) the median sum is the partial theta series, holomorphic on Re x > 0, with radial limits\n- [ ] (3) the limit formula\n- [ ] Theorem 1.4 (torus-knot characters)\n- [ ] No sorry, standard axioms only, ratchets clean, merged\n- 2026-12-27. Theorems 1.2 and 1.4 are proved in Lean (scratch files, axioms propext, Classical.choice, Quot.sound). Theorem 1.2 assumes only the vertical limits which the strange identity gives; Theorem 1.4 assumes nothing. Next: arrange into repository files, checks, card. Corollary 1.5 is open."
+}

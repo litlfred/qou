@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-halflife.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/nucleon-chain",
+    "sha": "afaa536eb54a3858d06934e2ed7ff5feb71618d6",
+    "pr": "claude/nucleon-chain",
+    "run": "52098689383"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-halflife",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-halflife",
+      "path": "simulators/beta_decay_halflife.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/content-validation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/nucleon-chain",
+    "sha": "afaa536eb54a3858d06934e2ed7ff5feb71618d6",
+    "pr": "claude/nucleon-chain",
+    "run": "52098689383"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/content-validation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "content-validation",
+      "title": "Content Validation (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `content-validation` skill: validate blocks for structure, constraints and LaTeX. Holds only qou's commands, its proof-sketch rule and examples of its block kinds.",
+      "instructionsPath": "skills/local/content-validation.md",
+      "instructionLines": 74,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

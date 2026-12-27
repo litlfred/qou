@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dbtw",
+  "dcterms:title": "Prove the curvature term of the twisted Dolbeault operator on a surface (rem:dolbeault-twist-cancellation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T11:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dbtw--curvature-term-of-the-twisted-dolbeault-operator.md"
+  },
+  "dcterms:description": "`rem:dolbeault-twist-cancellation` cites the spin^c Lichnerowicz formula and the Bochner–Kodaira–Nakano identity in complex dimension one (\"cited, not proved here\"). Prove them for every conformal metric and every Hermitian line bundle, over a commutative ring with two commuting derivations: 2 ∂̄*∂̄ = ∇*∇ − Θ_E on E and 2 ∂̄∂̄* = ∇*∇ + κ + Θ_E on E ⊗ K̄, with the adjoints as identities up to a divergence.\n\n## Done when\n\n- Lean without `sorry`, a proposition with proof, the remark links it.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}
