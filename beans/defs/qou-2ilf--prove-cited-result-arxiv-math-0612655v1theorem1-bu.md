@@ -74,3 +74,8 @@ Plan for the two open cases (not proved yet):
 - h = u(1): no compact Lie algebra with centre zero has dimension 7 (ThreeSymmetricCompactSeven), so [g, g] is a second complement and carries the standard structure (ThreeSymmetricCircle).
 - ThreeSymmetricAdapted: an adapted basis exists for every strict structure, so IsAdapted is no longer an assumption on the space.
 - Still missing: the invariant inner product itself (compactness, by Myers from the Einstein property) and the manifold part (isometry groups, coverings). Theorem 1 and Lemma 5.1 stay cited.
+
+2026-12-27 (6): a plan (not proved yet) to remove the hypothesis "invariant inner product" for h = 0 without Myers. No published algebraic proof was found in a first search.
+- If C tensor g = so(3, C) + so(3, C): the uniqueness theorem holds over C. It gives g(X, Y) = m (2 x.x' - x.y' - y.x' + 2 y.y') there. With S = x.x' + y.y' (a multiple of the Killing form) and S = g(beta ., .), beta satisfies 3 m^2 beta^2 - 4 m beta + 1 = 0. So 4 m S(X, X) = 3 m^2 |beta X|^2 + |X|^2 > 0, and m S is an invariant inner product.
+- A Lie algebra of dimension 6 with nondegenerate Killing form has this complexification: rank 2 and four roots.
+- If the Killing form is degenerate: for an Einstein metric with constant c > 0 every derivation D satisfies c tr D = -(1/2) sum_i B(D e_i, e_i). The grading derivation of the radical has positive trace and B(D ., .) = 0, a contradiction. This needs a Levi decomposition in dimension 6.
