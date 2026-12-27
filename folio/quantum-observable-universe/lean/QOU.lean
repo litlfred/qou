@@ -1459,6 +1459,7 @@ import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumSL2.BraidedFibre
 import MathlibExt.QuantumSL2.Coaction
 import MathlibExt.QuantumSL2.Contraction
+import MathlibExt.QuantumSL2.CrossingFromLoop
 import MathlibExt.QuantumSL2.FusionRule
 import MathlibExt.QuantumSL2.HalfTwist
 import MathlibExt.QuantumSL2.KauffmanCrossing

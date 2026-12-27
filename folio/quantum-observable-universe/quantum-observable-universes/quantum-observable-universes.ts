@@ -256,6 +256,8 @@ export default chapter({
         "fusion-from-simple-fundamental-object-proof",
         "kauffman-fusion",
         "kauffman-fusion-proof",
+        "crossing-from-loop-value",
+        "crossing-from-loop-value-proof",
         "strands-are-planar",
         "strands-are-planar-proof",
         "planar-bounds-sharp",
