@@ -8,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-27T01:25:02Z
+updated_at: 2026-12-27T03:17:15Z
 parent: qou-tnz0
 ---
 
@@ -55,3 +55,8 @@ Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).
 ## 2026-12-27, backlog lane 2 (evening)
 
 2026-12-27 01:24Z: matrix steps 1 and 2 merged (PRs #20055, #20212). JonesSymmetric debt 12 -> 3 (exists_nodal_eq_zero, exists_ann, specWeight_nonneg remain). Step 3 (QCltMarkovJonesRoot, 12 rows) next.
+
+
+## 2026-12-27, backlog lane 2 (evening)
+
+Step 3 merged 2026-12-27 as PR #20339 (ca0a5a2e6d): path model as linear maps; JonesRoot matrix uses 6->1, debt 12->8. Left: variance_pos_of_one_lt ordered-ring versions, ann_sMat_of_ann.
