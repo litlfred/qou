@@ -107,8 +107,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T11:42:11.592575+00:00",
+ "computedAt": "2026-12-27T12:27:06.873958+00:00",
  "scriptFile": "heldout_probe.py",
  "scriptHash": "8a95a9dc4e0b",
- "commitSha": "6d258825632107161cd495d9da146bebb3469339"
+ "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
 }

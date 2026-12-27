@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T11:01:09.447016+00:00",
-  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
+  "computedAt": "2026-12-27T12:46:12.668115+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "simplicial_and_octahedral_census_matches_lean_theorems",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 30,
   "computation": "alpha-cluster-dumbbell-be8-and-halo-probe",
   "scriptFile": "alpha_cluster_dumbbell_be8_and_halo_probe.py",
   "scriptHash": "48a3f6b01a7a",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -59,7 +59,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

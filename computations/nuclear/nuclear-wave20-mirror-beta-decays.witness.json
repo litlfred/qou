@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T17:32:05.914928+00:00",
-  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
+  "computedAt": "2026-12-27T12:38:48.368329+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "all_11_mirrors_strictly_below_2Ft0_ceiling_and_schmidt_dichotomy_exact",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "nuclear-wave20-mirror-beta-decays",
   "scriptFile": "nuclear_wave20_mirror_beta_decays_probe.py",
   "scriptHash": "ed1dbaf4af43",
-  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -98,7 +98,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge",
-      "elapsed_seconds": "3293509/1000000000"
+      "elapsed_seconds": "602243/250000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -107,13 +107,13 @@
       "G_F_custodial_sigma_minus_1": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
       "V_ud_Bring_Stage3A": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
       "V_ud_Bring_Stage3B": "0.974195936430739859021897987484643501562907161059485117938650639013344130982806482673",
-      "chi_Delta_bulk_rho0_19021": "0.4839234624701599774271499289407995339050724730250786541144147007337926321619722869403",
-      "q_LL_bulk_gAeff_over_gA": "0.8610981361435965207631090557625873720353089140874826040998871493000946941815090284382",
-      "q_LL_bulk_short": "0.8610981361",
-      "Q_LL_bulk_sq_strength_quenching": "0.7414900000699758887510169717390380993518084808371298602606960432763622683235520175652",
+      "chi_Delta_bulk_rho0_19021": "0.4839234624321979156792530622046604711034839012898165148539957079933185895762961176068",
+      "q_LL_bulk_gAeff_over_gA": "0.8610981361529793504859127866343745132174362742718920417980316134341815028145287895737",
+      "q_LL_bulk_short": "0.8610981362",
+      "Q_LL_bulk_sq_strength_quenching": "0.7414900000861349631232230713339429584630253145405447791522973478810535138131940987832",
       "Q_LL_bulk_sq_short": "0.7414900001",
-      "consistency_Q_LL_vs_19021_diff": "5.81410e-86",
-      "two_Ft_bar_QOU_Stage3A_Weinberg_s": "6138.184628796962380327206589050748291484282742414248152594858590221672284323053390153"
+      "consistency_Q_LL_vs_19021_diff": "5.36139e-86",
+      "two_Ft_bar_QOU_Stage3A_Weinberg_s": "6138.184628796964246722362317376011663660735510899926789522795679915531588967614441205"
     },
     "pillar1_closed_shell_mirror_chain_6": [
       {
@@ -374,10 +374,10 @@
       },
       "mirror_Vud_by_qou_rad_corr_arm": {
         "qou_weinberg_ln3": {
-          "qou_rad_corr_rV": "0.02452232119",
+          "qou_rad_corr_rV": "0.02452232118",
           "Vud_mirror_HS19_5quintet": "0.97439342",
           "sigma_Vud_HS19": "0.00135360",
-          "Vud_mirror_Sev23": "0.9741972009822368693575116768612110226184365736821369651246097714833062030924798844715",
+          "Vud_mirror_Sev23": "0.9741972009864782408206196933829460514187351124771705789928753687352764847588124392165",
           "Vud_mirror_Sev23_short": "0.97419720",
           "sigma_Vud_Sev23": "0.000890280",
           "pull_Bring_Stage3A_vs_mirror_sigma": "-0.0723986",
@@ -386,10 +386,10 @@
           "first_row_unitarity_with_Vud_mirror": "1.0001256"
         },
         "qou_sector5_sharp": {
-          "qou_rad_corr_rV": "0.02397644120",
+          "qou_rad_corr_rV": "0.02397644119",
           "Vud_mirror_HS19_5quintet": "0.97465311",
           "sigma_Vud_HS19": "0.00135396",
-          "Vud_mirror_Sev23": "0.9744568377665429042548550220865329139149027197556696225609479171289940030211494084086",
+          "Vud_mirror_Sev23": "0.9744568377707044389883010926100295957090831781112365720339921776443326166850712604930",
           "Vud_mirror_Sev23_short": "0.97445684",
           "sigma_Vud_Sev23": "0.000890527",
           "pull_Bring_Stage3A_vs_mirror_sigma": "-0.363932",

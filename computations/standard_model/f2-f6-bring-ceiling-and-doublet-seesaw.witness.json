@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:01:08.558031+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-27T12:38:13.488285+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -118,11 +118,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 27,
   "computation": "f2-f6-bring-ceiling-and-doublet-seesaw",
   "scriptFile": "f2_f6_bring_ceiling_and_doublet_seesaw_probe.py",
   "scriptHash": "20ef968873bf",
-  "scriptCommitSha": "65c21e7d2514e69ce8bd094a6bbf873b09374d8d",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -152,7 +152,7 @@
       "work_dps": 115,
       "output_dps": 85,
       "flint_prec_bits": 400,
-      "elapsed_ms": 323,
+      "elapsed_ms": 166,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6BringCeilingAndDoubletSeesaw.lean"
     },
     "sympy_stage_t2_verification": {
@@ -200,12 +200,12 @@
           "e871_rate_ratio_vs_k7_12dps": "41017199.9594",
           "clears_e871_1p5e6_GeV": false,
           "clears_e871_2p2e6_GeV": false,
-          "qou_seesaw_m3_eV_12dps": "323.632894022",
-          "qou_seesaw_sum_mnu_eV_12dps": "379.600428851",
+          "qou_seesaw_m3_eV_12dps": "323.632894081",
+          "qou_seesaw_sum_mnu_eV_12dps": "379.600428921",
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-3.63020666985",
-          "dex_vs_Lambda_inst_3L_cks": "-3.63677415933",
+          "dex_vs_Lambda_inst_3L_cks": "-3.63677419633",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -221,12 +221,12 @@
           "e871_rate_ratio_vs_k7_12dps": "118935.272864",
           "clears_e871_1p5e6_GeV": false,
           "clears_e871_2p2e6_GeV": false,
-          "qou_seesaw_m3_eV_12dps": "17.427094593",
-          "qou_seesaw_sum_mnu_eV_12dps": "20.4408535206",
+          "qou_seesaw_m3_eV_12dps": "17.4270945962",
+          "qou_seesaw_sum_mnu_eV_12dps": "20.4408535243",
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-2.36137900153",
-          "dex_vs_Lambda_inst_3L_cks": "-2.36794649101",
+          "dex_vs_Lambda_inst_3L_cks": "-2.36794652801",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -242,12 +242,12 @@
           "e871_rate_ratio_vs_k7_12dps": "344.869936156",
           "clears_e871_1p5e6_GeV": false,
           "clears_e871_2p2e6_GeV": false,
-          "qou_seesaw_m3_eV_12dps": "0.938420140732",
-          "qou_seesaw_sum_mnu_eV_12dps": "1.10070606062",
+          "qou_seesaw_m3_eV_12dps": "0.938420140904",
+          "qou_seesaw_sum_mnu_eV_12dps": "1.10070606082",
           "clears_planck_0p120_eV": false,
           "clears_desi_0p072_eV": false,
           "dex_vs_MR_1110": "-1.09255133321",
-          "dex_vs_Lambda_inst_3L_cks": "-1.09911882269",
+          "dex_vs_Lambda_inst_3L_cks": "-1.09911885969",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -263,12 +263,12 @@
           "e871_rate_ratio_vs_k7_12dps": "1.0",
           "clears_e871_1p5e6_GeV": true,
           "clears_e871_2p2e6_GeV": true,
-          "qou_seesaw_m3_eV_12dps": "0.0505323681944",
-          "qou_seesaw_sum_mnu_eV_12dps": "0.0592711958265",
+          "qou_seesaw_m3_eV_12dps": "0.0505323682036",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.0592711958373",
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "0.176276335107",
-          "dex_vs_Lambda_inst_3L_cks": "0.169708845625",
+          "dex_vs_Lambda_inst_3L_cks": "0.169708808633",
           "passes_ALL_n70_e871_cosmo_simultaneously": true
         },
         {
@@ -284,12 +284,12 @@
           "e871_rate_ratio_vs_k7_12dps": "0.00289964388067",
           "clears_e871_1p5e6_GeV": true,
           "clears_e871_2p2e6_GeV": true,
-          "qou_seesaw_m3_eV_12dps": "0.00272108421857",
-          "qou_seesaw_sum_mnu_eV_12dps": "0.00319165559308",
+          "qou_seesaw_m3_eV_12dps": "0.00272108421907",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.00319165559366",
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "1.44510400343",
-          "dex_vs_Lambda_inst_3L_cks": "1.43853651394",
+          "dex_vs_Lambda_inst_3L_cks": "1.43853647695",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         },
         {
@@ -305,12 +305,12 @@
           "e871_rate_ratio_vs_k7_12dps": "8.40793463468e-6",
           "clears_e871_1p5e6_GeV": true,
           "clears_e871_2p2e6_GeV": true,
-          "qou_seesaw_m3_eV_12dps": "0.00014652587221",
-          "qou_seesaw_sum_mnu_eV_12dps": "0.000171865360278",
+          "qou_seesaw_m3_eV_12dps": "0.000146525872237",
+          "qou_seesaw_sum_mnu_eV_12dps": "0.000171865360309",
           "clears_planck_0p120_eV": true,
           "clears_desi_0p072_eV": true,
           "dex_vs_MR_1110": "2.71393167175",
-          "dex_vs_Lambda_inst_3L_cks": "2.70736418226",
+          "dex_vs_Lambda_inst_3L_cks": "2.70736414527",
           "passes_ALL_n70_e871_cosmo_simultaneously": false
         }
       ]
@@ -345,8 +345,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "48.5962073202",
           "davidson_ibarra_eps_max_12dps": "2.3681738314e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.0145817580591",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.11305796627"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.0145817210669",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.113058004984"
         },
         "custodial_1110_fundamental_doublet": {
           "description": "Fundamental N46 rank-2 doublet chi_R in (1,1,2)_{+1}",
@@ -370,8 +370,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "46.286370637",
           "davidson_ibarra_eps_max_12dps": "2.2556116565e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.00656748948186",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.134207213811"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.00656752647406",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.134207252525"
         },
         "custodial_1101_adjoint_triplet": {
           "description": "Adjoint spin-1 triplet Delta_R in (1,1,3)_{+2}",
@@ -395,8 +395,8 @@
           "in_hyperK_discovery_window": true,
           "davidson_ibarra_headroom_MR_over_1e9": "12.9283846367",
           "davidson_ibarra_eps_max_12dps": "6.30021638872e-7",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476353651",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.68811607798"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476390643",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.688116116694"
         },
         "custodial_1111_redundant_doublet_triplet": {
           "description": "Non-minimal chi_R + Delta_R (N_chi + N_Delta = 2)",
@@ -420,8 +420,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "12.9283846367",
           "davidson_ibarra_eps_max_12dps": "6.30021638872e-7",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476353651",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.68811607798"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.560476390643",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.688116116694"
         },
         "typeB_2101_two_higgs_triplet": {
           "description": "Two-Higgs doublet + triplet Delta_R (N_H = 2)",
@@ -445,8 +445,8 @@
           "in_hyperK_discovery_window": false,
           "davidson_ibarra_headroom_MR_over_1e9": "33.0464405624",
           "davidson_ibarra_eps_max_12dps": "1.61040789141e-6",
-          "abs_dex_vs_Lambda_inst_3L_cks": "0.152895929703",
-          "abs_dex_vs_Lambda_inst_3L_up": "0.280535654032"
+          "abs_dex_vs_Lambda_inst_3L_cks": "0.152895966695",
+          "abs_dex_vs_Lambda_inst_3L_up": "0.280535692746"
         }
       }
     },

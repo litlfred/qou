@@ -209,8 +209,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:52.768975+00:00",
+ "computedAt": "2026-12-27T12:42:35.922509+00:00",
  "scriptFile": "lattice_strand_sum_probe.py",
  "scriptHash": "c90febd4422b",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
 }

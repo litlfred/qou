@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T10:54:22.241022+00:00",
-  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
+  "computedAt": "2026-12-27T12:46:07.399325+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "stage_t2_simplicial_k4_threshold_A2_A3_exact",
@@ -58,7 +58,7 @@
   "computation": "simplicial-regime-topological-splice",
   "scriptFile": "simplicial_regime_topological_splice_probe.py",
   "scriptHash": "8ff65d49af1f",
-  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -67,7 +67,9 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
@@ -153,7 +155,7 @@
       "global_2542_mean_drop_on_13281_pct_pts": "0.2111861903177554022871541",
       "global_2542_mean_drop_on_13290_K2_pct_pts": "0.3417757053911357890636132",
       "global_2542_mean_drop_on_13290_K1_uncap_pct_pts": "0.2827800202039082865189512",
-      "elapsed_ms": "35657.9278350000"
+      "elapsed_ms": "44316.7928430000"
     },
     "scored_2542_nuclide_arms": {
       "unspliced_13281_color_tube_baseline": {

@@ -756,8 +756,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T10:54:56.099397+00:00",
+ "computedAt": "2026-12-27T12:42:46.274360+00:00",
  "scriptFile": "site_sum_all_mirror_probe.py",
  "scriptHash": "1465628da0a1",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
 }

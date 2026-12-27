@@ -15814,8 +15814,8 @@
   }
  },
  "engine": "python",
- "computedAt": "2026-12-22T22:09:56.042050+00:00",
+ "computedAt": "2026-12-27T12:27:06.735112+00:00",
  "scriptFile": "su4_casimir_cusp_replacement_probe.py",
  "scriptHash": "127b9ce4e88c",
- "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+ "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
 }

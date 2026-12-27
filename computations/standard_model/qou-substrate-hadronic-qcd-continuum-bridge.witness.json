@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:01:48.443687+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-27T12:39:42.903090+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 21,
   "computation": "qou-substrate-hadronic-qcd-continuum-bridge",
   "scriptFile": "qou_substrate_hadronic_qcd_continuum_bridge_probe.py",
   "scriptHash": "2bfb451bf82f",
-  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -109,7 +109,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
-      "elapsed_ms": 168
+      "elapsed_ms": 162
     },
     "symbolic_verification": {
       "p1_quark_trace_cancels_pion": 0,
@@ -141,8 +141,8 @@
     "pillar2_dirac_longitudinal_and_color_duality_85dps": {
       "N_c": 3,
       "C_F_nc3": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
-      "alpha_s_Q2_10GeV2_nf3": "0.2388884111322872294326803740273251861458615886143210053234992579695398413389733752127",
-      "R_L_n2_Q2_10GeV2_QOU": "0.05069369530542996028304380281059880426145155200929593877706028526090335296312265751097",
+      "alpha_s_Q2_10GeV2_nf3": "0.2388884111309496008124471292776738766139139100041361594517699357186211359141612525118",
+      "R_L_n2_Q2_10GeV2_QOU": "0.05069369530514610667380205274923052936764034037765536948262351628969892300538978857585",
       "R_ee_tree_nf5": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
       "D_DY_tree_nf5": "0.4074074074074074074074074074074074074074074074074074074074074074074074074074074074074",
       "color_duality_ratio_Nc_sq": "9"

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T05:21:04.570324+00:00",
-  "commitSha": "2cebc2a16461406525806b7e36098c0bd121775c",
+  "computedAt": "2026-12-27T12:27:41.856560+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_identities_zero",
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 90,
+  "durationMs": 10,
   "computation": "gr-lensing-einstein-ring-shapiro-and-mercury-bridge",
   "scriptFile": "gr_lensing_einstein_ring_shapiro_and_mercury_probe.py",
   "scriptHash": "c95fd5189cc4",
@@ -58,7 +58,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

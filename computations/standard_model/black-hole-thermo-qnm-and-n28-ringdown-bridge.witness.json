@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T15:42:09.808869+00:00",
-  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "computedAt": "2026-12-27T12:37:46.965512+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_five_defects_zero",
@@ -178,7 +178,7 @@
   "computation": "black-hole-thermo-qnm-and-n28-ringdown-bridge",
   "scriptFile": "black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py",
   "scriptHash": "893bbeb644e1",
-  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -189,7 +189,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

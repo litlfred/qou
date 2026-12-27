@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-25T18:01:07.270646+00:00",
-  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+  "computedAt": "2026-12-27T12:36:01.723170+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_exact_6_stage_t2_twoloop_portal_and_majorana_checks",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 12,
   "computation": "f2-f4-f6-twoloop-unification-and-portal",
   "scriptFile": "f2_f4_f6_twoloop_unification_and_portal_probe.py",
   "scriptHash": "86118adf7df8",
-  "scriptCommitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
+  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
   "precisionMetadata": {
     "compute_dps": 125,
     "output_dps": 85,
@@ -198,49 +198,49 @@
     "f4_f6_custodial_portal_stability_windows_85dps": {
       "MR_1110_1L": {
         "log10_MR_GeV": "10.66545312863095939936664",
-        "lam_IR_at_MR": "-0.0004599990228022634053494616",
-        "Delta_lam_min_stabilize_to_MPl": "0.01202282392659981269389391",
-        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3586883848783067054443895",
-        "corridor_width_ratio_max_over_min": "29.8339547404",
+        "lam_IR_at_MR": "-0.0004599988658271037366545501",
+        "Delta_lam_min_stabilize_to_MPl": "0.01202282373596972320228815",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3586883845880778816393496",
+        "corridor_width_ratio_max_over_min": "29.8339551893",
         "lam_Hchi_min_by_lam_chi": {
-          "lam_chi_0p10": "0.06934788800417735",
-          "lam_chi_0p25": "0.1096486385077344",
-          "lam_chi_0p50": "0.1550665916733828",
-          "lam_chi_1p00": "0.2192972770154688"
+          "lam_chi_0p10": "0.06934788745439827",
+          "lam_chi_0p25": "0.1096486376384573",
+          "lam_chi_0p50": "0.1550665904440394",
+          "lam_chi_1p00": "0.2192972752769147"
         },
-        "lam_Hchi_max_at_lam_chi_0p25": "0.5989059900170533",
+        "lam_Hchi_max_at_lam_chi_0p25": "0.5989059897747541",
         "attractive_portal_ray_Q_negative_when_lamIR_lt_0": true,
         "repulsive_portal_forced_by_copositivity": true
       },
       "MR_F2_rung14": {
         "log10_MR_GeV": "10.45485011312155594059460",
-        "lam_IR_at_MR": "0.0003872783283845148937376920",
-        "Delta_lam_min_stabilize_to_MPl": "0.01201344456458173226565123",
-        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3497535059653326945363604",
-        "corridor_width_ratio_max_over_min": "29.1135072947",
+        "lam_IR_at_MR": "0.0003872784838731674903499901",
+        "Delta_lam_min_stabilize_to_MPl": "0.01201344437395164277404547",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3497535058564088444286858",
+        "corridor_width_ratio_max_over_min": "29.1135077476",
         "lam_Hchi_min_by_lam_chi": {
-          "lam_chi_0p10": "0.06932083255293962",
-          "lam_chi_0p25": "0.1096058600832170",
-          "lam_chi_0p50": "0.1550060938452533",
-          "lam_chi_1p00": "0.2192117201664339"
+          "lam_chi_0p10": "0.06932083200294596",
+          "lam_chi_0p25": "0.1096058592136006",
+          "lam_chi_0p50": "0.1550060926154301",
+          "lam_chi_1p00": "0.2192117184272013"
         },
-        "lam_Hchi_max_at_lam_chi_0p25": "0.5913996161355980",
+        "lam_Hchi_max_at_lam_chi_0p25": "0.5913996160435081",
         "attractive_portal_ray_Q_negative_when_lamIR_lt_0": false,
         "repulsive_portal_forced_by_copositivity": false
       },
       "MR_1110_2L": {
         "log10_MR_GeV": "11.01421795225689928555835",
-        "lam_IR_at_MR": "-0.001762571829611809305601755",
-        "Delta_lam_min_stabilize_to_MPl": "0.01203129645109584089368582",
-        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3743025767778419255432260",
-        "corridor_width_ratio_max_over_min": "31.1107434098",
+        "lam_IR_at_MR": "-0.001762571670355058033008439",
+        "Delta_lam_min_stabilize_to_MPl": "0.01203129625973815564066172",
+        "Delta_lam_max_no_Landau_pole_4pi_3": "0.3743025766744615842186503",
+        "corridor_width_ratio_max_over_min": "31.1107438961",
         "lam_Hchi_min_by_lam_chi": {
-          "lam_chi_0p10": "0.06937231854593254",
-          "lam_chi_0p25": "0.1096872665859435",
-          "lam_chi_0p50": "0.1551212200254745",
-          "lam_chi_1p00": "0.2193745331718870"
+          "lam_chi_0p10": "0.06937231799424942",
+          "lam_chi_0p25": "0.1096872657136559",
+          "lam_chi_0p50": "0.1551212187918736",
+          "lam_chi_1p00": "0.2193745314273118"
         },
-        "lam_Hchi_max_at_lam_chi_0p25": "0.6118027270107922",
+        "lam_Hchi_max_at_lam_chi_0p25": "0.6118027269263039",
         "attractive_portal_ray_Q_negative_when_lamIR_lt_0": true,
         "repulsive_portal_forced_by_copositivity": true
       }

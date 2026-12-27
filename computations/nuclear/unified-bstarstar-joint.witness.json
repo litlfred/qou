@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T10:54:34.721134+00:00",
-  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
+  "computedAt": "2026-12-27T12:46:00.368633+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "single_source_bulk_no_double_count_at_a56_exact",
@@ -58,7 +58,7 @@
   "computation": "unified-bstarstar-joint",
   "scriptFile": "unified_bstarstar_joint_probe.py",
   "scriptHash": "8ac8f196616d",
-  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -67,7 +67,9 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
@@ -106,8 +108,8 @@
         276,
         312
       ],
-      "precompute_15_complexes_ms": "5321.30491000",
-      "joint_o1_eval_ms": "22.7543430000"
+      "precompute_15_complexes_ms": "7688.39689000",
+      "joint_o1_eval_ms": "22.7152360000"
     },
     "stage_t2_identity_residuals": {
       "B_bulk_K2_56_MeV": "589.279709855149863617527182284314082563456592357963300714507",

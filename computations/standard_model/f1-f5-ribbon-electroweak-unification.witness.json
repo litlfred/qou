@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:58:10.439893+00:00",
-  "commitSha": "3f101c4e290bdb90309456bd3a31bf25966be4c6",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T12:38:12.377712+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "sympy_all_pivotal_and_bidoublet_identities_zero_defects",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 164,
+  "durationMs": 12,
   "computation": "f1-f5-ribbon-electroweak-unification",
   "scriptFile": "f1_f5_ribbon_electroweak_unification_probe.py",
   "scriptHash": "c377a27d3153",
@@ -90,7 +90,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -113,7 +113,7 @@
       "f5_already_retired_on_c_selection": true,
       "measurement_based_assertions": 0,
       "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F1F5RibbonElectroweakUnificationBridge.lean",
-      "elapsed_sec_str": "96.821"
+      "elapsed_sec_str": "12.722"
     },
     "sympy_exact_pivotal_unification_audit": {
       "gl5_total_distinct_nu_e_slots": 20,

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T09:29:56.537413+00:00",
-  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "computedAt": "2026-12-27T12:27:53.878134+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "all_8_symbolic_stage_t2_kaon_ksrf_sakurai_identities_zero_defect",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 96,
+  "durationMs": 11,
   "computation": "kaon-decays-vector-meson-ksrf",
   "scriptFile": "kaon_decays_vector_meson_ksrf_probe.py",
   "scriptHash": "e364917ab31f",
-  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "scriptCommitSha": "d998c99d5e24846984a491ff382fc7d62b5ea658",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -108,7 +108,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
