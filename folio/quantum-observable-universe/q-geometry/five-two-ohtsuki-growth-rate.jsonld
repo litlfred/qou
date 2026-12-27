@@ -14,7 +14,8 @@
   "kind": "theorem",
   "title": "Growth rate of a sequence with an Ohtsuki-type asymptotic expansion, given a three-tetrahedron triangulation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant"
+    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant",
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement"
   ],
   "cites": [
     "references/ohtsuki2016",

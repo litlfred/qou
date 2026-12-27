@@ -19,7 +19,6 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness",
   "cites": [
     "references/thurston1978",
-    "references/suslin1991",
     "references/kashaev1997",
     "references/murakami-murakami2001"
   ],

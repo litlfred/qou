@@ -126,6 +126,8 @@ export default chapter({
         "hyperbolic-volume-topological-invariant-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
+        "borromean-complement",
+        "borromean-complement-proof",
       ],
     }),
     section({

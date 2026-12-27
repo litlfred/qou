@@ -2672,6 +2672,7 @@ import QOU.Core.BorromeanComplement.Chart
 import QOU.Core.BorromeanComplement.Cube
 import QOU.Core.BorromeanComplement.Gluing
 import QOU.Core.BorromeanComplement.Octant
+import QOU.Core.BorromeanComplement.PlacedGluing
 import QOU.Core.BorromeanComplement.Shapes
 import QOU.Core.BorromeanComplement.Solve
 import QOU.Core.BorromeanFidelityAlgebra
@@ -5798,6 +5799,8 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
+import QOU.StandardModel.PhotonThreading
+import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave
@@ -6008,13 +6011,16 @@ import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem1
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem3
 import QOU.Transcendental.BirthdayAxiomAudit
+import QOU.Transcendental.BorromeanComplement.BorromeanQuotient
 import QOU.Transcendental.BorromeanComplement.BraidCarrier
 import QOU.Transcendental.BorromeanComplement.ClosedBraid
 import QOU.Transcendental.BorromeanComplement.CollapseInverse
 import QOU.Transcendental.BorromeanComplement.HyperbolicStructure
 import QOU.Transcendental.BorromeanComplement.OctahedraComplement
+import QOU.Transcendental.BorromeanComplement.OctahedraConditions
 import QOU.Transcendental.BorromeanComplement.OctantContinuous
 import QOU.Transcendental.BorromeanComplement.OctantSurjective
+import QOU.Transcendental.BorromeanComplement.PlacedOctahedra
 import QOU.Transcendental.BorromeanComplement.RhombiCarrier
 import QOU.Transcendental.BorromeanComplement.SideArc
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
@@ -7436,6 +7442,7 @@ import QOU.Transcendental.EightEighteenHabiroSign
 import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
+import QOU.Transcendental.FiveTwoComplement
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -8198,6 +8205,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
 import QOU.Core.FigureEightComplement
+import QOU.Core.FiveTwoDiagram
+import QOU.Core.FiveTwoStack
 import QOU.Core.GluingDirections
 import QOU.Core.GluingEdgeFun
 import QOU.Core.GluingEdgePotential
@@ -8239,6 +8248,7 @@ import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
 import QOU.Core.QuantumPlaneYangMills
+import QOU.Core.RowStart
 import QOU.Core.TwistedYangMills
 import QOU.Gravity.FrobeniusFormVariation
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
@@ -8265,6 +8275,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ChernSimonsFormula
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.ExistsClosed
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.ExpEval
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.CuspPeriod.FilledCusp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns.ExistsSigns
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns.SignEq
@@ -8309,7 +8320,16 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.ExistsOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.SumValue
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeRogers
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinTwoApply
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ExistsExtendedClass
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ExistsIntegralSolution
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.IntegralSolution
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ReComplexVolume
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumEdgeLogForm
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumFlagsForm
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronClass
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronValue
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
@@ -8510,7 +8530,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
-import QOU.BraidsAndKnots.StrandDeletion
+import QOU.Core.AngledGluingAlternating
+import QOU.Core.AngledGluingDual
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.ColumnForm
@@ -12205,6 +12226,7 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.LobEqHorn
+import QOU.Transcendental.MathlibExt.Polylog.Sign
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
@@ -13959,6 +13981,7 @@ import QOU.Transcendental.QCalculus.DilogPartBFaddeevScaling
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.AltSumLogs
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.AltSumLogsBase
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.DefectLiftOfLogs
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.ExistsCover
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.ExistsLogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.IsLiftOfExp
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.JoinedGood
@@ -13974,6 +13997,8 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogQuad
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogReflect
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogShift
+import QOU.Transcendental.QCalculus.ExtendedBloch.DefectOfMem
+import QOU.Transcendental.QCalculus.ExtendedBloch.ExtendedDehn
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral.NormFibreQParam
@@ -14775,6 +14800,7 @@ import QOU.Transcendental.SimplexGluing.EndSurface
 import QOU.Transcendental.SimplexGluing.EndTiling
 import QOU.Transcendental.SimplexGluing.FanClosed
 import QOU.Transcendental.SimplexGluing.FanZip
+import QOU.Transcendental.SimplexGluing.FiveTwoThree
 import QOU.Transcendental.SimplexGluing.Flip
 import QOU.Transcendental.SimplexGluing.FlipLayer
 import QOU.Transcendental.SimplexGluing.FlipSpace
@@ -14819,12 +14845,16 @@ import QOU.Transcendental.SimplexGluing.Relabel
 import QOU.Transcendental.SimplexGluing.Rescale
 import QOU.Transcendental.SimplexGluing.Restrict
 import QOU.Transcendental.SimplexGluing.RowDrawing
+import QOU.Transcendental.SimplexGluing.RowDrawingStart
 import QOU.Transcendental.SimplexGluing.RowThick
+import QOU.Transcendental.SimplexGluing.RowThickStart
 import QOU.Transcendental.SimplexGluing.Segments
 import QOU.Transcendental.SimplexGluing.SigmaPieces
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Stack
+import QOU.Transcendental.SimplexGluing.StackBridge
 import QOU.Transcendental.SimplexGluing.Start
+import QOU.Transcendental.SimplexGluing.StartMap
 import QOU.Transcendental.SimplexGluing.StraightDrawing
 import QOU.Transcendental.SimplexGluing.StraightFold
 import QOU.Transcendental.SimplexGluing.StrandClosed
