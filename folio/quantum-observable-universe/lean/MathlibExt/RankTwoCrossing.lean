@@ -324,7 +324,7 @@ theorem exists_isotropic (d : F2 S) {X t z : S}
   · simp [pull, Fin.sum_univ_two]
     linear_combination Q ^ 2 * ht - (-P - Q * t) ^ 2 * hQ - Q * (-P - Q * t) * hP
   · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
-    exact isUnit_of_mul_eq_one _ u (by linear_combination hdet)
+    exact IsUnit.of_mul_eq_one (a := _) u (by linear_combination hdet)
 
 section Extension
 
@@ -441,7 +441,7 @@ theorem exists_eq_kauffman_of_root {B A : Ker S} {d c : F2 S} {L M X t : S} (s :
   have c01 : D * c 0 1 = -d 0 1 := by linear_combination d 1 1 * k01 - d 0 1 * k11
   have c10 : D * c 1 0 = -d 1 0 := by linear_combination d 0 0 * k10 - d 1 0 * k00
   have c11 : D * c 1 1 = d 0 0 := by linear_combination d 0 0 * k11 - d 1 0 * k01
-  have hD : IsUnit D := isUnit_of_mul_eq_one _ _ hc.det.1
+  have hD : IsUnit D := IsUnit.of_mul_eq_one (a := _) _ hc.det.1
   have hδD : D * cap d c = 2 * (d 0 0 * d 1 1) - d 0 1 ^ 2 - d 1 0 ^ 2 := hc.det.2
   have hdisc : IsUnit ((d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1) := by
     have h3 : IsUnit ((cap d c + 2) * (cap d c - 2)) := by convert hδ using 1; ring

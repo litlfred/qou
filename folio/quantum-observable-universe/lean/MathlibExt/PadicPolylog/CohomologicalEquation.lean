@@ -7,6 +7,8 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.GroupTheory.Perm.Finite
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Finsupp.LSum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The equation `h(y) - t h(φ y) = f(y)`

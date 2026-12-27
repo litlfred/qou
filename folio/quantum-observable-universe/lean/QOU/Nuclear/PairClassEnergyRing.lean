@@ -1,4 +1,5 @@
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # An energy that counts like and unlike pairs has no linear term, over a commutative ring

@@ -2,6 +2,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The invariant 3-form of `SL₂` on a product of two maps: algebra over a commutative ring

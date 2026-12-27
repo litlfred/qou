@@ -128,7 +128,7 @@ theorem mul_el (a : A) (i : ι) (T : Module.End R (W i)) : a * el Φ i T = el Φ
 /-- The operator `w ↦ (coordinate k of w) • v` picks out one coordinate. -/
 theorem el_smul_block (k : κ) (v : W i) (x : Block Φ i N) :
     el Φ i (rankOne (b.coord k) v) • x = tm Φ i v (cd Φ b k x) := by
-  refine DFunLike.congr_fun (f := (DistribMulAction.toAddMonoidHom (Block Φ i N)
+  refine DFunLike.congr_fun (f := (DistribSMul.toAddMonoidHom (Block Φ i N)
     (el Φ i (rankOne (b.coord k) v)))) (g := AddMonoidHom.comp
       (AddMonoidHom.mk' (fun n : N => tm Φ i v n) fun _ _ => tmul_add _ _ _) (cd Φ b k))
     (block_ext Φ fun w n => ?_) x
@@ -307,7 +307,7 @@ theorem exists_iso_block [DecidableEq ι] [Fintype ι] [∀ i, Module.Free R (W 
       map_add' := map_add g
       map_smul' := fun a x => by
         refine DFunLike.congr_fun (f := g.toAddMonoidHom.comp
-          (DistribMulAction.toAddMonoidHom (Block Φ i N) a)) (g := (DistribMulAction.toAddMonoidHom
+          (DistribSMul.toAddMonoidHom (Block Φ i N) a)) (g := (DistribSMul.toAddMonoidHom
             M a).comp g.toAddMonoidHom) (block_ext Φ fun w n => ?_) x
         change g (a • tm Φ i w n) = a • g (w ⊗ₜ n)
         rw [smul_tm]
@@ -353,7 +353,7 @@ theorem exists_iso_self [DecidableEq ι] [Fintype ι] [∀ i, Module.Free R (W i
       map_smul' := fun a x => by
         refine DFunLike.congr_fun (f :=
           (LinearEquiv.lTensor (W i) f).toLinearMap.toAddMonoidHom.comp
-          (DistribMulAction.toAddMonoidHom (Block Φ i R) a)) (g := (DistribMulAction.toAddMonoidHom
+          (DistribSMul.toAddMonoidHom (Block Φ i R) a)) (g := (DistribSMul.toAddMonoidHom
             (Block Φ i N) a).comp (LinearEquiv.lTensor (W i) f).toLinearMap.toAddMonoidHom)
               (block_ext Φ fun w r => rfl) x }
   exact ⟨i, ⟨(e.trans t.symm).trans (blockSelf Φ i)⟩⟩

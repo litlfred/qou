@@ -177,7 +177,7 @@ theorem sup_eq_top_iff (hs : ∃ x, e x = 1) : LinearMap.ker e ⊔ (R ∙ w) = �
     obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (h ▸ Submodule.mem_top : x ∈ LinearMap.ker e ⊔ (R ∙ w))
     obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.1 hz
     rw [map_add, LinearMap.mem_ker.1 hy, zero_add, map_smul, smul_eq_mul, mul_comm] at hx
-    exact isUnit_of_mul_eq_one _ _ hx
+    exact IsUnit.of_mul_eq_one (a := _) _ hx
   · rintro ⟨d, hd⟩
     refine eq_top_iff.2 fun x _ => Submodule.mem_sup.2 ⟨x - (((d⁻¹ : Rˣ) : R) * e x) • w, ?_, (((d⁻¹ : Rˣ) : R) * e x) • w,
       Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self w), sub_add_cancel _ _⟩

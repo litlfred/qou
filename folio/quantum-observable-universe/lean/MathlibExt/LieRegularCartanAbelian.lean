@@ -57,7 +57,7 @@ Killing form). -/
 theorem exists_abelian_cartan [Infinite K] [IsKilling K L] :
     ∃ H : LieSubalgebra K L, H.IsCartanSubalgebra ∧ IsLieAbelian H ∧ finrank K H = rank K L := by
   have h : finrank K L ≤ #K :=
-    (Cardinal.nat_lt_aleph0 _).le.trans <| Cardinal.infinite_iff.mp ‹Infinite K›
+    (Cardinal.natCast_lt_aleph0).le.trans <| Cardinal.infinite_iff.mp ‹Infinite K›
   obtain ⟨x, hx⟩ := exists_isRegular K L
   exact ⟨engel K x, isCartanSubalgebra_engel_of_isRegular K h hx,
     isLieAbelian_engel_of_isRegular K h hx, (isRegular_iff_finrank_engel_eq_rank K x).mp hx⟩

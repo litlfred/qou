@@ -30,21 +30,21 @@ noncomputable section
 variable {P R : Type*} [CommRing P] [CommRing R] (ψ : P →+* R) {q qi t δ : P}
 
 /-- `ψ` on the coefficients of the path algebra -/
-def paMap : PA P →+* PA R := MonoidAlgebra.mapRangeRingHom (FreeMonoid Step) ψ
+def paMap : PA P →+* PA R := MonoidAlgebra.mapRingHom (M := FreeMonoid Step) ψ
 
 theorem paMap_single (m : FreeMonoid Step) (r : P) :
-    paMap ψ (Finsupp.single m r) = Finsupp.single m (ψ r) :=
-  MonoidAlgebra.mapRangeRingHom_single _ _ _
+    paMap ψ (MonoidAlgebra.single m r) = MonoidAlgebra.single m (ψ r) :=
+  MonoidAlgebra.mapRingHom_single _ _ _
 
 theorem paMap_pth (π : List Step) : paMap ψ (pth π) = pth π := by
   rw [pth, paMap_single, map_one]; rfl
 
 theorem paMap_smul (r : P) (f : PA P) : paMap ψ (r • f) = ψ r • paMap ψ f := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [smul_add, map_add, map_add, smul_add, hf, hg]
   | single m a =>
-    rw [Finsupp.smul_single, paMap_single, paMap_single, Finsupp.smul_single, smul_eq_mul, smul_eq_mul, map_mul]
+    rw [MonoidAlgebra.smul_single, paMap_single, paMap_single, MonoidAlgebra.smul_single, smul_eq_mul, smul_eq_mul, map_mul]
 
 theorem paMap_mem {x y : Word} {f : PA P} (hf : f ∈ supp P x y) : paMap ψ f ∈ supp R x y := by
   refine supp_induction (P := fun f => paMap ψ f ∈ supp R x y) (by simp) (fun f g h h' => ?_)
@@ -54,7 +54,7 @@ theorem paMap_mem {x y : Word} {f : PA P} (hf : f ∈ supp P x y) : paMap ψ f �
   · beta_reduce; rw [paMap_pth]; exact pth_mem_supp h
 
 theorem paMap_whiskA (a b : Word) (f : PA P) : paMap ψ (whiskA a b f) = whiskA a b (paMap ψ f) := by
-  induction f using Finsupp.induction_linear with
+  induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg => rw [map_add, map_add, map_add, map_add, hf, hg]
   | single m a => rw [whiskA_single, paMap_single, paMap_single, whiskA_single]
@@ -178,8 +178,8 @@ theorem bc_induction {p : (X.bcObj ψ ⟶ Y.bcObj ψ) → Prop} (h0 : p 0) (hadd
   obtain ⟨f, hf, rfl⟩ := homMk_surjective f
   rw [supp, Finsupp.mem_supported] at hf
   have key : ∀ S : Finset (FreeMonoid Step), (∀ m ∈ S, Valid X.w m.toList Y.w) → ∀ g : PA R,
-      ∃ hg : ∑ m ∈ S, (Finsupp.single m (g m) : PA R) ∈ supp R X.w Y.w,
-        p (homMk (∑ m ∈ S, Finsupp.single m (g m)) hg) := by
+      ∃ hg : ∑ m ∈ S, (MonoidAlgebra.single m (g m) : PA R) ∈ supp R X.w Y.w,
+        p (homMk (∑ m ∈ S, MonoidAlgebra.single m (g m)) hg) := by
     intro S hS g
     induction S using Finset.cons_induction with
     | empty => exact ⟨Submodule.zero_mem _, h0⟩
@@ -187,12 +187,12 @@ theorem bc_induction {p : (X.bcObj ψ ⟶ Y.bcObj ψ) → Prop} (h0 : p 0) (hadd
       obtain ⟨h1, h2⟩ := ih fun m hm => hS m (Finset.mem_cons_of_mem hm)
       have h3 := hS m (Finset.mem_cons_self m S)
       have h4 := h (g m) (homMk (pth m.toList) (pth_mem_supp h3))
-      have e : (Finsupp.single m (g m) : PA R) = g m • paMap ψ (pth m.toList) := by
+      have e : (MonoidAlgebra.single m (g m) : PA R) = g m • paMap ψ (pth m.toList) := by
         rw [paMap_pth, single_eq_smul_pth]
       rw [Finset.sum_cons, e]
       exact ⟨_, hadd _ _ h4 h2⟩
   obtain ⟨h1, h2⟩ := key f.support (fun m hm => hf hm) f
-  have e : ∑ m ∈ f.support, (Finsupp.single m (f m) : PA R) = f := Finsupp.sum_single f
+  have e : ∑ m ∈ f.support, (MonoidAlgebra.single m (f m) : PA R) = f := MonoidAlgebra.sum_single f
   simp only [e] at h2
   exact h2
 

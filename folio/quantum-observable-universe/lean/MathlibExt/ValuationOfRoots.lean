@@ -152,7 +152,7 @@ theorem map_aeval_eq (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e :
     (lt_of_le_of_ne (natTrailingDegree_le_of_mem_supp i hi) hne.symm)
   rw [add_assoc, add_nsmul]
   calc r.natTrailingDegree • v e = r.natTrailingDegree • v e + 0 := (add_zero _).symm
-    _ < _ := LinearOrderedAddCommGroupWithTop.strictMono_add_right_of_ne_top _ hjt
+    _ < _ := add_right_strictMono_of_ne_top hjt
         (nsmul_pos hpos (Nat.succ_ne_zero k))
 
 /-- If `c * s(e) = r(e)` with `s(e) ≠ 0`, so that `c` is the quotient `r(e) / s(e)`, and `c` is not

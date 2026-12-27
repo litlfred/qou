@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # A connection on a product of two algebras is fixed by its restrictions to the factors
