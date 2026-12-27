@@ -5917,6 +5917,24 @@
       "dcterms:identifier": "https://doi.org/10.1016/0029-5582(58)90136-6"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bloch-nordsieck1937",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Note on the Radiation Field of the Electron",
+      "dcterms:creator": [
+        "Bloch, F.",
+        "Nordsieck, A."
+      ],
+      "dcterms:issued": "1937",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "52",
+      "bibo:issue": "2",
+      "bibo:pages": "54-59",
+      "bibo:doi": "10.1103/PhysRev.52.54"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bloch-vanhove2015",
       "@type": [
         "fabio:Work",
@@ -7003,6 +7021,22 @@
       "bibo:volume": "137",
       "bibo:pages": "519-531",
       "bibo:doi": "10.1007/BF02100275"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bozejko-speicher1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces",
+      "dcterms:creator": [
+        "Bożejko, Marek",
+        "Speicher, Roland"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "300",
+      "bibo:pages": "97-120"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/braaten2003",
@@ -19882,6 +19916,23 @@
       "bibo:pages": "138-144",
       "bibo:doi": "10.1016/0370-2693(91)91289-8",
       "dcterms:identifier": "https://doi.org/10.1016/0370-2693(91)91289-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/glauber1951",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Some Notes on Multiple-Boson Processes",
+      "dcterms:creator": [
+        "Glauber, Roy J."
+      ],
+      "dcterms:issued": "1951",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "84",
+      "bibo:issue": "3",
+      "bibo:pages": "395-400",
+      "bibo:doi": "10.1103/PhysRev.84.395"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/glimm1981",
@@ -36938,6 +36989,23 @@
       "bibo:pages": "3741-3756",
       "bibo:doi": "10.1007/s10773-012-1258-8",
       "dcterms:identifier": "https://arxiv.org/abs/1205.4619"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pusz-woronowicz1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Twisted second quantization",
+      "dcterms:creator": [
+        "Pusz, W.",
+        "Woronowicz, S. L."
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:isPartOf": "Reports on Mathematical Physics",
+      "bibo:volume": "27",
+      "bibo:issue": "2",
+      "bibo:pages": "231-257"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pusz-woronowicz1978",

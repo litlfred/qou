@@ -22,11 +22,12 @@
   ],
   "label": "def:curvature-rank",
   "kind": "definition",
-  "title": "Curvature-rank $r(T_w)$",
+  "title": "Curvature-rank $r(x)$: the cup-cap depth of the curvature",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle"
   ],
   "cites": [
+    "references/wenzl1990",
     "references/bokutchen2014"
   ],
   "tags": [
@@ -39,7 +40,7 @@
   "defines": [
     "curvature-rank"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.curvatureRank",
+  "leanRef": "qou:QOU.HeckeTL.CupCapDepth.curvatureRank",
   "text": "curvature-rank.md",
   "leanSource": "curvature-rank.lean",
   "provenance": "authored"
@@ -76,7 +77,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-curvature-rank</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:curvature-rank">en/quantum-observable-universe/#def:curvature-rank</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition</span> <strong>Curvature-rank <code class="language-math math-inline">r(T_w)</code>.</strong> <em>The <strong><dfn class="defterm" id="term-curvature-rank">curvature-rank</dfn></strong> <code class="language-math math-inline">r(T_w)</code> is the smallest non-negative integer <code class="language-math math-inline">r</code> mapping the <code class="language-math math-inline">r</code>-fold iterated curvature <code class="language-math math-inline">F^{\,r}(T_w)</code> into the <code class="language-math math-inline">J^{\,r}(q) \setminus J^{\,r+1}(q)</code> filtration stratum.</em></p>
+<p><span class="fa-block-kind">Definition</span> <strong>Curvature-rank <code class="language-math math-inline">r(x)</code>: the cup-cap depth of the curvature.</strong> <em>Let <code class="language-math math-inline">\pi \colon \mathrm{BMW}_n(R) \to H_n(R, q)</code> be the quotient by the ideal of the cup-caps, and let <code class="language-math math-inline">s \colon H_n(R, q) \to \mathrm{BMW}_n(R)</code> be the linear section that sends each standard basis element <code class="language-math math-inline">T_w</code> to the product of the <code class="language-math math-inline">t_i</code> along a reduced word for <code class="language-math math-inline">w</code>, so that <code class="language-math math-inline">\pi \circ s = \mathrm{id}</code>. The <strong>curvature</strong> of <code class="language-math math-inline">x \in \mathrm{BMW}_n(R)</code> is <code class="language-math math-inline">C(x) = x - s(\pi x)</code>; it lies in the ideal of the cup-caps. Write the Kauffman trace of <code class="language-math math-inline">\mathrm{BMW}_n(R)</code> in block form, <code class="language-math math-inline">\mathrm{tr}_K = \sum_\mu y_\mu \chi^\mu</code>, where the block <code class="language-math math-inline">\mu = (k, \lambda)</code>, <code class="language-math math-inline">\lambda \vdash n - 2k</code>, has <code class="language-math math-inline">k</code> cup-caps. The <strong><dfn class="defterm" id="term-curvature-rank">curvature-rank</dfn></strong> of <code class="language-math math-inline">x</code> is the least number of cup-caps of a block on which the trace of its curvature has a nonzero term,</em></p>
+<pre><code class="language-math math-display">  r(x) \;:=\; \min\{\, k : \mu = (k, \lambda),\; y_\mu\, \chi^\mu\bigl(C(x)\bigr) \neq 0 \,\},</code></pre>
+<p><em>and <code class="language-math math-inline">r(x) := \infty</code> when there is no such block. For a braid word <code class="language-math math-inline">\beta</code>, <code class="language-math math-inline">r(\beta)</code> is the curvature rank of its image in <code class="language-math math-inline">\mathrm{BMW}_n(R)</code>.</em></p>
+<p>When the characters of the blocks without cup-caps factor through <code class="language-math math-inline">\pi</code>, every curvature rank is at least <code class="language-math math-inline">1</code>, since the curvature is zero in <code class="language-math math-inline">H_n(R, q)</code>. A word already in normal form is in the image of <code class="language-math math-inline">s</code>, so it has no curvature and its rank is <code class="language-math math-inline">\infty</code>.</p>
 </div>
 
 </section>
@@ -85,12 +89,12 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:curvature-rank</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Curvature-rank $r(T_w)$</dd>
+<dt>title</dt><dd>Curvature-rank $r(x)$: the cup-cap depth of the curvature</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle</dd>
-<dt>cites</dt><dd>references/bokutchen2014</dd>
+<dt>cites</dt><dd><ul><li>references/wenzl1990</li><li>references/bokutchen2014</li></ul></dd>
 <dt>tags</dt><dd><ul><li>curvature-rank</li><li>gb-filtration</li><li>normal-form</li><li>hecke</li><li>reduction</li></ul></dd>
 <dt>defines</dt><dd>curvature-rank</dd>
-<dt>leanRef</dt><dd>qou:QOU.WedderburnMass.curvatureRank</dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTL.CupCapDepth.curvatureRank</dd>
 <dt>text</dt><dd>curvature-rank.md</dd>
 <dt>leanSource</dt><dd>curvature-rank.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

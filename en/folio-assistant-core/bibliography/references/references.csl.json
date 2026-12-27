@@ -9539,6 +9539,33 @@
     "URL": "https://doi.org/10.1016/0029-5582(58)90136-6"
   },
   {
+    "id": "bloch-nordsieck1937",
+    "type": "article-journal",
+    "title": "Note on the Radiation Field of the Electron",
+    "author": [
+      {
+        "family": "Bloch",
+        "given": "F."
+      },
+      {
+        "family": "Nordsieck",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1937
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "52",
+    "issue": "2",
+    "page": "54-59",
+    "DOI": "10.1103/PhysRev.52.54"
+  },
+  {
     "id": "bloch-vanhove2015",
     "type": "article-journal",
     "title": "The elliptic dilogarithm for the sunset graph",
@@ -11335,6 +11362,31 @@
     "page": "519-531",
     "DOI": "10.1007/BF02100275",
     "note": "The q-deformed commutation relations admit a positive (Fock-space) representation iff -1 ≤ q ≤ 1; basis for the q-Gaussian obstruction at the substrate q_0 > 1 (prop:q-gaussian-obstruction-at-q0)."
+  },
+  {
+    "id": "bozejko-speicher1994",
+    "type": "article-journal",
+    "title": "Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces",
+    "author": [
+      {
+        "family": "Bożejko",
+        "given": "Marek"
+      },
+      {
+        "family": "Speicher",
+        "given": "Roland"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Mathematische Annalen",
+    "volume": "300",
+    "page": "97-120"
   },
   {
     "id": "braaten2003",
@@ -32503,6 +32555,29 @@
     "DOI": "10.1016/0370-2693(91)91289-8",
     "URL": "https://doi.org/10.1016/0370-2693(91)91289-8",
     "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+  },
+  {
+    "id": "glauber1951",
+    "type": "article-journal",
+    "title": "Some Notes on Multiple-Boson Processes",
+    "author": [
+      {
+        "family": "Glauber",
+        "given": "Roy J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1951
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "84",
+    "issue": "3",
+    "page": "395-400",
+    "DOI": "10.1103/PhysRev.84.395"
   },
   {
     "id": "glimm1981",
@@ -61432,6 +61507,32 @@
     "URL": "https://arxiv.org/abs/1205.4619",
     "number": "arXiv:1205.4619",
     "note": "PDF library/arxiv-1205.4619v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, pages and year from the INSPIRE record."
+  },
+  {
+    "id": "pusz-woronowicz1989",
+    "type": "article-journal",
+    "title": "Twisted second quantization",
+    "author": [
+      {
+        "family": "Pusz",
+        "given": "W."
+      },
+      {
+        "family": "Woronowicz",
+        "given": "S. L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "container-title": "Reports on Mathematical Physics",
+    "volume": "27",
+    "issue": "2",
+    "page": "231-257"
   },
   {
     "id": "pusz-woronowicz1978",

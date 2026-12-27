@@ -201,6 +201,98 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;,
+        &quot;ts&quot;: &quot;f2d49beb7e05&quot;,
+        &quot;lean&quot;: &quot;168b248e5b46&quot;,
+        &quot;lean_statement&quot;: &quot;6a6b6db2f0a8&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:surreals-agreement-review-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:55:45.714Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;appendix-surreals/diophantine-birthday-trajectory.md:44 &#39;a run of $k$ identical signs **freezes one endpoint**&#39; and :55 &#39;\\Bigl(\\text{runs of length } \\ge n t \\text{ for infinitely many } n\\Bigr)&#39; vs lean/QOU/Observations/DiophantineBirthdayTrajectory.lean:330-333 &#39;(∀ (α : ℝ) (t : ℕ), Irrational α → (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n) ∧ (expandState α n).gap ≤ 1 ∧ ∀ j, j &lt; n * t → ((expandState α (n + j)).value : ℝ) &lt; α) → LiouvilleWith (t : ℝ) α)&#39;&quot;,
+      &quot;notes&quot;: &quot;Lean diophantine_birthday_trajectory (QOU/Observations/DiophantineBirthdayTrajectory.lean:320, sorry-free, std axioms) matches the birthday-predicate collapse, rational-shift invariance, LiouvilleWith 2 separation, Liouville direction with liouvilleNumber 2, and the Roth-conditional separation (Roth taken as the explicit hypothesis RothExponent, as the narrative says). But the run implication is proved only for runs of + signs (value &lt; alpha at every step) with t : ℕ, while the statement asserts it for runs of k identical signs of either kind. Fix: add the symmetric − case (value &gt; alpha, frozen lower endpoint) to liouvilleWith_of_frequent_runs and the bundle (or an Or of both), or narrow the .md to + runs and natural t.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;,
+        &quot;ts&quot;: &quot;f2d49beb7e05&quot;,
+        &quot;lean&quot;: &quot;92f4777c3f52&quot;,
+        &quot;lean_statement&quot;: &quot;3e0ae9506021&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:surreals-agreement-rereview-2026-12-08&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-08T01:25:17.508Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;7c258d1083ad4a0851d1af5803aaf1b724fe3259&quot;,
+      &quot;notes&quot;: &quot;diophantine_birthday_trajectory now takes runs of either sign (Or of value&lt;alpha / alpha&lt;=value, via liouvilleWith_of_frequent_sign_runs and the new minus-run chain freezing lo), matching the statement&#39;s &#39;run of k identical signs freezes one endpoint&#39;; other clauses unchanged and faithful (Roth as explicit RothExponent hypothesis). Minor: t ranges over N in Lean, which the .md leaves implicit. Sorry-free, standard axioms.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9c41bbb235f6&quot;,
+        &quot;ts&quot;: &quot;f2d49beb7e05&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
+      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview-2026-12-08 at 2026-12-08T01:25:17.508Z (md hash 9c8f5b2e0f11) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
+      &quot;carried_from&quot;: {
+        &quot;reviewer&quot;: &quot;agent:surreals-agreement-rereview-2026-12-08&quot;,
+        &quot;reviewed_at&quot;: &quot;2026-12-08T01:25:17.508Z&quot;,
+        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a92e2044adec&quot;,
+        &quot;ts&quot;: &quot;f2d49beb7e05&quot;,
+        &quot;lean&quot;: &quot;7755ccff5524&quot;,
+        &quot;lean_statement&quot;: &quot;3e0ae9506021&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-session_0151ZZJyjnZMK9NuavehPVTU&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T04:06:45.588Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f3320bb83d0db1962eaf504304f8f3537e2347b7&quot;,
+      &quot;evidence&quot;: &quot;Re-review after PR 15767 exposition edit: &#39;Trajectory is load-bearing&#39;-&gt;&#39;The word trajectory matters&#39; in commentary; statement unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;035514980b46&quot;,
+        &quot;ts&quot;: &quot;8e9a99478533&quot;,
+        &quot;lean&quot;: &quot;a61a2ea55462&quot;,
+        &quot;lean_statement&quot;: &quot;3e0ae9506021&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;344fb371afde14be67687010cfe5229e98b2b4bc&quot;,
+      &quot;evidence&quot;: &quot;The seven conjuncts of QOU.AppendixSurreals.diophantine_birthday_trajectory are unchanged and still match the statement and proof. New text: the birthday of a/2^k is birthday_odd_div_two_pow (k &gt;= 1 there written k+1; stated for positive values, negatives by birthday_neg), the bound for nearest dyadics is birthday_nearest_dyadic_le; the narrative follows the same induction on the grid (birthday_dyadic_le, dy_isCut).&quot;,
+      &quot;notes&quot;: &quot;Compared by the authoring agent after the edit of 2026-12-26. The birthday bound is in MathlibExt.SurrealNumbers.DyadicBirthday, outside the bundled theorem.&quot;
+    }
+  ],
   &quot;trap-negation-contrast&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -559,64 +651,6 @@
       &quot;severity&quot;: &quot;minor&quot;,
       &quot;evidence&quot;: &quot;full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates; re-recorded after the inline fixes&quot;,
       &quot;notes&quot;: &quot;no manufactured construction of this class found; no fix needed&quot;
-    }
-  ],
-  &quot;proof-narrative-lean-equiv&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;,
-        &quot;ts&quot;: &quot;f2d49beb7e05&quot;,
-        &quot;lean&quot;: &quot;168b248e5b46&quot;,
-        &quot;lean_statement&quot;: &quot;6a6b6db2f0a8&quot;
-      },
-      &quot;result&quot;: &quot;fail&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:surreals-agreement-review-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T23:55:45.714Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;dff81ab26e4444b824776e740a1e8c3330b879a5&quot;,
-      &quot;severity&quot;: &quot;minor&quot;,
-      &quot;evidence&quot;: &quot;appendix-surreals/diophantine-birthday-trajectory.md:44 &#39;a run of $k$ identical signs **freezes one endpoint**&#39; and :55 &#39;\\Bigl(\\text{runs of length } \\ge n t \\text{ for infinitely many } n\\Bigr)&#39; vs lean/QOU/Observations/DiophantineBirthdayTrajectory.lean:330-333 &#39;(∀ (α : ℝ) (t : ℕ), Irrational α → (∀ N : ℕ, ∃ n, N ≤ n ∧ Bracketed (expandState α n) ∧ (expandState α n).gap ≤ 1 ∧ ∀ j, j &lt; n * t → ((expandState α (n + j)).value : ℝ) &lt; α) → LiouvilleWith (t : ℝ) α)&#39;&quot;,
-      &quot;notes&quot;: &quot;Lean diophantine_birthday_trajectory (QOU/Observations/DiophantineBirthdayTrajectory.lean:320, sorry-free, std axioms) matches the birthday-predicate collapse, rational-shift invariance, LiouvilleWith 2 separation, Liouville direction with liouvilleNumber 2, and the Roth-conditional separation (Roth taken as the explicit hypothesis RothExponent, as the narrative says). But the run implication is proved only for runs of + signs (value &lt; alpha at every step) with t : ℕ, while the statement asserts it for runs of k identical signs of either kind. Fix: add the symmetric − case (value &gt; alpha, frozen lower endpoint) to liouvilleWith_of_frequent_runs and the bundle (or an Or of both), or narrow the .md to + runs and natural t.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;,
-        &quot;ts&quot;: &quot;f2d49beb7e05&quot;,
-        &quot;lean&quot;: &quot;92f4777c3f52&quot;,
-        &quot;lean_statement&quot;: &quot;3e0ae9506021&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:surreals-agreement-rereview-2026-12-08&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-08T01:25:17.508Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;7c258d1083ad4a0851d1af5803aaf1b724fe3259&quot;,
-      &quot;notes&quot;: &quot;diophantine_birthday_trajectory now takes runs of either sign (Or of value&lt;alpha / alpha&lt;=value, via liouvilleWith_of_frequent_sign_runs and the new minus-run chain freezing lo), matching the statement&#39;s &#39;run of k identical signs freezes one endpoint&#39;; other clauses unchanged and faithful (Roth as explicit RothExponent hypothesis). Minor: t ranges over N in Lean, which the .md leaves implicit. Sorry-free, standard axioms.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;9c41bbb235f6&quot;,
-        &quot;ts&quot;: &quot;f2d49beb7e05&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:format-carryforward-2026-12-18&quot;,
-        &quot;version&quot;: &quot;v1&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-18T14:16:51.870479Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
-      &quot;evidence&quot;: &quot;Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview-2026-12-08 at 2026-12-08T01:25:17.508Z (md hash 9c8f5b2e0f11) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review&#39;s verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.&quot;,
-      &quot;carried_from&quot;: {
-        &quot;reviewer&quot;: &quot;agent:surreals-agreement-rereview-2026-12-08&quot;,
-        &quot;reviewed_at&quot;: &quot;2026-12-08T01:25:17.508Z&quot;,
-        &quot;md&quot;: &quot;9c8f5b2e0f11&quot;
-      }
     }
   ]
 }</pre></dd>

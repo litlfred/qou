@@ -114,8 +114,7 @@
    "reference": "folio-assistant-sci.library.codata-2022.neutron-mass-energy-equivalent-in-mev",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md"
    ],
    "formatted": "939.56542194",
    "value": "939.56542194",
@@ -139,23 +138,6 @@
    "provenance": {
     "file": "folio-assistant-sci/library/codata-2022/values.json",
     "path": "neutron-mass-energy-equivalent-in-mev",
-    "sourceSha256": "4fcfc9f62b1faa18276583f8e33f6ef51ff325db80bc788ac4e7753ec87323fb",
-    "sourceUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
-    "edition": "CODATA 2022"
-   }
-  },
-  {
-   "key": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
-   "reference": "folio-assistant-sci.library.codata-2022.neutron-proton-mass-difference-energy-equivalent-in-mev",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
-   ],
-   "formatted": "1.29333251",
-   "value": "1.29333251",
-   "provenance": {
-    "file": "folio-assistant-sci/library/codata-2022/values.json",
-    "path": "neutron-proton-mass-difference-energy-equivalent-in-mev",
     "sourceSha256": "4fcfc9f62b1faa18276583f8e33f6ef51ff325db80bc788ac4e7753ec87323fb",
     "sourceUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
     "edition": "CODATA 2022"
@@ -200,8 +182,7 @@
    "reference": "folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
+    "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md"
    ],
    "formatted": "938.27208943",
    "value": "938.27208943",
@@ -3414,54 +3395,6 @@
     "path": "data.partition_total.y_chi",
     "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
     "scriptHash": "fedf9c895358"
-   }
-  },
-  {
-   "key": "qou.computations.markov-free-energy-qvalues.decays.0.dF",
-   "reference": "qou.computations.markov-free-energy-qvalues.decays.0.dF | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
-   ],
-   "formatted": "0.2815",
-   "value": "0.2815089929379356203592506",
-   "provenance": {
-    "file": "computations/markov-free-energy-qvalues.witness.json",
-    "path": "decays.0.dF",
-    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
-    "scriptHash": "5ede4680676f"
-   }
-  },
-  {
-   "key": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau",
-   "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_dau | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
-   ],
-   "formatted": "-0.6149",
-   "value": "-0.6148859839268201470686635",
-   "provenance": {
-    "file": "computations/markov-free-energy-qvalues.witness.json",
-    "path": "decays.0.Phi_dau",
-    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
-    "scriptHash": "5ede4680676f"
-   }
-  },
-  {
-   "key": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_par",
-   "reference": "qou.computations.markov-free-energy-qvalues.decays.0.Phi_par | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.md"
-   ],
-   "formatted": "-0.8964",
-   "value": "-0.8963949768647557674279141",
-   "provenance": {
-    "file": "computations/markov-free-energy-qvalues.witness.json",
-    "path": "decays.0.Phi_par",
-    "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
-    "scriptHash": "5ede4680676f"
    }
   },
   {
@@ -9336,6 +9269,38 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.f1-f4-f2-f6-custodial-and-sweedler-attack.f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_1p5e6_GeV",
+   "reference": "qou.computations.standard_model.f1-f4-f2-f6-custodial-and-sweedler-attack.f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_1p5e6_GeV | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "7.9",
+   "value": "7.8789243420580",
+   "provenance": {
+    "file": "computations/standard_model/f1-f4-f2-f6-custodial-and-sweedler-attack.witness.json",
+    "path": "f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_1p5e6_GeV",
+    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+    "scriptHash": "a5ed653d0a13"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.f1-f4-f2-f6-custodial-and-sweedler-attack.f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_2p35e6_GeV",
+   "reference": "qou.computations.standard_model.f1-f4-f2-f6-custodial-and-sweedler-attack.f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_2p35e6_GeV | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "1.3",
+   "value": "1.3078577712492",
+   "provenance": {
+    "file": "computations/standard_model/f1-f4-f2-f6-custodial-and-sweedler-attack.witness.json",
+    "path": "f2_f6_sweedler_and_three_scale_lr_85dps.e871_KL_mue_discriminator.k7_safety_factor_BR_at_2p35e6_GeV",
+    "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+    "scriptHash": "a5ed653d0a13"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta",
    "reference": "qou.computations.standard_model.f10-octant-leptogenesis-symmetry.data.branches.branch_A_upper_octant_ke0_eps_plus1.pmns_observables_85dps.anticorr_delta23_times_sin_delta | precision: 6",
    "state": "resolved",
@@ -10501,6 +10466,232 @@
     "path": "data.derived_inputs.sin2_theta_W_MZ_MSbar",
     "commitSha": "8d2cb14a67531e6e75921807fec40c6ee75860cd",
     "scriptHash": "358e6f854f32"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/predictions-intro.md",
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "42",
+   "value": "41.5175900725469",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/predictions-intro.md",
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "320",
+   "value": "321.764291412581",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_doublet_NH1.2loop.tau_SO10_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "67",
+   "value": "67.4218686758130",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "520",
+   "value": "522.524302645640",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_doublet_NH1.2loop.tau_SU5_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.10",
+   "value": "0.103276709130322",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.60",
+   "value": "0.602138744234695",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH1.2loop.tau_SO10_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.17",
+   "value": "0.167714665231954",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.98",
+   "value": "0.977834196721721",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH1.2loop.tau_SU5_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.011",
+   "value": "0.0106712312728391",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.063",
+   "value": "0.0627546472547788",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH2.2loop.tau_SO10_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.0",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.0 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.017",
+   "value": "0.0173293862247158",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.0",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.1",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.1 | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "0.10",
+   "value": "0.101909469663713",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.chains.A_triplet_NH2.2loop.tau_SU5_1e34_yr.1",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.input_box.inv_alpha_EM_MZ.high",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.input_box.inv_alpha_EM_MZ.high | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "128.81",
+   "value": "128.805427729110",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.input_box.inv_alpha_EM_MZ.high",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.proton-lifetime-unification-scales.data.input_box.inv_alpha_EM_MZ.low",
+   "reference": "qou.computations.standard_model.proton-lifetime-unification-scales.data.input_box.inv_alpha_EM_MZ.low | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/predictions-and-falsifiers/proton-decay-and-rare-fcnc-falsifiers.md"
+   ],
+   "formatted": "127.86",
+   "value": "127.856658615920",
+   "provenance": {
+    "file": "computations/standard_model/proton-lifetime-unification-scales.witness.json",
+    "path": "data.input_box.inv_alpha_EM_MZ.low",
+    "commitSha": "a55b329db15f0f6fa5f20e3271bee4890b643f9e",
+    "scriptHash": "44b21980a316"
    }
   },
   {

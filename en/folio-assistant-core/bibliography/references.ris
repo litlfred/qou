@@ -6191,6 +6191,21 @@ UR  - https://doi.org/10.1016/0029-5582(58)90136-6
 ER  - 
 
 TY  - JOUR
+ID  - bloch-nordsieck1937
+AU  - Bloch, F.
+AU  - Nordsieck, A.
+TI  - Note on the Radiation Field of the Electron
+T2  - Physical Review
+PY  - 1937
+DA  - 1937
+VL  - 52
+IS  - 2
+SP  - 54
+EP  - 59
+DO  - 10.1103/PhysRev.52.54
+ER  - 
+
+TY  - JOUR
 ID  - bloch-vanhove2015
 AU  - Bloch, Spencer
 AU  - Vanhove, Pierre
@@ -7216,6 +7231,19 @@ VL  - 137
 SP  - 519
 EP  - 531
 DO  - 10.1007/BF02100275
+ER  - 
+
+TY  - JOUR
+ID  - bozejko-speicher1994
+AU  - Bożejko, Marek
+AU  - Speicher, Roland
+TI  - Completely positive maps on Coxeter groups, deformed commutation relations, and operator spaces
+T2  - Mathematische Annalen
+PY  - 1994
+DA  - 1994
+VL  - 300
+SP  - 97
+EP  - 120
 ER  - 
 
 TY  - JOUR
@@ -19550,6 +19578,20 @@ SP  - 138
 EP  - 144
 DO  - 10.1016/0370-2693(91)91289-8
 UR  - https://doi.org/10.1016/0370-2693(91)91289-8
+ER  - 
+
+TY  - JOUR
+ID  - glauber1951
+AU  - Glauber, Roy J.
+TI  - Some Notes on Multiple-Boson Processes
+T2  - Physical Review
+PY  - 1951
+DA  - 1951
+VL  - 84
+IS  - 3
+SP  - 395
+EP  - 400
+DO  - 10.1103/PhysRev.84.395
 ER  - 
 
 TY  - BOOK
@@ -36082,6 +36124,20 @@ TI  - Quaternion-Octonion Unitary Symmetries and Analogous Casimir Operators
 DA  - D:20180502
 UR  - https://arxiv.org/abs/1205.4619
 AB  - An attempt has been made to investigate the global SU(2) and SU(3) unitary ﬂavor symmetries systematically in terms of quaternion and octonion respectively. It is shown that these symmetries are suitably handled with quaternions and octonions in order to obtain their generators, commu- tation rules and symmetry properties. Accordingly, Casimir operators for SU(2) and SU(3) ﬂavor symmetries are also constructed for the proper testing of these symmetries in terms of quaternions and octonions.
+ER  - 
+
+TY  - JOUR
+ID  - pusz-woronowicz1989
+AU  - Pusz, W.
+AU  - Woronowicz, S. L.
+TI  - Twisted second quantization
+T2  - Reports on Mathematical Physics
+PY  - 1989
+DA  - 1989
+VL  - 27
+IS  - 2
+SP  - 231
+EP  - 257
 ER  - 
 
 TY  - JOUR

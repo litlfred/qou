@@ -736,9 +736,9 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:curvature-rank">def:curvature-rank</a></td>
-<td>Curvature-rank <code class="language-math math-inline">r(T_w)</code></td>
+<td>Curvature-rank <code class="language-math math-inline">r(x)</code>: the cup-cap depth of the curvature</td>
 <td>Ch 7</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.CurvatureRank/QOU.WedderburnMass.curvatureRank"><code>QOU.WedderburnMass.curvatureRank</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CupCapDepth/QOU.HeckeTL.CupCapDepth.curvatureRank"><code>QOU.HeckeTL.CupCapDepth.curvatureRank</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:cyclotomic-principal-part">def:cyclotomic-principal-part</a></td>
@@ -994,9 +994,9 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:hecke-curvature-2-cocycle">def:hecke-curvature-2-cocycle</a></td>
-<td>Hecke curvature 2-cocycle <code class="language-math math-inline">F</code></td>
+<td>Hecke curvature <code class="language-math math-inline">F</code> on the BMW algebra</td>
 <td>Ch 7</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.HeckeCurvature2Cocycle/QOU.WedderburnMass.heckeResidue"><code>QOU.WedderburnMass.heckeResidue</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.BMWHeckeDefect/QOU.KohnoBCD.BMW.heckeDefect_eq"><code>QOU.KohnoBCD.BMW.heckeDefect_eq</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:hecke-mass-element">def:hecke-mass-element</a></td>
@@ -2491,7 +2491,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="../../../../../en/quantum-observable-universe/#thm:su2-emergence">thm:su2-emergence</a></td>
 <td>Emergence of the gauge group</td>
 <td>Ch 4</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.SU2EmergenceRankForced/QOU.su2_emergence_of_rankNaturality"><code>QOU.su2_emergence_of_rankNaturality</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.SU2EmergenceRankForced/QOU.su2_emergence_of_chiral"><code>QOU.su2_emergence_of_chiral</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#thm:groebner-shirshov-energy">thm:groebner-shirshov-energy</a></td>
@@ -2984,6 +2984,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>The cell expansion of an observable is exhaustive and unique</td>
 <td>Ch 31</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CellExpansion/QOU.Core.CellExpansion.sum_cellTerm"><code>QOU.Core.CellExpansion.sum_cellTerm</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#thm:channel-ranks">thm:channel-ranks</a></td>
+<td>The channel ranks of the crossing</td>
+<td>Ch 4</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ChannelRanks/QOU.QuantumObservableUniverses.channel_ranks"><code>QOU.QuantumObservableUniverses.channel_ranks</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-twist-knots">thm:coloured-jones-twist-knots</a></td>
@@ -4041,6 +4047,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>Cell-depth filtration of <code class="language-math math-inline">Z(H_n(q))</code>: GB-depth <code class="language-math math-inline">a(\lambda)=\sum_i\binom{\lambda_i}{2}</code>, a filtration by ideals that the Goldman involution carries to the <code class="language-math math-inline">n(\lambda)</code>-filtration; conditional parity transfer</td>
 <td>Ch 21</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CellularDepthFiltration/QOU.MassCore.CellularDepth.cellular_depth_filtration"><code>QOU.MassCore.CellularDepth.cellular_depth_filtration</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:curvature-rank-no-gb-stratification">prop:curvature-rank-no-gb-stratification</a></td>
+<td>Standard basis words have infinite curvature rank</td>
+<td>Ch 21</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CupCapDepth/QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne"><code>QOU.HeckeTL.CupCapDepth.curvatureRank_section_ne</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:cell-depth-truncation">prop:cell-depth-truncation</a></td>
@@ -5499,12 +5511,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Jones--Wenzl <code class="language-math math-inline">2\ell + 1</code> ribbon spin--orbit shape, <code class="language-math math-inline">2(\ell + 1)</code> equatorial belt unification, and the <code class="language-math math-inline">\bigl(\tfrac{41}{676}, \tfrac{4}{53}\bigr)</code> coupling window</td>
 <td>Ch 24</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.FramingSpinOrbitBeltScaleBridge/QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package"><code>QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:meson-kaon-pion-hecke-seifert">prop:meson-kaon-pion-hecke-seifert</a></td>
-<td>Kaon-to-pion mass ratio from Hecke characters and Seifert volumes</td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert/QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert.meson_kaon_pion_hecke_seifert"><code>QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert.meson_kaon_pion_hecke_seifert</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:kirchhoff-tellegen-ckm-light-binding">prop:kirchhoff-tellegen-ckm-light-binding</a></td>
@@ -7175,6 +7181,12 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.FermionBosonKnotLink/QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even"><code>QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:closure-winding-weight">prop:closure-winding-weight</a></td>
+<td>The torus weight of a closed braid</td>
+<td>Ch 19</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ClosureReebWeight/QOU.BraidsAndKnots.ClosureReebWeight.closure_winding_weight"><code>QOU.BraidsAndKnots.ClosureReebWeight.closure_winding_weight</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:five-two-saddle-pair-collision">prop:five-two-saddle-pair-collision</a></td>
 <td>The collision of the complex pair of deformed <code class="language-math math-inline">5_2</code> saddles, in closed form</td>
 <td>Ch 23</td>
@@ -8435,12 +8447,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WritheNormalisedMarkovInvariance/QOU.BraidKnot.HeckeFunctional.WritheNormalised.normTr_stab_pos"><code>QOU.BraidKnot.HeckeFunctional.WritheNormalised.normTr_stab_pos</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:gen3-meson-phi-hecke-seifert">prop:gen3-meson-phi-hecke-seifert</a></td>
-<td>Third-generation meson (<code class="language-math math-inline">\phi</code>) mass ratio from Hecke characters and Seifert volumes</td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert/QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert.gen3_meson_phi_hecke_seifert"><code>QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert.gen3_meson_phi_hecke_seifert</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:colour-strand-count">prop:colour-strand-count</a></td>
 <td>Three colour strands from complex colour and a weak doublet</td>
 <td>Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</td>
@@ -8529,6 +8535,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>Transfer matrix identities: <code class="language-math math-inline">T_{pp}T_{nn} = I</code> and <code class="language-math math-inline">T_{pn}^2 = [2]_q^2/4 \cdot I</code></td>
 <td>Ch 21</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.TransferMatrixIdentities/QOU.Confinement.RingFirst.transfer_matrix_identities"><code>QOU.Confinement.RingFirst.transfer_matrix_identities</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-level-independence">prop:transfer-matrix-level-independence</a></td>
+<td>The Markov trace of a hadron is a product over its constituents and depends only on the link</td>
+<td>Ch 21</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.LevelIndependence/QOU.BraidsAndKnots.LevelIndependence.level_independence"><code>QOU.BraidsAndKnots.LevelIndependence.level_independence</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:transfer-element-identities">prop:transfer-element-identities</a></td>
@@ -8751,6 +8763,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>Uniqueness of the confinement level</td>
 <td>Ch 19</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level_unique"><code>QOU.HeckeTL.BlockEnergyLevel.level_unique</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:branch-mean-volume-linearity">prop:branch-mean-volume-linearity</a></td>
+<td>Branch-mean volume linearity of nucleon braids</td>
+<td>Ch 19</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BranchMeanVolume/QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol"><code>QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:unstable-atom-decay-channel">prop:unstable-atom-decay-channel</a></td>
@@ -9644,12 +9662,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.VolumeIndependenceAudit.NotBorelZagierQOU/QOU.Archimedean.VolumeTripleAlgebraicallyIndependent"><code>QOU.Archimedean.VolumeTripleAlgebraicallyIndependent</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:diophantine-birthday">conj:diophantine-birthday</a></td>
-<td>Algebraic vs transcendental numbers are separated by birthday trajectory</td>
-<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.DiophantineBirthday/QOU.AppendixSurreals.DiophantineBirthday"><code>QOU.AppendixSurreals.DiophantineBirthday</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:algebraic-geometric-dilog-equivalence">conj:algebraic-geometric-dilog-equivalence</a></td>
 <td>Algebraic-geometric dilogarithm equivalence: <code class="language-math math-inline">\Phi_n(x; q)</code> poles map to ideal-tetrahedron cusps</td>
 <td>Ch 23</td>
@@ -10142,12 +10154,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassArchimedeanRealisation.CrystalBasisResolvesMassTowerOpenProblems/QOU.Archimedean.crystal_basis_reduction"><code>QOU.Archimedean.crystal_basis_reduction</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">conj:curvature-rank-gb-stratification</a></td>
-<td>Curvature-rank stratification of the GB filtration</td>
-<td>Ch 21</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.curvature_rank_gb_stratification/QOU.WedderburnMass.CurvatureRankGbStratificationContext"><code>QOU.WedderburnMass.CurvatureRankGbStratificationContext</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:reeb-linking-cwf-normalization">conj:reeb-linking-cwf-normalization</a></td>
 <td>CWF linking normalization: the pn-bond amplitude is the unit-normalized exchange-channel component, <code class="language-math math-inline">\ell(z)^2\,(1+z^2)=z^2</code></td>
 <td>Ch 23</td>
@@ -10470,12 +10476,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Joint motivic-Galois <code class="language-math math-inline">\times</code> braid-group action on the bi-filtration <code class="language-math math-inline">\mathcal{H}_q^{(n, K)}</code></td>
 <td>Ch 21</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.JointGaloisBraidAction/QOU.BraidKnot.JointGaloisBraidAction"><code>QOU.BraidKnot.JointGaloisBraidAction</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:jsj-decomposition-linearity">conj:jsj-decomposition-linearity</a></td>
-<td>JSJ additivity of nucleon braids</td>
-<td>Ch 19</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.LinearJSJVolume/QOU.BraidsKnots.JSJ_volume_additivity"><code>QOU.BraidsKnots.JSJ_volume_additivity</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:kashaev-density-equals-sdp-multiplicity">conj:kashaev-density-equals-sdp-multiplicity</a></td>
@@ -10952,12 +10952,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>—</td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality">conj:fibre-rank-naturality</a></td>
-<td>Rank-naturality of the fibre braiding (channel ranks of a symmetry)</td>
-<td>Ch 4</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.WeakDoubletRankNaturality"><code>QOU.BraidsAndKnots.WeakDoubletRankNaturality</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:borel-zagier-qou-volumes">conj:borel-zagier-qou-volumes</a></td>
 <td>Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)</td>
 <td>Ch 32</td>
@@ -11382,12 +11376,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Trace–counit convergence of the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> mass difference</td>
 <td>Ch 24</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.QbetaTraceCounitConvergence/QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence"><code>QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:transfer-matrix-level-independence">conj:transfer-matrix-level-independence</a></td>
-<td>Transfer matrix level independence</td>
-<td>Ch 21</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovMoveInvariance/QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence"><code>QOU.MathlibExt.MarkovMoveInvariance.transfer_matrix_level_independence</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:two-filtration-bridge-general">conj:two-filtration-bridge-general</a></td>
@@ -12187,12 +12175,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>The vacuum algebra of a rank-two cup is a quantum plane</td>
 <td>Ch 2</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.VacuumAlgebra/MathlibExt.VacuumAlgebra.quantumPlane_comm"><code>MathlibExt.VacuumAlgebra.quantumPlane_comm</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#ex:topological-mass-su2">ex:topological-mass-su2</a></td>
-<td>Topological mass decomposition for <code class="language-math math-inline">\mathrm{SU}(2)</code></td>
-<td>Ch 10</td>
-<td>—</td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#ex:topological-mass-trefoil">ex:topological-mass-trefoil</a></td>

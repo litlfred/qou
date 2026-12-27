@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geof",
+  "dcterms:title": "What the pair of Podleś spheres at q and 1/q carries of S₅, and whether the pentagon tiling survives",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T04:20:00Z",
+  "dcterms:modified": "2026-12-27T05:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geof--what-the-pair-of-podle-spheres-at-q-and-1-q-carrie.md"
+  },
+  "dcterms:description": "Being worked by thread \"Build a quantum space keeping Bring's symmetries\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ), routes 4 and 6.\nKnown: the half-turn that swaps the poles maps O_q to O_{1/q} (`half_turn_inverts`); one ℤ₅ about one axis survives at generic q. The 12-point branch locus is not invariant under more than that, which is why the square with Bring's map does not commute at q ≠ 1.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nThe groupoid of surviving maps is determined, with the image of the tiling under it.\n\n## Verdict, 2026-12-27\n\n**Settled.** Computed for all axes on the quadric: one quantum quadric keeps at most 6 of the 120 symmetries (three-fold axis), the pair q, 1/q at most 12 (S₃ × S₂, the split of the five coordinates into 3 + 2), and all four sign choices at most 20 (the normaliser of a 5-cycle). On one Podleś sphere with a five-fold axis: 5 rotations, or 10 of the 60 with the pair. The pentagon tiling does not survive at q ≠ 1; it survives only with ħ, as overlapping pieces (qou-geob).\n\nSource: `/mnt/project-files/quantum-bring-2026-12-27/results.md` (thread \"Build a quantum space keeping Bring's symmetries\"), recorded here at that thread's request.\n\n## Correction, 2026-12-27\n\nThe half-turn is the swap q ↔ 1/q only on the equatorial sphere; on the others the round part of the bracket keeps its sign. Source: `/mnt/project-files/hbar-q-circle-2026-12-27/results.md`."
+}

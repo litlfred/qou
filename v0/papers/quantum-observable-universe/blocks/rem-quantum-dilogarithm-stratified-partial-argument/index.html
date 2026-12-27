@@ -24,6 +24,7 @@
   "kind": "remark",
   "title": "Partial argument for the stratified quantum dilogarithm",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
@@ -78,9 +79,8 @@ decomposes directly into vector-space strata
 <code class="language-math math-inline">Z(A) = \bigoplus_{k \geq 0} Z^{(k)}(A)</code>, where
 <code class="language-math math-inline">Z^{(k)}(A) := \bigoplus_{\mathrm{depth}_{\mathrm{GB}}(\lambda) = k} R \cdot e_\lambda</code>
 (this partition-level grading is definitional and does not rely on the
-word-level filtration of
-<a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">curvature-rank stratification</a>,
-whose relation to partition hook length is examined in Step 3(b) below).
+word-level <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a>, which
+<a href="../../../../../en/quantum-observable-universe/#prop:curvature-rank-no-gb-stratification">gives every standard basis word rank <code class="language-math math-inline">\infty</code></a>).
 The Frobenius pairing
 <code class="language-math math-inline">\langle a, b \rangle = \int_A a \cdot b</code> restricts to <code class="language-math math-inline">Z(A)</code> as a
 non-degenerate bilinear form, and the depth strata <code class="language-math math-inline">Z^{(k)}(A)</code> are
@@ -142,15 +142,15 @@ the partition's max-hook depth in <code class="language-math math-inline">Z(A)</
 <code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}(\lambda) = \max_{\square \in \lambda} h(\square)</code>
 (the partition's <strong>maximum hook length</strong>) is a <em>definition</em> — the
 supremum of the hook length over the
-cells of <code class="language-math math-inline">\lambda</code> — not a consequence of
-<a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">curvature-rank stratification</a>,
-which is a conjecture stratifying <code class="language-math math-inline">J^{\,r}/J^{\,r+1}</code> by the curvature
-rank <code class="language-math math-inline">r(T_w)</code> of <strong>words</strong> and mentions no partition. The two are
+cells of <code class="language-math math-inline">\lambda</code> — not a consequence of the curvature
+rank <code class="language-math math-inline">r(T_w)</code> of <strong>words</strong>, which is <code class="language-math math-inline">\infty</code> for every standard basis word
+(<a href="../../../../../en/quantum-observable-universe/#prop:curvature-rank-no-gb-stratification">standard basis words have infinite curvature rank</a>)
+and mentions no partition. The two are
 different indexings of depth, and reading <code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}(\lambda)</code>
 as the minimal number of <code class="language-math math-inline">R_H, R_{YB}</code> rewrites needed to put any element
 of the <code class="language-math math-inline">\lambda</code>-isotypic component in NF requires an identification of
-the partition grading with the word filtration that that conjecture does
-not supply.</p>
+the partition grading with a word filtration, and the curvature rank
+supplies none.</p>
 <p>(c) Therefore <code class="language-math math-inline">\dim_q V_\lambda</code> has a factor of <code class="language-math math-inline">[k]_q</code> in its
 hook-length expansion exactly when <code class="language-math math-inline">\lambda</code> contains a box with
 <code class="language-math math-inline">h(\square) = k</code>, equivalently <code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}(\lambda) \geq k</code>.
@@ -229,9 +229,9 @@ orthogonality</strong> of the partition strata <code class="language-math math-i
 independent gaps in Step 3 and the analytic limit: first, Step 3(a)–(c)
 uses the definitional max-hook statistic
 <code class="language-math math-inline">\mathrm{depth}_{\mathrm{GB}}(\lambda) = \max_{\square \in \lambda} h(\square)</code>,
-whereas <a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">curvature-rank stratification</a>
-filters <code class="language-math math-inline">H_n(R, q)</code> by word <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a> <code class="language-math math-inline">r(T_w)</code> without establishing
-the word-to-partition identification; second, the product expansion
+whereas the word <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a> <code class="language-math math-inline">r(T_w)</code> is <code class="language-math math-inline">\infty</code> for every
+standard basis word (<a href="../../../../../en/quantum-observable-universe/#prop:curvature-rank-no-gb-stratification">standard basis words have infinite curvature rank</a>),
+so no word-to-partition identification is available; second, the product expansion
 <code class="language-math math-inline">F_n(z) = \prod_k (1 - q^{-k}z)^{-c_k(n)} \cdot u_n(q)</code> asserted in <strong>(d)</strong>
 is false for <code class="language-math math-inline">n \geq 2</code> because <code class="language-math math-inline">F_n(z)</code> is a single homogeneous monomial
 in <code class="language-math math-inline">z</code> (see the scope note under (d)), so unique factorisation in
@@ -246,7 +246,7 @@ in <code class="language-math math-inline">z</code> (see the scope note under (d
 <dt>label</dt><dd>rem:quantum-dilogarithm-stratified-partial-argument</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Partial argument for the stratified quantum dilogarithm</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</li><li>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm</li><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</dd>
 <dt>tags</dt><dd><ul><li>quantum-dilogarithm</li><li>brane-tower</li><li>centre-stratification</li></ul></dd>
 <dt>text</dt><dd>quantum-dilogarithm-stratified-partial-argument.md</dd>

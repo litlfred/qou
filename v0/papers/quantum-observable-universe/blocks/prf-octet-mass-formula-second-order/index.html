@@ -70,13 +70,13 @@ and cancels from every combination. Each state's <code class="language-math math
 (<code>gmo_blind_to_Yd</code>). Part 3 is two integer witnesses, <code class="language-math math-inline">(e, f, g) = (3, 4, 0)</code> and <code class="language-math math-inline">(3, -4, 4)</code>
 (<code>gmo_zero_decuplet_nonzero</code>, <code>decuplet_zero_gmo_nonzero</code>). For part 4, <code class="language-math math-inline">Y \cdot 4d = 2Y</code> on every octet state, so
 <code class="language-math math-inline">b \mapsto b + g/2</code> removes <code class="language-math math-inline">g</code>; on the decuplet <code class="language-math math-inline">Y \cdot 4d = 8Y + 6Y^2</code>, so <code class="language-math math-inline">b \mapsto b + 2g</code>, <code class="language-math math-inline">e \mapsto e + 3g/2</code>
-removes it (<code>meson_octet_g_absorbed</code>, <code>decuplet_g_absorbed</code>).</p>
-<p>For part 5 the coefficients are written explicitly. For targets <code class="language-math math-inline">p, h, k</code> take <code class="language-math math-inline">b = c = g = 0</code>,
+removes it (<code>meson_octet_g_absorbedR</code>, <code>decuplet_g_absorbedR</code>).</p>
+<p>For part 5 the coefficients are written explicitly; the only denominators are powers of <code class="language-math math-inline">2</code>. For targets <code class="language-math math-inline">p, h, k</code> take <code class="language-math math-inline">b = c = g = 0</code>,
 <code class="language-math math-inline">a = h/16</code>, <code class="language-math math-inline">f = (p - h)/64</code> and <code class="language-math math-inline">e = (k - h)/16 - (p - h)/256</code>; these reproduce the pion, eta and both kaons
-(<code>meson_octet_second_order_surjective</code>). The baryon octet has a fourth independent mass because <code class="language-math math-inline">N</code> and <code class="language-math math-inline">\Xi</code> are not
+(<code>meson_octet_second_order_surjectiveR</code>). The baryon octet has a fourth independent mass because <code class="language-math math-inline">N</code> and <code class="language-math math-inline">\Xi</code> are not
 charge-conjugate, and the odd coefficient <code class="language-math math-inline">b</code> supplies the matching fourth parameter
-(<code>baryon_octet_second_order_surjective</code>). Surjectivity of each combination follows (<code>gmo_combination_surjective</code>,
-<code>gmo_baryon_surjective</code>).</p>
+(<code>baryon_octet_second_order_surjectiveR</code>). Surjectivity of each combination follows (<code>gmo_combination_surjectiveR</code>,
+<code>gmo_baryon_surjectiveR</code>).</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

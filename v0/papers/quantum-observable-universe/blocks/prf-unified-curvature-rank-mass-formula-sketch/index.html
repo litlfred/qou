@@ -24,6 +24,7 @@
   "kind": "proof",
   "title": "Sketch towards the unified curvature-rank mass formula",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification",
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
   ],
   "proofSketch": true,
@@ -67,11 +68,10 @@ addEventListener("DOMContentLoaded", () => {
 <code class="language-math math-inline">\mathrm{HH}^k(H_n(R, q)) = 0</code> for <code class="language-math math-inline">k \geq 1</code> at generic <code class="language-math math-inline">q</code>, so only
 <code class="language-math math-inline">\mathrm{HH}^0 = Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda</code>
 survives the GB-filtration spectral sequence.
-<a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">Curvature-rank stratification</a>
-stratifies <code class="language-math math-inline">H_n(R, q)</code> by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a> of <strong>words</strong>; that
-<code class="language-math math-inline">e_\lambda</code> carries a GB-depth <code class="language-math math-inline">\mathrm{depth}(\lambda)</code> indexed by the
-<em>partition</em> is a further identification, not stated there and assumed
-here.
+The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-curvature-rank">curvature rank</a> of <strong>words</strong> does not
+stratify <code class="language-math math-inline">H_n(R, q)</code>: <a href="../../../../../en/quantum-observable-universe/#prop:curvature-rank-no-gb-stratification">every standard basis word has rank <code class="language-math math-inline">\infty</code></a>.
+That <code class="language-math math-inline">e_\lambda</code> carries a GB-depth <code class="language-math math-inline">\mathrm{depth}(\lambda)</code> indexed by the
+<em>partition</em> is therefore an identification of its own, assumed here.
 Granting it, the centre splits as <code class="language-math math-inline">Z = \bigoplus_{k} Z_k</code> with <code class="language-math math-inline">Z_k</code> the
 depth-<code class="language-math math-inline">k</code> direct summand. The block-restricted Frobenius integral
 <code class="language-math math-inline">\int_{A_\lambda} = \int_A \circ\, e_\lambda</code>
@@ -112,7 +112,7 @@ curvature-rank strata.</em></p>
 <dt>label</dt><dd>prf:unified-curvature-rank-mass-formula-sketch</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Sketch towards the unified curvature-rank mass formula</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification</li><li>papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula</li></ul></dd>
 <dt>proofSketch</dt><dd>true</dd>
 <dt>text</dt><dd>unified-curvature-rank-mass-formula-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

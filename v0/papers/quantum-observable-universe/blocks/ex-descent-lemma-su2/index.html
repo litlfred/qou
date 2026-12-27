@@ -25,7 +25,8 @@
   "title": "Descent lemma for $\\mathrm{SU}(2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-descent",
-    "papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2"
+    "papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2",
+    "papers/quantum-observable-universe/blocks/ex-descent-involution-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-descent",
   "tags": [
@@ -68,13 +69,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-descent-lemma-su2</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:descent-lemma-su2">en/quantum-observable-universe/#ex:descent-lemma-su2</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Example I.5.105</span> <strong>Descent lemma for <code class="language-math math-inline">\mathrm{SU}(2)</code>.</strong> One verifies the <a href="../../../../../en/quantum-observable-universe/#lem:descent">descent lemma</a> at the first level for the <a href="../../../../../en/quantum-observable-universe/#ex:recursive-brane-tower-su2">brane tower for SU(2)</a>.</p>
-<p><strong>The descent map.</strong> The descent <code class="language-math math-inline">\mathfrak{d}_1 \colon \mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2))) \to \mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))</code> sends a jet-level endomorphism to its base-level shadow by averaging over the cotangent fibre directions.</p>
-<p><strong>Dimensions.</strong> The domain has <code class="language-math math-inline">6</code> dimensions. Left-invariant vector fields <code class="language-math math-inline">L_{e_1}, L_{e_2}, L_{e_3}</code> span the <code class="language-math math-inline">3</code> base dimensions. The <code class="language-math math-inline">T^*\mathrm{SU}(2)</code> fibre spans the <code class="language-math math-inline">3</code> cotangent dimensions. The codomain <code class="language-math math-inline">\mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))</code> has <code class="language-math math-inline">3</code> dimensions, spanned by the adjoint action of <code class="language-math math-inline">\mathfrak{su}(2)</code>.</p>
-<p><strong>Surjectivity.</strong> Every base-level endomorphism <code class="language-math math-inline">\phi \in \mathrm{End}(\mathcal{O}(\mathrm{SU}(2)))</code> lifts to <code class="language-math math-inline">\tilde{\phi} = \phi \otimes \mathrm{id}_{\Omega^1}</code> in <code class="language-math math-inline">\mathrm{End}(J^1\mathcal{O}(\mathrm{SU}(2)))</code>. One computes <code class="language-math math-inline">\mathfrak{d}_1(\tilde{\phi}) = \phi</code>. The map <code class="language-math math-inline">\mathfrak{d}_1</code> is surjective.</p>
-<p><strong>Equivariance.</strong> The descent map intertwines the <code class="language-math math-inline">\mathrm{SU}_q(2)</code>-actions. At <code class="language-math math-inline">q = 1</code>, one has:</p>
-<pre><code class="language-math math-display">  \mathfrak{d}_1(g \cdot \phi \cdot g^{-1}) = g \cdot \mathfrak{d}_1(\phi) \cdot g^{-1}, \qquad g \in \mathrm{SU}(2).</code></pre>
-<p>At <code class="language-math math-inline">q \neq 1</code>, this identity holds under the action of <code class="language-math math-inline">\mathrm{SU}_q(2)</code>.</p>
+<p><span class="fa-block-kind">Example I.5.107</span> <strong>Descent lemma for <code class="language-math math-inline">\mathrm{SU}(2)</code>.</strong> One verifies the <a href="../../../../../en/quantum-observable-universe/#lem:descent">descent lemma</a> at the first level of the <a href="../../../../../en/quantum-observable-universe/#ex:recursive-brane-tower-su2">brane tower for SU(2)</a>, on the infinitesimal symmetries of <code class="language-math math-inline">A_1 = \mathcal{O}(T\,\mathrm{SU}(2))</code> described in <a href="../../../../../en/quantum-observable-universe/#ex:descent-involution-su2">the descent projection for SU(2)</a>.</p>
+<p><strong>The descent map.</strong> For a linear endomorphism <code class="language-math math-inline">\varphi</code> of <code class="language-math math-inline">A_1</code>, descent is <code class="language-math math-inline">\mathfrak{d}_1(\varphi) = r \circ \varphi \circ \ell</code>: include a function on the base, apply <code class="language-math math-inline">\varphi</code>, and set the fibre coordinates <code class="language-math math-inline">\omega_a</code> to <code class="language-math math-inline">0</code>. On a left-invariant derivation it is <code class="language-math math-inline">\mathfrak{d}_1(D_{(X, Y)}) = L_X</code>.</p>
+<p><strong>Dimensions.</strong> The domain <code class="language-math math-inline">\mathfrak{g}_1 = \mathfrak{su}(2) \ltimes \mathfrak{su}(2)_{\mathrm{ab}}</code> has dimension <code class="language-math math-inline">6</code>. The codomain, the left-invariant derivations of <code class="language-math math-inline">\mathcal{O}(\mathrm{SU}(2))</code>, is <code class="language-math math-inline">\mathfrak{su}(2)</code> and has dimension <code class="language-math math-inline">3</code>. The kernel <code class="language-math math-inline">\{D_{(0, Y)}\}</code> has dimension <code class="language-math math-inline">3</code>.</p>
+<p><strong>Surjectivity.</strong> Every <code class="language-math math-inline">L_X</code> lifts to <code class="language-math math-inline">D_{(X, 0)}</code>, and <code class="language-math math-inline">\mathfrak{d}_1(D_{(X, 0)}) = L_X</code>.</p>
+<p><strong>Brackets.</strong> Each <code class="language-math math-inline">D_{(X, Y)}</code> maps the subalgebra <code class="language-math math-inline">\ell(A)</code> to itself, so <code class="language-math math-inline">D_{(X, Y)} \circ \ell = \ell \circ L_X</code> and</p>
+<pre><code class="language-math math-display">  \mathfrak{d}_1\bigl(D \circ D'\bigr) = r \circ D \circ D' \circ \ell = r \circ \ell \circ L_X \circ L_{X'} = L_X \circ L_{X'}</code></pre>
+<p>for <code class="language-math math-inline">D = D_{(X, Y)}</code> and <code class="language-math math-inline">D' = D_{(X', Y')}</code>. So <code class="language-math math-inline">\mathfrak{d}_1</code> is a homomorphism of Lie algebras on <code class="language-math math-inline">\mathfrak{g}_1</code>, although <code class="language-math math-inline">D_{(0, Y)}</code> is block-diagonal only for <code class="language-math math-inline">Y = 0</code>: it sends <code class="language-math math-inline">\omega_a</code> to the constant <code class="language-math math-inline">Y_a</code>.</p>
+<p><strong>Equivariance.</strong> For <code class="language-math math-inline">g \in \mathrm{SU}(2)</code> let <code class="language-math math-inline">\alpha_g</code> be the conjugation by <code class="language-math math-inline">g</code> on <code class="language-math math-inline">A</code> and on <code class="language-math math-inline">A_1</code>. Both <code class="language-math math-inline">r</code> and <code class="language-math math-inline">\ell</code> commute with <code class="language-math math-inline">\alpha_g</code>, so</p>
+<pre><code class="language-math math-display">  \mathfrak{d}_1(\alpha_g \circ \varphi \circ \alpha_g^{-1}) = \alpha_g \circ \mathfrak{d}_1(\varphi) \circ \alpha_g^{-1} .</code></pre>
+<p>On <code class="language-math math-inline">\mathfrak{g}_1</code> this action is <code class="language-math math-inline">(X, Y) \mapsto (\mathrm{Ad}_g X, \mathrm{Ad}_g Y)</code>, and <code class="language-math math-inline">\mathfrak{d}_1</code> is the projection to the first component.</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 
@@ -85,7 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>ex:descent-lemma-su2</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Descent lemma for $\mathrm{SU}(2)$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-descent</li><li>papers/quantum-observable-universe/blocks/ex-recursive-brane-tower-su2</li><li>papers/quantum-observable-universe/blocks/ex-descent-involution-su2</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/lem-descent</dd>
 <dt>tags</dt><dd><ul><li>su2</li><li>descent</li><li>surjectivity</li></ul></dd>
 <dt>text</dt><dd>descent-lemma-su2.md</dd>
