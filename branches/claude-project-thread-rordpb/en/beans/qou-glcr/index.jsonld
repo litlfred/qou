@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-glcr",
+  "dcterms:title": "Gluing criterion (Martelli 14.1.7, Futer-Gueritaud 2.5): a page, and the form with products equal to 1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T06:25:00Z",
+  "dcterms:modified": "2026-12-27T06:25:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-glcr--gluing-criterion-page-with-product-equations.md"
+  },
+  "dcterms:description": "Cited (martelli2016, Proposition 14.1.7) in `prop:hyperbolic-knot-shape-fields`, its proof, `gluing-equations-do-not-detect-hyperbolicity` and `rem:fivetwo-trace-field-arithmetic`. Proved on main as `futer_gueritaud_proposition_2_5` with logarithms, but no page states it.\n\nGoal: the edge equations as products equal to 1 are enough when there are as many edges as tetrahedra; completeness is tested by products along closed curves that span the homology of the links. A page with the proof; the four pages link to it.\n\n## Done when\n\n- Lean without `sorry`; page and explanatory proof; the citations replaced by links.\n- An agent other than the author reads the statement against the source and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}

@@ -232371,18 +232371,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse.jsonld",
-          "bytes": 914,
-          "size": "914 B"
+          "bytes": 937,
+          "size": "937 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse.md",
-          "bytes": 628,
-          "size": "628 B"
+          "bytes": 734,
+          "size": "734 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse.ts",
-          "bytes": 925,
-          "size": "925 B"
+          "bytes": 948,
+          "size": "948 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-remark.jsonld",
@@ -232401,8 +232401,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring.jsonld",
-          "bytes": 842,
-          "size": "842 B"
+          "bytes": 826,
+          "size": "826 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring.lean",
@@ -232411,13 +232411,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring.md",
-          "bytes": 950,
-          "size": "950 B"
+          "bytes": 1111,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring.ts",
-          "bytes": 436,
-          "size": "436 B"
+          "bytes": 408,
+          "size": "408 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/brings-geometric-connection.jsonld",
@@ -233476,7 +233476,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-reeb-brings.md",
-          "bytes": 1399,
+          "bytes": 1425,
           "size": "1.4 KB"
         },
         {
@@ -238806,7 +238806,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/reeb-flow-bridge.md",
-          "bytes": 1834,
+          "bytes": 1860,
           "size": "1.8 KB"
         },
         {
@@ -261076,8 +261076,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md",
-          "bytes": 1453,
-          "size": "1.4 KB"
+          "bytes": 1525,
+          "size": "1.5 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.ts",

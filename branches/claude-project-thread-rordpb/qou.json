@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/f93915eb08ba3c4bf61f0333f7cb6fc7e764e044",
-  "sourceCommitSha": "f93915eb08ba3c4bf61f0333f7cb6fc7e764e044",
-  "sourceTree": "a65512252d2bbb0cbcf846cbf51fc55507084844",
-  "sourceCommitAt": "2026-12-27T04:34:49Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/bde155de264b8d7ce4e263734c3d6f02c3e73f21",
+  "sourceCommitSha": "bde155de264b8d7ce4e263734c3d6f02c3e73f21",
+  "sourceTree": "9838eca75669238670737eeff121808932ee4a0f",
+  "sourceCommitAt": "2026-12-27T04:40:58Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 5022,
+    "QaAttestation": 5023,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 492
@@ -47318,6 +47318,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse (folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring",
@@ -52413,7 +52422,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 5022,
+      "fileCount": 5023,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -68751,8 +68760,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-rordpb",
-    "sha": "f93915eb08ba3c4bf61f0333f7cb6fc7e764e044",
+    "sha": "bde155de264b8d7ce4e263734c3d6f02c3e73f21",
     "pr": "claude/project-thread-rordpb",
-    "run": "52057574099"
+    "run": "52058275127"
   }
 }

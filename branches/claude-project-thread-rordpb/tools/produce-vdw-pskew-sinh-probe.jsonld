@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-rordpb",
-    "sha": "f93915eb08ba3c4bf61f0333f7cb6fc7e764e044",
+    "sha": "bde155de264b8d7ce4e263734c3d6f02c3e73f21",
     "pr": "claude/project-thread-rordpb",
-    "run": "52057574099"
+    "run": "52058275127"
   },
   "@graph": [
     {

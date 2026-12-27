@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-geom",
   "dcterms:title": "Does the Reeb Laplacian commute with S₅, and is the full twist the Reeb holonomy?",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T04:20:00Z",
-  "dcterms:modified": "2026-12-27T05:00:00Z",
+  "dcterms:modified": "2026-12-27T06:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-geoc/",
     "dcterms:identifier": "qou-geoc",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geom--does-the-reeb-laplacian-commute-with-s-and-is-the.md"
   },
-  "dcterms:description": "`HeckeReebHolonomyLaplacian` treats the full twist as Reeb holonomy; that is a modelling statement, not a theorem about the geometry. Whether the Reeb Laplacian commutes with S₅ was not checked. On the cone, S₅ moves the Reeb triad under every identification (`BringConeA5Obstruction`, audit D2), so only a twisted statement can hold there. On UT(Σ₄) the action is by isometries.\nRelated: qou-t3of, qou-y2ko, qou-rydq.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nCommutation is proved on UT(Σ₄), or the exact twist is given for the cone.\n\n## Verdict, 2026-12-27\n\n**S₅ commutes with the Reeb flow on UT(Σ₄)**, and with the geodesic and horocycle flows (Lean, `rightMul_smul`). By hand: the full twist of B₃ and one turn of the fibre are the same central element of the universal cover of SL₂(ℝ). §3 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred."
+  "dcterms:description": "`HeckeReebHolonomyLaplacian` treats the full twist as Reeb holonomy; that is a modelling statement, not a theorem about the geometry. Whether the Reeb Laplacian commutes with S₅ was not checked. On the cone, S₅ moves the Reeb triad under every identification (`BringConeA5Obstruction`, audit D2), so only a twisted statement can hold there. On UT(Σ₄) the action is by isometries.\nRelated: qou-t3of, qou-y2ko, qou-rydq.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nCommutation is proved on UT(Σ₄), or the exact twist is given for the cone.\n\n## Verdict, 2026-12-27\n\n**S₅ commutes with the Reeb flow on UT(Σ₄)**, and with the geodesic and horocycle flows (Lean, `rightMul_smul`). By hand: the full twist of B₃ and one turn of the fibre are the same central element of the universal cover of SL₂(ℝ). §3 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.\n\n## Pull request, 2026-12-27\n\n[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.\n\n## Merged, 2026-12-27\n\n[PR 20477](https://github.com/litlfred/qou/pull/20477) is on main. Commutation on the unit tangent bundle is `rightMul_smul`."
 }

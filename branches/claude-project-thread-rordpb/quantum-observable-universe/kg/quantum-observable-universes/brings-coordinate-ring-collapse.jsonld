@@ -12,7 +12,7 @@
   ],
   "label": "prop:brings-coordinate-ring-collapse",
   "kind": "proposition",
-  "title": "The non-commutative coordinate ring of Bring's curve collapses when $q \\neq \\pm 1$",
+  "title": "The non-commutative coordinate ring of Bring's curve collapses when $q$, $1 - q$ and $1 + q$ are invertible",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
   ],
