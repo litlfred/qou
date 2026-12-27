@@ -215,9 +215,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1553 | 1535 | **1535 sorry-free (98.8%)** |
-| | Conjectures (open) | 316 | 274 | **205 class-axiomatised (64.9%)** |
-| | Definitions | 360 | 354 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1563 | 1545 | **1545 sorry-free (98.8%)** |
+| | Conjectures (open) | 312 | 270 | **201 class-axiomatised (64.4%)** |
+| | Definitions | 362 | 356 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -266,6 +266,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AffineSimplicialSSet` | `AffineSimplicialSSet.lean` |
 | `MathlibExt.AffineTower` | `AffineTower.lean` |
 | `MathlibExt.AffineTowerStrands` | `AffineTowerStrands.lean` |
+| `MathlibExt.AlexanderOneVariable` | `AlexanderOneVariable.lean` |
 | `MathlibExt.AlexandrovConeSheaf` | `AlexandrovConeSheaf.lean` |
 | `MathlibExt.AlgebraicKOne` | `AlgebraicKOne.lean` |
 | `MathlibExt.AlgebraicKOneEuclidean` | `AlgebraicKOneEuclidean.lean` |
@@ -526,6 +527,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DividedPowerBialgebra` | `DividedPowerBialgebra.lean` |
 | `MathlibExt.DividedPowerHurwitzRing` | `DividedPowerHurwitzRing.lean` |
 | `MathlibExt.DividedPowerSL2Tower` | `DividedPowerSL2Tower.lean` |
+| `MathlibExt.DolbeaultTwist` | `DolbeaultTwist.lean` |
 | `MathlibExt.DomainWallZeroMode` | `DomainWallZeroMode.lean` |
 | `MathlibExt.DominantPermutation` | `DominantPermutation.lean` |
 | `MathlibExt.DoubledDirac` | `DoubledDirac.lean` |
@@ -983,6 +985,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.OrderedConeCrossing` | `OrderedConeCrossing.lean` |
 | `MathlibExt.OrderedConeFaces` | `OrderedConeFaces.lean` |
 | `MathlibExt.OrderedConeProjective` | `OrderedConeProjective.lean` |
+| `MathlibExt.OrderedOrthogonalPart` | `OrderedOrthogonalPart.lean` |
 | `MathlibExt.OrderPolytopeLowestTerms` | `OrderPolytopeLowestTerms.lean` |
 | `MathlibExt.OrderPolytopeNewtonPolygon` | `OrderPolytopeNewtonPolygon.lean` |
 | `MathlibExt.OrderPolytopeQEhrhart` | `OrderPolytopeQEhrhart.lean` |
@@ -1371,6 +1374,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TangentHopfAlgebra` | `TangentHopfAlgebra.lean` |
 | `MathlibExt.TangentHopfIntegral` | `TangentHopfIntegral.lean` |
 | `MathlibExt.TangentSimplicial` | `TangentSimplicial.lean` |
+| `MathlibExt.TangentTowerEvaluation` | `TangentTowerEvaluation.lean` |
 | `MathlibExt.TannakaCoendOneObject` | `TannakaCoendOneObject.lean` |
 | `MathlibExt.TannakaCriterion` | `TannakaCriterion.lean` |
 | `MathlibExt.TannakaEquivalence` | `TannakaEquivalence.lean` |
@@ -1546,6 +1550,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GaussianComparison.*` | `12 files` |
 | `MathlibExt.GrobnerShirshov.*` | `1 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
+| `MathlibExt.HolonomyBraiding.*` | `7 files` |
 | `MathlibExt.Hyperbolic.*` | `3 files` |
 | `MathlibExt.IharaBass.*` | `8 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
@@ -1595,6 +1600,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TetrahedronIndex.*` | `3 files` |
 | `MathlibExt.TiltingSl2.*` | `8 files` |
 | `MathlibExt.Toric.*` | `5 files` |
+| `MathlibExt.TorusJones.*` | `4 files` |
 | `MathlibExt.TwistedGroupAlgebra.*` | `14 files` |
 | `MathlibExt.TwistedTorsion.*` | `6 files` |
 | `MathlibExt.WeightedGraph.*` | `5 files` |

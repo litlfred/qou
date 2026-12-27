@@ -13,7 +13,7 @@
   "label": "rem:birkhoff-qdifference-riemann-problem-prior-art",
   "kind": "remark",
   "title": "Prior art: Birkhoff's connection matrix for $q$-difference systems, and its hypothesis",
-  "interprets": "papers/quantum-observable-universe/blocks/conj-qdifference-kernel-prolongation-symbol",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-c1-theta-zero-locus-and-pole-divisor",
   "cites": [
     "references/birkhoff1913"
   ],

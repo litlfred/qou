@@ -1193,6 +1193,7 @@ import MathlibExt.DirectionalWronskian
 import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
+import MathlibExt.DolbeaultTwist
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.FibredChains
 import MathlibExt.FibredContraction
@@ -3742,6 +3743,7 @@ import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.JetLevelTrace
 import QOU.LiftingDescent.TransientTraceNotDilog
+import QOU.LiftingDescent.MassNotHolonomyPlusDilog
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
@@ -3819,6 +3821,7 @@ import QOU.MassTheory.Backing.MarkovTraceRatioExact
 import QOU.MassTheory.Backing.MassElementNF
 import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 import QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe
+import QOU.MassTheory.Backing.BindingRecurrenceNotConstant
 import QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
 import QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant
 import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
@@ -4827,6 +4830,7 @@ import QOU.Nuclear.NeutronStrandRelease
 import QOU.Nuclear.NeutronTransitionLegs
 import QOU.Nuclear.NilssonDeformedShellAndOddOddPairing
 import QOU.Nuclear.NineStrandConditionalDischarge
+import QOU.Nuclear.NoGluonLeastAction
 import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
 import QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
@@ -5257,6 +5261,7 @@ import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2ThermalStepRegister
 import QOU.PreTranscription.T2VacuumKoszulExclusion
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
+import QOU.PreTranscription.T2VaryingParameterReading
 import QOU.PreTranscription.TraceMonoid.Dependence
 import QOU.PreTranscription.TraceMonoid.NormalForm
 import QOU.PreTranscription.TraceMonoid.PositiveBraids
@@ -5905,6 +5910,7 @@ import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VertexInsertion
+import QOU.StandardModel.FixedStrandQILP
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
@@ -7649,6 +7655,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.Action
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.AngleFrames
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCover
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CoverOfConditions
@@ -7664,6 +7671,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometrySurjective
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.NoShrink
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.PlacedIsIdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.VolumeMaximum
 import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
