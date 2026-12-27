@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-joint-galois-braid-discharged",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:joint-galois-braid-discharged",
+  "kind": "proof",
+  "title": "Proof of Joint motivic-Galois $\\times$ braid action commutes on every bi-filtration cell — discharged",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-joint-galois-braid-discharged"
+  ],
+  "text": "joint-galois-braid-discharged-proof.md",
+  "provenance": "authored"
+}
