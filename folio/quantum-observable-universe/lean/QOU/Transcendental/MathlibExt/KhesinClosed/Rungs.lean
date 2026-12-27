@@ -3,8 +3,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop
 /-!
 # Short segments to a fixed point
 
-Let `u` be a map into a small chart that is spread out near the point `m`, and let `p ≠ m` be a point
-of the chart. Then the segments of the chart from `u(y)` to `p` are spread out near `m`
+Let `u` be a map into a small chart that is spread out near the point `m`, and let `p ≠ m` be a
+point of the chart. Then the segments of the chart from `u(y)` to `p` are spread out near `m`
 (`offFam_rung`), and for almost every `y` they do not meet `m` (`rung_misses`).
 
 Archimedean step: T2 volume under a homothety

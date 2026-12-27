@@ -197,7 +197,8 @@ lemma ae_of_volume (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
 
 /-- A homothety pulls back volumes by the third power of its ratio. -/
 lemma volume_homothety {t : ℝ} (ht : 0 < 1 - t) (z₁ : R3) (T : Set R3) :
-    volume ((fun z : R3 => z + t • (z₁ - z)) ⁻¹' T) = ENNReal.ofReal ((1 - t) ^ 3)⁻¹ * volume T := by
+    volume ((fun z : R3 => z + t • (z₁ - z)) ⁻¹' T) = ENNReal.ofReal ((1 - t) ^ 3)⁻¹ * volume
+        T := by
   have h1 : (fun z : R3 => z + t • (z₁ - z)) = (fun z => z + t • z₁) ∘ fun z => (1 - t) • z := by
     funext z; ext i
     simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, Function.comp_apply]; ring
@@ -287,7 +288,8 @@ theorem fam_cone (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     ext i
     simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   · obtain ⟨C, hC, h1⟩ := speed_cseg hℓ hk R
-    exact ⟨C, hC, fun p x => Eventually.of_forall fun t ht => h1 _ _ (hR p x) (le_max_right _ _) t ht⟩
+    exact ⟨C, hC, fun p x => Eventually.of_forall fun t ht => h1 _ _ (hR p x) (le_max_right _ _) t
+        ht⟩
   · obtain ⟨δ, hδ, h1⟩ := Metric.uniformContinuousOn_iff.1
       ((isCompact_nrm_le R).uniformContinuousOn_of_continuous hcs.continuousOn) ε hε
     have hR0 : 0 ≤ R := (nrm_nonneg _).trans (le_max_right _ _)

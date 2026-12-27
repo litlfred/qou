@@ -134,7 +134,8 @@ variable [T2Space M]
 /-- **Translations.** Let `u` and `u + v` be two points of a ball in the target of the chart at
 `x₀`. The translation by `v` moves a neighbourhood of the first point into any neighbourhood of the
 second. -/
-theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {x₀ : M} {r : ℝ}
+theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
+    (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {x₀ : M} {r : ℝ}
     (hr : Metric.ball (extChartAt I x₀ x₀) r ⊆ (extChartAt I x₀).target) {x y : M}
     (hx : x ∈ (extChartAt I x₀).source) (hy : y ∈ (extChartAt I x₀).source)
     (hxr : extChartAt I x₀ x ∈ Metric.ball (extChartAt I x₀ x₀) r)
@@ -228,7 +229,8 @@ theorem exists_translation (hI : ∀ x : M, extChartAt I x x ∈ interior (range
       _ ≤ C * volume B := (hcmp B inter_subset_left hB).1
       _ ≤ C * volume A' := by
           refine mul_le_mul_left' ?_ C
-          refine (measure_mono (t := (fun u => u + s • v) ⁻¹' A') inter_subset_right).trans (le_of_eq ?_)
+          refine (measure_mono (t := (fun u => u + s • v) ⁻¹' A') inter_subset_right).trans
+              (le_of_eq ?_)
           exact measure_preimage_add_right (volume : Measure E3) (s • v) A'
       _ ≤ C * (C * ν (e.source ∩ e ⁻¹' A')) := by
           gcongr

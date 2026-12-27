@@ -4,8 +4,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
 # The absolute Gauss integral of two curves in a ball of a chart
 
 `absGauss k R a e` is the integral of `|gauss|` over the curves `a` and `e`, in the coordinates of
-the chart `k`, over the part of `a` in the ball of radius `R`. It bounds the winding number of a loop
-(`windingNo_le_absGauss`), it adds up over joined curves, it does not change when a curve is
+the chart `k`, over the part of `a` in the ball of radius `R`. It bounds the winding number of a
+loop (`windingNo_le_absGauss`), it adds up over joined curves, it does not change when a curve is
 reversed, and it is at most the product of the speeds times the integral of `1/r²`
 (`absGauss_le_kap`).
 
@@ -36,7 +36,8 @@ lemma restrict_Ioc_eq_Ioo (a b : ℝ) :
     (volume : Measure ℝ).restrict (Ioc a b) = volume.restrict (Ioo a b) :=
   (Measure.restrict_congr_set Ioo_ae_eq_Ioc).symm
 
-/-- The integral of `F(c, c')` along the curve `c` on `[0, 1]`, with the velocity in the chart `k`. -/
+/-- The integral of `F(c, c')` along the curve `c` on `[0, 1]`, with the velocity in the chart `k`.
+-/
 def lineL (k : OpenPartialHomeomorph M R3) (F : M → R3 → ℝ≥0∞) (c : ℝ → M) : ℝ≥0∞ :=
   ∫⁻ t in Icc (0 : ℝ) 1, F (c t) (deriv (fun t => k (c t)) t)
 
@@ -112,7 +113,8 @@ lemma lineL_jn (hF : Homog F) (c c' : ℝ → M) :
   rw [e2] at h2
   have h3 : Ioc (0 : ℝ) 1 = Ioc 0 (1 / 2) ∪ Ioc (1 / 2) 1 :=
     (Ioc_union_Ioc_eq_Ioc (by norm_num) (by norm_num)).symm
-  have h0 : ∀ c : ℝ → M, lineL k F c = ∫⁻ t in Ioo (0 : ℝ) 1, F (c t) (deriv (fun t => k (c t)) t) :=
+  have h0 : ∀ c : ℝ → M, lineL k F c = ∫⁻ t in Ioo (0 : ℝ) 1,
+      F (c t) (deriv (fun t => k (c t)) t) :=
     fun c => by rw [lineL, restrict_Icc_eq_Ioo]
   rw [h0 c, h0 c', ← h1, ← h2, h0, ← restrict_Ioc_eq_Ioo, h3, lintegral_union measurableSet_Ioc
     (Ioc_disjoint_Ioc_of_le le_rfl), restrict_Ioc_eq_Ioo, restrict_Ioc_eq_Ioo]

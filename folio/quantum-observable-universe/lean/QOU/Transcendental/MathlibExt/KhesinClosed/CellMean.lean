@@ -4,10 +4,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
 /-!
 # The mean linking number with a small loop
 
-The unit loop `legLoop g C 1 y` runs along the orbit of `y` for the time one, and is closed through a
-point `m` by paths `C`. The mean over `y` of its linking number with a small loop `b` in a chart is
-the integral along `b` of a potential of the field (`cell_mean`). The parts of the angle along the
-closing paths cancel in the mean, because the flow preserves the volume (`coboundary_mean`).
+The unit loop `legLoop g C 1 y` runs along the orbit of `y` for the time one, and is closed through
+a point `m` by paths `C`. The mean over `y` of its linking number with a small loop `b` in a chart
+is the integral along `b` of a potential of the field (`cell_mean`). The parts of the angle along
+the closing paths cancel in the mean, because the flow preserves the volume (`coboundary_mean`).
 
 Archimedean step: T2 the kernel `1/r²` is integrable
 -/
@@ -69,7 +69,8 @@ theorem coboundary_mean {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} {φ 
   exact absurd (key n) (not_le.2 hn)
 
 /-- A loop in a chart is a closed curve. -/
-lemma closedCurve_chart {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
+lemma closedCurve_chart {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : OpenPartialHomeomorph M R3}
     (hk : SmoothChart I k) {b : ℝ → M} (hb : IsLoop I b)
     (hbk : ∀ t ∈ Icc (0 : ℝ) 1, b t ∈ k.source) : ClosedCurve 1 fun t => k (b t) := by
@@ -144,7 +145,8 @@ theorem cell_mean [SimplyConnectedSpace M] (h : IsFieldOn I μ ξ) (hν : IsVolu
     have m2 : Measurable fun z : M × ℝ => b (cut z.2) :=
       (hbc.comp_continuous continuous_cut cut_mem).measurable.comp measurable_snd
     obtain ⟨K, hK, h1⟩ := mean_dbl hI hμ hν hC hoff.off hoff.meas (fun _ => m1) (fun _ => m2) hk R
-    have m4 : Measurable fun z : M × M => dbl k R (C z.1) b := measurable_dbl (e := fun _ => b) m1 m2
+    have m4 : Measurable fun z : M × M => dbl k R (C z.1) b :=
+        measurable_dbl (e := fun _ => b) m1 m2
     have m3 : Measurable fun y => dbl k R (C y) b := m4.comp (measurable_id.prodMk measurable_id)
     have hfin : ∫⁻ y, dbl k R (C y) b ∂ν ≠ ⊤ := by
       have h2 := h1 () ()
@@ -205,7 +207,8 @@ theorem cell_mean [SimplyConnectedSpace M] (h : IsFieldOn I μ ξ) (hν : IsVolu
             (continuousOn_of_piecewise p3)) (hdk _ s3), flatTurn_rev hk.target hη
               (continuousOn_of_piecewise p3) (hdk _ c2)]
     have e2 : orb g 1 y = fun s => g s y := funext fun s => by rw [orb, one_mul]
-    have w4 := flatTurn_orbit hk hη p1 (ξ := ξ) (by rw [e2]; exact hg.deriv y) (hdk _ c4) hρ hB0 hB hR
+    have w4 := flatTurn_orbit hk hη p1 (ξ := ξ) (by rw [e2]; exact hg.deriv y) (hdk _ c4) hρ hB0 hB
+        hR
     rw [e2] at w4
     rw [w3, e2, w4] at w2
     have hp := Real.pi_pos.ne'

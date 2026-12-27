@@ -7,9 +7,10 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # A bound for the winding number
 
 Let the closed curve `η` lie in the ball of radius `ρ` of the chart `k`. The winding number of `η`
-along a loop `a` is at most four times the integral of `|gauss|` over `η` and the part of `a` in a larger
-ball of the chart (`windingNo_bound`). Off that ball the circle map of `η` stays in the right half
-plane. The angle is composed with a map `flat` that is constant where the cosine is positive.
+along a loop `a` is at most four times the integral of `|gauss|` over `η` and the part of `a` in a
+larger ball of the chart (`windingNo_bound`). Off that ball the circle map of `η` stays in the
+right half plane. The angle is composed with a map `flat` that is constant where the cosine is
+positive.
 
 Archimedean step: T2 a function whose local variation is bounded by an integral
 -/
@@ -325,7 +326,8 @@ theorem circleMap_along {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) 
     rw [hdens]; ring
 
 omit [T2Space M] [ChartedSpace H M] in
-/-- Off the ball of radius `R` of the chart, the circle map of the curve has a positive real part. -/
+/-- Off the ball of radius `R` of the chart, the circle map of the curve has a positive real part.
+-/
 lemma circleMap_far {k : OpenPartialHomeomorph M R3} {η : ℝ → R3} (hη : ClosedCurve 1 η) {ρ B R : ℝ}
     (hρ : ∀ t ∈ Icc (0 : ℝ) 1, nrm (η t) ≤ ρ) (hB0 : 0 ≤ B)
     (hB : ∀ᵐ t ∂volume.restrict (Ioc 0 1), nrm (deriv η t) ≤ B) (hR : ρ + B < R) {x : M}

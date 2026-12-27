@@ -4,9 +4,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellBound
 # The mean linking number of a family of loops with a fixed loop
 
 Bounds with a uniformly bounded mean over the two starting points (`Dom`) add up. The linking number
-of the loops of a family `a` with cells in a chart has such a bound (`cell_dom`), and therefore so has
-the linking number with a fixed loop off the centre of the family (`link_fixed`): the fixed loop is
-filled by finitely many small cells.
+of the loops of a family `a` with cells in a chart has such a bound (`cell_dom`), and therefore so
+has the linking number with a fixed loop off the centre of the family (`link_fixed`): the fixed
+loop is filled by finitely many small cells.
 
 Archimedean step: T2 the kernel `1/r²` is integrable
 -/
@@ -184,7 +184,8 @@ theorem link_fixed [SimplyConnectedSpace M] [IsFiniteMeasure ν]
   rw [link_fill_right hI hμ hal' hb he hx hn hl, Int.cast_sum]
   calc ENNReal.ofReal |∑ q, ((l q : ℤ) : ℝ)| ≤ ENNReal.ofReal (∑ q, |((l q : ℤ) : ℝ)|) :=
         ENNReal.ofReal_le_ofReal (Finset.abs_sum_le_sum_abs _ _)
-    _ = ∑ q, ENNReal.ofReal |((l q : ℤ) : ℝ)| := ENNReal.ofReal_sum_of_nonneg fun _ _ => abs_nonneg _
+    _ = ∑ q, ENNReal.ofReal |((l q : ℤ) : ℝ)| := ENNReal.ofReal_sum_of_nonneg fun _ _ =>
+        abs_nonneg _
     _ ≤ _ := Finset.sum_le_sum fun q _ => h2 q p q' x y (he.ends q) (he.smooth q) (h1 q)
         (fun i => by filter_upwards [hE q i] with t h ht using (h ht).trans (hEs q i)) _ (hl q)
 

@@ -4,10 +4,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 /-!
 # A closed orbit as a sum of loops
 
-Let `C(x)` be a path from `x` to a fixed point `m`, for every `x`. The orbit of `y` for the time `T`,
-closed by a path `c`, is a sum of loops through `m`: one for each unit of time, one for the rest of the
-time, and one that contains the path `c`. The linking number with a loop `a` adds up over these loops
-(`split_link`).
+Let `C(x)` be a path from `x` to a fixed point `m`, for every `x`. The orbit of `y` for the time
+`T`, closed by a path `c`, is a sum of loops through `m`: one for each unit of time, one for the
+rest of the time, and one that contains the path `c`. The linking number with a loop `a` adds up
+over these loops (`split_link`).
 
 Archimedean step: T1 the angle along a curve
 -/
@@ -62,7 +62,8 @@ lemma errLoop_closed {c : M → M → ℝ → M} (hc : ∀ x y, c x y 0 = x) {C 
 theorem split_link [CompactSpace M] [IsManifold I ∞ M] [SimplyConnectedSpace M]
     (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {μ : ThreeForm I M} (hμ : IsVolumeForm μ)
     {g : ℝ → M → M} (h0 : ∀ x, g 0 x = x) (hadd : ∀ s t x, g (s + t) x = g s (g t x))
-    (hgs : ∀ p x, PiecewiseC1 I (orb g p x) 1) {c : M → M → ℝ → M} (hc : ∀ x y, IsPath I (c x y) x y)
+    (hgs : ∀ p x, PiecewiseC1 I (orb g p x) 1) {c : M → M → ℝ → M}
+        (hc : ∀ x y, IsPath I (c x y) x y)
     {m : M} {C : M → ℝ → M} (hC : ∀ x, IsPath I (C x) x m) {T : ℝ} (hT : 0 < T) {N : ℕ}
     (hN : (N : ℝ) < T) {a : ℝ → M} (ha : IsLoop I a) {y : M} (hB : IsLoop I (unitOrbit g c T y))
     (hao : Apart a (orb g T y)) (haC : ∀ j ≤ N, Apart a (C (g j y))) (haT : Apart a (C (g T y)))

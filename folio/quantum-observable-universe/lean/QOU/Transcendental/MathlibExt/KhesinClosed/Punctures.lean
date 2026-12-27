@@ -231,7 +231,8 @@ lemma exists_fill {g : ℂ → Circle} {Z : Set ℂ} {z : ℂ} {r : ℝ} (hr : 0
       have hd : ContinuousOn (dir z) ((Metric.closedBall 0 1 \ (Z \ {z})) ∩ {v | v ≠ z}) :=
         (continuousOn_dir_right z).mono inter_subset_right
       have hp : ContinuousOn push ((Metric.closedBall 0 1 \ (Z \ {z})) ∩ {v | v ≠ z}) := by
-        refine continuousOn_const.add (ContinuousOn.mul ?_ (continuous_subtype_val.comp_continuousOn hd))
+        refine continuousOn_const.add
+            (ContinuousOn.mul ?_ (continuous_subtype_val.comp_continuousOn hd))
         exact (Complex.continuous_ofReal.comp (by fun_prop)).continuousOn
       have hm : MapsTo push ((Metric.closedBall 0 1 \ (Z \ {z})) ∩ {v | v ≠ z})
           (Metric.closedBall 0 1 \ Z) := fun v hv => by
@@ -281,7 +282,8 @@ lemma isVar_zero (Z : Finset ℂ) : ∀ g : ℂ → Circle,
     · have h4 : r < ‖w - z‖ := by
         by_contra h
         exact hrZ w (by rw [Metric.mem_closedBall, dist_eq_norm]; exact not_lt.1 h) hw
-      filter_upwards [h0 w (Finset.mem_insert_of_mem hw), Ioo_mem_nhdsGT (sub_pos.2 h4)] with ρ h5 h6
+      filter_upwards [h0 w (Finset.mem_insert_of_mem hw), Ioo_mem_nhdsGT (sub_pos.2 h4)] with ρ h5
+          h6
       refine h5.congr fun s _ => h2 _ ?_
       have h7 := norm_ring_sub (z := w) h6.1.le s
       have h8 := norm_sub_norm_le (w - z) (w - ring w ρ s)

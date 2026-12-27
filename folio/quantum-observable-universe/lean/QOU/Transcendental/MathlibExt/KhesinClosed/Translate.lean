@@ -4,8 +4,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
 /-!
 # The two ways to write the linking number
 
-`IsLinkingNumber` uses discs of the plane `ℝ²` and closed curves on `[0, L]`; `Link` uses discs of `ℂ`
-and loops in unit time. Both are the same (`isLinkingNumber_iff`).
+`IsLinkingNumber` uses discs of the plane `ℝ²` and closed curves on `[0, L]`; `Link` uses discs of
+`ℂ` and loops in unit time. Both are the same (`isLinkingNumber_iff`).
 
 Archimedean step: T1 the unit circle by its angle
 -/
@@ -63,7 +63,8 @@ lemma crossSign_eq {F : KhesinCorrected.E2 → M} {b : ℝ → M} {L : ℝ} (hL 
     exact congrArg (fun T => T v) (hF.hasMFDerivAt.comp w h2).mfderiv
   have h3 : (vel (I := I) (fun s => b (L * s)) t : KhesinCorrected.E3) =
       L • (vel (I := I) b (L * t) : KhesinCorrected.E3) := by
-    have k1 : ∀ r (_ : r = L * t), (vel (I := I) b r : KhesinCorrected.E3) = vel (I := I) b (L * t) := by
+    have k1 : ∀ r (_ : r = L * t), (vel (I := I) b r : KhesinCorrected.E3) = vel (I := I) b
+        (L * t) := by
       rintro r rfl; rfl
     have k2 : ∀ c (_ : c = fun s => b (L * s)), (vel (I := I) c t : KhesinCorrected.E3) =
         vel (I := I) (fun s => b (L * s)) t := by rintro c rfl; rfl
@@ -114,7 +115,8 @@ lemma mdiff_pl {F : KhesinCorrected.E2 → M} (h : ContMDiffOn 𝓘(ℝ, KhesinC
   (h.contMDiffAt (Metric.isOpen_ball.mem_nhds (pl_mem_ball.2 hw))).mdifferentiableAt le_rfl
 
 /-- From discs of the plane to discs of `ℂ`. -/
-theorem link_of_isLinkingNumber [IsManifold I ∞ M] {a b : ℝ → M} {L L' : ℝ} (hL : 0 < L) (hL' : 0 < L')
+theorem link_of_isLinkingNumber [IsManifold I ∞ M] {a b : ℝ → M} {L L' : ℝ} (hL : 0 < L)
+    (hL' : 0 < L')
     (ha : IsLoop I fun s => a (L * s)) (hb : IsLoop I fun s => b (L' * s)) {n : ℤ} :
     IsLinkingNumber μ a L b L' n → Link μ (fun s => a (L * s)) (fun s => b (L' * s)) n := by
   have hb01 : b (L' * 1) = b (L' * 0) := hb.closed
@@ -134,7 +136,8 @@ theorem link_of_isLinkingNumber [IsManifold I ∞ M] {a b : ℝ → M} {L L' : �
     · exact lt_of_le_of_ne (nonneg_of_mul_nonneg_right h3.1 hL') fun h => h5 (by simp [← h])
     · exact (mul_lt_iff_lt_one_right hL').1 h3.2
   have hsg : ∀ (w : ℂ) (t : ℝ) (hw : w ∈ Metric.ball (0 : ℂ) 1) (h : b (L' * t) = F (pl w)),
-      crossSign μ F b (pl w) (L' * t) h = edgeSign μ (fun w => F (pl w)) (fun s => b (L' * s)) w t :=
+      crossSign μ F b (pl w) (L' * t) h = edgeSign μ (fun w => F (pl w)) (fun s => b (L' * s)) w
+          t :=
     fun w t hw h => crossSign_eq hL' (mdiff_pl hs hw) h
   refine ⟨h0', fun w => F (pl w), X, ⟨?_, ?_, ?_⟩, hsp', ⟨fun w hw t ht => ?_, fun p hp =>
     ⟨(hin p hp).1, (hin p hp).2.1⟩, fun p hp => ?_, fun p hp => ?_⟩, ?_⟩

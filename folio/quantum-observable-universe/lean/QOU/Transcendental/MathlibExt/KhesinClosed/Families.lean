@@ -3,12 +3,12 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.KernelSpread
 /-!
 # Families of curves that start at the points of the manifold
 
-`Fam I ν m a`: the curves `a p x`, for `x` in `M` and a parameter `p`, have uniformly bounded speeds,
-are uniformly equicontinuous, and are spread out except near the point `m`: at each time either all
-the curves are near `m`, or the image of the measure is at most a constant times the measure. Almost
-all of them miss a given curve that does not pass through `m`. Joined curves, reversed curves
-and curves that start at the image under a flow are again such families. The orbits of a flow are an
-example, for every `m`.
+`Fam I ν m a`: the curves `a p x`, for `x` in `M` and a parameter `p`, have uniformly bounded
+speeds, are uniformly equicontinuous, and are spread out except near the point `m`: at each time
+either all the curves are near `m`, or the image of the measure is at most a constant times the
+measure. Almost all of them miss a given curve that does not pass through `m`. Joined curves,
+reversed curves and curves that start at the image under a flow are again such families. The orbits
+of a flow are an example, for every `m`.
 
 Archimedean step: T1 a continuous function on a compact set is uniformly continuous
 -/
@@ -249,7 +249,8 @@ theorem fam_orbit {ξ : Field I M} (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasur
   · refine ⟨1, by simp, fun p t _ => Or.inr fun A hA => ?_⟩
     rw [one_mul]
     exact ((flow_pres h hν hg _).measure_preimage hA.nullMeasurableSet).le
-  · filter_upwards [measure_eq_zero_iff_ae_notMem.1 (orbit_meets_null h hν hg he)] with x hx s _ t ht
+  · filter_upwards [measure_eq_zero_iff_ae_notMem.1 (orbit_meets_null h hν hg he)] with x hx s _ t
+      ht
       h2 using hx ⟨_, t, ht, h2⟩
   · obtain ⟨C, hC, h1⟩ := hℓ.field h.interior h.smooth
     refine ⟨C, hC, fun p x => Eventually.of_forall fun t _ => ?_⟩

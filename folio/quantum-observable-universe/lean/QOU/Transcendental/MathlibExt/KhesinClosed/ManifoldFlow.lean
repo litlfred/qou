@@ -123,7 +123,8 @@ theorem curve_eq [T2Space M] (h : IsFieldOn I μ ξ) {c d : ℝ → M} (hc : IsC
   exact (this ▸ mem_univ t : t ∈ {t | c t = d t})
 
 omit [IsManifold I ∞ M] in
-lemma isCurve_flow {g : ℝ → M → M} (hg : IsFlow ξ g) (x : M) : IsCurve ξ fun s => g s x := hg.deriv x
+lemma isCurve_flow {g : ℝ → M → M} (hg : IsFlow ξ g) (x : M) : IsCurve ξ fun s => g s x :=
+    hg.deriv x
 
 /-- The group law. -/
 theorem flow_add_manifold [T2Space M] (h : IsFieldOn I μ ξ) {g : ℝ → M → M} (hg : IsFlow ξ g)
@@ -148,7 +149,8 @@ theorem exists_flow_box [T2Space M] (h : IsFieldOn I μ ξ) {g : ℝ → M → M
   have hV : IsOpen (e.source ∩ e ⁻¹' Metric.ball (e x₀) (r / 2)) :=
     (continuousOn_extChartAt x₀).isOpen_inter_preimage (isOpen_extChartAt_source x₀)
       Metric.isOpen_ball
-  refine ⟨r, Y, K, Ξ, G, w, F, _, hV, ⟨mem_extChartAt_source x₀, Metric.mem_ball_self (by linarith)⟩,
+  refine ⟨r, Y, K, Ξ, G, w, F, _, hV,
+      ⟨mem_extChartAt_source x₀, Metric.mem_ball_self (by linarith)⟩,
     inter_subset_left, r / (2 * (Ξ + 1)), by positivity, fun y hy => ?_⟩
   set ε := r / (2 * (Ξ + 1))
   have hε : 0 < ε := by positivity

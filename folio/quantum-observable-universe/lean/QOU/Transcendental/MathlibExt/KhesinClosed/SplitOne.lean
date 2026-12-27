@@ -3,9 +3,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Traces
 /-!
 # The linking number of a loop with a closed orbit
 
-The orbit of `y`, closed by a path through a middle point, is a loop (`isLoop_unitOrbit`). Its linking
-number with a loop `a` that does not meet the curves of `y` is the sum of the linking numbers with the
-unit loops, with the loop of the remaining time and with a quadrilateral (`split_one`).
+The orbit of `y`, closed by a path through a middle point, is a loop (`isLoop_unitOrbit`). Its
+linking number with a loop `a` that does not meet the curves of `y` is the sum of the linking
+numbers with the unit loops, with the loop of the remaining time and with a quadrilateral
+(`split_one`).
 
 Archimedean step: T1 the angle along a curve
 -/

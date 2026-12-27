@@ -31,10 +31,12 @@ lemma link_cell_eq_zero (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3}
     (hn : Link μ b (bdry (e 0) (e 1) (e 2) (e 3)) n) : n = 0 := by
   choose E hE0 hE using fun i => exists_chart_speed hk (hs i) fun t ht => (hin i t ht).1
   have h1 := link_cell_le (A := 0) hμ hk (Finset.sum_nonneg fun j (_ : j ∈ Finset.univ) => hE0 j)
-    (lt_add_one (ρ + 4 * ∑ j, E j)) hb (Eventually.of_forall fun s hs h => absurd h (hbk s hs)) hc hs
+    (lt_add_one (ρ + 4 * ∑ j, E j)) hb (Eventually.of_forall fun s hs h => absurd h (hbk s hs)) hc
+        hs
       hin (fun i => by
         filter_upwards [hE i] with t h ht
-        exact (h ht).trans (Finset.single_le_sum (f := E) (fun j _ => hE0 j) (Finset.mem_univ i))) hn
+        exact (h ht).trans (Finset.single_le_sum (f := E) (fun j _ => hE0 j) (Finset.mem_univ i)))
+            hn
   simp only [zero_mul, mul_zero, ENNReal.ofReal_zero, Finset.sum_const_zero, nonpos_iff_eq_zero,
     ENNReal.ofReal_eq_zero] at h1
   exact_mod_cast abs_nonpos_iff.1 h1
@@ -87,7 +89,8 @@ theorem link_stable (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (h
     have h6 := h5.2
     have h7 := hstep j hj
     linarith
-  let r : ℕ → ℝ → M := fun j => cseg (k' (a (t j))) (k' (a (t j)) (a (t j))) (k' (a (t j)) (a' (t j)))
+  let r : ℕ → ℝ → M := fun j =>
+      cseg (k' (a (t j))) (k' (a (t j)) (a (t j))) (k' (a (t j)) (a' (t j)))
   have hr0 : ∀ j, r j 0 = a (t j) := fun j => by
     simp only [r]
     rw [cseg_zero, (k' _).left_inv (hkρ' _ _ (Metric.mem_ball_self hd')).1]

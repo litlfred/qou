@@ -4,9 +4,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral
 # The integral of a potential along a curve
 
 `lint α c` is the integral of the form `α` along `c`. For a potential `α` of the field it exists for
-every piecewise `C¹` curve (`integrable_lint`), adds up over the pieces of a curve (`lint_pieces`) and
-over joined curves (`lint_jn`), and changes sign for the reversed curve (`lint_rev`). The absolute
-value of `α` is a gauge (`isGauge_form`), so that curves of bounded speed have bounded integrals.
+every piecewise `C¹` curve (`integrable_lint`), adds up over the pieces of a curve (`lint_pieces`)
+and over joined curves (`lint_jn`), and changes sign for the reversed curve (`lint_rev`). The
+absolute value of `α` is a gauge (`isGauge_form`), so that curves of bounded speed have bounded
+integrals.
 
 Archimedean step: T1 the substitution rule
 -/
@@ -215,7 +216,8 @@ theorem integrable_lint (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)
   have hu : u ≤ t₀ := max_le ht₀.1 (by linarith)
   have hv : t₀ ≤ v := le_min ht₀.2 (by linarith)
   have huv : u < v := by
-    refine max_lt (lt_min one_pos (by linarith [ht₀.1])) (lt_min (by linarith [ht₀.2]) (by linarith))
+    refine max_lt (lt_min one_pos (by linarith [ht₀.1]))
+        (lt_min (by linarith [ht₀.2]) (by linarith))
   have hsub : ∀ t ∈ Icc u v, c t ∈ k.source := fun t ht => hεs ⟨by
     have h1 := (le_max_right _ _).trans ht.1
     have h2 := ht.2.trans (min_le_right _ _)
@@ -265,7 +267,8 @@ lemma lint_jn (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : I
     norm_num
   have h3 : ∫ t in (1 / 2 : ℝ)..1, α (jn e e' t) (vel (jn e e') t) = lint α e' := by
     rw [integral_congr_curve α (c := fun t => e' (2 * t + -1)) (by norm_num) fun t ht => by
-      rw [jn, if_neg (not_le.2 ht.1)]; congr 1, integral_affine α e' (-1) (1 / 2) 1 two_ne_zero, lint]
+      rw [jn, if_neg (not_le.2 ht.1)]; congr 1, integral_affine α e' (-1) (1 / 2) 1 two_ne_zero,
+          lint]
     norm_num
   rw [← h2, ← h3, lint, intervalIntegral.integral_add_adjacent_intervals] <;>
     refine h1.mono_set ?_ <;> rw [uIcc_of_le (by norm_num), uIcc_of_le (by norm_num)]

@@ -133,7 +133,8 @@ lemma quasi_affine (d : ℝ) :
   exact (measurePreserving_add_right volume d).quasiMeasurePreserving.comp a1
 
 /-- The speed of two paths, one after the other. -/
-lemma speed_join {ℓ : Gauge I M} (hℓ : IsGauge ℓ) {τ ρ : ℝ → M → M} {x : M} {C D : ℝ} (hC : 0 ≤ C) (hD : 0 ≤ D)
+lemma speed_join {ℓ : Gauge I M} (hℓ : IsGauge ℓ) {τ ρ : ℝ → M → M} {x : M} {C D : ℝ} (hC : 0 ≤ C)
+    (hD : 0 ≤ D)
     (h0 : ρ 0 (τ 1 x) = τ 1 x) (h1 : PiecewiseC1 I (fun s => τ s x) 1)
     (h2 : PiecewiseC1 I (fun s => ρ s (τ 1 x)) 1)
     (h3 : ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 → ℓ (τ s x) (vel (fun s => τ s x) s) ≤ C)

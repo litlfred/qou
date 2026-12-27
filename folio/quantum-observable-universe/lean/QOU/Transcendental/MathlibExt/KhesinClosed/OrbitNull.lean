@@ -6,9 +6,9 @@ import Mathlib.MeasureTheory.Measure.Hausdorff
 /-!
 # An orbit almost never meets a given curve
 
-`g` is the flow of a field with a potential on a closed `3`-manifold, and `b` a piecewise `C¹` curve.
-The points whose orbit meets the curve form a null set (`orbit_meets_null`): they are the points
-`g_{-s} (b t)`, a Lipschitz image of a set of the plane.
+`g` is the flow of a field with a potential on a closed `3`-manifold, and `b` a piecewise `C¹`
+curve. The points whose orbit meets the curve form a null set (`orbit_meets_null`): they are the
+points `g_{-s} (b t)`, a Lipschitz image of a set of the plane.
 
 Archimedean step: T2 the Hausdorff dimension of a Lipschitz image
 -/

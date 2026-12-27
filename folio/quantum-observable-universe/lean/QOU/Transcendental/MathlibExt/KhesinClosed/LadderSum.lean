@@ -4,8 +4,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
 # Two loops joined by a ladder
 
 If the loops `b` and `b'` are joined by rungs at finitely many times, then the linking numbers of a
-loop `a` with `b` and with `b'` differ by the sum of the linking numbers with the cells of the ladder
-(`ladder_sum`).
+loop `a` with `b` and with `b'` differ by the sum of the linking numbers with the cells of the
+ladder (`ladder_sum`).
 
 Archimedean step: T1 the angle along a curve
 -/

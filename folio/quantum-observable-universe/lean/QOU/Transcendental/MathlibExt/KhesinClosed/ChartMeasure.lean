@@ -37,7 +37,8 @@ theorem map_chart_eq {μ : ThreeForm I M} {ν : Measure M} (hν : IsVolumeMeasur
     exact (congrArg (fun T => T v) h.fderiv).symm
   have hdens : ∀ z, chartDensity μ k z = (fderiv ℝ Ψ z).det * density μ x₀ (toR3.symm (Ψ z)) :=
     fun z => by
-      rw [chartDensity_eq hk μ x₀ (hx.mem z), hD, hD, hD, fderiv_eq_jac_mulVec, fderiv_eq_jac_mulVec,
+      rw [chartDensity_eq hk μ x₀ (hx.mem z), hD, hD, hD, fderiv_eq_jac_mulVec,
+          fderiv_eq_jac_mulVec,
         fderiv_eq_jac_mulVec, det3_mulVec, det_jac]
       simp only [Ψ, ContinuousLinearEquiv.symm_apply_apply]
       rfl

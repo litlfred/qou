@@ -306,7 +306,8 @@ theorem windingNo_pieces (he : ContinuousOn e (Icc 0 1))
         have hvu := sub_pos.2 h1
         rw [Finset.sum_range_succ]
         refine IsVar.add (ht n).1 h1.le (ih (by omega)) ?_
-        have hpm : ∀ s ∈ Icc (0 : ℝ) 1, t n + s * (t (n + 1) - t n) ∈ Icc (0 : ℝ) 1 := fun s hs => by
+        have hpm : ∀ s ∈ Icc (0 : ℝ) 1, t n + s * (t (n + 1) - t n) ∈ Icc (0 : ℝ) 1 :=
+            fun s hs => by
           have h2 := piece_mem h1.le hs
           exact ⟨(ht n).1.trans h2.1, h2.2.trans (ht (n + 1)).2⟩
         have h3 := isVar_windingNo hk hη (e := piece e (t n) (t (n + 1)))

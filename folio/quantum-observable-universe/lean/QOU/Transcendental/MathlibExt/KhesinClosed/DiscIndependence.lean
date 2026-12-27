@@ -129,7 +129,8 @@ theorem mSum_eq (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {μ : 
     have d5 := hdist P hP Q hQ d1
     have d6 := hdist P hP S hS d3
     simp only [n, ← Int.cast_add]
-    refine congrArg _ (cell_eq hk hμ hG hG' hGG ⟨b1.trans a2.symm, b2.trans b3.symm, a3.trans b4.symm,
+    refine congrArg _ (cell_eq hk hμ hG hG' hGG
+        ⟨b1.trans a2.symm, b2.trans b3.symm, a3.trans b4.symm,
       a4.trans a1.symm⟩ ?_ x1 x2 x3 x4 y1 y2 y3 y4)
     rintro f (rfl | rfl | rfl | rfl)
     · exact ⟨r1, fun t ht => hs (by rw [Metric.mem_ball]; linarith [c1 t ht])⟩
@@ -166,7 +167,8 @@ theorem mSum_eq (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {μ : 
   have hXt' : ∀ p ∈ X', ∀ j, p.2 ≠ t j := fun p hp j h =>
     htZ j ((hZ _).2 (Or.inr ⟨p, hp, h⟩))
   rw [← sub_eq_zero, mSum_pieces hX t0 tK (fun j hj => (hstep j hj).1) fun p hp j _ => hXt p hp j,
-    mSum_pieces hX' t0 tK (fun j hj => (hstep j hj).1) fun p hp j _ => hXt' p hp j, ← Finset.sum_sub_distrib, ← hs]
+    mSum_pieces hX' t0 tK (fun j hj => (hstep j hj).1) fun p hp j _ => hXt' p hp j,
+        ← Finset.sum_sub_distrib, ← hs]
   refine Finset.sum_congr rfl fun j hj => ?_
   obtain ⟨hlt, hd⟩ := hstep j (Finset.mem_range.1 hj)
   have hd' : t (j + 1) - t j < ρ' := by

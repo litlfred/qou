@@ -5,9 +5,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean
 /-!
 # The mean linking number of the unit loops is the helicity
 
-The mean over `y` of the linking number of the unit loop of `y` with a fixed loop `a` is the integral
-along `a` of a potential `α` of the field (`loop_mean`): fill `a` by small loops. If `a` is the unit
-loop of `x`, the mean over `x` of this integral is `∫ α(ξ)` (`mean_eq_helicity`).
+The mean over `y` of the linking number of the unit loop of `y` with a fixed loop `a` is the
+integral along `a` of a potential `α` of the field (`loop_mean`): fill `a` by small loops. If `a`
+is the unit loop of `x`, the mean over `x` of this integral is `∫ α(ξ)` (`mean_eq_helicity`).
 
 Archimedean step: T2 Fubini's theorem
 -/
@@ -40,7 +40,8 @@ theorem exists_inChart_ball (hI : ∀ x : M, extChartAt I x x ∈ interior (rang
 
 omit [CompactSpace M] in
 /-- The potential on the field is continuous. -/
-lemma continuous_form_field (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {μ : ThreeForm I M}
+lemma continuous_form_field (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
+    {μ : ThreeForm I M}
     {ξ : Field I M} {α : OneForm I M} (hμ : IsVolumeForm μ) (hξ : SmoothField ∞ ξ)
     (hα : IsPotential μ ξ α) : Continuous fun x => α x (ξ x) := by
   refine continuous_iff_continuousAt.2 fun x₀ => ?_
@@ -133,7 +134,8 @@ theorem loop_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ) (h : IsFieldOn I
 
 /-- **The mean linking number of the unit loops is the helicity.** -/
 theorem mean_eq_helicity (hk : SmoothChart I k) (hρ : Legs I ν k ρ) (h : IsFieldOn I μ ξ)
-    (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g) (hα : IsPotential μ ξ α) {z₁ z₂ : R3} (hz : z₁ ≠ z₂)
+    (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g) (hα : IsPotential μ ξ α) {z₁ z₂ : R3}
+        (hz : z₁ ≠ z₂)
     {Λ : M × M → ℝ} (hΛ : Integrable Λ (ν.prod ν))
     (hΛn : ∀ p, ∀ n : ℤ, Link μ (legLoop g (cone k ρ z₁) 1 p.1) (legLoop g (cone k ρ z₂) 1 p.2) n →
       Λ p = n) : ∫ p, Λ p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν := by

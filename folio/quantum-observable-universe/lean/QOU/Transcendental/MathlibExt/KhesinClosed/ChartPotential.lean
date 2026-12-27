@@ -6,9 +6,10 @@ import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.PullCovDot
 /-!
 # A potential of the field in a small chart
 
-In a chart `k` onto `ℝ³` that lies inside a chart of the atlas, the potential `α` of the field `ξ` has
-coefficients `a` of class `C¹`, and `curl a = q X`, where `q` is the density of the volume form and `X`
-the field in the coordinates of `k`; and `curl a` is of class `C¹` (`exists_chart_potential`).
+In a chart `k` onto `ℝ³` that lies inside a chart of the atlas, the potential `α` of the field `ξ`
+has coefficients `a` of class `C¹`, and `curl a = q X`, where `q` is the density of the volume form
+and `X` the field in the coordinates of `k`; and `curl a` is of class `C¹`
+(`exists_chart_potential`).
 
 Archimedean step: T1 the exterior derivative under a change of coordinates
 -/

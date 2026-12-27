@@ -7,8 +7,8 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 /-!
 # The flux of the field through a small loop
 
-Let `b` be a small loop in a chart, and `α` a potential of the field `ξ`. The integral of the density
-`fluxDens` over the manifold is, up to the sign of the chart, the integral of `α` along `b`
+Let `b` be a small loop in a chart, and `α` a potential of the field `ξ`. The integral of the
+density `fluxDens` over the manifold is, up to the sign of the chart, the integral of `α` along `b`
 (`integral_fluxDens`).
 
 Archimedean step: T2 the change of variables formula

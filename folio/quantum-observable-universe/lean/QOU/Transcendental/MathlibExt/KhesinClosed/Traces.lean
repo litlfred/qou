@@ -3,8 +3,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
 /-!
 # Almost all pairs of closed orbits do not meet
 
-The orbit of `x`, the paths to a point of the chart, and the path through a middle point are finitely
-many curves (`crv`). For almost all pairs `(x, y)` the curves of `x` and of `y` do not meet
+The orbit of `x`, the paths to a point of the chart, and the path through a middle point are
+finitely many curves (`crv`). For almost all pairs `(x, y)` the curves of `x` and of `y` do not meet
 (`ae_apart_crv`).
 
 Archimedean step: T2 a curve meets the orbits of a null set of points
@@ -112,7 +112,8 @@ theorem ae_apart_crv {A B z₁ z₂ : R3} (hz : z₁ ≠ z₂) {T₁ T₂ : ℝ}
     (bb : ∀ᵐ p ∂(ν.prod ν), ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
         chord (tip k ρ (g T₁ p.1)) (mid A B (tip k ρ p.1)) (tip k ρ p.1) s ≠
           chord (tip k ρ (g T₂ p.2)) (mid A B (tip k ρ p.2)) (tip k ρ p.2) t) (N₁ N₂ : ℕ) :
-    ∀ᵐ p ∂(ν.prod ν), ∀ i j, Apart (crv g k ρ A B z₁ T₁ N₁ i p.1) (crv g k ρ A B z₂ T₂ N₂ j p.2) := by
+    ∀ᵐ p ∂(ν.prod ν), ∀ i j,
+        Apart (crv g k ρ A B z₁ T₁ N₁ i p.1) (crv g k ρ A B z₂ T₂ N₂ j p.2) := by
   have hinj : ∀ p q : R3, p ≠ q → k.symm p ≠ k.symm q := fun p q hpq e => hpq (by
     rw [← k.right_inv (x := p) (by rw [hk.target]; trivial), e,
       k.right_inv (by rw [hk.target]; trivial)])

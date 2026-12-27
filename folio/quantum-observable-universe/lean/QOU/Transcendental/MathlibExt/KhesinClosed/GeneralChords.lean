@@ -67,7 +67,8 @@ theorem volume_critical {f : ℂ × ℝ → R3} {f' : ℂ × ℝ → ℂ × ℝ 
       ring
     change LinearMap.det (A : R3 →ₗ[ℝ] R3) = 0
     rw [h2]
-    change det3 (f' (splitR3 v) (splitR3 (Pi.single 0 1))) (f' (splitR3 v) (splitR3 (Pi.single 1 1)))
+    change det3 (f' (splitR3 v) (splitR3 (Pi.single 0 1)))
+        (f' (splitR3 v) (splitR3 (Pi.single 1 1)))
       (f' (splitR3 v) (splitR3 (Pi.single 2 1))) = 0
     rw [s0, s1, s2]; exact h1
 
@@ -85,7 +86,8 @@ lemma volume_plane {g : ℂ → R3} {S : Set ℂ} (hg : DifferentiableOn ℝ g S
   refine volume_critical (f' := fun p => (fderivWithin ℝ g S p.1).comp
     (ContinuousLinearMap.fst ℝ ℂ ℝ)) (fun p hp => ?_) fun p hp => ?_
   · exact (hg _ hp.1).hasFDerivWithinAt.comp p hasFDerivAt_fst.hasFDerivWithinAt fun q hq => hq.1
-  · have : (fderivWithin ℝ g S p.1).comp (ContinuousLinearMap.fst ℝ ℂ ℝ) ((0 : ℂ), (1 : ℝ)) = 0 := by
+  · have : (fderivWithin ℝ g S p.1).comp (ContinuousLinearMap.fst ℝ ℂ ℝ) ((0 : ℂ), (1 : ℝ)) =
+      0 := by
       simp
     rw [this, det3_zero_right]
 
@@ -183,7 +185,8 @@ theorem ae_chord {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {G : �
     rw [det3_expand] at h5 ⊢
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst',
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_snd', zero_smul, add_zero, map_zero, smul_zero, zero_add, one_smul,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_snd', zero_smul, add_zero,
+          map_zero, smul_zero, zero_add, one_smul,
       Pi.smul_apply, smul_eq_mul]
     linear_combination x.2 ^ 2 * h5
   have hmt : ∀ z, k.symm z ∈ k.source := hk.symm_mem

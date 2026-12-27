@@ -5,9 +5,9 @@ import Mathlib.Geometry.Manifold.Metrizable
 /-!
 # Khesin's Theorem 2.5 for suitable paths
 
-On a closed simply connected `3`-manifold there is a system of paths of bounded length for which almost
-all pairs of long closed orbits have a linking number, and these numbers, divided by the product of
-the times, converge in `L¹` to a function with integral `∫ α(ξ)` (`khesin_paths`).
+On a closed simply connected `3`-manifold there is a system of paths of bounded length for which
+almost all pairs of long closed orbits have a linking number, and these numbers, divided by the
+product of the times, converge in `L¹` to a function with integral `∫ α(ξ)` (`khesin_paths`).
 
 Archimedean step: T3 the mean ergodic theorem
 -/

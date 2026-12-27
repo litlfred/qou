@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatTurn
 /-!
 # The turn of the flat angle along an integral curve
 
-`fluxDens ξ k η` is the derivative of the flat angle of `η` in the direction of the field `ξ`, divided
-by `2π`, extended by zero to the manifold. The turn of the flat angle along an integral curve of `ξ`
-is the integral of `2π fluxDens` over the time (`flatTurn_orbit`).
+`fluxDens ξ k η` is the derivative of the flat angle of `η` in the direction of the field `ξ`,
+divided by `2π`, extended by zero to the manifold. The turn of the flat angle along an integral
+curve of `ξ` is the integral of `2π fluxDens` over the time (`flatTurn_orbit`).
 
 Archimedean step: T1 the fundamental theorem of calculus
 -/

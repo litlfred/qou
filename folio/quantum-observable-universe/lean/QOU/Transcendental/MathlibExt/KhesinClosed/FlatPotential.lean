@@ -141,7 +141,8 @@ lemma integral_line_parts {F G g : R3 → ℝ} {N : Set R3} (i : Fin 3)
   have i4 := i1.add i2
   rw [Measure.volume_eq_prod] at i1 i2 i3 i4 hN' ⊢
   refine (integral_prod_symm _ i4).trans (integral_eq_zero_of_ae ?_)
-  have hN2 := Measure.ae_ae_of_ae_prod (Measure.measurePreserving_swap.quasiMeasurePreserving.ae hN')
+  have hN2 := Measure.ae_ae_of_ae_prod (Measure.measurePreserving_swap.quasiMeasurePreserving.ae
+      hN')
   filter_upwards [i1.prod_left_ae, i2.prod_left_ae, i3.prod_left_ae, hN2] with y j1 j2 j3 hy
   obtain ⟨s₀, hs₀⟩ := hy.exists
   have hm : ∀ s, e (s, y) ∉ N := fun s => by

@@ -5,9 +5,10 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LadderSum
 # The mean linking number of two families of loops
 
 Let `a` and `b` be families of loops on a closed simply connected 3-manifold that are spread out off
-the points `m₁ ≠ m₂`. Then the linking numbers of the loops of `a` and `b` have a bound whose mean over
-the two starting points is bounded uniformly in the parameters (`link_families`). The loops of `b` fall
-into finitely many classes of nearby loops; in each class they are joined by a ladder to a fixed loop.
+the points `m₁ ≠ m₂`. Then the linking numbers of the loops of `a` and `b` have a bound whose mean
+over the two starting points is bounded uniformly in the parameters (`link_families`). The loops of
+`b` fall into finitely many classes of nearby loops; in each class they are joined by a ladder to a
+fixed loop.
 
 Archimedean step: T1 a compact space has finite nets
 -/
@@ -73,7 +74,8 @@ lemma speed_piece {ℓ : Gauge I M} (hℓ : IsGauge ℓ) {c : ℝ → M} (hc : P
   exact mul_le_of_le_one_left hC (by linarith)
 
 /-- The loops of `b` that are near the points `x j` at the times `t j`. -/
-def InClass {K : ℕ} (b : Q → M → ℝ → M) (t : ℕ → ℝ) (x : Fin K → M) (δ : ℝ) (q : Q) (y : M) : Prop :=
+def InClass {K : ℕ} (b : Q → M → ℝ → M) (t : ℕ → ℝ) (x : Fin K → M) (δ : ℝ) (q : Q) (y : M) :
+    Prop :=
   ∀ j : Fin K, dist (b q y (t j)) (x j) < δ
 
 /-- The starting point of a rung: the point of the loop, if it is near `x`, and otherwise `p`. -/
@@ -176,7 +178,8 @@ theorem class_dom (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ
     choose D hD h2 using fun i => speed_cseg hℓ (hk' i) (ρ' i)
     have h3 : ∀ i, D i ≤ C + ∑ i, D i := fun i =>
       (Finset.single_le_sum (f := D) (fun i _ => hD i) (Finset.mem_univ i)).trans (by linarith)
-    have h4 : C ≤ C + ∑ i, D i := by linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => hD i]
+    have h4 : C ≤ C + ∑ i,
+        D i := by linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => hD i]
     have h5 : ∀ l q y, ∀ᵐ s : ℝ, s ∈ Icc (0 : ℝ) 1 →
         chartGauge (I := I) (k j) (ρ j) (r l q y s) (vel (r l q y) s) ≤ C + ∑ i, D i :=
       fun l q y => Eventually.of_forall fun s hs =>
@@ -191,7 +194,8 @@ theorem class_dom (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ
     exacts [h6 q y, h5 _ q y, h6 q₀ y₀, h5 _ q y]
   choose E hE0 hE1 using hE
   -- the ladder of a loop in the class
-  have hb0 : ∀ j ≤ K, b₀ (t (wrap K hK j)) = b₀ (t j) := fun j hj => loop_wrap hK t0 tK hb₀'.closed hj
+  have hb0 : ∀ j ≤ K, b₀ (t (wrap K hK j)) = b₀ (t j) := fun j hj =>
+      loop_wrap hK t0 tK hb₀'.closed hj
   have hr0 : ∀ q y, InClass b t x δ q y → ∀ j ≤ K, rr j q y 0 = b q y (t j) := fun q y h j hj => by
     change cseg _ _ _ 0 = _
     rw [cseg_zero, (k' _).left_inv (hfoot _ q y).1, foot, if_pos (h _),
@@ -265,7 +269,8 @@ theorem class_dom (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ
     _ ≤ _ := add_le_add (hx0 n' hn') (Finset.sum_le_sum fun j _ => h1 j p q x y (hends j)
         (fun i => hes j i q y) (fun i s hs => hkρ j _ (hin q y hcl j i s hs)) (fun i => by
           filter_upwards [chart_speed (hk j) (hes j i q y) (hE1 j i q y)] with s h hs
-          exact h hs (hkρ j _ (hin q y hcl j i s hs)).1 (hkρ j _ (hin q y hcl j i s hs)).2) _ (hl j))
+          exact h hs (hkρ j _ (hin q y hcl j i s hs)).1 (hkρ j _ (hin q y hcl j i s hs)).2) _
+              (hl j))
 
 /-- **The mean linking number of two families of loops** is bounded uniformly in the parameters. -/
 theorem link_families (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : IsVolumeForm μ)
@@ -274,7 +279,8 @@ theorem link_families (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) 
     (hbl : ∀ q y, b q y 1 = b q y 0) (hm : m ≠ m') :
     ∃ F : P → Q → M × M → ℝ≥0∞, Dom ν F ∧ ∀ p q, ∀ᵐ y ∂ν, ∀ᵐ x ∂ν, ∀ n : ℤ,
       Link μ (a p x) (b q y) n → ENNReal.ofReal |(n : ℝ)| ≤ F p q (x, y) := by
-  have hbo : OffFam ν m b := ⟨hb.off hm, hb.meas, fun q y => continuousOn_of_piecewise (hb.smooth q y)⟩
+  have hbo : OffFam ν m b :=
+      ⟨hb.off hm, hb.meas, fun q y => continuousOn_of_piecewise (hb.smooth q y)⟩
   obtain ⟨U, hU, c, hc0, hc⟩ := hb.off hm
   obtain ⟨r, hr, hrU⟩ := Metric.mem_nhds_iff.1 hU
   obtain ⟨d, hd, hch⟩ := exists_chart_ball (I := I) (M := M) hI one_pos
@@ -314,7 +320,8 @@ theorem link_families (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) 
         linarith)
       linarith
   -- the classes
-  obtain ⟨s, -, hsf, hs⟩ := Metric.totallyBounded_iff.1 (isCompact_univ (X := M)).totallyBounded δ hδ
+  obtain ⟨s, -, hsf, hs⟩ := Metric.totallyBounded_iff.1 (isCompact_univ (X := M)).totallyBounded δ
+      hδ
     |>.imp fun s h => (⟨trivial, h.1, h.2⟩ : True ∧ s.Finite ∧ _)
   haveI := hsf.fintype
   have h1 : ∀ σ : Fin K → s, ∃ F : P → Q → M × M → ℝ≥0∞, Dom ν F ∧ ∀ p q, ∀ᵐ y ∂ν,

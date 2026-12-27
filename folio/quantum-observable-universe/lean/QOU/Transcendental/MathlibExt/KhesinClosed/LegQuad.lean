@@ -100,7 +100,8 @@ lemma leg_quad_le {g : ℝ → M → M} (A B z z' : R3) {R : ℝ}
     (a2 : ∀ x, ∀ᵐ t : ℝ, t ∈ Icc (0 : ℝ) 1 →
       chartGauge (I := I) k R (ρ x t) (vel (ρ x) t) ≤ A₂) {n : ℤ}
     (hn : Link μ (legLoop g (cone k ρ z) p x) (bdry (quad k ρ A B z' (g T y) y 0)
-        (quad k ρ A B z' (g T y) y 1) (quad k ρ A B z' (g T y) y 2) (quad k ρ A B z' (g T y) y 3)) n) :
+        (quad k ρ A B z' (g T y) y 1) (quad k ρ A B z' (g T y) y 2) (quad k ρ A B z' (g T y) y 3))
+            n) :
     ENNReal.ofReal |(n : ℝ)| ≤ legF k R (ENNReal.ofReal (6 * (A₁ * (2 * bd A B z'))))
       (ENNReal.ofReal (6 * (A₂ * (2 * bd A B z')))) g ρ (fun T i y => quad k ρ A B z' (g T y) y i)
         p T (x, y) := by
@@ -113,7 +114,8 @@ lemma leg_quad_le {g : ℝ → M → M} (A B z z' : R3) {R : ℝ}
   have g2 := fun i x => absGauss_le_kap (continuousOn_of_piecewise (hρ.piecewise x))
       (chart_speed hk (hρ.piecewise x) (a2 x)) (hinR i) (hE i)
   have g3 : ∀ i x, absGauss k R (cone k ρ z x) (quad k ρ A B z' (g T y) y i) ≤
-      ENNReal.ofReal (6 * (A₂ * (2 * bd A B z'))) * dbl k R (ρ x) (quad k ρ A B z' (g T y) y i) + 1 :=
+      ENNReal.ofReal (6 * (A₂ * (2 * bd A B z'))) * dbl k R (ρ x) (quad k ρ A B z' (g T y) y i) +
+          1 :=
     fun i x => by
       rw [cone, absGauss_jn_left]
       refine add_le_add (g2 i x) ?_
@@ -147,8 +149,10 @@ include hI hμ hν hk hρ in
 mean. -/
 theorem leg_quad [IsFiniteMeasure ν] {ξ : Field I M} (h : IsFieldOn I μ ξ) {g : ℝ → M → M}
     (hg : IsFlow ξ g) (A B z z' : R3) : ∃ F : Icc (0 : ℝ) 1 → ℝ → M × M → ℝ≥0∞, Dom ν F ∧
-      ∀ (p : Icc (0 : ℝ) 1) T x y, ∀ n : ℤ, Link μ (legLoop g (cone k ρ z) p x) (bdry (quad k ρ A B z' (g T y) y 0)
-        (quad k ρ A B z' (g T y) y 1) (quad k ρ A B z' (g T y) y 2) (quad k ρ A B z' (g T y) y 3)) n →
+      ∀ (p : Icc (0 : ℝ) 1) T x y, ∀ n : ℤ,
+          Link μ (legLoop g (cone k ρ z) p x) (bdry (quad k ρ A B z' (g T y) y 0)
+        (quad k ρ A B z' (g T y) y 1) (quad k ρ A B z' (g T y) y 2) (quad k ρ A B z' (g T y) y 3)) n
+            →
           ENNReal.ofReal |(n : ℝ)| ≤ F p T (x, y) := by
   let R := bd A B z' + 4 * (2 * bd A B z') + 1
   have hgm : ∀ t, Measurable (g t) := fun t => (flow_pres h hν hg t).measurable

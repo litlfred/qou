@@ -3,10 +3,11 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Legs
 /-!
 # The mean of the kernel over two families of curves
 
-Let `a` be a family of curves that is spread out off the point `m`, and let `e` be a family of curves
-that is spread out near `m` (`Off`). Then the kernel `1/r²` of a chart, taken along `a` and `e`, has a
-mean over the two starting points that is bounded uniformly in the times and the parameters
-(`mean_kap`, `mean_dbl`). Near `m` the curves `e` are spread out, and off `m` the curves `a` are.
+Let `a` be a family of curves that is spread out off the point `m`, and let `e` be a family of
+curves that is spread out near `m` (`Off`). Then the kernel `1/r²` of a chart, taken along `a` and
+`e`, has a mean over the two starting points that is bounded uniformly in the times and the
+parameters (`mean_kap`, `mean_dbl`). Near `m` the curves `e` are spread out, and off `m` the curves
+`a` are.
 
 Archimedean step: T2 the kernel `1/r²` is integrable
 -/
@@ -121,7 +122,8 @@ variable [CompactSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {μ : ThreeFor
 /-- **The mean of the kernel along two families of curves.** -/
 theorem mean_kap [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {a : P → M → ℝ → M} (ha : Fam I ν m a)
-    {e : Q → M → ℝ → M} (he : Off ν m e) (hem : ∀ q, ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun y => e q y t)
+    {e : Q → M → ℝ → M} (he : Off ν m e) (hem : ∀ q, ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun y => e q y
+        t)
     {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (R : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ p q, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
       ∫⁻ x, ∫⁻ y, kap k R (a p x s) (e q y t) ∂ν ∂ν ≤ C := by
@@ -217,7 +219,8 @@ lemma mean_dbl_of [SFinite ν] {a e : M → ℝ → M}
 /-- **The mean of the double integral of the kernel over two families of curves.** -/
 theorem mean_dbl [IsFiniteMeasure ν] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
     (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {a : P → M → ℝ → M} (ha : Fam I ν m a)
-    {e : Q → M → ℝ → M} (he : Off ν m e) (hem : ∀ q, ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun y => e q y t)
+    {e : Q → M → ℝ → M} (he : Off ν m e) (hem : ∀ q, ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun y => e q y
+        t)
     (ham : ∀ p, Measurable fun z : M × ℝ => a p z.1 (cut z.2))
     (hec : ∀ q, Measurable fun z : M × ℝ => e q z.1 (cut z.2))
     {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) (R : ℝ) :

@@ -4,9 +4,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
 /-!
 # The mean of the error
 
-For the paths through a middle point, the linking number of the closed orbits of `x` and `y` differs in
-the mean from the double sum of the linking numbers of their unit loops by at most `C (1 + S + T)`
-(`error_mean`).
+For the paths through a middle point, the linking number of the closed orbits of `x` and `y`
+differs in the mean from the double sum of the linking numbers of their unit loops by at most `C (1
++ S + T)` (`error_mean`).
 
 Archimedean step: T2 the kernel `1/r²` is integrable
 -/
@@ -124,7 +124,8 @@ theorem error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
       k.right_inv (by rw [hk.target]; trivial)])
   have f₁ := fam_leg hI hμ hν hk hρ h hg z₁
   have f₂ := fam_leg hI hμ hν hk hρ h hg z₂
-  have cl : ∀ z (p : Icc (0 : ℝ) 1) x, legLoop g (cone k ρ z) p x 1 = legLoop g (cone k ρ z) p x 0 :=
+  have cl : ∀ z (p : Icc (0 : ℝ) 1) x, legLoop g (cone k ρ z) p x 1 = legLoop g (cone k ρ z) p x
+      0 :=
     fun z p x => legLoop_closed hg.zero (fun x => (isPath_cone hk hρ z x).1) _ _
   have l₁ : ∀ (p : Icc (0 : ℝ) 1) x, IsLoop I (legLoop g (cone k ρ z₁) p x) := fun p x =>
     ⟨f₁.smooth p x, cl _ p x⟩
@@ -133,7 +134,8 @@ theorem error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
   obtain ⟨F, ⟨C₀, hC₀, hF⟩, hFb⟩ := link_families hI hμ hν f₁ (cl z₁) f₂ (cl z₂) hinj
   obtain ⟨F₁, ⟨C₁, hC₁, hF₁⟩, hFb₁⟩ := leg_quad hI hμ hν hk hρ h hg A B z₁ z₂
   obtain ⟨F₂, ⟨C₂, hC₂, hF₂⟩, hFb₂⟩ := leg_quad hI hμ hν hk hρ h hg A B z₂ z₁
-  have hFp : ∀ p q : Icc (0 : ℝ) 1, ∀ᵐ w ∂(ν.prod ν), ∀ n : ℤ, Link μ (legLoop g (cone k ρ z₁) p w.1)
+  have hFp : ∀ p q : Icc (0 : ℝ) 1, ∀ᵐ w ∂(ν.prod ν), ∀ n : ℤ,
+      Link μ (legLoop g (cone k ρ z₁) p w.1)
       (legLoop g (cone k ρ z₂) q w.2) n → ENNReal.ofReal |(n : ℝ)| ≤ F p q w := fun p q =>
     ae_prod_bound hI hμ (f₁.meas p) (f₂.meas q) (l₁ p) (l₂ q) (hF p q).1 (hFb p q)
   let e1 : Icc (0 : ℝ) 1 := ⟨1, right_mem_Icc.2 zero_le_one⟩
@@ -146,7 +148,8 @@ theorem error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
     refine lt_of_le_of_lt (lintegral_mono_ae ?_) ((hF e1 e1).2.trans_lt hC₀.lt_top)
     filter_upwards [hFp e1 e1] with p hp
     rw [Real.enorm_eq_ofReal_abs]
-    by_cases h1 : ∃ n : ℤ, Link μ (legLoop g (cone k ρ z₁) e1 p.1) (legLoop g (cone k ρ z₂) e1 p.2) n
+    by_cases h1 : ∃ n : ℤ, Link μ (legLoop g (cone k ρ z₁) e1 p.1) (legLoop g (cone k ρ z₂) e1 p.2)
+        n
     · obtain ⟨n, hn⟩ := h1
       rw [hΛ p n hn]; exact hp n hn
     · rw [hΛ0 p fun n hn => h1 ⟨n, hn⟩]; simp
@@ -193,7 +196,8 @@ theorem error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
   let R : M × M → ℝ≥0∞ := fun p => ∑ i ∈ Finset.range (N₁ + 1), a p i N₂ +
     ∑ j ∈ Finset.range N₂, a p N₁ j + ∑ i ∈ Finset.range (N₁ + 1), b p i +
       ∑ j ∈ Finset.range (N₂ + 1), c p j + 64
-  have hR : ∀ᵐ p ∂(ν.prod ν), ‖N p - orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ (T₁, T₂) p‖ₑ ≤
+  have hR : ∀ᵐ p ∂(ν.prod ν), ‖N p - orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ (T₁, T₂) p‖ₑ
+      ≤
       R p := by
     filter_upwards [hap, hN, hae] with p h1 h2 h3
     have d₁ : IsLoop I (unitOrbit g (midPath k ρ A B) T₁ p.1) :=

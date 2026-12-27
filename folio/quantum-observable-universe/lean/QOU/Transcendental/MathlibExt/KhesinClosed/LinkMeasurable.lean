@@ -34,7 +34,8 @@ lemma icc_subset_closure_ratTimes : Icc (0 : ℝ) 1 ⊆ closure ratTimes := by
     (closure_mono (inter_subset_inter_left _ Ioo_subset_Icc_self))
 
 /-- A closed condition on a time holds on the interval if it holds at rational times. -/
-lemma forall_icc_of_rat {f g : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1)) (hg : ContinuousOn g (Icc 0 1))
+lemma forall_icc_of_rat {f g : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
+    (hg : ContinuousOn g (Icc 0 1))
     (h : ∀ s ∈ ratTimes, f s ≤ g s) : ∀ s ∈ Icc (0 : ℝ) 1, f s ≤ g s := fun s hs => by
   have h1 : s ∈ closure ratTimes := icc_subset_closure_ratTimes hs
   have h2 : (𝓝[ratTimes] s).NeBot := mem_closure_iff_nhdsWithin_neBot.1 h1
@@ -73,7 +74,8 @@ lemma measurableSet_apart {X Y : Z → ℝ → M} (hX : ∀ t ∈ Icc (0 : ℝ) 
     · obtain ⟨n, hn⟩ := exists_dist_le (cX z) (cY z) h
       exact ⟨n, fun s hs t ht => hn s hs.1 t ht.1⟩
     · have h2 : ∀ s ∈ ratTimes, ∀ t ∈ Icc (0 : ℝ) 1, 1 / ((n : ℝ) + 1) ≤ dist (X z s) (Y z t) :=
-        fun s hs => forall_icc_of_rat continuousOn_const (contOn_dist continuousOn_const (cY z)) (h s hs)
+        fun s hs => forall_icc_of_rat continuousOn_const (contOn_dist continuousOn_const (cY z))
+            (h s hs)
       have h3 := forall_icc_of_rat (f := fun _ => 1 / ((n : ℝ) + 1)) (g := fun s =>
         dist (X z s) (Y z t)) continuousOn_const (contOn_dist (cX z) continuousOn_const)
           (fun s hs => h2 s hs t ht) s hs
@@ -108,7 +110,8 @@ lemma exists_countable_near (S : Set (ℝ → M)) (hS : ∀ a ∈ S, ContinuousO
   obtain ⟨T, hT, hTc, hTd⟩ := TopologicalSpace.IsSeparable.exists_countable_dense_subset
     (s := range φ) (TopologicalSpace.IsSeparable.of_separableSpace _)
   choose ψ hψ using fun f : T => hT f.2
-  refine ⟨range fun f => (ψ f : ℝ → M), ?_, haveI := hTc.to_subtype; countable_range _, fun a ha δ hδ => ?_⟩
+  refine ⟨range fun f => (ψ f : ℝ → M), ?_, haveI := hTc.to_subtype; countable_range _, fun a ha δ
+      hδ => ?_⟩
   · rintro _ ⟨f, rfl⟩; exact (ψ f).2
   · obtain ⟨f, hf, h1⟩ := Metric.mem_closure_iff.1 (hTd ⟨⟨a, ha⟩, rfl⟩) δ hδ
     refine ⟨_, ⟨⟨f, hf⟩, rfl⟩, fun s hs => ?_⟩

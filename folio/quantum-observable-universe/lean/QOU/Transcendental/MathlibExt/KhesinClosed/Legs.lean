@@ -51,7 +51,8 @@ lemma measurable_glue {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {j :
     (hj : Measurable j) {F : ℕ → X → Y} {S : ℕ → Set X} (hS : ∀ i, MeasurableSet (S i))
     (hjS : ∀ x, x ∈ S (j x)) (hF : ∀ i, Measurable ((S i).restrict (F i))) :
     Measurable fun x => F (j x) x := fun A hA => by
-  have h1 : (fun x => F (j x) x) ⁻¹' A = ⋃ i, j ⁻¹' {i} ∩ (Subtype.val '' ((S i).restrict (F i) ⁻¹' A)) := by
+  have h1 : (fun x => F (j x) x) ⁻¹' A = ⋃ i,
+      j ⁻¹' {i} ∩ (Subtype.val '' ((S i).restrict (F i) ⁻¹' A)) := by
     ext x
     simp only [mem_preimage, mem_iUnion, mem_inter_iff, mem_singleton_iff, mem_image,
       Subtype.exists, restrict_apply]
@@ -148,7 +149,8 @@ theorem exists_legs [PreconnectedSpace M] [CompactSpace M]
     refine ⟨∑ i ∈ Finset.range n, C (c i), ENNReal.sum_ne_top.2 fun i _ => hC _,
       fun t ht A hA => ?_⟩
     calc ν {x | ρ x t ∈ A} ≤ ν (⋃ i ∈ Finset.range n, V (c i) ∩ σ (c i) t ⁻¹' A) := by
-          refine measure_mono fun x hx => mem_iUnion₂.2 ⟨j x, Finset.mem_range.2 (hjn x).1, hjV x, ?_⟩
+          refine measure_mono fun x hx =>
+              mem_iUnion₂.2 ⟨j x, Finset.mem_range.2 (hjn x).1, hjV x, ?_⟩
           rw [mem_preimage, ← hρ x t ht]; exact hx
       _ ≤ ∑ i ∈ Finset.range n, ν (V (c i) ∩ σ (c i) t ⁻¹' A) := measure_biUnion_finset_le _ _
       _ ≤ ∑ i ∈ Finset.range n, C (c i) * ν A := Finset.sum_le_sum fun i _ => h1 _ t ht A hA

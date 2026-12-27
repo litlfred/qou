@@ -173,7 +173,8 @@ lemma IsVar.eq_zero (hst : s ≤ t) (h : IsVar f s t w) (hf : ContinuousOn f (Ic
   refine h.unique hst ⟨fun u => Complex.arg (f u), fun u hu => ?_,
     fun u _ => (Circle.exp_arg _).symm, by beta_reduce; rw [hc, sub_self]⟩
   exact (Complex.continuousAt_arg (slit_of_ne (h1 u hu))).comp_continuousWithinAt
-    (f := fun u => (f u : ℂ)) (continuous_subtype_val.continuousAt.comp_continuousWithinAt (hf u hu))
+    (f := fun u => (f u : ℂ)) (continuous_subtype_val.continuousAt.comp_continuousWithinAt
+        (hf u hu))
 
 /-- Two closed curves that are never opposite have the same variation. -/
 lemma IsVar.eq_of_ne_neg (hst : s ≤ t) (h : IsVar f s t w) (h' : IsVar g s t w')

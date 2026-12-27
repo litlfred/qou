@@ -86,7 +86,8 @@ lemma closedCurve_comp_ring {F : ℂ → E3} {z : ℂ} {O : Set ℂ} (hO : IsOpe
     (hF : ContDiffOn ℝ 1 F O) {r : ℝ} (hr : 0 ≤ r) (hz : Metric.closedBall z r ⊆ O) :
     ClosedCurve 1 fun s => F (ring z r s) := by
   have h1 : ContDiff ℝ 1 fun s => ring z r s := by
-    have : (fun s => ring z r s) = fun s => z + (r : ℂ) * Complex.exp ((2 * π * s : ℝ) * Complex.I) :=
+    have : (fun s => ring z r s) = fun s =>
+        z + (r : ℂ) * Complex.exp ((2 * π * s : ℝ) * Complex.I) :=
       funext fun s => by rw [ring, Circle.coe_exp]
     rw [this]
     have h0 : ContDiff ℝ 1 fun s : ℝ => ((2 * π * s : ℝ) : ℂ) :=

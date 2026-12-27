@@ -70,7 +70,8 @@ lemma measurable_mid {Z : Type*} [MeasurableSpace Z] {w : Z → R3} (hw : Measur
   measurable_const.add (((measurable_pi_apply (0 : Fin 3)).comp hw).smul measurable_const)
 
 omit [IsManifold I ∞ M] in
-lemma measurable_cseg (hk : SmoothChart I k) {Z : Type*} [MeasurableSpace Z] {p q : Z → R3} {t : Z → ℝ}
+lemma measurable_cseg (hk : SmoothChart I k) {Z : Type*} [MeasurableSpace Z] {p q : Z → R3}
+    {t : Z → ℝ}
     (hp : Measurable p) (hq : Measurable q) (ht : Measurable t) :
     Measurable fun z => cseg k (p z) (q z) (t z) :=
   hk.smooth_symm.continuous.measurable.comp (hp.add (ht.smul (hq.sub hp)))

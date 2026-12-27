@@ -258,7 +258,8 @@ theorem exists_edges (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {
       (ae_mcross_bent (p := k P) (q := k Q) hI hμ hk hG' (by rw [eP]; exact hP.2)
         (by rw [eQ]; exact hQ.2))).exists
   exact ⟨fun t => k.symm (bent (k P) m (k Q) t), X, X',
-    by beta_reduce; rw [bent_zero, eP], by beta_reduce; rw [bent_one, eQ], mreg_of_chart hk (reg_bent _ _ _ _),
+    by beta_reduce; rw [bent_zero, eP], by beta_reduce; rw [bent_one, eQ],
+    mreg_of_chart hk (reg_bent _ _ _ _),
     fun t _ => h2 (hk.symm_mem _), hX, hX', fun h => absurd h hPQ⟩
 
 end edges

@@ -3,11 +3,11 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint
 /-!
 # Paths through a middle point
 
-`Legs`: paths `ρ(x)` from all points `x` into the unit ball of a chart, spread out over the manifold.
-The path from `x'` to `x` runs along `ρ(x')`, then along a broken chord of the chart, then back along
-`ρ(x)` (`midPath`). These paths form a path system (`isPathSystem_midPath`). The loop that they form
-with paths to a point of the chart is, as far as linking numbers are concerned, a quadrilateral in the
-chart (`link_err`).
+`Legs`: paths `ρ(x)` from all points `x` into the unit ball of a chart, spread out over the
+manifold. The path from `x'` to `x` runs along `ρ(x')`, then along a broken chord of the chart,
+then back along `ρ(x)` (`midPath`). These paths form a path system (`isPathSystem_midPath`). The
+loop that they form with paths to a point of the chart is, as far as linking numbers are concerned,
+a quadrilateral in the chart (`link_err`).
 
 Archimedean step: T1 paths of bounded speed have bounded length
 -/
@@ -126,7 +126,8 @@ lemma quad_ends (A B z : R3) (x' x : M) : CellEnds (quad k ρ A B z x' x 0) (qua
     (cseg_zero _ _ _).trans (cseg_one _ _ _).symm, (cseg_zero _ _ _).trans (cseg_zero _ _ _).symm⟩
 
 omit [MeasurableSpace M] hρ in
-lemma quad_smooth (A B z : R3) (x' x : M) (i : Fin 4) : PiecewiseC1 I (quad k ρ A B z x' x i) 1 := by
+lemma quad_smooth (A B z : R3) (x' x : M) (i : Fin 4) : PiecewiseC1 I (quad k ρ A B z x' x i)
+    1 := by
   fin_cases i <;> exact piecewiseC1_cseg hk _ _
 
 /-- **The end loop is a quadrilateral of the chart**, as far as linking numbers are concerned. -/
@@ -185,7 +186,8 @@ theorem link_err [CompactSpace M] [IsManifold I ∞ M] [SimplyConnectedSpace M]
   have j4 : midPath k ρ A B x' x 1 = jn (cone k ρ z x) (rev 1 (cone k ρ z x')) 0 := by
     rw [hp.2.1, jn_left _ _ (by norm_num), mul_zero, (hc x).1]
   have e1 : F (errLoop (midPath k ρ A B) (cone k ρ z) x' x) = n :=
-    hF.link _ ⟨piecewiseC1_jn hp.2.2 (piecewiseC1_jn (hc x).2.2 (piecewiseC1_rev (hc x').2.2) j3) j4,
+    hF.link _ ⟨piecewiseC1_jn hp.2.2 (piecewiseC1_jn (hc x).2.2 (piecewiseC1_rev (hc x').2.2) j3)
+        j4,
       errLoop_closed (fun x' x => (isPath_midPath hk hρ A B x' x).1) (fun x => (hc x).1) _ _⟩
       (sm.jn (sc.jn sc'.rev j3) j4) n hn
   have hq := quad_ends (k := k) (ρ := ρ) A B z x' x

@@ -6,10 +6,11 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss
 /-!
 # The flux of a curl against the flat angle is a line integral
 
-Let `A` be a field of class `C¹` on `ℝ³` with compact support, and let its curl be of class `C¹`. The
-integral of `curl A` against the derivative of the flat angle of a closed curve `η` is the integral of
-`A` along `η` (`integral_flat_curl`). This is the Biot–Savart law: the part with Gauss's field gives the
-line integral of a potential of `curl A`, and the defect gives zero, because a curl has no divergence.
+Let `A` be a field of class `C¹` on `ℝ³` with compact support, and let its curl be of class `C¹`.
+The integral of `curl A` against the derivative of the flat angle of a closed curve `η` is the
+integral of `A` along `η` (`integral_flat_curl`). This is the Biot–Savart law: the part with
+Gauss's field gives the line integral of a potential of `curl A`, and the defect gives zero,
+because a curl has no divergence.
 
 Archimedean step: T2 the kernel `1/r²` is integrable
 -/
@@ -31,7 +32,8 @@ lemma div_curl_zero {A : R3 → R3} (hA : ContDiff ℝ 1 A) (hJ : ContDiff ℝ 1
   let a : KhesinCorrected.E3 → KhesinCorrected.E3 := fun x => L.symm (A (L x))
   have ha : ContDiff ℝ 1 a := L.symm.contDiff.comp (hA.comp L.contDiff)
   have key : ∀ (B : R3 → R3) (hB : Differentiable ℝ B) (x v : KhesinCorrected.E3),
-      fderiv ℝ (fun x => L.symm (B (L x))) x v = L.symm (fderiv ℝ B (L x) (L v)) := fun B hB x v => by
+      fderiv ℝ (fun x => L.symm (B (L x))) x v = L.symm (fderiv ℝ B (L x) (L v)) :=
+          fun B hB x v => by
     have h := (L.symm.toContinuousLinearMap.hasFDerivAt (x := B (L x))).comp x
       ((hB (L x)).hasFDerivAt.comp x L.toContinuousLinearMap.hasFDerivAt)
     exact congrArg (fun T => T v) h.fderiv
@@ -63,7 +65,8 @@ lemma dot_bs' {ξ : R3 → R3} (hξ : Continuous ξ) (hs : HasCompactSupport ξ)
   · exact ((hi 2 1).sub (hi 1 2)).mul_const _
   · exact ((hi 0 2).sub (hi 2 0)).mul_const _
 
-lemma measurable_gauss : Measurable fun p : (R3 × R3) × (R3 × R3) => gauss p.1.1 p.1.2 p.2.1 p.2.2 :=
+lemma measurable_gauss : Measurable fun p : (R3 × R3) × (R3 × R3) =>
+    gauss p.1.1 p.1.2 p.2.1 p.2.2 :=
   continuous_dot_cross.measurable.comp ((measurable_bsK.comp
     (measurable_fst.fst.sub measurable_fst.snd)).prodMk measurable_snd)
 
@@ -71,7 +74,8 @@ variable {η : ℝ → R3}
 
 /-- Gauss's density is integrable over space and curve. -/
 lemma integrable_gauss_prod (hη : ClosedCurve 1 η) {J : R3 → R3} (hJ : Continuous J)
-    (hs : HasCompactSupport J) : Integrable (fun p : R3 × ℝ => gauss p.1 (η p.2) (J p.1) (deriv η p.2))
+    (hs : HasCompactSupport J) : Integrable
+        (fun p : R3 × ℝ => gauss p.1 (η p.2) (J p.1) (deriv η p.2))
       (volume.prod (volume.restrict (Ioc 0 1))) := by
   obtain ⟨B, hB0, hB⟩ := hη.ae_deriv
   obtain ⟨C, hC⟩ := hs.exists_bound_of_continuous hJ
@@ -172,7 +176,8 @@ lemma ae_off_curve (hη : ClosedCurve 1 η) (i : Fin 3) :
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 h] with x hx s ⟨t, ht, e⟩
   exact hx ⟨t, ht, -s, by rw [e, add_assoc, ← add_smul, add_neg_cancel, zero_smul, add_zero]⟩
 
-lemma aesm_phase (hη : ClosedCurve 1 η) : AEStronglyMeasurable (phase 1 η) (volume : Measure R3) := by
+lemma aesm_phase (hη : ClosedCurve 1 η) : AEStronglyMeasurable (phase 1 η)
+    (volume : Measure R3) := by
   have ho : IsOpen {x | ∀ t ∈ Icc (0 : ℝ) 1, x ≠ η t} := by
     have h1 : {x | ∀ t ∈ Icc (0 : ℝ) 1, x ≠ η t} = (η '' Icc 0 1)ᶜ := by
       ext x
@@ -208,7 +213,8 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
         (hasDerivAt_flat x).continuousAt
       exact ((h3.measurable.comp Complex.measurable_arg).sub Complex.measurable_arg).div_const _
     exact (h1.comp_aemeasurable
-      ((by fun_prop : Continuous fun z : Circle => (z : ℂ)).comp_aestronglyMeasurable hφ).aemeasurable).aestronglyMeasurable
+      ((by fun_prop : Continuous fun z : Circle => (z : ℂ)).comp_aestronglyMeasurable
+          hφ).aemeasurable).aestronglyMeasurable
   have hFb : ∃ C, ∀ x : R3, ‖defect η x‖ ≤ C := ⟨5, fun x => abs_cper_le _⟩
   have hJi : ∀ i, ContDiff ℝ 1 fun x => J x i := contDiff_pi.1 hJ
   have hsi : ∀ i, HasCompactSupport fun x => J x i := comp_supp hs
@@ -258,7 +264,8 @@ theorem integral_flat_curl (hη : ClosedCurve 1 η) {A : R3 → R3} (hA : ContDi
   have z1 : Integrable (fun x => (cdens (phase 1 η x) - 1) * gfield η x (J x)) :=
     (integrable_finset_sum _ fun i _ => i1 i).congr (hlin.mono fun x hx => hx.symm)
   have z2 : ∫ x, (cdens (phase 1 η x) - 1) * gfield η x (J x) = 0 := by
-    rw [integral_congr_ae hlin, integral_finset_sum _ fun i _ => i1 i, Finset.sum_congr rfl fun i _ => parts i,
+    rw [integral_congr_ae hlin, integral_finset_sum _ fun i _ => i1 i, Finset.sum_congr rfl fun i _
+        => parts i,
       Finset.sum_neg_distrib, ← integral_finset_sum _ fun i _ => i2 i]
     simp only [← Finset.mul_sum, hdiv, mul_zero, integral_zero, neg_zero]
   obtain ⟨g1, g2⟩ := integral_gfield hη hJ.continuous hs

@@ -56,7 +56,8 @@ lemma Link.eq_zero_of_far {μ : ThreeForm I M} {k k' : OpenPartialHomeomorph M R
   obtain ⟨cb, h1⟩ := hn.eq_windingNo hk hσ0 hσ hb hbk
   have hac := continuousOn_of_piecewise ha.piecewise
   let F : ℝ → ℝ → M := fun τ s => k'.symm ((1 - τ) • k' (a s))
-  have h2 : windingNo k 1 (fun t => k (b t)) (F 0) 1 = windingNo k 1 (fun t => k (b t)) (F 1) 1 := by
+  have h2 : windingNo k 1 (fun t => k (b t)) (F 0) 1 = windingNo k 1 (fun t => k (b t)) (F 1)
+      1 := by
     refine windingNo_deform hk.target cb zero_le_one ?_ (fun τ _ => ?_) fun τ _ s _ t ht => ?_
     · refine hk'.smooth_symm.continuous.comp_continuousOn ?_
       exact ((continuous_const.sub continuous_fst).continuousOn).smul

@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
 /-!
 # The linking number with a loop, as an additive function of curves
 
-Let `a` be a loop and let finitely many curves be given that do not meet `a`. There is a function `N`
-on the curves in the union `S` of the given curves that adds up when curves are joined, changes its
-sign when a curve is reversed, and takes the value `Lk(a, b)` at every loop `b` in `S`
+Let `a` be a loop and let finitely many curves be given that do not meet `a`. There is a function
+`N` on the curves in the union `S` of the given curves that adds up when curves are joined, changes
+its sign when a curve is reversed, and takes the value `Lk(a, b)` at every loop `b` in `S`
 (`exists_wind`). It is a sum of winding numbers of the cells of a filling of `a`.
 
 Archimedean step: T1 the angle along a curve
@@ -86,7 +86,8 @@ theorem exists_wind (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {�
   choose k hk hzk using hch
   choose σ hσ0 hσ using fun x => exists_chart_sign (hk x) hμ
   have hcell : ∀ q, ∀ s ∈ Icc (0 : ℝ) 1, cellBdry e q s ∈ (k (z q)).source := fun q =>
-    have h1 : ∀ i, ∀ s ∈ Icc (0 : ℝ) 1, e q i s ∈ (k (z q)).source := fun i s hs => hzk _ (hz q i s hs)
+    have h1 : ∀ i, ∀ s ∈ Icc (0 : ℝ) 1, e q i s ∈ (k (z q)).source := fun i s hs =>
+        hzk _ (hz q i s hs)
     bdry_mem (h1 0) (h1 1) (h1 2) (h1 3)
   let η : ι → ℝ → R3 := fun q s => k (z q) (cellBdry e q s)
   have hη : ∀ q, ClosedCurve 1 (η q) := fun q => by

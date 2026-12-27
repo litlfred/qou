@@ -72,7 +72,8 @@ lemma speed_bdry {k : OpenPartialHomeomorph M R3} {E : ℝ} {e : Fin 4 → ℝ �
   exact (h2 ht).trans_eq (by ring)
 
 /-- The linking number with the boundary of a cell in a chart, by the absolute Gauss integrals. -/
-theorem link_cell_gauss (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
+theorem link_cell_gauss (hμ : IsVolumeForm μ) {k : OpenPartialHomeomorph M R3}
+    (hk : SmoothChart I k)
     {ρ E R : ℝ} (hE0 : 0 ≤ E) (hR : ρ + 4 * E < R) {a : ℝ → M} (ha : IsLoop I a)
     {e : Fin 4 → ℝ → M}
     (hc : CellEnds (e 0) (e 1) (e 2) (e 3)) (hs : ∀ i, PiecewiseC1 I (e i) 1)

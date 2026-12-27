@@ -88,7 +88,8 @@ theorem isGauge_chart [T2Space M] {k : OpenPartialHomeomorph M R3} (hk : SmoothC
   smul := fun x c v => by
     unfold chartGauge
     rw [map_smul]
-    have h1 : nrm (c • (mfderiv I 𝓘(ℝ, R3) k x v : R3)) = |c| * nrm (mfderiv I 𝓘(ℝ, R3) k x v : R3) :=
+    have h1 : nrm (c • (mfderiv I 𝓘(ℝ, R3) k x v : R3)) = |c| * nrm
+        (mfderiv I 𝓘(ℝ, R3) k x v : R3) :=
       nrm_smul _ _
     rw [show nrm ((c • mfderiv I 𝓘(ℝ, R3) k x v : R3)) = _ from h1]
     ring
@@ -127,7 +128,8 @@ theorem isGauge_chart [T2Space M] {k : OpenPartialHomeomorph M R3} (hk : SmoothC
       rw [indicator_of_notMem, zero_mul, zero_mul]
       exact fun h5 => h4 ⟨k (k'.symm z), h5.2, k.left_inv h5.1⟩
 
-variable [IsManifold I ∞ M] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {ℓ : Gauge I M} (hℓ : IsGauge ℓ)
+variable [IsManifold I ∞ M] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) {ℓ : Gauge I M}
+    (hℓ : IsGauge ℓ)
 
 include hI hℓ
 
@@ -255,7 +257,8 @@ theorem isGauge_len {G : Metric2 I M} (hG : IsMetric G) : IsGauge (len G) where
       contMDiffAt_iff_contDiffAt.1 (he.comp z₀ hk.smooth_symm.contMDiffAt)
     obtain ⟨C, hC, h1⟩ := eventually_fderiv_le hf
     have h2 : ∀ i j : Fin 3, ∃ D : ℝ, 0 ≤ D ∧ ∀ᶠ u in 𝓝 (e x₀),
-        |G (e.symm u) (chartVec (I := I) x₀ u (ee i)) (chartVec (I := I) x₀ u (ee j))| ≤ D := fun i j => by
+        |G (e.symm u) (chartVec (I := I) x₀ u (ee i)) (chartVec (I := I) x₀ u (ee j))| ≤ D :=
+            fun i j => by
       have h3 := ((hG.smooth x₀ (ee i) (ee j)).continuousOn.continuousAt ht).abs
       exact ⟨_, by positivity, (h3.eventually (gt_mem_nhds (lt_add_one _))).mono
         fun u hu => hu.le⟩
