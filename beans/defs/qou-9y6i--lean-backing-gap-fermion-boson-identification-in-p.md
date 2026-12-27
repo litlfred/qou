@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-27T03:03:45Z
+updated_at: 2026-12-27T05:06:31Z
 parent: qou-j79y
 ---
 
@@ -41,3 +41,8 @@ conj:fermion-boson-weight can't be proved as stated, because the paper doesn't s
 
 ## 2026-12-27 03:04Z
 litlfred/qou#20338 (closure_winding_weight) is merged. This bean stays open for constructing the winding form.
+
+
+
+## 2026-12-27 05:08Z
+Assigned to 'Prove so(N) and sp(N) braid relations': construct the winding form from the axioms, or prove no such form exists.

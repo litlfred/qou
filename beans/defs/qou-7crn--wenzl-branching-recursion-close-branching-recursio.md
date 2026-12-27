@@ -1,6 +1,5 @@
 ---
 # qou-7crn
-$schema: bean/1.0.0
 title: 'Wenzl branching recursion: close branching_recursion field'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - lean
     - reorg-2026-10-04
 created_at: 2026-08-24T06:35:58Z
-updated_at: 2026-12-22T16:14:17Z
+updated_at: 2026-12-27T05:06:32Z
 parent: qou-0cyu
 ---
 
@@ -38,3 +37,8 @@ Claimed by backlog lane 2 (evening): measuring the branching_recursion field aga
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claim released. This item duplicates qou-qkev. `WenzlAOperator.branching_recursion` is the statement of conj:operator-valued-combiner-convergence, and the block text says it "is not proved and enters only as a hypothesis". qou-qkev tracks that conjecture and records that w(A) and lambda(A) need definitions from the owner first. The Wenzl weights do not supply it (note of 2026-12-07 above). Suggestion: close this one in favour of qou-qkev.
+
+
+
+## 2026-12-27 05:08Z
+Not dispatched: it duplicates qou-qkev, per the note of 2026-12-22. It needs the owner's definitions of w(A) and lambda(A).
