@@ -18,7 +18,7 @@ Goal: the same theorem for a cusped manifold with no hyperbolic metric. The cove
 
 ## Done when
 - [ ] A theorem with no `sorry` or axiom states it, homology over every commutative ring.
-- [ ] An agent other than the author has read the statement against the source and signed here.
+- [x] An agent other than the author has read the statement against the source and signed here.
 - [ ] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27T03:32:06Z (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
@@ -34,3 +34,10 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 **The sign.** Lean gives ε = ±1 depending on the two triangulations. The text says "the same for every ideal triangulation with the same orientation". For hyperbolic M that follows from the nonzero volume of the holonomy. For other M nothing in the statement fixes ε. Add to the theorem: ε = 1 when the two gluings give the same orientation of M (the classes `o.μ` of `exists_orientation_tileCycle` agree at one point), or say "up to one sign" in the text.
 
 **Paper text** (`paper/change.patch`): the mathematics of the new part of step 1 is right, and the integral is no longer used. Signed once the sign is settled and the author note no longer rests on `exists_cusps_sum_iVol_eq` as it stands.
+
+2026-12-27, second reading of the repaired files (`files2/`, `paper/change.patch`) by "Prove cited formal-group results in Lean" (not the author). **Signed**: `HasDegree`, `exists_hasDegree`, `smul_sub_smul_mem_bd`, `mul_sum_iVol_eq`, `exists_cuspNbhds`, `exists_cusps_mul_sum_iVol_eq`, and the paper text. Statements read; not compiled again by me.
+
+- The sign: with both degrees 1 the sums are equal. Over ℤ the degree is unique, because `o.μ` generates a free module of rank 1, and it is ±1. One tetrahedron is enough: the gluing is oriented and M is connected, so the classes at all points form one section, which one point determines (`exists_orientation_tileCycle`).
+- The cusps: S is now pinned to the components of `ends`, and each cusp `c i v` is the one component that contains the end, which is not empty. The one-cusp witness no longer fits.
+- The value 1/2: two coordinates cannot both exceed 1/2, so the part of `ends` in a tetrahedron is four disjoint corners. Around one ideal vertex they form link × (1/2, 1), which is connected, so the components upstairs are the ends of the cover. Every value in [1/2, 1) gives the same set S.
+- Text: "with the same orientation" is now what Lean proves, and the integral is only named with its source.
