@@ -9,7 +9,7 @@ tags:
     - lean
     - vacuity
 created_at: 2026-08-08T12:00:00Z
-updated_at: 2026-12-27T05:24:58Z
+updated_at: 2026-12-27T05:59:38Z
 parent: qou-d8c7
 ---
 
@@ -138,3 +138,8 @@ Still open: infinite rank, and TransientLocalisationNormEquality, which has no i
 
 ## 2026-12-27 05:25Z
 The owner approved it ('Open it, merge when green'); issue 20466. It goes in one PR after litlfred/qou#20448 lands. Keep the conjecture open for infinite rank.
+
+
+
+## 2026-12-27 06:00Z
+litlfred/qou#20473 is merged. This bean stays open for the infinite-rank case only.

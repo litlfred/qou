@@ -1,13 +1,13 @@
 ---
 # qou-zm9b
 title: 'Prove or refute: clean integer-u ladder iff kernel is bar-even (Q_beta)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:48Z
-updated_at: 2026-12-27T05:24:58Z
+updated_at: 2026-12-27T05:59:37Z
 parent: qou-uisz
 ---
 
@@ -34,3 +34,8 @@ Approved on its owner card. The PR opens after litlfred/qou#20448 merges, becaus
 
 ## 2026-12-27 05:25Z
 The owner approved it ('Open it, merge when green'); issue 20465. It goes in one PR after litlfred/qou#20448 lands.
+
+
+
+## 2026-12-27 06:00Z closed
+litlfred/qou#20473 is merged.
