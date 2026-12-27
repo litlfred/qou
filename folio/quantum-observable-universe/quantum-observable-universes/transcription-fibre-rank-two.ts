@@ -12,6 +12,7 @@ export default proposition({
     "def:quantum-observable-universe",
     "lem:su2-emergence-dagger-unitarity",
     "conj:fibre-polynomial-growth",
+    "prop:fibre-functors-from-forms",
   ],
   cites: ["bichon2003", "zhang1998"],
   tags: ["fibre-functor", "unitarity", "volume-constraint", "key-result"],
