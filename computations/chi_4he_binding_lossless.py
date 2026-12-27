@@ -253,6 +253,9 @@ def main() -> int:
             f"2026-06-29 δ de-wire and is a wrong-δ reference (~2.6e-6 off)."
         ),
         "producer": "chi-q-atomic-binding-lossless",
+        # The witness names the script that writes it, so the producer audit
+        # can find it (qou-cdvx: it was reported PRODUCER_NOT_FOUND).
+        "scriptFile": Path(__file__).name,
         "convention": "bring_color_weighted-averaged-crossings",
         "precision": precision,
         # Hand-rolled payload: the q0_anchor_manifest entry cannot reach it
