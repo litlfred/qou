@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-08T00:45:00Z
+updated_at: 2026-12-27T13:22:54Z
 parent: qou-vwtg
 targets:
     - 'conj:b1-soft-sharpness-theorem'
@@ -21,3 +21,5 @@ The two external inputs are classical: Borel's rank theorem (borel1974) gives ra
 
 ## Done when
 qou-d61q is resolved and a Lean statement over a formal model of tau_arch proves the non-vanishing from it (with Borel and D(z) != 0 as cited hypotheses or proved), after which the block is restored to prop: with an agreement review; or the identification is refuted.
+
+2026-12-27: proved as `QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero` on the same branch as qou-d61q; same card.
