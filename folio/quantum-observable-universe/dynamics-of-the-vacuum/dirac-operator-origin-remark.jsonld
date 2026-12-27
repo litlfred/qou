@@ -22,7 +22,8 @@
     "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition",
     "papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter",
     "papers/quantum-observable-universe/blocks/prop-q-dirac-weitzenbock",
-    "papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction"
+    "papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction",
+    "papers/quantum-observable-universe/blocks/prop-varying-parameter-reading"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
   "cites": [

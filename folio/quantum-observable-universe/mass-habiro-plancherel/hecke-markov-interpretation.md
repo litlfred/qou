@@ -1,4 +1,4 @@
-Every algebraic construction possesses a Markov chain counterpart. The Hecke algebra $H_n(R, q)$ carries both braid-group representations and stochastic transition operators. These are different objects: the stochastic operator $K_i$ of the transition proposition does not satisfy the braid relation.
+Each algebraic object in the dictionary below has a Markov chain reading. The Hecke algebra $H_n(R, q)$ carries both braid-group representations and stochastic transition operators. These are different objects: the stochastic operator $K_i$ of the transition proposition does not satisfy the braid relation.
 
 **SYT paths on the Young graph**
 
@@ -26,7 +26,7 @@ The memorylessness condition coexists with non-trivial correlations. Each step d
 
 **Planck steps**
 
-Each Markov step evaluates one Hecke crossing into its symmetric or antisymmetric channel. In the Reeb flow, this is one iteration on the exceptional divisor—a single Planck step. The $q$-deformation away from the fair coin strictly bounds the Shannon entropy below $\ln 2$, reducing the information content per crossing.
+Each Markov step evaluates one Hecke crossing into its symmetric or antisymmetric channel. In the Reeb flow, this is one iteration on the exceptional divisor, a single Planck step. The $q$-deformation away from the fair coin strictly bounds the Shannon entropy below $\ln 2$, reducing the information content per crossing.
 
 **Continuous-time limit**
 

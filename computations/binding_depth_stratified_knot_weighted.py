@@ -9,7 +9,7 @@ The 1.82× variance on D/T/³He/⁴He via uniform Wedderburn weight
 ~w_λ = dim_q²(λ)/[n]_q! at all depths suggests the formula is
 missing a per-knot enhancement at low k.
 
-Per prop:plancherel-term-7-formulation §"Why universal at k≥4":
+Per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) §"Why universal at k≥4":
   "At low strata k ≤ 3 the restricted Frobenius integral
    ∫_{A_λ} ρ(β_K) · T factors through specific hyperbolic-knot
    ideals (e.g. 6_1 at k=3, the chirality channel)."
@@ -32,7 +32,7 @@ USAGE:
     BETA = 2  (|χ^λ|²-weighted)
     default: tests all three.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: docs/audits/2026-05-19-variance-per-depth-diagnosis.md
 """
 

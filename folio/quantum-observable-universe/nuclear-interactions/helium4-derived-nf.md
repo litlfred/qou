@@ -40,4 +40,4 @@ $$
 
 with the trivial channel carrying 97 % of the trace.
 
-The signs of individual basis coefficients depend on the basis, so they do not by themselves mark open or closed channels, and no comparison with He-3 is drawn from them here.
+The signs of individual basis coefficients depend on the basis, so they do not by themselves mark open or closed channels.

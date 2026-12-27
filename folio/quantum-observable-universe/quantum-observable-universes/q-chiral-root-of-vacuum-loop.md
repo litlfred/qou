@@ -8,6 +8,6 @@ Any root $q$ is a unit of $E_0$, and its inverse is the other root, with $q + q^
 
 Only the ratio of the two crossing eigenvalues matters. The crossing has eigenvalues $q$ and $-q^{-1}$. Rescaling the braiding by a central unit $c$ multiplies both eigenvalues by $c$ and leaves their ratio $-q^2$ unchanged. So $q$ up to the mirror does not depend on how the braiding is normalised \cite{kassel1995, turaev1994}.
 
-The parameter commutes with the frame for free. Since $q \in E_0$ is the value of a closed diagram, it is [coinvariant under the frame coaction](#cor:closed-diagram-frame-coinvariant); see also the [frame and framing remark](#rem:frame-vs-framing). No separate condition is needed.
+The parameter commutes with the frame automatically. Since $q \in E_0$ is the value of a closed diagram, it is [coinvariant under the frame coaction](#cor:closed-diagram-frame-coinvariant); see also the [frame and framing remark](#rem:frame-vs-framing). No separate condition is needed.
 
 The numerical value $q_0$ enters only after transcription, as a character $E_0[q] \to \mathbb{R}$ that sends the formal parameter to a real number. Before that step $q$ is a formal element of the vacuum ring.

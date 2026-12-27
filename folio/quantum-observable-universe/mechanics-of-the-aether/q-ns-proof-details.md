@@ -1,3 +1,5 @@
+This remark sketches three estimates used by the [proof strategy](#rem:q-ns-proof-strategy): (a) a $q$-Ladyzhenskaya inequality, (b) the evolution of enstrophy, and (c) uniqueness.
+
 **Proof of (a): q-Ladyzhenskaya inequality.**
 In the eigenbasis $v = \sum_k \hat{v}_k z^k$, the advection is
 $\widehat{B(v)}_m = \sum_{k+\ell=m} [k]_q \hat{v}_k \hat{v}_\ell$.

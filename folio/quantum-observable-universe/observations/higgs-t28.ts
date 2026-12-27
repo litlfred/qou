@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:higgs-t28",
   title:
-    "The Higgs doublet on $T(2,8)$, the link spanning three exceptional divisors",
+    "$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors",
   lean: {
     ref: "qou:QOU.HiggsT28.HiggsAsT28",
     validation: "not_checked",
@@ -26,6 +26,7 @@ export default conjecture({
     "genus-3",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Owner card tap 2026-12-27 11:51:44Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6jfNqDGRkf1jj94TCU5saA), verbatim option \"One strand, σ₀⁸ for the mass\" on \"Choose what carries the Higgs doublet\". It replaces the 2026-12-26 13:12:03Z reading that the word T(2,8) carries the doublet: the doublet is the strand V_L of the bidoublet, h is its part along the vacuum, and σ₀⁸ gives the mass. No number changed. Former title: \"The Higgs doublet on $T(2,8)$, the link spanning three exceptional divisors\". Former statement: *The torus link $T(2,8)$ carries the Higgs doublet, and the Higgs boson $h$ is its bar-even part $A_+$; $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*" },
     {
       kind: "status",
       date: "2026-12-26",

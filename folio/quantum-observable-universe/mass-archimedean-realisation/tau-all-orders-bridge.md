@@ -5,9 +5,9 @@
 
 **Empirical sharpening**
 
-Computations up to $h^8$ resolve the structure. The algebraic series truncates precisely at $h^4$ ($\alpha_6 = \alpha_8 = 0$), whereas the Markov series continues infinitely. This abrupt asymmetry strongly supports hypothesis 2.
+Computations up to $h^8$ show the following. The algebraic series truncates at $h^4$ ($\alpha_6 = \alpha_8 = 0$), whereas the Markov series continues infinitely. This asymmetry supports hypothesis 2.
 
-Furthermore, per-row linear fitting solves any target sequence underdeterminedly because higher-order algebraic terms vanish. To be meaningful, an order-mixing relation must follow a single, rigidly banded convolution kernel. The absence of a constant kernel (failing at $h^4$) isolates the open question: does a wider, fixed-band finite convolution successfully bridge the complete series?
+Furthermore, per-row linear fitting solves any target sequence underdeterminedly because higher-order algebraic terms vanish. To be meaningful, an order-mixing relation must follow a single banded convolution kernel. The absence of a constant kernel (failing at $h^4$) isolates the open question: does a wider fixed-band finite convolution bridge the complete series?
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
 

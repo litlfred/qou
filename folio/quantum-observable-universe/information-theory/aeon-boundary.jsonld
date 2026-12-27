@@ -29,9 +29,10 @@
     "cyclic-cosmology"
   ],
   "defines": [
-    "aeon-boundary"
+    "aeon-boundary",
+    "horizon-approach"
   ],
-  "leanRef": "qou:QOU.aeonBoundary",
+  "leanRef": "qou:QOU.AeonInheritance.boundary",
   "text": "aeon-boundary.md",
   "leanSource": "aeon-boundary.lean",
   "provenance": "authored"

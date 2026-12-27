@@ -21,7 +21,7 @@ USAGE:
 For atom 4He, this completes in seconds vs the 12+ GB Python OOM.
 
 Ref: PR #761 (Rust GP MPFR kernel cherry-picked into this branch)
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 """
 
 # ─────────────────────────────────────────────────────────────────────────────

@@ -9,6 +9,7 @@ export default remark({
     "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
     "prop:dolbeault-reading-square",
+    "prop:twisted-dolbeault-square",
   ],
   cites: ["huybrechts2005-complex-geometry"],
   tags: ["lichnerowicz", "dolbeault", "brings-surface", "categorical-dirac", "clifford"],

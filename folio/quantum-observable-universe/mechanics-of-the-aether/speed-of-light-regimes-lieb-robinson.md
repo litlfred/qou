@@ -57,8 +57,7 @@ $$
 At $q = q_0$, the speed of light is $c \approx 9.093$ in units
 where one Reeb phase advance $= 1$. This is **not** $1$. The
 value $c = 1$ arises only if one redefines length units so that
-one "Planck length" equals $c_q$ Reeb phases --- but that obscures
-the physics. In the natural units of the $q$-connection (where
+one "Planck length" equals $c_q$ Reeb phases. In the natural units of the $q$-connection (where
 temporal ticks and spatial couplings are measured on the same
 footing), $c$ is $q$-dependent and equals $1/(q-1)$.
 

@@ -1,4 +1,4 @@
-The beta-decay framework ([hadron half-life](#def:hadron-half-life)) is verified against measured lifetimes.
+The beta-decay framework ([hadron half-life](#def:hadron-half-life)) is compared with measured lifetimes.
 
 **Quantities from $q$ and $\mu_0$**
 
@@ -41,7 +41,7 @@ See [Table 3](#tbl:hadron-half-life-verification-table3-data).
 
 **Full computation with Skein-Coulomb enhancement**
 
-Integrating the Skein-Coulomb Fermi function gives the deviations from the six observed half-lives listed below; these are computed outside Lean, and no script in the repository reproduces them:
+Integrating the Skein-Coulomb Fermi function gives the deviations from the six observed half-lives listed below; no computation in this paper reproduces them:
 
 See [Table 4](#tbl:hadron-half-life-verification-table4-data).
 

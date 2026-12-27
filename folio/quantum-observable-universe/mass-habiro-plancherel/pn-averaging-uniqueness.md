@@ -1,14 +1,14 @@
-*Let $R$ be a field, $q \in R$ with $q \neq 0$ and $q^{2}+1 \neq 0$, and write $z = q^{3}/(q^{2}+1)$ and $h = q - q^{-1}$. For a function $c$, consider the p-n interface averaging $\sigma_{c} = z - c\,h$. Then $\sigma_c$ is bar-invariant at $q$,*
+*Let $R$ be a commutative ring, let $q \in R$ and $q^{2}+1$ be invertible, and write $z = q^{3}/(q^{2}+1)$ and $h = q - q^{-1}$. For a function $c$, consider the p-n interface averaging $\sigma_{c} = z - c\,h$. Then $\sigma_c$ is bar-invariant at $q$,*
 
 $$
   \sigma_{c}(q) = \sigma_{c}(q^{-1}),
 $$
 
-*if and only if $\bigl(c(q) + c(q^{-1}) - 1\bigr)\,h = 0$. In particular, if $c$ is constant and $h \neq 0$, bar-invariance forces $2c = 1$: the uniform form $z - h/2$ is the only bar-invariant member with constant coefficient.*
+*if and only if $\bigl(c(q) + c(q^{-1}) - 1\bigr)\,h = 0$. In particular, a constant $c$ is bar-invariant if and only if $(2c - 1)\,h = 0$. If $h$ is not a zero divisor this forces $2c = 1$: the uniform form $z - h/2$ is the only bar-invariant member with constant coefficient.*
 
 **Proof**
 
-Under the bar involution $q \mapsto q^{-1}$ one has $\overline{h} = -h$ and $\overline{z} = z - h$, since $q^{-3}/(q^{-2}+1) = 1/(q(q^{2}+1)) = z - h$. Hence $\overline{\sigma_c} = z - h + \overline{c}\,h$, and $\sigma_c - \overline{\sigma_c} = (c + \overline{c} - 1)\,h$. For constant $c$ this is $(2c-1)\,h$, which vanishes with $h \neq 0$ only when $2c = 1$. $\square$
+Under the bar involution $q \mapsto q^{-1}$ one has $\overline{h} = -h$ and $\overline{z} = z - h$, since $q^{-3}/(q^{-2}+1) = 1/(q(q^{2}+1)) = z - h$. Hence $\overline{\sigma_c} = z - h + \overline{c}\,h$, and $\sigma_c - \overline{\sigma_c} = -(c + \overline{c} - 1)\,h$. For constant $c$ this is $-(2c-1)\,h$; when $h$ is not a zero divisor it vanishes only if $2c = 1$. $\square$
 
 The result does not single out a canonical averaging. A $q$-dependent coefficient with $c + \overline{c} = 1$ is also bar-invariant, so uniqueness holds only among constant coefficients.
 
@@ -41,15 +41,11 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 > is wrong, and it does not by itself bear on which convention should be
 > canonical.
 
-**The closed-form weight**
+**The coefficient in use**
 
-The weight $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ is the [Bring resolvent](#def:bring-resolvent) $F_{10}$. It is chosen, not derived; the exponent is read off as follows:
-- Bring's surface has genus $g = 4$.
-- The genus-4 force-carrier pair is $\{T(2,9), T(3,5)\}$.
-- $\alpha_{\text{shift}}(T_{p,k}) = k \cdot (p-1)$. For $T(3,5)$, $\alpha_{\text{shift}}(T(3,5)) = 10$.
-- The Bring color-tube weight uses this exponent, $q^{10}$.
+The Bring resolvent $F_n$ [is not a normalised weight for $q > 1$, for any $n$](#prop:bring-resolvent-not-average-weight), and does not enter the averaging. The coefficient in use is $\tfrac12 - \delta/4$. It [has least action](#prop:pn-weight-least-action) for a half turn of the pair, under a stated averaging rule that is assumed, not derived. It is bar-invariant exactly when $\delta\,h^2 = 0$. Whether the averaging must be bar-invariant is an assumption, not a theorem.
 
 The following are proved: $\overline{z} = z - h$ for $z = q^{3}/(q^{2}+1)$,
-the bar-invariance criterion, the uniqueness among constant coefficients, and
-the bar-invariance of $z - h/2$. In addition, two averagings with the same
+the bar-invariance criterion, the uniqueness among constant coefficients,
+the bar-invariance of $z - h/2$, and the criterion $\delta\,h^2 = 0$ for the coefficient $\tfrac12 - \delta/4$. In addition, two averagings with the same
 9-pair colour weight agree. Choosing that weight is open.
