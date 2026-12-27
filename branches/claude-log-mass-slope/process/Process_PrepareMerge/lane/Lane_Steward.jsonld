@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Steward.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/log-mass-slope",
+    "sha": "38ba58a1429b41b6aa1446950f2645b6ad662732",
+    "pr": "claude/log-mass-slope",
+    "run": "52150357242"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Steward",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Merge steward",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

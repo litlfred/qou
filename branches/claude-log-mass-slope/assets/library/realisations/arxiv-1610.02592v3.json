@@ -1,0 +1,339 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1610.02592v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1610.02592v3#corollary:14.1.6",
+   "kind": "corollary",
+   "number": "14.1.6",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.complete_iff_curveProd",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompleteIffCurveProd.lean",
+      "line": 40
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteIffCurveProd",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteIffCurveProd/QOU.HyperbolicVolume.Angled.complete_iff_curveProd",
+     "description": {
+      "layer": "L2",
+      "text": "**Corollary 14.1.6** of B. Martelli, *An introduction to geometric topology*. The hyperbolic\nstructure `A` of an oriented ideal triangulation with shape parameters `z` is complete if and only\nif the holonomy `μ` is trivial on every closed curve in every vertex link. It is enough to know\nthis for closed curves that span the homology. If `A` is complete, its volume is finite."
+     },
+     "usedBy": [
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
+      }
+     ]
+    }
+   ],
+   "name": "Completeness criterion",
+   "sectionFile": "sections/sec-076-141-cusped-three-manifolds.md",
+   "excerpt": {
+    "text": "A hyperbolic structure given by a solution of the consistency equations is complete if and only if the holonomy of the moduli is trivial on every boundary torus.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1610.02592v3#proposition:14.1.7",
+   "kind": "proposition",
+   "number": "14.1.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.complete_of_completenessEquations",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompleteOfCompletenessEquations.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations/QOU.HyperbolicVolume.Angled.complete_of_completenessEquations",
+     "description": {
+      "layer": "L2",
+      "text": "**Proposition 14.1.7** of B. Martelli, *An introduction to geometric topology*. If shape\nparameters with positive imaginary part solve the consistency equations, one for each edge, and the\ncompleteness equations, two for each vertex link, then the glued space has a complete hyperbolic\nstructure of finite volume, in which the simplices are ideal tetrahedra with these shapes."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Consistency and completeness equations",
+   "sectionFile": "sections/sec-076-141-cusped-three-manifolds.md",
+   "excerpt": {
+    "text": "Shapes with positive imaginary part that solve the consistency equations and the two completeness equations of each boundary torus give a complete hyperbolic metric of finite volume.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1610.02592v3#proposition:14.1.8",
+   "kind": "proposition",
+   "number": "14.1.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.valence_six_complete",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/ValenceSix.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix/QOU.HyperbolicVolume.Angled.valence_six_complete",
+     "description": {
+      "layer": "L2",
+      "text": "**Proposition 14.1.8** of B. Martelli, *An introduction to geometric topology*. In an oriented\nideal triangulation let all edges have valence six. Then the shapes `z_i = e ^ (π i / 3)` solve the\nconsistency equations and the completeness equations. They define a complete hyperbolic structure\nof finite volume, in which all simplices are regular ideal tetrahedra: their dihedral angles are `π\n/ 3`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Triangulations with edges of valence six",
+   "sectionFile": "sections/sec-076-141-cusped-three-manifolds.md",
+   "excerpt": {
+    "text": "If all edges of an oriented ideal triangulation have valence six, regular ideal tetrahedra solve the consistency and the completeness equations.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1610.02592v3#lemma:10.1.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "10.1.2",
+    "pages": "311-318",
+    "block": "lem-sec-052-01"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:10.1.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "10.1.3",
+    "pages": "311-318",
+    "block": "prop-sec-052-02"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:10.1.6",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "10.1.6",
+    "pages": "311-318",
+    "block": "prop-sec-052-03"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:10.1.10",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "10.1.10",
+    "pages": "311-318",
+    "block": "prop-sec-052-05"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#corollary:10.1.11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "10.1.11",
+    "pages": "311-318",
+    "block": "cor-sec-052-06"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#theorem:10.1.12",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "10.1.12",
+    "pages": "311-318",
+    "block": "thm-sec-052-07"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:9.3.4",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "9.3.4",
+    "pages": "311-318",
+    "block": "prop-sec-052-08"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:11.1.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "11.1.1",
+    "pages": "351-353",
+    "block": "prop-sec-057-01"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:11.1.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "11.1.3",
+    "pages": "351-353",
+    "block": "prop-sec-057-02"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#example:11.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "11.1.5",
+    "pages": "351-353",
+    "block": "ex-sec-057-03"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#theorem:12.1.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "12.1.1",
+    "pages": "377-378",
+    "block": "thm-sec-063-01"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#theorem:12.8.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "12.8.1",
+    "pages": "408-409",
+    "block": "thm-sec-069-01"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:12.8.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "12.8.2",
+    "pages": "408-409",
+    "block": "prop-sec-069-02"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:12.8.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "12.8.3",
+    "pages": "408-409",
+    "block": "prop-sec-069-03"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#corollary:15.1.3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "15.1.3",
+    "pages": "451-458",
+    "block": "cor-sec-079-01"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#theorem:15.1.4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "15.1.4",
+    "pages": "451-458",
+    "block": "thm-sec-079-02"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:15.1.7",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "15.1.7",
+    "pages": "451-458",
+    "block": "prop-sec-079-03"
+   },
+   {
+    "claim": "arxiv-1610.02592v3#corollary:14.1.6",
+    "kind": "corollary",
+    "status": "proved",
+    "number": "14.1.6",
+    "lean": [
+     {
+      "name": "QOU.HyperbolicVolume.Angled.complete_iff_curveProd",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteIffCurveProd/QOU.HyperbolicVolume.Angled.complete_iff_curveProd"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:14.1.7",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "14.1.7",
+    "lean": [
+     {
+      "name": "QOU.HyperbolicVolume.Angled.complete_of_completenessEquations",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations/QOU.HyperbolicVolume.Angled.complete_of_completenessEquations"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1610.02592v3#proposition:14.1.8",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "14.1.8",
+    "lean": [
+     {
+      "name": "QOU.HyperbolicVolume.Angled.valence_six_complete",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix/QOU.HyperbolicVolume.Angled.valence_six_complete"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 3,
+   "paper-cited": 16,
+   "none": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 8,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/38ba58a1429b41b6aa1446950f2645b6ad662732/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/38ba58a1429b41b6aa1446950f2645b6ad662732/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/38ba58a1429b41b6aa1446950f2645b6ad662732/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/q-geometry",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/38ba58a1429b41b6aa1446950f2645b6ad662732/folio/quantum-observable-universe/q-geometry"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "An Introduction to Geometric Topology",
+  "reference": "martelli2016",
+  "authors": [
+   "Bruno Martelli"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1610.02592"
+ }
+}

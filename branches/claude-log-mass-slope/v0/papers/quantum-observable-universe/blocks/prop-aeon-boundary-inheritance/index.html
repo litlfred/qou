@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:aeon-boundary-inheritance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-aeon-boundary-inheritance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:aeon-boundary-inheritance",
+  "kind": "proposition",
+  "title": "Adjacent aeons share their boundary datum when it is continuous at the horizon (CCC-2)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aeon",
+    "papers/quantum-observable-universe/blocks/def-aeon-boundary",
+    "papers/quantum-observable-universe/blocks/def-aeon-adjacency",
+    "papers/quantum-observable-universe/blocks/def-cmb-boundary-datum"
+  ],
+  "cites": [
+    "references/penrose2010"
+  ],
+  "tags": [
+    "ccc",
+    "aeon",
+    "conformal-cyclic-cosmology",
+    "penrose",
+    "jet-horizon"
+  ],
+  "leanRef": "qou:QOU.AeonInheritance.Sharp.aeon_boundary_inheritance",
+  "text": "aeon-boundary-inheritance.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-aeon-boundary-inheritance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:aeon-boundary-inheritance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-aeon-boundary-inheritance</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:aeon-boundary-inheritance">en/quantum-observable-universe/#prop:aeon-boundary-inheritance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.18.96</span> <strong>Adjacent aeons share their boundary datum when it is continuous at the horizon (CCC-2).</strong> <em>In a QOU, let <code class="language-math math-inline">A_0 \hookrightarrow A_1 \hookrightarrow A_2</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower, let <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{A}'</code> be adjacent <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aeon">aeons</a>, and let <code class="language-math math-inline">\mathcal{Y} \in \partial\mathcal{A} \cap \partial\mathcal{A}'</code> be a shared boundary object. Choose an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-horizon-approach">approach</a> of each of the two aeons to <code class="language-math math-inline">\mathcal{Y}</code>, and let <code class="language-math math-inline">k \in \{1, 2\}</code>.</em></p>
+<ol>
+<li><em>(CCC-2) <strong>Inheritance.</strong> Suppose <code class="language-math math-inline">A_k</code> is continuous along both approaches: <code class="language-math math-inline">\Gamma(\mathcal{Y}, A_k)</code> is the colimit of the sections of <code class="language-math math-inline">A_k</code> over the diagram. Then the degree-<code class="language-math math-inline">k</code> boundary data of the two aeons agree. There is exactly one isomorphism</em></li>
+</ol>
+<pre><code class="language-math math-display">  \partial\mathcal{A}\big|_{\mathcal{Y}}
+  \cong
+  \mathrm{CMB}_{\mathcal{A}'}(\mathcal{Y})</code></pre>
+<p><em>compatible with the maps of both sides to <code class="language-math math-inline">\Gamma(\mathcal{Y}, A_k/A_0)</code>, and those maps are isomorphisms. No continuity of <code class="language-math math-inline">A_0</code> is needed. Moreover <code class="language-math math-inline">\Gamma(\mathcal{Y}, A_k/A_0) = \Gamma(\mathcal{Y}, A_k)</code>.</em></p>
+<ol start="2">
+<li>
+<p><em><strong>The hypothesis can hold.</strong> For every object <code class="language-math math-inline">X</code> of a nonzero additive category there is a category of configurations with two different adjacent aeons that satisfies the hypothesis in (1), and whose common boundary datum is <code class="language-math math-inline">X</code>.</em></p>
+</li>
+<li>
+<p><em><strong>The hypothesis is needed.</strong> For every two objects <code class="language-math math-inline">X</code> and <code class="language-math math-inline">X'</code> of a nonzero additive category there are a category of configurations, a monomorphism <code class="language-math math-inline">A_0 \hookrightarrow A_1</code> and two different adjacent aeons whose degree-<code class="language-math math-inline">1</code> boundary data at a shared boundary object are <code class="language-math math-inline">X</code> and <code class="language-math math-inline">X'</code>. Here <code class="language-math math-inline">A_0</code> is continuous along both approaches, and <code class="language-math math-inline">\Gamma(\mathcal{Y}, A_1) = X</code>.</em></p>
+</li>
+</ol>
+<p><em>Along a chain <code class="language-math math-inline">\ldots, \mathcal{A}_{-1}, \mathcal{A}_0, \mathcal{A}_1, \ldots</code> of adjacent aeons, part (1) applies at every shared boundary where its hypothesis holds.</em></p>
+<p>Part (1) is the inheritance condition CCC-2 of a conformal cyclic cosmology <span class="cite" data-keys="penrose2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/penrose2010/">Penrose 2010</a>]</span>, with the condition under which it is true: the degree <code class="language-math math-inline">\geq 1</code> data that survives the terminal horizon of one aeon is the seed of the next, provided that no such data is lost or created in the limit at the horizon. If <code class="language-math math-inline">X</code> and <code class="language-math math-inline">X'</code> are not isomorphic in part (3), then by part (1) the algebra <code class="language-math math-inline">A_1</code> is not continuous along both approaches.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:aeon-boundary-inheritance</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Adjacent aeons share their boundary datum when it is continuous at the horizon (CCC-2)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aeon</li><li>papers/quantum-observable-universe/blocks/def-aeon-boundary</li><li>papers/quantum-observable-universe/blocks/def-aeon-adjacency</li><li>papers/quantum-observable-universe/blocks/def-cmb-boundary-datum</li></ul></dd>
+<dt>cites</dt><dd>references/penrose2010</dd>
+<dt>tags</dt><dd><ul><li>ccc</li><li>aeon</li><li>conformal-cyclic-cosmology</li><li>penrose</li><li>jet-horizon</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AeonInheritance.Sharp.aeon_boundary_inheritance</dd>
+<dt>text</dt><dd>aeon-boundary-inheritance.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

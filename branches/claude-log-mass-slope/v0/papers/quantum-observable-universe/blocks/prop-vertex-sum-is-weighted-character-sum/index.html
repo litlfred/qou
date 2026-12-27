@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:vertex-sum-is-weighted-character-sum</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-sum-is-weighted-character-sum",
+  "kind": "proposition",
+  "title": "On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vertex-sum-is-weighted-character-sum"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "markov-trace",
+    "vertex-model",
+    "character",
+    "schur-weyl"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters",
+  "text": "vertex-sum-is-weighted-character-sum.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:vertex-sum-is-weighted-character-sum</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:vertex-sum-is-weighted-character-sum">en/quantum-observable-universe/#prop:vertex-sum-is-weighted-character-sum</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>On three strands the vertex-model sum, the weighted character sum and the Markov trace agree.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> invertible, <code class="language-math math-inline">h = q - q^{-1}</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>, <code class="language-math math-inline">[3]_q = h^2 + 3</code>. For <code class="language-math math-inline">z \in R</code> let <code class="language-math math-inline">\mathrm{tr}_z</code> be the linear functional on <code class="language-math math-inline">H_3(q)</code> with</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_z(1) = 1, \quad \mathrm{tr}_z(\sigma_i) = z, \quad \mathrm{tr}_z(\sigma_0\sigma_1) = \mathrm{tr}_z(\sigma_1\sigma_0) = z^2, \quad \mathrm{tr}_z(\sigma_0\sigma_1\sigma_0) = hz^2 + z,</code></pre>
+<p><em>and let <code class="language-math math-inline">\chi^{(3)}, \chi^{(2,1)}, \chi^{(1,1,1)}</code> be the traces of three representations of <code class="language-math math-inline">H_3(q)</code>. In the first <code class="language-math math-inline">\sigma_i \mapsto q</code>, in the last <code class="language-math math-inline">\sigma_i \mapsto -q^{-1}</code>, and the second acts on <code class="language-math math-inline">R^2</code> by</em></p>
+<pre><code class="language-math math-display">  \sigma_0 \mapsto \begin{pmatrix} q &#x26; 1 \\ 0 &#x26; -q^{-1} \end{pmatrix}, \qquad
+  \sigma_1 \mapsto \begin{pmatrix} -q^{-1} &#x26; 0 \\ 1 &#x26; q \end{pmatrix}.</code></pre>
+<p><em>Let <code class="language-math math-inline">H_3(q)</code> act on <code class="language-math math-inline">(R^N)^{\otimes 3}</code> by the braiding <code class="language-math math-inline">e_a \otimes e_a \mapsto q\,e_a \otimes e_a</code>, <code class="language-math math-inline">e_a \otimes e_b \mapsto e_b \otimes e_a + h\,e_a \otimes e_b</code> for <code class="language-math math-inline">a &#x3C; b</code> and <code class="language-math math-inline">e_a \otimes e_b \mapsto e_b \otimes e_a</code> for <code class="language-math math-inline">a > b</code>.</em></p>
+<ol>
+<li><em>For every <code class="language-math math-inline">z \in R</code> and <code class="language-math math-inline">x \in H_3(q)</code>,</em></li>
+</ol>
+<pre><code class="language-math math-display">  [2]_q[3]_q\,\mathrm{tr}_z(x) = (q^{-1} + z)(q^{-2} + [2]_qz)\,\chi^{(3)}(x) + [2]_q(1 + hz - z^2)\,\chi^{(2,1)}(x) + (q - z)(q^2 - [2]_qz)\,\chi^{(1,1,1)}(x).</code></pre>
+<ol start="2">
+<li><em>Let <code class="language-math math-inline">N \ge 0</code> and let <code class="language-math math-inline">k = (k_1, \dots, k_N) \in R^N</code> be arbitrary. Then for every <code class="language-math math-inline">x \in H_3(q)</code> the trace of <code class="language-math math-inline">x</code> weighted by <code class="language-math math-inline">\mathrm{diag}(k)^{\otimes 3}</code> is</em></li>
+</ol>
+<pre><code class="language-math math-display">  \operatorname{Tr}\bigl(\mathrm{diag}(k)^{\otimes 3}\,x\bigr) = s_{(3)}(k)\,\chi^{(3)}(x) + s_{(2,1)}(k)\,\chi^{(2,1)}(x) + s_{(1,1,1)}(k)\,\chi^{(1,1,1)}(x),</code></pre>
+<p><em>with the Schur polynomials</em></p>
+<pre><code class="language-math math-display">  s_{(3)}(k) = \sum_{a \le b \le c} k_ak_bk_c, \qquad s_{(2,1)}(k) = \sum_{a \le b,\ a &#x3C; c} k_ak_bk_c, \qquad s_{(1,1,1)}(k) = \sum_{a &#x3C; b &#x3C; c} k_ak_bk_c .</code></pre>
+<ol start="3">
+<li><em>Let <code class="language-math math-inline">Z_N(x)</code> be this trace for <code class="language-math math-inline">k = (q^{-1}, q)</code> when <code class="language-math math-inline">N = 2</code> and <code class="language-math math-inline">k = (q^{-2}, 1, q^2)</code> when <code class="language-math math-inline">N = 3</code>. Then</em></li>
+</ol>
+<pre><code class="language-math math-display">\begin{aligned}
+  Z_2(x) &#x26;= [2]_q([2]_q^2 - 2)\,\chi^{(3)}(x) + [2]_q\,\chi^{(2,1)}(x) = [2]_q^3\,\mathrm{tr}_z(x), &#x26;&#x26; [2]_q\,z = q^2,\\
+  Z_3(x) &#x26;= (h^2 + 2)(h^4 + 5h^2 + 5)\,\chi^{(3)}(x) + [2]_q^2(h^2 + 2)\,\chi^{(2,1)}(x) + \chi^{(1,1,1)}(x) = [3]_q^3\,\mathrm{tr}_z(x), &#x26;&#x26; [3]_q\,z = q^3 .
+\end{aligned}</code></pre>
+<p><em>The last expression in each line is read as the polynomial in <code class="language-math math-inline">q^{\pm 1}</code> obtained by clearing the denominator of <code class="language-math math-inline">z</code>.</em></p>
+<p>The weighted trace is a sum over all <code class="language-math math-inline">N^3</code> colourings of three strands, the partition function of a vertex model. Item 2 is quantum Schur--Weyl duality on three strands at the level of traces. It needs no condition on <code class="language-math math-inline">q</code>, so it also holds at the roots of unity where the action is not semisimple. The proposition says that this sum, the sum over Young diagrams and the Markov trace <span class="cite" data-keys="jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> are one functional. The coefficients in <code class="language-math math-inline">Z_3</code> are the quantum dimensions of the decuplet, the octet and the singlet; at <code class="language-math math-inline">q = 1</code> the value at <code class="language-math math-inline">x = 1</code> is <code class="language-math math-inline">27 = 10 \cdot 1 + 8 \cdot 2 + 1 \cdot 1</code>. For <code class="language-math math-inline">N = 2</code> the diagram <code class="language-math math-inline">(1,1,1)</code> is absent, because it has more than two rows.</p>
+<p>The three representations are the irreducible ones <a href="../../../../../en/quantum-observable-universe/#prop:three-parameters-wedderburn">when <code class="language-math math-inline">H_3(q)</code> is semisimple</a>. That <code class="language-math math-inline">\mathrm{tr}_z</code> is a trace is not used.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:vertex-sum-is-weighted-character-sum</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>On three strands the vertex-model sum, the weighted character sum and the Markov trace agree</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-vertex-sum-is-weighted-character-sum</dd>
+<dt>cites</dt><dd>references/jones1987</dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>markov-trace</li><li>vertex-model</li><li>character</li><li>schur-weyl</li></ul></dd>
+<dt>leanRef</dt><dd>qou:HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters</dd>
+<dt>text</dt><dd>vertex-sum-is-weighted-character-sum.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
