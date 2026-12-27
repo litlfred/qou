@@ -5,22 +5,24 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 # The Ricci tensor of a homogeneous nearly Kähler space of dimension 6
 
 Butruille's Lemma 5.1 uses that a nearly Kähler metric in dimension 6 is Einstein with positive
-scalar curvature (Gray). This file proves it in algebraic form for a reductive pair `𝔤 = 𝔥 ⊕ 𝔪`, over a
-commutative ring in which `2` is invertible.
+scalar curvature (Gray). This file proves it in algebraic form for a reductive pair `𝔤 = 𝔥 ⊕ 𝔪`,
+over a commutative ring in which `2` is invertible.
 
 The data are the Levi-Civita connection `Λ : 𝔪 → End 𝔪`, the action `D x y` of `[x, y]_𝔥` on `𝔪`,
-the complex structure `J`, and the tensor `P x y = (∇_x J) y`, which is skew (the nearly Kähler identity).
+the complex structure `J`, and the tensor `P x y = (∇_x J) y`, which is skew (the nearly Kähler
+identity).
 
 * `ricci_eq_zero`: a curvature tensor with values in `𝔰𝔲(n)` has Ricci tensor zero.
 * `ricci_nearlyKahler`: if `∇ P` is given by the metric and `J` with a constant `κ`, then the Ricci
-  tensor is `(dim 𝔪 - 1) κ g`. The curvature acts on `J` and `P` in the same way as `κ` times that of
-  the round sphere. So the difference of the two has values in `𝔰𝔲(3)`, and its Ricci tensor is zero.
+  tensor is `(dim 𝔪 - 1) κ g`. The curvature acts on `J` and `P` in the same way as `κ` times that
+  of the round sphere. So the difference of the two has values in `𝔰𝔲(3)`, and its Ricci tensor is
+  zero.
 * `no_closed_oneForm`: such a pair has no invariant closed one-form except zero. This replaces the
   use of Myers' theorem for one-forms.
 
 The formula for `∇ P` (hypothesis `hdP`) and the fact that the symmetries of `J` and `P` have
-complex trace zero (hypothesis `hsu`) are hypotheses here. In dimension 6 they are known consequences of the
-nearly Kähler identity. This file does not prove them.
+complex trace zero (hypothesis `hsu`) are hypotheses here. `ThreeSymmetricEinstein` proves both in
+dimension 6 from the nearly Kähler identity.
 
 ## References
 

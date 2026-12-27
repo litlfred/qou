@@ -20,7 +20,7 @@ is a map `Λ : 𝔪 → End 𝔪` with skew values and `Λ x y - Λ y x = [x, y]
 * `eq_zero_of_ricci`: if `Ric(v, v) = c g(v, v)`, where `c g(v, v) + tr (A ∘ A)` is anisotropic, as
   it is over `ℝ` for `c > 0`, then `v = 0`.
 
-That a nearly Kähler metric has such a Ricci tensor is not proved here.
+`ThreeSymmetricEinstein` proves that a nearly Kähler metric in dimension 6 has such a Ricci tensor.
 -/
 
 namespace MathlibExt.ThreeSymmetric

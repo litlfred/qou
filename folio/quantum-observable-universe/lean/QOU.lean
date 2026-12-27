@@ -1809,7 +1809,9 @@ import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew
 import MathlibExt.ThreeSymmetricSphere
 import MathlibExt.ThreeSymmetricSphereUnique
+import MathlibExt.ThreeSymmetricEinstein
 import MathlibExt.ThreeSymmetricG2
+import MathlibExt.ThreeSymmetricRicci
 import MathlibExt.ThreeSymmetricOctonion
 import MathlibExt.ThreeSymmetricTwistorUnique
 import MathlibExt.ThreeSymmetricLedgerObataUnique
