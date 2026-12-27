@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# The pair terms of the interaction on three strands need no side
+# The word-independent sum of pair terms on three strands
 
 `a`, `b` are the two Temperley--Lieb generators on three strands, `d` the loop value, and
 `x • (a + b) - u • (a * b) - v • (b * a)` is any sum of pair terms (the pair of strands 1 and 3
@@ -24,6 +24,9 @@ contributes to all four coefficients).
 The sum of the Jucys--Murphy elements is central in the Hecke algebra (Dipper--James, Morton,
 `arXiv:math/0102098`); the statements here are its three-strand case in the Temperley--Lieb quotient
 and the converse, that nothing else made of pair terms is central.
+
+The lift `σ₁σ₂σ₁` is not a conjugate of a crossing, so reading it as the term of the pair 13 is a
+definition. A crossing carried to that pair by conjugation is `far`, and `side_weight` covers it.
 
 The weights of the pairs are constants of the ring. Weights that depend on the distance between two
 strands are not covered.
@@ -107,7 +110,7 @@ theorem side_weight {q p s t : R} :
   rintro ⟨h1, h2⟩
   exact ⟨by linear_combination h1, by linear_combination 2 * h2 + (q + p) * h1⟩
 
-/-- With equal weights for all three pairs, no side works unless `(q - p) ^ 2 = 0`. -/
+/-- With `far` as the term of the pair 13 and equal weights for all three pairs, no side works unless `(q - p) ^ 2 = 0`. -/
 theorem no_side_with_equal_weights {q p s : R} (h : q * p = 1)
     (hw : (1 : R) * (s * q + (1 - s) * p) = 1 * (s * p + (1 - s) * q) ∧
       1 + 1 = (q + p) * (1 * (s * q + (1 - s) * p))) : (q - p) ^ 2 = 0 := by

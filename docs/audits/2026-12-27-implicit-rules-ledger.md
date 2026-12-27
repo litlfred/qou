@@ -13,12 +13,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 
 | Status | Meaning | Rules |
 |---|---|---|
-| Derived | follows from other rows or rulings; the row says which | 3 |
+| Derived | follows from other rows or rulings; the row says which | 2 |
 | Ruled | litlfred chose it; it is an assumption, not a result | 8 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 3 |
-| Open | used without a derivation and without a ruling | 19 |
+| Open | used without a derivation and without a ruling | 20 |
 | Total | | 37 |
 
 ## Mass laws
@@ -47,7 +47,7 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 15 | Exponential fall-off of a bond with distance | F37; `CrossingStrandBondRangeHypothesis`; `conj:folded-yukawa-shell-term` | Open | Kept as a named Lean hypothesis (ruling of 2026-12-04); results using it are Conditional. | qou-imr5 | none |
 | 16 | The bond is its own energy, with strength c > 0 | first-principles derivation only | Ruled | Adopted 2026-12-27 02:53Z. The value of c is free. One spinor strand per nucleon gives zero force; the crossing clock gives neither the sign nor the size. | qou-imr5 | first principles |
 | 17 | Isospin 0 lies lowest | first-principles derivation only | Derived | Given c > 0. The main term also rises with the isospin label for every real q > 0, q ≠ 1 (`value_step`). That isospin 0 comes with label 1 needs the exchange sign above. | qou-imr5 | this note |
-| 18 | Which side a loop around strands 1 and 3 passes strand 2 | splitting the interaction into two- and three-strand terms, issue #20421 | Derived | No side is needed: see "The side of a loop" below. Needs the ruling of 2026-12-13 that nothing physical depends on the word, and equal weights for all pairs. | qou-imr1 | this note |
+| 18 | The pair term of strands 1 and 3 is the positive lift σ₁σ₂σ₁ (this replaces the choice of a side past strand 2) | splitting the interaction into two- and three-strand terms, issue #20421 | Open | The total needs no side, and is proved unique up to scale. A bond carried past strand 2 by conjugation needs both sides equally and a different weight. See "The side of a loop" below. | qou-imr1 | this note, n-body |
 | 19 | Time is counted by crossings (crossing clock) | first-principles derivation only | Ruled | Adopted 2026-12-26 23:22Z for that derivation. | qou-imr7 | first principles |
 | 20 | The energy of n bodies is the logarithm of the trace | mass tower, N18 | Ruled | Adopted 2026-12-26 21:40Z. No postulate forces the logarithm. | qou-nyo9 | n-body |
 | 21 | The fifth N64 coordinate is time, and a whole nucleon moves in it | first-principles derivation only | Ruled | Adopted 2026-12-27 03:02Z. N64 as written calls no coordinate time. | qou-imr7 | first principles |
@@ -97,7 +97,7 @@ From the proton thread; probes are in PR #20399.
 13. Knot partition function: the constant is not real and not an integer.
 14. Bring, its cover and the pre-archimedean structure: no volume, since ℚ(√5) has no complex place.
 
-## The side of a loop does not have to be chosen
+## The side of a loop: the total needs none, the split needs a definition
 
 Take three strands, the Temperley–Lieb generators a and b on the pairs 12 and 23, loop value d = q + q⁻¹, and h = q − q⁻¹. The term of the pair 13 has to pass strand 2 on one side or the other, and the two versions differ (issue #20421, PR #20422).
 
@@ -108,7 +108,7 @@ Take three strands, the Temperley–Lieb generators a and b on the pairs 12 and 
 - `commutes_iff`: a sum of pair terms x(a + b) − u·ab − v·ba commutes with both generators exactly when u = v and x = d·u. The hypothesis is that a, ab and ba are linearly independent, which holds in the Temperley–Lieb algebra on three strands.
 - So a term on one side alone is excluded, and only one interaction is left up to scale: K = d(a + b) − (ab + ba).
 - `pairSum_lift`, `pairSum_lift_inv`: K is, up to a constant and a unit, the sum over all three pairs of σ₁, σ₂ and σ₁σ₂σ₁. The inverse crossings give the same K. The word σ₁σ₂σ₁ = σ₂σ₁σ₂ is the same on either side, so no side enters.
-- `side_weight`, `no_side_with_equal_weights`: if instead one keeps the two sided versions and mixes them, both sides need equal weight and the pair 13 a weight t with t(d² − 2) = 2. With t = 1 this forces h² = 0.
+- `side_weight`, `no_side_with_equal_weights`: if instead the bond itself is carried to strands 1 and 3 by conjugation, on either side or as a mixture, both sides need equal weight and the pair 13 a weight t with t(d² − 2) = 2 (over a domain with 2 ≠ 0, t ≠ 0 and h ≠ 0). With t = 1 this forces h² = 0, so equal weights for all three pairs then fail.
 - `K_sq`: K² = (d² − 1)K, so K has the values 0 and d² − 1.
 - `value_step`: the value of the main term rises with the isospin label, by q^−(m+1)·(q − 1)·(q^(2m+1) − 1).
 
@@ -116,7 +116,9 @@ Take three strands, the Temperley–Lieb generators a and b on the pairs 12 and 
 
 P_n = q^(1−n)·[(q² − 1)(n + h·Σ T_(ij)) + 1 + q⁻²] − d.
 
-So in this form the main term is a constant plus one equal pair term for every pair, and has no three-body term. An exact check in rational arithmetic on 2, 3, 4 and 5 strands at q = 3/2, 2 and −3 passed: P_n commutes with every braid generator and has the predicted eigenvalues and trace.
+So in this form the main term is a constant plus one equal pair term for every pair, and has no three-body term. The weight of a pair, h²·q^(2−n), depends on the number of strands. An exact check in rational arithmetic on 2, 3, 4 and 5 strands at q = 3/2, 2 and −3 passed: P_n commutes with every braid generator and has the predicted eigenvalues and trace.
+
+**The choice that is left.** σ₁σ₂σ₁ is not a conjugate of a crossing: on aligned spins it is q³, and a crossing is q. Calling it the pair term of strands 1 and 3 is a definition. It moves into the pair term what the expansion of PR #20422 counts as a three-strand term. The total is the same either way.
 
 **What this does not cover.**
 
