@@ -219,32 +219,27 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 5,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
     }
    ]
   }

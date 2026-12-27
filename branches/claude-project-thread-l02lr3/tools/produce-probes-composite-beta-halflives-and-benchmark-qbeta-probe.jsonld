@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "833260b46eca13ceb349ce9548980307b61b260e",
+    "sha": "b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52048276339"
+    "run": "52063993755"
   },
   "@graph": [
     {
@@ -373,7 +373,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-composite-beta-halflives-and-benchmark-qbeta-probe",
       "title": "Produce composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
-      "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.ts`, `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`, `folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts`, `folio/quantum-observable-universe/observations/qvalue-observation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

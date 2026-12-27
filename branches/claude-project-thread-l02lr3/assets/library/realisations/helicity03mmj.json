@@ -188,7 +188,7 @@
    "claim": "helicity03mmj#theorem:2.5",
    "kind": "theorem",
    "number": "2.5",
-   "rung": "stated",
+   "rung": "partial",
    "realisations": [
     {
      "layer": "L3",
@@ -206,6 +206,42 @@
      "description": {
       "layer": "L2",
       "text": "**Theorem 2.5** (with Def. 2.4 and Remark 2.6): the normalised linking numbers converge in\n`L¹(M × M)` to an asymptotic linking function `λ_ξ`, whose integral is the helicity."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-asymptotic-linking-scope",
+       "title": "What the asymptotic linking theorem does not say",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking-scope.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-asymptotic-linking-scope"
+      },
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.KhesinClosed.khesin_theorem_2_5",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/KhesinClosed/Theorem25.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.KhesinClosed.Theorem25",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.KhesinClosed.Theorem25/MathlibExt.KhesinClosed.khesin_theorem_2_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Khesin's Theorem 2.5** on every closed simply connected `3`-manifold.\n\nProved in part. Missing: manifolds with boundary, and shortest geodesics without the condition on linking numbers, for which the source's statement is false."
      },
      "usedBy": [
       {
@@ -296,6 +332,11 @@
       "name": "MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking/MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25"
+     },
+     {
+      "name": "MathlibExt.KhesinClosed.khesin_theorem_2_5",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.KhesinClosed.Theorem25/MathlibExt.KhesinClosed.khesin_theorem_2_5"
      }
     ]
    },
@@ -401,22 +442,22 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/fluid-dynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

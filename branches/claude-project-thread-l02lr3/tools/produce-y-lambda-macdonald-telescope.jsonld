@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "833260b46eca13ceb349ce9548980307b61b260e",
+    "sha": "b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52048276339"
+    "run": "52063993755"
   },
   "@graph": [
     {
@@ -373,7 +373,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-y-lambda-macdonald-telescope",
       "title": "Produce y-lambda-macdonald-telescope.witness.json",
-      "description": "Run the computation `computations/y_lambda_macdonald_telescope.py`, which writes `computations/y-lambda-macdonald-telescope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/y_lambda_macdonald_telescope.py`, which writes `computations/y-lambda-macdonald-telescope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

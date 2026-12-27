@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rs35",
+  "dcterms:title": "Ramis-Sauloy, Theorem 3.5: the q-alien derivations lie in the Stokes Lie algebra",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T05:45:00Z",
+  "dcterms:modified": "2026-12-27T05:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rs35--ramis-sauloy-theorem-3-5-q-alien-derivations.md"
+  },
+  "dcterms:description": "Claim `arxiv-math-0611521v1#theorem:3.5`, cited in `MathlibExt/QAlienBridgeEquation.lean`. Proposition 2.5 of the same paper, the unique summation in the direction c, is on main (`QDiffSummation`, bean qou-rs25). Missing: the summation for a tensor product and its functoriality (Lemma 3.1), the dependence on c (meromorphic, with poles on the singular directions), and the residue of the logarithm of the Stokes operator.\n\nPlan: the family of residues, over all objects with integral slopes, commutes with all morphisms, satisfies the Leibniz rule for tensor products, and is strictly triangular for the slope filtration.\n\nHeld by \"Prove cited quantum-group results in Lean\" (lane R5-N1), session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ.\n\n## Done when\n\n- [ ] A Lean theorem states the result with no `sorry` and no new axioms.\n- [ ] The cited-result audit lists the claim as proved."
+}

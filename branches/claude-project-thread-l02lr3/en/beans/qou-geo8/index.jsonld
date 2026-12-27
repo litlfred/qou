@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geo8",
+  "dcterms:title": "Podleś sphere: write up which icosahedral symmetries are proved impossible at q ≠ 1, with sources read in full",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-27T04:20:00Z",
+  "dcterms:modified": "2026-12-27T05:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geo8--podle-sphere-write-up-which-icosahedral-symmetries.md"
+  },
+  "dcterms:description": "Refuted routes, to be written down once so nobody repeats them:\n1. A₅ or 2I as a quantum subgroup of SU_q(2): impossible for q ≠ ±1 (Podleś 1995, Thm 2.1); returns at q = −1 (Prop. 2.4).\n2. A₅ by quantum isometries of S²_q: the universal isometry group is SO_μ(3) (Bhowmick–Goswami, arXiv:0810.0658).\n3. A module category with the affine Ẽ₈ graph at q not a root of unity, including q₀ (Etingof–Ostrik, math/0302130). **Read only through a summary; read the paper.**\n4. Off-axis rotations as linear maps from q to 1/q (`QuantumPlaneFrobenius.subst_forces`).\nWhat replaces A₅ at a root of unity is the E₈ module category at q = e^{iπ/30} (Kirillov–Ostrik), which has no group, no space and no tiling.\nAlgebraic (not C*) version still open: `2026-12-14-algebraic-podles.md`.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nEach no-go has its exact statement, hypotheses, range of q and source, and Etingof–Ostrik is read directly.\n\n## Material, 2026-12-27\n\nWhich result covers which sphere is tabulated in §2 of [the audit note](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md). Left for this item: read Podleś 1995 and Etingof–Ostrik in the source, and the c = 0 case of Bhowmick–Goswami.\n\n## Verdict, 2026-12-27\n\nSources read. The table with sphere and range of q is §5 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Bhowmick–Goswami covers every finite c ≥ 0, the standard sphere included. Lean and note are written; the pull request waits for litlfred.\n\n## Pull request, 2026-12-27\n\n[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`."
+}

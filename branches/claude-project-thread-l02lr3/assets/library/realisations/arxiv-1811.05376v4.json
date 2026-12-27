@@ -29,7 +29,7 @@
      "usedBy": [
       {
        "label": "rem:ohtsuki-tower-bar-parity",
-       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd $S$)",
+       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd part)",
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
        "how": "cites",
@@ -57,7 +57,7 @@
      "usedBy": [
       {
        "label": "rem:ohtsuki-tower-bar-parity",
-       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd $S$)",
+       "title": "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\\\mathrm{Re}\\\\,\\\\mathfrak{V}$ (mass), odd rungs are $\\\\mathrm{Im}\\\\,\\\\mathfrak{V}$ (the bar-odd part)",
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.ts",
        "how": "cites",
@@ -221,12 +221,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/833260b46eca13ceb349ce9548980307b61b260e/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }
