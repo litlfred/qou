@@ -2488,6 +2488,7 @@ import QOU.Confinement.FlavorDressing
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.GoldmanTucker
 import QOU.Confinement.HadronDisplay
+import QOU.Confinement.He4NormalForm
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.Interactions
