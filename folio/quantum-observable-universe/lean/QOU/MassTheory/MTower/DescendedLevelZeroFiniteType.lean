@@ -2,6 +2,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import MathlibExt.QStep
 
 /-!
 # Descended level zero in finite type: the unknot test forces a stationary tower (`qou-m2tr`)
@@ -24,6 +25,8 @@ No `sorry`, no custom axiom, no measured value.
 
 namespace QOU.MassTheory.MTower.DescendedLevelZeroFiniteType
 
+open QStep (qIntSym)
+
 open Finset
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -34,14 +37,9 @@ theorem inv_pos_of_mul_eq_one {q q' : K} (hq : 0 < q) (hqq : q * q' = 1) : 0 < q
   push_neg at h
   nlinarith
 
-/-- The balanced quantum integer `[n]_q = ∑_{j < n} q^(n - 1 - 2j)`, written ring-first as
-`∑_{j < n} q^(n - 1 - j) q'^j` with `q'` the inverse of `q`. -/
-def qint (q q' : K) (n : ℕ) : K :=
-  ∑ j ∈ range n, q ^ (n - 1 - j) * q' ^ j
-
 theorem qint_pos {q q' : K} (hq : 0 < q) (hqq : q * q' = 1) {n : ℕ} (hn : 0 < n) :
-    0 < qint q q' n := by
-  unfold qint
+    0 < qIntSym q q' n := by
+  unfold qIntSym
   apply Finset.sum_pos
   · intro j _
     exact mul_pos (pow_pos hq _) (pow_pos (inv_pos_of_mul_eq_one hq hqq) _)
@@ -49,7 +47,7 @@ theorem qint_pos {q q' : K} (hq : 0 < q) (hqq : q * q' = 1) {n : ℕ} (hn : 0 < 
 
 /-- Quantum dimension of the finite object `⊕_{k ∈ s} V_k^{m k}`. -/
 def qdimOf (q q' : K) (s : Finset ℕ) (m : ℕ → ℕ) : K :=
-  ∑ k ∈ s, (m k : K) * qint q q' (k + 1)
+  ∑ k ∈ s, (m k : K) * qIntSym q q' (k + 1)
 
 theorem qdimOf_nonneg {q q' : K} (hq : 0 < q) (hqq : q * q' = 1) (s : Finset ℕ) (m : ℕ → ℕ) :
     0 ≤ qdimOf q q' s m := by

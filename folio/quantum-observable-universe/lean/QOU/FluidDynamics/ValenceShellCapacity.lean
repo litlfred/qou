@@ -2,6 +2,7 @@ import QOU.FluidDynamics.ReebPressureFusionGraph
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # q-valence shell capacity
@@ -20,16 +21,18 @@ set_option autoImplicit false
 
 namespace QOU.FluidDynamics.ValenceShellCapacity
 
+open MathlibExt.QuantumSixJ (qInt)
+
 open QOU.FluidDynamics.ReebPressureFusionGraph
 open scoped BigOperators
 
 variable {R : Type*} [CommRing R]
 
-def shellCap (q qi : R) (n : ℕ) : R := 2 * ∑ l ∈ Finset.range n, qint q qi (2 * l + 1)
+def shellCap (q qi : R) (n : ℕ) : R := 2 * ∑ l ∈ Finset.range n, qInt (q + qi) (2 * l + 1)
 
 theorem qint_three (q qi : R) :
-    qint q qi 3 = 3 + (q + qi - 2) * (q + qi - 2 + 4) := by
-  simp only [qint]
+    qInt (q + qi) 3 = 3 + (q + qi - 2) * (q + qi - 2 + 4) := by
+  simp only [qInt]
   ring
 
 theorem shellCap_two (q qi : R) :
@@ -37,21 +40,21 @@ theorem shellCap_two (q qi : R) :
   unfold shellCap
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]
   have h3 := qint_three q qi
-  have h1 : qint q qi (2 * 0 + 1) = 1 := by simp [qint]
-  have h3' : qint q qi (2 * 1 + 1) = qint q qi 3 := rfl
+  have h1 : qInt (q + qi) (2 * 0 + 1) = 1 := by simp [qInt]
+  have h3' : qInt (q + qi) (2 * 1 + 1) = qInt (q + qi) 3 := rfl
   rw [h1, h3', h3]
   ring
 
-theorem qint_one_point (m : ℕ) : qint (1 : R) 1 m = m := by
+theorem qint_one_point (m : ℕ) : qInt ((1 : R) + 1) m = m := by
   induction m using Nat.strong_induction_on with
   | _ m ih =>
     match m, ih with
-    | 0, _ => simp [qint]
-    | 1, _ => simp [qint]
+    | 0, _ => simp [qInt]
+    | 1, _ => simp [qInt]
     | (k + 2), ih =>
       have a := ih (k + 1) (by omega)
       have b := ih k (by omega)
-      simp only [qint]
+      simp only [qInt]
       rw [a, b]; push_cast; ring
 
 theorem shellCap_classical (n : ℕ) : shellCap (1 : R) 1 n = 2 * (n : R) * n := by
