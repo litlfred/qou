@@ -10,7 +10,7 @@ helicity. There is a system of paths for which almost all pairs of closed orbits
 number. Shortest geodesics of every Riemannian metric give the same limit, if almost all pairs of
 the orbits that they close have a linking number.
 
-Source: B. Khesin, *Topological fluid dynamics*, Theorem 2.5. The condition for geodesics is not in
+Source: B. Khesin, *Geometry of higher helicities*, Theorem 2.5. The condition for geodesics is not in
 the source; `KhesinCorrected` says why it is needed.
 
 Archimedean step: T3 the mean ergodic theorem
@@ -25,7 +25,9 @@ namespace MathlibExt.KhesinClosed
 
 universe u
 
-/-- **Khesin's Theorem 2.5** on every closed simply connected `3`-manifold. -/
+/-- **Khesin's Theorem 2.5** on every closed simply connected `3`-manifold.
+Cited result: helicity03mmj#theorem:2.5 (part; missing: manifolds with boundary, and shortest
+geodesics without the condition on linking numbers, for which the source's statement is false) -/
 theorem khesin_theorem_2_5 : KhesinTheorem25Closed := by
   intro H M _ I _ _ _ _ _ _ _ _ hI
   haveI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
