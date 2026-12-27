@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T02:28:52Z
+updated_at: 2026-12-27T03:16:07Z
 parent: qou-5vkl
 ---
 
@@ -67,3 +67,7 @@ The three Khesin differences are fixed and signed off by the second reader. The 
 2026-12-26 (same thread): groundwork for the repaired statement is proved on the branch, in QOU/Transcendental/MathlibExt/KhesinClosed/: flow_pres, continuous_flow_manifold, orbit_meets_null, exists_moves, exists_mean_limit, ae_disjoint_brokenChord. Open: linking numbers of disjoint loops (spanning disc), the 1-form A_b with its 1/r^2 bound, the helicity integral, assembly.
 
 2026-12-27 (same thread): the repaired statement KhesinTheorem25Closed is PROVED: `MathlibExt.KhesinClosed.khesin_theorem_2_5` (QOU/Transcendental/MathlibExt/KhesinClosed/Theorem25.lean, branch claude/khesin-suitable-paths-179835). Both kinds of paths, as litlfred chose on 2026-12-26 21:41Z: a suitable path system, and shortest geodesics of any metric when almost all pairs of closed orbits have a linking number. 978 modules rebuilt from a clean start, no sorry, axioms propext, Classical.choice, Quot.sound. No pull request yet; it waits for a card. Not covered: manifolds with boundary.
+
+
+## 2026-12-27T03:16:07Z draft PR 20393
+The proof is in draft PR 20393 (branch `claude/khesin-suitable-paths-179835`). litlfred allowed 41 per-theorem entries ("Allow the 41 files"); they are drained in qou-k41h. Open: manifolds with boundary.
