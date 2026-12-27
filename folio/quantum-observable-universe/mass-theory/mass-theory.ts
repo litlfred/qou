@@ -321,7 +321,6 @@ export default chapter({
         "three-calibration-inputs-proof",
         "staircase-partition-remark",
         "staircase-corner-hook-comparison",
-        "binding-scale-catalan-proof",
         "commutative-chirality-vanishes-interpretation",
         "level-zero-discards-braid-noncommutativity",
         "beta-decay-transfer-matrix-comparison",

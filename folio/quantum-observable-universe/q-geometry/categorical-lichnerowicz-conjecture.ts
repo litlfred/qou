@@ -3,22 +3,25 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:categorical-lichnerowicz",
   title:
-    "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 - c(R^q_\\nabla)$",
+    "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = (\\mathfrak{D}^{c}_\\nabla)^2 - c(R^q_\\nabla)$",
   uses: [
     "prop:module-connection-twist",
     "prop:dirac-square-spin-factor",
-    "rem:categorical-lichnerowicz-reduction",
     "def:categorical-dirac-operator",
-    "def:q-hodge-star",
-    "def:categorical-instanton",
-    "ex:categorical-reeb-brings",
-    "prop:categorical-dq-squared-curvature",
     "prop:podles-spinor-curvature-trace",
+    "prop:reeb-clifford-weitzenbock",
+    "def:categorical-module-connection",
   ],
   cites: ["lichnerowicz1963", "mesland-rennie2024"],
   tracking: ["qou-vr0o"],
   tags: ["lichnerowicz", "weitzenbock", "q-laplacian", "categorical-dirac", "spin-geometry"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "Restated with the Clifford Reeb term (bean qou-vr0o). With the Reeb term ι_ξ∇ of def:categorical-dirac-operator the identity forces 8(1 − q⁻¹) = 0 on flat spinors (QOU.Lichnerowicz.ReebClifford.FlatPlane.no_weitzenbock); with c(Θ)∇_ξ it is proved for frames whose connection coefficients commute with the Clifford elements (prop:reeb-clifford-weitzenbock). The saddle hypothesis ⋆_q F = F is dropped, because no proof uses it. The definition of the categorical Dirac operator is unchanged.",
+    },
     {
       kind: "status",
       date: "2026-12-14",
