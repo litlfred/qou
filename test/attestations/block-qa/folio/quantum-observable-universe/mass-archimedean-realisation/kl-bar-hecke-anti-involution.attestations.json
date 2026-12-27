@@ -59,6 +59,22 @@
         },
         "reviewed_tree": "40307647469e9a3640cc30225ff4b2a153100a61",
         "evidence": "Read each item against kl_bar_hecke_anti_involution (BarAntiLaurent): existence, uniqueness, involution and values on scalars; no linear version, by the character sigma -> q; the trace of S(x) for every x with values in the localisation; fixed elements. The narrative proof follows the same steps as the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "2d58c9e7bc78",
+          "ts": "21f933ed9c88",
+          "lean": "313bbfb743c8",
+          "lean_statement": "c91714e96d67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e4fcb7226b3f1b57ec66b40d1bbddbd58cda5d60",
+        "evidence": "Two wording changes suggested by the reader: 'for even one i', and the numbering of generators where the Markov trace is cited. The statement and the Lean agree as before."
       }
     ]
   }
