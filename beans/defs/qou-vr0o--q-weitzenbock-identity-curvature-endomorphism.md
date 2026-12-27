@@ -8,7 +8,7 @@ tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-27T08:21:57Z
+updated_at: 2026-12-27T08:43:45Z
 parent: qou-u3jb
 ---
 
@@ -23,3 +23,19 @@ Both inputs are proved in Lean (ring-first) for the categorical connection, or t
 
 ## 2026-12-27 08:23Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## Update 2026-12-27 (draft on branch wip/lichnerowicz, awaiting the owner's card)
+
+Proved in Lean, over any ring of operators:
+- `Weitzenbock.weitzenbock`, `weitzenbock_torsion`: D^2 = connection Laplacian + Clifford image of the curvature, with the curvature defined from the connection alone, for frames whose connection coefficients commute with the Clifford elements.
+- `Weitzenbock.cliff_riemann`: 4 c(R) = scalar curvature when E has no 2- or 3-torsion.
+- `FlatPlane.no_weitzenbock`: with the Reeb term of def:categorical-dirac-operator (no Clifford factor) the identity forces 8(1 - q^-1) = 0 on flat spinors.
+- `cliffordReeb_weitzenbock`: with Reeb term c(Theta) nabla_xi the identity holds for every q.
+- `berger_weitzenbock`: contact three-sphere, c(R_q) = 8q^-2 - 2q^-4.
+
+Both inputs are proved for these frames and (already on main) for the standard Podles sphere.
+Open: connections whose coefficients do not commute with the Clifford elements over a noncommutative algebra with a Reeb direction, for example O_q(SU(2)).
+The bean stays open for that case.
+Summary: as written the conjecture is false for q ≠ 1, and the Clifford-Reeb form is proved. The owner card for the PR is pending.
