@@ -527,6 +527,25 @@ The pair energies are exact. The helium-4 values come from a random-walk calcula
 - The ratio falls as v grows and takes a wide range of values. Comparison only: the measured ratio is about 12.7, which lies inside that range. This selects nothing, since v/K = D_c/(27t) times a factor in q and t/D_c is free.
 - Left out: hops blocked or changed by a neighbour, energies of three or four nucleons together, Coulomb, and three nucleons.
 
+### 5.21 On the covering with the quadratic extension
+
+At 14:00 UTC the owner chose *"Covering with quadratic extension"* for combining the face-centred lattice with Bring's surface (draft PR 20773). Every site then has two places, on the sheets q and 1/q, and every contact joins opposite sheets. Two questions for this derivation follow.
+
+**1. Does it settle whether spin or isospin crosses with colour? No.**
+
+- Passing to the other sheet replaces q by 1/q in every coefficient, so it reverses the crossings of colour, spin and isospin together. "Crosses the same way as colour" therefore means the same on both sheets. The choice of §5.17 stays a single choice for the whole surface, and both cases stay open.
+- **What it does supply** is a reason for a step that §5.17 only assumed: both directions of the crossing occur, one on each sheet. If the two sheets have equal weight, both directions count equally. The table of §5.17 then holds as it stands, and the difference between the deuteron and two neutrons does not cancel.
+- If the sheets exchanged spin and isospin but left colour alone, the two cases would be averaged and the difference would cancel exactly. That would need a separate rule, because it is not what replacing q by 1/q does.
+
+These are hand arguments. How a strand crosses from a place at q to a place at 1/q is not defined anywhere yet, and the second point relies on it.
+
+**2. How does a nucleon hop?** This depends on what a sheet means.
+
+- **If a sheet is only the root used to describe a place,** a nucleon keeps its charge along a contact. The hop of §5.15 and the results of §5.19 and §5.20 stand.
+- **If the sheets are proton and neutron,** one contact would change the charge. The one-step hop K is then not allowed, and §5.19 and §5.20 do not carry over. A nucleon can move by two contacts at a time, with a new amplitude K₂, which is free. A proton and a neutron that may share a site then bind when the pull passes **115 K₂** (24 divided by the lattice average of g²/(1 - g²), with g the average of the hop phases; `fcc_threshold.py`). Two neutrons have no contact, so this pull never binds them, whichever of spin and isospin follows colour. That comes from the reading of the sheets, not from the Fermi rule, and it treats a proton and a neutron with spin 0 and spin 1 alike.
+
+**Missing:** which of the two meanings a sheet has, K₂ in terms of the strand step, and the crossing between places at q and 1/q.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
