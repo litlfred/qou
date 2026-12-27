@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:30:00Z
 parent: b9cj
 ---
 
@@ -28,7 +28,8 @@ This epic is the one place that lists every connection, its status, the routes t
 | Genus-5 resolvent and genus-13 Galois closure | Lean for the group theory (`BringResolventWeyl`); Riemann existence not formalised | yes | qou-geo4, qou-mdod |
 | Cone Σxᵢ² = ε, from Bring at ε = 0 to SL(2,ℂ) ⊃ SU(2) | Lean and by hand (audit 2026-12-04-bring-su2-weyl-deformation-duality; `BringConeTwoIAction`, `BringA4ChevalleySlice`) | yes | qou-geo1, qou-geoo |
 | One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited | yes | qou-geo1, qou-geo7 |
-| Bring at the prime 2: two rational curves meeting in five points | Point counts computed; the uniformisation is conditional on a cited theorem | yes | qou-geo5, qou-geo6 |
+| Bring at the prime 2: the graph of Frobenius and its transpose, meeting in five points | Lean, not on main yet; the uniformisation is with qou-geo6 | yes | qou-geo5, qou-geo6 |
+| Bring quantized with ħ, keeping all of S₅ | Constructed from cited theorems; no relation between ħ and q | no q in it | qou-geob |
 | Podleś sphere as quotient of SU_q(2) | Lean for every unit q (`PodlesStrongGrading`), standard sphere | no | qou-geoe |
 | Square joining Bring's map to the Podleś sphere | Commutes at q = 1; does not at q ≠ 1 | yes | qou-geof, qou-geod |
 | Bring's systole torus and the equatorial Podleś sphere | Exact computation; identification of the sphere cited | no | qou-geoe, qou-geoh |
@@ -53,6 +54,11 @@ This epic is the one place that lists every connection, its status, the routes t
 | Bring's group commensurable with the figure-eight | different trace fields | `pre-archimedean.md` |
 | z ↦ 1/z on ℙ¹ as an odd element of S₅ | odd elements swap the rulings | already corrected in conj:klein-bring-icosahedral-bridge |
 | Braid mirror as Bring's reflection | fails for the walk construction tested, and is vacuous on the Hurwitz cover | audit 2026-12-13-braid-mirror-vs-bring-reflection |
+| A₅ by algebra automorphisms of any Podleś sphere | the automorphism group is abelian (q² ≠ ±1, characteristic 0) | arXiv:1206.4417, Theorem B; qou-geo9 |
+| A flat graded q-deformation of Bring's canonical ring, or a normal q-cubic in the quantum cone | every such deformation is commutative, because Bring has no vector fields | qou-geod |
+| The page's ring O_q(B) as a quantum surface | it is finite-dimensional when 1 − q is a unit | qou-geod |
+| A q-dependent quantum sphere other than Podleś's that carries A₅ | the only common bracket is the round one | qou-geoa |
+| The pentagon tiling at q ≠ 1 | at most 20 of the 120 symmetries survive | qou-geof |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
 
 ## Conflicts between pages

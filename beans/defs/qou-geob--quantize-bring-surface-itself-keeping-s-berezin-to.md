@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:30:00Z
 parent: qou-geoc
 ---
 
@@ -20,3 +20,11 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 A quantization with its S₅ action is written down, and its parameter is matched with q or shown not to match.
+
+## Verdict, 2026-12-27
+
+**Works, with all of S₅, but the parameter is ħ and not q.** Three versions: a formal product on the canonical ring from the Rankin–Cohen brackets (Cohen–Manin–Zagier, cited); Berezin–Toeplitz matrices on H⁰(B, Kᴺ); and Rădulescu's algebras with continuous ħ = 1/r. On H⁰(B, Kᴺ) the 24 pentagons become 24 positive operators that sum to 1, and never orthogonal projections, since 24 does not divide 3(2N − 1).
+
+Open: whether ħ is tied to q. Nothing found forces it, and any relation would be a new postulate, so it is litlfred's choice.
+
+Source: `/mnt/project-files/quantum-bring-2026-12-27/results.md` (thread "Build a quantum space keeping Bring's symmetries"), recorded here at that thread's request.
