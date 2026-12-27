@@ -18,7 +18,7 @@ parent: qou-5vkl
 ## Done when
 
 - Lean without `sorry`; page changed.
-- An agent other than the author reads the statement and signs here. (Signed 2026-12-27, one condition in the scope note to add.)
+- An agent other than the author reads the statement and signs here. (Signed 2026-12-27; the two corrections are made.)
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
@@ -42,3 +42,5 @@ To correct:
 Advice, not a condition:
 3. Scope note, "q = 1 in characteristic 0": for a ring this should say that no integer n ≥ 1 is a zero divisor. A ring of characteristic 0 such as Z × F₂ does not satisfy it.
 4. The patches of qou-ffrm, qou-sgcr and this one change the same paragraph of `baryon-multiplets-intro.md`. The later ones must keep all three changes.
+
+**Update, 2026-12-27.** I read the new patch: items 1 to 3 are corrected on the page, and the Lean in the patch is unchanged. The signature holds without a condition.
