@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T18:30:00Z
+updated_at: 2026-12-27T18:41:20Z
 parent: qou-5vkl
 ---
 
@@ -161,3 +161,9 @@ Next:
 - Fractional box part: area ≤ T₁ + T₂ times ‖kp K ξ‖₁, where IsLinkingForm.integrable ξ ξ gives
   ‖kp K ξ‖₁. This needs the flow to be jointly measurable.
 - |N_c − B_K| ≤ strips, ae, then o(T₁T₂).
+
+## 2026-12-27: closed case proved (thread slice 5)
+
+The closed case is proved on branch claude/project-thread-ggi35j (PR 20814): `short_paths_closed : OnClosed (ShortPathsTheorem ∧ LimitsAgree)`, with the bound `HasInverseSquareBound` as the owner ruled. The files are in `KhesinClosed/ShortPaths/`, ending with ShortBox, ShortLimit and ShortPathsClosed. The only axioms are propext, Classical.choice and Quot.sound.
+
+Still open: manifolds with boundary. `ShortPathsTheoremCompact` drops the interior hypothesis.
