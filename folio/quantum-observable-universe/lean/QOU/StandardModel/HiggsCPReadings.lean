@@ -13,6 +13,11 @@ On a Hecke element the mirror is the bar involution (`σ ↦ σ⁻¹`, `q ↦ q�
 The Z boson `σ₀⁶` closes to the chiral link `T(2,6)`, so it is not self-conjugate in the strict
 (isotopy) sense. This file proves the algebra behind the readings compared in the audit note.
 
+Scope (owner ruling 2026-12-26, `QOU.StandardModel.HiggsCarrierCriterion`): the Higgs carrier
+`T(2,8)` stands for the doublet `H`, and the boson `h` is its bar-even part (`aplus_eight`). The
+"its own antiparticle" test applies to that `A₊` part, not to the chiral word `σ₀⁸`, so the
+exponent-sum obstruction of §1 on `σ₀⁸` is not an objection to `T(2,8)` as the carrier.
+
 * §1 `not_isConj_mirror_of_expSum`: in any group with a homomorphism to `ℤ` that the mirror
   negates (the exponent sum of `B_n`, Artin), an element of non-zero exponent sum is never
   conjugate to its mirror. Exponent sums of the candidate words (`expSum_*`).

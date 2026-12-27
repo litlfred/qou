@@ -107,7 +107,9 @@ theorem exists_hyperelliptic_eq (h2 : (2 : k) ≠ 0) (hd : Module.finrank (RatFu
     have h4 : (4 : F) = 2 * 2 := by norm_num
     have h2F : (2 : F) ≠ 0 := by
       have := (_root_.map_ne_zero (algebraMap k F)).2 h2; rwa [map_ofNat] at this
-    rw [h4]; field_simp; linear_combination 4 * hroot
+    rw [h4]; simp only [div_eq_mul_inv, mul_inv]
+    have e2 := mul_inv_cancel₀ h2F
+    linear_combination hroot + algebraMap (RatFunc k) F b * y₀ * e2
   set r := b ^ 2 / 4 - c
   have hr : r ≠ 0 := by
     intro h0
@@ -133,9 +135,14 @@ theorem exists_hyperelliptic_eq (h2 : (2 : k) ≠ 0) (hd : Module.finrank (RatFu
         algebraMap k[X] (RatFunc k) a ^ 2 * algebraMap k[X] (RatFunc k) f := by
       rw [← map_mul, ← map_pow, ← map_mul, ← hsf]
     rw [hr']
-    simp only [t]
-    field_simp
-    linear_combination hsa
+    simp only [t, div_eq_mul_inv, mul_pow, ← inv_pow]
+    have eD := mul_inv_cancel₀ hden
+    have eA := mul_inv_cancel₀ ha'
+    linear_combination (algebraMap k[X] (RatFunc k) a)⁻¹ ^ 2 * hsa
+      + algebraMap k[X] (RatFunc k) r.num * algebraMap k[X] (RatFunc k) r.denom
+        * (algebraMap k[X] (RatFunc k) a)⁻¹ ^ 2 * eD
+      + algebraMap k[X] (RatFunc k) f
+        * (algebraMap k[X] (RatFunc k) a * (algebraMap k[X] (RatFunc k) a)⁻¹ + 1) * eA
   · rintro ⟨w, hw⟩
     apply hy₀
     refine ⟨w / t - b / 2, ?_⟩

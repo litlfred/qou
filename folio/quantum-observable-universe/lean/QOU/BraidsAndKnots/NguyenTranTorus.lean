@@ -450,7 +450,8 @@ theorem exists_DL (h : Coef k) : ∃ l : List ℤ, l ≠ [] ∧ act (DL l) (fun 
 
 /-- **Tran, Lemma `tM`.** For `h₁, …, h_r ∈ ℛ[t^{±2n}]` there is `P ∈ ℛ[L^{±1}]` with `σ(P) = P`,
 `ε(P) = (L + L⁻¹ - 2)^m` for some `m ≥ 1`, and `P hᵢ = 0` for all `i`. The `P` found is a product
-of factors `L + L⁻¹ - t^{2j} - t^{-2j}`, so it lies in `ℛ[L^{±1}]`. -/
+of factors `L + L⁻¹ - t^{2j} - t^{-2j}`, so it lies in `ℛ[L^{±1}]`.
+Cited result: arxiv-1404.0331v1#lemma:2.3 -/
 theorem tran_lemma_tM (hs : List (Coef k)) :
     ∃ l : List ℤ, inv (DL l : Torus k) = DL l ∧
       (∃ m : ℕ, 1 ≤ m ∧ eps (DL l : Torus k) = (T 1 + T (-1) - 2) ^ m) ∧
@@ -518,7 +519,8 @@ theorem monomial_dvd_one (a b : ℤ) : (Mcl a * T b : Tcl k) ∣ 1 := by
     T_zero, T_zero, map_one, one_mul]
 
 /-- **Tran, Lemma `AJ0`** (cited by Nguyen–Tran as Lemma 3.2). If some `P ∈ 𝒜^σ` has
-`ε(P) = M^a L^b A^{2m}`, then `𝔭 ⊂ √ε(𝒜^σ)`. No property of `A` is needed. -/
+`ε(P) = M^a L^b A^{2m}`, then `𝔭 ⊂ √ε(𝒜^σ)`. No property of `A` is needed.
+Cited result: arxiv-1404.0331v1#lemma:2.2 -/
 theorem tran_lemma_AJ0 (J : ℤ → Rt k) (A : Tcl k) (P : Torus k) (hJ : act P J = 0)
     (hP : inv P = P) (a b : ℤ) (m : ℕ) (he : eps P = Mcl a * T b * A ^ (2 * m)) :
     aIdeal A ≤ (epsRec J).radical := by

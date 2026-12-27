@@ -11,8 +11,11 @@ import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 
 Under **convention D** (`z = q³/(q²+1)`, owner ruling 2026-08-09) the Markov
 parameter is a rational function of `q`: no radical is taken anywhere in this
-file, so every statement below is ordered-field algebra and the scalars are a
-generic `R` with `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`. The
+file, so every statement below is ordered-ring algebra: the scalars are a generic
+`R` with `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, inverses are `Ring.inverse`,
+and the denominators `q² + 1` and `2` are assumed to be units (over an ordered field they
+always are; `q ≠ 0` becomes `IsUnit q`, and the statements that held at every `q` hold for
+`q` a unit or `0`). The
 substrate evaluation `Var(σ_i) ≈ 0.75270211325196540159` at `q₀ ≈ 1.10998` is
 the instantiation `R := ℝ` and lives on the archimedean side of the wall.
 
@@ -54,90 +57,101 @@ sorry-free; there is no context class and no axiom.
 
 namespace QOU.Observations
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- The ring inverse of a positive unit is positive. -/
+private theorem inverse_pos_of_unit {x : R} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  by_contra hneg
+  push_neg at hneg
+  have h := mul_nonpos_of_nonneg_of_nonpos hx.le hneg
+  rw [Ring.mul_inverse_cancel _ hu] at h
+  exact absurd h (not_le.mpr zero_lt_one)
 
 /-- Markov parameter in **convention D**: `z = q³/(q² + 1)`
 (owner ruling 2026-08-09; convention C `z = 1/(q^{1/2} + q^{-1/2})` excised). -/
-def markovZD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+noncomputable def markovZD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- The centred Hecke generator is `σ̃ᵢ := σᵢ - z · 1`; its variance under the
 Markov trace is `Var(σᵢ) = tr_M(σ̃ᵢ²) = (q - q⁻¹) z + 1 - z²`. -/
-def centeredVariance (q : R) : R :=
-  (q - q⁻¹) * markovZD q + 1 - markovZD q ^ 2
+noncomputable def centeredVariance (q : R) : R :=
+  (q - Ring.inverse q) * markovZD q + 1 - markovZD q ^ 2
 
-/-- `q² + 1` is strictly positive in any strict ordered field, so it is a
-legitimate denominator. -/
+/-- `q² + 1` is strictly positive in any strict ordered ring, so it is a
+legitimate denominator once it is a unit. -/
 theorem sq_add_one_pos (q : R) : 0 < q ^ 2 + 1 := by positivity
 
 /-- **Closed form.** `Var(σᵢ) = (q⁴ + q² + 1)/(q² + 1)²`.
 
-This is the identity the block's `.md` states under convention D.
-
-No `q ≠ 0` hypothesis is needed. The block reads `q > 0` throughout and `q⁻¹`
-is only meaningful there, but Mathlib's `0⁻¹ = 0` makes both sides equal `1` at
-`q = 0` as well, so the identity is unconditional as stated in Lean. The
-hypothesis was carried in a first draft and removed once the linter showed it
-unused — recorded here so a reader does not re-add it. -/
-theorem centeredVariance_closed_form (q : R) :
-    centeredVariance q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-  have h1 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
+This is the identity the block's `.md` states under convention D. It holds for `q` a unit
+and at `q = 0` (where `q⁻¹ = 0` and both sides are `1`). -/
+theorem centeredVariance_closed_form (q : R) (hq : IsUnit q ∨ q = 0)
+    (hu : IsUnit (q ^ 2 + 1)) :
+    centeredVariance q = (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hu
   unfold centeredVariance markovZD
-  simp only [div_eq_mul_inv, ← inv_pow]
-  linear_combination (-q * (q ^ 2 + 1)⁻¹) * mul_self_mul_inv q
-    + (-(1 + (q ^ 4 + 1) * (q ^ 2 + 1)⁻¹)) * mul_inv_cancel₀ h1
+  rcases hq with hq | rfl
+  · have eq := Ring.mul_inverse_cancel _ hq
+    grind
+  · simp only [Ring.inverse_zero]
+    grind
 
-/-- **Positivity, unconditional.** For every `q ≠ 0`, `0 < Var(σᵢ)`.
+/-- **Positivity.** `0 < Var(σᵢ)`, for `q` a unit or `0`.
 
 No regime hypothesis is needed: under convention D the closed form is a ratio of
 manifestly positive polynomials. In particular positivity holds at `q = 1` and
 for all `q < 1`, both of which the previous class-axiomatised encoding excluded. -/
-theorem centeredVariance_pos (q : R) : 0 < centeredVariance q := by
-  rw [centeredVariance_closed_form q]
+theorem centeredVariance_pos (q : R) (hq : IsUnit q ∨ q = 0) (hu : IsUnit (q ^ 2 + 1)) :
+    0 < centeredVariance q := by
+  rw [centeredVariance_closed_form q hq hu]
   have hnum : (0 : R) < q ^ 4 + q ^ 2 + 1 := by positivity
-  have hden : (0 : R) < (q ^ 2 + 1) ^ 2 := by positivity
-  exact div_pos hnum hden
+  have hr := inverse_pos_of_unit (sq_add_one_pos q) hu
+  positivity
 
 /-- **Exact gap to the minimum.** `Var(σᵢ) - 3/4 = (q² - 1)²/(4(q² + 1)²)`. -/
-theorem centeredVariance_sub_three_quarters (q : R) :
-    centeredVariance q - 3 / 4 = (q ^ 2 - 1) ^ 2 / (4 * (q ^ 2 + 1) ^ 2) := by
-  have h1 : q ^ 2 + 1 ≠ 0 := ne_of_gt (sq_add_one_pos q)
-  have h4 : (4 : R) ≠ 0 := by norm_num
-  rw [centeredVariance_closed_form q]
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-  linear_combination (-(q ^ 2 + 1)⁻¹ ^ 2 * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) * mul_inv_cancel₀ h4
-    + (3 * (4 : R)⁻¹ * ((q ^ 2 + 1)⁻¹ * q ^ 2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ h1
+theorem centeredVariance_sub_three_quarters (q : R) (hq : IsUnit q ∨ q = 0)
+    (hu : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R)) :
+    centeredVariance q - 3 * Ring.inverse 4 =
+      (q ^ 2 - 1) ^ 2 * Ring.inverse (4 * (q ^ 2 + 1) ^ 2) := by
+  have e := Ring.mul_inverse_cancel _ hu
+  have h4 : IsUnit (4 : R) := by
+    rw [show (4 : R) = 2 * 2 by norm_num]; exact h2.mul h2
+  have e4 := Ring.mul_inverse_cancel _ h4
+  rw [centeredVariance_closed_form q hq hu, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  grind
 
-/-- **Lower bound.** `3/4 ≤ Var(σᵢ)` for every `q ≠ 0`. -/
-theorem three_quarters_le_centeredVariance (q : R) :
-    3 / 4 ≤ centeredVariance q := by
-  have h := centeredVariance_sub_three_quarters q
-  have hgap : (0 : R) ≤ (q ^ 2 - 1) ^ 2 / (4 * (q ^ 2 + 1) ^ 2) := by positivity
+/-- **Lower bound.** `3/4 ≤ Var(σᵢ)`. -/
+theorem three_quarters_le_centeredVariance (q : R) (hq : IsUnit q ∨ q = 0)
+    (hu : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R)) :
+    3 * Ring.inverse 4 ≤ centeredVariance q := by
+  have h := centeredVariance_sub_three_quarters q hq hu h2
+  have h4 : IsUnit (4 * (q ^ 2 + 1) ^ 2 : R) := by
+    rw [show (4 : R) = 2 * 2 by norm_num]; exact (h2.mul h2).mul (hu.pow 2)
+  have hr := inverse_pos_of_unit (by positivity : (0 : R) < 4 * (q ^ 2 + 1) ^ 2) h4
+  have hgap : (0 : R) ≤ (q ^ 2 - 1) ^ 2 * Ring.inverse (4 * (q ^ 2 + 1) ^ 2) := by positivity
   linarith [h, hgap]
 
-/-- **The minimum is attained exactly at `q = 1`.** For `q ≠ 0`,
+/-- **The minimum is attained exactly at `q = 1`.**
 `Var(σᵢ) = 3/4 ↔ q² = 1`.
 
 Over `ℝ` with `q > 0` this is `q = 1` and only there — the `.md`'s claim, which
 the previous encoding could not state because its `term1_pos` axiom fails
 precisely at `q = 1`. -/
-theorem centeredVariance_eq_three_quarters_iff (q : R) :
-    centeredVariance q = 3 / 4 ↔ q ^ 2 = 1 := by
-  have h := centeredVariance_sub_three_quarters q
-  have hden : (4 : R) * (q ^ 2 + 1) ^ 2 ≠ 0 := ne_of_gt (by positivity)
+theorem centeredVariance_eq_three_quarters_iff (q : R) (hq : IsUnit q ∨ q = 0)
+    (hu : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R)) :
+    centeredVariance q = 3 * Ring.inverse 4 ↔ q ^ 2 = 1 := by
+  have h := centeredVariance_sub_three_quarters q hq hu h2
+  have h4 : IsUnit (4 * (q ^ 2 + 1) ^ 2 : R) := by
+    rw [show (4 : R) = 2 * 2 by norm_num]; exact (h2.mul h2).mul (hu.pow 2)
   constructor
   · intro hv
-    rw [hv] at h
-    have hz : (q ^ 2 - 1) ^ 2 / (4 * (q ^ 2 + 1) ^ 2) = 0 := by linarith
-    rcases div_eq_zero_iff.mp hz with h1 | h2
-    · have hq1 : q ^ 2 - 1 = 0 := by
-        by_contra hne
-        exact pow_ne_zero 2 hne h1
-      linarith
-    · exact absurd h2 hden
+    rw [hv, sub_self] at h
+    have h1 : (q ^ 2 - 1) ^ 2 = 0 :=
+      (h4.ringInverse.mul_left_eq_zero).mp h.symm
+    have hq1 : q ^ 2 - 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h1
+    linear_combination hq1
   · intro hq1
-    rw [hq1] at h
-    norm_num at h
-    linarith
+    rw [hq1, sub_self, zero_pow two_ne_zero, zero_mul] at h
+    exact sub_eq_zero.mp h
 
 /-- **The old convention-C decomposition is not available under D.**
 The discarded hypothesis `0 < (q - q⁻¹) * z` forces `1 < q`: it is false at
@@ -149,23 +163,25 @@ theorem old_term1_pos_fails_at_one :
     ¬ (0 : ℚ) < (1 - (1 : ℚ)⁻¹) * markovZD (1 : ℚ) ∧
       centeredVariance (1 : ℚ) = 3 / 4 := by
   constructor
-  · unfold markovZD; norm_num
-  · unfold centeredVariance markovZD; norm_num
+  · unfold markovZD; simp only [Ring.inverse_eq_inv']; norm_num
+  · unfold centeredVariance markovZD; simp only [Ring.inverse_eq_inv']; norm_num
 
 /-- **Exact gap to the upper end.** `1 − Var(σᵢ) = q²/(q² + 1)²`; so
-`Var(σᵢ) < 1` for `q ≠ 0`, and `Var(σᵢ) → 1` as `q → 0⁺` and as `q → ∞`. -/
-theorem one_sub_centeredVariance (q : R) :
-    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  have h1 : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (sq_add_one_pos q))
-  rw [centeredVariance_closed_form q, eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]
-  ring
+`Var(σᵢ) < 1` for `q` a unit, and `Var(σᵢ) → 1` as `q → 0⁺` and as `q → ∞`. -/
+theorem one_sub_centeredVariance (q : R) (hq : IsUnit q ∨ q = 0) (hu : IsUnit (q ^ 2 + 1)) :
+    1 - centeredVariance q = q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hu
+  rw [centeredVariance_closed_form q hq hu]
+  grind
 
-/-- **Upper bound.** `Var(σᵢ) < 1` for every `q ≠ 0`. -/
-theorem centeredVariance_lt_one (q : R) (hq : q ≠ 0) : centeredVariance q < 1 := by
-  have h := one_sub_centeredVariance q
-  have hpos : (0 : R) < q ^ 2 / (q ^ 2 + 1) ^ 2 := div_pos (by positivity) (by positivity)
+/-- **Upper bound.** `Var(σᵢ) < 1` for every unit `q`. -/
+theorem centeredVariance_lt_one (q : R) (hq : IsUnit q) (hu : IsUnit (q ^ 2 + 1)) :
+    centeredVariance q < 1 := by
+  have h := one_sub_centeredVariance q (Or.inl hq) hu
+  have hq0 : q ≠ 0 := hq.ne_zero
+  have hr := inverse_pos_of_unit (sq_add_one_pos q) hu
+  have hpos : (0 : R) < q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 := by positivity
   linarith
-
 
 /-- **Wenzl-weight identity, ring form.** Over any commutative ring, for `q` with
 inverse `qi`, write `[2]_q = q + qi` and `[4]_q = q³ + q + qi + qi³`. Then
@@ -177,14 +193,18 @@ theorem wenzl_triplet_cleared {S : Type*} [CommRing S] (q qi : S) (h : q * qi = 
   linear_combination
     (3 * q ^ 5 + 3 * q ^ 4 * qi + 4 * q ^ 3 + 3 * q ^ 2 * qi - q * qi ^ 2 + 2 * q + 2 * qi) * h
 
-/-- **Wenzl-weight identification.** For `q ≠ 0`, `Var(σᵢ)·[2]_q³ = [4]_q + [2]_q`,
+/-- **Wenzl-weight identification.** For `q` a unit, `Var(σᵢ)·[2]_q³ = [4]_q + [2]_q`,
 i.e. `Var(σᵢ) = [4]_q/[2]_q³ + 1/[2]_q²`, the isospin-triplet weight
 `μ₊ = y_(3) + y_(2,1)` the block names. -/
-theorem centeredVariance_mul_wenzl (q : R) (hq : q ≠ 0) :
-    centeredVariance q * (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + (q + q⁻¹) := by
-  have hD : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (sq_add_one_pos q))
-  rw [centeredVariance_closed_form q, div_mul_eq_mul_div, div_eq_iff hD]
-  linear_combination wenzl_triplet_cleared q q⁻¹ (mul_inv_cancel₀ hq)
+theorem centeredVariance_mul_wenzl (q : R) (hq : IsUnit q) (hu : IsUnit (q ^ 2 + 1)) :
+    centeredVariance q * (q + Ring.inverse q) ^ 3 =
+      (q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3) + (q + Ring.inverse q) := by
+  have e := Ring.mul_inverse_cancel _ hu
+  have w := wenzl_triplet_cleared q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
+  rw [centeredVariance_closed_form q (Or.inl hq) hu]
+  linear_combination Ring.inverse (q ^ 2 + 1) ^ 2 * w +
+    ((q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3) + (q + Ring.inverse q)) *
+      (Ring.inverse (q ^ 2 + 1) * (q ^ 2 + 1) + 1) * e
 
 open QOU.Machinery.H3 in
 /-- **The variance is the Markov trace of `σ̃²`, over any commutative ring.** In
@@ -200,25 +220,27 @@ open QOU.Machinery.H3 in
 /-- At `h = q − q⁻¹` and `z = q³/(q² + 1)` this is `centeredVariance`. -/
 theorem centeredVariance_eq_trace (q : R) :
     centeredVariance q =
-      H2A.trace₂ (h := q - q⁻¹) (markovZD q)
-        ((⟨-markovZD q, 1⟩ : H2A R (q - q⁻¹)) * ⟨-markovZD q, 1⟩) := by
+      H2A.trace₂ (h := q - Ring.inverse q) (markovZD q)
+        ((⟨-markovZD q, 1⟩ : H2A R (q - Ring.inverse q)) * ⟨-markovZD q, 1⟩) := by
   rw [trace_centered_sq]; rfl
 
 /-- **`prop:centered-hecke-variance-positive`, bundled.** The variance
 `tr_M(σ̃²)` equals `(q⁴ + q² + 1)/(q² + 1)²`, is strictly positive, lies in
-`[3/4, 1)` for `q ≠ 0`, equals `3/4` exactly when `q² = 1`, and differs from
+`[3/4, 1)` for `q` a unit, equals `3/4` exactly when `q² = 1`, and differs from
 `1` by `q²/(q² + 1)²`, and times `[2]_q³` equals `[4]_q + [2]_q` (the Wenzl triplet weight
-`[4]_q/[2]_q³ + 1/[2]_q²`). -/
-theorem centered_hecke_variance_positive (q : R) (hq : q ≠ 0) :
-    centeredVariance q = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ∧
+`[4]_q/[2]_q³ + 1/[2]_q²`). Over an ordered field the unit hypotheses are `q ≠ 0` alone. -/
+theorem centered_hecke_variance_positive (q : R) (hq : IsUnit q) (hu : IsUnit (q ^ 2 + 1))
+    (h2 : IsUnit (2 : R)) :
+    centeredVariance q = (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 ∧
     0 < centeredVariance q ∧
-    3 / 4 ≤ centeredVariance q ∧ centeredVariance q < 1 ∧
-    (centeredVariance q = 3 / 4 ↔ q ^ 2 = 1) ∧
-    1 - centeredVariance q = q ^ 2 / (q ^ 2 + 1) ^ 2 ∧
-    centeredVariance q * (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + (q + q⁻¹) :=
-  ⟨centeredVariance_closed_form q, centeredVariance_pos q,
-    three_quarters_le_centeredVariance q, centeredVariance_lt_one q hq,
-    centeredVariance_eq_three_quarters_iff q, one_sub_centeredVariance q,
-    centeredVariance_mul_wenzl q hq⟩
+    3 * Ring.inverse 4 ≤ centeredVariance q ∧ centeredVariance q < 1 ∧
+    (centeredVariance q = 3 * Ring.inverse 4 ↔ q ^ 2 = 1) ∧
+    1 - centeredVariance q = q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 ∧
+    centeredVariance q * (q + Ring.inverse q) ^ 3 =
+      (q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3) + (q + Ring.inverse q) :=
+  ⟨centeredVariance_closed_form q (Or.inl hq) hu, centeredVariance_pos q (Or.inl hq) hu,
+    three_quarters_le_centeredVariance q (Or.inl hq) hu h2, centeredVariance_lt_one q hq hu,
+    centeredVariance_eq_three_quarters_iff q (Or.inl hq) hu h2,
+    one_sub_centeredVariance q (Or.inl hq) hu, centeredVariance_mul_wenzl q hq hu⟩
 
 end QOU.Observations

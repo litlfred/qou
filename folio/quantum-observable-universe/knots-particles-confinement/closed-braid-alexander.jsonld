@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/prf-closed-braid-alexander"
   ],
   "cites": [
-    "references/morton1999",
-    "references/birman1974"
+    "references/morton1999"
   ],
   "tags": [
     "alexander-polynomial",

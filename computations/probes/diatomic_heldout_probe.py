@@ -10,7 +10,7 @@ from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()  # sets mp.dps from the precision module
 M = {k: mp.mpf(v) for k, v in dict(O="15.9949146", F="18.99840316", N="14.0030740", Cl="34.96885268").items()}
 mu = lambda a, b: a*b/(a+b)
-amu, Eh, a0 = mp.mpf("1822.888486"), mp.mpf("219474.6313632"), (mp.mpf(_codata_value("Bohr radius")) * 10**10)
+amu, Eh, a0 = mp.mpf("1822.888486"), mp.mpf(_codata_value("hartree-inverse meter relationship")) / 100, (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 prev = json.load(open("docs/audits/diatomic/2026-12-12-isotope-multimolecule-output.json"))["III"]
 k0 = mp.mpf(str(prev["H2"]["kappa"]))
 S = {"O2": ("oxygen", mu(M["O"], M["O"]), 2), "F2": ("fluorine", mu(M["F"], M["F"]), 1),

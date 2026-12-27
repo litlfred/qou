@@ -37,7 +37,7 @@ def hd (m : V → ℝ × ℝ) (f : V × Bool) : ℝ × ℝ := if f.2 then D.r (D
 
 variable {D} {m : V → ℝ × ℝ}
 
-lemma cross_unique {a b c d z w : ℝ × ℝ} (h : Crosses a b c d) (h1 : z ∈ segment ℝ a b) (h2 : z ∈ segment ℝ c d) (h3 : w ∈ segment ℝ a b)
+lemma cross_unique {a b c d z w : ℝ × ℝ} (h : PlaneCrosses a b c d) (h1 : z ∈ segment ℝ a b) (h2 : z ∈ segment ℝ c d) (h3 : w ∈ segment ℝ a b)
     (h4 : w ∈ segment ℝ c d) : z = w := by
   obtain ⟨s, t, -, -, hst, rfl⟩ := h1
   obtain ⟨s', t', -, -, hst', rfl⟩ := h3

@@ -123,6 +123,10 @@ export default chapter({
         "divided-power-exp-log-proof",
         "divided-power-generating-functions",
         "divided-power-generating-functions-proof",
+        "q-pochhammer-todd-expansion",
+        "q-pochhammer-todd-expansion-proof",
+        "bernoulli-numbers-integer-recursion",
+        "bernoulli-numbers-integer-recursion-proof",
         "divided-power-corpus-bridges-and-recurrences",
         "divided-power-corpus-bridges-and-recurrences-proof",
         "formal-borel-divided-power-basis",
@@ -227,7 +231,6 @@ export default chapter({
       label: "sec:surreals-archimedean-speculative",
       blocks: [
         "intro-surreals-archimedean-speculative",
-        "diophantine-birthday",
         "diophantine-birthday-trajectory",
         "diophantine-birthday-trajectory-proof",
         "infinitesimal-frobenius",

@@ -739,6 +739,22 @@
         "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
         "evidence": "Full-context agent read (batch q08); no trap-nonspeakable-syntax construction present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e81a5450af32",
+          "ts": "34b7d31dfd14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "93f21137e0c4a6c6d7f7e8ca0bcd933c37f5c70a",
+        "evidence": "New closing paragraph explains the Lean composition: rearrangement (markov_eq_mobius_contact, sub_sub_cancel), uniqueness of the Markov family (huniq), closure formula V = [2]^{n−1}q^{−2e}tr_M when q−q⁻¹ is a non-zero-divisor (hjones), then substitution; says the contact hypothesis stays a hypothesis. Explanatory, not a copy. Note (not blocking): HeckeTemperleyLieb/MarkovUniqueness.lean docstrings :10–14, :61, :159 still mention the retired class JonesMobiusDiagonal."
+      }
     ]
   }
 }

@@ -33,11 +33,6 @@ theorem shellWeight_nonneg {a r : ℝ} (hr : 0 < r) : 0 ≤ shellWeight a r := b
   have : 0 < max r a := lt_max_of_lt_left hr
   positivity
 
-theorem measurable_shellWeight (a : ℝ) : Measurable (shellWeight a) := by
-  unfold shellWeight; fun_prop
-
-theorem measurable_newton (x : E3) : Measurable fun y : E3 => 1 / ‖x - y‖ := by fun_prop
-
 private theorem integral_shellWeight {a : ℝ} (ha : 0 ≤ a) {R : ℝ} (hR : 0 < R) :
     IntegrableOn (shellWeight a) (Ioo 0 R) ∧
       ∫ r in Ioo 0 R, shellWeight a r = ballPotential R a := by
@@ -115,54 +110,5 @@ theorem map_norm_newton (x : E3) :
     · simp only [mapNorm_Iio, radial_Iio]
     · rw [radial_Iio]; exact ENNReal.ofReal_ne_top
     · rw [mapNorm_Iio]; exact ENNReal.ofReal_ne_top
-
-/-- The potential of a radial density `f`, with values in `[0, ∞]`. -/
-theorem lintegral_radial_newton (x : E3) {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ y : E3, f ‖y‖ * ENNReal.ofReal (1 / ‖x - y‖) =
-      ∫⁻ r in Ioi 0, f r * ENNReal.ofReal (shellWeight ‖x‖ r) := by
-  have h := congrArg (fun μ => ∫⁻ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
-  rw [lintegral_map hf measurable_norm, lintegral_withDensity_eq_lintegral_mul _
-    (measurable_newton x).ennreal_ofReal (g := fun y => f ‖y‖) (hf.comp measurable_norm),
-    lintegral_withDensity_eq_lintegral_mul _ (measurable_shellWeight _).ennreal_ofReal hf] at h
-  simpa only [Pi.mul_apply, mul_comm] using h
-
-/-- The potential of a radial density `f` is the integral of `f(r) · 4π r² / max(r, ‖x‖)`. -/
-theorem integral_radial_newton (x : E3) {f : ℝ → ℝ} (hf : Measurable f) :
-    ∫ y : E3, f ‖y‖ * (1 / ‖x - y‖) = ∫ r in Ioi 0, f r * shellWeight ‖x‖ r := by
-  have h := congrArg (fun μ => ∫ r, f r ∂μ) (map_norm_newton x)
-  simp only at h
-  rw [integral_map measurable_norm.aemeasurable hf.aestronglyMeasurable,
-    integral_withDensity_eq_integral_toReal_smul (measurable_newton x).ennreal_ofReal
-      (.of_forall fun _ => ENNReal.ofReal_lt_top),
-    integral_withDensity_eq_integral_toReal_smul (measurable_shellWeight _).ennreal_ofReal
-      (.of_forall fun _ => ENNReal.ofReal_lt_top)] at h
-  rw [show (fun y : E3 => f ‖y‖ * (1 / ‖x - y‖)) =
-    fun y => (ENNReal.ofReal (1 / ‖x - y‖)).toReal • f ‖y‖ from funext fun y => by
-      rw [ENNReal.toReal_ofReal (by positivity), smul_eq_mul, mul_comm], h]
-  refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
-  simp only [ENNReal.toReal_ofReal (shellWeight_nonneg hr), smul_eq_mul, mul_comm]
-
-/-- The potential integral of a radial density converges when the radial integral does. -/
-theorem integrable_radial_newton (x : E3) {f : ℝ → ℝ} (hf : Measurable f) :
-    Integrable (fun y : E3 => f ‖y‖ * (1 / ‖x - y‖)) ↔
-      IntegrableOn (fun r => f r * shellWeight ‖x‖ r) (Ioi 0) := by
-  have key := lintegral_radial_newton x (f := fun r => ENNReal.ofReal |f r|)
-    (by fun_prop)
-  have e1 : ∫⁻ y : E3, ‖f ‖y‖ * (1 / ‖x - y‖)‖ₑ =
-      ∫⁻ y : E3, ENNReal.ofReal |f ‖y‖| * ENNReal.ofReal (1 / ‖x - y‖) :=
-    lintegral_congr fun y => by
-      rw [Real.enorm_eq_ofReal_abs, abs_mul, abs_of_nonneg (show 0 ≤ 1 / ‖x - y‖ by positivity),
-        ENNReal.ofReal_mul (abs_nonneg _)]
-  have e2 : ∫⁻ r in Ioi 0, ‖f r * shellWeight ‖x‖ r‖ₑ =
-      ∫⁻ r in Ioi 0, ENNReal.ofReal |f r| * ENNReal.ofReal (shellWeight ‖x‖ r) :=
-    setLIntegral_congr_fun measurableSet_Ioi fun r hr => by
-      simp only [Real.enorm_eq_ofReal_abs, abs_mul, abs_of_nonneg (shellWeight_nonneg hr),
-        ENNReal.ofReal_mul (abs_nonneg _)]
-  have m1 : AEStronglyMeasurable (fun y : E3 => f ‖y‖ * (1 / ‖x - y‖)) :=
-    ((hf.comp measurable_norm).mul (measurable_newton x)).aestronglyMeasurable
-  have m2 : AEStronglyMeasurable (fun r => f r * shellWeight ‖x‖ r) (volume.restrict (Ioi 0)) :=
-    (hf.mul (measurable_shellWeight _)).aestronglyMeasurable
-  simp only [IntegrableOn, Integrable, m1, m2, true_and, HasFiniteIntegral, e1, e2, key]
 
 end QOU.Nuclear.FccBallCoulombLimit.Newton

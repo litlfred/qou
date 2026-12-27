@@ -41,7 +41,7 @@
   "defines": [
     "quantum-observable-universe"
   ],
-  "leanRef": "qou:QOU.Core.QuantumObservableUniverse",
+  "leanRef": "qou:QOU.QuantumObservableUniverse",
   "text": "quantum-observable-universe.md",
   "leanSource": "quantum-observable-universe.lean",
   "provenance": "authored"

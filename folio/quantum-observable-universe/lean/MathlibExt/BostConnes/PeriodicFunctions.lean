@@ -4,6 +4,7 @@ import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
 
 /-!
 # Periodic functions on the integers, over a commutative ring
@@ -192,6 +193,31 @@ theorem dil_cop {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) {n : ℕ} (hn : ∀
 theorem smul_mul_eq (c : R) (h k : PerR R) : (c • h) * k = c • (h * k) := by
   ext x
   simp only [mul_apply, smul_apply, mul_assoc]
+
+/-! ### Periods -/
+
+theorem periodic_apply_eq {h : PerR R} {N : ℕ} (hh : Function.Periodic h (N : ℤ)) {u v : ℤ}
+    (huv : (N : ℤ) ∣ u - v) : h u = h v := by
+  obtain ⟨k, hk⟩ := huv
+  have := hh.int_mul k v
+  rw [show u = v + k * N by linarith]
+  exact this
+
+/-- A period of a periodic function. -/
+noncomputable def per (h : PerR R) : ℕ := h.2.choose
+theorem per_pos (h : PerR R) : 0 < per h := h.2.choose_spec.1
+theorem per_spec (h : PerR R) : Function.Periodic h (per h : ℤ) := h.2.choose_spec.2
+
+theorem periodic_mul_right {h : PerR R} {N : ℕ} (H : Function.Periodic h (N : ℤ)) (M : ℕ) :
+    Function.Periodic h ((N * M : ℕ) : ℤ) := by
+  have := H.int_mul M
+  rwa [Int.cast_id, mul_comm, ← Nat.cast_mul] at this
+
+/-- Two periodic functions have a common period. -/
+theorem exists_common_period (h k : PerR R) : ∃ N : ℕ, 0 < N ∧ Function.Periodic h (N : ℤ) ∧
+    Function.Periodic k (N : ℤ) :=
+  ⟨per h * per k, Nat.mul_pos (per_pos h) (per_pos k), periodic_mul_right (per_spec h) _, by
+    rw [mul_comm]; exact periodic_mul_right (per_spec k) _⟩
 
 end PerR
 

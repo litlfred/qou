@@ -8,6 +8,5 @@ export default proof({
     "prop:cup-eigenspace-vacuum-algebra",
     "def:quantum-observable-universe",
     "def:fundamental-object",
-    "conj:fibre-rank-naturality",
   ],
 });

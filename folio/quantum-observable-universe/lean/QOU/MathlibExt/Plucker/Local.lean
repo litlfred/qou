@@ -54,7 +54,8 @@ include hπ hπ0
 theorem exists_residue (hres : ResidueIs ν k) {w : K} (hw : w ∈ h.valRing) :
     ∃ c : k, ∃ w' ∈ h.valRing, w = algebraMap k K c + π * w' := by
   obtain ⟨c, hc⟩ := hres w (h.nonneg_of_mem hw)
-  refine ⟨c, π⁻¹ * (w - algebraMap k K c), h.mem_of_nonneg ?_, by field_simp; ring⟩
+  refine ⟨c, π⁻¹ * (w - algebraMap k K c), h.mem_of_nonneg ?_, by
+    linear_combination (-(w - algebraMap k K c)) * mul_inv_cancel₀ hπ0⟩
   rcases hc with hc | hc
   · left; rw [hc, mul_zero]
   · by_cases h0 : w - algebraMap k K c = 0
@@ -106,7 +107,8 @@ theorem div_deriv_unif_mem (hres : ResidueIs ν k) (hB : BoundedBelow ν D) (hDn
   obtain ⟨B, hB'⟩ := hB
   set N := (B + ν (D π)).toNat
   obtain ⟨q, hq, w, hw, e⟩ := h.exists_expand hπ hπ0 (D := D) hres N hu
-  have : D u / D π = q + π ^ N * D w / D π := by rw [e]; field_simp
+  have : D u / D π = q + π ^ N * D w / D π := by
+    rw [e]; simp only [div_eq_mul_inv]; linear_combination q * mul_inv_cancel₀ hD
   rw [this]
   refine add_mem hq (h.mem_of_nonneg ?_)
   by_cases hw0 : D w = 0
@@ -137,12 +139,14 @@ theorem ord_deriv_of_pos [CharZero k] (htriv : TrivialOn ν k) (hres : ResidueIs
     rw [hw_def, div_eq_mul_inv, h.mul _ _ ht (inv_ne_zero hpn), h.inv hpn, h.pow hπ0, hπ, hn]
     push_cast; ring
   have hwm : w ∈ h.valRing := h.mem_of_nonneg (Or.inr hνw.ge)
-  have ht' : t = π ^ (n + 1) * w := by rw [hw_def]; field_simp
+  have ht' : t = π ^ (n + 1) * w := by
+    rw [hw_def, div_eq_mul_inv]; linear_combination (-t) * mul_inv_cancel₀ hpn
   set E := D w / D π
   have hE : E ∈ h.valRing := h.div_deriv_unif_mem hπ hπ0 hres hB hDne hwm
   have key : D t = π ^ n * ((((n + 1 : ℕ) : K) * w + π * E)) * D π := by
     rw [ht', D.leibniz, D.leibniz_pow, nsmul_eq_mul, Nat.add_sub_cancel]
-    simp only [E, smul_eq_mul]; field_simp; push_cast; ring
+    simp only [E, smul_eq_mul, div_eq_mul_inv]
+    linear_combination (-(π ^ (n + 1) * D w)) * mul_inv_cancel₀ hD
   have hc : ν (((n + 1 : ℕ) : K) * w) = 0 := by
     have hn0 : ((n + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.2 (Nat.succ_ne_zero n)
     rw [h.mul _ _ hn0 hw0, h.ord_natCast hπ hπ0 htriv (Nat.succ_ne_zero n), hνw, add_zero]

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:26:35.563567+00:00",
-  "commitSha": "09d56866fcdcf91807735277962163359084f33a",
+  "computedAt": "2026-12-26T17:08:41.785955+00:00",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "assertions": [
     {
       "name": "sympy_all_seven_lean_theorems_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 25,
   "computation": "heavy-quark-triad-yukawa-threshold",
   "scriptFile": "heavy_quark_triad_yukawa_threshold_probe.py",
   "scriptHash": "b875d916cb3a",
-  "scriptCommitSha": "ca6ed1d1f215afdac20a7be8ff0d76dc2a8e3a09",
+  "scriptCommitSha": "e0c2da57300d1b32099e7e633633b912af96608f",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -59,10 +59,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -186,5 +188,7 @@
         "m_s_k7_2GeV_pull_PDG2024_sigma": "2.925712199"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

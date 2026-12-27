@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/bar-fixed-normal-forms",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/bar-fixed-normal-forms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "999727f931f5",
+          "ts": "5a043e54cbb2"
+        },
+        "result": "pass",
+        "evidence": "Narrative: over a commutative ring with an involution sending the unit q to its inverse, no positive power of q equal to 1: bar T(word) is the inverse of the reversed word; a fixed word has exponent sum 0; a positive word is fixed only if empty; x + bar x and sigma_i + q^-1 are fixed. Lean: bar_fixed_normal_forms states these four items (the last as two conjuncts) for heckeBarRingHom on Hecke K q qi n, with q*qi = 1, tau an involution exchanging q and qi, and q^k != 1 for k > 0. The hypotheses are met by Laurent polynomials. The narrative proof follows the Lean: letters are inverted one by one, and the character sigma_i -> q reads off the exponent sum.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:08:09.000Z",
+        "reviewed_sha": "d9746a49c3bbac630b261af8bbd3ecd72cd58772",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "999727f931f5",
+          "ts": "5a043e54cbb2"
+        },
+        "result": "pass",
+        "evidence": "Narrative: over a commutative ring with an involution sending the unit q to its inverse, no positive power of q equal to 1: bar T(word) is the inverse of the reversed word; a fixed word has exponent sum 0; a positive word is fixed only if empty; x + bar x and sigma_i + q^-1 are fixed. Lean: bar_fixed_normal_forms states these four items (the last as two conjuncts) for heckeBarRingHom on Hecke K q qi n, with q*qi = 1, tau an involution exchanging q and qi, and q^k != 1 for k > 0. The hypotheses are met by Laurent polynomials. The narrative proof follows the Lean: letters are inverted one by one, and the character sigma_i -> q reads off the exponent sum.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:08:09.000Z",
+        "reviewed_sha": "d9746a49c3bbac630b261af8bbd3ecd72cd58772",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
