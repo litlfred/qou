@@ -73,6 +73,57 @@ theorem isotropyCurvature_anti (x y : M) :
   rw [isotropyPart, isotropyPart, ← lie_skew (ι x) (ι y), map_neg, map_neg]
   abel
 
+/-- The difference of the curvatures of two pairs with the same connection is a curvature tensor of
+Kähler type. -/
+theorem IsHermitianPair.sub_curvature (h : IsAdapted g J P μ b) (h2 : IsUnit (2 : R))
+    (hsymm : ∀ x y, g x y = g y x) (hgJ : ∀ x y, g (J x) y = -g x (J y))
+    (hp : IsHermitianPair g J Λ ι π) (hp' : IsHermitianPair g J Λ ι' π') :
+    (∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') x y =
+      -(isotropyCurvature ι π - isotropyCurvature ι' π') y x) ∧
+    (∀ x y z w, g ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z) w =
+      -g z ((isotropyCurvature ι π - isotropyCurvature ι' π') x y w)) ∧
+    (∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y (J z) =
+      J ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z)) ∧
+    (∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') (J x) y =
+      -(isotropyCurvature ι π - isotropyCurvature ι' π') x (J y)) ∧
+    (∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y z +
+      (isotropyCurvature ι π - isotropyCurvature ι' π') y z x +
+      (isotropyCurvature ι π - isotropyCurvature ι' π') z x y = 0) := by
+  have hDg : ∀ x y z w, g ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z) w =
+      -g z ((isotropyCurvature ι π - isotropyCurvature ι' π') x y w) := fun x y z w => by
+    have e1 := hp.form _ z w (hp.red.part_mem x y)
+    have e2 := hp'.form _ z w (hp'.red.part_mem x y)
+    simp only [LinearMap.sub_apply, map_sub]
+    change g (π ⁅isotropyPart ι π x y, ι z⁆) w - g (π' ⁅isotropyPart ι' π' x y, ι' z⁆) w =
+      -(g z (π ⁅isotropyPart ι π x y, ι w⁆) - g z (π' ⁅isotropyPart ι' π' x y, ι' w⁆))
+    rw [e1, e2]; ring
+  have hD : ∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') x y =
+      -(isotropyCurvature ι π - isotropyCurvature ι' π') y x := fun x y => by
+    simp only [LinearMap.sub_apply]
+    rw [isotropyCurvature_anti x y, isotropyCurvature_anti (ι := ι') x y]; abel
+  have hDJ : ∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y (J z) =
+      J ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z) := fun x y z => by
+    simp only [LinearMap.sub_apply, map_sub]
+    exact congrArg₂ _ (hp.complex _ z (hp.red.part_mem x y))
+      (hp'.complex _ z (hp'.red.part_mem x y))
+  have hB : ∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y z +
+      (isotropyCurvature ι π - isotropyCurvature ι' π') y z x +
+      (isotropyCurvature ι π - isotropyCurvature ι' π') z x y = 0 := fun x y z => by
+    have e1 := bianchi_isotropy hp.torsion x y z
+    have e2 := bianchi_isotropy hp'.torsion x y z
+    simp only [curvature_apply] at e1 e2
+    simp only [LinearMap.sub_apply]
+    rw [← sub_self (0 : M)]
+    nth_rewrite 1 [← e2]
+    rw [← e1]
+    abel
+  have hJD : ∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') (J x) y =
+      -(isotropyCurvature ι π - isotropyCurvature ι' π') x (J y) := fun x y => by
+    refine LinearMap.ext fun z => h.bijective.1 (LinearMap.ext fun t => ?_)
+    have s := pair_symm h2 hsymm (fun x y z => by rw [hD x y]; rfl) hDg hB
+    rw [s (J x) y z t, LinearMap.neg_apply, map_neg, LinearMap.neg_apply, s x (J y) z t, hDJ, hgJ]
+  exact ⟨hD, hDg, hDJ, hJD, hB⟩
+
 section unique
 
 variable (h : IsAdapted g J P μ b) (hμ : ∀ r : R, r * μ = 0 → r = 0)
@@ -142,39 +193,7 @@ theorem IsHermitianPair.curvature_unique (h3 : IsUnit (3 : R)) (hp : IsHermitian
       simp only [haa] at e2
       simp only [LinearMap.sub_apply, map_sub, isotropyAction_apply, e1, e2]
       abel
-  have hDg : ∀ x y z w, g ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z) w =
-      -g z ((isotropyCurvature ι π - isotropyCurvature ι' π') x y w) := fun x y z w => by
-    have e1 := hp.form _ z w (hp.red.part_mem x y)
-    have e2 := hp'.form _ z w (hp'.red.part_mem x y)
-    simp only [LinearMap.sub_apply, map_sub]
-    change g (π ⁅isotropyPart ι π x y, ι z⁆) w - g (π' ⁅isotropyPart ι' π' x y, ι' z⁆) w =
-      -(g z (π ⁅isotropyPart ι π x y, ι w⁆) - g z (π' ⁅isotropyPart ι' π' x y, ι' w⁆))
-    rw [e1, e2]; ring
-  have hD : ∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') x y =
-      -(isotropyCurvature ι π - isotropyCurvature ι' π') y x := fun x y => by
-    simp only [LinearMap.sub_apply]
-    rw [isotropyCurvature_anti x y, isotropyCurvature_anti (ι := ι') x y]; abel
-  have hDJ : ∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y (J z) =
-      J ((isotropyCurvature ι π - isotropyCurvature ι' π') x y z) := fun x y z => by
-    simp only [LinearMap.sub_apply, map_sub]
-    exact congrArg₂ _ (hp.complex _ z (hp.red.part_mem x y))
-      (hp'.complex _ z (hp'.red.part_mem x y))
-  have hB : ∀ x y z, (isotropyCurvature ι π - isotropyCurvature ι' π') x y z +
-      (isotropyCurvature ι π - isotropyCurvature ι' π') y z x +
-      (isotropyCurvature ι π - isotropyCurvature ι' π') z x y = 0 := fun x y z => by
-    have e1 := bianchi_isotropy hp.torsion x y z
-    have e2 := bianchi_isotropy hp'.torsion x y z
-    simp only [curvature_apply] at e1 e2
-    simp only [LinearMap.sub_apply]
-    rw [← sub_self (0 : M)]
-    nth_rewrite 1 [← e2]
-    rw [← e1]
-    abel
-  have hJD : ∀ x y, (isotropyCurvature ι π - isotropyCurvature ι' π') (J x) y =
-      -(isotropyCurvature ι π - isotropyCurvature ι' π') x (J y) := fun x y => by
-    refine LinearMap.ext fun z => h.bijective.1 (LinearMap.ext fun t => ?_)
-    have s := pair_symm h2 hsymm (fun x y z => by rw [hD x y]; rfl) hDg hB
-    rw [s (J x) y z t, LinearMap.neg_apply, map_neg, LinearMap.neg_apply, s x (J y) z t, hDJ, hgJ]
+  obtain ⟨hD, hDg, hDJ, hJD, hB⟩ := hp.sub_curvature h h2 hsymm hgJ hp'
   rw [← sub_eq_zero]
   refine h.eq_zero_of_torus (fun r hr => h2.mul_right_eq_zero.1 hr)
     (fun r hr => h3.mul_right_eq_zero.1 hr) hJ hgJ hsymm hD hDg hDJ hJD hB (fun x y => ?_)
@@ -194,35 +213,14 @@ theorem IsHermitianPair.curvature_unique (h3 : IsUnit (3 : R)) (hp : IsHermitian
 
 end unique
 
-/-- **The Lie algebra is determined by its isotropy action.** Let `φ : 𝔤 → 𝔤'` be a linear map that
-is the identity on `𝔪` and respects the actions of `𝔥` and `𝔥'`. If the two connections have the
-same tensors `g`, `J`, `P` and the action of `𝔥'` is faithful, then `φ` respects the brackets. -/
-theorem IsHermitianPair.map_lie_of_torus (h : IsAdapted g J P μ b)
-    (hμ : ∀ r : R, r * μ = 0 → r = 0) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
-    (hsymm : ∀ x y, g x y = g y x) (hJ : ∀ x, J (J x) = -x)
-    (hgJ : ∀ x y, g (J x) y = -g x (J y)) (hP : ∀ x y, P x y = -P y x)
-    (hΛ : ∀ x y z, g (Λ x y) z = -g y (Λ x z)) (hdJ : ∀ x y, Λ x (J y) - J (Λ x y) = P x y)
-    (hΛ' : ∀ x y z, g (Λ' x y) z = -g y (Λ' x z)) (hdJ' : ∀ x y, Λ' x (J y) - J (Λ' x y) = P x y)
-    (hp : IsHermitianPair g J Λ ι π) (hp' : IsHermitianPair g J Λ' ι' π')
-    {c : L} (hc : π c = 0) {α : Fin 3 → R}
-    (hα : ∀ i, π ⁅c, ι (b (Sum.inl i))⁆ = α i • b (Sum.inr i)) (hn : IsGeneric α)
-    (hn' : IsNonResonant α) (φ : L →ₗ[R] L') (hφι : ∀ x, φ (ι x) = ι' x)
+/-- A linear map that is the identity on `𝔪` and respects the isotropy actions respects the
+brackets, if the two pairs have the same connection and the same curvature. -/
+theorem IsHermitianPair.map_lie_of_curvature (hp : IsHermitianPair g J Λ ι π)
+    (hp' : IsHermitianPair g J Λ ι' π') (φ : L →ₗ[R] L') (hφι : ∀ x, φ (ι x) = ι' x)
     (hφ : ∀ a, π a = 0 → π' (φ a) = 0) (hφπ : ∀ a x, π a = 0 → π' ⁅φ a, ι' x⁆ = π ⁅a, ι x⁆)
     (hfaith : ∀ a, π' a = 0 → (∀ x, π' ⁅a, ι' x⁆ = 0) → a = 0)
-    (hpair : ∀ i j, i ≠ j →
-      ((∀ a, π a = 0 → g (π ⁅a, ι (b (Sum.inl i))⁆) (J (b (Sum.inl j))) = 0) ∧
-        ∀ a, π' a = 0 → g (π' ⁅a, ι' (b (Sum.inl i))⁆) (J (b (Sum.inl j))) = 0) ∨
-      ∃ a, π a = 0 ∧ π ⁅a, ι (b (Sum.inl i))⁆ = b (Sum.inl j) ∧
-        π ⁅a, ι (b (Sum.inl j))⁆ = -b (Sum.inl i)) (x y : L) :
+    (hW : isotropyCurvature ι π = isotropyCurvature ι' π') (x y : L) :
     φ ⁅x, y⁆ = ⁅φ x, φ y⁆ := by
-  have t := hp.red.torsion_eq_zero hp.torsion h2 hsymm hΛ hp.form h hJ hgJ hp.complex hdJ hc hα hn'
-  have t' := hp'.red.torsion_eq_zero hp'.torsion h2 hsymm hΛ' hp'.form h hJ hgJ hp'.complex hdJ'
-    (hφ c hc) (fun i => (hφπ c _ hc).trans (hα i)) hn'
-  obtain rfl : Λ = Λ' := LinearMap.ext fun x => LinearMap.ext fun y =>
-    h2.smul_left_cancel.1 ((t x y).trans (t' x y).symm)
-  have hW := hp.curvature_unique h hμ h2 hsymm hJ hgJ hP hΛ hdJ h3 hp' hc (hφ c hc) hα
-    (fun x => hφπ c x hc) hn fun i j hij => (hpair i j hij).imp_right
-      fun ⟨a, ha, e1, e2⟩ => ⟨a, φ a, ha, hφ a ha, fun x => hφπ a x ha, e1, e2⟩
   -- the three kinds of brackets
   have mm : ∀ x y, φ ⁅ι x, ι y⁆ = ⁅ι' x, ι' y⁆ := fun x y => by
     have e : φ (isotropyPart ι π x y) = isotropyPart ι' π' x y := by
@@ -253,5 +251,36 @@ theorem IsHermitianPair.map_lie_of_torus (h : IsAdapted g J P μ b)
       simp only [add_lie, lie_add, map_add, hφι, mm, hh a c ha hc, hm a y ha, e]
   rw [split x, split y]
   exact key _ _ _ _ (hz x) (hz y)
+
+/-- **The Lie algebra is determined by its isotropy action.** Let `φ : 𝔤 → 𝔤'` be a linear map that
+is the identity on `𝔪` and respects the actions of `𝔥` and `𝔥'`. If the two connections have the
+same tensors `g`, `J`, `P` and the action of `𝔥'` is faithful, then `φ` respects the brackets. -/
+theorem IsHermitianPair.map_lie_of_torus (h : IsAdapted g J P μ b)
+    (hμ : ∀ r : R, r * μ = 0 → r = 0) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R))
+    (hsymm : ∀ x y, g x y = g y x) (hJ : ∀ x, J (J x) = -x)
+    (hgJ : ∀ x y, g (J x) y = -g x (J y)) (hP : ∀ x y, P x y = -P y x)
+    (hΛ : ∀ x y z, g (Λ x y) z = -g y (Λ x z)) (hdJ : ∀ x y, Λ x (J y) - J (Λ x y) = P x y)
+    (hΛ' : ∀ x y z, g (Λ' x y) z = -g y (Λ' x z)) (hdJ' : ∀ x y, Λ' x (J y) - J (Λ' x y) = P x y)
+    (hp : IsHermitianPair g J Λ ι π) (hp' : IsHermitianPair g J Λ' ι' π')
+    {c : L} (hc : π c = 0) {α : Fin 3 → R}
+    (hα : ∀ i, π ⁅c, ι (b (Sum.inl i))⁆ = α i • b (Sum.inr i)) (hn : IsGeneric α)
+    (hn' : IsNonResonant α) (φ : L →ₗ[R] L') (hφι : ∀ x, φ (ι x) = ι' x)
+    (hφ : ∀ a, π a = 0 → π' (φ a) = 0) (hφπ : ∀ a x, π a = 0 → π' ⁅φ a, ι' x⁆ = π ⁅a, ι x⁆)
+    (hfaith : ∀ a, π' a = 0 → (∀ x, π' ⁅a, ι' x⁆ = 0) → a = 0)
+    (hpair : ∀ i j, i ≠ j →
+      ((∀ a, π a = 0 → g (π ⁅a, ι (b (Sum.inl i))⁆) (J (b (Sum.inl j))) = 0) ∧
+        ∀ a, π' a = 0 → g (π' ⁅a, ι' (b (Sum.inl i))⁆) (J (b (Sum.inl j))) = 0) ∨
+      ∃ a, π a = 0 ∧ π ⁅a, ι (b (Sum.inl i))⁆ = b (Sum.inl j) ∧
+        π ⁅a, ι (b (Sum.inl j))⁆ = -b (Sum.inl i)) (x y : L) :
+    φ ⁅x, y⁆ = ⁅φ x, φ y⁆ := by
+  have t := hp.red.torsion_eq_zero hp.torsion h2 hsymm hΛ hp.form h hJ hgJ hp.complex hdJ hc hα hn'
+  have t' := hp'.red.torsion_eq_zero hp'.torsion h2 hsymm hΛ' hp'.form h hJ hgJ hp'.complex hdJ'
+    (hφ c hc) (fun i => (hφπ c _ hc).trans (hα i)) hn'
+  obtain rfl : Λ = Λ' := LinearMap.ext fun x => LinearMap.ext fun y =>
+    h2.smul_left_cancel.1 ((t x y).trans (t' x y).symm)
+  have hW := hp.curvature_unique h hμ h2 hsymm hJ hgJ hP hΛ hdJ h3 hp' hc (hφ c hc) hα
+    (fun x => hφπ c x hc) hn fun i j hij => (hpair i j hij).imp_right
+      fun ⟨a, ha, e1, e2⟩ => ⟨a, φ a, ha, hφ a ha, fun x => hφπ a x ha, e1, e2⟩
+  exact hp.map_lie_of_curvature hp' φ hφι hφ hφπ hfaith hW x y
 
 end MathlibExt.ThreeSymmetric

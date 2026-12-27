@@ -1886,6 +1886,7 @@ import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
 import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew
+import MathlibExt.ThreeSymmetricSo3
 import MathlibExt.ThreeSymmetricSphere
 import MathlibExt.ThreeSymmetricSphereUnique
 import MathlibExt.ThreeSymmetricEinstein
@@ -1902,6 +1903,8 @@ import MathlibExt.ThreeSymmetricSphereProduct
 import MathlibExt.ThreeSymmetricRightEnd
 import MathlibExt.ThreeSymmetricIsotropy
 import MathlibExt.ThreeSymmetricSubalgebra
+import MathlibExt.ThreeSymmetricSu2
+import MathlibExt.ThreeSymmetricSu2Jacobi
 import MathlibExt.ThreeSymmetricSu3
 import MathlibExt.ThreeSymmetricSu3List
 import MathlibExt.ThreeSymmetricUnique
