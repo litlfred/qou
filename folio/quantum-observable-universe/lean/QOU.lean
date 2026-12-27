@@ -12226,6 +12226,7 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.LobEqHorn
+import QOU.Transcendental.MathlibExt.Polylog.Sign
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
