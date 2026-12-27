@@ -27,7 +27,7 @@ LaTeX label: `def:delta-q-decoration`
 
 Related block: `prop:jones-markov-weights-unique`.
 
--- Ref: [ram1991-frobenius-formula] Thm. 4.14.
+-- Ref: [ram1991] Thm. 4.14.
 -- Ref: [geckpfeiffer2000] §8.2, minimal length elements span the cocenter.
 -/
 
