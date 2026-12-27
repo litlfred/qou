@@ -16,8 +16,8 @@ open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing QOU.Ar
 attribute [local instance] mobiusAction
 
 /-- **Moving a smooth choice of the sign.** -/
-theorem IsSheet.smul {u : (Fin 3 → ℝ) → SL2C} {G : SL2C} (hu : ∀ p ∈ upperHalfSpace, SameFrame (u (G • p)) (G * u p)) {β' : (Fin 3 → ℝ) → SL2C}
-    {U' : Set (Fin 3 → ℝ)} (h' : IsSheet u U' β') :
+theorem IsSheet.smul {u : (Fin 3 → ℝ) → SL2C} {G : SL2C} {U' : Set (Fin 3 → ℝ)}
+    (hu : ∀ p ∈ upperHalfSpace, G • p ∈ U' → SameFrame (u (G • p)) (G * u p)) {β' : (Fin 3 → ℝ) → SL2C} (h' : IsSheet u U' β') :
     ContinuousOn (fun p : Fin 3 → ℝ => G • p) upperHalfSpace ∧ IsSheet u (upperHalfSpace ∩ (fun p => G • p) ⁻¹' U') fun p => G⁻¹ * β' (G • p) := by
   have hUo : IsOpen upperHalfSpace := isOpen_lt continuous_const (continuous_apply 2)
   let β₃ : (Fin 3 → ℝ) → SL2C := fun p => G⁻¹ * β' (G • p)
@@ -36,7 +36,7 @@ theorem IsSheet.smul {u : (Fin 3 → ℝ) → SL2C} {G : SL2C} (hu : ∀ p ∈ u
         exact (contDiffOn_const.mul (this 0)).add (contDiffOn_const.mul (this 1))
       same := fun p hp => by
         have h1 := h'.same _ hp.2
-        rcases hu p hp.1 with h2 | h2 <;> rcases h1 with h1 | h1
+        rcases hu p hp.1 hp.2 with h2 | h2 <;> rcases h1 with h1 | h1
         · exact Or.inl (by show u p = G⁻¹ * β' (G • p); rw [← h1, h2, inv_mul_cancel_left])
         · exact Or.inr (by show u p = -(G⁻¹ * β' (G • p)); rw [← mul_neg, ← h1, h2, inv_mul_cancel_left])
         · exact Or.inr (by show u p = -(G⁻¹ * β' (G • p)); rw [← h1, h2, mul_neg, neg_neg, inv_mul_cancel_left])

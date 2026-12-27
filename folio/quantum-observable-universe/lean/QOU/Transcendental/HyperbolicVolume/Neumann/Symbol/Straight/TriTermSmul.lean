@@ -29,8 +29,8 @@ linear forms up to a common sign, and the logarithms. If the frame is invariant 
 theorem LabelSystem.triTerm_smul (L : LabelSystem u A) (g : SL2) {a b : Fin 3 → A} {w : Fin 3 → ℝ} (hw : ∀ i, 0 < w i)
     (hpos : ∀ i, hermAct (ent g) (hermVec (L.pos (a i))) = w i • hermVec (L.pos (b i))) {ε : ℂ} (hε : ε ^ 2 = 1)
     (hx : ∀ i j, L.x (b i) 0 * toSL2C g 0 j + L.x (b i) 1 * toSL2C g 1 j = ε * L.x (a i) j) (hc : ∀ i j, L.c (b i) (b j) = L.c (a i) (a j))
-    (hl : ∀ i, ∀ p ∈ L.N (a i), L.l (b i) (toSL2C g • p) = L.l (a i) p) (hu : ∀ p ∈ upperHalfSpace, SameFrame (u (toSL2C g • p)) (toSL2C g * u p))
-    {β β' : (Fin 3 → ℝ) → SL2C} {U U' : Set (Fin 3 → ℝ)} (h : IsSheet u U β) (h' : IsSheet u U' β')
+    (hl : ∀ i, ∀ p ∈ L.N (a i), L.l (b i) (toSL2C g • p) = L.l (a i) p) {β β' : (Fin 3 → ℝ) → SL2C} {U U' : Set (Fin 3 → ℝ)}
+    (hu : ∀ p ∈ upperHalfSpace, toSL2C g • p ∈ U' → SameFrame (u (toSL2C g • p)) (toSL2C g * u p)) (h : IsSheet u U β) (h' : IsSheet u U' β')
     (hra : ∀ r ∈ corner ℝ 2, 0 < rad (L.pos ∘ a) r) (hrb : ∀ r ∈ corner ℝ 2, 0 < rad (L.pos ∘ b) r)
     (hUa : ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∈ U) (hUb : ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ b) r ∈ U')
     (hNa : ∀ i, ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∈ L.N (a i)) (hNb : ∀ i, ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ b) r ∈ L.N (b i)) :

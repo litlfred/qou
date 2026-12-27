@@ -17,15 +17,15 @@ open QOU.Archimedean.HyperbolicManifoldVolume QOU.Archimedean.HyperbolicVolume Q
 
 /-- **An integral against the hyperbolic volume in real coordinates**, and the vectors of the hyperboloid model. With them the integral of the
 pulled back density over a straight simplex is minus the signed integral over hyperbolic space. -/
-theorem vol_integral_straightPt : (∀ y : H3, upVec (coordPt y) = liftH y) ∧
+theorem vol_integral_straightPt : (∀ y : H3, hermVec (coordPt y) = liftH y) ∧
     (∀ F : (Fin 3 → ℝ) → ℂ, (Integrable (fun y => F (coordPt y) * (coordPt y 2 : ℂ) ^ 3) H3.vol ↔ IntegrableOn F upperHalfSpace) ∧
       ∫ y, F (coordPt y) * (coordPt y 2 : ℂ) ^ 3 ∂H3.vol = ∫ p in upperHalfSpace, F p) ∧
     ∀ {u : (Fin 3 → ℝ) → SL2C} {v : Fin 4 → Fin 3 → ℝ} {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} {κ : (Fin 3 → ℝ) → ℂ},
       (∀ q ∈ corner ℝ 3, 0 < rad v q) → IsSheet u U β → (∀ q ∈ corner ℝ 3, straightPt v q ∈ U) →
       (∀ q ∈ corner ℝ 3, κ (straightPt v q) = density β (straightPt v q)) →
       ∫ q in corner ℝ 3, density (fun q => β (straightPt v q)) q =
-        -∫ y, (deg Hyperbolic.volForm (upVec ∘ v) (liftH y) : ℂ) * (κ (coordPt y) * (coordPt y 2 : ℂ) ^ 3) ∂H3.vol := by
-  have h1 : ∀ y : H3, upVec (coordPt y) = liftH y := fun y => by
+        -∫ y, (deg Hyperbolic.volForm (hermVec ∘ v) (liftH y) : ℂ) * (κ (coordPt y) * (coordPt y 2 : ℂ) ^ 3) ∂H3.vol := by
+  have h1 : ∀ y : H3, hermVec (coordPt y) = liftH y := fun y => by
     refine Prod.ext ?_ rfl
     show y.z.re ^ 2 + y.z.im ^ 2 + y.t ^ 2 = ‖y.z‖ ^ 2 + y.t ^ 2
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
@@ -49,7 +49,7 @@ theorem vol_integral_straightPt : (∀ y : H3, upVec (coordPt y) = liftH y) ∧
     rw [integral_withDensity_eq_integral_toReal_smul hd hfin, setIntegral_congr_fun hUm (hc F)] at e2
     exact ⟨e1.symm.trans (integrableOn_congr_fun (hc F) hUm), e2.symm⟩
   refine ⟨h1, h2, fun {u v β U κ} hr h hU hκ => ?_⟩
-  rw [integral_straightPt hr h hU hκ, ← (h2 fun p => (deg Hyperbolic.volForm (upVec ∘ v) (upVec p) : ℂ) * κ p).2]
+  rw [integral_straightPt hr h hU hκ, ← (h2 fun p => (deg Hyperbolic.volForm (hermVec ∘ v) (hermVec p) : ℂ) * κ p).2]
   simp only [h1, mul_assoc]
 
 end QOU.HyperbolicVolume.Neumann

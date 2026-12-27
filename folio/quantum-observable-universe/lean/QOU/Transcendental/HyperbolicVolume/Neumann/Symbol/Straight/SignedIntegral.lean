@@ -22,7 +22,7 @@ variable {u : (Fin 3 → ℝ) → SL2C}
 theorem integral_straightPt {v : Fin 4 → Fin 3 → ℝ} (hr : ∀ q ∈ corner ℝ 3, 0 < rad v q) {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)}
     (h : IsSheet u U β) (hU : ∀ q ∈ corner ℝ 3, straightPt v q ∈ U) {κ : (Fin 3 → ℝ) → ℂ} (hκ : ∀ q ∈ corner ℝ 3, κ (straightPt v q) = density β (straightPt v q)) :
     ∫ q in corner ℝ 3, density (fun q => β (straightPt v q)) q =
-      -∫ p in upperHalfSpace, (deg Hyperbolic.volForm (upVec ∘ v) (upVec p) : ℂ) * κ p := by
+      -∫ p in upperHalfSpace, (deg Hyperbolic.volForm (hermVec ∘ v) (hermVec p) : ℂ) * κ p := by
   obtain ⟨hc, hi⟩ := straightPt_cone hr
   choose! L hL hdet using fun q (hq : q ∈ corner ℝ 3) => det_straightPt (hr q hq)
   have hmc : MeasurableSet (corner ℝ 3) := (isCompact_corner 3).isClosed.measurableSet
@@ -33,14 +33,14 @@ theorem integral_straightPt {v : Fin 4 → Fin 3 → ℝ} (hr : ∀ q ∈ corner
     rw [hκ q hq]
     exact density_of_comp 1 (hL q hq) hb (fun i j => (hb i j).comp q (hL q hq).differentiableAt) (Eventually.of_forall fun q => (one_mul _).symm)
   rw [setIntegral_congr_fun hmc h1]
-  by_cases hD : det4 (upVec ∘ v) = 0
-  · have e : deg Hyperbolic.volForm (upVec ∘ v) = 0 := deg_of_apply_eq_zero hD
+  by_cases hD : det4 (hermVec ∘ v) = 0
+  · have e : deg Hyperbolic.volForm (hermVec ∘ v) = 0 := deg_of_apply_eq_zero hD
     have h2 : ∀ q ∈ corner ℝ 3, ((L q).det : ℂ) * κ (straightPt v q) = 0 := fun q hq => by
       have := hdet q hq
       rw [hD, neg_zero] at this
       rw [(mul_eq_zero.1 this).resolve_right (mul_ne_zero two_ne_zero (hP q hq).ne'), Complex.ofReal_zero, zero_mul]
     rw [setIntegral_congr_fun hmc h2, e]; simp
-  set s : ℝ := ((SignType.sign (det4 (upVec ∘ v)) : SignType) : ℝ) with hs
+  set s : ℝ := ((SignType.sign (det4 (hermVec ∘ v)) : SignType) : ℝ) with hs
   have h2 : ∀ q ∈ corner ℝ 3, ((L q).det : ℂ) * κ (straightPt v q) = -(s : ℂ) * (|(L q).det| • κ (straightPt v q)) := fun q hq => by
     have h3 : (L q).det = -s * |(L q).det| := by
       have a := hdet q hq
@@ -53,11 +53,11 @@ theorem integral_straightPt {v : Fin 4 → Fin 3 → ℝ} (hr : ∀ q ∈ corner
     rw [Complex.real_smul, ← mul_assoc, ← Complex.ofReal_neg, ← Complex.ofReal_mul, ← h3]
   have hm : MeasurableSet (straightPt v '' corner ℝ 3) :=
     ((isCompact_corner 3).image_of_continuousOn fun q hq => (hL q hq).continuousAt.continuousWithinAt).isClosed.measurableSet
-  have h4 : ∀ p ∈ upperHalfSpace, (deg Hyperbolic.volForm (upVec ∘ v) (upVec p) : ℂ) * κ p = (straightPt v '' corner ℝ 3).indicator (fun p => (s : ℂ) * κ p) p := fun p hp => by
+  have h4 : ∀ p ∈ upperHalfSpace, (deg Hyperbolic.volForm (hermVec ∘ v) (hermVec p) : ℂ) * κ p = (straightPt v '' corner ℝ 3).indicator (fun p => (s : ℂ) * κ p) p := fun p hp => by
     by_cases hmem : p ∈ straightPt v '' corner ℝ 3
     · rw [Set.indicator_of_mem hmem, deg_of_mem ((hc p hp).2 hmem), hs]
-      show (((SignType.sign (det4 (upVec ∘ v)) : SignType) : ℤ) : ℂ) * _ = _
-      rcases SignType.sign (det4 (upVec ∘ v)) with _ | _ | _ <;> simp
+      show (((SignType.sign (det4 (hermVec ∘ v)) : SignType) : ℤ) : ℂ) * _ = _
+      rcases SignType.sign (det4 (hermVec ∘ v)) with _ | _ | _ <;> simp
     · rw [Set.indicator_of_notMem hmem, deg_of_notMem fun hh => hmem ((hc p hp).1 hh), Int.cast_zero, zero_mul]
   have hUm : MeasurableSet upperHalfSpace := (isOpen_lt continuous_const (continuous_apply 2)).measurableSet
   rw [setIntegral_congr_fun hmc h2, integral_const_mul, ← integral_image_eq_integral_abs_det_fderiv_smul volume hmc (fun q hq => (hL q hq).hasFDerivWithinAt) (hi hD),

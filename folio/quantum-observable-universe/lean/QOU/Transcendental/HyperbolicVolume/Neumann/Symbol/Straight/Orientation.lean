@@ -17,11 +17,11 @@ namespace QOU.HyperbolicVolume.Neumann
 open QOU.Core.CornerSimplex QOU.Core.StraightPoint QOU.HyperbolicVolume
 
 /-- A point of the closed upper half space as a vector of the hyperboloid model. -/
-def upVec (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2, ⟨p 0, p 1⟩, 1)
+noncomputable def hermVec (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2, ⟨p 0, p 1⟩, 1)
 
 /-- **The Jacobian determinant of a straight simplex.** -/
 theorem det_straightPt {v : Fin 4 → Fin 3 → ℝ} {q : Fin 3 → ℝ} (hq : 0 < rad v q) :
-    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (straightPt v) L q ∧ L.det * (2 * straightPt v q 2) = -det4 (upVec ∘ v) := by
+    ∃ L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ), HasFDerivAt (straightPt v) L q ∧ L.det * (2 * straightPt v q 2) = -det4 (hermVec ∘ v) := by
   obtain ⟨ho, hs, -⟩ := contDiffOn_straightPt v
   have hd := ((hs.contDiffAt (ho.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt
   refine ⟨_, hd, ?_⟩
@@ -66,7 +66,7 @@ theorem det_straightPt {v : Fin 4 → Fin 3 → ℝ} {q : Fin 3 → ℝ} (hq : 0
   change ∀ j, L (Pi.single j 1) 1 = _ at h1
   change ∀ j, L (Pi.single j 1) 2 * _ = _ at h2
   have a0 := h2 0; have a1 := h2 1; have a2 := h2 2
-  simp only [h0, h1, det4, d4, upVec, Function.comp]
+  simp only [h0, h1, det4, d4, hermVec, Function.comp]
   simp only [show (0 : Fin 3).succ = (1 : Fin 4) from rfl, show (1 : Fin 3).succ = (2 : Fin 4) from rfl, show (2 : Fin 3).succ = (3 : Fin 4) from rfl] at a0 a1 a2 ⊢
   linear_combination ((v 2 0 - v 0 0) * (v 3 1 - v 0 1) - (v 2 1 - v 0 1) * (v 3 0 - v 0 0)) * a0 - ((v 1 0 - v 0 0) * (v 3 1 - v 0 1) - (v 1 1 - v 0 1) * (v 3 0 - v 0 0)) * a1 +
     ((v 1 0 - v 0 0) * (v 2 1 - v 0 1) - (v 1 1 - v 0 1) * (v 2 0 - v 0 0)) * a2

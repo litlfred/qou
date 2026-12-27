@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Point
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Orientation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ProjTriangle
 import QOU.Transcendental.HyperbolicVolume.Neumann.SmulCoordPt
 
@@ -17,9 +17,6 @@ open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedea
 open QOU.FluidDynamics QOU.HyperbolicVolume Mat2 SLtwo
 
 attribute [local instance] mobiusAction
-
-/-- The vector of a point `(x, y, t)` with `t ≥ 0` in the space of Hermitian matrices. -/
-noncomputable def hermVec (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2, ⟨p 0, p 1⟩, 1)
 
 /-- **The action on a straight triangle.** If `g` maps the vectors of the vertices `v` to positive multiples `w i` of the vectors of the points
 `v'`, then it maps the straight triangle on `v` to the straight triangle on `v'`, with a projective change of the parameters. -/
