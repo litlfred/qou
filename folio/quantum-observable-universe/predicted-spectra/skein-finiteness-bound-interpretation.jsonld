@@ -12,13 +12,12 @@
   ],
   "label": "rem:skein-finiteness-bound-interpretation",
   "kind": "remark",
-  "title": "The nuclear chart lattice and particle finiteness",
+  "title": "Positivity does not bound the nuclear chart; embeddability bounds the torus knots",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound",
-    "papers/quantum-observable-universe/blocks/prop-beta-stability",
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-sign",
+    "papers/quantum-observable-universe/blocks/prop-beta-stability"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-skein-polynomial-sign",
   "text": "skein-finiteness-bound-interpretation.md",
   "provenance": "authored"
 }
