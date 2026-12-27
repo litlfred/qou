@@ -22,3 +22,6 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 
 ## 2026-12-27 claimed (thread "Close Lean backing gaps and formalise gists")
 References half done: `gross-nesme-vogts-werner2012` and `jones-lim2023` added, each checked against its arXiv record (0910.3675; 2309.10961, which has no journal reference, so the key is 2023, not 2024). The Lean formalisation of the index dichotomy and the readings (chiral flux, pressure, `[M:N] = [2]_{q_0}^2` before `tau`) are content changes and wait on an owner card.
+
+## 2026-12-27 11:03Z — owner chose "Library only" (card in thread "Close Lean backing gaps and formalise gists")
+Scope: formalise the GNVW index on chains of matrix algebras (definition, cut-independence by dimension counting, shift index d, multiplicativity). No physics readings (chiral flux, pressure, [2]_{q0}^2) and no axioms or compute.
