@@ -2,7 +2,7 @@
 # qou-yidh
 $schema: bean/1.0.0
 title: 'Q1: where the photon lives — augmentation jet, photon filtration, Frobenius Gram on W'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T10:30:31Z
@@ -34,3 +34,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - 2026-12-26: PR #17172 merged on 2026-12-24. The probes photon_eigenline_polarization and photon_quadratic_presentation are now on main. Claim released; the remaining open items are as noted above.
 
 - 2026-12-26: PR #20227 (issue #20225) proves in Lean that gr H3 is quadratic over any commutative ring. The owner approved it as a math PR on a card. Theorems: HeckeH3Model.rel_aa…rel_vv and ba_bv_independent_mod_F1, plus PhotonQuadraticPresentation.triple_eq_zero.
+
+- 2026-12-27: PR #20227 merged. gr H3 being quadratic on the photons is now a Lean theorem over any commutative ring. Claim released. Still open: the six-weight factorisation (8 points), the continuous symmetry and its signature, the Gassmann counts, and a categorical reason for γγ.
