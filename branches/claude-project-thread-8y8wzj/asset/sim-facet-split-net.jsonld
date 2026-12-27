@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-facet-split-net.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-8y8wzj",
+    "sha": "c6e1df303d3454bf92248050b6ec29225fe4b1c8",
+    "pr": "claude/project-thread-8y8wzj",
+    "run": "52121039209"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-facet-split-net",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-facet-split-net",
+      "path": "simulators/facet_split_net.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
