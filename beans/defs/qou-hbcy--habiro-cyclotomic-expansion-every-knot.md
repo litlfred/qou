@@ -25,6 +25,32 @@ Consequence: an element of the Habiro ring with the values of J_N at all roots o
 ## Done when
 - [x] Lean: (I), (S), the expansion for every knot.
 - [x] Lean: the Habiro element and the torus knots.
-- [ ] Pages (written); second reading; owner card.
+- [ ] Pages (written); second reading (signed 2026-12-27); owner card.
 
 2026-12-27: `habiro_theorem` and `costin_garoufalidis_all_torus_knots` compiled, axioms propext, Classical.choice, Quot.sound. Pages `thm:knot-cyclotomic-expansion` and `thm:torus-knot-kashaev-resurgence`. Head cef208324c on claude/project-thread-g0novz, issue #20974, stacked on PR #20964. An exact state-sum program agrees with the expansion for the figure-eight knot (a_i = 1) and the trefoil, N <= 4, at u = 3/2.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at cef208324c, as the difference to 3c621e2877: both theorems with their proofs, the changes on the seven older pages, and the two Lean theorems with the definitions they use. **Signed, no condition.**
+
+**`knot-cyclotomic-expansion`**
+
+- The crossing coefficient is right. An independent program with exact integer Laurent polynomials, built only from the formula on the page, gives inverse crossings, the braid relation, and the known values below.
+- Parity: modulo factors in q and q^ν the coefficient is u^((ν-1)² - 2(ν-1)(k+l-m)); the terms without ν have an exponent divisible by 4. The change of θ, the framing factor and the weights of the n closed strands leave u^(-2(ν-1)(w+n)), and w + n is even because the permutation is one cycle of length n + 1.
+- Property (S): leaving out the indices ≥ r is harmless, the open index does not matter, the factors g(k) give exactly the ratio of c_N(k'+N, l'+N, m) to c_(-N)(k', l', m), and none of them vanishes since k' + N < r.
+- The Lean theorem states the three items. "One cycle" is `SameCycle` for all pairs of strands, and q = T⁴.
+
+**Test on knots.** For 3₁, 4₁, 5₂, 6₂, 6₃ and 8₂₀ up to colour 4, and 6₁ up to colour 3, all a_i are in ℤ[q^±1]. For 4₁ all a_i found are 1. For 5₂ and 6₁ a₁ agrees with the twist-knot formula up to the mirror image. The same sum F_K gives J_N for all N ≤ K, and J_N, J_(r-N), F_(r-N)(-N) and the sums with open index 0, N and r - 1 agree at all primitive r-th roots of unity in this range.
+
+**`torus-knot-kashaev-resurgence`**
+
+- The constant c and the singular points π²l²/(st), l divisible by neither s nor t, are right.
+- For T(2,3), T(3,4), T(2,5) and T(3,5), the Taylor coefficients of e^(-c/x) Φ(e^(-1/x)), computed from Morton's polynomials through the a_i, agree up to order 5 in 1/x with the Bernoulli sums. The first three coefficients of the Borel transform agree with G, so the factor -3M/(4π²) and the exponent -5/2 are right.
+- The two lateral sums: with τ = w p_l/p the factor 1 - p/p_l becomes 1 - w/τ, so the rays start at 0 and pass w on the two sides. Between 0 and w the two values of the power are opposite, beyond w they are equal. The paragraph is right.
+- The integer e, the value at rational points and the natural boundary are right. The Lean definitions of the Borel sums, their mean, the radial limit and the continuation along paths are those of the page.
+
+**The older pages** say what the two theorems prove. The factor (-1)^n q^(n(n+1)/2) in `habiro-coloured-jones-root-value` is right.
+
+Lean: the 689 files of the repository that both theorems need were compiled, 670 of them reused unchanged from my earlier runs, without error or `sorry`. Axioms of both: propext, Classical.choice, Quot.sound.
+
+Suggestion: in the paragraph on rational points, say that e is 1 also on the part of the period prime to st. The period there includes the denominator of r.
