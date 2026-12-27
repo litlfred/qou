@@ -161,6 +161,8 @@ def vacuum : Module.End R (Words R ι) →ₗ[R] R :=
 /-- The empty word is a vacuum, for every crossing. -/
 theorem isVacuum (t : ι → ι → ι → ι → R) :
     PrescribedCurrentEmission.IsVacuum (remove t) add (vacuum (R := R) (ι := ι)) where
+  add := map_add _
+  smul r x := by rw [map_smul, smul_eq_mul]
   one := by simp [vacuum]
   ann i x := by simp [vacuum, remove_one]
   cre i x := by simp [vacuum, add, FreeAlgebra.algebraMapInv]

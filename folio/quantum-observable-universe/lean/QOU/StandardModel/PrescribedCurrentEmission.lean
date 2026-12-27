@@ -76,9 +76,11 @@ section Count
 
 variable {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A] [Fintype ι]
 
-/-- A vacuum for the modes `a i`, `b i`: a normalised linear functional that kills `a i` on the
-right and `b i` on the left. -/
-structure IsVacuum (a b : ι → A) (φ : A →ₗ[R] R) : Prop where
+/-- A vacuum for the modes `a i`, `b i`: a normalised function, additive and homogeneous over `R`,
+that kills `a i` on the right and `b i` on the left. -/
+structure IsVacuum (a b : ι → A) (φ : A → R) : Prop where
+  add : ∀ x y, φ (x + y) = φ x + φ y
+  smul : ∀ (r : R) x, φ (r • x) = r * φ x
   one : φ 1 = 1
   ann : ∀ i x, φ (x * a i) = 0
   cre : ∀ i x, φ (b i * x) = 0
@@ -96,7 +98,7 @@ def normalMoment (a b : ι → A) : ℕ → A
 
 /-- **Coherent state.** In the old vacuum the shifted modes take the values `α` and `β`, so the
 normally ordered `k`-th moment is the `k`-th power of the mean `∑ β i α i`. -/
-theorem vacuum_normalMoment {a b : ι → A} {φ : A →ₗ[R] R} (h : IsVacuum a b φ) (α β : ι → R)
+theorem vacuum_normalMoment {a b : ι → A} {φ : A → R} (h : IsVacuum a b φ) (α β : ι → R)
     (k : ℕ) : φ (normalMoment (shift a α) (shift b β) k) = (∑ i, β i * α i) ^ k := by
   induction k with
   | zero => simpa [normalMoment] using h.one
@@ -108,9 +110,10 @@ theorem vacuum_normalMoment {a b : ι → A} {φ : A →ₗ[R] R} (h : IsVacuum 
         simp only [shift, add_mul, mul_add, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
           mul_smul_comm, one_mul, mul_one, mul_assoc]
         module
-      rw [e, map_add, map_add, h.cre, map_smul, h.ann, map_smul]
-      simp
-    simp only [normalMoment, map_sum, step, ih, ← Finset.sum_mul]
+      rw [e, h.add, h.add, h.cre, h.smul, h.ann, h.smul]
+      ring
+    have sum (f : ι → A) : φ (∑ i, f i) = ∑ i, φ (f i) := map_sum (AddMonoidHom.mk' φ h.add) f _
+    simp only [normalMoment, sum, step, ih, ← Finset.sum_mul]
     rw [pow_succ']
 
 variable [DecidableEq ι]
@@ -172,7 +175,7 @@ theorem normalMoment_eq_descPochhammer {a b : ι → A} (h : IsModes a b) (k : �
 /-- **Factorial moments of the photon count.** Drive finitely many quantised modes from the vacuum
 by a prescribed current that shifts them by `α` and `β`. Then for every `k` the expectation of
 `N (N - 1) ⋯ (N - k + 1)` is the `k`-th power of the mean number `∑ β i α i`. -/
-theorem vacuum_descPochhammer_count {a b : ι → A} {φ : A →ₗ[R] R} (hm : IsModes a b)
+theorem vacuum_descPochhammer_count {a b : ι → A} {φ : A → R} (hm : IsModes a b)
     (h : IsVacuum a b φ) (α β : ι → R) (k : ℕ) :
     φ (Polynomial.aeval (count (shift a α) (shift b β)) (descPochhammer ℤ k))
       = (∑ i, β i * α i) ^ k := by
