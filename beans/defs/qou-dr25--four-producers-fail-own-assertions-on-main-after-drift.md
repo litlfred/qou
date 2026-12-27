@@ -2,14 +2,14 @@
 # qou-dr25
 $schema: bean/1.0.0
 title: 'Four producers fail their own assertions on main after input drift (2 SM f29, heavy-isotope p-shell, phi_k reproduction)'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - witness
     - compute-accuracy
 created_at: 2026-12-25T15:49:52Z
-updated_at: 2026-12-26T13:05:00Z
+updated_at: 2026-12-27T15:00:00Z
 parent: qou-5vkl
 related:
     - qou-tz14
@@ -48,3 +48,7 @@ The F-table swarm is stopped, so the F29 pair is free. Taking kl_mumu and radiat
 
 ## 2026-12-26 F29 pair fixed: PR #19846 (ready)
 Four stale readers were moved to the renamed section. Regenerated in order: substrate rare-kaon, then kl_mumu; substrate chiral-anomaly, then radiative_pion; plus abj, kaon bag and vector-meson. Every assertion passes, and the values move ≤ 6.3e-15 relative. Close this bean when #19846 merges. qou-tz14's remainder (dropping the templated zero_fitted assertion in the two SM files) is still open.
+
+
+## 2026-12-27T15:00:00Z (thread "Drain stability beans, slice 5 of 5", status-lag pass for qou-y48h)
+Closed: its own condition is met. PR #19846 (the F29 pair, kl_mumu and radiative_pion) merged 2026-12-26 18:02Z. The other two producers were settled earlier: phi_k by PR #19353 (merged 2026-12-25) and heavy_isotope retired to fsh-guts on the owner's tap (PR #19429, merged 2026-12-25 17:50Z). qou-tz14, which held the templated zero_fitted remainder, is already completed.
