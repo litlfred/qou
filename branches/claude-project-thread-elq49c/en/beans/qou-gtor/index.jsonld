@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gtor",
+  "dcterms:title": "LP duality with strict complementarity (Goldman-Tucker) over every linearly ordered commutative ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T13:44:00Z",
+  "dcterms:modified": "2026-12-27T13:44:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gtor--lp-duality-goldman-tucker-ordered-ring.md"
+  },
+  "dcterms:description": "Strong duality is proved only over the reals, and seven other pages cite it. Prove it over every linearly ordered commutative ring, with free variables and equations, and replace the citations by links. Issue 20747. Lean: ToricConicOpt/OrderedRingDuality.lean.\n\n## Done when\n\n- Lean without `sorry`, a page with its proof, links in place of the citations.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}
