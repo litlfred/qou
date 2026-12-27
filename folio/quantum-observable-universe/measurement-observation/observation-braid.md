@@ -2,4 +2,4 @@ An observation injects new information. Its outcome is not necessarily determine
 
 In the braid picture, an observation inserts a new crossing into the braid word. The crossing type is not forced by the existing braid. Each observation is one crossing injected at a discrete Planck step, supplying one bit of information.
 
-The Toffoli gate requires three crossings. An observer performing one Toffoli computation injects three crossings into the braid, corresponding to three Planck steps of intentional interaction with the state bundle.
+The [$q$-Toffoli braid](#prop:toffoli-transfer-matrix) has three crossings. An observer applying it once injects three crossings into the braid, corresponding to three Planck steps of intentional interaction with the state bundle.
