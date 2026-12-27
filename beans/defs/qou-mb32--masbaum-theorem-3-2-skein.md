@@ -1,7 +1,7 @@
 ---
 # qou-mb32
 title: 'Masbaum 2003, Theorem 3.2: prove the skein-theoretic input, so that the coefficients of omega^p are proved in the source form'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -20,3 +20,5 @@ Held by the thread "Prove cited quantum-group results in Lean" (issue #17388).
 2026-12-27: Proved: masbaum_theorem_3_2_skein, twist_closure, hopf_closure, and a model (annularClosure); standard axioms only. Branch claude/cited-results-masbaum-3-2 (local) and patch in project files; checks running, then a decision card.
 
 2026-12-27: owner card tap 17:51Z (DR-3397). Opened as PR 20911 (head 3091373d2f), handed to the merge thread.
+
+2026-12-27: PR 20911 merged into main (train 488, 18:23Z).

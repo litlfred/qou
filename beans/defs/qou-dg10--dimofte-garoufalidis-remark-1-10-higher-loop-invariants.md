@@ -15,3 +15,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1202.6268
 **Done when.** The theorem is on main with a claim record, and the audit reports it as proved.
 
 2026-12-27: proved, `OneLoop.dimofte_garoufalidis_remark_1_10` (axioms propext, Classical.choice, Quot.sound), over any commutative ring that contains Q, with det B not 0 and tau invertible. The definitions give the source's values for the figure-eight knot in exact arithmetic: S_2 = 11 i/(72 sqrt 3), S_3 = -1/54. The audit reports the claim as proved. Patch in the project files under cited-results/dimofte-1-10; repository checks running.
+
+2026-12-27: the same branch links the proof of Garoufalidis and Yoon, Theorem 1.1 (`Word.exists_hasInvTorsion_solution`, standard triangulation) to its source as partial. Missing there: the theorem of Kalelkar, Schleimer and Segerman (arXiv 2405.03539).
