@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-figure-eight-one-loop",
+  "branch": "claude/figure-eight-one-loop",
+  "pr": 20635,
+  "prClosedAt": "2026-12-27T12:48:20Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T13:08:16Z",
+    "commit": "efb005aee6f30bad943fba4e4e26aeb08238d040",
+    "base": "52879153e994914262c4fb09d5675fcca701ef9a",
+    "builder": "agent"
+  }
+}
