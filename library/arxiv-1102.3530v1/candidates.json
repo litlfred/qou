@@ -21,9 +21,36 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.4",
+   "name": "Asymptotic equivalence of the colored Jones polynomial of the figure-eight knot",
+   "claim_id": "arxiv-1102.3530v1#theorem:1.4",
+   "statement": "For real u with 0 < u < log((3 + sqrt 5)/2) and xi = u + 2 pi i, the colored Jones polynomial J_N(E; exp(xi/N)) of the figure-eight knot is asymptotically equivalent to sqrt(-pi)/(2 sinh(u/2)) T(u)^(1/2) (N/xi)^(1/2) exp(N S(u)/xi) as N tends to infinity, with S given by dilogarithms and T by the Reidemeister torsion.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-000-1-introduction.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FigureEightGrowth/MurakamiTheorem.lean:murakami_theorem_1_4"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Same statement as the source. The colored Jones polynomial is the Habiro-Le sum. The branch of phi(u) and the sign of the square root in T(u) are written out in the Lean definitions phiOf and murakamiT. The proof does not use the Faddeev integral of the source.",
+   "lean_updated": "2026-12-27 qou-mu14 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  }
+ ]
 }
