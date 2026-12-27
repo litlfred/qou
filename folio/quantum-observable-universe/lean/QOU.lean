@@ -1373,6 +1373,7 @@ import MathlibExt.CasimirRoots.RootVectors
 import MathlibExt.CasimirRoots.SemisimpleConnection
 import MathlibExt.CasimirRoots.SemisimpleRootVectors
 import MathlibExt.LocalizationDerivation
+import MathlibExt.LieRankOneRoots
 import MathlibExt.LieRegularCartanAbelian
 import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
