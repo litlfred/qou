@@ -26,4 +26,4 @@ $$
 $$
 3. *(Riley's group) Let $\Gamma \subset \mathrm{SL}(2, \mathbb{C})$ be the image of [Riley's representation](#prop:ideal-gluing-presentation) of the $5_2$ knot group. There is a quotient map $\mathbb{H}^3 \to S^3 \setminus K$ whose fibres are the orbits of $\Gamma$. The volume of $\mathbb{H}^3/\Gamma$ is $\mathrm{V}_{5_2}$.*
 
-The representation is due to Riley \cite{riley1972}, and the method of gluing ideal tetrahedra to Thurston \cite{thurston1978}. The gluing is that of the manifold `m015` in the census of SnapPy \cite{culler2024}. Here $\mathrm{Vol}(5_2)$ is the volume in items 2 and 3.
+The representation is due to Riley \cite{riley1972}, and the method of gluing ideal tetrahedra to Thurston \cite{thurston1978}. The gluing is that of the manifold `m015` in the census of SnapPy \cite{culler2024}.
