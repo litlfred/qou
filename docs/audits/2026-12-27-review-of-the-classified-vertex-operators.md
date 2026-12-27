@@ -11,8 +11,8 @@ Status words: **Lean** = proved there; **exact** = exact computer algebra at the
 
 1. **No.** Not every operator acts on every strand. The gluon pair, W, Z, H and the weak vertex act on two strands only.
 2. **No classified operator re-minimises the action.** Each is a word multiplied in, or only a list of words.
-3. **"Insert, then minimise" is not yet defined, and the obvious definition fails.** Over all insertions the action has no
-   minimum, for every q > 1 (section 3).
+3. **The rule for the minimum exists: the q-ILP.** Fewest crossings among the confined braids. It has not been applied to any
+   vertex operator. Without the confinement condition the action has no minimum, for every q > 1 (section 3).
 4. **No operator changes strangeness.** Generation is a label outside the braid.
 5. No row is derived as physics. The algebra is proved; the match of a word to a boson is chosen.
 6. Four passages in the paper need a correction (section 5).
@@ -51,8 +51,12 @@ from the word each time. Every operator computed commutes with the isospin quant
 
 - `prop:positive-word-degree` (proved): on positive three-strand words the dequantised action is the crossing count.
 - `conj:least-action-principle` (conjecture): least action on a positive feasible set.
-- `atomic-braid`: electrons are inserted one at a time where the action is least. This is the only insert-then-minimise
-  rule found, and only the position varies.
+- **The q-ILP** (`collision-lagrangian-height`, `def:confinement-ilp`, `prop:q-ilp-crystal-limit`): least crossings subject to
+  every character on a live block being nonnegative. It is applied to photon-pair words, bonds and shell filling. The solver
+  `computations/universal-ilp.py` breaks ties by least |trace|.
+- **Folding words** (`docs/coordination/folding-words.md`): each fold adds one q-tetrahedron, which is one crossing, and the
+  crossing directions alternate. Moving the fold to another slot rests on the unproved class `FoldSlotShift`.
+- `atomic-braid`: electrons are inserted one at a time where the action is least; only the position varies.
 - `prop:high-energy-impact-folding-rebound`: a folding cost on tetrahedra. It lives on electrical networks and is not
   linked to braid insertion.
 
@@ -65,7 +69,7 @@ Tetrahedral recoupling moves are changes of basis and also keep the value. A rea
 **Counting crossings alone does not choose a place.** Inserting a positive word into a positive word costs its length at
 every cut, by `prop:positive-word-degree`.
 
-**With the action itself, one place is best for every boson** (Lean, `insertion_order`). Put σ^(n+1) at two cuts of one
+**With the action itself and only the place free, one place is best for every boson** (Lean, `insertion_order`). Put σ^(n+1) at two cuts of one
 word. The two actions differ by a positive factor times the difference for a single crossing. So W, Z, H and the gluon
 pair all prefer the same cut.
 
@@ -77,11 +81,36 @@ Slide an insertion b through k crossings, a σ₁ᵏ b σ₁⁻ᵏ. The action i
 For a = b = σ₀⁻², C = D = (q² − 1)²(q⁴ + q² + 1)/(q² + 1)⁴, which is positive for every q > 1. For odd k the action tends
 to −∞. The thread on shell closures found this numerically at q = 1.11; the formula reproduces its numbers.
 
-So a definition has to state which paths are allowed and what is minimised. One rule needs no new number: **among all
-allowed insertions keep those with the fewest crossings, and among these take the least action.** Crossing counts are
-whole numbers and finitely many words have a given length, so the minimum exists. The order of the two steps is a choice,
-not derived. S or |S| is a second choice: for the chiral vertex in the nucleon core at q = 3/2 the least S is −0.713, so
-the two disagree.
+**Confinement removes the runaway** (by hand). On three strands the trace is a positive combination of the characters on the two
+live blocks, (3) and (2,1). A confined braid has both characters nonnegative, so its action is nonnegative. The number of
+crossings is a natural number, so the q-ILP always has a solution when a confined braid exists.
+
+**The q-ILP on each inserted operator** (finite search, exact rationals, q = 111/100 and 3/2). The operator is placed on
+either pair, at every cut, conjugated by every braid of at most 4 crossings. Crossings are counted after cancelling inverse
+pairs, so other braid relations could lower a count.
+
+| Inserted | Nucleon core (6 crossings): spliced, then q-ILP | Electron (3 crossings): spliced, then q-ILP |
+|---|---|---|
+| Gluon pair | 8, then 6 | 5, then 5 |
+| W | 10, then 8 | 7, then 7 |
+| Z | 12, then 10 | 9, then 9 |
+| Higgs | 14, then 12 | 11, then 11 |
+| Chiral vertex | 8; none confined at q = 1.11; 4 at q = 3/2 | 5, then 3 |
+
+- In the nucleon core the boson moves to the other pair of strands and cancels two crossings of the core.
+- One chiral vertex in the core is never confined near q = 1 for a fixed braid (by hand): at q = 1 the character is that of
+  the permutation, a 3-cycle, which is −1. This agrees with the known rule that V^k is confined near q = 1 only for 3 | k.
+- Three braids tie for W, Z, H and the gluon pair in the core, with the same action.
+
+**Crossings and action are not the same objective.** They agree in leading degree on positive braids
+(`prop:positive-word-degree`). For W in the core at q = 1.11 the q-ILP braid has action 1.3070 and another confined braid in
+the search has 1.287.
+
+**Folding.** The core (σ₀σ₁⁻¹)³ is a folding word. σ₀², σ₀⁴, σ₀⁶, σ₀⁸ and the electron word are not, because two crossings in a
+row have the same direction. So inserting these bosons is not yet a chain of tetrahedral folds.
+
+**Open.** (a) Put each vertex operator's definition through the q-ILP. (b) Say how the bosons are folded, or that they are not.
+(c) Prove or refute that the q-ILP braid has least action in a stated class.
 
 ## 4. Strangeness and quark–antiquark pairs
 
@@ -97,7 +126,7 @@ and octet colour channels, two photons to a pair, and W on a pair u, anti-d (the
 (Lean, `pair_operator_on_kernel`). Both mesons lie there. None of these operators separates them; a splitting must come
 from something that reads the generation label.
 
-## 5. Passages that need a correction
+## 5. Passages corrected with this note
 
 1. **`forces-as-double-braid-channels-table-data`, weak row.** It pairs the word σ₀⁴ with the coupling h = q − q⁻¹. That is
    the exchange amplitude of one crossing. For σ₀⁴ it is h(q² + q⁻²), about 2h near q = 1.
@@ -121,6 +150,8 @@ weak vertex does not satisfy the crossing relation.
   Higgs self-coupling words, gauge brackets and values, vertex-graph completeness, meson files.
 - Not compiled: `VertexGraphHigherActions`. A file it depends on, `Nuclear/WeightSpaceMarkov`, failed in this container on an
   unknown name (`nonZeroDivisors`). I did not find out whether that is the file or the restored cache.
+- The q-ILP search was exploratory and not preregistered, and its script is not in the repository. It proves nothing beyond the
+  words searched.
 - The strand table is exact at two values of q, on the two-state space. The brackets were read, not recomputed.
 - C and D in section 3 are symbolic computer algebra, not Lean.
 
