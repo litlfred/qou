@@ -31,7 +31,7 @@
     "star-mesh",
     "two-port"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.electrical_braid",
+  "leanRef": "qou:MathlibExt.Electrical.electrical_braid_relation",
   "text": "electrical-braid-relation.md",
   "provenance": "authored"
 }
