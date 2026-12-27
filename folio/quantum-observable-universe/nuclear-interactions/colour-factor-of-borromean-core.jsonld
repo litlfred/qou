@@ -12,9 +12,10 @@
   ],
   "label": "prop:colour-factor-of-borromean-core",
   "kind": "proposition",
-  "title": "The colour trace of the Borromean core is smaller than one",
+  "title": "The normalised colour trace of the Borromean core",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace"
+    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace",
+    "papers/quantum-observable-universe/blocks/prop-colour-factor-nucleon-blind"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-colour-factor-of-borromean-core"
