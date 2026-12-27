@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,7 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
 Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drain, last fifth).
+
+
+## 2026-12-27T14:45:00Z (thread "Drain stability beans, slice 5 of 5")
+Correction to the 2026-12-05 and 2026-12-15 notes: the Watson FCC Green function for general sites is **done**, not open. `computations/fcc_lattice_green_exact.py` (pushed 990773c76, 2026-12-04) gives every site with max|r_i| <= L exactly over Q from G(0,0,0) and G(2,0,0) (Poisson exact, Asad's axis recurrence exact, quadrature to 1e-100 at 489 sites), and `computations/probes/watson_cserti_fcc_greens_coulomb_probe.py` now uses it (`WatsonFccExactEvaluator`), with the old quadrature kept as `--reference-quadrature`. Left: plan item 1, profiling the ACCURACY.md producers. Running that now.
