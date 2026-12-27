@@ -68,3 +68,6 @@ BraidKnotOctonion/PLCrossTimes.lean: crossTimes, lt_iff_of_avoid, ne_of_avoid (l
 
 ## 2026-12-27 18:50Z step 2b (thread "Drain stability beans, slice 2 of 5")
 BraidKnotOctonion/PLBendLines.lean: IsPL.exists_bendLines (finitely many bend lines; f affine on each open slice segment no bend point crosses), sorry-free, PR #20817 (211b6257de). Step 2 done modulo vertical lines adding critical times (trivial). Next: step 3, open strips via deltaEquiv_of_preconnected; needs the slice polygon to realise H_t(L) (continuity of track at the bend points).
+
+## 2026-12-27 19:20Z step 3a
+QOU/Transcendental/BraidKnotOctonion/PLSliceSegment.lean: IsPL.exists_bendLines_segment, sorry-free (PR #20817, 1682f8a4ca). Next 3b: refined vertex lists realise H_t L on each strip; see plan doc progress section.
