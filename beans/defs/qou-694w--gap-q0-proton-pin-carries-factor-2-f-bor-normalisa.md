@@ -8,7 +8,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-27T17:13:21Z
+updated_at: 2026-12-27T19:33:07Z
 parent: qou-myts
 targets:
     - 'prop:proton-identity-second-mass-functional'
@@ -52,3 +52,5 @@ Remaining open: a derivation of the integer 12 (and of the residual w = +4.4776e
 PR #14842 (six negative probes) and PR #16084 (rem:proton-twelve-weight-zero-search) merged. The 2 and q⁻³ parts are named readings with Lean on main; this work item stays open for a derivation of the integer 12 only. Claim released.
 
 - 2026-12-27T17:13Z: the power q^-3 is narrowed, not derived (PR #20864, merged 17:13Z; issue #20852; owner tap "Add proof and wording"). The powers q^-3, q^0, q^3 are one colour singlet in three scalings (prop:three-scalings-of-the-singlet, Lean T2SingletScale.singlet_scales). N34 fixes the singlet only up to a unit (read from the row, not in Lean), so colour alone cannot select the power. What stays chosen: coefficient 1 on the identity braid. The labelled mass trace uses the projector (factor 1) for the same singlet; the two are not reconciled. The factor 2 and the 12 are untouched.
+
+- 2026-12-27T19:33Z: the two uses of the colour singlet are compared (PR #20929, merged 19:32Z; issue #20914; owner tap "Add proof and wording"). The labelled mass trace uses the projector and the proton relation uses the singlet with coefficient 1 on the identity braid; they differ by one factor [3]_q!/q^3 per baryon, independent of the word (prop:colour-factor-per-baryon, Lean T2BaryonFactor.baryon_factor). The factor cancels in baryon-to-baryon ratios and stays in baryon-to-lepton ratios. Which scaling is right is still chosen. The factor 2 and the 12 are untouched.
