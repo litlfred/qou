@@ -1,16 +1,15 @@
 ---
 # qou-nvth
-$schema: bean/1.0.0
-title: 'Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivation)'
-status: todo
+title: Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivation)
+status: in-progress
 type: task
-parent: qou-mfx1
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-27T07:34:17Z
+parent: qou-mfx1
 ---
 
 Restated from prop:wigner-coefficient-derivation under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only unfolds the definition wignerCoefficient 5 = [1][2][3][4][5] m_e; the narrative proof itself says the step from tr_M(T²) to [5]_q! m_e is missing, and the statement is conditional on conj:q-integer-mass-formula. Argument: rem:wigner-coefficient-derivation-argument.
@@ -34,3 +33,8 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivation). Status todo; last recorded section before today: "Filed 2026-12-15". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+
+
+## 2026-12-27 07:35Z claimed
+Claimed by 'Derive shell closures and magic numbers'.
