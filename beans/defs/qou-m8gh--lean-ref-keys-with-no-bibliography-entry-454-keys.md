@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T21:55:05Z
+updated_at: 2026-12-27T22:05:52Z
 parent: qou-1qhv
 ---
 
@@ -103,3 +103,7 @@ Batches 24-25 on PR #20804 (a3ba80521c): 10 more entries, dgg1975 retargeted. Da
 Added 49 keys, checked against Crossref by DOI (41) and zbMATH (8). Dangling 457 -> 408 at main 03b3159.
 Flagged on the PR for the author: sachs1947 (title belongs to PRev 69 611), morton1988 (Lean DOI is the wrong paper; entry is Morton 1986), mohapatra-senjanovic1975 (author order), kruppa1998 (pages).
 Still unverified (9): reyes-carocca-2022, magnus1935, sakharov1966, milnor1994, schubert1949, hellstrom2002, lima2006, knotinfo, livingston-moore-knotinfo. Claim on these 59 released.
+
+## 2026-12-27 22:20Z claim: keys a and 0-9 (slice 3 thread)
+PR #21032 also adds schubert1949 and hellstrom2002 (OpenAlex). Dangling at main+#21032 is 406. Minus what #20804 adds, 194 are left: about 68 in g-c (backlog thread), 47 in b (exposition thread), 28 in a and 0-9, and about 51 unverified leftovers in h-z.
+CLAIM: thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQZ67MeFA4zAtxcXqzU5Abn) takes the 28 keys in a and 0-9. They go to PR #21032.
