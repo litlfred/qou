@@ -20,6 +20,7 @@ export default theorem({
     "thm:coloured-jones-twist-knots",
     "thm:coloured-jones-borromean-rings",
     "thm:figure-eight-complement",
+    "thm:borromean-complement",
   ],
   cites: [
     "kashaev1997",
