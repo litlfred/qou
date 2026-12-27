@@ -2417,6 +2417,7 @@ import QOU.Core.AlphaEmFormCConditionalContent
 import QOU.Core.AlphaEmT35Linchpin
 import QOU.Core.AlternatingSeriesStep
 import QOU.Core.AmplitudeVariance
+import QOU.Core.AngleSimplex
 import QOU.Core.AngledGluing
 import QOU.Core.AngledGluingCorner
 import QOU.Core.AngledGluingPenner

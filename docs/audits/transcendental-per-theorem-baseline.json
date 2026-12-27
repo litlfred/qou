@@ -29,7 +29,7 @@
   "QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/GeneralPositionReal.lean": 9,
   "QOU/Transcendental/BraidKnotOctonion/HeckeCarrierSemisimpleReal.lean": 1,
-  "QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcavity.lean": 11,
+  "QOU/Transcendental/BraidKnotOctonion/IdealTetrahedronVolumeConcavity.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/KashaevAsymptotic.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/KashaevBeyondWindow.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/KashaevFullSum.lean": 1,
