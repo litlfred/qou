@@ -2,7 +2,7 @@
 # qou-khmu
 $schema: bean/1.0.0
 title: 'GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - research
     - open-derivation
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-14T10:15:28Z
+updated_at: 2026-12-27T11:15:00Z
 parent: qou-6qbv
 ---
 Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.
@@ -55,3 +55,7 @@ S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signatur
 
 
 2026-12-14 (branch claude/project-thread-7a4kfc, commit bb9185f59): QOU/BringsSurface/S5GenusFourSignature.lean proves every connected free S5-hypermap of genus 4 has signature (0;2,4,5) (transposition, 4-cycle, 5-cycle) and cellular Lefschetz count 2-Σfix = 2ψ(g), Σψ²=120. Sorry-free. Audit docs/audits/2026-12-14-s5-genus-four-signature.md. No change to G2: why the base carries S5 stays a named choice.
+
+## 2026-12-27 claimed (thread "Prove Radó triangulation in Lean", session_0151ZZJvwbNxnTbLyxe8vS9D)
+
+Claimed after the Radó work (qou-0nr6, PRs #19785, #20048, #20552) finished. Starting with the literature-first and corpus-grep pass; no lift will be chosen because it yields genus 4.
