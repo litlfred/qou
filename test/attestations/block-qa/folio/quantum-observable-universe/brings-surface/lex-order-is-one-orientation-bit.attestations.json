@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/lex-order-is-one-orientation-bit",
+    "path": "folio/quantum-observable-universe/brings-surface/lex-order-is-one-orientation-bit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3d3a374743c9",
+          "ts": "011874678a7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c306a8dee26f860e03e0332edf841f18e203f9d7",
+        "evidence": "Independent review agent read prop:lex-order-is-one-orientation-bit and prf:lex-order-is-one-orientation-bit against the cited Lean on 2026-12-27; 9 minor findings across the batch (commentary readings marked as not formalised, one reversed pair of values in a proof sketch, a doubled period in a note) were all fixed before this verdict; no errors; Lean refs checked with #check."
+      }
+    ]
+  }
+}

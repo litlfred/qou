@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/hypercubic-symmetry-forces-isotropic-quadratic-symbol",
+    "path": "folio/quantum-observable-universe/brings-surface/hypercubic-symmetry-forces-isotropic-quadratic-symbol"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2b43346ffdd",
+          "ts": "1c7f0b08d41d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c306a8dee26f860e03e0332edf841f18e203f9d7",
+        "evidence": "Independent review agent read prop:hypercubic-symmetry-forces-isotropic-quadratic-symbol and prf:hypercubic-symmetry-forces-isotropic-quadratic-symbol against the cited Lean on 2026-12-27; 9 minor findings across the batch (commentary readings marked as not formalised, one reversed pair of values in a proof sketch, a doubled period in a note) were all fixed before this verdict; no errors; Lean refs checked with #check."
+      }
+    ]
+  }
+}

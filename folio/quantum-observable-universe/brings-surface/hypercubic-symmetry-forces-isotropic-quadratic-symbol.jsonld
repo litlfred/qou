@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercubic-symmetry-forces-isotropic-quadratic-symbol",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercubic-symmetry-forces-isotropic-quadratic-symbol",
+  "kind": "proposition",
+  "title": "A quadratic momentum symbol invariant under the four-dimensional hypercubic group is isotropic, while permutations alone allow an anisotropic term and anisotropy first appears at quartic order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hypercubic-symmetry-forces-isotropic-quadratic-symbol"
+  ],
+  "tags": [
+    "isotropy",
+    "hypercubic-group",
+    "lattice-symbol",
+    "long-wavelength"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality.b4_forces_isotropic_euclidean_symbol",
+  "text": "hypercubic-symmetry-forces-isotropic-quadratic-symbol.md",
+  "provenance": "authored"
+}
