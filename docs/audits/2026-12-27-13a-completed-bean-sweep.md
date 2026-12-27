@@ -18,9 +18,9 @@ For each bean: is the subject named in its own title still open, and if some nea
 
 | verdict | count |
 |---|---|
-| annotated, stays completed | 71 |
-| reopened to todo | 2 (`qou-g3e1`, `qou-zm8z`) |
-| stays completed, new tracker opened | 4 (`qou-l3y3`, `qou-uf8n`, `qou-fq5p`, `qou-cznf`) |
+| annotated, stays completed | 74 (including `qou-zm8z`, `qou-w5fw`, `qou-yaig` after the correction below) |
+| scrapped as superseded by a live bean | 1 (`qou-g3e1`, carried by `qou-0qmr`) |
+| stays completed, new tracker opened | 2 (`qou-l3y3` from `qou-6006`; `qou-uf8n` from `qou-lwyo`) |
 
 Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its verdict. The beans live on the beans branch mount, not in this PR.
 
@@ -65,7 +65,7 @@ Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its v
 | `qou-cp1w` | annotated | subject settled |
 | `qou-dr8m` | annotated | 6_1 = 4 settled; MFW is a classical theorem; qou-9ttb completed |
 | `qou-dz0p` | annotated | subject settled |
-| `qou-g3e1` | **reopened** | its own title says the per-lambda magnitude against mu_4 is STILL OPEN, with no tracker |
+| `qou-g3e1` | scrapped (superseded by `qou-0qmr`) | its own title says the per-lambda magnitude against mu_4 is STILL OPEN, with no tracker |
 | `qou-g8i1` | annotated | theorem done in tower vocabulary (2026-09-13); the bridges belong to other beans |
 | `qou-gjg6` | annotated | subject settled |
 | `qou-h3qk` | annotated | cache defect fixed 2026-09-04; the v1cp cause is adjacent |
@@ -90,7 +90,7 @@ Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its v
 | `qou-twwf` | annotated | closed over a field; the general-ring T_w basis belongs to qou-ltwg (todo) |
 | `qou-uer7` | annotated | arbitrary z closed (PR #8689); faithfulness settled (PR #8709) |
 | `qou-w1g8` | annotated | done on main |
-| `qou-w5fw` | tracker `qou-fq5p` | question answered (N=2 is locked in, not derived); why the mass channel is N=2 had no tracker |
+| `qou-w5fw` | annotated (tracker `qou-fq5p` scrapped) | question answered (N=2 is locked in, not derived); why the mass channel is N=2 had no tracker |
 | `qou-w7sc` | annotated | migration done; residual loophole is in-principle only |
 | `qou-we9a` | annotated | answered: transport is equivalent to sphericality, so it cannot be proved unconditionally |
 | `qou-wqst` | annotated | landed in PR #5848 |
@@ -98,13 +98,26 @@ Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its v
 | `qou-xu5t` | annotated | presentation defect fixed; the conjecture is named in eightfold-open-problems |
 | `qou-y2o7` | annotated | selector exists (PR #6960); open items listed in its own follow-ups |
 | `qou-y313` | annotated | closed 2026-08-30, verified by measurement |
-| `qou-yaig` | tracker `qou-cznf` | c3 at A=4 and the trace-multiplicativity Lean statement had no tracker |
+| `qou-yaig` | annotated (tracker `qou-cznf` scrapped) | c3 at A=4 and the trace-multiplicativity Lean statement had no tracker |
 | `qou-yvly` | annotated | superseded by qou-t8qh (completed) |
-| `qou-zm8z` | **reopened** | its own 'Still NOT closed' section: spanning has one concrete instance (H2 in H3) only |
+| `qou-zm8z` | annotated (re-closed after correction) | its own 'Still NOT closed' section: spanning has one concrete instance (H2 in H3) only |
 | `rvnc` | annotated | concavity proved; geometric identification is priced in thmb (todo) |
 | `s5bb` | annotated | q-closure tracked by qou-2v7k, uer8 and rt2f (all open) |
 | `sv8b` | annotated | closed; last labelling sorry discharged |
 | `yq59` | annotated | nu_SDP derivation obstructed; magnitude tracked by qou-brng |
+
+## Correction, same day
+
+The first pass read only the passages that say "remains open" and missed later sections in five beans. Re-read to each bean's last word:
+
+- `qou-zm8z` was reopened in error: the spanning decomposition is proved for every braided tower (`towerSpan_of_braided`, #7153; `towerSpan_heckeColimit`). Re-closed.
+- `qou-g3e1` was reopened; its open magnitude leg is carried by `qou-0qmr` (todo). Scrapped as superseded instead.
+- `qou-yaig`: tracker `qou-cznf` scrapped. `c3(4He) = 1329/256` is in the bean itself, and the disjoint-block trace law is proved (`DisjointBlockMultiplicative`, `disjointBlock_heckeColimit`, `tr_towerRep_csum`).
+- `qou-w5fw`: tracker `qou-fq5p` scrapped. Its last section shows N is the fibre's quantum dimension, fixed at 2 by Descartes' dim V = 2.
+- `qou-lwyo`: tracker `qou-uf8n` kept but rescoped. `habiro_frobenius_all_primes_probe.py` (2026-10-05) already decides Frob_p != 0 at every prime exactly; only the Lean statement is missing.
+- `qou-6006`: the L half of B-L is an open derivation, not an owner decision; the owner question in that bean was resolved on 2026-08-09.
+
+Lesson for the next sweep: judge each bean by its last section, and grep the live trackers and the Lean tree before opening a new one.
 
 ## What this does not settle
 
