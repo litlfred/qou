@@ -95,6 +95,7 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geop` (low) Bring and G₂: loose ends of the odd twist (7-manifold reading) and of the 2 and 2′ on the theta kernels
 - `qou-geoq` (high) Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them
 - `qou-geor` (low) Bring geometry: unmerged pieces found by the audit, to salvage or close
+- `qou-geot` (high, in progress) Tie ħ to q through the loops on Bring's surface
 - `qou-geos` (normal) Pictures of the covers, their tilings and how they connect
 
 ## Tracked elsewhere
