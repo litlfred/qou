@@ -6760,6 +6760,10 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal.SegmentSubsetUnionOfMem
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal.SingleDeltaEquivOfPath
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal.UnknotEqSingle
 import QOU.Transcendental.BraidKnotOctonion.VolumeConjectureFigureEightBorromean
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2b
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma4
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma5
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.LimsupVolume
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadBraidVolumeConjecture.WhiteheadLinkEveryBraid
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.NoClasp
