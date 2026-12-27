@@ -2163,6 +2163,11 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringContact.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the orders of functions at a Weierstrass point of Bring's curve. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "field-class": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2172,6 +2177,16 @@
    "field-class": 2,
    "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
    "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file counts orbits of E ≃ₐ[k] E on the curvePoints valuations of Bring's function field. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOsculatingDivisor.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the divisor of the holomorphic differential and of the meromorphic function at a Weierstrass point (Proposition 3.6 of arXiv 2208.13692). The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringPlaneSections.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the canonical divisor of the coordinates, by the degree of a divisor in Riemann–Roch. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
   },
   "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
    "field-class": 2,
