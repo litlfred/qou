@@ -2,6 +2,8 @@
 import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Euler product over the periodic orbits of a map
@@ -133,7 +135,7 @@ theorem factor_mul_logTerm (a : R) {l : ℕ} (hl : l ≠ 0) :
 
 /-- The logarithmic derivative of the product, without a division. -/
 theorem X_mul_derivative_prod {κ : Type*} (S : Finset κ) (a : κ → R) (l : κ → ℕ) (hl : ∀ c ∈ S, l c ≠ 0) :
-    X * d⁄dX R (∏ c ∈ S, (1 - C (a c) * X ^ l c)) + (∏ c ∈ S, (1 - C (a c) * X ^ l c)) * ∑ c ∈ S, logTerm (a c) (l c) = 0 := by
+    X * d⁄dX (∏ c ∈ S, (1 - C (a c) * X ^ l c)) + (∏ c ∈ S, (1 - C (a c) * X ^ l c)) * ∑ c ∈ S, logTerm (a c) (l c) = 0 := by
   induction S using Finset.cons_induction with
   | empty => simp
   | cons c S hc ih =>
@@ -141,7 +143,7 @@ theorem X_mul_derivative_prod {κ : Type*} (S : Finset κ) (a : κ → R) (l : �
     have h0 := hl c (Finset.mem_cons_self c S)
     have h := factor_mul_logTerm (a c) h0
     rw [Finset.prod_cons, Finset.sum_cons, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
-    have hd : X * d⁄dX R (1 - C (a c) * X ^ l c) = -((l c : R⟦X⟧) * (C (a c) * X ^ l c)) := by
+    have hd : X * d⁄dX (1 - C (a c) * X ^ l c) = -((l c : R⟦X⟧) * (C (a c) * X ^ l c)) := by
       obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero h0
       rw [hn, map_sub, Derivation.leibniz, Derivation.leibniz_pow, derivative_X, derivative_C, Derivation.map_one_eq_zero]
       simp only [smul_eq_mul, nsmul_eq_mul, Nat.succ_sub_one, Nat.succ_eq_add_one]
@@ -149,7 +151,7 @@ theorem X_mul_derivative_prod {κ : Type*} (S : Finset κ) (a : κ → R) (l : �
     linear_combination (1 - C (a c) * X ^ l c) * ih + (∏ c ∈ S, (1 - C (a c) * X ^ l c)) * hd + (∏ c ∈ S, (1 - C (a c) * X ^ l c)) * h
 
 /-- The recursion for the coefficients of a power series `Q` with `u Q′ + Q M = 0`. -/
-theorem newton_of_derivative {Q M : R⟦X⟧} (h : X * d⁄dX R Q + Q * M = 0) (h0 : coeff 0 M = 0) (m : ℕ) :
+theorem newton_of_derivative {Q M : R⟦X⟧} (h : X * d⁄dX Q + Q * M = 0) (h0 : coeff 0 M = 0) (m : ℕ) :
     (m : R) * coeff m Q + ∑ k ∈ Finset.range m, coeff (m - (k + 1)) Q * coeff (k + 1) M = 0 := by
   have h' := congrArg (coeff m) h
   rw [map_add, map_zero, mul_comm Q M, coeff_mul m M Q, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ', h0,
