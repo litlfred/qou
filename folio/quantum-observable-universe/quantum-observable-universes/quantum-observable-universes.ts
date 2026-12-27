@@ -337,6 +337,8 @@ export default chapter({
         "quantum-volume-form-proof",
         "quantum-observable-universe-exists",
         "quantum-observable-universe-exists-proof",
+        "universe-with-given-loop-value",
+        "universe-with-given-loop-value-proof",
       ],
     }),
 

@@ -23,6 +23,22 @@
         },
         "result": "pass",
         "evidence": "PASS. First complete reading; the parts outside Steps 1 and 2 of the proof were read at 141e9180f0 and are unchanged at the reviewed commit. (1) Statement against Lean: item 1 is noncrossing_diagrams_independent; items 2 and 3 are maps_between_strands_basis; item 4 is maps_between_fundamental_strands (two-strand chirality is a hypothesis there and condition 5 of the definition in the text); the count is card_noncrossing_diagrams; the example is maps_between_strands_basis_example. Same hypotheses and conclusions; the text goes from m to n strands, the Lean from n to m. (2) The map of a diagram: diagramHom puts all ends on the upper side with one coform for each arc (arcHom), then bends the lower ends down one at a time with the form, as in the text. The given snake identity alone gives the two sentences on arcs that become identities or copies of epsilon. (3) Index ranges: the Lean j is the text's j - 1; 2(j+1) <= l+1 and 3(2j+1) <= m+n+2 agree, and so do the remarks for m+n <= 4 and m+n = 6. (4) Proof checked by hand. New Step 1: the recursion gives dual forms if c_11 = 0, and the correction by the forms of the second kind is right. New Step 2: the case c_11 a unit (R[t] free with basis 1, t; (1,t) isotropic and part of a basis; projection to R) and the general case (ideal I, reduction modulo a maximal ideal, lifting, Nakayama) are complete; they are exists_dual_of_isotropic, exists_dual_of_rebase, exists_dual_of_isUnit and exists_dual. Step 3 to Step 8, items 3 and 4 and the example are correct; Step 7 uses only the forms of Step 2, which have the same property as before. The references to the proof of thm:strands-are-planar hold: after its first step it uses only that the map commutes with K, E, F and that q^2 - 1 and the listed elements are not zero divisors, over any commutative ring. (5) Example: every hypothesis it claims is in the Lean theorem, including linear and faithful; the text does not claim the conditions on S_j(delta). (6) Author note on item 4: the constructions of a universe found in the Lean sources are qFaithfulQOU with loop value -2 (qFaithful_loopScalar), flavouredQOU built on it, z2QOU with a symmetric braiding, so not chiral, and extendQ, which keeps the volume form and the coform of the universe it starts from. So the note is right that none satisfies the hypothesis of item 4. (7) All 105 folio Lean modules behind the block and the block file compiled without error: the three modules that depend on the change (ArcDiagrams, PlanarOverRing, StrandBasis) and the block at the reviewed commit, the other 102 at 141e9180f0, where their sources are the same. QOU.lean, the index, was not compiled. The five theorems depend only on propext, Classical.choice, Quot.sound."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T22:57:35Z",
+        "reviewed_sha": "f431307722f502c339315172ae1a59d9b67e0f1f",
+        "field_hash": {
+          "md": "4214a172f237",
+          "ts": "662bd45fe005",
+          "proof_md": "20e40da1b090"
+        },
+        "result": "pass",
+        "evidence": "Renewal of the verdict given at 973387d28c. Only the author note in the .ts changed since then; the .md, the -proof.md, the block .lean and the Lean files named in the note are unchanged (git diff). The Lean was compiled again at this commit (105 modules, no error, no sorry); card_noncrossing_diagrams, noncrossing_diagrams_independent, maps_between_strands_basis, maps_between_fundamental_strands and maps_between_strands_basis_example depend only on propext, Classical.choice and Quot.sound. The changed note: the witness QFaithfulObservableUniverseWitness has loop value -2, so delta^2 - 4 = 0 there. Models that satisfy the hypotheses of item 4 are given by thm:universe-with-given-loop-value: its Lean example over the rationals with a = 2 has delta = -17/4 and delta^2 - 4 not a zero divisor, its fundamental fibre has a basis of two elements, and by hand every S_j(delta) = (-1)^j (4^j + ... + 4^-j) and S_j(delta) - S_{j-1}(delta) is nonzero. So item 4 is not vacuous for any m, n. The conditions on S_j for this example are checked by hand, not in Lean, and the note does not claim otherwise."
       }
     ]
   }

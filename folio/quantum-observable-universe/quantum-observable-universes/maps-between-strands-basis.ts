@@ -21,7 +21,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-26",
-      body: "Proved over any commutative ring. Lean: item 1 is noncrossing_diagrams_independent, items 2 and 3 are maps_between_strands_basis, item 4 is maps_between_fundamental_strands, the count is card_noncrossing_diagrams, and the example is maps_between_strands_basis_example. The general lemmas are MathlibExt/QuantumSL2/ArcDiagrams.lean, PlanarOverRing.lean and StrandBasis.lean, and the functor of the example is HeckeTemperleyLieb/TLRectFibreStrands.lean. Item 4: no model of a two-strand chiral quantum observable universe with delta^2 - 4 not a zero divisor is constructed in the corpus. The Lean witness QOU/Core/QFaithfulObservableUniverseWitness.lean has loop value -2, so delta^2 - 4 = 0 there. The example shows that items 1 to 3 are not vacuous.",
+      body: "Proved over any commutative ring. Lean: item 1 is noncrossing_diagrams_independent, items 2 and 3 are maps_between_strands_basis, item 4 is maps_between_fundamental_strands, the count is card_noncrossing_diagrams, and the example is maps_between_strands_basis_example. The general lemmas are MathlibExt/QuantumSL2/ArcDiagrams.lean, PlanarOverRing.lean and StrandBasis.lean, and the functor of the example is HeckeTemperleyLieb/TLRectFibreStrands.lean. The example shows that items 1 to 3 are not vacuous. Item 4: the Lean witness QOU/Core/QFaithfulObservableUniverseWitness.lean has loop value -2, so delta^2 - 4 = 0 there; models that satisfy the hypotheses are given by thm:universe-with-given-loop-value.",
     },
   ],
 });
