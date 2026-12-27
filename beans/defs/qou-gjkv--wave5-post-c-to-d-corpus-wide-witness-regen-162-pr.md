@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:14:24Z
-updated_at: 2026-12-27T15:05:00Z
+updated_at: 2026-12-27T15:20:00Z
 parent: qou-5vkl
 ---
 
@@ -316,3 +316,7 @@ Owner chose "Review the August results" (card 2026-12-27 14:53Z). Claimed for th
 **The August per-witness report cannot be reviewed: it was never committed.** `scratchpad/wave5.json` was a local scratch file; branch `claude/anchor-followups-2026-08-08` (c4c1e27984) holds only the driver `computations/witness_regen_wave.py` and this bean, and the 57 VALUES diffs were reverted. All that survives is the summary above.
 Every witness that summary names was checked on origin/main 527b0f187b: all 14 (the 3 sign flips, the bucket-C top movers, and the three largest string movers) were regenerated after the wave, with computedAt between 2026-08-29 and 2026-12-26. So for those 14 the August classification is superseded by values already on main.
 Corpus-wide, 136 live witnesses still carry computedAt before 2026-08-10, i.e. older than the C-to-D landing; 547 have no computedAt. List: /mnt/project-files/slice3/witnesses-computed-before-2026-08-10.txt. Whether a given one depends on the Markov convention is not measured here.
+
+## 2026-12-27 15:20Z owner card "Check convention dependence first" + static trace
+Static import-cone trace of the producers of the 136 pre-2026-08-10 witnesses (origin/main 527b0f187b, no code run). Producer = a computations/*.py whose source names the witness file. A cone "reaches z" when a module in it (comments and docstrings stripped) names the Markov parameter or trace (q³/(q²+1), markov trace, tr_M, y_lambda, wedderburn_jones_markov, Ocneanu, pyhecke / hecke_engine). `_path_bridge.py` is excluded as a hub: it is a sys.path helper, and counting it made 67 false hits.
+Result: **48 reach z, 63 do not, 25 have no producer found** (retired, or the filename is built at run time). Heuristic, not a proof of independence. Table: /mnt/project-files/slice3/z-cone-trace.tsv. Next: re-run the 48 measure-only (commit nothing) and report the moved values.
