@@ -231,7 +231,6 @@ export default chapter({
       label: "sec:surreals-archimedean-speculative",
       blocks: [
         "intro-surreals-archimedean-speculative",
-        "diophantine-birthday",
         "diophantine-birthday-trajectory",
         "diophantine-birthday-trajectory-proof",
         "infinitesimal-frobenius",

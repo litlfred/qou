@@ -7,7 +7,7 @@ export default remark({
     "The three computations agree, the physical threading picture, and gauge invariance",
   uses: [
     "conj:photon-threading-mass",
-    "ex:mass-identity-su2",
+    "def:mass-identity-C",
     "cor:braid-rest-energy",
     "thm:groebner-shirshov-energy",
     "ex:photon-wavefront",

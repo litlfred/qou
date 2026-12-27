@@ -1,46 +1,24 @@
-One explicitly constructs the [vacuum state](#prop:vacuum-state) $\varphi$ for the [direct limit algebra](#def:direct-limit-algebra) of $\mathrm{SU}(2)$. One replaces the abstract direct-limit existence argument with a closed-form formula.
+One writes out the functional of the [vacuum state](#prop:vacuum-state) for $G = \mathrm{SU}(2)$ and shows why its uniqueness clause needs a hypothesis on level $0$. The levels are $A_n = \mathcal{O}(T^n\,\mathrm{SU}(2))$ ([brane tower for SU(2)](#ex:recursive-brane-tower-su2)), and $\mathrm{End}$ means all linear endomorphisms, as in the [direct limit algebra for SU(2)](#ex:direct-limit-algebra-su2).
 
-**Step 1: the Frobenius trace at finite level.** At level $n$ of the :refterm[brane]{#brane} tower, the endomorphism algebra $\mathrm{End}(A_n)$ carries the Frobenius trace:
+**The functional.** The unit $\eta_n$ of $A_n$ is the constant function $1$, and the counit $\varepsilon_n$ is evaluation at the identity element $o_n$ of the group $T^n\,\mathrm{SU}(2)$. So
 $$
-  \mathrm{tr}_n(\alpha)
-  = (\varepsilon \circ \alpha \circ \eta)(\mathbf{1}),
+  \varphi_n(\alpha) = \varepsilon_n \circ \alpha \circ \eta_n = \bigl(\alpha(1)\bigr)(o_n) :
 $$
-where $\eta \colon \mathbb{C} \to A_n$ is the unit and $\varepsilon \colon A_n \to \mathbb{C}$ is the counit. For $A_n = \mathcal{O}(\mathrm{SU}(2))$ with its Peter–Weyl decomposition, this evaluates to:
-$$
-  \mathrm{tr}_n(f)
-  = \sum_{j=0}^{n} (2j+1) \int_{\mathrm{SU}(2)}
-    f(g)\,\overline{\chi_j(g)}\,dg
-  \cdot \delta_{j,0}
-  = \int_{\mathrm{SU}(2)} f(g)\,dg.
-$$
-The map $\mathrm{tr}_n$ is the Haar integral restricted to representations of spin $\leq n$.
+apply $\alpha$ to the constant function $1$ and evaluate the result at the identity element. The ascent $\ell$ sends $1$ to $1$, and the restriction $r$ restricts functions to the zero section, which contains $o_{n+1}$. Hence $\varphi_n(r \circ \alpha \circ \ell) = \varphi_{n+1}(\alpha)$, which is compatibility with descent.
 
-**Step 2: the $q$-deformed Haar integral.** In the :refterm[quantum group]{#quantum-su2} $\mathcal{O}_q(\mathrm{SU}(2))$, the Haar state $\varphi$ is the unique $\mathrm{SU}_q(2)$-invariant linear functional normalised by $\varphi(1) = 1$. Its action on the matrix coefficients $t^j_{m,m'}$ is:
-$$
-  \varphi(t^j_{m,m'}) = \delta_{j,0}\,\delta_{m,0}\,\delta_{m',0}.
-$$
-On products, one computes the Haar state via the Woronowicz--Peter--Weyl orthogonality:
-$$
-  \varphi\bigl((t^j_{m,n})^* \cdot t^{j'}_{m',n'}\bigr)
-  = \frac{\delta_{jj'}\,\delta_{mm'}\,\delta_{nn'}}{[2j+1]_q},
-$$
-where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the quantum integer.
+**Values at level $0$.**
 
-**Step 3: uniqueness verification.** Any $G_q$-invariant functional $\psi$ satisfies $\psi \circ \mathrm{Ad}(g) = \psi$ for all $g \in G_q$. By the quantum Schur lemma, $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ (the adjoint $V_1$ contains no trivial summand). The $G_q$-fixed subalgebra of $\mathcal{A}_\infty$ is $\mathbb{C}$. Normalising $\psi(1) = 1$ forces $\psi = \varphi$. $\square$
+- $\varphi(\mathrm{id}_{A_0}) = 1$.
+- Multiplication by a function $f$ has value $f(e)$.
+- A left-invariant derivation $L_X$ kills constants, so $\varphi(L_X) = 0$. On $U(\mathfrak{su}(2)) \subset \mathrm{End}(A_0)$ the functional is therefore the counit, which sends $1$ to $1$ and every element of $\mathfrak{su}(2)$ to $0$.
 
-**Convergence rate.** The Frobenius traces $\mathrm{tr}_n$ converge to $\varphi$ exponentially. For $f \in A_n$ with spin content $\leq J$:
-$$
-  |\mathrm{tr}_n(f) - \varphi(f)| = 0
-  \quad\text{for all } n \geq J.
-$$
-The convergence is exact after finitely many steps. The discrete Peter–Weyl decomposition eliminates the need for an $\epsilon$-$\delta$ argument.
+**Invariance.** Let $g \in \mathrm{SU}(2)$ act on $T^n\,\mathrm{SU}(2)$ by conjugation. This action fixes the constant function $1$ and the element $o_n$, so $\varphi(g \cdot \alpha) = \varphi(\alpha)$. Translations move $o_n$, and $\varphi$ is not invariant under them.
 
-**:refterm[Bring's surface]{#brings-surface} specialisation.** On Bring's QOU at the specific :refterm[aether deformation parameter]{#aether-parameter} $q_0$ (recorded in the archimedean witness ledger), the Haar state evaluates to:
+**A second functional.** The normalised Haar measure gives $h_0(\alpha) = \int_{\mathrm{SU}(2)} \alpha(1)\, dg$. Composing with the descent maps extends it to every level, $h_n = h_0 \circ \mathfrak{d}_1 \circ \cdots \circ \mathfrak{d}_n$. The result is linear, normalised, compatible with descent and invariant under conjugation, and it is not $\varphi$. For multiplication by the character $\chi_{1/2}$ of the two-dimensional representation,
 $$
-  \varphi(t^j_{m,m'})
-  = \frac{\delta_{j,0}\,\delta_{m,0}\,\delta_{m',0}}{1},
+  \varphi(\chi_{1/2}) = \chi_{1/2}(e) = 2,
   \qquad
-  [2j+1]_{q_0}
-  = \frac{q_0^{2j+1} - q_0^{-(2j+1)}}{q_0 - q_0^{-1}}.
+  h(\chi_{1/2}) = \int_{\mathrm{SU}(2)} \chi_{1/2}\, dg = 0 .
 $$
-For $j = \frac{1}{2}$, one has $[2]_{q_0} = q_0 + q_0^{-1} \approx 2.011$. For $j = 1$, one has $[3]_{q_0} = q_0^2 + 1 + q_0^{-2} \approx 3.044$. These quantum dimensions determine the normalisation of the vacuum state at each spin level.
+
+**The hypothesis at level $0$.** The proposition gives uniqueness when $\mathrm{End}_{\mathbf{C}}(A_0)$ is spanned by the identity. That fails here for all linear endomorphisms, as the two functionals show. Multiplication by $\chi_{1/2}$ commutes with conjugation, so they also differ on the endomorphisms that commute with the conjugation action. The hypothesis fails also for the endomorphisms that commute with left and right translations. By Schur's lemma these act by an arbitrary scalar $\lambda_j$ on each Peter–Weyl summand $V_j \otimes V_j^*$, and $\alpha \mapsto \lambda_0$ and $\alpha \mapsto \lambda_{1/2}$ are two different normalised functionals on them. So for $\mathrm{SU}(2)$ the vacuum functional exists, with the formula above, and descent compatibility alone does not single it out.
