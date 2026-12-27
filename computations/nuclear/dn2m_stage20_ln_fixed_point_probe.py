@@ -126,7 +126,7 @@ LN_CAP = 20000
 # Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile uses the quantiles of the
 # smoothed doublet-counting function as the LN reference spectrum and renormalises G on it.
 LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
-LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "")
+LN_ARM = ("fp" if LN_FP else "p10") + ("" if LN_MW == 10 else f"-mw{LN_MW}") + ("-q" if LN_REF_Q else "") + ("-gs" if os.environ.get("DN2M_GAP", "") == "surface" else "")
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
