@@ -30,3 +30,5 @@ Part (a) merged in litlfred/qou#20985 (04f0ec68b7): prop:single-valued-polylog-s
 
 ## 2026-12-27 22:35Z claimed: the rest of part (a)
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD): identify the depth-n component with D_n for n ≥ 3.
+
+2026-12-27: part (a), rest, is proved: `prop:depth-n-polylog-limit` (Lean `DepthNPolylogLimit.depth_n_polylog_limit`), PR #21071, issue #21070, opened after the owner's card tap 23:14Z. For every n >= 2 the corrected q-polylogarithm of weight n tends to D_n, and D_n is the only choice modulo products. Still open: part (b), that the values are not periods of smaller depth (period-conjecture type), and odd n at general non-real points, where D_n has zeros.
