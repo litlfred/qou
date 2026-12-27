@@ -20,7 +20,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sw-classical-jet-exactness"
   ],
-  "leanRef": "qou:QOU.Brings.sw_classical_jet_exactness_statement",
+  "leanRef": "qou:QOU.Transcendental.BringsSurface.classical_jet_exactness",
   "text": "sw-classical-jet-exactness.md",
   "leanSource": "sw-classical-jet-exactness.lean",
   "provenance": "authored"

@@ -486,6 +486,7 @@ export default chapter({
         "torus-hopf-stability-proof",
         "two-component-seifert-orbital-and-spin-stats",
         "two-component-seifert-orbital-and-spin-stats-proof",
+        "forces-as-double-braid-channels-table-data",
       ],
     }),
     section({

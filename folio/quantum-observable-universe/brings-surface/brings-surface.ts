@@ -462,6 +462,7 @@ export default chapter({
         "fivefold-affine-charts-generations",
         "bring-kepler-small-stellated",
         "bring-systole-torus-skein",
+        "torus-at-q-sim",
         "h2-wire-field-remark",
         "poincare-sphere-ohtsuki-slope-prior-art",
         "bring-s5-isotropy-and-lattice-greens-pole",

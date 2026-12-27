@@ -413,7 +413,8 @@ export default chapter({
         "knot-formula-table-table5-data",
         "single-volume-irrationality",
         "borel-zagier-qou-volumes",
-        "three-knot-jet-order-independence",
+        "truncated-invariants-not-independent",
+        "truncated-invariants-not-independent-proof",
       ],
     }),
     section({
@@ -455,6 +456,7 @@ export default chapter({
         "gauge-conformal-invariance-interpretation",
         "three-phase-balmer-cutoff",
         "gabriels-horn-differential-redshift-comparison",
+        "lrd-throat-sim",
         "outro-predicted-spectra",
       ],
     }),

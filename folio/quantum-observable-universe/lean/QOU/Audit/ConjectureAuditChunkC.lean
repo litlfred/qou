@@ -11,8 +11,8 @@ Each theorem is a counterexample to a conjecture as written, stated with
 explicit data so that its human reading is the one given in its docstring.
 
 * `not_algebraicIndependent_of_surjective`, `truncatedHabiro_not_algebraicIndependent`:
-  `conj:three-knot-jet-order-independence` as written (algebraic independence
-  modulo `(q;q)_{N+1}` over `ℚ[q^{±1}]`) is false for every `N`: in a quotient
+  `prop:truncated-invariants-not-independent` (algebraic independence
+  modulo `(q;q)_{N+1}` over `ℚ[q^{±1}]` is false for every `N`: in a quotient
   of the coefficient ring every element is the image of a coefficient, so no
   family of elements is algebraically independent.
 * `trefoil_phase_law_fails`, `trefoil_deltaCP_at_real_q`:
@@ -51,7 +51,8 @@ open LaurentPolynomial in
 noncomputable def qPochhammer (N : ℕ) : LaurentPolynomial ℚ :=
   ∏ k ∈ Finset.Icc 1 (N + 1), (1 - T (k : ℤ))
 
-/-- **Refutation of `conj:three-knot-jet-order-independence` as written.**
+/-- **Truncated knot invariants are never algebraically independent**
+    (`prop:truncated-invariants-not-independent`).
     For every `N` and every three elements `x` of `ℚ[q^{±1}] / ((q;q)_{N+1})`
     (in particular the truncated Habiro expansions of `J_{4₁}, J_{5₂}, J_{𝓑₃}`),
     `x` is not algebraically independent over `ℚ[q^{±1}]`. -/
