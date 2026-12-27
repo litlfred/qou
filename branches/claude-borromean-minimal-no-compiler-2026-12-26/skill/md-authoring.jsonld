@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/md-authoring.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/borromean-minimal-no-compiler-2026-12-26",
+    "sha": "76365892cbda6bae8a8cc4310f0f927f99c64822",
+    "pr": "claude/borromean-minimal-no-compiler-2026-12-26",
+    "run": "52037085393"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/md-authoring",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "md-authoring",
+      "title": "Markdown Authoring Conventions",
+      "instructionsPath": "skills/local/md-authoring.md",
+      "instructionLines": 239,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
