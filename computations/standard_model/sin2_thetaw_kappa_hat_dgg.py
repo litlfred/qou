@@ -207,7 +207,7 @@ def main() -> int:
     MW = mpf(cal["MW_qou_onshell_GeV_85dps"])
     MZ = mpf(cal["MZ_qou_onshell_GeV_85dps"])
     s2os_w = mpf(cal["sin2_thetaW_onshell_qou_85dps"])
-    inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_b_85dps"])
+    inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_c_85dps"])  # Form C (owner tap 2026-12-27)
     mt = _get(hvy, "top_sector_arms/type_b_alpha_s_mid__NH2/arms/yt_MR_eq_gU/mt_pole_1loop_yuk_gbgs2_gev")
     mb = _get(hvy, "bottom_charm_georgi_jarlskog_arms/type_b_alpha_s_mid__type_b_leptons__NH2/thresholds/"
                    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/mb_msbar_mb_gev")

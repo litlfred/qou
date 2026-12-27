@@ -472,10 +472,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
             # QOU axial Born radiative dressing on both Borromean CB and qCG arms.
             # alpha is read from the electroweak-unitarity-triangle witness, the source of the
-            # upstream lambda_star_qCG_born_dressed it is checked against; that chain still
-            # carries Form B alpha (follow-on to the 2026-12-27 Form C move).
+            # upstream lambda_star_qCG_born_dressed it is checked against; the chain is on Form C
+            # alpha (owner tap "Move them all to Form C", 2026-12-27).
             alpha_inv_str = _load_json("computations/standard_model/electroweak-unitarity-triangle.witness.json")[
-                "data"]["calibration_and_electroweak_scales"]["alpha_em_inv_0_form_b_85dps"]
+                "data"]["calibration_and_electroweak_scales"]["alpha_em_inv_0_form_c_85dps"]
             alpha_a = arb(1) / arb(alpha_inv_str)
             alpha_m = mp.mpf(1) / mp.mpf(alpha_inv_str)
             a2pi_a = alpha_a / (arb(2) * arb.pi())
