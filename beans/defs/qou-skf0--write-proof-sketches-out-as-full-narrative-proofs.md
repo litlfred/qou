@@ -150,3 +150,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: #20343 merged. conj:transfer-matrix-level-independence is proved (issue #20364, PR #20365); approved by the owner and with the merge thread.
 
 2026-12-27: the closed forms of c_4..c_10 (conj:qbeta-c-k-closed-forms, conj:qbeta-c4-from-c3-c8-product-identity, prop:qbeta-c8-c10-silver-rationals) cannot be derived: they were matched to rungs fitted to the measured Q_beta, and they fail on def:qbeta-d-frame-ck-ladder. Owner card open (cards thread, exposition lane): move them to the Recycle Bin, or keep.
+
+2026-12-27: owner chose "Move all to the bin", then "Merge it": PR #20378 (issue #20377) retires the fitted closed forms c_4..c_10; with the merge thread. Still on fitted c_3..c_5, for a separate owner card: rem:q-beta-categorical-precision-ladder, its context and tables, rem:ck-extraction-from-algebraic-rules and the pages that use them.
