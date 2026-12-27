@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-28T21:18:54Z
-updated_at: 2026-12-27T08:11:36Z
+updated_at: 2026-12-27T08:17:46Z
 parent: qou-v2om
 ---
 
@@ -36,3 +36,12 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-27 08:12Z claimed
 Claimed by 'Derive shell closures and magic numbers': the trace terms with three or more rows in the collision height. Not for the paper; ask the owner before any PR.
+
+
+
+## 2026-12-27 08:17Z three-row question settled; resonance positions still open
+1. Correction to the 12-22 note: in the ruled trace every partition with three or more rows has weight zero, already proved on main (ocneanuWeight_conventionD_eq_zero_of_three_rows, TwoRowCapDerived). So the exact three-row term in a height built from this trace is 0.
+2. The mass-5 gap was lost for another reason: b_nn > b_pn > b_pp. The alpha beats pnnn exactly when 2 b_nn ≤ b_pn + b_pp. Re-running the dashboard bond values on main today gives the same values as November, and the condition fails (6.68 against 5.43 MeV). The diagnostic B_ext term is the same for all labels, so it cannot repair it.
+3. In the four-label pair sum of qou-h7mh the gap comes back exactly: alpha 6 bonds, alpha plus nucleon 6, every other shape of five less; 4n 1.2 and 4H 2.8. That sum still rests on its hypothesis b = d a.
+4. The 64 keV d+t level does not come back. Its spin-3/2 channel has only the shape (2,2,1), with 3.6 bonds against 4 apart, so it repels. Decay to alpha + n needs a force that couples spin to space, which the model lacks (the literature names the tensor force).
+Points 2–4 are in Lean (QOU/Nuclear/FusionShapeCounts); comparisons are in the note only. Kept off batch 2, on its own local branch at d3eb1e8ee5, because the owner wants to be asked before any PR and this is not for the paper. Note and bundle: /mnt/project-files/fusion-three-row-2026-12-27/.
