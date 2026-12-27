@@ -110,6 +110,8 @@ export default chapter({
         "hoefsmit-binding-genfun-closure-intro",
         "jet-prefix-gb-filtration",
         "cluster-n-body-term",
+        "binding-series-one-body-order",
+        "binding-series-one-body-order-proof",
         "binding-manybody-jet-filtration",
         "binding-genfun-qdifference",
         "binding-genfun-qdifference-proof",
