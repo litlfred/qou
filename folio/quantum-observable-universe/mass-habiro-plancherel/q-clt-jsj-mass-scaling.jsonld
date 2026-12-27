@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "q-CLT / JSJ volume scaling for heavy isotopes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity"
+    "papers/quantum-observable-universe/blocks/prop-branch-mean-volume-linearity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-jsj-decomposition-linearity",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-branch-mean-volume-linearity",
   "tags": [
     "q-clt",
     "jsj",

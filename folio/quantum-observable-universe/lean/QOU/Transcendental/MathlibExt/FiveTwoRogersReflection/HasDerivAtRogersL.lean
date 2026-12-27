@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLOneSub
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 
 /-!
 # `FiveTwoRogersReflection`, step 3 of 4: `hasDerivAt_rogersL`
