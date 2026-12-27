@@ -21,6 +21,7 @@ export default remark({
   },
   uses: [
     "conj:canonical-closure-torus-chain",
+    "prop:torus-knot-inflections",
   ],
   cites: ["milnor1950", "lickorish1997"],
   tags: [
