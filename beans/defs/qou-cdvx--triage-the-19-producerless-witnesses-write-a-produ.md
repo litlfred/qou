@@ -38,3 +38,6 @@ Two PRODUCER_NOT_FOUND remain. chi-helium-4-h12-at-q0-50dps-binding is written b
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 14:50Z — thread "Drain stability beans, slice 2 of 5"
+PR #20799 (issue #20797): audit now reports producers retired to fsh-guts as PRODUCER_RETIRED (not blocking); chi_4he witness gets scriptFile. PRODUCER_NOT_FOUND 3 -> 0. Left open: q-beta-predicted.witness.json is still cited by q-beta-chirality-jet-evaluation.ts and mass-comparison-table.ts authorNotes; retiring it needs an owner content call.
