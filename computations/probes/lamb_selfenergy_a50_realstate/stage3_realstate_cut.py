@@ -165,17 +165,33 @@ def _g_raw(t):
     return mp.re(rad / (4 / t))
 
 
-_cache = {}
+CACHE_FILE = "/tmp/stage3_realstate_cut.cache.json"
+try:
+    with open(CACHE_FILE) as fh, mp.workdps(160):
+        _cache = {k: mp.mpf(v) for k, v in json.load(fh).items()}
+except (OSError, ValueError):
+    _cache = {}
+
+
+def _save_cache():
+    with open(CACHE_FILE, "w") as fh:
+        json.dump({k: mp.nstr(v, 150) for k, v in _cache.items()}, fh)
+
+
+def _extra(t):
+    # measured: ~1 digit lost per decade of t in the cut, and g - gbase cancels
+    # another decade per decade at small t
+    return 12 + int(max(0, -2 * mp.log10(t))) + int(max(0, mp.log10(t)))
 
 
 def g(t):
     """Real-state discontinuity, normalised so that L(x) = -Int g/(t (t+x)) dt."""
     key = mp.nstr(t, BASE_DPS + 5)
     if key not in _cache:
-        extra = 12 + int(max(0, -mp.log10(t))) + int(max(0, mp.log10(t)))  # measured: ~1 digit lost per decade of t
-        with mp.workdps(BASE_DPS + extra):
+        with mp.workdps(BASE_DPS + _extra(t)):
             _cache[key] = +_g_raw(t)
         if len(_cache) % 50 == 0:
+            _save_cache()
             print("  cut points evaluated:", len(_cache), "latest t =", mp.nstr(t, 4), flush=True)
     return _cache[key]
 
@@ -188,15 +204,39 @@ def gbase(t):
     return mp.mpf(2) / 3 * t / (1 + t)
 
 
+def dg(t, tail=False):
+    """g - gbase, formed at the working precision the cancellation needs."""
+    if tail:  # closed form; no cancellation at large t
+        return gtail(t) - gbase(t)
+    with mp.workdps(BASE_DPS + _extra(t)):
+        return +(g(t) - gbase(t))
+
+
 T_LO = mp.mpf(10) ** -40
+T_HI = mp.mpf(10) ** 8
+TAIL = None  # (c_inf, d, e, f): g = c_inf + d/t + (e ln t + f)/t^2, fitted to the real-state cut above T_HI
+
+
+def fit_tail():
+    """Large-t form of the real-state cut, read off g itself at four points >= T_HI."""
+    pts = [T_HI * 10**j for j in range(4)]
+    rows = [[1, 1 / s, mp.log(s) / s**2, 1 / s**2] for s in pts]
+    return list(mp.lu_solve(mp.matrix(rows), mp.matrix([g(s) for s in pts])))
+
+
+def gtail(t):
+    c, d, e, f = TAIL
+    return c + d / t + (e * mp.log(t) + f) / t**2
 
 
 def tint(fun):
     """Int_{T_LO}^inf fun(t) dt; log variable below 4, t = 4 + u^2 above."""
     a = mp.quad(lambda y: fun(mp.exp(y)) * mp.exp(y),
                 [mp.log(T_LO), -60, -30, -12, -4, -1, mp.log(4)])
-    b = mp.quad(lambda u: 2 * u * fun(4 + u * u), [0, 1, 4, 20, mp.inf])
-    return a + b
+    uhi = mp.sqrt(T_HI - 4)
+    b = mp.quad(lambda u: 2 * u * fun(4 + u * u), [0, 1, 4, 20, 200, 2000, uhi])
+    c = mp.quad(lambda y: fun(mp.exp(y), tail=True) * mp.exp(y), [mp.log(T_HI), mp.log(T_HI) + 20, mp.inf])
+    return a + b + c
 
 
 def main():
@@ -222,11 +262,15 @@ def main():
 
     # P4 first (needs the small-t range), then P3
     # below T_LO: g - gbase = a2 t^2 + O(t^3), a2 read off the real-state cut at T_LO
-    a2 = (g(T_LO) - gbase(T_LO)) / T_LO**2
+    a2 = dg(T_LO) / T_LO**2
     out["small_t_coefficient_a2"] = mp.nstr(a2, 20)
-    c0 = -tint(lambda t: (g(t) - gbase(t)) / t**2) - a2 * T_LO
+    global TAIL
+    TAIL = fit_tail()
+    out["large_t_form_c_inf_d_e_f"] = [mp.nstr(v, 20) for v in TAIL]
+    G = lambda t, tail=False: gtail(t) if tail else g(t)
+    c0 = -tint(lambda t, tail=False: dg(t, tail) / t**2) - a2 * T_LO
     print("c0", c0, round(time.time() - t0), flush=True)
-    K = tint(lambda t: (g(t) - gbase(t)) / t**mp.mpf(2.5)) + 2 * a2 * mp.sqrt(T_LO)
+    K = tint(lambda t, tail=False: dg(t, tail) / t**mp.mpf(2.5)) + 2 * a2 * mp.sqrt(T_LO)
     A = -(16 / mp.pi**2) * ((mp.pi / 2) * K - mp.pi**2 / 3)
     target = mp.mpf(139) / 32 - 2 * mp.log(2)
     out["P4"] = {"c0": mp.nstr(c0, 25), "c0_minus_(-5/9)": mp.nstr(c0 + mp.mpf(5) / 9, 3),
@@ -239,7 +283,7 @@ def main():
     p3 = []
     for ks in ["0.1", "0.5", "1.5", "2", "10"]:
         x = mp.mpf(ks) ** 2
-        Lrs = -tint(lambda t: g(t) / (t * (t + x))) - mp.mpf(2) / 3 * mp.log(1 + T_LO / x)
+        Lrs = -tint(lambda t, tail=False: G(t, tail) / (t * (t + x))) - mp.mpf(2) / 3 * mp.log(1 + T_LO / x)
         Llit = lit.R(x) / x
         p3.append({"k": ks, "L_realstate": mp.nstr(Lrs, 25), "L_literature": mp.nstr(Llit, 25),
                    "rel_gap": mp.nstr(abs(Lrs - Llit) / abs(Llit), 3)})

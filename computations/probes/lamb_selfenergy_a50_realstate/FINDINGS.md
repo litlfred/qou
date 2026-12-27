@@ -119,14 +119,56 @@ The real-state input and the literature input agree to 1.3·10⁻⁷, and both s
 1.1·10⁻⁵ from the target; that shared gap is the quadrature (it is the same with
 the literature cut).
 
+## Stages 2b-ii, 3 and 4 at 40 digits (committed, `stage3_realstate_cut.py`, mpmath, photon mass exactly 0)
+
+The scratch results above are superseded by this run. Witness:
+`stage3_realstate_cut.witness.json` (4814 evaluations of the real-state cut, ~2 h).
+
+**P2b-ii holds.** The cut from real e+γ and e⁺e⁻ states matches the literature cut at
+t = 10⁻⁶ … 10⁴ to 4·10⁻¹⁹ … 10⁻²⁸ (the literature check object itself carries a
+10⁻²⁵ imaginary offset and 30 digits).
+
+**P3 holds at the preregistered precision.** L(k) from the real-state cut alone, by the
+once-subtracted x-dispersion:
+
+| k | L, real states | L, literature | relative gap |
+|---|---|---|---|
+| 0.1 | −3.637282316995544708538783 | −3.637282316995544708539355 | 1.6·10⁻²² |
+| 0.5 | −1.609061444701221924045509 | −1.609061444701221924046048 | 3.4·10⁻²² |
+| 1.5 | −0.5464869002836273948432353 | −0.5464869002836273948436023 | 6.7·10⁻²² |
+| 2 | −0.3680326210965064511135355 | −0.3680326210965064511138222 | 7.8·10⁻²² |
+| 10 | −0.02533431600515054883242671 | −0.02533431600515054883242663 | 2.9·10⁻²⁴ |
+
+(k = 1 is replaced by 1.5 because the literature formula has a removable 0/0 there.)
+
+**P4 holds.** From the real-state cut alone:
+
+- low-k constant c₀ = −0.5555555555555555555549821, against −5/9 (gap 5.7·10⁻²²);
+- A₅₀/π = 2.957455638880109381166266, against 139/32 − 2 ln 2 = 2.957455638880109381165536
+  (relative gap 2.5·10⁻²²).
+
+Two constants were read off the real-state cut itself, not taken from anywhere else:
+- at small t, g − (2/3)t/(1+t) = a₂t² + …, with a₂ = 0.43333333333333333333 (13/30 to the digits shown);
+- at large t, g = 1/3 − 0.6833333333333333/t + O(ln t/t²), i.e. 1/3 − (41/60)/t.
+They are used only to close the integrals below t = 10⁻⁴⁰ and above t = 10⁸.
+
+Note on the first full run: it gave a relative gap of 2·10⁻²¹. That came from forming
+g − (2/3)t/(1+t) at the base 40 digits, where the two terms cancel at small t. The
+difference is now formed at the working precision the cancellation needs.
+
 ## Where this leaves the falsifiers
 
-- **F1 is not triggered** at the arithmetic used: the virtuality cut is made of real
-  e+γ and e⁺e⁻ states only, and one subtraction (the charge, R(0) = 0) fixes the
-  rest. The s-dispersion of stage 2a needed subtraction constants; in x they are
-  not needed.
-- **F2, F3 are not triggered at the scratch precision (10⁻⁵).** The preregistered
-  precision (20 digits for P3) is **not yet reached**; that needs the mpmath port.
+- **F1 is not triggered.** The virtuality cut consists of real e+γ and e⁺e⁻ states only, and
+  the single charge condition R(0) = 0 fixes the rest.
+- **F2 is not triggered.** P3 holds to better than 10⁻²¹ at all five test k.
+- **F3 is not triggered.** P4 holds to 2.5·10⁻²².
+
+**What this establishes, and what it does not.** It is a numerical identity at 21 digits,
+not a proof. Premises R-a…R-e are assumed, not derived: on-shell real states, Cutkosky
+cuts, the Coulomb-gauge skeleton integral of the review, and analyticity of R in x off
+the negative axis. The skeleton integral and its low-k subtraction come from the
+literature (EGS review eq. 66–67); the real-state route replaces only the electron
+factor L(k) inside it.
 
 ## Historical: stage 2a status before the change of variable
 
@@ -142,8 +184,6 @@ the literature cut).
 
 ## Next steps
 
-1. Port the real-state cut (e+γ and e⁺e⁻) to mpmath at ≥ 30 digits, replace the
-   finite-difference derivative by the exact M² derivative, and test P3 at 20 digits
-   and P4.
-2. If P4 holds at that precision, state the result in Lean as a conditional theorem
+1. Done (stage3_realstate_cut.py).
+2. P4 holds at that precision, state the result in Lean as a conditional theorem
    on premises R-a…R-e (ask the owner before the math PR).
