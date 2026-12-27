@@ -432,6 +432,11 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (9 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/AffineSimplex.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 4)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The segment and the triangle as balls, through the splitting of SimplexSplit.lean, which divides by barycentric coordinates."
+  },
   "BraidKnotOctonion/Topology/PL/Schoenflies/BallPair.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
@@ -447,6 +452,11 @@
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The intermediate value theorem fails over ℤ: 2t - 1 has no zero between 0 and 1. The proof takes a midpoint."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Disc.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 4)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. A disc is glued from triangles with IsBallPair.glue, whose cone extension divides by the gauge (ConeExtension.lean)."
+  },
   "BraidKnotOctonion/Topology/PL/Schoenflies/FacetPush.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
@@ -461,6 +471,11 @@
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. IsPolyhedron and IsPL (PLMaps.lean), on which the definitions rest, are defined over a field."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Polyline.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 4)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. An arc is glued from segments with IsBallPair.glue, whose cone extension divides by the gauge (ConeExtension.lean)."
   },
   "BraidKnotOctonion/Topology/PL/Schoenflies/PolytopeCut.lean": {
    "field-class": 1,
