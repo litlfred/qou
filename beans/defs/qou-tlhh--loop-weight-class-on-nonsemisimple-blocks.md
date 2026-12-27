@@ -25,3 +25,5 @@ Proof: if the class vanished on a block, the full twist of the algebra over K[ε
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+Proved in Lean and page written, ref 21f3330890 (patch: project files, round5/loop-weight/tlhh.patch). Waits for the second reader. Not done: that the class spans HH² of the block; the page still cites it.
