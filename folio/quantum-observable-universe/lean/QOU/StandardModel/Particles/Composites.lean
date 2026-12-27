@@ -12,8 +12,8 @@ generation of the lepton it descends from in dictionary Table 4. No braid datum 
 carries it: the strange and down quarks have the same weight and differ only in that index
 (`strange_down_differ_only_in_generation`).
 
-A meson is the Hopf word `σ₀^{±2}` (`def:categorical-meson`) with a quark and an antiquark on its two
-strands; the word carries no flavour, so the pion and the kaon are the same word with different
+A meson is a quark strand and an antiquark strand in the colour singlet (`def:categorical-meson`; the
+state is `MesonPairState.state`), with the Hopf word `σ₀^{±2}` as its mass word; the word carries no flavour, so the pion and the kaon are the same word with different
 strand data. A nucleus of `Z` protons and `N` neutrons is `Z + N` Borromean blocks on `3(Z + N)`
 strands. The bond letters between blocks are not part of this construction: the γγ-selected bond
 word per nucleus is open (owner card 2026-11-25, "decide after table"), so the word here is the
@@ -55,7 +55,8 @@ ruled"). The `T_{3,4}` row of dictionary Table 4 stays a force carrier; this dec
 the quark's strand weight and generation only. -/
 def topQuark : Quark := ⟨1, Or.inl rfl, 2, true⟩
 
-/-- The antiquark: same strand weight and generation, reversed crossings. -/
+/-- The antiquark: reversed crossings, same generation. The field `weight` keeps the weight of
+the quark; the weight of the antiquark itself is its negative (`MesonPairState.chargeWeight`). -/
 def Quark.anti (x : Quark) : Quark := { x with matter := !x.matter }
 
 theorem Quark.anti_anti (x : Quark) : x.anti.anti = x := by
@@ -112,7 +113,7 @@ def kaonMinus : Meson := ⟨false, strangeQuark, upQuark.anti, rfl, rfl⟩
 
 theorem pionPlus_word : pionPlus.word = pionPlusWord := rfl
 /-- The `π⁻` word is the mirror of the `π⁺` word. The antiparticle is the CP image, the mirror
-word with dual strand weights (owner ruling 2026-12-07), and `Quark.anti` carries the weights. -/
+word with dual strand weights (owner ruling 2026-12-07); `Quark.anti` marks the dual weight. -/
 theorem pionMinus_word : pionMinus.word = crossingReversal pionPlus.word := rfl
 
 /-- The kaon and the pion have the same word; they differ in the antiquark's generation. -/
