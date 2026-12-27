@@ -7098,6 +7098,12 @@ import QOU.Transcendental.BringsSurface.QuotientChart
 import QOU.Transcendental.BringsSurface.QuotientProjection
 import QOU.Transcendental.BringsSurface.QuotientRiemannSurface
 import QOU.Transcendental.BringsSurface.RegularLocusCovering
+import QOU.Transcendental.RadoBridge.InterOpenLocPath
+import QOU.Transcendental.RadoBridge.PuncturedLift
+import QOU.Transcendental.RadoBridge.FaceMap
+import QOU.Transcendental.RadoBridge.RegularInclusionOpen
+import QOU.Transcendental.RadoBridge.RegularFactor
+import QOU.Transcendental.RadoBridge.FaceLiftRegular
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
