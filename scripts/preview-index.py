@@ -380,7 +380,9 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
 <title>Pull requests and previews</title>
 <link rel="alternate" type="application/ld+json" href="index.jsonld">
 <link rel="alternate" type="application/json" href="prs.json">
-<style>body{{font:15px/1.45 system-ui,sans-serif;color:#1a1a1a}}
+<script>(function(){{var d=document.documentElement,s=null;try{{s=localStorage.getItem("fa-color-scheme")}}catch(e){{}}if(s!=="light"&&s!=="dark")s=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-fa-scheme",s);addEventListener("storage",function(e){{if(e.key==="fa-color-scheme"&&(e.newValue==="light"||e.newValue==="dark"))d.setAttribute("data-fa-scheme",e.newValue)}})}})();</script>
+<style>:root{{color-scheme:light}} :root[data-fa-scheme=dark]{{color-scheme:dark}}
+body{{font:15px/1.45 system-ui,sans-serif;color:#1a1a1a}}
 main.fa-board{{max-width:76rem;margin:1rem auto;padding:0 1rem}}
 h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
 .tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
@@ -400,8 +402,17 @@ td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wr
 .b.ok{{background:#1f8a4c}} .b.fail{{background:#c62828}} .b.run{{background:#b8860b}}
 .miss{{color:#b00;font-size:.8rem}} .pv{{font-weight:600}} #live{{font-weight:600}}
 @media (max-width:760px){{thead{{display:none}} tr,td{{display:block}} td{{border:0;padding:.15rem .4rem}} tr{{border-bottom:1px solid #ddd;padding:.4rem 0}} .train td:first-child{{display:inline-block;font-weight:600}} .train td:nth-child(2){{display:inline}} .train td:empty{{display:none}}}}
-@media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub,.n{{color:#aaa}} a{{color:#8bf}}
- .gh td{{background:#222}} td{{border-color:#333}} th{{border-color:#ccc}} .chips button[aria-pressed=true]{{background:#eee;color:#111}} .miss{{color:#f88}}}}</style>
+/* Dark follows the site switch (data-fa-scheme on <html>, set by the head
+ script in <head> from localStorage fa-color-scheme, falling back to the OS). */
+:root[data-fa-scheme=dark] body{{background:#111;color:#eee}}
+:root[data-fa-scheme=dark] .sub,:root[data-fa-scheme=dark] .n{{color:#aaa}}
+:root[data-fa-scheme=dark] a{{color:#8bf}}
+:root[data-fa-scheme=dark] .gh td{{background:#222}}
+:root[data-fa-scheme=dark] td{{border-color:#333}}
+:root[data-fa-scheme=dark] th{{border-color:#ccc}}
+:root[data-fa-scheme=dark] .chips button[aria-pressed=true]{{background:#eee;color:#111}}
+:root[data-fa-scheme=dark] .miss{{color:#f88}}
+</style>
 {chrome[0]}</head><body>{chrome[1]}<main class="fa-board">
 <p><a href="../">← Main site</a> · <a href="../en/review/">Review page</a> · <a href="prs.json">data</a></p>
 <h1>Pull requests and previews</h1>
