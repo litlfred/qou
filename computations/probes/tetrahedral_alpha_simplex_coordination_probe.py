@@ -282,7 +282,7 @@ def evaluate_ten_nuclide_benchmark() -> tuple[list[dict[str, Any]], dict[str, An
         summary: dict[str, Any] = {
             "q0_85dps": fmt(sc["q0"], OUT_DPS),
             "E0_tower_MeV_85dps": fmt(sc["e0_tower_MeV"], OUT_DPS),
-            "alpha_EM_form_b_inv_85dps": fmt(mp.mpf(1) / sc["alpha_em_form_b"], OUT_DPS),
+            "alpha_EM_form_c_inv_85dps": fmt(mp.mpf(1) / sc["alpha_em_form_c"], OUT_DPS),
             "B_4He_SU4_H12_net_MeV_85dps": fmt(sc["b4_hankel_net_MeV"], OUT_DPS),
             "B_4He_SU4_H12_strong_MeV_85dps": fmt(sc["b4_hankel_strong_MeV"], OUT_DPS),
             "phi2_inter_face_MeV_85dps": fmt(sc["phi2_wenzl_MeV"], OUT_DPS),
