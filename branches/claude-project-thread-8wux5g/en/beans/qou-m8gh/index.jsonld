@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m8gh",
+  "dcterms:title": "Lean -- Ref: keys with no bibliography entry (454 keys, check-citation-keys.py)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T17:52:04Z",
+  "dcterms:modified": "2026-12-27T18:01:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m8gh--lean-ref-keys-with-no-bibliography-entry-454-keys.md"
+  },
+  "dcterms:description": "check-citation-keys.py on origin/main bc5eac3444 (2026-12-27) reports 454 distinct lean-ref keys over 1423 sites that resolve to no folio/references entry; md and ts paths are clean. Most are in the Nuclear/ and StandardModel/ bridge modules, and most sites already carry author, journal, volume and page beside the key. Register entries a batch at a time, each verified against a publisher or index page.\n\n\n## 2026-12-27 batch 1: PR https://github.com/litlfred/qou/pull/20913 (head beed3a756c)\n\nRegistered yukawa1935, wigner1934, ward1950, weinberg1979, weinberg-treiman1959, whitney1937 and witten1982, each checked on a publisher or index page (each entry's note says which); 454 -> 447 keys. ward1950's DOI follows the APS scheme and was not resolved separately. arXiv abs pages are reachable from these sessions; doi.org, crossref, openalex, inspirehep (curl) and the APS abstract pages are not. Scilit and Numdam via WebFetch worked. Left open: the other 447 keys."
+}

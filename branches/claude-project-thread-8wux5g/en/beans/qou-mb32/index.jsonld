@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mb32",
+  "dcterms:title": "Masbaum 2003, Theorem 3.2: prove the skein-theoretic input, so that the coefficients of omega^p are proved in the source form",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T17:30:00Z",
+  "dcterms:modified": "2026-12-27T17:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mb32--masbaum-theorem-3-2-skein.md"
+  },
+  "dcterms:description": "Claim agt-v3-n1-p17-p#theorem:3.2, rung `partial`: missing \"the skein theory that gives the values at the nodes\".\n\nPlan: closures of Temperley-Lieb elements in the solid torus; twist eigenvalues and Hopf pairing (Masbaum (2)-(4)) from the\nKauffman relation and the Jones-Wenzl idempotents of `HeckeTemperleyLieb/RTL/JonesWenzl.lean`; then (24) and (33) for the powers of omega.\nHeld by the thread \"Prove cited quantum-group results in Lean\" (issue #17388).\n\n2026-12-27: Proved: masbaum_theorem_3_2_skein, twist_closure, hopf_closure, and a model (annularClosure); standard axioms only. Branch claude/cited-results-masbaum-3-2 (local) and patch in project files; checks running, then a decision card.\n\n2026-12-27: owner card tap 17:51Z (DR-3397). Opened as PR 20911 (head 3091373d2f), handed to the merge thread."
+}
