@@ -45,4 +45,4 @@ The reduction rests on premises that are named, not derived:
 4. the skeleton integral above;
 5. the reduction to $S$ states at $n = 2$.
 
-The two $\alpha(Z\alpha)^5$ terms carry the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval from $1050.587\;\mathrm{MHz}$ at leading order to $1057.716\;\mathrm{MHz}$. The measured value is $1057.845(9)\;\mathrm{MHz}$. The remaining $-0.129\;\mathrm{MHz}$ is the next orders: recoil, $(Z\alpha)^6$ self-energy, two-loop terms and proton size.
+The two $\alpha(Z\alpha)^5$ terms carry the hydrogen $2S_{1/2}$–$2P_{1/2}$ interval from $1050.559\;\mathrm{MHz}$ at leading order to $1057.688\;\mathrm{MHz}$. The measured value is $1057.845(9)\;\mathrm{MHz}$. The remaining $-0.157\;\mathrm{MHz}$ is the next orders: recoil, $(Z\alpha)^6$ self-energy, two-loop terms and proton size.
