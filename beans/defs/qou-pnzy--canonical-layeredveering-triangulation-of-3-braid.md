@@ -7,7 +7,7 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-12-27T15:22:16Z
+updated_at: 2026-12-27T15:46:57Z
 parent: qou-tpzf
 ---
 
@@ -36,3 +36,8 @@ This includes the three lepton words. litlfred/qou#20765 is in the merge queue; 
 
 ## 2026-12-27 15:22Z
 litlfred/qou#20765 (every such word is hyperbolic) is merged. For every cyclic word with both R and L, the glued space of the layered triangulation is the bundle of its matrix, and also the complement of a closed 3-braid with its axis: litlfred/qou#20839, in the merge queue. Close this bean when 20839 merges. Not stated: which of the two mirror images the braid is.
+
+
+
+## 2026-12-27 15:47Z chirality
+The crossing signs of the letters are proved for every word: R is σ₀ and L is σ₁⁻¹, so the muon word is σ₀²σ₁⁻¹ and not its mirror image. The PR waits on the owner's card. Not proved: that the homeomorphisms preserve orientation, and the isotopy to the polygonal closed braid.
