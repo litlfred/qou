@@ -28,11 +28,6 @@ open QOU.Core.BorromeanGluing QOU.Archimedean.IdealPoincare QOU.Archimedean.Idea
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Archimedean.HyperbolicVolume QOU.Core.QuaternionPoincare
 open Set QOU.Core.PolygonMoves QOU.Core.SimplexGluing QOU.MathlibExt.PL.GeomBraid QOU.HyperbolicVolume.Angled QOU.FluidDynamics Topology
 
-/-- The pairings of the two placed octahedra generate the Borromean group. -/
-theorem DOct_pairGroup : DOct.pairGroup = borromeanGroup := by
-  rw [borromeanGroup, borromeanHolonomyOver, MonoidHom.range_comp, ← octPairGroup, MonoidHom.map_closure, ← Set.range_comp]
-  rfl
-
 /-- **The Borromean complement.** The closed braid `(σ₀ σ₁⁻¹)³` is the Borromean rings. Its complement in the 3-sphere is two ideal
 octahedra with a complete hyperbolic structure of volume `8 G`, and it is the quotient of `ℍ³` by the Borromean group. -/
 theorem borromean_quotient :
@@ -50,7 +45,11 @@ theorem borromean_quotient :
   obtain ⟨-, h, -⟩ := closedBraid_hyperbolic
   obtain ⟨g, -⟩ := gluedTets_homeomorph DOct DOct_conditions
   obtain ⟨q, hq, orb, -⟩ := exists_quotientMap_gluedTets DOct DOct_conditions
-  rw [DOct_pairGroup] at orb
+  -- the pairings of the two placed octahedra generate the Borromean group
+  have hG : DOct.pairGroup = borromeanGroup := by
+    rw [borromeanGroup, borromeanHolonomyOver, MonoidHom.range_comp, ← octPairGroup, MonoidHom.map_closure, ← Set.range_comp]
+    rfl
+  rw [hG] at orb
   refine ⟨h.symm ∘ g.symm ∘ q, h.symm.isQuotientMap.comp (g.symm.isQuotientMap.comp hq), fun x y => ?_, quotientVolume_borromean⟩
   rw [← orb]
   exact (h.symm.injective.comp g.symm.injective).eq_iff
