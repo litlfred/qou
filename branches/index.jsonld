@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T19:33:48Z",
+  "prov:generatedAtTime": "2026-12-27T19:36:04Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -20,6 +20,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-rx1cfx/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-rx1cfx/_build-record.json"
+      },
+      "slug": "claude-project-thread-rx1cfx",
+      "branch": "claude/project-thread-rx1cfx",
+      "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
+      "builtAt": "2026-12-27T19:31:46Z",
+      "newPages": 236,
+      "pr": 20936,
+      "title": "PR board: merge train in the KG and on the board"
+    },
     {
       "@id": "./claude-project-thread-recoqi/",
       "@type": [

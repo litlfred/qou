@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:33:48Z",
- "generatedBy": "preview-index.yml run 52160312166",
+ "generatedAt": "2026-12-27T19:36:04Z",
+ "generatedBy": "preview-index.yml run 52160332294",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -11,6 +11,11 @@
   "lastRefresh": "2026-12-27T18:51:03Z"
  },
  "previews": {
+  "claude-project-thread-rx1cfx": {
+   "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
+   "builtAt": "2026-12-27T19:31:46Z",
+   "newPages": 236
+  },
   "claude-project-thread-recoqi": {
    "commit": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
    "builtAt": "2026-12-27T18:44:52Z",
@@ -33,6 +38,91 @@
   }
  },
  "prs": [
+  {
+   "number": 20936,
+   "title": "PR board: merge train in the KG and on the board",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b9612361fdef6ab40172c0c6853426c8a49c81c4",
+   "branch": "claude/project-thread-rx1cfx",
+   "updatedAt": "2026-12-27T19:35:55Z",
+   "createdAt": "2026-12-27T18:33:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
+   },
+   "preview": "claude-project-thread-rx1cfx"
+  },
+  {
+   "number": 20891,
+   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "5c9d613f6a19d4190159702a0776b66d82ba3c0f",
+   "branch": "claude/project-thread-recoqi",
+   "updatedAt": "2026-12-27T19:35:25Z",
+   "createdAt": "2026-12-27T16:54:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
+   },
+   "preview": "claude-project-thread-recoqi"
+  },
+  {
+   "number": 20975,
+   "title": "Prove Dimofte and Garoufalidis's Remark 1.10 on the higher-loop invariants of a triangulation in Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "bbe7624d07d4089b49f7804d36d9bb215d258922",
+   "branch": "claude/cited-results-dimofte-1-10",
+   "updatedAt": "2026-12-27T19:34:57Z",
+   "createdAt": "2026-12-27T19:34:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 20872,
+   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
+   "branch": "claude/five-two-complement-g0novz",
+   "updatedAt": "2026-12-27T19:34:51Z",
+   "createdAt": "2026-12-27T16:29:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a910447fdf3d41de06f08f91a8344030a655575b",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T19:34:07Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
   {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
@@ -190,23 +280,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bc2d77efbcbce5a64ceefee749afb58743acbb67",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T19:11:44Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
    }
   },
   {
@@ -423,21 +496,6 @@
    }
   },
   {
-   "number": 20872,
-   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
-   "stage": "draft",
-   "labels": [],
-   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
-   "branch": "claude/five-two-complement-g0novz",
-   "updatedAt": "2026-12-27T18:49:31Z",
-   "createdAt": "2026-12-27T16:29:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20917,
    "title": "Link five more pages to results that the paper now proves",
    "stage": "draft",
@@ -481,30 +539,6 @@
     "preflight": "",
     "qa": "",
     "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20891,
-   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "659b3b804b6cb832bfd58d68ae37018de948938f",
-   "branch": "claude/project-thread-recoqi",
-   "updatedAt": "2026-12-27T18:48:06Z",
-   "createdAt": "2026-12-27T16:54:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
-   },
-   "preview": "claude-project-thread-recoqi",
-   "checks": {
-    "preflight": "run",
-    "qa": "skip",
-    "build": "run",
     "anyFail": false
    }
   },
@@ -742,29 +776,6 @@
     "preflight": "ok",
     "qa": "",
     "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20936,
-   "title": "PR board: merge train in the KG and on the board",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c211ac2d9031f69113360a2274c7f502475c7f3a",
-   "branch": "claude/project-thread-rx1cfx",
-   "updatedAt": "2026-12-27T18:35:07Z",
-   "createdAt": "2026-12-27T18:33:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "skip",
-    "build": "run",
     "anyFail": false
    }
   },
