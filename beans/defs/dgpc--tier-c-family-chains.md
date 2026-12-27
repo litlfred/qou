@@ -2,7 +2,7 @@
 # dgpc
 $schema: bean/1.0.0
 title: 'Tier C: family chains — one chain drains many witnesses'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -237,3 +237,6 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-27 thread "Drain stability epic, second sibling" (PR #20787)
+Claimed. Added a composition chain computations/nuclear/dn2m-stage20-ln.derivation.json for the 20 dn2m-stage20-ln witnesses: 5 script-cited steps and 1 lean-proven step (LN algebraic package). The chain says the nuclear methods are phenomenological and not derived. Categorizer: C-family 34 -> 14. Next families: dn2m_stage8_species_d_scored_probe (3), witness_raw_float64_audit (3, an audit tool: should probably be reclassified, not chained), then the 2s.
