@@ -1,0 +1,21 @@
+---
+# qou-gw31
+$schema: bean/1.0.0
+title: 'Garoufalidis-Wheeler Proposition 3.1: self-duality of the generalised q-hypergeometric module'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-27T02:55:00Z
+updated_at: 2026-12-27T02:55:00Z
+parent: qou-sfms
+---
+
+Claim modularqholonomicmodules#proposition:3.1 (also Beukers-Jouhet, Thm 1.3). On main the Theorem 1.4 files prove the duality of the solution matrices at one point (`lowerWronsk_dual`, `prodMatrix_dual`), without the matrix Q as a gauge equivalence and without the claim id.
+
+## Done when
+
+- A Lean theorem gives Q in GL_r over the rational functions with equation (118), over a commutative ring where the parameters allow it, and equation (119) for the solution matrices.
+- The cited-result audit lists the claim as proved.
