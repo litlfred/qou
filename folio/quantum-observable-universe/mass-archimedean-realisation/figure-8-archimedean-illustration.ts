@@ -28,7 +28,6 @@ export default remark({
   ],
   cites: [
     "thurston1978",
-    "suslin1991",
     "kashaev1997",
     "murakami-murakami2001",
   ],

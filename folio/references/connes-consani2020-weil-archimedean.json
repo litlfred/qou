@@ -21,5 +21,10 @@
     ]
   },
   "URL": "https://arxiv.org/abs/2006.13771",
-  "note": "Referenced source (text withheld, fair use): library/connes-consani2020-weil-archimedean/. Uploaded copy: 2006.13771v1.pdf."
+  "note": "Referenced source (text withheld, fair use): library/connes-consani2020-weil-archimedean/. Uploaded copy: 2006.13771v1.pdf.",
+  "library": {
+    "docId": "connes-consani2020-weil-archimedean",
+    "dir": "library/connes-consani2020-weil-archimedean",
+    "stage": "candidates"
+  }
 }

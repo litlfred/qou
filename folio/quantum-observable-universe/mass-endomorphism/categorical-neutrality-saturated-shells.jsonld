@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n \\geq 8$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism"
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "cites": [
     "references/kassel1995",

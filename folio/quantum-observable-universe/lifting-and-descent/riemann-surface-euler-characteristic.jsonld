@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:riemann-surface-euler-characteristic",
+  "kind": "theorem",
+  "title": "The Euler characteristic of a compact Riemann surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-riemann-surface-euler-characteristic"
+  ],
+  "tags": [
+    "riemann-surface",
+    "euler-characteristic",
+    "genus",
+    "holomorphic-differentials",
+    "singular-homology"
+  ],
+  "leanRef": "qou:MathlibExt.RiemannSphere.euler_genus",
+  "text": "riemann-surface-euler-characteristic.md",
+  "provenance": "authored"
+}

@@ -3,9 +3,9 @@
 #
 # After every Site publish run, and when a pull request closes:
 #   1. a preview build that FAILED is reported on its pull request, once per run;
-#   2. gh-pages branches/index.jsonld + index.html list the live previews (the
-#      review page /en/review/ reads the .jsonld first; the pinned publisher
-#      never wrote it);
+#   2. gh-pages branches/index.jsonld lists the live previews (the review page
+#      /en/review/ reads it first; the pinned publisher never wrote it), and
+#      branches/index.html is the board of every open PR (issue #20876);
 #   3. a preview whose pull request is closed is removed from gh-pages, with a
 #      record left at branches/_retired/<slug>.json.
 # Previews are still built only for PRs labelled `preview` (preview-on-label.yml):
@@ -60,20 +60,15 @@ jobs:
           body=$(printf '%s\n**The staging preview did not build** for `%s` (commit `%s`).\n\nBuild log: %s\n\nThe previous preview, if any, is still the one on the review page. Push a fix, or re-run the failed job, to rebuild it.\n\n---\n_Posted by the `preview-index.yml` workflow (qou-uipv)._\n' "$marker" "$BRANCH" "${SHA:0:12}" "$RUN_URL")
           gh api "repos/$REPO/issues/$pr/comments" -f body="$body" --jq .html_url
 
-      - name: Write the preview index and retire closed previews
+      - name: Write the PR board and preview index, retire closed previews
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          OUT=$(mktemp -d); RETIRED=$(mktemp); EMPTY=$(mktemp -d)
-          python3 -I scripts/preview-index.py --repo "$GITHUB_REPOSITORY" --out "$OUT" --retired "$RETIRED"
-          args=()
-          while IFS= read -r rel; do args+=("$rel=$OUT/$rel"); done < <(cd "$OUT" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
-          while IFS= read -r slug; do
-            [ -n "$slug" ] && args+=(--tree "branches/$slug=$EMPTY")
-          done < "$RETIRED"
-          bash scripts/lib/gh-pages-put.sh -m "preview index: $(wc -l < "$RETIRED") retired
-
-          Written by preview-index.yml (run $GITHUB_RUN_ID)." "${args[@]}"
+          # Same command the active merge manager runs locally on each sweep (#20876).
+          # --no-checks: badges carry over from the last board for unchanged heads, so
+          # this run costs seconds and does not replace the merge manager's snapshot.
+          bash scripts/preview-index-publish.sh --no-checks --by "preview-index.yml run $GITHUB_RUN_ID"

@@ -241,6 +241,14 @@ theorem dualLaplace_bijective (e ei : ℕ → R) (hei : ∀ n, ei n * e n = 1) :
     simp only [dualLaplace, coeff_mk]
     linear_combination (ei n * e n * coeff n F) * sgn n + coeff n F * hei n
 
+/-- **`prop:categorical-laplace-dual`.** With invertible `eₙ` and `e_{i+j} b i j = e_i e_j` the transform of sequences
+is a bijection onto power series that turns the dual product into the product. -/
+theorem dualLaplace_ring_iso (e ei : ℕ → R) (b : ℕ → ℕ → R) (hei : ∀ n, ei n * e n = 1)
+    (hb : ∀ i j, e (i + j) * b i j = e i * e j) :
+    Function.Bijective (dualLaplace e) ∧
+      ∀ m m' : ℕ → R, dualLaplace e (dualMul b m m') = dualLaplace e m * dualLaplace e m' :=
+  ⟨dualLaplace_bijective e ei hei, dualLaplace_mul e b hb⟩
+
 end Dual
 
 end QOU.Core.LaplaceProductObstruction

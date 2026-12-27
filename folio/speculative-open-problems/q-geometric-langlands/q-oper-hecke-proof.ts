@@ -5,7 +5,7 @@ export default proof({
   renamedFrom: ["rem:q-oper-hecke-sketch"],
   sketch: true,
   of: "conj:q-oper-hecke",
-  title: "Proof sketch: $q$-opers produce eigensheaves",
+  title: "Proof: $q$-opers produce eigensheaves",
   uses: [],
   tags: ["geometric-langlands", "proof-sketch"],
   authorNotes: [
