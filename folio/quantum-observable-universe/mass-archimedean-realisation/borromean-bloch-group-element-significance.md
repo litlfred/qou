@@ -56,7 +56,7 @@ also closes the loop:
   [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
 - The volume = regulator identity:
   [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
-  [Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)
+  [Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)
 - The archimedean dilog limit:
   [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
 - The Kashaev–Murakami–Murakami volume conjecture (upstream):

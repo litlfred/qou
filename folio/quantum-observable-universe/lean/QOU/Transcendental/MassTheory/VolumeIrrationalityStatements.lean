@@ -6,9 +6,8 @@ import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.FigureEightVo
 Conjecture audit, chunk C (2026-11-28): `conj:single-volume-irrationality` and
 `conj:borel-zagier-qou-volumes`.
 
-The earlier carriers (`QOU.Archimedean.SingleVolumeIrrationality`,
-`QOU.Archimedean.BorelZagierQouVolumes`) took the volumes as free real fields,
-so `√2`, `√3`, … inhabit them; they say nothing about knot volumes.  Here the
+The earlier carrier `QOU.Archimedean.SingleVolumeIrrationality` takes the volumes as free real fields,
+so `√2`, `√3`, … inhabit it; it says nothing about knot volumes.  Here the
 numbers are defined as explicit convergent series:
 
 * `catalanConstant = ∑_{n ≥ 0} (-1)^n / (2n+1)^2` (Catalan's constant `G`);
@@ -32,6 +31,7 @@ Statements (no instance, nothing assumed):
   has exactly one term, `z ≈ 0.87744 + 0.74486 i`, and `3 D(z) = 2.82812…`,
   the volume of `S³ ∖ 5₂` (three ideal tetrahedra of shape `z`; Neumann–Zagier,
   SnapPea).  The one-term count and the volume identity are cited, not proved.
+* Linear independence does not imply irrationality; see `MathlibExt.LinIndepScalarMember`.
 * `FiveTwoVolumeIrrational`, `QOUVolumesIrrational` (all three irrational) and
   `QOUVolumesLinIndep` (all three ℚ-linearly independent): the full statements
   of the two conjectures.  `QOUVolumesLinIndep.twoVolumes` shows the
