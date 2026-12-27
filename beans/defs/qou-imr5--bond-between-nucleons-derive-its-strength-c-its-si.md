@@ -18,6 +18,8 @@ Tried: with one spinor strand per nucleon the postulates give zero force; the cr
 
 Since a distance-dependent weight makes the pair sum depend on the word (qou-imr1), a derivation has to say how the two fit together.
 
+2026-12-27, first-principles thread: weights that differ between pairs conflict with word independence for every q other than 1, since the squares of the crossings already force the energy to be central (`RangeAndWord.lean`, chain.md 5y and 5z). litlfred has a card on it in that thread. Also not derived: all nine strand pairs at the distance of the nucleons, counted strand by strand; the same strength inside a nucleon.
+
 ## Done when
 
 c and the fall-off follow from the postulates, or are ruled named choices.
