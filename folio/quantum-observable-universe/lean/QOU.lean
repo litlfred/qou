@@ -7130,6 +7130,7 @@ import QOU.Transcendental.RadoBridge.LiftCornerLimit
 import QOU.Transcendental.RadoBridge.CornerBasis
 import QOU.Transcendental.RadoBridge.FaceClosure
 import QOU.Transcendental.RadoBridge.FaceExtend
+import QOU.Transcendental.RadoBridge.ClosedFaceLifts
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
