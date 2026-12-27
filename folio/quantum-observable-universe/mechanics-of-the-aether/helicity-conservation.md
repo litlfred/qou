@@ -58,7 +58,7 @@ Then:
      jumps by exactly $q - q^{-1}$ times its value on the word with that crossing smoothed.
 
    The two inputs to the isotopy statement are the [transport of vortex lines](#prop:vortex-lines-move-with-the-fluid), which is proved for the classical Euler
-   equation, and [Markov's theorem](#prop:markov-theorem). The classical counterpart of closing the strands is the asymptotic linking
+   equation of a barotropic fluid, and [Markov's theorem](#prop:markov-theorem). The classical counterpart of closing the strands is the asymptotic linking
    number, where long orbit segments are closed by short paths whose contribution vanishes in the
    limit \cite{komendarczyk2008}.
 
