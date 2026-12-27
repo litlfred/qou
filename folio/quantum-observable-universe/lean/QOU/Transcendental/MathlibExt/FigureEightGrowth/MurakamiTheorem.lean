@@ -34,7 +34,7 @@ exp (N/ξ · S(u))`.
 
 `J_N` is the Habiro–Le sum that the source starts from. `S` and `T` are the source's functions of
 `φ(u) = arccosh (cosh u - 1/2)`, with `-π/3 < Im φ < 0`; `phiOf_unique` shows that this fixes `φ`.
-The source approximates a contour integral of the Faddeev quantum dilogarithm. The proof here
+The source goes through a contour integral of the Faddeev quantum dilogarithm. The proof here
 interpolates the sum by `q`-Pochhammer symbols, writes it as a contour integral around a rectangle,
 and applies Laplace's method on the edge through the saddle point.
 

@@ -40,6 +40,9 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume/BorromeanFunctionalLe.lean": {
    "compact": "borromeanFunctional_le: compactness gives a maximiser; the same declaration's critical equation (2 sin a)^2 = 2 sin(2a - pi) then pins it exactly at a = 3pi/4 (moved verbatim from BorromeanVolume.lean by the strangler split)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FigureEightGrowth/GrowthFunction.lean": {
+   "compact": "growthG_quadratic: no saddle is located by compactness; the saddle is the closed form 2 pi - arccos(cosh u - 1/2), proved to be the only maximiser in growthG_lt; compactness gives the largest value of the difference quotient, which is the constant of the quadratic bound"
   }
  },
  "compute": {
