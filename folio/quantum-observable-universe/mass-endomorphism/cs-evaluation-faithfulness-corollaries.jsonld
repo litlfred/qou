@@ -15,7 +15,8 @@
   "title": "Corollaries of Chern--Simons faithfulness and relation to Mostow rigidity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness",
-    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
+    "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
+    "papers/quantum-observable-universe/blocks/thm-hyperbolic-volume-topological-invariant"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness",
   "tags": [
