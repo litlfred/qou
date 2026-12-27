@@ -480,12 +480,14 @@ export default chapter({
 
     // ── Particles ─────────────────────────────────────────────────────
     section({
-      title: "Harmonic particle states and categorical points",
+      title: "Particle states and categorical points",
       label: "sec:particles",
       blocks: [
         "particles-intro",
         "q-harmonic-form",
         "fermion-boson-decomposition",
+        "harmonic-forms-weight-zero",
+        "harmonic-forms-weight-zero-proof",
         "categorical-point",
         "categorical-point-explication",
       ],

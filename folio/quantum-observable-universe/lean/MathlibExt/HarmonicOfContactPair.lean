@@ -31,7 +31,7 @@ the classical fact that a connected group of isometries fixes every harmonic for
 `T = a + (1 - a) θι`. This `T` is positive, so `d α = 0` and `L α = d ι α`, and
 `⟨T L α, L α⟩ = ⟨D ι α, L α⟩ = 0`, so `L α = 0`.
 
-**An eigenform with a part of non-zero weight has a positive eigenvalue** (`eigenvalue_pos`). If
+**An eigenform with a part of non-zero weight has a positive eigenvalue** (`fermion_eigenvalue`). If
 `Δ α = μ α`, then `μ ⟨α, α⟩ = |δ α|² + |D α|²`, so `μ ≥ 0`, and `μ = 0` makes `α` harmonic.
 
 **A connection only shifts the weight** (`mem_of_harmonic_connection`). The proof never uses
@@ -187,26 +187,33 @@ theorem mem_zero_of_harmonic [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
     (fun n x hx => by rw [add_zero]; exact hw n x hx)
     (lie_eq_zero_of_harmonic hB hc hP ha hD hadj hL hα)
 
-/-- **An eigenform with a part of non-zero weight has a positive eigenvalue.** -/
-theorem eigenvalue_pos [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
-    [DirectSum.Decomposition 𝒜] (hB : IsPositivePairing B) (hc : IsContactPair ι θ)
-    (hP : ∀ x y, B (θ (ι x)) y = B x (θ (ι y))) (ha : 0 < a)
-    (hD : ∀ x, D x = a • d x + (1 - a) • θ (ι (d x))) (hadj : ∀ x y, B (D x) y = B x (δ y))
-    (hL : ∀ x, δ (d (ι x) + ι (d x)) = d (ι (δ x)) + ι (d (δ x)))
-    (hw : ∀ n, ∀ x ∈ 𝒜 n, d (ι x) + ι (d x) = n • x) {α : M} {μ : R}
-    (hα : D (δ α) + δ (D α) = μ • α) (h0 : α ∉ 𝒜 0) : 0 < μ := by
-  have hne : α ≠ 0 := fun h => h0 (h ▸ zero_mem _)
+/-- **The eigenvalues of `Dδ + δD` are not negative**, for every pair of adjoint operators. -/
+theorem eigenvalue_nonneg (hB : IsPositivePairing B) (hadj : ∀ x y, B (D x) y = B x (δ y))
+    {α : M} {μ : R} (hne : α ≠ 0) (hα : D (δ α) + δ (D α) = μ • α) : 0 ≤ μ := by
   have hpos : 0 < B α α := (hB.nonneg α).lt_of_ne fun h => hne (hB.definite α h.symm)
   have h1 : B (δ α) (δ α) + B (D α) (D α) = μ * B α α := by
     have h3 : B (D (δ α)) α = B (δ α) (δ α) := hadj _ _
     have h4 : B (δ (D α)) α = B (D α) (D α) := by rw [hB.symm, ← hadj]
     rw [← hB.smul, ← hα, map_add, AddMonoidHom.add_apply, h3, h4]
-  have h2 : 0 ≤ μ := by
-    refine le_of_not_gt fun h => ?_
-    have := mul_neg_of_neg_of_pos h hpos
-    linarith [hB.nonneg (δ α), hB.nonneg (D α)]
-  refine h2.lt_of_ne fun h => h0 (mem_zero_of_harmonic 𝒜 hB hc hP ha hD hadj hL hw ?_)
-  rw [hα, ← h, zero_smul]
+  refine le_of_not_gt fun h => ?_
+  have := mul_neg_of_neg_of_pos h hpos
+  linarith [hB.nonneg (δ α), hB.nonneg (D α)]
+
+/-- **The eigenvalue of a fermion is positive** (`prop:harmonic-forms-weight-zero`). Let `α ≠ 0` and
+`Δ α = μ α`. Then `μ ≥ 0`; if `μ = 0` then `α` has weight zero; and if `α` has a part of non-zero
+weight then `μ > 0`. -/
+theorem fermion_eigenvalue [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
+    [DirectSum.Decomposition 𝒜] (hB : IsPositivePairing B) (hc : IsContactPair ι θ)
+    (hP : ∀ x y, B (θ (ι x)) y = B x (θ (ι y))) (ha : 0 < a)
+    (hD : ∀ x, D x = a • d x + (1 - a) • θ (ι (d x))) (hadj : ∀ x y, B (D x) y = B x (δ y))
+    (hL : ∀ x, δ (d (ι x) + ι (d x)) = d (ι (δ x)) + ι (d (δ x)))
+    (hw : ∀ n, ∀ x ∈ 𝒜 n, d (ι x) + ι (d x) = n • x) {α : M} {μ : R} (hne : α ≠ 0)
+    (hα : D (δ α) + δ (D α) = μ • α) :
+    0 ≤ μ ∧ (μ = 0 → α ∈ 𝒜 0) ∧ (α ∉ 𝒜 0 → 0 < μ) := by
+  have h0 : μ = 0 → α ∈ 𝒜 0 := fun h =>
+    mem_zero_of_harmonic 𝒜 hB hc hP ha hD hadj hL hw (by rw [hα, h, zero_smul])
+  refine ⟨eigenvalue_nonneg hB hadj hne hα, h0, fun h => ?_⟩
+  exact (eigenvalue_nonneg hB hadj hne hα).lt_of_ne fun h1 => h (h0 h1.symm)
 
 /-- **A connection only shifts the weight.** Replace `d` by a covariant derivative `d` for which
 `dι + ιd` is `n + k` on the weight space `𝒜 n`. Then every harmonic form has the one weight `-k`. -/
