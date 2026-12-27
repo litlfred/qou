@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:45:00Z
+updated_at: 2026-12-27T19:58:00Z
 parent: qou-1qhv
 ---
 
@@ -46,3 +46,6 @@ riisager1992, raman2001, pritychenko2016, ritt1922, ruelle1976, riley1975. Dangl
 
 ## 2026-12-27 batch 7 (PR #20804 @ 5536ca17cf)
 silverman1986, silverman1994, silverman2009, springer2009, polishchuk-positselski2005. Dangling 384 -> 379.
+
+## 2026-12-27 batch 8 (PR #20804 @ 21e3dcf139)
+rouquier2008, raynaud1970, rothe2012, ring-schuck1980, peskin-schroeder1995, serre-tate1968. Dangling 379 -> 373.
