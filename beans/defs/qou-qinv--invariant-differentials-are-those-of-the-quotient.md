@@ -2,7 +2,7 @@
 # qou-qinv
 $schema: bean/1.0.0
 title: 'The invariant holomorphic differentials of a finite group are those of the quotient surface'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 Two additions to the proof page, no further reading needed:
 1. The first sentence of the statement (X/H is a compact Riemann surface and q is holomorphic) has no word in the proof. Say why, or say that it is the theorem `riemann_hurwitz_quotient`: near p the stabiliser is a finite group of germs, and the product of h(z) over it is a coordinate on the quotient.
 2. The numbers of fixed points for the other five types are only stated. One sentence: a fixed point is an eigenvector of the permutation on the curve. For a 5-cycle these are the four (1, ζ^k, ζ^{2k}, …) with k ≠ 0; for (2,2) they are (a, -a, b, -b, 0) with b = ±ia.
+
+2026-12-27: merged with PR #20467 (698cdee755, 2026-12-27T05:42:36Z).
