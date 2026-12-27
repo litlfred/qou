@@ -8200,6 +8200,9 @@ import QOU.Core.LayeredGluing.FlatLayers
 import QOU.Core.LayeredGluing.Folded
 import QOU.Core.LayeredGluing.FoldedBend
 import QOU.Core.LayeredGluing.FoldedCyclic
+import QOU.Core.FanSlope
+import QOU.Core.LayeredGluing.FoldedSurface
+import QOU.Core.PillowSquares
 import QOU.Core.LayeredGluing.FoldedEdges
 import QOU.Core.LayeredGluing.FoldedShapes
 import QOU.Core.LayeredGluing.PositiveAngles
@@ -14688,6 +14691,11 @@ import QOU.Transcendental.SimplexGluing.WordThick
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipFormula
 import QOU.Transcendental.SimplexGluing.ZipModel
+import QOU.Transcendental.SimplexGluing.FanBridge
+import QOU.Transcendental.SimplexGluing.FoldedStack
+import QOU.Transcendental.SimplexGluing.SquareEnd
+import QOU.Transcendental.SimplexGluing.SquareFan
+import QOU.Transcendental.SimplexGluing.SquareFold
 import QOU.Transcendental.SimplexShift
 import QOU.Transcendental.SimplexShift.Defs
 import QOU.Transcendental.SimplexShift.HasFDerivSoftmax
@@ -15591,6 +15599,12 @@ import QOU.Transcendental.LayeredGluing.PillowDraw
 import QOU.Transcendental.LayeredGluing.WordBundle
 import QOU.Transcendental.LayeredGluing.WordClosedBraid
 import QOU.Transcendental.LayeredGluing.WordBraidAxis
+import QOU.Transcendental.LayeredGluing.EightEleven
+import QOU.Transcendental.LayeredGluing.FoldedComplement
+import QOU.Transcendental.LayeredGluing.FoldedLink
+import QOU.Transcendental.LayeredGluing.FoldedThick
+import QOU.Transcendental.LayeredGluing.FoldedVolume
+import QOU.Transcendental.LayeredGluing.FoldedVolumeConjecture
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
 import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
