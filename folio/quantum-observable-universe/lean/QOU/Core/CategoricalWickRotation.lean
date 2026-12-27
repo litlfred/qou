@@ -27,9 +27,9 @@ the Fourier axis and wrong on the Laplace axis.
 The hypotheses are three identities of the family (`IsRealFamily`): it is additive in the
 parameter, trivial at `0`, and has real coefficients. For `q ≠ 1` the `q`-exponential of one
 variable is not additive: the coefficient of `s²` in `exp_q(s) exp_q(-s)` is `2/[2]_q - 1`. So
-the crossing statements are about additive families, not about `exp_q`. The hypotheses hold for the group algebra of the
-Gaussian integers (`gaussian_isRealFamily`), where the crossing at `i` is not its own inverse
-(`gaussian_crossing_ne_inv`), so the reversal has content.
+the crossing statements are about additive families, not about `exp_q`. The hypotheses hold for
+the group algebra of the Gaussian integers (`gaussian_isRealFamily`), where the crossing at `i`
+is not its own inverse (`gaussian_crossing_ne_inv`), so the reversal has content.
 -/
 
 namespace QOU.WickRotation
