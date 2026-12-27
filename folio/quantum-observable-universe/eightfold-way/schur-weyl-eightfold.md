@@ -76,12 +76,12 @@ The following are proved:
 These dimensions are those of the modules themselves: they are the
 [dimension formula](#prop:weyl-module-dimension) at $n = 3$, and the row cap $\ell(\lambda) \leq N$
 is part of [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality). So the eightfold-way
-classification is not "approximately available" at $N = 2$ --- it is structurally unavailable, and the
+classification is not "approximately available" at $N = 2$: it is structurally unavailable, and the
 invariant that excludes it is the Schur--Weyl row cap. Whether some construction supplies $N = 3$ is
 [open](#rem:eightfold-open-problems).
 
 **The duality itself is proved for every $N$.**
-Over $\mathbb{C}$, and in the formal proof over any field, for $q \neq 0$ not a root of unity, the images of
+Over $\mathbb{C}$, and indeed over any field, for $q \neq 0$ not a root of unity, the images of
 $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ on $V^{\otimes n}$ are each other's commutants
 ([quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)). For $\dim V = 2$ and the same $q$ more is known:
 the quantum trace of the action, divided by $[2]_q^{\,n}$, is the Markov trace with $z = q^3/(q^2+1)$, the kernel of the action is
@@ -107,8 +107,8 @@ construction directions are:
 requirement that $\mathrm{Sym}^2(W)$ contain no singlet.  Its
 representation-theoretic content is proved: at dimension three, passing
 the gate forces a complex-type summand,
-so the icosahedral triple $T_1$ --- a rotation representation of
-$A_5 \subset \mathrm{SO}(3)$, hence real --- fails, while the octonionic $\mathbf{3}$ of the decomposition
+so the icosahedral triple $T_1$, a rotation representation of
+$A_5 \subset \mathrm{SO}(3)$ and hence real, fails, while the octonionic $\mathbf{3}$ of the decomposition
 $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3$
 \cite{gunaydin-gursey1973} **passes**.  That the Günaydin--Gürsey triple is
 complex type is proved ([Proposition](#prop:color-su3-from-g2)): on the colour triplet

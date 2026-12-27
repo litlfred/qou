@@ -2,7 +2,7 @@
 """qbeta_radius_of_convergence_gate_probe.py — verify the §4(a) radius-of-
 convergence formalize-first gate for the Q_β c_k precision ladder.
 
-Sibling probe to `conj:q-beta-radius-of-convergence-gate`. Codifies the
+Sibling probe to `q-beta-radius-of-convergence-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E). Codifies the
 §4(a) formalize-first invariant from
 `docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md` +
 `docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md`:
