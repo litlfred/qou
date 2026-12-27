@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-24T07:32:19Z
+updated_at: 2026-12-27T17:17:10Z
 parent: qou-k3er
 ---
 
@@ -46,3 +46,9 @@ Tranche 2 (2026-12-23). In folio-assistant-sci: #363 lean-restatement-audits (se
 2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
 
 2026-12-24 07:35Z: PR 18601 merged 07:25Z: scripts/lean-qa.py runs the science-layer audits and the replaced copies are in the Recycle Bin. Left: the audits still kept in qou that have no general version, named above.
+
+2026-12-27 (thread "Drain stability epic, third sibling"), measured on qou main 29edf2a17e: do the science-layer audits cover the kept `lean-cited-not-proved-audit.py`? Yes, once they are given the same scope.
+- Unowned classes: qou's script 669, sci `lean-assertion-audits --audit uninhabited-class` 669 with `--root folio`, same set. With `--root .` sci finds 659, because instances in `docs/audits/*.lean` probe files count as providers.
+- Self-proving fields: 15 carriers on both sides; qou's 8 "consumed" are sci's 8 strong.
+- Real sorries: 8, all cited, all in fothleitner2003. sci `lean-audit.ts --paper fothleitner2003-quaternionic-flags` gives 8 sorries, 0 uncited. It could not run on qou at all before folio-assistant-sci #381 (issue #380): no `--paper` flag, and qou has six papers.
+- Left: the script's prop-field shape table ("self-nominating" vs "parameterised") has no sci counterpart beyond the self-proved-field grades. Retiring the script is an owner call, not done here.
