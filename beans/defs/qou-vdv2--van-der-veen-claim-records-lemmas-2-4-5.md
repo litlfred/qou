@@ -19,3 +19,5 @@ The main theorem and Lemmas 1 and 3 are on main (bean qou-vdwc, `WhiteheadChains
 - [ ] Lemma 2 (a) and (b) in Lean, with signed distances (the printed absolute values are wrong)
 - [ ] Lemmas 4 and 5 in terms of the central term S~_N
 - [ ] tags; audit shows the claims as proved
+
+2026-12-27: Lemmas 2, 4, 5 proved, seven claims linked, commit b117ed4fd1 saved as cited-results/van-der-veen/0001.patch in the project files; paper-preflight pass; ratchets running, then the owner card.

@@ -26,3 +26,5 @@ Main already proves Theorems 2.2, 6.5, 7.1 and Proposition 3.3 with claim tags, 
 2026-12-27: Theorem 5.4 is proved in full in Lean (`QMat.dualPair`, over any commutative ring with q a unit), not yet on a branch upstream; files saved under cited-results/toledano-laredo-5-4. It will go in its own PR after an owner card.
 
 2026-12-27: PR 21025 (head 6b4173d688) merged at 22:11:30Z, merge commit b3f12e25e6: Theorem 3.5, Corollary 3.6 and part of Lemma 6.1 are on main. This bean stays open for Theorems 5.1 and 5.4 (local commit afe51a32d7, checks running, own PR after an owner card).
+
+2026-12-27: PR  opened (head 0b349da6a1) with Theorems 5.4 and 5.1, owner card tap 22:43:39Z, DR-3405. 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS.
