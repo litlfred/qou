@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:30:42Z
+updated_at: 2026-12-27T18:31:50Z
 parent: qou-5vkl
 ---
 
@@ -487,3 +487,5 @@ Slice 3 takes computations/audits/ (the 16 reds, minus any a-K one held by "Drai
 
 ## 2026-12-27 18:35Z group claimed (thread "Drain stability beans, slice 3 of 5")
 Slice 3 takes the top-level computations/*.witness.json reds (72 on the 17:30Z count). Measure-only first; same method as qbeta.
+
+2026-12-27 19:0xZ slice 4 (PR #20785 abafcfd2c7): deltalambda group done. 13/13 still red after re-run on main. 4 refreshed (stale inputs): he4-binding-k-averaged-interface (He-4 canonical tr_M 0.161 -> 0.0112 after a6a56c2374; miss 22.8% -> 1006%), extensivity-gap-synthesis, two perknot T/3He (target 1.3671 -> 1.3775). Need arc author: deltalambda-o1-manybody (B_dim/A now peaks at He-4, hardcoded verdict premise A3 fails); theta-lambda-magnitude-kernel (kappa 29.08 vs literal 6.04 from another witness). Rest recorded negatives; a4-brunnian is the known C-vs-D owner question. Table: /mnt/project-files/ad4t-slice4-2026-12-27/deltalambda.md. Shell/Coulomb (17) re-runs in progress.
