@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-rordpb/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-rordpb/_build-record.json"
-      },
-      "slug": "claude-project-thread-rordpb",
-      "branch": "claude/project-thread-rordpb",
-      "commit": "bde155de264b8d7ce4e263734c3d6f02c3e73f21",
-      "builtAt": "2026-12-27T07:07:57Z",
-      "pr": 20445,
-      "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it"
-    },
-    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
@@ -32,10 +16,26 @@
       },
       "slug": "claude-project-thread-l02lr3",
       "branch": "claude/project-thread-l02lr3",
-      "commit": "b116e4c1174f6e2bc14ddc3d1c5b3ea5691b3137",
-      "builtAt": "2026-12-27T06:59:12Z",
+      "commit": "427cbdb9c93633c7120d7c7cf6f3a5b7d9ab8295",
+      "builtAt": "2026-12-27T08:25:43Z",
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
+      "@id": "./claude-project-thread-rordpb/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-rordpb/_build-record.json"
+      },
+      "slug": "claude-project-thread-rordpb",
+      "branch": "claude/project-thread-rordpb",
+      "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
+      "builtAt": "2026-12-27T08:15:17Z",
+      "pr": 20445,
+      "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it"
     },
     {
       "@id": "./claude-slim-preview-test-uipv/",
