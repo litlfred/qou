@@ -2,14 +2,14 @@
 # qou-hbcy
 $schema: bean/1.0.0
 title: "Habiro's theorem: the coloured Jones polynomials of every knot have a cyclotomic expansion with integral coefficients"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T19:05:53Z
-updated_at: 2026-12-27T19:05:53Z
+updated_at: 2026-12-27T23:40:00Z
 ---
 
 Cited to habiro2008 in `prop:cyclotomic-expansion-criterion`, `prop:habiro-trefoil-cyclotomic-expansion`, `descended-level-zero-proof`. Claimed by the thread "Prove cited information and knot results in Lean" (R5-N7).
@@ -55,3 +55,7 @@ Lean: the 689 files of the repository that both theorems need were compiled, 670
 
 Suggestion: in the paragraph on rational points, say that e is 1 also on the part of the period prime to st. The period there includes the denominator of r.
 2026-12-27: PR #20990 opened after the owner's tap (head 8dceb6edc9).
+
+## Merged
+
+PR #20990, merged 2026-12-27.

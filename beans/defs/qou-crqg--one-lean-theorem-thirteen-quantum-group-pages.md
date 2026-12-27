@@ -30,3 +30,7 @@ Notes, no change asked:
 - `modular_branching_rule`: the i-restriction is the maximal generalised eigenspace of the last Jucys–Murphy element, simple modules are nonzero by definition, and items 1, 2 and the closing equivalence are all stated. The example (2,1) is not in the theorem.
 - `temperley_lieb_sum_open_xxz_chain`: index 1 is e_+, index 0 is e_−; the formula for the entries gives both displayed values of e_k.
 - `hecke_groebner_shirshov_basis`: m = n − 1 letters, and `DecidableEq K` is no restriction classically.
+
+## Clause settled
+
+`Integrable` for the module of the empty partition is now the first conjunct of item 2 of `basic_module_crystal_base`. Head e323d1466e7279a91a7cd07df9e3d60347661be3, PR #21062.

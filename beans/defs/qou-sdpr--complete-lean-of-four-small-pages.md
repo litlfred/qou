@@ -2,14 +2,14 @@
 # qou-sdpr
 $schema: bean/1.0.0
 title: "Four small pages: one Lean theorem for the whole statement (SDP weak duality over ordered rings, torus-knot inflection count, crossed-module inertia, Temperley-Lieb strand)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T20:30:00Z
-updated_at: 2026-12-27T20:30:00Z
+updated_at: 2026-12-27T23:40:00Z
 ---
 
 Claimed by the thread "Prove cited information and knot results in Lean" (R5-N7).
@@ -43,3 +43,7 @@ Read at f3b0b01203: the four pages, their proofs and the Lean. All four theorems
 2026-12-27 20:35Z: condition settled at head f7fb1908d7 (only that clause added).
 
 2026-12-27 21:05Z: owner approved on a card; PR 21012, checks running.
+
+## Merged
+
+PR #21012, merged 2026-12-27.

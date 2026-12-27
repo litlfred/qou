@@ -2,14 +2,14 @@
 # qou-dlzr
 $schema: bean/1.0.0
 title: "prop:descended-level-zero in Lean: the regularised colour sums vanish at every jet level, for knots and links"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T19:51:48Z
-updated_at: 2026-12-27T19:51:48Z
+updated_at: 2026-12-27T23:40:00Z
 ---
 
 The Lean reference of `prop:descended-level-zero` proves only the pairing identity (even sums regularise to -f(0)/2). The page treats A and A ⊗ A; level n needs the tensor power 2^n, and "each component of a link is treated the same way" is not argued. Claimed by the thread "Prove cited information and knot results in Lean" (R5-N7).
@@ -41,3 +41,7 @@ Suggestions, not conditions: (a) name in the statement the ring condition (2 and
 2026-12-27: reader's condition settled at 51cc07c68b (commutative-model remark). Card renewed with the remark on it; waits for the owner.
 
 2026-12-27 21:05Z: owner approved on a card; PR 21005, checks running.
+
+## Merged
+
+PR #21005, merged 2026-12-27.

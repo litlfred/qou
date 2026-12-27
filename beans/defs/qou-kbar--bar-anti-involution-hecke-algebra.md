@@ -2,14 +2,14 @@
 # qou-kbar
 $schema: bean/1.0.0
 title: "prop:kl-bar-hecke-anti-involution in Lean: existence, uniqueness and the trace of the bar anti-involution"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T20:10:00Z
-updated_at: 2026-12-27T20:10:00Z
+updated_at: 2026-12-27T23:40:00Z
 ---
 
 The existence of the anti-involution S on H_n (item 1) is cited; the Lean reference proves only scalar identities for one generator. Claimed by the thread "Prove cited information and knot results in Lean" (R5-N7).
@@ -35,3 +35,7 @@ Suggestions, not conditions: (a) item 2 "sends σ_i ↦ σ_i^{-1}, for any i" ca
 2026-12-27: the reader's two wording suggestions are in, head 9ba26508f0. Waits for the owner's card.
 
 2026-12-27 21:05Z: owner approved on a card; PR 21007, checks running.
+
+## Merged
+
+PR #21007, merged 2026-12-27.

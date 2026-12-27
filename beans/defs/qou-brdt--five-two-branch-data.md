@@ -2,14 +2,14 @@
 # qou-brdt
 $schema: bean/1.0.0
 title: "5_2 branch data and reflection sum for the actual dilogarithm"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T21:15:00Z
-updated_at: 2026-12-27T21:15:00Z
+updated_at: 2026-12-27T23:40:00Z
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). `prop:five-two-branch-data-reflection-sum`: the reflection identity is a hypothesis on an abstract function and only the existence of the branch integers is proved. New: the integers are +1, -1, 0, and the sum holds for the continued dilogarithm.
@@ -35,3 +35,7 @@ Suggestion, not a condition: write "at x = 1" (that is u = 0) in the last senten
 2026-12-27: second reading signed at 24ffd05864, no condition.
 
 2026-12-27: opened as PR #21023 (owner card 21:39Z), head 8516f5f107eec00a107aa49d15c10b66159bd321; only "at x = 1" and the index changed since the reading.
+
+## Merged
+
+PR #21023, merged 2026-12-27.
