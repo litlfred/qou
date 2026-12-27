@@ -2,17 +2,16 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NoncommRing
 
 /-!
 # The circle shared by Bring's surface and the Podleś spheres (bean `qou-geou`)
 
 Audit: `docs/audits/2026-12-27-hbar-and-q-on-the-shared-circle.md`.
-Everything is over a commutative ring; operators are elements of `Module.End`.
+Everything is over a commutative ring; operators on `Rⁿ` are given as maps
+of functions `Fin n → R`, and `linear` says that they are linear.
 `q` is a unit, `ζ` a unit, `n` the number of states, `c` the Podleś parameter.
 
 1. `forced_root` : if `A` depends only on a rotation of order `m`, the relation `x A = q² A x`
@@ -62,45 +61,50 @@ section Model
 variable {R : Type*} [CommRing R] (q ζ : Rˣ) (n : ℕ) (s : R)
 
 /-- `A` has eigenvalues `s, s q², …, s q^(2(n-1))`. -/
-def A : Module.End R (Fin n → R) where
-  toFun f k := s * (q : R) ^ (2 * k.1) * f k
-  map_add' f g := by ext k; simp [mul_add]
-  map_smul' r f := by ext k; simp; ring
+def A (f : Fin n → R) : Fin n → R := fun k => s * (q : R) ^ (2 * k.1) * f k
 
 /-- The rotation, with eigenvalues `1, ζ, …, ζ^(n-1)`. -/
-def rot : Module.End R (Fin n → R) where
-  toFun f k := (ζ : R) ^ k.1 * f k
-  map_add' f g := by ext k; simp [mul_add]
-  map_smul' r f := by ext k; simp; ring
+def rot (f : Fin n → R) : Fin n → R := fun k => (ζ : R) ^ k.1 * f k
 
 /-- The raising operator `e_k ↦ e_(k+1)`. -/
-def y : Module.End R (Fin n → R) where
-  toFun f k := if h : 0 < k.1 then f ⟨k.1 - 1, by omega⟩ else 0
-  map_add' f g := by ext k; by_cases h : 0 < k.1 <;> simp [h]
-  map_smul' r f := by ext k; by_cases h : 0 < k.1 <;> simp [h]
+def y (f : Fin n → R) : Fin n → R := fun k =>
+  if _h : 0 < k.1 then f ⟨k.1 - 1, by omega⟩ else 0
 
 /-- The lowering operator `e_(k+1) ↦ (c + a - a²) e_k`, `a = s q^(2(k+1))`, `c = -s(1-s)`. -/
-def x : Module.End R (Fin n → R) where
-  toFun f k := if h : k.1 + 1 < n then
+def x (f : Fin n → R) : Fin n → R := fun k =>
+  if h : k.1 + 1 < n then
     (-(s * (1 - s)) + s * (q : R) ^ (2 * (k.1 + 1)) - (s * (q : R) ^ (2 * (k.1 + 1))) ^ 2)
       * f ⟨k.1 + 1, h⟩ else 0
-  map_add' f g := by ext k; by_cases h : k.1 + 1 < n <;> simp [h, mul_add]
-  map_smul' r f := by ext k; by_cases h : k.1 + 1 < n <;> simp [h]; ring
 
-theorem podles_xA : x q n s * A q n s = ((q : R) ^ 2) • (A q n s * x q n s) := by
-  ext1 f; funext k
+/-- All four operators are linear over `R`. -/
+theorem linear (r : R) (f g : Fin n → R) :
+    A q n s (r • f + g) = r • A q n s f + A q n s g ∧
+    rot ζ n (r • f + g) = r • rot ζ n f + rot ζ n g ∧
+    y n (r • f + g) = r • y n f + y n g ∧
+    x q n s (r • f + g) = r • x q n s f + x q n s g := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> funext k
+  · simp [A]; ring
+  · simp [rot]; ring
+  · by_cases h : 0 < k.1 <;> simp [y, h]
+  · by_cases h : k.1 + 1 < n <;> simp [x, h]; ring
+
+theorem podles_xA (f : Fin n → R) :
+    x q n s (A q n s f) = (q : R) ^ 2 • A q n s (x q n s f) := by
+  funext k
   by_cases h : k.1 + 1 < n <;> simp [x, A, h]
   ring
 
-theorem podles_Ay : A q n s * y n = ((q : R) ^ 2) • (y n * A q n s) := by
-  ext1 f; funext k
+theorem podles_Ay (f : Fin n → R) :
+    A q n s (y n f) = (q : R) ^ 2 • y n (A q n s f) := by
+  funext k
   by_cases h : 0 < k.1
   · obtain ⟨j, hj⟩ : ∃ j, k.1 = j + 1 := ⟨k.1 - 1, by omega⟩
     simp [y, A, hj]; ring
   · simp [y, A, h]
 
-theorem podles_yx : y n * x q n s = (-(s * (1 - s))) • 1 + A q n s - A q n s * A q n s := by
-  ext1 f; funext k
+theorem podles_yx (f : Fin n → R) :
+    y n (x q n s f) = (-(s * (1 - s))) • f + A q n s f - A q n s (A q n s f) := by
+  funext k
   by_cases h : 0 < k.1
   · obtain ⟨j, hj⟩ : ∃ j, k.1 = j + 1 := ⟨k.1 - 1, by omega⟩
     have hk : (⟨j + 1, by omega⟩ : Fin n) = k := Fin.ext hj.symm
@@ -110,29 +114,29 @@ theorem podles_yx : y n * x q n s = (-(s * (1 - s))) • 1 + A q n s - A q n s *
     simp [y, A, h0]; ring
 
 /-- The last relation needs the size condition `s (1 + q^(2n)) = 1`. -/
-theorem podles_xy (hs : s * (1 + (q : R) ^ (2 * n)) = 1) :
-    x q n s * y n = (-(s * (1 - s))) • 1 + ((q : R) ^ 2) • A q n s
-      - ((q : R) ^ 4) • (A q n s * A q n s) := by
-  ext1 f; funext k
+theorem podles_xy (hs : s * (1 + (q : R) ^ (2 * n)) = 1) (f : Fin n → R) :
+    x q n s (y n f) = (-(s * (1 - s))) • f + (q : R) ^ 2 • A q n s f
+      - (q : R) ^ 4 • A q n s (A q n s f) := by
+  funext k
   by_cases h : k.1 + 1 < n
   · simp [y, x, A, h]; ring
   · have hk : n = k.1 + 1 := by omega
     have hs' : s * (1 + (q : R) ^ (2 * (k.1 + 1))) = 1 := by rw [← hk]; exact hs
-    simp [y, x, A, h]
+    simp [x, A, h]
     linear_combination (s * (q : R) ^ (2 * (k.1 + 1)) - s) * f k * hs'
 
-theorem rot_comm_A : rot ζ n * A q n s = A q n s * rot ζ n := by
-  ext1 f; funext k; simp [rot, A]; ring
+theorem rot_comm_A (f : Fin n → R) : rot ζ n (A q n s f) = A q n s (rot ζ n f) := by
+  funext k; simp [rot, A]; ring
 
-theorem rot_y : rot ζ n * y n = (ζ : R) • (y n * rot ζ n) := by
-  ext1 f; funext k
+theorem rot_y (f : Fin n → R) : rot ζ n (y n f) = (ζ : R) • y n (rot ζ n f) := by
+  funext k
   by_cases h : 0 < k.1
   · obtain ⟨j, hj⟩ : ∃ j, k.1 = j + 1 := ⟨k.1 - 1, by omega⟩
     simp [y, rot, hj]; ring
   · simp [y, rot, h]
 
-theorem rot_x : x q n s * rot ζ n = (ζ : R) • (rot ζ n * x q n s) := by
-  ext1 f; funext k
+theorem rot_x (f : Fin n → R) : x q n s (rot ζ n f) = (ζ : R) • rot ζ n (x q n s f) := by
+  funext k
   by_cases h : k.1 + 1 < n <;> simp [x, rot, h]
   ring
 

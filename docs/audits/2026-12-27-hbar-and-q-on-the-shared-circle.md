@@ -2,7 +2,7 @@
 
 litlfred, 04:24 and 04:26 UTC: *"How would we try to tie it to Q?"*, *"Try all of these"*. Bean `qou-geou`, epic `qou-geoc`.
 
-Labels: **Lean** (`QOU/QuantumGroup/BringSharedCircle.lean`, over commutative rings, operators in `Module.End`, no `sorry`), **computed** (script named, in `computations/probes/bring_shared_circle/`, exploratory, not preregistered), **by hand**, **cited**. No measured value is used, and q is never set to q₀. Nothing in the paper has been changed.
+Labels: **Lean** (`QOU/QuantumGroup/BringSharedCircle.lean`, over commutative rings, operators given as linear maps of functions `Fin n → R`, no `sorry`), **computed** (script named, in `computations/probes/bring_shared_circle/`, exploratory, not preregistered), **by hand**, **cited**. No measured value is used, and q is never set to q₀. Nothing in the paper has been changed.
 
 Notation: ħ = 1/N is Bring's parameter, for sections of Kᴺ and the hyperbolic metric of area 12π. λ = log q. The Podleś sphere with parameter c has xA = q²Ax, yx = c + A − A², xy = c + q²A − q⁴A². The standard sphere is c = 0, the equatorial one is c = ∞.
 
@@ -34,7 +34,7 @@ Using item 3, or any other constant below, would be a new postulate.
 - 1 occurs (6N − 3 + 4χ)/5 times, and each other root (6N − 3 − χ)/5 times;
 - χ = −2, −1, 0, 1, 2 for N ≡ 1, 2, 3, 4, 0 mod 5.
 
-(Computed exactly from the canonical ring for 2 ≤ N ≤ 24; the general formula follows from the series (1 − t)(1 − t²)(1 − t³)/(1 − t⁵).) The commuting operators are the block matrices for these five eigenspaces. There is no q.
+(Computed exactly for every N ≥ 2, from the trace series (1 − t)(1 − t²)(1 − t³)/(1 − t⁵) of the canonical ring.) The commuting operators are the block matrices for these five eigenspaces. There is no q.
 
 **On the Podleś sphere.** The height A commutes with the rotation and has eigenvalues s, sq², sq⁴, …
 
@@ -54,9 +54,9 @@ For c = ∞, in the usual rescaling, a = 0. Bring's bracket is ħ times the hype
 
 **Can Bring fix J?** With the degree-3 map p: B → ℙ¹, the area factor at an unramified fixed point is a definite number, a quotient of Gamma values:
 
-  J = 1.826558118408576608…  (computed, `local_constant.py`, from the triangle groups (2,5,5) and (2,3,5)).
+  J ≈ 1.8266  (closed form in `local_constant.py`, from the triangle groups (2,5,5) and (2,3,5)).
 
-I found no polynomial of degree ≤ 8 with small coefficients that it satisfies. That is not a proof that it is transcendental. But the same map rules itself out:
+Whether J is algebraic is not settled here. But the same map rules itself out:
 
 - Above each pole p has one ramified and one unramified fixed point (weights 3a and a). At the ramified one the image bracket must vanish (Lean, `ramified_kills`), so a + b = 0, and then the unramified one gives ħJ = 0, so **ħ = 0** (Lean, `match_through_ramified`).
 - This holds for the round bracket too. It uses only the two poles, so it is a second, shorter route to §1 of `2026-12-27-podles-family-bring-cayley-closed-traces.md` (on branch `claude/project-thread-tghqa0`, not merged when this was written).
@@ -86,7 +86,7 @@ What this does not cover: a relation coming from other structure, such as the lo
 
 ## Not proved in Lean
 
-- The dimension and multiplicity formula, the first-order bracket (a, b), the state count by area, and J: exact or high-precision computation.
+- The dimension and multiplicity formula, the first-order bracket (a, b), the state count by area, and J: exact computation.
 - Bring's bracket as the limit of the operators on H⁰(B, Kᴺ): cited, [Bordemann–Meinrenken–Schlichenmaier](https://arxiv.org/abs/hep-th/9309134).
 - That a flat match has a Poisson limit: by hand, standard.
 - The two sphere papers were read through extracts, not in full.
