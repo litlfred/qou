@@ -12,7 +12,6 @@ export default definition({
   },
   uses: [
     "prop:q-beta-bar-even-kernel-invariant",
-    "conj:q-beta-radius-of-convergence-gate",
     "prop:q-beta-q-eq-one-shadow-gate",
     "rem:q-beta-direction-sanity-gate",
     "conj:q-beta-c-k-recursion-from-habiro-q-difference",

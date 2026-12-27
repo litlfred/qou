@@ -15,7 +15,6 @@
   "title": "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant",
-    "papers/quantum-observable-universe/blocks/conj-q-beta-radius-of-convergence-gate",
     "papers/quantum-observable-universe/blocks/prop-q-beta-q-eq-one-shadow-gate",
     "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate",
     "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
