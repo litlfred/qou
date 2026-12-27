@@ -314,12 +314,11 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
+      title: "Задачи: the mass identity for $\\mathrm{SU}(2)$",
       label: "sec:mass-endomorphism-zadachi",
       blocks: [
         "mass-endomorphism-zadachi-intro",
         "mass-identity-su2",
-        "topological-mass-su2",
       ],
     }),
 

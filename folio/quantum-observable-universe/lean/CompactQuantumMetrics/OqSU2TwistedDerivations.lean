@@ -108,13 +108,13 @@ theorem twistedDerivation_rels (φ : OqSU2 R q →ₗ[R] R)
 
 end twisted
 
-section field
+section domain
 
-variable {K : Type*} [Field K] (q u : Kˣ)
+variable {K : Type*} [CommRing K] (q u : Kˣ)
 
-/-- **Off-diagonal fields are twisted by the pivotal point.** Over a field, a
-`χ_u`-twisted derivation that is non-zero on `β` or on `γ` has `u = q⁻¹`. -/
-theorem twistedDerivation_offDiag_forces (φ : OqSU2 K q →ₗ[K] K)
+/-- **Off-diagonal fields are twisted by the pivotal point.** Over an integral
+domain, a `χ_u`-twisted derivation that is non-zero on `β` or on `γ` has `u = q⁻¹`. -/
+theorem twistedDerivation_offDiag_forces [NoZeroDivisors K] (φ : OqSU2 K q →ₗ[K] K)
     (hφ : ∀ x y : OqSU2 K q,
       φ (x * y) = φ x * diagCharAlgHom q u y + counit q x * φ y)
     (hoff : φ (β q) ≠ 0 ∨ φ (γ q) ≠ 0) : u = q⁻¹ := by
@@ -123,39 +123,32 @@ theorem twistedDerivation_offDiag_forces (φ : OqSU2 K q →ₗ[K] K)
     rcases hoff with h | h
     · exact (mul_eq_zero.mp hb).resolve_right h
     · exact (mul_eq_zero.mp hg).resolve_right h
-  apply Units.ext
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
-  simp only [Units.val_inv_eq_inv_val]
-  linear_combination (-((q : K))⁻¹) * hqu - (u : K) * mul_inv_cancel₀ hq0
+  exact eq_inv_of_mul_eq_one_right (Units.ext (by
+    rw [Units.val_mul, Units.val_one]
+    exact (sub_eq_zero.1 hqu).symm))
 
-/-- **Haar is fixed by its modular automorphism**, `h ∘ σ = h`, for `q² ≠ 1`. -/
-theorem haarState_modularAut (hq : (q : K) ^ 2 ≠ 1) (x : OqSU2 K q) :
+/-- **Haar is fixed by its modular automorphism**, `h ∘ σ = h`, if `q² - 1` is a unit. -/
+theorem haarState_modularAut (hu : IsUnit ((q : K) ^ 2 - 1)) (x : OqSU2 K q) :
     haarState q (modularAut q x) = haarState q x := by
-  have hu : IsUnit ((q : K) ^ 2 - 1) := (sub_ne_zero.mpr hq).isUnit
   rw [modularAut_eq_twoSided, AlgHom.comp_apply]
   exact (zeroWeightFunctional_leftTrans_char q _ hu _ _).trans
     (zeroWeightFunctional_rightTrans_char q _ hu _ _)
 
-end field
+end domain
 
 section jump
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The points of `Aut⊗(τ)` jump at `q = 1`.** For every `ε ≠ 0, −2` in a field `K`
-(with `1 + ε` a unit), every character of `O_{1+ε}(SU(2))` vanishes on `β`; at `q = 1` there
-is a character that does not. Over a non-archimedean `K` this holds for infinitesimal `ε`. -/
-theorem points_jump_at_one :
-    (∀ (q : Kˣ), (q : K) ≠ 1 → (q : K) ≠ -1 →
+/-- **The points of `Aut⊗(τ)` jump at `q = 1`.** For every unit `q` of a commutative ring `K`
+such that `q² - 1` is a unit, every character of `O_q(SU(2))` vanishes on `β`; at `q = 1` there
+is a character that does not. Over a field the condition is `q ≠ ±1`, and for `q = 1 + ε` over a
+non-archimedean `K` it includes infinitesimal `ε`. -/
+theorem points_jump_at_one [Nontrivial K] :
+    (∀ (q : Kˣ), IsUnit ((q : K) ^ 2 - 1) →
       ∀ χ : OqSU2 K q →ₐ[K] K, χ (β q) = 0) ∧
-    ∃ χ : OqSU2 K (1 : Kˣ) →ₐ[K] K, χ (β 1) ≠ 0 := by
-  refine ⟨fun q h1 hm1 χ => ?_, exists_nondiag_char_at_one⟩
-  have hu : IsUnit ((q : K) ^ 2 - 1) := by
-    apply Ne.isUnit
-    have : (q : K) ^ 2 - 1 = ((q : K) - 1) * ((q : K) + 1) := by ring
-    rw [this]
-    exact mul_ne_zero (sub_ne_zero.mpr h1) (fun h => hm1 (eq_neg_of_add_eq_zero_left h))
-  exact (char_offdiag_zero hu χ).1
+    ∃ χ : OqSU2 K (1 : Kˣ) →ₐ[K] K, χ (β 1) ≠ 0 :=
+  ⟨fun _ hu χ => (char_offdiag_zero hu χ).1, exists_nondiag_char_at_one⟩
 
 end jump
 
@@ -217,44 +210,38 @@ end cartan
 
 section cartanField
 
-variable {K : Type*} [Field K] (q u : Kˣ)
+variable (q u : Rˣ)
 
-/-- **Uniqueness of the Cartan functional.** Over a field, if `u ≠ q⁻¹` and `u ≠ 1`, every
-`χ_u`-twisted derivation is a scalar multiple of `ε − χ_u`:
-`φ = (φ(α) / (1 − u)) • (ε − χ_u)`. So the Cartan field of a covariant calculus is
-`(ε − χ_u)/c` with one free scale `c`; only the twist `u` and `c` remain to be fixed. -/
-theorem twistedDerivation_cartan_unique (hpiv : u ≠ q⁻¹) (h1 : (u : K) ≠ 1)
-    (φ : OqSU2 K q →ₗ[K] K)
-    (hφ : ∀ x y : OqSU2 K q,
+/-- **Uniqueness of the Cartan functional.** Over a commutative ring, if `1 - q u` is not a zero
+divisor and `1 - u` is a unit, every `χ_u`-twisted derivation is a scalar multiple of `ε − χ_u`:
+`φ = φ(α) (1 − u)⁻¹ • (ε − χ_u)`. So the Cartan field of a covariant calculus is
+`(ε − χ_u)/c` with one free scale `c`; only the twist `u` and `c` remain to be fixed. Over a field
+the conditions are `u ≠ q⁻¹` and `u ≠ 1`. -/
+theorem twistedDerivation_cartan_unique (hpiv : 1 - (q : R) * u ∈ nonZeroDivisors R)
+    (h1 : IsUnit (1 - (u : R))) (φ : OqSU2 R q →ₗ[R] R)
+    (hφ : ∀ x y : OqSU2 R q,
       φ (x * y) = φ x * diagCharAlgHom q u y + counit q x * φ y) :
-    φ = (φ (α q) / (1 - (u : K))) •
+    φ = (φ (α q) * Ring.inverse (1 - (u : R))) •
       ((counit q).toLinearMap - (diagCharAlgHom q u).toLinearMap) := by
   obtain ⟨-, hd, hb, hg⟩ := twistedDerivation_rels q u φ hφ
-  have hqu : (1 - (q : K) * u) ≠ 0 := by
-    intro h
-    apply hpiv
-    apply Units.ext
-    have hq0 : (q : K) ≠ 0 := q.ne_zero
-    simp only [Units.val_inv_eq_inv_val]
-    linear_combination (-((q : K))⁻¹) * h - (u : K) * mul_inv_cancel₀ hq0
-  have hb0 : φ (β q) = 0 := (mul_eq_zero.mp hb).resolve_left hqu
-  have hg0 : φ (γ q) = 0 := (mul_eq_zero.mp hg).resolve_left hqu
-  have h1' : (1 - (u : K)) ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have hu0 : (u : K) ≠ 0 := u.ne_zero
+  have hb0 : φ (β q) = 0 := (mul_left_mem_nonZeroDivisors_eq_zero_iff hpiv).1 hb
+  have hg0 : φ (γ q) = 0 := (mul_left_mem_nonZeroDivisors_eq_zero_iff hpiv).1 hg
+  have h1' : (1 - (u : R)) * Ring.inverse (1 - (u : R)) = 1 := Ring.mul_inverse_cancel _ h1
   apply twistedDerivation_ext q (diagCharAlgHom q u) φ _ hφ
   · intro x y
     simp only [LinearMap.smul_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply, map_mul,
       smul_eq_mul]
     ring
-  · simp [counit, diagCharAlgHom]; rw [div_mul_cancel₀ _ h1']
+  · simp only [LinearMap.smul_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply, smul_eq_mul,
+      counit, diagCharAlgHom, liftQuadruple_alpha, Units.val_one]
+    linear_combination -φ (α q) * h1'
   · simp [counit, diagCharAlgHom, hb0]
   · simp [counit, diagCharAlgHom, hg0]
   · rw [hd]
     simp only [LinearMap.smul_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply,
-      smul_eq_mul, counit, diagCharAlgHom, liftQuadruple_delta, Units.val_one,
-      Units.val_inv_eq_inv_val]
-    linear_combination (φ (α q) * (u : K)⁻¹) * mul_inv_cancel₀ h1'
-      + (φ (α q) * (1 - (u : K))⁻¹) * mul_inv_cancel₀ hu0
+      smul_eq_mul, counit, diagCharAlgHom, liftQuadruple_delta, Units.val_one, inv_one]
+    linear_combination (φ (α q) * ↑u⁻¹) * h1' +
+      φ (α q) * Ring.inverse (1 - (u : R)) * u.mul_inv
 
 end cartanField
 

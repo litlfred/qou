@@ -21,7 +21,7 @@ Over a commutative ring `R`, `q : Rˣ`, `ζ = βγ`, `[n]_x = 1 + x + ⋯ + x^{n
 | `δ^a γ^m` | `[m]_y [a+1]_x f` (`lap_delta_gamma`) | `[m+k]_y [a+k+1]_x` = `cdiag m a` | `q [m+k+1]_y [k+1]_x` |
 
 The bidiagonal actions are `lap_ag_zeta_pow`, `lap_db_zeta_pow` and `lap_dg_zeta_pow`. Every
-diagonal is a `cdiag` of the first quadrant, so `cdiag_injective` applies, and the triangular
+diagonal is a `cdiag` of the first quadrant, so `cdiag_sub_isUnit` applies, and the triangular
 lemma gives the eigenbases `compPolyAG`, `compPolyDB`, `compPolyDG` with their span and
 leading-coefficient lemmas. `bidiag_transport` moves a bidiagonal action on `u · K[ζ]` to `K[X]`.
 
@@ -545,7 +545,7 @@ section Bidiag
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The image of `X^n` under the lower bidiagonal map with diagonal `d` and subdiagonal `s`. -/
 noncomputable def bidiagX (d s : ℕ → K) : ℕ → K[X]
@@ -598,7 +598,7 @@ section ComponentAG
 
 open Polynomial
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -639,13 +639,13 @@ theorem compPolyAG_mem (a m n : ℕ) : compPolyAG q a m n ∈ degreeLT K (n + 1)
   triPoly_mem _ _ (LcAG_tri q a m) n
 
 /-- **The eigenpolynomials span `K[X]`.** -/
-theorem compPolyAG_span (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m : ℕ) :
+theorem compPolyAG_span (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m : ℕ) :
     Submodule.span K (Set.range (compPolyAG q a m)) = ⊤ :=
-  triPoly_span _ _ (LcAG_tri q a m) (cdiag_injective q hp (a + m) 0)
+  triPoly_span _ _ (LcAG_tri q a m) (cdiag_sub_isUnit q hu (a + m) 0)
 
-theorem coeff_compPolyAG_ne_zero (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m n : ℕ) :
-    (compPolyAG q a m n).coeff n ≠ 0 :=
-  coeff_triPoly_ne_zero _ _ (LcAG_tri q a m) (cdiag_injective q hp (a + m) 0) n
+theorem coeff_compPolyAG_isUnit (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m n : ℕ) :
+    IsUnit ((compPolyAG q a m n).coeff n) :=
+  coeff_triPoly_isUnit _ _ (LcAG_tri q a m) (cdiag_sub_isUnit q hu (a + m) 0) n
 
 end ComponentAG
 
@@ -655,7 +655,7 @@ section ComponentDB
 
 open Polynomial
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -690,13 +690,13 @@ theorem compPolyDB_mem (a m n : ℕ) : compPolyDB q a m n ∈ degreeLT K (n + 1)
   triPoly_mem _ _ (LcDB_tri q a m) n
 
 /-- **The eigenpolynomials span `K[X]`.** -/
-theorem compPolyDB_span (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m : ℕ) :
+theorem compPolyDB_span (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m : ℕ) :
     Submodule.span K (Set.range (compPolyDB q a m)) = ⊤ :=
-  triPoly_span _ _ (LcDB_tri q a m) (cdiag_injective q hp 0 (a + m))
+  triPoly_span _ _ (LcDB_tri q a m) (cdiag_sub_isUnit q hu 0 (a + m))
 
-theorem coeff_compPolyDB_ne_zero (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m n : ℕ) :
-    (compPolyDB q a m n).coeff n ≠ 0 :=
-  coeff_triPoly_ne_zero _ _ (LcDB_tri q a m) (cdiag_injective q hp 0 (a + m)) n
+theorem coeff_compPolyDB_isUnit (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m n : ℕ) :
+    IsUnit ((compPolyDB q a m n).coeff n) :=
+  coeff_triPoly_isUnit _ _ (LcDB_tri q a m) (cdiag_sub_isUnit q hu 0 (a + m)) n
 
 end ComponentDB
 
@@ -706,7 +706,7 @@ section ComponentDG
 
 open Polynomial
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -741,13 +741,13 @@ theorem compPolyDG_mem (a m n : ℕ) : compPolyDG q a m n ∈ degreeLT K (n + 1)
   triPoly_mem _ _ (LcDG_tri q a m) n
 
 /-- **The eigenpolynomials span `K[X]`.** -/
-theorem compPolyDG_span (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m : ℕ) :
+theorem compPolyDG_span (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m : ℕ) :
     Submodule.span K (Set.range (compPolyDG q a m)) = ⊤ :=
-  triPoly_span _ _ (LcDG_tri q a m) (cdiag_injective q hp m a)
+  triPoly_span _ _ (LcDG_tri q a m) (cdiag_sub_isUnit q hu m a)
 
-theorem coeff_compPolyDG_ne_zero (hp : ∀ n : ℕ, ((q : K) * q) ^ (n + 1) ≠ 1) (a m n : ℕ) :
-    (compPolyDG q a m n).coeff n ≠ 0 :=
-  coeff_triPoly_ne_zero _ _ (LcDG_tri q a m) (cdiag_injective q hp m a) n
+theorem coeff_compPolyDG_isUnit (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1))) (a m n : ℕ) :
+    IsUnit ((compPolyDG q a m n).coeff n) :=
+  coeff_triPoly_isUnit _ _ (LcDG_tri q a m) (cdiag_sub_isUnit q hu m a) n
 
 end ComponentDG
 

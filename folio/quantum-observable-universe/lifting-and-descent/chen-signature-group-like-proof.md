@@ -8,7 +8,7 @@ $$
 $$
 where the last step regroups the commuting factors.
 
-*Part 4.* $S_x(\varnothing) = 1$. Every shuffle of $u$ and $v$ has length $m + n$, where $m = |u|$ and $n = |v|$. So by part 2,
+*Part 4.* In a $\mathbb{Q}$-algebra every $n!$ is a unit. $S_x(\varnothing) = 1$. Every shuffle of $u$ and $v$ has length $m + n$, where $m = |u|$ and $n = |v|$. So by part 2,
 $$
   \langle S_x, u \mathbin{\sqcup\!\sqcup} v \rangle = \frac{1}{(m+n)!}\binom{m+n}{m}P_x(u)P_x(v) = \frac{P_x(u)}{m!}\cdot\frac{P_x(v)}{n!} = S_x(u)\,S_x(v).
 $$

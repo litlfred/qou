@@ -379,3 +379,28 @@ r(dB, shell). SUPPORTED iff r_C <= -0.9 AND |r_C| >= |r_ctl| + 0.02 for each con
 the failing conditions named. The least-squares slope of dB on E_C is reported as a diagnostic only. No condition
 or threshold is dropped. Scope (a) as before. Numerics: mpmath at the probe's compute precision (correlations are
 irrational; no value is claimed exact), no float64.
+
+## Preregistration 2026-12-26, deterministic node limit for the exact-maximum rerun (written and committed before the rerun)
+
+Why: Addenda 4 and 5 stop HiGHS after 300 s of wall time. How far a time limit gets depends on the machine,
+so a rerun of the committed `ground-state-exact-maximum.witness.json` (19 of 28 rows stopped on the time
+limit, `n_swap_optimal` 1) cannot reproduce it, and the witness lacks provenance fields. Owner card
+2026-12-26 22:02Z chose "Deterministic node limit" over a second 300 s run.
+
+The one change, fixed now: each nuclide's integer program stops on a branch-and-bound node limit instead of
+a time limit. HiGHS 1.16.1, `mip_max_nodes = 1757`, `threads = 1`, `random_seed = 0`, and no time limit.
+1757 is the node count HiGHS reached in 300 s on the largest of the 28 (Z = 114, N = 176), measured
+2026-12-26 in this container before this text was written. It was chosen to match the old budget at its
+hardest point. It was not chosen by any outcome: no binding error, S value or optimality verdict of a
+node-limited run has been seen. With one thread and a fixed seed the search is deterministic, so the same
+inputs give the same rows on any machine.
+
+Unchanged: the model, the 28 nuclides, the exact mpmath re-scoring of each arrangement, and the optimality
+test (IP value not above swap + 1e-9 MeV and dual bound not above swap + 1e-6 MeV). A row whose status is
+not Optimal stays a lower bound and is reported as one. All 28 rows are recomputed from a fresh checkpoint.
+The witness records `mip_max_nodes`, `threads` and `random_seed`, and still records `time_limit_s` (now null).
+
+Reported: per nuclide the new status, S_ip and dual bound beside the committed 300 s values, and
+`n_swap_optimal` old and new. Downstream witnesses that read this one (`ground-state-exact-maximum-rescore`,
+`coulomb-shape`, `coulomb-shape-fcc`) are NOT regenerated in this run; any value of theirs that would move
+is listed, and regenerating them is the owner's call.
