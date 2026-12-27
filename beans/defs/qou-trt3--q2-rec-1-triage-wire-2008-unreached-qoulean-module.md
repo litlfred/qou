@@ -2,11 +2,11 @@
 # qou-trt3
 $schema: bean/1.0.0
 title: 'Q2-Rec-1: Triage & wire 2,008 unreached QOU/*.lean modules into paper exposition (L6 reachability ratchet)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T14:09:00Z
 parent: qou-aajn
 ---
 
@@ -19,3 +19,7 @@ Re-measured at main bef0c2941d with `python3 scripts/lean-root-coverage-audit.py
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-27 14:09Z — claimed by thread "Drain the stability epic" (session https://claude.ai/code/session_0151ZZJxkGoRHFMVuZf5E8hd)
+
+Re-measured on main 801f7d798f with a static import walk: 23,827 modules, 20,844 in the root closure, 2,983 outside (13%; `scripts/lean-root-coverage-audit.py` gives 2,991). Of the 2,983: 131 are `lean.ref` targets of paper blocks that the root does not import; 1,208 are imported by nothing (cluster heads; 244 carry a `sorry`, 4 an `axiom`); 1,644 are imported only by other unreached modules. Classifying next; siblings please leave this bean to this thread.
