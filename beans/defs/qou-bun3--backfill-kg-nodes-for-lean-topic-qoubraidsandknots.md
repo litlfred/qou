@@ -19,3 +19,6 @@ Claimed by thread "Drain work items on epics" (Carl 22:07Z "Keep draining"). Pla
 Held for owner: B3 braids inverting σ0σ1⁻¹ (photon docstrings first), shaped 2-3 move (block vs edge), TranCables partial, SkeinNormalisation finding (AGENTS (H) skein vs (J) skein in 8 blocks are different relations — content inconsistency), retire candidates (see triages).
 After PR 20129 merges: add uses prop:drinfeld-rational-associator to drinfeld-theorem-a and formal-drinfeld-kohno; jones-braid-index-corollaries can cite the Thm 8 block.
 Follow-ups: relinks in triages; docs/audits/lean-kg-coverage.json ledger stale (10k vs 25k modules); bib: toledano-laredo2000 lacks Duke data, BOPR lacks DOI.
+
+## 2026-12-27 03:3xZ
+PR 20273 open (13 blocks, Carl tap 23:24Z). Now: relinks from the four triages (blocks naming a module with no lean edge), branch claude/braids-relinks-2026-12-27; card before PR.
