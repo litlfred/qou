@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-closed-braid-weight",
+  "branch": "claude/closed-braid-weight",
+  "pr": 20338,
+  "prClosedAt": "2026-12-27T02:45:44Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T02:23:46Z",
+    "commit": "e76c46fc62dd5bcb2ae797fae82109771977cf82",
+    "base": "db2e9b722ad1421b593e8aa7153bf2e7070a8786",
+    "builder": "agent"
+  }
+}
