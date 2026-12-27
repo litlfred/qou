@@ -1,4 +1,4 @@
-*The [shell capacity](#def:electron-shell-braid-capacity) directly determines how many covalent bonds each atom can form. An atom shares electrons only when the molecular $\Phi_1$ is lower than the sum of isolated atomic $\Phi_1$ values. Sharing reduces the total quantum dilogarithm volume.*
+*The [shell capacity](#def:electron-shell-braid-capacity) determines how many covalent bonds each atom can form. An atom shares electrons only when the molecular $\Phi_1$ is lower than the sum of isolated atomic $\Phi_1$ values. Sharing reduces the total quantum dilogarithm volume.*
 
 *For the first-row atoms:*
 
