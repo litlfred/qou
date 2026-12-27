@@ -23,3 +23,7 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 
 - [ ] A Lean theorem states the isomorphism over a commutative ring, with no `sorry` and no new axioms.
 - [ ] The cited-result audit lists the claim as proved.
+
+## Log
+
+- 2026-12-27 05:50Z. Proved: `QOU.OrientedSkein.Diagram.oriented_skein_presentation` (`BraidKnotOctonion/OS/Diagram/Iso.lean`), over every commutative ring with units z, t; axioms propext, Classical.choice, Quot.sound; the audit lists `arxiv-1712.08953v1#theorem:1.1` as proved on the local branch `claude/cited-results-brundan-1-1` (commit 30a24e4272). General part: `MathlibExt/PresentedMonoidal`. Not on main: card posted for opening the PR; patch saved in the project files under `cited-results/brundan-1-1/`.
