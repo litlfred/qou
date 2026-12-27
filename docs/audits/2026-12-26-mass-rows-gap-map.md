@@ -64,8 +64,10 @@ Question: is there a principle in the corpus that fixes the integer `m` in the c
 | `2m·u²` | −0.378 % | +0.578 % |
 | `2m(1 − q⁻¹)²` | −0.558 % | +0.218 % |
 
-Scored `m = 0`: −1.333 %. CODATA needs `m_eff ≈ 1.39` (on `u²`) to `≈ 1.55` (on `[2] − 2`), so it sits strictly between `m = 1` and `m = 2` whichever carrier is used. This is the integer-gap theorem in numbers: **fixing `m` alone cannot close the split**; it can reach about −0.4 % (`m = 1`) or overshoot (`m = 2`), and the rest needs the third order as well.
+Scored `m = 0`: −1.333 %. CODATA needs `m_eff ≈ 1.39` (on `u²`), `≈ 1.55` (on `[2] − 2`) or `≈ 1.72` (on `(1 − q⁻¹)²`), so it sits strictly between `m = 1` and `m = 2` whichever carrier is used. This is the integer-gap theorem in numbers: **fixing `m` alone cannot close the split**; it can reach about −0.4 % (`m = 1`) or overshoot (`m = 2`), and the rest needs the third order as well.
 
 **`m = 1` and the first level weight.** At second order `m = 1` is the same as a first level weight `w₁ = 2` (`level_one_weight_forced`: `2w₁ = s − 3`, `s = 5 + 2m`), which is the −0.35 % reading of the 2026-12-13 audit. Premise H (owner, 2026-12-07) forces `w₁ = 1`. So `m = 1` would need either a new added term, which nothing in the corpus supplies, or a change to premise H, which is the owner's call. Neither is proposed here.
 
 **Verdict.** Scope (a), negative: no corpus principle fixes `m`, and no integer `m` closes the split at second order. Choosing `m = 1` because it lands closest would be selection against the target.
+
+**Caveat (2026-12-27, from PR #20388).** The integer-gap theorem assumes values at `q = 1` in `ℤ`, a limit the classification already names. `NPLoopValueRing.lean` (PR #20388) shows that the ring of the convention-D action has no augmentation to `ℤ`, so there `m` ranges over `ℤ[½]`. Then a dyadic `m` such as `3/2` on the `[2] − 2` carrier lands within about 0.06 %, inside the third-order band. That is resolution, not determination: neither the carrier nor the dyadic value is derived, and choosing `3/2` because it lands closest would be selection against the target. So the statement above, that no integer `m` closes the split, holds only when the values at `q = 1` are integers.
