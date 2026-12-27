@@ -1,13 +1,13 @@
 ---
 # qcz16
 title: 'B6: census -> Lean bridge — "no positive cycle <= period N" as a Lean theorem'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:30:00Z
-updated_at: 2026-12-27T07:53:42Z
+updated_at: 2026-12-27T08:21:40Z
 parent: b9cj
 ---
 
@@ -34,3 +34,8 @@ Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
 
 ## 2026-12-27 07:55Z reconcile suggestion (so(N) thread, on main 636d864766)
 qcz14 reports B3 to B7 done and every cycle classified; suggests closing this bean. Not closed yet: confirm against qcz14 first.
+
+
+
+## 2026-12-27 08:22Z closed
+Contained in laurent_cycle_classification (QOU/Observations/collatz_cycle_classification.lean on main). It covers every period K ≥ 1 with no positivity assumption, so it contains the B6 statement. Statement read on main by the so(N) thread; not recompiled today.
