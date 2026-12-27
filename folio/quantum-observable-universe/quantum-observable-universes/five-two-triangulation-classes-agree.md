@@ -1,6 +1,6 @@
 *Let $F$ be a nontrivial commutative ring and $y \in F$ a root of $y^3 - 2y^2 + 3y - 1$, with $\varepsilon = y^2 - y + 1$ and $\theta = -(\varepsilon + \varepsilon^2)$, as in the [pre-Archimedean $5_2$ class](#prop:pre-archimedean-five-two-bloch-class).*
 
-1. *In $\mathcal{P}(F)$ the layered four-tetrahedron class and the three-tetrahedron class of $S^3 \setminus 5_2$ satisfy*
+1. *In $\mathcal{P}(F)$ the class of the [four ideal tetrahedra](#prop:five-two-four-ideal-tetrahedra) of shapes $\theta, \varepsilon, \varepsilon, \theta$ and the class of the three tetrahedra of shape $y$ satisfy*
 
 $$
   2[\theta] + 2[\varepsilon] \;=\; 3[y] + 2\bigl([y] + [1-y]\bigr), \qquad 3 \cdot 2\bigl([y] + [1-y]\bigr) = 0 .
