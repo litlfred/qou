@@ -14045,6 +14045,7 @@ import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevRatioPeriodic
 import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
+import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.BranchDataAndReflectionSum
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.BranchLower
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.BranchUpper
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.CRogersLAddOneSub
