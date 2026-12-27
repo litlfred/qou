@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "The sixty points of Bring's curve fixed by a transposition, and their orbits",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-brings-curve"
+    "papers/quantum-observable-universe/blocks/rem-brings-curve",
+    "papers/quantum-observable-universe/blocks/prop-bring-holomorphic-differentials"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits"
