@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:40:00Z
+updated_at: 2026-12-27T05:50:00Z
 parent: qou-geoc
 ---
 
@@ -85,3 +85,14 @@ After litlfred's message on Wick-rotated time steps. If q acts only as the step,
 - The factor 2 (one strand is N = 1/2) needs one extra condition: tangent direction paired with tangent direction.
 
 Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/time-step.md`, with `TurnStep.lean`.
+
+## Ruling and trace results, 2026-12-27
+
+**litlfred ruled "Only in the time step"** for where q acts on Bring's surface. Draft [PR 20474](https://github.com/litlfred/qou/pull/20474) records it.
+
+- For braid generators x, y, the commutator of two full twists is (x y⁻¹)³, the Borromean braid, and the commutator of two crossings is y⁻¹x (Lean, `TileHolonomy.lean`).
+- For two unipotent steps of size ħ_q, the trace weighted by q and 1/q exceeds q + 1/q by exactly 2ħ_q times the shunt (Lean).
+- No S₅-equivariant map from the 240 ideal tetrahedra to the 240 flag triangles keeps neighbours together (computed over all 240 surjections of the figure-eight group to S₅; each gives 20 cusps).
+- No reason was found for 1/ħ_q² in the mass law.
+
+Source: `/mnt/project-files/hbar-q-loops-2026-12-27/stokes-traces.md`.
