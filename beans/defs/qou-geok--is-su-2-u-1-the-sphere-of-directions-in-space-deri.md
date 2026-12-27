@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T07:00:00Z
+updated_at: 2026-12-27T11:33:00Z
 parent: qou-geoc
 targets:
     - 'def:exceptional-divisor'
@@ -25,4 +25,4 @@ The identification is derived from the postulates, or put to litlfred as a named
 
 ## Verdict, 2026-12-27
 
-At q = 1 the sphere S_p of `def:exceptional-divisor` is the sphere of directions at p, and for M = SU(2) it is SU(2)/U(1) with the Reeb axis marked (Lean, `DirectionSphere`). At q ≠ 1 only the Reeb axis stays sharp on the standard Podleś sphere, a circle on the equatorial one. Bring's degree-3 map lands on this sphere only under the reading that its four coordinates are space-time (rows N34 and N64). §2 of [the note](https://github.com/litlfred/qou/blob/claude/project-thread-8y8wzj/docs/audits/2026-12-27-bring-base-divisor-directions.md), on a branch, no pull request yet.
+At q = 1 the sphere S_p of `def:exceptional-divisor` is the sphere of directions at p, and for M = SU(2) it is SU(2)/U(1) with the Reeb axis marked (Lean, `DirectionSphere`). At q ≠ 1 only the Reeb axis stays sharp on the standard Podleś sphere, a circle on the equatorial one. Bring's degree-3 map lands on this sphere only under the reading that its four coordinates are space-time (rows N34 and N64). §2 of [the note](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-bring-base-divisor-directions.md), merged with PR 20505.
