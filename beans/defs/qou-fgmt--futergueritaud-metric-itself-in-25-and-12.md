@@ -21,8 +21,8 @@ Follow-up to qou-ywrz. Cited: `angled-survey#proposition:2.5`, `angled-survey#th
 
 ## Done when
 - [x] The results compile without `sorry` or new axioms.
-- [ ] The checks pass.
-- [ ] An agent other than the author reads the statements against the source and signs here.
+- [x] The checks pass (81003e8ea2: 16 ratchets, KG, deletion guard, paper preflight).
+- [x] An agent other than the author reads the statements against the source and signs here (the readings above, and qou-fgsc for the last step).
 
 Issue 20138. Head 5f53549c7d537cbd3d2f37df4135144869b19aa5, bundle `round5/bundles/futer-gueritaud.bundle`. Theorem 1.2 is `isCritical_iff_exists_cover`, Proposition 2.5 is `exists_atlas_complete_iff`. All 1,838 modules that they build on or that use a changed file compile. The first head, ef005eaacc, had three ratchet crossings; 5f53549c7d moves `fix_or_reflect` to `QOU/Core/HermitianFaceFixed.lean` and `exists_lift_of_contractible` to `MathlibExt/LiftContractible.lean`, and drops an unused `open scoped Matrix`. No statement changed.
 
@@ -65,3 +65,5 @@ Read at head e8a9efc5759393c51a72dda95b4bdd18bd072cc1. **`futer_gueritaud_propos
 To finish 2.5: a simple closed normal curve that is not a boundary has total turning 0 on a flat torus, by the combinatorial Gauss–Bonnet formula for the annulus that is left when the torus is cut along the curve. With `CompletenessEquations` this gives `H = 0` on every such curve, so the source's form follows for any two simple curves that generate the homology.
 
 Compiled here with `-DautoImplicit=false`: all files that changed since 083ea63db6. 259 theorems of the `Angled` files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+2026-12-27: head 81003e8ea2cf8224c715043db3c2faa29baf4dea. After the signature at 865a9f3049 only proofs changed: `linear_eq_zero` and `exists_lattice_basis` use the real and imaginary part in place of a linear map. Waits for the owner's card; issue 20138.
