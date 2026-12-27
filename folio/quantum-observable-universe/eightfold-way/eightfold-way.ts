@@ -134,6 +134,8 @@ export default chapter({
         "sym2-gate-self-dual-scope",
         "fibre-functor-cube-no-singlet",
         "fibre-functor-cube-no-singlet-proof",
+        "singlet-criterion",
+        "singlet-criterion-proof",
         "colour-triality-selection",
         "colour-triality-selection-proof",
         "schur-weyl-eightfold",

@@ -13,7 +13,7 @@ with $\delta$ as in [the triangle defects](#prop:triangle-signature-defect). The
 
 *Part (iii).* Let $u$ and $v$ be the images of $a$ and $b$ in an abelian group. Then $u^2 = v^3 = 1$, so $(uv)^6 = u^6 v^6 = 1$, using commutativity. Together with $(uv)^7 = 1$ this gives $uv = 1$, so $v = u^{-1}$. Then $u^{-3} = v^3 = 1$, and $u = (u^2)^2\,u^{-3} = 1$, so $v = 1$ as well. A homomorphism that kills both generators is trivial.
 
-*The largest group.* Let a group $G$ of biholomorphic maps act on a compact Riemann surface $X$ of genus $4$. By Hurwitz's bound $G$ is finite. Its order, the genus $h$ of $X/G$ and the orders of the stabilisers over the branch points are branching data in genus $4$, by the Riemann–Hurwitz formula. If $|G| > 120$, part (i) leaves two cases. In both we use the formula for a subgroup $N$ of $G$ with quotient of genus $h'$,
+*The largest group.* Let a group $G$ of biholomorphic maps act on a compact Riemann surface $X$ of genus $4$. By Hurwitz's bound $G$ is finite. Its order, the genus $h$ of $X/G$ and the orders of the stabilisers over the branch points are branching data in genus $4$, by the Riemann–Hurwitz formula. If $|G| > 120$, part (i) leaves two cases. In both one uses the formula for a subgroup $N$ of $G$ with quotient of genus $h'$,
 
 $$
   6 \;=\; |N|\,(2h' - 2) + \sum_{x \in X} \bigl(|N_x| - 1\bigr) \;\ge\; -2\,|N| + \sum_{x \in X} \bigl(|N_x| - 1\bigr),

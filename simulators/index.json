@@ -499,7 +499,7 @@
         "prop:shell-structure-eigenvalues",
         "prop:knot-particle-correspondence",
         "prop:fermion-boson-knot-link",
-        "conj:fermion-boson-weight"
+        "rem:fermion-boson-weight"
       ],
       "views": [
         {

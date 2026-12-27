@@ -1,5 +1,5 @@
 **Building block values.**
-The [$q$-momentum](#def:q-momentum) of the building-block knots, coincides, at every $q \neq \pm 1$ and in particular at the :refterm[aether]{#aether} value $q_0$, with the writhe of each braid representative:
+The [$q$-momentum](#def:q-momentum) of the building-block knots coincides, at every $q \neq \pm 1$ and in particular at the :refterm[aether]{#aether} value $q_0$, with the writhe of each braid representative:
 
 | Knot | Braid word | Writhe $w$ | $p_q$ |
 |------|-----------|:----------:|:-------------:|

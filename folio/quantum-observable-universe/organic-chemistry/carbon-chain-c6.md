@@ -22,4 +22,4 @@ $$
 The chain has 5 bonds, giving $\mathfrak{E}_{\mathrm{cross}}(\mathrm{C}_6^{\mathrm{chain}}) = 5 \cdot E_{\mathrm{bond}}(1)$.
 
 **Spring behaviour.**
-The endpoint carbons act as soft modes. The endpoints can oscillate and the chain can bend and stretch at energies below the bond-breaking threshold. In chemistry, linear $\mathrm{C}_6$ is observed as cumulene and carbyne. These correspond to bond-order patterns $(2,2,2,2,2)$ and $(1,3,1,3,1)$.
+The endpoint carbons act as soft modes: they can oscillate, and the chain can bend and stretch at energies below the bond-breaking threshold. In chemistry, linear $\mathrm{C}_6$ is observed as cumulene and carbyne. These correspond to bond-order patterns $(2,2,2,2,2)$ and $(1,3,1,3,1)$.

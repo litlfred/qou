@@ -53,7 +53,7 @@ where $T(t)/3$ is the colour-tube charge quantum of the quark picture
 (the helon-model normalisation of Sundance O. Bilson-Thompson \cite{bilson-thompson2005}; in the braided-ribbon-graph formulation of Sundance O. Bilson-Thompson, Fotini Markopoulou, and Lee Smolin \cite[§I, §V]{bilsonthompson2007}, strand twists define noiseless $U(1)$-charged subsystems conserved under local evolution moves, without claiming to derive the Standard Model interactions).  The
 Gell-Mann--Nishijima relation holds by construction *if and only if*
 $Q_{\mathrm{twist}} = Q$ against an independently derived electric charge
-$Q$ --- a falsifiable consistency condition. The halved
+$Q$, a falsifiable consistency condition. The halved
 writhe of [the Coulomb-charge definition](#def:coulomb-charge) cannot play
 that role, since it is not the electric charge, so the condition has no
 derived right-hand side yet.
@@ -121,8 +121,7 @@ $c(\lambda) = \sum_{(i,j) \in \lambda} (j - i)$, a derived per-block
 integer. Taking $Q = c(\lambda)/3$ is parameter-free. It does not work: at
 $n = 3$ the content sums are $\{3, 0, -3\}$, giving the *integer*
 charges $\{+1, 0, -1\}$ with no third-integer charge at all, and no
-$n \le 8$ yields both quark charges $\{+2/3, -1/3\}$
-. This is a route-specific negative for
+$n \le 8$ yields both quark charges $\{+2/3, -1/3\}$. This is a route-specific negative for
 the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.
 

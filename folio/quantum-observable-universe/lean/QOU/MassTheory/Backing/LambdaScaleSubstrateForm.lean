@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import MathlibExt.QStep
 
 /-!
 # Backing for `prop:lambda-scale-aether-form`
@@ -18,26 +19,25 @@ five irreducibles of `H₄` are `1, [3], [4]/[2], [3], 1`.  We prove:
 
 namespace QOU.MassTheory.Backing.LambdaScaleSubstrateForm
 
+open QStep (qIntSym)
+
 open Finset
 
 variable {R : Type*} [CommRing R]
 
-/-- Balanced quantum integer `[n] = Σ_{k<n} q^{n-1-k} qi^k`. -/
-def qInt (q qi : R) (n : ℕ) : R := ∑ k : Fin n, q ^ (n - 1 - (k : ℕ)) * qi ^ (k : ℕ)
-
 /-- Quantum dimensions of `V_λ`, `λ ⊢ 4`, in the order
 `(4), (3,1), (2,2), (2,1,1), (1⁴)`. -/
 def qDimH4 (q qi : R) : Fin 5 → R :=
-  ![1, qInt q qi 3, q ^ 2 + qi ^ 2, qInt q qi 3, 1]
+  ![1, qIntSym q qi 3, q ^ 2 + qi ^ 2, qIntSym q qi 3, 1]
 
-theorem qInt_three (q qi : R) (hq : q * qi = 1) : qInt q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
-  simp [qInt, Fin.sum_univ_three]
+theorem qInt_three (q qi : R) (hq : q * qi = 1) : qIntSym q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+  simp [qIntSym, Finset.sum_range_succ]
   linear_combination hq
 
 /-- `dim_q V_{(2,2)} · [2] = [4]`. -/
 theorem qDim22_mul_qInt_two (q qi : R) :
-    qInt q qi 2 * (q ^ 2 + qi ^ 2) = qInt q qi 4 := by
-  simp [qInt, Fin.sum_univ_two, Fin.sum_univ_four]
+    qIntSym q qi 2 * (q ^ 2 + qi ^ 2) = qIntSym q qi 4 := by
+  simp [qIntSym, Finset.sum_range_succ]
   ring
 
 /-- **`prop:lambda-scale-aether-form`.** With `h = q − qi`:
@@ -45,7 +45,7 @@ theorem qDim22_mul_qInt_two (q qi : R) :
 the sum is invariant under `q ↔ qi` and its closed form is even in `h`. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/lambda-scale-substrate-form.md
 theorem lambda_scale_substrate_form (q qi : R) (hq : q * qi = 1) :
-    qInt q qi 2 * qDimH4 q qi 2 = qInt q qi 4 ∧
+    qIntSym q qi 2 * qDimH4 q qi 2 = qIntSym q qi 4 ∧
     ∑ l : Fin 5, qDimH4 q qi l = 10 + 3 * (q - qi) ^ 2 ∧
     (∀ t : R, t * 2 = 1 →
       t * t * ∑ l : Fin 5, qDimH4 q qi l = 5 * t + 3 * (t * t) * (q - qi) ^ 2) ∧
