@@ -8,6 +8,7 @@ export default proof({
     "prop:thurston-volume-additivity",
     "prop:figure-eight-ideal-triangulation",
     "thm:ideal-tetrahedron-volume",
+    "thm:figure-eight-complement",
   ],
-  cites: ["huygens1673", "abel1823", "thurston1978"],
+  cites: ["huygens1673", "abel1823"],
 });
