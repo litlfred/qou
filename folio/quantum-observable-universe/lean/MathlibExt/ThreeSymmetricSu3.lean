@@ -155,7 +155,8 @@ theorem finrank_two : finrank R K = 2 := by
         rw [star_mul', star_inv₀, star_ofNat, star_sub, star_star]; ring
       refine ⟨(r, ⟨_, hi⟩), ?_⟩
       change algebraMap R K r + (s - star s) * 2⁻¹ = s
-      rw [hr]; field_simp; ring
+      rw [hr]
+      linear_combination s * mul_inv_cancel₀ h2
   rw [← (LinearEquiv.ofBijective f hf).finrank_eq, finrank_prod, finrank_self, hI]
 
 include h2 in
