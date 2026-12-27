@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/one-voice-audit.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-1j1da5",
+    "sha": "6b79ede7ea942efaa499e1f5712784743ae1dd38",
+    "pr": "claude/project-thread-1j1da5",
+    "run": "52149322261"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/one-voice-audit",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "one-voice-audit",
+      "title": "One-Voice Audit",
+      "instructionsPath": "skills/local/one-voice-audit.md",
+      "instructionLines": 391,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

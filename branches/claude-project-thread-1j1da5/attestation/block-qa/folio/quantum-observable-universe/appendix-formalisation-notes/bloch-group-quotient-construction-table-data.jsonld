@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-1j1da5",
+    "sha": "6b79ede7ea942efaa499e1f5712784743ae1dd38",
+    "pr": "claude/project-thread-1j1da5",
+    "run": "52149322261"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data (folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-table-data.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}
