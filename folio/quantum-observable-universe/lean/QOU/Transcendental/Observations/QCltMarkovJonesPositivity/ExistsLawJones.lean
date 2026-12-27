@@ -32,7 +32,9 @@ theorem exists_law_jones {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻�
   obtain ⟨Λ, hann⟩ := exists_ann hq hδ (n := n)
   have hpos := fun l (hl : l ∈ Λ) => specWeight_nonneg hq hδ hann hl
   refine ⟨specMeasure (trM q δ n) (sMat hq hδ n) Λ,
-    specMeasure_isProb _ hann (trM_one hq hδ) hpos, fun t => specMeasure_exp _ t,
+    specMeasure_isProb _ hann (QOU.Core.SpinChainSymmetric.trS_one (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))) hpos, fun t => specMeasure_exp _ t,
     fun k => integrable_atomic _ _ _, fun k => ?_⟩
-  rw [specMeasure_moment _ hann hpos, mom_eq_trM hq hδ T]
+  rw [specMeasure_moment _ hann hpos, QOU.Core.SpinChainSymmetric.mom_eq_trS (mul_inv_cancel₀ hq.ne') hδ
+      (mul_inv_cancel₀ (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))) T]; rfl
 end QOU.Observations.QCltMarkovJonesPositivity

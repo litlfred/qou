@@ -25,7 +25,7 @@
   "defines": [
     "quantum-dilogarithm-disambiguation"
   ],
-  "leanRef": "qou:QCalculus.BraidKnot.QuantumDilogarithm",
+  "leanRef": "qou:QOU.BraidKnot.QuantumDilogarithm",
   "text": "quantum-dilogarithm-disambiguation.md",
   "provenance": "authored"
 }

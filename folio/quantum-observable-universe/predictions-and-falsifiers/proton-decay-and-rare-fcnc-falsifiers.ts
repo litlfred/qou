@@ -7,7 +7,7 @@ export default prose({
     {
       kind: "note",
       date: "2026-12-26",
-      body: "Lean anchors: QOU.StandardModel.ProtonDecayAndSeesawScaleBridge, QOU.StandardModel.F18UVDimensionSixMicroscopicMatchingBridge, and QOU.StandardModel.F9RareFCNCGoldenModesAndGrossmanNirBridge. Witnesses: computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json, f18-uv-d6-microscopic-matching.witness.json, and f9-rare-fcnc-golden-modes-and-grossman-nir.witness.json.",
+      body: "Lean anchors: QOU.StandardModel.ProtonDecayAndSeesawScaleBridge, QOU.StandardModel.F18UVDimensionSixMicroscopicMatchingBridge, and QOU.StandardModel.F9RareFCNCGoldenModesAndGrossmanNirBridge. Witnesses: computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json, proton-lifetime-derived-couplings.witness.json, f18-uv-d6-microscopic-matching.witness.json, and f9-rare-fcnc-golden-modes-and-grossman-nir.witness.json.",
     },
   ],
 });

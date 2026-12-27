@@ -366,7 +366,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
         c_mp = mp.mpf(299792458)
         kB_mp = mp.mpf(1380649) / (mp.mpf(10) ** 29)
         GN_mp = mp.mpf(66743) / (mp.mpf(10) ** 15)  # CODATA-22 exact rational 6.67430e-11
-        Mpc_m_mp = mp.mpf("3.0856775814913673") * (mp.mpf(10) ** 22)
+        Mpc_m_mp = mp.mpf(149597870700) * 648000 / mp.pi * (mp.mpf(10) ** 6)  # Mpc, exact: IAU 2012 au x 648000/pi
         GM_sun_mp = mp.mpf("1.3271244") * (mp.mpf(10) ** 20)  # IAU 2015 nominal GM_sun [m^3 s^-2]
         M_sun_kg_mp = GM_sun_mp / GN_mp
         pi_mp = mp.pi
@@ -374,7 +374,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
         c_arb = flint.arb(299792458)
         kB_arb = flint.arb(1380649) / (flint.arb(10) ** 29)
         GN_arb = flint.arb(66743) / (flint.arb(10) ** 15)
-        Mpc_m_arb = flint.arb("3.0856775814913673") * (flint.arb(10) ** 22)
+        Mpc_m_arb = flint.arb(149597870700) * 648000 / flint.arb.pi() * (flint.arb(10) ** 6)  # Mpc, exact
         GM_sun_arb = flint.arb("1.3271244") * (flint.arb(10) ** 20)
         M_sun_kg_arb = GM_sun_arb / GN_arb
         pi_arb = flint.arb.pi()

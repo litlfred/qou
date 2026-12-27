@@ -72,6 +72,22 @@
         "reviewed_at": "2026-12-26T14:44:55.000Z",
         "reviewed_sha": "e14ac18a282f0d42d1726a89431ac740c85eefcd",
         "notes": "Independent re-review of PR 19985 at e14ac18a28. Statement and proof unchanged from the 19943 review (pass). lean.ref now det_square_of_generation_weights, which is item 1 exactly (exists, QuarkWordMassDeterminant.lean l.153). Interpretation now marks m_u<m_d as conditional on the chiral law's hypotheses and m_t>m_b as a physical reading; nothing claimed beyond the Lean. Pre-existing, outside this PR: the 'Where the words come from' paragraph reads K = q^{2T_3}, while the Lean docstring and the 2026-12-18 owner ruling use K = q^{-2T_3}; the constant case 'x_k = q' is convention-sensitive. Pass."
+      },
+      {
+        "field_hash": {
+          "md": "6aafcc5668d0",
+          "ts": "dce7208e243e",
+          "lean": "32385fe09f8b",
+          "lean_statement": "d78875bfbcbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-generations-thread-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "353f3efe796b30f2233892f2dd7577455b811b89",
+        "evidence": "Cold review at dd73c56fbf (PR 19991). The K convention is now K = q^{-2T3} throughout: item 4 (shared case x_k = q^-1, up on q^-1, down on q), the proof ('the same q^-1 ... x_k^2 = q^-2'), 'Where the words come from', the authorNote and the Lean docstring. The const lemmas massUp_eq_massUpGen_const / massDown_eq_massDownGen_const hold for any unit, so instantiating at q^-1 gives exactly this. No theorem statement or proof code changed; items 1-5 still match the Lean."
       }
     ]
   }

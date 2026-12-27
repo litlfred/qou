@@ -30,7 +30,7 @@
     "catalan",
     "unification"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
+  "leanRef": "qou:QOU.BraidKnot.frobenius_antipode_unifies",
   "text": "frobenius-antipode-unifies-chirality-and-tower.md",
   "provenance": "authored"
 }

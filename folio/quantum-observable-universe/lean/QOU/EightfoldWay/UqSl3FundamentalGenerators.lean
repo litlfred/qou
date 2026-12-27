@@ -10,8 +10,8 @@ import Mathlib.Tactic.LinearCombination
 Over a commutative ring `R` with `q * qi = 1`, acting on a ring `A` that carries elementary units
 (`RingUnits (Fin 3) A`), the generators `E₁ E₂ F₁ F₂ K₁ K₂` (and `K₁⁻¹ K₂⁻¹`) are ring elements
 built from the units, and the defining relations are ring identities in cleared form:
-`K_i E_j = q^{a_ij} E_j K_i`, `(q - qi)(E_i F_j - F_j E_i) = δ_ij (K_i - K_i⁻¹)`,
-and the quantum Serre relations. These live on the colour module W (axiom datum, N34);
+`K_i E_j = q^{a_ij} E_j K_i`, `K_i F_j = q^{-a_ij} F_j K_i`, `K₁K₂ = K₂K₁`, `(q - qi)(E_i F_j - F_j E_i) = δ_ij (K_i - K_i⁻¹)`,
+and the quantum Serre relations for both orders `(i, j) = (1, 2), (2, 1)`. These live on the colour module W (axiom datum, N34);
 they say nothing about a flavour object, which is gap E2. No measured value enters.
 
 Everything is proved by rewriting products of units with `e_{ij} e_{kl} = δ_{jk} e_{il}`; no
@@ -60,6 +60,28 @@ theorem K2_E1 : K2 U q qi * E1 U = qi • (E1 U * K2 U q qi) := by
 theorem K2_E2 : K2 U q qi * E2 U = (q ^ 2) • (E2 U * K2 U q qi) := by
   unfold K2  E2; unit_tac
 
+/-- `K₁ F₁ = q⁻² F₁ K₁`. -/
+theorem K1_F1 : K1 U q qi * F1 U = (qi ^ 2) • (F1 U * K1 U q qi) := by
+  unfold K1  F1; unit_tac
+
+/-- `K₁ F₂ = q F₂ K₁`. -/
+theorem K1_F2 : K1 U q qi * F2 U = q • (F2 U * K1 U q qi) := by
+  unfold K1  F2; unit_tac
+
+omit h in
+/-- `K₂ F₁ = q F₁ K₂`. -/
+theorem K2_F1 : K2 U q qi * F1 U = q • (F1 U * K2 U q qi) := by
+  unfold K2  F1; unit_tac
+
+/-- `K₂ F₂ = q⁻² F₂ K₂`. -/
+theorem K2_F2 : K2 U q qi * F2 U = (qi ^ 2) • (F2 U * K2 U q qi) := by
+  unfold K2  F2; unit_tac
+
+omit h in
+/-- The Cartan generators commute: `K₁ K₂ = K₂ K₁`. -/
+theorem K1_K2 : K1 U q qi * K2 U q qi = K2 U q qi * K1 U q qi := by
+  unfold K1  K2; unit_tac
+
 omit h in
 /-- `(q - qi)(E₁F₁ - F₁E₁) = K₁ - K₁⁻¹`. -/
 theorem E1F1_comm : (q - qi) • (E1 U * F1 U - F1 U * E1 U) = K1 U q qi - K1 U qi q := by
@@ -87,6 +109,16 @@ theorem serre_E (q qi : R) :
 /-- Quantum Serre relation for `F`. -/
 theorem serre_F (q qi : R) :
     F1 U * F1 U * F2 U - (q + qi) • (F1 U * F2 U * F1 U) + F2 U * F1 U * F1 U = 0 := by
+  unfold F1  F2; unit_tac
+
+/-- Quantum Serre relation for `E` with `(i, j) = (2, 1)`: `E₂²E₁ - (q+qi)E₂E₁E₂ + E₁E₂² = 0`. -/
+theorem serre_E21 (q qi : R) :
+    E2 U * E2 U * E1 U - (q + qi) • (E2 U * E1 U * E2 U) + E1 U * E2 U * E2 U = 0 := by
+  unfold E1  E2; unit_tac
+
+/-- Quantum Serre relation for `F` with `(i, j) = (2, 1)`. -/
+theorem serre_F21 (q qi : R) :
+    F2 U * F2 U * F1 U - (q + qi) • (F2 U * F1 U * F2 U) + F1 U * F2 U * F2 U = 0 := by
   unfold F1  F2; unit_tac
 
 /-- Lusztig root vector for `α₁ + α₂`: `E₁E₂ - qi E₂E₁ = e₁₃` (the highest root operator). -/

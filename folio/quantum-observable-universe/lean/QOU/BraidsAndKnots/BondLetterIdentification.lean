@@ -251,8 +251,8 @@ the open coefficient now has a name and a candidate reading that can be tested.
 The test is `massFraction_like_pair`, immediately below, and it fails. -/
 theorem tPN_eq_proton_mass_fraction (mp mn : ℝ) (hpos : mp + mn ≠ 0) :
     1 / 2 - ((mn - mp) / ((mp + mn) / 2)) / 4 = mp / (mp + mn) := by
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (-1 / 2 : ℝ) * mul_inv_cancel₀ hpos
 
 /-- **…and the mass-fraction reading does not extend to the like pairs**, which
 is what stops the identity above from being a derivation.
@@ -268,8 +268,9 @@ only the *unlike* pair has a free weight, displaced from the symmetric `1/2`
 by the flavour asymmetry. That is a story about why `δ` appears, not a
 derivation of the factor `1/4`. Bean `qou-qqm4`. -/
 theorem massFraction_like_pair (m : ℝ) (hm : m ≠ 0) : m / (m + m) = 1 / 2 := by
-  field_simp
-  ring
+  have h2 : m + m ≠ 0 := by rw [← two_mul]; exact mul_ne_zero two_ne_zero hm
+  simp only [div_eq_mul_inv]
+  linear_combination (1 / 2 : ℝ) * mul_inv_cancel₀ h2
 
 /-! ### The like-pair bond factors, and where `1 − q⁻⁴` in `δ` comes from
 

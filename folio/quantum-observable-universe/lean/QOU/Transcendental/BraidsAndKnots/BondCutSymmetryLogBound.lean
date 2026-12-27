@@ -46,7 +46,7 @@ number, so the AM-vs-GM sign result transfers verbatim. -/
 theorem energySlope_eq_log_form (bpp bpn bnn : ℝ) :
     energySlope (-Real.log bpp) (-Real.log bpn) (-Real.log bnn)
       = (Real.log bpp + Real.log bnn) / 2 - Real.log bpn := by
-  unfold energySlope
+  simp only [energySlope_eq_div]
   ring
 
 /-- For a convex weight the interface lies between the two like-species bonds. -/

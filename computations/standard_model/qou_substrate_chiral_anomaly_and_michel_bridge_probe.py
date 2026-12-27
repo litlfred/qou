@@ -269,7 +269,7 @@ def main() -> int:
         "local_ambient_patch_q0_evaluation"
     ]["A_resum_all_orders_dyson"]
     mK_qou_str = had_w["data"]["qou_zero_fit_inputs_85dps"]["m_K_qou_MeV_85dps"]
-    fks_grid = scp_w["data"]["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"]
+    fks_grid = scp_w["data"]["u1a_topological_anomaly_and_eta_etap_nonet"]["zero_fit_fks_grid"]
     fks_arm = [
         a
         for a in fks_grid

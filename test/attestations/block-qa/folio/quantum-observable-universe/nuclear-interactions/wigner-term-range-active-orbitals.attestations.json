@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/wigner-term-range-active-orbitals",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/wigner-term-range-active-orbitals"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "18d2851647aa",
+          "ts": "c429c4435437",
+          "lean": "2e0d6192ced1",
+          "lean_statement": "467fff6e064c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "93eb570e0cdcee9b109944320669b64166369432",
+        "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). It found a false sentence in the commentary (a growing fixed strength can also favour N = Z) and a wrong attribution to satula1997; the author rewrote both and the title. Those edits were not re-reviewed."
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T08:55:14.445755+00:00",
-  "commitSha": "1aece5b5e50e9595b8d374852c54cfcb29a5b3c4",
+  "computedAt": "2026-12-26T14:09:34.557480+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "symbolic_verification_zero_defects",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 71,
+  "durationMs": 11,
   "computation": "heavy-meson-leptonic-hqet-bridge",
   "scriptFile": "heavy_meson_leptonic_hqet_bridge_probe.py",
   "scriptHash": "097eb22197da",
@@ -100,7 +100,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

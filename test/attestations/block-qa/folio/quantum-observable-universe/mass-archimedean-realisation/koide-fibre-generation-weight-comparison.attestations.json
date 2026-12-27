@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight-comparison",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/koide-fibre-generation-weight-comparison"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7b897c152e60",
+          "ts": "646054e01ccf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix7-review-y1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T16:41:03.971018Z",
+        "reviewed_sha": "c2b4f24805f5b3766d81b9d5c0246add51a725e6",
+        "evidence": "/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:5"
+      }
+    ]
+  }
+}

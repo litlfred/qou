@@ -96,10 +96,11 @@ theorem z_bar_invariant (s si : R) (h : s * si = 1) :
 theorem z_bar_invariant_field {F : Type*} [Field F] (s : F) (hs : s ≠ 0) :
     s⁻¹ / (1 + s⁻¹ ^ 2) = s / (1 + s ^ 2) := by
   have key : 1 + s⁻¹ ^ 2 = (1 + s ^ 2) / s ^ 2 := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-s*s⁻¹ - 1) * (mul_inv_cancel₀ hs)
   have hmul : s⁻¹ * s ^ 2 = s := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (s) * (mul_inv_cancel₀ hs)
   rw [key, div_div_eq_mul_div, hmul]
 
 /-! ## §1b. **Convention D** (`z_D = q³/(q²+1)`) — the canonical Markov parameter
