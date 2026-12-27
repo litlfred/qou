@@ -89,3 +89,19 @@ Predictions, at `q = 11/10` and `q = 7/5`, knots `T(2,3)` and `T(2,5)`:
 - P-E1e (orientation, not crossing reversal): at `N = 3`, `J_{Λ²V}(T(2,3))(q) ≠ J_V(T(2,3))(q⁻¹)`. So the antiquark colouring is the orientation reversal of the quark colouring and not its mirror. If this held with equality the "antiparticle = crossing reversal" marker would be enough on its own; the prediction is that it is not, and the dual weights of the 2026-12-07 ruling are needed.
 
 What a pass shows (scope stated in advance): the diquark channel of the braid R-matrix behaves as the antiquark exactly at `N = 3` on these invariants. It does not derive `N = 3`: the test takes `N` as input. A failure of P-E1d at `N = 3` would be a scope-(a) negative for this reading of E1.
+
+## Round 3 results (exact, run 2026-12-27 after the preregistration commit 5713aba0aa5)
+
+Probe `computations/probes/eightfold_e1_e2_e6/e1_diquark_antiquark_braid_probe.py`, output beside it. All three predictions held. The Markov weight was selected by the curl test, not assumed: `K = diag(q^{N−1−2i})`.
+
+| prediction | result |
+|---|---|
+| P-E1c | `J_V(unknot) = J_{Λ²V}(unknot) = 1` from `σ₁` and `σ₁⁻¹`, all `N`, both `q` |
+| P-E1d | `J_{Λ²V} = J_V` on `T(2,3)` and `T(2,5)` at `N = 3` (e.g. `q = 11/10`, trefoil: both `2607688810000/3138428376721`); at `N = 2` `J_{Λ²V} = 1 ≠ J_V`; at `N = 4` they differ |
+| P-E1e | at `N = 3`, `J_{Λ²V}(T(2,3))(q) ≠ J_V(T(2,3))(q⁻¹)` (`q = 7/5`: `4296750625/13841287201` against `−9300395951/244140625`) |
+
+### What this means (scope)
+
+- On these invariants the diquark channel of the corpus R-matrix behaves as the antiquark at `N = 3` and only there among `N = 2, 3, 4`. So the restatement of E1 ("why is `Λ²V` the antiquark") is consistent on the braid side, not only in dimension count.
+- The antiquark colouring is the **orientation reversal** of the quark colouring, not its mirror (P-E1e). Crossing reversal alone does not produce the antiquark; the dual weights of the 2026-12-07 antiparticle ruling are needed. This agrees with that ruling and adds a computed check of it.
+- E1 is **not** closed. The test takes `N` as input; it confirms that `N = 3` is where `Λ²V ≅ V*` holds, but does not derive from the braid axioms why the diquark channel must be the antiquark. Two knots and two values of `q` are evidence, not a proof of the isomorphism; the isomorphism itself at `N = 3` is the classical `Λ²V ≅ V* ⊗ det` (cited by name in Round 2).
