@@ -1,3 +1,4 @@
+import QOU.Core.ComplexDilogDomains
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.ArgLePiDivTwoOfReNonneg
 
 /-
@@ -49,10 +50,6 @@ Archimedean step: T1 branch_im
 
 namespace QOU.MathlibExt
 open Complex
-
-/-- A point off the real axis is in `invDomain`. -/
-theorem mem_invDomain_of_im_ne_zero {z : ℂ} (h : z.im ≠ 0) : z ∈ invDomain :=
-  mem_invDomain_iff.mpr (Or.inr h)
 
 /-- **Rogers inversion, with the `log(−z)` eliminated.**
 

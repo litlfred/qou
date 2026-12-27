@@ -9,7 +9,7 @@ Bean `qou-4lft`, brick 4 of issue #13014, on the Murphy-basis route of bean `qou
 > **3.12 Lemma (algebra half).** Let `g` be the Garnir tableau of a node `(i + 1, j)` of `λ`
 > and `ν` its Garnir composition. Then
 > `x_λ T_{d(g)} = Σ_f T_f x_ν − Σ_t x_λ T_{d(t)}`,
-> where `t` runs over row-standard `λ`-tableaux with `t ▷ g` and `t ≠ g`.
+> where `t` runs over the row-standard `λ`-tableaux with `t ▷ g` and `t ≠ g`.
 
 The proof reads one element two ways. Let `S = S_ν S_λ` and `Z = Σ_{w ∈ S} T_w`.
 
@@ -25,9 +25,8 @@ The proof reads one element two ways. Let `S = S_ν S_λ` and `Z = Σ_{w ∈ S} 
   (`isDistinguishedL_garnirPerm`: `g` is row standard), so `x_λ T_{d(g)}` is one of the terms.
   Moving the others across gives the lemma.
 
-What the lemma does not yet say: that `x_ν` lies in the span of the Murphy elements of shapes
-dominating `λ`. That is the Lemma 3.9 / induction step of Mathas' Theorem 3.14 (spanning), whose
-inputs are `CompositionIdeal.exists_xComp_swap` and `GarnirShape.garnirShape_lexGt`.
+The last step of the source, that `x_ν` lies in the span of the Murphy elements of one greater partition, is in
+`MurphyLemma312`, by Lemma 3.9.
 -/
 
 namespace QOU.BraidKnot.HeckeCellularLemma312
@@ -105,16 +104,15 @@ theorem isDistinguishedL_garnirPerm (h : Specht.nOf μ = n + 1) (hg : (i + 1, j)
 variable (K : Type*) [CommRing K] (q : K)
 
 /-- **Mathas' Lemma 3.12, algebra half.** For the Garnir tableau `g` of the node `(i + 1, j)`,
-`x_λ T_{d(g)}` equals a sum of `T_f x_ν` minus a sum of `x_λ T_{d(t)}` over row-standard
-tableaux `t` that strictly dominate `g`. Every coefficient is `1`.
-
-Cited result: hecke-alg#lemma:3.12 (part; missing: that x_ν lies in the span of the Murphy elements of shapes dominating λ, the Lemma 3.9 step of Theorem 3.14) -/
+`x_λ T_{d(g)}` equals a sum of `T_f x_ν` minus the sum of `x_λ T_{d(t)}` over all row-standard
+tableaux `t` that strictly dominate `g`. Every coefficient is `1`. The lemma as stated in the source,
+with the sum of `T_f x_ν` in the span for one greater partition, is `MurphyLemma312.lemma_3_12`. -/
 theorem lemma_3_12 (h : Specht.nOf μ = n + 1) (hg : (i + 1, j) ∈ μ)
     [DecidablePred (· ∈ youngOfComp (rowComp μ h))]
     [DecidablePred (· ∈ youngOfComp (garnirComposition h i j))] :
     ∃ (F E : Finset (Perm (Fin (n + 1)))),
       (∀ f ∈ F, IsDistinguished (garnirComposition h i j) f) ∧
-      (∀ e ∈ E, ∃ t : Specht.Tableau μ, toFinSucc h (dOf t) = e ∧
+      (∀ e, e ∈ E ↔ ∃ t : Specht.Tableau μ, toFinSucc h (dOf t) = e ∧
         QOU.BraidKnot.RowStandardTableau.IsRowStandard t ∧
         domRel (Specht.Tabloid.mk (garnirTab i j hg)) (Specht.Tabloid.mk t) ∧
         t ≠ garnirTab i j hg) ∧
@@ -170,20 +168,27 @@ theorem lemma_3_12 (h : Specht.nOf μ = n + 1) (hg : (i + 1, j) ∈ μ)
   have hegE : eg ∈ E := by
     exact Finset.mem_image.2 ⟨eg, hegS, eq_of_mul_mem (hr eg).1 hegDist (hr eg).2⟩
   refine ⟨F, E.erase eg, hF, ?_, ?_⟩
-  · intro e he
-    obtain ⟨hne, heE⟩ := Finset.mem_erase.1 he
-    obtain ⟨heDist, heS⟩ := hEmem e heE
-    set t : Specht.Tableau μ := (toFinSucc h).symm e • refTab μ with ht
-    have hdt : toFinSucc h (dOf t) = e := by
-      rw [ht, dOf_smul_refTab, Equiv.apply_symm_apply]
-    obtain ⟨a, ha, b, hb, hab⟩ := (hmemS e).1 heS
-    obtain ⟨hout, hin, hcnt⟩ := belt_of_mem h hg t ha hb (hdt.trans hab.symm)
-    refine ⟨t, hdt, ?_, domRel_garnirTab_of_belt hg t hout hin hcnt, ?_⟩
-    · rw [← isDistinguishedL_iff_isRowStandard h t, hdt]
-      exact heDist
-    · intro htg
-      apply hne
-      rw [← hdt, htg, dOf_garnirTab]
+  · refine fun e => ⟨fun he => ?_, ?_⟩
+    · obtain ⟨hne, heE⟩ := Finset.mem_erase.1 he
+      obtain ⟨heDist, heS⟩ := hEmem e heE
+      set t : Specht.Tableau μ := (toFinSucc h).symm e • refTab μ with ht
+      have hdt : toFinSucc h (dOf t) = e := by
+        rw [ht, dOf_smul_refTab, Equiv.apply_symm_apply]
+      obtain ⟨a, ha, b, hb, hab⟩ := (hmemS e).1 heS
+      obtain ⟨hout, hin, hcnt⟩ := belt_of_mem h hg t ha hb (hdt.trans hab.symm)
+      refine ⟨t, hdt, ?_, domRel_garnirTab_of_belt hg t hout hin hcnt, ?_⟩
+      · rw [← isDistinguishedL_iff_isRowStandard h t, hdt]
+        exact heDist
+      · intro htg
+        apply hne
+        rw [← hdt, htg, dOf_garnirTab]
+    · rintro ⟨t, rfl, hrs, hdom, hne⟩
+      obtain ⟨a, ha, b, hb, hab⟩ := mem_of_domRel h hg hdom
+      have heS : toFinSucc h (dOf t) ∈ S := (hmemS _).2 ⟨a, ha, b, hb, hab⟩
+      have heD := (isDistinguishedL_iff_isRowStandard h t).2 hrs
+      refine Finset.mem_erase.2 ⟨fun h1 => hne ?_, Finset.mem_image.2 ⟨_, heS, eq_of_mul_mem (hr _).1 heD (hr _).2⟩⟩
+      rw [heg, ← dOf_garnirTab, EmbeddingLike.apply_eq_iff_eq] at h1
+      rw [← smul_refTab t, h1, smul_refTab]
   · have hsplit := Finset.add_sum_erase E (fun e => xComp K q (rowComp μ h) * Tw K q n e) hegE
     simp only at hsplit
     rw [dOf_garnirTab, eq_sub_iff_add_eq]
