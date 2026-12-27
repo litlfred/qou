@@ -12764,7 +12764,7 @@ import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousWCoord
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePhiApply
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiApply
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiCompCubePhi
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibration.piRangeEqKer
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibrationPiRangeEqKer
 import QOU.Transcendental.MathlibExt.SiegelBump
 import QOU.Transcendental.MathlibExt.SiegelComparison
 import QOU.Transcendental.MathlibExt.SiegelCutoff
