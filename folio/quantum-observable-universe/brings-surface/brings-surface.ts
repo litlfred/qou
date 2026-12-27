@@ -454,6 +454,8 @@ export default chapter({
         "poincare-sphere-ohtsuki-slope-prior-art",
         "bring-s5-isotropy-and-lattice-greens-pole",
         "bring-s5-isotropy-and-lattice-greens-pole-proof",
+        "lattice-weight-cut",
+        "lattice-weight-cut-proof",
       ],
     }),
   ],
