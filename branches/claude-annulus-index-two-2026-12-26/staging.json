@@ -1,0 +1,26 @@
+{
+  "branch": "claude/annulus-index-two-2026-12-26",
+  "sha": "b497e36",
+  "built": "2026-12-27T02:01:52Z (built locally by an agent)",
+  "pr": "n/a",
+  "prUrl": "https://github.com/litlfred/qou/pulls?q=head%3Aclaude%2Fannulus-index-two-2026-12-26",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/annulus-index-two-2026-12-26",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/b497e36ff4a2c0833320c8e65dee7967658c91bc",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.html",
+    "en/beans/qou-pbs7/index.html",
+    "en/beans/qou-sw44/index.html",
+    "en/beans/qou-thch/index.html",
+    "en/beans/qou-tr22/index.html",
+    "en/beans/qou-xwim/index.html",
+    "en/beans/qou-yk72/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-second-doublet-rung-not-fixed/index.html"
+  ]
+}
