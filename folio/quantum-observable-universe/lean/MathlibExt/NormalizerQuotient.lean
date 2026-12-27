@@ -27,7 +27,7 @@ namespace NormalizerQuotient
 variable {G : Type*} [Group G]
 
 /-- The group `N(⟨σ⟩) / ⟨σ⟩`. -/
-abbrev Quot (σ : G) : Type _ := (Subgroup.zpowers σ).normalizer ⧸ (Subgroup.zpowers σ).subgroupOf (Subgroup.zpowers σ).normalizer
+abbrev Quot (σ : G) : Type _ := (Subgroup.normalizer (Subgroup.zpowers σ : Set G)) ⧸ (Subgroup.zpowers σ).subgroupOf (Subgroup.normalizer (Subgroup.zpowers σ : Set G))
 
 /-- An isomorphism of groups gives an isomorphism of the groups `N(⟨σ⟩) / ⟨σ⟩`. -/
 theorem nonempty_equiv_map {G' : Type*} [Group G'] (f : G ≃* G') (σ : G) : Nonempty (Quot σ ≃* Quot (f σ)) := by
@@ -36,12 +36,12 @@ theorem nonempty_equiv_map {G' : Type*} [Group G'] (f : G ≃* G') (σ : G) : No
       rw [MonoidHom.map_zpowers]; rfl
     rw [this]
     exact Subgroup.mem_map_equiv.trans (by rw [f.symm_apply_apply])
-  have hn : ∀ x, x ∈ (Subgroup.zpowers σ).normalizer ↔ f x ∈ (Subgroup.zpowers (f σ)).normalizer := fun x => by
+  have hn : ∀ x, x ∈ (Subgroup.normalizer (Subgroup.zpowers σ : Set G)) ↔ f x ∈ (Subgroup.normalizer (Subgroup.zpowers (f σ) : Set _)) := fun x => by
     rw [Subgroup.mem_normalizer_iff, Subgroup.mem_normalizer_iff]
     refine Iff.trans ?_ f.surjective.forall.symm
     refine forall_congr' fun y => ?_
     rw [← map_mul, ← map_inv, ← map_mul, hz, hz]
-  let e : (Subgroup.zpowers σ).normalizer ≃* (Subgroup.zpowers (f σ)).normalizer :=
+  let e : (Subgroup.normalizer (Subgroup.zpowers σ : Set G)) ≃* (Subgroup.normalizer (Subgroup.zpowers (f σ) : Set _)) :=
     (f.subgroupMap _).trans (MulEquiv.subgroupCongr (by
       ext x
       obtain ⟨x, rfl⟩ := f.surjective x
@@ -60,12 +60,12 @@ theorem nonempty_equiv_of_isConj {σ τ : G} (h : IsConj σ τ) : Nonempty (Quot
   exact nonempty_equiv_map (MulAut.conj g) σ
 
 /-- The order of `N(⟨σ⟩) / ⟨σ⟩`. -/
-theorem card_mul (σ : G) : Nat.card (Quot σ) * orderOf σ = Nat.card (Subgroup.zpowers σ).normalizer := by
-  rw [← Nat.card_zpowers, Subgroup.card_eq_card_quotient_mul_card_subgroup ((Subgroup.zpowers σ).subgroupOf (Subgroup.zpowers σ).normalizer)]
+theorem card_mul (σ : G) : Nat.card (Quot σ) * orderOf σ = Nat.card (Subgroup.normalizer (Subgroup.zpowers σ : Set G)) := by
+  rw [← Nat.card_zpowers, Subgroup.card_eq_card_quotient_mul_card_subgroup ((Subgroup.zpowers σ).subgroupOf (Subgroup.normalizer (Subgroup.zpowers σ : Set G)))]
   congr 1
   exact (Nat.card_congr (Subgroup.subgroupOfEquivOfLe Subgroup.le_normalizer).toEquiv).symm
 
-theorem mem_normalizer_zpowers_iff [Finite G] {σ n : G} : n ∈ (Subgroup.zpowers σ).normalizer ↔ n * σ * n⁻¹ ∈ Subgroup.zpowers σ := by
+theorem mem_normalizer_zpowers_iff [Finite G] {σ n : G} : n ∈ (Subgroup.normalizer (Subgroup.zpowers σ : Set G)) ↔ n * σ * n⁻¹ ∈ Subgroup.zpowers σ := by
   constructor
   · intro h; exact (Subgroup.mem_normalizer_iff.1 h σ).1 (Subgroup.mem_zpowers σ)
   · intro h
@@ -101,7 +101,7 @@ open NormalizerQuotient
 theorem exists_isConj {π : Perm (Fin 5)} (ρ : Perm (Fin 5)) (h : π.cycleType = ρ.cycleType) : IsConj ρ π :=
   Perm.isConj_iff_cycleType_eq.2 h.symm
 
-theorem mem_normalizer {ρ n : Perm (Fin 5)} : n ∈ (Subgroup.zpowers ρ).normalizer ↔ ∃ i : Fin 6, ρ ^ (i : ℕ) = n * ρ * n⁻¹ := by
+theorem mem_normalizer {ρ n : Perm (Fin 5)} : n ∈ (Subgroup.normalizer (Subgroup.zpowers ρ : Set _)) ↔ ∃ i : Fin 6, ρ ^ (i : ℕ) = n * ρ * n⁻¹ := by
   rw [mem_normalizer_zpowers_iff, mem_zpowers_perm_five]
 
 /-- The order of `N(⟨ρ⟩) / ⟨ρ⟩` from a count. -/
@@ -112,7 +112,7 @@ theorem card_quot {ρ : Perm (Fin 5)} {a b c : ℕ} (hb : orderOf ρ = b) (hb0 :
     Nat.card_eq_fintype_card (α := {n : Perm (Fin 5) // ∃ i : Fin 6, ρ ^ (i : ℕ) = n * ρ * n⁻¹}), hc, h] at h1
   exact Nat.eq_of_mul_eq_mul_right hb0 h1
 
-theorem mk_eq_one {ρ : Perm (Fin 5)} (n : (Subgroup.zpowers ρ).normalizer) : (QuotientGroup.mk n : Quot ρ) = 1 ↔ ∃ i : Fin 6, ρ ^ (i : ℕ) = n.1 := by
+theorem mk_eq_one {ρ : Perm (Fin 5)} (n : (Subgroup.normalizer (Subgroup.zpowers ρ : Set _))) : (QuotientGroup.mk n : Quot ρ) = 1 ↔ ∃ i : Fin 6, ρ ^ (i : ℕ) = n.1 := by
   rw [QuotientGroup.eq_one_iff, Subgroup.mem_subgroupOf, mem_zpowers_perm_five]
 
 /-- Four elements, each with square 1. -/
@@ -144,7 +144,7 @@ theorem cyclic_four {ρ : Perm (Fin 5)} (h4 : Nat.card (Quot ρ) = 4) (n : Perm 
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let x : Quot ρ := QuotientGroup.mk ⟨n, mem_normalizer.2 hn⟩
   have h5 : ¬ x ^ 2 ^ 1 = 1 := fun h =>
-    h2 ((mk_eq_one ((⟨n, mem_normalizer.2 hn⟩ : (Subgroup.zpowers ρ).normalizer) ^ 2)).1 h)
+    h2 ((mk_eq_one ((⟨n, mem_normalizer.2 hn⟩ : (Subgroup.normalizer (Subgroup.zpowers ρ : Set _))) ^ 2)).1 h)
   have h6 : x ^ 2 ^ (1 + 1) = 1 := by rw [show 2 ^ (1 + 1) = Nat.card (Quot ρ) by rw [h4]; norm_num]; exact pow_card_eq_one'
   haveI : IsCyclic (Quot ρ) := isCyclic_of_orderOf_eq_card x (by rw [orderOf_eq_prime_pow h5 h6, h4]; norm_num)
   exact ⟨mulEquivOfCyclicCardEq (by rw [h4]; simp)⟩

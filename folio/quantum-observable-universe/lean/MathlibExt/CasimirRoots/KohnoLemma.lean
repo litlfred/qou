@@ -27,6 +27,8 @@ open Finset
 
 namespace CasimirRoots
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section kohno
 variable {V S E : Type*} [DecidableEq V] [CommRing S] [Ring E]
 

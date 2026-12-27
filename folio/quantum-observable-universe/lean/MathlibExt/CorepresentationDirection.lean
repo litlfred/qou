@@ -219,6 +219,7 @@ theorem steps_cancel_iff (hu : IsCorep (u : E ⊗[R] A)) (χ φ : A →ₐ[R] R)
       rw [this, ← hc, Units.inv_mul]
     refine ⟨e1, e2, ?_⟩
     have := congrArg (· * (a ⊗ₜ[R] (1 : A))) e
+    rw [commute_iff_eq]
     simpa [mul_assoc, e2, ← one_def] using this
   · rintro ⟨e1, -, e3⟩
     rw [e3.eq, mul_assoc]
@@ -292,11 +293,9 @@ theorem IsCorep.antipode_mul {u : E ⊗[R] A} (hu : IsCorep u) :
       (HopfAlgebra.antipode R (A := A)).lTensor E x * y := by
     intro x y
     induction x with
-    | zero => simp
     | add x x' hx hx' => simp only [map_add, add_mul, hx, hx']
     | tmul e a =>
       induction y with
-      | zero => simp
       | add y y' hy hy' => simp only [map_add, mul_add, hy, hy']
       | tmul e' a' => simp [G]
   have h2 : G ∘ₗ (onRight (E := E) (Bialgebra.comulAlgHom R A)).toLinearMap =
@@ -324,11 +323,9 @@ theorem IsCorep.mul_antipode {u : E ⊗[R] A} (hu : IsCorep u) :
       x * (HopfAlgebra.antipode R (A := A)).lTensor E y := by
     intro x y
     induction x with
-    | zero => simp
     | add x x' hx hx' => simp only [map_add, add_mul, hx, hx']
     | tmul e a =>
       induction y with
-      | zero => simp
       | add y y' hy hy' => simp only [map_add, mul_add, hy, hy']
       | tmul e' a' => simp [G]
   have h2 : G ∘ₗ (onRight (E := E) (Bialgebra.comulAlgHom R A)).toLinearMap =
