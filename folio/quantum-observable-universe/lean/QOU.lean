@@ -130,6 +130,7 @@ import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
+import BraidKnotOctonion.CrossingGradedMass
 import BraidKnotOctonion.MassLogSlopeNotVolume
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
