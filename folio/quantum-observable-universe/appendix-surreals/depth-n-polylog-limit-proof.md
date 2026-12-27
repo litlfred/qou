@@ -1,3 +1,5 @@
+The limit is dominated convergence. For item 3, the inversion rule makes $f_c$ even along each ray, so a two-sided expansion exists exactly if the odd coefficients of the one-sided expansion vanish. This says that $c(x)\, e^x$, with $c(x) = \sum_{r<n} c_r x^r$, is even below degree $n$ and, for odd $n$, it also fixes $c_n$. This gives the combinations of $D_n$ with products.
+
 *Item 1.* For $q > 0$ the numbers $q^j + q^{-j}$ are at least $2$, so $[k]_q \ge k$. Hence each term of $\mathrm{Li}_m^q(z)$ is at most $|z|^k / k^m$ in absolute value, and it tends to $z^k / k^m$ as $q \to 1$. The bound has a finite sum if $|z| < 1$, and also if $|z| = 1$ and $m \ge 2$. By dominated convergence $\mathrm{Li}_m^q(z) \to \mathrm{Li}_m(z)$ in these cases. The only other case is $m = 1$ and $|z| = 1$. There the factor $(\log|z|)^{n-1}$ is zero, because $n \ge 2$. So $f_c^q(z) \to f_c(z)$ for $|z| \le 1$, and for $|z| > 1$ the limit follows at $1/z$.
 
 *Item 2.* For $|z| \ne 1$ this is the definition of $f_c$ outside the disc. For $|z| = 1$ we have $1/z = \bar z$. The polylogarithms commute with complex conjugation, which changes the sign of the imaginary part and keeps the real part.
@@ -19,7 +21,7 @@ and, for odd $n$, $a_n = c_n - \tfrac12 \sum_{r<n} c_r/(n-r)!$, because $\operat
 - $S_k = 0$ for every odd $k < n$, and
 - $c_n = \tfrac12 \sum_{r<n} c_r/(n-r)!$ if $n$ is odd.
 
-*Products.* The numbers $S_k$ are the coefficients of the power series $c(x)\, e^x$. If the odd ones vanish below degree $n$, then $c(x) = S(x)\, e^{-x}$ gives
+*Products.* The numbers $S_k$ are, for $k < n$, the coefficients of the power series $S(x) = c(x)\, e^x$, where $c(x) = \sum_{r<n} c_r x^r$. If the odd ones vanish below degree $n$, then $c(x) = S(x)\, e^{-x}$ gives
 $$
   c_r = \sum_{i \le r,\ i \text{ even}} S_i\, \frac{(-1)^{r-i}}{(r-i)!} \qquad (r < n) .
 $$
