@@ -111,7 +111,11 @@ class BudgetedStrandPlacement (K : Type*) [CommRing K] [LinearOrder K] (b : ℕ)
   placement : ∀ d : ℕ, ∃ w : Finset (Fin d) → K, (∀ S, 0 ≤ w S) ∧ Budgeted w b ∧
     totalWeight w = 1 ∧ ∀ i : Fin d, share d i = occupancy w i
 
-/-- **Saturated placement for budget `b`.** As above, with exactly `min(b, d)` pairs. -/
+/-- **Saturated placement for budget `b`.** As above, with exactly `min(b, d)` pairs.
+The edge budget is `b = 3`: a bond that is colour-neutral on its own uses at least two of a nucleon's
+six ports, so at most three bonds are occupied, and three occupied bonds carry one pair each
+(`QOU.Nuclear.NeutralBondBudget.card_occupied_le_three`, `ports_eq_two_of_card_three`; owner card
+2026-12-27). Saturation for degree above three is the open part. -/
 class SaturatedBudgetPlacement (K : Type*) [CommRing K] [LinearOrder K] (b : ℕ)
     (share : (d : ℕ) → Fin d → K) : Prop where
   placement : ∀ d : ℕ, ∃ w : Finset (Fin d) → K, (∀ S, 0 ≤ w S) ∧ Saturated w (min b d) ∧

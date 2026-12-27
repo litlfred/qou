@@ -1,4 +1,4 @@
-The three $q$-deformed kinematic quantities—$q$-momentum ([q-momentum](#def:q-momentum)), $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)), and $q$-energy ([q-energy](#def:q-energy))—form a **$q$-deformed Noether dictionary**. Each arises from a symmetry of the categorical action $\mathfrak{S}_q$ ([categorical action](#def:categorical-action)) through the variational equations ([variational equations](#prop:variational-equations)), extending Noether's theorem directly.
+The three $q$-deformed kinematic quantities, $q$-momentum ([q-momentum](#def:q-momentum)), $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)) and $q$-energy ([q-energy](#def:q-energy)), form a **$q$-deformed Noether dictionary**. Each arises from a symmetry of the categorical action $\mathfrak{S}_q$ ([categorical action](#def:categorical-action)) through the [variational equations](#prop:variational-equations), as in Noether's theorem.
 
 | Symmetry | Generator | Conserved quantity ($q = 1$) | $q$-Deformed quantity | Source |
 |----------|-----------|-------|---------|--------|
