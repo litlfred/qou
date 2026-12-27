@@ -91,3 +91,5 @@ Read on main c86e9601bd (`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`).
 2026-12-27: PR 20238 (two-nucleon operator) merged. TwoNucleonHamiltonianLevels waits for the owner's card before a pull request.
 
 2026-12-27: PR 20322 (sign of the isospin term not fixed by the Hamiltonian) merged. Still open, not derived: clock momentum of a nucleus, its state, a spin action independent of isospin, distance.
+
+2026-12-27: conditional on equal inner weights (from a second strand label) and an attractive bond energy, the bond e puts isospin 0 below isospin 1 for every q and gives a positive T(T+1) term. No size: the bond energy g and its range are open. No like-nucleon pairing at first order. Lean BondIsospinOrder, docs/audits/2026-12-27-bond-isospin-order.md, branch claude/project-thread-tlhozq, no PR.
