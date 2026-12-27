@@ -90,11 +90,10 @@ theorem no_ratio (h18 : (18 : R) ≠ 0) (r : R) :
     fun ⟨h, h'⟩ => h18 (by linear_combination h' - 3 * h)⟩
 
 /-- **The volume form does not choose the ratio.** An isospin strand and a colour strand cross all
-five strands of the joint volume form with total exponent `0`, for every `r`. An isospin strand meets
-three unlike strands and the antisymmetric pair of its own kind, and `2 (r - 1) + 2` is the exponent of
-that pair. A colour strand meets two unlike strands and the antisymmetric triple of its own kind. -/
-theorem volume_form_every_ratio (r : R) :
-    3 * mixed r + (2 * (9 * (r - 1)) + 18) = 0 ∧ 2 * mixed r + (3 * (4 * r - 6) + 18) = 0 := by
+five strands of the joint volume form with total exponent `0`, for every `r`. The simple
+factor does not act on the volume form of the strands of its own kind, so only hypercharge is left
+there: `9 · 4 r · (1/2) · 1 = 18 r` for isospin and `9 · 4 r · (-1/3) · (-1) = 12 r` for colour. -/
+theorem volume_form_every_ratio (r : R) : 3 * mixed r + 18 * r = 0 ∧ 2 * mixed r + 12 * r = 0 := by
   unfold mixed
   exact ⟨by ring, by ring⟩
 
@@ -113,5 +112,21 @@ label is not restricted by this. -/
 theorem label_sum {n : ℕ} (m f : Fin n → R) (w : Equiv.Perm (Fin n)) :
     ∑ i, m (w i) * f (w i) = ∑ a, m a * f a :=
   Equiv.sum_comp w fun a => m a * f a
+
+/-- `prop:strand-order-coupling-ratio`: the items of the proposition together. -/
+theorem strand_order_coupling_ratio :
+    (∀ (M : Type) [AddCommGroup M] [Module R M] (s t : M →ₗ[R] M),
+      (∀ x, s (t (s x)) = t (s (t x))) → ∀ S : M, (∀ r : R, r • S = 0 → r = 0) → ∀ c c' : Rˣ,
+        s S = (c : R) • S → t S = (c' : R) • S → c = c') ∧
+    (∀ a b β γ c : R, IsRegular a → γ * b = c * a → β * a = c * b → c ^ 2 = β * γ) ∧
+    (∀ r : R, (isoAnti r = colAnti r ↔ 5 * r = 3) ∧ (isoSymm r = colSymm r ↔ 5 * r = 3)) ∧
+    (∀ r : R, 5 * r = 3 → 2 * mixed r = isoSymm r + isoAnti r ∧
+      2 * mixed r = colSymm r + colAnti r ∧ 8 * r = 3 * (1 + r)) ∧
+    ((18 : R) ≠ 0 → ∀ r : R, ¬ (isoAnti r = colAnti r ∧ isoAnti r = mixed r) ∧
+      ¬ (isoSymm r = colSymm r ∧ isoSymm r = mixed r)) ∧
+    (∀ r : R, 3 * mixed r + 18 * r = 0 ∧ 2 * mixed r + 12 * r = 0) :=
+  ⟨fun _ _ _ s t hb S hS c c' h h' => one_factor s t hb S hS c c' h h',
+    fun _ _ _ _ _ ha h1 h2 => flip_factor ha h1 h2, like_pairs_iff, fun _ h => mean_of_ratio h,
+    no_ratio, volume_form_every_ratio⟩
 
 end QOU.StandardModel.StrandOrderMixingAngle

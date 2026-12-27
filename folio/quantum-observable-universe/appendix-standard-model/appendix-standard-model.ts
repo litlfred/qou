@@ -182,6 +182,8 @@ export default chapter({
         "stokes-area-on-bring-proof",
         "weak-triplet-quadratic-extension",
         "weak-triplet-quadratic-extension-proof",
+        "strand-order-coupling-ratio",
+        "strand-order-coupling-ratio-proof",
         "weak-mixing-angle-what-is-missing",
         "sm-params-strong-coupling",
         "fixed-ratio-is-not-running-coupling",
