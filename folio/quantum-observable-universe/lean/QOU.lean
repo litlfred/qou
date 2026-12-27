@@ -533,6 +533,7 @@ import BraidKnotOctonion.Topology.PL.Schoenflies.BoxGerm
 import BraidKnotOctonion.Topology.PL.Schoenflies.BoxSide
 import BraidKnotOctonion.Topology.PL.Schoenflies.BoxSurgery
 import BraidKnotOctonion.Topology.PL.Schoenflies.ClosedCut
+import BraidKnotOctonion.Topology.PL.Schoenflies.CompactMove
 import BraidKnotOctonion.Topology.PL.Schoenflies.Cone
 import BraidKnotOctonion.Topology.PL.Schoenflies.ConeExtension
 import BraidKnotOctonion.Topology.PL.Schoenflies.Corners
@@ -574,6 +575,7 @@ import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexBoundary
 import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexSplit
 import BraidKnotOctonion.Topology.PL.Schoenflies.SlabCuts
 import BraidKnotOctonion.Topology.PL.Schoenflies.Sphere
+import BraidKnotOctonion.Topology.PL.Schoenflies.SphereTriangulation
 import BraidKnotOctonion.Topology.PL.Schoenflies.SplitFlow
 import BraidKnotOctonion.Topology.PL.Schoenflies.SplitSphere
 import BraidKnotOctonion.Topology.PL.Schoenflies.Stack
