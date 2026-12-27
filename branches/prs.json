@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:45:11Z",
- "generatedBy": "preview-index.yml run 52183054812",
+ "generatedAt": "2026-12-27T22:56:50Z",
+ "generatedBy": "preview-index.yml run 52184326437",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,176 @@
   }
  },
  "prs": [
+  {
+   "number": 21059,
+   "title": "Descartes theorem: terminal up to gauge equivalence, with the lifts classified in Lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "c742d7ab6cc7cdb9de0201229430709fd8396bf2",
+   "branch": "claude/descartes-uniqueness",
+   "updatedAt": "2026-12-27T22:56:34Z",
+   "createdAt": "2026-12-27T22:56:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5c2495dcf31ab9b729dee85bed0bdcf7cdefdce4",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-27T22:56:06Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 20817,
+   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2a44a7f332cf8c5871a70b56729dd0b5163d9d7",
+   "branch": "claude/project-thread-e2pxws",
+   "updatedAt": "2026-12-27T22:55:48Z",
+   "createdAt": "2026-12-27T14:50:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   }
+  },
+  {
+   "number": 21053,
+   "title": "Parameter table: sin\u00b2\u03b8 = 3/8 is conditional, the trace ratio is derived",
+   "stage": "ready",
+   "labels": [],
+   "head": "4043ef6ff39ef4c24311eed4b4fecc0efad5ca99",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-27T22:55:33Z",
+   "createdAt": "2026-12-27T22:47:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "30bc104ba2a0b24557f383e64462e6809fb788a7",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T22:52:31Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21057,
+   "title": "probe-4c-li6: read the rectangle benchmark from the live Probe (4) witness",
+   "stage": "ready",
+   "labels": [],
+   "head": "3746e2d08b29fa42f9dfe7a551ad2357ab876d96",
+   "branch": "claude/probe4c-live-benchmark-2026-12-27",
+   "updatedAt": "2026-12-27T22:52:20Z",
+   "createdAt": "2026-12-27T22:52:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21055,
+   "title": "One Lean theorem stating every item for nine pages of lifting-and-descent",
+   "stage": "draft",
+   "labels": [],
+   "head": "25e323aefaa4a44e85b3a1521aff7749505b925d",
+   "branch": "claude/lifting-nine-pages-g0novz",
+   "updatedAt": "2026-12-27T22:48:21Z",
+   "createdAt": "2026-12-27T22:48:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21054,
+   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
+   "stage": "draft",
+   "labels": [],
+   "head": "fa5a5608373c2507e9cbf3a9064cb1e3e8bfb294",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T22:48:10Z",
+   "createdAt": "2026-12-27T22:48:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21026,
+   "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7dd09300f97355dc07116b36a85d463542173c5d",
+   "branch": "claude/connections-and-jets-g0novz",
+   "updatedAt": "2026-12-27T22:46:33Z",
+   "createdAt": "2026-12-27T21:41:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21052,
+   "title": "One Lean theorem stating every item for five algebra pages",
+   "stage": "draft",
+   "labels": [],
+   "head": "4ebd4b3479845f4405da92bcc0d6dda38445a7c6",
+   "branch": "claude/five-algebra-pages-g0novz",
+   "updatedAt": "2026-12-27T22:46:30Z",
+   "createdAt": "2026-12-27T22:46:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21050,
+   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
+   "stage": "draft",
+   "labels": [],
+   "head": "e28935ebd50bbf5760c182363b55cd06864c292a",
+   "branch": "claude/descent-and-classes-g0novz",
+   "updatedAt": "2026-12-27T22:45:45Z",
+   "createdAt": "2026-12-27T22:45:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21049,
+   "title": "Prove Toledano Laredo's Theorem 5.4 on quantum matrices in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0b349da6a1853ddec00ca8c4922859a2b3c83fce",
+   "branch": "claude/cited-results-toledano-laredo-5-4",
+   "updatedAt": "2026-12-27T22:45:22Z",
+   "createdAt": "2026-12-27T22:45:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
   {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
@@ -103,24 +273,6 @@
    "thread": {}
   },
   {
-   "number": 21037,
-   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
-   "branch": "claude/q-product-zeros-not-cusps",
-   "updatedAt": "2026-12-27T22:36:13Z",
-   "createdAt": "2026-12-27T22:06:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21024,
    "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
    "stage": "merge",
@@ -136,37 +288,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21005,
-   "title": "Prove that traceless transients vanish at every jet level",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "24188286fbb574342dc2e2a4db15af836c744fd5",
-   "branch": "claude/traceless-transients-every-level-g0novz",
-   "updatedAt": "2026-12-27T22:25:31Z",
-   "createdAt": "2026-12-27T21:03:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21041,
-   "title": "Use one definition of 1 + q + \u22ef + q\u207f\u207b\u00b9 in 20 more Lean files",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e5be8bdb36fd12428ba9c1fe84cc40c1ce0b529d",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-27T22:23:37Z",
-   "createdAt": "2026-12-27T22:23:34Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20831,
@@ -186,23 +307,6 @@
    }
   },
   {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "18711c5d92179fffe56358e2c2a8f349a9248bd6",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T22:22:54Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
    "number": 21033,
    "title": "Separated supports: the exact count of words after one inductive step",
    "stage": "merge",
@@ -216,56 +320,6 @@
    "createdAt": "2026-12-27T22:02:19Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20954,
-   "title": "Label proofs that rest on an outside source as \"Proof (cited)\"; one \u25a1 and one heading per proof",
-   "stage": "ready",
-   "labels": [],
-   "head": "6f769a2fa0aea2632a30778166592da7e468d792",
-   "branch": "claude/project-thread-xrtdtj",
-   "updatedAt": "2026-12-27T22:21:28Z",
-   "createdAt": "2026-12-27T18:52:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg9zZ7enXgmQxh6vMmZRerdS"
-   }
-  },
-  {
-   "number": 21012,
-   "title": "Complete the Lean proofs of four pages; semidefinite weak duality over ordered rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "80b7c0b52a55f69a4549d30861fada9197f3cb42",
-   "branch": "claude/four-pages-complete-lean-g0novz",
-   "updatedAt": "2026-12-27T22:17:15Z",
-   "createdAt": "2026-12-27T21:05:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21040,
-   "title": "Fix two library records that stop the site publish job",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "7f3e4ae1dc5abdc847ce134a11db8d66767f6237",
-   "branch": "claude/fix-two-outline-records",
-   "updatedAt": "2026-12-27T22:13:03Z",
-   "createdAt": "2026-12-27T22:13:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
   },
   {
    "number": 20994,
@@ -298,18 +352,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
    }
-  },
-  {
-   "number": 21026,
-   "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
-   "stage": "draft",
-   "labels": [],
-   "head": "7dd09300f97355dc07116b36a85d463542173c5d",
-   "branch": "claude/connections-and-jets-g0novz",
-   "updatedAt": "2026-12-27T21:42:00Z",
-   "createdAt": "2026-12-27T21:41:59Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21020,
@@ -358,21 +400,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7615f28ca1f3d06a6342047a83813e22f30f3216",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T20:46:03Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
    }
   },
   {
@@ -673,29 +700,6 @@
    "createdAt": "2026-12-27T19:04:10Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a1189c18ef3a74de7b5a3802a3b03526f367d5b0",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T18:58:15Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
