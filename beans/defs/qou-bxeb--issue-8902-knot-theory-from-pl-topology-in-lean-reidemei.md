@@ -71,3 +71,6 @@ BraidKnotOctonion/PLBendLines.lean: IsPL.exists_bendLines (finitely many bend li
 
 ## 2026-12-27 19:20Z step 3a
 QOU/Transcendental/BraidKnotOctonion/PLSliceSegment.lean: IsPL.exists_bendLines_segment, sorry-free (PR #20817, 1682f8a4ca). Next 3b: refined vertex lists realise H_t L on each strip; see plan doc progress section.
+
+## 2026-12-27 20:05Z step 3b
+PLImageStraight.lean (image link under injective edge-straight map) and PLStripDeltaEquiv.lean (deltaEquiv_imageStraight_of_preconnected), sorry-free, PR #20817 (7464faf203). Left in step 3: instantiate W (refined vertex lists from 2a/2b), g = H_t, edge condition from 3a, on a strip.
