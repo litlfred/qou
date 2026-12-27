@@ -28,7 +28,7 @@ theorem exists_localDegree {G : (Fin 3 → ℝ) → Fin 3 → ℝ} {O : Set (Fin
   let e : (Fin 3 → ℝ) ≃L[ℝ] (Fin 3 → ℝ) := (fderiv ℝ G z).toContinuousLinearEquivOfDetNeZero hdet
   have he : HasStrictFDerivAt G (e : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)) z := by
     have : (e : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)) = fderiv ℝ G z := by ext; rfl
-    rw [this]; exact hcG.hasStrictFDerivAt le_rfl
+    rw [this]; exact hcG.hasStrictFDerivAt one_ne_zero
   let P := he.toOpenPartialHomeomorph G
   have hP : ∀ p, P p = G p := fun p => rfl
   have hzP : z ∈ P.source := he.mem_toOpenPartialHomeomorph_source
@@ -59,7 +59,7 @@ theorem exists_localDegree {G : (Fin 3 → ℝ) → Fin 3 → ℝ} {O : Set (Fin
     exact (hg.comp_continuousOn (hG.continuousOn.mono h2)).mul (hcd.mono h2)
   · have h1 := integral_image_eq_integral_abs_det_fderiv_smul volume (measurableSet_ball (x := z) (ε := r)) (f := G)
       (f' := fun p => fderiv ℝ G p) (fun p hp => ((hG.contDiffAt (hO.mem_nhds (hε (hB hp)).1.1)).differentiableAt
-        le_rfl).hasFDerivAt.hasFDerivWithinAt) (fun p hp q hq hpq => P.injOn (hε (hB hp)).1.2 (hε (hB hq)).1.2 hpq) g
+        one_ne_zero).hasFDerivAt.hasFDerivWithinAt) (fun p hp q hq hpq => P.injOn (hε (hB hp)).1.2 (hε (hB hq)).1.2 hpq) g
     have h2 : ∫ y in G '' ball z r, g y = ∫ y, g y := setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy => hg0 y (by
       by_contra hc
       exact hy (hδ' (mem_ball_zero_iff.2 (not_le.1 hc))))

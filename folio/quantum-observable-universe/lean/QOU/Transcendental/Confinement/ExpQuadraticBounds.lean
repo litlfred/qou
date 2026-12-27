@@ -27,7 +27,7 @@ theorem exp_quadratic_bounds (x : ℝ) :
   let p : ℝ → ℝ → ℝ := fun κ x => (1 + x + κ * x ^ 2) * exp (-x)
   have hd : ∀ κ x, HasDerivAt (p κ) (x * (2 * κ - 1 - κ * x) * exp (-x)) x := fun κ x => by
     have h1 : HasDerivAt (fun x : ℝ => 1 + x + κ * x ^ 2) (1 + κ * (2 * x)) x := by
-      simpa using ((hasDerivAt_id x).const_add 1).add ((hasDerivAt_pow 2 x).const_mul κ)
+      simpa using ((hasDerivAt_id x).const_add 1).fun_add ((hasDerivAt_pow 2 x).const_mul κ)
     have h2 : HasDerivAt (fun x : ℝ => exp (-x)) (-exp (-x)) x := by
       simpa using (hasDerivAt_neg x).exp
     convert h1.mul h2 using 1; ring

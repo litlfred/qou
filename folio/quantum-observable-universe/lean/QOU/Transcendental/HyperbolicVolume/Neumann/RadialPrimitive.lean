@@ -62,7 +62,7 @@ theorem exists_radialPrimitive {t₁ : ℝ} (h0 : 0 < t₁) (h1 : t₁ < 1) : �
     have h6 := hw t ht
     have e1 : HasDerivAt (fun s : ℝ => 1 - s ^ 2) (-(2 * t)) t := by
       simpa using ((hasDerivAt_id t).pow 2).const_sub 1
-    have e := ((χ.contDiff (n := 1)).differentiable le_rfl t).hasDerivAt.mul ((hA t ht).div (e1.mul (hws t ht)) (mul_pos h6 h4).ne')
+    have e := ((χ.contDiff (n := 1)).differentiable (by simp) t).hasDerivAt.mul ((hA t ht).div (e1.mul (hws t ht)) (mul_pos h6 h4).ne')
     refine e.congr_deriv ?_
     congr 1
     congr 1
@@ -103,7 +103,7 @@ theorem exists_radialPrimitive {t₁ : ℝ} (h0 : 0 < t₁) (h1 : t₁ < 1) : �
     rw [hχ0 1 (by rw [abs_one]; exact hout.le)]
     norm_num; ring
   · simp only [(hχ1 t (ht.trans_lt hin)).self_of_nhds, sub_self, zero_mul]
-  · refine ((((χ.contDiff (n := 1)).differentiable le_rfl t).hasDerivAt.const_sub 1).mul (hA t ht)).congr_deriv ?_
+  · refine ((((χ.contDiff (n := 1)).differentiable (by simp) t).hasDerivAt.const_sub 1).mul (hA t ht)).congr_deriv ?_
     linear_combination -hP t ht
 
 end QOU.HyperbolicVolume.Neumann

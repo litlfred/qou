@@ -36,7 +36,7 @@ theorem hasDerivWithinAt_point {B : Type*} [CommRing B] [Algebra ℂ B] {z : B}
   haveI : IsScalarTower ℂ B ℂ := ⟨fun a b c => by simp [hsm, mul_assoc]⟩
   let d : Derivation ℂ B ℂ :=
     { toFun := fun g => derivWithin (fun r => φ r g) s t
-      map_add' := fun g h => by simpa using derivWithin_add (hφ g) (hφ h)
+      map_add' := fun g h => by simpa using derivWithin_fun_add (hφ g) (hφ h)
       map_smul' := fun c g => by simpa using derivWithin_const_mul c (hφ g)
       map_one_eq_zero' := by simp
       leibniz' := fun g h => by
