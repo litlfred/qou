@@ -30,6 +30,9 @@ def value (x : Σ n, BraidGroup n) : R :=
 
 variable {a b}
 
+theorem cancel_pair {G : Type*} [CommGroup G] (x y a b : G) : x * a⁻¹ * (y * b⁻¹) * (a * b) = x * y := by
+  rw [mul_mul_mul_comm, inv_mul_cancel_right, inv_mul_cancel_right]
+
 theorem value_step (hz : ((a * b : Rˣ) : R) = T.z) (hz' : ((b⁻¹ * a : Rˣ) : R) = T.zinv)
     {x y : Σ n, BraidGroup n} (h : MarkovStep x y) : value T a b x = value T a b y := by
   cases h with
@@ -38,18 +41,17 @@ theorem value_step (hz : ((a * b : Rˣ) : R) = T.z) (hz' : ((b⁻¹ * a : Rˣ) :
     rw [tr_rep_conj, writhe_mul, writhe_mul, writhe_inv, add_neg_cancel_comm]
   | stab n β =>
     simp only [value]
-    rw [tr_rep_stab, writhe_mul, writhe_incl, writhe_σ, ← hz, ← mul_assoc, ← Units.val_mul]
+    rw [tr_rep_stab, writhe_mul, writhe_incl, MarkovMoveInvariance.writhe_σ, ← hz, ← mul_assoc, ← Units.val_mul]
     congr 2
     push_cast
-    rw [neg_add, neg_add, zpow_add, zpow_add, zpow_neg_one, zpow_neg_one, mul_mul_mul_comm, mul_assoc,
-      mul_mul_mul_comm a⁻¹, inv_mul_cancel, inv_mul_cancel, one_mul, mul_one]
+    rw [neg_add, neg_add, zpow_add, zpow_add, zpow_neg_one, zpow_neg_one, cancel_pair]
   | stabInv n β =>
     simp only [value]
-    rw [tr_rep_stabInv, writhe_mul, writhe_inv, writhe_incl, writhe_σ, ← hz', ← mul_assoc, ← Units.val_mul]
+    rw [tr_rep_stabInv, writhe_mul, writhe_inv, writhe_incl, MarkovMoveInvariance.writhe_σ, ← hz', ← mul_assoc, ← Units.val_mul]
     congr 2
     push_cast
-    rw [neg_add, neg_add, neg_neg, zpow_add, zpow_add, zpow_neg_one, zpow_one, mul_mul_mul_comm, mul_assoc,
-      mul_comm b⁻¹ a, mul_mul_mul_comm a⁻¹, inv_mul_cancel, mul_inv_cancel, one_mul, mul_one]
+    rw [neg_add, neg_add, neg_neg, zpow_add, zpow_add, zpow_neg_one, zpow_one]
+    simp [mul_assoc, mul_comm, mul_left_comm]
 
 theorem value_eq_of_markovEquiv (hz : ((a * b : Rˣ) : R) = T.z) (hz' : ((b⁻¹ * a : Rˣ) : R) = T.zinv)
     {x y : Σ n, BraidGroup n} (h : MarkovMoveInvariance.MarkovEquiv x y) :
