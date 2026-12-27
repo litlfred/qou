@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-collatz-contact-remark",
+  "branch": "claude/collatz-contact-remark",
+  "pr": 20684,
+  "prClosedAt": "2026-12-27T12:48:29Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T13:17:53Z",
+    "commit": "31b7c30fa021cfb36435c2e49dec7d85a45162d7",
+    "base": "4fffd42dfaa43a43f98f8055e63198a6a4334ccc",
+    "builder": "agent"
+  }
+}
