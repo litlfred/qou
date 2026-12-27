@@ -49,3 +49,23 @@ Abstracts opened 2026-12-26 at export.arxiv.org. The comparison block already ci
 
 1. A derivation of the second-order integer `m` in the single-scale cell (new principle needed).
 2. For Pathway A1: which Cottingham subtraction the model itself selects. A derivation that lands on the GLR value would move the strong leg, not confirm the 35 eV.
+
+## 6. Fixing the second-order integer `m` (owner card 2026-12-27, "Second-order integer m")
+
+Question: is there a principle in the corpus that fixes the integer `m` in the cell `2 + 4u + (5 + 2m)u²` mod `u³`, `u = q − 1` (`NPSecondOrderClassification`)?
+
+**Corpus search.** `qou-np2o` (completed 2026-12-12, PR #13224) already records the remainder as a second-order piece the cell does not contain and excludes `t/3`, the tower placement, shunts, the charge vertex and the associator. Since then: the classification (`m` free under the listed premises), the trace bound, and the integer-gap theorem (`NPSecondOrderObstructions.integer_m_forbidden_open_interval`). The four two-nucleon PRs merged 2026-12-26/27 (20322, 20238, 20247, 20220) are about two or more nucleons and do not enter the one-nucleon cell. No principle that fixes `m` was found.
+
+**What a derived `m` could deliver, at `q₀`.** An added bar-even term with second-order coefficient `2m` has to be written with some carrier; its third order is free, and that alone moves the result by about 0.1–0.2 points:
+
+| added term | `m = 1` | `m = 2` |
+|---|---:|---:|
+| `2m([2] − 2)` | −0.472 % | +0.389 % |
+| `2m·u²` | −0.378 % | +0.578 % |
+| `2m(1 − q⁻¹)²` | −0.558 % | +0.218 % |
+
+Scored `m = 0`: −1.333 %. CODATA needs `m_eff ≈ 1.39` (on `u²`) to `≈ 1.55` (on `[2] − 2`), so it sits strictly between `m = 1` and `m = 2` whichever carrier is used. This is the integer-gap theorem in numbers: **fixing `m` alone cannot close the split**; it can reach about −0.4 % (`m = 1`) or overshoot (`m = 2`), and the rest needs the third order as well.
+
+**`m = 1` and the first level weight.** At second order `m = 1` is the same as a first level weight `w₁ = 2` (`level_one_weight_forced`: `2w₁ = s − 3`, `s = 5 + 2m`), which is the −0.35 % reading of the 2026-12-13 audit. Premise H (owner, 2026-12-07) forces `w₁ = 1`. So `m = 1` would need either a new added term, which nothing in the corpus supplies, or a change to premise H, which is the owner's call. Neither is proposed here.
+
+**Verdict.** Scope (a), negative: no corpus principle fixes `m`, and no integer `m` closes the split at second order. Choosing `m = 1` because it lands closest would be selection against the target.
