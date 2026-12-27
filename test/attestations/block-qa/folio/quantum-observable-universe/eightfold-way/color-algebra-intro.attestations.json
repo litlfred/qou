@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/color-algebra-intro",
+    "path": "folio/quantum-observable-universe/eightfold-way/color-algebra-intro"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b6c296098d37",
+          "ts": "ac2ec6a4d697"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.517415Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "color-algebra-intro.md:7 claims only what the blocks prove/state; amphichiral route now reported as refuted by the 4_1 remark. Nits: 'is self-dual and so fails the gate' elides hypothesis (c) (FS reading, holds when Sym^2 V irreducible); 'its scope remark' now reads as the amphichiral remark's, say 'the proposition's scope remark'; paragraph 3 repeats the Kuperberg/comparison/dimension sentences twice (pre-existing)."
+      }
+    ]
+  }
+}

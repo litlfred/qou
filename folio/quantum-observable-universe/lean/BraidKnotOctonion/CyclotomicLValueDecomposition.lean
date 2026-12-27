@@ -55,18 +55,60 @@ theorem twisted_char_sum_eq_inv_mul_gaussSum {F : Type*} [CommRing F] [Fintype F
   · simp only [zero_mul, AddChar.map_zero_eq_one, mul_one]
     exact MulChar.sum_eq_zero_of_ne_one hχ
 
+/-- **Theorem (`prop:cyclotomic-l-value-decomposition`, `β(3)` arithmetic step, ring form).**
+Over a commutative ring in which `2` and `3` are units, `Im Li₃` at `n = 4` is `β(3) = pi3 · 32⁻¹`.
+Forwards to `Polylogarithm.beta3_from_jonquiereR`. -/
+theorem beta_3_from_jonquiereR {R : Type*} [CommRing R] (h2 : IsUnit (2 : R))
+    (h3 : IsUnit (3 : R)) (pi3 : R) :
+    imLi3ZetaPredictedR (4 : R) pi3 = beta3R pi3 :=
+  Polylogarithm.beta3_from_jonquiereR h2 h3 pi3
+
+/-- **Conditional-class wrapper for the full L-value decomposition over a commutative ring.**
+Records the full chain `L(χ₄, 3) = Im Li₃(i) = β(3) = pi3 / 32` with period symbol `pi3 : K`
+and Dirichlet series value `lChi4_3 : K`, the division by `32` written with `Ring.inverse`
+(owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4xDJbaK6LpYSEf6ijmgE7u, "Restate over a ring").
+Over a field it is the original division form (`lValueDecomposition_iff_div`). -/
+class LValueDecomposition (K : Type*) [CommRing K] (pi3 lChi4_3 : K) : Prop where
+  /-- Identification of `L(χ₄, 3)` with `β(3) = pi3 / 32`. -/
+  full_decomposition : lChi4_3 = beta3R pi3 ∧ beta3R pi3 = pi3 * Ring.inverse 32
+
+section FieldForm
+
+/-! ### Field form: over a field `beta3R = beta3 = pi3 / 32` -/
+
+variable {K : Type*} [Field K]
+
+/-- Over a field the ring form of `β(3)` is the division form. -/
+theorem beta3R_eq_beta3 (pi3 : K) : beta3R pi3 = beta3 pi3 := by
+  rw [beta3R, beta3, Ring.inverse_eq_inv', div_eq_mul_inv]
+
 /-- **Theorem (`prop:cyclotomic-l-value-decomposition`, `β(3)` arithmetic step only).**
 Forwards to `Polylogarithm.beta3_from_jonquiere` over any
 characteristic-zero field `K` and period symbol `pi3 : K`. -/
-theorem beta_3_from_jonquiere {K : Type*} [Field K] [CharZero K] (pi3 : K) :
+theorem beta_3_from_jonquiere [CharZero K] (pi3 : K) :
     imLi3ZetaPredicted (4 : K) pi3 = beta3 pi3 :=
   Polylogarithm.beta3_from_jonquiere pi3
 
-/-- **Conditional-class wrapper for the full L-value decomposition over `[Field K]`.**
-Records the full chain `L(χ₄, 3) = Im Li₃(i) = β(3) = pi3 / 32` with period symbol `pi3 : K`
-and Dirichlet series value `lChi4_3 : K`. -/
-class LValueDecomposition (K : Type*) [Field K] (pi3 lChi4_3 : K) : Prop where
-  /-- Identification of `L(χ₄, 3)` with `β(3) = pi3 / 32`. -/
-  full_decomposition : lChi4_3 = beta3 pi3 ∧ beta3 pi3 = pi3 / 32
+/-- Over a field the class is exactly the original division form
+`lChi4_3 = beta3 pi3 ∧ beta3 pi3 = pi3 / 32`. -/
+theorem lValueDecomposition_iff_div (pi3 lChi4_3 : K) :
+    LValueDecomposition K pi3 lChi4_3 ↔ (lChi4_3 = beta3 pi3 ∧ beta3 pi3 = pi3 / 32) := by
+  have e : pi3 * Ring.inverse 32 = pi3 / 32 := by rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+  rw [← e, ← beta3R_eq_beta3]
+  exact ⟨fun h => h.full_decomposition, fun h => ⟨h⟩⟩
+
+/-- Field-form constructor: `lChi4_3 = beta3 pi3` gives the class (`β(3) = pi3/32` is the
+definition of `beta3`). -/
+theorem LValueDecomposition.of_eq_beta3 {pi3 lChi4_3 : K} (h : lChi4_3 = beta3 pi3) :
+    LValueDecomposition K pi3 lChi4_3 :=
+  (lValueDecomposition_iff_div pi3 lChi4_3).mpr ⟨h, rfl⟩
+
+/-- Field-form projection: the division form of `full_decomposition`. -/
+theorem LValueDecomposition.full_decomposition_div {pi3 lChi4_3 : K}
+    (h : LValueDecomposition K pi3 lChi4_3) :
+    lChi4_3 = beta3 pi3 ∧ beta3 pi3 = pi3 / 32 :=
+  (lValueDecomposition_iff_div pi3 lChi4_3).mp h
+
+end FieldForm
 
 end QOU.BraidKnot.CyclotomicLValueDecomposition

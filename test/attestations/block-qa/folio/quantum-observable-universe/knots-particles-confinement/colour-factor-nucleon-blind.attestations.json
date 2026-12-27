@@ -24,6 +24,38 @@
         "reviewed_at": "2026-12-07T23:45:51.772Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "colour-factor-nucleon-blind.lean:24-30 states all three items over any Field R, q ≠ 0, q^2+1 ≠ 0, arbitrary C : Fin 4 → Matrix m m R, every x : FreeAlgebra R (Fin 4): 'Pc q * rhoAc C q x = rhoBc C q x * Pc q' (Pc = 1 ⊗ₖ P q), trace((M ⊗ₖ 1) * rhoBc) = trace((M ⊗ₖ 1) * rhoAc) for all M, and 'q ^ 2 * tauNc C Kc q x = tauPc C Kc q x'. rhoAc/rhoBc are FreeAlgebra.lift of C i ⊗ₖ genA/genB (ColourTensorNucleonBlind.lean:59-66), genA/genB the concrete W_p/W_n letters (Nuclear/NucleonSplitSingleElement.lean:82-87). Sorry-free. Narrative proof (intertwining on generators, closure, trace cyclicity, scalar weights) is the Lean argument."
+      },
+      {
+        "field_hash": {
+          "md": "3ddb8e65e9a0",
+          "ts": "8ee124bb9492",
+          "lean": "5b5852f27b2f",
+          "lean_statement": "2eb1b7f5f7d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e362729eb737b30c23bfe75a67f49589670f8bb",
+        "evidence": "Independent review by a separate agent (2026-12-26) of the label change in item 3: items 1-3 and the proof are correct and match colour_factor_nucleon_blind with rho_p = rhoAc, rho_n = rhoBc. It noted that rhoAc is named after the earlier label; the author then added a docstring saying so and why it is harmless (item 2). The author compiled the Lean theorem with lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "3ddb8e65e9a0",
+          "ts": "8ee124bb9492",
+          "lean": "fc02f765d13c",
+          "lean_statement": "72c3c28daf01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4070d264d0e19f79d6c7ba462e5ba2ed86e42383",
+        "evidence": "Independent review by a separate agent (2026-12-26) of the label change in item 3 found items 1-3 and the proof correct and matching colour_factor_nucleon_blind with rho_p = rhoAc, rho_n = rhoBc. After that review the author rewrote item 3 in Lean with the existing names Kp (= q times 1) and Kn (= q^-1 times 1) in place of the explicit scalar matrices, which is the same statement, and compiled it (lean v4.24.0, axioms propext, Classical.choice, Quot.sound); this last form was not reviewed again."
       }
     ]
   }

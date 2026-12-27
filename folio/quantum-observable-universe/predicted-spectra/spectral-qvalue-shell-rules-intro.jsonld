@@ -13,7 +13,7 @@
   "label": "prose:spectral-qvalue-shell-rules-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound"
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-sign"
   ],
   "text": "spectral-qvalue-shell-rules-intro.md",
   "provenance": "authored"

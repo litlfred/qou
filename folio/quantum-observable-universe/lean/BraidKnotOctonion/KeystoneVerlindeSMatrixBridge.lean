@@ -21,8 +21,12 @@ sphere):
 * **Bridge (this file, sorry-free):** `μ(λ) = S_{0λ}² = (d_λ/D)² = d_λ²/D²` — so `μ` **is** the
   Hecke Plancherel measure, discharging `BeasleyWittenLocalization.loc_matches` (`toBeasleyWitten`).
 
-**Base ring (§7c, bean `qou-dk7p`).** Generic `{R : Type*} [Field R]` for `VerlindeModularData` and
-the Plancherel bridge; `heckeVerlindeData` and `BWVacuumRowIsHecke` carry the global-dimension root
+**Base ring (§7c, bean `qou-dk7p`).** Generic `{R : Type*} [CommRing R]` for `VerlindeModularData`
+and the Plancherel bridge (owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4xDJbaK6LpYSEf6ijmgE7u,
+"Restate over a ring"): `D` is a unit (`D_unit`) and `S_{0λ} = d_λ · D⁻¹` with `Ring.inverse`
+(`S0_eq_mul_inverse`). Over a field this is the original division form:
+`VerlindeModularData.ofField` builds the class from `D ≠ 0` and `S_{0λ} = d_λ/D`, and
+`VerlindeModularData.D_ne` / `.S0_eq` give those back; `heckeVerlindeData` and `BWVacuumRowIsHecke` carry the global-dimension root
 `D` (`0 < D`, `D² = ∑ d_q²`) explicitly with zero `Real.sqrt` imports. Non-vacuity of
 `VerlindeModularData` is realized over `ℚ` on `Fin 4` (`1² + 1² + 1² + 1² = 2²`).
 
@@ -40,7 +44,7 @@ Carries the Hecke blocks, the categorical quantum dimension `qDim`, the global d
 
 -- Ref: [bakalovkirillov2001] Lectures on Tensor Categories and Modular Functors.
 -- Ref: [beasleywitten2005] https://doi.org/10.4310/jdg/1143593746 -/
-class VerlindeModularData (R : Type*) [Field R] where
+class VerlindeModularData (R : Type*) [CommRing R] where
   /-- Partition index for the Hecke block `λ ⊢ n`. -/
   Part : Type*
   /-- The finite set of Hecke partition blocks. -/
@@ -57,29 +61,32 @@ class VerlindeModularData (R : Type*) [Field R] where
   D : R
   /-- `D² = Σ_λ d_q(λ)²` — the defining global-dimension relation. -/
   D_sq : D ^ 2 = ∑ p ∈ parts, qDim p ^ 2
-  /-- `D ≠ 0`. -/
-  D_ne : D ≠ 0
+  /-- `D` is a unit (`D ≠ 0`, over a field). -/
+  D_unit : IsUnit D
   /-- The **vacuum S-matrix row** `S_{0λ}` — the Beasley–Witten / Verlinde localization output. -/
   S0 : Part → R
-  /-- **Published modular-data identity** `S_{0λ} = d_λ/D`. -/
-  S0_eq : ∀ p ∈ parts, S0 p = qDim p / D
+  /-- **Published modular-data identity** `S_{0λ} = d_λ/D`, written `d_λ · Ring.inverse D`. -/
+  S0_eq_mul_inverse : ∀ p ∈ parts, S0 p = qDim p * Ring.inverse D
 
 namespace VerlindeModularData
 
-variable {R : Type*} [Field R]
+section Ring
+
+variable {R : Type*} [CommRing R]
 
 /-- **The Verlinde measure** `μ(λ) = S_{0λ}²` — the squared vacuum S-matrix row. -/
 def verlindeMeasure (h : VerlindeModularData R) (p : h.Part) : R := h.S0 p ^ 2
 
-/-- **The DG bridge (sorry-free): the localization measure IS the Hecke Plancherel measure.**
-`μ(λ) = S_{0λ}² = (d_λ/D)² = d_λ²/D²`. -/
-theorem verlindeMeasure_eq_plancherel (h : VerlindeModularData R) (p : h.Part) (hp : p ∈ h.parts) :
-    h.verlindeMeasure p = h.qDim p ^ 2 / (∑ m ∈ h.parts, h.qDim m ^ 2) := by
-  rw [verlindeMeasure, h.S0_eq p hp, div_pow, h.D_sq]
+/-- **The DG bridge over a ring: the localization measure IS the Hecke Plancherel measure.**
+`μ(λ) = S_{0λ}² = (d_λ · D⁻¹)² = d_λ² · (D²)⁻¹ = d_λ² · (Σ d_q²)⁻¹`. -/
+theorem verlindeMeasure_eq_plancherel_mul_inverse (h : VerlindeModularData R) (p : h.Part)
+    (hp : p ∈ h.parts) :
+    h.verlindeMeasure p = h.qDim p ^ 2 * Ring.inverse (∑ m ∈ h.parts, h.qDim m ^ 2) := by
+  rw [verlindeMeasure, h.S0_eq_mul_inverse p hp, mul_pow, Ring.inverse_pow, h.D_sq]
 
-/-- `Σ qDim² ≠ 0` — from `D² = Σ qDim²` and `D ≠ 0`. -/
-theorem sum_qDimSq_ne (h : VerlindeModularData R) : (∑ m ∈ h.parts, h.qDim m ^ 2) ≠ 0 := by
-  rw [← h.D_sq]; exact pow_ne_zero 2 h.D_ne
+/-- `Σ qDim²` is a unit — from `D² = Σ qDim²` and `IsUnit D`. -/
+theorem sum_qDimSq_unit (h : VerlindeModularData R) : IsUnit (∑ m ∈ h.parts, h.qDim m ^ 2) := by
+  rw [← h.D_sq]; exact h.D_unit.pow 2
 
 /-- **The bridge discharges the residual-(i) obligation.** -/
 def toBeasleyWitten (h : VerlindeModularData R) : BeasleyWittenLocalization R where
@@ -89,9 +96,54 @@ def toBeasleyWitten (h : VerlindeModularData R) : BeasleyWittenLocalization R wh
   conj_mem := h.conj_mem
   qDim := h.qDim
   qDim_conj := h.qDim_conj
-  globalDim_ne := h.sum_qDimSq_ne
+  globalDim_unit := h.sum_qDimSq_unit
   loc := h.verlindeMeasure
-  loc_matches := h.verlindeMeasure_eq_plancherel
+  loc_matches_mul_inverse := h.verlindeMeasure_eq_plancherel_mul_inverse
+
+end Ring
+
+section FieldForm
+
+/-! ### Field form: over a field the class is the division form `D ≠ 0`, `S_{0λ} = d_λ/D` -/
+
+variable {R : Type*} [Field R]
+
+/-- Build the class from the field-form data (`D ≠ 0`, `S_{0λ} = d_λ/D`). -/
+def ofField {Part : Type*} (parts : Finset Part) (conj : Part → Part)
+    (conj_mem : ∀ p ∈ parts, conj p ∈ parts) (qDim : Part → R)
+    (qDim_conj : ∀ p ∈ parts, qDim (conj p) = qDim p) (D : R)
+    (D_sq : D ^ 2 = ∑ p ∈ parts, qDim p ^ 2) (D_ne : D ≠ 0) (S0 : Part → R)
+    (S0_eq : ∀ p ∈ parts, S0 p = qDim p / D) : VerlindeModularData R where
+  Part := Part
+  parts := parts
+  conj := conj
+  conj_mem := conj_mem
+  qDim := qDim
+  qDim_conj := qDim_conj
+  D := D
+  D_sq := D_sq
+  D_unit := D_ne.isUnit
+  S0 := S0
+  S0_eq_mul_inverse := fun p hp => by rw [S0_eq p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Field form of `D_unit`: `D ≠ 0`. -/
+theorem D_ne (h : VerlindeModularData R) : h.D ≠ 0 := h.D_unit.ne_zero
+
+/-- Field form of the vacuum-row identity: `S_{0λ} = d_λ/D`. -/
+theorem S0_eq (h : VerlindeModularData R) : ∀ p ∈ h.parts, h.S0 p = h.qDim p / h.D :=
+  fun p hp => by rw [h.S0_eq_mul_inverse p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **The DG bridge (sorry-free): the localization measure IS the Hecke Plancherel measure.**
+`μ(λ) = S_{0λ}² = (d_λ/D)² = d_λ²/D²`. -/
+theorem verlindeMeasure_eq_plancherel (h : VerlindeModularData R) (p : h.Part) (hp : p ∈ h.parts) :
+    h.verlindeMeasure p = h.qDim p ^ 2 / (∑ m ∈ h.parts, h.qDim m ^ 2) := by
+  rw [verlindeMeasure, h.S0_eq p hp, div_pow, h.D_sq]
+
+/-- `Σ qDim² ≠ 0` — from `D² = Σ qDim²` and `D ≠ 0`. -/
+theorem sum_qDimSq_ne (h : VerlindeModularData R) : (∑ m ∈ h.parts, h.qDim m ^ 2) ≠ 0 :=
+  h.sum_qDimSq_unit.ne_zero
+
+end FieldForm
 
 end VerlindeModularData
 
@@ -101,18 +153,10 @@ end VerlindeModularData
 Four simple objects `Fin 4` of quantum dimension `1`, non-trivial transpose involution
 `i ↦ 3 - i`, rational global dimension `D = 2` (`D² = 4 = 1² + 1² + 1² + 1²`), vacuum row
 `S_{0i} = 1/2`. Confirms `VerlindeModularData` is inhabited with zero `ℝ` completion. -/
-instance verlindeData_four : VerlindeModularData ℚ where
-  Part := Fin 4
-  parts := Finset.univ
-  conj := fun i => ⟨3 - i.1, by omega⟩
-  conj_mem := fun _ _ => Finset.mem_univ _
-  qDim := fun _ => 1
-  qDim_conj := fun _ _ => rfl
-  D := 2
-  D_sq := by simp; norm_num
-  D_ne := by norm_num
-  S0 := fun _ => 1 / 2
-  S0_eq := fun _ _ => by norm_num
+instance verlindeData_four : VerlindeModularData ℚ :=
+  VerlindeModularData.ofField (Part := Fin 4) Finset.univ (fun i => ⟨3 - i.1, by omega⟩)
+    (fun _ _ => Finset.mem_univ _) (fun _ => 1) (fun _ _ => rfl) 2 (by simp; norm_num)
+    (by norm_num) (fun _ => 1 / 2) (fun _ _ => by norm_num)
 
 /-! ## The Hecke side realizes the bridge (once the category identification is granted) -/
 
@@ -135,9 +179,9 @@ noncomputable def heckeVerlindeData
   qDim_conj := fun p hp => qDim_conj q p (hsorted p hp)
   D := D
   D_sq := hDsq
-  D_ne := ne_of_gt hD
+  D_unit := (ne_of_gt hD).isUnit
   S0 := fun p => qDim q p / D
-  S0_eq := fun _ _ => rfl
+  S0_eq_mul_inverse := fun _ _ => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **The Hecke Verlinde data reproduces the residual-(i) localization with the S-matrix explicit.** -/
 theorem heckeVerlindeData_loc
@@ -190,9 +234,10 @@ noncomputable def toVerlindeModularData (h : BWVacuumRowIsHecke q P) : VerlindeM
   qDim_conj := fun p hp => qDim_conj q p (h.hsorted p hp)
   D := h.D
   D_sq := h.D_sq
-  D_ne := ne_of_gt h.D_pos
+  D_unit := (ne_of_gt h.D_pos).isUnit
   S0 := h.bwS0
-  S0_eq := h.bwS0_eq_hecke
+  S0_eq_mul_inverse := fun l hl => by
+    rw [h.bwS0_eq_hecke l hl, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Residual (i) holds given the identification.** -/
 noncomputable def bwLocalization (h : BWVacuumRowIsHecke q P) : BeasleyWittenLocalization ℝ :=

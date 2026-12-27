@@ -55,8 +55,8 @@ theorem rel_of {x y xi yi ci vi wi di a3 a4 a5 : F} (hxi : x * xi = 1) (hci : (1
     ⟨isUnit_of_mul_eq_one _ _ hxi, isUnit_of_mul_eq_one _ _ hci, isUnit_of_mul_eq_one _ _ hyi,
       isUnit_of_mul_eq_one _ _ hvi, isUnit_of_mul_eq_one _ _ hdi⟩
   have e := three_eq_two hA
-  rw [inverse_eq_of_mul_eq_one hxi, inverse_eq_of_mul_eq_one hyi,
-    inverse_eq_of_mul_eq_one hwi, inverse_eq_of_mul_eq_one hvi, h3, h4, h5] at e
+  rw [QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hxi, QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hyi,
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hwi, QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hvi, h3, h4, h5] at e
   exact e
 
 section Compare

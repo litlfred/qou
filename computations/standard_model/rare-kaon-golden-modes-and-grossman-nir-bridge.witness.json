@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T15:15:52.038000+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "computedAt": "2026-12-26T18:19:56.929323+00:00",
+  "commitSha": "719aeb2ed806b26288eb03c81f0edcf4967c27a6",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 9,
   "computation": "rare-kaon-golden-modes-and-grossman-nir-bridge",
   "scriptFile": "rare_kaon_golden_modes_and_grossman_nir_probe.py",
   "scriptHash": "c268c253e908",
-  "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
+  "scriptCommitSha": "8f80db1aa597f41f137108d433ffe1531db3b6d4",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -148,8 +148,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -162,7 +165,7 @@
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "x_t_qou": "4.1475578850219023225419296464401911",
     "X0_xt_qou": "1.4921850143469388485146097000739774",
-    "sin2_thetaW_MSbar_DGG": "0.23124971629823144099608648889195993",
+    "sin2_thetaW_MSbar_DGG": "0.23124971634790203989989422704692472",
     "R_GN_grossman_nir": "4.325755150624888390282000",
     "N_nu_SM": 3,
     "fitted_parameters": 0,

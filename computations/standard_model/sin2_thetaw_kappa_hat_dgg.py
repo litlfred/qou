@@ -69,6 +69,17 @@ W_HEAVY = f"{SM}/heavy-quark-unification-rg.witness.json"
 W_HIGGS = f"{SM}/higgs-quartic-plancherel-rg.witness.json"
 W_ALPHA_S = f"{SM}/strong-coupling-upward-rg-audit.witness.json"
 
+# External inputs (not QOU), shared with higgs_quartic_plancherel_rg_probe.py, which evaluates the same
+# kappa-hat route at its own q so that its reference s-hat^2(M_Z) is the SM image of its own M_W/M_Z.
+DA5_HAD_EXTERNAL = "0.02783"  # Delta alpha_had^(5)(M_Z^2), PDG 2024
+DA5_HAD_EXTERNAL_UNC = "0.00006"
+INV_ALPHA0_CODATA = "137.035999177"  # only rescales the DGG eq. (43) alpha-hat fit to QOU alpha(0)
+MT_POLE_PATH = "top_sector_arms/type_b_alpha_s_mid__NH2/arms/yt_MR_eq_gU/mt_pole_1loop_yuk_gbgs2_gev"
+MB_MSBAR_PATH = ("bottom_charm_georgi_jarlskog_arms/type_b_alpha_s_mid__type_b_leptons__NH2/thresholds/"
+                 "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/mb_msbar_mb_gev")
+ALPHA_S_PATH = ("side_by_side_ir_anchor_arms/arm_type_b_gluon_reflection_dressed/"
+                "perturbative_2loop_4loop_bracket_midpoint_at_MZ/alpha_s_MZ")
+
 
 # ---------------------------------------------------------------------------
 # DGG 2015 (arXiv:1411.7040): Y = Y1 (eq. A4) + Y_ho (eq. 41 fit). Faithful port of kappa_dgg.py.
@@ -208,16 +219,14 @@ def main() -> int:
     MZ = mpf(cal["MZ_qou_onshell_GeV_85dps"])
     s2os_w = mpf(cal["sin2_thetaW_onshell_qou_85dps"])
     inv_a0_qou = mpf(cal["inv_alpha_EM_0_form_b_85dps"])
-    mt = _get(hvy, "top_sector_arms/type_b_alpha_s_mid__NH2/arms/yt_MR_eq_gU/mt_pole_1loop_yuk_gbgs2_gev")
-    mb = _get(hvy, "bottom_charm_georgi_jarlskog_arms/type_b_alpha_s_mid__type_b_leptons__NH2/thresholds/"
-                   "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR/mb_msbar_mb_gev")
+    mt = _get(hvy, MT_POLE_PATH)
+    mb = _get(hvy, MB_MSBAR_PATH)
     mH = _get(hig, "arm_a_uq_su2_plancherel_higgs_predictions/single_sheet_h3_plancherel_mean_variant/"
                    "m_H_h3_pole_2loop_at_Mt_GeV_85dps")
-    _as = "side_by_side_ir_anchor_arms/arm_type_b_gluon_reflection_dressed"
-    als = _get(als_w, f"{_as}/perturbative_2loop_4loop_bracket_midpoint_at_MZ/alpha_s_MZ")
+    als = _get(als_w, ALPHA_S_PATH)
     # External inputs (not QOU)
-    da5, da5_err = mpf("0.02783"), mpf("0.00006")
-    inv_a0_codata = mpf("137.035999177")
+    da5, da5_err = mpf(DA5_HAD_EXTERNAL), mpf(DA5_HAD_EXTERNAL_UNC)
+    inv_a0_codata = mpf(INV_ALPHA0_CODATA)
     scale = inv_a0_codata / inv_a0_qou
     ah = ahat_dgg(mt, mH, als, da5, scale)
 

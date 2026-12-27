@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:03:14.396712+00:00",
-  "commitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "computedAt": "2026-12-26T17:12:01.991658+00:00",
+  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
   "assertions": [
     {
       "name": "sympy_stage_t2_mass_ladder_and_transport_identities_10_of_10_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 31,
   "computation": "proton-free-end-to-end-mass-ladder",
   "scriptFile": "proton_free_end_to_end_mass_ladder_probe.py",
-  "scriptHash": "4c47772cb30d",
-  "scriptCommitSha": "a8978b03642133529ac359631605b1d59170783a",
+  "scriptHash": "0e165f06523f",
+  "scriptCommitSha": "8014236cbec20880aaab3e25b118f9dfd49b0b21",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -746,6 +746,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: q_alpha and the two q_mu pins are solved from the CODATA fine-structure constant and muon-electron mass ratio, which are not CAL-1, CAL-2 or CAL-3. M_W uses the PDG M_Z, and the W7 row y_e uses the PDG M_Z and top mass and the Buttazzo et al. (2013) couplings. No pin is adopted here."
+  ],
   "q0Anchor": "comparison",
   "q0AnchorReason": "Global 4-anchor cross-pin scorecard comparing legacy q_p, proton-free Form-C q_alpha, bare q_mu, and resurgent-corrected q_mu^{eta*I_Delta}."
 }
