@@ -2,7 +2,7 @@
 # qou-bstl
 $schema: bean/1.0.0
 title: Open beans whose work has already landed — measured, and it cost this session three times
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -443,3 +443,10 @@ Cross-checked open `todo`/`in-progress` beans (1,582 total; 211 high/critical; 9
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:20Z sweep of the qou-5vkl direct children (thread "Drain stability beans, slice 2 of 5")
+`scripts/bean-completion-candidates.py --since 2026-12-01`: 0 candidates (1160 open of 8329).
+Second detector, by PR state: for the 86 open non-epic children of qou-5vkl, every PR a bean names was looked up; flagged where all named PRs are merged and the last merge is after the bean's updated_at. 15 flagged. Bodies read:
+- Looks done, owner should close: qou-zjfs (both remaining wording sites, integration-watcher.md:209 and qou-work-plan.md:269, now say top-level source_hashes can lag; PR 18484 merged 12-23).
+- Partly done, bean names what is left (keep open): qou-9aor (valuation gaps, N=5,6), qou-9x7m (claim released, open items listed), qou-po7i (1674 baseline), qou-prop3b, qou-rlqb (red ratchets), qou-szd6, qou-tits (Shoji thm stays cited), qsb4 (five blocks), qou-26f2, qou-3saf, qou-dr25, qou-nrsf, qou-qrs1, qou-t2ax (updated today, active threads).
+Same result as before: the PR-state signal is a "worth opening" list; 1 of 15 genuinely closeable. Not closing others' beans from here.
