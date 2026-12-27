@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:31:50Z
+updated_at: 2026-12-27T18:39:06Z
 parent: qou-5vkl
 ---
 
@@ -489,3 +489,14 @@ Slice 3 takes computations/audits/ (the 16 reds, minus any a-K one held by "Drai
 Slice 3 takes the top-level computations/*.witness.json reds (72 on the 17:30Z count). Measure-only first; same method as qbeta.
 
 2026-12-27 19:0xZ slice 4 (PR #20785 abafcfd2c7): deltalambda group done. 13/13 still red after re-run on main. 4 refreshed (stale inputs): he4-binding-k-averaged-interface (He-4 canonical tr_M 0.161 -> 0.0112 after a6a56c2374; miss 22.8% -> 1006%), extensivity-gap-synthesis, two perknot T/3He (target 1.3671 -> 1.3775). Need arc author: deltalambda-o1-manybody (B_dim/A now peaks at He-4, hardcoded verdict premise A3 fails); theta-lambda-magnitude-kernel (kappa 29.08 vs literal 6.04 from another witness). Rest recorded negatives; a4-brunnian is the known C-vs-D owner question. Table: /mnt/project-files/ad4t-slice4-2026-12-27/deltalambda.md. Shell/Coulomb (17) re-runs in progress.
+- 2026-12-27 19:05Z (slice 3), top-level re-run at main, 72 witnesses (60 s limit; report /mnt/project-files/slice3/ad4t-top-level-reds.md):
+  - 21 red and identical; 20 red with metadata-only moves (engineVersion, scriptHash, precisionMetadata): 41 honest reds.
+  - 19 red with substantive moves: per-file attribution not yet done.
+  - 1 now passes: he4-rho-F-cpt-mechanism-refuted.
+  - 3 timeouts: atom-braid-active-partitions, probe-4c, probe-9b-laurent-degree-10a5.
+  - 8 crash or refuse:
+    - probe-4e: string-eigenvalue bug, fixed in PR 20942 (code only). The verdict flips on current inputs.
+    - per-irrep-pole (5): the harness passed no atom argument. With one, neutron and deuteron are honest reds (pole 18 vs 22, 46). The witness records 15 dps under the sympy engine.
+    - proton per-irrep: refuses a producer takeover.
+    - two-term-qed: guard refuses an uncalibrated Q_beta cell.
+    - e-0-lp-dual-h3: needs the deprecated beta-decay-energy-scale witness.
