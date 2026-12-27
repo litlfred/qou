@@ -138,7 +138,7 @@ theorem casimir_connection_flat [HasTrivialRadical K L] [DecidableEq (Dual K H)]
     {D : Fin n → Derivation K (RegularFunctions b P) (RegularFunctions b P)}
     (hD : ∀ i (f : MvPolynomial (Fin n) K), D i (algebraMap _ (RegularFunctions b P) f) = algebraMap _ _ (MvPolynomial.pderiv i f)) (h : K) (i j : Fin n) :
     Commute (casimirOp M P x (rootFun b P) D h i) (casimirOp M P x (rootFun b P) D h j) := by
-  have : IsKilling K L := CartanCriterion.isKilling_of_hasTrivialRadical
+  have : IsKilling K L := CartanCriterion.isKilling_of_hasTrivialRadical L
   have hunit : ∀ v ∈ P, IsUnit (rootFun b P v) := fun v hv =>
     isUnit_of_dvd_unit (map_dvd (algebraMap (MvPolynomial (Fin n) K) (RegularFunctions b P)) (dvd_prod_of_mem (fun v => linPoly b v) hv))
       (IsLocalization.Away.algebraMap_isUnit (S := RegularFunctions b P) (∏ v ∈ P, linPoly b v))

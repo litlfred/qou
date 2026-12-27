@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-series-recursion",
+    "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-series-recursion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5bdda0541b7a",
+          "ts": "08bb47d66d07",
+          "lean": "86f5f8737c03",
+          "lean_statement": "98c99ec26874"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad28d46463cddec4eaeb500d773054038649d195",
+        "evidence": "Independent review agent, 2026-12-26, compared statement and proof with the Lean theorem statements and recomputed the identities (partly in Python); it did not compile Lean. It found the statement and the proof correct. Changed afterwards: the commentary now says that the matrices also need the H-minus series. Changes made after the review were not re-reviewed."
+      }
+    ]
+  }
+}

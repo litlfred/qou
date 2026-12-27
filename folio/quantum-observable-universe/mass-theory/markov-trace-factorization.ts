@@ -30,5 +30,5 @@ export default theorem({
   lean: { ref: "qou:QOU.MathlibExt.OcneanuTrace.MarkovTrace.tr_chainWord",
     validation: "leanok",
   },
-  uses: ["prop:generator-volume-decomposition"],
+  uses: ["prop:generator-volume-decomposition", "thm:markov-trace-product"],
 });

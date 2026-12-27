@@ -173,27 +173,66 @@ open QOU.Mathlib (StandardYoungTableau)
 open QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
 open scoped Classical
 
+section Ring
+
+variable {R : Type*} [CommRing R]
+
+/-- **Eigenvalue on every seminormal block, over a commutative ring.**  For `q` with generic
+units and `q * qi = 1`, the Reeb-holonomy Laplacian of `H_{m+1}(q)` acts on the seminormal
+representation of shape `μ` by the scalar `Σ_{c ∈ μ} cellCasimirValOf q qi c`. -/
+theorem seminormalRepOf_reebLaplacianB (q qi : R) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (m : ℕ) {μ : YoungDiagram}
+    (hN : μ.cells.card = m + 1) :
+    seminormalRepOf q qi hqi hq2 m hN (reebLaplacianB (heckeBelow q qi m hqi) (m + 1))
+      = (∑ c ∈ μ.cells, QOU.SchurWeyl.cellCasimirValOf q qi c) • 1 := by
+  rw [reebLaplacianB_heckeBelow]
+  exact QOU.SchurWeyl.seminormalRepOf_contentCasimir q qi hqi hq2 m hN
+
+/-- **Eigenvalue on every factor of the ring Wedderburn decomposition.**  Under
+`heckeWedderburnOf`, the Reeb-holonomy Laplacian is the tuple of block scalars
+`Σ_{c ∈ λ} cellCasimirValOf q qi c`. -/
+theorem heckeWedderburnOf_reebLaplacianB (q qi : R) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (m : ℕ)
+    (hsep : ∀ lam lam' : Partition (m + 1), lam ≠ lam' →
+      ∃ k : ℕ, IsUnit (contentPowSumR q lam k - contentPowSumR q lam' k))
+    (lam : Partition (m + 1)) :
+    heckeWedderburnOf q qi hqi hq2 m hsep (reebLaplacianB (heckeBelow q qi m hqi) (m + 1)) lam
+      = (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells,
+          QOU.SchurWeyl.cellCasimirValOf q qi c) • 1 := by
+  rw [reebLaplacianB_heckeBelow]
+  exact QOU.SchurWeyl.heckeWedderburnOf_contentCasimir q qi hqi hq2 m hsep lam
+
+end Ring
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
 /-- **Eigenvalue on every seminormal block, unconditionally.**  For `q` not a root of unity, the
 Reeb-holonomy Laplacian of `H_{m+1}(q)` acts on the seminormal representation of shape `μ` by the
-scalar `Σ_{c ∈ μ} (q − q⁻¹)² [c][c+1]`. -/
-theorem seminormalRep_reebLaplacianB {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+scalar `Σ_{c ∈ μ} (q − q⁻¹)² [c][c+1]`.  Field form of `seminormalRepOf_reebLaplacianB`. -/
+theorem seminormalRep_reebLaplacianB (q : K) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (m : ℕ) {μ : YoungDiagram}
     (hN : μ.cells.card = m + 1) :
     seminormalRep q hq0 hq2 m hN (reebLaplacianB (heckeBelow q q⁻¹ m (mul_inv_cancel₀ hq0)) (m + 1))
       = (∑ c ∈ μ.cells, cellCasimirVal q c)
           • (1 : Matrix (_root_.QOU.Mathlib.StandardYoungTableau μ)
             (_root_.QOU.Mathlib.StandardYoungTableau μ) K) := by
-  rw [reebLaplacianB_heckeBelow]
-  exact seminormalRep_contentCasimir q hq0 hq2 m hN
+  simp only [QOU.SchurWeyl.cellCasimirVal_eq_Of q hq0]
+  exact seminormalRepOf_reebLaplacianB q q⁻¹ _ _ m hN
 
 /-- **Eigenvalue on every Wedderburn factor.**  Under `H_{m+1}(q) ≃ ∏_{λ ⊢ m+1} M_{d_λ}(K)`, the
-Reeb-holonomy Laplacian is the tuple of block scalars `Σ_{c ∈ λ} (q − q⁻¹)² [c][c+1]`. -/
-theorem heckeWedderburn_reebLaplacianB {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0)
+Reeb-holonomy Laplacian is the tuple of block scalars `Σ_{c ∈ λ} (q − q⁻¹)² [c][c+1]`.  Field form
+of `seminormalRepOf_reebLaplacianB`, through `seminormalRep_reebLaplacianB`. -/
+theorem heckeWedderburn_reebLaplacianB [CharZero K] (q : K) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (m : ℕ) (lam : Partition (m + 1)) :
     heckeWedderburn q hq0 hq2 m (reebLaplacianB (heckeBelow q q⁻¹ m (mul_inv_cancel₀ hq0)) (m + 1)) lam
       = (∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellCasimirVal q c) • 1 := by
-  rw [reebLaplacianB_heckeBelow]
-  exact heckeWedderburn_contentCasimir q hq0 hq2 m lam
+  show heckeProduct q hq0 hq2 m _ lam = _
+  rw [heckeProduct_apply]
+  exact seminormalRep_reebLaplacianB q hq0 hq2 m (partitionShape_card_succ lam)
+
+end FieldForm
 
 end Spectrum
 

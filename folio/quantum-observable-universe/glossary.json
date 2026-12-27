@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T14:24:50.808Z",
+  "generated": "2026-12-26T16:40:53.025Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1404,7 +1404,7 @@
       "section": "The weak bosons and the Higgs",
       "block": "def:decay-functional-weight-trace",
       "kind": "definition",
-      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"
+      "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.decayFunctional"
     },
     {
       "slug": "delta-q-decoration",

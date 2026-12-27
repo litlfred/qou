@@ -56,6 +56,6 @@ Two published routes reach a limit-shape and fluctuation theorem for a deformed 
 
 **What is still open**
 
-**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters for [`plancherel-term-7-formulation`](../mass-habiro-plancherel/plancherel-term-7-formulation.md), whose $\Phi_k$ functional is defined against a $\dim_q^2$ family. The canonical numerator for $\Phi_k$ is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison; the functional has not yet been restated over the Molien weight. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
+**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters only for the comparison arm of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of [the Molien-weight proposition](#prop:molien-weight-probability), which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
 
 **Clause 3 remains conjectural**, isolating two open problems: $q$-deformed Kerov–Vershik convergence, and the operator-algebra realisation of the limit.

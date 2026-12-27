@@ -188,6 +188,59 @@ theorem amplitude_nonzeroR (A B D Csa E : R)
 
 end RingFormOrdered
 
+/-! ### Part 5 — the OPEN closure, as an honest §3b dependent conjecture (no instance).
+
+The lift is carried by the single free amplitude `E` (Parts 2–4).  It closes as a
+*prediction* only if `E` is pinned by an independent geometric datum — the DM q-cubic
+prolongation symbol (`conj:qdifference-kernel-prolongation-symbol`, `qou-jqof`) — rather
+than fitted to the target.  We record that open state as a content-bearing §3b
+dependent conjecture class with **NO instance**. -/
+
+/-- **§3b dependent conjecture — the A=3 lift closes via a DERIVED anti-self-adjoint
+    amplitude.**
+
+    `@conjecture: dependent` (its content depends on the open geometric derivation of the
+    anti-self-adjoint amplitude — `conj:qdifference-kernel-prolongation-symbol` / the
+    `qou-jqof` wall — supplying `E_geom` as the Yekutieli-Stokes prolongation symbol of
+    the SW connection).
+
+    The claim: a geometrically-derived amplitude `E_geom` (an INPUT from the DM q-cubic,
+    independent of the physical target) simultaneously (i) **breaks** graded
+    self-adjointness (`E_geom ≠ 0`, i.e. the derived off-block `C_geom = −(σ B_geom) +
+    E_geom` differs from its self-adjoint value `−(σ B_geom)` — the anti-self-adjoint
+    amplitude the branching leaves free) and (ii) drives the even-face correction to a
+    physical **lift** `κ_phys > 1` (unreachable by the self-adjoint branching Schur
+    complement, `A3OffBlockDerivation.magnitudeFactor_le_one`).
+
+    The bar involution `σ` is quantified as a genuine ring homomorphism applied to the
+    derived off-block magnitude `B_geom`; the self-adjoint reference value is `−(σ
+    B_geom)`.
+
+    **Why this is content-bearing and NOT a fit.**  In a *fit* `E` is solved from
+    `κ_phys` (`amplitude_surjective`, witness `E* = (factor_sa − κ)·A·D·B⁻¹`).  Here
+    `E_geom` is a *given* geometric input and the conjunction is a nontrivial *check*
+    that the geometry both breaks self-adjointness AND lands the physics — false for a
+    generic `E_geom`, and (by `amplitude_nonzero`) the `E_geom ≠ 0` clause is *forced* by
+    the strict lift, tying the two fields together.  **No instance is supplied**:
+    deriving `E_geom` from the prolongation symbol IS the open keystone; discharging this
+    by *choosing* `E_geom` to hit `κ_phys` would be the forbidden fit and is explicitly
+    not done.
+
+    **Base ring (Carl's card, Dec 26).**  Stated over a strictly ordered commutative ring
+    with the ring forms (`evenFaceCorrectionR`, `crossTermR`); over a field this is a
+    STRONGER conjecture than the old field statement, which is recovered exactly by
+    `derivedAmplitudeGivesLift_iff_fieldForm`. -/
+class DerivedAmplitudeGivesLift {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (σ : R →+* R) (A B_geom D E_geom κ_phys : R) : Prop where
+  /-- The geometrically-derived amplitude BREAKS graded self-adjointness: `E_geom ≠ 0`,
+      i.e. `C_geom = −(σ B_geom) + E_geom ≠ −(σ B_geom)`. -/
+  anti_self_adjoint : E_geom ≠ 0
+  /-- The derived (not fitted) amplitude drives the even-face correction to the physical
+      **lift** `κ_phys`, which strictly EXCEEDS `1` — an enhancement provably outside the
+      self-adjoint branching route (`A3OffBlockDerivation.magnitudeFactor_le_one`). -/
+  geom_gives_lift :
+    evenFaceCorrectionR A (crossTermR B_geom (-(σ B_geom) + E_geom) D) = κ_phys ∧ 1 < κ_phys
+
 /-! ### Field forms (corollaries of the ring forms). -/
 
 section FieldForm
@@ -291,54 +344,19 @@ theorem amplitude_injective (A B D Csa E₁ E₂ : R)
   exact amplitude_injectiveR A B D Csa E₁ E₂ (isUnit_iff_ne_zero.mpr hA)
     (isUnit_iff_ne_zero.mpr hB) (isUnit_iff_ne_zero.mpr hD) h
 
+
+/-- **Field form of `DerivedAmplitudeGivesLift`**: over an ordered field the ring-form
+    conjecture is exactly the original field statement. -/
+theorem derivedAmplitudeGivesLift_iff_fieldForm [LinearOrder R] [IsStrictOrderedRing R]
+    (σ : R →+* R) (A B_geom D E_geom κ_phys : R) :
+    DerivedAmplitudeGivesLift σ A B_geom D E_geom κ_phys ↔
+      (E_geom ≠ 0 ∧
+        (evenFaceCorrection A (crossTerm B_geom (-(σ B_geom) + E_geom) D) = κ_phys ∧
+          1 < κ_phys)) := by
+  rw [crossTerm_eq_R, evenFaceCorrection_eq_R]
+  exact ⟨fun h => ⟨h.anti_self_adjoint, h.geom_gives_lift⟩, fun h => ⟨h.1, h.2⟩⟩
+
 end FieldForm
 
-/-! ### Part 5 — the OPEN closure, as an honest §3b dependent conjecture (no instance).
-
-The lift is carried by the single free amplitude `E` (Parts 2–4).  It closes as a
-*prediction* only if `E` is pinned by an independent geometric datum — the DM q-cubic
-prolongation symbol (`conj:qdifference-kernel-prolongation-symbol`, `qou-jqof`) — rather
-than fitted to the target.  We record that open state as a content-bearing §3b
-dependent conjecture class with **NO instance**. -/
-
-/-- **§3b dependent conjecture — the A=3 lift closes via a DERIVED anti-self-adjoint
-    amplitude.**
-
-    `@conjecture: dependent` (its content depends on the open geometric derivation of the
-    anti-self-adjoint amplitude — `conj:qdifference-kernel-prolongation-symbol` / the
-    `qou-jqof` wall — supplying `E_geom` as the Yekutieli-Stokes prolongation symbol of
-    the SW connection).
-
-    The claim: a geometrically-derived amplitude `E_geom` (an INPUT from the DM q-cubic,
-    independent of the physical target) simultaneously (i) **breaks** graded
-    self-adjointness (`E_geom ≠ 0`, i.e. the derived off-block `C_geom = −(σ B_geom) +
-    E_geom` differs from its self-adjoint value `−(σ B_geom)` — the anti-self-adjoint
-    amplitude the branching leaves free) and (ii) drives the even-face correction to a
-    physical **lift** `κ_phys > 1` (unreachable by the self-adjoint branching Schur
-    complement, `A3OffBlockDerivation.magnitudeFactor_le_one`).
-
-    The bar involution `σ` is quantified as a genuine ring homomorphism applied to the
-    derived off-block magnitude `B_geom`; the self-adjoint reference value is `−(σ
-    B_geom)`.
-
-    **Why this is content-bearing and NOT a fit.**  In a *fit* `E` is solved from
-    `κ_phys` (`amplitude_surjective`, witness `E* = (factor_sa − κ)·A·D·B⁻¹`).  Here
-    `E_geom` is a *given* geometric input and the conjunction is a nontrivial *check*
-    that the geometry both breaks self-adjointness AND lands the physics — false for a
-    generic `E_geom`, and (by `amplitude_nonzero`) the `E_geom ≠ 0` clause is *forced* by
-    the strict lift, tying the two fields together.  **No instance is supplied**:
-    deriving `E_geom` from the prolongation symbol IS the open keystone; discharging this
-    by *choosing* `E_geom` to hit `κ_phys` would be the forbidden fit and is explicitly
-    not done. -/
-class DerivedAmplitudeGivesLift {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (σ : R →+* R) (A B_geom D E_geom κ_phys : R) : Prop where
-  /-- The geometrically-derived amplitude BREAKS graded self-adjointness: `E_geom ≠ 0`,
-      i.e. `C_geom = −(σ B_geom) + E_geom ≠ −(σ B_geom)`. -/
-  anti_self_adjoint : E_geom ≠ 0
-  /-- The derived (not fitted) amplitude drives the even-face correction to the physical
-      **lift** `κ_phys`, which strictly EXCEEDS `1` — an enhancement provably outside the
-      self-adjoint branching route (`A3OffBlockDerivation.magnitudeFactor_le_one`). -/
-  geom_gives_lift :
-    evenFaceCorrection A (crossTerm B_geom (-(σ B_geom) + E_geom) D) = κ_phys ∧ 1 < κ_phys
 
 end QOU.QBeta.A3AntiSelfAdjointLift

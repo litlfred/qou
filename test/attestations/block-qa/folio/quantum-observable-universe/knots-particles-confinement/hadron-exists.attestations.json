@@ -166,6 +166,39 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "d2c8729268d2",
+          "ts": "0a9a93f25874",
+          "lean": "0a0c48264db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5e900657f55f5fa615eac74cdd2af732042bcceb",
+        "severity": "info",
+        "evidence": "Narrative and Lean follow the same steps: energy of an all-negative word, its sign, the witness of two left-handed trefoils on the negative Hopf link with a two-component closure, and primeness of the trefoil from genus one and the plane-cut inequality g1+g2 <= g (GenusSum.lean, PrimeKnots.lean).",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "96e8554dc98a",
+          "ts": "5854c9953f2b",
+          "lean": "5d06108c686b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
         "reviewed_at": "2026-07-08T00:54:12.000Z",
@@ -272,39 +305,6 @@
       },
       {
         "field_hash": {
-          "md": "d2c8729268d2",
-          "ts": "0a9a93f25874",
-          "lean": "0a0c48264db7"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:session",
-          "version": "v1"
-        },
-        "reviewed_tree": "5e900657f55f5fa615eac74cdd2af732042bcceb",
-        "severity": "info",
-        "evidence": "Narrative and Lean follow the same steps: energy of an all-negative word, its sign, the witness of two left-handed trefoils on the negative Hopf link with a two-component closure, and primeness of the trefoil from genus one and the plane-cut inequality g1+g2 <= g (GenusSum.lean, PrimeKnots.lean).",
-        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
-      },
-      {
-        "field_hash": {
-          "md": "96e8554dc98a",
-          "ts": "5854c9953f2b",
-          "lean": "5d06108c686b"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
-        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
-        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
-      },
-      {
-        "field_hash": {
           "md": "14da2e841fc2",
           "ts": "5854c9953f2b",
           "lean": "5d06108c686b"
@@ -318,6 +318,70 @@
         "reviewed_at": "2026-12-26T08:11:39.081602Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Statement .md changed in faf364ed7f2 (2026-12-25): it now asserts a hadron in the new def:hadron sense (non-split link) and adds 'The two constituents have linking number -1, so the link is non-split'. Neither hadron-exists-proof.md nor hadron-exists.lean:133 hadron_exists_stable proves linking number -1 or non-splitness (Lean gives component count 2, crossing energy -2qi<0, constituents -3qi<0 and prime). Crossing-energy and primeness parts agree with Lean. Lean compile not run (QOU.BraidsAndKnots.GenBraid.PrimeKnots olean missing; 374-module PL closure not built). Fix: add the lk=-1 / non-split step to proof (and Lean) or move that sentence to a remark (case 3)."
+      },
+      {
+        "field_hash": {
+          "md": "9b02378d9f38",
+          "ts": "0a10e844e451",
+          "lean": "5d06108c686b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.656766Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "Judged on content only (not compiled here). r3 sentence moved out, but hadron-exists-proof.md:6 ('is stable') and :27 ('and H_p is crossing-stable') still claim crossing-stability, which needs non-splitness (def:hadron) and is no longer proved: change to 'has negative crossing energy'. Title hadron-exists.ts:10 'Existence of hadrons' claims a hadron (non-split by def:hadron) the statement no longer gives: retitle (e.g. 'A hadron-form composite with negative crossing energy') or prove non-splitness in Lean (bean qou-f3lk). Lean docstrings (hadron-exists.lean module doc 'A stable hadron exists') should match."
+      },
+      {
+        "field_hash": {
+          "md": "9b02378d9f38",
+          "ts": "e15ce3932fc8",
+          "lean": "febe00a6dbac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-w2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:09:48.599407Z",
+        "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
+        "evidence": "Judged on content (Lean changes comment-only, hadron-exists.lean:9-13,26). v3 asks done: proof says 'has negative crossing energy' (no stability claim), title 'A hadron-form composite with negative crossing energy', module docstring matches; statement md:3 sends non-splitness to rem:hadron-exists-non-split. Statement matches hadron_exists_stable (:154-163): two components, energy -2qi<0, constituents leftTrefoil with -3qi<0 and prime."
+      },
+      {
+        "field_hash": {
+          "md": "19887dcdd119",
+          "ts": "8251b563ee1f",
+          "lean": "c2a840c564af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nonsplit-review-y2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:08:30.740708Z",
+        "reviewed_sha": "ea431933bb98266d435c6f46ddccb2bef1cca704",
+        "evidence": "Every clause of hadron-exists.md:1 is a conjunct of hadron_exists_stable (hadron-exists.lean:175-188): components=2, linkNumL=-1 and not IsSplitLink for closureOnTwo negHopf and for closureLink hadronWord, energy -2qi<0, constituents [leftTrefoil,leftTrefoil] with energy -3qi<0 and IsPrimeKnot. Built in a fresh 504-module overlay; #print axioms = propext, Classical.choice, Quot.sound. IsSplitLink (ClosureLinkingNumber.lean:296-306) is honest (DeltaEquiv to a plane-separated link) and the proof goes through the Delta-invariant linkNumL (LinkingNumberAny.lean:501). The knot type of the B4 closure's components is not in the Lean; the proof block must say so."
+      },
+      {
+        "field_hash": {
+          "md": "19887dcdd119",
+          "ts": "8251b563ee1f",
+          "lean": "c2a840c564af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nonsplit-review-z2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T17:28:41.282058Z",
+        "reviewed_sha": "f560f2489aa1f01f2f02c602ed27fd381def65ef",
+        "evidence": "Statement re-checked at f560f2489aa: every claim (q>0 in ordered comm. ring; two left-handed trefoils sigma1^-3 linked by sigma1^-2; two components; lk=-1; non-split; E_cross=-2q^-1<0; constituents -3q^-1<0 and prime) is a conjunct of hadron_exists_stable and is argued in prf:hadron-exists, which passes this review. Non-split is the plane form in Lean; the sphere wording of def:hadron is linked by the cited Alexander 1924 / Reidemeister 1932 facts, stated as not formalised in the proof."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -130,3 +130,85 @@ cd ~/space_cats/qou && git fetch && git switch claude/project-thread-pdf72c && g
   python3 -u computations/probes/covariance_kernel_a2_bessel_cauchy_probe.py
 ```
 Needs `python-flint` (0.9). Full run about 70 minutes on this container.
+
+## Follow-up preregistration: n = 1024 (committed before the run)
+
+The post-hoc form $r_1(n) = r_\infty - c\,n^{-1/2}$ with $r_\infty \approx 0.166$, $c \approx 0.188$ was read
+from the table above. It is tested here on a value it was not fitted to.
+
+- **H4.** $r_1(1024) = A(1024)/1024^{3/2}$ lies in $[0.1597, 0.1607]$ (prediction $0.1602 \pm 0.0005$).
+- **H5.** $A(1024) > 0$.
+
+Same probe, same 320-bit precision, same window rule $m^* = \lceil e\sqrt n\,\rceil + 60$ and the exact alias
+rule ($M = 524$). Run with `--single 1024`. No threshold is changed after the run. If H4 fails, the
+$n^{-1/2}$ form is refuted at scope (a) as a description of $r_1$.
+
+### Result of the follow-up
+
+Run at `--single 1024`, 24 minutes: $A(1024) = 5250.9192158$, $r_1(1024) = 0.160245$, $r_2(1024) = 0.060866$.
+
+- **H4 PASS.** $r_1(1024) = 0.160245$, inside $[0.1597, 0.1607]$, and $4.5\cdot10^{-5}$ from the prediction $0.1602$.
+- **H5 PASS.** $A(1024) > 0$.
+
+The form $A(n) \approx r_\infty n^{3/2} - c\,n$ with $r_\infty \approx 0.166$, $c \approx 0.188$ predicted an
+unseen value to about four digits. It is now a tested description of $A(n)$ on $64 \le n \le 1024$,
+not a derived one. $r_2$ keeps falling (0.0609), which confirms that the $\sqrt{\ln n}$ form fails.
+
+**Next step: derive $r_\infty$.** The leading term $r_\infty n^{3/2}$ is Gaussian scale, so it should come from
+the joint CLT of $\ln f^\lambda$ and $\omega_3$. Literature to read first:
+- Bogachev–Su, *Gaussian fluctuations of Young diagrams under the Plancherel measure* (math/0607635);
+- Kerov's CLT for $\omega_3$;
+- Ivanov–Olshanski (math/0304010).
+
+None of these gives $\mathrm{Cov}(\ln f, \omega_3)$ directly, as far as the qou-ogrk literature search found.
+
+## Why the scale is n^{3/2}: bookkeeping (argument, not a proof)
+
+Earlier notes on bean qou-ogrk read the measured n^{3/2} growth as a puzzle:
+the first variation of the Vershik–Kerov hook functional vanishes at the
+limit shape, which seemed to predict a smaller covariance. The puzzle comes
+from a miscount of the size of ω₃, not from the hook functional.
+
+1. **Var(ω₃) = |C₃| = n(n−1)(n−2)/3, exactly.** ω₃ = Σ c² − C(n,2) is the
+   central character of the 3-cycle class sum (Jucys–Murphy), so character
+   orthogonality gives E[ω₃] = 0 and Var(ω₃) = |C₃|. (Already recorded as
+   M₂ = |C₃| on bean qou-ogrk; checked here at n = 10, 20, 30: 240, 2280, 8120.)
+   So ω₃ fluctuates at n^{3/2}, which is Kerov's third Chebyshev mode
+   ([Ivanov–Olshanski, math/0304010, eq. (0.3)](../../library/arxiv-math-0304010v1/sections/page-003.md),
+   ξ₃/√3 after scaling).
+2. **Write the constant on the correlation scale.** Put
+   κ₃(n) := −Cov(ln f, ω₃)/√Var(ω₃) = A(n)/√|C₃|. The measured r∞ ≈ 0.166
+   corresponds to κ₃(∞) = r∞·√3 ≈ 0.288. From the table above:
+
+   | n | κ₃(n) = A/√\|C₃\| |
+   |---|---|
+   | 64 | 0.25332 |
+   | 128 | 0.26202 |
+   | 256 | 0.26896 |
+   | 512 | 0.27414 |
+   | 1024 | 0.27796 |
+
+   So the claim A ~ r∞ n^{3/2} is the same as: ln f has an O(1) covariance
+   with the unit-variance third Kerov mode. Nothing has to grow.
+3. **Where an O(1) covariance can come from.** Write
+   ln f = ½ ln n! − n·θ(ω) − √n·G(ω) + …, with ω the scaled profile.
+   Profile fluctuations are δ ~ n^{−1/2}. The order-n term θ is stationary
+   at the limit shape (Vershik–Kerov), so its contribution to the covariance
+   with a single mode is even in δ to first order and drops out; this is the
+   cancellation the earlier notes had in mind. The order-√n term G is not
+   stationary in general, and its first variation along mode 3 gives
+   √n·(n^{−1/2}) = O(1). So the vanishing first variation removes the order-n²
+   candidate and leaves exactly n^{3/2}, matching the measurement.
+4. **What is still missing.** κ₃(∞) is the derivative of the order-√n part
+   of ln f along the third Kerov mode (plus any same-order contribution from
+   third-order terms of θ summed up to the lattice scale). The order-√n part
+   comes from the boxes near the rim, where hooks are O(1) and the
+   continuum integral is not accurate. Bufetov ([arXiv:1001.4275](https://arxiv.org/abs/1001.4275))
+   proves the value of this term at the limit shape (the Plancherel entropy),
+   not its gradient. No held or found source gives the gradient, so the
+   constant is not derived here.
+
+What this settles: the n^{3/2} law has a mechanism, and the "first variation
+vanishes" objection is answered (scope (a): it removes one order, not the
+covariance). What it does not settle: the value 0.288, and A2 (A(n) ≥ 0 for
+all n) stays open (rule 13a).

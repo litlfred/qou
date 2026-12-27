@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/bag-pressure-balance-leaves-radius-free",
+    "path": "folio/quantum-observable-universe/eightfold-way/bag-pressure-balance-leaves-radius-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "553f575eb043",
+          "ts": "5a9492270ab8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bag-radius-independent-review-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "d70d2dad356a53edc9379cb79a796667907c60c4",
+        "evidence": "BagRadiusUndetermined.lean compiles, no sorry; all seven theorems depend only on propext, Classical.choice, Quot.sound. Items 1-5 match BagBalance.mass_mul_radius, BagBalance.bare_radius_ne with BagBalance.bare_rms_ne, BagBalance.offset_of_radius, bag_radius_not_function and BagBalance.packing_iff, hypotheses included. BagBalance is satisfiable over the integers, e.g. (32,1,16,24,8) and (32,2,16,0,1), and refutable, e.g. (1,1,1,0,0). Narrative algebra checked by hand.",
+        "notes": "Verdict by a separate review agent on the text of 8383a4c90d. Afterwards only its three suggestions on the unnumbered commentary were applied: units, reduced Compton length, and that the pressure would also fix the radius (last clause reworded)."
+      }
+    ]
+  }
+}

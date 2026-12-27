@@ -79,7 +79,7 @@ structure LinkAverage (E G : Type*) [DecidableEq E] [Group G] [TopologicalSpace 
   I_pos : ∀ F : C(E → G, ℝ), (∀ U, 0 < F U) → 0 < I.mean F
 
 /-- The average with Haar measure. -/
-noncomputable def linkAverage (E G : Type*) [Fintype E] [DecidableEq E] [Group G]
+noncomputable def linkAverage (E G : Type*) [Countable E] [DecidableEq E] [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [FirstCountableTopology G] :
     LinkAverage E G :=
   letI := borel G; haveI : BorelSpace G := ⟨rfl⟩
