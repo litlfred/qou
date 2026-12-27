@@ -15,6 +15,7 @@ set_compute_dps(30)
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 q0 = q_at(30)
 hbar = 1 - 1 / q0
@@ -52,5 +53,5 @@ pred = {
 out = {"q0": mp.nstr(q0, 20), "b_pair_MeV": mp.nstr(b_pair, 10), "b_like_MeV": mp.nstr(b_like, 10),
        "kappa_W_MeV": mp.nstr(kappa, 10), "table": rows, "Li6": li6,
        "cv_ratio_AME_over_W": mp.nstr(cv, 4), "predictions": pred}
-print(json.dumps(out, indent=1))
-json.dump(out, open(Path(__file__).with_name("probe.out.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(Path(__file__).with_name("probe.out.json"), "w"), indent=1, default=_mpf_strict_json_default)
