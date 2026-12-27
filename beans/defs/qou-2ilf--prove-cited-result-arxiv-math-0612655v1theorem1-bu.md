@@ -79,3 +79,10 @@ Plan for the two open cases (not proved yet):
 - If C tensor g = so(3, C) + so(3, C): the uniqueness theorem holds over C. It gives g(X, Y) = m (2 x.x' - x.y' - y.x' + 2 y.y') there. With S = x.x' + y.y' (a multiple of the Killing form) and S = g(beta ., .), beta satisfies 3 m^2 beta^2 - 4 m beta + 1 = 0. So 4 m S(X, X) = 3 m^2 |beta X|^2 + |X|^2 > 0, and m S is an invariant inner product.
 - A Lie algebra of dimension 6 with nondegenerate Killing form has this complexification: rank 2 and four roots.
 - If the Killing form is degenerate: for an Einstein metric with constant c > 0 every derivation D satisfies c tr D = -(1/2) sum_i B(D e_i, e_i). The grading derivation of the radical has positive trace and B(D ., .) = 0, a contradiction. This needs a Levi decomposition in dimension 6.
+
+2026-12-27 (7): the plan in (6) is carried out, by another route in places. On the level of Lie algebras the list of Theorem 1 is proved without compactness:
+- h = 0 without compactness: PR #20829 (ThreeSymmetricNoCompact).
+- h = u(1) without compactness: branch claude/project-thread-e5cdx0-nk15 (ThreeSymmetricPerfectSeven, ThreeSymmetricIsotropyCircle).
+- All cases joined, and uniqueness for dim h = 2, 3, 4, 8: branch nk16 (ThreeSymmetricClassification: IsNearlyKahlerPair.classification, .unique).
+- The Lie algebras named, su(3), so(3)^3, sp(2), g2: branch nk17 (ThreeSymmetricIdentification: IsNearlyKahlerPair.lieAlgebra). It contains nk15 and nk16. The owner is asked on one card whether to open and merge it.
+- Still missing: the manifold part (a homogeneous space G/H gives such a pair, isometry groups, coverings). Theorem 1 and Lemma 5.1 stay cited.
