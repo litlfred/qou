@@ -2326,6 +2326,8 @@ import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.BraidsAndKnots.WedderburnTrace
 import QOU.BraidsAndKnots.WedderburnUnconditional
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
+import QOU.BraidsAndKnots.WindingEigenforms
+import QOU.BraidsAndKnots.WindingForm
 import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
@@ -6952,6 +6954,7 @@ import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimed
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealRefutable
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable
+import QOU.Transcendental.BraidsAndKnots.WindingParticles
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
