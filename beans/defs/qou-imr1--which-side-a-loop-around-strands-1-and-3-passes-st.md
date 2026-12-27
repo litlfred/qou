@@ -14,7 +14,7 @@ parent: qou-imr0
 
 Issue #20421. Worked by thread "Track and derive the implicit rules" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgLphkEoqbgTZvG3bLfVSsbY).
 
-**Result.** With equal weights for all pairs, the word-independent sum of pair terms is unique up to scale, K = d(a + b) - (ab + ba), which is the sum of the positive lifts of the three transpositions. No side enters. Lean `QOU.QuantumGroup.PairSumWordIndependent` (`commutes_iff`, `pairSum_lift`), no `sorry`. For n strands it is the sum of the Jucys-Murphy elements (known, by hand here; exact check for n = 2 to 5).
+**Result.** With equal weights for all pairs, the word-independent sum of pair terms is unique up to scale, K = d(a + b) - (ab + ba), which is the sum of the positive lifts of the three transpositions. No side enters the total. What is left is a definition: σ₁σ₂σ₁ is not a conjugate of a crossing, and a bond carried past strand 2 by conjugation needs both sides equally with weight 2/(d² - 2) (checked with the n-body thread, 2026-12-27). Lean `QOU.QuantumGroup.PairSumWordIndependent` (`commutes_iff`, `pairSum_lift`), no `sorry`. For n strands it is the sum of the Jucys-Murphy elements (known, by hand here; exact check for n = 2 to 5).
 
 Uses the ruling of 2026-12-13 19:14Z that no physical quantity depends on the word.
 
