@@ -5140,6 +5140,7 @@ import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
+import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
