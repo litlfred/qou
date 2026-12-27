@@ -89,3 +89,5 @@ Read on main c86e9601bd (`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`).
 2026-12-26: the paper's Hamiltonian on levels of total isospin, with the constructed N (one spinor strand), so c = 1/[2]. The sign of the isospin dependence is not settled: at clock rate one (L2 - L0) isospin 1 lies below isospin 0; at unit clock momentum it lies above on the lower-spin level. Missing: the clock momentum of a nucleus, its level and norm, a spin action independent of isospin, distance. Lean TwoNucleonHamiltonianLevels, note docs/audits/2026-12-26-two-nucleon-hamiltonian-levels.md (local commit, not pushed: outside the open card).
 
 2026-12-27: PR 20238 (two-nucleon operator) merged. TwoNucleonHamiltonianLevels waits for the owner's card before a pull request.
+
+2026-12-27: PR 20322 (sign of the isospin term not fixed by the Hamiltonian) merged. Still open, not derived: clock momentum of a nucleus, its state, a spin action independent of isospin, distance.
