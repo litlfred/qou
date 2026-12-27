@@ -18,7 +18,8 @@ Each lift comes from a lift of the face minus its corners to the regular locus
 (`exists_triangulation_cellLifts`), extended to the closed face (`exists_extend_lift`). A
 compact Hausdorff space is regular, so the extension applies. Covering: every point of `M`
 lies over a point of some closed face, and two points with the same image in `M / G` differ
-by an element of `G`.
+by an element of `G`. On the face minus its corners each lift stays in the regular locus,
+where `G` acts freely.
 
 Not yet here: that distinct translates meet only along shared edges and corners, which is what
 makes the lifted complex homeomorphic to `M`.
@@ -49,6 +50,7 @@ theorem exists_closedFaceLifts (G : Type*) (M : Type*) [Group G] [MulAction G M]
         (∀ t ht x (hx : x ∈ simplex t),
           Quotient.mk _ (F t ht x) =
             T.homeo ⟨x, Set.subset_iUnion₂ (s := fun s (_ : s ∈ T.faces) => simplex s) t ht hx⟩) ∧
+        (∀ t ht, ∀ x ∈ punctured t, F t ht x ∉ singularSet G M) ∧
         ∀ y : M, ∃ t, ∃ ht : t ∈ T.faces, ∃ g : G, ∃ x ∈ simplex t, g • F t ht x = y := by
   haveI : ContinuousConstSMul G M := ⟨fun g => (hhol g).continuous⟩
   obtain ⟨T, hB, hface, -⟩ := exists_triangulation_cellLifts G M hhol
@@ -63,7 +65,8 @@ theorem exists_closedFaceLifts (G : Type*) (M : Type*) [Group G] [MulAction G M]
   have hf_apply : ∀ p : realization T.faces, f p.1 = T.homeo p := fun p =>
     Subtype.val_injective.extend_apply _ _ p
   have hlift : ∀ t (ht : t ∈ T.faces), ∃ F' : (T.V → ℝ) → M, ContinuousOn F' (simplex t) ∧
-      ∀ x (hx : x ∈ simplex t), Quotient.mk _ (F' x) = T.homeo ⟨x, hsub t ht hx⟩ := by
+      (∀ x (hx : x ∈ simplex t), Quotient.mk _ (F' x) = T.homeo ⟨x, hsub t ht hx⟩) ∧
+      ∀ x ∈ punctured t, F' x ∉ singularSet G M := by
     intro t ht
     have h2 : 2 ≤ t.card := by rw [T.card_face t ht]; norm_num
     obtain ⟨f', hf', hcard⟩ := hface t ht
@@ -92,10 +95,12 @@ theorem exists_closedFaceLifts (G : Type*) (M : Type*) [Group G] [MulAction G M]
       simp only [Function.comp_apply] at h1 h2
       rw [← h1] at h2
       exact h2
-    obtain ⟨F', hF'c, -, hF'f⟩ := exists_extend_lift t h2 f hfc Fp hFpc hFpf
-    exact ⟨F', hF'c, fun x hx => (hF'f x hx).trans (hf_apply ⟨x, hsub t ht hx⟩)⟩
-  choose F hFc hFf using hlift
-  refine ⟨F, hFc, hFf, fun y => ?_⟩
+    obtain ⟨F', hF'c, hF'e, hF'f⟩ := exists_extend_lift t h2 f hfc Fp hFpc hFpf
+    refine ⟨F', hF'c, fun x hx => (hF'f x hx).trans (hf_apply ⟨x, hsub t ht hx⟩), fun x hx => ?_⟩
+    rw [hF'e hx, hFp ⟨x, hx⟩]
+    exact (Fr ⟨x, hx⟩).2
+  choose F hFc hFf hFreg using hlift
+  refine ⟨F, hFc, hFf, hFreg, fun y => ?_⟩
   obtain ⟨⟨x, hx⟩, hxy⟩ : ∃ r, T.homeo r = Quotient.mk _ y := ⟨_, T.homeo.apply_symm_apply _⟩
   obtain ⟨t, ht, hxt⟩ := Set.mem_iUnion₂.1 hx
   have := (hFf t ht x hxt).trans hxy
