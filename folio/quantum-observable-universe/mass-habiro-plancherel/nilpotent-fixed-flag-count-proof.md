@@ -1,4 +1,4 @@
-A complete flag fixed by the nilpotent $N$ on $W$ starts with a hyperplane $U$ of $W$ that contains $NW$, and goes on with a flag of $U$ fixed by $N|_U$. So we have to know the type of $N|_U$ and count the hyperplanes of each kind.
+A complete flag fixed by the nilpotent $N$ on $W$ starts with a hyperplane $U$ of $W$ that contains $NW$, and goes on with a flag of $U$ fixed by $N|_U$. So one has to know the type of $N|_U$ and count the hyperplanes of each kind.
 
 Let $K_j=W\cap\ker N^j$, an increasing chain. If $K_j\subseteq U$, then $U$ loses one dimension in the image, $\dim N^jU=\dim N^jW-1$. If $K_j\not\subseteq U$, then $W=U+K_j$ and $N^jU=N^jW$. So if $j$ is the last index with $K_j\subseteq U$, the type of $N|_U$ is $\lambda$ with one cell removed from column $j$.
 

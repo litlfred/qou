@@ -4,7 +4,7 @@ $$
 $$
 So the hook product is a unit, and $W_\lambda$ is defined.
 
-*The weight as a square.* We have $h\,[a - b]_q = q^{-a-b}(q^{2a} - q^{2b})$. In the product over the six pairs each $\ell_i$ occurs three times. So by Vandermonde's determinant
+*The weight as a square.* One has $h\,[a - b]_q = q^{-a-b}(q^{2a} - q^{2b})$. In the product over the six pairs each $\ell_i$ occurs three times. So by Vandermonde's determinant
 $$
   h^6\prod_{i<j}[\ell_i - \ell_j]_q = \pm\det\bigl(q^{2j\ell_i}\,q^{-3\ell_i}\bigr)_{0 \le j \le 3,\ 1 \le i \le 4} .
 $$
