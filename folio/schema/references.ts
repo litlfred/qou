@@ -416,6 +416,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── CODATA 2018 (superseded; comparison vintage) ──────────────
   { id: "codata2018" },
+  { id: "codata2010" },
 
   // ── Kronheimer and Mrowka 2004 ────────────────────────────────
   { id: "kronheimer2004" },
