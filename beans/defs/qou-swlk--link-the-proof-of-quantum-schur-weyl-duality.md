@@ -7,8 +7,8 @@ priority: normal
 tags:
     - cited-result
     - stabilization
-created_at: 2026-12-27T11:50:00Z
-updated_at: 2026-12-27T11:50:00Z
+created_at: 2026-12-27T11:36:00Z
+updated_at: 2026-12-27T11:36:00Z
 parent: qou-5vkl
 targets:
     - 'prop:quantum-schur-weyl-duality'
