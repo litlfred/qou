@@ -1,6 +1,6 @@
 # Result: a spin that acts independently of isospin
 
-2026-12-27. Plan: `PREREGISTRATION.md`. Lean: `QOU/StandardModel/StrandFrameSpin.lean` and `MathlibExt/TensorChannelLegs.lean` (commutative ring, no `sorry`). No measured value is used.
+2026-12-27. Plan: `PREREGISTRATION.md`. Lean: `MathlibExt/EndomorphismCoefficient.lean`, `MathlibExt/TensorChannelLegs.lean`, `QOU/PreTranscription/T0StrandEndState.lean` (no `sorry`, no matrices). No measured value is used.
 
 **Verdict.** The paper already holds a two-state label on each strand, separate from isospin, that has the properties the nucleon needs. It is
 the second leg of the strand's frame coaction. That it is the spin of ordinary space is a reading, not derived. It fixes the
@@ -24,13 +24,24 @@ The "same" exchange with a sign needs a colour part that is symmetric at `q = 1`
 3. A separate aether factor for the whole particle: no, by A4.
 4. **Second leg of the frame coaction: yes.** The coaction of `V` gives four functions `x_ij` on the transcribed aether; `i` is isospin, `j` the second leg.
 
+Lean, on `End(V)` with no basis (`MathlibExt/EndomorphismCoefficient.lean`). A strand's state is an `a` in `End(V)`, read in the aether by its coefficient `C(a)`.
+Isospin multiplies `a` on the left, the second leg on the right. `V` is finitely generated projective over a commutative ring.
+
 | Property | Lean |
 |---|---|
-| Operators on the two legs commute | `legs_commute` |
-| Crossing the isospin legs of two strands equals crossing their second legs. This is the exchange A3 asks for, and it comes with the product | `cross_isospin_eq_cross_spin` |
-| Three strands multiplied: both mixed channels vanish; what is left is `qdet * x_11`, isospin 1/2 and second leg 1/2 | `read_uw`, `read_wu`, `read_uu`, `read_ww` |
-| The product pairs the doublet block with `u⊗u + [3] w⊗w`, the nucleon state found before by assuming spin | `read_block_eq_form` |
-| The central element -1 acts by -1, so the leg is half-integer, unlike the colour sheets | `neg_one_qdet_mul` |
+| Left and right multiplication become the two leg actions on the aether, and those commute | `endCoeff_actR_comp`, `endCoeff_comp_actR`, `legs_commute` |
+| Exchange: `C(f a) = C(a f)` for every comodule map `f`, so a crossing on the isospin side is the same crossing on the second side. This is what A3 asks for | `endCoeff_comm` |
+| Strands multiply: `C(a (x) b) = C(a) C(b)` | `endCoeff_map` |
+| Three strands with a cup and a cap (loop value `d`): the state with the inverse weights is read as `2(d^2-1) C(a)`, one strand's state, so isospin 1/2 and second leg 1/2 | `endCoeff_two_channels`, `endCoeff_spread` |
+| On the channels that state commutes with every endomorphism that preserves them, in use every braid. So it is the exchange-invariant nucleon | `spread_commute` |
+| A central element acting by -1 on `V` acts by -1 through both legs, unlike on the colour sheets | `legs_neg_one` |
+
+litlfred asked for `End` in place of matrices on 27 December. The first version, with coordinates in `O_q(M_2)`, is kept outside the repository. Only there is
+the state compared entry by entry with `u⊗u + [3] w⊗w`.
+
+**Before transcription** (`QOU/PreTranscription/T0StrandEndState.lean`, no ring). The states are the object `V ⊗ V*`. Reading through channels
+(`coeff_channel`) and the three-strand reduction (`coeff_three_strands`) hold there. The separate action does not: every morphism on the second leg is read as
+a morphism on the first (`second_leg_not_separate`). So the independence of the label is a consequence of transcription, and is not present in the category.
 
 The degree-three part is (3/2, 3/2) + (1/2, 1/2), 20 states, and nothing else (modulo a prime; classically the Cauchy decomposition).
 
@@ -56,13 +67,13 @@ between nucleons and an attractive bond energy between orbits, both assumed, an 
 
 1. **The reading.** A strand's state is its matrix coefficient (both legs), and the second leg turns under rotations of space. Nothing in the
    paper links the second leg to directions in space. This is the same kind of gap as between isospin 1 and electric charge for the photon.
-2. It exists after transcription. Inside the category the product is the transmuted one (`coeffP_tensor`), and a separate second action is not shown there.
+2. The label is separate from isospin only after transcription; inside the category it provably is not (B).
 3. **Exclusion for pairs does not extend freely to three coloured strands at `q` not 1.** Imposed on each pair of `W ⊗ V ⊗ V*`, it leaves 188 of the
    classical 220 states. The colour-neutral part is complete: exactly the 20 states above. Modulo a prime, both directions of the colour crossing.
 4. Exclusion between nucleons at `q` not 1 stays open.
 
 A first run used a prime too large for 64-bit sums, and its counts with colour differed between the two values of `q`. It was discarded.
-The Lean pairing in B was added after the plan.
+The `End` form and the part before transcription in B were added after the plan.
 
 ## Literature
 
