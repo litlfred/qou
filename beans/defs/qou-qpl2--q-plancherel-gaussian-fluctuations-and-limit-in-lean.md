@@ -10,7 +10,7 @@ tags:
     - tracking
     - observations
 created_at: 2026-12-26T22:50:00Z
-updated_at: 2026-12-26T22:50:00Z
+updated_at: 2026-12-27T01:10:00Z
 ---
 
 Tracks conj:q-plancherel-asymptotic-skeleton. The law of large numbers with rate 4qn/(1-q^2) and the conjugation and fake-degree identities are proved on branch `claude/qplancherel-identities` (thm:q-plancherel-row-law, prop:q-plancherel-identities).
@@ -27,3 +27,5 @@ Clause 2 cites nothing, and clause 3 is stated with K_q and iota_n defined, then
 2026-12-26: item 1 is taken. The project thread "Prove so(N) and sp(N) braid relations" has finished Lean proofs of the law of large numbers and the central limit theorem of Feray and Meliot, waiting for its pull request. Do not start item 1 here; item 2 is open.
 
 The proofs of this thread are PR #20272 (issue #20271).
+
+2026-12-27: PR #20272 is merged. Items 1 and 2 above stay open.

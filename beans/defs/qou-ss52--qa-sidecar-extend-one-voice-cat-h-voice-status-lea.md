@@ -2,13 +2,13 @@
 # qou-ss52
 $schema: bean/1.0.0
 title: 'QA-sidecar EXTEND one-voice Cat-H voice-status-leak: ''remains open''/''near-match''/''This closes the gap''/''deferred via sorry''/''would prove''/''pending''/''production level''/''secondary diagnostic'' — agent judges genuine open-problem vs audit status-leak'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T21:43:46Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T01:10:00Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +31,5 @@ Left, found on the way:
 2026-12-24: PR #18494 is merged. Left: the two items found on the way (above).
 
 2026-12-26: both leftovers corrected, issue #20030. Script: PR #20032 (open). Lean: branch `claude/qstar-lean-direction`, head 29e657ebfe1b, no PR yet; it compiles with propext, Classical.choice, Quot.sound only, and the strangler, KG and paper checks pass. Owner card posted for both; the merge steward holds #20032 for it.
+
+2026-12-27: PRs #20032 and #20140 are merged; both leftovers are corrected on main. Done.

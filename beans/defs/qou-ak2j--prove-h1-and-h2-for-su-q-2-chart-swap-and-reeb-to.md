@@ -2,7 +2,7 @@
 # qou-ak2j
 $schema: bean/1.0.0
 title: 'Prove (H1) and (H2) of conj:reeb-u1-chart-swap for SU_q(2)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - tracking
     - quantum-observable-universes
 created_at: 2026-12-11T00:56:48Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-27T01:10:00Z
 parent: b9cj
 ---
 
@@ -31,3 +31,5 @@ Theme: structural carriers and constructions (card G2).
 2026-12-26: claimed by thread "Drain the exposition backlog lane" (https://claude.ai/code/session_01Qmmkt6oyMs5hky7zCh9q6w), branch `claude/chart-swap-torus`.
 
 2026-12-26: proved for SU_q(2) in PR #20264 (issue #20263), approved by litlfred, waiting for the merge manager. Close when it merges.
+
+2026-12-27: PR #20264 is merged. The block is `prop:reeb-u1-chart-swap`, proved. Done.

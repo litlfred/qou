@@ -9,7 +9,7 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-19T14:50:59Z
+updated_at: 2026-12-27T01:10:00Z
 parent: qou-uisz
 ---
 
@@ -132,3 +132,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: claimed `conj:bar-involution-invariance` (thread "Drain the exposition backlog lane"). False as stated: T_w is bar-fixed only for w = 1. Replacement `prop:bar-fixed-normal-forms` with Lean on branch `claude/bar-fixed-normal-forms`, waiting for the owner card.
 
 2026-12-27: owner approved; PR #20301 (issue #20300) is with the merge manager.
+
+2026-12-27: `conj:baryon-product-from-alt` is now `prop:baryon-product-from-alt`, proved in full. Owner approved; PR #20319 (issue #20318) is with the merge manager.
