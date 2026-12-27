@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:08:01Z
+updated_at: 2026-12-27T19:09:57Z
 parent: qou-1qhv
 ---
 
@@ -70,3 +70,6 @@ CLAIM: this thread (fourth sibling) takes keys l back through h.
 
 ## 2026-12-27 batch 15 (fourth sibling)
 da3be41aa1: 6 l entries + 4 retargets (lampylyavskyy2015, lusztig1993introduction, lep_sld2006, lattimer1991-durca). Dangling 329 -> 319.
+
+## 2026-12-27 batch 16 (fourth sibling)
+12 l entries. Dangling 319 -> 307. l still open: lakshmibai-raghavan, lewittes-1963, lifshitz1946, lipkin1978, lima2006, loiudice1978, lowdin1950, leclerc-thibon1996 (arXiv only, no journal ref), livingston-moore-knotinfo.
