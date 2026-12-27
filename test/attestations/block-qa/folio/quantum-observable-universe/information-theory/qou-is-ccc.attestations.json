@@ -134,6 +134,22 @@
         "reviewed_sha": "7be703fc1ba1c269989d7354f9e6e472812f8598",
         "evidence": "qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:62-76): M_0 and the brane tower A_k are now introduced as in def:jet-horizon; the boundary object is Y (was S_b), defined in def:aeon-boundary. Module hypothesis is DistribMulAction with N unit-stable; CCC-1 is N.map (g.) = N; CCC-3 is the two quotient conjuncts. Vanishing-locus clause and A_0|_Y = 0 are cited (prop:horizon-conformal-invariance item 4, def:jet-horizon), unchanged by this edit.",
         "notes": "Fresh independent review after the owner card 2026-12-22 'Also fix the boundary definitions' (M_0 and A_k introduced; boundary objects renamed to Y in five blocks)."
+      },
+      {
+        "field_hash": {
+          "md": "da99155d24fb",
+          "ts": "73bc14b412a9",
+          "lean": "4e31f3d6836b",
+          "lean_statement": "a925fbda889c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8da8c55ec5259d9827b9c6c643ce0a02162858f0",
+        "notes": "Re-read against qou_is_ccc_statement: CCC-1 is N.map g = N, CCC-3 is the two quotient clauses. Only the closing sentence outside the statement changed: CCC-2 is now proved separately under a continuity hypothesis."
       }
     ],
     "proof-statement-integrity": [
