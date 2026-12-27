@@ -8,7 +8,7 @@ Throughout, $D = \{\, t \in \mathbb{R} : \alpha + tu > 0,\ \beta + tv > 0,\ \gam
 $$
   \Lambda'(\theta) = -\log(2\sin\theta), \qquad \Lambda''(\theta) = -\cot\theta \qquad (0 < \theta < \pi),
 $$
-the standard formulas of \cite{milnor1982}. The inner factor $2$ cancels the $\tfrac12$, and differentiating $\log\sin$ gives $\cot$. Write $f(t) = \Lambda(\alpha + tu) + \Lambda(\beta + tv) + \Lambda(\gamma + tw)$. By Step 1 all three arguments lie in $(0,\pi)$ for $t \in D$, so
+as also [the definition of $\Lambda$ by an integral](#thm:ideal-tetrahedron-volume) shows. Only that definition is used here, not the volume formula, whose bound on the maximum uses the present theorem. The inner factor $2$ cancels the $\tfrac12$, and differentiating $\log\sin$ gives $\cot$. Write $f(t) = \Lambda(\alpha + tu) + \Lambda(\beta + tv) + \Lambda(\gamma + tw)$. By Step 1 all three arguments lie in $(0,\pi)$ for $t \in D$, so
 $$
   f''(t) = -\bigl(u^2\cot\alpha_t + v^2\cot\beta_t + w^2\cot\gamma_t\bigr),
 $$
