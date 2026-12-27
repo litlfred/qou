@@ -1631,6 +1631,7 @@ import MathlibExt.RankMinor
 import MathlibExt.RankTwoCrossing
 import MathlibExt.RationalConvexHull
 import MathlibExt.RationalHomologyDescent
+import MathlibExt.ReebResidue
 import MathlibExt.RationalKIndecomposable
 import MathlibExt.RealRingHom
 import MathlibExt.ReebMachine
