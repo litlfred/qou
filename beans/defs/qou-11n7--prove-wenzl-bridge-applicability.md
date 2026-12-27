@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-27T11:30:00Z
+updated_at: 2026-12-27T12:20:00Z
 targets:
     - 'conj:wenzl-bridge-applicability-qou'
     - 'cor:lr-tensor-character-bridge'
@@ -50,3 +50,7 @@ New prop:wenzl-bridge-ribbon-trace (Lean wenzl_bridge_ribbon_trace, standard axi
 ## 2026-12-27: literature-first reduction (session_0151ZZJy2Nfyep3iiqnRkKve)
 
 Audit `docs/audits/2026-12-27-wenzl-bridge-applicability-tl-fullness.md` (branch `claude/wenzl-bridge-tl-fullness-2026-12-27`). Of the five hypotheses, H1, H3 and H4 are given by the axioms. H2 (Hecke) and H5 (theta*delta' = z_2) follow from ONE remaining hypothesis, TL-fullness: End(V⊗V) is spanned by id and coev∘ev. It holds if the transcribed category is Comod(B(E)) (Bichon 2003 Thm 1.1 with Kauffman 1987 / GHJ 1989). Condition 5 is the Kauffman normalisation a^2 = ±q. Two bookkeeping points: the Lean prop wenzl_bridge_ribbon_trace assumes the braiding itself is Hecke (needs a rescaling c), and the twist-curl convention. Proposed independence test (not run): the torus O(T) braided category with V = L ⊕ L^-1. The conjecture stays OPEN.
+
+## 2026-12-27 option A done (PR #20602)
+
+Owner card 11:02Z chose option A. PR https://github.com/litlfred/qou/pull/20602: Lean `QOU.BraidsAndKnots.KauffmanTLReduction` (braid_defect, quadratic, hecke_normalisation; sorry-free), `wenzl_bridge_ribbon_trace_scaled` (sorry-free), conj:wenzl-bridge-applicability-qou narrowed to Temperley–Lieb fullness. Bean stays open: fullness is unproved from the axioms. Next: option B (torus O(T) independence test against axioms 2, 3(a), 4) as a backup.
