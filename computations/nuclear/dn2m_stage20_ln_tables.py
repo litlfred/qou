@@ -85,7 +85,7 @@ if __name__ == "__main__":
     out["ln_resid_l2_max_M49"] = max(r[3] for r in res)
     out["ln_steps_max_M49"] = max(r[4] for r in res)
     out["ln_nonconverged_M49"] = sum(r[5] for r in res)
-    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW, **({"ref": "quantile"} if dho._LN_REF_Q else {}),
+    out["ln_arm"] = {"fp": dho._LN_FP, "mw": dho._LN_MW, **({"ref": "quantile6" if dho._LN_REF_ORDER else "quantile"} if dho._LN_REF_Q else {}),
                      **({"cut": "smooth"} if dho._LN_CUT_S else {})}
     (DST / f"set-{KEY}.json").write_text(json.dumps(out))
     print("done", DST, out["ln_arm"], out["ln_resid_max"], out["ln_resid_l2_max_M49"], out["ln_steps_max_M49"],
