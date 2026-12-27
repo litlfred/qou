@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T12:17:03Z
+updated_at: 2026-12-27T12:20:05Z
 parent: qou-dk7p
 ---
 
@@ -93,3 +93,8 @@ Claimed by 'Build knot-theory Lean layer': lift beyond N = 3, and full positivit
 
 ## 2026-12-27 12:17Z scope of the claim
 'Build knot-theory Lean layer' takes only the exact small-N certificates (8₁₈ and 10₁₂₃ at N = 4 and 5), pending its owner card. The uniform-in-N positivity (a dominance bound or a Habiro regrouping) stays free.
+
+
+
+## 2026-12-27 12:20Z uniform half claimed
+'Prove Bloch group and Borel regulator results' claims the uniform-in-N positivity. The small-N certificates stay with 'Build knot-theory Lean layer'.
