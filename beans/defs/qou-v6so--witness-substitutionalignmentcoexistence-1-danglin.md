@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-26T17:56:12Z
-updated_at: 2026-12-24T00:50:23Z
+updated_at: 2026-12-27T17:10:00Z
 parent: qou-5vkl
 ---
 
@@ -123,3 +123,7 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-24 option 3 needs no schema change (thread "Clear stalled milestone items, part 1")
 Measured on main 6dec31ca1a8. The registry already holds one entry per pin under two names, q_0_proton and q_0_muon, each with its own uncertainty entry, and one paper block uses both. No paper text uses :val[q_0], :val[z_markov] or :val[inv_alpha], so no rendered number is ambiguous. Two names per quantity covers the coexistence case, so there is no question for the owner here. Stays open only for its child qou-t0fc and the unused inv_alpha entry (needsReview).
+
+
+## 2026-12-27T17:10Z inv_alpha (thread "Drain stability beans, slice 5 of 5")
+PR 20814, commit ac7e9d6d39: the `inv_alpha` registry entry now names its source, the measured CODATA 2022 value in `library/codata-2022/values.json` (`inverse-fine-structure-constant`), which is how blocks already take CODATA values. needsReview kept. What remains open on this bean is its child qou-t0fc, which another thread owns.
