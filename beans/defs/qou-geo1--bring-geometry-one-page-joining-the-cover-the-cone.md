@@ -2,13 +2,13 @@
 # qou-geo1
 $schema: bean/1.0.0
 title: 'Bring geometry: one page joining the cover, the cone, the sphere and the Podleś sphere, square by square'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -25,3 +25,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 Each square of the diagram is marked proved, cited, reading, q = 1 only, or does not commute, with its source; and the missing map of spaces is either constructed or shown not to exist.
+
+## Verdict, 2026-12-27
+
+**The missing map of spaces exists.** It goes through the smoothing X of the cone: boundary UT(Σ₄), inside SL(2,ℂ), and X/± is the Clebsch cubic surface without Bring's curve. The map UT(Σ₄) → SU(2) kills the triangle group and has degree 0, and every S₅-map there has degree 0. Only at q = 1. Table of squares in §1 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.

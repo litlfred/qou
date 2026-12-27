@@ -2,13 +2,13 @@
 # qou-geom
 $schema: bean/1.0.0
 title: 'Does the Reeb Laplacian commute with S₅, and is the full twist the Reeb holonomy?'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -20,3 +20,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 Commutation is proved on UT(Σ₄), or the exact twist is given for the cone.
+
+## Verdict, 2026-12-27
+
+**S₅ commutes with the Reeb flow on UT(Σ₄)**, and with the geodesic and horocycle flows (Lean, `rightMul_smul`). By hand: the full twist of B₃ and one turn of the fibre are the same central element of the universal cover of SL₂(ℝ). §3 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:30:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -26,3 +26,7 @@ The groupoid of surviving maps is determined, with the image of the tiling under
 **Settled.** Computed for all axes on the quadric: one quantum quadric keeps at most 6 of the 120 symmetries (three-fold axis), the pair q, 1/q at most 12 (S₃ × S₂, the split of the five coordinates into 3 + 2), and all four sign choices at most 20 (the normaliser of a 5-cycle). On one Podleś sphere with a five-fold axis: 5 rotations, or 10 of the 60 with the pair. The pentagon tiling does not survive at q ≠ 1; it survives only with ħ, as overlapping pieces (qou-geob).
 
 Source: `/mnt/project-files/quantum-bring-2026-12-27/results.md` (thread "Build a quantum space keeping Bring's symmetries"), recorded here at that thread's request.
+
+## Correction, 2026-12-27
+
+The half-turn is the swap q ↔ 1/q only on the equatorial sphere; on the others the round part of the bracket keeps its sign. Source: `/mnt/project-files/hbar-q-circle-2026-12-27/results.md`.

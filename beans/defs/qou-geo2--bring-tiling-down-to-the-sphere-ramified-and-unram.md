@@ -2,13 +2,13 @@
 # qou-geo2
 $schema: bean/1.0.0
 title: 'Bring tiling down to the sphere: ramified and unramified halves of the 24 pentagon centres (Lean and paper)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -27,3 +27,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The 12 + 12 split, the 30-over-30 statement and the swap by odd permutations are proved in Lean over the dart model, and the comparison of `BringLiftedTriangulation` with the dart model is proved.
+
+## Verdict, 2026-12-27
+
+**Proved in Lean** (`BringPentagonsFiveCycles`): the pentagons are the 24 five-cycles of S₅, split 12 + 12 by A₅, with the map x ↦ x or x². The comparison with `BringLiftedTriangulation` is included. The 30-over-30 statement is covered by the four-cycles. §2 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.

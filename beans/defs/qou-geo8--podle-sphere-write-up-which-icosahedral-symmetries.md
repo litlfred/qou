@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:45:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -29,3 +29,7 @@ Each no-go has its exact statement, hypotheses, range of q and source, and Eting
 ## Material, 2026-12-27
 
 Which result covers which sphere is tabulated in §2 of [the audit note](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md). Left for this item: read Podleś 1995 and Etingof–Ostrik in the source, and the c = 0 case of Bhowmick–Goswami.
+
+## Verdict, 2026-12-27
+
+Sources read. The table with sphere and range of q is §5 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Bhowmick–Goswami covers every finite c ≥ 0, the standard sphere included. Lean and note are written; the pull request waits for litlfred.

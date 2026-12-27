@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T04:32:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -26,3 +26,7 @@ Files: `/mnt/project-files/hbar-q-circle-2026-12-27/`. Being worked by the threa
 ## Done when
 
 ħ = f(q) is derived, or shown not to be forced, with the choices that remain named.
+
+## Verdict, 2026-12-27
+
+**Failed: the shared circle does not tie ħ to q.** For every number of states n and every q with 1 + q^(2n) invertible there are operators satisfying the Podleś relations. Matching both poles gives ħ = 0. Asking also for equal numbers of states would fix the Podleś parameter c, but that is a new postulate with no solution at c = 0 or c = ∞. Source: `/mnt/project-files/hbar-q-circle-2026-12-27/results.md` and `SharedCircle.lean`.

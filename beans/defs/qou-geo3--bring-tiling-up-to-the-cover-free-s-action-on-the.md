@@ -2,13 +2,13 @@
 # qou-geo3
 $schema: bean/1.0.0
 title: 'Bring tiling up to the cover: free S₅ action on the unit tangent bundle and the central extension of Δ(2,4,5)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -25,3 +25,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 Milnor's paper is read and cited; freeness is proved in Lean from the stabilisers; h central is proved; infinite order is proved or cited with its exact source.
+
+## Verdict, 2026-12-27
+
+**Proved in Lean** (`BringCoverSide`, `BringCoverSideReal`): the free action, h central, h of infinite order. The proof does not need Milnor 1975, which was not read (the host is blocked here). §3 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.

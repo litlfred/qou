@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:45:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: b9cj
 ---
 
@@ -22,9 +22,9 @@ This epic is the one place that lists every connection, its status, the routes t
 
 | Connection | Status | Only at q = 1? | Work left |
 |---|---|---|---|
-| Cover: H² and the unit tangent bundle UT(Σ₄) = PSL₂(ℝ)/Γ, Euler number −6 | Remark in the paper; the free S₅ action and the lift to SL₂(ℝ)~ are by hand | yes | qou-geo3, qou-eutb, qou-79yj |
+| Cover: H² and the unit tangent bundle UT(Σ₄) = PSL₂(ℝ)/Γ, Euler number −6 | Remark in the paper; the free S₅ action and the lift with h of infinite order are in Lean, not on main yet | yes | qou-eutb, qou-79yj |
 | Degree-3 map Bring → ℙ¹ as one ruling of the quadric, branched over 12 icosahedron vertices | Lean (`DegreeThreeFromQuadric`, `IcosahedralBranchedCoversG2`, `BringQuadric`); that the 12 are the icosahedron vertices of the curve was checked numerically | yes | qou-geo2, qou-khmu |
-| Tiling on the sphere: 24 pentagon centres split 12 + 12 | By hand; a 3-sheeted triangulated cover of the icosahedron is in Lean (`BringLiftedTriangulation`) | yes | qou-geo2 |
+| Tiling on the sphere: 24 pentagon centres split 12 + 12 | Lean, not on main yet: the pentagons are the 24 five-cycles of S₅, the map is x ↦ x on one half and x ↦ x² on the other, and this matches `BringLiftedTriangulation` | yes | qou-geo2: the page |
 | Genus-5 resolvent and genus-13 Galois closure | Lean for the group theory (`BringResolventWeyl`); Riemann existence not formalised | yes | qou-geo4, qou-mdod |
 | Cone Σxᵢ² = ε, from Bring at ε = 0 to SL(2,ℂ) ⊃ SU(2) | Lean and by hand (audit 2026-12-04-bring-su2-weyl-deformation-duality; `BringConeTwoIAction`, `BringA4ChevalleySlice`) | yes | qou-geo1, qou-geoo |
 | One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited | yes | qou-geo1, qou-geo7 |
@@ -34,6 +34,7 @@ This epic is the one place that lists every connection, its status, the routes t
 | Square joining Bring's map to the Podleś sphere | Commutes at q = 1. For q ≠ 1 the degree-3 map is not the limit of a flat map onto any Podleś sphere (algebra in Lean, not on main yet; that the limit is Poisson is by hand) | yes | none (qou-geoe) |
 | Bring's systole torus and the equatorial Podleś sphere | They share an algebra but not a central value: M + M⁻¹ is 648 + 1050φ for Bring and −2 for the sphere (exact) | no | qou-geoe, for the sentence in `bring-systole-torus-skein.md` |
 | Arctan (Cayley) chart | Lean on the U(1) fibre; on Bring it sees the 12 + 12 split as √5 ↦ −√5 (Lean and exact computation, not on main yet) | at q ≠ 1 only on the equator | none (qou-geog) |
+| **Smoothing X = {Σxᵢ² = 1, Σxᵢ³ = 0} of Bring's cone: its boundary is UT(Σ₄), it lies in SL(2,ℂ), and X/± is the Clebsch cubic surface without Bring's curve** | By hand, with exact checks. It gives an S₅-map UT(Σ₄) → SU(2), of degree 0 | yes | qou-geo1: the page |
 | Closed surface with vertices at the 24 pentagon centres | Exact: every side has shear ζ₅ and every diagonal has shear 1; no Laurent-polynomial trace formula at generic q by this route | the values are classical | none (qou-geoh) |
 | ε = 5 twist: arctan, tanh and Bring's rulings as one family | Lean for the family; ε = 5 from real q₀ is open | mixed | qou-geoi |
 | Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
@@ -46,7 +47,7 @@ This epic is the one place that lists every connection, its status, the routes t
 |---|---|---|
 | A₅ or 2I as a quantum subgroup of SU_q(2) at q ≠ ±1 | only U(1) and cyclic groups survive | Podleś 1995, Thm 2.1 |
 | A₅ by quantum isometries of the Podleś sphere | the isometry group is SO_μ(3) | Bhowmick–Goswami, arXiv:0810.0658 |
-| A module category with the 2I graph at q not a root of unity | the graph's eigenvalues have modulus at most 2 | Etingof–Ostrik, math/0302130 (read through a summary) |
+| A module category with the 2I graph at q not a root of unity | the graph's eigenvalues have modulus at most 2 | Etingof–Ostrik, math/0302130, Prop. 3.10 (read) |
 | Off-axis rotations as linear maps from q to 1/q | they force q² = 1 | `QuantumPlaneFrobenius.subst_forces` |
 | Deforming the (2,4,5) tiles themselves | triangle groups are rigid | `computations/probes/bring_q_geodesics/RESULTS.md` |
 | A continuous symmetry of Bring from the Hopf circle | Aut(Bring) = S₅ is finite | audit 2026-12-06-bring-su2-hidden-u1-search |
@@ -62,6 +63,8 @@ This epic is the one place that lists every connection, its status, the routes t
 | The pentagon tiling at q ≠ 1 | at most 20 of the 120 symmetries survive | qou-geof |
 | Bring's degree-3 map as the limit of a flat map onto a Podleś sphere at q ≠ 1 | the sphere's bracket would have to vanish at the 12 branch points, which lie in no plane | qou-geoe |
 | ħ tied to q by the Reeb fibre of SU_q(2) or by the quantum cone | every charge N occurs with every unit q, so nothing is forced; an object with more structure is not ruled out | `oqSU2_strongly_graded`; `/mnt/project-files/quantum-bring-2026-12-27/results.md` §7 |
+| An S₅-equivariant map UT(Σ₄) → SU(2) of non-zero degree | odd permutations keep one orientation and reverse the other, so the degree is 0 | qou-geo1 |
+| ħ tied to q by the shared circle or five-fold axis | every number of states n occurs with every q; matching both poles gives ħ = 0 | qou-geou |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
 
 ## Conflicts between pages

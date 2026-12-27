@@ -2,13 +2,13 @@
 # qou-geoo
 $schema: bean/1.0.0
 title: 'Dirac operator through the deformation from Bring cone to SU_q(2)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T05:00:00Z
 parent: qou-geoc
 ---
 
@@ -21,3 +21,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The operators are compared as defined today, and the twisted A₅-invariants are computed at q = 1.
+
+## Verdict, 2026-12-27
+
+At q = 1 **no Dirac eigenspace of S³ has an A₅-invariant**, because −1 in 2I acts as −1. The eigenvalues +3/2 and −3/2 carry the two 2-dimensional representations, exchanged by odd permutations. §4 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Left: whether `PodlesSpinorDirac` is the Dąbrowski–Sitarz operator up to a factor.
