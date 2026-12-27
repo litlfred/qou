@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T11:53:43Z
-updated_at: 2026-12-27T09:16:17Z
+updated_at: 2026-12-27T09:28:22Z
 parent: b9cj
 ---
 
@@ -39,3 +39,12 @@ Moved from qou-frzo to b9cj beside qou-5el3 (R2-core opt 1): its object is the a
 
 ## 2026-12-27 09:17Z claimed
 Claimed by 'Derive shell closures and magic numbers'; starting from main, since PR 8233 was closed unmerged.
+
+
+
+## 2026-12-27 09:28Z refuted as stated (conj:schwinger-measure-computational-time)
+The objects: the loop measure is ς Tr' exp(−sΔ) ds/s on the Bring Jacobian. The series is the binding periods I(n)/n divided by N(n) = (n−1)!, with generating function exp(y + y²/2).
+1. The loop's n-th moment is ς(n−1)! Σ μ^(−n) over the eigenvalues μ. If three consecutive moments equal (n−1)!, every μ is 1 and ς times the number of modes is 1. Proved over an ordered commutative ring, and over ℝ for infinitely many modes. A torus has different eigenvalues, so it fails. The July audits compared one mode with μ = 1, not the loop.
+2. So ς = 1 is not forced for the loop; that needs exactly one mode.
+3. After dividing by (n−1)!, the Laplace integral of the binding series over real s diverges for every real x ≠ 0, consistent with I(n) growing like √(n!).
+What holds: for one mode the Borel variable is μs, so the factor changes from mode to mode. The uniqueness and convergence results for the single kernel stay. Proposal (section 5 of docs/audits/2026-12-27-borel-variable-loop-modes.md): retire or restate, on the text-fix owner card. Files: QOU/MassTheory/BorelVariableLoopModes and QOU/Transcendental/MassTheory/BorelProperTime/{InfiniteModes, BindingLaplaceDiverges}. Local commit 5bd897df48; bundle /mnt/project-files/borel-proper-time-2026-12-27/batch2.bundle.
