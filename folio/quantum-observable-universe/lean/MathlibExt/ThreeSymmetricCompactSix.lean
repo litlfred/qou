@@ -245,13 +245,13 @@ theorem IsCompactBracket.exists_basis {I : Submodule ℝ V} (hI : ∀ x, ∀ y �
   rw [show e 0 = 0 from Subtype.ext hc, norm_zero] at this
   exact zero_ne_one this
 
-/-- **A Lie algebra of dimension 6 with centre zero and an invariant inner product is the sum of two
-ideals of dimension 3** that commute. By `exists_basis` each of them is `𝔰𝔬(3)`. -/
-theorem IsCompactBracket.exists_ideals (h6 : finrank ℝ V = 6) :
-    ∃ I : Submodule ℝ V, finrank ℝ I = 3 ∧ finrank ℝ Iᗮ = 3 ∧ (∀ x, ∀ y ∈ I, br x y ∈ I) ∧
-      (∀ x, ∀ y ∈ Iᗮ, br x y ∈ Iᗮ) ∧ ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0 := by
-  obtain ⟨x, hx⟩ := h.exists_ker_four h6
-  have hW : finrank ℝ (LinearMap.ker (br x))ᗮ = 2 := by have := h.finrank_ker x; omega
+/-- If the centralizer of `x` has codimension 2, then `V` is the sum of two commuting ideals, and
+one of them has dimension 3: the plane that `x` rotates and one more line generate it. -/
+theorem IsCompactBracket.exists_ideal_of_plane {x : V}
+    (hW : finrank ℝ (LinearMap.ker (br x))ᗮ = 2) :
+    ∃ I : Submodule ℝ V, finrank ℝ I + 3 = finrank ℝ V ∧ finrank ℝ Iᗮ = 3 ∧
+      (∀ x, ∀ y ∈ I, br x y ∈ I) ∧ (∀ x, ∀ y ∈ Iᗮ, br x y ∈ Iᗮ) ∧
+      ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0 := by
   have : Nontrivial (LinearMap.ker (br x))ᗮ := nontrivial_of_finrank_pos (R := ℝ) (by omega)
   obtain ⟨⟨w, hw⟩, hw0⟩ := exists_ne (0 : (LinearMap.ker (br x))ᗮ)
   have hw0' : w ≠ 0 := fun e => hw0 (Subtype.ext e)
@@ -326,7 +326,7 @@ theorem IsCompactBracket.exists_ideals (h6 : finrank ℝ V = 6) :
     rw [h.anti] at e2
     exact inner_self_eq_zero.1 ((Submodule.neg_mem_iff _).1 e2 _ e1)
   -- its dimension
-  have hker : finrank ℝ I = 3 := by
+  have hker : finrank ℝ I + 3 = finrank ℝ V := by
     let K := LinearMap.ker (br x)
     let ψ : K →ₗ[ℝ] V := (br.flip w).domRestrict K
     have hψ : LinearMap.range ψ = Submodule.span ℝ {br x w} := by
@@ -343,9 +343,20 @@ theorem IsCompactBracket.exists_ideals (h6 : finrank ℝ V = 6) :
       · rintro ⟨y, hy, rfl⟩
         exact ⟨y.2, hy⟩
     have e1 := ψ.finrank_range_add_finrank_ker
-    rw [hψ, finrank_span_singleton hu0, show finrank ℝ K = 4 from hx] at e1
+    rw [hψ, finrank_span_singleton hu0] at e1
+    have e2 : finrank ℝ K + finrank ℝ Kᗮ = finrank ℝ V := h.finrank_ker x
+    rw [show finrank ℝ Kᗮ = 2 from hW] at e2
     rw [hI, Submodule.finrank_map_subtype_eq]
     omega
   exact ⟨I, hker, by have := I.finrank_add_finrank_orthogonal; omega, ideal, ideal', comm⟩
+
+/-- **A Lie algebra of dimension 6 with centre zero and an invariant inner product is the sum of two
+ideals of dimension 3** that commute. By `exists_basis` each of them is `𝔰𝔬(3)`. -/
+theorem IsCompactBracket.exists_ideals (h6 : finrank ℝ V = 6) :
+    ∃ I : Submodule ℝ V, finrank ℝ I = 3 ∧ finrank ℝ Iᗮ = 3 ∧ (∀ x, ∀ y ∈ I, br x y ∈ I) ∧
+      (∀ x, ∀ y ∈ Iᗮ, br x y ∈ Iᗮ) ∧ ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0 := by
+  obtain ⟨x, hx⟩ := h.exists_ker_four h6
+  obtain ⟨I, h1, h2⟩ := h.exists_ideal_of_plane (x := x) (by have := h.finrank_ker x; omega)
+  exact ⟨I, by omega, h2⟩
 
 end MathlibExt.ThreeSymmetric
