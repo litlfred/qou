@@ -40,7 +40,7 @@
     "conditional-on-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.CasimirEpsilonVacuum",
+  "leanRef": "qou:QOU.AppendixSurreals.CasimirEpsilonVacuum",
   "text": "casimir-epsilon-vacuum.md",
   "provenance": "authored"
 }

@@ -862,3 +862,17 @@ Preregistered in `PREREGISTRATION_dn2m_stage25_ln_far_reference.md`, with amendm
 - **Information:** the median |δP(order 6) − δP(order 0)| is 0.118, 0.137 and 0.152 Δ̄ at mw 40, 64 and 98.
 
 **Outcome N.** The order-0 reference sits about two level spacings low, near λ and far from it alike. The order-6 count removes that offset everywhere (to below 0.07 spacing), and the signed median step collapses from about −0.013 Δ̄ to about +0.003 Δ̄. The per-entry step, however, falls only to 0.71 of its old size. So the far-level mean-density bias is not the cause of the drift that the test measures. What remains is entry-by-entry movement with no common sign, which is consistent with the shell fluctuation of the discrete levels about any smooth reference, and no smooth reference can remove it. Premise W (the ±10 window) stays a named constant, and premise G with it. Nothing is adopted, and production is unchanged.
+
+## Stage 26: does c1bP lean on the gap premise Δ? (outcome I, with S1 at the edge)
+
+Preregistered in `PREREGISTRATION_dn2m_stage26_surface_gap.md`. Möller and Nix's r_mac = 4.80 MeV was fitted to odd–even mass differences, and the corpus cannot fix a pair strength (docs/audits/2026-12-11-derived-pairing-gap.md). So the surface gap r_mac/M^{1/3} (with B_s = 1) is an **exploratory arm with a labelled measured input**, not a derived gap. Only the LN gap on the deformed levels changes; production and its odd–even term do not. Builder: `DN2M_GAP=surface`, with tables /tmp/s26-fp. The witness is `dn2m-stage20-ln-fp-gs.witness.json`, and the baseline is main's `dn2m-stage20-ln-fp.witness.json`. The surface gap is 0.83 to 1.63 times the production gap, with median 1.36.
+
+| test | production gap | surface gap | change (points) | limit |
+|---|---|---|---|---|
+| S1, Q_α median, 1051 | 20.068 % | 19.077 % | −0.991 | 1.0 |
+| S2, binding median, 2548 | 0.5592 % | 0.5460 % | −0.0132 | 0.05 |
+| S3, two-mass Q_β median, Z, N ≥ 49 domain | 13.475 % | 12.887 % | −0.588 | 1.0 |
+
+- Information: the Q_α change splits by mass. It is −0.63 for A ≥ 150, −1.44 for 150–209 and +1.10 for A < 150. The deformation energies move by up to +2.9 MeV in the heaviest bin (from −11.0 to −8.1 MeV for A 250–271).
+
+**Outcome I.** All three changes are inside the preregistered limits, so the c1bP medians do not hinge on the A^{−1/2} shape of the gap. S1, however, is at the edge (0.991 against 1.0), and the subsets and deformation energies move more than the full-set medians. The surface arm is not ranked by its miss and is not adopted. Premise Δ stays named, because its strength is still not derived either way; production is unchanged.

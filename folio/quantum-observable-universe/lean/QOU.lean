@@ -3023,6 +3023,7 @@ import QOU.Core.SpectatorEnergyMap
 import QOU.Core.SpectralDualityAndClarkResolvent
 import QOU.Core.SpectralLISimple
 import QOU.Core.SpectralResolution
+import QOU.Core.SpinChainSymmetric
 import QOU.Core.SpinOrbitSignBookkeeping
 import QOU.Core.SpuriousClosureBinding
 import QOU.Core.SqueezeModulus
@@ -4762,6 +4763,7 @@ import QOU.Observations.CoulombFormAlgebra
 import QOU.Observations.CoulombGreenChirality
 import QOU.Observations.CoulombSturmian
 import QOU.Observations.CoulombSturmianMatrix
+import QOU.Observations.CouplingNotFixedByAxioms
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
 import QOU.Observations.DiophantineBirthday
@@ -5384,6 +5386,8 @@ import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
+import QOU.StandardModel.PrescribedCurrentEmission
+import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
@@ -11502,6 +11506,7 @@ import QOU.Transcendental.OperatorAlgebra.HaploidStandard
 import QOU.Transcendental.OperatorAlgebra.HaploidStrictPositivity
 import QOU.Transcendental.OperatorAlgebra.PerronFrobenius
 import QOU.Transcendental.OperatorAlgebra.UqSu2RepCStar
+import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
@@ -12401,6 +12406,7 @@ import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionInt
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionUnbounded
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.NoNonnegDressing
 import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.SoftFactor
+import QOU.Transcendental.StandardModel.PoissonFromFactorialMoments
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
