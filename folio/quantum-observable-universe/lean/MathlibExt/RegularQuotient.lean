@@ -2,6 +2,7 @@ import MathlibExt.SingularSet
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.GroupTheory.Index
 
 /-!
 # The quotient of the regular locus and the branch points
@@ -14,7 +15,8 @@ For a group `G` acting on `M`, the branch points of `M / G` are the images of th
 (`regularInclusion`), injectively (`regularInclusion_injective`), onto the complement of the
 branch points (`range_regularInclusion`). `G` acts freely on the regular locus
 (`regular_free`), and the fibre of the orbit map of any free action has `|G|` points
-(`card_fibre_orbit_mk`).
+(`card_fibre_orbit_mk`). Over any point, the fibre size times the order of the stabilizer is
+`|G|` (`card_fibre_mul_card_stabilizer`).
 
 No axiom, no `sorry`.
 -/
@@ -38,6 +40,19 @@ theorem card_fibre_orbit_mk {G E : Type*} [Group G] [MulAction G E]
     ext g; simp only [MulAction.mem_stabilizer_iff, Subgroup.mem_bot]
     exact ⟨hfree g x, fun h => h ▸ one_smul G x⟩
   rw [this, Nat.card_congr (QuotientGroup.quotientBot).toEquiv]
+
+/-- **The fibre over the image of `x` has `|G| / |G_x|` points**: its size times the order of
+the stabilizer of `x` is `|G|`. Over a branch point this is the vertex count of the
+Riemann–Hurwitz formula. -/
+theorem card_fibre_mul_card_stabilizer {G E : Type*} [Group G] [MulAction G E] (x : E) :
+    Nat.card (Quotient.mk (MulAction.orbitRel G E) ⁻¹' {Quotient.mk _ x}) *
+      Nat.card (MulAction.stabilizer G x) = Nat.card G := by
+  have hset : Quotient.mk (MulAction.orbitRel G E) ⁻¹' {Quotient.mk _ x} = MulAction.orbit G x := by
+    ext y
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Quotient.eq]
+    exact ⟨fun h => MulAction.orbitRel_apply.1 h, fun h => MulAction.orbitRel_apply.2 h⟩
+  rw [hset, Nat.card_congr (MulAction.orbitEquivQuotientStabilizer G x)]
+  exact (MulAction.stabilizer G x).index_mul_card
 
 variable (G M : Type*) [Group G] [MulAction G M]
 

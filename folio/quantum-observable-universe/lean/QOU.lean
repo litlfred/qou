@@ -6888,6 +6888,8 @@ import QOU.Transcendental.RadoBridge.FaceMap
 import QOU.Transcendental.RadoBridge.RegularInclusionOpen
 import QOU.Transcendental.RadoBridge.RegularFactor
 import QOU.Transcendental.RadoBridge.FaceLiftRegular
+import QOU.Transcendental.RadoBridge.EdgeMap
+import QOU.Transcendental.RadoBridge.EdgeLiftRegular
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
