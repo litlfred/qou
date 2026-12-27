@@ -1,0 +1,17 @@
+---
+# qou-my12
+title: 'Cited result in Lean: Murakami 1102.3530, Theorem 1.2 (Murakami-Yokota limit for the figure-eight knot near u = 0)'
+status: in-progress
+type: task
+priority: normal
+created_at: 2026-12-27T18:35:00Z
+updated_at: 2026-12-27T18:35:00Z
+---
+
+Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1102.3530v1#theorem:1.2`, cited in `InhomogeneousLeptonLoopResolvent.lean`, rung not-extracted.
+
+**Finding so far (exact formula, 120 digits).** As printed the theorem takes every u near 0 that is not a rational multiple of pi i. For u = 2 pi i (b - 1) with b = 1/(1 + a) and a extremely well approximated by rationals (closer than exp(-c N) for infinitely many N), the terms after j = aN are killed, so J_N stays bounded along those N, while log|J_N|/N is about 0.32 along others. So the limit does not exist for those u.
+
+**Goal.** Prove in Lean (1) that every neighbourhood of 0 contains such a u, not a rational multiple of pi i, where the limit does not exist; (2) the limit for real u, as a consequence of Theorem 1.4 and of the case u = 0. Then an erratum row.
+
+**Done when.** Both are on main with a claim record and an erratum.
