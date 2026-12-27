@@ -2673,6 +2673,7 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
 import QOU.Core.FunctorialQOUModelsAndNaturality
+import QOU.Core.GeodesicArc
 import QOU.Core.GammaAtlas
 import QOU.Core.GammaEulerSequenceReindex
 import QOU.Core.GammaGammaEscapesSingleCrossing
@@ -7886,6 +7887,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivOfEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivPointFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivTurnFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedTurnFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolRegularIdealTet
