@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T19:18:19Z",
- "generatedBy": "preview-index.yml run 52158436848",
+ "generatedAt": "2026-12-27T19:33:48Z",
+ "generatedBy": "preview-index.yml run 52160312166",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -15,11 +15,6 @@
    "commit": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
    "builtAt": "2026-12-27T18:44:52Z",
    "newPages": 111
-  },
-  "claude-project-thread-h3wejl": {
-   "commit": "254bec6576db310f319ed3b6893e280aa0d9e726",
-   "builtAt": "2026-12-27T18:44:30Z",
-   "newPages": 74
   },
   "claude-project-thread-l02lr3": {
    "commit": "8110abb3213546ac05165fe5d073862ce3358dea",
@@ -45,14 +40,88 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "48e27e86f418d662d461104f0fa7fe8d488411f2",
+   "head": "e3ee34eafd105f330b7324fae930fb3a980e1684",
    "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T19:17:13Z",
+   "updatedAt": "2026-12-27T19:28:17Z",
    "createdAt": "2026-12-27T14:31:43Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 20851,
+   "title": "The hyperbolic volume is a topological invariant",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "22d0fc1ed3c29f4e378bdb5536f76385290674f5",
+   "branch": "claude/volume-topological-invariant-g0novz",
+   "updatedAt": "2026-12-27T19:25:47Z",
+   "createdAt": "2026-12-27T16:05:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20967,
+   "title": "Prove that the three quotients of braids by Markov moves are the links in \u211d\u00b3",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "de95f689d594be3ff80619a81b2db5793b76ac86",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-27T19:23:13Z",
+   "createdAt": "2026-12-27T19:14:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20973,
+   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ce672eb60d0ac4144a5734895da98e4b5bf90348",
+   "branch": "claude/defsync-isospin-2026-12-27",
+   "updatedAt": "2026-12-27T19:22:33Z",
+   "createdAt": "2026-12-27T19:22:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20969,
+   "title": "witness(qou-ad4t): refresh six top-level witnesses whose moves are traced",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c96fdd9864c8d8a86b8c25ea1b51feb03eb3cbd5",
+   "branch": "claude/ad4t-top-level-refresh-2026-12-27",
+   "updatedAt": "2026-12-27T19:22:01Z",
+   "createdAt": "2026-12-27T19:16:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20971,
+   "title": "Prove that the mass is not a multiple of q \u2212 1, and retire the photon-threading conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "859d0eea7f90c5d39f0703b8b5bcf939809437e3",
+   "branch": "claude/photon-threading-not-mass",
+   "updatedAt": "2026-12-27T19:19:33Z",
+   "createdAt": "2026-12-27T19:19:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
@@ -73,20 +142,6 @@
    }
   },
   {
-   "number": 20969,
-   "title": "witness(qou-ad4t): refresh five top-level witnesses whose moves are traced",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ef6d4cd629e3795e412fea7dc6d088a19baade9e",
-   "branch": "claude/ad4t-top-level-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T19:16:49Z",
-   "createdAt": "2026-12-27T19:16:16Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20957,
    "title": "Refresh six value-moving probe witnesses",
    "stage": "merge",
@@ -102,18 +157,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    }
-  },
-  {
-   "number": 20967,
-   "title": "Prove that the three quotients of braids by Markov moves are the links in \u211d\u00b3",
-   "stage": "draft",
-   "labels": [],
-   "head": "de95f689d594be3ff80619a81b2db5793b76ac86",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-27T19:14:38Z",
-   "createdAt": "2026-12-27T19:14:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20966,
@@ -225,23 +268,6 @@
    "thread": {}
   },
   {
-   "number": 20929,
-   "title": "The two scalings of the colour singlet differ by one factor per baryon",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0fa37eca7cbd432e632591eca7009a81ad59d51b",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T19:10:29Z",
-   "createdAt": "2026-12-27T18:15:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
    "number": 20828,
    "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
    "stage": "merge",
@@ -271,39 +297,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
-   }
-  },
-  {
-   "number": 20920,
-   "title": "Weitzenb\u00f6ck identity on quantum SU(2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "bf47dc61bfcfc59f262ab36f45b07f55ee1f0904",
-   "branch": "claude/suq2-weitzenbock",
-   "updatedAt": "2026-12-27T19:06:45Z",
-   "createdAt": "2026-12-27T18:07:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20963,
-   "title": "Prove that no Hecke element completes the mass to a volume, and retire two mass conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "65c1dd2576723e429cce4b227518d73277b8bc6c",
-   "branch": "claude/no-volume-mass-element",
-   "updatedAt": "2026-12-27T19:06:41Z",
-   "createdAt": "2026-12-27T19:06:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
@@ -457,30 +450,6 @@
    "thread": {}
   },
   {
-   "number": 20816,
-   "title": "Bring's surface in 3D with closed braids: simulator and figure",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "254bec6576db310f319ed3b6893e280aa0d9e726",
-   "branch": "claude/project-thread-h3wejl",
-   "updatedAt": "2026-12-27T18:49:27Z",
-   "createdAt": "2026-12-27T14:50:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJZyK11qsTbYAMya32vZY3b"
-   },
-   "preview": "claude-project-thread-h3wejl",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20885,
    "title": "The complement of the Borromean rings: two ideal octahedra, proved",
    "stage": "draft",
@@ -489,18 +458,6 @@
    "branch": "claude/borromean-complement-g0novz",
    "updatedAt": "2026-12-27T18:49:25Z",
    "createdAt": "2026-12-27T16:48:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20851,
-   "title": "The hyperbolic volume is a topological invariant",
-   "stage": "draft",
-   "labels": [],
-   "head": "22d0fc1ed3c29f4e378bdb5536f76385290674f5",
-   "branch": "claude/volume-topological-invariant-g0novz",
-   "updatedAt": "2026-12-27T18:49:20Z",
-   "createdAt": "2026-12-27T16:05:49Z",
    "author": "litlfred",
    "thread": {}
   },

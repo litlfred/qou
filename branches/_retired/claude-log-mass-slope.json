@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-log-mass-slope",
+  "branch": "claude/log-mass-slope",
+  "pr": 20925,
+  "prClosedAt": "2026-12-27T18:49:08Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T19:15:51Z",
+    "commit": "38ba58a1429b41b6aa1446950f2645b6ad662732",
+    "base": "85292dd0653311542c80f1c8d0b83a6cf9fed50a",
+    "builder": "agent"
+  }
+}
