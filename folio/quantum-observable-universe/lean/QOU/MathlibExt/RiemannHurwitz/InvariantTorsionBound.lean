@@ -54,10 +54,10 @@ variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E] {H C : Subgro
   [Algebra.IsSeparable (RatFunc k) E] {g : ℕ}
 
 /-- Half the divisor of an invariant function is admissible. -/
-theorem admissible_of_two_mul (hC : IsHalf H C) (hq : IsQuotientGenus k H g 0) {q : E} (hq0 : q ≠ 0) (hqH : ∀ σ ∈ H, σ q = q)
-    {A : curvePoints k E →₀ ℤ} (hA : ∀ ν, 2 * A ν = ν.1 q) : Admissible H C A := by
+theorem admissible_of_two_mul (hC : IsHalf H C) (hq : IsQuotientGenus k H g 0) {fn : E} (hq0 : fn ≠ 0) (hqH : ∀ σ ∈ H, σ fn = fn)
+    {A : curvePoints k E →₀ ℤ} (hA : ∀ ν, 2 * A ν = ν.1 fn) : Admissible H C A := by
   refine ⟨fun σ hσ => Finsupp.ext fun ν => ?_, fun ν => ?_⟩
-  · have h1 : (σ⁻¹ • ν).1 q = ν.1 q := ord_eq_of_mem_orbit hqH ⟨⟨σ⁻¹, H.inv_mem hσ⟩, rfl⟩
+  · have h1 : (σ⁻¹ • ν).1 fn = ν.1 fn := ord_eq_of_mem_orbit hqH ⟨⟨σ⁻¹, H.inv_mem hσ⟩, rfl⟩
     have h2 := hA ν
     have h3 := hA (σ⁻¹ • ν)
     rw [move_apply]
@@ -160,7 +160,7 @@ theorem IsHalf.exists_anti (hC : IsHalf H C) {s : E ≃ₐ[k] E} (hs : s ∈ H) 
 a function that is invariant under `H`. -/
 theorem IsHalf.exists_invariant (hC : IsHalf H C) {s : E ≃ₐ[k] E} (hs : s ∈ H) (hsC : s ∉ C) {F r : E} (hr0 : r ≠ 0)
     (hF : ∀ σ ∈ C, σ F = F) (hr : ∀ σ ∈ H, σ r = r) (h : F * s F = r ^ 2) :
-    ∃ q e : E, q ≠ 0 ∧ e ≠ 0 ∧ (∀ σ ∈ H, σ q = q) ∧ F * e ^ 2 = q := by
+    ∃ fn e : E, fn ≠ 0 ∧ e ≠ 0 ∧ (∀ σ ∈ H, σ fn = fn) ∧ F * e ^ 2 = fn := by
   by_cases h1 : F = -r
   · exact ⟨-r, 1, neg_ne_zero.2 hr0, one_ne_zero, fun σ hσ => by rw [map_neg, hr σ hσ], by rw [h1]; ring⟩
   have h0 : F + r ≠ 0 := fun h => h1 (eq_neg_of_add_eq_zero_left h)
@@ -189,7 +189,7 @@ theorem IsHalf.exists_invariant (hC : IsHalf H C) {s : E ≃ₐ[k] E} (hs : s �
 /-- **A class killed by 2 that `C` leaves invariant is half the divisor of an invariant function.** -/
 theorem exists_half (hC : IsHalf H C) (hq : IsQuotientGenus k H g 0) {s : E ≃ₐ[k] E} (hs : s ∈ H) (hsC : s ∉ C) {x : DivCl k E}
     (h2 : (2 : ℤ) • x = 0) (hx : ∀ σ ∈ C, σ • x = x) :
-    ∃ (A : curvePoints k E →₀ ℤ) (q : E), divCl A = x ∧ q ≠ 0 ∧ (∀ σ ∈ H, σ q = q) ∧ ∀ ν, 2 * A ν = ν.1 q := by
+    ∃ (A : curvePoints k E →₀ ℤ) (fn : E), divCl A = x ∧ fn ≠ 0 ∧ (∀ σ ∈ H, σ fn = fn) ∧ ∀ ν, 2 * A ν = ν.1 fn := by
   obtain ⟨D, rfl⟩ := QuotientAddGroup.mk_surjective x
   obtain ⟨f, hf0, hf⟩ : (2 : ℤ) • D ∈ principal k E := divCl_eq_zero.1 h2
   have hf : ∀ ν : curvePoints k E, ν.1 f = 2 * D ν := fun ν => by rw [hf, Finsupp.smul_apply, smul_eq_mul]
@@ -240,10 +240,10 @@ theorem exists_half (hC : IsHalf H C) (hq : IsQuotientGenus k H g 0) {s : E ≃�
   have hl0 : algebraMap k E l ≠ 0 := fun h => hκ0 (by rw [← hl, map_pow, h]; ring)
   have h5 : F * s F = (algebraMap k E l * r) ^ 2 := by
     rw [mul_pow, ← map_pow, hl, ← hκ, div_mul_cancel₀ _ (pow_ne_zero 2 hr0)]
-  obtain ⟨q, e, hq0, he0, hqH, hqe⟩ := hC.exists_invariant hs hsC (mul_ne_zero hl0 hr0) hFC
+  obtain ⟨fn, e, hq0, he0, hqH, hqe⟩ := hC.exists_invariant hs hsC (mul_ne_zero hl0 hr0) hFC
     (fun σ hσ => by rw [map_mul, σ.commutes, hrH σ hσ]) h5
   obtain ⟨L, hL, -⟩ := exists_div (k := k) he0
-  refine ⟨B + L, q, ?_, hq0, hqH, fun ν => ?_⟩
+  refine ⟨B + L, fn, ?_, hq0, hqH, fun ν => ?_⟩
   · refine Eq.trans (divCl_eq_iff.2 ?_) hB
     rw [add_sub_cancel_left]
     exact ⟨e, he0, fun ν => (hL ν).symm⟩
@@ -261,12 +261,12 @@ theorem ncard_invariant_torsion_le (hC : IsHalf H C) (hq : IsQuotientGenus k H g
   obtain ⟨s, hs, hsC, -⟩ := hP 0
   let t : Fin (m + 2) → DivCl k E := fun i => divCl (orb C (P i) - orb C (P 0))
   -- half the divisor of an invariant function is a combination of the `t i`
-  have key : ∀ {q : E} {A : curvePoints k E →₀ ℤ}, q ≠ 0 → (∀ σ ∈ H, σ q = q) → (∀ ν, 2 * A ν = ν.1 q) →
+  have key : ∀ {fn : E} {A : curvePoints k E →₀ ℤ}, fn ≠ 0 → (∀ σ ∈ H, σ fn = fn) → (∀ ν, 2 * A ν = ν.1 fn) →
       ∃ b : Fin (m + 2) → ℤ, divCl A = ∑ i, b i • t i ∧ ∀ i, A (P i) = b i * Nat.card (stabilizer C (P i)) := by
-    intro q A hq0 hqH hA
+    intro fn A hq0 hqH hA
     obtain ⟨b, n, h1, h2, h3⟩ := exists_combination hC hq hP hall hinj (admissible_of_two_mul hC hq hq0 hqH hA)
     have h4 : (A.sum fun _ n => n) = 0 := degree_eq_zero (k := k) two_ne_zero
-      ⟨q, hq0, fun ν => by rw [← hA, Finsupp.smul_apply, smul_eq_mul]⟩
+      ⟨fn, hq0, fun ν => by rw [← hA, Finsupp.smul_apply, smul_eq_mul]⟩
     have h5 : n = 0 := by
       rw [h4] at h2
       exact (mul_eq_zero.1 h2.symm).resolve_right (by exact_mod_cast (Nat.card_pos (α := C)).ne')
@@ -293,7 +293,7 @@ theorem ncard_invariant_torsion_le (hC : IsHalf H C) (hq : IsQuotientGenus k H g
     obtain ⟨j, hj⟩ := Int.not_even_iff_odd.1 fun h => h5 h.two_dvd
     rw [hj]
     exact (odd_smul_of_two (ht2 i) j).symm
-  · obtain ⟨A, q, rfl, hq0, hqH, hA⟩ := exists_half hC hq hs hsC hx.1 hx.2
+  · obtain ⟨A, fn, rfl, hq0, hqH, hA⟩ := exists_half hC hq hs hsC hx.1 hx.2
     obtain ⟨b, h1, -⟩ := key hq0 hqH hA
     exact ⟨b, h1⟩
 
