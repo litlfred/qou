@@ -31,3 +31,4 @@ One clause to add: part 4 names the map q ↦ (1 − e) + eq, but the last conju
 **The other eight pages**: every numbered item has its conjunct, with the hypotheses of the page: sweedler-hopf-algebra, sweedler-frobenius-nakayama, sweedler-antipode-from-frobenius, noncommutative-jet, jet-no-bialgebra-primitive, jet-no-bialgebra-group-like, gm-formal-group-law, crossed-module-inertia-central. H₄ is the quotient of the free algebra by the three relations, so it is the presented algebra of the page.
 
 Suggestions, not conditions: `inertia_central` and `crossed_module_inertia_central` are the same statement with the same proof, both new, so one can go. The opening of noncommutative-jet says that the kernel of the multiplication is in general not an ideal; this is true, but no conjunct states it.
+- 2026-12-27: signed by the second reader on one clause, now in: gm_endomorphisms names the exceptional map and says it is not zero. Head 25e323aefaa4, PR for issue #21038.

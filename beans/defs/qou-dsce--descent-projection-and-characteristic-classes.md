@@ -48,3 +48,4 @@ One clause still to add, because another page relies on it: `prop:quantum-charac
 Suggestions, not conditions: (1) the definition says "for every object x", so "satisfy the condition at x_n" is not yet defined; add to the definition "the condition holds at x if this is so for the object x". (2) The definition places κ(x) in H²(𝒮, 𝓑), the criterion in Ȟ²; the map Ȟ² → H² is injective, so vanishing means the same in both, and one sentence could say so. (3) `brings-is-qou-verification` item 3 says without restriction that central extensions of gerbes satisfy the condition; it should name the objects that have such local data.
 
 **e28935ebd5.** The changes after 132f037f81 were read: they are the three suggestions, and they are right, including the reason for the injectivity of Ȟ² → H². The signature stands.
+- 2026-12-27: signature stands at e28935ebd5. PR #21050.
