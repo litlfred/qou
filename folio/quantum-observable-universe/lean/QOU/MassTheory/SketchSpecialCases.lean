@@ -21,32 +21,6 @@ namespace QOU.MassTheory.SketchSpecialCases
 
 open Finset
 
-/-! ### `prf:qbeta-c4-from-c3-c8-product-identity`
-
-Granted the monomial forms `c₄ = c₃ b⁴`, `c₈ = c₃² b⁴`, `c₆ = c₃² b²`,
-`c₉ = c₃³ b²`, the product identities hold in any commutative ring.
-The closed forms themselves are not derived here. -/
-
-theorem c3_mul_c4_eq_c8 {R : Type*} [CommRing R] (c₃ b : R) :
-    c₃ * (c₃ * b ^ 4) = c₃ ^ 2 * b ^ 4 := by ring
-
-theorem c3_mul_c6_eq_c9 {R : Type*} [CommRing R] (c₃ b : R) :
-    c₃ * (c₃ ^ 2 * b ^ 2) = c₃ ^ 3 * b ^ 2 := by ring
-
-/-- `c₄` is determined by `c₃` and `c₈` whenever `c₃` is a unit: `c₄ = c₈ · c₃⁻¹`.
-Over a field this is `c₄ = c₈ / c₃` for `c₃ ≠ 0`. -/
-theorem c4_eq_c8_div_c3 {R : Type*} [CommRing R] (c₃ b : R) (h : IsUnit c₃) :
-    c₃ * b ^ 4 = (c₃ ^ 2 * b ^ 4) * Ring.inverse c₃ := by
-  rw [show c₃ ^ 2 * b ^ 4 * Ring.inverse c₃ = c₃ * b ^ 4 * (c₃ * Ring.inverse c₃) by ring,
-    Ring.mul_inverse_cancel c₃ h, mul_one]
-
-/-- The silver-ratio evaluation at `c₃ = -2`, `b² = 7/8`. -/
-theorem silver_values :
-    ((-2 : ℚ) * (7 / 8) ^ 2 = -49 / 32) ∧ ((-2 : ℚ) ^ 2 * (7 / 8) ^ 2 = 49 / 16) ∧
-    ((-2 : ℚ) * (-49 / 32) = 49 / 16) ∧ ((-2 : ℚ) ^ 2 * (7 / 8) = 7 / 2) ∧
-    ((-2 : ℚ) ^ 3 * (7 / 8) = -7) := by
-  norm_num
-
 /-! ### Symmetric quantum integers
 
 `qInt q n = q^(n-1) + q^(n-3) + … + q^(1-n)`, for a unit `q` of a commutative

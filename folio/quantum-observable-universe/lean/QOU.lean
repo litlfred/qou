@@ -920,6 +920,7 @@ import HeckeTemperleyLieb.YoungLatticeExchange
 import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
+import MathlibExt.AbelianSecondHomology
 import MathlibExt.AcyclicResolution
 import MathlibExt.AdaptedMetric
 import MathlibExt.AdicDeformation
@@ -1004,10 +1005,15 @@ import MathlibExt.CompleteHomogeneousSum
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ConeSubdivisionChains
 import MathlibExt.ConfigurationClass
+import MathlibExt.ConfigurationComparison
+import MathlibExt.ConfigurationMap
+import MathlibExt.ConfigurationSequence
+import MathlibExt.ConfigurationValue
 import MathlibExt.ContMDiffChart
 import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
+import MathlibExt.CrossRatioAlternating
 import MathlibExt.CrossedGroupoid
 import MathlibExt.CrossedGroupoidDescent
 import MathlibExt.CrossedGroupoidEquivalence
@@ -1128,6 +1134,16 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.GroupHomologyCoefficients
+import MathlibExt.LineBaseChange
+import MathlibExt.LineDetection
+import MathlibExt.LineFaces
+import MathlibExt.PlaneBloch
+import MathlibExt.PlaneBlochImage
+import MathlibExt.PlaneBlochMap
+import MathlibExt.PlaneCrossRatio
+import MathlibExt.PlaneLines
+import MathlibExt.PlaneTorus
 import MathlibExt.SingleLinkHolonomy
 import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.LineConfiguration
@@ -1764,6 +1780,7 @@ import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UnitModulus
 import MathlibExt.UnitarySumNorm
 import MathlibExt.UnitsExtend
+import MathlibExt.UniversalUnit
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
@@ -3597,6 +3614,7 @@ import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.KnotParticleGeneration
+import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MagicLadder
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
@@ -3673,7 +3691,6 @@ import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 import QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe
 import QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
 import QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant
-import QOU.MassTheory.Backing.QBetaC8C10SilverRationals
 import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
 import QOU.MassTheory.Backing.Sl2ProlongationRecurrence
 import QOU.MassTheory.Backing.StaircaseCornerHook
@@ -4400,8 +4417,14 @@ import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondWordB10Characters
+import QOU.Nuclear.BondWordB10Descent
 import QOU.Nuclear.BondWordB10Kernels
+import QOU.Nuclear.BondWordB10Levels
+import QOU.Nuclear.BondWordB10Module42
+import QOU.Nuclear.BondWordB10Modules
+import QOU.Nuclear.BondWordB10Signs
 import QOU.Nuclear.BondWordB10Threshold
+import QOU.Nuclear.BondWordB10Window
 import QOU.Nuclear.BondWordOptions
 import QOU.Nuclear.BondWordReadingsTrace
 import QOU.Nuclear.BondedNucleusElement
@@ -4633,6 +4656,7 @@ import QOU.Nuclear.NPElectronCountHabiro
 import QOU.Nuclear.NPElectronStabilisation
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPHookProjection
+import QOU.Nuclear.NPLoopValueRing
 import QOU.Nuclear.NPPremiseNSuperselection
 import QOU.Nuclear.NPPremiseNTwoStrand
 import QOU.Nuclear.NPSecondOrderClassification
