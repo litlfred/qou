@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-27T19:55:13Z
+updated_at: 2026-12-27T23:50:00Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -575,3 +575,6 @@ Audit on the qou working tree: **58 violators**. (The figure 182 / 249 is the it
 
 ## 2026-12-27 21:00Z owner card "All three as proposed"
 e86ea8d5cf on PR #20785: prop:bring-harmonic-area-ratio and prop:nucleon-word-characters split out; cosimplicial lean.ref dropped. Violators 28 -> 27. The gluon violator remains (it goes via the summary remark, which interprets the derivation). conj:four-term-pair-nucleon has no tracking bean (validate warning).
+
+## 2026-12-27 23:50Z remaining 3 violators (thread "Drain stability beans, slice 4 of 5")
+Re-run on PR #20785 branch: 3 violators via 3 conjectures with no carrier. prop:archimedean-functor-uniqueness: through conj:cosimplicial-crossed-groupoid (needs gerbes, Lean ref removed on owner card 12-27); stays. prop:b1-torus-knot-rows-theorem and prop:gluon-candidate-trace-order reach conjectures only through remark uses[] links; their Lean uses neither. Owner card: scope b1 to the six torus rows (figure-8 row moves to its remark) and drop the gluon ledger link (3 -> 1).
