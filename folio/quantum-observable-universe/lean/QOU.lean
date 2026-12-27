@@ -14571,6 +14571,8 @@ import QOU.Transcendental.SimplexGluing.PillowAction
 import QOU.Transcendental.SimplexGluing.SlabQuotient
 import QOU.Transcendental.SimplexGluing.ClosedProduct
 import QOU.Transcendental.SimplexGluing.ClosedStack
+import QOU.Transcendental.SimplexGluing.StraightBundle
+import QOU.Transcendental.SimplexGluing.PillowPlane
 import QOU.Transcendental.SimplexGluing.PillowCell
 import QOU.Transcendental.SimplexGluing.PillowCompact
 import QOU.Transcendental.SimplexGluing.PillowFan
@@ -15513,6 +15515,8 @@ import QOU.Transcendental.LayeredGluing.WordCritical
 import QOU.Transcendental.LayeredGluing.WordHyperbolic
 import QOU.Transcendental.LayeredGluing.PillowDraw
 import QOU.Transcendental.LayeredGluing.WordBundle
+import QOU.Transcendental.LayeredGluing.WordClosedBraid
+import QOU.Transcendental.LayeredGluing.WordBraidAxis
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
 import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
