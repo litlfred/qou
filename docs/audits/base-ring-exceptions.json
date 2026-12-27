@@ -152,6 +152,11 @@
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
   },
+  "BraidKnotOctonion/MurphyBlockSum.lean": {
+   "field-class": 1,
+   "pr": "#20162 (Hecke brick 3, issue #20161)",
+   "reason": "Hand-reviewed 2026-12-26: one file-level binder. The theorem is the generic-q Wedderburn statement H^{>λ} = sum of the seminormal blocks above λ, proved by a dimension count: it needs Submodule.eq_of_le_of_finrank_eq, false over a ring (2Z and Z have equal rank), and heckeProduct_bijective, which is stated over a field of characteristic zero. The ring half, that H^{>λ} acts by zero on S(μ) when μ' is not lex-above λ, is over a CommRing in MurphyBlockCount.lean."
+  },
   "BraidKnotOctonion/MurphyBranching.lean": {
    "field-class": 1,
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
