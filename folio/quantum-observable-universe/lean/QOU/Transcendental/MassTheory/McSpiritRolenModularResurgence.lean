@@ -73,10 +73,14 @@ entry is the source's result *under that reading*, not the result as printed.
 (a) *Cor. 1.6 (c), "recovers"* (source issue 1 above). Printed: median resummation of the
 asymptotic series recovers the function. The paper's own Prop. (eisenstein med) gives an extra
 contour term. Used: `g = (singular part) + S_med(φ₀)`; identifying that term with the singular
-part is our reading. Used in `McSpiritRolenCor16c`.
+part is our reading. Used in `McSpiritRolenCor16c`. Under this reading (c) is proved:
+`mcSpirit_rolen_corollary_1_6_c`, in `McSpiritRolenModularResurgence/Type6Resurgent.lean`.
 
 (b) *Cor. 1.6 (b), not a change* (source issue 2). Stated as printed. On `SL₂(ℤ)` no Maass
-cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`.
+cusp form has `s = ½`, so (b) is vacuous. Used in `McSpiritRolenCor16b`. This is proved, not
+quoted: `MaassWaveformHalf.coeff_eq_zero`, in `McSpiritRolenModularResurgence/NoMaass.lean`. Until
+2026-12-27 the field `MaassWaveformHalf.nontrivial` accepted `A 0 ≠ 0` alone, a coefficient which
+the expansion does not contain, so `u = 0` was allowed. It now asks for `n ≠ 0`, as §2.3 does.
 
 (c) *Weight range, a choice between two printed ranges* (source issue 3). Thm 1.5's
 `2 − κ ∈ ½ + ℕ₀` is used, not Cor. 1.2's `k ∈ ½ + ℕ`. Used in `HalfIntegralCuspForm`.
@@ -119,8 +123,9 @@ change from them is listed above. Added 2026-11-29.
 group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey constants and the geodesic
 parameter are real.
 
-The cited result is the named hypothesis `McSpiritRolenCor16`; no axiom, no `sorry`. Clause (a)
-is proved for the concrete notions, see (f); clauses (b) and (c) are not proved.
+The named hypothesis `McSpiritRolenCor16` is stated for an abstract `ResurgenceTheory`; no axiom,
+no `sorry`. For the concrete notions of (f) the corollary is proved: `mcSpirit_rolen_corollary_1_6`,
+in `McSpiritRolenModularResurgence/Corollary16.lean`.
 
 The earlier steps of this file are a chain of modules under `McSpiritRolenModularResurgence/`, one
 archimedean step each (issue #12834).
@@ -209,7 +214,8 @@ noncomputable def besselK0 (x : ℝ) : ℝ := ∫ t in Set.Ioi (0 : ℝ), Real.e
 structure MaassWaveformHalf where
   u : ℂ → ℂ
   A : ℤ → ℂ
-  nontrivial : ∃ n, A n ≠ 0
+  /-- Some coefficient of the expansion is not zero. The expansion has no term `n = 0`. -/
+  nontrivial : ∃ n, n ≠ 0 ∧ A n ≠ 0
   invariant : ∀ γ : SL2Z, ∀ z ∈ upperHalf, u (moebius γ z) = u z
   /-- The Fourier–Whittaker expansion `u = √y Σ_{n≠0} Aₙ K₀(2π|n|y) e^{2πinx}`. -/
   expansion : ∀ x y : ℝ, 0 < y →

@@ -18,8 +18,8 @@ the UGB paper (`folio/unital-groebner-bases/unital-groebner-bases-chapter/genera
 | – | same paper, Thm 1.5, §4.1 after (164) | pole set of `Ω_S` | `ℤ_{≥0} + ℤ_{≥0}τ` | `−m − nτ`, `m ≥ 0`, `n ≥ 1` | `QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean`, `OmegaSModular` |
 | 33 | Butruille, arXiv:math/0612655v1, Thm 1 (extracted text) | (a) Def. 1.2 | nearly Kähler (Kähler allowed) | strict nearly Kähler | `BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean`, `NKStructure.strict` |
 | 33 | same | (b), (c) readings | "homogeneous", "up to homothety" | NK automorphisms; carried by a diffeomorphism with `g' = cg`, `J' = ±J` | same file, `IsNKHomothety` |
-| 26 | McSpirit–Rolen, arXiv:2505.00799v2, Cor. 1.6 (TeX source) | (a) (c) "recovers" | median resummation recovers `g` | `g` = singular part + `S_med(φ₀)` | `QOU/MassTheory/McSpiritRolenModularResurgence.lean`, `McSpiritRolenCor16c` |
-| 26 | same | (b) (b) on `SL₂(ℤ)` | as printed | as printed; vacuous | same file, `McSpiritRolenCor16b` |
+| 26 | McSpirit–Rolen, arXiv:2505.00799v2, Cor. 1.6 (TeX source) | (a) (c) "recovers" | median resummation recovers `g` | `g` = singular part + `S_med(φ₀)`; proved in this form (`mcSpirit_rolen_corollary_1_6_c`) | `QOU/MassTheory/McSpiritRolenModularResurgence.lean`, `McSpiritRolenCor16c` |
+| 26 | same | (b) (b) on `SL₂(ℤ)` | as printed | as printed; vacuous, which is proved (`MaassWaveformHalf.coeff_eq_zero`) | same file, `McSpiritRolenCor16b`; `McSpiritRolenModularResurgence/NoMaass.lean` |
 | 26 | same | (c) weight range | Cor. 1.2 vs Thm 1.5 | Thm 1.5 | same file, `HalfIntegralCuspForm` |
 | 26 | same | (d) singular part of the Type-6 expansion | constant `−8` | constant `−4` | same file, `type6Singular` |
 | 26 | same | (e) (a), the group | `γ ∈ Γ₀(N)`, no convention for `d < 0` | `γ ∈ Γ₀(N)` with `d > 0` | same file, `McSpiritRolenCor16a` |

@@ -9428,6 +9428,7 @@ import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
 import QOU.Transcendental.MassTheory.MassEndomorphism
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.Corollary16
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.EichlerQMF
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiAbsLkLeEnergy
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiBoundHypothesesSatisfiable
