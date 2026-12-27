@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "golod-shafarevich1964",
+  "type": "article-journal",
+  "title": "On the class field tower",
+  "author": [
+    {
+      "family": "Golod",
+      "given": "Evgenii S."
+    },
+    {
+      "family": "Shafarevich",
+      "given": "Igor R."
+    }
+  ],
+  "container-title": "Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya",
+  "volume": "28",
+  "page": "261-272",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  }
+}

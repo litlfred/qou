@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-papi-reduced-words-convex-orders",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:papi-reduced-words-convex-orders",
+  "kind": "proof",
+  "title": "Proof: Papi's theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-papi-reduced-words-convex-orders"
+  ],
+  "text": "papi-reduced-words-convex-orders-proof.md",
+  "provenance": "authored"
+}

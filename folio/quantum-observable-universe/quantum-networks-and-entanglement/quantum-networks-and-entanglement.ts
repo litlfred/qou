@@ -31,6 +31,8 @@ export default chapter({
         "cellular-dirac-bridge-proof",
         "kron-reduction",
         "kron-reduction-proof",
+        "all-minors-matrix-tree",
+        "all-minors-matrix-tree-proof",
         "incoherent-transmission-composition",
         "incoherent-transmission-composition-proof",
         "incoherent-transmission-premise",

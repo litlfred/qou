@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mcconnell-robson2001",
+  "type": "book",
+  "title": "Noncommutative Noetherian Rings",
+  "edition": "Revised",
+  "author": [
+    {
+      "family": "McConnell",
+      "given": "John C."
+    },
+    {
+      "family": "Robson",
+      "given": "J. Chris"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "collection-title": "Graduate Studies in Mathematics",
+  "collection-number": "30",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1090/gsm/030"
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-geer-patureau-turaev-renormalised-invariant",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:geer-patureau-turaev-renormalised-invariant",
+  "kind": "theorem",
+  "title": "The Geer–Patureau-Mirand–Turaev renormalised invariant of ribbon graphs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-modified-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-geer-patureau-turaev-renormalised-invariant"
+  ],
+  "cites": [
+    "references/geer-patureau-mirand-turaev-2009"
+  ],
+  "tags": [
+    "modified-trace",
+    "ribbon-category",
+    "ribbon-graph",
+    "renormalised-invariant",
+    "ambidextrous-object",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:MathlibExt.RibbonGraph.existsUnique_renormalized",
+  "text": "geer-patureau-turaev-renormalised-invariant.md",
+  "provenance": "authored"
+}

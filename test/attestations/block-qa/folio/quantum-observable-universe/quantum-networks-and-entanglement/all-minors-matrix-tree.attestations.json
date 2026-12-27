@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/all-minors-matrix-tree",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/all-minors-matrix-tree"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "df1594d41dca",
+          "ts": "ab67d39a2c24",
+          "lean": "3f351e28c517",
+          "lean_statement": "cda5ec3676fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31d144c3ca5720c426f3982f8349c8f21dcf5b99",
+        "evidence": "Independent review 2026-12-27 against the Lean theorem statement (bean qou-9ckr): checked lean.ref, hypotheses, base ring and each proof step; must-fix and should-fix items (e.g. ring involution, no division by d0, per-relation quantifiers, counterexample range) were applied, and the block was shortened, before this verdict."
+      }
+    ]
+  }
+}

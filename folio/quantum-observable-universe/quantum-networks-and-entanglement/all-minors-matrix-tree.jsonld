@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-all-minors-matrix-tree",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:all-minors-matrix-tree",
+  "kind": "theorem",
+  "title": "The all-minors matrix-tree theorem over a commutative ring",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-all-minors-matrix-tree"
+  ],
+  "cites": [
+    "references/chaiken1982",
+    "references/biggs1993"
+  ],
+  "tags": [
+    "matrix-tree-theorem",
+    "graph-laplacian",
+    "rooted-forests",
+    "determinant",
+    "electrical-network"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.AllMinors.det_rows",
+  "text": "all-minors-matrix-tree.md",
+  "provenance": "authored"
+}

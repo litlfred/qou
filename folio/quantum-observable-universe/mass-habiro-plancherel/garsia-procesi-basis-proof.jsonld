@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garsia-procesi-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garsia-procesi-basis",
+  "kind": "proof",
+  "title": "Proof: the Garsia–Procesi monomials are a basis modulo the Tanisaki ideal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garsia-procesi-basis"
+  ],
+  "text": "garsia-procesi-basis-proof.md",
+  "provenance": "authored"
+}

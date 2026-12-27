@@ -1,0 +1,9 @@
+The proof follows \cite[§4.3]{humphreys1972} over a field and then passes to the fraction field.
+
+*Key lemma, over a field $K$ of characteristic zero.* Let $V$ be finite-dimensional and $\mathfrak{l} \subseteq \mathrm{End}(V)$ a subspace with $\mathrm{tr}(ac) = 0$ for $a, c \in \mathfrak{l}$. If $x$ is a sum of brackets $[a, c]$ of elements of $\mathfrak{l}$ and $\mathrm{ad}\,x$ preserves $\mathfrak{l}$, then $x$ is nilpotent. We may take $K$ algebraically closed. Write $x = s + n$ (Jordan decomposition) and let $\mu_1, \dots, \mu_m$ be the eigenvalues of $s$. For a $\mathbb{Q}$-linear $f : K \to \mathbb{Q}$, let $y$ act on an eigenbasis of $s$ by $f(\mu_i)$. Then $\mathrm{ad}\,y$ is a polynomial in $\mathrm{ad}\,s$, hence in $\mathrm{ad}\,x$, so it preserves $\mathfrak{l}$ and $[c, y] \in \mathfrak{l}$. By $\mathrm{tr}([a, c]\,y) = \mathrm{tr}(a\,[c, y])$ the hypothesis gives $\mathrm{tr}(xy) = 0$. Since $n$ commutes with $y$ and is nilpotent, $\mathrm{tr}(ny) = 0$, so $\sum_i \mu_i f(\mu_i) = \mathrm{tr}(sy) = 0$. Applying $f$ gives $\sum_i f(\mu_i)^2 = 0$, so every $f(\mu_i) = 0$; as $f$ is arbitrary, $s = 0$.
+
+*Part 1 over a field.* By the key lemma every element of $[\mathfrak{l}, \mathfrak{l}]$ is nilpotent, so $[\mathfrak{l}, \mathfrak{l}]$ is nilpotent by Engel's theorem and $\mathfrak{l}$ is solvable.
+
+*Part 1 over $R$.* Let $K$ be the fraction field of $R$. The operators of $L$ on $K \otimes_R M$ span a Lie algebra $\mathfrak{l}$ over $K$ with zero trace form, since trace commutes with base change; so $\mathfrak{l}$ is solvable. As $M$ is free and $\rho$ faithful, $L \to \mathfrak{l}$ is an injective Lie map, so $L$ is solvable.
+
+*Part 2.* The kernel $I$ of $\kappa$ is an ideal. The centre of $L$ is a solvable ideal, hence $0$, so $I$ acts faithfully on the free module $L$ by $\mathrm{ad}$, with trace form $\kappa|_I = 0$. By part 1, $I$ is solvable, so $I = 0$.

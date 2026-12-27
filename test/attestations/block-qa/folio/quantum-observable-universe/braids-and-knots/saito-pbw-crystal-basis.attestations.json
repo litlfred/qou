@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/saito-pbw-crystal-basis",
+    "path": "folio/quantum-observable-universe/braids-and-knots/saito-pbw-crystal-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1281cf6ec67e",
+          "ts": "2b9d87f6c621",
+          "lean": "5f856489ab8c",
+          "lean_statement": "a43c86f46cda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31d144c3ca5720c426f3982f8349c8f21dcf5b99",
+        "evidence": "Independent review 2026-12-27 against the Lean theorem statement (bean qou-9ckr): checked lean.ref, hypotheses, base ring and each proof step; must-fix and should-fix items (e.g. ring involution, no division by d0, per-relation quantifiers, counterexample range) were applied, and the block was shortened, before this verdict."
+      }
+    ]
+  }
+}

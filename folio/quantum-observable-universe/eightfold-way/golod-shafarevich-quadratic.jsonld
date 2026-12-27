@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-golod-shafarevich-quadratic",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:golod-shafarevich-quadratic",
+  "kind": "theorem",
+  "title": "The Golod–Shafarevich inequality for quadratic relations",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-golod-shafarevich-quadratic"
+  ],
+  "cites": [
+    "references/golod-shafarevich1964",
+    "references/vinberg1965"
+  ],
+  "tags": [
+    "golod-shafarevich",
+    "hilbert-series",
+    "quadratic-algebra",
+    "free-algebra"
+  ],
+  "leanRef": "qou:GolodShafarevich.golodShafarevich_quotient",
+  "text": "golod-shafarevich-quadratic.md",
+  "provenance": "authored"
+}

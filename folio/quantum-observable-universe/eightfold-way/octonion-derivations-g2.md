@@ -1,0 +1,5 @@
+Let $R$ be a commutative ring in which $2$ and $3$ are units, and $S$ a commutative $R$-algebra with an $R$-linear ring involution $a \mapsto a^*$ (so $(ab)^* = a^* b^*$) and an $\omega \in S$ with $\omega^2 + \omega + 1 = 0$, $\omega^* = \omega^2$ and $S = R + R\,(\omega - \omega^2)$. Make $\mathbb{O} = S \times S^3$ an algebra by
+$$
+  (a, X)(b, Y) = \bigl(ab - \langle X, Y \rangle,\; aY + b^* X + (X \times Y)^*\bigr), \qquad \langle X, Y \rangle = \textstyle\sum_i X_i Y_i^* .
+$$
+Let $\mathfrak{su}(3)$ be the $S$-linear maps of $S^3$ that are skew for $\langle\,,\rangle$ with trace $0$. Then $\delta_{A,X}(b, Y) = \bigl(\langle Y, X\rangle - \langle X, Y\rangle,\; AY + (b^* - b)X - (X \times Y)^*\bigr)$ defines a bijection $(A, X) \mapsto \delta_{A,X}$ from $\mathfrak{g}_2 = \mathfrak{su}(3) \oplus S^3$ onto $\mathrm{Der}_R(\mathbb{O})$, a Lie isomorphism for the bracket in the proof. For $R = \mathbb{R}$, $S = \mathbb{C}$ this gives $\mathrm{Der}(\mathbb{O}) \cong \mathfrak{g}_2$ (Definition \ref{def:octonion-algebra}, \cite[§4.1]{baez2002}); matching the two multiplication tables is not formalised.

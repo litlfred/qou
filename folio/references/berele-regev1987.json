@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berele-regev1987",
+  "type": "article-journal",
+  "title": "Hook Young diagrams with applications to combinatorics and to representations of Lie superalgebras",
+  "author": [
+    {
+      "family": "Berele",
+      "given": "Allan"
+    },
+    {
+      "family": "Regev",
+      "given": "Amitai"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "container-title": "Advances in Mathematics",
+  "volume": "64",
+  "issue": "2",
+  "page": "118-175",
+  "note": "Super (hook) tableaux over an alphabet of even and odd letters."
+}

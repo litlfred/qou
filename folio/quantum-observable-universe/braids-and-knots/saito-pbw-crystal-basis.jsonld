@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-saito-pbw-crystal-basis",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:saito-pbw-crystal-basis",
+  "kind": "theorem",
+  "title": "Saito's theorem: PBW monomials give the crystal basis $B(\\infty)$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-saito-pbw-crystal-basis"
+  ],
+  "cites": [
+    "references/saito1994",
+    "references/salisbury-schultze-tingley2017"
+  ],
+  "tags": [
+    "crystal-graph",
+    "pbw-basis",
+    "quantum-group",
+    "lusztig-braid-action",
+    "kashiwara-operators"
+  ],
+  "leanRef": "qou:QuantumWeight.PBWCrystal.theorem_2_12",
+  "text": "saito-pbw-crystal-basis.md",
+  "provenance": "authored"
+}

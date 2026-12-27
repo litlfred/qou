@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-cartan-criterion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cartan-criterion",
+  "kind": "theorem",
+  "title": "Cartan's criterion over a domain of characteristic zero",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cartan-criterion"
+  ],
+  "cites": [
+    "references/humphreys1972"
+  ],
+  "tags": [
+    "cartan-criterion",
+    "killing-form",
+    "lie-algebra",
+    "solvable",
+    "semisimple"
+  ],
+  "leanRef": "qou:LieAlgebra.CartanCriterion.isKilling_of_hasTrivialRadical_of_isDomain",
+  "text": "cartan-criterion.md",
+  "provenance": "authored"
+}

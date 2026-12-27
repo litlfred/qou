@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-binary-icosahedral-sl2-f5",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:binary-icosahedral-sl2-f5",
+  "kind": "proposition",
+  "title": "The binary icosahedral group is $\\mathrm{SL}(2, \\mathbb{F}_5)$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-binary-icosahedral-sl2-f5"
+  ],
+  "cites": [
+    "references/conway-smith2003"
+  ],
+  "tags": [
+    "binary-icosahedral-group",
+    "quaternions",
+    "special-linear-group",
+    "icosahedral",
+    "finite-field"
+  ],
+  "leanRef": "qou:BinaryIcosahedral.twoI_golden5",
+  "text": "binary-icosahedral-sl2-f5.md",
+  "provenance": "authored"
+}

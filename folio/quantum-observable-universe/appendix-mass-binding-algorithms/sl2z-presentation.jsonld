@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sl2z-presentation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sl2z-presentation",
+  "kind": "proposition",
+  "title": "The presentation $\\mathrm{SL}(2, \\mathbb{Z}) = \\langle S, T \\mid S^4 = 1,\\ TSTST = S \\rangle$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sl2z-presentation"
+  ],
+  "cites": [
+    "references/serre1980-trees",
+    "references/garoufalidis-wheeler-modular"
+  ],
+  "tags": [
+    "modular-group",
+    "group-presentation",
+    "sl2z"
+  ],
+  "leanRef": "qou:SL2ZPresentation.existsUnique_hom",
+  "text": "sl2z-presentation.md",
+  "provenance": "authored"
+}

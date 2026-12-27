@@ -1,0 +1,3 @@
+Let $\Phi$ be a finite, reduced, crystallographic root pairing over a domain of characteristic zero (the roots need not span), with base $\alpha_1, \dots, \alpha_r$, positive roots $\Phi^+$ and longest Weyl group element $w_0$. A word $i_1 \cdots i_N$ lists the roots $\beta_k = s_{i_1} \cdots s_{i_{k-1}} \alpha_{i_k}$ and orders them by position. A strict total order $\prec$ on $\Phi^+$ is *convex* if, whenever $\beta, \beta', \beta'' \in \Phi^+$ and $\beta' = \beta + \beta''$, $\beta'$ lies strictly between $\beta$ and $\beta''$.
+
+**Papi's theorem** \cite{papi1994}, \cite[Theorem 2.5]{salisbury-schultze-tingley2017}. Word to order is a bijection from the reduced words of $w_0$ onto the convex orders of $\Phi^+$.

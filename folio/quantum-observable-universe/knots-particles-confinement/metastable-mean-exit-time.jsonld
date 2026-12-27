@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-metastable-mean-exit-time",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:metastable-mean-exit-time",
+  "kind": "theorem",
+  "title": "Metastable mean exit time of a reversible chain",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-metastable-mean-exit-time"
+  ],
+  "cites": [
+    "references/bovier-eckhoff-gayrard-klein2002"
+  ],
+  "tags": [
+    "metastability",
+    "reversible-markov-chain",
+    "potential-theory",
+    "capacity",
+    "ordered-field"
+  ],
+  "leanRef": "qou:MathlibExt.ReversibleChain.mean_exit_time",
+  "text": "metastable-mean-exit-time.md",
+  "provenance": "authored"
+}

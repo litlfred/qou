@@ -161,6 +161,8 @@ export default chapter({
         "figure-eight-stokes-leading-proof",
         "ggm-figure-eight-wronskian-all-indices",
         "ggm-figure-eight-wronskian-all-indices-proof",
+        "sl2z-presentation",
+        "sl2z-presentation-proof",
         "garoufalidis-wheeler-modularity-on-generators",
         "garoufalidis-wheeler-modularity-on-generators-proof",
         "garoufalidis-wheeler-pochhammer-monodromy",

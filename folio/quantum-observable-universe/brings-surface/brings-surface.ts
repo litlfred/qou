@@ -177,6 +177,8 @@ export default chapter({
         "hopf-trace-formula",
         "quaternion-conjugation-orientation",
         "bring-cone-2i-action",
+        "binary-icosahedral-sl2-f5",
+        "binary-icosahedral-sl2-f5-proof",
         "bring-reflection-parity",
         "bring-reflection-parity-proof",
         "bring-spectral-sunset-selection",

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-filtered-ring-noetherian",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:filtered-ring-noetherian",
+  "kind": "proposition",
+  "title": "A filtered ring with left Noetherian associated graded ring is left Noetherian",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-filtered-ring-noetherian"
+  ],
+  "cites": [
+    "references/mcconnell-robson2001"
+  ],
+  "tags": [
+    "noetherian-ring",
+    "filtered-ring",
+    "associated-graded",
+    "hilbert-basis-theorem"
+  ],
+  "leanRef": "qou:FilteredGr.isNoetherianRing",
+  "text": "filtered-ring-noetherian.md",
+  "provenance": "authored"
+}

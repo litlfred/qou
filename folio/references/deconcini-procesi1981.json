@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deconcini-procesi1981",
+  "type": "article-journal",
+  "title": "Symmetric functions, conjugacy classes and the flag variety",
+  "author": [
+    {
+      "family": "De Concini",
+      "given": "Corrado"
+    },
+    {
+      "family": "Procesi",
+      "given": "Claudio"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "64",
+  "page": "203-219",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  }
+}

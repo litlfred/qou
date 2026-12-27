@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stembridge2002",
+  "type": "article-journal",
+  "title": "A concise proof of the Littlewood–Richardson rule",
+  "author": [
+    {
+      "family": "Stembridge",
+      "given": "John R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "container-title": "Electronic Journal of Combinatorics",
+  "volume": "9",
+  "page": "N5"
+}

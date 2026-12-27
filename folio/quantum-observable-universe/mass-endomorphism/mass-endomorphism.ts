@@ -85,6 +85,8 @@ export default chapter({
         "gb-spectral-sequence",
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
+        "separable-algebra-hochschild-homology-vanishing",
+        "separable-algebra-hochschild-homology-vanishing-proof",
         "hecke-separable-quantum-integers",
         "hecke-separable-quantum-integers-proof",
         "hecke-length-limit-page-vanishing",

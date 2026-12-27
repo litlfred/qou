@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "conway-smith2003",
+  "type": "book",
+  "title": "On Quaternions and Octonions: Their Geometry, Arithmetic, and Symmetry",
+  "author": [
+    {
+      "family": "Conway",
+      "given": "John H."
+    },
+    {
+      "family": "Smith",
+      "given": "Derek A."
+    }
+  ],
+  "publisher": "A K Peters",
+  "publisher-place": "Natick, MA",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  }
+}

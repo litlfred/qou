@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/octonion-derivations-g2",
+    "path": "folio/quantum-observable-universe/eightfold-way/octonion-derivations-g2"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4b03fd2363d0",
+          "ts": "170921cd80d4",
+          "lean": "f0556a244fea",
+          "lean_statement": "75fdf5c8a32c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31d144c3ca5720c426f3982f8349c8f21dcf5b99",
+        "evidence": "Independent review 2026-12-27 against the Lean theorem statement (bean qou-9ckr): checked lean.ref, hypotheses, base ring and each proof step; must-fix and should-fix items (e.g. ring involution, no division by d0, per-relation quantifiers, counterexample range) were applied, and the block was shortened, before this verdict."
+      }
+    ]
+  }
+}

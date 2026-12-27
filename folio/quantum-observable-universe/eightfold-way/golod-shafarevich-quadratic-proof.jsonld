@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-golod-shafarevich-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:golod-shafarevich-quadratic",
+  "kind": "proof",
+  "title": "Proof: the Golod–Shafarevich inequality for quadratic relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-golod-shafarevich-quadratic"
+  ],
+  "text": "golod-shafarevich-quadratic-proof.md",
+  "provenance": "authored"
+}

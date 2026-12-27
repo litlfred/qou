@@ -582,6 +582,8 @@ export default chapter({
         "wenzl-bridge-jimbo-model-proof",
         "wenzl-bridge-ribbon-trace",
         "wenzl-bridge-ribbon-trace-proof",
+        "geer-patureau-turaev-renormalised-invariant",
+        "geer-patureau-turaev-renormalised-invariant-proof",
         "wenzl-bridge-applicability-qou",
         "operator-valued-magnitude-budget",
         "wenzl-bridge-applicability-qou-proof",

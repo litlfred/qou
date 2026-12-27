@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-littlewood-richardson-conjugation-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:littlewood-richardson-conjugation-symmetry",
+  "kind": "proof",
+  "title": "Proof: Conjugation symmetry of Littlewood–Richardson coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-littlewood-richardson-conjugation-symmetry"
+  ],
+  "text": "littlewood-richardson-conjugation-symmetry-proof.md",
+  "provenance": "authored"
+}

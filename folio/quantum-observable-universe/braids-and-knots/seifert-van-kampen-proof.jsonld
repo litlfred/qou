@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-seifert-van-kampen",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:seifert-van-kampen",
+  "kind": "proof",
+  "title": "Proof: The Seifert–van Kampen theorem for two open sets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-seifert-van-kampen"
+  ],
+  "text": "seifert-van-kampen-proof.md",
+  "provenance": "authored"
+}

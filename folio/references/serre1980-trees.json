@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "serre1980-trees",
+  "type": "book",
+  "title": "Trees",
+  "author": [
+    {
+      "family": "Serre",
+      "given": "Jean-Pierre"
+    }
+  ],
+  "translator": [
+    {
+      "family": "Stillwell",
+      "given": "John"
+    }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "note": "SL(2,Z) as the amalgamated product of cyclic groups of orders 4 and 6 over the group of order 2."
+}

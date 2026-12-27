@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-saito-pbw-crystal-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:saito-pbw-crystal-basis",
+  "kind": "proof",
+  "title": "Proof: Saito's theorem: PBW monomials give the crystal basis $B(\\infty)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-saito-pbw-crystal-basis"
+  ],
+  "text": "saito-pbw-crystal-basis-proof.md",
+  "provenance": "authored"
+}

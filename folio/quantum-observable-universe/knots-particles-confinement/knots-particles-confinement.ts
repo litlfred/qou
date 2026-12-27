@@ -348,6 +348,8 @@ export default chapter({
         "collision-gap-threshold-proof",
         "collision-no-metastability",
         "collision-no-metastability-proof",
+        "metastable-mean-exit-time",
+        "metastable-mean-exit-time-proof",
         "collision-lagrangian-height",
         "collision-augmented-dirichlet-separation",
         "collision-augmented-dirichlet-separation-proof",

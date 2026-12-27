@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-octonion-derivations-g2",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:octonion-derivations-g2",
+  "kind": "theorem",
+  "title": "The derivations of the octonions form $\\mathfrak{g}_2$, over a ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-octonion-derivations-g2"
+  ],
+  "cites": [
+    "references/baez2002"
+  ],
+  "tags": [
+    "octonion",
+    "G2",
+    "derivation",
+    "su3",
+    "lie-algebra"
+  ],
+  "leanRef": "qou:MathlibExt.ThreeSymmetric.G2.actHom_surjective",
+  "text": "octonion-derivations-g2.md",
+  "provenance": "authored"
+}

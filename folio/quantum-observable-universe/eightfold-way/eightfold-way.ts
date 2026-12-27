@@ -92,6 +92,8 @@ export default chapter({
       blocks: [
         "color-algebra-intro",
         "octonion-algebra",
+        "octonion-derivations-g2",
+        "octonion-derivations-g2-proof",
         "color-su3-from-g2",
         "color-su3-from-g2-proof",
         "complexified-octonion-ladder-operators",
@@ -129,6 +131,8 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
+        "golod-shafarevich-quadratic",
+        "golod-shafarevich-quadratic-proof",
         "sym2-gate-three-dim-object",
         "sym2-gate-three-dim-object-proof",
         "sym2-gate-self-dual-scope",

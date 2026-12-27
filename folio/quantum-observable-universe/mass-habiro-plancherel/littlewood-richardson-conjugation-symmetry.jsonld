@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-littlewood-richardson-conjugation-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:littlewood-richardson-conjugation-symmetry",
+  "kind": "proposition",
+  "title": "Conjugation symmetry of Littlewood–Richardson coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lr-coefficient-hecke"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-littlewood-richardson-conjugation-symmetry"
+  ],
+  "cites": [
+    "references/macdonald1995",
+    "references/stembridge2002",
+    "references/berele-regev1987"
+  ],
+  "tags": [
+    "littlewood-richardson",
+    "young-diagram",
+    "conjugate-partition",
+    "super-tableau",
+    "bijective-combinatorics"
+  ],
+  "leanRef": "qou:LittlewoodRichardson.lrCoeff_transpose",
+  "text": "littlewood-richardson-conjugation-symmetry.md",
+  "provenance": "authored"
+}

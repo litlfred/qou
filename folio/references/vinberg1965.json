@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vinberg1965",
+  "type": "article-journal",
+  "title": "On the theorem concerning the infinite-dimensionality of an associative algebra",
+  "author": [
+    {
+      "family": "Vinberg",
+      "given": "Ernest B."
+    }
+  ],
+  "container-title": "Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya",
+  "volume": "29",
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  }
+}

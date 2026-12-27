@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "papi1994",
+  "type": "article-journal",
+  "title": "A characterization of a special ordering in a root system",
+  "author": [
+    {
+      "family": "Papi",
+      "given": "Paolo"
+    }
+  ],
+  "container-title": "Proceedings of the American Mathematical Society",
+  "volume": "120",
+  "page": "661-665",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  }
+}
