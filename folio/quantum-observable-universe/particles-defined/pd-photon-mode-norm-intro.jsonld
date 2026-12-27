@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-photon-mode-norm-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-photon-mode-norm-intro",
+  "kind": "prose",
+  "title": "Why a mode norm",
+  "text": "pd-photon-mode-norm-intro.md",
+  "provenance": "authored"
+}

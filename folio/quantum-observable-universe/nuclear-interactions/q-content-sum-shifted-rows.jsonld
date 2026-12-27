@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-content-sum-shifted-rows",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-content-sum-shifted-rows",
+  "kind": "proposition",
+  "title": "The sum of the $q$-contents of a shape is, up to a factor and a constant, a symmetric function of its shifted rows",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-content-sum-shifted-rows"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "content-sum",
+    "casimir",
+    "q-integer"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QContentPowerSum.jmContent_powerSum",
+  "text": "q-content-sum-shifted-rows.md",
+  "provenance": "authored"
+}

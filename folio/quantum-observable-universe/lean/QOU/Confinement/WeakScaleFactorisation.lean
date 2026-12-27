@@ -29,6 +29,32 @@ No physical value of `g`, `m_W` or `G_F` is derived here.
 
 namespace QOU.QuarkState.WeakScaleFactorisation
 
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `volumeMass`: `mₑ V ρ (ℏ²)⁻¹` with `Ring.inverse`. -/
+noncomputable def volumeMassR (me V ρ ħ : R) : R := me * V * ρ * Ring.inverse (ħ ^ 2)
+
+/-- The volume channel vanishes on a `Vol = 0` carrier, over any commutative ring. -/
+theorem volumeMassR_zero (me ρ ħ : R) : volumeMassR me 0 ρ ħ = 0 := by
+  unfold volumeMassR; ring
+
+/-- `(q² − 1)² = q² h²`, `h = q − q⁻¹`, over a commutative ring with `q` a unit. -/
+theorem normSq_eqR (q : R) (hq : IsUnit q) :
+    (q ^ 2 - 1) ^ 2 = q ^ 2 * (q - Ring.inverse q) ^ 2 := by
+  linear_combination (2*q^2 - q*Ring.inverse q - 1) * Ring.mul_inverse_cancel q hq
+
+/-- Ring form of `volume_channel_gives_no_fermi_scale`. -/
+theorem volume_channel_gives_no_fermi_scaleR (me ρ ħ s g : R) (hsg : s * g ^ 2 ≠ 0) :
+    ¬ ∃ G : R, G * (8 * volumeMassR me 0 ρ ħ ^ 2) = s * g ^ 2 := by
+  rintro ⟨G, hG⟩
+  apply hsg
+  rw [← hG, volumeMassR_zero]
+  ring
+
+end RingForms
+
 variable {K : Type*} [Field K]
 
 theorem n32_ne (h2 : (2 : K) ≠ 0) : (32 : K) ≠ 0 := by
@@ -101,6 +127,13 @@ theorem normSq_eq (q : K) (hq : q ≠ 0) : (q ^ 2 - 1) ^ 2 = q ^ 2 * (q - q⁻¹
 
 /-- The canonical volume channel `m = mₑ V ρ / ℏ²`. -/
 def volumeMass (me V ρ ħ : K) : K := me * V * ρ / ħ ^ 2
+
+theorem volumeMass_eq_R (me V ρ ħ : K) : volumeMass me V ρ ħ = volumeMassR me V ρ ħ := by
+  rw [volumeMass, volumeMassR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Field form of `volumeMassR_zero`. -/
+theorem volumeMass_zero (me ρ ħ : K) : volumeMass me 0 ρ ħ = 0 := by
+  rw [volumeMass_eq_R, volumeMassR_zero]
 
 /-- **No W scale from the volume channel on a `Vol = 0` carrier.** At `V = 0` the
 channel returns `0`, and then no Fermi constant `G` solves `G · 8 m² = s g²`

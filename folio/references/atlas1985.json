@@ -1,0 +1,17 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "atlas1985",
+  "type": "book",
+  "title": "ATLAS of Finite Groups: Maximal Subgroups and Ordinary Characters for Simple Groups",
+  "author": [
+    { "family": "Conway", "given": "John H." },
+    { "family": "Curtis", "given": "Robert T." },
+    { "family": "Norton", "given": "Simon P." },
+    { "family": "Parker", "given": "Richard A." },
+    { "family": "Wilson", "given": "Robert A." }
+  ],
+  "publisher": "Oxford University Press",
+  "issued": { "date-parts": [[1985]] },
+  "ISBN": "978-0-19-853199-9",
+  "note": "Character tables of the small simple groups and their covers, including A_5 = L_2(4) = L_2(5) and 2.A_5. Metadata verified 2026-12-26 against the Wikipedia article on the book (authors, publisher, 1985, ISBN) and the Proceedings of the Edinburgh Mathematical Society review record on cambridge.org (full title)."
+}

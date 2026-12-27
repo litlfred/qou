@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.BraidsAndKnots.InterNucleonChannelColorTube — the D6-upstream color-tube channel class
@@ -204,12 +205,7 @@ theorem reebCosT1Alg_poly_rel {K : Type*} [Field K] [CharZero K] {φ : K}
     (hφ : φ ^ 2 = φ + 1) :
     9 * (reebCosT1Alg φ) ^ 2 - 3 * reebCosT1Alg φ - 1 = 0 := by
   unfold reebCosT1Alg
-  have h3 : (3 : K) ≠ 0 := by norm_num
-  field_simp
-  calc φ * (9 * φ - 3 ^ 2) - 3 ^ 2
-      = 9 * φ ^ 2 - 9 * φ - 9 := by ring
-    _ = 9 * (φ + 1) - 9 * φ - 9 := by rw [hφ]
-    _ = 3 ^ 2 * 0 := by ring
+  linear_combination hφ
 
 /-! ## Proton–neutron contact split and linear contraction (`qou-dx1t`) -/
 

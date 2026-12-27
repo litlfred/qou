@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/complexified-octonion-ladder-operators",
+    "path": "folio/quantum-observable-universe/eightfold-way/complexified-octonion-ladder-operators"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1de2aeacc6c6",
+          "ts": "aba579425a6c",
+          "lean": "17b952c621b9",
+          "lean_statement": "c2efc77cd0ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Item 1 = gaussOctonion_witt_clifford_car; items 2-3 = gaussOctonion_vacuum_projectors_and_fock_ladder; items 4-5 = gaussOctonion_su3_singlets_and_gparity_flavour_obstruction; products recomputed by an independent review agent, fixes applied."
+      }
+    ]
+  }
+}

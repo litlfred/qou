@@ -1,0 +1,1 @@
+The two functions are linear in $t$, and $a^2(t) = d^2(t)$ means $(r + 4\nu)\,t = d_0^2 - a_0^2$, so they meet at $t_*$. Since $d_0^2 > a_0^2$ and $r + 4\nu > 0$, $t_* > 0$. Next, $r\,(d_0^2 - a_0^2) \le r\,d_0^2 < (r + 4\nu)\,d_0^2$, so $t_* < d_0^2/r$, and therefore $d^2(t_*) > 0$. $\square$

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/cartier-divided-power-bialgebra",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/cartier-divided-power-bialgebra"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e4a3b64e619b",
+          "ts": "d4f05ae0b360"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:23:12.326486Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. lean/QOU/LiftingDescent/Cartier.lean cartier :471: U a Bialgebra R U with basis b : Basis (ι→₀ℕ) R U, hΔ (Δ b_J = Σ_{A+B=J} b_A⊗b_B), hb0 (b 0 = 1), ι Finite, R any CommRing = the statement; conclusion ∃ G : FormalGroupLaw with G.F = cartierF b (= Σ c(A,B,e_j) X^A Y^B via cartierP :373), b.repr multiplicative into conv G, b.repr 1 = one. Proof md follows the Lean: separation (FormalGroupLaw.ofConv :249), transport P_{M+N}=P_M P_N (cartierP_add), P_0=1 from the counit (cartierP_zero), repr_basis_mul/repr_mul. Compiled lean-direct (FormalGroupLaw, Distributions rebuilt from current source); #print axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

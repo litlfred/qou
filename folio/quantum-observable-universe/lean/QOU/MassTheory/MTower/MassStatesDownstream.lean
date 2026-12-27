@@ -7,6 +7,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases
+import QOU.Core.RingInverse
 
 /-!
 # Mass states, downstream: each scored observable as a state applied to an object (`[CommRing R]`)
@@ -155,11 +156,6 @@ section Units
 
 variable {K : Type*} [CommRing K]
 
-private theorem inverse_eq_of_mul_eq_one' {x y : K} (h : x * y = 1) : Ring.inverse x = y := by
-  have hx : IsUnit x := isUnit_of_mul_eq_one x y h
-  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
-    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
-
 /-- **Colour weight = Markov state of `P_k`.** `w_k = [k+1]/[2]^k = qdim V_k / qdim(V₁)^k`
 (`q` a unit, `q − q⁻¹` a unit; inverses as `Ring.inverse`). -/
 theorem colour_weight_is_qdim_ratio (q : Kˣ) (hd : IsUnit ((q : K) - ↑q⁻¹)) (k : ℕ) :
@@ -232,7 +228,7 @@ theorem colour_weight_partial_sum_homog (A B : K) (hA : IsUnit A) (hB : IsUnit B
     intro k hk
     rw [Finset.mem_range] at hk
     have hinv : Ring.inverse ((A * Ring.inverse B) ^ k) = Ring.inverse A ^ k * B ^ k := by
-      apply inverse_eq_of_mul_eq_one'
+      apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
       rw [← mul_pow, ← mul_pow]
       rw [show A * Ring.inverse B * (Ring.inverse A * B) = (A * Ring.inverse A) * (B * Ring.inverse B)
         by ring, eA, eB, one_mul, one_pow]
@@ -256,7 +252,7 @@ theorem bor_factor_poincare (q : Kˣ) :
       1 + 2 * (↑q⁻¹ : K) ^ 2 + 2 * ((↑q⁻¹ : K) ^ 2) ^ 2 + ((↑q⁻¹ : K) ^ 2) ^ 3 := by
   have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   have hi : Ring.inverse ((q : K) ^ 3) = (↑q⁻¹ : K) ^ 3 := by
-    apply inverse_eq_of_mul_eq_one'; rw [← mul_pow, e, one_pow]
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one; rw [← mul_pow, e, one_pow]
   obtain ⟨-, h1, h2, h3, -⟩ := qi_vals ((q : K) + ↑q⁻¹)
   rw [h1, h2, h3, hi]
   generalize (↑q⁻¹ : K) = t at *

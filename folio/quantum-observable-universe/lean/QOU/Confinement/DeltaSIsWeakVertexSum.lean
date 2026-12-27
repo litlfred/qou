@@ -62,8 +62,8 @@ theorem deltaS_eq_grading_sum (h2 : (2 : K) ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (s�
   unfold deltaS
   generalize q - q⁻¹ = t
   match_scalars
-  all_goals field_simp
-  all_goals ring
+  all_goals simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  all_goals first | ring1 | linear_combination (-(2)⁻¹*t^2) * mul_inv_cancel₀ h2
 
 /-- **`Δ_S` is the weak vertex summed over the two crossings** (both `s_i` letters). -/
 theorem deltaS_eq_weakVertex_sum (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)

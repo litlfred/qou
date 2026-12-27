@@ -1,0 +1,205 @@
+{
+  "engine": "python+flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:20:45.693616+00:00",
+  "commitSha": "9798d20453b79452a5333b9a48d982d837f74d03",
+  "assertions": [
+    {
+      "name": "sympy_exact_symbolic_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    },
+    {
+      "name": "dual_engine_flint_4th_order_vs_sympy_mpmath_below_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    },
+    {
+      "name": "sign_locks_kappa_alpha_neg_kappa_mu_neg_kappa_Xq_pos",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    },
+    {
+      "name": "coupled_ratio_sign_locks_R_mu_pos_R_Xq_neg",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    },
+    {
+      "name": "three_qcd_scale_definitions_tightly_bracket_R_Xq_within_2p5pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    },
+    {
+      "name": "constructive_th229_enhancement_for_opposite_sign_Kalpha_KXq",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Observations.SubstrateParameterLocality 229Th coupled-drift internal check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 324,
+  "computation": "th229-optical-clock-coupled-drift",
+  "scriptFile": "th229_optical_clock_coupled_drift_probe.py",
+  "scriptHash": "268be4e39563",
+  "scriptCommitSha": "9798d20453b79452a5333b9a48d982d837f74d03",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/th229_optical_clock_coupled_drift_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/th229_optical_clock_coupled_drift_probe.py"
+  },
+  "description": "Zero-fit 120/115/85-dps proton-pinned SymPy + FLINT + mpmath certification of exact coupled fundamental-constant drift ratios R_{mu/alpha} = +3.05992, R_{Xq/alpha}^TypeB = -3.02930, R_{(m_mu/m_e)/alpha} = +2.65018, and R_{(m_K/m_pi)/alpha} for the 229Th 148.38 nm optical nuclear clock and atomic clock networks under single-parameter local substrate variation q(x) (fitted_parameters = 0, selected = 'none'; backs Volume III Predictions & Falsifiers chapter and QOU.Observations.SubstrateParameterLocality).",
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 120,
+    "output_dps": 85,
+    "duration_ms": 27601,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0 + sympy 1.14.0",
+    "lean_module": "QOU.Observations.SubstrateParameterLocality"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0_anchor": "proton"
+    },
+    "canonical_values_at_q0_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_em_inv_full": "137.0359350939756046587956899942268495803868671511042750130021420940360540674660811734",
+      "mu_mp_over_me": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_K_over_m_pi": "3.537118621021420922375303421643700188236667541433119785969375288784042788294824960954",
+      "max_cross_engine_resid": "1.104e-91",
+      "sympy_total_defect": 0
+    },
+    "logarithmic_sensitivities_dlnO_dlnq_85dps": {
+      "kappa_alpha_full": "-6.861933022781511065371888643224525932147238647718808213465250276063579718417305140117",
+      "kappa_alpha_bare": "-6.844046446703979097701540051921022399557243098741691244364414983415256901946327080887",
+      "kappa_alpha_q3_proxy": "-0.2762413130560947926717642539500306833896764449134279386751956250508962919146280982593",
+      "kappa_mu_full": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_muon_leading": "-18.18535891230049078220794071131476512743029273733580452959981060169871453394972527510",
+      "kappa_Lambda3_over_mp_TypeB": "0.2099136973623265415693527055828637635011009397373046636231183298043549036715847568801",
+      "kappa_Xq_TypeB": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "kappa_Xq_proton_denom": "20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_Xq_bare_cell": "21.27322671695500442725565888469627908994288387893471820306412630013916425872833844794",
+      "kappa_mK_over_mpi": "0.3951050835807472747992381506543895831970134517175599456227126563046905836827152360548"
+    },
+    "coupled_drift_ratios_over_dalpha_85dps": {
+      "R_mu_over_alpha": "3.059922813905242763288088096131585571867468487966368010052591366137294358471315727128",
+      "R_muon_over_alpha": "2.650180182745209203262209534688733112860343631688465077167077498150702837678381387372",
+      "R_Xq_TypeB_over_alpha": "-3.029331769564615082076094173277504329977174485923497956676679275724018598726026084274",
+      "R_Xq_proton_over_alpha": "-3.059922813905242763288088096131585571867468487966368010052591366137294358471315727128",
+      "R_Xq_bare_over_alpha": "-3.100179883179888540728931485939265980153491673701303571986979132325717090909994101615",
+      "R_mK_mpi_over_alpha": "-0.05757926844651565871437730956227695104298160134267742179387628185013715407306147103018",
+      "R_lead_proxy_mu_over_q3": "65.83142366039829357707557158279912025805383427631209894185128252937730740762179201719"
+    },
+    "th229_clock_sensitivity_brackets": {
+      "pure_coulomb_limit_KXq_0": {
+        "K_alpha_input": "5900.000000",
+        "K_Xq_input": "0",
+        "K_eff_QOU_over_dalpha": "5900.0000000000000000",
+        "S_q_Th229_over_dq": "-40485.404834410915286",
+        "implied_abs_qdot_over_q_at_1e_19_yr_inv": "2.47002593673e-24",
+        "implied_abs_qdot_over_q_at_1e_21_yr_inv": "2.47002593673e-26"
+      },
+      "balanced_strong_cancellation_KXq_neg5900": {
+        "K_alpha_input": "5900.000000",
+        "K_Xq_input": "-5900.000000",
+        "K_eff_QOU_over_dalpha": "23773.057440431228984",
+        "S_q_Th229_over_dq": "-163129.12790297675553",
+        "implied_abs_qdot_over_q_at_1e_19_yr_inv": "6.13011307579e-25",
+        "implied_abs_qdot_over_q_at_1e_21_yr_inv": "6.13011307579e-27"
+      },
+      "strong_dominated_cancellation_KXq_neg10000": {
+        "K_alpha_input": "5900.000000",
+        "K_Xq_input": "-10000.00000",
+        "K_eff_QOU_over_dalpha": "36193.317695646150821",
+        "S_q_Th229_over_dq": "-248356.12189977674622",
+        "implied_abs_qdot_over_q_at_1e_19_yr_inv": "4.02647614382e-25",
+        "implied_abs_qdot_over_q_at_1e_21_yr_inv": "4.02647614382e-27"
+      },
+      "flambaum_2006_benchmark_1e4_neg1e4": {
+        "K_alpha_input": "10000.00000",
+        "K_Xq_input": "-10000.00000",
+        "K_eff_QOU_over_dalpha": "40293.317695646150821",
+        "S_q_Th229_over_dq": "-276490.04729318094158",
+        "implied_abs_qdot_over_q_at_1e_19_yr_inv": "3.61676671472e-25",
+        "implied_abs_qdot_over_q_at_1e_21_yr_inv": "3.61676671472e-27"
+      },
+      "positive_strong_branch_KXq_pos5900": {
+        "K_alpha_input": "5900.000000",
+        "K_Xq_input": "5900.000000",
+        "K_eff_QOU_over_dalpha": "-11973.057440431228984",
+        "S_q_Th229_over_dq": "82158.318234154924963",
+        "implied_abs_qdot_over_q_at_1e_19_yr_inv": "1.21716220767e-24",
+        "implied_abs_qdot_over_q_at_1e_21_yr_inv": "1.21716220767e-26"
+      }
+    },
+    "verification_checks": {
+      "sympy_exact_symbolic_identities_zero_defect": true,
+      "dual_engine_flint_4th_order_vs_sympy_mpmath_below_1e80": true,
+      "sign_locks_kappa_alpha_neg_kappa_mu_neg_kappa_Xq_pos": true,
+      "coupled_ratio_sign_locks_R_mu_pos_R_Xq_neg": true,
+      "three_qcd_scale_definitions_tightly_bracket_R_Xq_within_2p5pct": true,
+      "constructive_th229_enhancement_for_opposite_sign_Kalpha_KXq": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published 229Th nuclear-isomer spectroscopy, nuclear-structure sensitivity factors (K_alpha, K_Xq), and optical atomic-clock drift bounds isolated for experimental comparison and reach projection only (Owner Ruling #23; zero fitted parameters and zero measurement-based pass/fail gates).",
+      "authoritative_datasets": [
+        "Zhang et al., Nature 633, 63-70 (2024): frequency ratio of 229Th nuclear transition in CaF2 to 87Sr optical lattice clock (2,020,407,384,335(2) kHz, 148.3821828827 nm, 8.355733554021(8) eV)",
+        "Tiedau et al., Phys. Rev. Lett. 132, 182501 (2024): laser excitation of the 229Th nuclear isomer in CaF2",
+        "Flambaum, Phys. Rev. Lett. 97, 092502 (2006): enhanced effect of temporal variation of the fine-structure constant and strong interaction in 229Th",
+        "Fadeev, Berengut & Flambaum, Phys. Rev. A 102, 052833 (2020): sensitivity of 229Th nuclear clock transition to variation of alpha (K_alpha = 5900 +- 2300)",
+        "Beeks et al., Nature Communications / Phys. Rev. A (2024): updated 229Th quadrupole-deformation sensitivity analysis",
+        "Filzinger et al., Phys. Rev. Lett. 130, 253001 (2023): improved limits on temporal variation of alpha and mu from Yb+ optical clock comparisons"
+      ],
+      "th229_isomer_transition": {
+        "frequency_kHz": "2020407384335",
+        "uncertainty_kHz": "2",
+        "wavelength_nm": "148.3821828827",
+        "energy_eV": "8.355733554021",
+        "citation": "Zhang et al., Nature 633, 63 (2024)"
+      },
+      "nuclear_structure_K_alpha_reference": {
+        "value": "5900",
+        "uncertainty": "2300",
+        "citation": "Fadeev, Berengut & Flambaum, Phys. Rev. A 102, 052833 (2020)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

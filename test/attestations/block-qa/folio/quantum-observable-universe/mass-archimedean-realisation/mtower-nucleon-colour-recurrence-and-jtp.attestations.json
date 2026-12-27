@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-11T16:30:15.217Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Items 1-2 (md:3-15) vs nucleon_colour_recurrence_items (sibling .lean:27): cleared three-term identity, companion step, unknot (q-q^-1)U_k and three-term, Hopf closed form q-q^-(2k^2+4k+1) and order-2 annihilator, Hahn-Exton contiguity + non-vacuity witness; item 2 spans/second differences 22, 26, outer slopes 8,14,12, framing invariance, exclusion of every curvature <=6, with the degree laws as defs (stated as hypothesis in md). Former item 2 polynomials and NTT paragraph moved to rem:mtower-nucleon-colour-symbolic-data (diff checked). Compiled, standard axioms. Note: comparator curvatures in md:15 (trefoil 6, Hahn-Exton <=2) are not derived here; the claim proved is 'unequal to every integer <=6'."
+      },
+      {
+        "field_hash": {
+          "md": "41e281f1d4e7",
+          "ts": "ed04023773aa",
+          "lean": "322690667767",
+          "lean_statement": "6bc07c016670"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
+        "evidence": "nucleon_colour_tower_statement (sibling .lean end; compiled, std axioms) = nucleon_colour_recurrence_items (items 1–2) ∧ nucleon_colour_one_from_ocneanu_trace at qi=q⁻¹ (item 3); type_of% expands in the stored type. Item 3: closureWordA..F match the five words (exponent sums 5,3,3,1,−1), cleared powers q^{15−2e} = 5,9,9,13,17 match J_1(w)=q^{−3−2e}tr_2(w) with 4q^18 J_1 = Σ; both displayed sums are Lean conjuncts; loop-normalised clause = (q^2+1)^3·normalized = rank trace. Trace values come from ocneanuRankTrace theorems (Markov/tower/cyclicity), not hypotheses. Item 2: degree laws pMaxDeg/nMaxDeg/pnMinDeg enter only as the stated laws ('Under the extreme q-degree laws'), and the closing paragraph and proof say they are assumed, not proved — hypotheses stated. Colour k>=2 stays open (bean qou-faxu)."
       }
     ]
   }

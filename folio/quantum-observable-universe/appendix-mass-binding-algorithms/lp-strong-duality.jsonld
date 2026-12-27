@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lp-strong-duality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lp-strong-duality",
+  "kind": "proposition",
+  "title": "Strong duality for a standard-form real linear program",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lp-weak-duality-ordered-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lp-strong-duality"
+  ],
+  "cites": [
+    "references/rivin2003",
+    "references/schrijver1986theory"
+  ],
+  "tags": [
+    "linear-programming",
+    "strong-duality",
+    "farkas-lemma",
+    "lp-dual"
+  ],
+  "leanRef": "qou:QOU.Optimization.lp_strong_duality_uncond",
+  "text": "lp-strong-duality.md",
+  "provenance": "authored"
+}

@@ -24,7 +24,7 @@ $n = 4$ the bookkeeping closes exactly: $24 - 14 = 10 = 3^{2} + 1^{2}$, the disc
 $(2,1,1)$ and $(1^{4})$ blocks, so the quotient is the direct sum of the three
 surviving matrix algebras and not a proper quotient of it.
 
-**Why the quotient is not an amputation**
+**The quotient is not an amputation**
 
 The metric obstruction below asks for a quotient by the radical, and taken on its own
 that reads as an ad hoc repair. It is not. The radical is the Temperley--Lieb ideal,
@@ -55,7 +55,7 @@ quantum dimension, whereas here $q > 1$ is real and $U_q(\mathfrak{sl}_2)$ is
 semisimple, with the radical generated at every real $q$ by Michio Jimbo's two-row
 $\mathrm{SU}_q(2)$ Schur--Weyl rank cap \cite{jimbo1986}.
 
-**What is measured and what is proved**
+**Measured and proved parts**
 
 The dimension count above **was** a measurement rather than a theorem of this
 paper; it is now a theorem, at every $n$ (below). The
@@ -77,7 +77,7 @@ finite-precision evaluation can establish. The Specht dimensions are cross-check
 by two independent routes (ballot and hook-length), and the table above is
 reproduced rather than cited.
 
-**What is now proved, at general $n$.** Four statements,
+**Proved statements at general $n$.** Four statements,
 none of which is the isomorphism:
 
 - $\sum_\lambda \dim_\lambda\, y_\lambda = 1$ --- the normalisation

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-m004-angle-structure-symmetric-optimum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:m004-angle-structure-symmetric-optimum",
+  "kind": "proposition",
+  "title": "The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-m004-angle-structure-symmetric-optimum"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/rivin1994",
+    "references/futer-gueritaud-angled",
+    "references/garoufalidis2012"
+  ],
+  "tags": [
+    "angle-structures",
+    "casson-rivin",
+    "figure-eight",
+    "ideal-tetrahedron",
+    "symmetry",
+    "linear-programming"
+  ],
+  "leanRef": "qou:QOU.Knot.M004AngleStructure.fixed_iff_line",
+  "text": "m004-angle-structure-symmetric-optimum.md",
+  "provenance": "authored"
+}

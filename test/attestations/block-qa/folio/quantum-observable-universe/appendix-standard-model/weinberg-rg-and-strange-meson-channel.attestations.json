@@ -137,6 +137,21 @@
         "reviewed_at": "2026-12-22T20:13:30.552Z",
         "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
         "notes": "Term only: x+y-xy is the multiplicative formal group; the Lean glide definition is unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      },
+      {
+        "field_hash": {
+          "md": "7d24ec8083b5",
+          "ts": "577193151c84",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s1-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
+        "evidence": "Independent review 2026-12-25. Only change is the units sentence y_f = 6Y_f (Q = T3 + Y). Checked against the cited Lean: Charges are 6-cleared (yL=-3yQ, ye=6yQ, yu=-4yQ, yd=2yQ; yH=3yQ), so yQ=1 <-> Y_Q=1/6 and yH=3 <-> Y_H=1/2; y_H^2=9y_Q^2=9 holds; sum of squares 120 matches. Beta coefficients are convention-free (30b1=123, 6b2=-19). Statement, proof and Lean agree. Non-blocking: the Lean docstring of genClearedY2Sum says 'Y_f = 6 y_f', the reverse letter roles of the new prose."
       }
     ]
   }

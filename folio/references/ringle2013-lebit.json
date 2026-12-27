@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ringle2013-lebit",
+  "type": "article-journal",
+  "title": "Penning trap mass spectrometry at NSCL and FRIB",
+  "author": [
+    {
+      "family": "Ringle",
+      "given": "Ryan"
+    },
+    {
+      "family": "Bollen",
+      "given": "Georg"
+    },
+    {
+      "family": "Schwarz",
+      "given": "Stefan"
+    }
+  ],
+  "container-title": "International Journal of Mass Spectrometry",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "349-350",
+  "page": "87-93",
+  "DOI": "10.1016/j.ijms.2013.04.001",
+  "URL": "https://doi.org/10.1016/j.ijms.2013.04.001"
+}

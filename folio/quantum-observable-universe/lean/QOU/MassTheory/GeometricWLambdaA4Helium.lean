@@ -44,11 +44,10 @@ intermediate weight lying between production and geometric that is not fixed by 
 canonical form — i.e. a **tuned weight = FIT**, declined.  So the s5-so3 interface
 operator does **not** supply the A=4 magnitude as-is: **WALL(scope-(a))**, mirroring the
 now-completely-bracketed A=3 magnitude.  `μ₄`/`B(⁴He)` are never inverted; nothing wired;
-`free_parameters = 0`.
+`free_parameters = 0`.  The table and the bracket are comparisons with data and stay in this
+header; no theorem below contains a number from it.
 
-Base ring (§7c): `ℝ` for the numeric bracket facts (archimedean ordering / `abs`).  The
-abstract bound lemma is stated over `ℝ` as well since it is an `abs`/`≤` statement; it
-uses no field-specific structure beyond an ordered field with `abs`.
+Base ring (§7c): `ℝ`, since the bound is an `abs`/`≤` statement.
 
 -- Ref: [leitner2026] computations/deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json
    (forward 0-fit; B(⁴He)_AME & |μ₄| targets only, never inverted).
@@ -94,89 +93,11 @@ theorem bound_nonneg {ι : Type*} (x : ι → ℝ) (B : ℝ) (i₀ : ι)
     (hbound : ∀ i, |x i| ≤ B) : 0 ≤ B :=
   le_trans (abs_nonneg (x i₀)) (hbound i₀)
 
-/-! ### The A=4 forward-measured endpoints (ℝ, 0-fit; targets only, never inverted) -/
-
-/-- Production reweighting `E₀·Σ_λ y_λ|χ_λ(⁴He)|` at the canonical `H₁₂` table — the
-UNDERSHOOT endpoint (`≈ 0.24275 MeV`). -/
-noncomputable def prodMagnitude : ℝ := 0.24275
-
-/-- Genuine geometric reweighting `E₀·Σ_λ W_geom_λ|χ_λ(⁴He)|`, `W_geom = d_q²/D²`
-(Beasley–Witten, `Σ = 1`) — the OVERSHOOT endpoint (`≈ 60.32647 MeV`, forward 0-fit). -/
-noncomputable def geomMagnitude : ℝ := 60.32647
-
-/-- The normalized-measure bound `E₀·max_λ|χ_λ|` (`≈ 266.3285 MeV`): the largest value ANY
-normalized color-tube reweighting can produce (`normalized_reweight_abs_le_bound`). -/
-noncomputable def maxCharBound : ℝ := 266.3285
-
-/-- AME ⁴He total binding, `B(⁴He) ≈ 28.29566 MeV` — a TARGET, never inverted. -/
-noncomputable def B4He : ℝ := 28.29566
-
-/-- The derived A=4 4-body simplex residual magnitude `|μ₄| ≈ 4.591048 MeV`
-(`AdditiveResidualSimplex`, forward AME−model) — a TARGET, never inverted. -/
-noncomputable def absMu4 : ℝ := 4.591048
-
-/-! ### The bracket: both targets sit strictly between the two canonical 0-fit endpoints -/
-
-/-- **Both canonical 0-fit reweightings BRACKET the full ⁴He binding target.**  The
-production reweighting undershoots (`0.243 < 28.296`) and the geometric reweighting
-overshoots (`28.296 < 60.326`): `B(⁴He)` lies strictly between the two 0-fit endpoints. -/
-theorem bracket_B4He : prodMagnitude < B4He ∧ B4He < geomMagnitude := by
-  unfold prodMagnitude B4He geomMagnitude; constructor <;> norm_num
-
-/-- **Both canonical 0-fit reweightings BRACKET the 4-body residual target** too:
-`0.243 < 4.591 < 60.326`.  The same two endpoints straddle `|μ₄|`. -/
-theorem bracket_absMu4 : prodMagnitude < absMu4 ∧ absMu4 < geomMagnitude := by
-  unfold prodMagnitude absMu4 geomMagnitude; constructor <;> norm_num
-
-/-- **The geometric reweighting does NOT equal either target** (it overshoots both):
-`geomMagnitude ≠ B(⁴He)` and `geomMagnitude ≠ |μ₄|`. -/
-theorem geom_ne_targets : geomMagnitude ≠ B4He ∧ geomMagnitude ≠ absMu4 := by
-  unfold geomMagnitude B4He absMu4
-  constructor <;> norm_num
-
-/-- **The production reweighting does NOT equal either target** (it undershoots both). -/
-theorem prod_ne_targets : prodMagnitude ≠ B4He ∧ prodMagnitude ≠ absMu4 := by
-  unfold prodMagnitude B4He absMu4
-  constructor <;> norm_num
-
-/-! ### NOT a (b) exclusion: the normalized-measure bound is ABOVE both targets -/
-
-/-- **The normalized-measure bound does NOT exclude the targets.**  `E₀·max|χ| = 266 MeV`
-is strictly greater than both `B(⁴He) = 28.296` and `|μ₄| = 4.591`, so the weighted-average
-bound `normalized_reweight_abs_le_bound` does NOT forbid a normalized reweighting from
-reaching the target.  Therefore the A=4 magnitude gap is **NOT a scope-(b) structural
-exclusion** — the target is reachable in principle by SOME normalized `W`. -/
-theorem targets_within_bound : B4He < maxCharBound ∧ absMu4 < maxCharBound := by
-  unfold B4He absMu4 maxCharBound
-  constructor <;> norm_num
-
-/-! ### Capstone: WALL(scope-(a)) — bracketed but not closed, and not excluded -/
-
-/-- **(CAPSTONE) The s5-so3 interface reweighting BRACKETS but does not CLOSE the A=4
-magnitude, and does not EXCLUDE it — WALL(scope-(a)).**
-
-For each AME target `t ∈ {B(⁴He), |μ₄|}` the forward, 0-fit computation establishes,
-simultaneously:
-
-* **bracket** — `prodMagnitude < t < geomMagnitude`: the two canonical reweightings
-  (production `y_λ`, geometric `d_q²/D²`) straddle the target;
-* **no closure** — `geomMagnitude ≠ t`: the canonical geometric endpoint overshoots,
-  it does not land on the target;
-* **not excluded** — `t < maxCharBound`: the normalized-measure bound
-  (`normalized_reweight_abs_le_bound`) lies above the target, so no invariant forbids
-  reaching it.
-
-Hence the A=4 magnitude is **open at scope-(a)**: the s5-so3 interface operator does not
-supply it as-is (this construction alone), but the target is reachable in principle — an
-EXACT hit needs an intermediate, TUNED weight (a FIT), which the anti-fit discipline
-declines.  This mirrors the completely-bracketed A=3 magnitude.  No `μ₄`/`B(⁴He)`
-inversion; nothing wired. -/
-theorem a4_magnitude_bracketed_not_closed_not_excluded :
-    -- full ⁴He binding
-    (prodMagnitude < B4He ∧ B4He < geomMagnitude) ∧ geomMagnitude ≠ B4He ∧ B4He < maxCharBound ∧
-    -- 4-body residual
-    (prodMagnitude < absMu4 ∧ absMu4 < geomMagnitude) ∧ geomMagnitude ≠ absMu4 ∧ absMu4 < maxCharBound :=
-  ⟨bracket_B4He, geom_ne_targets.1, targets_within_bound.1,
-   bracket_absMu4, geom_ne_targets.2, targets_within_bound.2⟩
+/-- **The bound is attained by a point mass.** Concentrating the weight on one block `i₀` returns
+that block's value, so no normalized-measure argument excludes a target below the largest block.
+This is why the header reads the `A = 4` gap as open rather than structurally excluded. -/
+theorem point_mass_reweight {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ) (i₀ : ι) :
+    ∑ i, (if i = i₀ then (1 : ℝ) else 0) * x i = x i₀ := by
+  simp
 
 end QOU.MassTheory.GeometricWLambdaA4Helium

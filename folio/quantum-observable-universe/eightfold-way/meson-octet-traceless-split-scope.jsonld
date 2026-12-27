@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-octet-traceless-split-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-octet-traceless-split-scope",
+  "kind": "remark",
+  "title": "The octet–singlet split holds when $3$ is invertible",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonOctetTracelessSplit.scalar_coeff_unique",
+  "text": "meson-octet-traceless-split-scope.md",
+  "provenance": "authored"
+}

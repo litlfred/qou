@@ -59,9 +59,10 @@ depends on the crossed strand's weight (flavour) and on the chosen threading, no
 -- Ref: [turaev2010] Quantum Invariants of Knots and 3-Manifolds, de Gruyter, §I.2 (framed links)
 -/
 
+set_option linter.unusedSimpArgs false
+
 namespace QOU.QuarkState.YukawaTypeStrength
 
-open Matrix
 open QOU.QuarkState.YukawaStrandOrder
 
 variable {K : Type*} [CommRing K]
@@ -69,18 +70,18 @@ variable {K : Type*} [CommRing K]
 local notation "ri" => Ring.inverse
 
 /-- The inverse crossing `Ř⁻¹ = Ř − h·1`, `h = q − q⁻¹`. -/
-noncomputable def RcInv (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![ri q, 0, 0, 0; 0, -(q - ri q), 1, 0; 0, 1, 0, 0; 0, 0, 0, ri q]
+noncomputable def RcInv (q : K) : Module.End K (Fin 4 → K) :=
+  kop ![![ri q, 0, 0, 0], ![0, -(q - ri q), 1, 0], ![0, 1, 0, 0], ![0, 0, 0, ri q]]
 
 theorem RcInv_eq (q : K) :
-    RcInv q = Rc q - (q - ri q) • (1 : Matrix (Fin 4) (Fin 4) K) := by
-  simp only [RcInv, Rc]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+    RcInv q = Rc q - (q - ri q) • (1 : Module.End K (Fin 4 → K)) := by
+  simp only [RcInv, Rc]; refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [ent_kop, ent_sub, ent_smul, ent_one]
 
 theorem Rc_mul_RcInv (q : K) (hq : IsUnit q) : Rc q * RcInv q = 1 := by
   have e := Ring.mul_inverse_cancel q hq
   simp only [Rc, RcInv]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, ent_sub, ent_one, Fin.sum_univ_four]
   · linear_combination (1) * e
   · linear_combination (1) * e
 
@@ -88,35 +89,35 @@ theorem Rc_mul_RcInv (q : K) (hq : IsUnit q) : Rc q * RcInv q = 1 := by
 
 /-- **The twist.** Right pivotal partial trace (`K = diag(q, q⁻¹)`) of one crossing: `q²·1`. -/
 theorem ptrR_Rc_K (q : K) (hq : IsUnit q) :
-    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Module.End K (Fin 2 → K)) := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, Rc, Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [ptrR, Rc, ent_kop, ent_smul, ent_one]
   · ring
   · ring
 
 /-- The inverse twist `q⁻²·1`. -/
 theorem ptrR_RcInv_K (q : K) (hq : IsUnit q) :
-    ptrR (RcInv q) q (ri q) = (ri q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrR (RcInv q) q (ri q) = (ri q ^ 2) • (1 : Module.End K (Fin 2 → K)) := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;> simp [ptrR, RcInv, Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [ptrR, RcInv, ent_kop, ent_smul, ent_one]
   · ring
   · ring
 
 /-- **Framing dependence.** The unknot is the closure of the empty one-strand word (cut-open
 amplitude `1`) and of `σ₀` on two strands (amplitude `q²`). The two agree only if `q² = 1`. -/
 theorem cutOpen_unknot_framing (q : K) (hq : IsUnit q) (hq1 : q ^ 2 ≠ 1) :
-    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) ∧
-      (q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) K) ≠ (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrR (Rc q) q (ri q) = (q ^ 2) • (1 : Module.End K (Fin 2 → K)) ∧
+      (q ^ 2) • (1 : Module.End K (Fin 2 → K)) ≠ (1 : Module.End K (Fin 2 → K)) := by
   refine ⟨ptrR_Rc_K q hq, fun h => hq1 ?_⟩
-  have := congrFun (congrFun h 0) 0
-  simpa using this
+  have := congrArg (fun T => ent T 0 0) h
+  simpa [ent_smul, ent_one] using this
 
 /-- **The Hopf link `σ₀²`:** cut-open amplitude `(q⁴ + 1)/q`, a scalar. -/
 theorem cutOpen_hopf (q : K) (hq : IsUnit q) :
-    ptrR (Rc q * Rc q) q (ri q) = ((q ^ 4 + 1) * ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ptrR (Rc q * Rc q) q (ri q) = ((q ^ 4 + 1) * ri q) • (1 : Module.End K (Fin 2 → K)) := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrR, Rc, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [ptrR, Rc, ent_mul, ent_kop, ent_smul, ent_sub, ent_one, Fin.sum_univ_four]
   · linear_combination (-q^3) * e
   · linear_combination ((ri q) - q^3 - q) * e
 
@@ -141,10 +142,10 @@ theorem volFormula_hopf_ne (me rho hbar : K) (hme : me ≠ 0) :
 /-- **Scale invariance.** The right-line projector of `c·Ř` (eigenvalues `c q`, `−c q⁻¹`) is the
 projector of `Ř`. -/
 theorem PR_scale_invariant (q c : K) (hq : IsUnit q) (hc : IsUnit c) (h2 : IsUnit (q ^ 2 + 1)) :
-    ri (c * q + c * ri q) • ((c * q) • (1 : Matrix (Fin 4) (Fin 4) K) - c • Rc q) = PR q := by
+    ri (c * q + c * ri q) • ((c * q) • (1 : Module.End K (Fin 4 → K)) - c • Rc q) = PR q := by
   have e1 : c * q + c * ri q = c * (q + ri q) := by ring
-  have e2 : (c * q) • (1 : Matrix (Fin 4) (Fin 4) K) - c • Rc q =
-      c • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q) := by
+  have e2 : (c * q) • (1 : Module.End K (Fin 4 → K)) - c • Rc q =
+      c • (q • (1 : Module.End K (Fin 4 → K)) - Rc q) := by
     rw [smul_sub, smul_smul]
   rw [e1, e2, smul_smul, Ring.mul_inverse_rev, mul_assoc, Ring.inverse_mul_cancel c hc, mul_one,
     PR]
@@ -162,15 +163,15 @@ theorem split_colourMultiplicity (q yq y N : K) (hN : yq ^ 2 = N * y ^ 2) :
 def e (i : Fin 4) : Fin 4 → K := Pi.single i 1
 
 /-- Past a `u` strand (`u ⊗ d ↦ d ⊗ u`): amplitude `1`. -/
-theorem vev_cross_u (q : K) : Rc q *ᵥ e 1 = e 2 := by
-  ext i; fin_cases i <;> simp [Rc, e, mulVec, dotProduct, Fin.sum_univ_four, Pi.single_apply]
+theorem vev_cross_u (q : K) : Rc q (e 1) = e 2 := by
+  ext i; fin_cases i <;> simp [Rc, e, kop_apply, Fin.sum_univ_four, Pi.single_apply]
 
 /-- Past a `d` strand, over: amplitude `q`. -/
-theorem vev_cross_d_over (q : K) : Rc q *ᵥ e 3 = q • e 3 := by
-  ext i; fin_cases i <;> simp [Rc, e, mulVec, dotProduct, Fin.sum_univ_four, Pi.single_apply]
+theorem vev_cross_d_over (q : K) : Rc q (e 3) = q • e 3 := by
+  ext i; fin_cases i <;> simp [Rc, e, kop_apply, Fin.sum_univ_four, Pi.single_apply]
 
 /-- Past a `d` strand, under: amplitude `q⁻¹`. -/
-theorem vev_cross_d_under (q : K) : RcInv q *ᵥ e 3 = ri q • e 3 := by
-  ext i; fin_cases i <;> simp [RcInv, e, mulVec, dotProduct, Fin.sum_univ_four, Pi.single_apply]
+theorem vev_cross_d_under (q : K) : RcInv q (e 3) = ri q • e 3 := by
+  ext i; fin_cases i <;> simp [RcInv, e, kop_apply, Fin.sum_univ_four, Pi.single_apply]
 
 end QOU.QuarkState.YukawaTypeStrength
