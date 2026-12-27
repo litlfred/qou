@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - filed-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-27T02:36:16Z
+updated_at: 2026-12-27T03:03:45Z
 ---
 
 The closing sentence of prop:integral-shuffle-character-trivial ("the exponential of a nonzero Lie series always has denominators") had no proof, Lean or citation (re-review 2026-12-26, owner standing rule 2026-12-11 case 3). Fix branch claude/fix22-f1-2026-12-26 moves it to rem:integral-shuffle-lie-denominators (lifting-and-descent). The remark derives it from part 3 of the proposition plus Ree's theorem (the coefficients of the exponential of a Lie series form a shuffle character): R. Ree, "Lie elements and an algebra associated with shuffles", Ann. of Math. 68 (1958). The fixer had no access to the paper or to Reutenauer, Free Lie Algebras (1993), so neither is in folio/references yet.
@@ -24,3 +24,8 @@ Citation half (1) done: folio/references/ree1958.json added (Rimhak Ree, "Lie El
 
 ## 2026-12-27 02:37Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations', for the Lean half.
+
+
+
+## 2026-12-27 03:04Z proved
+Ree's theorem holds over a commutative ring exactly when the ring has no additive torsion, so no Q-algebra hypothesis and no base-ring exception are needed. Also proved: the counterexample for every ring with torsion, and the remark's claim that the exponential of a nonzero Lie series has a non-integer coefficient. The PR waits on the owner's card in 'Prove so(N) and sp(N) braid relations'. Keep this bean open until it merges.

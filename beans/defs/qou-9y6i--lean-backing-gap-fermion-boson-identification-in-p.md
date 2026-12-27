@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-27T01:21:11Z
+updated_at: 2026-12-27T03:03:45Z
 parent: qou-j79y
 ---
 
@@ -36,3 +36,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations', which is attacking conj:ferm
 
 ## 2026-12-27 01:21Z result
 conj:fermion-boson-weight can't be proved as stated, because the paper doesn't say which form is attached to T(2,n). The Lean theorem closure_winding_weight (standard axioms only) proves what holds under each reading. If the weight is the winding of the strands, the rule holds, with antiparallel orientation as an explicit hypothesis. If the form is a trace of matrix coefficients under the adjoint action, the weight is 0 for every closed braid and the rule fails for odd n. Missing: a construction, from the axioms, of a form whose weight is the winding. This bean stays open. The PR waits on the owner's card.
+
+
+
+## 2026-12-27 03:04Z
+litlfred/qou#20338 (closure_winding_weight) is merged. This bean stays open for constructing the winding form.
