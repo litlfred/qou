@@ -243,6 +243,7 @@ export default chapter({
         "physics-sm-infrared-incompleteness-branch",
         "balanced-writhe-neutral-state-low-strands",
         "balanced-writhe-neutral-state-low-strands-proof",
+        "second-doublet-rung-not-fixed",
         "sm-operator-comparison-tables",
       ],
     }),
