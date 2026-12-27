@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geop",
+  "dcterms:title": "Bring and G₂: loose ends of the odd twist (7-manifold reading) and of the 2 and 2′ on the theta kernels",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-27T04:20:00Z",
+  "dcterms:modified": "2026-12-27T04:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geop--bring-and-g-loose-ends-of-the-odd-twist-7-manifold.md"
+  },
+  "dcterms:description": "Two audits stopped with a named open step:\n- `2026-12-04-bring-g2-odd-twist.md`, reading (M): a 7-manifold built from Bring with G₂ holonomy, not attempted.\n- `2026-12-05-bring-a5-kernel-action.md`: which theta kernel carries the representation 2 and which 2′ of 2I is not computed, and the 𝔽₃ classes are open.\nAlso `2026-12-05-generation-label-on-su2-bring-pair.md`.\nRelated: qou-mdod.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nEach step is done or recorded as dropped with the reason."
+}

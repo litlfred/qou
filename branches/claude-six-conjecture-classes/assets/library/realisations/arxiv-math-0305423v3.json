@@ -1,0 +1,91 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0305423v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0305423v3#theorem:1.2",
+   "kind": "theorem",
+   "number": "1.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.PlancherelContentMoments.fulman_theorem_1_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KerovCltRate.lean",
+      "line": 40
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.KerovCltRate",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.KerovCltRate/QOU.BraidKnot.PlancherelContentMoments.fulman_theorem_1_2",
+     "description": {
+      "layer": "L2",
+      "text": "**Fulman 2003, Theorem 1.2.** For `n ≥ 2` and every real `x₀`, with `λ ⊢ n` chosen from the\nPlancherel measure `d_λ²/n!`,\n`|P((n−1)/√2 · χ^λ(12)/dim λ ≤ x₀) − (2π)^{-1/2} ∫_{−∞}^{x₀} e^{−x²/2} dx| ≤ 40.1 n^{-1/4}`.\nThe dimension and the character are those of the Specht module over `ℂ`. The proof gives the better\nconstant `7` (`kerov_clt_rate`)."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Error bound in Kerov's central limit theorem",
+   "pages": "2",
+   "section": "Introduction",
+   "sectionFile": "sections/sec-000-1-introduction.md",
+   "excerpt": {
+    "text": "For n >= 2 and all real x_0, under the Plancherel measure on the partitions of n, the distribution function of (n-1)/sqrt(2) * chi^lambda(12)/dim(lambda) at x_0 differs from the standard normal one by at most 40.1 n^{-1/4}.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0305423v3/theorem-1-2.png",
+    "page": 3,
+    "width": 805,
+    "height": 358,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0305423v3#theorem:1.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.2",
+    "pages": "2",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.PlancherelContentMoments.fulman_theorem_1_2",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.KerovCltRate/QOU.BraidKnot.PlancherelContentMoments.fulman_theorem_1_2"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Stein's method and Plancherel measure of the symmetric group",
+  "reference": "fulman2003",
+  "authors": [
+   "Jason Fulman"
+  ],
+  "issued": "2003",
+  "url": "https://arxiv.org/abs/math/0305423"
+ }
+}
