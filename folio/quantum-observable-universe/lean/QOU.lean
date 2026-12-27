@@ -7652,6 +7652,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.Action
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.AngleFrames
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCover
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CoverOfConditions
@@ -7667,6 +7668,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometrySurjective
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.NoShrink
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.PlacedIsIdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.VolumeMaximum
 import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
