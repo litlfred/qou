@@ -47,7 +47,7 @@ theorem exists_lin_upper {M : SL2C} (hM : M 1 0 = 0) : ∃ u : Circle, ∀ p ∈
   have h00 : Z 0 0 = M 1 1 * (‖M 0 0‖ : ℂ) := by
     show ((M * lin p)⁻¹ * lin (M • p)) 0 0 = _
     rw [mul_entry, i0, i1, mul_entry, b0, b2, hM, a3, e]
-    push_cast; field_simp; ring
+    push_cast; linear_combination (M 1 1 * (‖M 0 0‖ : ℂ)) * one_div_mul_cancel hr0
   have hZ : Z = rotation ⟨M 1 1 * (‖M 0 0‖ : ℂ), mem_sphere_zero_iff_norm.2 hz⟩ := sl_ext fun i j => by
     obtain ⟨c0, c1, c2, c3⟩ := rotation_entries ⟨M 1 1 * (‖M 0 0‖ : ℂ), mem_sphere_zero_iff_norm.2 hz⟩
     fin_cases i <;> fin_cases j

@@ -8491,7 +8491,7 @@ import QOU.BraidsAndKnots.NeumannFrames.DivNegField
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleOfTurn.LogDerivMulLeft
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleStokes.ExistsGoodBall
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffHalfCircle
-import QOU.BraidsAndKnots.NeumannFrames.CuspData
+import QOU.Transcendental.HyperbolicVolume.Neumann.Existence.CuspData
 import QOU.BraidsAndKnots.NeumannFrames.CuspDataUnique
 import QOU.BraidsAndKnots.NeumannFrames.CuspFrame
 import QOU.BraidsAndKnots.NeumannFrames.CuspLink

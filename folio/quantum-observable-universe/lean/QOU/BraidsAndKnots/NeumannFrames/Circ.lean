@@ -29,7 +29,7 @@ theorem circ_sq {z w : ℂ} {r : ℝ} (h : z ≠ 0) (hr : 0 ≤ r) (e : r * z ^ 
   have h1 : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 h
   rw [coe_circ h, ← e, norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg hr]
   push_cast
-  field_simp
+  linear_combination (r : ℂ) * z ^ 2 * ((‖z‖ : ℂ)⁻¹ * ‖z‖ + 1) * inv_mul_cancel₀ h1
 
 /-- Two square roots of the same phase agree up to sign. -/
 theorem sameFrame_rotation {u v : Circle} {w : ℂ} (hw : w ≠ 0) (hu : (u : ℂ) ^ 2 * ‖w‖ = w) (hv : (v : ℂ) ^ 2 * ‖w‖ = w) :

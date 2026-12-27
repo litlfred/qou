@@ -1,4 +1,4 @@
-import QOU.BraidsAndKnots.NeumannFrames.CuspData
+import QOU.Transcendental.HyperbolicVolume.Neumann.Existence.CuspData
 import QOU.BraidsAndKnots.NeumannFrames.FrameFieldTranslate
 import QOU.BraidsAndKnots.NeumannFrames.UnitaryOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.Existence.ContDiffLin

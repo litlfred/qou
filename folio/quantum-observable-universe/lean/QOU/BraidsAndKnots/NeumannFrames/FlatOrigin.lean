@@ -28,7 +28,7 @@ theorem flat_mul_smul_origin₂ {g : SL2C} {c s : ℝ} (h : c ^ 2 - s ^ 2 = 1) (
   funext i
   fin_cases i <;> simp only [Pi.smul_apply, originNum, mul_entry, f0, f1, f2, f3, h0, h1, h2, h3, smul_eq_mul] <;> simp
   · right; ring
-  · field_simp; ring
+  · ring
 
 theorem flat_mul_smul_origin₃ {g : SL2C} {c s : ℝ} (h0 : g 0 0 = c) (h1 : g 0 1 = Complex.I * s)
     (h2 : g 1 0 = -(Complex.I * s)) (h3 : g 1 1 = c) : (flat * g) • origin = ![0, 0, 1 / (c - s) ^ 2] := by
