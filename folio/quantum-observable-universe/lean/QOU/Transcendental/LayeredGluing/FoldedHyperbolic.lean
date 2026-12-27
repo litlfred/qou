@@ -11,7 +11,7 @@ bottom and at the top. If the word contains both letters, then this space has a 
 tetrahedra are ideal tetrahedra with positive angles. The angles are the unique maximum of the volume among all angle structures.
 
 This is Futer's theorem on 2-bridge links. That this space is the complement of the 2-bridge link of the word is the construction of Sakuma and Weeks. It is
-not proved here.
+`folded_complement`.
 
 Archimedean step: T3 `folded_hyperbolic`
 
