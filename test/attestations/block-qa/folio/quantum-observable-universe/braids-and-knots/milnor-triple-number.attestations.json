@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "c4786360deaf0ae06d08b3c98c54deb9b094000c",
         "evidence": "Items 1-5 match milnor_triple_number conjunct by conjunct; independent reading of 2026-12-23 (issue 18332) plus its three clarifications."
+      },
+      {
+        "field_hash": {
+          "md": "8dd8b0846cd0",
+          "ts": "b1778195eaaa",
+          "lean": "beede4904ffc",
+          "lean_statement": "170722f96fe9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fea6053743dba8a0082519cabade0d73477409d4",
+        "evidence": "Page read against the Lean statement after the second reading on 2026-12-27; the proved claim is a bijection of components, value up to sign"
       }
     ]
   }
