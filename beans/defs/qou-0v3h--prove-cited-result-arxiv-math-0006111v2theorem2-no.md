@@ -2,7 +2,7 @@
 # qou-0v3h
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-0006111v2#theorem:2 (no reference key) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -44,3 +44,6 @@ Read against Biane, arXiv math/0006111v2, Definition 1.3 and pp. 2 to 4. **No fr
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 14:30Z completed
+`cited-result-audit.py` (folio-assistant-sci, run on main 801f7d798f) reports `arxiv-math-0006111v2#theorem:2` as **proved**. The Kerov-vs-(1.1) gap is closed on main by PR #18582 (`equation_iff_eq_transitionMeasure`, no sorry). Both Done-when items hold.

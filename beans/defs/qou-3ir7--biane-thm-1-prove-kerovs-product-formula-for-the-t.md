@@ -21,3 +21,6 @@ Duplicate work: "Work the backlog, lane 2 of 3 (evening)" had already proved at 
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 14:30Z
+Proof on main: `equation_iff_eq_transitionMeasure` (PR #18582, no sorry). PR https://github.com/litlfred/qou/pull/20783 adds the citation to `BianeTheorem1`'s docstring, the last Done-when item. Complete when it merges.
