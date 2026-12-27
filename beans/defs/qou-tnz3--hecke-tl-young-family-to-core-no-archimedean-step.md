@@ -1,6 +1,5 @@
 ---
 # qou-tnz3
-$schema: bean/1.0.0
 title: Hecke / TL / Young family to Core (no archimedean step)
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-26T16:33:21Z
+updated_at: 2026-12-27T01:25:02Z
 parent: qou-tnz0
 ---
 
@@ -51,3 +50,8 @@ Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).
 ## 2026-12-26, backlog lane 2 (evening)
 
 2026-12-26: step 1 of the matrix moves = PR #20055 (issue #20043), QOU/Core/SpinChainSymmetric (admitted T3). JonesSymmetric debt 12->6, Matrix 13->8. Step 2 (call sites -> Core, drop the 6 real wrappers) waits for its merge.
+
+
+## 2026-12-27, backlog lane 2 (evening)
+
+2026-12-27 01:24Z: matrix steps 1 and 2 merged (PRs #20055, #20212). JonesSymmetric debt 12 -> 3 (exists_nodal_eq_zero, exists_ann, specWeight_nonneg remain). Step 3 (QCltMarkovJonesRoot, 12 rows) next.
