@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-transient-trace-dilog",
+  "branch": "claude/transient-trace-dilog",
+  "pr": 20711,
+  "prClosedAt": "2026-12-27T13:10:22Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T13:53:01Z",
+    "commit": "28f7938c03818e8185148ec9b527452446a39b98",
+    "base": "59b1e584c740d4e2ee7f9b235baaad81669611d8",
+    "builder": "agent"
+  }
+}
