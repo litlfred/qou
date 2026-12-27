@@ -2672,6 +2672,7 @@ import QOU.Core.BorromeanComplement.Chart
 import QOU.Core.BorromeanComplement.Cube
 import QOU.Core.BorromeanComplement.Gluing
 import QOU.Core.BorromeanComplement.Octant
+import QOU.Core.BorromeanComplement.PlacedGluing
 import QOU.Core.BorromeanComplement.Shapes
 import QOU.Core.BorromeanComplement.Solve
 import QOU.Core.BorromeanFidelityAlgebra
@@ -6010,13 +6011,16 @@ import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem1
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem3
 import QOU.Transcendental.BirthdayAxiomAudit
+import QOU.Transcendental.BorromeanComplement.BorromeanQuotient
 import QOU.Transcendental.BorromeanComplement.BraidCarrier
 import QOU.Transcendental.BorromeanComplement.ClosedBraid
 import QOU.Transcendental.BorromeanComplement.CollapseInverse
 import QOU.Transcendental.BorromeanComplement.HyperbolicStructure
 import QOU.Transcendental.BorromeanComplement.OctahedraComplement
+import QOU.Transcendental.BorromeanComplement.OctahedraConditions
 import QOU.Transcendental.BorromeanComplement.OctantContinuous
 import QOU.Transcendental.BorromeanComplement.OctantSurjective
+import QOU.Transcendental.BorromeanComplement.PlacedOctahedra
 import QOU.Transcendental.BorromeanComplement.RhombiCarrier
 import QOU.Transcendental.BorromeanComplement.SideArc
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol

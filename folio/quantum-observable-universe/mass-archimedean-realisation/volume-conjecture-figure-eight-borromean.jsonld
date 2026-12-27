@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots",
     "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings",
-    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement"
   ],
   "cites": [
     "references/kashaev1997",
