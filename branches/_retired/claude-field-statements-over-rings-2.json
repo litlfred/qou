@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-field-statements-over-rings-2",
+  "branch": "claude/field-statements-over-rings-2",
+  "pr": 20311,
+  "prClosedAt": "2026-12-27T02:45:47Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T03:04:19Z",
+    "commit": "14c148c2c93c4e1672ec73c39fde8b95b86584c6",
+    "base": "7bc525dc3df258bbb76400a6a3ba69af633cbf83",
+    "builder": "agent"
+  }
+}

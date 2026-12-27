@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-index-two-renamed-rows",
+  "branch": "claude/index-two-renamed-rows",
+  "pr": 20343,
+  "prClosedAt": "2026-12-27T02:18:42Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T03:05:00Z",
+    "commit": "16e3888fc286da438bcc367baf03a4a8345e78ed",
+    "base": "7bc525dc3df258bbb76400a6a3ba69af633cbf83",
+    "builder": "agent"
+  }
+}
