@@ -2484,6 +2484,7 @@ import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.SkewAdjointRankOdd
 import QOU.Confinement.ChiralityStrandParity
+import QOU.Confinement.IsospinUnderInsertion
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.GenericDiagonal
 import QOU.Confinement.RankGroupLieCharTwo
