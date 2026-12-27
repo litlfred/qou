@@ -73,8 +73,10 @@ theorem hA_pos {n : ℕ} (hn : n ≠ 0) :
   have hp := pow_ne_zero (2 * n) h0
   rw [hA, show -2 * (n : ℤ) = -((2 * n : ℕ) : ℤ) by push_cast; ring, zpow_neg, zpow_natCast]
   generalize q ^ (2 * n) = x at *
-  rw [show 1 - x⁻¹ = (x - 1) / x by field_simp]
-  field_simp
+  have he := mul_inv_cancel₀ h0
+  have hf := mul_inv_cancel₀ hp
+  rw [div_eq_div_iff (fun e => h (by linear_combination x * e + hf)) (mul_ne_zero h0 h)]
+  linear_combination -(x - 1) * he + (q ^ 2 - 1) * hf
 
 include hq in
 /-- `hA_neg` with the fraction in lowest terms. -/
@@ -120,18 +122,19 @@ theorem hB_neg_pos {n : ℕ} (hn : n ≠ 0) : 0 < hB (-((n + 1 : ℕ) : ℤ)) q 
 end General
 
 section Diagonal
-variable {F : Type*} [Field F] {n : Type*} [Fintype n] [DecidableEq n]
+variable {A : Type*} [CommRing A] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- An invertible diagonal operator, for every size. -/
-theorem kop_diag_inv {d e : n → F} (hd : ∀ i, d i ≠ 0) (he : ∀ i, e i = (d i)⁻¹) :
+/-- An invertible diagonal operator, over any commutative ring and for every size. -/
+theorem kop_diag_inv {d e : n → A} (h : ∀ i, d i * e i = 1) :
     kop (fun i j => if i = j then d i else 0) * kop (fun i j => if i = j then e i else 0) = 1 ∧
       kop (fun i j => if i = j then e i else 0) * kop (fun i j => if i = j then d i else 0) = 1 := by
-  simp only [kop_diag_mul, he, mul_inv_cancel₀ (hd _), inv_mul_cancel₀ (hd _)]
+  simp only [kop_diag_mul, h, mul_comm (e _)]
   exact ⟨kop_diag_one, kop_diag_one⟩
 
-/-- **Diagonal change of basis, for every size**: the operator with kernel `c · Y` becomes the
-operator with kernel `O` as soon as their entries agree up to the diagonal scalars. -/
-theorem kop_diag_intertwine {d : n → F} {c : F} {Y O : n → n → F}
+/-- **Diagonal change of basis**, over any commutative ring and for every size: the operator with
+kernel `c · Y` becomes the operator with kernel `O` as soon as their entries agree up to the
+diagonal scalars. -/
+theorem kop_diag_intertwine {d : n → A} {c : A} {Y O : n → n → A}
     (h : ∀ a b, d a * (c * Y a b) = O a b * d b) :
     kop (fun i j => if i = j then d i else 0) * c • kop Y =
       kop O * kop (fun i j => if i = j then d i else 0) := by
@@ -140,17 +143,24 @@ theorem kop_diag_intertwine {d : n → F} {c : F} {Y O : n → n → F}
   simp [ent_mul, ent_smul, ent_kop]
   linear_combination this
 
-variable {M : Type*} [Ring M] [Module F M]
+end Diagonal
 
-theorem inv_smul_scale {q : F} (hq : q ≠ 0) (d : F) (X : M) :
+section Scale
+omit [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K]
+variable {M : Type*} [Ring M] [Module K M] {q d : K}
+
+theorem inv_smul_scale (hq : q ≠ 0) (d : K) (X : M) :
     d⁻¹ • X = (q * d)⁻¹ • (q • X) := by
   rw [smul_smul, mul_inv_rev, inv_mul_cancel_right₀ hq]
 
-theorem inv_smul_sub_scale {q d : F} (hq : q ≠ 0) (hd : d ≠ 0) (X : M) :
+theorem inv_smul_sub_scale (hq : q ≠ 0) (hd : d ≠ 0) (X : M) :
     (q * d)⁻¹ • X - (q - q⁻¹) • (1 : M) = (q * d)⁻¹ • (X - (d * (q ^ 2 - 1)) • (1 : M)) := by
-  rw [smul_sub, smul_smul, show (q * d)⁻¹ * (d * (q ^ 2 - 1)) = q - q⁻¹ by field_simp]
+  have h : (q * d)⁻¹ * (d * (q ^ 2 - 1)) = q - q⁻¹ := by
+    rw [inv_mul_eq_iff_eq_mul₀ (mul_ne_zero hq hd)]
+    linear_combination d * mul_inv_cancel₀ hq
+  rw [smul_sub, smul_smul, h]
 
-end Diagonal
+end Scale
 
 omit [QOU.Core.EuclideanSqrt K] in
 theorem hA_m4 (q : K) (hq : 1 < q) : hA (-4) q = (-1) / ((q) * (q ^ 2 + 1) * (q ^ 4 + 1)) :=
@@ -253,8 +263,8 @@ theorem hoefsmitD_isInv (q : K) (hq : 1 < q) :
   have := hB_m4_pos q hq
   have := hB_m3_pos q hq
   have := hB_m2_pos q hq
-  refine kop_diag_inv (fun i => ?_) fun i => ?_ <;> fin_cases i
-  all_goals first | rfl | exact ne_of_gt (by simp; try positivity)
+  refine kop_diag_inv fun i => ?_
+  fin_cases i <;> exact mul_inv_cancel₀ (ne_of_gt (by simp; try positivity))
 
 theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 1 :=
   (hoefsmitD_isInv q hq).1

@@ -395,8 +395,8 @@ theorem hoefsmitD_isInv (q : K) (hq : 1 < q) :
   have := hB_m4_pos q hq
   have := hB_m3_pos q hq
   have := hB_m2_pos q hq
-  refine kop_diag_inv (fun i => ?_) fun i => ?_ <;> fin_cases i
-  all_goals first | rfl | exact ne_of_gt (by simp; try positivity)
+  refine kop_diag_inv fun i => ?_
+  fin_cases i <;> exact mul_inv_cancel₀ (ne_of_gt (by simp; try positivity))
 
 theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 1 :=
   (hoefsmitD_isInv q hq).1
