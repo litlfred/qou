@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T17:40:00Z
+updated_at: 2026-12-27T17:43:23Z
 parent: qou-5vkl
 ---
 
@@ -111,3 +111,17 @@ Plan for `ShortPathsTheorem` on closed M, in compilable steps:
 5. For short paths c: N_c − N_mid = (c strips) − (midPath strips). The box parts agree, by the linking clause of `IsLinkingForm` on both. So N_c/(T₁T₂) and N_mid/(T₁T₂) have the same L¹ limit, which is Q from `exists_mid_limit`, with ∫Q equal to the helicity. That gives `ShortPathsTheorem`. `LimitsAgree` follows from the same comparison.
 Then the boundary: half-ball versions of the charts in step 1 and of `exists_kap_le`.
 Size: several sessions. Step 1 is next.
+
+## 2026-12-27 progress: step 1 done (PR 20814)
+
+Step 1 (global kernel bound from the 1/r² hypothesis) is proved, sorry-free, in
+`KhesinClosed/ShortPaths/`:
+- `ChartLength.lean`: a curve in a chart ball has length ≥ m · chart displacement.
+- `ChartExit.lean`: leaving the ball of radius ρ+1 from radius ρ costs a fixed length;
+  any path from the ball has length ≥ c · min(1, chart distance).
+- `ChartKernel.lean` `exists_enorm_kernel_le`: in a chart, ‖K x y v w‖ ≤ C|v||w|(kap + 1).
+- `KernelCover.lean` `exists_kernel_cover`: on a closed manifold,
+  ‖K x y v w‖ ≤ C|v||w|(Σᵢ kap kᵢ Rᵢ x y + 1) off the diagonal.
+Commits 4794c5c4d2, 216b2c0e14 and the two after. Next: step 2 (orbit strips mean O(T)).
+Lean note: the restored cache lacked ~45 Mathlib oleans in this cone; build them with
+lean-direct before lean-direct-cone (a few minutes).
