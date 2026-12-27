@@ -169,7 +169,8 @@ export default chapter({
       blocks: [
         "intro-relaxing-strict-equalities",
         "bigbang-heatdeath",
-        "infinitesimal-observability",
+        "infinitesimal-relaxations-collapse",
+        "infinitesimal-relaxations-collapse-proof",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",
         "casimir-first-q-correction",
@@ -180,7 +181,6 @@ export default chapter({
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
-        "local-infinitesimal-field",
         "spectral-normal-form",
         "spectral-normal-form-proof",
         "kashaev-surreal",
@@ -249,10 +249,7 @@ export default chapter({
         "intro-surreals-archimedean-speculative",
         "diophantine-birthday-trajectory",
         "diophantine-birthday-trajectory-proof",
-        "infinitesimal-frobenius",
         "surreal-limit-transfer",
-        "on-p-modular-hecke",
-        "on-p-modular-hecke-table-data",
       ],
     }),
     section({
