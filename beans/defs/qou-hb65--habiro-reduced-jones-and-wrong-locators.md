@@ -18,3 +18,5 @@ Seven Lean files cite Habiro 2008 "Theorem 3.1" (one "Theorem 4.2") for the cycl
 - [ ] formula (6.5) with coefficients in Z[q, 1/q], and Proposition 6.5, in Lean for every knot
 - [ ] the wrong references corrected, with an erratum row
 - [ ] claim record and tag; audit shows no claim "theorem 3.1" or "theorem 4.2" of this paper
+
+2026-12-27: Proposition 6.5 (`jonesV_congr`) and formula (6.5) (`reduced_expansion`) are proved in `BraidKnotOctonion/HabiroReducedJones.lean`; nine references corrected; audit: proposition 6.5 proved, no claim 3.1 or 4.2 left. Local commit 4830ea689b, same PR as qou-lk41.
