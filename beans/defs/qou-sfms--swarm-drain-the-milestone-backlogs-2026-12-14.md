@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-27T12:48:58Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-swrm
 ---
 
@@ -833,3 +833,7 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 - 2026-12-27: Banica, Proposition 6.1 proved: `banica_proposition_6_1` over an archimedean ordered commutative ring, `CompactQuantumGroup.dim_le_and_amenable_iff_of_fusion` over ℂ with the reduced C*-algebra; `coamenable_of_comm` (commutative implies amenable, by polynomial growth); `coamenable_of_fusion_comm` is Corollary 6.2 with R+(C(G_q)) = R+(C(G)) as hypothesis. Commit 9fb9ec2e88 on ca1b1d8a31 (local; patch in /mnt/project-files/cited-results/banica-6-1). Axioms propext, Classical.choice, Quot.sound; 16 of 16 ratchets clean, paper-preflight pass, KG-UPDATE PASS, audit rung of proposition:6.1 proved. corollary:6.2 stays at rung extracted on purpose: for SU(n), Sp(2n), Spin(n) the isomorphism of fusion rules (Rosso; Levendorskii-Soibelman) is not in Lean. Waiting for the owner's card.
 
 2026-12-27: PR #20376 merged (ring-level Specht form of quantum Schur–Weyl, exists_rep_equiv_cellModule).
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-05T09:20:00Z
-updated_at: 2026-12-23T17:26:24Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-s028
 ---
 
@@ -28,3 +28,7 @@ User (Carl), 2026-12-05 09:03Z, verbatim: "prepare handover among you and siblig
 
 ## 2026-12-23 note (lane 3, session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW, for qou-bstl)
 A dated 2026-12-05 swarm handover, written and merged in #11750. It may be finished as a record, but whether follow-up notes were still expected is unclear, so it is left open for its owner to close.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

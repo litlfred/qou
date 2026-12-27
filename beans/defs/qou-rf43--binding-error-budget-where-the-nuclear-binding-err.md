@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T16:29:06Z
-updated_at: 2026-12-24T07:48:16Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-s028
 ---
 
@@ -61,3 +61,7 @@ Claimed by 'Make error bounds exact and symbolic' (refill after litlfred asked w
 
 ## 2026-12-24 07:45Z claim moved
 The claim moves to 'Derive the lightest nuclei energies' (cmsg_01H9cBvdoT3vcjHkS7QAyTqgPZzb9HVyb9ijUhBNy2qorp). That thread derives the 2-, 3- and 4-nucleon energies, A = 4 included, from first principles, starting from the operator agreed with 'Derive the energies from first principles'. 'Make error bounds exact and symbolic' did not start it. Owner, 07:39Z: accuracy must be derived from the postulates, not found by searching for correcting terms.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

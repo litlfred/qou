@@ -2,7 +2,7 @@
 # qou-hd19
 $schema: bean/1.0.0
 title: '2026-12-19 swarm handover: per-thread status of the Dec 18 sibling wave (SM conditionals, three-volume reorg, base-ring and Module.End ports)'
-status: todo
+status: in-progress
 type: task
 parent: qou-swrm
 priority: high
@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-26T01:42:00Z
+updated_at: 2026-12-27T14:20:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 targets:
     - 'conj:per-generation-z5-charge'
@@ -348,3 +348,7 @@ _Updated 2026-12-26 01:42Z, taken from the thread's own posts by the handover th
 ### Derive the muon mass ratio and g−2 (thread cmsg_01CLiYvjTLE97k3bqmy2GDQMBC7DqNn5XzdnYs6LauUqh2)
 _Updated 2026-12-26 01:42Z, taken from the thread's own posts by the handover thread_
 Done, resolved 23:20Z Dec 25.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

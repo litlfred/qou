@@ -2,11 +2,11 @@
 # qou-mba8
 $schema: bean/1.0.0
 title: 'Post-Stabilization Algorithms Annex Overhaul & Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-23T20:04:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-s028
 blocked_by:
     - qou-qzvs
@@ -51,3 +51,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

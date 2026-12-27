@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-19T13:05:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-swm2
 ---
 
@@ -37,3 +37,7 @@ Open:
 - Still open: census gaps; .pot/.po refresh. Bean stays in-progress.
 - 13:30Z: census done (no non-scalar mixed-cable use; JM hyperfine sums scalar on hook). .pot stale
   chapter-wide (85/253 cells), needs one translation pass; only remaining item.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

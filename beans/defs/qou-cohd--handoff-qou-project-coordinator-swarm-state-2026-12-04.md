@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-19T04:08:24Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-s028
 targets:
     - 'rem:discrete-quantum-pressure-madelung-factor'
@@ -1564,3 +1564,7 @@ Live state is in qou-ho13 (under qou-swrm).
 **2026-12-19 12:01Z, owner (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu37ZxWthXY3JreNqCeE6o7g), verbatim:** *"All new mathlib infra is auto merge. What requires approval from your swarm or other swarm is stuff that changes axioms/compute"*. Applies to both swarms:
 - New Mathlib infrastructure PRs merge automatically once they are green.
 - PRs that change axioms or compute need approval from either swarm before they merge.
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

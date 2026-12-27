@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-27T14:06:39Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -515,3 +515,7 @@ Status spelling only (2026-12-23): `working` is not a status that the bean tools
 - 2026-12-27T13:34:47Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T13:50:41Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-27T14:06:39Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-17T17:47:49Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-swm2
 ---
 
@@ -24,3 +24,7 @@ Open:
       object): no dependents." bullet. No extractor is in this checkout; not hand-edited.
 - [ ] conj:fundamental-object-simple still says "N68 is adopted, not derived"; block not edited.
 - [ ] No narrative block for the new Lean results (math PR; owner card needed).
+
+## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+
+Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
