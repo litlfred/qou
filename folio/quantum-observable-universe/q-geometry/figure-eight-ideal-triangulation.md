@@ -24,7 +24,7 @@ So the volume constant $2\,\mathrm{Cl}_2(\pi/3)$ fixed in the
 of this triangulation, and the limit in
 [the volume conjecture for $4_1$](#thm:volume-conjecture-figure-eight-borromean) are one object.
 The shapes and edge equations are those of Thurston's triangulation of the figure-eight complement
-\cite{thurston1978}; the volume of the regular ideal tetrahedron is Milnor's \cite{milnor1982}.
+\cite{thurston1978}; the volume of the regular ideal tetrahedron is [$\mathrm{Cl}_2(\pi/3)$](#thm:ideal-tetrahedron-volume).
 
 The proposition does not say that $T$ triangulates $S^3 \setminus 4_1$. Let $\Gamma$ be the image of
 Riley's parabolic representation of the figure-eight knot group \cite{riley1972}. In Riley's

@@ -14,7 +14,7 @@ D(z) = \Lambda(\theta_1) + \Lambda(\theta_2) + \Lambda(\theta_3),
 \Lambda(\theta) = \tfrac12 \operatorname{Cl}_2(2\theta) = \tfrac12 \sum_{k \ge 1} \frac{\sin(2k\theta)}{k^2}.
 $$
 
-For $\operatorname{Im} z > 0$ the $\theta_i$ are the dihedral angles of the tetrahedron and $D(z)$ is its hyperbolic volume \cite{milnor1982}; this identification with the analytic Bloch–Wigner function is the classical input, cited and not reproved here \cite{zagier1986}. The proof below uses only the displayed formula.
+For $\operatorname{Im} z > 0$ the $\theta_i$ are the dihedral angles of the tetrahedron and $D(z)$ is [its hyperbolic volume](#thm:ideal-tetrahedron-volume). The proof below uses only the displayed formula.
 
 **Step 1: the edge parameters of a real shape are real.** Let $x \in \mathbb{R}$. If $x \ne 0, 1$ then $1/(1 - x)$ and $1 - 1/x$ are quotients and differences of nonzero reals, hence real. At the two excluded points the formula is read with the convention $1/0 = 0$: at $x = 1$ the second parameter is $0$, and at $x = 0$ the third is $1 - 0 = 1$. In every case all three edge parameters are real numbers.
 

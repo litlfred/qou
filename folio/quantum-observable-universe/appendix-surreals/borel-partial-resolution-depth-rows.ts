@@ -7,8 +7,9 @@ export default remark({
   uses: [
     "prop:borel-partial-resolution",
     "conj:depth-2-identification-bloch-suslin",
+    "thm:ideal-tetrahedron-volume",
   ],
-  cites: ["suslin1991", "bloch2000", "thurston1978", "milnor1982"],
+  cites: ["suslin1991", "bloch2000", "thurston1978"],
   tags: [
     "borel-theorem",
     "k-theory",
