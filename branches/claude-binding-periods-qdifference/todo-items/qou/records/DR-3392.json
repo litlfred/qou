@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3392",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The generations of quarks are read as full twists, as for leptons.",
+  "decides": "Which level did you mean for the generations?",
+  "statement": "The generations of quarks are read as full twists, as for leptons (N5). The answer sets what is studied next and adopts nothing.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:pion-kaon-thread",
+      "name": "Derive the pion and kaon masses thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Full twists, as for leptons",
+      "chosen": true
+    },
+    {
+      "label": "Strands in the braid tower",
+      "chosen": false
+    },
+    {
+      "label": "Differentials in the brane tower",
+      "chosen": false
+    },
+    {
+      "label": "None: test strand colours",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2419",
+      "quote": "Full twists, as for leptons"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJL3wyS8SNqbwXTuKgXpLs5"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The generations of quarks are read as full twists, as for leptons.",
+  "createdAt": "2026-12-24",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2419",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "pion-kaon-thread",
+        "displayName": "Derive the pion and kaon masses thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
