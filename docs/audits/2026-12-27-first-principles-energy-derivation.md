@@ -87,6 +87,8 @@ A nucleon reaches this bound: 6 for 3 strands. So A nucleons cost at least 6A cr
 
 *Computed.* At exactly 2n crossings the pairs that meet form cycles. All single cycles on n = 4, 5 and 6 strands were listed; none gives a non-trivial braid. Only n = 3 does. So on six strands, 12 crossings means two separate nucleons, and any joined neutral word costs more. The paper's own two-nucleon program agrees: its cheapest bonded word costs 16 with the character test and 20 with the matrix test (`knots-particles-confinement/collision-lagrangian-height.md`).
 
+*Found independently by the vertex-operator thread:* the shortest joined neutral word has 16 crossings, by a hand proof and an example. A single linked loop between the nucleons costs 14. Its action is lower than side by side in one direction (0.77 against 1 at q = 1.11), so with the action first it would bind, but nn and pp as well as pn.
+
 **(c) The second level does not help.** Among the words that tie at 12 crossings all are two separate words, and the action of separate words is the product. So the energy together is the energy apart.
 
 The proof uses nothing about isospin, so pn, nn and pp agree, and many neutrons do not bind either. Nothing binds.
@@ -117,9 +119,11 @@ The proof uses nothing about isospin, so pn, nn and pp agree, and many neutrons 
 
 - *One isospin pair shared by two nucleons, second order, near q = 1 (by hand):* the lowering is proportional to T(T+1). The part that needs both nucleons is attractive for T = 1 and repulsive for T = 0. **That is the wrong way round for a bound pn pair and unbound nn.**
 - *One colour pair:* no effect between two nucleons at second order, because each is colourless.
-- *Two exchanges of colour pairs:* both nucleons can end colourless. Such a lowering does not depend on isospin and is expected to be attractive, as between neutral atoms. That would be the form of the plain pull, with a size set by h and ε. **Expected, not computed.**
+- *Colour pairs near q = 1 (second order, `colour_exchange.py`; v is the emission amplitude, D the cost of an active pair).* It depends on which quarks may emit:
+  - **All quarks alike: exactly nothing,** to every order. The emission operator is then the total colour of a nucleon, which is zero.
+  - **Only the quark next to the pair's strand,** which is what a cost of 2 crossings allows: each two nucleons release (2/3) v²/D. This is a pull that comes from the braids. But it is the same for pn, nn and pp, it is the same for every pair of nucleons at any separation, so it grows as A(A-1)/2 and does not saturate. And the nucleons turn into octets at no crossing cost.
 
-So the additions that come from the setup do not yet give a deuteron. The two-exchange term is the one worth computing.
+**So mixing words gives a pull only together with places.** If strands can cross only where their nucleons touch, a pull of the second kind acts between touching nucleons only. That is the form u of §7, with u of order h² against the cost of a crossing. It would still need the constant ε, a cost for octets, and an isospin part to separate pn from nn. *Not derived and not computed.*
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
@@ -195,7 +199,7 @@ So real q is the better setting for the pull too. Equal sources attract in the G
 
 ## 9. Open statements, in order of effect
 
-1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The candidate is the two-exchange term (§5.5).
+1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The candidate is mixed words together with places (§5.5).
 2. **The constant ε/κ,** the energy of one crossing against the action.
 3. **Isospin in the q-ILP,** in a form that does not bind neutrons.
 4. **Places and distance in the q-ILP,** for range, motion and Coulomb.
