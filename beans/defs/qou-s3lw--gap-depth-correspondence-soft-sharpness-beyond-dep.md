@@ -1,13 +1,13 @@
 ---
 # qou-s3lw
 title: 'GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T20:44:23Z
+updated_at: 2026-12-27T20:45:21Z
 parent: qou-uisz
 ---
 
