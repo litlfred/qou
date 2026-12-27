@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-su2-level-four-conformal-embedding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:su2-level-four-conformal-embedding",
+  "kind": "proposition",
+  "title": "Why level four: the conformal embedding into SU(3) at level one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-local-modules"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002"
+  ],
+  "tags": [
+    "eightfold-way",
+    "conformal-embedding",
+    "dynkin-index"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FlavourLevelFourConformal.su2_level_four_conformal_embedding",
+  "text": "su2-level-four-conformal-embedding.md",
+  "provenance": "authored"
+}
