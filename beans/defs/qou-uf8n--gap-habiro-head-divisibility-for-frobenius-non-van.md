@@ -2,13 +2,13 @@
 # qou-uf8n
 $schema: bean/1.0.0
 title: 'LEAN: prove Frob_p != 0 at every prime for the atomic Markov trace (six-factor cyclotomic non-divisibility; computed in habiro_frobenius_all_primes_probe)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 13a-sweep
 created_at: 2026-12-27T18:05:00Z
-updated_at: 2026-12-27T18:45:00Z
+updated_at: 2026-12-27T19:15:00Z
 ---
 
 From qou-lwyo: non-vanishing of frobenius_at p at every prime reduces to whether a0 + a1(1-zeta) is divisible by (1-zeta)(1-zeta^2) in Z[zeta_2p], for the first two Habiro coefficients of the atomic Markov trace. Not closed and no instance given there. Done when: the divisibility is decided from the coefficient data and, if it fails for every p, the non-vanishing is stated and proved in Lean.
@@ -24,3 +24,5 @@ I opened this bean without a full corpus grep. `computations/probes/habiro_frobe
 - `G(-1) = 1` is derived, so the `A` closed form is derived.
 
 All exact, no float. So nothing is left to compute. What is left is the Lean half of the done-when: the six-factor cyclotomic non-divisibility is a Python certificate only. Lean has the criterion (`habiroEval_ne_zero_of_head_not_dvd`) and `MotivicGaloisCharacter.frobenius_realize_ne_zero` as a class field, but no theorem proving `Frob_p != 0` for the atomic trace. Retitled to that.
+
+- 2026-12-27T19:15Z claimed by thread "Drain stability epic, fourth sibling".
