@@ -45,9 +45,9 @@ theorem place_of_conj {s u : ℂ} (hu : u = (starRingEnd ℂ) s) (h4 : Complex.n
     (hD : 0 < 8 - 6 * Complex.normSq s - 2 * (s ^ 3).re) :
     ∃ r T : ℝ, Place r T ∧ s * u = ((r ^ 2 : ℝ) : ℂ) ∧ -(s ^ 3 + u ^ 3) = (T : ℂ) := by
   have hn := Complex.normSq_nonneg s
-  obtain ⟨r, hr⟩ : ∃ r, r = Real.sqrt (Complex.normSq s) := ⟨_, rfl⟩
-  have hr0 : 0 ≤ r := hr ▸ Real.sqrt_nonneg _
-  have hr2 : r ^ 2 = Complex.normSq s := hr ▸ Real.sq_sqrt hn
+  obtain ⟨r, hr0, hr2⟩ : ∃ r : ℝ, 0 ≤ r ∧ r ^ 2 = Complex.normSq s := by
+    obtain ⟨a, ha⟩ := Real.isSquare_iff.2 hn
+    exact ⟨|a|, abs_nonneg a, by rw [sq_abs, ha, sq]⟩
   have h6 : (2 * (s ^ 3).re) ^ 2 ≤ (2 * r ^ 3) ^ 2 := by
     have h1 : Complex.normSq (s ^ 3) = r ^ 6 := by rw [map_pow, ← hr2]; ring
     have h2 : (s ^ 3).re ^ 2 ≤ Complex.normSq (s ^ 3) := by
