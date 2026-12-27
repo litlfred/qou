@@ -71,12 +71,10 @@ theorem bar_rotation (u : Circle) : bar (rotation u) = rotation u⁻¹ := sl_ext
     (congrArg star a3).trans ((star_zero ℂ).trans b3.symm), (congrArg star a4).trans ((congrArg star h).trans b4.symm)]
 
 theorem star_cosh_half (r : ℝ) : star (Complex.cosh ((r : ℂ) / 2)) = Complex.cosh (r / 2) := by
-  have e : Complex.cosh ((r : ℂ) / 2) = ((Real.cosh (r / 2) : ℝ) : ℂ) := by push_cast; rfl
-  rw [e]; exact Complex.conj_ofReal _
+  rw [Complex.star_def, ← Complex.cosh_conj, map_div₀, Complex.conj_ofReal, Complex.conj_ofNat]
 
 theorem star_sinh_half (r : ℝ) : star (Complex.sinh ((r : ℂ) / 2)) = Complex.sinh (r / 2) := by
-  have e : Complex.sinh ((r : ℂ) / 2) = ((Real.sinh (r / 2) : ℝ) : ℂ) := by push_cast; rfl
-  rw [e]; exact Complex.conj_ofReal _
+  rw [Complex.star_def, ← Complex.sinh_conj, map_div₀, Complex.conj_ofReal, Complex.conj_ofNat]
 
 theorem bar_boost₂ (r : ℝ) : bar (boost₂ r) = boost₂ r := sl_ext fun i j => by
   have h1 := star_cosh_half r
@@ -103,16 +101,16 @@ theorem bar_boost₃ (r : ℝ) : bar (boost₃ r) = boost₃ (-r) := sl_ext fun 
   exacts [(congrArg star a1).trans (h1.trans b1.symm), (congrArg star a2).trans (h2.trans b2.symm), (congrArg star a3).trans (h3.trans b3.symm),
     (congrArg star a4).trans (h1.trans b4.symm)]
 
-theorem bar_linearFrame (x y t : ℝ) (ht : 0 < t) : bar (linearFrame x y t ht) = linearFrame x (-y) t ht := sl_ext fun i j => by
-  have hs : (Real.sqrt t : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 ht).ne'
-  have aux := fun y : ℝ => slMk_entries (Real.sqrt t : ℂ) ((x + y * Complex.I) / Real.sqrt t) 0 (1 / Real.sqrt t) (by
-    rw [mul_zero, sub_zero, mul_one_div_cancel hs])
-  obtain ⟨a1, a2, a3, a4⟩ := aux y
-  obtain ⟨b1, b2, b3, b4⟩ := aux (-y)
-  rw [bar_entry]
-  fin_cases i <;> fin_cases j
-  exacts [(congrArg star a1).trans (Eq.trans (by simp) b1.symm), (congrArg star a2).trans (Eq.trans (by simp) b2.symm),
-    (congrArg star a3).trans (Eq.trans (by simp) b3.symm), (congrArg star a4).trans (Eq.trans (by simp) b4.symm)]
+/-- The conjugate of an upper triangular element with a real diagonal. -/
+theorem bar_upper (r x y : ℝ) (h : ∀ y : ℝ, (r : ℂ) * (1 / r) - (x + y * Complex.I) / r * 0 = 1) :
+    bar (slMk (r : ℂ) ((x + y * Complex.I) / r) 0 (1 / r) (h y)) = slMk (r : ℂ) ((x + (-y : ℝ) * Complex.I) / r) 0 (1 / r) (h (-y)) :=
+  sl_ext fun i j => by
+    obtain ⟨a1, a2, a3, a4⟩ := slMk_entries (r : ℂ) ((x + y * Complex.I) / r) 0 (1 / r) (h y)
+    obtain ⟨b1, b2, b3, b4⟩ := slMk_entries (r : ℂ) ((x + (-y : ℝ) * Complex.I) / r) 0 (1 / r) (h (-y))
+    rw [bar_entry]
+    fin_cases i <;> fin_cases j
+    exacts [(congrArg star a1).trans (Eq.trans (by simp) b1.symm), (congrArg star a2).trans (Eq.trans (by simp) b2.symm),
+      (congrArg star a3).trans (Eq.trans (by simp) b3.symm), (congrArg star a4).trans (Eq.trans (by simp) b4.symm)]
 
 /-- **The reflection** `(x, y, t) ↦ (x, -y, t)`. -/
 def mirror (p : Fin 3 → ℝ) : Fin 3 → ℝ := ![p 0, -p 1, p 2]
@@ -132,24 +130,23 @@ theorem bar_smul_origin (g : SL2C) : bar g • origin = mirror (g • origin) :=
 
 theorem exists_smul_origin {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) : ∃ g : SL2C, g • origin = p := by
   have ht : 0 < p 2 := hp
-  have hs : (Real.sqrt (p 2) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 ht).ne'
-  refine ⟨linearFrame (p 0) (p 1) (p 2) ht, ?_⟩
-  obtain ⟨a1, a2, a3, a4⟩ := slMk_entries (Real.sqrt (p 2) : ℂ) ((p 0 + p 1 * Complex.I) / Real.sqrt (p 2)) 0 (1 / Real.sqrt (p 2)) (by
-    rw [mul_zero, sub_zero, mul_one_div_cancel hs])
-  have e4 : (1 / (Real.sqrt (p 2) : ℂ)) = ((1 / Real.sqrt (p 2) : ℝ) : ℂ) := by push_cast; rfl
-  have e2 : ((p 0 : ℂ) + p 1 * Complex.I) / Real.sqrt (p 2) = ((p 0 / Real.sqrt (p 2) : ℝ) : ℂ) + ((p 1 / Real.sqrt (p 2) : ℝ) : ℂ) * Complex.I := by
-    push_cast; ring
-  rw [smul_origin, linearFrame, rowNorm, originNum, a1, a2, a3, a4, e2, e4]
-  have hn : (1 / Real.sqrt (p 2)) ^ 2 = (p 2)⁻¹ := by rw [div_pow, Real.sq_sqrt ht.le]; ring
-  have hm : ∀ x : ℝ, x / Real.sqrt (p 2) * (1 / Real.sqrt (p 2)) = x * (p 2)⁻¹ := fun x => by rw [← hn]; ring
-  have hn' : ((Real.sqrt (p 2))⁻¹) ^ 2 = (p 2)⁻¹ := by rw [inv_pow, Real.sq_sqrt ht.le]
+  obtain ⟨r, hr⟩ := Real.isSquare_iff.2 ht.le
+  have h0 : r ≠ 0 := fun h => ht.ne' (by rw [hr, h, zero_mul])
+  have hs : (r : ℂ) ≠ 0 := by exact_mod_cast h0
+  have hd : (r : ℂ) * (1 / r) - (p 0 + p 1 * Complex.I) / r * 0 = 1 := by rw [mul_zero, sub_zero, mul_one_div_cancel hs]
+  refine ⟨slMk (r : ℂ) ((p 0 + p 1 * Complex.I) / r) 0 (1 / r) hd, ?_⟩
+  obtain ⟨a1, a2, a3, a4⟩ := slMk_entries (r : ℂ) ((p 0 + p 1 * Complex.I) / r) 0 (1 / r) hd
+  have e4 : (1 / (r : ℂ)) = ((1 / r : ℝ) : ℂ) := by push_cast; rfl
+  have e2 : ((p 0 : ℂ) + p 1 * Complex.I) / r = ((p 0 / r : ℝ) : ℂ) + ((p 1 / r : ℝ) : ℂ) * Complex.I := by push_cast; ring
+  rw [smul_origin, rowNorm, originNum, a1, a2, a3, a4, e2, e4]
+  have hn : (r⁻¹) ^ 2 = (p 2)⁻¹ := by rw [hr, inv_pow, sq]
+  have hm : ∀ x : ℝ, p 2 * (x / r * r⁻¹) = x := fun x => by
+    rw [div_eq_mul_inv, mul_assoc, ← sq, hn, mul_comm x, mul_inv_cancel_left₀ ht.ne']
   funext i
   fin_cases i
-  · simp [hn']
-    rw [← one_div, hm, mul_comm (p 0), mul_inv_cancel_left₀ ht.ne']
-  · simp [hn']
-    rw [← one_div, hm, mul_comm (p 1), mul_inv_cancel_left₀ ht.ne']
-  · simp [hn']
+  · simp [hn, hm]
+  · simp [hn, hm]
+  · simp [hn]
 
 /-- **The reflection carries the action of `g` to the action of its complex conjugate.** -/
 theorem mirror_smul (g : SL2C) (p : Fin 3 → ℝ) : mirror (g • p) = bar g • mirror p := by

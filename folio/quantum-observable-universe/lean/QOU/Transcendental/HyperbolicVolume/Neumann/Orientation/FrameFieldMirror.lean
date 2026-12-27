@@ -21,6 +21,11 @@ attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C}
 
+theorem bar_linearFrame (x y t : ℝ) (ht : 0 < t) : bar (linearFrame x y t ht) = linearFrame x (-y) t ht :=
+  bar_upper _ x y fun _ => by
+    rw [mul_zero, sub_zero]
+    exact mul_one_div_cancel (by exact_mod_cast (Real.sqrt_pos.2 ht).ne')
+
 theorem continuous_mirror : Continuous mirror := by
   refine continuous_pi fun i => ?_
   fin_cases i
