@@ -1,1 +1,1 @@
-The particle-topology mapping is refined by shifting from torus knots to a framework grounded in hyperbolic volumes and Skein-deformed residues. When mass is treated as the geometric resistance of the 1-jet bundle prolongation, the $q$-deformed Skein relation provides a rigorous Mass Sum Rule for composite hadronic states.
+The particle-topology mapping rests on hyperbolic volumes and skein-deformed residues. When mass is treated as the geometric resistance of the 1-jet bundle prolongation, the $q$-deformed skein relation gives a mass sum rule for composite hadronic states.

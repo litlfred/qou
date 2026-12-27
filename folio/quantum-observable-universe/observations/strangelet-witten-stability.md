@@ -1,4 +1,4 @@
-Witten \cite{witten1984} conjectured that strange quark matter (SQM)—bulk matter with equal numbers of up, down, and strange quarks—is the absolute ground state of hadronic matter at zero pressure. 
+Witten \cite{witten1984} conjectured that strange quark matter (SQM), bulk matter with equal numbers of up, down and strange quarks, is the absolute ground state of hadronic matter at zero pressure. 
 
 The [strangelet crossing energy](#prop:strangelet-crossing-energy) provides a translation of Witten's hypothesis.
 

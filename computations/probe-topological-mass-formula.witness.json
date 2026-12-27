@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T23:47:56.125639+00:00",
-  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "computedAt": "2026-12-27T16:11:40.414289+00:00",
+  "commitSha": "db555a0caf074aebc76ad35f6de59baca341a092",
   "assertions": [
     {
       "name": "Vol + Vol*(1/hbar^2 - 1) - Vol/hbar^2 == 0 in Q(q) (symbolic)",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 381,
+  "durationMs": 116,
   "computation": "probe-topological-mass-formula",
   "scriptFile": "probe_topological_mass_formula.py",
-  "scriptHash": "749855b062e8",
-  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "scriptHash": "dd509a0de0dc",
+  "scriptCommitSha": "eed3d36ccb8a5a12b43ce560eebfa7d38fd03eea",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -48,9 +48,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -61,8 +60,8 @@
     ],
     "reproduce": "python3 -u computations/probe_topological_mass_formula.py"
   },
-  "description": "Symbolic + 50-dps numerical cross-check of the topological mass formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (conj:topological-mass-formula, Lean ArchimedeanMassFormula) and the algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0.",
-  "contentBlock": "conj:topological-mass-formula",
+  "description": "Symbolic + 50-dps numerical cross-check of the topological mass formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (def:vacuum-volume-scale, Lean ArchimedeanMassFormula) and the algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0.",
+  "contentBlock": "def:vacuum-volume-scale",
   "parameters": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "hbar_q_def": "1 - 1/q0",

@@ -20,7 +20,7 @@
     "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
   "tags": [
     "mass",
     "skein"

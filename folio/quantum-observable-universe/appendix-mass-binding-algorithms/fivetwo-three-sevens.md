@@ -1,7 +1,6 @@
 Three different sevens attach to the $5_2$ knot. They arise from unrelated
 constructions, they live on different layers, and identifying any two of them is
-unsupported. The corpus has already lost a claim to exactly that error, so the
-distinctions are recorded explicitly here.
+unsupported. This remark records the distinctions.
 
 **The three**
 
@@ -16,7 +15,7 @@ $\mathbb{Q}(\zeta_7)$.
 chirality blocks satisfy $\mathrm{dt}^{+} + \mathrm{dt}^{-} = 4 + 3 = 7$
 ([The $5_2$ DT spectrum $\{3,4\}$ splits across chirality](#prop:fivetwo-dt-spectrum-split)). This
 seven is a **sum of two integers**, not a field invariant, and no arithmetic
-meaning is attached to it; it appears in the corpus only as one of four distinct
+meaning is attached to it; it appears only as one of four distinct
 readings used to show that no single scalar reproduces the leading Stokes data.
 
 **The cyclotomic level.** The level-seven ladder
@@ -33,8 +32,7 @@ The invariant trace field is the cubic of discriminant $-23$
 object again. Two comparisons are inviting, and both fail.
 
 $\mathbb{Q}(\sqrt{-7})$ **cannot** sit inside the trace field: $2 \nmid 3$, so
-the tower law forbids it. That is the exclusion the determinant-to-trace-field
-reading violates.
+the tower law forbids it.
 
 $\mathbb{Q}(\zeta_7)^{+}$ **has the same degree** as the trace field — both are
 cubic — and their minimal polynomials even open the same way,

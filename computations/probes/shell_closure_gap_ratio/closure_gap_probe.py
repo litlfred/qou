@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "shell_sign_test"))
 import shell_sign_test_probe as T  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 rows = T.load()
 acc = defaultdict(list)
@@ -41,7 +42,7 @@ for sp in ("N", "Z"):
         ts, ms = mp.fsum(t[i] for i in S), mp.fsum(dB[i] for i in S)
         out[f"{sp}={m}"] = {"n": len(S), "mean_target_MeV": mp.nstr(ts / len(S), 5), "mean_model_MeV": mp.nstr(ms / len(S), 5),
                             "rho": mp.nstr(ts / ms, 5) if ms != 0 else None, "scored": len(S) >= 8}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 rho = lambda k: mp.mpf(out[k]["rho"]) if out[k].get("scored") and out[k]["rho"] else None
 Nr = [rho(f"N={m}") for m in (28, 50, 82, 126)]
 pred = {"G1": all(x is not None and mp.mpf("0.6") <= x <= mp.mpf("0.9") for x in (rho("N=50"), rho("N=82"))),
@@ -49,4 +50,4 @@ pred = {"G1": all(x is not None and mp.mpf("0.6") <= x <= mp.mpf("0.9") for x in
         "G3": None not in Nr and max(Nr) / min(Nr) > mp.mpf("1.3"),
         "G4": all(rho(f"Z={m}") is not None and rho(f"N={m}") is not None and abs(rho(f"Z={m}") / rho(f"N={m}") - 1) <= mp.mpf("0.3") for m in (28, 50, 82, 126))}
 print("predictions", pred)
-(HERE / "closure-gap-ratio.result.json").write_text(json.dumps({"label": "comparison only; scope (a); nothing wired", "closures": out, "predictions": pred}, indent=1))
+(HERE / "closure-gap-ratio.result.json").write_text(json.dumps({"label": "comparison only; scope (a); nothing wired", "closures": out, "predictions": pred}, indent=1, default=_mpf_strict_json_default))

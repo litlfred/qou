@@ -45,3 +45,15 @@ Point 3 also shows where the advantage of the ring comes from. Joining the stran
 ## 5. Literature
 
 The Markov trace on the Hecke algebra and its use for torus links are due to Ocneanu and Jones (V. F. R. Jones, "Hecke algebra representations of braid groups and link polynomials", Ann. of Math. 126 (1987) 335). The step used here, which removes one strand of the ring and raises a power by one, is the usual reduction of `T(6,2)` to `T(2,6)`. No published result on benzene was used. This was written from memory of the paper by Jones and not checked against its text.
+
+## All words made of shared pairs: no such minimum
+
+The wider claim, that the ring is least among all words made of shared pairs, fails if the pairs may be braided freely. Take two pairs on three strands, `σ₁⁻²` and `σ₂ᵏ σ₁⁻² σ₂⁻ᵏ`. A numerical evaluation of the Markov trace in `H₃(q)` (floating point, not a proof) gives
+
+| `q` | k = 1 | 5 | 11 | 21 | 31 | 41 |
+|---|---|---|---|---|---|---|
+| 1.05 | 0.914 | 0.913 | 0.911 | 0.903 | 0.880 | 0.820 |
+| 1.11 | 0.838 | 0.829 | 0.773 | 0.203 | −4.4 | −41.5 |
+| 1.30 | 0.720 | 0.136 | −15.4 | −3077 | −585011 | −1.1 × 10⁸ |
+
+So the trace is not bounded below on such words, and it passes through zero, where `ln |tr|` has no lower bound. The paper therefore compares the ring with the named words only and states no conjecture beyond them.

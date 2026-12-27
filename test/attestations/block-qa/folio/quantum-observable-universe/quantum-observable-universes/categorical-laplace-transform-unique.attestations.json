@@ -88,6 +88,23 @@
         "severity": "major",
         "evidence": "categorical-laplace-transform-unique.md: 'The categorical Laplace transform is uniquely characterised as the mate of the coproduct Δ_q on H_q under the Frobenius pairing.' categorical-laplace-transform-unique.lean: theorem CategoricalLaplace.unique {A : Type*} (L₁ L₂ : CategoricalLaplace A) (h : L₁.transform = L₂.transform) : L₁ = L₂. categorical-laplace-transform-unique-proof.md: 'Proof sketch. ... the characterisation is conditional on it [the monoidality conjecture]. The argument below proves only that two monoidal functors with the same intertwining property are isomorphic.'",
         "notes": "Class A: the Lean is structure extensionality on the transform field (QIntegralTransforms.lean:42, a structure whose monoidal_mul quantifies over every q_conv, near-degenerate); it never mentions Δ_q, H_q or the Frobenius pairing. The narrative proof is a sketch that itself says the characterisation rests on conj:categorical-laplace-monoidal. Fix (narrow the .md): restate as a conjecture tracked by a bean (or make it conditional on the monoidality conjecture), since neither proof establishes the mate characterisation; formalising it needs the Frobenius pairing and Δ_q in the structure."
+      },
+      {
+        "field_hash": {
+          "md": "ab4501b06f13",
+          "ts": "b9ba33c84fdb",
+          "lean": "283f82652e88",
+          "lean_statement": "e8b8c6ee1dca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ea477cc78dd0c47d3586587af8a00c067227d73c",
+        "evidence": "categorical-laplace-transform-unique.md vs QOU.Core.MomentTransformUnique.laplace_characterisation",
+        "notes": "Same hypotheses (commutative ring, invertible Jackson integers through e, grouplike relation) and same two conditions; Lean states an iff, so it also gives that L has them. Linearity is additivity plus homogeneity. Proof: same shift decomposition (seq_decomp) and induction on the order (momentTransform_unique)."
       }
     ],
     "proof-statement-integrity": [

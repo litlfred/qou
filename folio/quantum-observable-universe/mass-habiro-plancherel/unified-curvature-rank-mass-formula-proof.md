@@ -22,12 +22,9 @@ partial sum:*
 
 See [Table](#tbl:unified-curvature-rank-mass-formula-table-data).
 
-*The Term 6 / Term 7 split is historical: Term 6 was originally a
-catch-all "jet-prefix at depth $\geq 3$" before stratum-by-stratum
-decomposition was available. In the unified picture, Term 6 $=
+*In the unified picture, Term 6 $=
 \mathfrak{m}^{(3)}$ and Term 7 $= \mathfrak{m}^{\geq 4}$ are two
-adjacent strata of the same tower. Future work should reference
-$\mathfrak{m}^{(k)}$ uniformly.*
+adjacent strata of the same tower.*
 
 **Chirality / non-chirality refinement.**
 

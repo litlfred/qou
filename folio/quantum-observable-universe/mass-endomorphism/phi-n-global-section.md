@@ -1,7 +1,7 @@
 In the homological formulation of shell closure,
 the categorical mass endomorphism $\Phi_n$ acts globally, not
 locally. It is not built per-vortex and combined by tensor product.
-Instead $\Phi_n$ forms the global section of the categorical mass
+Instead $\Phi_n$ is the global section of the categorical mass
 functor over the rigid :refterm[braided monoidal category]{#braided-monoidal-category} $\mathbf{C}$, in
 the strict sense of monoidal-category global sections:
 $\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})$ is determined
@@ -23,13 +23,13 @@ That picture carries two flaws:
    framing flux. Without a global cancellation mechanism, the
    accumulated flux at the :refterm[descent]{#descent} limit diverges.
 2. **Finite observable mass.** The categorical mass identity is finite:
-   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed colour-neutral state. Finite observable mass remains incompatible with
+   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed colour-neutral state. Finite observable mass is incompatible with
    unbounded framing flux.
 
 The only consistent reconciliation requires global topological
 neutrality at saturation: at $n \in \mathfrak{M}$ with $n \geq 8$, the ribbon
 action on $\Phi_n$ evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
-This forms precisely the
+This is the
 [categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
 statement. It provides the structural reason a non-trivial action
 cannot coexist with finite mass at saturated $n$.
@@ -51,7 +51,7 @@ The functor $\mathcal{F}_{\text{mass}}$ takes an aether object
 $X$ to its mass endomorphism. The global section $\Phi_n$ at level
 $n$ provides the assignment of $\mathcal{F}_{\text{mass}}(A^{\otimes n})$
 that respects all the aether's monoidal-functor structure
-simultaneously—including the central full-twist action on each
+simultaneously, including the central full-twist action on each
 $A^{\otimes n}$. Demanding that $\Phi_n$ form a single global
 section, rather than a colimit of local pieces, enforces the
 aether-level constraint that the central action vanishes at

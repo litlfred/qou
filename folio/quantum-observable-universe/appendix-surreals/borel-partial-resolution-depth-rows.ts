@@ -6,7 +6,8 @@ export default remark({
   interprets: "prop:borel-partial-resolution",
   uses: [
     "prop:borel-partial-resolution",
-    "conj:depth-2-identification-bloch-suslin",
+    "prop:depth-2-identification-bloch-suslin",
+    "def:weight-two-dilogarithm-model",
     "thm:ideal-tetrahedron-volume",
   ],
   cites: ["suslin1991", "bloch2000", "thurston1978"],

@@ -352,7 +352,8 @@ inductive Lepton
   | neutrino
   deriving DecidableEq
 
-/-- The strand count of a lepton word. -/
+/-- The strand count of a lepton word. The neutrino itself counts as one strand
+(`FixedStrandQILP.leptonCount`); its word here is a two-strand diagram of the same framed unknot. -/
 def Lepton.strands : Lepton → ℕ
   | .charged _ => 3
   | .neutrino => 2

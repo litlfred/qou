@@ -10,7 +10,7 @@ import Mathlib.Tactic.Linarith
 
 **Proposition** ([`prop:co-lp-dual-binding`](../../../quantum-observable-universe/molecular-construction/co-lp-dual-binding.md)),
 conditional on each orbital channel binding (`b_i > 0`, the hypothesis the
-statement takes from `conj:h2-lp-dual-binding`; the values of `b_i` come from
+statement takes from `prop:h2-lp-dual-binding`; the values of `b_i` come from
 `conj:q-integer-mass-formula`, and only their signs are used here):
 
 *For `CO` every optimum of the covalent-bond-selection LP fills its budget

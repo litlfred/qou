@@ -22,7 +22,7 @@ The multiplicities are not interchangeable. The symmetric $\cosh$ weight carries
 - No composite carries a negative antisymmetric coefficient, so this decomposition supplies no attractive Coulomb channel and no negative charge.
 - The vanishing locus $n_+ = n_-$ annihilates the *symmetric* term, not the antisymmetric one; the antisymmetric-to-symmetric ratio diverges there rather than vanishing.
 
-The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: a hypercharge cannot be read off the writhe alongside $Q$, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
+The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. What follows establishes three structural facts beyond the decomposition: a hypercharge cannot be read off the writhe alongside $Q$, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
 
 **No hypercharge from the writhe.** If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is the Gell-Mann--Nishijima (strong) hypercharge $Y_s = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
 

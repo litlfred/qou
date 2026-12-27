@@ -30,8 +30,10 @@ Build: `cd tools/lean-rado && lake exe cache get && lake build`.
 | Locally finite triangulations and gluing | `LocTriangulation` |
 | Cell structure to triangulation | `Assembly` |
 | Given points as vertices (stellar subdivision) | `Subdivide` |
+| Mod-2 simplicial homology; `#V − #E + #F = b₀ − b₁ + b₂` | `SimplicialHomology` |
 | The theorems | `Compact`, `Main` |
 
-Bean `qou-0nr6`. Still open: the combinatorial Euler characteristic equals `2 - 2g`, and
+Bean `qou-0nr6`. Still open (bean `qou-ch2g`): the mod-2 Betti numbers of a triangulation are those
+of the space, so that the combinatorial Euler characteristic equals `2 - 2g`; and
 topological surfaces (Radó's theorem without a complex structure),
 which needs a different way to make the circles meet in finitely many points.

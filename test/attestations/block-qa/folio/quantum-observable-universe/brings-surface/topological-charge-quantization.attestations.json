@@ -177,6 +177,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e73d59b65c9",
+          "ts": "760a5f3b2cc9",
+          "lean": "1cca5b8a6e51",
+          "lean_statement": "c61cb35eb458"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "41eb00d43eb89bbd400baa19d2cdb77e64c752cf",
+        "notes": "Narrative follows MathlibExt.ReebResidue: weight decomposition, res_unique, id_ne_res, observerTrace_eq, coeff_unitForm_neg_one"
       }
     ],
     "proof-rater-strategy-clarity": [
