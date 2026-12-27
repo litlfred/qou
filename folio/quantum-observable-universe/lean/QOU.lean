@@ -12050,6 +12050,13 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.CartanCriterion
+import MathlibExt.CasimirRoots.KohnoLemma
+import MathlibExt.CasimirRoots.RootConnection
+import MathlibExt.CasimirRoots.RootVectors
+import MathlibExt.CasimirRoots.SemisimpleConnection
+import MathlibExt.CasimirRoots.SemisimpleRootVectors
+import MathlibExt.LocalizationDerivation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation.CutsConvergeIff
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
