@@ -16,9 +16,6 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-whitehead-lemmas"
   ],
-  "cites": [
-    "references/weibel1994"
-  ],
   "tags": [
     "lie-algebra-cohomology",
     "whitehead-lemma",
