@@ -28,8 +28,21 @@ Follow-up to qou-brw5, qou-hcth and qou-bh2f. Cited: `s40879-023-00706-0#corolla
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Result, 2026-12-27
 
 The plan above was replaced by a shorter proof with no computer search (`round5/bring-theta/PLAN-2.md`). Both statements are proved for the function field (`IsBring.theta_orbits`, `IsBring.theta_count`) and for the Riemann surface (`RiemannSurfaceField.bring_theta_orbits`, `bring_theta_count`). No `sorry`; propext, Classical.choice and Quot.sound only. The branch `claude/bring-theta-g0novz` is local until the owner answers the decision card. A second reading is asked for.
+
+## Second reading, 2026-12-27, by "Prove cited formal-group results in Lean"
+
+Read against sections 5.2 and 5.3 of the source: `SurfaceBringThetaOrbits.lean` (sha256 7c6781574234a90e…), `SurfaceBringThetaCount.lean` (a17193021d700735…) and the two statements in `BringThetaOrbits.lean`. **`bring_theta_orbits` is Corollary 5.7 and Theorem 5.9; both citation lines are right without "part".** Signed.
+
+- Parity: the source's odd and even are the parity of h⁰. `polesLE D` is L(D), so the last clause gives h⁰ = 0 on the ten even orbits and 1 on the four odd ones, for every divisor in the class. This is more than the parity, which is all that the two results need.
+- Orbits: the group is all biholomorphic maps, proved to have order 120. Size times order of the stabiliser of the class is 120, so the numbers are the sizes of the orbits. The first clause says that the fourteen orbits are all theta characteristics, the second that they are different. The sums are 136 and 120.
+- Nothing else is claimed in 5.7 or 5.9. The stabilisers and the explicit divisors in the proof of 5.7 (from the tritangent planes) are not part of the statement, nor are Corollary 5.10 and Theorem 5.11.
+- `IsCanonical 4 K` defines the canonical class by the Riemann-Roch equality for all divisors and not as the divisor of a differential. That fixes the same class, and `bring_unique_theta` shows that such a K exists, so the statement is not empty.
+- `IsCurve X bringEqs`: a holomorphic injective immersion onto the common zeros of the three power sums, so X is the curve itself.
+- `bring_theta_count` gives the totals only and rightly has no citation line. The function-field versions agree with their text.
+
+I read the statements and definitions. I did not compile the files or run the checks.
