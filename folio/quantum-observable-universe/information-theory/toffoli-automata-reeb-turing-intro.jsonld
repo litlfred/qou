@@ -14,6 +14,7 @@
   "kind": "prose",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions",
     "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
     "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
   ],
