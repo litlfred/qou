@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "1935a1a17b97cf99bcd7a3ab26795e5752ee10ef",
         "evidence": "Independent review agent compared statement and narrative proof against the Lean module named in authorNotes (2026-12-26, bean qou-tbue): statement matches hypotheses, quantifiers and base ring; every identity checked; narrative follows the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "4c872f8fef71",
+          "ts": "ce0c51aa278f",
+          "lean": "f2e6cee02153",
+          "lean_statement": "1e317125446d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
+        "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
       }
     ]
   }
