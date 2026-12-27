@@ -7832,6 +7832,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.FrameIndependence
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.FrameSection
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.Motion
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MoveCurves
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MoveCurves.DisjointCurves
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MoveSection
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PairAny
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.SeparatedBall
@@ -7863,6 +7864,8 @@ import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.GeneralPosition.VolumeBadVectors
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidDirections
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidIdeal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.AxisCoordApply
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.AxisCoordNe
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.ImDivAxisCoord
@@ -7990,6 +7993,9 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame.PointFrameEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame.PointFrameSmulOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.RegularValue.ExistsRegularValueFamily
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.Motion.ContDiffAtConj
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnRight
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.UnitaryOrigin
+import QOU.Transcendental.HyperbolicVolume.Neumann.Link.UnitaryPath
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldSum
 import QOU.Transcendental.HyperbolicVolume.Neumann.NotSameFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
