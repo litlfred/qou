@@ -7,7 +7,7 @@ Bean `qou-gu23`, gluing step of the Riemann–Hurwitz bridge over Radó (owner c
 2026-12-27).
 
 Let a finite group `G` act by homeomorphisms on a Hausdorff space `M`, with orbit map
-`π : M → M / G`. Let `f : X → M / G` be continuous at `c`, and let `F`, continuous on a set
+`π : M → M / G`. Let `f : X → M / G` be continuous at `c` within `S`, and let `F`, continuous on a set
 `S` with `c` in its closure, lift `f` on `S` (`π ∘ F = f` there). Suppose `c` has arbitrarily
 small neighbourhoods `N` with `N ∩ S` preconnected. Then `F` has a limit at `c` along `S`, and
 the limit lies over `f c` (`exists_tendsto_lift`).
@@ -36,7 +36,7 @@ open Set Filter Topology
 theorem exists_tendsto_lift {G M X : Type*} [Group G] [Finite G] [MulAction G M]
     [TopologicalSpace M] [T2Space M] [ContinuousConstSMul G M] [TopologicalSpace X]
     {S : Set X} {c : X} (hc : c ∈ closure S) (f : X → Quotient (MulAction.orbitRel G M))
-    (hf : ContinuousAt f c) (F : X → M) (hF : ContinuousOn F S)
+    (hf : Tendsto f (𝓝[S] c) (𝓝 (f c))) (F : X → M) (hF : ContinuousOn F S)
     (hFf : ∀ p ∈ S, Quotient.mk _ (F p) = f p)
     (hbasis : ∀ W ∈ 𝓝 c, ∃ N ∈ 𝓝 c, N ⊆ W ∧ IsPreconnected (N ∩ S)) :
     ∃ y : M, Quotient.mk _ y = f c ∧ Tendsto F (𝓝[S] c) (𝓝 y) := by
@@ -55,12 +55,14 @@ theorem exists_tendsto_lift {G M X : Type*} [Group G] [Finite G] [MulAction G M]
       (∀ g : G, ∀ y ∈ U, g • y ∈ U → g • x = x) →
       ∃ g₀ : G, ∃ N ∈ 𝓝 c, ∀ p ∈ N ∩ S, g₀⁻¹ • F p ∈ U := by
     intro U hUo hxU hinv hsep
-    have hπU : f ⁻¹' (Quotient.mk _ '' U) ∈ 𝓝 c :=
+    have hπU : f ⁻¹' (Quotient.mk _ '' U) ∈ 𝓝[S] c :=
       hf (hπ U hUo |>.mem_nhds (by rw [← hx]; exact ⟨x, hxU, rfl⟩))
-    obtain ⟨N, hN, hNW, hNc⟩ := hbasis _ hπU
+    obtain ⟨N', hN', hN'S⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.1 hπU
+    obtain ⟨N, hN, hNW', hNc⟩ := hbasis _ hN'
+    have hNW : ∀ p ∈ N ∩ S, f p ∈ Quotient.mk _ '' U := fun p hp => hN'S ⟨hNW' hp.1, hp.2⟩
     obtain ⟨p₀, hp₀N, hp₀S⟩ := mem_closure_iff_nhds.1 hc N hN
     have hcov : ∀ p ∈ N ∩ S, ∃ g : G, g⁻¹ • F p ∈ U := fun p hp =>
-      hover U (F p) (by rw [hFf p hp.2]; exact hNW hp.1)
+      hover U (F p) (by rw [hFf p hp.2]; exact hNW p hp)
     obtain ⟨g₀, hg₀⟩ := hcov p₀ ⟨hp₀N, hp₀S⟩
     refine ⟨g₀, N, hN, ?_⟩
     let A : Set M := (fun z => g₀⁻¹ • z) ⁻¹' U
