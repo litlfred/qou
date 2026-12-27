@@ -42,44 +42,44 @@ def schur21 (k : Fin d → R) : R := ∑ a, ∑ b, ∑ c, if a ≤ b ∧ a < c t
 def schur111 (k : Fin d → R) : R := ∑ a, ∑ b, ∑ c, if a < b ∧ b < c then k a * k b * k c else 0
 
 /-- The sum over the triples of a given shape. -/
-def tsum (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : R := ∑ a, ∑ b, ∑ c, k a * k b * k c * F a b c
+def sum3 (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : R := ∑ a, ∑ b, ∑ c, k a * k b * k c * F a b c
 
-theorem tsum_congr (k : Fin d → R) {F G : Fin d → Fin d → Fin d → R} (h : ∀ a b c, F a b c = G a b c) :
-    tsum k F = tsum k G := by rw [show F = G from funext fun a => funext fun b => funext fun c => h a b c]
+theorem sum3_congr (k : Fin d → R) {F G : Fin d → Fin d → Fin d → R} (h : ∀ a b c, F a b c = G a b c) :
+    sum3 k F = sum3 k G := by rw [show F = G from funext fun a => funext fun b => funext fun c => h a b c]
 
-theorem tsum_add (k : Fin d → R) (F G : Fin d → Fin d → Fin d → R) :
-    tsum k (fun a b c => F a b c + G a b c) = tsum k F + tsum k G := by
-  simp only [tsum, mul_add, sum_add_distrib]
+theorem sum3_add (k : Fin d → R) (F G : Fin d → Fin d → Fin d → R) :
+    sum3 k (fun a b c => F a b c + G a b c) = sum3 k F + sum3 k G := by
+  simp only [sum3, mul_add, sum_add_distrib]
 
-theorem tsum_mul (k : Fin d → R) (r : R) (F : Fin d → Fin d → Fin d → R) :
-    tsum k (fun a b c => r * F a b c) = r * tsum k F := by
-  simp only [tsum, mul_sum]
+theorem sum3_mul (k : Fin d → R) (r : R) (F : Fin d → Fin d → Fin d → R) :
+    sum3 k (fun a b c => r * F a b c) = r * sum3 k F := by
+  simp only [sum3, mul_sum]
   exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => by ring
 
-theorem tsum_swap₁ (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : tsum k F = tsum k fun a b c => F b a c := by
-  rw [tsum, sum_comm]
+theorem sum3_swap₁ (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : sum3 k F = sum3 k fun a b c => F b a c := by
+  rw [sum3, sum_comm]
   exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => by ring
 
-theorem tsum_swap₂ (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : tsum k F = tsum k fun a b c => F a c b := by
-  rw [tsum, sum_congr rfl fun a _ => sum_comm]
+theorem sum3_swap₂ (k : Fin d → R) (F : Fin d → Fin d → Fin d → R) : sum3 k F = sum3 k fun a b c => F a c b := by
+  rw [sum3, sum_congr rfl fun a _ => sum_comm]
   exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => by ring
 
 /-- The sum over `a = b = c`. -/
-def s₀ (k : Fin d → R) : R := tsum k fun a b c => if a = b ∧ b = c then 1 else 0
+def s₀ (k : Fin d → R) : R := sum3 k fun a b c => if a = b ∧ b = c then 1 else 0
 /-- The sum over `a = b < c`. -/
-def s₁ (k : Fin d → R) : R := tsum k fun a b c => if a = b ∧ b < c then 1 else 0
+def s₁ (k : Fin d → R) : R := sum3 k fun a b c => if a = b ∧ b < c then 1 else 0
 /-- The sum over `a < b = c`. -/
-def s₂ (k : Fin d → R) : R := tsum k fun a b c => if a < b ∧ b = c then 1 else 0
+def s₂ (k : Fin d → R) : R := sum3 k fun a b c => if a < b ∧ b = c then 1 else 0
 /-- The sum over `a < b < c`. -/
-def s₃ (k : Fin d → R) : R := tsum k fun a b c => if a < b ∧ b < c then 1 else 0
+def s₃ (k : Fin d → R) : R := sum3 k fun a b c => if a < b ∧ b < c then 1 else 0
 
-theorem s_def (k : Fin d → R) : tsum k (fun a b c => if a = b ∧ b = c then 1 else 0) = s₀ k ∧
-    tsum k (fun a b c => if a = b ∧ b < c then 1 else 0) = s₁ k ∧
-    tsum k (fun a b c => if a < b ∧ b = c then 1 else 0) = s₂ k ∧
-    tsum k (fun a b c => if a < b ∧ b < c then 1 else 0) = s₃ k := ⟨rfl, rfl, rfl, rfl⟩
+theorem s_def (k : Fin d → R) : sum3 k (fun a b c => if a = b ∧ b = c then 1 else 0) = s₀ k ∧
+    sum3 k (fun a b c => if a = b ∧ b < c then 1 else 0) = s₁ k ∧
+    sum3 k (fun a b c => if a < b ∧ b = c then 1 else 0) = s₂ k ∧
+    sum3 k (fun a b c => if a < b ∧ b < c then 1 else 0) = s₃ k := ⟨rfl, rfl, rfl, rfl⟩
 
 theorem schur3_eq (k : Fin d → R) : schur3 k = s₀ k + s₁ k + s₂ k + s₃ k := by
-  rw [s₀, s₁, s₂, s₃, ← tsum_add, ← tsum_add, ← tsum_add]
+  rw [s₀, s₁, s₂, s₃, ← sum3_add, ← sum3_add, ← sum3_add]
   refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => ?_
   simp only [Fin.lt_def, Fin.le_def, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring
@@ -89,50 +89,50 @@ theorem schur111_eq (k : Fin d → R) : schur111 k = s₃ k :=
 
 /-- Of the tableaux of shape `(2,1)` those with `a < c < b` are exchanged with `a < b < c`. -/
 theorem schur21_eq (k : Fin d → R) : schur21 k = s₁ k + s₂ k + 2 * s₃ k := by
-  have h1 : s₃ k = tsum k fun a b c => if a < c ∧ c < b then 1 else 0 := tsum_swap₂ _ _
+  have h1 : s₃ k = sum3 k fun a b c => if a < c ∧ c < b then 1 else 0 := sum3_swap₂ _ _
   rw [two_mul]
   nth_rw 2 [h1]
-  rw [s₁, s₂, s₃, ← tsum_add, ← tsum_add, ← tsum_add]
+  rw [s₁, s₂, s₃, ← sum3_add, ← sum3_add, ← sum3_add]
   refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => sum_congr rfl fun c _ => ?_
   simp only [Fin.lt_def, Fin.le_def, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring
 
 /-- The other orders of a triple give the same sums. -/
-theorem s₁_perm (k : Fin d → R) : tsum k (fun a b c => if a = c ∧ c < b then 1 else 0) = s₁ k ∧
-    tsum k (fun a b c => if b = c ∧ c < a then 1 else 0) = s₁ k :=
-  ⟨(tsum_swap₂ _ _).symm, ((tsum_swap₂ _ _).trans (tsum_swap₁ _ _)).symm⟩
+theorem s₁_perm (k : Fin d → R) : sum3 k (fun a b c => if a = c ∧ c < b then 1 else 0) = s₁ k ∧
+    sum3 k (fun a b c => if b = c ∧ c < a then 1 else 0) = s₁ k :=
+  ⟨(sum3_swap₂ _ _).symm, ((sum3_swap₂ _ _).trans (sum3_swap₁ _ _)).symm⟩
 
-theorem s₂_perm (k : Fin d → R) : tsum k (fun a b c => if b < a ∧ a = c then 1 else 0) = s₂ k ∧
-    tsum k (fun a b c => if c < a ∧ a = b then 1 else 0) = s₂ k :=
-  ⟨(tsum_swap₁ _ _).symm, ((tsum_swap₁ _ _).trans (tsum_swap₂ _ _)).symm⟩
+theorem s₂_perm (k : Fin d → R) : sum3 k (fun a b c => if b < a ∧ a = c then 1 else 0) = s₂ k ∧
+    sum3 k (fun a b c => if c < a ∧ a = b then 1 else 0) = s₂ k :=
+  ⟨(sum3_swap₁ _ _).symm, ((sum3_swap₁ _ _).trans (sum3_swap₂ _ _)).symm⟩
 
-theorem s₃_perm (k : Fin d → R) : tsum k (fun a b c => if a < c ∧ c < b then 1 else 0) = s₃ k ∧
-    tsum k (fun a b c => if b < a ∧ a < c then 1 else 0) = s₃ k ∧
-    tsum k (fun a b c => if c < a ∧ a < b then 1 else 0) = s₃ k ∧
-    tsum k (fun a b c => if b < c ∧ c < a then 1 else 0) = s₃ k ∧
-    tsum k (fun a b c => if c < b ∧ b < a then 1 else 0) = s₃ k :=
-  ⟨(tsum_swap₂ _ _).symm, (tsum_swap₁ _ _).symm, ((tsum_swap₁ _ _).trans (tsum_swap₂ _ _)).symm,
-    ((tsum_swap₂ _ _).trans (tsum_swap₁ _ _)).symm,
-    ((tsum_swap₂ _ _).trans ((tsum_swap₁ _ _).trans (tsum_swap₂ _ _))).symm⟩
+theorem s₃_perm (k : Fin d → R) : sum3 k (fun a b c => if a < c ∧ c < b then 1 else 0) = s₃ k ∧
+    sum3 k (fun a b c => if b < a ∧ a < c then 1 else 0) = s₃ k ∧
+    sum3 k (fun a b c => if c < a ∧ a < b then 1 else 0) = s₃ k ∧
+    sum3 k (fun a b c => if b < c ∧ c < a then 1 else 0) = s₃ k ∧
+    sum3 k (fun a b c => if c < b ∧ b < a then 1 else 0) = s₃ k :=
+  ⟨(sum3_swap₂ _ _).symm, (sum3_swap₁ _ _).symm, ((sum3_swap₁ _ _).trans (sum3_swap₂ _ _)).symm,
+    ((sum3_swap₂ _ _).trans (sum3_swap₁ _ _)).symm,
+    ((sum3_swap₂ _ _).trans ((sum3_swap₁ _ _).trans (sum3_swap₂ _ _))).symm⟩
 
-theorem tsum_one (k : Fin d → R) : tsum k (fun _ _ _ => 1) =
+theorem sum3_one (k : Fin d → R) : sum3 k (fun _ _ _ => 1) =
     s₀ k + 3 * (s₁ k + s₂ k) + 6 * s₃ k := by
-  have h : tsum k (fun _ _ _ => 1) =
-      1 * tsum k (fun a b c => if a = b ∧ b = c then 1 else 0)
-        + 1 * tsum k (fun a b c => if a = b ∧ b < c then 1 else 0)
-        + 1 * tsum k (fun a b c => if a = c ∧ c < b then 1 else 0)
-        + 1 * tsum k (fun a b c => if b = c ∧ c < a then 1 else 0)
-        + 1 * tsum k (fun a b c => if a < b ∧ b = c then 1 else 0)
-        + 1 * tsum k (fun a b c => if b < a ∧ a = c then 1 else 0)
-        + 1 * tsum k (fun a b c => if c < a ∧ a = b then 1 else 0)
-        + 1 * tsum k (fun a b c => if a < b ∧ b < c then 1 else 0)
-        + 1 * tsum k (fun a b c => if a < c ∧ c < b then 1 else 0)
-        + 1 * tsum k (fun a b c => if b < a ∧ a < c then 1 else 0)
-        + 1 * tsum k (fun a b c => if c < a ∧ a < b then 1 else 0)
-        + 1 * tsum k (fun a b c => if b < c ∧ c < a then 1 else 0)
-        + 1 * tsum k (fun a b c => if c < b ∧ b < a then 1 else 0) := by
-    simp only [← tsum_mul, ← tsum_add]
-    refine tsum_congr _ fun a b c => ?_
+  have h : sum3 k (fun _ _ _ => 1) =
+      1 * sum3 k (fun a b c => if a = b ∧ b = c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if a = b ∧ b < c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if a = c ∧ c < b then 1 else 0)
+        + 1 * sum3 k (fun a b c => if b = c ∧ c < a then 1 else 0)
+        + 1 * sum3 k (fun a b c => if a < b ∧ b = c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if b < a ∧ a = c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if c < a ∧ a = b then 1 else 0)
+        + 1 * sum3 k (fun a b c => if a < b ∧ b < c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if a < c ∧ c < b then 1 else 0)
+        + 1 * sum3 k (fun a b c => if b < a ∧ a < c then 1 else 0)
+        + 1 * sum3 k (fun a b c => if c < a ∧ a < b then 1 else 0)
+        + 1 * sum3 k (fun a b c => if b < c ∧ c < a then 1 else 0)
+        + 1 * sum3 k (fun a b c => if c < b ∧ b < a then 1 else 0) := by
+    simp only [← sum3_mul, ← sum3_add]
+    refine sum3_congr _ fun a b c => ?_
     simp only [Fin.lt_def, Fin.ext_iff]
     rcases lt_trichotomy (a : ℕ) b with h1 | h1 | h1 <;> rcases lt_trichotomy (b : ℕ) c with h2 | h2 | h2 <;>
       rcases lt_trichotomy (a : ℕ) c with h3 | h3 | h3 <;>
@@ -144,19 +144,19 @@ theorem tsum_one (k : Fin d → R) : tsum k (fun _ _ _ => 1) =
 
 variable (q qi : R)
 
-theorem tsum_D₁ (k : Fin d → R) : tsum k (fun a b _ => jimboDiag q qi a b) =
+theorem sum3_D₁ (k : Fin d → R) : sum3 k (fun a b _ => jimboDiag q qi a b) =
     q * s₀ k + (q + (q - qi)) * (s₁ k + s₂ k) + 3 * (q - qi) * s₃ k := by
-  have h : tsum k (fun a b _ => jimboDiag q qi a b) =
-      q * tsum k (fun a b c => if a = b ∧ b = c then 1 else 0)
-        + q * tsum k (fun a b c => if a = b ∧ b < c then 1 else 0)
-        + q * tsum k (fun a b c => if c < a ∧ a = b then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < b ∧ b = c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a = c ∧ c < b then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < b ∧ b < c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < c ∧ c < b then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if c < a ∧ a < b then 1 else 0) := by
-    simp only [← tsum_mul, ← tsum_add]
-    refine tsum_congr _ fun a b c => ?_
+  have h : sum3 k (fun a b _ => jimboDiag q qi a b) =
+      q * sum3 k (fun a b c => if a = b ∧ b = c then 1 else 0)
+        + q * sum3 k (fun a b c => if a = b ∧ b < c then 1 else 0)
+        + q * sum3 k (fun a b c => if c < a ∧ a = b then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < b ∧ b = c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a = c ∧ c < b then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < b ∧ b < c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < c ∧ c < b then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if c < a ∧ a < b then 1 else 0) := by
+    simp only [← sum3_mul, ← sum3_add]
+    refine sum3_congr _ fun a b c => ?_
     simp only [jimboDiag, Fin.lt_def, Fin.ext_iff]
     rcases lt_trichotomy (a : ℕ) b with h1 | h1 | h1 <;> rcases lt_trichotomy (b : ℕ) c with h2 | h2 | h2 <;>
       rcases lt_trichotomy (a : ℕ) c with h3 | h3 | h3 <;>
@@ -165,19 +165,19 @@ theorem tsum_D₁ (k : Fin d → R) : tsum k (fun a b _ => jimboDiag q qi a b) =
   simp only [s_def k]
   ring
 
-theorem tsum_D₂ (k : Fin d → R) : tsum k (fun _ b c => jimboDiag q qi b c) =
+theorem sum3_D₂ (k : Fin d → R) : sum3 k (fun _ b c => jimboDiag q qi b c) =
     q * s₀ k + (q + (q - qi)) * (s₁ k + s₂ k) + 3 * (q - qi) * s₃ k := by
-  have h : tsum k (fun _ b c => jimboDiag q qi b c) =
-      q * tsum k (fun a b c => if a = b ∧ b = c then 1 else 0)
-        + q * tsum k (fun a b c => if a < b ∧ b = c then 1 else 0)
-        + q * tsum k (fun a b c => if b = c ∧ c < a then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a = b ∧ b < c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if b < a ∧ a = c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < b ∧ b < c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if b < a ∧ a < c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if b < c ∧ c < a then 1 else 0) := by
-    simp only [← tsum_mul, ← tsum_add]
-    refine tsum_congr _ fun a b c => ?_
+  have h : sum3 k (fun _ b c => jimboDiag q qi b c) =
+      q * sum3 k (fun a b c => if a = b ∧ b = c then 1 else 0)
+        + q * sum3 k (fun a b c => if a < b ∧ b = c then 1 else 0)
+        + q * sum3 k (fun a b c => if b = c ∧ c < a then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a = b ∧ b < c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if b < a ∧ a = c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < b ∧ b < c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if b < a ∧ a < c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if b < c ∧ c < a then 1 else 0) := by
+    simp only [← sum3_mul, ← sum3_add]
+    refine sum3_congr _ fun a b c => ?_
     simp only [jimboDiag, Fin.lt_def, Fin.ext_iff]
     rcases lt_trichotomy (a : ℕ) b with h1 | h1 | h1 <;> rcases lt_trichotomy (b : ℕ) c with h2 | h2 | h2 <;>
       rcases lt_trichotomy (a : ℕ) c with h3 | h3 | h3 <;>
@@ -186,17 +186,17 @@ theorem tsum_D₂ (k : Fin d → R) : tsum k (fun _ b c => jimboDiag q qi b c) =
   simp only [s_def k]
   ring
 
-theorem tsum_D₃ (k : Fin d → R) : tsum k (fun a b c => if a = b then 0 else jimboDiag q qi a c) =
+theorem sum3_D₃ (k : Fin d → R) : sum3 k (fun a b c => if a = b then 0 else jimboDiag q qi a c) =
     q * (s₁ k + s₂ k) + (q - qi) * (s₂ k + 3 * s₃ k) := by
-  have h : tsum k (fun a b c => if a = b then 0 else jimboDiag q qi a c) =
-      q * tsum k (fun a b c => if a = c ∧ c < b then 1 else 0)
-        + q * tsum k (fun a b c => if b < a ∧ a = c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < b ∧ b = c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < b ∧ b < c then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if a < c ∧ c < b then 1 else 0)
-        + (q - qi) * tsum k (fun a b c => if b < a ∧ a < c then 1 else 0) := by
-    simp only [← tsum_mul, ← tsum_add]
-    refine tsum_congr _ fun a b c => ?_
+  have h : sum3 k (fun a b c => if a = b then 0 else jimboDiag q qi a c) =
+      q * sum3 k (fun a b c => if a = c ∧ c < b then 1 else 0)
+        + q * sum3 k (fun a b c => if b < a ∧ a = c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < b ∧ b = c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < b ∧ b < c then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if a < c ∧ c < b then 1 else 0)
+        + (q - qi) * sum3 k (fun a b c => if b < a ∧ a < c then 1 else 0) := by
+    simp only [← sum3_mul, ← sum3_add]
+    refine sum3_congr _ fun a b c => ?_
     simp only [jimboDiag, Fin.lt_def, Fin.ext_iff]
     rcases lt_trichotomy (a : ℕ) b with h1 | h1 | h1 <;> rcases lt_trichotomy (b : ℕ) c with h2 | h2 | h2 <;>
       rcases lt_trichotomy (a : ℕ) c with h3 | h3 | h3 <;>
@@ -205,17 +205,17 @@ theorem tsum_D₃ (k : Fin d → R) : tsum k (fun a b c => if a = b then 0 else 
   simp only [s_def k]
   ring
 
-theorem tsum_DD (k : Fin d → R) : tsum k (fun a b c => jimboDiag q qi a b * jimboDiag q qi b c) =
+theorem sum3_DD (k : Fin d → R) : sum3 k (fun a b c => jimboDiag q qi a b * jimboDiag q qi b c) =
     q ^ 2 * s₀ k + q * (q - qi) * (s₁ k + s₂ k) + (q - qi) ^ 2 * s₃ k := by
-  rw [s₀, s₁, s₂, s₃, ← tsum_add, ← tsum_mul, ← tsum_mul, ← tsum_mul, ← tsum_add, ← tsum_add]
-  refine tsum_congr _ fun a b c => ?_
+  rw [s₀, s₁, s₂, s₃, ← sum3_add, ← sum3_mul, ← sum3_mul, ← sum3_mul, ← sum3_add, ← sum3_add]
+  refine sum3_congr _ fun a b c => ?_
   simp only [jimboDiag, Fin.lt_def, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring
 
-theorem tsum_DDD (k : Fin d → R) : tsum k (fun a b c => jimboDiag q qi a b ^ 2 * jimboDiag q qi b c) =
+theorem sum3_DDD (k : Fin d → R) : sum3 k (fun a b c => jimboDiag q qi a b ^ 2 * jimboDiag q qi b c) =
     q ^ 3 * s₀ k + q ^ 2 * (q - qi) * s₁ k + (q - qi) ^ 2 * q * s₂ k + (q - qi) ^ 3 * s₃ k := by
-  rw [s₀, s₁, s₂, s₃, ← tsum_mul, ← tsum_mul, ← tsum_mul, ← tsum_mul, ← tsum_add, ← tsum_add, ← tsum_add]
-  refine tsum_congr _ fun a b c => ?_
+  rw [s₀, s₁, s₂, s₃, ← sum3_mul, ← sum3_mul, ← sum3_mul, ← sum3_mul, ← sum3_add, ← sum3_add, ← sum3_add]
+  refine sum3_congr _ fun a b c => ?_
   simp only [jimboDiag, Fin.lt_def, Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring
 
@@ -246,14 +246,14 @@ theorem wtrace_eq_trace {n : ℕ} (k : Fin d → R) (A : Module.End R (V R n d))
 def tri3 (a b c : Fin d) : ColorConfig 2 d := ![a, b, c]
 
 theorem wtrace_eq (k : Fin d → R) (A : Module.End R (V R 2 d)) :
-    wtrace k A = tsum k fun a b c => A (δ (tri3 a b c)) (tri3 a b c) := by
+    wtrace k A = sum3 k fun a b c => A (δ (tri3 a b c)) (tri3 a b c) := by
   let e : (Fin d × Fin d × Fin d) ≃ ColorConfig 2 d :=
     { toFun := fun p => tri3 p.1 p.2.1 p.2.2
       invFun := fun c => (c 0, c 1, c 2)
       left_inv := fun p => rfl
       right_inv := fun c => funext fun i => by fin_cases i <;> rfl }
   change ∑ c, _ = _
-  rw [← e.sum_comp, Fintype.sum_prod_type, tsum]
+  rw [← e.sum_comp, Fintype.sum_prod_type, sum3]
   refine sum_congr rfl fun a _ => ?_
   rw [Fintype.sum_prod_type]
   refine sum_congr rfl fun b _ => sum_congr rfl fun c _ => ?_
@@ -335,18 +335,18 @@ theorem wtrace_word (hqi : q * qi = 1) (k : Fin d → R) (i : Fin 6) :
         (q * (s₁ k + s₂ k) + (q - qi) * (s₂ k + 3 * s₃ k))] i := by
   fin_cases i
   · change wtrace k (jHom R hqi 2 d 1) = _
-    rw [map_one, wtrace_eq, tsum_congr k diag_one]; exact tsum_one k
+    rw [map_one, wtrace_eq, sum3_congr k diag_one]; exact sum3_one k
   · change wtrace k (jHom R hqi 2 d (Hecke.σ R q qi 2 0)) = _
-    rw [jHom_σ, wtrace_eq, tsum_congr k diag_s0]; exact tsum_D₁ q qi k
+    rw [jHom_σ, wtrace_eq, sum3_congr k diag_s0]; exact sum3_D₁ q qi k
   · change wtrace k (jHom R hqi 2 d (Hecke.σ R q qi 2 1)) = _
-    rw [jHom_σ, wtrace_eq, tsum_congr k diag_s1]; exact tsum_D₂ q qi k
+    rw [jHom_σ, wtrace_eq, sum3_congr k diag_s1]; exact sum3_D₂ q qi k
   · change wtrace k (jHom R hqi 2 d (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1)) = _
-    rw [map_mul, jHom_σ, jHom_σ, wtrace_eq, tsum_congr k diag_s01]; exact tsum_DD q qi k
+    rw [map_mul, jHom_σ, jHom_σ, wtrace_eq, sum3_congr k diag_s01]; exact sum3_DD q qi k
   · change wtrace k (jHom R hqi 2 d (Hecke.σ R q qi 2 1 * Hecke.σ R q qi 2 0)) = _
-    rw [map_mul, jHom_σ, jHom_σ, wtrace_eq, tsum_congr k diag_s10]; exact tsum_DD q qi k
+    rw [map_mul, jHom_σ, jHom_σ, wtrace_eq, sum3_congr k diag_s10]; exact sum3_DD q qi k
   · change wtrace k (jHom R hqi 2 d (Hecke.σ R q qi 2 0 * Hecke.σ R q qi 2 1 * Hecke.σ R q qi 2 0)) = _
     rw [map_mul (jHom R hqi 2 d), map_mul (jHom R hqi 2 d), jHom_σ, jHom_σ, wtrace_eq,
-      tsum_congr k diag_s010, tsum_add, tsum_DDD, tsum_D₃]
+      sum3_congr k diag_s010, sum3_add, sum3_DDD, sum3_D₃]
     rfl
 
 /-- The trace of an endomorphism of `R²`. -/
