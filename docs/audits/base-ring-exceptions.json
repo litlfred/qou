@@ -2303,6 +2303,11 @@
    "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",
    "reason": "The file has Theorem 5.9 and Corollary 5.7 of arXiv 2208.13692 for the function field. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is a field, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps on modules and words are over 𝔽₂-modules without a function field (SymmetricFiveModule.lean, SymmetricFiveWords.lean)."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean": {
+   "field-class": 2,
+   "pr": "issue #20456 (bean qou-tpc0); owner approved these entries on a decision card 2026-12-27 10:38Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqgLkuxzwgVy8c1TYf79vZV9q)",
+   "reason": "The file shows that the 120 tritangent planes of Bring's curve are all of them. The count of the planes is over integral domains of characteristic 0. The two remaining binders are in the part on odd theta characteristics: the function field E of the curve, which is a field by definition (its points are normalised valuations ν with ν(x⁻¹) = −ν(x)), and its algebraically closed field of constants k, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point."
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringTritangentPlanes.lean": {
    "field-class": 2,
    "pr": "issue #20317 (bean qou-thch); listed on the decision card of its pull request",

@@ -1,3 +1,5 @@
+The bond order $k$ of a [covalent bond](#def:covalent-bond-types) matches the single, double and triple bonds of chemistry.
+
 | Bond order $k$ | Chemical name | Shared electrons ($T(2,2)$ closures) | Linking sites consumed |
 |:-:|---|:-:|:-:|
 | 1 | Single bond | 1 | 1 per atom |

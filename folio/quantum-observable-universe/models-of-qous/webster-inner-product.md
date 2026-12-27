@@ -6,7 +6,7 @@ $$
   \langle \alpha, \beta \rangle_\varTheta := g_\varTheta(\alpha^{\sharp}, \beta^{\sharp}).
 $$
 
-This notation makes several dualities visually transparent:
+This notation makes three dualities explicit:
 
 - **Reeb duality.** The Reeb vector field $\xi$ is the metric dual to the contact form $\varTheta$: $\varTheta(X) = \langle \xi, X \rangle_\varTheta$ for all $X$.
 - **Adjoint definition.** The $q$-codifferential $\delta_q$ is uniquely characterised by $\langle d_q\alpha, \beta \rangle_\varTheta = \langle \alpha, \delta_q\beta \rangle_\varTheta$.

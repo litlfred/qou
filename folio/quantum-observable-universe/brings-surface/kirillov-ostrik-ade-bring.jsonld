@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k",
     "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k",
     "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-level-k",
-    "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-local-modules"
+    "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-local-modules",
+    "papers/quantum-observable-universe/blocks/prop-type-d-algebra-local-modules"
   ],
   "cites": [
     "references/kirillov-ostrik2002",

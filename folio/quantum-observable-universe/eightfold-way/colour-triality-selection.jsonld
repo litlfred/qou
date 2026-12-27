@@ -13,8 +13,8 @@
   "label": "prop:colour-triality-selection",
   "kind": "proposition",
   "title": "Colour-neutral composites are exactly mesons and baryons",
-  "cites": [
-    "references/fulton-harris1991"
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-singlet-criterion"
   ],
   "tags": [
     "eightfold-way",

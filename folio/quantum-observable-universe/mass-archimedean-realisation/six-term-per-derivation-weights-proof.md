@@ -20,7 +20,7 @@ the per-derivation reading above:
   the *atomic-braid mass formula* in the Particles chapter, the binding
   correction is $\alpha \cdot \sum_i \ln\lvert \hat V_i \rvert$
   where $\alpha = m_e \cdot 8G$ is the
-  [Borromean–Catalan binding scale](#conj:binding-scale-catalan) (itself a conjecture)
+  [Borromean energy scale](#def:binding-scale-catalan) (a chosen unit)
   and $G \approx 0.9160$ is Catalan's constant.  Per
   [the mass-endomorphism tower](#ident:mass-endomorphism-tower),
   $\alpha\,\ln\lvert V \rvert$ is the leading-order expansion of
