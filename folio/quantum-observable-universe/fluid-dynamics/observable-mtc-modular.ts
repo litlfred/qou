@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:observable-mtc-modular",
   title: "The truncated category at $q = e^{i\\pi/N}$ is modular with $N - 1$ simple objects",
   lean: {
-    ref: "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isModularFamily_of_isPrimitiveRoot",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.observable_mtc_modular",
     validation: "leanok",
   },
   proofs: ["prf:observable-mtc-modular"],
@@ -12,6 +12,7 @@ export default proposition({
   cites: ["turaev1994", "kauffman-lins1994"],
   tags: ["modular-tensor-category", "root-of-unity", "temperley-lieb", "jones-wenzl", "s-matrix"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-olta. lean.ref now names one theorem that states every item, in lean/HeckeTemperleyLieb/TLModularStatements.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-23",
