@@ -19,6 +19,16 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
 
 ## Done when
 - [x] Lean and pages.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-27, on one condition); owner card; merged.
 
 2026-12-27: head f8bb617e6b39fc01c363c1fb7c82dac7bd955ec3; card and second reading asked.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at f8bb617e6b: both pages, both proofs, the old versions, the Lean files, and the pages they rest on. `descentProjection_split` and `obstruction_class_unique` were recompiled from source; both use only propext, Classical.choice, Quot.sound.
+
+**descent-eigenspaces: signed.** The new item 1 matches the algebraic filter remark, which defines bosonic by [F_A, α] = 0 and fermionic by [F_A, α] ≠ 0. The old claim that every lifted mode commutes with the curvature was false; the equivalence is right in both directions, because lifting is multiplicative and injective. The page speaks of the lift of the curvature, not of the curvature at level n+1, which is correct. The kernel is zero exactly when ℓ∘r = id, shown by the transient element id − ℓ∘r. The lift and descent maps agree with the descent lemma. No other page that names bosonic modes uses the old claim.
+
+**quantum-characteristic-classes-unique: signed on one condition.** Items 1 to 3 and their proofs are right and match the Lean, including the sign of δ. In item 3, h_j g_jk = g'_jk h_k makes h̃_j ξ_jk h̃_k⁻¹ a lift of g'_jk with the same cocycle. In item 2, h_j = g_{ρ'(j)ρ(j)} goes from the ρ restriction to the ρ' restriction. The Lean takes arbitrary morphisms V_j → U_{r(j)} and evaluates on all T over the members, so it covers refinements on any site, with or without fibre products; surjectivity of 𝓔 → 𝓖 is not assumed.
+
+Condition: the last paragraph concludes for every object x_n of 𝔊_n, but the items treat only an extension given by one central extension of sheaves of groups 𝓑 → 𝓔 → 𝓖 on the whole site, with lifts on the overlaps. For the general central extension of gerbes in the definition, an object x makes 𝔊 neutral, but 𝔊' need not have a global object, so there need be no global 𝓔: the ξ are then isomorphisms between local lifts of x, not sections of one sheaf. Lifts on overlaps may also exist only after refining the overlaps. Either limit the conclusion to objects given by such data, or prove the items for isomorphisms in the gerbe (the same computation works there, in a groupoid with central 𝓑).
