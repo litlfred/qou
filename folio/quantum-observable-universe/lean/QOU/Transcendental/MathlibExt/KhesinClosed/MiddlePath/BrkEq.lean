@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint
 /-!
 # Paths through a middle point: `brk_eq`
 
-One step towards `paths`; see `MiddlePath.lean`.
+One step towards `link_err`; see `MiddlePath.lean`.
 
 Archimedean step: T1 brk_eq
 -/

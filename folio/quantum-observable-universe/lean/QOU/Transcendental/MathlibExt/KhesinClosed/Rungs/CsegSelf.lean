@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Rungs.CsegNear
 /-!
 # Short segments to a fixed point: `cseg_self`
 
-One step towards `volume`; see `Rungs.lean`.
+One step towards `rung_misses`; see `Rungs.lean`.
 
 Archimedean step: T2 cseg_self
 -/

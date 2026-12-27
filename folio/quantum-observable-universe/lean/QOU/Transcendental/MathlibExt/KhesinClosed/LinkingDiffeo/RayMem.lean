@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Gauss's linking integral under a diffeomorphism: `ray_mem`
 
-One step towards `Gauss's`; see `LinkingDiffeo.lean`.
+One step towards `gaussInt_diffeo`; see `LinkingDiffeo.lean`.
 
 Archimedean step: T2 ray_mem
 -/

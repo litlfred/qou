@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges.BentZero
 /-!
 # Edges in general position: `bent_one`
 
-One step towards `critical`; see `BentEdges.lean`.
+One step towards `ae_mcross_bent`; see `BentEdges.lean`.
 
 Archimedean step: T2 bent_one
 -/

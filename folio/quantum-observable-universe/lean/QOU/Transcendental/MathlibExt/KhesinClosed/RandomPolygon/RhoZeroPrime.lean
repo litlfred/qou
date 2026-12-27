@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.Ρ0
+import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.RhoZero
 
 /-!
 # Random polygons: `ρ0'`

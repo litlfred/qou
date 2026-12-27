@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops.MeasurableQuad
 /-!
 # The loops of a closed orbit as families: `isPathSystem_midPath`
 
-One step towards `paths`; see `EndLoops.lean`.
+One step towards `fam_leg`; see `EndLoops.lean`.
 
 Archimedean step: T1 isPathSystem_midPath
 -/

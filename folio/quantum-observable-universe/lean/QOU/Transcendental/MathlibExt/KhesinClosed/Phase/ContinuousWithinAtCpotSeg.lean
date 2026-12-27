@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Phase.PhaseEq
 /-!
 # The circle map of a closed curve in `ℝ³`: `continuousWithinAt_cpot_seg`
 
-One step towards `solid`; see `Phase.lean`.
+One step towards `phase_const`; see `Phase.lean`.
 
 Archimedean step: T2 continuousWithinAt_cpot_seg
 -/

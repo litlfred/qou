@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.ContinuousOnFder
 /-!
 # Gauss's linking integral under a diffeomorphism: `zoom_integrand`
 
-One step towards `Gauss's`; see `LinkingDiffeo.lean`.
+One step towards `gaussInt_diffeo`; see `LinkingDiffeo.lean`.
 
 Archimedean step: T2 zoom_integrand
 -/

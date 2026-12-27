@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges.MregOfChart
 /-!
 # Edges in general position: `mreg_const`
 
-One step towards `critical`; see `BentEdges.lean`.
+One step towards `ae_mcross_bent`; see `BentEdges.lean`.
 
 Archimedean step: T2 mreg_const
 -/

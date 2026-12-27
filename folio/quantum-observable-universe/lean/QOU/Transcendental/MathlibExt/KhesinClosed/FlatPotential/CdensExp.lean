@@ -5,7 +5,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # The flat angle has the weak derivative of a potential: `cdens_exp`
 
-One step towards `Fubini's`; see `FlatPotential.lean`.
+One step towards `integral_line_parts`; see `FlatPotential.lean`.
 
 Archimedean step: T2 cdens_exp
 -/

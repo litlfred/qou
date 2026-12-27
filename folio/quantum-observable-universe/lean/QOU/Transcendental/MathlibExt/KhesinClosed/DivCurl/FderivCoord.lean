@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl.TwoLeInfty
 /-!
 # The curl of a `C¹` field has no divergence: `fderiv_coord`
 
-One step towards `integration`; see `DivCurl.lean`.
+One step towards `divE_curlE`; see `DivCurl.lean`.
 
 Archimedean step: T2 fderiv_coord
 -/

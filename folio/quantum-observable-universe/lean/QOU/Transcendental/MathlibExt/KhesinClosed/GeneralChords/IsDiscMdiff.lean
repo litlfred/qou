@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords.VolumeCone
 /-!
 # Almost every chord from a point crosses a disc transversally: `IsDisc.mdiff`
 
-One step towards `critical`; see `GeneralChords.lean`.
+One step towards `ae_chord`; see `GeneralChords.lean`.
 
 Archimedean step: T2 IsDisc.mdiff
 -/

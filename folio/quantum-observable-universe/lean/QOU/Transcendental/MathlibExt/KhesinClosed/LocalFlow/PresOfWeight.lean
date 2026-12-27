@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow.ContDiffCurlECutoff
 /-!
 # Liouville's theorem near a point: `pres_of_weight`
 
-One step towards `cut-off`; see `LocalFlow.lean`.
+One step towards `exists_local_flow`; see `LocalFlow.lean`.
 
 Archimedean step: T2 pres_of_weight
 -/

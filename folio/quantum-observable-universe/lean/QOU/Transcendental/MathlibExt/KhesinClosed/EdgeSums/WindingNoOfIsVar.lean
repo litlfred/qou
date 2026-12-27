@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.IsVarWindingNo
 /-!
 # Crossing numbers and winding numbers add up over edges: `windingNo_of_isVar`
 
-One step towards `additivity`; see `EdgeSums.lean`.
+One step towards `windingNo_bdry`; see `EdgeSums.lean`.
 
 Archimedean step: T1 windingNo_of_isVar
 -/

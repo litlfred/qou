@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops.MeasurableCseg
 /-!
 # The loops of a closed orbit as families: `measurable_jn'`
 
-One step towards `paths`; see `EndLoops.lean`.
+One step towards `fam_leg`; see `EndLoops.lean`.
 
 Archimedean step: T1 measurable_jn'
 -/

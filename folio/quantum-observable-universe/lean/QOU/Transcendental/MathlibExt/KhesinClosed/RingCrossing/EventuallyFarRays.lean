@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing.NormEllipseSub
 /-!
 # Gauss's linking integral of a small ellipse around a point of a curve: `eventually_far_rays`
 
-One step towards `Gauss's`; see `RingCrossing.lean`.
+One step towards `gaussInt_ellipse`; see `RingCrossing.lean`.
 
 Archimedean step: T2 eventually_far_rays
 -/

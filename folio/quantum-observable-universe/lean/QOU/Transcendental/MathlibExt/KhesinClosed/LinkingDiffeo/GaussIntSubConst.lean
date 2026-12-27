@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.ClosedCurveMap
 /-!
 # Gauss's linking integral under a diffeomorphism: `gaussInt_sub_const`
 
-One step towards `Gauss's`; see `LinkingDiffeo.lean`.
+One step towards `gaussInt_diffeo`; see `LinkingDiffeo.lean`.
 
 Archimedean step: T2 gaussInt_sub_const
 -/

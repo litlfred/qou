@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatPotential.ContinuousCdens
 /-!
 # The flat angle has the weak derivative of a potential: `cdens_mem`
 
-One step towards `Fubini's`; see `FlatPotential.lean`.
+One step towards `integral_line_parts`; see `FlatPotential.lean`.
 
 Archimedean step: T2 cdens_mem
 -/

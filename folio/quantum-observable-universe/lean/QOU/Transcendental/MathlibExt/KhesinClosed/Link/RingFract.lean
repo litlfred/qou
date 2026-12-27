@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Link.ApartSymm
 /-!
 # The linking number of two disjoint loops: `ring_fract`
 
-One step towards `linking`; see `Link.lean`.
+One step towards `exists_link`; see `Link.lean`.
 
 Archimedean step: T2 ring_fract
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings.IsVarCrossing
 /-!
 # A step towards the next modules: `continuousOn_disc_circleMap`
 
-One step towards `linking`; see `DiscCrossings.lean`.
+One step towards `windingNo_eq_crossings`; see `DiscCrossings.lean`.
 
 Archimedean step: T2 continuousOn_disc_circleMap
 -/

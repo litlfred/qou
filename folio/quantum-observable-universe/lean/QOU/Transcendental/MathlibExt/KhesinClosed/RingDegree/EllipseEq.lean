@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.RingDegree.RingEq
 /-!
 # The linking integral of a small ring on a surface around a point of a curve: `ellipse_eq`
 
-One step towards `deformation`; see `RingDegree.lean`.
+One step towards `gaussInt_ring`; see `RingDegree.lean`.
 
 Archimedean step: T2 ellipse_eq
 -/

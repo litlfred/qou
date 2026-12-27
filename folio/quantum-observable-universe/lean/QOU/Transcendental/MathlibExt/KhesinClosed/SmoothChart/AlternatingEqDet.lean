@@ -1,4 +1,9 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothChart.Det3EqDet
+import QOU.Transcendental.MathlibExt.KhesinClosed.Det3Map
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
+import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 /-!
 # Charts onto `ℝ³`, and their orientation: `alternating_eq_det`
@@ -15,6 +20,9 @@ open MathlibExt.KhesinCorrected
 
 namespace MathlibExt.KhesinClosed
 
+/-- `ℝ³` with the maximum norm. -/
+abbrev R3 := Fin 3 → ℝ
+
 /-- An alternating form on the image of `ℝ³` is a multiple of the determinant. -/
 lemma alternating_eq_det {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (f : V [⋀^Fin 3]→L[ℝ] ℝ) (L : R3 →L[ℝ] V) (p q v : R3) :
@@ -30,7 +38,7 @@ lemma alternating_eq_det {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     funext i; fin_cases i <;> simp
   change f (fun i => L (![p, q, v] i)) =
     f (fun i => L ((Pi.basisFun ℝ (Fin 3)) i)) * (Pi.basisFun ℝ (Fin 3)).det ![p, q, v] at h2
-  rw [e1, ← det3_eq_det] at h2
+  rw [e1, ← det3_eq_basis_det] at h2
   have e3 : (fun i => L ((Pi.basisFun ℝ (Fin 3)) i)) =
       ![L (Pi.single 0 1), L (Pi.single 1 1), L (Pi.single 2 1)] := by
     funext i; fin_cases i <;> simp

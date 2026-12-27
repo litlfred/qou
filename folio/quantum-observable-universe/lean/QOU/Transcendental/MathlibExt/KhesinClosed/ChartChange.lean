@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChartChange.ContDiffAtChange₂
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartChange.ContDiffAtChangeTwo
 
 /-!
 # The change of two smooth charts

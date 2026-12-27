@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing.ExistsUniqueAngle
 /-!
 # Gauss's linking integral of a small ellipse around a point of a curve: `det3_expand`
 
-One step towards `Gauss's`; see `RingCrossing.lean`.
+One step towards `gaussInt_ellipse`; see `RingCrossing.lean`.
 
 Archimedean step: T2 det3_expand
 -/

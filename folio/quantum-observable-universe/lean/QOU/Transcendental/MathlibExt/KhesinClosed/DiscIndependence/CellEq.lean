@@ -5,7 +5,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 /-!
 # The number of crossings does not depend on the disc: `cell_eq`
 
-One step towards `linking`; see `DiscIndependence.lean`.
+One step towards `mSum_eq`; see `DiscIndependence.lean`.
 
 Archimedean step: T2 cell_eq
 -/

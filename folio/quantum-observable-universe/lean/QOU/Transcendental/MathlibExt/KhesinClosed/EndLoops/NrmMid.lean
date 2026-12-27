@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops.NrmTip
 /-!
 # The loops of a closed orbit as families: `nrm_mid`
 
-One step towards `paths`; see `EndLoops.lean`.
+One step towards `fam_leg`; see `EndLoops.lean`.
 
 Archimedean step: T1 nrm_mid
 -/

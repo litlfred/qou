@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePath.PiecewiseBrk
 /-!
 # Paths through a middle point: `brk_zero`
 
-One step towards `paths`; see `MiddlePath.lean`.
+One step towards `link_err`; see `MiddlePath.lean`.
 
 Archimedean step: T1 brk_zero
 -/

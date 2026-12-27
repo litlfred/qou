@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothApproximation
 /-!
 # Discs in general position: `IsMove.isDisc`
 
-One step towards `critical`; see `PerturbDisc.lean`.
+One step towards `exists_crosses_all`; see `PerturbDisc.lean`.
 
 Archimedean step: T2 IsMove.isDisc
 -/

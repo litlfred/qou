@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.AsymptoticLinking.MeanErgodicFlow
 /-!
 # The mean ergodic theorem in `L¹` for two measure-preserving maps: `n1_comp`
 
-One step towards `exists_tendsto_bav`; see `MeanErgodicMap.lean`.
+One step towards `exists_tendsto_bav₂`; see `MeanErgodicMap.lean`.
 
 Archimedean step: T3 n1_comp
 -/

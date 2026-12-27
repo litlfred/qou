@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums.ExistsCrossFun
 /-!
 # The linking number is additive: `IsFill.isLoop`
 
-One step towards `linking`; see `LinkSums.lean`.
+One step towards `link_fill_left`; see `LinkSums.lean`.
 
 Archimedean step: T2 IsFill.isLoop
 -/

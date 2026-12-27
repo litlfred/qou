@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings
 /-!
 # Crossings of a disc with joined and reversed curves: `differentiableAt_shift`
 
-One step towards `derivative`; see `JoinCrossings.lean`.
+One step towards `CrossesAt.rev`; see `JoinCrossings.lean`.
 
 Archimedean step: T1 differentiableAt_shift
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing.LineCrossing
 /-!
 # Gauss's linking integral of a small ellipse around a point of a curve: `isOpen_det3`
 
-One step towards `Gauss's`; see `RingCrossing.lean`.
+One step towards `gaussInt_ellipse`; see `RingCrossing.lean`.
 
 Archimedean step: T2 isOpen_det3
 -/

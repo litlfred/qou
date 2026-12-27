@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.Εd
+import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.EpsD
 
 /-!
 # Random polygons: `ball_l`

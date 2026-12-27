@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures.CoeDir
 /-!
 # The winding number on a disc with finitely many punctures: `add_dir`
 
-One step towards `winding`; see `Punctures.lean`.
+One step towards `isVar_punctured`; see `Punctures.lean`.
 
 Archimedean step: T2 add_dir
 -/

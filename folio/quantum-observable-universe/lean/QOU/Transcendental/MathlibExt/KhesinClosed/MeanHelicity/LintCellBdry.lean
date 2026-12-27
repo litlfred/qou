@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanHelicity.ContinuousFormFie
 /-!
 # The mean linking number of the unit loops is the helicity: `lint_cellBdry`
 
-One step towards `Fubini's`; see `MeanHelicity.lean`.
+One step towards `mean_eq_helicity`; see `MeanHelicity.lean`.
 
 Archimedean step: T2 lint_cellBdry
 -/

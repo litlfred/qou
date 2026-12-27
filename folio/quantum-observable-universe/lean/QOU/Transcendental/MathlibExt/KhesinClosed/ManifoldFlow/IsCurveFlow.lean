@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow.CurveEq
 /-!
 # The flow of a field near a point of a 3-manifold: `isCurve_flow`
 
-One step towards `uniqueness`; see `ManifoldFlow.lean`.
+One step towards `exists_flow_box`; see `ManifoldFlow.lean`.
 
 Archimedean step: T2 isCurve_flow
 -/

@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PerturbDisc
 /-!
 # Piecewise `C¹` curves as finitely many edges: `exists_gap`
 
-One step towards `compactness`; see `PiecewiseCurves.lean`.
+One step towards `exists_crossing_disc`; see `PiecewiseCurves.lean`.
 
 Archimedean step: T1 exists_gap
 -/

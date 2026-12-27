@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChangeEstimates.Det3Add₃
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChangeEstimates.Det3AddThree
 
 /-!
 # Estimates under a change of charts: `gauss_change`

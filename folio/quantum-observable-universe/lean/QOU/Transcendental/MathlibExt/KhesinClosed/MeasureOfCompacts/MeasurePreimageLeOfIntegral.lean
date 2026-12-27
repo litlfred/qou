@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # A step towards the next modules: `measure_preimage_le_of_integral`
 
-One step towards `approximation`; see `MeasureOfCompacts.lean`.
+One step towards `measurePreserving_of_integral`; see `MeasureOfCompacts.lean`.
 
 Archimedean step: T2 measure_preimage_le_of_integral
 -/

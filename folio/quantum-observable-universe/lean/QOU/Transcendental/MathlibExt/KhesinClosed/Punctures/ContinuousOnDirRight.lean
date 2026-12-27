@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures.IsVarDisc
 /-!
 # The winding number on a disc with finitely many punctures: `continuousOn_dir_right`
 
-One step towards `winding`; see `Punctures.lean`.
+One step towards `isVar_punctured`; see `Punctures.lean`.
 
 Archimedean step: T2 continuousOn_dir_right
 -/

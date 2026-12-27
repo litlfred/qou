@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap.CircleMapOfNotMem
 /-!
 # The circle map of a small loop in a space with a chart onto `ℝ³`: `ne_of_ne_symm`
 
-One step towards `winding`; see `CircleMap.lean`.
+One step towards `windingNo_const`; see `CircleMap.lean`.
 
 Archimedean step: T2 ne_of_ne_symm
 -/

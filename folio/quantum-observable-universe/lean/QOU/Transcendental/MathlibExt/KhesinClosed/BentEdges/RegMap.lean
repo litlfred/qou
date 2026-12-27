@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges.RegBent
 /-!
 # Edges in general position: `Reg.map`
 
-One step towards `critical`; see `BentEdges.lean`.
+One step towards `ae_mcross_bent`; see `BentEdges.lean`.
 
 Archimedean step: T2 Reg.map
 -/

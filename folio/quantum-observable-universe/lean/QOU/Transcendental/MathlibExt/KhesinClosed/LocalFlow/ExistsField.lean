@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LocalFlow.ExistsWeight
 /-!
 # Liouville's theorem near a point: `exists_field`
 
-One step towards `cut-off`; see `LocalFlow.lean`.
+One step towards `exists_local_flow`; see `LocalFlow.lean`.
 
 Archimedean step: T2 exists_field
 -/

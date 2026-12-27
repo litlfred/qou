@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords.VolumeCritical
 /-!
 # Almost every chord from a point crosses a disc transversally: `det3_zero_right`
 
-One step towards `critical`; see `GeneralChords.lean`.
+One step towards `ae_chord`; see `GeneralChords.lean`.
 
 Archimedean step: T2 det3_zero_right
 -/

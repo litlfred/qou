@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
 /-!
 # The linking number is symmetric: `gaussInt_symm`
 
-One step towards `linking`; see `LinkSymmetry.lean`.
+One step towards `Link.symm`; see `LinkSymmetry.lean`.
 
 Archimedean step: T2 gaussInt_symm
 -/

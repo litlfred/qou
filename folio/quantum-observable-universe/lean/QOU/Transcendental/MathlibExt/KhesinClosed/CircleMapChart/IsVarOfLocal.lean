@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap
 /-!
 # The winding number in the chart is Gauss's linking integral: `isVar_of_local`
 
-One step towards `Gauss's`; see `CircleMapChart.lean`.
+One step towards `windingNo_eq_gaussInt`; see `CircleMapChart.lean`.
 
 Archimedean step: T2 isVar_of_local
 -/

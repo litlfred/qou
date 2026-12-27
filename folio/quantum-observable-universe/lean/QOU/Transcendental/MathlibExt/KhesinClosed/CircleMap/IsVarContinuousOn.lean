@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap.IsVarTurn
 /-!
 # The circle map of a small loop in a space with a chart onto `ℝ³`: `IsVar.continuousOn`
 
-One step towards `winding`; see `CircleMap.lean`.
+One step towards `windingNo_const`; see `CircleMap.lean`.
 
 Archimedean step: T2 IsVar.continuousOn
 -/

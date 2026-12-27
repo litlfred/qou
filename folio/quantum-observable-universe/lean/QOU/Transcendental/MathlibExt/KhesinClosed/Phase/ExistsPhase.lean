@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Winding
 /-!
 # The circle map of a closed curve in `ℝ³`: `exists_phase`
 
-One step towards `solid`; see `Phase.lean`.
+One step towards `phase_const`; see `Phase.lean`.
 
 Archimedean step: T2 exists_phase
 -/

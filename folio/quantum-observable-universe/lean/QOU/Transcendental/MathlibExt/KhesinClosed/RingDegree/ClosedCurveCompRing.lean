@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.RingDegree.EllipseEq
 /-!
 # A step towards the next modules: `closedCurve_comp_ring`
 
-One step towards `deformation`; see `RingDegree.lean`.
+One step towards `gaussInt_ring`; see `RingDegree.lean`.
 
 Archimedean step: T2 closedCurve_comp_ring
 -/

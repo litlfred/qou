@@ -10,7 +10,7 @@ Archimedean step: T2 the kernel `1/r²` is integrable
 
 set_option autoImplicit false
 open MeasureTheory Filter Topology Set
-open scoped Manifold ContDiff ENNReal Matrix
+open scoped Manifold ContDiff ENNReal
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
 
 namespace MathlibExt.KhesinClosed
@@ -37,7 +37,7 @@ lemma turnJ_le_ker (E v : R3) :
     have h3 : s ^ 2 ≤ (3 * (nrm E)⁻¹) ^ 2 := pow_le_pow_left₀ hs0.le h2 2
     refine h3.trans (le_of_eq ?_)
     rw [AsymptoticLinking.ker]; field_simp; ring
-  have h4 : ‖E ⨯₃ v‖ / ‖E‖ ^ 2 ≤ 2 * ‖v‖ * s := by
+  have h4 : ‖crossProduct E v‖ / ‖E‖ ^ 2 ≤ 2 * ‖v‖ * s := by
     rw [div_le_iff₀ (by positivity)]
     refine (norm_cross_le E v).trans (le_of_eq ?_)
     rw [hs]; field_simp

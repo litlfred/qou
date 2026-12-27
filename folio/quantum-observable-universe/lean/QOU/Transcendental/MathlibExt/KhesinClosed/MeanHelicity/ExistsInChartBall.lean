@@ -5,7 +5,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean
 /-!
 # The mean linking number of the unit loops is the helicity: `exists_inChart_ball`
 
-One step towards `Fubini's`; see `MeanHelicity.lean`.
+One step towards `mean_eq_helicity`; see `MeanHelicity.lean`.
 
 Archimedean step: T2 exists_inChart_ball
 -/

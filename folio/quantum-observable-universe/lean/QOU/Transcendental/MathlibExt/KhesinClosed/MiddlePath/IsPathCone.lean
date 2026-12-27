@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePath.LegsPiecewise
 /-!
 # Paths through a middle point: `isPath_cone`
 
-One step towards `paths`; see `MiddlePath.lean`.
+One step towards `link_err`; see `MiddlePath.lean`.
 
 Archimedean step: T1 isPath_cone
 -/

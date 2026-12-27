@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePath.RevCseg
 /-!
 # Paths through a middle point: `Legs.symm_tip`
 
-One step towards `paths`; see `MiddlePath.lean`.
+One step towards `link_err`; see `MiddlePath.lean`.
 
 Archimedean step: T1 Legs.symm_tip
 -/

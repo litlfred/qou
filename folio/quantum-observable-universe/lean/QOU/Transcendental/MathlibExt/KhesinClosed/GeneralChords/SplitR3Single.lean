@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Function.Jacobian
 /-!
 # Almost every chord from a point crosses a disc transversally: `splitR3_single`
 
-One step towards `critical`; see `GeneralChords.lean`.
+One step towards `ae_chord`; see `GeneralChords.lean`.
 
 Archimedean step: T2 splitR3_single
 -/

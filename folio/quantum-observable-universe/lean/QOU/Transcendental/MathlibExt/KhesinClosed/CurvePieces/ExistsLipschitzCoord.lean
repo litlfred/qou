@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 /-!
 # A step towards the next modules: `exists_lipschitz_coord`
 
-One step towards `compactness`; see `CurvePieces.lean`.
+One step towards `null_of_near`; see `CurvePieces.lean`.
 
 Archimedean step: T2 exists_lipschitz_coord
 -/

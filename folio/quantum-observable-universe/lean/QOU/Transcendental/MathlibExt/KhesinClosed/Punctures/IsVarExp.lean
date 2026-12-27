@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures.NormRingSub
 /-!
 # The winding number on a disc with finitely many punctures: `isVar_exp`
 
-One step towards `winding`; see `Punctures.lean`.
+One step towards `isVar_punctured`; see `Punctures.lean`.
 
 Archimedean step: T2 isVar_exp
 -/

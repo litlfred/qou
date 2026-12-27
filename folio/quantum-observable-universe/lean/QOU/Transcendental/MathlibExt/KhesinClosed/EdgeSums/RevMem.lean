@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.JnMem
 /-!
 # Crossing numbers and winding numbers add up over edges: `rev_mem`
 
-One step towards `additivity`; see `EdgeSums.lean`.
+One step towards `windingNo_bdry`; see `EdgeSums.lean`.
 
 Archimedean step: T1 rev_mem
 -/

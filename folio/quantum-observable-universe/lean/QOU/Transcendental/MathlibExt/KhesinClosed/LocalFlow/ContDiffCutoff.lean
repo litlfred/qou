@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 /-!
 # Liouville's theorem near a point: `contDiff_cutoff`
 
-One step towards `cut-off`; see `LocalFlow.lean`.
+One step towards `exists_local_flow`; see `LocalFlow.lean`.
 
 Archimedean step: T2 contDiff_cutoff
 -/

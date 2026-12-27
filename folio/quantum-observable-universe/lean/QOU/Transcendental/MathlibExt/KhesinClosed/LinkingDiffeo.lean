@@ -26,10 +26,6 @@ theorem gaussInt_diffeo {φ : E3 → E3} {W : Set E3} {p : E3} (hW : Convex ℝ 
     (hηW : ∀ t ∈ Icc 0 b, η t ∈ W) (hd : ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, γ s ≠ η t) :
     gaussInt a b (fun s => φ (γ s)) (fun t => φ (η t)) =
       SignType.sign (LinearMap.det (fderiv ℝ φ p : E3 →ₗ[ℝ] E3)) * gaussInt a b γ η := by
-  let A := LinearMap.toMatrix' (fderiv ℝ φ p : E3 →ₗ[ℝ] E3)
-  have hAdet : A.det = LinearMap.det (fderiv ℝ φ p : E3 →ₗ[ℝ] E3) := LinearMap.det_toMatrix' _
-  have hA : ∀ x, A.mulVec x = fderiv ℝ φ p x := fun x => LinearMap.toMatrix'_mulVec _ _
-  have hA0 : A.det ≠ 0 := hAdet ▸ hdet
   have hpos : ∀ τ ∈ Icc (0 : ℝ) 1, τ ≠ 0 → ∀ x ∈ W,
       zoom φ p τ x = τ⁻¹ • (φ (p + τ • (x - p)) - φ p) := fun τ hτ h0 x hx => by
     rw [← zoom_mul hW hWo hφ hp hτ hx, inv_smul_smul₀ h0]
@@ -37,8 +33,8 @@ theorem gaussInt_diffeo {φ : E3 → E3} {W : Set E3} {p : E3} (hW : Convex ℝ 
       ∀ τ ∈ Icc (0 : ℝ) 1, ClosedCurve a fun s => zoom φ p τ (γ s) := by
     intro a γ hγ hγW τ hτ
     rcases eq_or_ne τ 0 with rfl | h0
-    · simp only [zoom_zero, ← hA]
-      refine closedCurve_mulVec (γ := fun s => γ s - p) ?_ A
+    · simp only [zoom_zero]
+      refine closedCurve_linear (γ := fun s => γ s - p) ?_ (fderiv ℝ φ p : E3 →ₗ[ℝ] E3)
       exact ClosedCurve.map (φ := fun x => x - p) isOpen_univ (by fun_prop) hγ
         fun _ _ => mem_univ _
     · have h1 : ClosedCurve a fun s => τ⁻¹ • (φ (p + τ • (γ s - p)) - φ p) := by
@@ -65,8 +61,8 @@ theorem gaussInt_diffeo {φ : E3 → E3} {W : Set E3} {p : E3} (hW : Convex ℝ 
   have hne : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ x ∈ W, ∀ y ∈ W, x ≠ y → zoom φ p τ x ≠ zoom φ p τ y := by
     intro τ hτ x hx y hy hxy
     rcases eq_or_ne τ 0 with rfl | h0
-    · rw [zoom_zero, zoom_zero, ← hA, ← hA]
-      exact mulVec_ne hA0 fun h => hxy (sub_left_injective h)
+    · rw [zoom_zero, zoom_zero]
+      exact (injective_of_det hdet).ne fun h => hxy (sub_left_injective h)
     · intro h
       have h1 := congrArg (τ • ·) h
       simp only [zoom_mul hW hWo hφ hp hτ hx, zoom_mul hW hWo hφ hp hτ hy] at h1
@@ -78,9 +74,9 @@ theorem gaussInt_diffeo {φ : E3 → E3} {W : Set E3} {p : E3} (hW : Convex ℝ 
   have hs : ∀ {a : ℝ} {γ : ℝ → E3}, ClosedCurve a γ → ClosedCurve a fun s => γ s - p :=
     fun h => ClosedCurve.map (φ := fun x => x - p) isOpen_univ (by fun_prop) h
       fun _ _ => mem_univ _
-  have h2 := gaussInt_linear A hA0 (hs hγ) (hs hη) fun s hs t ht h =>
+  have h2 := gaussInt_linear _ hdet (hs hγ) (hs hη) fun s hs t ht h =>
     hd s hs t ht (sub_left_injective h)
-  simp only [hA, gaussInt_sub_const, hAdet] at h2
+  simp only [ContinuousLinearMap.coe_coe, gaussInt_sub_const] at h2
   simp only [zoom_zero] at h1
   rw [← h2, h1, ← gaussInt_sub_const a b (fun s => φ (γ s)) (fun t => φ (η t)) (φ p)]
   -- the two pairs of curves agree on the intervals

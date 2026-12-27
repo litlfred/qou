@@ -5,7 +5,7 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 /-!
 # Gauss's linking integral of a small ellipse around a point of a curve: `exists_unique_angle`
 
-One step towards `Gauss's`; see `RingCrossing.lean`.
+One step towards `gaussInt_ellipse`; see `RingCrossing.lean`.
 
 Archimedean step: T2 exists_unique_angle
 -/

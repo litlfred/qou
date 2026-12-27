@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves.ExistsCountabl
 /-!
 # Piecewise `C¹` curves as finitely many edges: `contDiffOn_chart`
 
-One step towards `compactness`; see `PiecewiseCurves.lean`.
+One step towards `exists_crossing_disc`; see `PiecewiseCurves.lean`.
 
 Archimedean step: T1 contDiffOn_chart
 -/

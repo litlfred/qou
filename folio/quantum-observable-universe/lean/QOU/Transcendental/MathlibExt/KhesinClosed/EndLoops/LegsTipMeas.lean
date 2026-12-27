@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops.LegsJoint
 /-!
 # The loops of a closed orbit as families: `Legs.tip_meas`
 
-One step towards `paths`; see `EndLoops.lean`.
+One step towards `fam_leg`; see `EndLoops.lean`.
 
 Archimedean step: T1 Legs.tip_meas
 -/

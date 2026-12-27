@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry.LinkEqZeroOfFar
 /-!
 # The linking number is symmetric: `link_small_symm`
 
-One step towards `linking`; see `LinkSymmetry.lean`.
+One step towards `Link.symm`; see `LinkSymmetry.lean`.
 
 Archimedean step: T2 link_small_symm
 -/

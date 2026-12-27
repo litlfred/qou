@@ -6,7 +6,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 /-!
 # The winding number on a disc with finitely many punctures: `IsVar.zpow`
 
-One step towards `winding`; see `Punctures.lean`.
+One step towards `isVar_punctured`; see `Punctures.lean`.
 
 Archimedean step: T2 IsVar.zpow
 -/

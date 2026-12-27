@@ -1,74 +1,65 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear.SignMulSelfPos
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear.SignedPermutation
 
 /-!
 # Gauss's linking integral under a linear map
 
 An invertible linear map of `ℝ³` multiplies Gauss's linking integral of two disjoint closed curves
-by the sign of its determinant (`gaussInt_linear`). An invertible matrix is a product of
-transvections, which are deformed to the identity, and of a diagonal matrix, which is deformed to
-a diagonal matrix of signs.
+by the sign of its determinant (`gaussInt_linear`). The images of the three basis vectors are
+replaced one after the other by basis vectors, up to sign, along segments on which the determinant
+keeps its sign. This deforms the map to an isometry, for which the integral is computed.
 
 Archimedean step: T2 gaussInt_linear linking integral under linear maps
 -/
 
 set_option autoImplicit false
-open MeasureTheory Filter Topology Set Real Matrix
+open MeasureTheory Filter Topology Set Real
 open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed
 
 /-- **An invertible linear map multiplies Gauss's linking integral by the sign of its
 determinant.** -/
-theorem gaussInt_linear (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A.det ≠ 0) :
-    ∀ {a b : ℝ} {γ η : ℝ → E3}, ClosedCurve a γ → ClosedCurve b η →
-      (∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, γ s ≠ η t) →
-      gaussInt a b (fun s => A *ᵥ γ s) (fun s => A *ᵥ η s) =
-        SignType.sign A.det * gaussInt a b γ η := by
-  refine Matrix.diagonal_transvection_induction_of_det_ne_zero (fun A => ∀ {a b : ℝ}
-    {γ η : ℝ → E3}, ClosedCurve a γ → ClosedCurve b η →
-      (∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, γ s ≠ η t) →
-      gaussInt a b (fun s => A *ᵥ γ s) (fun s => A *ᵥ η s) =
-        SignType.sign A.det * gaussInt a b γ η) A hA ?_ ?_ ?_
-  · intro D hD a b γ η hγ hη hd
-    have hDi : ∀ i, D i ≠ 0 := fun i h => hD (by
-      rw [det_diagonal]; exact Finset.prod_eq_zero (Finset.mem_univ i) h)
-    let S : Fin 3 → ℝ := fun i => SignType.sign (D i)
-    have hS : ∀ i, S i ^ 2 = 1 := fun i => by
-      rcases (hDi i).lt_or_gt with h | h <;> simp [S, sign_neg, sign_pos, h]
-    let P : ℝ → Matrix (Fin 3) (Fin 3) ℝ := fun τ => diagonal fun i => (1 - τ) * S i + τ * D i
-    have hP : Continuous P := by unfold P; fun_prop
-    have h1 := gaussInt_path hγ hη hd hP fun τ hτ => by
-      rw [det_diagonal]
-      refine Finset.prod_ne_zero_iff.2 fun i _ h => ?_
-      have h2 : 0 < S i * D i := sign_mul_self_pos (hDi i)
-      have h3 := hS i
-      have h4 : (1 - τ) + τ * (S i * D i) = 0 := by linear_combination S i * h - (1 - τ) * h3
-      rcases hτ.1.eq_or_lt with h5 | h5
-      · rw [← h5] at h4; norm_num at h4
-      · have := mul_pos h5 h2
-        linarith [hτ.2]
-    have e0 : P 0 = diagonal S := by simp [P]
-    have e1 : P 1 = diagonal D := by simp [P]
-    rw [e0, e1] at h1
-    rw [← h1, gaussInt_signs hγ hη hS, det_diagonal, det_diagonal]
-    congr 1
-    simp only [S, Fin.prod_univ_three, sign_mul, SignType.coe_mul]
-  · intro t a b γ η hγ hη hd
-    let P : ℝ → Matrix (Fin 3) (Fin 3) ℝ := fun τ => 1 + τ • Matrix.single t.i t.j t.c
-    have hP : Continuous P := by unfold P; fun_prop
-    have hPt : ∀ τ, P τ = transvection t.i t.j (τ * t.c) := fun τ => by
-      simp [P, transvection, Matrix.smul_single]
-    have h1 := gaussInt_path hγ hη hd hP fun τ _ => by
-      rw [hPt, det_transvection_of_ne _ _ t.hij]; exact one_ne_zero
-    have e0 : P 0 = 1 := by simp [P]
-    have e1 : P 1 = t.toMatrix := by rw [hPt, one_mul]; rfl
-    rw [e0, e1] at h1
-    simp only [one_mulVec] at h1
-    rw [← h1, TransvectionStruct.det, sign_one, SignType.coe_one, one_mul]
-  · intro A B hA hB iA iB a b γ η hγ hη hd
-    have h1 := iA (closedCurve_mulVec hγ B) (closedCurve_mulVec hη B)
-      fun s hs t ht => mulVec_ne hB (hd s hs t ht)
-    simp only [mulVec_mulVec] at h1
-    rw [h1, iB hγ hη hd, det_mul, sign_mul, SignType.coe_mul, mul_assoc]
+theorem gaussInt_linear (f : E3 →ₗ[ℝ] E3) (hf : LinearMap.det f ≠ 0) {a b : ℝ} {γ η : ℝ → E3}
+    (hγ : ClosedCurve a γ) (hη : ClosedCurve b η)
+    (hd : ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, γ s ≠ η t) :
+    gaussInt a b (fun s => f (γ s)) (fun s => f (η s)) =
+      SignType.sign (LinearMap.det f) * gaussInt a b γ η := by
+  let c : Fin 3 → E3 := fun i => f (Pi.single i 1)
+  have hc : colMap c = f := colMap_columns f
+  rw [← hc] at hf ⊢
+  obtain ⟨j₀, s₀, h0, p0⟩ := exists_basis_vector c 0 hf
+  have g0 := gaussInt_update hγ hη hd c 0 _ p0
+  obtain ⟨j₁, s₁, h1, p1⟩ := exists_basis_vector _ 1 (right_ne_zero_of_mul p0.ne')
+  have g1 := gaussInt_update hγ hη hd _ 1 _ p1
+  obtain ⟨j₂, s₂, h2, p2⟩ := exists_basis_vector _ 2 (right_ne_zero_of_mul p1.ne')
+  have g2 := gaussInt_update hγ hη hd _ 2 _ p2
+  have e : Function.update (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3))) 1
+      (s₁ • (Pi.single j₁ 1 : E3))) 2 (s₂ • (Pi.single j₂ 1 : E3)) =
+      fun i => ![s₀, s₁, s₂] i • (Pi.single (![j₀, j₁, j₂] i) 1 : E3) := by
+    funext i; fin_cases i <;> simp [Function.update]
+  have hD := right_ne_zero_of_mul p2.ne'
+  have hS : 0 < LinearMap.det (colMap c) * LinearMap.det (colMap (Function.update
+      (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3))) 1 (s₁ • (Pi.single j₁ 1 : E3))) 2
+        (s₂ • (Pi.single j₂ 1 : E3)))) := by
+    have h3 := mul_pos (mul_pos p0 p1) p2
+    have h4 : 0 < (LinearMap.det (colMap (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3)))) *
+      LinearMap.det (colMap (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3))) 1
+        (s₁ • (Pi.single j₁ 1 : E3))))) ^ 2 := pow_pos (abs_pos.2 p1.ne') 2 |>.trans_eq (sq_abs _)
+    refine pos_of_mul_pos_left (b := (LinearMap.det (colMap (Function.update c 0
+      (s₀ • (Pi.single j₀ 1 : E3)))) * LinearMap.det (colMap (Function.update (Function.update c 0
+        (s₀ • (Pi.single j₀ 1 : E3))) 1 (s₁ • (Pi.single j₁ 1 : E3))))) ^ 2) ?_ h4.le
+    refine h3.trans_eq ?_
+    ring
+  rw [g0, g1, g2]
+  rw [e] at hD hS ⊢
+  obtain ⟨iso, sq⟩ := signed_permutation (j := ![j₀, j₁, j₂]) (s := ![s₀, s₁, s₂])
+    (fun i => by fin_cases i <;> assumption) hD
+  rw [gaussInt_isometry hγ hη iso]
+  congr 1
+  rcases mul_self_eq_one_iff.1 ((pow_two _).symm.trans sq) with h | h
+  · rw [h, mul_one] at hS
+    rw [h, sign_pos hS, SignType.coe_one]
+  · rw [h, mul_neg_one, neg_pos] at hS
+    rw [h, sign_neg hS, SignType.coe_neg_one]
 
 end MathlibExt.KhesinClosed

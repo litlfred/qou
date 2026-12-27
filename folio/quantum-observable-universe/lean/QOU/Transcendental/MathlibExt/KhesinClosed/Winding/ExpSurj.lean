@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 /-!
 # The variation of the angle along a curve in the circle: `exp_surj`
 
-One step towards `continuous`; see `Winding.lean`.
+One step towards `IsVar.deform`; see `Winding.lean`.
 
 Archimedean step: T2 exp_surj
 -/

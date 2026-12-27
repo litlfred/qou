@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry.GaussIntSymm
 /-!
 # The linking number is symmetric: `Link.symm_chart`
 
-One step towards `linking`; see `LinkSymmetry.lean`.
+One step towards `Link.symm`; see `LinkSymmetry.lean`.
 
 Archimedean step: T2 Link.symm_chart
 -/

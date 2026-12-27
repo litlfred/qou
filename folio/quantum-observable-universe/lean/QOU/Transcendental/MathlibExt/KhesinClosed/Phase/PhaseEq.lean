@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Phase.ExistsPhase
 /-!
 # The circle map of a closed curve in `ℝ³`: `phase_eq`
 
-One step towards `solid`; see `Phase.lean`.
+One step towards `phase_const`; see `Phase.lean`.
 
 Archimedean step: T2 phase_eq
 -/

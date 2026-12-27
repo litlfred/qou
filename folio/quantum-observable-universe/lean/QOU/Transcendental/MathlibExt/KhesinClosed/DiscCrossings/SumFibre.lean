@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscCrossings.GaussIntCrossing
 /-!
 # The winding number counts the crossings of a small loop with a spanning disc: `sum_fibre`
 
-One step towards `linking`; see `DiscCrossings.lean`.
+One step towards `windingNo_eq_crossings`; see `DiscCrossings.lean`.
 
 Archimedean step: T2 sum_fibre
 -/

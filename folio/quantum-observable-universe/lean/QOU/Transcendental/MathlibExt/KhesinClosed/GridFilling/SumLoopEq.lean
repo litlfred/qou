@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling.ExistsNear
 /-!
 # Filling a contractible loop by small cells: `sum_loop_eq`
 
-One step towards `uniform`; see `GridFilling.lean`.
+One step towards `exists_subdivision`; see `GridFilling.lean`.
 
 Archimedean step: T1 sum_loop_eq
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Winding.IsVarEqZero
 /-!
 # The variation of the angle along a curve in the circle: `IsVar.eq_of_ne_neg`
 
-One step towards `continuous`; see `Winding.lean`.
+One step towards `IsVar.deform`; see `Winding.lean`.
 
 Archimedean step: T2 IsVar.eq_of_ne_neg
 -/

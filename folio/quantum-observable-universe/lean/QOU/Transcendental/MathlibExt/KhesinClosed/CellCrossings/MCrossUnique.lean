@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign
 /-!
 # The boundary of a small cell and a disc: `MCross.unique`
 
-One step towards `linking`; see `CellCrossings.lean`.
+One step towards `windingNo_cell`; see `CellCrossings.lean`.
 
 Archimedean step: T2 MCross.unique
 -/

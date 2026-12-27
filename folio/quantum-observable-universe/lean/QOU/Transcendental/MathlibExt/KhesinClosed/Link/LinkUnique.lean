@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Link.SpansApart
 /-!
 # The linking number of two disjoint loops: `Link.unique`
 
-One step towards `linking`; see `Link.lean`.
+One step towards `exists_link`; see `Link.lean`.
 
 Archimedean step: T2 Link.unique
 -/

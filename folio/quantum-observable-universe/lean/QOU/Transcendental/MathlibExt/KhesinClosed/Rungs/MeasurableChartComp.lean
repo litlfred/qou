@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop
 /-!
 # Short segments to a fixed point: `measurable_chart_comp`
 
-One step towards `volume`; see `Rungs.lean`.
+One step towards `rung_misses`; see `Rungs.lean`.
 
 Archimedean step: T2 measurable_chart_comp
 -/

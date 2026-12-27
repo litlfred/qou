@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Winding.IsVarInv
 /-!
 # The variation of the angle along a curve in the circle: `IsVar.const`
 
-One step towards `continuous`; see `Winding.lean`.
+One step towards `IsVar.deform`; see `Winding.lean`.
 
 Archimedean step: T2 IsVar.const
 -/

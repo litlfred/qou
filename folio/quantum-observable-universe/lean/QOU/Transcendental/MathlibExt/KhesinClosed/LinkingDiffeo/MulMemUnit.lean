@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.RayMem
 /-!
 # Gauss's linking integral under a diffeomorphism: `mul_mem_unit`
 
-One step towards `Gauss's`; see `LinkingDiffeo.lean`.
+One step towards `gaussInt_diffeo`; see `LinkingDiffeo.lean`.
 
 Archimedean step: T2 mul_mem_unit
 -/

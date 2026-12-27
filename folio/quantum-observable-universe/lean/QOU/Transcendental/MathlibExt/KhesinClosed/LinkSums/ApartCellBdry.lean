@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums.IsFillIsLoop
 /-!
 # The linking number is additive: `apart_cellBdry`
 
-One step towards `linking`; see `LinkSums.lean`.
+One step towards `link_fill_left`; see `LinkSums.lean`.
 
 Archimedean step: T2 apart_cellBdry
 -/

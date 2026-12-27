@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Link.LinkUnique
 /-!
 # The linking number of two disjoint loops: `exists_link_disc`
 
-One step towards `linking`; see `Link.lean`.
+One step towards `exists_link`; see `Link.lean`.
 
 Archimedean step: T2 exists_link_disc
 -/

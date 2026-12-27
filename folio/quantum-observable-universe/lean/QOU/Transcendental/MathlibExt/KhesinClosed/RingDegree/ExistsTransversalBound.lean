@@ -6,7 +6,7 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 /-!
 # A step towards the next modules: `exists_transversal_bound`
 
-One step towards `deformation`; see `RingDegree.lean`.
+One step towards `gaussInt_ring`; see `RingDegree.lean`.
 
 Archimedean step: T2 exists_transversal_bound
 -/

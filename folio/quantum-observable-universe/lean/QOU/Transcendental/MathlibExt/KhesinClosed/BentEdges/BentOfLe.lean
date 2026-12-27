@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
 /-!
 # Edges in general position: `bent_of_le`
 
-One step towards `critical`; see `BentEdges.lean`.
+One step towards `ae_mcross_bent`; see `BentEdges.lean`.
 
 Archimedean step: T2 bent_of_le
 -/

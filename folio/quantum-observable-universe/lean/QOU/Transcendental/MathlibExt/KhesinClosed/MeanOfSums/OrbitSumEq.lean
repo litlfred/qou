@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap
 /-!
 # A quantity that is almost a double sum over two orbits has a mean limit: `orbitSum_eq`
 
-One step towards `passage`; see `MeanOfSums.lean`.
+One step towards `exists_mean_limit`; see `MeanOfSums.lean`.
 
 Archimedean step: T2 orbitSum_eq
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap.N1BavSubLe
 /-!
 # The mean ergodic theorem in `L¹` for two measure-preserving maps: `tendsto_bav_of_memLp`
 
-One step towards `exists_tendsto_bav`; see `MeanErgodicMap.lean`.
+One step towards `exists_tendsto_bav₂`; see `MeanErgodicMap.lean`.
 
 Archimedean step: T3 tendsto_bav_of_memLp
 -/

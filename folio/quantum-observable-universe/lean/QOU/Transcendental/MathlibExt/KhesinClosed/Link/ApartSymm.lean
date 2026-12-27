@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves
 /-!
 # The linking number of two disjoint loops: `Apart.symm`
 
-One step towards `linking`; see `Link.lean`.
+One step towards `exists_link`; see `Link.lean`.
 
 Archimedean step: T2 Apart.symm
 -/

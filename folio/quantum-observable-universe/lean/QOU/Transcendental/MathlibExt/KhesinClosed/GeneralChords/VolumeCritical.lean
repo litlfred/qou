@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords.SplitR3Single
 /-!
 # Almost every chord from a point crosses a disc transversally: `volume_critical`
 
-One step towards `critical`; see `GeneralChords.lean`.
+One step towards `ae_chord`; see `GeneralChords.lean`.
 
 Archimedean step: T2 volume_critical
 -/
@@ -31,16 +31,8 @@ theorem volume_critical {f : ℂ × ℝ → R3} {f' : ℂ × ℝ → ℂ × ℝ 
     obtain ⟨s0, s1, s2⟩ := splitR3_single
     let A : R3 →L[ℝ] R3 := (f' (splitR3 v)).comp (splitR3 : R3 →L[ℝ] ℂ × ℝ)
     have h2 : LinearMap.det (A : R3 →ₗ[ℝ] R3) = det3 (A (Pi.single 0 1)) (A (Pi.single 1 1))
-        (A (Pi.single 2 1)) := by
-      rw [← LinearMap.det_toMatrix', ← Matrix.det_transpose, det3_expand, Matrix.det_fin_three]
-      simp only [Matrix.transpose_apply, LinearMap.toMatrix'_apply]
-      have h3 : ∀ i j : Fin 3, (A : R3 →ₗ[ℝ] R3) (fun j' => if j' = j then 1 else 0) i =
-          A (Pi.single j 1) i := fun i j => by
-        have h4 : (fun j' => if j' = j then (1 : ℝ) else 0) = Pi.single j 1 := by
-          funext j'; simp [Pi.single_apply]
-        rw [h4]; rfl
-      simp only [h3]
-      ring
+        (A (Pi.single 2 1)) :=
+      (det3_columns _).symm
     change LinearMap.det (A : R3 →ₗ[ℝ] R3) = 0
     rw [h2]
     change det3 (f' (splitR3 v) (splitR3 (Pi.single 0 1)))

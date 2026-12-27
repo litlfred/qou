@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 /-!
 # The curl of a `C¹` field has no divergence: `two_le_infty`
 
-One step towards `integration`; see `DivCurl.lean`.
+One step towards `divE_curlE`; see `DivCurl.lean`.
 
 Archimedean step: T2 two_le_infty
 -/

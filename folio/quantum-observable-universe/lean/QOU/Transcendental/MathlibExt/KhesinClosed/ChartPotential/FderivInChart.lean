@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.ContDiffAdjugate
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.CurlPullCovApply
 
 /-!
 # A potential of the field in a small chart: `fderiv_inChart`

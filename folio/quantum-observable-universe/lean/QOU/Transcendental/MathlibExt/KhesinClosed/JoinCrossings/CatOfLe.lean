@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings.CatOfGe
 /-!
 # Crossings of a disc with joined and reversed curves: `cat_of_le`
 
-One step towards `derivative`; see `JoinCrossings.lean`.
+One step towards `CrossesAt.rev`; see `JoinCrossings.lean`.
 
 Archimedean step: T1 cat_of_le
 -/

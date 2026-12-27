@@ -9,7 +9,9 @@ import Mathlib.Data.Sign.Basic
 /-!
 # Khesin 2003, Theorem 2.5, with the linking number defined
 
-Nothing is left free. The file states four results and proves none of them.
+Nothing is left free. The file states four results. The first is proved, on closed manifolds, in
+`KhesinClosed.Theorem25` (`khesin_theorem_2_5`). That proof does not use the other three, which are
+not proved.
 * `KhesinTheorem25`: the source's theorem, for orbits closed by a suitable system of paths, and
   for shortest geodesics if the linking numbers exist for almost all pairs.
 * `GeodesicsAreShort`: a linking form exists (§3.4, after Definition 3.13) for which shortest
@@ -23,7 +25,7 @@ in along rays of a cone and go out along the opposite rays. Then the closing pat
 of points, for an open set of times, all pass through the centre of the ball. Vogel
 (arXiv math/0011159, Theorem 5) says that geodesics satisfy condition (iv) "by construction".
 
-The last three are steps of a proof of the first. Theorem 3.16 is not stated for every linking
+The last three are the steps of the source's proof of the first. Theorem 3.16 is not stated for every linking
 form with the singularity `1/r²`: adding `d_x d_y log r²`, cut off away from the diagonal, gives
 another such form, whose absolute integral over two crossing segments has no bound.
 

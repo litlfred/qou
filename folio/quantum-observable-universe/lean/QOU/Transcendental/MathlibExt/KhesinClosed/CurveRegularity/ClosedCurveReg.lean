@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Basic
 /-!
 # Curves with a bounded derivative off a countable set, and their straightening: `ClosedCurve.reg`
 
-One step towards `bump`; see `CurveRegularity.lean`.
+One step towards `exists_straight`; see `CurveRegularity.lean`.
 
 Archimedean step: T1 ClosedCurve.reg
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellCrossings.MCrossChart
 /-!
 # The boundary of a small cell and a disc: `closedCurve_cell`
 
-One step towards `linking`; see `CellCrossings.lean`.
+One step towards `windingNo_cell`; see `CellCrossings.lean`.
 
 Archimedean step: T2 closedCurve_cell
 -/

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.Ρ0Prime
+import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.RhoZeroPrime
 
 /-!
 # Random polygons: `ne`

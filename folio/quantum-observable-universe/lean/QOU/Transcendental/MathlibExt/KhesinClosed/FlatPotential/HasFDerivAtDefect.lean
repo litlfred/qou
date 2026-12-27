@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatPotential.ExistsLocalAngle
 /-!
 # The flat angle has the weak derivative of a potential: `hasFDerivAt_defect`
 
-One step towards `Fubini's`; see `FlatPotential.lean`.
+One step towards `integral_line_parts`; see `FlatPotential.lean`.
 
 Archimedean step: T2 hasFDerivAt_defect
 -/

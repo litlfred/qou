@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CircleMap.ExistsIntWindingNo
 /-!
 # The circle map of a small loop in a space with a chart onto `ℝ³`: `windingNo_deform`
 
-One step towards `winding`; see `CircleMap.lean`.
+One step towards `windingNo_const`; see `CircleMap.lean`.
 
 Archimedean step: T2 windingNo_deform
 -/

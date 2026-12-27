@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CurveRegularity.RegSmul
 /-!
 # Curves with a bounded derivative off a countable set, and their straightening: `Reg.sum`
 
-One step towards `bump`; see `CurveRegularity.lean`.
+One step towards `exists_straight`; see `CurveRegularity.lean`.
 
 Archimedean step: T1 Reg.sum
 -/

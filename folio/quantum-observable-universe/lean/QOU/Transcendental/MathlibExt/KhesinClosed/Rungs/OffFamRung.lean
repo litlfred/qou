@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Rungs.NearOfSource
 /-!
 # Short segments to a fixed point: `offFam_rung`
 
-One step towards `volume`; see `Rungs.lean`.
+One step towards `rung_misses`; see `Rungs.lean`.
 
 Archimedean step: T2 offFam_rung
 -/

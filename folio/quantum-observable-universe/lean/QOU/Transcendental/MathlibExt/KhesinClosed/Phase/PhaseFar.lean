@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Phase.AbsMonoFieldDotLe
 /-!
 # The circle map of a closed curve in `ℝ³`: `phase_far`
 
-One step towards `solid`; see `Phase.lean`.
+One step towards `phase_const`; see `Phase.lean`.
 
 Archimedean step: T2 phase_far
 -/

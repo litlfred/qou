@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves.ExistsInterval
 /-!
 # Piecewise `C¹` curves as finitely many edges: `continuousOn_of_piecewise`
 
-One step towards `compactness`; see `PiecewiseCurves.lean`.
+One step towards `exists_crossing_disc`; see `PiecewiseCurves.lean`.
 
 Archimedean step: T1 continuousOn_of_piecewise
 -/

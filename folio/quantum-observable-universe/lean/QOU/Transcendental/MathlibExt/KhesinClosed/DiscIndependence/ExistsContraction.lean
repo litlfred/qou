@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscIndependence.CellEq
 /-!
 # The number of crossings does not depend on the disc: `exists_contraction`
 
-One step towards `linking`; see `DiscIndependence.lean`.
+One step towards `mSum_eq`; see `DiscIndependence.lean`.
 
 Archimedean step: T2 exists_contraction
 -/

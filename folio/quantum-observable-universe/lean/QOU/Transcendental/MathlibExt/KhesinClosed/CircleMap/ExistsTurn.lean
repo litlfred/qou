@@ -4,7 +4,7 @@ import Mathlib.Topology.OpenPartialHomeomorph
 /-!
 # The circle map of a small loop in a space with a chart onto `ℝ³`: `exists_turn`
 
-One step towards `winding`; see `CircleMap.lean`.
+One step towards `windingNo_const`; see `CircleMap.lean`.
 
 Archimedean step: T2 exists_turn
 -/

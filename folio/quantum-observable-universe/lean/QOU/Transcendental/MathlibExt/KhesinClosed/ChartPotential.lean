@@ -13,7 +13,7 @@ Archimedean step: T1 exists_chart_potential exterior derivative under a change o
 
 set_option autoImplicit false
 open Filter Topology Set
-open scoped Manifold ContDiff Matrix
+open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.ArnoldSphere QOU.FluidDynamics.KhesinHelicityR3
 
 namespace MathlibExt.KhesinClosed
@@ -58,14 +58,14 @@ theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneFo
       ((hx.smooth.differentiable (by norm_num)) z).hasFDerivAt
     exact congrArg (fun T => T v) h.fderiv
   have hDΨ : ContDiff ℝ 1 (fderiv ℝ Ψ) := hΨ.fderiv_right (by norm_num)
-  have hc : ∀ z, curl (pullCov Ψ A) z = (jac Ψ z).adjugate *ᵥ Q (Ψ z) := fun z => by
-    rw [curl_pullCov hΨ.contDiffAt ((hA z).differentiableAt le_rfl), hcA]
-  have hj : ∀ i j, ContDiff ℝ 1 fun z => jac Ψ z i j := fun i j => by
-    have h1 : (fun z => jac Ψ z i j) = fun z => fderiv ℝ Ψ z (Pi.single j 1) i := funext fun z => by
-      simp only [jac, LinearMap.toMatrix'_apply]
-      exact congrArg (fun v => fderiv ℝ Ψ z v i) (funext fun l => by simp [Pi.single_apply])
-    rw [h1]
-    exact contDiff_pi.1 (hDΨ.clm_apply contDiff_const) i
+  let v : R3 → R3 := fun z => mfderiv I 𝓘(ℝ, R3) k (k.symm z) (ξ (k.symm z))
+  let ρ : R3 → ℝ := fun z => density μ x₀ (φ (k.symm z))
+  have hv : ∀ z, fderiv ℝ Ψ z (ρ z • v z) = Q (Ψ z) := fun z => by
+    rw [map_smul, hD]
+    simp only [Q, Ψ, ρ, v, φ, ContinuousLinearEquiv.symm_apply_apply, map_smul]
+    rw [coord_inChart hk hx]
+  have hc : ∀ z, curl (pullCov Ψ A) z = (fderiv ℝ Ψ z).det • ρ z • v z := fun z =>
+    curl_pullCov_apply hΨ.contDiffAt ((hA z).differentiableAt le_rfl) ((hv z).trans (hcA z).symm)
   have hQΨ : ContDiff ℝ 1 fun z => Q (Ψ z) := contDiff_iff_contDiffAt.2 fun z =>
     (hQ z).comp z (hΨ.of_le (by norm_num)).contDiffAt
   have hAΨ : ContDiff ℝ 1 fun z => A (Ψ z) := contDiff_iff_contDiffAt.2 fun z =>
@@ -75,22 +75,31 @@ theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneFo
     simp only [pullCov, dotProduct]
     exact ContDiff.sum fun j _ => (contDiff_pi.1 hAΨ j).mul
       (contDiff_pi.1 (hDΨ.clm_apply contDiff_const) j)
-  · rw [funext hc]
+  · -- the components of the curl are triple products, by Cramer's rule
+    let c : Fin 3 → R3 → R3 := fun j z => fderiv ℝ Ψ z (Pi.single j 1)
+    have h1 : ∀ j, ContDiff ℝ 1 (c j) := fun j => hDΨ.clm_apply contDiff_const
+    have h2 : ∀ {a b d : R3 → R3}, ContDiff ℝ 1 a → ContDiff ℝ 1 b → ContDiff ℝ 1 d →
+        ContDiff ℝ 1 fun z => det3 (a z) (b z) (d z) := fun ha hb hd => by
+      have a' := contDiff_pi.1 ha
+      have b' := contDiff_pi.1 hb
+      have d' := contDiff_pi.1 hd
+      simp only [det3_expand]
+      exact (((a' 0).mul (((b' 1).mul (d' 2)).sub ((b' 2).mul (d' 1)))).add
+        ((a' 1).mul (((b' 2).mul (d' 0)).sub ((b' 0).mul (d' 2))))).add
+        ((a' 2).mul (((b' 0).mul (d' 1)).sub ((b' 1).mul (d' 0))))
+    have h3 : ∀ z p q r, det3 (fderiv ℝ Ψ z p) (fderiv ℝ Ψ z q) (fderiv ℝ Ψ z r) =
+        (fderiv ℝ Ψ z).det * det3 p q r := fun z => det3_map (fderiv ℝ Ψ z : R3 →ₗ[ℝ] R3)
     refine contDiff_pi.2 fun i => ?_
-    have h1 := fun j => contDiff_pi.1 hQΨ j
-    simp only [Matrix.mulVec, dotProduct]
-    exact ContDiff.sum fun j _ => (contDiff_adjugate hj i j).mul (h1 j)
-  · have h1 := chartDensity_eq hk μ x₀ (hx.mem z)
-    have h2 : ∀ v, toR3 (fderiv ℝ (fun z => φ (k.symm z)) z v) = jac Ψ z *ᵥ v := fun v => by
-      rw [← fderiv_eq_jac_mulVec, hD]
-    rw [h2, h2, h2, det3_mulVec] at h1
-    have h3 : Q (Ψ z) = density μ x₀ (φ (k.symm z)) •
-        (jac Ψ z *ᵥ mfderiv I 𝓘(ℝ, R3) k (k.symm z) (ξ (k.symm z))) := by
-      rw [← h2]
-      simp only [Q, Ψ, ContinuousLinearEquiv.symm_apply_apply, map_smul]
-      rw [coord_inChart hk hx]
-    rw [hc, h3, Matrix.mulVec_smul, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec,
-      Matrix.one_mulVec, smul_smul, h1, mul_comm]
+    fin_cases i
+    · refine (congrArg (ContDiff ℝ 1) (funext fun z => ?_)).mpr (h2 hQΨ (h1 1) (h1 2))
+      rw [hc, ← hv, h3]; simp [det3_expand]
+    · refine (congrArg (ContDiff ℝ 1) (funext fun z => ?_)).mpr (h2 (h1 0) hQΨ (h1 2))
+      rw [hc, ← hv, h3]; simp [det3_expand]
+    · refine (congrArg (ContDiff ℝ 1) (funext fun z => ?_)).mpr (h2 (h1 0) (h1 1) hQΨ)
+      rw [hc, ← hv, h3]; simp [det3_expand]
+  · have h1 := (chartDensity_eq hk μ x₀ (hx.mem z)).trans (congrArg (· * _) ((by
+      rw [← hD, ← hD, ← hD]; rfl : _ = _).trans (det3_columns (fderiv ℝ Ψ z : R3 →ₗ[ℝ] R3))))
+    rw [hc, smul_smul, h1]
   · rw [pullCov_dot, hD, ← coeff_inChart hk hx]
     simp only [A, Ψ, ContinuousLinearEquiv.symm_apply_apply]
     rfl

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PerturbDisc.IsMoveEventuallyCr
 /-!
 # Discs in general position: `exists_perturb`
 
-One step towards `critical`; see `PerturbDisc.lean`.
+One step towards `exists_crosses_all`; see `PerturbDisc.lean`.
 
 Archimedean step: T2 exists_perturb
 -/

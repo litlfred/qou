@@ -7,7 +7,7 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 /-!
 # Filling a contractible loop by small cells: `exists_near`
 
-One step towards `uniform`; see `GridFilling.lean`.
+One step towards `exists_subdivision`; see `GridFilling.lean`.
 
 Archimedean step: T1 exists_near
 -/

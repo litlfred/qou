@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanHelicity.ExistsInChartBall
 /-!
 # The mean linking number of the unit loops is the helicity: `continuous_form_field`
 
-One step towards `Fubini's`; see `MeanHelicity.lean`.
+One step towards `mean_eq_helicity`; see `MeanHelicity.lean`.
 
 Archimedean step: T2 continuous_form_field
 -/
