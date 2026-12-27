@@ -7,6 +7,7 @@ export default conjecture({
   uses: [
     "conj:em-coupling-bring-zero-mode",
     "rem:figure-8-archimedean-illustration",
+    "thm:borel-regulator-bloch-wigner",
   ],
   cites: [
     "suslin1991",

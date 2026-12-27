@@ -9,6 +9,7 @@ export default remark({
   uses: [
     "conj:joint-galois-braid-action",
     "rem:transcendental-accounting",
+    "thm:complex-volume-rogers",
   ],
   cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations", "neumann2004"],
   tags: [

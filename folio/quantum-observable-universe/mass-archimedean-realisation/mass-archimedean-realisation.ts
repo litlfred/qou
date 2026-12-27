@@ -122,8 +122,12 @@ export default chapter({
         "cusped-ideal-simplicial-norm-proof",
         "finite-volume-relative-simplicial-volume",
         "finite-volume-relative-simplicial-volume-proof",
+        "hyperbolic-volume-topological-invariant",
+        "hyperbolic-volume-topological-invariant-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
+        "borromean-complement",
+        "borromean-complement-proof",
       ],
     }),
     section({
