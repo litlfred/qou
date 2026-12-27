@@ -79,9 +79,15 @@ of every quantum observable universe, produce a non-self-dual W with no data add
    but W has dimension one: it is the ℤ/3 fibre-label model the flavoured block already records,
    which fails clause 4 (rank three), and q is then a root of unity, which `hgeneric` excludes.
 
-So at generic q no condensation or product of the aether's category contains a non-self-dual W.
-Not covered: the Drinfeld centre. The category has infinitely many simples and is not modular, so
-its centre is not `C ⊠ C^rev`; its new simples would have to be checked separately.
+So at generic q no condensation, product or centre of the aether's category contains a
+non-self-dual W.
+**The Drinfeld centre gives nothing new either.** For q not a root of unity, the centre of the
+Temperley–Lieb category is semisimple and the canonical functor
+`TL ⊠ TL^rev ⊠ Rep(ℤ/2) → Z(TL)` is a monoidal equivalence (Alqady 2026, cited below). So every
+simple object of the centre is `X ⊠ Y ⊠ χ` with X, Y simple in TL and χ a character of ℤ/2. Its
+dual is `X* ⊠ Y* ⊠ χ*`, and each factor is self-dual (step 1 for X and Y; `χ* = χ` for ℤ/2), so
+every simple of the centre is self-dual and none is a W. The theorem is stated over ℂ; the paper's
+generic commutative ring R is covered only through that complex case.
 
 ## Route 3: octonions
 
@@ -95,6 +101,8 @@ Nothing in the corrected baseline of 2026-12-24 changes that.
   Adv. Math. 199 (2006), arXiv:math/0309465, Prop. 2.25.
 - A. Kirillov Jr., V. Ostrik, *On a q-analogue of the McKay correspondence and the ADE
   classification of sl₂ conformal field theories*, Adv. Math. 171 (2002), arXiv:math/0101219, §6.
+- M. Alqady, *The Drinfeld center of the generic Temperley–Lieb category*, arXiv:2603.28970
+  (2026), main theorem.
 - F. A. Bais, J. K. Slingerland, *Condensate induced transitions between topologically ordered
   phases*, Phys. Rev. B 79 (2009), arXiv:0808.0627.
 
@@ -102,5 +110,4 @@ Nothing in the corrected baseline of 2026-12-24 changes that.
 
 Owner card 2026-12-26 21:37:49Z, option *"Record it, try other routes"* on "Pursue a natural W by
 merging the two volume axioms into one?": both volume axioms stay; this note records the no-go.
-Open: the Drinfeld-centre case of route 2, and any route that adds new structure beyond the
-aether's category.
+Open: only routes that add new structure beyond the aether's category.
