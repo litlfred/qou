@@ -2,7 +2,7 @@
 # qou-dbtw
 $schema: bean/1.0.0
 title: 'Prove the curvature term of the twisted Dolbeault operator on a surface (rem:dolbeault-twist-cancellation)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,5 @@ Independent program, symbolic with arbitrary real log ρ, log h and arbitrary co
 Advice, not a condition: "flat" in the last sentence of the page and in the remark means that the given Hermitian (Chern) connection of L is flat, not only that deg L = 0. One word, "with its Hermitian connection", would rule out the second reading.
 
 - 2026-12-27: PR opened after the owner card of 11:32 UTC.
+
+2026-12-27: merged in PR 20606 (68cef8824f).

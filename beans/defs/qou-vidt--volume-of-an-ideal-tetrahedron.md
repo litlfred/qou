@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T14:25:00Z
-updated_at: 2026-12-27T14:25:00Z
+updated_at: 2026-12-27T15:10:00Z
 ---
 
 Milnor's volume formula is cited on about ten pages (`milnor1982`), and Lean on main proves it (`QOU.HyperbolicVolume.vol_idealTetrahedron`, `vol_idealTet`, `vol_idealTet_infty`, `vol_idealTet_le`, `vol_idealTet_eq_iff`, `vol_idealTet_eq_zero_of_det`). No page states it.
@@ -41,3 +41,5 @@ Advice, not conditions.
 1. `rivin-concavity-one-tetrahedron-proof` links to the new theorem, whose step 7 uses the concavity. Say there, as the proof of Kummer's identity does, that only step 1 is meant and that it does not use the concavity.
 2. Step 1 states the Fourier series of −log|2 sin u| without a reason. One line would do: it is the real part of −log(1 − r e^{2iu}) for r → 1.
 3. In item 3, "circle or line": say that a line contains ∞.
+
+2026-12-27 15:10Z: the three suggestions are in (c2810739f7). The owner approved on a card at 15:05Z; PR 20827 is a draft until its checks pass.
