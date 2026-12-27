@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:44:57Z
-updated_at: 2026-12-19T14:51:35Z
+updated_at: 2026-12-27T14:50:00Z
 parent: qou-aajn
 ---
 
@@ -19,3 +19,7 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 
 ## Re-measure 2026-12-19T15:20Z (session_0151ZZJyjnZMK9NuavehPVTU)
 All 502 sections in the 39 QOU chapter manifests now open with a prose (458) or introduction (44) block; 0 headless (origin/main 07510cc4c6; scan: first block of each section() in <chapter>/<chapter>.ts, kind from its builder). 12 of those leads are under 40 words (notation glossary intros, sm-*-reading, appendix-formalisation-notes intros). The story-lead half is drained. Left open: the Milnor H1-H8 exposition-swarm-drain half, which the owner sequenced after the reorg ("A now. once reorg done then B"); not started.
+
+## 2026-12-27 14:50Z — the Milnor half is running under issue #20567 (noted by thread "Drain the stability epic")
+
+The reorg this half waited for is done (qou-r8nu, PR #17910). The owner chose "All chapters now" on 2026-12-27 11:05Z, and the drain is running as issue #20567 (skill exposition-swarm-drain): about 45 chapter-batch PRs titled "expo-milnor: ... (wording only)" opened since 11:14Z, 4 still open at 14:50Z. Not duplicated here. Close this bean when #20567 closes; its PR bodies carry the needs-owner findings.
