@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-26T08:11:42.089902Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Parts 1-4 = ker_le_center, eq_mul_center_of_feedback_eq (lean.ref) / exists_center_mul_of_feedback_eq, twist_boundary_eq_conj, classFn_factors_through_feedback in lean/QOU/LiftingDescent/CrossedModuleSurfaceHolonomy.lean; CrossedModule structure has exactly the .md's data (Phi hom, Psi : G ->* MulAut H, equivariance, Peiffer), no extra hypotheses. Proof steps follow the Lean (Peiffer at Phi k = 1, Psi_1 = id; z = h'h^-1 in ker; f(zh)=f(h)). Trailing Stokes reading is cited (yekutieli2015), not claimed proved. Compile: see report."
+      },
+      {
+        "field_hash": {
+          "md": "931de839864c",
+          "ts": "1c51626a232b",
+          "lean": "1de76fcdc7eb",
+          "lean_statement": "01fb488e89f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
+        "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
       }
     ]
   }
