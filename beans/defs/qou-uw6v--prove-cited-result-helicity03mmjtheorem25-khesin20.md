@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-24T01:05:18Z
+updated_at: 2026-12-27T02:28:52Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,5 @@ The three Khesin differences are fixed and signed off by the second reader. The 
 2026-12-26 (thread "Prove Khesin's asymptotic linking theorem", https://claude.ai/code/session_01Qmmkt5q1c35Hnpj2Vzg5Ka): KhesinTheorem25Closed as signed off is FALSE. For the Hopf field on S^3 and a metric that is flat on a ball in which orbits come in along the rays of a cone and go out along the opposite rays, all closing paths of an open set of points, for an open set of times beyond every bound, pass through the centre of the ball. So a set of pairs of positive measure has no linking number, for a set of times of positive measure. The third reading's reason (geodesics that meet two given curves form a 2-parameter family) fails when the two curves meet each other. Vogel, math/0011159, Theorem 5 (iv) has the same gap. Paper argument, not in Lean, needs a second reader. Counterexample, repaired statement and proof plan: /mnt/project-files/khesin-closed-2026-12-26/counterexample-and-plan.md. Repaired statement compiles on branch claude/khesin-closed-manifold-179830141123039 (no pull request; waits for litlfred's choice).
 
 2026-12-26 (same thread): groundwork for the repaired statement is proved on the branch, in QOU/Transcendental/MathlibExt/KhesinClosed/: flow_pres, continuous_flow_manifold, orbit_meets_null, exists_moves, exists_mean_limit, ae_disjoint_brokenChord. Open: linking numbers of disjoint loops (spanning disc), the 1-form A_b with its 1/r^2 bound, the helicity integral, assembly.
+
+2026-12-27 (same thread): the repaired statement KhesinTheorem25Closed is PROVED: `MathlibExt.KhesinClosed.khesin_theorem_2_5` (QOU/Transcendental/MathlibExt/KhesinClosed/Theorem25.lean, branch claude/khesin-suitable-paths-179835). Both kinds of paths, as litlfred chose on 2026-12-26 21:41Z: a suitable path system, and shortest geodesics of any metric when almost all pairs of closed orbits have a linking number. 978 modules rebuilt from a clean start, no sorry, axioms propext, Classical.choice, Quot.sound. No pull request yet; it waits for a card. Not covered: manifolds with boundary.
