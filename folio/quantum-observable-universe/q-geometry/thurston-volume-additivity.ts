@@ -28,9 +28,14 @@ export default proposition({
   provedIn: {
     cite: "thurston1978",
     locator:
-      "Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3); triangulation-independence via Gromov simplicial volume in francaviglia2003, §2",
+      "Ch. 4 and Ch. 7 (Milnor's appendix: ideal-tetrahedron hyperbolic volume via the Lobachevsky/Bloch–Wigner function, unique maximum at regular shape e^{iπ/3}, and Vol(S³ \\ 4_1) = 2 v_3); the volume of a representation in francaviglia2003, section \"Volume of representations\"",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body: "The signed sum over any ideal triangulation is proved in Lean for the holonomy: `CuspSystem.exists_idealVertices` (the ends of the lifted tetrahedra converge to cusps, and the signed volumes add up to the volume up to one sign for the orientation of the gluing) and `CuspSystem.sum_blochD_triangulation` (the same with $D$ of the shapes). The shapes are those of the lifted tetrahedra: solving the gluing and completeness equations is not enough. `CuspSystem.sum_iVol_eq_triangulations` gives the same signed sum for two ideal triangulations and every representation. Still cited: that the volume of a representation is the integral of a pulled-back volume form, its case of a cusped manifold that is not hyperbolic (Francaviglia), and the Cao–Meyerhoff minimum.",
+    },
     {
       kind: "status",
       date: "2026-12-21",
