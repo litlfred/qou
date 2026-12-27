@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-r2g0xi/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-r2g0xi/_build-record.json"
+      },
+      "slug": "claude-project-thread-r2g0xi",
+      "branch": "claude/project-thread-r2g0xi",
+      "commit": "e1807e007825613c431baddae14541742fce1b88",
+      "builtAt": "2026-12-27T13:26:34Z",
+      "pr": 20679,
+      "title": "Define the W boson as the charged weak triplet, and derive the W and Z masses from it"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",

@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-q-redei-restated",
+  "branch": "claude/q-redei-restated",
+  "pr": 20673,
+  "prClosedAt": "2026-12-27T12:48:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T13:30:24Z",
+    "commit": "07dce65fc1cd6ab1379a1087296c9aaffaf9f550",
+    "base": "96a22b6b18476de46829fc135ed5269196429ef5",
+    "builder": "agent"
+  }
+}
