@@ -12,7 +12,7 @@ $$
 
 *where $D(z_i)$ is the Bloch-Wigner dilogarithm evaluated at the shape parameter. Flat tetrahedra ($z_i \in \mathbb{R}$) contribute zero volume.*
 
-Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, let $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ be a representation of a cusped orientable 3-manifold $M$, such that the image of each cusp group fixes a point at infinity. Choose such a point for each cusp of the universal cover, compatibly with $\rho$. Then the volume of $\rho$ is well defined and equals the volume obtained by straightening any ideal triangulation of $M$ with vertices at these points \cite{francaviglia2003}.
+Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, let $\rho\colon \pi_1(M) \to \mathrm{Isom}^+(\mathbb{H}^3)$ be a representation of a cusped orientable 3-manifold $M$, hyperbolic or not, such that the image of each cusp group fixes a point at infinity. Choose such a point for each cusp of the universal cover, compatibly with $\rho$, and straighten an ideal triangulation of $M$ to ideal tetrahedra with vertices at these points. *The signed sum of their volumes is the same for every ideal triangulation of $M$ with the same orientation, and for every choice of the points.* It is the *volume of $\rho$*. Francaviglia defines this volume as an integral and proves that it is this sum \cite{francaviglia2003}.
 
 **Diagrams and torus knots**
 

@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Smearing.Connected
 import QOU.Transcendental.HyperbolicVolume.Cusped.SumVolume
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HalfTileSign
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SumLabels
@@ -54,7 +55,7 @@ theorem CuspSystem.sum_iVol_triangulation {Γ S : Type} [Group Γ] [MulAction Γ
   obtain ⟨o, ho, -⟩ := hq.cover.exists_orientation (k := ℝ) Hyperbolic.full
   obtain ⟨k, hk, hkB, hv⟩ := h.exists_cuspMap_sum_iVol hfree hc hs hp hμ ho
   choose l hl using fun σ : C(Δ 3, GluedSimplices G) => MathlibExt.LinearSimplices.exists_lift hc hs σ
-  obtain ⟨r₁, h1⟩ := sum_iVol_tileCycle h hG hc hs hp hsc hps hend hk hkB hl
+  obtain ⟨r₁, h1⟩ := sum_iVol_tileCycle h hG hc hp hsc hps hend hk hkB hl
   have hloc := Hyperbolic.full.exists_chart_quot hc.isLocalHomeomorph hs
   obtain ⟨δ, hδ, hK⟩ := exists_unit_class ℝ hG i (E := EuclideanSpace ℝ (Fin 3)) (by simp) hloc o
   obtain ⟨r₂, h2⟩ := hK _ ((h.cuspCore_props hc hs hp).1 0)

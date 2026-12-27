@@ -1,18 +1,18 @@
-import QOU.Transcendental.HyperbolicVolume.Cusped.CuspSystem
-import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsPairing
+import QOU.Transcendental.MathlibExt.CuspNbhds
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.FaceSmul
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SbdMemGlue
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.Tile
 
 /-!
 # Labels of a triangulated cusped manifold by cusps
 
-Let `M = Γ\H³` with cusps be glued from ideal tetrahedra, with lifts `s i` to `H³` whose ends lie in the horoballs of the
-cusps `c i v`. Let `k` take the points of `H³` to cusps, compatibly with `Γ` and with the horoballs. Label the point `x` of the
+Let `M = Γ\Y` be glued from ideal tetrahedra, with lifts `s i` to `Y` whose ends lie in the neighbourhoods `B (c i v)` of the
+cusps `c i v`. Let `k` take the points of `Y` to cusps, compatibly with `Γ` and with the neighbourhoods. There is no metric. Label the point `x` of the
 tetrahedron `i` by `k (s i x)`, and the vertex `v` by `c i v`. Then all points near `v` have the label `c i v`, and the labels
 of glued points differ by an element of `Γ`, the same for each face.
 
-**Why.** Two lifts of a face differ by one element of `Γ`. It takes the horoball at an end of the face to the horoball at
-the glued end.
+**Why.** Two lifts of a face differ by one element of `Γ`. It takes the neighbourhood at an end of the face to the one
+at the glued end.
 
 Archimedean step: T3 exists_cuspLabels
 -/
@@ -23,7 +23,7 @@ noncomputable section
 
 namespace QOU.HyperbolicVolume.TopologicalGluing
 
-open Set QOU.FluidDynamics QOU.Core.IdealGluingCombinatorics MathlibExt.LinearSimplices MathlibExt.SingularSubdivision
+open Set MathlibExt.CuspChains QOU.Core.IdealGluingCombinatorics MathlibExt.LinearSimplices MathlibExt.SingularSubdivision
   MathlibExt.LabelledSubdivision
 
 /-- The point at distance `ε` from the vertex `v` on the edge from `v` to `w`. -/
@@ -40,24 +40,21 @@ def edgePt {v w : Fin 4} (hvw : v ≠ w) {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) 
       · norm_num⟩
 
 /-- **The labels by cusps.** -/
-theorem exists_cuspLabels {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction Γ H3] {φ : Γ → SL2}
-    {pt : S → Option ℂ} {κ : S → ℝ} (h : CuspSystem φ pt κ) {n : ℕ} {G : Gluing n} (hG : G.WellFormed)
-    {p : C(H3, GluedSimplices G)} (hc : IsCoveringMap p) (hs : Function.Surjective p)
-    (hp : ∀ y y', p y = p y' ↔ ∃ γ : Γ, γ • y = y') {s : Fin n → IdealSimplex → H3} (hsc : ∀ i, Continuous (s i))
+theorem exists_cuspLabels {Γ S Y : Type} [Group Γ] [MulAction Γ S] [TopologicalSpace Y] [MulAction Γ Y]
+    [ContinuousConstSMul Γ Y] {B : S → Set Y} (h : CuspNbhds Γ B) {n : ℕ} {G : Gluing n} (hG : G.WellFormed)
+    {p : C(Y, GluedSimplices G)} (hc : IsCoveringMap p)
+    (hp : ∀ y y', p y = p y' ↔ ∃ γ : Γ, γ • y = y') {s : Fin n → IdealSimplex → Y} (hsc : ∀ i, Continuous (s i))
     (hps : ∀ i x, p (s i x) = Quot.mk _ (i, x)) {c : Fin n → Fin 4 → S}
-    (hend : ∀ i v, ∃ e > 0, ∀ x : IdealSimplex, 1 - e < x.1 v → horo (cuspVec pt κ (c i v)) (s i x) < 0)
-    {k : H3 → S} (hk : ∀ (γ : Γ) y, k (γ • y) = γ • k y) (hkB : ∀ c y, horo (cuspVec pt κ c) y < 0 → k y = c) :
+    (hend : ∀ i v, ∃ e > 0, ∀ x : IdealSimplex, 1 - e < x.1 v → s i x ∈ B (c i v))
+    {k : Y → S} (hk : ∀ (γ : Γ) y, k (γ • y) = γ • k y) (hkB : ∀ c, ∀ y ∈ B c, k y = c) :
     ∃ (L : Fin n → (lab S).S 3) (e : ℝ), 0 < e ∧
       (∀ (i) (t : Δ 3) (ht : ∀ j, (t.1 j : ℝ) ≠ 1), (show Δ 3 → S from L i) t = k (s i (toIdeal t ht))) ∧
       (∀ (i) (v : Fin 4) (t : Δ 3), 1 - e < (t.1 v : ℝ) → (show Δ 3 → S from L i) t = c i v) ∧
       ∀ i j, ∃ g : Γ, ∀ x y : Δ 3, x.1 j = 0 → (∀ m, y.1 (G.perm i j m) = x.1 m) →
         (show Δ 3 → S from L i) x = g • (show Δ 3 → S from L (G.partner i j).1) y := by
-  haveI : IsIsometricSMul Γ H3 := ⟨fun γ => Isometry.of_dist_eq fun y y' => by
-    rw [← h.act, ← h.act, dist_smulH]⟩
-  have hH := h.toHoro.1
   -- one distance for all ends
   obtain ⟨e, he, he1, hE⟩ : ∃ e : ℝ, 0 < e ∧ e ≤ 1 / 2 ∧ ∀ i v (x : IdealSimplex), 1 - e < x.1 v →
-      horo (cuspVec pt κ (c i v)) (s i x) < 0 := by
+      s i x ∈ B (c i v) := by
     choose E hE0 hE using hend
     rcases isEmpty_or_nonempty (Fin n) with hn | hn
     · exact ⟨1 / 2, by norm_num, le_rfl, fun i => (hn.false i).elim⟩
@@ -95,21 +92,13 @@ theorem exists_cuspLabels {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction �
       exact hL2 i t w hw
   refine ⟨L, e, he, hL1, hnear, fun i j => ?_⟩
   -- the element of `Γ` of the face
-  have hq : IsHyperbolicCover p :=
-    { cov := hc, surj := hs
-      deck := fun y y' hyy => by
-        obtain ⟨γ, hγ⟩ := (hp y y').1 hyy
-        exact ⟨fun z => γ • z, isometry_smul H3 γ, fun z => ((hp z _).2 ⟨γ, rfl⟩).symm, hγ⟩ }
   have hsc' : Continuous fun a : Fin n × IdealSimplex => s a.1 a.2 :=
     continuous_prod_of_discrete_left.2 hsc
-  obtain ⟨f, hf, hfs⟩ := exists_pairing hG hq hsc' (fun a => hps a.1 a.2) i j
-  obtain ⟨γ, hγ⟩ := (hp basePt (f basePt)).1 (hf basePt).symm
-  have hγf : ∀ z, γ • z = f z := congrFun (hc.eq_of_comp_eq (isometry_smul H3 γ).continuous f.continuous
-    (funext fun z => ((hp z _).2 ⟨γ, rfl⟩).symm.trans (hf z).symm) basePt hγ)
+  obtain ⟨γ, hγ⟩ := exists_face_smul hG hc hp hsc' (fun a => hps a.1 a.2) i j
   have hface : ∀ x y : IdealSimplex, FaceGlue G j (i, x) ((G.partner i j).1, y) → s i x = γ⁻¹ • s (G.partner i j).1 y :=
     fun x y hxy => by
-      rw [eq_inv_smul_iff, hγf]
-      exact hfs (i, x) (_, y) rfl hxy
+      rw [eq_inv_smul_iff]
+      exact hγ (i, x) (_, y) rfl hxy
   have hinv : ∀ m, G.perm i j (G.perm (G.partner i j).1 (G.partner i j).2 m) = m := fun m => by
     have h := hG.2.2.2.1 (G.partner i j).1 (G.partner i j).2 m
     rwa [hG.2.1 i j] at h
@@ -136,12 +125,12 @@ theorem exists_cuspLabels {Γ S : Type} [Group Γ] [MulAction Γ S] [MulAction �
     let z' := edgePt hπ (half_pos he) he2
     have hz : FaceGlue G j (i, z) ((G.partner i j).1, z') :=
       ⟨by simp [z, edgePt, hvj.symm, hw.2.symm], rfl, fun m => by simp [z, z', edgePt, hinj.eq_iff]⟩
-    have h1 : horo (cuspVec pt κ (c i v)) (s i z) < 0 := hE i v z (by simp [z, edgePt, hw.1.symm]; linarith)
-    have h2 : horo (cuspVec pt κ (c (G.partner i j).1 (G.perm i j v))) (s (G.partner i j).1 z') < 0 :=
+    have h1 : s i z ∈ B (c i v) := hE i v z (by simp [z, edgePt, hw.1.symm]; linarith)
+    have h2 : s (G.partner i j).1 z' ∈ B (c (G.partner i j).1 (G.perm i j v)) :=
       hE _ _ z' (by simp [z', edgePt, hπ]; linarith)
-    refine h.disj _ _ (s i z) h1 ?_
+    refine h.eq_of_mem h1 ?_
     rw [hface z z' hz]
-    exact (hH.inv γ⁻¹ _ _).trans_lt h2
+    exact h.smul_mem γ⁻¹ h2
 
 end QOU.HyperbolicVolume.TopologicalGluing
 

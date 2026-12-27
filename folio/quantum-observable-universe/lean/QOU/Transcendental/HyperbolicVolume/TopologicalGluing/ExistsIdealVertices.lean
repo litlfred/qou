@@ -38,7 +38,7 @@ theorem CuspSystem.exists_idealVertices {Γ S : Type} [Group Γ] [MulAction Γ S
         obtain ⟨γ, hγ⟩ := (hp y y').1 hyy
         exact ⟨fun z => γ • z, isometry_smul H3 γ, fun z => ((hp z _).2 ⟨γ, rfl⟩).symm, hγ⟩ }
   choose y hy using fun i : Fin n => hs (Quot.mk _ (i, centre))
-  choose s hsc _ hps using fun i => exists_simplex_lift hq i centre (y i) (hy i)
+  choose s hsc _ hps using fun i => exists_simplex_lift hq.cov i centre (y i) (hy i)
   have hK : ∀ r (y : H3), p y ∉ cuspCore p pt κ r → ∃ c, horo (cuspVec pt κ c) y < -r := fun r y hy => by
     by_contra hne
     push_neg at hne
