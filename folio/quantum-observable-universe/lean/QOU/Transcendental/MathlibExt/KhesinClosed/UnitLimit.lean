@@ -91,15 +91,16 @@ lemma ae_floor : ∀ᵐ t : ℝ, (⌊t⌋₊ : ℝ) ≠ t := by
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 (h1.measure_zero volume)] with t ht h
   exact ht ⟨_, h⟩
 
-/-- **The mean linking number of long orbits.** -/
-theorem exists_unit_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
+/-- **The mean linking number of long orbits**, closed by paths through a middle point. -/
+theorem exists_mid_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
     {g : ℝ → M → M} (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g) :
-    ∃ (c : M → M → ℝ → M) (Q : M × M → ℝ), IsPathSystem I c ∧ Integrable Q (ν.prod ν) ∧
+    ∃ (k : OpenPartialHomeomorph M R3) (ρ : M → ℝ → M) (A B : R3) (Q : M × M → ℝ),
+      SmoothChart I k ∧ Legs I ν k ρ ∧ IsPathSystem I (midPath k ρ A B) ∧ Integrable Q (ν.prod ν) ∧
       (∀ α, IsPotential μ ξ α → ∫ p, Q p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
       (∀ᶠ T : ℝ × ℝ in large, ∀ᵐ p ∂(ν.prod ν), ∃ n,
-        Link μ (unitOrbit g c T.1 p.1) (unitOrbit g c T.2 p.2) n) ∧
+        Link μ (unitOrbit g (midPath k ρ A B) T.1 p.1) (unitOrbit g (midPath k ρ A B) T.2 p.2) n) ∧
       ∀ N : ℝ × ℝ → M × M → ℝ, (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), ∀ n : ℤ,
-        Link μ (unitOrbit g c T.1 p.1) (unitOrbit g c T.2 p.2) n → N T p = n) →
+        Link μ (unitOrbit g (midPath k ρ A B) T.1 p.1) (unitOrbit g (midPath k ρ A B) T.2 p.2) n → N T p = n) →
         (∀ᶠ T in large, AEStronglyMeasurable (N T) (ν.prod ν)) ∧
           Tendsto (fun T : ℝ × ℝ => n1 (ν.prod ν) fun p => N T p / (T.1 * T.2) - Q p) large
             (𝓝 0) := by
@@ -157,7 +158,7 @@ theorem exists_unit_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Fi
     split_ifs
     · exact gm.comp (measurable_const.prodMk measurable_id)
     · exact hps.measurable.comp (((pr T).measurable.prodMk measurable_id).prodMk measurable_const)
-  refine ⟨midPath k ρ A B, Q, hps, hQ, fun α hα => ?_, hex, fun N hN => ?_⟩
+  refine ⟨k, ρ, A, B, Q, hk, hρ, hps, hQ, fun α hα => ?_, hex, fun N hN => ?_⟩
   · rw [hQi]; exact mean_eq_helicity hk hρ h hν hg hα hz hΛ hΛn
   have hme : ∀ᶠ T in large, AEStronglyMeasurable (N T) (ν.prod ν) := by
     filter_upwards [hN, hex, hgood] with T b1 b2 ⟨a1, a2, _⟩
@@ -172,6 +173,21 @@ theorem exists_unit_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Fi
   refine ⟨hme, hlim large N C inf_le_left ?_⟩
   filter_upwards [hme, hN, hgood] with T b1 b2 ⟨a1, a2, a3, a4, a5⟩
   exact ⟨b1, hC T a1 a2 a3 a4 a5 (N T) b2⟩
+
+/-- **The mean linking number of long orbits.** -/
+theorem exists_unit_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
+    {g : ℝ → M → M} (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g) :
+    ∃ (c : M → M → ℝ → M) (Q : M × M → ℝ), IsPathSystem I c ∧ Integrable Q (ν.prod ν) ∧
+      (∀ α, IsPotential μ ξ α → ∫ p, Q p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
+      (∀ᶠ T : ℝ × ℝ in large, ∀ᵐ p ∂(ν.prod ν), ∃ n,
+        Link μ (unitOrbit g c T.1 p.1) (unitOrbit g c T.2 p.2) n) ∧
+      ∀ N : ℝ × ℝ → M × M → ℝ, (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), ∀ n : ℤ,
+        Link μ (unitOrbit g c T.1 p.1) (unitOrbit g c T.2 p.2) n → N T p = n) →
+        (∀ᶠ T in large, AEStronglyMeasurable (N T) (ν.prod ν)) ∧
+          Tendsto (fun T : ℝ × ℝ => n1 (ν.prod ν) fun p => N T p / (T.1 * T.2) - Q p) large
+            (𝓝 0) := by
+  obtain ⟨k, ρ, A, B, Q, -, -, h1⟩ := exists_mid_limit h hν hg
+  exact ⟨midPath k ρ A B, Q, h1⟩
 
 end
 
