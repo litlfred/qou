@@ -7870,6 +7870,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsTileLabels
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTilesInt
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileInt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileLabels
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TriangulationSum
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
