@@ -2,11 +2,11 @@
 # qou-nt68
 $schema: bean/1.0.0
 title: 'N68 retired into the fusion rule faithfulness hypothesis (PR 15411): open follow-ups'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-swm2
 ---
 
@@ -28,3 +28,7 @@ Open:
 ## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-27T14:45:00Z completed (thread "Drain swarm handover epics")
+
+All three open items are done on main 801f7d798f: (1) introduction.pot says '15 active choices' and lists N68 as retired; the old '16 active / seven choices / N68 (simple fundamental object)' strings remain only as obsolete '#~' entries in the five .po catalogues. (2) fundamental-object-simple.md is now a proved statement ('This is the former named choice N68'), no longer 'adopted, not derived'. (3) Narrative blocks fundamental-object-simple-observable-quotient(.ts, -proof.ts) cite the N68 Lean. PR 15411 merged.

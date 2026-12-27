@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-03T13:30:00Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-s028
 ---
 
@@ -26,3 +26,7 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 ## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+## 2026-12-27T14:45:00Z item 1 done, item 2 needs the owner (thread "Drain swarm handover epics")
+
+Item 1 is done on main 801f7d798f: computations/chi-helium-4-h12-at-q0-50dps.witness.json, the file aK_via_lp_dual*.py read for He-4, records dps 80 (producer chi_at_q0_via_hoefsmit_mpfr.py, 2026-11-28, proton pin). The file name still says 50dps; the -muon, -binding, -free and qinv variants are still at 50 dps but are not read by the a-K LP. Item 2 (re-pose the a-K LP on the two-row quotient) is a modelling choice and waits on an owner ruling; bean stays open for it.
