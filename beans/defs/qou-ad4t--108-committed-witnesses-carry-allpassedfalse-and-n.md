@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:39:06Z
+updated_at: 2026-12-27T18:42:37Z
 parent: qou-5vkl
 ---
 
@@ -500,3 +500,9 @@ Slice 3 takes the top-level computations/*.witness.json reds (72 on the 17:30Z c
     - proton per-irrep: refuses a producer takeover.
     - two-term-qed: guard refuses an uncalibrated Q_beta cell.
     - e-0-lp-dual-h3: needs the deprecated beta-decay-energy-scale witness.
+- 2026-12-27 19:30Z (slice 3), the 19 top-level movers traced (report section "Why the 19 moved"):
+  - 7 are tail digits only.
+  - 6 are corpus-scan audits whose population grew.
+  - 6 are real value moves: atom-vhyp-bar-trace-test, b3-charge-decomposition-a3, binding-observe-last, delta-lambda-z4N-phase4, vol-density-per-block-wiring, and li2q-fbor (a CODATA reference change).
+  - he4-rho-F-cpt now passes; refreshed on PR 20910.
+  - The probe-4e flip is not from probe-4 (1e-13 noise); its source (1b, 4b or 4c) is still untraced.
