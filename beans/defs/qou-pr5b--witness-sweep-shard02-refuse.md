@@ -2,14 +2,14 @@
 # qou-pr5b
 $schema: bean/1.0.0
 title: 'Witness sweep shard-02: 5 producers refuse to run on purpose (convention-C inputs or unresolved c_k)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:20:00Z
+updated_at: 2026-12-27T22:10:00Z
 parent: qou-5glq
 ---
 
@@ -20,3 +20,6 @@ Witness sweep shard-02, main 8e2a805994. Each prints a REFUSED / BLOCKED / DASHB
 - `computations/qbeta/qbeta_ck_q_difference_kernel_on_corrected_probe.py`: `BLOCKED: qbeta-decay-sdp-extended-ck.witness.json has no extracted value for c_2, c_3, c_4, c_5, c_6, c_7, c_8, c_9, c_10 — those rungs are recorded unresolved.`
 - `computations/qbeta/qbeta_ck_recurrence_first_cut.py`: `BLOCKED: qbeta-decay-sdp-extended-ck.witness.json has no extracted value for c_2, c_3, c_4, c_5, c_6, c_7, c_8, c_9, c_10 — 9 rungs are recorded unresolved. The`
 - `computations/qbeta/qbeta_constant_residue_character_doubling_probe.py`: `DASHBOARD MOVED: witness Q_beta = 0.349878974933203847104572759489618059110582176494603761111911, this probe's prose was written against 0.651856310060. Re-read`
+
+## 2026-12-27 22:10Z claimed
+Claimed by thread "Drain stability beans, slice 4 of 5" (PR #20785). Starting with the DASHBOARD MOVED probe (re-run under the 2026-12-15 re-run ruling), then a card on the other four.
