@@ -7840,6 +7840,8 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LocalInverse
 import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
+import QOU.Core.GluingFaceSum
+import QOU.Core.GluingFlags
 import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
@@ -7860,6 +7862,7 @@ import QOU.BraidsAndKnots.NeumannFrames.TurnSectionArcsSubset
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionExistsSmulPoint
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionPointMem
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined.IsComplexVolumeExistsSubEq
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
@@ -12303,8 +12306,12 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.IsLiftOfExp
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.JoinedGood
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LiftOfLogs
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LogOfExp
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogAlt
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogAltFive
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogInv
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogQuad
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogReflect
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogShift
 import QOU.Transcendental.QCalculus.FaddeevCompactCurve
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
