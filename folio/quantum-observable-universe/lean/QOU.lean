@@ -1848,6 +1848,11 @@ import MathlibExt.ThreeSymmetricRotationForm
 import MathlibExt.ThreeSymmetricSymmetryAlgebra
 import MathlibExt.ThreeSymmetricStandardForm
 import MathlibExt.ThreeSymmetricClassification
+import MathlibExt.ThreeSymmetricIdentification
+import MathlibExt.ThreeSymmetricModelFlag
+import MathlibExt.ThreeSymmetricModelTwistor
+import MathlibExt.ThreeSymmetricModels
+import MathlibExt.ThreeSymmetricPair
 import MathlibExt.ThreeSymmetricIsotropyCircle
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
