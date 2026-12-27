@@ -39,3 +39,4 @@ Smooth cutoff one shell period wide (PR #20115): outcome X. The edge oscillation
 
 - 2026-12-26 21:4xZ: restated conj:deformed-level-pairing-shell as Conditional on premises W (±10 window), G (window-renormalised strength), Δ (3w/√A gap), on the owner tap 21:11:49Z. PR litlfred/qou#20153 (ready).
 - 2026-12-27: stage 25 (order-6 quantile reference) outcome N: the order-0 offset (~2 spacings, near and far alike) is removed, but the per-entry window drift stays at 0.71x. The drift is shell fluctuation, not far-level bias. PR litlfred/qou#20304 (records). Premise W stays named (#20153 merged).
+- 2026-12-27: stage 26 (gap-premise sensitivity; Möller–Nix r_mac labelled input, not derivable) outcome I: c1bP Qα −0.99 pt (edge), B −0.013, Qβ dom −0.59. PR litlfred/qou#20315. Premise Δ stays named.
