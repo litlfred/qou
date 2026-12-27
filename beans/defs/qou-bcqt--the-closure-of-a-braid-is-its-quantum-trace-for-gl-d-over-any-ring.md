@@ -2,7 +2,7 @@
 # qou-bcqt
 $schema: bean/1.0.0
 title: "The closure of a braid is its quantum trace, for the vector representation of gl_d over any commutative ring"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -39,3 +39,5 @@ Lean: all 286 files of the repository that the theorem needs were compiled or re
 **Suggestion for the proof of item 2.** Say why only the diagonal coefficient at the last place counts: x acts on the first n places only, and Ř keeps the two letters, so when the last letter is the same before and after, the letter at place n is unchanged too.
 
 **Condition settled, read at a31dec8531.** The introduction now says "with the weights of the closing arcs", and the proof of item 2 says why only the diagonal coefficients of Ř count.
+
+2026-12-27: merged as PR #20915.
