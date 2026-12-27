@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
@@ -136,11 +135,16 @@ def cup (q : R) : V2 R := fun i j => q * b2 0 1 i j - b2 1 0 i j
 def cup3 (q : R) (v : V1 R) : V3 R := fun i j k => cup q i j * v k
 
 /-- The vertex: two strands in the triplet are absorbed by a third. -/
-def vertex (q : R) : V3 R →ₗ[R] V1 R where
+def vertex (q : R) : V3 R →+ V1 R where
   toFun f := ![-(q * (q ^ 2 + 1)) * f 0 0 1 + f 0 1 0 + q * f 1 0 0,
     -q ^ 2 * f 0 1 1 - q ^ 3 * f 1 0 1 + (q ^ 2 + 1) * f 1 1 0]
+  map_zero' := by ext i; fin_cases i <;> simp
   map_add' f g := by ext i; fin_cases i <;> simp <;> ring
-  map_smul' c f := by ext i; fin_cases i <;> simp <;> ring
+
+/-- The vertex commutes with scalars. -/
+theorem vertex_smul (q c : R) (f : V3 R) : vertex q (c • f) = c • vertex q f := by
+  ext i
+  fin_cases i <;> simp [vertex] <;> ring
 
 theorem vertex_raise (q qi : R) (hq : q * qi = 1) (f : V3 R) :
     vertex q (raise3 q qi f) = raise (vertex q f) := by
@@ -174,7 +178,7 @@ theorem absorb_minus (q : R) : vertex q (b3 1 1 0) = (q ^ 2 + 1) • b1 1 := by
 
 /-- Charge conservation: a map from three strands to one that keeps the number of `d`s, less the
 one pair absorbed. -/
-def Neutral (φ : V3 R →ₗ[R] V1 R) : Prop :=
+def Neutral (φ : V3 R →+ V1 R) : Prop :=
   ∀ i j k l : Fin 2, (i : ℕ) + j + k ≠ l + 1 → φ (b3 i j k) l = 0
 
 theorem vertex_neutral (q : R) : Neutral (vertex q) := by
@@ -189,7 +193,8 @@ theorem expand (f : V3 R) : f = ∑ i, ∑ j, ∑ k, f i j k • b3 i j k := by
 /-- **The vertex is unique up to scale.** A charge-conserving map from three strands to one that
 commutes with raising and lowering and vanishes on the singlet of the first two strands is a
 multiple of `vertex q`. -/
-theorem vertex_unique (q qi : R) (hq : q * qi = 1) (φ : V3 R →ₗ[R] V1 R) (hn : Neutral φ)
+theorem vertex_unique (q qi : R) (hq : q * qi = 1) (φ : V3 R →+ V1 R)
+    (hs : ∀ (c : R) f, φ (c • f) = c • φ f) (hn : Neutral φ)
     (hE : ∀ f, φ (raise3 q qi f) = raise (φ f)) (hF : ∀ f, φ (lower3 q qi f) = lower (φ f))
     (hc : ∀ v, φ (cup3 q v) = 0) :
     φ = φ (b3 0 1 0) 0 • vertex q := by
@@ -199,31 +204,31 @@ theorem vertex_unique (q qi : R) (hq : q * qi = 1) (φ : V3 R →ₗ[R] V1 R) (h
     rw [show cup3 q (b1 0) = q • b3 0 1 0 - b3 1 0 0 from by
       funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
         simp [cup3, cup, b1, b2, b3]] at h
-    simpa using h
+    simpa [hs] using h
   have e0 : q * q * φ (b3 1 0 0) 0 + q * φ (b3 0 1 0) 0 + φ (b3 0 0 1) 0 = 0 := by
     have h := congrFun (hF (b3 0 0 0)) 0
     rw [show lower3 q qi (b3 0 0 0) = (q * q) • b3 1 0 0 + q • b3 0 1 0 + b3 0 0 1 from by
       funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
         simp [lower3, lower, kk, b3]] at h
-    simpa [lower] using h
+    simpa [lower, hs] using h
   have e1 : qi * φ (b3 0 0 1) 0 + φ (b3 0 1 0) 0 = φ (b3 0 1 1) 1 := by
     have h := congrFun (hE (b3 0 1 1)) 0
     rw [show raise3 q qi (b3 0 1 1) = qi • b3 0 0 1 + b3 0 1 0 from by
       funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
         simp [raise3, raise, ki, b3, hqi]] at h
-    simpa [raise] using h
+    simpa [raise, hs] using h
   have e2 : φ (b3 0 0 1) 0 + φ (b3 1 0 0) 0 = φ (b3 1 0 1) 1 := by
     have h := congrFun (hE (b3 1 0 1)) 0
     rw [show raise3 q qi (b3 1 0 1) = b3 0 0 1 + b3 1 0 0 from by
       funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
         simp [raise3, raise, ki, b3, hq]] at h
-    simpa [raise] using h
+    simpa [raise, hs] using h
   have e3 : φ (b3 0 1 0) 0 + q * φ (b3 1 0 0) 0 = φ (b3 1 1 0) 1 := by
     have h := congrFun (hE (b3 1 1 0)) 0
     rw [show raise3 q qi (b3 1 1 0) = b3 0 1 0 + q • b3 1 0 0 from by
       funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
         simp [raise3, raise, ki, b3]] at h
-    simpa [raise] using h
+    simpa [raise, hs] using h
   have key : ∀ i j k l, φ (b3 i j k) l = φ (b3 0 1 0) 0 * vertex q (b3 i j k) l := by
     intro i j k l
     by_cases h : (i : ℕ) + j + k ≠ l + 1
@@ -237,55 +242,61 @@ theorem vertex_unique (q qi : R) (hq : q * qi = 1) (φ : V3 R →ₗ[R] V1 R) (h
       · linear_combination -e2 + e0 + (q * q - 1) * c0
       · linear_combination -e3 - q * c0
   generalize φ (b3 0 1 0) 0 = c at key ⊢
-  refine LinearMap.ext fun f => funext fun l => ?_
+  refine AddMonoidHom.ext fun f => funext fun l => ?_
   rw [expand f]
-  simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, key,
-    LinearMap.smul_apply]
+  simp only [map_sum, hs, vertex_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, key,
+    AddMonoidHom.smul_apply]
+  simp only [Fin.sum_univ_two]
+  ring
 
 /-- A functional on two strands that conserves charge, commutes with raising and vanishes on the
 singlet is zero, when `q² + 1` is not a zero divisor. So a weak singlet does not absorb the
 triplet. -/
 theorem no_singlet_vertex (q qi : R) (hr : IsRegular (q ^ 2 + 1))
-    (ψ : V2 R →ₗ[R] R) (h0 : ψ (b2 0 0) = 0) (h1 : ψ (b2 1 1) = 0)
+    (ψ : V2 R →+ R) (hs : ∀ (c : R) f, ψ (c • f) = c * ψ f)
+    (h0 : ψ (b2 0 0) = 0) (h1 : ψ (b2 1 1) = 0)
     (hE : ∀ f, ψ (raise2 q qi f) = 0) (hc : ψ (cup q) = 0) : ψ = 0 := by
   have a : ψ (b2 0 1) + q * ψ (b2 1 0) = 0 := by
     have h := hE (b2 1 1)
     rw [show raise2 q qi (b2 1 1) = b2 0 1 + q • b2 1 0 from by
       funext a b; fin_cases a <;> fin_cases b <;> simp [raise2, raise, ki, b2]] at h
-    simpa using h
+    simpa [hs] using h
   have c : q * ψ (b2 0 1) - ψ (b2 1 0) = 0 := by
     rw [show cup q = q • b2 0 1 - b2 1 0 from by
       funext a b; fin_cases a <;> fin_cases b <;> simp [cup, b2]] at hc
-    simpa using hc
+    simpa [hs] using hc
   have h01 : ψ (b2 0 1) = 0 := hr.left (by simp only; linear_combination a + q * c)
   have h10 : ψ (b2 1 0) = 0 := by linear_combination q * h01 - c
-  refine LinearMap.ext fun f => ?_
+  refine AddMonoidHom.ext fun f => ?_
   have hf : f = f 0 0 • b2 0 0 + f 0 1 • b2 0 1 + f 1 0 • b2 1 0 + f 1 1 • b2 1 1 := by
     funext a b; fin_cases a <;> fin_cases b <;> simp [b2]
   rw [hf]
-  simp [h0, h1, h01, h10]
+  simp [hs, h0, h1, h01, h10]
 
 end Vertex
 
 /-- `prop:weak-triplet-vertex`: the items of the proposition together. -/
 theorem weak_triplet_vertex {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (q qi : R) (hq : q * qi = 1) (σ : A) (hecke : σ * σ = (q - qi) • σ + 1) :
-    ((∀ f, vertex q (raise3 q qi f) = raise (vertex q f)) ∧
+    ((∀ (c : R) f, vertex q (c • f) = c • vertex q f) ∧
+      (∀ f, vertex q (raise3 q qi f) = raise (vertex q f)) ∧
       (∀ f, vertex q (lower3 q qi f) = lower (vertex q f)) ∧ Neutral (vertex q) ∧
       (∀ v, vertex q (cup3 q v) = 0) ∧
       vertex q (b3 0 0 1) = -(q * (q ^ 2 + 1)) • b1 0 ∧
       vertex q (b3 1 1 0) = (q ^ 2 + 1) • b1 1) ∧
-    (∀ φ : V3 R →ₗ[R] V1 R, Neutral φ → (∀ f, φ (raise3 q qi f) = raise (φ f)) →
+    (∀ φ : V3 R →+ V1 R, (∀ (c : R) f, φ (c • f) = c • φ f) → Neutral φ →
+      (∀ f, φ (raise3 q qi f) = raise (φ f)) →
       (∀ f, φ (lower3 q qi f) = lower (φ f)) → (∀ v, φ (cup3 q v) = 0) →
       φ = φ (b3 0 1 0) 0 • vertex q) ∧
-    (IsRegular (q ^ 2 + 1) → ∀ ψ : V2 R →ₗ[R] R, ψ (b2 0 0) = 0 → ψ (b2 1 1) = 0 →
+    (IsRegular (q ^ 2 + 1) → ∀ ψ : V2 R →+ R, (∀ (c : R) f, ψ (c • f) = c * ψ f) →
+      ψ (b2 0 0) = 0 → ψ (b2 1 1) = 0 →
       (∀ f, ψ (raise2 q qi f) = 0) → ψ (cup q) = 0 → ψ = 0) ∧
     ((q + qi) • σ = q ^ 2 • (1 : A) - exchange q qi σ ∧
       (q + qi) • (σ - (q - qi) • 1) = qi ^ 2 • (1 : A) - exchange q qi σ) ∧
     ((∀ k, Commute k σ → Commute k (σ ^ 4)) ∧
       σ ^ 4 * (σ + qi • 1) = q ^ 4 • (σ + qi • 1) ∧
       σ ^ 4 * (q • 1 - σ) = qi ^ 4 • (q • 1 - σ) ∧ (q ^ 2 = 1 → σ ^ 4 = 1)) := by
-  refine ⟨⟨vertex_raise q qi hq, vertex_lower q qi hq, vertex_neutral q, vertex_cup q,
+  refine ⟨⟨vertex_smul q, vertex_raise q qi hq, vertex_lower q qi hq, vertex_neutral q, vertex_cup q,
     absorb_plus q, absorb_minus q⟩, vertex_unique q qi hq, no_singlet_vertex q qi,
     ⟨crossing_exchange q qi hq σ, crossing_inv_exchange q qi hq σ⟩,
     charge_commutes_word σ, word_on_triplet q qi hq σ hecke, word_on_singlet q qi hq σ hecke,
