@@ -2,7 +2,7 @@
 # qou-mr15
 $schema: bean/1.0.0
 title: 'McSpirit–Rolen, Theorem 1.5: modular obstructions are Borel–Laplace sums (six types)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T09:35:00Z
-updated_at: 2026-12-27T10:10:00Z
+updated_at: 2026-12-27T11:58:00Z
 parent: qou-sfms
 ---
 
@@ -25,7 +25,7 @@ Builds on the saved proof of Corollary 1.6 (qou-ub28, branch claude/cited-result
 - [x] Type 4 (Eichler integral, half-integral weight): obstruction = Borel–Laplace sum, continued to C_γ
 - [x] Type 5 (Maass waveforms, s = 1/2): empty class
 - [x] Type 6 (E_{1/2}): obstruction = Borel–Laplace sum plus the singular part
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] No sorry, standard axioms only, ratchets clean, merged
 
 ## 2026-12-27, proved (not merged)
 
@@ -39,3 +39,4 @@ General lemmas that others can use: Watson's lemma for `IsBorelLaplaceSum` (`wat
 is the Borel–Laplace sum of its Taylor series (`isBorelLaplaceSum_taylor`), weight-one slash in the Borel plane
 (`IsBorelLaplaceSum.moebius`).
 - 2026-12-27. Owner card tap 10:57Z "Open it, merge when checks pass". PR 20566 opened, head 2fca5ef184b9d0331248f289d2d5216380fbc979 (DR-3386).
+- 2026-12-27: PR #20566 merged (5721bdcfb9); head 2fca5ef184 is an ancestor of main. The cited-result audit on main 3c12f9a249 (with the next local proof on top) lists `arxiv-2505.00799v2#theorem:1.5` as proved. Closed.

@@ -2,14 +2,14 @@
 # qou-rs35
 $schema: bean/1.0.0
 title: 'Ramis-Sauloy, Theorem 3.5: the q-alien derivations lie in the Stokes Lie algebra'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T05:45:00Z
-updated_at: 2026-12-27T05:45:00Z
+updated_at: 2026-12-27T11:58:00Z
 parent: qou-sfms
 ---
 
@@ -21,8 +21,8 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 
 ## Done when
 
-- [ ] A Lean theorem states the result with no `sorry` and no new axioms.
-- [ ] The cited-result audit lists the claim as proved.
+- [x] A Lean theorem states the result with no `sorry` and no new axioms.
+- [x] The cited-result audit lists the claim as proved.
 
 2026-12-27: proved in Lean, `MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5`, axioms propext, Classical.choice, Quot.sound. It includes Lemma 3.1 (both parts), existence of the summations and of tensor products, and meromorphy in the direction. Repository checks and an owner card are next.
 
@@ -30,3 +30,4 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 
 2026-12-27: Ramis-Sauloy Thm 3.5 proved on commit 52aacb8b49 (base 9e9172ede1), split to one analytic theorem per module; 16 ratchets clean, KG-UPDATE PASS, paper-preflight pass, deletion guard OK, audit rung proved. Patch /mnt/project-files/cited-results/ramis-sauloy-3-5/. Owner card posted; not pushed before the tap.
 - 2026-12-27. Owner card tap 10:56Z "Open it, merge when checks pass". PR 20564 opened, head 9d27d2ebcc9a10536d5888cca042f5cac46de439 (DR-3384).
+- 2026-12-27: PR #20564 merged (4dbdabf39b); head 9d27d2ebcc is an ancestor of main. The cited-result audit on main 3c12f9a249 (with the next local proof on top) lists `arxiv-math-0611521v1#theorem:3.5` as proved. Closed.
