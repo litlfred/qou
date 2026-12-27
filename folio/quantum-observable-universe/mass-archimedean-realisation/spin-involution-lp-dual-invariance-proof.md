@@ -1,4 +1,4 @@
-The proposition is a symmetry argument for a linear programme. If an involution $\sigma$ preserves the trace, the constraint cone and the cost, then it carries feasible points of one programme to feasible points of another with the same objective value, and LP duality transfers the equality of primal optima to the dual variables. Steps 1 to 3 check the three invariances, Step 4 identifies which programme the involution lands in, and Step 5 applies duality.
+The proposition is a symmetry argument for a linear programme. If an involution $\sigma$ preserves the trace, the constraint cone and the cost, then it carries feasible points of one programme to feasible points of another with the same objective value, and it does the same for the dual programmes, without changing the dual variable $y_0$. Steps 1 to 3 check the three invariances, Step 4 identifies which programme the involution lands in, and Step 5 does the same for the duals.
 
 **Step 1 (:refterm[Frobenius pairing]{#frobenius-pairing} is σ-symmetric).**
 The Frobenius pairing $\langle a, b \rangle_\tau := \tau(ab)$
@@ -62,17 +62,34 @@ $\mathrm{LP}(\beta')$, preserving the objective. In general
 $\sigma(\beta)\,\sigma(\beta)^* \neq \sigma(\beta)^*\sigma(\beta)$, so this does not
 relate $\mathrm{LP}(\beta)$ to $\mathrm{LP}(\sigma(\beta))$.
 
-**Step 5 (LP-duality).**
-By Steps 2–4, $\mathrm{LP}(\beta)$ and $\mathrm{LP}(\sigma(\beta)^*)$
-have feasible sets in $\sigma$-bijection and the same
-$\sigma$-invariant cost; their primal optima coincide. By
-linear-programming strong duality \cite{schrijver1986theory}
-(each is a finite linear program, and a finite primal optimum is attained by the dual with the same value),
-the dual optima coincide. In particular,
+**Step 5 (the dual programmes).**
+A point of the dual of $\mathrm{LP}(\beta)$ is a number $y_0$ with prices
+$y_\lambda \geq 0$, $\lambda \in \Sigma$, such that
+
+$$
+  y_0\,\tau(\beta^*\beta \cdot x) + \sum_{\lambda \in \Sigma} y_\lambda\, \tau(\pi_\lambda \cdot x) = \tau(c \cdot x)
+  \qquad \text{for all } x \in A,
+$$
+
+and the dual maximises $n_{\mathrm{target}}(\beta)\, y_0$. Put $\sigma(x)$ for $x$. By the rule
+$\tau(a\,\sigma(x)) = \tau(\sigma(a)\,x)$ of Step 4 and by $\sigma(c) = c$, this becomes
+
+$$
+  y_0\,\tau(\beta'^*\beta' \cdot x) + \sum_{\lambda \in \Sigma} y_\lambda\, \tau(\sigma(\pi_\lambda) \cdot x) = \tau(c \cdot x)
+  \qquad \text{for all } x \in A .
+$$
+
+Since $\sigma$ permutes the $\pi_\lambda$, this is the dual constraint of $\mathrm{LP}(\beta')$ with the
+same $y_0$ and with the prices permuted. So the two duals admit the same numbers $y_0$, and
+$n_{\mathrm{target}}(\beta') = n_{\mathrm{target}}(\beta)$ makes their objectives equal. The optimal
+$y_0$ are therefore the same:
 
 $$
   y_0^*\bigl(\sigma(\beta)^*\bigr) = y_0^*(\beta). \qquad\square
 $$
+
+No duality theorem is used, so this holds over every ordered commutative ring and for every value
+of $n_{\mathrm{target}}$.
 
 **Corollary (isospin invariance, not established).**
 *For $A = H_n(R, q)$ with $\tau$ the Markov trace and $\sigma = S$

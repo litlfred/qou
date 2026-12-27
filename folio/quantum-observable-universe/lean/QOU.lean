@@ -1600,6 +1600,10 @@ import MathlibExt.QHolonomic.Summation
 import MathlibExt.QPairWord
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumAdjointModule
+import MathlibExt.QuantumOctetVertex
+import MathlibExt.QuantumOctetExchange
+import MathlibExt.QuantumThreeStrands
+import MathlibExt.QuantumColourCount
 import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumDilogLemmas
 import MathlibExt.QuantumKoszul.Bimodule
@@ -4542,6 +4546,7 @@ import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
+import QOU.Nuclear.AtomWordAdditiveReadout
 import QOU.Nuclear.BagRadiusUndetermined
 import QOU.Nuclear.BarEvenJet
 import QOU.Nuclear.BarOddAntisymOffDiagonal
@@ -15504,6 +15509,7 @@ import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
 import ToricConicOpt.OperatorSelectionStrongDuality
 import ToricConicOpt.OrderedRingFarkas
+import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
@@ -15564,6 +15570,11 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import MathlibExt.QuantumTensorSquare.Basic
+import MathlibExt.QuantumTensorSquare.Classification
+import MathlibExt.QuantumTensorSquare.Coefficients
+import MathlibExt.QuantumTensorSquare.Paths
+import MathlibExt.QuantumTensorSquare.StablePieces
 import QOU.Transcendental.PolygonMoves.Run
 import QOU.Transcendental.PolygonMoves.Triangle
 import MathlibExt.CurvePieces.Bent
