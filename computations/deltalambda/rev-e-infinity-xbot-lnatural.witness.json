@@ -1,6 +1,6 @@
 {
   "schema": "https://litlfred.github.io/qou/schemas/witness/v1",
-  "computedAt": "2026-12-23T13:40:17.270495+00:00",
+  "computedAt": "2026-12-27T17:22:58.902019+00:00",
   "computation": {
     "script": "computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py"
   },
@@ -736,5 +736,11 @@
       "ok": true,
       "detail": "cut 25 against the limit 32 (the relaxation bound gives 48).  Unconditional in T and pe: M7 covers T > 40, M8 + M9 cover pe > 20"
     }
-  ]
+  ],
+  "scriptFile": "rev_e_infinity_xbot_lnatural_probe.py",
+  "scriptHash": "3d362ceb5844",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "449fb5fd6496158b1f04e7fd77e58f90e057cea9",
+  "engine": "mpmath 1.3.0",
+  "durationMs": 0
 }
