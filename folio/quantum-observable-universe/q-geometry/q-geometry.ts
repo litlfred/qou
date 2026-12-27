@@ -94,6 +94,8 @@ export default chapter({
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
         "podles-surviving-axis-figure",
+        "reeb-clifford-weitzenbock",
+        "reeb-clifford-weitzenbock-proof",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
