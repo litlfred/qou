@@ -1,4 +1,5 @@
-import MathlibExt.CompactConnectedSuperset
+import MathlibExt.CuspChains.CuspMap
+import QOU.Transcendental.MathlibExt.CompactConnectedSuperset
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileCycleClass
 
 /-!
@@ -46,7 +47,7 @@ theorem smul_sub_smul_mem_bd {R : Type} [CommRing R] {Γ S Y M : Type} [Group Γ
     (δ' • ∑ i, single (c i) 1 - δ • ∑ j, single (c' j) 1 : C R S 4) ∈ bd R Γ S 4 := by
   haveI : ProperSpace E := FiniteDimensional.proper ℝ E
   haveI : Nonempty S := ⟨c i 0⟩
-  obtain ⟨k, hk, hkB⟩ := h.exists_cuspMap hfree
+  obtain ⟨k, hk, hkB⟩ := exists_cuspMap h.smul_mem h.eq_of_mem hfree
   -- a compact connected set that contains the compact core and the two centres
   obtain ⟨A, hA, hAt⟩ := h.thick
   obtain ⟨K, hAK, hK, hKc⟩ := MathlibExt.CompactConnected.exists_isPreconnected_superset hloc

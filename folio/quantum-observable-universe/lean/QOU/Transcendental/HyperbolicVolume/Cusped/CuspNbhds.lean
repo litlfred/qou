@@ -1,4 +1,4 @@
-import MathlibExt.CuspChains.CuspNbhds
+import QOU.Transcendental.MathlibExt.CuspNbhds
 import QOU.Transcendental.HyperbolicVolume.Cusped.CuspSystem
 
 /-!

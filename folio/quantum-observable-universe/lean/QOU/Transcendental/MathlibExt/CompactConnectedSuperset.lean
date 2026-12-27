@@ -4,7 +4,9 @@ import Mathlib.Analysis.Normed.Module.Convex
 /-!
 # In a connected manifold every compact set lies in a compact connected set
 
-**Why.** A compact set is covered by finitely many closed balls in charts, and paths join these balls to one point.
+**Why.** A compact set is covered by finitely many closed balls in charts, and finite unions of such balls join them to one point.
+
+Archimedean step: T3 exists_isPreconnected_superset
 -/
 
 set_option autoImplicit false

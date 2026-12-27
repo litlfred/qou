@@ -993,7 +993,6 @@ import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.CommensurableReduction
 import MathlibExt.CommutatorShift
 import MathlibExt.CommutingInvolution
-import MathlibExt.CompactConnectedSuperset
 import MathlibExt.CompactVanishing
 import MathlibExt.CompleteHomogeneousSum
 import MathlibExt.ConcentratedColumnCollapse
@@ -1017,7 +1016,7 @@ import MathlibExt.CubicSplittingField
 import MathlibExt.CupEigenspace
 import MathlibExt.CuspChains.Alt
 import MathlibExt.CuspChains.AltHomotopy
-import MathlibExt.CuspChains.CuspNbhds
+import MathlibExt.CuspChains.CuspMap
 import MathlibExt.CuspChains.Depth
 import MathlibExt.CuspChains.LabelClass
 import MathlibExt.CuspChains.Lift
@@ -9656,6 +9655,7 @@ import QOU.Transcendental.MathlibExt.ClausenSeries
 import QOU.Transcendental.MathlibExt.CocycleForm
 import QOU.Transcendental.MathlibExt.CommensurableFinite
 import QOU.Transcendental.MathlibExt.CompactConnected
+import QOU.Transcendental.MathlibExt.CompactConnectedSuperset
 import QOU.Transcendental.MathlibExt.CompactExtends
 import QOU.Transcendental.MathlibExt.CompactGood
 import QOU.Transcendental.MathlibExt.CompactParameterIntegral
@@ -9878,6 +9878,7 @@ import QOU.Transcendental.MathlibExt.CotMittagLefflerReal
 import QOU.Transcendental.MathlibExt.CotThreeTermBounds
 import QOU.Transcendental.MathlibExt.CoveringAnnulus
 import QOU.Transcendental.MathlibExt.CoveringTorus
+import QOU.Transcendental.MathlibExt.CuspNbhds
 import QOU.Transcendental.MathlibExt.CuspRank
 import QOU.Transcendental.MathlibExt.CuspSmearing.Compare
 import QOU.Transcendental.MathlibExt.CuspSmearing.Covolume

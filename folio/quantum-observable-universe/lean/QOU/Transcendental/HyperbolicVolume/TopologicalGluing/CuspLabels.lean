@@ -1,4 +1,4 @@
-import MathlibExt.CuspChains.CuspNbhds
+import QOU.Transcendental.MathlibExt.CuspNbhds
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.FaceSmul
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SbdMemGlue
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.Tile

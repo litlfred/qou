@@ -1,3 +1,4 @@
+import MathlibExt.CuspChains.CuspMap
 import MathlibExt.OrbitChainsBaseChange
 import QOU.Transcendental.HyperbolicVolume.Ideal.RepresentationVolume
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HomologousOriented
@@ -51,7 +52,7 @@ theorem mul_sum_iVol_eq {Γ S Y M : Type} [Group Γ] [MulAction Γ S] [Topologic
       (δ' : ℝ) • ∑ i, single (c i) 1 - (δ : ℝ) • ∑ j, single (c' j) 1 := by
     simp only [map_sub, map_smul, map_sum, baseChange_single, map_one, one_smul, Int.cast_smul_eq_zsmul]
   rw [h2] at h1
-  obtain ⟨k, hk, hkB⟩ := h.exists_cuspMap hfree
+  obtain ⟨k, hk, hkB⟩ := exists_cuspMap h.smul_mem h.eq_of_mem hfree
   let p' : C(Y, GluedSimplices G') := (f'.symm : C(M, GluedSimplices G')).comp q
   have hc' : IsCoveringMap p' := f'.symm.comp_isCoveringMap hc
   choose l hl using fun σ : C(Δ 3, GluedSimplices G') =>

@@ -1,15 +1,14 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.GroupTheory.GroupAction.Defs
 
 /-!
-# Neighbourhoods of the cusps of a group action
+# An equivariant map to the cusps
 
-Let a group `Γ` act on a space `Y`. *Cusp neighbourhoods* are disjoint open subsets `B c` of `Y`, one for each element `c` of
-a `Γ`-set `S`, that `Γ` permutes, such that the part of `Y` outside them is compact modulo `Γ`. The example is the universal
-cover of the interior of a compact manifold: `S` is the set of the boundary components of the cover, and `B c` lies over a
-collar of the boundary. The horoballs of a hyperbolic manifold of finite volume are another example. No metric is used.
+Let a group `Γ` act freely on a set `Y`, and let `B c` be disjoint subsets of `Y`, one for each element `c` of a `Γ`-set `S`, that
+`Γ` permutes. Then there is a map `Y → S` that commutes with `Γ` and takes `B c` to `c`.
 
-If the action is free, there is a map `Y → S` that commutes with `Γ` and takes `B c` to `c` (`exists_cuspMap`).
+**Why.** Choose one point in each orbit, and a value for it. As the action is free, this determines the map.
 -/
 
 set_option autoImplicit false
@@ -20,16 +19,9 @@ open Set
 
 variable {Γ S Y : Type*} [Group Γ] [MulAction Γ S] [MulAction Γ Y]
 
-variable (Γ) in
-/-- **Cusp neighbourhoods**: disjoint open sets, permuted by `Γ`, with a complement that is compact modulo `Γ`. -/
-structure CuspNbhds [TopologicalSpace Y] (B : S → Set Y) : Prop where
-  isOpen : ∀ c, IsOpen (B c)
-  smul_mem : ∀ (γ : Γ) {c y}, y ∈ B c → γ • y ∈ B (γ • c)
-  eq_of_mem : ∀ {c c' y}, y ∈ B c → y ∈ B c' → c = c'
-  thick : ∃ A : Set Y, IsCompact A ∧ ∀ y, (∀ c, y ∉ B c) → ∃ γ : Γ, γ • y ∈ A
-
 /-- **The equivariant map to the cusps.** -/
-theorem CuspNbhds.exists_cuspMap [TopologicalSpace Y] [Nonempty S] {B : S → Set Y} (h : CuspNbhds Γ B)
+theorem exists_cuspMap [Nonempty S] {B : S → Set Y} (hsmul : ∀ (γ : Γ) {c y}, y ∈ B c → γ • y ∈ B (γ • c))
+    (hdisj : ∀ {c c' y}, y ∈ B c → y ∈ B c' → c = c')
     (hfree : ∀ (γ : Γ) (y : Y), γ • y = y → γ = 1) :
     ∃ k : Y → S, (∀ (γ : Γ) y, k (γ • y) = γ • k y) ∧ ∀ c, ∀ y ∈ B c, k y = c := by
   obtain ⟨s₀⟩ := ‹Nonempty S›
@@ -52,7 +44,7 @@ theorem CuspNbhds.exists_cuspMap [TopologicalSpace Y] [Nonempty S] {B : S → Se
   have hc : ∀ y, ∃ c : S, ∀ c', r y ∈ B c' → c = c' := fun y => by
     by_cases hy : ∃ c, r y ∈ B c
     · obtain ⟨c, hc⟩ := hy
-      exact ⟨c, fun c' hc' => h.eq_of_mem hc hc'⟩
+      exact ⟨c, fun c' hc' => hdisj hc hc'⟩
     · exact ⟨s₀, fun c' hc' => absurd ⟨c', hc'⟩ hy⟩
   choose f hf using fun q : Quotient (MulAction.orbitRel Γ Y) => hc q.out
   have hrr : ∀ y, r (r y) = r y := fun y => by
@@ -63,7 +55,7 @@ theorem CuspNbhds.exists_cuspMap [TopologicalSpace Y] [Nonempty S] {B : S → Se
     show g (γ • y) • f _ = γ • g y • f _
     rw [hgs, h1, mul_smul]
   · have h1 : r y ∈ B ((g y)⁻¹ • c) := by
-      have := h.smul_mem (g y)⁻¹ hy
+      have := hsmul (g y)⁻¹ hy
       rwa [inv_smul_eq_iff.2 (hg y).symm] at this
     show g y • f _ = c
     have h2 := hf (Quotient.mk _ y) ((g y)⁻¹ • c) (by
