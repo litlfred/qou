@@ -2,13 +2,13 @@
 # qou-geo8
 $schema: bean/1.0.0
 title: 'Podleś sphere: write up which icosahedral symmetries are proved impossible at q ≠ 1, with sources read in full'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:45:00Z
 parent: qou-geoc
 ---
 
@@ -25,3 +25,7 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 Each no-go has its exact statement, hypotheses, range of q and source, and Etingof–Ostrik is read directly.
+
+## Material, 2026-12-27
+
+Which result covers which sphere is tabulated in §2 of [the audit note](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md). Left for this item: read Podleś 1995 and Etingof–Ostrik in the source, and the c = 0 case of Bhowmick–Goswami.

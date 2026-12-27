@@ -2,14 +2,14 @@
 # qou-geoq
 $schema: bean/1.0.0
 title: 'Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
     - needs-owner
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:45:00Z
 parent: qou-geoc
 ---
 
@@ -25,3 +25,9 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 litlfred has chosen how to correct the remark, and the page, its Lean reference and qou-qs2b agree.
+
+## Pull request, 2026-12-27
+
+litlfred chose "Correct the first item". Done in [PR 20437](https://github.com/litlfred/qou/pull/20437), draft.
+
+The same claim is still in `spacetime-aw3-unimodular-td-pachner` (item 2 and its proof) and in the docstrings of `OpenInterfaceClosures.lean`. Changing a theorem page needs its own answer from litlfred.

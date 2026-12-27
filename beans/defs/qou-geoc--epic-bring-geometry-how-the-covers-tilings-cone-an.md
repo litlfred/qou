@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:30:00Z
+updated_at: 2026-12-27T04:45:00Z
 parent: b9cj
 ---
 
@@ -30,10 +30,11 @@ This epic is the one place that lists every connection, its status, the routes t
 | One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited | yes | qou-geo1, qou-geo7 |
 | Bring at the prime 2: the graph of Frobenius and its transpose, meeting in five points | Lean, not on main yet; the uniformisation is with qou-geo6 | yes | qou-geo5, qou-geo6 |
 | Bring quantized with ħ, keeping all of S₅ | Constructed from cited theorems; no relation between ħ and q | no q in it | qou-geob |
-| Podleś sphere as quotient of SU_q(2) | Lean for every unit q (`PodlesStrongGrading`), standard sphere | no | qou-geoe |
-| Square joining Bring's map to the Podleś sphere | Commutes at q = 1; does not at q ≠ 1 | yes | qou-geof, qou-geod |
-| Bring's systole torus and the equatorial Podleś sphere | Exact computation; identification of the sphere cited | no | qou-geoe, qou-geoh |
-| Arctan (Cayley) chart | Lean on the U(1) fibre; the Bring side was never done | no | qou-geog |
+| Podleś sphere as quotient of SU_q(2) | Lean for every unit q (`PodlesStrongGrading`), standard sphere | no | none |
+| Square joining Bring's map to the Podleś sphere | Commutes at q = 1. For q ≠ 1 the degree-3 map is not the limit of a flat map onto any Podleś sphere (algebra in Lean, not on main yet; that the limit is Poisson is by hand) | yes | none (qou-geoe) |
+| Bring's systole torus and the equatorial Podleś sphere | They share an algebra but not a central value: M + M⁻¹ is 648 + 1050φ for Bring and −2 for the sphere (exact) | no | qou-geoe, for the sentence in `bring-systole-torus-skein.md` |
+| Arctan (Cayley) chart | Lean on the U(1) fibre; on Bring it sees the 12 + 12 split as √5 ↦ −√5 (Lean and exact computation, not on main yet) | at q ≠ 1 only on the equator | none (qou-geog) |
+| Closed surface with vertices at the 24 pentagon centres | Exact: every side has shear ζ₅ and every diagonal has shear 1; no Laurent-polynomial trace formula at generic q by this route | the values are classical | none (qou-geoh) |
 | ε = 5 twist: arctan, tanh and Bring's rulings as one family | Lean for the family; ε = 5 from real q₀ is open | mixed | qou-geoi |
 | Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
 | ℙ¹ or the Podleś sphere as directions in space | Reading only; not in the paper | open | qou-geok |
@@ -59,6 +60,8 @@ This epic is the one place that lists every connection, its status, the routes t
 | The page's ring O_q(B) as a quantum surface | it is finite-dimensional when 1 − q is a unit | qou-geod |
 | A q-dependent quantum sphere other than Podleś's that carries A₅ | the only common bracket is the round one | qou-geoa |
 | The pentagon tiling at q ≠ 1 | at most 20 of the 120 symmetries survive | qou-geof |
+| Bring's degree-3 map as the limit of a flat map onto a Podleś sphere at q ≠ 1 | the sphere's bracket would have to vanish at the 12 branch points, which lie in no plane | qou-geoe |
+| ħ tied to q by the Reeb fibre of SU_q(2) or by the quantum cone | every charge N occurs with every unit q, so nothing is forced; an object with more structure is not ruled out | `oqSU2_strongly_graded`; `/mnt/project-files/quantum-bring-2026-12-27/results.md` §7 |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
 
 ## Conflicts between pages
