@@ -8149,6 +8149,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsIdealPoints
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsVertexSystem
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
