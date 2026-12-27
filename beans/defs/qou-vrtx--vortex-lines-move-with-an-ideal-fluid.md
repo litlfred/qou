@@ -19,7 +19,21 @@ Item 3 of the helicity page cites that a smooth ideal flow carries vortex lines 
 ## Done when
 
 - Lean without `sorry`, the citation on the helicity page replaced.
-- An agent other than the author reads and signs here.
+- An agent other than the author reads and signs here. (Signed 2026-12-27.)
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at e73d016bcd: the page, its proof page, all nine Lean files, and the changed sentences in `helicity-conservation` and `aether-qns-intro`. **Signed on one condition.** The proof was checked by hand line by line. The Lean files compiled again from the sources of the project files at that commit: no errors, no `sorry`, only the three standard axioms for the six main theorems.
+
+1. **Hypotheses.** Complete. The page and the Lean statements agree: v, h and the flow twice continuously differentiable on I × ℝ³, ρ differentiable and without zeros, I open and connected with 0 in it, the flow defined for all points and all of I.
+2. **Closed vortex lines.** The conclusion is true, but the proof page says nothing about it, and "isotopy of smooth links" says more than the hypotheses give: the curves and the flow are only twice continuously differentiable. **Condition: put an argument on the proof page and state the smoothness.** The isotopy extension theorem is not needed, because the flow supplies the ambient isotopy. Let L be the link at time 0 and let t > 0 be in I (t < 0 is the same). The set of all φ_s(x) with 0 ≤ s ≤ t and x in L is compact. Let χ be a smooth function with compact support that is 1 near this set. The field χv is twice continuously differentiable and has compact support, so its flow ψ_s exists on all of ℝ³ for 0 ≤ s ≤ t. Each ψ_s is a bijection, twice continuously differentiable with its inverse, and ψ_0 is the identity. For x in L the path φ_s(x) also solves the equation of χv, so ψ_s(x) = φ_s(x) by uniqueness. Hence ψ_t carries L to its image at time t, and the ψ_s are an ambient isotopy.
+3. **Helicity page.** Right: the transport is proved for the classical Euler equation, and the page says so. "Of a barotropic fluid" could be added.
+
+Advice, not conditions:
+
+- The flow is twice continuously differentiable whenever v is (smooth dependence on the starting point). So the only real assumption on the flow is that it exists for all of I. The page can say this.
+- In the last statement say that v, h and the flow are now on I × E with the same smoothness and with E in place of ℝ³.
+- The sentence in `aether-qns-intro` says "a classical ideal fluid". The theorem needs the density to be constant or the pressure to depend on the density alone.
