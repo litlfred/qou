@@ -1,16 +1,14 @@
 ---
 # qou-q04o
 title: Prove conj Borel-variable = loop proper-time (R2-core primary)
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T11:53:43Z
-updated_at: 2026-12-27T09:28:22Z
+updated_at: 2026-12-27T16:01:24Z
 parent: b9cj
-targets:
-    - 'conj:schwinger-measure-computational-time'
 ---
 
 
@@ -50,3 +48,8 @@ The objects: the loop measure is ς Tr' exp(−sΔ) ds/s on the Bring Jacobian. 
 2. So ς = 1 is not forced for the loop; that needs exactly one mode.
 3. After dividing by (n−1)!, the Laplace integral of the binding series over real s diverges for every real x ≠ 0, consistent with I(n) growing like √(n!).
 What holds: for one mode the Borel variable is μs, so the factor changes from mode to mode. The uniqueness and convergence results for the single kernel stay. Proposal (section 5 of docs/audits/2026-12-27-borel-variable-loop-modes.md): retire or restate, on the text-fix owner card. Files: QOU/MassTheory/BorelVariableLoopModes and QOU/Transcendental/MassTheory/BorelProperTime/{InfiniteModes, BindingLaplaceDiverges}. Local commit 5bd897df48; bundle /mnt/project-files/borel-proper-time-2026-12-27/batch2.bundle.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

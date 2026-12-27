@@ -1,16 +1,12 @@
 ---
 # qou-64kc
 title: Define Osterwalder–Schrader reflection positivity for the Reeb thermal circle so conj:os-reflection-positivity-from-reeb can be stated
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T10:46:30Z
+updated_at: 2026-12-27T16:01:17Z
 parent: b9cj
-targets:
-    - 'conj:os-reflection-positivity-from-reeb'
-    - 'prop:reeb-u1-chart-swap'
-    - 'def:reeb-thermal-circle'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean carrier `OSReflectionPositivity (ReflectionPositive : Prop)` took the property as a free Prop, so it said nothing; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture stays.
@@ -46,3 +42,8 @@ Open: whether the aether's own Frobenius pairing is this form (qou-t3wz), and th
 - PR 17454's Q-system form equals λ/λ(1). This step is on paper only, because the Lean statement is about coactions, not about its C*-category.
 - The descent to ℝ⁴ has no statement to prove: the realisation functor sends a motivic class to an Euler characteristic and does not act on observables. Positivity passes through any field map (proved), so the map itself is what is missing. No Reeb translation is a contraction for h (proved), so the Reeb parameter cannot be the time line of ℝ⁴; at fixed q the natural target is a circle times ℝ³. Choosing that definition is the owner's call.
 Lean: CompactQuantumMetrics/OqSU2ComoduleHaar, OqSU2ComoduleThermal, QOU/Core/ThermalCircleNotLine. Note: docs/audits/2026-12-27-aether-form-is-haar-average.md. Commit ef1d3c5e35 (batch 2, before the rebase).
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

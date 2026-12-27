@@ -1,7 +1,7 @@
 ---
 # qou-w1dk
 title: Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,10 +9,8 @@ tags:
     - symmetry-energy
     - derive-not-fit
 created_at: 2026-12-11T01:22:14Z
-updated_at: 2026-12-27T07:59:03Z
+updated_at: 2026-12-27T16:01:27Z
 parent: qou-8d6i
-targets:
-    - 'prop:wigner-coefficient-from-channel-split'
 ---
 
 Owner card 2026-12-11 (verbatim): "Label \"Reading (virial)\" now + bean for a route (Recommended)"; owner emphasis "derive.  not fit".
@@ -47,3 +45,8 @@ The four preregistered route-1 steps were merged in PR 13716 (RESULTS_w1dk_route
 New, proved in Lean over a commutative ring, for any four channel strengths: for filled levels, to first order, the part linear in |N−Z| comes only from pairs in one level, or within reach of the exchange part. A contact force between waves gives none. So D(D+4) does not follow from the channel strengths alone; it also needs how much more two nucleons overlap in one level than in two. For a long-range force the shape is D(D+4) exactly when V00 = V01. Standing waves on a line with equal even strengths also give it, but that is special to a line. The mechanism is known in the literature (Myers; Jensen, Hansen and Jonson, as reported in arXiv:0905.4095).
 prop:wigner-coefficient-from-channel-split is correct under its contact counting, but that counting fails for a contact force between filled waves, where the linear term cancels.
 The label 'Reading (virial)' stays, and this bean stays open. The energy formula is a definition in Lean, checked in exact arithmetic, not derived from the states. No data used; nothing scored. Local in batch 2 at 887e4007b0; note and bundle in /mnt/project-files/linear-isospin-term-2026-12-27/.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

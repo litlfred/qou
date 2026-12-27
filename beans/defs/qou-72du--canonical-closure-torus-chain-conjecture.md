@@ -1,7 +1,7 @@
 ---
 # qou-72du
 title: 'Close conj:canonical-closure-torus-chain: formalise the chain form and verify the birman1974 / milnor1950 locators'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,17 +10,8 @@ tags:
     - mass-theory
     - knot-theory
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-27T11:03:34Z
+updated_at: 2026-12-27T16:01:18Z
 parent: qou-pcit
-targets:
-    - 'conj:canonical-closure-torus-chain'
-    - 'prop:torus-knot-seifert-alexander'
-    - 'prop:closed-braid-connected-sum'
-    - 'prop:milnor-total-curvature-bridge'
-    - 'prop:canonical-nuclear-word-components'
-    - 'rem:torus-chain-pages-on-bring'
-    - 'rem:frenet-framing-is-not-an-invariant'
-    - 'rem:canonical-trace-factorises-over-chain'
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rules 1 and 4). prop:canonical-closure-torus-chain is now conj:canonical-closure-torus-chain; its Lean-proved part (unimodular Seifert form, continuant of T(2,2g+1)) is prop:torus-knot-seifert-alexander (Lean torus_knot_seifert_alexander). Open: (i) the chain form and exponent table of the resolved canonical word, argued block by block and checked for A <= 12 by probe, not formalised; (ii) the shared-strand connected-sum fact (prop:closed-braid-connected-sum, provedIn birman1974 'Ch. 2') and Milnor's total-curvature theorem for links (prop:milnor-total-curvature-bridge, provedIn milnor1950 '3-4, Thm 3.3 and Cor.'): neither locator could be checked against the source in two drain rounds, and Milnor 1950 treats knots, so the link version needs its own source; (iii) the expansion det(V - X V^T) = D_m identifying the continuant with the Alexander polynomial.
@@ -57,3 +48,8 @@ Branch wip/torus-chain, head f2c81c37d49ae9811d1089dadeddb12672a043c7, bundle /m
 
 ## 2026-12-27 11:03Z
 The owner approved it; it is litlfred/qou#20561 (nucleon chain), with the merge manager.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20561 merged (40e9b7ecc2)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

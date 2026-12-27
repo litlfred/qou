@@ -1,14 +1,14 @@
 ---
 # qou-e9sy
 title: Prove or refute boundary-data inheritance across adjacent aeons, CCC-2 (conj:aeon-boundary-inheritance)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-27T12:26:07Z
+updated_at: 2026-12-27T16:01:21Z
 parent: b9cj
 ---
 
@@ -58,3 +58,8 @@ The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20604 is open with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20604 merged (ee3c4915c0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

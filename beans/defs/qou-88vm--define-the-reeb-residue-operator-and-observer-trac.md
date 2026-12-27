@@ -1,14 +1,14 @@
 ---
 # qou-88vm
 title: Define the Reeb residue operator and observer trace on forms for conj:topological-charge-quantization
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - brings-surface
 created_at: 2026-12-11T20:47:31Z
-updated_at: 2026-12-27T12:26:08Z
+updated_at: 2026-12-27T16:01:19Z
 parent: b9cj
 ---
 
@@ -34,3 +34,8 @@ IsObserverTrace, observerTrace_eq, ChargeQuantisation, chargeQuantisation, isThe
 Open part: the finite-order charge step (residue not unique there).
 
 litlfred/qou#20700 is with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20700 merged (2ff45236db)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

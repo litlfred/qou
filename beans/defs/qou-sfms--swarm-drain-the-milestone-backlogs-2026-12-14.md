@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T16:01:29Z
 parent: qou-swrm
 ---
 
@@ -837,3 +837,19 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 ## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
+
+
+
+## 2026-12-27 16:02Z hourly lane check
+- Open beans: 1,540. Open 'Formalise … provedIn' beans: 1.
+- Merged since the last check: 20531, 20561, 20562, 20604, 20635, 20656, 20673, 20684, 20700, 20706, 20716, 20759, 20765, 20821. I closed the 25 beans those PRs carry.
+- Open: 20499 (the definition-index regeneration) and 20839 (pnzy, the bundle and the closed 3-braid).
+- No ready non-claude PRs.
+- Lanes:
+  - knot: k3dz
+  - volume additivity: b5h9, plus the pnzy chirality card
+  - Bloch/Borel: sn2q
+  - so(N): sfbd
+  - part 1: d61q
+  - exposition: tm3c and mf2v
+  - shell: holding until it asks

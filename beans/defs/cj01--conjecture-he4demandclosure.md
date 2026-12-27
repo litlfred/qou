@@ -1,13 +1,13 @@
 ---
 # cj01
 title: 'Conjecture carrier: He4DemandClosure (NuclearOperatorRegimes.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T11:03:33Z
+updated_at: 2026-12-27T16:01:15Z
 parent: qou-v2om
 ---
 
@@ -45,3 +45,8 @@ He4DemandClosure is only a predicate on a list of numbers. The real statement is
 
 ## 2026-12-27 11:03Z
 The owner approved it; it is litlfred/qou#20531 (helium-4 and torus-knot classes), with the merge manager.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20531 merged (e416c9de77)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

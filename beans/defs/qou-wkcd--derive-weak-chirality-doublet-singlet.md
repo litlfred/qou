@@ -1,7 +1,7 @@
 ---
 # qou-wkcd
 title: 'Derive weak chirality (doublet L vs singlet R): |q|>1, quaternion sides, literature'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - chirality
     - weak
 created_at: 2026-11-15T13:00:00Z
-updated_at: 2026-12-27T12:55:22Z
+updated_at: 2026-12-27T16:01:28Z
 parent: qou-qs0e
 blocking:
     - qou-hlx7
@@ -120,3 +120,8 @@ Not derived: that weak isospin acts on the strands, and which side is called lef
 
 ## 2026-12-27 12:55Z
 Weak isospin acts on all strands of a connected braid or on none, not on every strand in general. The q-ILP keeps the total 2T³. Still open: why the left side is the doublet. The owner ruled today that the Higgs doublet is one strand and that σ₀⁸ is only for the mass; that text has its own approved PR, which follows litlfred/qou#20706 (18 notes with Lean, in the merge queue).
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

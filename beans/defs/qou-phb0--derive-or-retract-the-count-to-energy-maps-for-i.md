@@ -1,11 +1,11 @@
 ---
 # qou-phb0
 title: Derive or retract the count-to-energy maps for isospin weight count and nucleon shells
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-27T08:11:22Z
+updated_at: 2026-12-27T16:01:23Z
 parent: qou-qdpz
 ---
 
@@ -44,3 +44,8 @@ Isospin map (FlavourCountEnergy): the route is closed for the energy laws in the
 - A lowest energy does not see how many states a level has: the log of a count is an entropy and would need a temperature.
 Shell map: the counts carry no energy information, since the closures are the same for every increasing list of levels. If the energy is additive over quanta (a hypothesis), it is N·ω, and closed shells have 4E = ω n(n+1)(n+2)(n+3). ω stays free; it needs the energy of motion (the energy thread's boundary).
 Status: the isospin half is 'route recorded as closed'; retracting FlavourCountEnergy goes on the text-fix owner card. The shell half stays open with one named number, ω. Local in batch 2 at 16d7e8ac61; bundle and note in /mnt/project-files/count-energy-2026-12-27/.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

@@ -1,11 +1,11 @@
 ---
 # qou-0d7z
 title: Define trace-dominant and PSD-dominant Wedderburn blocks of canonical atom braids so conj:psd-trace-orthogonality can be stated
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T12:26:07Z
+updated_at: 2026-12-27T16:01:17Z
 parent: b9cj
 ---
 
@@ -38,3 +38,8 @@ The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20656 is open with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20656 merged (aaf447f915)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

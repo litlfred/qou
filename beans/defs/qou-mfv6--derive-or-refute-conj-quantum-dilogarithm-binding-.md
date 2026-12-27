@@ -1,17 +1,12 @@
 ---
 # qou-mfv6
 title: Derive or refute conj:quantum-dilogarithm-binding-energy (E_bind = Phi_q / hbar_q^2)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:05Z
-updated_at: 2026-12-27T07:34:01Z
+updated_at: 2026-12-27T16:01:22Z
 parent: b9cj
-targets:
-    - 'conj:quantum-dilogarithm-binding-energy'
-    - 'def:quantum-dilogarithm-volume'
-    - 'conj:topological-mass-formula'
-    - 'conj:quantum-dilogarithm'
 ---
 
 Split out of prop:quantum-dilogarithm-volume by owner card 2026-12-07 19:18Z (Apply all 18; PR #13096). Phi_q is now def:quantum-dilogarithm-volume; the binding-energy identification rests on conj:topological-mass-formula and conj:quantum-dilogarithm and is not derived. Related: qou-tm3c.
@@ -37,3 +32,8 @@ Lean: QOU/MassTheory/DilogVolumeNotBinding.lean, over a commutative ring (ordere
 3. The mixed crossing is averaged, so its factor is the mean of the nn and pp factors. For q > 1 the deuteron lies strictly between nn and pp under every strictly monotone reading, with either sign, so no such reading binds the deuteron alone. (That only the deuteron is bound is observed, and it stays outside the Lean.)
 4. Outside the proofs, ratios to the deuteron: tritium 1.32 (measured 3.81), helium-3 0.91 (3.47), helium-4 2.23 (12.72).
 Proposal: retire the conjecture and prf:quantum-dilogarithm-volume to fsh-guts and keep the definition; this goes on the text-fix owner card. Commit 81832c0e79, in the next batch: /mnt/project-files/dilogarithm-volume-2026-12-27/batch2.bundle.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

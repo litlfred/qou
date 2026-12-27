@@ -1,16 +1,12 @@
 ---
 # qou-zljf
 title: Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-27T08:42:14Z
+updated_at: 2026-12-27T16:01:29Z
 parent: b9cj
-targets:
-    - 'conj:q-heat-kernel-spectral-decomposition'
-    - 'prop:q-heat-kernel-peter-weyl'
-    - 'prop:blockwise-functional-calculus'
 ---
 
 Split out of prop:q-heat-kernel-peter-weyl by owner card 2026-12-07 19:18Z (Apply all 18; PR #13096). Missing ingredients named in the statement: the categorical Fourier transform on the Hecke tower, convergence of the Wedderburn sum, and the q-Gaussian identification. Lean: part 2 is QOU.reeb_weight_summand_eq_symInt.
@@ -48,3 +44,8 @@ Claimed by 'Derive shell closures and magic numbers': the archimedean part (conv
 3. q-Gaussian: a finite block sum is never C·t^(−n/2). The infinite-tower case is not in Lean.
 4. Fourier transform: the empty partition and (2,2) both have spin 0 but different rates, so Rep SU_q(2) is the wrong index.
 Two sentences of the interpretation remark are also wrong: the polynomial growth of d_λ, and (1,1) and (2) giving the Gaussian. Paper text is unchanged; the proposed wording (section 5 of docs/audits/2026-12-27-q-heat-kernel-tower.md) goes on the text-fix owner card. Files: QOU/Core/HeckeTowerRates.lean and six modules in QOU/Transcendental/Core/HeckeTowerHeat/. Local commit 21efac3a03; bundle /mnt/project-files/heat-kernel-tower-2026-12-27/batch2.bundle.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

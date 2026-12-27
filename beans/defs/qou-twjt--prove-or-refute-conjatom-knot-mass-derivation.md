@@ -1,17 +1,12 @@
 ---
 # qou-twjt
 title: Prove or refute conj:atom-knot-mass-derivation
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T23:44:59Z
-updated_at: 2026-12-27T07:41:39Z
+updated_at: 2026-12-27T16:01:24Z
 parent: b9cj
-targets:
-    - 'conj:atom-word-mass-derivation'
-    - 'conj:kashaev-density-equals-sdp-multiplicity'
-    - 'conj:joint-tower-sdp-confinement'
-    - 'rem:antiquark-channel-ledger'
 ---
 
 Tracking bean for the conjecture block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.ts (End-to-endderivationofatomicbindingenergies$B=\\nu_{\\mathrm{SDP}}\\cdotm_e\\cdot\\mathrm{), required by result-completeness case (b) (skill result-completeness, issue #13032). Done when the block is proved (narrative proof + agreeing Lean), restated, or refuted with a recorded counterexample. Created by thread 'Drain mass-theory proofs, blocks a–h' (parent claim qou-j5wc).
@@ -39,3 +34,8 @@ Lean: QOU/MassTheory/TraceLinearNotAdditive.lean, over a commutative ring, stand
 4. The block's Lean theorem proves only B ≥ 0, so its ten 'validated atoms' show only that ten recorded numbers are not negative.
 5. Outside the proofs: one of its two cited witnesses, unified-low-isotope-predictor, predicts −160,055 MeV for the deuteron.
 Proposal: retire the block, its argument and its tables. Also retire conj:kashaev-density-equals-sdp-multiplicity, which rests on the same undefined ν; kyh5 could then close. conj:joint-tower-sdp-confinement and rem:antiquark-channel-ledger cite the block and need review. The log form B = −E₀ log(tr bound/tr free) does fit N18, but its words and scale are not derived. Bundle: /mnt/project-files/atom-word-mass-2026-12-27/batch2.bundle (third proof of batch 2). The retirements go on the text-fix owner card.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

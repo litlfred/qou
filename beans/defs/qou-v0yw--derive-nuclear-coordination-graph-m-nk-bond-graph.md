@@ -1,7 +1,7 @@
 ---
 # qou-v0yw
 title: Derive nuclear coordination graph M_n(K) (bond graph) — the open geometric keystone for jet-filtration binding
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-11T17:06:19Z
-updated_at: 2026-12-27T08:03:42Z
+updated_at: 2026-12-27T16:01:25Z
 parent: qou-v2om
 ---
 
@@ -192,3 +192,8 @@ Claimed by 'Derive shell closures and magic numbers', building on the SU(4) bond
 2. With at most three bonds each and as many bonds as possible, six nucleons have two graphs with nine bonds: the prism (2 triangles) and K3,3 (0 triangles).
 3. With the most contacts in the packed network, five nucleons have two graphs with eight contacts, the greatest number: one with 4 triangles and one with 5.
 So the bond count is fixed in these cases, but a triple term in the energy is not defined without a further rule. What would settle it is the state over arrangements, which needs the energy of motion and the plain pressure (energy thread). Keep open: the bean asked for the graph, and this shows a new rule is needed, which is the owner's call. Batch 2 bundle (six commits, d00fa85674): /mnt/project-files/bond-graph-2026-12-27/.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

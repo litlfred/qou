@@ -1,7 +1,7 @@
 ---
 # fybg
 title: 'Derive `hτ` in OneLoopPrefactorInvariance: link the proved 1-loop invariant of the figure-eight knot to the saddle'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-09T00:00:00Z
-updated_at: 2026-12-27T12:26:07Z
+updated_at: 2026-12-27T16:01:16Z
 parent: qou-n4nr
 ---
 
@@ -1812,3 +1812,8 @@ The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20635 is open with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20635 merged (e3fb9585c1)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

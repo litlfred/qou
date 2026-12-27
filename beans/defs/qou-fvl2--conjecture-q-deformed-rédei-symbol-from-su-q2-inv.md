@@ -1,11 +1,11 @@
 ---
 # qou-fvl2
 title: 'CONJECTURE: q-deformed Rédei symbol from SU_q(2) invariants of continued-fraction links of three primes'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-27T12:26:06Z
+updated_at: 2026-12-27T16:01:22Z
 parent: b9cj
 ---
 
@@ -54,3 +54,8 @@ The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20673 is open with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20673 merged (07e6891808)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.

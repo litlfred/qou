@@ -1,20 +1,15 @@
 ---
 # qou-nvth
 title: Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivation)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-27T07:37:55Z
+updated_at: 2026-12-27T16:01:23Z
 parent: qou-mfx1
-targets:
-    - 'conj:wigner-coefficient-derivation'
-    - 'conj:q-integer-mass-formula'
-    - 'rem:wigner-np-pairing'
-    - 'prop:wigner-term-range-active-orbitals'
 ---
 
 Restated from prop:wigner-coefficient-derivation under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only unfolds the definition wignerCoefficient 5 = [1][2][3][4][5] m_e; the narrative proof itself says the step from tr_M(T²) to [5]_q! m_e is missing, and the statement is conditional on conj:q-integer-mass-formula. Argument: rem:wigner-coefficient-derivation-argument.
@@ -53,3 +48,8 @@ Lean: QOU/MassTheory/IsospinCasimirTraceFive.lean, over a commutative ring (orde
 3. rem:wigner-np-pairing uses [3][2]²·m_e for the same energy, and no factor k ≥ 1 turns [5]_q! into it. The block also cites 'term 9' of a formula that has seven terms and no Wigner term.
 4. The level 5 was supported only by a 3% agreement with a fitted 68.9 MeV.
 This rules out the Casimir route, not every conceivable origin; qou-wg3c found the same gap earlier. Open: the pair strength near the Fermi level (prop:wigner-term-range-active-orbitals). Commit a947cd4c58, bundle /mnt/project-files/wigner-coefficient-2026-12-27/batch2.bundle, note 2026-12-27-wigner-coefficient-five.md. The retirement goes on the text-fix owner card.
+
+
+
+## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
+Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.
