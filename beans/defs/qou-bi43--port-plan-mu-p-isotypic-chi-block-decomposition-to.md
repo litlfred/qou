@@ -2,13 +2,13 @@
 # qou-bi43
 $schema: bean/1.0.0
 title: 'PORT PLAN: mu_p-isotypic chi block-decomposition to hecke-engine (derived-chi catalogue phase 2)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:30:53Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -125,3 +125,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

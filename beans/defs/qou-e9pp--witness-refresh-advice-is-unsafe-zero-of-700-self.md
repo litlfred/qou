@@ -2,14 +2,14 @@
 # qou-e9pp
 $schema: bean/1.0.0
 title: 'Witness-refresh advice is unsafe: ZERO of ~700 self-stale witnesses are safe to re-run'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-19T13:15:18Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -177,3 +177,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

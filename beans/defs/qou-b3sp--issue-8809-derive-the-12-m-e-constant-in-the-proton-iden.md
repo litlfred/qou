@@ -2,14 +2,14 @@
 # qou-b3sp
 $schema: bean/1.0.0
 title: 'Issue #8809: Derive the −12 m_e constant in the proton identity'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-24T00:52:22Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -55,3 +55,6 @@ The 12 is still a fitted input, and this is now a theorem about the attempts: a 
 2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
 
 2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

@@ -2,11 +2,11 @@
 # qou-du82
 $schema: bean/1.0.0
 title: hecke_rust_bridge.compute_nucleus never returns an ordering, so ordering_cache falls back to SORTED for every uncached nucleus
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-12-19T17:50:00Z
-updated_at: 2026-12-26T14:20:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -24,3 +24,6 @@ The obvious fix is to have the bridge call `HeckeEngine.ground_state_ordering` a
 
 ## 2026-12-26 filed on the beans branch (swarm manager, for thread "Re-home orphan beans")
 Copied from commit d4df2e2b10 on branch claude/project-thread-oxpq5p, which could not push here. Since this bean was written, PR #17241 (merged 2026-12-22, see qou-jtge) stopped the sorted fallback from being cached, so a re-run can no longer overwrite the file. The bridge defect itself (wrong CLI, no `ordering_par` emitted, `ordering` vs `ordering_par` key mismatch) is not known to be fixed. Re-check against origin/main before working it.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

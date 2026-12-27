@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T22:51:16Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 targets:
     - 'rem:bring-first-eigenvalue-cuts'
@@ -43,3 +43,6 @@ Places that cite it:
 
 
 2026-12-23 22:52Z: stated on main; stays cited. The proof needs Courant's nodal domain theorem and the spectral theory of compact surfaces, neither in Mathlib.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

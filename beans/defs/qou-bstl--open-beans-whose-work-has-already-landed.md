@@ -2,13 +2,13 @@
 # qou-bstl
 $schema: bean/1.0.0
 title: Open beans whose work has already landed — measured, and it cost this session three times
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-24T14:54:24Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -440,3 +440,6 @@ Cross-checked open `todo`/`in-progress` beans (1,582 total; 211 high/critical; 9
 - **2 verified leaf beans closed:** `qou-lrf1` (#18361 `ae665d8871`, completing #18195/#18233/#18562/#18361), `qou-t04l` (#18766 `3fcd14c0c1`).
 - **Recent merges noted:** `#18863` (`9b4689e3a8`, KMS witness + `ACCURACY.md` site-publish unblocker), `#18862` (`ee4cf50eef`, `qou-6irj`), `#18864` (`aba0b56d85`, PDF fence fix), `#18865` (`dc4983e72f`, CI green), `#13521` (`41a536be24`, sign bits Lean + audit).
 - **Kept open:** `qou-atpth8ap7` (PR #18866 still open; close once merged), `qou-yidh` (#17172 probe-only), `qou-ijqk` (#15931 partial T2), `qou-3aii` (epic), `qou-ar1m` (multi-part).
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

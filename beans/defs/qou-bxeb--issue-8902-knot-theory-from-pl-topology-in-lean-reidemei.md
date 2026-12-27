@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T01:23:00Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -48,3 +48,6 @@ _2026-12-24T00:34:21Z_ — Claimed by aq30b — pushed to cat/cat-harness/beans 
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Claimed by thread 'Drain the open-conjectures backlog lane'. Re-measured on main 2026-12-24: stage 6 is DONE. Alexander's theorem: QOU/BraidsAndKnots/Braiding/WordAlexander.lean `exists_closureLink` (every polygonal link is Δ-equivalent to the closure of a braid word) and GenBraid/LinkTypes.lean `alexanderTheorem_linkTypes`; Markov's theorem: GenBraid/PathFinal.lean `GeomBraid.markov` and BraidKnotOctonion/Topology/PL/Markov/Geometric.lean `closedBraidEquiv_iff_deltaEquiv`. New (local branch bxeb, standard axioms, owner card pending): QOU/BraidsAndKnots/GenBraid/ReidemeisterOfDelta.lean `reidemeisterEquiv_of_deltaEquiv` — Δ-equivalent links have Reidemeister equivalent closure-code diagrams (stage 5, space to diagrams, in PLDiagram.ReidemeisterEquiv, where chains may pass through non-planar codes). Still open: (1) PL ambient isotopy => Δ-equivalence (stage 2 converse); (2) Moise–Bing (named gap PLMoiseGap.MoiseBing); (3) that the chains of Reidemeister moves stay planar and that closure codes are planar; (4) the converse of Reidemeister's theorem (planar Reidemeister equivalent diagrams come from Δ-equivalent links). See MathlibExt/LinkDiagramPlanar.lean 'What this file does not do'.
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.

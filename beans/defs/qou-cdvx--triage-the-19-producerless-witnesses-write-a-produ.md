@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:22:21Z
-updated_at: 2026-12-22T17:03:11Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +35,6 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22: re-measured
 Two PRODUCER_NOT_FOUND remain. chi-helium-4-h12-at-q0-50dps-binding is written by chi_4he_binding_lossless.py and only lacks a scriptFile field; the stored run took 1253 s. q-beta-predicted has a retired producer and is still named by prop q-beta-chirality-jet-evaluation, so retiring it needs a content edit.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+## 2026-12-27 14:20Z claimed
+Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
