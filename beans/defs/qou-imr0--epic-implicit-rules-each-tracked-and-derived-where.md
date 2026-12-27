@@ -26,6 +26,14 @@ Rules that already have a bean stay there and are only linked:
 
 New beans: qou-imr1 to qou-imr8.
 
+2026-12-27 05:22Z, first-principles thread (chain.md 5ac): three rules of a track where a bound nucleus is one braid word. **The track is not adopted; litlfred has a card on it in that thread.** Add them to the index with the next change to it, if the track is adopted.
+
+1. Each non-split piece has one spinor strand of its own. Open. (That particles are non-split classes is ruled, N26.) Bean qou-imr6.
+2. The grouping of a nucleus's strands into nucleons is given. Open. Bean qou-imr6.
+3. The plain part of the pressure acts between touching nucleons with a strength u that is not derived. Open. Bean qou-imr5.
+
+In that track the isospin energy depends only on the total isospin of the word, so row 18 of the index (the pair term of strands 1 and 3) is not needed for nuclei.
+
 ## Done when
 
 Every rule in the index is derived, shown not to matter, or ruled by litlfred as a named choice.
