@@ -7,7 +7,7 @@ export default remark({
   interprets: "rem:conway-normal-form",
   uses: [
     "rem:hecke-convergence-bound",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
     "prop:jet-tower-convergence",
     "rem:unified-iterative-correction",
     "conj:feynman-classical-limit",

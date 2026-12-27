@@ -1,4 +1,4 @@
-The $\mathrm{Geom}$ functional conjectures a three-layer pathway linking the algebraic $Q_8$ trace to the boundary Markov trace. This remark records the status of each connecting step.
+A three-layer pathway is conjectured to link the algebraic $Q_8$ trace to the boundary Markov trace. This remark records the status of each connecting step.
 
 1. **Algebraic trace:** $\mathrm{tr}(h^2\text{ curvature}) = -12$. (Proved).
 2. **Geometric volume bridge:** $-12 \cdot (2G/3) = -8G$. (Proved).

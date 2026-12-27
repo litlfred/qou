@@ -10,7 +10,6 @@ export default conjecture({
   },
   uses: [
     "prop:crossed-module-euler-characteristic",
-    "conj:geom-universality",
     "rem:geom-bridge-status",
   ],
   cites: ["yekutieli2015", "neumann-zagier1985"],
