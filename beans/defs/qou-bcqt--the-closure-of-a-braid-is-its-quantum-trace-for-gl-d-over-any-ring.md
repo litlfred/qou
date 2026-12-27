@@ -37,3 +37,5 @@ Lean: all 286 files of the repository that the theorem needs were compiled or re
 **Condition: `braiding-markov-vertex-operator-intro`.** "Summing the entries of the braiding over all labellings of the closed diagram gives Tr(K^{⊗n}ρ(β))" leaves out the weights of the closing arcs. Without them the sum is Tr ρ(β). Add "with the weights of the closing arcs".
 
 **Suggestion for the proof of item 2.** Say why only the diagonal coefficient at the last place counts: x acts on the first n places only, and Ř keeps the two letters, so when the last letter is the same before and after, the letter at place n is unchanged too.
+
+**Condition settled, read at a31dec8531.** The introduction now says "with the weights of the closing arcs", and the proof of item 2 says why only the diagonal coefficients of Ř count.

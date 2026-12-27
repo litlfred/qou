@@ -39,3 +39,5 @@ Read at 241d113e38: the five changed sentences, and each statement they link to.
 **`prop:habiro-cyclotomic-series`:** right. The linked page gives the value of E at e^{2πi/N} as the normalised coloured Jones polynomial, from the proved formula for twist knots at p = -1. The values for N = 2 and 3 are 5 and 13.
 
 **`prop:pre-archimedean-figure-eight-bloch-class`:** right. Items 1 and 2 of `thm:figure-eight-complement` give two regular ideal tetrahedra, each of shape ζ₆. The class of Zagier stays cited, as the sentence says.
+
+**Condition settled, read at 413c380479.** The Borromean proof and the sentence after the items of `prop:milnor-triple-number` now claim only what is proved: a bijection of the components that keeps all values, and for three components the value up to sign. The `uses` entry, the divided-power form in the definition and the status note are in.
