@@ -200,13 +200,12 @@ theorem IsCompactBracket.exists_ker_four (h6 : finrank ℝ V = 6) :
       sub_self])
   exact hv (Subtype.ext (inner_self_eq_zero.1 (v.2 v hvm)))
 
-/-- A subspace of dimension 3 that is an ideal is `𝔰𝔬(3)`: it has an orthonormal basis with
+/-- In a subspace of dimension 3 that is an ideal, every orthonormal basis satisfies
 `[e 0, e 1] = l • e 2` and the cyclic permutations. -/
-theorem IsCompactBracket.exists_basis {I : Submodule ℝ V} (hI : ∀ x, ∀ y ∈ I, br x y ∈ I)
-    (hI' : ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0) (h3 : finrank ℝ I = 3) :
-    ∃ e : OrthonormalBasis (Fin 3) ℝ I, ∃ l : ℝ, l ≠ 0 ∧ br (e 0) (e 1) = l • (e 2 : V) ∧
+theorem IsCompactBracket.basis_relations {I : Submodule ℝ V} (hI : ∀ x, ∀ y ∈ I, br x y ∈ I)
+    (hI' : ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0) (e : OrthonormalBasis (Fin 3) ℝ I) :
+    ∃ l : ℝ, l ≠ 0 ∧ br (e 0) (e 1) = l • (e 2 : V) ∧
       br (e 1) (e 2) = l • (e 0 : V) ∧ br (e 2) (e 0) = l • (e 1 : V) := by
-  let e : OrthonormalBasis (Fin 3) ℝ I := (stdOrthonormalBasis ℝ I).reindex (finCongr h3)
   have ex : ∀ v ∈ I, v = ⟪(e 0 : V), v⟫_ℝ • (e 0 : V) + ⟪(e 1 : V), v⟫_ℝ • (e 1 : V) +
       ⟪(e 2 : V), v⟫_ℝ • (e 2 : V) := fun v hv => by
     have := congrArg Subtype.val (e.sum_repr' ⟨v, hv⟩)
@@ -234,7 +233,7 @@ theorem IsCompactBracket.exists_basis {I : Submodule ℝ V} (hI : ∀ x, ∀ y �
     (ex _ (mem 1 2)).trans <| by rw [z1, z2, hl1, zero_smul, zero_smul, add_zero, add_zero]
   have r2 : br (e 2) (e 0) = l • (e 1 : V) :=
     (ex _ (mem 2 0)).trans <| by rw [z1, z2, hl2, zero_smul, zero_smul, add_zero, zero_add]
-  refine ⟨e, l, fun h0 => ?_, r0, r1, r2⟩
+  refine ⟨l, fun h0 => ?_, r0, r1, r2⟩
   rw [h0, zero_smul] at r0 r2
   -- otherwise `e 0` is central
   have hc : (e 0 : V) = 0 := h.center _ fun y => by
@@ -244,6 +243,14 @@ theorem IsCompactBracket.exists_basis {I : Submodule ℝ V} (hI : ∀ x, ∀ y �
   have := e.orthonormal.1 0
   rw [show e 0 = 0 from Subtype.ext hc, norm_zero] at this
   exact zero_ne_one this
+
+/-- A subspace of dimension 3 that is an ideal is `𝔰𝔬(3)`: it has an orthonormal basis with
+`[e 0, e 1] = l • e 2` and the cyclic permutations. -/
+theorem IsCompactBracket.exists_basis {I : Submodule ℝ V} (hI : ∀ x, ∀ y ∈ I, br x y ∈ I)
+    (hI' : ∀ x ∈ Iᗮ, ∀ y ∈ I, br x y = 0) (h3 : finrank ℝ I = 3) :
+    ∃ e : OrthonormalBasis (Fin 3) ℝ I, ∃ l : ℝ, l ≠ 0 ∧ br (e 0) (e 1) = l • (e 2 : V) ∧
+      br (e 1) (e 2) = l • (e 0 : V) ∧ br (e 2) (e 0) = l • (e 1 : V) :=
+  ⟨(stdOrthonormalBasis ℝ I).reindex (finCongr h3), h.basis_relations hI hI' _⟩
 
 /-- If the centralizer of `x` has codimension 2, then `V` is the sum of two commuting ideals, and
 one of them has dimension 3: the plane that `x` rotates and one more line generate it. -/

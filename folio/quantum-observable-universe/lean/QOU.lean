@@ -1818,6 +1818,9 @@ import MathlibExt.TetrahedronLengths
 import MathlibExt.ThreeSymmetric
 import MathlibExt.ThreeSymmetricCompactSix
 import MathlibExt.ThreeSymmetricCompactSeven
+import MathlibExt.ThreeSymmetricAdapted
+import MathlibExt.ThreeSymmetricSo3Pair
+import MathlibExt.ThreeSymmetricLeftInvariant
 import MathlibExt.ThreeSymmetricComplex
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
