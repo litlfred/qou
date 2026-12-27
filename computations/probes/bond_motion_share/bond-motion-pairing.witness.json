@@ -1,0 +1,35 @@
+{
+  "status": "diagnostic, nothing wired",
+  "motion_per_pair_MeV": 3.504687294809557,
+  "gaps_MeV": {
+    "bond energies as attraction": {
+      "attraction_MeV": [
+        5.233848650623083,
+        1.2633266965640706
+      ],
+      "A1g": 0.0,
+      "Eg": 0.014583929890183282,
+      "T2g": 0.2678072658697191
+    },
+    "motion added back": {
+      "attraction_MeV": [
+        8.73853594543264,
+        1.2633266965640706
+      ],
+      "A1g": 0.0,
+      "Eg": 0.23916596048112354,
+      "T2g": 1.9384330513840975
+    }
+  },
+  "predictions": {
+    "K1": true,
+    "K2": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:27:41.809634+00:00",
+  "scriptFile": "pairing.py",
+  "scriptHash": "b2e95068467c",
+  "commitSha": "261665dfa4d2ba2c83b707c481c68a50a3acb842"
+}
