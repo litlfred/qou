@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-3401",
+  "id": "DR-3606",
   "status": "decided",
   "kind": "change-set",
   "title": "Merge the nearly Kähler list for Lie algebras",
