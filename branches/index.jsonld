@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-8unp5j/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-8unp5j/_build-record.json"
-      },
-      "slug": "claude-project-thread-8unp5j",
-      "branch": "claude/project-thread-8unp5j",
-      "commit": "d4562b842c4781af1bc91b3997a0b3e1f68efa17",
-      "builtAt": "2026-12-27T04:17:09Z",
-      "pr": 20434,
-      "title": "Paper workflows: install a fixed bun version instead of asking bun.sh for the latest"
-    },
-    {
       "@id": "./claude-project-thread-azywh2/",
       "@type": [
         "prov:Entity",
