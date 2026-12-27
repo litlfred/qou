@@ -140,6 +140,7 @@ export default chapter({
         "strange-quark",
         "pd-gluon-guide",
         "gluon",
+        "four-strand-octet-operators",
       ],
     }),
     section({

@@ -35,6 +35,7 @@ export default chapter({
             "borel-partial-resolution-table2-data",
             "borel-partial-resolution-table1-data",
             "borel-partial-resolution-depth-rows",
+            "weight-two-dilogarithm-model",
             "depth-2-identification-bloch-suslin",
             "depth-2-identification-bloch-suslin-proof",
             "qou-infra-discharges-goncharov-zeta5",
@@ -247,6 +248,9 @@ export default chapter({
       label: "sec:surreals-archimedean-positivity",
       blocks: [
         "intro-surreals-archimedean-positivity",
+        "thermal-reflection-positivity",
+        "thermal-reflection-positivity-haar",
+        "thermal-reflection-positivity-haar-proof",
         "os-reflection-positivity-from-reeb",
         "wenzl-positivity-implies-substrate-positivity",
         "unitarity-does-not-fix-frobenius-positivity",

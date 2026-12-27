@@ -58,7 +58,7 @@ Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot
 
 **$\widehat{\sigma_1^2}$ in $B_2$ — Hopf link $L_H$**
 
-Word: $\sigma_1^2$. Closure: two circles linked once. Hyperbolic volume: $0$ (torus link). Used for: the **gluon** (lowest force carrier) and the binding link in deuteron $D = [\mathfrak{p}, \mathfrak{n}]_{L_H}$.
+Word: $\sigma_1^2$. Closure: two circles linked once. Hyperbolic volume: $0$ (torus link). Used for: the binding link in deuteron $D = [\mathfrak{p}, \mathfrak{n}]_{L_H}$.
 
 **$\widehat{\mathbf{1}_{B_4}}$ — photon ($\gamma$)**
 
