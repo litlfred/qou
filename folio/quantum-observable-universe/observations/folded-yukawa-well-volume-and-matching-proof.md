@@ -4,7 +4,7 @@ Folding with the Yukawa kernel inverts the operator $1 - a^2\nabla^2$. For a sph
 
 *Item 2.* Let $k = (x - 1)e^x + (x + 1)e^{-x}$. This is also $\int_0^x u(e^u - e^{-u})\,du$. So the inner integral is $3\int_0^x u\,g\,du = 2x^3 - 3(1 + x)e^{-x}k$. The outer one is $3k\int_x^\infty ue^{-u}\,du = 3k(x + 1)e^{-x}$. The two terms with $k$ cancel. What the folding removes from the inside is found in the tail, as it must be for a kernel of total weight one.
 
-*Item 3.* Expanding $e^u - e^{-u}$ for small $u$ gives $f(0) = 1 - (1 + x)e^{-x}$. For $x > 0$ we have $e^x > 1 + x$, so $0 < (1 + x)e^{-x} < 1$.
+*Item 3.* Expanding $e^u - e^{-u}$ for small $u$ gives $f(0) = 1 - (1 + x)e^{-x}$. For $x > 0$ one has $e^x > 1 + x$, so $0 < (1 + x)e^{-x} < 1$.
 
 *Item 4.* The second moment of a convolution of two centred spherical densities of total weight one is the sum of their second moments. The ball has $\frac35\rho^2$. The Yukawa kernel $e^{-r/a}/(4\pi a^2r)$ has $a^{-2}\int_0^\infty r^3e^{-r/a}\,dr = 6a^2$. Halving $a$ divides the second term by four.
 

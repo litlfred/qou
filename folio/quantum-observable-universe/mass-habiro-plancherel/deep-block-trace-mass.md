@@ -6,7 +6,7 @@ $$
   \mathfrak{m}^{\geq 4}_\tau(x) \;:=\; \log\bigl|\tau(E_{\geq 4}\,x)\bigr|,
 $$
 
-*defined whenever $\tau(E_{\geq 4}x) \neq 0$. We call $\mathfrak{m}^{\geq 4}_\tau(x)$ the **high-tower mass part** of $x$, the blocks with $a(\lambda) \geq 4$ the **deep blocks**, and $P_\lambda(x) := \tau(e_\lambda x)$, $a(\lambda) \geq 4$, the **deep block values**.*
+*defined whenever $\tau(E_{\geq 4}x) \neq 0$. One calls $\mathfrak{m}^{\geq 4}_\tau(x)$ the **high-tower mass part** of $x$, the blocks with $a(\lambda) \geq 4$ the **deep blocks**, and $P_\lambda(x) := \tau(e_\lambda x)$, $a(\lambda) \geq 4$, the **deep block values**.*
 
 The ring-valued quantity $\tau(E_{\geq 4}x)$ carries all the algebra; the logarithm is the only archimedean step. Three facts about it hold over any commutative ring. It is the sum of the deep block values, $\tau(E_{\geq 4}x) = \sum_{a(\lambda)\geq 4} P_\lambda(x)$, and by [the cell-depth truncation](#prop:cell-depth-truncation) each $P_\lambda(x) = y_\lambda\,\chi_\lambda(x)$ is the block character times a scalar $y_\lambda$ that depends on $\tau$ and $\lambda$ only. It is also the sum of the depth parts, $\tau(E_{\geq 4}x) = \sum_{k \geq 4}\tau(E_k x)$, which is how the strata of the residue functional $\Phi_k$ are read. And it is linear: $\tau(E_{\geq 4}(c\,x)) = c\,\tau(E_{\geq 4}x)$, so replacing $\mathcal{T}$ by $c\,\mathcal{T}$ shifts $\mathfrak{m}^{\geq 4}_\tau$ by $\log|c|$.
 
