@@ -8050,6 +8050,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ProjTriangle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ThetaComp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Cone
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Equivariant
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.ExistsLocal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.ExistsTerm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.ImageSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LabelSystem
