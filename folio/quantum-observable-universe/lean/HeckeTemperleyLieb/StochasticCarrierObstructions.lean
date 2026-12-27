@@ -145,8 +145,10 @@ theorem carrier_scalars_eq_one [LinearOrder K] [IsStrictOrderedRing K]
 
 end Character
 
+universe u v w
+
 /-- **Two carriers of the crossing that cannot be made stochastic.** -/
-theorem stochastic_carrier_obstructions.{u, v, w} {K : Type u} [CommRing K] [LinearOrder K]
+theorem stochastic_carrier_obstructions {K : Type u} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] :
     (∀ (ι : Type v) [Fintype ι] (M : ι → ι → K), ∑ i, M i i = 0 → (∃ i, M i i ≠ 0) →
       ∀ c : K, c ≠ 0 → ∀ v : ι → Kˣ, ∃ i, c * (v i * M i i * ↑(v i)⁻¹) < 0) ∧
