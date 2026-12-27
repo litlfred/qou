@@ -1,0 +1,112 @@
+---
+# qou-geoc
+$schema: bean/1.0.0
+title: 'EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect'
+status: in-progress
+type: epic
+priority: high
+tags:
+    - bring-geometry
+created_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:20:00Z
+parent: b9cj
+---
+
+litlfred, 2026-12-27: *"Okay, make an epic to nail down all of these geometric connections and coverings and such that we've been discussing. And put it under an appropriate milestone because I think there are a lot of loose threads and we keep losing bits of it. So we also need to do an audit of existing corpus for other bits"*, and later: *"Pursue all options on the geometric"*.
+
+This epic is the one place that lists every connection, its status, the routes that failed and the work that is left. Work already tracked elsewhere is linked, not moved.
+
+**Milestone.** `b9cj`, Open conjectures (formal mathematics). It already holds the other Bring epics (`qou-tpzf`, `qou-vo9t`, `qou-gwte`, `qou-spz0`, `qou-cv7z`), and none of them covers how the spaces connect.
+
+## Connections and their status
+
+| Connection | Status | Only at q = 1? | Work left |
+|---|---|---|---|
+| Cover: H² and the unit tangent bundle UT(Σ₄) = PSL₂(ℝ)/Γ, Euler number −6 | Remark in the paper; the free S₅ action and the lift to SL₂(ℝ)~ are by hand | yes | qou-geo3, qou-eutb, qou-79yj |
+| Degree-3 map Bring → ℙ¹ as one ruling of the quadric, branched over 12 icosahedron vertices | Lean (`DegreeThreeFromQuadric`, `IcosahedralBranchedCoversG2`, `BringQuadric`); that the 12 are the icosahedron vertices of the curve was checked numerically | yes | qou-geo2, qou-khmu |
+| Tiling on the sphere: 24 pentagon centres split 12 + 12 | By hand; a 3-sheeted triangulated cover of the icosahedron is in Lean (`BringLiftedTriangulation`) | yes | qou-geo2 |
+| Genus-5 resolvent and genus-13 Galois closure | Lean for the group theory (`BringResolventWeyl`); Riemann existence not formalised | yes | qou-geo4, qou-mdod |
+| Cone Σxᵢ² = ε, from Bring at ε = 0 to SL(2,ℂ) ⊃ SU(2) | Lean and by hand (audit 2026-12-04-bring-su2-weyl-deformation-duality; `BringConeTwoIAction`, `BringA4ChevalleySlice`) | yes | qou-geo1, qou-geoo |
+| One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited | yes | qou-geo1, qou-geo7 |
+| Bring at the prime 2: two rational curves meeting in five points | Point counts computed; the uniformisation is conditional on a cited theorem | yes | qou-geo5, qou-geo6 |
+| Podleś sphere as quotient of SU_q(2) | Lean for every unit q (`PodlesStrongGrading`), standard sphere | no | qou-geoe |
+| Square joining Bring's map to the Podleś sphere | Commutes at q = 1; does not at q ≠ 1 | yes | qou-geof, qou-geod |
+| Bring's systole torus and the equatorial Podleś sphere | Exact computation; identification of the sphere cited | no | qou-geoe, qou-geoh |
+| Arctan (Cayley) chart | Lean on the U(1) fibre; the Bring side was never done | no | qou-geog |
+| ε = 5 twist: arctan, tanh and Bring's rulings as one family | Lean for the family; ε = 5 from real q₀ is open | mixed | qou-geoi |
+| Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
+| ℙ¹ or the Podleś sphere as directions in space | Reading only; not in the paper | open | qou-geok |
+| Exceptional divisor and Reeb flow | The divisor is not constructed; the pages disagree on wording | open | qou-geol, qou-geom, qou-y2ko |
+
+## Routes that failed, kept so they are not tried again
+
+| Route | Why it fails | Source |
+|---|---|---|
+| A₅ or 2I as a quantum subgroup of SU_q(2) at q ≠ ±1 | only U(1) and cyclic groups survive | Podleś 1995, Thm 2.1 |
+| A₅ by quantum isometries of the Podleś sphere | the isometry group is SO_μ(3) | Bhowmick–Goswami, arXiv:0810.0658 |
+| A module category with the 2I graph at q not a root of unity | the graph's eigenvalues have modulus at most 2 | Etingof–Ostrik, math/0302130 (read through a summary) |
+| Off-axis rotations as linear maps from q to 1/q | they force q² = 1 | `QuantumPlaneFrobenius.subst_forces` |
+| Deforming the (2,4,5) tiles themselves | triangle groups are rigid | `computations/probes/bring_q_geodesics/RESULTS.md` |
+| A continuous symmetry of Bring from the Hopf circle | Aut(Bring) = S₅ is finite | audit 2026-12-06-bring-su2-hidden-u1-search |
+| A₅ acting on the cone through one-sided unit quaternions | no nontrivial homomorphism exists | `BringConeA5Obstruction` |
+| A hyperbolic volume from Bring's own field | ℚ(√5) has no complex place | `pre-archimedean.md` |
+| Bring's group commensurable with the figure-eight | different trace fields | `pre-archimedean.md` |
+| z ↦ 1/z on ℙ¹ as an odd element of S₅ | odd elements swap the rulings | already corrected in conj:klein-bring-icosahedral-bridge |
+| Braid mirror as Bring's reflection | fails for the walk construction tested, and is vacuous on the Hurwitz cover | audit 2026-12-13-braid-mirror-vs-bring-reflection |
+| Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
+
+## Conflicts between pages
+
+1. The Joukowski remark's branch points are wrong: qou-geoq (needs litlfred).
+2. Standard against equatorial Podleś sphere: qou-geoe.
+3. Which is the base and which the divisor: qou-geol. No new ruling; the older pages stand.
+
+## Work items
+
+- `qou-geo1` (high) Bring geometry: one page joining the cover, the cone, the sphere and the Podleś sphere, square by square
+- `qou-geo2` (high) Bring tiling down to the sphere: ramified and unramified halves of the 24 pentagon centres (Lean and paper)
+- `qou-geo3` (normal) Bring tiling up to the cover: free S₅ action on the unit tangent bundle and the central extension of Δ(2,4,5)
+- `qou-geo4` (normal) Bring geometry: the S₃ monodromy of the degree-3 map against the S₃ inside A₅ and the three braid strands
+- `qou-geo5` (high, in progress) Bring at the prime 2: prove the two-curve reduction and its dual graph from the explicit equations
+- `qou-geo6` (normal) Bring at the prime 2: the Čerednik–Drinfeld swap from the triangle group to the icosians, with literature intake
+- `qou-geo7` (normal) Places besides SL₂(ℝ): Bring over the adeles of ℚ(√5), and whether the Bloch group sees it
+- `qou-geo8` (high) Podleś sphere: write up which icosahedral symmetries are proved impossible at q ≠ 1, with sources read in full
+- `qou-geo9` (high, in progress) Podleś sphere: find or refute an A₅ action by algebra automorphisms that are not isometries
+- `qou-geoa` (normal, in progress) Another quantum sphere at generic q that carries A₅, and its relation to the Podleś sphere
+- `qou-geob` (high, in progress) Quantize Bring surface itself, keeping S₅ (Berezin–Toeplitz or Klimek–Lesniewski)
+- `qou-geod` (high, in progress) A q-deformed cubic on the quantum cone as Bring quantum coordinate ring, and what O_q of Bring becomes at q ≠ 1
+- `qou-geoe` (high) Which Podleś sphere is Bring attached to: the standard one or the equatorial one?
+- `qou-geof` (normal, in progress) What the pair of Podleś spheres at q and 1/q carries of S₅, and whether the pentagon tiling survives
+- `qou-geog` (normal) Arctan (Cayley) chart: the Bring side, never done
+- `qou-geoh` (normal) Quantum traces for closed curves on the whole Bring surface, compatible with the pentagon tiling
+- `qou-geoi` (normal) Derive ε = 5 (Bring √5) from a real q₀, and record what joins δ = 1 to δ = φ
+- `qou-geoj` (high) Proton tetrahedra and Bring pentagons: derive which of the five coordinates is singled out
+- `qou-geok` (high) Is SU(2)/U(1) the sphere of directions in space? Derive or name the reading
+- `qou-geol` (normal) Exceptional divisor against Bring surface: list the pages that disagree on which is the base and which the divisor
+- `qou-geom` (normal) Does the Reeb Laplacian commute with S₅, and is the full twist the Reeb holonomy?
+- `qou-geon` (high) Bring geometry: derive the unstated choices (ruling, icosahedral axis, chirality unit, basepoint, least genus)
+- `qou-geoo` (normal) Dirac operator through the deformation from Bring cone to SU_q(2)
+- `qou-geop` (low) Bring and G₂: loose ends of the odd twist (7-manifold reading) and of the 2 and 2′ on the theta kernels
+- `qou-geoq` (high) Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them
+- `qou-geor` (low) Bring geometry: unmerged pieces found by the audit, to salvage or close
+- `qou-geos` (normal) Pictures of the covers, their tilings and how they connect
+
+## Tracked elsewhere
+
+- χ = −6 chain: `qou-khmu`, `qou-w8es`, `qou-gu23`, `qou-p49y`, `qou-qhcr`, `qou-8w53`.
+- Braids on Bring: `qou-60sp`, `qou-pzsi`, `qou-uai6`, `qou-zcjg`, `qou-mdod`.
+- Lifting obstruction: `qou-n2aa`, `qou-lx8f`, `qou-mlo7` (epic `qou-vo9t`).
+- Chart coordinate w against η: `qou-kle6`. Quantum character variety: `k8dj`.
+- Unit tangent bundle and divisor: `qou-eutb`, `qou-t3of`, `qou-y2ko`, `qou-r1bn`, `qou-mgbh`, `qou-fu3g`.
+- Volumes and honeycombs: `qou-s3d5`, `qou-hy54`, `qou-o7hz`, `qou-4f77`, `qou-r4js`, `qou-vhxm`, `qou-n2cl`.
+- Adeles and Bloch group: `qou-sz2a`, `qou-spz0`, `qou-c6tz`, `qou-eao2`.
+- Bring's curve in Lean: `qou-brw5`, `qou-fbrh`, `qou-cnse`, `qou-hdif`, `qou-79yj`, `qou-brpt`.
+- Open issues: #10917, #11034, #11048, #14036, #15934, #19892, #20328, #20415.
+
+## Audit scope
+
+2026-12-27, on main of 2026-12-26: paper pages, Lean, probes, `docs/audits`, `docs/coordination` and beans by geometry terms (463 bean titles); 489 issue and PR titles; 467 branches, of which 37 without a merged PR. Selection was by words, so a piece written without any of these words can be missing. Long audits were read for results and open items, not line by line.
+
+## Done when
+
+Every row of the first table is proved, cited with its source read, or recorded as a named choice; every conflict is settled; and the pictures (qou-geos) are placed.

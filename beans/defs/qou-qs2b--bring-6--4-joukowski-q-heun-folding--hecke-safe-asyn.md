@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-spz0
 created_at: 2026-12-08T19:02:38Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-27T04:20:00Z
 ---
 
 Scrubbed `qspacetime` Block B: formalize `QOU/BringsSurface/BringJoukowskiQHeun.lean` (`P_6(z)^2 = z^6 (W-2)(W+2)(W-W_1)^2(W-W_2)^2` + rank-2 cyclic elimination to Takemura `q`-Heun) and `QOU/Core/AsynchronousEventQuasimetric.lean` (parameterized over any strand-supported `R_N`-algebra `A` with far-commutativity so 3-row Hecke `H_n` baryons survive alongside `TL_n`; genuine weighted-DAG `WithTop Q` path-infimum triangle inequality, chiral asymmetry, and Cauchy-distributor gap); record open `Delta beta_1(H_v)` accessory-holonomy map.
@@ -35,3 +35,7 @@ Still open: (a) the explicit factorisation P_6(z)² = z⁶(W−2)(W+2)(W−W₁)
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Front matter carried `id: qou-qs2b`, which beans does not read, in place of the `# qou-qs2b` line; replaced (no other change).
+
+## 2026-12-27 premise found false (geometry audit, epic qou-geoc, item qou-geoq)
+
+The factorisation `P_6 = z^6 (W−2)(W+2)(W−W_1)^2(W−W_2)^2` in this bean assumes ±1 are branch points. They are not: the discriminant of the colour cubic is −z³(16W³ + 24W² − 13W + 2) with W = z + 1/z, so the six points form three reciprocal pairs. Do not formalise it as written; the correction is in qou-geoq and waits for litlfred. The other parts of this bean are not affected.
