@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e",
-  "sourceCommitSha": "8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e",
-  "sourceTree": "e8003b56344feb40e9d2e426f4e52eea6ec32139",
-  "sourceCommitAt": "2026-12-26T22:58:19Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/00d6f033346ae193764407ebf099078c4f31ae23",
+  "sourceCommitSha": "00d6f033346ae193764407ebf099078c4f31ae23",
+  "sourceTree": "ff23d46140ca6226be8f3dcb7d47da1e5117b48c",
+  "sourceCommitAt": "2026-12-27T00:34:03Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4986,
+    "QaAttestation": 4987,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 492
@@ -14141,6 +14141,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus (folio/quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture (folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -51875,7 +51884,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 51084,
+      "fileCount": 51090,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -51941,7 +51950,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17588,
+      "fileCount": 17593,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -52089,7 +52098,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4986,
+      "fileCount": 4987,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -52263,7 +52272,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 25158,
+      "fileCount": 25161,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

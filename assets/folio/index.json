@@ -7156,7 +7156,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts",
-          "bytes": 10224,
+          "bytes": 10265,
           "size": "10.0 KB"
         },
         {
@@ -8925,6 +8925,21 @@
           "size": "779 B"
         },
         {
+          "path": "quantum-observable-universe/appendix-standard-model/second-doublet-rung-not-fixed.jsonld",
+          "bytes": 914,
+          "size": "914 B"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/second-doublet-rung-not-fixed.md",
+          "bytes": 3483,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/appendix-standard-model/second-doublet-rung-not-fixed.ts",
+          "bytes": 1678,
+          "size": "1.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/appendix-standard-model/separate-volume-forms-nucleon-charges-proof.jsonld",
           "bytes": 754,
           "size": "754 B"
@@ -9196,13 +9211,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-operator-comparison-tables.md",
-          "bytes": 18413,
-          "size": "18.0 KB"
+          "bytes": 18491,
+          "size": "18.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-operator-comparison-tables.ts",
-          "bytes": 3290,
-          "size": "3.2 KB"
+          "bytes": 4276,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-operator-ledger-tables.jsonld",
@@ -9761,33 +9776,33 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.jsonld",
-          "bytes": 1618,
-          "size": "1.6 KB"
+          "bytes": 1712,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
-          "bytes": 10047,
-          "size": "9.8 KB"
+          "bytes": 12389,
+          "size": "12.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.ts",
-          "bytes": 2134,
-          "size": "2.1 KB"
+          "bytes": 5302,
+          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.jsonld",
-          "bytes": 1577,
+          "bytes": 1580,
           "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md",
-          "bytes": 7384,
-          "size": "7.2 KB"
+          "bytes": 9463,
+          "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.ts",
-          "bytes": 2846,
-          "size": "2.8 KB"
+          "bytes": 6776,
+          "size": "6.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.jsonld",
@@ -32846,8 +32861,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 35189,
-          "size": "34.4 KB"
+          "bytes": 35365,
+          "size": "34.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.ts",
@@ -32981,13 +32996,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 184835,
-          "size": "180.5 KB"
+          "bytes": 185671,
+          "size": "181.3 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
-          "bytes": 63715,
-          "size": "62.2 KB"
+          "bytes": 64697,
+          "size": "63.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.jsonld",
@@ -33041,13 +33056,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.md",
-          "bytes": 34831,
-          "size": "34.0 KB"
+          "bytes": 34954,
+          "size": "34.1 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-26-parameters.ts",
-          "bytes": 6320,
-          "size": "6.2 KB"
+          "bytes": 7524,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-sm-completeness-synopsis.jsonld",
@@ -39131,7 +39146,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/BrokenRimHook.lean",
-          "bytes": 24857,
+          "bytes": 24839,
           "size": "24.3 KB"
         },
         {
@@ -39171,7 +39186,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean",
-          "bytes": 18102,
+          "bytes": 18095,
           "size": "17.7 KB"
         },
         {
@@ -40121,7 +40136,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeCharacterTable.lean",
-          "bytes": 17213,
+          "bytes": 17195,
           "size": "16.8 KB"
         },
         {
@@ -40171,7 +40186,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeDeltaQ.lean",
-          "bytes": 2566,
+          "bytes": 2548,
           "size": "2.5 KB"
         },
         {
@@ -40181,7 +40196,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeFrobeniusFormula.lean",
-          "bytes": 26867,
+          "bytes": 26849,
           "size": "26.2 KB"
         },
         {
@@ -40241,7 +40256,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeLittlewoodRichardson.lean",
-          "bytes": 16559,
+          "bytes": 16541,
           "size": "16.2 KB"
         },
         {
@@ -40261,7 +40276,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeMurnaghanNakayama.lean",
-          "bytes": 25937,
+          "bytes": 25919,
           "size": "25.3 KB"
         },
         {
@@ -40291,7 +40306,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/HeckeSchurInRam.lean",
-          "bytes": 16687,
+          "bytes": 16669,
           "size": "16.3 KB"
         },
         {
@@ -46586,7 +46601,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/AlternantWalk.lean",
-          "bytes": 15366,
+          "bytes": 15348,
           "size": "15.0 KB"
         },
         {
@@ -49546,8 +49561,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean",
-          "bytes": 11113,
-          "size": "10.9 KB"
+          "bytes": 11104,
+          "size": "10.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SpringerCorrespondenceProof.lean",
@@ -51318,6 +51333,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/CarrierCrossingQuantisation.lean",
           "bytes": 17835,
           "size": "17.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/CartanCriterion.lean",
+          "bytes": 24386,
+          "size": "23.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CategoricalPolyJets.lean",
@@ -54831,7 +54851,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/KhesinHelicityInvariance.lean",
-          "bytes": 11550,
+          "bytes": 11547,
           "size": "11.3 KB"
         },
         {
@@ -60336,8 +60356,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 797332,
-          "size": "778.6 KB"
+          "bytes": 797468,
+          "size": "778.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Algebra/BlockDetProd.lean",
@@ -64941,7 +64961,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ReyesCaroccaWeierstrass.lean",
-          "bytes": 11425,
+          "bytes": 11423,
           "size": "11.2 KB"
         },
         {
@@ -87130,6 +87150,11 @@
           "size": "66.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/CkmLinkingChargeLadder.lean",
+          "bytes": 13414,
+          "size": "13.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/CkmMirrorWeightLines.lean",
           "bytes": 7259,
           "size": "7.1 KB"
@@ -87601,8 +87626,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ElectroweakVacuumStabilityAndH2PortalBridge.lean",
-          "bytes": 26965,
-          "size": "26.3 KB"
+          "bytes": 27095,
+          "size": "26.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ElectroweakVevCustodialClosure.lean",
@@ -87706,8 +87731,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F18FcncMesonMixingAndLfvSuppressionBridge.lean",
-          "bytes": 26894,
-          "size": "26.3 KB"
+          "bytes": 27052,
+          "size": "26.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/F18HiggsDoubletCount.lean",
@@ -88706,8 +88731,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N12WZCarrierMassAndF18CurvedQBridge.lean",
-          "bytes": 45799,
-          "size": "44.7 KB"
+          "bytes": 46068,
+          "size": "45.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N18MixedCableRecouplingDefect.lean",
@@ -90308,6 +90333,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TwoPhotonIndependence.lean",
           "bytes": 2973,
           "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/TwoStageWeinbergThreeStageRG.lean",
+          "bytes": 15086,
+          "size": "14.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TwoStageWeinbergThresholdRG.lean",
@@ -103376,7 +103406,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckHelicityBound.lean",
-          "bytes": 11577,
+          "bytes": 11585,
           "size": "11.3 KB"
         },
         {
@@ -103386,7 +103416,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/HelicityBound.lean",
-          "bytes": 2143,
+          "bytes": 2151,
           "size": "2.1 KB"
         },
         {
@@ -103406,12 +103436,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/NormBound.lean",
-          "bytes": 1586,
-          "size": "1.5 KB"
+          "bytes": 1594,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3/SquareIntegral.lean",
-          "bytes": 2875,
+          "bytes": 2883,
           "size": "2.8 KB"
         },
         {
@@ -103526,7 +103556,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/HelicityBound.lean",
-          "bytes": 2852,
+          "bytes": 2860,
           "size": "2.8 KB"
         },
         {
@@ -105726,7 +105756,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/NormBound.lean",
-          "bytes": 1694,
+          "bytes": 1702,
           "size": "1.7 KB"
         },
         {
@@ -107126,12 +107156,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/DeTurckGluck.lean",
-          "bytes": 1884,
+          "bytes": 1892,
           "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/HelicityBound.lean",
-          "bytes": 1225,
+          "bytes": 1233,
           "size": "1.2 KB"
         },
         {
@@ -107141,207 +107171,207 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric.lean",
-          "bytes": 761,
-          "size": "761 B"
+          "bytes": 769,
+          "size": "769 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/Coords.lean",
-          "bytes": 1906,
+          "bytes": 1914,
           "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/CoshDist.lean",
-          "bytes": 811,
-          "size": "811 B"
+          "bytes": 819,
+          "size": "819 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/CoshDistPt.lean",
-          "bytes": 832,
-          "size": "832 B"
+          "bytes": 840,
+          "size": "840 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/Defs.lean",
-          "bytes": 675,
-          "size": "675 B"
+          "bytes": 683,
+          "size": "683 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/DistDef.lean",
-          "bytes": 599,
-          "size": "599 B"
+          "bytes": 607,
+          "size": "607 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/DistNonnegPrime.lean",
-          "bytes": 593,
-          "size": "593 B"
+          "bytes": 601,
+          "size": "601 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/EqOfDistEqZeroPrime.lean",
-          "bytes": 1154,
+          "bytes": 1162,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/InstDist.lean",
-          "bytes": 570,
-          "size": "570 B"
+          "bytes": 578,
+          "size": "578 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/IsOpenEmbeddingCoords.lean",
-          "bytes": 2922,
+          "bytes": 2930,
           "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/LeOfCoshLe.lean",
-          "bytes": 689,
-          "size": "689 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/MemBallIff.lean",
-          "bytes": 1055,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport.lean",
-          "bytes": 1857,
-          "size": "1.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/Axis.lean",
-          "bytes": 690,
-          "size": "690 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/AxisNeZero.lean",
-          "bytes": 729,
-          "size": "729 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CoshDistAxis.lean",
-          "bytes": 1249,
-          "size": "1.2 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDeriv.lean",
-          "bytes": 782,
-          "size": "782 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDerivMetric.lean",
-          "bytes": 967,
-          "size": "967 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDerivTorsion.lean",
-          "bytes": 874,
-          "size": "874 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/Defs.lean",
-          "bytes": 1039,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVel.lean",
           "bytes": 697,
           "size": "697 B"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelAxis.lean",
-          "bytes": 825,
-          "size": "825 B"
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric/MemBallIff.lean",
+          "bytes": 1063,
+          "size": "1.0 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelCoshDist.lean",
-          "bytes": 1275,
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport.lean",
+          "bytes": 1865,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/Axis.lean",
+          "bytes": 698,
+          "size": "698 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/AxisNeZero.lean",
+          "bytes": 737,
+          "size": "737 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CoshDistAxis.lean",
+          "bytes": 1257,
           "size": "1.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDeriv.lean",
+          "bytes": 790,
+          "size": "790 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDerivMetric.lean",
+          "bytes": 975,
+          "size": "975 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/CovDerivTorsion.lean",
+          "bytes": 882,
+          "size": "882 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/Defs.lean",
+          "bytes": 1047,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVel.lean",
+          "bytes": 705,
+          "size": "705 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelAxis.lean",
+          "bytes": 833,
+          "size": "833 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelCoshDist.lean",
+          "bytes": 1283,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelHeight.lean",
-          "bytes": 938,
-          "size": "938 B"
+          "bytes": 946,
+          "size": "946 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/FrameVelNormSq.lean",
-          "bytes": 863,
-          "size": "863 B"
+          "bytes": 871,
+          "size": "871 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/GradCosh.lean",
-          "bytes": 806,
-          "size": "806 B"
+          "bytes": 814,
+          "size": "814 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/HasDerivAtDist.lean",
-          "bytes": 2061,
+          "bytes": 2069,
           "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/InnerEAxis.lean",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 928,
+          "size": "928 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/InnerEPos.lean",
-          "bytes": 666,
-          "size": "666 B"
+          "bytes": 674,
+          "size": "674 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/NormE.lean",
-          "bytes": 630,
-          "size": "630 B"
+          "bytes": 638,
+          "size": "638 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/NormGradCosh.lean",
-          "bytes": 1233,
+          "bytes": 1241,
           "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/NormGradDist.lean",
-          "bytes": 822,
-          "size": "822 B"
+          "bytes": 830,
+          "size": "830 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/NormPosSub.lean",
-          "bytes": 776,
-          "size": "776 B"
+          "bytes": 784,
+          "size": "784 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/Transport.lean",
-          "bytes": 930,
-          "size": "930 B"
+          "bytes": 938,
+          "size": "938 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/TransportApply.lean",
-          "bytes": 1169,
+          "bytes": 1177,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/TransportParallel.lean",
-          "bytes": 2732,
+          "bytes": 2740,
           "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport/TransportSelf.lean",
-          "bytes": 1324,
+          "bytes": 1332,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume.lean",
-          "bytes": 649,
-          "size": "649 B"
+          "bytes": 657,
+          "size": "657 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume/Antideriv.lean",
-          "bytes": 971,
-          "size": "971 B"
+          "bytes": 979,
+          "size": "979 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume/Defs.lean",
-          "bytes": 989,
-          "size": "989 B"
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume/VolBall.lean",
-          "bytes": 6515,
+          "bytes": 6523,
           "size": "6.4 KB"
         },
         {
@@ -107351,7 +107381,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3.lean",
-          "bytes": 3556,
+          "bytes": 3553,
           "size": "3.5 KB"
         },
         {
@@ -107521,12 +107551,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/DeTurckGluck.lean",
-          "bytes": 1893,
-          "size": "1.8 KB"
+          "bytes": 1901,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/HelicityBound.lean",
-          "bytes": 1310,
+          "bytes": 1318,
           "size": "1.3 KB"
         },
         {
@@ -107536,293 +107566,293 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric.lean",
-          "bytes": 630,
-          "size": "630 B"
+          "bytes": 638,
+          "size": "638 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/AngleTriangle.lean",
-          "bytes": 881,
-          "size": "881 B"
+          "bytes": 889,
+          "size": "889 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/CosDist.lean",
-          "bytes": 667,
-          "size": "667 B"
+          "bytes": 675,
+          "size": "675 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/Defs.lean",
-          "bytes": 739,
-          "size": "739 B"
+          "bytes": 747,
+          "size": "747 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/DistEq.lean",
-          "bytes": 646,
-          "size": "646 B"
+          "bytes": 654,
+          "size": "654 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/DistLePi.lean",
-          "bytes": 668,
-          "size": "668 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/InstDist.lean",
-          "bytes": 580,
-          "size": "580 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/InstMetricSpace.lean",
-          "bytes": 1021,
-          "size": "1021 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/IsClosedEmbeddingToSphere.lean",
-          "bytes": 981,
-          "size": "981 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/IsEmbeddingV.lean",
-          "bytes": 1737,
-          "size": "1.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/MemBallIff.lean",
-          "bytes": 951,
-          "size": "951 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/NormSubLeDist.lean",
-          "bytes": 796,
-          "size": "796 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/NormSubSq.lean",
-          "bytes": 697,
-          "size": "697 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/ToSphere.lean",
-          "bytes": 668,
-          "size": "668 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/ToSphereSurjective.lean",
-          "bytes": 693,
-          "size": "693 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport.lean",
-          "bytes": 1756,
-          "size": "1.7 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Ambient.lean",
-          "bytes": 826,
-          "size": "826 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/AmbientApply.lean",
-          "bytes": 647,
-          "size": "647 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/CompFrame.lean",
-          "bytes": 777,
-          "size": "777 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/CompSelf.lean",
-          "bytes": 618,
-          "size": "618 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Defs.lean",
-          "bytes": 1490,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameComp.lean",
-          "bytes": 907,
-          "size": "907 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameTransport.lean",
-          "bytes": 816,
-          "size": "816 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameVel.lean",
-          "bytes": 672,
-          "size": "672 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/GradDist.lean",
-          "bytes": 735,
-          "size": "735 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/HasDerivAtDist.lean",
-          "bytes": 1818,
-          "size": "1.8 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Inner3.lean",
-          "bytes": 655,
-          "size": "655 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Inner4.lean",
-          "bytes": 666,
-          "size": "666 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerAmbient.lean",
-          "bytes": 994,
-          "size": "994 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerComp.lean",
-          "bytes": 774,
-          "size": "774 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerEqNegOneIff.lean",
-          "bytes": 959,
-          "size": "959 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerFrame.lean",
-          "bytes": 719,
-          "size": "719 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormAmbient.lean",
-          "bytes": 1154,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormCompSq.lean",
-          "bytes": 874,
-          "size": "874 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormFrame.lean",
-          "bytes": 862,
-          "size": "862 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormGradDist.lean",
-          "bytes": 1221,
-          "size": "1.2 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/OneAddNe.lean",
           "bytes": 676,
           "size": "676 B"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/SinDistPos.lean",
-          "bytes": 791,
-          "size": "791 B"
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/InstDist.lean",
+          "bytes": 588,
+          "size": "588 B"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/SumSq.lean",
-          "bytes": 753,
-          "size": "753 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportApply.lean",
-          "bytes": 755,
-          "size": "755 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportIso.lean",
-          "bytes": 1584,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportParallel.lean",
-          "bytes": 3070,
-          "size": "3.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportSelf.lean",
-          "bytes": 922,
-          "size": "922 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume.lean",
-          "bytes": 767,
-          "size": "767 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/Defs.lean",
-          "bytes": 1402,
-          "size": "1.4 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/E0.lean",
-          "bytes": 587,
-          "size": "587 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/InnerE0.lean",
-          "bytes": 732,
-          "size": "732 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/IntegrableRegion.lean",
-          "bytes": 2408,
-          "size": "2.4 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/IntegralRegion.lean",
-          "bytes": 3506,
-          "size": "3.4 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurableSetCone.lean",
-          "bytes": 943,
-          "size": "943 B"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurableSetRegion.lean",
-          "bytes": 1097,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurePreservingSplit.lean",
-          "bytes": 1052,
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/InstMetricSpace.lean",
+          "bytes": 1029,
           "size": "1.0 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/NormSplit.lean",
-          "bytes": 739,
-          "size": "739 B"
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/IsClosedEmbeddingToSphere.lean",
+          "bytes": 989,
+          "size": "989 B"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/Split.lean",
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/IsEmbeddingV.lean",
+          "bytes": 1745,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/MemBallIff.lean",
+          "bytes": 959,
+          "size": "959 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/NormSubLeDist.lean",
+          "bytes": 804,
+          "size": "804 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/NormSubSq.lean",
+          "bytes": 705,
+          "size": "705 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/ToSphere.lean",
+          "bytes": 676,
+          "size": "676 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric/ToSphereSurjective.lean",
+          "bytes": 701,
+          "size": "701 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport.lean",
+          "bytes": 1764,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Ambient.lean",
+          "bytes": 834,
+          "size": "834 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/AmbientApply.lean",
+          "bytes": 655,
+          "size": "655 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/CompFrame.lean",
+          "bytes": 785,
+          "size": "785 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/CompSelf.lean",
+          "bytes": 626,
+          "size": "626 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Defs.lean",
+          "bytes": 1498,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameComp.lean",
+          "bytes": 915,
+          "size": "915 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameTransport.lean",
+          "bytes": 824,
+          "size": "824 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/FrameVel.lean",
+          "bytes": 680,
+          "size": "680 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/GradDist.lean",
+          "bytes": 743,
+          "size": "743 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/HasDerivAtDist.lean",
+          "bytes": 1826,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Inner3.lean",
           "bytes": 663,
           "size": "663 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/Inner4.lean",
+          "bytes": 674,
+          "size": "674 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerAmbient.lean",
+          "bytes": 1002,
+          "size": "1002 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerComp.lean",
+          "bytes": 782,
+          "size": "782 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerEqNegOneIff.lean",
+          "bytes": 967,
+          "size": "967 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/InnerFrame.lean",
+          "bytes": 727,
+          "size": "727 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormAmbient.lean",
+          "bytes": 1162,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormCompSq.lean",
+          "bytes": 882,
+          "size": "882 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormFrame.lean",
+          "bytes": 870,
+          "size": "870 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/NormGradDist.lean",
+          "bytes": 1229,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/OneAddNe.lean",
+          "bytes": 684,
+          "size": "684 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/SinDistPos.lean",
+          "bytes": 799,
+          "size": "799 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/SumSq.lean",
+          "bytes": 761,
+          "size": "761 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportApply.lean",
+          "bytes": 763,
+          "size": "763 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportIso.lean",
+          "bytes": 1592,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportParallel.lean",
+          "bytes": 3078,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport/TransportSelf.lean",
+          "bytes": 930,
+          "size": "930 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume.lean",
+          "bytes": 775,
+          "size": "775 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/Defs.lean",
+          "bytes": 1410,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/E0.lean",
+          "bytes": 595,
+          "size": "595 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/InnerE0.lean",
+          "bytes": 740,
+          "size": "740 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/IntegrableRegion.lean",
+          "bytes": 2416,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/IntegralRegion.lean",
+          "bytes": 3514,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurableSetCone.lean",
+          "bytes": 951,
+          "size": "951 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurableSetRegion.lean",
+          "bytes": 1105,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/MeasurePreservingSplit.lean",
+          "bytes": 1060,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/NormSplit.lean",
+          "bytes": 747,
+          "size": "747 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/Split.lean",
+          "bytes": 671,
+          "size": "671 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/VolBall.lean",
-          "bytes": 2154,
+          "bytes": 2162,
           "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/VolumeCone.lean",
-          "bytes": 1323,
+          "bytes": 1331,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/VolumeConeE0.lean",
-          "bytes": 3759,
+          "bytes": 3767,
           "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume/VolumeConeLtTop.lean",
-          "bytes": 742,
-          "size": "742 B"
+          "bytes": 750,
+          "size": "750 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/AreaCount.lean",
@@ -124031,7 +124061,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/LiWangRegulatorPeriods.lean",
-          "bytes": 7238,
+          "bytes": 7229,
           "size": "7.1 KB"
         },
         {
@@ -188156,8 +188186,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/binding-scale-catalan.lean",
-          "bytes": 1461,
-          "size": "1.4 KB"
+          "bytes": 2013,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/binding-scale-catalan.md",
@@ -210666,13 +210696,13 @@
         },
         {
           "path": "quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md",
-          "bytes": 6624,
+          "bytes": 6696,
           "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts",
-          "bytes": 2694,
-          "size": "2.6 KB"
+          "bytes": 3578,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/observations/cp-violation-evidence.jsonld",
@@ -212811,13 +212841,13 @@
         },
         {
           "path": "quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md",
-          "bytes": 5106,
-          "size": "5.0 KB"
+          "bytes": 5204,
+          "size": "5.1 KB"
         },
         {
           "path": "quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts",
-          "bytes": 2606,
-          "size": "2.5 KB"
+          "bytes": 3427,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.jsonld",
@@ -212826,13 +212856,13 @@
         },
         {
           "path": "quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.md",
-          "bytes": 3561,
-          "size": "3.5 KB"
+          "bytes": 3983,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture.ts",
-          "bytes": 2233,
-          "size": "2.2 KB"
+          "bytes": 3340,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/observations/modular-level-weight-proof.jsonld",
@@ -255316,8 +255346,8 @@
         },
         {
           "path": "values/registry.ts",
-          "bytes": 214002,
-          "size": "209.0 KB"
+          "bytes": 223092,
+          "size": "217.9 KB"
         },
         {
           "path": "visualizer/overview/overview.ts",

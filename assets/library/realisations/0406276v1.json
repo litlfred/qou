@@ -513,12 +513,67 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 1,
+   "files": 110,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport",
+     "files": 27,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Transport"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport",
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Transport"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric",
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Metric"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume",
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3/Volume"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric",
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Metric"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/Sphere3"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckR3"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/HyperbolicSpace3/Volume"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3"
+    },
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8276dc3b610e9bdb76b9afccd7f63fbd3966ac3e/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/fluid-dynamics"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics"
     }
    ]
   }

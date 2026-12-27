@@ -10872,6 +10872,284 @@
    }
   },
   {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.scales.M_H2_kH2_GeV_85dps",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.scales.M_H2_kH2_GeV_85dps | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "1691",
+   "value": "1690.981361870734895433579305412034951395151475888195318403747119464702753584670419207",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.scales.M_H2_kH2_GeV_85dps",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "0.11175",
+   "value": "0.1117533195852960818022583632507039909917450834657207112492298579596278040486208764948",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "0.230708",
+   "value": "0.2307081831270364541786636853970049067627741297269214097528451460694909519400926747968",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_three_stage_kH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.11540",
+   "value": "0.1154027435408079831434137545384989144411830255799071178315944392995555526659211832160",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "-2.20",
+   "value": "-2.2010647959254380141",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.230992",
+   "value": "0.2309915268789315745391155910355885811116351368137180435937836888799116084485868293784",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "-0.0988",
+   "value": "-0.098812006343925897796",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "0.232296",
+   "value": "0.2322958640388768619453753132069065718622301134019599098765920293915257966675147534122",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.sm1_triangle_higgs_term_minus1320_t_mid",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.sm1_triangle_higgs_term_minus1320_t_mid | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "-122.8",
+   "value": "-122.755903637977507517530972182",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_three_stage_kH2.sm1_triangle_higgs_term_minus1320_t_mid",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.max",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.max | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.11579",
+   "value": "0.115790782468185215015292395626",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.max",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.min",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.min | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.11081",
+   "value": "0.110805181184313894624028601462",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.alpha_s_MZ_2loop_ll.min",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.max",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.max | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.231067",
+   "value": "0.231066910432615945313430689491",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.max",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.min",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.min | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.230087",
+   "value": "0.230086924234719125247334409568",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_1loop.min",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.max",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.max | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "0.232378",
+   "value": "0.232377619646199427338555182362",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.max",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.min",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.min | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
+   ],
+   "formatted": "0.231308",
+   "value": "0.231307637019227973711576845684",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.kH_scan.pairs.triplet_seesaw_three_stage_kH_scan.range_over_kH.sin2_thetaW_MZ_2loop_ll.min",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.max",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.max | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.2443",
+   "value": "0.244266403355713645142228624120",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.max",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
+   "key": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.min",
+   "reference": "qou.computations.standard_model.weinberg-three-stage-chiral-threshold.data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.min | precision: 4",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
+   ],
+   "formatted": "0.2247",
+   "value": "0.224702812364241686028960061876",
+   "provenance": {
+    "file": "computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json",
+    "path": "data.three_stage_chiral_threshold_running.triplet_seesaw_span.sin2_thetaW_MZ_1loop.min",
+    "commitSha": "47716b99e29127145407580a6f453a67a5ec1bfb",
+    "scriptHash": "bd878c7a4974"
+   }
+  },
+  {
    "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.bottle_vs_beam_neutron_lifetime_discriminator.lambda_required_at_Ft_star_for_pdg_bottle",
    "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.bottle_vs_beam_neutron_lifetime_discriminator.lambda_required_at_Ft_star_for_pdg_bottle | precision: 6",
    "state": "resolved",
@@ -11117,38 +11395,6 @@
    }
   },
   {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll | precision: 5",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
-   ],
-   "formatted": "0.11247",
-   "value": "0.1124734180997506968760884505489506791975412236556460204528042402013492556477152997045",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
-   ],
-   "formatted": "0.230859",
-   "value": "0.2308589502344051957272938823082570227178312376668569595872008411609687889624250752022",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.doublet_lr_NH2_k15_to_Seesaw_k12.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
    "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH1_k12_to_Lambda_EWB.route_a_kashaev_uv.sin2_thetaW_MZ_1loop",
    "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH1_k12_to_Lambda_EWB.route_a_kashaev_uv.sin2_thetaW_MZ_1loop | precision: 6",
    "state": "resolved",
@@ -11160,89 +11406,6 @@
    "provenance": {
     "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
     "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH1_k12_to_Lambda_EWB.route_a_kashaev_uv.sin2_thetaW_MZ_1loop",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll | precision: 5",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
-   ],
-   "formatted": "0.11617",
-   "value": "0.1161707843996105090814529417728347101595569529753728757524090303052482596144399387907",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct | precision: 3",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
-   ],
-   "formatted": "-1.55",
-   "value": "-1.5501827121944838293",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.alpha_s_MZ_2loop_ll_rel_pct",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
-   ],
-   "formatted": "0.231142",
-   "value": "0.2311422939863003160877457879468406970666922447536535934281393839713894454709192297838",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct | precision: 3",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md",
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md"
-   ],
-   "formatted": "-0.0336",
-   "value": "-0.033606960340664264447",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_1loop_rel_pct",
-    "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
-    "scriptHash": "0431c67190bb"
-   }
-  },
-  {
-   "key": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
-   "reference": "qou.computations.standard_model.weinberg-two-stage-chiral-threshold.data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll | precision: 6",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.md"
-   ],
-   "formatted": "0.232458",
-   "value": "0.2324582226082718896051949028520960168299238251378965856790378361594074427913238750402",
-   "provenance": {
-    "file": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json",
-    "path": "data.two_stage_chiral_threshold_running.headline_pre_existing_scale_pairs.triplet_seesaw_NH2_k14_to_Lambda_EWB.route_b_qou_ir_aem.sin2_thetaW_MZ_2loop_ll",
     "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
     "scriptHash": "0431c67190bb"
    }
