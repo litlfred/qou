@@ -10130,7 +10130,6 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IntegralDxR
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IsCompactSQ
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.SetIntegralSQEq
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ZagierCOde
-import QOU.Transcendental.MassTheory.eos_borromean_cfl
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
