@@ -24,7 +24,7 @@ variable {n : ℕ} {G : Gluing n}
 /-- **The integrals over the flags of a gluing.** -/
 theorem sum_wint_flags (h : G.WellFormed) {κ : (Fin 3 → ℝ) → ℂ} (hm : AEStronglyMeasurable (relDensity κ) H3.vol) {B : ℝ} (hB : ∀ y, ‖relDensity κ y‖ ≤ B)
     {Γ : Type} [Group Γ] (ψ : Γ →* SL2) (hi : ∀ g y, relDensity κ (smulH (ψ g) y) = relDensity κ y) (P : Fin n → TilePt → H3 ⊕ Option ℂ)
-    (γ : Fin n → Fin 4 → Γ) (hP : ∀ i k t, OnFace k t → P (G.partner i k).1 (t.map (G.perm i k)) = smulV (ψ (γ i k)) (P i t)) :
+    (γ : Fin n → Fin 4 → Γ) (hP : ∀ i k t, OnFace k t → (∀ r, t = e r → ¬ r.IsDiag) → P (G.partner i k).1 (t.map (G.perm i k)) = smulV (ψ (γ i k)) (P i t)) :
     ∑ i, ∑ σ : Perm (Fin 4), (Perm.sign σ : ℤ) • wint κ (lift ∘ P i ∘ ![v (σ 0), e s(σ 0, σ 1), f (σ 3), o]) =
       ∑ i, wint κ (lift ∘ P i ∘ ![v 0, v 1, v 2, v 3]) := by
   obtain ⟨-, -, w3, w4, w5⟩ := wint_props hm hB
@@ -71,20 +71,21 @@ theorem sum_wint_flags (h : G.WellFormed) {κ : (Fin 3 → ℝ) → ℂ} (hm : A
       have n03 := ne (show (0 : Fin 4) ≠ 3 by decide)
       have n13 := ne (show (1 : Fin 4) ≠ 3 by decide)
       have n23 := ne (show (2 : Fin 4) ≠ 3 by decide)
-      have hg : ∀ s : Fin 4 → TilePt, (∀ q, OnFace (σ 3) (s q)) →
+      have hg : ∀ s : Fin 4 → TilePt, (∀ q, OnFace (σ 3) (s q)) → (∀ q r, s q = e r → ¬ r.IsDiag) →
           D (G.partner i (σ 3)).1 ((s 0).map (G.perm i (σ 3))) ((s 1).map (G.perm i (σ 3))) ((s 2).map (G.perm i (σ 3))) ((s 3).map (G.perm i (σ 3))) =
-            D i (s 0) (s 1) (s 2) (s 3) := fun s hs => by
+            D i (s 0) (s 1) (s 2) (s 3) := fun s hs hd => by
         simp only [D]
         rw [← w5 ψ hi (γ i (σ 3)) (P i ∘ ![s 0, s 1, s 2, s 3])]
         congr 2
         ext j
-        fin_cases j <;> exact hP _ _ _ (hs _)
+        fin_cases j <;> exact hP _ _ _ (hs _) (hd _)
       have t1 := hg ![v (σ 0), v (σ 1), v (σ 2), f (σ 3)] (by intro q; fin_cases q <;> simp [OnFace, n03, n13, n23])
-      have t2 : ∀ x y, x ≠ σ 3 → y ≠ σ 3 → _ := fun x y h2 h3 => hg ![v x, v y, e s(x, y), f (σ 3)]
-        (by intro q; fin_cases q <;> simp [OnFace, h2, h3, h2.symm, h3.symm])
-      have t3 := t2 _ _ n13 n23
-      have t4 := t2 _ _ n03 n23
-      have t5 := t2 _ _ n03 n13
+        (by intro q; fin_cases q <;> simp)
+      have t2 : ∀ x y, x ≠ σ 3 → y ≠ σ 3 → x ≠ y → _ := fun x y h2 h3 h4 => hg ![v x, v y, e s(x, y), f (σ 3)]
+        (by intro q; fin_cases q <;> simp [OnFace, h2, h3, h2.symm, h3.symm]) (by intro q; fin_cases q <;> simp [h4])
+      have t3 := t2 _ _ n13 n23 (ne (show (1 : Fin 4) ≠ 2 by decide))
+      have t4 := t2 _ _ n03 n23 (ne (show (0 : Fin 4) ≠ 2 by decide))
+      have t5 := t2 _ _ n03 n13 (ne (show (0 : Fin 4) ≠ 1 by decide))
       simp only [Matrix.cons_val, TilePt.map, Sym2.map_pair_eq] at t1 t3 t4 t5
       unfold MathlibExt.FlagTetrahedron.faceTerm
       beta_reduce
