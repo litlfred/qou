@@ -791,7 +791,7 @@ The owner, 14:43 UTC: *"Try all"*. This is the fourth idea of §5.31. The other 
 
 **Derived and chosen.** *Derived, given the vertex:* which pair is favoured, and the thresholds. *Chosen:* the vertex itself, that its field has isospin 1 and the range of the active pair, one exchange with nucleons at rest, ordinary (q = 1) spin matrices, and the strength λ, which stays free. No word of the q-ILP between two nucleons has been shown to contain the two crossings with a direction.
 
-**The missing statement.** *Which strands carry the direction of a contact, and does the least word of two touching nucleons cross them twice?* The vertex follows only if it does.
+**The missing statement.** *Which strands carry the direction of a contact, and does the least word of two touching nucleons cross them twice?* The vertex follows only if it does. §5.34 shows that an active pair cannot do this.
 
 ### 5.33 Where the four ideas stand
 
@@ -805,6 +805,26 @@ The thread on joint alpha and beta decay worked out the second and third ideas o
 | Spin tied to direction (§5.32) | yes, above 8 K | yes, the deuteron | the vertex and its strength |
 
 **Crowding does not supply the missing λ.** It gives the same factor for every pair of nucleons, so it can only add a common pull. λ is what separates the pairs.
+
+### 5.34 The active pair cannot carry the direction of a contact
+
+*Question from §5.32:* can the two strands of an active \g\g pair stand for the direction of a contact, and does the cheapest braid of two touching nucleons cross them twice? **No to both.**
+
+**1. A pair that comes from the vacuum and returns to it leaves no trace of direction (proved).** A pair starts and ends with total spin 0. Every braid word commutes with the quantum group of spin. So whatever word is used, and however many pairs, what is left on the two nucleons also commutes with it. By Schur's lemma it is one number on total spin 1 and one number on total spin 0. The three states of total spin 1 are never told apart, so none of them can be lined up with a contact. In the four-strand language, the element X_q that ties spin to direction gives zero on a pair of total spin 0. *Checked* on 200 random words of 14 crossings each, with one pair and with two, at q = 1.1 and 1.3 (`direction_pair.py`).
+
+**2. The cheapest braid does not touch the pair (by §5.3).** Its 12 crossings are two separate nucleons, and the pair stays inactive. If even one strand of the pair is caught by the nucleons, at least 7 strands cannot be pulled free, so a neutral word costs at least 14.
+
+**3. Crossing twice is not enough in a neutral word (computed).** Each nucleon is one doublet strand here, as §5.33 allows. The shortest words with any part along X_q have four crossings, all four between the nucleons and the pair. But they leave strands linked or exchanged. Among words that return every strand to its place with every two strands unlinked, none with up to 8 crossings has such a part. Longer ones were not searched.
+
+**What a pair can still do.** It can make the energy depend on the total spin, as the loops of §5.29 do. It cannot supply the vertex of §5.32, so that vertex does not follow from the q-ILP.
+
+**Where a tie between spin and direction could come from.** It must be something that does not commute with spin alone, so it cannot be a braid word. The paper has one such object: the connection as the first-order part of the frame coaction, X → Λ¹ ⊗ X (`prop:connection-jet-of-coaction`). If the frame acts on spin ½ in the usual way, this map is Σ σᵢ ⊗ eⁱ at q = 1, which is the form of the trial vertex, with eⁱ a direction **of the frame**. That is the twisted Dirac route the owner chose for the changing q.
+
+**The missing statement is one the paper already lists as open.** *Which frame direction in Λ¹ belongs to each of the twelve contacts?* In geometry this map is called a soldering. The named choice **N28** says that the frame directions themselves are derived (four of them: three spin directions, which are the only ones at first order, and the inner form θ), and that the soldering is chosen. So the vertex of §5.32 needs the lattice version of N28, not a new kind of assumption.
+
+**On the face-centred lattice only one number is left (computed, at q = 1).** Ask that the map respect the 24 rotations of the lattice, acting on the frame in the usual way. Then the map from contacts to directions is unique up to a factor: contact d goes to the vector d (`solder_fcc.py`). So the shape Σ_d (σ·d) of the trial vertex is forced, and only its strength is free. The assumption is that rotations of the lattice act on the frame. For q ≠ 1 the quantum group does not contain these rotations, so the argument holds only at lowest order in q - 1.
+
+**What still does not follow:** the factor, that isospin enters through τᵃ, and what plays the field that carries the exchange.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
