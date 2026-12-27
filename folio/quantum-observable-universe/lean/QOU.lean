@@ -582,6 +582,7 @@ import CompactQuantumMetrics.Bicommutant
 import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2Casimir
+import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import CompactQuantumMetrics.OqSU2Dualizing
 import CompactQuantumMetrics.OqSU2HaarSpinHalf
@@ -1636,6 +1637,13 @@ import MathlibExt.UqSl2Modules
 import MathlibExt.UqSl2SpinOne
 import MathlibExt.UqSl2TensorInvariants
 import MathlibExt.WeightedGraph.Cheeger
+import MathlibExt.WeightedGraph.Amenable
+import MathlibExt.WeightedGraph.Cayley
+import MathlibExt.WeightedGraph.Flow
+import MathlibExt.WeightedGraph.HalfLine
+import MathlibExt.CompactQuantum.HaarAlgebra
+import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.Kesten.TorusCharacters
 import MathlibExt.WeightedProductBound
 import MathlibExt.WronskianHeight
 import MathlibExt.WronskianIndex
@@ -9594,7 +9602,9 @@ import QOU.Transcendental.MathlibExt.Kesten.Group
 import QOU.Transcendental.MathlibExt.Kesten.HalfLine
 import QOU.Transcendental.MathlibExt.Kesten.Mean
 import QOU.Transcendental.MathlibExt.Kesten.Norm
+import QOU.Transcendental.MathlibExt.Kesten.Operator
 import QOU.Transcendental.MathlibExt.Kesten.SUq2
+import QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter
 import QOU.Transcendental.MathlibExt.KhesinAsymptoticLinking
 import QOU.Transcendental.MathlibExt.KhesinCorrected
 import QOU.Transcendental.MathlibExt.KhesinLinkingFreeData
