@@ -1359,6 +1359,7 @@ import MathlibExt.GridNonabelianStokes
 import MathlibExt.CurveDifferential.Derivation
 import MathlibExt.CurveDifferential.PlaneCurve
 import MathlibExt.CurveDifferential.Points
+import MathlibExt.CurveDifferential.Residue
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.GroupCohomologyDuality
@@ -7195,9 +7196,11 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebContractionZ
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTransverse
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit.IntegralCirclePullback
+import QOU.Transcendental.BringsSurface.CartanJet.ClassicalJetExactness
 import QOU.Transcendental.BringsSurface.CartanJet.CommutingFamily
 import QOU.Transcendental.BringsSurface.CartanJet.CommutingLimit
 import QOU.Transcendental.BringsSurface.CartanJet.CurveVelocity
+import QOU.Transcendental.BringsSurface.CartanJet.CyclePeriod
 import QOU.Transcendental.BringsSurface.CartanJet.JetIntegral
 import QOU.Transcendental.BringsSurface.CartanJet.JetLevel
 import QOU.Transcendental.BringsSurface.CartanJet.JetTower
