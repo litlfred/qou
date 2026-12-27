@@ -97,8 +97,11 @@ the answers there are the same with no conjugation at all. At q = 3/2 only inver
 | Higgs | 14, then 12 | 11, then 11 |
 | Chiral vertex | 8; none confined at q = 1.11; 4 at q = 3/2 | 5, then 3 |
 
-- **The gluon pair undoes the core.** Placed on an inverse crossing, σ² turns it into a forward crossing, and one such change
-  unlinks the Borromean core: σ₀σ₁⁻¹σ₀·σ₁²·σ₁⁻¹σ₀σ₁⁻¹ = σ₀². The core is not kept unless a rule keeps it.
+- **The gluon pair undoes the core only on the inverse side.** The table's search lets the pair sit on either pair of strands.
+  On strands 2–3, where the core's crossings are inverse, σ² turns an inverse crossing into a forward one, and one such change
+  unlinks the Borromean core: σ₀σ₁⁻¹σ₀·σ₁²·σ₁⁻¹σ₀σ₁⁻¹ = σ₀². On strands 1–2, where they are forward, σ₀² placed without
+  conjugation gives 8 crossings at every cut and the core stays (exact, q = 111/100 and 6/5). The nucleon code
+  (`build_nucleon_nf`) places it there. The q-ILP itself has no rule that keeps the pair on that side.
 - For W, Z and the Higgs two crossings cancel.
 - One chiral vertex in the core is never confined near q = 1 for a fixed braid (by hand): at q = 1 the character is that of
   the permutation, a 3-cycle, which is −1. This agrees with the known rule that V^k is confined near q = 1 only for 3 | k.
