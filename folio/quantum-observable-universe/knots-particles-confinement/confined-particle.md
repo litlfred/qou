@@ -9,7 +9,7 @@ $$
 1. *$\mathrm{name}$ is a symbol drawn from a fixed registry of particle shortcuts.*
 2. *$\ell \in \mathbb{Z}_{\ge 0}$ is the **:refterm[confinement level]{#confinement-level}** (quark = 0, nucleon = 1, atom = 2, molecule/compound = 3, $\ldots$).*
 3. *$[K]_M$ is the **Markov-equivalence class** of a closed braid $K$. It is represented canonically by the Gröbner--Shirshov normal form $\mathrm{GS}(P)$ of its associated Hecke element $T_w \in H_{n_0}(q)$.*
-4. *$n_0$ is the **coarse strand count** at level $\ell$: the number of strands of the braid word taken for $K$ at its own level. It is part of the data and can exceed the least number of strands on which the closure can be written: the electron has $n_0 = 3$, although its closure, the Hopf link, is also the closure of a two-strand braid.*
+4. *$n_0$ is the **coarse strand count** at level $\ell$: the number of strands of the braid word taken for $K$ at its own level. It is part of the data and can exceed the least number of strands on which the closure can be written: the electron has $n_0 = 3$, although its closure, the Hopf link, is also the closure of a two-strand braid. The neutrino has $n_0 = 1$, although its framed unknot is also the closure of $\sigma_0 \in B_2$.*
 
 *The class $[K]_M$ is not intrinsically confined at every value of the :refterm[aether deformation parameter]{#aether-parameter} $q$. Confinement is a two-layer $q$-indexed predicate $\mathrm{confined}(P, q)$ requiring both topological-algebraic indecomposability and active Wedderburn block-character positivity:*
 

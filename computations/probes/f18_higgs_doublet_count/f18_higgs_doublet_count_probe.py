@@ -7,8 +7,9 @@ import itertools
 import json
 import math
 import os
-import sys
 from collections import Counter
+
+from qou_substrate.witness import q0_stamped
 
 OUT = {}
 FAIL = []
@@ -92,9 +93,7 @@ check("P5 6Y=+3 doublet is colour singlet",
       all(all(i >= 3 for i in S) for S in weak1 if y6(S) == 3), True)
 
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(here, "..", "..", "..", "tools", "qou-substrate", "python"))
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0Anchor stamp, bean qou-po7i)
 with open(os.path.join(here, "f18-higgs-doublet-count.witness.json"), "w") as fh:
-    json.dump(q0_stamped({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL}, "independent",
-                         "reads no value of q0: weight and hypercharge counting on integers"), fh, indent=2)
+    json.dump(q0_stamped({"probe": "f18_higgs_doublet_count", "checks": OUT, "failures": FAIL},
+                         "independent", "exact integer counts over the SU(5) states; reads no q0"), fh, indent=2)
 print(f"{len(OUT) - len(FAIL)} / {len(OUT)} as preregistered")

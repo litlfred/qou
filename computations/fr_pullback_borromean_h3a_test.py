@@ -60,7 +60,7 @@ USAGE (long-compute logging discipline):
 Ref: docs/audits/2026-06-28-brane-tower-formalize-first-plan.md §7
 Ref: docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md
 Ref: conj:depth-stratified-frobenius-reciprocity
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 """
 
 from __future__ import annotations

@@ -20,6 +20,7 @@ export default remark({
     "ram2006",
   ],
   uses: [
+    "prop:quantum-schur-weyl-duality",
     "prop:knot-eigenbasis-complete",
     "rem:skein-mass-relation",
     "rem:r-matrix-braiding",

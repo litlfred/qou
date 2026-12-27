@@ -9,9 +9,9 @@ $$
 
 **Significance**
 
-The per-component rule states $\mathrm{lw}(c) = (1/(c+1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at $c=1$ (single-component knots such as the figure-eight knot $4_1$, $\mathrm{lw}=1$ for all $q$) and $c=3$ (the Borromean 3-link, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The $c=2$ case provides the **first testable prediction** of the rule beyond the two anchors, covering the Hopf link and the two-component closures of two- and three-strand braids.
+The per-component rule states $\mathrm{lw}(c) = (1/(c+1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at $c=1$ (single-component knots such as the figure-eight knot $4_1$, $\mathrm{lw}=1$ for all $q$) and $c=3$ (the Borromean 3-link, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The $c=2$ case is the first prediction of the rule beyond the two anchors, covering the Hopf link and the two-component closures of two- and three-strand braids.
 
-This proposition derives the closed form for c=2 *from the hook-length formula itself*: the sum runs over the three partitions of 3, with $\dim_q V_{(2,1)} = [2]_q$ derived from the hook multiset $\{3,1,1\}$ rather than asserted. Its anchors are derived the same way. Any independent determination of a 2-component link's linking_weight, such as one for the Hopf link, can be tested against this exact formula.
+This proposition derives the closed form for c=2 *from the hook-length formula itself*: the sum runs over the three partitions of 3, with $\dim_q V_{(2,1)} = [2]_q$ derived from the hook multiset $\{3,1,1\}$ rather than asserted. Its anchors are derived the same way. Any independent determination of a 2-component link's linking weight, such as one for the Hopf link, can be tested against this exact formula.
 
 **Proof structure**
 
@@ -25,16 +25,16 @@ $$
 Using the explicit q-hook values for partitions of 3:
 
 - $\dim_q V_{(3)} = 1$ (single-row Young diagram: its hooks $3, 2, 1$ exhaust $[3]_q!$)
-- $\dim_q V_{(2,1)} = [2]_q = q + q^{-1}$ (standard rep at H_3; q-hook computation)
+- $\dim_q V_{(2,1)} = [2]_q = q + q^{-1}$ (the standard representation of $H_3$; $q$-hook computation)
 - $\dim_q V_{(1,1,1)} = 1$ (single-column, conjugate of $V_{(3)}$)
 
 Their sum is $2 + q + q^{-1}$. Dividing by 3 yields $(2 + q + q^{-1})/3 = (q^2 + 2q + 1)/(3q) = (q+1)^2/(3q)$.
 
 This is an identity in $\mathbb{Z}[\tfrac13][q, q^{-1}]$.
 
-**q-usage discipline**
+**Range of $q$**
 
-This holds over real $q > 0$ (aether-anchor regime). The closed form $(q+1)^2/(3q)$ is a Laurent polynomial in $\mathbb{Z}[\tfrac13][q, q^{-1}]$, not in $\mathbb{Z}[q, q^{-1}]$ — a fibre-level construction. There is no $|q|=1$ step; both $q$ and $q^{-1}$ are real positive at any real $q > 0$.
+This holds over real $q > 0$ (aether-anchor regime). The closed form $(q+1)^2/(3q)$ is a Laurent polynomial in $\mathbb{Z}[\tfrac13][q, q^{-1}]$, not in $\mathbb{Z}[q, q^{-1}]$, so it is a fibre-level construction. There is no $|q|=1$ step; both $q$ and $q^{-1}$ are real positive at any real $q > 0$.
 
 **Cross-references**
 

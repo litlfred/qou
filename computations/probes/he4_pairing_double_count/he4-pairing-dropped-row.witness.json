@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T14:43:12.864612+00:00",
-  "commitSha": "16d938a584eabf21647baf85724d9bba2154f74b",
+  "computedAt": "2026-12-27T11:33:17.373346+00:00",
+  "commitSha": "464bb4c16c505c1246d1d39fb170de4925d6afac",
   "assertions": [
     {
       "name": "R1_baseline_reproduces_committed_production",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 0,
+  "durationMs": 1,
   "computation": "he4-pairing-dropped-row",
   "scriptFile": "he4_dropped_row_probe.py",
-  "scriptHash": "e7498ffd8b47",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "92c90a73305b",
+  "scriptCommitSha": "83a0634016ecad24878730302af50f082c666de4",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,7 +42,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -77,5 +77,6 @@
     "max_qalpha_shift_deviation_MeV": "0.0"
   },
   "q0Anchor": "proton",
+  "q0AnchorReason": "reruns the lipkin-nogami production arms, which evaluate at the proton pin (their witness is stamped proton)",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

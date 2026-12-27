@@ -1,0 +1,157 @@
+import Mathlib.LinearAlgebra.Charpoly.Basic
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+import Mathlib.RingTheory.PowerSeries.Trunc
+
+/-!
+# A rational solution of a first-order `q`-difference equation with polynomial kernel is a monomial
+
+Let `K` be an integral domain and `q ∈ K` non-zero and not a root of unity. Let `G` be a power series with
+`G(qx) = R(x) G(x)` for a polynomial `R`. If `G` is rational, then at most one coefficient of `G` is
+non-zero.
+
+* `rational_solution_monomial`: the statement for a power series `G` with `Q G = P`.
+* `const_rel_monomial`: the statement for a sequence whose terms satisfy, from some index on, a linear
+  relation with constant coefficients that are not all zero.
+* `periods_monomial`: the statement for the periods `φ (M ^ n v₀)` of an endomorphism of a
+  finitely generated module.
+-/
+
+set_option autoImplicit false
+
+namespace QCalculus.PolynomialKernel
+
+open Polynomial
+
+variable {K : Type*} [CommRing K] [IsDomain K]
+
+/-- The substitution `x ↦ q x` on polynomials. -/
+noncomputable def dil (q : K) : K[X] →+* K[X] := compRingHom (C q * X)
+
+omit [IsDomain K] in
+theorem coeff_dil (q : K) (p : K[X]) (n : ℕ) : (dil q p).coeff n = p.coeff n * q ^ n := by
+  simp [dil, comp_C_mul_X_coeff]
+
+theorem natDegree_dil {q : K} (hq : q ≠ 0) (p : K[X]) : (dil q p).natDegree = p.natDegree := by
+  refine le_antisymm (natDegree_le_iff_coeff_eq_zero.mpr fun n hn => ?_)
+    (natDegree_le_iff_coeff_eq_zero.mpr fun n hn => ?_)
+  · rw [coeff_dil, coeff_eq_zero_of_natDegree_lt hn, zero_mul]
+  · have := coeff_eq_zero_of_natDegree_lt hn
+    rw [coeff_dil] at this
+    exact (mul_eq_zero.mp this).resolve_right (pow_ne_zero _ hq)
+
+theorem rescale_coe (q : K) (p : K[X]) :
+    PowerSeries.rescale q (p : PowerSeries K) = (dil q p : PowerSeries K) := by
+  ext n
+  rw [PowerSeries.coeff_rescale, coeff_coe, coeff_coe, coeff_dil, mul_comm]
+
+/-- **Rational solutions are monomials.** If `Q G = P` with a polynomial `Q ≠ 0`, and
+`G(qx) = R(x) G(x)` with a polynomial `R`, then `G` has at most one non-zero coefficient. Comparing
+degrees in `P(qx) Q(x) = R(x) P(x) Q(qx)` shows that `R` is constant. -/
+theorem rational_solution_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1)
+    {G : PowerSeries K} {P Q R : K[X]} (hQ : Q ≠ 0)
+    (hG : (Q : PowerSeries K) * G = P) (h : PowerSeries.rescale q G = R * G) {k l : ℕ}
+    (hk : PowerSeries.coeff k G ≠ 0) (hl : PowerSeries.coeff l G ≠ 0) : k = l := by
+  have hG0 : G ≠ 0 := fun h0 => hk (by rw [h0, map_zero])
+  have hP : P ≠ 0 := fun h0 => by
+    rw [h0, coe_zero] at hG
+    exact (mul_ne_zero (fun hc => hQ (coe_eq_zero_iff.mp hc)) hG0) hG
+  have hdil : dil q P * Q = R * P * dil q Q := by
+    apply coe_injective K
+    have h1 : ((dil q Q : K[X]) : PowerSeries K) * PowerSeries.rescale q G = dil q P := by
+      rw [← rescale_coe, ← rescale_coe, ← map_mul, hG]
+    rw [coe_mul, coe_mul, coe_mul, ← h1, h, ← hG]; ring
+  have dil_ne : ∀ {p : K[X]}, p ≠ 0 → dil q p ≠ 0 := fun {p} hp h0 => by
+    obtain ⟨n, hn⟩ : ∃ n, p.coeff n ≠ 0 := by
+      by_contra hc; push_neg at hc; exact hp (ext fun n => by rw [hc n, coeff_zero])
+    have := congrArg (fun p => p.coeff n) h0
+    simp only [coeff_dil, coeff_zero] at this
+    exact mul_ne_zero hn (pow_ne_zero _ hq) this
+  have hR : R ≠ 0 := fun h0 => by
+    rw [h0, zero_mul, zero_mul] at hdil
+    exact mul_ne_zero (dil_ne hP) hQ hdil
+  have hdeg : R.natDegree = 0 := by
+    have := congrArg natDegree hdil
+    rw [natDegree_mul (dil_ne hP) hQ, natDegree_mul (mul_ne_zero hR hP) (dil_ne hQ),
+      natDegree_mul hR hP, natDegree_dil hq, natDegree_dil hq] at this
+    omega
+  obtain ⟨r, rfl⟩ := natDegree_eq_zero.mp hdeg
+  have key : ∀ m, PowerSeries.coeff m G ≠ 0 → q ^ m = r := fun m hm => by
+    have := congrArg (PowerSeries.coeff m) h
+    rw [PowerSeries.coeff_rescale, coe_C, PowerSeries.coeff_C_mul] at this
+    exact mul_right_cancel₀ hm this
+  have hkl : q ^ k = q ^ l := (key k hk).trans (key l hl).symm
+  have aux : ∀ {a b : ℕ}, a < b → q ^ a = q ^ b → False := fun {a b} hab he => by
+    refine hroot (b - a) (by omega) ?_
+    have : q ^ a * q ^ (b - a) = q ^ a * 1 := by rw [← pow_add, mul_one, he]; congr 1; omega
+    exact mul_left_cancel₀ (pow_ne_zero _ hq) this
+  rcases lt_trichotomy k l with h1 | h1 | h1
+  · exact (aux h1 hkl).elim
+  · exact h1
+  · exact (aux h1 hkl.symm).elim
+
+/-- **The two structures together leave one term.** Let `B` satisfy, from some index on, a relation
+`∑ j ≤ d, a j * B (n+j) = 0` with constants that are not all zero, and let its generating series
+satisfy `G(qx) = R(x) G(x)` with a polynomial `R`. Then at most one `B n` is non-zero. -/
+theorem const_rel_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1) {B : ℕ → K}
+    {R : K[X]} (h : PowerSeries.rescale q (PowerSeries.mk B) = R * PowerSeries.mk B) {d N : ℕ}
+    {a : ℕ → K} (ha : ∃ j ≤ d, a j ≠ 0)
+    (hrel : ∀ n ≥ N, ∑ j ∈ Finset.range (d + 1), a j * B (n + j) = 0) {k l : ℕ}
+    (hk : B k ≠ 0) (hl : B l ≠ 0) : k = l := by
+  set Q : K[X] := ∑ i ∈ Finset.range (d + 1), monomial i (a (d - i)) with hQdef
+  have hQc : ∀ i ≤ d, Q.coeff i = a (d - i) := fun i hi => by
+    rw [hQdef, finset_sum_coeff, Finset.sum_eq_single i]
+    · rw [coeff_monomial, if_pos rfl]
+    · intro b _ hb; rw [coeff_monomial, if_neg hb]
+    · intro hn; exact absurd (Finset.mem_range.mpr (by omega)) hn
+  have hQ : Q ≠ 0 := by
+    obtain ⟨j, hj, hne⟩ := ha
+    intro h0
+    have := hQc (d - j) (by omega)
+    rw [h0, coeff_zero, show d - (d - j) = j by omega] at this
+    exact hne this.symm
+  have hz : ∀ n ≥ N + d, PowerSeries.coeff n ((Q : PowerSeries K) * PowerSeries.mk B) = 0 := by
+    intro n hn
+    rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+    rw [← Finset.sum_subset (Finset.range_mono (show d + 1 ≤ n + 1 by omega))]
+    · rw [← hrel (n - d) (by omega), ← Finset.sum_range_reflect]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have := Finset.mem_range.mp hi
+      dsimp only
+      rw [coeff_coe, PowerSeries.coeff_mk, hQc (d + 1 - 1 - i) (by omega)]
+      congr 2 <;> omega
+    · intro i _ hi
+      have hi' : d < i := by rw [Finset.mem_range] at hi; omega
+      rw [coeff_coe, hQdef, finset_sum_coeff, Finset.sum_eq_zero, zero_mul]
+      intro b hb
+      rw [coeff_monomial, if_neg (by have := Finset.mem_range.mp hb; omega)]
+  have hP : (Q : PowerSeries K) * PowerSeries.mk B =
+      (PowerSeries.trunc (N + d) ((Q : PowerSeries K) * PowerSeries.mk B) : K[X]) := by
+    ext n
+    rw [coeff_coe, PowerSeries.coeff_trunc]
+    split_ifs with hn
+    · rfl
+    · exact hz n (by omega)
+  exact rational_solution_monomial hq hroot hQ hP h (by rwa [PowerSeries.coeff_mk])
+    (by rwa [PowerSeries.coeff_mk])
+
+/-- **`prop:binding-series-one-body-order`.** Let `M` be an endomorphism of a finitely
+generated module and let `B n = m * φ (M ^ n v₀)` for all large `n`. If the generating series of `B` satisfies
+`G(qx) = R(x) G(x)` with a polynomial `R`, then at most one `B n` is non-zero. -/
+theorem periods_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1) {W : Type*}
+    [AddCommGroup W] [Module K W] [Module.Finite K W] (M : Module.End K W) (φ : W →ₗ[K] K) (v₀ : W)
+    (m : K) {B : ℕ → K} {N : ℕ} (hB : ∀ n ≥ N, B n = m * φ ((M ^ n) v₀)) {R : K[X]}
+    (h : PowerSeries.rescale q (PowerSeries.mk B) = R * PowerSeries.mk B) {k l : ℕ}
+    (hk : B k ≠ 0) (hl : B l ≠ 0) : k = l := by
+  obtain ⟨p, hp, h0⟩ := LinearMap.exists_monic_and_aeval_eq_zero K M
+  refine const_rel_monomial hq hroot h (d := p.natDegree) (a := p.coeff) (N := N)
+    ⟨p.natDegree, le_rfl, by rw [hp.coeff_natDegree]; exact one_ne_zero⟩ (fun n hn => ?_) hk hl
+  have h1 : m * φ ((M ^ n) (aeval M p v₀)) = 0 := by rw [h0]; simp
+  rw [aeval_eq_sum_range, LinearMap.sum_apply, map_sum, map_sum, Finset.mul_sum] at h1
+  rw [← h1]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [hB (n + j) (by omega), pow_add, LinearMap.smul_apply, map_smul, map_smul, smul_eq_mul,
+    Module.End.mul_apply]
+  ring
+
+end QCalculus.PolynomialKernel

@@ -55,6 +55,7 @@ export default chapter({
       blocks: [
         "confinement-ilp-intro",
         "confinement-ilp",
+        "fixed-strand-q-ilp",
         "confinement-ilp-cone",
         "confinement-ilp-cone-proof",
         "q-ilp-crystal-limit",

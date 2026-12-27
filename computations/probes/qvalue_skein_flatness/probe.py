@@ -22,6 +22,7 @@ import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
 from qou_substrate.precision import COMPUTE_DPS, set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()   # shared working precision (70 dps by default)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,8 +204,8 @@ def main():
     out = ser(res)
     out["sample_rows"] = [ser({k: r[k] for k in ("name", "A", "q_exp", "qb", "d", "xa")})
                           for r in rows[:: max(1, len(rows) // 25)]]
-    json.dump(out, open(os.path.join(HERE, "result.json"), "w"), indent=1)
-    print(json.dumps({k: out[k] for k in out if k not in ("sample_rows", "reproduction")}, indent=1))
+    json.dump(out, open(os.path.join(HERE, "result.json"), "w"), indent=1, default=_mpf_strict_json_default)
+    print(json.dumps({k: out[k] for k in out if k not in ("sample_rows", "reproduction")}, indent=1, default=_mpf_strict_json_default))
     print(f"wall {time.time() - t0:.0f}s")
 
 

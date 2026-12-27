@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pn-weight-least-action",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pn-weight-least-action",
+  "kind": "proof",
+  "title": "Proof that the proton-neutron weight has least action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pn-weight-least-action"
+  ],
+  "text": "pn-weight-least-action-proof.md",
+  "provenance": "authored"
+}
