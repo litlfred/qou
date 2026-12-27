@@ -84,7 +84,14 @@
    "route_to": null,
    "block_id": "rem-sec-000-02",
    "block_iri": "library/deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin/blocks/rem-sec-000-02",
-   "claim_id": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#remark:1"
+   "claim_id": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#remark:1",
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginMilnor/PontryaginEqTwoMilnor.lean:pontryagin_eq_two_milnor"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The congruence 2(mu(L) - mu(L')) = nu(g_L, g_L') modulo 2 gcd(p, q, r) for two links with the same pairwise linking numbers.",
+   "lean_updated": "2026-12-27 qou-bg33 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "theorem",
