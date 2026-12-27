@@ -1,0 +1,29 @@
+{
+  "branch": "claude/project-thread-l02lr3",
+  "sha": "b4df12c",
+  "built": "2026-12-27T02:04:58Z (built locally by an agent)",
+  "pr": "20052",
+  "prUrl": "https://github.com/litlfred/qou/pull/20052",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-l02lr3",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/b4df12c207cce3ad041cdd6723d2368414bc2832",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.html",
+    "en/beans/qou-pbs7/index.html",
+    "en/beans/qou-sw44/index.html",
+    "en/beans/qou-thch/index.html",
+    "en/beans/qou-tr22/index.html",
+    "en/beans/qou-xwim/index.html",
+    "en/beans/qou-yk72/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/majid1998-braided-reconstruction/index.html",
+    "folio-assistant-core/bibliography/references/majid1998-braided-reconstruction/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-second-doublet-rung-not-fixed/index.html",
+    "v0/references/majid1998-braided-reconstruction/index.html"
+  ]
+}
