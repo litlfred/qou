@@ -5,10 +5,9 @@ import QOU.Core.LaplaceGroupAlgebraModel
 /-!
 # QOU.QuantumObservableUniverses.QIntegralTransforms — q-integral-transform display structures
 
-Authoritative library home for the categorical Fourier and Laplace
+Authoritative library home for the categorical Laplace
 transform data, previously defined only inside content-object display
-snippets (`categorical-fourier-transform.lean`,
-`categorical-laplace-transform.lean`).  Relocated here (2026-06-09
+snippets (`categorical-laplace-transform.lean`).  Relocated here (2026-06-09
 axiom audit) so the companion `*-unique.lean` display files can
 `import` the real structures and carry genuinely type-checked
 uniqueness statements.
@@ -21,6 +20,8 @@ Ground ring `R_q = ℤ[q, q⁻¹]` from `QOU.Archimedean.GroundRing`.
 `R[G] → R`, and the monoidal laws (convolution to product, unit to unit) are
 theorems, not fields.
 
+The categorical Fourier transform is `QOU.Core.MomentTransformUnique.fourier`.
+
 ## References
 
 - [leitner2026] §2-quantum-observable-universes
@@ -28,19 +29,6 @@ theorems, not fields.
 -/
 
 namespace QOU
-
-/-- **Categorical Fourier transform data**: a monoidal functor
-    intertwining q-convolution with pointwise product, given as the
-    family of Peter–Weyl projections. -/
--- Ref: [leitner2026] §2
-structure CategoricalFourier (A : Type*) (Irreps : Type*) where
-  /-- The Fourier-image family: one projection per irreducible. -/
-  project : Irreps → (A → A) → (A → A)
-  /-- Monoidal property: convolution becomes pointwise product
-      on each irreducible component. -/
-  monoidal :
-    ∀ (j : Irreps) (f g : A → A) (q_conv : (A → A) → (A → A) → (A → A)),
-      project j (q_conv f g) = fun x => project j f (project j g x)
 
 /-- **Categorical Laplace transform data** over a commutative ring `R`,
     a commutative monoid `G` and a type `S` of spectral parameters: the

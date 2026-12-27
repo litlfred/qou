@@ -2890,6 +2890,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "machleidt2001" },
   { id: "kraemer-dissertation" },
   { id: "springer1976" },
+  { id: "garsia-procesi1992" },
+  { id: "deconcini-procesi1981" },
+  { id: "tanisaki1982" },
   { id: "xi2005" },
 
   // ═══════════════════════════════════════════════════════════════

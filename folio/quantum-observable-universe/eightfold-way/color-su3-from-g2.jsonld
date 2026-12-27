@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "Color $\\mathrm{SU}(3)$ from octonionic stabilization",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-octonion-algebra"
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra",
+    "papers/quantum-observable-universe/blocks/prop-fano-symmetries-lift-to-octonions",
+    "papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil"
   ],
   "cites": [
     "references/gunaydin-gursey1973",

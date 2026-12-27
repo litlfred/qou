@@ -72,7 +72,7 @@ where
 $\dim_q V_\lambda = [n]_q! \,/\, \prod_{\square \in \lambda} [h(\square)]_q$
 and $[h]_q = (q^h - q^{-h})/(q - q^{-1})$ is the symmetric quantum
 integer
-([Hoefsmit pipeline](#conj:hoefsmit-scattering-pipeline)).
+([Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form)).
 
 (b) The hook lengths $h(\square)$ for $\square \in \lambda$ define
 the partition's max-hook depth in $Z(A)$. Here

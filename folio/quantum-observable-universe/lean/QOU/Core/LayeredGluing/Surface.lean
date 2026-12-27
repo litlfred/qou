@@ -246,24 +246,29 @@ theorem respects_part (u : Fin 2 → Point (Fin 4) R 2 → Y) : Respects R (part
   · exact congrArg (u 1) e
   · exact congrArg (u 1) e.symm
 
-/-- The edges that are glued below a layer are glued below the next one, and so are those of the flipped slope. -/
-theorem respects_next {L x y : Bool} {u u' : Fin 2 → Point (Fin 4) R 2 → Y} (h : Stacked L u u') (hu : Respects R (part x y true) (lower u)) :
-    Respects R (part (x || !L) (y || L) true) (lower u') := by
+/-- The edges that are glued below a layer are glued above it, and so are those of the flipped slope, if the edges of the slope `d` are glued. -/
+theorem respects_next_of {L x y : Bool} {u : Fin 2 → Point (Fin 4) R 2 → Y} {V : Fin 4 → Point (Fin 3) R 2 → Y}
+    (h : ∀ s a, upper u s a = V (slot L s) (a.map (name L s))) (hu : Respects R (part x y true) (lower u)) (hd : Respects R (part false false true) V) :
+    Respects R (part (x || !L) (y || L) true) V := by
   have h2 := (flipMaps_layer u).2.up (by decide) ((flipMaps_layer u).1.up (by decide) hu)
   have h3 : Respects R (((part (x || !L) (y || L) false).reindex (slot L)).relab (name L)) fun s (a : Point (Fin 3) R 2) =>
-      lower u' (slot L s) (a.map (name L s)) := fun s k s' σ e a ha => by
+      V (slot L s) (a.map (name L s)) := fun s k s' σ e a ha => by
     refine (h s a).symm.trans (Eq.trans ?_ (h s' _))
     exact h2 _ _ _ _ (part_flips x y L e) a ha
   have h4 := ((respects_relab (name L)).1 h3).reindex (slot L).symm
   rintro s k s' σ ⟨e, he⟩ a ha
   rcases or_assoc.2 he with he | he
   swap
-  · exact respects_part u' _ _ _ _ ⟨e, .inr (.inr he)⟩ a ha
+  · exact hd _ _ _ _ ⟨e, .inr (.inr he)⟩ a ha
   have := h4 s k s' σ (by
     change part _ _ _ (slot L ((slot L).symm s)) _ (slot L ((slot L).symm s')) _
     rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     exact ⟨e, or_assoc.1 (.inl he)⟩) a ha
   simpa only [Equiv.apply_symm_apply] using this
+
+/-- The edges that are glued below a layer are glued below the next one, and so are those of the flipped slope. -/
+theorem respects_next {L x y : Bool} {u u' : Fin 2 → Point (Fin 4) R 2 → Y} (h : Stacked L u u') (hu : Respects R (part x y true) (lower u)) :
+    Respects R (part (x || !L) (y || L) true) (lower u') := respects_next_of h hu (respects_part u')
 
 /-- **Below the last layer all edges are glued**, if both letters occur. -/
 theorem respects_base {m : ℕ} {w : ℕ → Bool} {u : ℕ → Fin 2 → Point (Fin 4) R 2 → Y} (h : ∀ i < m, Stacked (w i) (u i) (u (i + 1)))

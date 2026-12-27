@@ -40,6 +40,8 @@ export default chapter({
         "lp-weak-duality-ordered-ring-proof",
         "lp-strong-duality",
         "lp-strong-duality-proof",
+        "lp-duality-ordered-ring",
+        "lp-duality-ordered-ring-proof",
         "sdp-weak-duality",
         "sdp-weak-duality-proof",
         "lagrangian-dual-function",
