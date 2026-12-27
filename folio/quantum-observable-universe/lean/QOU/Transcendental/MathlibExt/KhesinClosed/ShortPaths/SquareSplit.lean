@@ -6,7 +6,8 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LineIntegral.LintJn
 `kint K a b q` is the kernel `K` on the velocities of the curves `a` and `b` at the times `q`. Its
 integral over the unit square splits when the first curve is joined from two curves (`kint_jn`), and
 changes sign when the first curve is reversed (`kint_rev`). The same holds for the second curve, by
-the flipped kernel (`kint_flip`). Each part is integrable when the whole is.
+the flipped kernel (`kint_flip`). Each part is integrable when the whole is. Two loops, each a path,
+a path and a path backwards, give nine parts (`kI_loop_loop`).
 
 Archimedean step: T1 the integral of a kernel along two curves
 -/
@@ -214,6 +215,46 @@ lemma kint_rev {K : Kernel I M} {e b : ℝ → M} (h : IntegrableOn (kint K e b)
   have := p.2
   norm_num at this
   linarith
+
+/-- The integral of the kernel over the unit square. -/
+def kI (K : Kernel I M) (a b : ℝ → M) : ℝ := ∫ q in usq, kint K a b q
+
+lemma rev_rev {Y : Type*} (e : ℝ → Y) : rev 1 (rev 1 e) = e := funext fun s => by simp [rev]
+
+/-- **A loop as the first curve**: a path, then a path, then a path backwards. -/
+lemma kI_loop_left {K : Kernel I M} {p u v b : ℝ → M}
+    (h : IntegrableOn (kint K (jn p (jn u (rev 1 v))) b) usq) :
+    IntegrableOn (kint K p b) usq ∧ IntegrableOn (kint K u b) usq ∧
+      IntegrableOn (kint K v b) usq ∧
+      kI K (jn p (jn u (rev 1 v))) b = kI K p b + kI K u b - kI K v b := by
+  obtain ⟨h1, h2, e1⟩ := kint_jn h
+  obtain ⟨h3, h4, e2⟩ := kint_jn h2
+  obtain ⟨h5, e3⟩ := kint_rev h4
+  rw [rev_rev] at h5 e3
+  refine ⟨h1, h3, h5, ?_⟩
+  simp only [kI] at e1 e2 e3 ⊢
+  rw [e1, e2, e3]; ring
+
+/-- **A loop as the second curve.** -/
+lemma kI_loop_right {K : Kernel I M} {a p u v : ℝ → M}
+    (h : IntegrableOn (kint K a (jn p (jn u (rev 1 v)))) usq) :
+    IntegrableOn (kint K a p) usq ∧ IntegrableOn (kint K a u) usq ∧
+      IntegrableOn (kint K a v) usq ∧
+      kI K a (jn p (jn u (rev 1 v))) = kI K a p + kI K a u - kI K a v := by
+  obtain ⟨h1, h2, h3, e⟩ := kI_loop_left ((kint_flip K a _).1.2 h)
+  refine ⟨(kint_flip K a p).1.1 h1, (kint_flip K a u).1.1 h2, (kint_flip K a v).1.1 h3, ?_⟩
+  simp only [kI] at e ⊢
+  rw [← (kint_flip K a _).2, e, (kint_flip K a p).2, (kint_flip K a u).2, (kint_flip K a v).2]
+
+/-- **The integral over two loops in nine parts.** -/
+lemma kI_loop_loop {K : Kernel I M} {p u v p' u' v' : ℝ → M}
+    (h : IntegrableOn (kint K (jn p (jn u (rev 1 v))) (jn p' (jn u' (rev 1 v')))) usq) :
+    kI K (jn p (jn u (rev 1 v))) (jn p' (jn u' (rev 1 v'))) =
+      kI K p p' + (kI K p u' - kI K p v') + (kI K u p' - kI K v p') +
+        (kI K u u' - kI K u v' - kI K v u' + kI K v v') := by
+  obtain ⟨h1, h2, h3, e⟩ := kI_loop_left h
+  rw [e, (kI_loop_right h1).2.2.2, (kI_loop_right h2).2.2.2, (kI_loop_right h3).2.2.2]
+  ring
 
 end kint
 
