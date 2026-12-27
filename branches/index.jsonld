@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8y8wzj/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8y8wzj/_build-record.json"
+      },
+      "slug": "claude-project-thread-8y8wzj",
+      "branch": "claude/project-thread-8y8wzj",
+      "commit": "c6e1df303d3454bf92248050b6ec29225fe4b1c8",
+      "builtAt": "2026-12-27T15:32:53Z",
+      "pr": 20834,
+      "title": "Closed braids sit on a circle that bounds a disc; Bring's surface crossings and double covers"
+    },
+    {
+      "@id": "./claude-project-thread-1j1da5/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-1j1da5/_build-record.json"
+      },
+      "slug": "claude-project-thread-1j1da5",
+      "branch": "claude/project-thread-1j1da5",
+      "commit": "f4950e78e38471c78a462fdb84a2abf55e976156",
+      "builtAt": "2026-12-27T15:29:54Z",
+      "pr": 20808,
+      "title": "The nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
