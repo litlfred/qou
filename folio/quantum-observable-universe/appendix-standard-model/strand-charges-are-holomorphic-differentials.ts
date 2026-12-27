@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strand-charges-are-holomorphic-differentials",
   title: "Strand charges are Bring's holomorphic differentials up to sign",
-  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types", "prop:bring-holomorphic-differentials", "lem:bring-map-euler-characteristic"],
+  uses: ["prop:strand-count-from-bring", "prop:bring-harmonic-types", "prop:bring-holomorphic-differentials", "prop:genus-four-large-actions", "lem:bring-map-euler-characteristic"],
   cites: ["farkas-kra1992"],
   lean: {
     ref: "qou:MathlibExt.BringHodgeSplitting.hodge_splitting",
