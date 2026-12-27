@@ -1,3 +1,9 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} satisfying the Descartes condition $\chi_{\mathrm{eu}}(M_0) = -6$ ([Descartes condition](#def:archimedean-condition)). If the geometric :refterm[descent]{#descent} produces a compact one-complex-dimensional base $M_0$, then $M_0$ is a Riemann surface of genus $g = 4$.
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} satisfying the Descartes condition $\chi_{\mathrm{eu}}(M_0) = -6$ ([Descartes condition](#def:archimedean-condition)), and suppose that the geometric :refterm[descent]{#descent} produces a compact connected one-complex-dimensional base $M_0$, so that $M_0$ is a compact Riemann surface. Then:
 
-More precisely: if the categorical Euler characteristic $\mathrm{tr}(\mathrm{id}_A) = -6$ equals the topological Euler characteristic $\chi_{\mathrm{eu}}(M_0)$ of the base curve, then Gauss--Bonnet on $M_0$ gives $2(1 - g) = -6$, hence $g = 4$. That identification is a hypothesis here, not a consequence: taking $\chi_{\mathrm{eu}}(M_0) = -6$ and $2(1 - g) = \chi_{\mathrm{eu}}(M_0)$ as inputs determines $g = 4$ and the automorphism bound below. The Hurwitz bound $|\mathrm{Aut}(\Sigma)| \leq 84(g - 1)$ then gives $|\mathrm{Aut}(M_0)| \leq 252$. The bound holds for every genus $g \geq 2$, so it does not single out $g = 4$; the genus is fixed by the Euler characteristic alone. Bring's curve, the genus-4 curve used later, has automorphism group $S_5$ of order $120$, below the bound.
+1. *(genus)* $M_0$ has genus $g = 4$. Conversely, every compact Riemann surface of genus $4$ has Euler characteristic $-6$.
+2. *(automorphisms)* $M_0$ has at most $120$ biholomorphic maps to itself. It has $120$ exactly when it is [Bring's curve](#rem:brings-curve), and then these maps form the group $S_5$.
+3. *(Bring's curve)* Bring's curve has Euler characteristic $-6$.
+
+Here $\chi_{\mathrm{eu}}$ is the topological Euler characteristic, and the genus is the number of linearly independent holomorphic differentials. That the categorical Euler characteristic $\mathrm{tr}(\mathrm{id}_A) = -6$ equals $\chi_{\mathrm{eu}}(M_0)$ is a hypothesis here, not a consequence.
+
+Hurwitz's bound $84(g-1)$, which holds for every genus $g \geq 2$, would give only $252$ in item 2. No surface of genus $4$ attains it.

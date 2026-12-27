@@ -1,6 +1,6 @@
 A morphism in $\mathbf{C}_{-6}$ has two layers, a map of base curves and a QOU map over it. On base curves the terminal property is a classical rigidity statement about Bring's curve, which is item 1. Item 2 assumes that the Bring QOU exists and adds the lifting hypothesis, and reads off terminality.
 
-*The base curve has genus four.* The Descartes condition $\chi_{\mathrm{eu}}(M_0)=-6$ and $\chi=2-2g$ for a closed orientable surface give $g=4$. So the base curve $\Sigma$ of an object of $\mathbf{C}_{-6}$ is a compact Riemann surface of genus $4$ with a faithful action of $S_5$. A compact Riemann surface is the same as a smooth projective curve, and it is determined by its field of meromorphic functions; the argument below only uses this field.
+*The base curve has genus four.* The Descartes condition $\chi_{\mathrm{eu}}(M_0)=-6$ and [$\chi=2-2g$](#thm:riemann-surface-euler-characteristic) for a compact Riemann surface give $g=4$. So the base curve $\Sigma$ of an object of $\mathbf{C}_{-6}$ is a compact Riemann surface of genus $4$ with a faithful action of $S_5$. A compact Riemann surface is the same as a smooth projective curve, and it is determined by its field of meromorphic functions; the argument below only uses this field.
 
 *The fixed points of an element of order five.* Let $G \cong S_5$ be the image of the action. For the quotient by a finite group $H$ of automorphisms, the [Riemann--Hurwitz formula](#lem:riemann-hurwitz) reads
 $$
