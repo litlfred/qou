@@ -9,7 +9,7 @@ tags:
     - chirality
     - weak
 created_at: 2026-11-15T13:00:00Z
-updated_at: 2026-12-27T09:04:38Z
+updated_at: 2026-12-27T09:16:02Z
 parent: qou-qs0e
 blocking:
     - qou-hlx7
@@ -105,3 +105,13 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-27 09:05Z claimed
 Claimed by 'Derive shell closures and magic numbers': the n ≥ 4 flavour doublet on the left line first, then D-W2 and D-W3.
+
+
+
+## 2026-12-27 09:16Z the three open points have answers
+The four-strand doublet was already on main (FlavourDoubletFourStrands.lean), so every strand number was done.
+1. n ≥ 4: among two-row shapes, a multiplicity doublet on the left line with only singlets on the right happens exactly for n = 4 (Lean, for every n ≥ 2; the count rests on Young's seminormal basis, which is cited). In any ring with the four-strand TL relations the right-line operators commute, so no su(2) acts there. As the 2026-11-15 correction says, this su(2) is not weak isospin.
+2. If weak isospin acts on every strand, a doublet needs an odd number of strands and a singlet an even number, so going from a left doublet to a right singlet must add an odd number of strands. That fits the ruling that the right-handed field is matter plus Higgs, but does not derive it.
+3. D-W2: negative for powers of the full twist. The limit picks the left line but keeps only the one-row shape, so the doublet is lost.
+4. D-W3: on the strands, a second space with an even number of strands is needed; on the multiplicities, none.
+Not derived: that weak isospin acts on the strands, and which side is called left (the owner's definition). Closing on that is the owner's call. File: QOU/Confinement/ChiralityStrandParity.lean; note: docs/audits/2026-12-27-chirality-strand-parity.md. Local commit 332dcb3498; bundle /mnt/project-files/chirality-parity-2026-12-27/batch2.bundle.
