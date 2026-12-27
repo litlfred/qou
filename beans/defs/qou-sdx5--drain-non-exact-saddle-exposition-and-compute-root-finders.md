@@ -9,7 +9,7 @@ tags:
     - saddle-exactness
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-27T11:10:00Z
+updated_at: 2026-12-27T11:40:00Z
 parent: qou-sdx0
 ---
 
@@ -37,3 +37,6 @@ PR #17570 is on main. Ten saddle probes take their roots from the exact polynomi
 
 ## 2026-12-27 11:10Z claimed (thread "Prove TL normal forms are a basis", session https://claude.ai/code/session_0151ZZJzzBmrxzJFkLCriZmQ)
 On main 3 scopes: Lean 6 files / 26 hits, paper 6 / 6, compute 21 / 60. Working the compute scope; skipping the two files in open PRs (borromean_kashaev_positive_sum_probe in #20017, qbeta_dladder_ecalle_phib_resummation in #15875). Plan: fix at source where an exact form exists, exclude with a checkable reason where the hit is not a saddle location (e.g. discrete argmax proved in Lean).
+
+## 2026-12-27 11:40Z PR #20549 (issue #20548)
+Tooling-only: 17 compute files excluded with checkable reasons (Kashaev discrete argmax proved in Lean, import name of a solver already on certified quartic roots, route36 crossing = real root of r^5-r^3+1, finite-set extrema, measured-data inverses, comments). Compute 21/60 -> 4/9. Paper gate was red on main (N28 row, ratios at q0, not a saddle) -> green. Baseline locks earlier drains (compute 54 -> 4 files, paper 6 -> 5). Remaining genuine: koide whitehead Dehn-filling Newton, v3_from_borel_poles Pade poles, two files in open PRs #20017/#15875; Lean 6 files/26 hits and paper 5 files still open. Bean stays open.
