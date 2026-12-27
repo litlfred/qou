@@ -25,6 +25,5 @@
   ],
   "leanRef": "qou:QOU.BigBangState",
   "text": "big-bang-state.md",
-  "leanSource": "big-bang-state.lean",
   "provenance": "authored"
 }
