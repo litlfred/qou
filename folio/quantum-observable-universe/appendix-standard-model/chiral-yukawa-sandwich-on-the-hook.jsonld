@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chiral-yukawa-sandwich-on-the-hook",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-yukawa-sandwich-on-the-hook",
+  "kind": "proposition",
+  "title": "On the two-dimensional block of the three-strand Hecke algebra the chirality sandwich of an even power of a crossing is a single bar-odd q-integer entry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chiral-yukawa-sandwich-on-the-hook"
+  ],
+  "tags": [
+    "yukawa",
+    "chirality",
+    "hecke-algebra",
+    "specht-module"
+  ],
+  "leanRef": "qou:QOU.StandardModel.YukawaGenerationSplittingBridge.yukawaSandwich_specht21_exact",
+  "text": "chiral-yukawa-sandwich-on-the-hook.md",
+  "provenance": "authored"
+}

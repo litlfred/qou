@@ -1,0 +1,7 @@
+*Part 1* (`piLeft_mul_piRight_eq_zero`, `sigma2_even_pow`, `yukawaSandwich_specht21_exact`). $\Pi_L = \begin{pmatrix} q + q^{-1} & 1 \\ 0 & 0 \end{pmatrix}$ and $\Pi_R = \begin{pmatrix} 0 & -1 \\ 0 & q + q^{-1} \end{pmatrix}$, so $\Pi_L\Pi_R = 0$. By induction, using $\sigma_2^2 = \begin{pmatrix} q^{-2} & 0 \\ q - q^{-1} & q^2 \end{pmatrix}$, $\sigma_2^{2k}$ is lower triangular with diagonal $q^{-2k}, q^{2k}$ and lower-left entry $(q - q^{-1})[k]_{q^2}$. For a lower-triangular $\begin{pmatrix} a & 0 \\ c & d \end{pmatrix}$ the product $\Pi_L(\cdot)\Pi_R$ has only the upper-right entry $(q + q^{-1})(d - a) - c$, which here is $(q - q^{-1})[k]_{q^2}\bigl((q + q^{-1})^2 - 1\bigr) = Y_{2k}$, using $q^{2k} - q^{-2k} = (q - q^{-1})(q + q^{-1})[k]_{q^2}$.
+
+*Part 2* (`qSqInt_cleared`, `qSqInt_small_values`, `qSqInt_bar_even`, `yukawa_frohman_gelca_and_higgs_identities`). The clearing identity gives the first form; $q^{2k} - q^{-2k}$ factors as a difference of squares. $[k]_{q^2}$ and $[3]_q$ are bar-even while $q - q^{-1}$ is bar-odd.
+
+*Part 3* (`gj_clebsch_bar_defect_eq_f15_yukawa`). $g\bar g = q^4q^{-4}[3]_q^2$, and $g^2 - \bar g^2 = [3]_q^2(q^8 - q^{-8})$, which equals $(q + q^{-1})[3]_q Y_8$ by part 2 at $k = 4$.
+
+*Part 4* (`qSqInt_pos`, `qSqInt_strict_mono`, `yukawa_generation_strict_hierarchy`). For $q > 1$, $[k]_{q^2}$ is positive for $k \ge 1$ and strictly increasing in $k$: $(q^2 - q^{-2})([k+1]_{q^2} - [k]_{q^2}) = q^{2k}(q^2 - 1) + q^{-2k}(1 - q^{-2}) > 0$. Also $[3]_q > 3$ and $q - q^{-1} > 0$.

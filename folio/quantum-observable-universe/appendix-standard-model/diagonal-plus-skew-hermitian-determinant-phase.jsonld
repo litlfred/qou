@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-diagonal-plus-skew-hermitian-determinant-phase",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:diagonal-plus-skew-hermitian-determinant-phase",
+  "kind": "proposition",
+  "title": "The determinant of a real diagonal plus skew-Hermitian three by three texture is real exactly when the loop product of its couplings is real, so nearest-neighbour textures have real positive determinant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-strong-cp-nearest-neighbor-su3-coupling"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-diagonal-plus-skew-hermitian-determinant-phase"
+  ],
+  "tags": [
+    "strong-cp",
+    "mass-matrix",
+    "determinant",
+    "nearest-neighbour"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge.bring_skew_hermitian_det_exact",
+  "text": "diagonal-plus-skew-hermitian-determinant-phase.md",
+  "provenance": "authored"
+}
