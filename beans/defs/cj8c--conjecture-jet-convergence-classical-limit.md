@@ -1,13 +1,13 @@
 ---
 # cj8c
 title: 'Conjecture carrier: jet_convergence_classical_limit (jet_convergence_classical_limit.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T04:47:57Z
+updated_at: 2026-12-27T05:06:11Z
 parent: qou-j5ch
 ---
 
@@ -54,3 +54,8 @@ The correction is in litlfred/qou#20438. The corrected limit is proved in Lean (
 
 ## 2026-12-27 04:48Z
 The limit theorem is litlfred/qou#20443, which the owner approved; it is with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 05:06Z closed
+litlfred/qou#20443 merged: the shares of the three channels tend to 1/4, 1/2, 1/4.
