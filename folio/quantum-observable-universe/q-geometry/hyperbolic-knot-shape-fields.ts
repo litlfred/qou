@@ -24,7 +24,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields",
     validation: "leanok",
   },
-  uses: ["prop:thurston-volume-additivity"],
+  uses: ["prop:thurston-volume-additivity", "prop:shape-field-is-invariant-trace-field"],
   proofs: ["prf:hyperbolic-knot-shape-fields"],
   cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
   authorNotes: [
