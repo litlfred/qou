@@ -2,7 +2,7 @@
 # qou-j9b5
 $schema: bean/1.0.0
 title: 'Prove or refute that the categorical mass equals the photon-threading Hecke reduction cost (conj:photon-threading-mass)'
-status: todo
+status: completed
 type: task
 parent: b9cj
 priority: normal
@@ -29,3 +29,6 @@ RESEARCH: the threading reduction is not defined (order of crossing changes, coe
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-27: refuted
+The mass is not a multiple of q - 1 (`prop:mass-not-multiple-of-q-minus-one`, Lean `QOU.Torsion.MassNotDivisible.massClass_ne_sub_one_mul`), so it is not (q - 1)^2 times a coefficient sum, for any braid. Conjecture retired on the owner card "Replace it, merge when checks pass". Branch claude/photon-threading-not-mass.
