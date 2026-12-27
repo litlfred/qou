@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-27T05:06:31Z
+updated_at: 2026-12-27T05:20:38Z
 parent: qou-j79y
 ---
 
@@ -46,3 +46,9 @@ litlfred/qou#20338 (closure_winding_weight) is merged. This bean stays open for 
 
 ## 2026-12-27 05:08Z
 Assigned to 'Prove so(N) and sp(N) braid relations': construct the winding form from the axioms, or prove no such form exists.
+
+
+
+## 2026-12-27 05:20Z result: compiled without sorry, on a local branch
+The form exists. In O_q(SL_2) over any nontrivial commutative ring, the product of the matrix coefficients around an oriented closed braid is nonzero, and its weight is the winding, for the charge circle and for the thermal grading. The rule for T(2,n) holds for this form. The adjoint action gives weight 0 to every closed braid. The antiparallel hypothesis cannot be dropped: parallel strands give weight ±2, and the trace over all labels always has a part of nonzero weight.
+Conflict: when the inner product is positive, q > 0, and the torus preserves the contact form and the inner product, every q-harmonic form has weight 0. So def:fermion-boson-decomposition, which asks a fermion to be harmonic, allows no fermions, and in that reading the conjecture is false for odd n. An owner card on how to change the definition is pending; keep this bean open.
