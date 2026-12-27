@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "bb2a25c34a8fd37e4d49e62cd1101c25d423f8eb",
         "evidence": "Items 1 to 3 unchanged and proved by the declarations named there. The identification of e with the (2,1) block is now a reference to prop:hook-block-of-three-strands, proved as hook_block."
+      },
+      {
+        "field_hash": {
+          "md": "2ec46fab5e86",
+          "ts": "8ae5d3519fad",
+          "lean": "f9c15d9b39a3",
+          "lean_statement": "d80e9e8523c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8d20ae98d27c4db588ea0d93338fe463a08c65c0",
+        "evidence": "Merged main: its wording edits are kept; the block sentence links the proved theorem."
       }
     ]
   }

@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "27871ac33e26a5da5bfa475f7e237a809f965f85",
         "evidence": "Items 1 to 6 unchanged. The scope sentence cites item 4 of prop:hook-block-of-three-strands: triangular_diagonal_equivalent, trace_image_diag and models_equivalent_iff."
+      },
+      {
+        "field_hash": {
+          "md": "93a4f5c8de49",
+          "ts": "051d5ec0b1a4",
+          "lean": "860ea980fca2",
+          "lean_statement": "1a5ba35f94f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8d20ae98d27c4db588ea0d93338fe463a08c65c0",
+        "evidence": "Merged main: its wording edits are kept; the block sentence links the proved theorem."
       }
     ]
   }
