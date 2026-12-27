@@ -220,7 +220,7 @@ The owner, 12:36 UTC: *"brings surface or an apporiate quadratic extension (of v
 
 **If δ is the same everywhere on the surface.** The extension gives two copies of the surface, labelled q and 1/q. Sites, neighbours, distances and levels do not change. The pressure doesn't use the extension either, since m² = δ - 2 already lies in the vacuum ring. What it adds is two states per site. The paper's remark on the neutron-proton split has q ↔ 1/q swapping the two nucleon weight sectors, so the two states *could* be proton and neutron. With two spin states that would be the assumed four per level. This is a reading, not a derivation.
 
-**If δ varies over the surface.** Then the extension is a double cover y² = δ² - 4, branched where δ² - 4 vanishes to odd order. So the arithmetic and the geometric readings are the same construction.
+**If δ is a non-constant meromorphic function on the surface.** Then the extension is a double cover y² = δ² - 4, which may split. It is branched where δ² - 4 vanishes to odd order. So the arithmetic and the geometric readings are the same construction.
 
 *Which double covers keep the symmetry* (exact computation over the field with two elements, `all_branchings.py` and `double_covers.py`; the first two items agree with an independent computation in the Bring geometry thread; not in Lean):
 
@@ -233,7 +233,17 @@ The owner, 12:36 UTC: *"brings surface or an apporiate quadratic extension (of v
 - If one of them is the pentagon point, δ² - 4 has odd order exactly at the 24 centres. The extension is then the genus 19 cover above.
 - If they are the corner and edge points, every order is even. The cover is unbranched and symmetric, so by the first item it splits, and **q is already a function on Bring's surface**. Odd permutations swap q and 1/q, even ones fix q.
 
-In both cases q takes every value on the surface; it is not confined to the unit circle. Nothing in the paper says that δ varies there. Elsewhere the paper uses one value of δ, so this would be a new assumption.
+In both cases q takes every complex value on the surface; it is not confined to the unit circle.
+
+*Does q vary in the paper?* Yes (corrected after the owner's message of 12:41 UTC: *"q is already assumed to vary... q_0 is just our local patch of universe"*). An earlier version of this section called it a new assumption, which was wrong.
+
+- `descent-to-zero` gives q a value at each point p of the base curve M₀, namely q(p) = 1 + |⟨L_ϑ, F_A⁺⟩|(p). `terminal-morphism-brings` fixes the Euler characteristic of M₀ at -6, which is that of Bring's surface. Its own construction, however, works at one fixed q at a time.
+- `substrate-parameter-locality` and `computational-spacetime-observer` still label the variation a conjecture.
+- *Within one nucleus:* the pointwise formula allows it, but no block found gives a profile of q inside a nucleus. `alpha-decay-gamow-tunneling` takes q₀ inside the nucleus and lets q tend to 1 outside. `w-boson-mass-discrepancy` shifts q at an interaction vertex.
+
+*What the paper's q(p) does to the extension* (by hand). It is real and at least 1. So wherever q(p) > 1 the two roots are told apart by size, and q(p) itself is a global choice of root. **The extension then splits into two copies, even though q varies, and it gives no new sites.** The two copies meet only at points where q(p) = 1. The connected 60-site cover needs a complex-valued q for which some loop on the surface exchanges q and 1/q. So the obstacle to the growing covers is that q(p) ≥ 1, not that q varies.
+
+*Effect on §5.8.* The pressure there uses one shunt m² = δ - 2 for the whole surface. With a varying q the shunt is m²(p) = δ(p) - 2, larger where q(p) is larger. Those figures hold only where q is nearly constant.
 
 **Large nuclei.** One double cover only doubles the room: 60 sites, or 240 nucleons at four per site. A tower has no upper limit. Without branch points, the smallest step that keeps S₅ is made of four quadratic extensions together. It has 16 sheets, 480 sites and genus 49 (the first cohomology mod 2 is two copies of the irreducible four-dimensional module, `bring-h1-mod-two`). It can be repeated. Reading A needs none of this, because plain Bring already takes any number of nucleons.
 
