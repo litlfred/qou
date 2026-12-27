@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
         "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
+      },
+      {
+        "field_hash": {
+          "md": "25df854536a2",
+          "ts": "f4c3e5260978",
+          "lean": "fb03a2244a5d",
+          "lean_statement": "f515a2c1fda2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ccb8fb379ed2a9caa177f7267c515ff0b8678e28",
+        "evidence": "Hypothesis clause added after the second reading of qou-tcat; Lean discrete_self_similarity_factors unchanged, standard axioms."
       }
     ]
   }
