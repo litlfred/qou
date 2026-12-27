@@ -8,7 +8,7 @@ commutes with $\Delta$, $\int_A$, and the categorical trace:
    monoidal structure, $\tau\bigl((\int_A \otimes \mathrm{id})
    \circ \Delta\bigr)$ is an $\mathrm{SU}_q(2)$-equivariant
    endomorphism of $V^{\otimes n}$, hence an element of $H_n(R, q)$
-   by quantum Schur--Weyl duality.
+   by [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).
 
 3. **Trace correspondence.**  The categorical trace
    $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$
