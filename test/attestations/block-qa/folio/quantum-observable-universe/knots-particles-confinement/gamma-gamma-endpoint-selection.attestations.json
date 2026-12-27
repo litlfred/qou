@@ -58,6 +58,21 @@
         },
         "reviewed_tree": "437aa349113170aa9914b7d9fafdb0b2cbcd0145",
         "evidence": "Item 3 renamed only (Hopf meson -> mass words of the charged mesons, owner card 2026-12-27 16:47Z). Read QOU.Confinement.gamma_gamma_endpoint_selection_full: clause (3) states for sigma_0^{+-2} (hopfMesonPos/Neg) strict interiority at y^(2) for q>0, characters in {q^2,q^-2}, chi_(1,1)(sigma_0)=-q^-1, endpoint confinement of 1->sigma_0->sigma_0^2, the stabilisations sigma_0^2 sigma_1 = sigma_0 Delta_3 sigma_0^-1 and chi_(2,1)(sigma_0^-2 sigma_1)=h(2+h^2) with interiority for q>1, and the neutral two-photon identities; matches the statement unchanged in content."
+      },
+      {
+        "field_hash": {
+          "md": "79f193659a3d",
+          "ts": "cb9fc29766cd",
+          "lean": "79f473b8dcb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3fcec9baa898b0d472d47efcbd55b3d03276cc3b",
+        "evidence": "Re-reviewed after merging main (b4dca8b5b3); md, ts and Lean unchanged by the merge. Item 3 renamed only (Hopf meson -> mass words of the charged mesons, owner card 2026-12-27 16:47Z). QOU.Confinement.gamma_gamma_endpoint_selection_full clause (3) (gamma-gamma-endpoint-selection.lean:250-263) states for sigma_0^{+-2} (hopfMesonPos/Neg) sigma_0^2 = 1 + h sigma_0, sigma_0^-2 = (1+h^2) - h sigma_0, the two-photon factorisations, the neutral sum (2+h^2)*1, strict interiority at y^(2) for q>0, chi_(1,1)(sigma_0) = -q^-1, the stabilisations and chi_(2,1)(sigma_0^-2 sigma_1) = h(2+h^2); matches the statement, content unchanged."
       }
     ]
   }
