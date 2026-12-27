@@ -78,10 +78,10 @@ theorem weierstrass_transitive_iff (hg : 3 ≤ genus k E) :
         exact .inr ⟨h1, t, x, y, hQ, hq h1 t x y hQ⟩
       · have hK := exists_isKlein_of_card h1 hcard ⊤ (by rw [h.card, h1, h2]; norm_num)
         obtain ⟨u, v, hK⟩ := hK
-        obtain ⟨t, x, y, a1, a2, a3, a4, a5, a6, a7, a8⟩ := hK.exists_quartic
+        obtain ⟨t, x, y, a1, a2, a3, a4, a5, a6, a7, a8, -⟩ := hK.exists_quartic
         exact .inr ⟨h1, t, x, y, ⟨a1, a2, a3, a4, a5, a6⟩, a7, a8⟩
       all_goals omega
-    · obtain ⟨t, x, y, a1, a2, a3, a4, a5, a6, a7, a8⟩ := h.exists_quartic
+    · obtain ⟨t, x, y, a1, a2, a3, a4, a5, a6, a7, a8, -⟩ := h.exists_quartic
       exact .inr ⟨h1, t, x, y, ⟨a1, a2, a3, a4, a5, a6⟩, a7, a8⟩
     · obtain ⟨ζ, hζ⟩ := exists_primitiveRoot (k := k) (by norm_num : 5 ≠ 0)
       exact .inl ⟨h1, _, h.isBring hζ (by norm_num) (by norm_num) (by norm_num)⟩
