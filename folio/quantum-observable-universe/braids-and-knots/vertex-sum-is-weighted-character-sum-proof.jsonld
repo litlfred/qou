@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum"
   ],
   "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.ocneanu_frobenius_markov_H3_universal",
+  "leanVerified": true,
   "text": "vertex-sum-is-weighted-character-sum-proof.md",
   "provenance": "authored"
 }
