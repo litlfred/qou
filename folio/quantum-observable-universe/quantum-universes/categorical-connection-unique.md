@@ -9,4 +9,4 @@ $$
 
 *The same holds with $A \otimes \Omega^1(A)$ replaced by any $A$-bimodule object.*
 
-A connection is thus unique up to translation by a derivation. The difference is a categorical gauge potential: wherever $\mathrm{Der}(A, A \otimes \Omega^1(A))$ is identified with $\Omega^1(A) \otimes \mathrm{Ad}(A)$, it is an $\mathrm{Ad}(A)$-valued $1$-form.
+The zero morphism satisfies the Leibniz rule, so a categorical connection on $A$ is the same thing as a derivation $A \to A \otimes \Omega^1(A)$, and the affine space is the module itself. A connection is thus unique only up to translation by a derivation. The difference is a categorical gauge potential: wherever $\mathrm{Der}(A, A \otimes \Omega^1(A))$ is identified with $\Omega^1(A) \otimes \mathrm{Ad}(A)$, it is an $\mathrm{Ad}(A)$-valued $1$-form.
