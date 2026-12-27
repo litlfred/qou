@@ -27,3 +27,5 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 2026-12-27: proved in Lean, `MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5`, axioms propext, Classical.choice, Quot.sound. It includes Lemma 3.1 (both parts), existence of the summations and of tensor products, and meromorphy in the direction. Repository checks and an owner card are next.
 
 2026-12-27 06:20Z: proof complete, commit 2a4e7e86bd on the unpushed branch claude/cited-results-ramis-sauloy-3-5; patch in /mnt/project-files/cited-results/ramis-sauloy-3-5/. The audit reports arxiv-math-0611521v1#theorem:3.5 as proved; axioms propext, Classical.choice, Quot.sound. Ratchets and preflight are running; then an owner card.
+
+2026-12-27: Ramis-Sauloy Thm 3.5 proved on commit 52aacb8b49 (base 9e9172ede1), split to one analytic theorem per module; 16 ratchets clean, KG-UPDATE PASS, paper-preflight pass, deletion guard OK, audit rung proved. Patch /mnt/project-files/cited-results/ramis-sauloy-3-5/. Owner card posted; not pushed before the tap.
