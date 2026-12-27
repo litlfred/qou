@@ -73,6 +73,22 @@
         },
         "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
         "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "4a683f0de9a5",
+          "ts": "1dda2d24f409",
+          "lean": "ca1c20753970",
+          "lean_statement": "48557793d481"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
+        "evidence": "Reread. The statement is unchanged; the remark after it now links Habiro's theorem to the block that proves it."
       }
     ]
   }

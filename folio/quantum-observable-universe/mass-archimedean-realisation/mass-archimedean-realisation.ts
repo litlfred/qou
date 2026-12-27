@@ -30,6 +30,8 @@ export default chapter({
         "volume-conjecture-figure-eight-borromean",
         "torus-knot-kashaev-invariants",
         "torus-knot-kashaev-invariants-proof",
+        "torus-knot-kashaev-resurgence",
+        "torus-knot-kashaev-resurgence-proof",
         "figure-eight-kashaev-habiro-reading",
         "figure-eight-kashaev-saddle",
         "figure-eight-kashaev-riemann-squeeze",

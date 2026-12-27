@@ -23,6 +23,7 @@ export default conjecture({
     "def:surreal-blowup-calculus",
     "def:ecalle-borel-resummation",
     "prop:one-loop-prefactor-provenance",
+    "thm:torus-knot-kashaev-resurgence",
   ],
   computation: {
     engine: "python",

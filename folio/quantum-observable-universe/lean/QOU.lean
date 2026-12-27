@@ -130,6 +130,8 @@ import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
+import BraidKnotOctonion.HabiroElementOfKnot
+import BraidKnotOctonion.HabiroEveryKnot
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.MassLogSlopeNotVolume
 import BraidKnotOctonion.QuantumSerreBinomial
@@ -9417,6 +9419,7 @@ import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.IsOpenReflDomain
 import QOU.Transcendental.MassTheory.ConvolutionFlowFibre
 import QOU.Transcendental.MassTheory.CoordinationSurfaceDeficit
 import QOU.Transcendental.MassTheory.CrewPartialTheta.Corollary15
+import QOU.Transcendental.MassTheory.CrewPartialTheta.Corollary15.AllTorusKnots
 import QOU.Transcendental.MassTheory.CrewPartialTheta.Proposition33
 import QOU.Transcendental.MassTheory.CrewPartialTheta.Theorem12
 import QOU.Transcendental.MassTheory.CrewPartialTheta.Theorem14
@@ -15692,4 +15695,5 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
