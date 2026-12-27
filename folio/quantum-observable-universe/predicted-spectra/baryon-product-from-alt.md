@@ -1,25 +1,24 @@
-Let $F(z, c) \in R[z, c]$ be the color-tube cubic ([color-tube cubic](#rem:color-tube-cubic)) with roots $c_1(z), c_2(z), c_3(z)$ over the categorical base ring $R$. Let $\mathrm{S}_3$ act on the three color sheets by permutation. The canonical Wedderburn decomposition is
+Let $a, b, c$ be the three roots of the [colour tube cubic](#rem:color-tube-cubic) at $z$, the positions of the three colour sheets, and let $\delta$ be differentiation along $z$, so that $\delta z = 1$ and $\delta a, \delta b, \delta c$ are the velocities of the sheets. Write $V(x_1, x_2, x_3) = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2)$ for the Vandermonde product. The *baryon integrand* is
 
 $$
-  R[\mathrm{S}_3]
-  \;\cong\;
-  R \oplus R \oplus R^{2 \times 2}
-  \quad
-  (\text{trivial} \;\oplus\; \text{sign} \;\oplus\; \text{standard}).
+  \lambda_{\mathrm{baryon}} \;:=\; V(\delta a, \delta b, \delta c).
 $$
 
-Write $v_k := dc_k/dz$ for the color-sheet velocities. The integrand
+1. **Sign type.** Let $R$ be an integral domain of characteristic $0$. A polynomial $f \in R[x_1, x_2, x_3]$ satisfies $\sigma f = \mathrm{sgn}(\sigma)\, f$ for every permutation $\sigma$ of the variables if and only if $f = V g$ with $g$ symmetric. So $V$ generates the sign type, and $\lambda_{\mathrm{baryon}}$ is the simplest expression in the velocities that changes sign when two sheets are exchanged.
 
+2. **Formula.** Put
 $$
-  \lambda_{\mathrm{baryon}}(z)
-  \;:=\;
-  \prod_{1 \leq i < j \leq 3} (v_j - v_i)
-  \;=\;
-  (v_2 - v_1)(v_3 - v_1)(v_3 - v_2)
+  E(z) = 16z^6 + 24z^5 + 35z^4 + 50z^3 + 35z^2 + 24z + 16,
 $$
+$$
+  s(z) = (4z^3 + 3z^2 + 2z + 1)(64z^6 + 96z^5 + 120z^4 + 120z^3 + 75z^2 + 21z + 4).
+$$
+Then $V(a, b, c)^2 = -E(z)$, the discriminant of the cubic, and
+$$
+  E(z)^2\, \lambda_{\mathrm{baryon}} \;=\; s(z)\, V(a, b, c).
+$$
+This holds in every commutative ring with a derivation $\delta$ and an element $z$ with $\delta z = 1$ over which the cubic splits as $(\mathbf{c} - a)(\mathbf{c} - b)(\mathbf{c} - c)$.
 
-is the Vandermonde in the velocities. It spans the lowest-degree part of the $\mathrm{Alt}^3$ (sign) isotype of $R[v_1, v_2, v_3]$ under the $\mathrm{S}_3$ action permuting the sheets: every sign-isotypic polynomial is $\lambda_{\mathrm{baryon}}$ times a symmetric one. The sum $\sum_k v_k$ spans the degree-one part of the trivial isotype. The product $\prod_k v_k$ is symmetric under sheet exchange and lies in the trivial isotype, not the sign isotype.
+3. **Galois group.** Let $K$ be a field of characteristic $0$. The Galois group of the colour tube cubic over $K(z)$ is the full symmetric group $\mathrm{S}_3$ of its three roots.
 
-The integrand is $R$-rational up to the square root of the discriminant: $\lambda_{\mathrm{baryon}} = r(z)\, V_3(c_1, c_2, c_3)$ with $r \in R(z)$, and $V_3(c_1, c_2, c_3)^2 = \Delta(z) \in R[z]$. This purely algebraic statement holds over $R$ and does not use the archimedean fibre functor $\tau \colon R \to \mathbb{R}$.
-
-The $\mathrm{Alt}^3$ isotype is a *genuinely non-trivial* sign line, not a channel indistinguishable from the trivial one. The monodromy of the color-tube cubic around its discriminant is the full $\mathrm{S}_3$ — computed exactly over $R = \mathbb{Q}[z]$ and cross-checked at $50$ digits (six simple branch points, each a transposition, together generating $\mathrm{S}_3$) — so its sign character is surjective onto $\{\pm 1\}$. Fixing the baryon to this sign isotype therefore fixes the integrand up to a scalar.
+By item 2 the baryon integrand is a rational function of $z$ times the square root of the discriminant. By item 3 that square root is not itself a rational function: some symmetry of the sheets changes its sign, so the sign type is different from the trivial one. That the baryon is described by the sign type is the definition of $\lambda_{\mathrm{baryon}}$ and not a consequence of these facts.

@@ -50,6 +50,22 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Sibling `.lean:79` (ref resolves only there) proves the 3×3 Vandermonde factorisation (b c²−c b²) − a(c²−b²) + a²(c−b) = (b−a)(c−a)(c−b) over ℝ by `ring`; no colour-tube cubic, no derivatives, no S₃ projection (and ℝ although the block says \"purely algebraic over R\"). Proof: the final identity (∏ dc_k/dz)² = 1/Δ(z) (prf:85-92) is false for the block's own cubic F = c³+(4z+1)c²+(6z²+3z+1)c+(4z³+3z²+2z+1): exactly (sympy resultants), (∏dc_k/dz)² = (∏F_z(c_k)/∏F_c(c_k))² = (64z⁶+96z⁵+120z⁴+160z³+105z²+66z+39)²/(16z⁶+…+16)², while 1/Δ = −1/(16z⁶+24z⁵+35z⁴+50z³+35z²+24z+16); at z=1: 169/16 vs −1/200. The broken step is \"∏ dc_k/dz = (−1)³ V₃/J(z)\" (prf:75-80): implicit differentiation puts ∏ ∂F/∂z(c_k), not the Vandermonde V₃, in the numerator. Earlier steps are also inconsistent: V is first decomposed as Sym³⊕Alt³⊕Std^{⊕2} \"summing to 4\" then said to be the rank-3 permutation module (prf:12-16); dc_k/dz is used both as a basis vector of V and as a scalar (prf:41-57). The product ∏ dc_k/dz is a symmetric function of the sheets, so calling it the sign-isotype projection needs the frame identification, which is a choice, not a projection"
+      },
+      {
+        "field_hash": {
+          "md": "0d0fdf3707b6",
+          "ts": "c7860d0b05fe"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) over a domain of characteristic 0 the polynomials in three variables on which permutations act by sign are V times a symmetric polynomial; (2) for the roots of the colour tube cubic and a derivation with delta z = 1, V(a,b,c)^2 = -E and E^2 V(velocities) = s V(a,b,c), in every commutative ring; (3) the Galois group of the cubic over K(z), char K = 0, is S_3. Lean: baryon_integrand is the conjunction of the same three statements, with the roots given by Vieta's relations and the Galois action on the three roots shown bijective onto all permutations. The narrative proof follows the Lean: divisibility by x_j - x_i, pairwise differences of implicit derivatives, no line on the cubic, the Bezout identity with constant 8000, and an automorphism of even order.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:38:54.000Z",
+        "reviewed_sha": "ad6e886f8e092d51a5087907661d41d9bb935c01",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -696,6 +712,24 @@
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of the proposition (colour-tube cubic setup, Wedderburn decomposition, three isotype projections, wall-side note). All ten categories judged; nothing found. R[S_3] = R + R + R^{2x2} checked: 1 + 1 + 4 = 6 = ",
         "notes": "S_3|, correct - and it is this block, not its proof sibling, that states the decomposition correctly.|-"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0d0fdf3707b6",
+          "ts": "c7860d0b05fe"
+        },
+        "result": "pass",
+        "evidence": "Narrative: (1) over a domain of characteristic 0 the polynomials in three variables on which permutations act by sign are V times a symmetric polynomial; (2) for the roots of the colour tube cubic and a derivation with delta z = 1, V(a,b,c)^2 = -E and E^2 V(velocities) = s V(a,b,c), in every commutative ring; (3) the Galois group of the cubic over K(z), char K = 0, is S_3. Lean: baryon_integrand is the conjunction of the same three statements, with the roots given by Vieta's relations and the Galois action on the three roots shown bijective onto all permutations. The narrative proof follows the Lean: divisibility by x_j - x_i, pairwise differences of implicit derivatives, no line on the cubic, the Bezout identity with constant 8000, and an automorphism of even order.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T00:38:54.000Z",
+        "reviewed_sha": "ad6e886f8e092d51a5087907661d41d9bb935c01",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

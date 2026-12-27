@@ -2086,6 +2086,7 @@ import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
+import QOU.BringsSurface.BaryonIntegrand
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringBraidLabellings
@@ -2130,6 +2131,8 @@ import QOU.BringsSurface.ColourCubicIso50a1
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.ColourSingletSignTwisted
+import QOU.BringsSurface.ColourTubeGalois
+import QOU.BringsSurface.ColourTubeVelocity
 import QOU.BringsSurface.CombinatorialRiemannHurwitz
 import QOU.BringsSurface.DegreeThreeFromQuadric
 import QOU.BringsSurface.DemazureLusztigBring
