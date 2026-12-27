@@ -1,4 +1,5 @@
 {
+ "scriptFile": "radius_sensitivity_probe.py",
  "id": "alpha-qs-radius-sensitivity",
  "prereg": "PREREGISTRATION-radius-sensitivity.md",
  "data": {

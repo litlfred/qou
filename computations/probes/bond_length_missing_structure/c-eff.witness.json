@@ -1,4 +1,5 @@
 {
+ "scriptFile": "c_eff_probe.py",
  "id": "bond-length-c-eff-fixed-d",
  "c_fcc": "0.82900418571",
  "skin_L2": "0.403048268457",

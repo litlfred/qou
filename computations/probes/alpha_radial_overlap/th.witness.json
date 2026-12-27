@@ -1,4 +1,5 @@
 {
+ "scriptFile": "th_probe.py",
  "id": "alpha-quasispin-th",
  "prereg": "PREREGISTRATION-th.md",
  "data": {

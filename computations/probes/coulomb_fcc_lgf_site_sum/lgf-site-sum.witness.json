@@ -1,4 +1,5 @@
 {
+ "scriptFile": "lgf_site_sum_probe.py",
  "id": "coulomb-fcc-lgf-site-sum",
  "prereg": "PREREGISTRATION.md",
  "q0_anchor": "proton",
