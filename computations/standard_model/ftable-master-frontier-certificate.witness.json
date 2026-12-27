@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:49:10.592374+00:00",
-  "commitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:44:39.892497+00:00",
+  "commitSha": "7e9926d3670337eb63fffdcc7953bbaeccbcfcd8",
   "assertions": [
     {
       "name": "sympy_exact_eleven_frontier_identities",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 84,
+  "durationMs": 11,
   "computation": "ftable-master-frontier-certificate",
   "scriptFile": "ftable_master_frontier_probe.py",
-  "scriptHash": "618cfea7d30c",
-  "scriptCommitSha": "d8189edb73e8e6912bb64b8ab4208b06c8886544",
+  "scriptHash": "0b4d444d7375",
+  "scriptCommitSha": "7e9926d3670337eb63fffdcc7953bbaeccbcfcd8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -76,12 +76,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -158,9 +161,9 @@
       "log10_MR_1110_gev": "10.665500",
       "log10_Lambda_inst_3L_gev": "10.672000",
       "abs_dex_MR_vs_Lambda_inst_3L": "0.0065000000",
-      "f2_k13_dex_gap_to_MR_1110": "0.45818437",
-      "f2_k14_dex_gap_to_MR_1110": "0.17622946",
-      "f2_k15_dex_gap_to_MR_1110": "0.81064330",
+      "f2_k13_dex_gap_to_MR_1110": "0.45880900",
+      "f2_k14_dex_gap_to_MR_1110": "0.17560483",
+      "f2_k15_dex_gap_to_MR_1110": "0.81001866",
       "f2_k14_unique_nearest_rung": true
     },
     "f20_nuclear_narrowing": {
@@ -249,10 +252,10 @@
         "f2_sweedler_step_s_inv": "4.30937049810881",
         "f2_step_dex_per_rung": "0.634413834160",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.57290179542",
-          "log10_MR_k13": "10.2073156296",
-          "log10_MR_k14": "10.8417294637",
-          "log10_MR_k15": "11.4761432979"
+          "log10_MR_k12": "9.57227716239",
+          "log10_MR_k13": "10.2066909966",
+          "log10_MR_k14": "10.8411048307",
+          "log10_MR_k15": "11.4755186649"
         },
         "f3_r_inv": "0.172935248125785702",
         "f3_r0": "0.174824834130087958",
@@ -277,10 +280,10 @@
         "f2_sweedler_step_s_inv": "9.75609756097561",
         "f2_step_dex_per_rung": "0.989276134608",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "13.8312494008",
-          "log10_MR_k13": "14.8205255354",
-          "log10_MR_k14": "15.8098016700",
-          "log10_MR_k15": "16.7990778046"
+          "log10_MR_k12": "13.8306247678",
+          "log10_MR_k13": "14.8199009024",
+          "log10_MR_k14": "15.8091770370",
+          "log10_MR_k15": "16.7984531716"
         },
         "f3_r_inv": "0.0380273187035987111",
         "f3_r0": "0.0381179138321995465",
@@ -305,10 +308,10 @@
         "f2_sweedler_step_s_inv": "4.30848772081000",
         "f2_step_dex_per_rung": "0.634324859544",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.57183410003",
-          "log10_MR_k13": "10.2061589596",
-          "log10_MR_k14": "10.8404838191",
-          "log10_MR_k15": "11.4748086787"
+          "log10_MR_k12": "9.57120946701",
+          "log10_MR_k13": "10.2055343266",
+          "log10_MR_k14": "10.8398591861",
+          "log10_MR_k15": "11.4741840456"
         },
         "f3_r_inv": "0.172998751386518983",
         "f3_r0": "0.174889732976219463",
@@ -333,10 +336,10 @@
         "f2_sweedler_step_s_inv": "4.11141946757118",
         "f2_step_dex_per_rung": "0.613991787935",
         "f2_sweedler_rungs": {
-          "log10_MR_k12": "9.32783724073",
-          "log10_MR_k13": "9.94182902866",
-          "log10_MR_k14": "10.5558208166",
-          "log10_MR_k15": "11.1698126045"
+          "log10_MR_k12": "9.32721260770",
+          "log10_MR_k13": "9.94120439564",
+          "log10_MR_k14": "10.5551961836",
+          "log10_MR_k15": "11.1691879715"
         },
         "f3_r_inv": "0.188100839585334895",
         "f3_r0": "0.190338516760843773",

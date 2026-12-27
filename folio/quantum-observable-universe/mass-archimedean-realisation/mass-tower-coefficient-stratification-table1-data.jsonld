@@ -14,7 +14,9 @@
   "kind": "table",
   "title": "Correspondence between Bethe–Weizsäcker coefficients and curvature-rank Wedderburn strata $\\Lambda_k$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification"
+    "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
   ],
   "tags": [
     "extracted-table"

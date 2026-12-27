@@ -1,0 +1,17 @@
+candidate             m_p/m_e     miss (ppm)
+tr_2/outside      1848.152673        6535.40 fail
+tr_3/outside      1847.659986        6267.08 fail
+can/outside       1847.278355        6059.24 fail
+reg/outside       1847.226848        6031.18 fail
+cl_2/outside      1848.123596        6519.57 fail
+cl_3/outside      1847.625402        6248.24 fail
+tr_2/inside       2370.130366      290813.34 fail
+tr_3/inside       2110.977476      149674.27 fail
+can/inside        1651.742231     -100433.07 fail
+reg/inside        1722.050349      -62142.07 fail
+cl_2/inside       2358.206679      284319.50 fail
+cl_3/inside       2094.262859      140571.20 fail
+res_V3            1158.659284     -368974.43 fail
+res_V              937.273016     -489545.16 fail
+
+most that any state can lower the production bulk term, in units of m_e: 2.7193 (needed: 12)

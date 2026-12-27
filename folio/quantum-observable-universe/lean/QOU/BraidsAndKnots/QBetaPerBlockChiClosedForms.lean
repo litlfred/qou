@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -264,8 +265,9 @@ theorem delta_tau_M_surrogate_eq_sum (q : ℝ) (hq : 0 < q) :
   have hq_ne : q ≠ 0 := ne_of_gt hq
   have h1q_ne : 1 + q ≠ 0 := by positivity
   have hqqq_ne : 1 + q + q^2 ≠ 0 := ne_of_gt (one_plus_q_plus_q_sq_pos q)
-  field_simp
-  ring
+  have hqqq_ne' : q ^ 2 + q + 1 ≠ 0 := by rw [show q ^ 2 + q + 1 = 1 + q + q ^ 2 by ring]; exact hqqq_ne
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, one_mul]
+  linear_combination (-(1 + q)⁻¹*(1 + q + q ^ 2)⁻¹*(q ^ 2 + q + 1)⁻¹*q⁻¹*(q - 1)*(q + 1)*(q^2 + q + 1)*(2*q^16*q⁻¹^7 - 5*q^14*q⁻¹^7 + 7*q^12*q⁻¹^7 + q^12*q⁻¹^6 + q^11*q⁻¹^5 - 10*q^10*q⁻¹^7 + 2*q^10*q⁻¹^6 + q^10*q⁻¹^4 + 2*q^9*q⁻¹^5 + q^9*q⁻¹^3 + 10*q^8*q⁻¹^7 + q^8*q⁻¹^6 + 2*q^8*q⁻¹^4 + q^8*q⁻¹^2 + q^7*q⁻¹^5 + 2*q^7*q⁻¹^3 + q^7*q⁻¹ - 10*q^6*q⁻¹^7 + q^6*q⁻¹^6 + q^6*q⁻¹^4 + 2*q^6*q⁻¹^2 + q^6 + q^5*q⁻¹^5 + q^5*q⁻¹^3 + 2*q^5*q⁻¹ + 7*q^4*q⁻¹^7 + 2*q^4*q⁻¹^6 + q^4*q⁻¹^4 + q^4*q⁻¹^2 + 2*q^4 + 2*q^3*q⁻¹^5 + q^3*q⁻¹ - 5*q^2*q⁻¹^7 + q^2*q⁻¹^6 + 2*q^2*q⁻¹^4 + q^2 + q*q⁻¹^5 + 2*q⁻¹^7 + q⁻¹^4)/4) * mul_inv_cancel₀ hq_ne + (-(1 + q + q ^ 2)⁻¹*(q ^ 2 + q + 1)⁻¹*q⁻¹^8*(q - 1)*(q^2 + q + 1)*(2*q^16 - 5*q^14 - q^13 + 7*q^12 - 2*q^11 - 10*q^10 - q^9 + 10*q^8 - q^7 - 10*q^6 - 2*q^5 + 7*q^4 - q^3 - 5*q^2 + 2)/4) * mul_inv_cancel₀ h1q_ne + (-(q ^ 2 + q + 1)⁻¹*q⁻¹^8*(q - 1)*(2*q^16 - 5*q^14 - q^13 + 7*q^12 - 2*q^11 - 10*q^10 - q^9 + 10*q^8 - q^7 - 10*q^6 - 2*q^5 + 7*q^4 - q^3 - 5*q^2 + 2)/4) * mul_inv_cancel₀ hqqq_ne + ((1 + q)⁻¹*(1 + q + q ^ 2)⁻¹*q⁻¹*(q - 1)*(q + 1)*(2*q^17*q⁻¹^8 - 5*q^15*q⁻¹^8 + 7*q^13*q⁻¹^8 - 10*q^11*q⁻¹^8 + 10*q^9*q⁻¹^8 - 10*q^7*q⁻¹^8 - q^6 + 7*q^5*q⁻¹^8 - q^4*q⁻¹^4 - 2*q^4 - 5*q^3*q⁻¹^8 - 2*q^2*q⁻¹^4 - q^2 + 2*q*q⁻¹^8 - q⁻¹^4)/4) * mul_inv_cancel₀ hqqq_ne'
 
 /-! ### Extension #2 — Taylor coefficients of Δτ_M at q = 1 -/
 
@@ -502,7 +504,10 @@ symmetric. This is the consistency check on the derivation that depends on no
 numeric pin. -/
 theorem chi_block_21_P_palindromic (q : ℝ) (hq : q ≠ 0) :
     q^12 * chi_block_21_P (1/q) = chi_block_21_P q := by
-  unfold chi_block_21_P; field_simp; ring
+  unfold chi_block_21_P
+  simp only [one_div, inv_pow]
+  simp only [← inv_pow]
+  linear_combination ((q*q⁻¹ + 1)*(2*q^10*q⁻¹^10 - 5*q^10*q⁻¹^8 + 5*q^10*q⁻¹^6 - 5*q^10*q⁻¹^4 + 5*q^10*q⁻¹^2 - 5*q^10 + 2*q^8*q⁻¹^8 - 5*q^8*q⁻¹^6 + 5*q^8*q⁻¹^4 - 5*q^8*q⁻¹^2 + 5*q^8 + 2*q^6*q⁻¹^6 - 5*q^6*q⁻¹^4 + 5*q^6*q⁻¹^2 - 5*q^6 + 2*q^4*q⁻¹^4 - 5*q^4*q⁻¹^2 + 5*q^4 + 2*q^2*q⁻¹^2 - 5*q^2 + 2)) * mul_inv_cancel₀ hq
 
 /-- **Vanishing at the classical point** survives the ordering change, so
 `chi_blocks_vanish_at_one` holds in the canonical frame too. -/
@@ -525,7 +530,9 @@ theorem chi_block_21_canonical_has_q2_minus_1_factor (q : ℝ) (hq : q ≠ 0) :
 "the orderings differ away from $q = 1$ and nowhere at it". -/
 theorem chi_block_21_eq_grouped_mul (q : ℝ) (hq : q ≠ 0) :
     chi_block_21 q * q^6 = -(chi_block_21_P q) * chi_block_21_grouped q := by
-  unfold chi_block_21 chi_block_21_P chi_block_21_grouped; field_simp; ring
+  unfold chi_block_21 chi_block_21_P chi_block_21_grouped
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (q⁻¹^3*(q - 1)*(q + 1)*(q^4 + 1)*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 - q*q⁻¹ + 1)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)*(2*q^12 - 5*q^10 + 5*q^8 - 5*q^6 + 5*q^4 - 5*q^2 + 2)/4) * mul_inv_cancel₀ hq
 
 /-- **The two frames agree at $q = 1$.** -/
 theorem chi_block_21_frames_agree_at_one :

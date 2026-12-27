@@ -175,4 +175,36 @@ theorem tower_map_bijective (A₀ : TangentAlgebra.CommHopf R) (n : ℕ) {Y : Op
       (tangentProj (R := R) (TangentAlgebra.tower A₀ n).carrier 𝒪)) :=
   tangent_map_bijective _ K
 
+variable (A 𝒪) in
+/-- **Bundle for `prop:tangent-torsor-lift`** (parts 1–4): (1) the split-extension facts of
+`tangentExtension` (the projection splits the zero section, the inclusion of `Lie(G)(𝒪)` is
+injective, and its image is the kernel of the projection); (2) every 1-cocycle of `G(𝒪)` lifts;
+(3) for every linear contraction, gauge equivalence of `TG(𝒪)`-cocycles is detected in `G(𝒪)`;
+(4) the map on `Ȟ¹` is bijective, and so is every step of the tower. -/
+theorem tangent_torsor_lift :
+    ((∀ (T : (Opens X)ᵒᵖ) (g : (points (R := R) A 𝒪).obj T),
+        (tangentProj A 𝒪).app T ((tangentZero A 𝒪).app T g) = g) ∧
+      (∀ T : (Opens X)ᵒᵖ, Function.Injective ((tangentIncl (R := R) A 𝒪).app T)) ∧
+      (∀ (T : (Opens X)ᵒᵖ) (e : (points (R := R) (TangentAlgebra R A) 𝒪).obj T),
+        (tangentProj A 𝒪).app T e = 1 ↔ ∃ v, (tangentIncl A 𝒪).app T v = e)) ∧
+    (∀ γ : PresheafOfGroups.OneCocycle (points (R := R) A 𝒪) U,
+      ∃ γ' : PresheafOfGroups.OneCocycle (points (TangentAlgebra R A) 𝒪) U,
+        mapOneCocycle (tangentProj A 𝒪) γ' = γ) ∧
+    (LinearContraction 𝒪 U →
+      ∀ γ γ' : PresheafOfGroups.OneCocycle (points (R := R) (TangentAlgebra R A) 𝒪) U,
+      OneCocycleRel γ γ' ↔
+        OneCocycleRel (mapOneCocycle (tangentProj A 𝒪) γ) (mapOneCocycle (tangentProj A 𝒪) γ')) ∧
+    ((∀ {Y : Opens X} {Cov : Cover.{w} Y → Prop},
+        (∀ 𝒰 : Cover.{w} Y, Cov 𝒰 → Nonempty (LinearContraction 𝒪 𝒰.obj)) →
+        Function.Bijective (CechH1.map (Cov := Cov) (tangentProj (R := R) A 𝒪))) ∧
+      (∀ (A₀ : TangentAlgebra.CommHopf R) (n : ℕ) {Y : Opens X} {Cov : Cover.{w} Y → Prop},
+        (∀ 𝒰 : Cover.{w} Y, Cov 𝒰 → Nonempty (LinearContraction 𝒪 𝒰.obj)) →
+        Function.Bijective (CechH1.map (Cov := Cov)
+          (tangentProj (R := R) (TangentAlgebra.tower A₀ n).carrier 𝒪)))) :=
+  ⟨⟨(tangentExtension A 𝒪).p_s, (tangentExtension A 𝒪).injective, (tangentExtension A 𝒪).exact⟩,
+   exists_tangent_lift A 𝒪,
+   fun K γ γ' => tangent_rel_iff K γ γ',
+   fun K => tangent_map_bijective A K,
+   fun A₀ n _ _ K => tower_map_bijective A₀ n K⟩
+
 end QOU.LiftingDescent

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-ribbon-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wenzl-bridge-ribbon-trace",
+  "kind": "proposition",
+  "title": "The ribbon trace of a Hecke-type braiding is the unique Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-jimbo-model"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-ribbon-trace"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/turaev1994"
+  ],
+  "tags": [
+    "wenzl-bridge",
+    "markov-trace",
+    "uniqueness",
+    "ribbon-category",
+    "partial-trace",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.MassTheory.WenzlBridgeRibbonTrace.wenzl_bridge_ribbon_trace",
+  "text": "wenzl-bridge-ribbon-trace.md",
+  "leanSource": "wenzl-bridge-ribbon-trace.lean",
+  "provenance": "authored"
+}

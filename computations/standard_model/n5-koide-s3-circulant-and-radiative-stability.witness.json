@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:32:16.133233+00:00",
-  "commitSha": "654d86aa33b84266b53e0155bc433ae54ab53334",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T21:32:56.954032+00:00",
+  "commitSha": "6b7974ce7641b33a8fd0f5994d0f13f80eb852b3",
   "assertions": [
     {
       "name": "sympy_all_eight_lean_theorems_zero_defects",
@@ -99,22 +99,14 @@
       "passed": true,
       "tolerance": "1e-100",
       "source": "Rigorous python-flint Arb ball radii across all derived quantities"
-    },
-    {
-      "name": "honest_section_3b_cond_zero_fake_retirements",
-      "computed": "1",
-      "expected": "1",
-      "passed": true,
-      "tolerance": "0",
-      "source": "N5 remains honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
     }
   ],
   "allPassed": true,
-  "durationMs": 136,
+  "durationMs": 17,
   "computation": "n5-koide-s3-circulant-and-radiative-stability",
   "scriptFile": "n5_koide_s3_circulant_and_radiative_stability_probe.py",
-  "scriptHash": "71c841f47a3d",
-  "scriptCommitSha": "654d86aa33b84266b53e0155bc433ae54ab53334",
+  "scriptHash": "bc5ba9a582f6",
+  "scriptCommitSha": "6bd35d84bdf15cc262e08aadee5bc8f6ba65a483",
   "precisionMetadata": {
     "compute_dps": 160,
     "output_dps": 60,
@@ -122,12 +114,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -408,5 +401,10 @@
         }
       }
     }
-  }
+  },
+  "caveats": [
+    "Measured inputs: none in the model values beyond m_e (CAL-1) and the q_0 pin. The CODATA muon-electron mass ratio and the measured tau masses enter only the comparison block."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

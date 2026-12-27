@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-charge-free-octet-coleman-glashow-synthesis",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:charge-free-octet-coleman-glashow-synthesis",
+  "kind": "remark",
+  "title": "Pair-charge shifts on the whole octet need only equal down and strange charges",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-u-spin-coleman-glashow",
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition"
+  ],
+  "cites": [
+    "references/colemanglashow1961"
+  ],
+  "tags": [
+    "eightfold-way",
+    "baryon",
+    "coleman-glashow",
+    "electromagnetic",
+    "lambda-sigma"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.charge_free_eight_baryon_neutral_cg_and_dalitz_von_hippel_mixing",
+  "text": "charge-free-octet-coleman-glashow-synthesis.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-l6a4-angle-structure-symmetric-point",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:l6a4-angle-structure-symmetric-point",
+  "kind": "proof",
+  "title": "Proof: the unique symmetric point of the Borromean-rings angle-structure system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-l6a4-angle-structure-symmetric-point"
+  ],
+  "text": "l6a4-angle-structure-symmetric-point-proof.md",
+  "provenance": "authored"
+}

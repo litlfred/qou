@@ -5,7 +5,7 @@ export default proposition({
   title: "Genus four forces the signature (0; 2, 4, 5) and the Chevalley-Weil character",
   lean: { ref: "qou:QOU.BringsSurface.S5GenusFourSignature.free_hypermap_genus_four_character" },
   uses: ["prop:s5-free-hypermap-least-genus-four"],
-  cites: ["broughton1991", "chevalley-weil1934"],
+  cites: ["kimura2003", "chevalley-weil1934"],
   tags: ["brings-surface", "hypermap", "riemann-hurwitz", "symmetric-group", "signature", "chevalley-weil"],
   proofs: ["prf:s5-genus-four-signature"],
   authorNotes: [

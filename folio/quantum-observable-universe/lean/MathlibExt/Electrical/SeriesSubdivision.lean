@@ -142,11 +142,13 @@ theorem mid_share {x y : V} (hxy : x ≠ y) (p : N.Edge) :
   by_cases h1 : a = x ∧ b = y
   · obtain ⟨rfl, rfl⟩ := h1
     simp [hxy, Ne.symm hxy]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((N.c a b)*2⁻¹) * (mul_inv_cancel₀ hc')
   by_cases h2 : a = y ∧ b = x
   · obtain ⟨rfl, rfl⟩ := h2
     simp [hxy, Ne.symm hxy, N.symm b a]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((N.c a b)*2⁻¹) * (mul_inv_cancel₀ hc')
   have h1' : ¬ ((a, b) = (x, y)) := by simpa [Prod.ext_iff] using h1
   have h2' : ¬ ((a, b) = (y, x)) := by simpa [Prod.ext_iff] using h2
   simp only [h1', h2', if_false, add_zero]

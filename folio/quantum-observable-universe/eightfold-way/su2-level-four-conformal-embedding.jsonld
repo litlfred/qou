@@ -24,7 +24,7 @@
     "conformal-embedding",
     "dynkin-index"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FlavourLevelFourConformal.conformal_iff_level_one",
+  "leanRef": "qou:QOU.EightfoldWay.FlavourLevelFourConformal.su2_level_four_conformal_embedding",
   "text": "su2-level-four-conformal-embedding.md",
   "provenance": "authored"
 }

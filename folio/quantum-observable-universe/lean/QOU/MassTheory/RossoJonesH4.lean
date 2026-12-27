@@ -1,6 +1,7 @@
 import QOU.MassTheory.rj_canonical_inner_product
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.Algebra.Prod
 
 /-!
@@ -241,19 +242,101 @@ theorem qIntBal_five (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
 
 namespace RJ4
 
+/-! ## Operators from kernels
+
+A coordinate kernel `M : m → n → R` gives the operator `kop M : (n → R) →ₗ[R] (m → R)`;
+`ent X i j` reads an entry back.  -/
+
+section Kernel
+
+open Finset
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type*} [CommRing R]
+variable {m n p m' n' : Type*} [Fintype n] [Fintype p] [Fintype n']
+
+/-- The operator with kernel `M`: `(kop M v) a = Σ_b M a b · v b`. -/
+def kop (M : m → n → R) : (n → R) →ₗ[R] (m → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+theorem kop_apply (M : m → n → R) (v : n → R) (a : m) : kop M v a = ∑ b, M a b * v b := by
+  simp [kop, LinearMap.sum_apply]
+
+variable [DecidableEq n] [DecidableEq p] [DecidableEq n']
+
+/-- The `(i, j)` entry of an operator on coordinate spaces: the `i`-th coordinate of `X eⱼ`. -/
+def ent (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) : R := X (Pi.single j 1) i
+
+theorem ent_kop (M : m → n → R) (i : m) (j : n) : ent (kop M) i j = M i j := by
+  simp [ent, kop_apply, Pi.single_apply]
+
+theorem single_eq_smul (k : n) (c : R) :
+    (Pi.single k c : n → R) = c • (Pi.single k (1 : R) : n → R) := by
+  ext i; simp [Pi.single_apply]
+
+/-- Every operator is the operator of its entries. -/
+theorem apply_eq_sum (X : (n → R) →ₗ[R] (m → R)) (v : n → R) (i : m) :
+    X v i = ∑ k, ent X i k * v k := by
+  conv_lhs => rw [← Finset.univ_sum_single v, map_sum]
+  rw [Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [single_eq_smul, LinearMap.map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ent]
+
+/-- Two operators with the same entries are equal. -/
+theorem ext_ent {X Y : (n → R) →ₗ[R] (m → R)} (h : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  LinearMap.ext fun v => funext fun i => by rw [apply_eq_sum, apply_eq_sum]; simp only [h]
+
+theorem ent_comp (X : (n → R) →ₗ[R] (m → R)) (Y : (p → R) →ₗ[R] (n → R)) (i : m) (j : p) :
+    ent (X ∘ₗ Y) i j = ∑ k, ent X i k * ent Y k j := by
+  rw [ent, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+theorem ent_add (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X + Y) i j = ent X i j + ent Y i j := rfl
+
+theorem ent_sub (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X - Y) i j = ent X i j - ent Y i j := rfl
+
+theorem ent_neg (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (-X) i j = -ent X i j := rfl
+
+theorem ent_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (c • X) i j = c * ent X i j := rfl
+
+theorem ent_zero (i : m) (j : n) : ent (0 : (n → R) →ₗ[R] (m → R)) i j = 0 := rfl
+
+theorem ent_one (i j : n) : ent (1 : Module.End R (n → R)) i j = if i = j then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
+    ent (X * Y) i j = ∑ k, ent X i k * ent Y k j :=
+  ent_comp X Y i j
+
+/-- The trace is the sum of the diagonal entries. -/
+theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ i, ent X i i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R n), LinearMap.toMatrix_eq_toMatrix']
+  change ∑ i, LinearMap.toMatrix' X i i = _
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
+    funext j; simp [Pi.single_apply]
+  rw [LinearMap.toMatrix'_apply, ent, hs]
+
+end Kernel
+
+
 /-- `σᵢ = q − eᵢ` on the 3-dimensional standard module `W_{4,2}` (shape `(3,1)`),
 basis = position of the single cup, `eᵢ` acting by the Temperley–Lieb rules
 `eᵢ bᵢ = [2] bᵢ`, `eᵢ b_{i±1} = bᵢ`. -/
-noncomputable def B1 (q : R) : Matrix (Fin 3) (Fin 3) R := !![-ri q, -1, 0; 0, q, 0; 0, 0, q]
-noncomputable def B2 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; -1, -ri q, -1; 0, 0, q]
-noncomputable def B3 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, q, 0; 0, -1, -ri q]
+noncomputable def B1 (q : R) : Module.End R (Fin 3 → R) := kop ![![-ri q, -1, 0], ![0, q, 0], ![0, 0, q]]
+noncomputable def B2 (q : R) : Module.End R (Fin 3 → R) := kop ![![q, 0, 0], ![-1, -ri q, -1], ![0, 0, q]]
+noncomputable def B3 (q : R) : Module.End R (Fin 3 → R) := kop ![![q, 0, 0], ![0, q, 0], ![0, -1, -ri q]]
 /-- `σᵢ = q − eᵢ` on the 2-dimensional standard module `W_{4,0}` (shape `(2,2)`),
 basis `{(12)(34), (14)(23)}`. -/
-noncomputable def C1 (q : R) : Matrix (Fin 2) (Fin 2) R := !![-ri q, -1; 0, q]
-noncomputable def C2 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; -1, -ri q]
+noncomputable def C1 (q : R) : Module.End R (Fin 2 → R) := kop ![![-ri q, -1], ![0, q]]
+noncomputable def C2 (q : R) : Module.End R (Fin 2 → R) := kop ![![q, 0], ![-1, -ri q]]
 
 /-- The model algebra `R × M₃(R) × M₂(R)` (trivial ⊕ `W_{4,2}` ⊕ `W_{4,0}`). -/
-abbrev M (R : Type*) [CommRing R] := R × Matrix (Fin 3) (Fin 3) R × Matrix (Fin 2) (Fin 2) R
+abbrev M (R : Type*) [CommRing R] := R × Module.End R (Fin 3 → R) × Module.End R (Fin 2 → R)
 
 noncomputable def S1 (q : R) : M R := (q, B1 q, C1 q)
 noncomputable def S2 (q : R) : M R := (q, B2 q, C2 q)
@@ -261,10 +344,10 @@ noncomputable def S3 (q : R) : M R := (q, B3 q, C1 q)
 
 /-- The quantum-dimension weighted trace `([5]·χ₍₄₎ + [3]·χ₍₃,₁₎ + [1]·χ₍₂,₂₎)/[2]⁴`. -/
 noncomputable def tau (q : R) : M R →ₗ[R] R where
-  toFun x := (qIntBal q 5 * x.1 + qIntBal q 3 * x.2.1.trace + x.2.2.trace) * ri (qIntBal q 2 ^ 4)
-  map_add' x y := by simp only [Prod.fst_add, Prod.snd_add, Matrix.trace_add]; ring
+  toFun x := (qIntBal q 5 * x.1 + qIntBal q 3 * LinearMap.trace R _ x.2.1 + LinearMap.trace R _ x.2.2) * ri (qIntBal q 2 ^ 4)
+  map_add' x y := by simp only [Prod.fst_add, Prod.snd_add, map_add]; ring
   map_smul' c x := by
-    simp only [Prod.smul_fst, Prod.smul_snd, Matrix.trace_smul, smul_eq_mul, RingHom.id_apply]
+    simp only [Prod.smul_fst, Prod.smul_snd, LinearMap.map_smul, smul_eq_mul, RingHom.id_apply]
     ring
 
 section Rel
@@ -305,56 +388,56 @@ theorem S1_sq : S1 q * S1 q = (q - ri q) • S1 q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S1]; hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, B1, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S1, B1, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S1, C1, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S2_sq : S2 q * S2 q = (q - ri q) • S2 q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S2]; hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S2, B2, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S2, C2, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S3_sq : S3 q * S3 q = (q - ri q) • S3 q + 1 := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S3]; hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S3, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S3, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S3, B3, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S3, C1, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;> hecke_entry
 
 set_option maxHeartbeats 1000000 in
 theorem S12_braid : S1 q * S2 q * S1 q = S2 q * S1 q * S2 q := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S1, S2]; try ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S2, B1, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S2, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S1, S2, B1, B2, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S1, S2, C1, C2, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;> hecke_entry
 
 set_option maxHeartbeats 1000000 in
 theorem S23_braid : S2 q * S3 q * S2 q = S3 q * S2 q * S3 q := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S2, S3]; try ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, S3, B2, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, S3, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S2, S3, B2, B3, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S2, S3, C1, C2, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;> hecke_entry
 
 set_option maxHeartbeats 1000000 in
 theorem S13_comm : S1 q * S3 q = S3 q * S1 q := by
   have e := Ring.mul_inverse_cancel q hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S1, S3]; try ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S3, B1, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
+  · refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+      simp [S1, S3, B1, B3, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;> hecke_entry
   · simp [S1, S3]
 
 end Rel
@@ -364,8 +447,8 @@ variable (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2
 include hq hq2 hq1
 
 theorem tau_one : tau q 1 = 1 := by
-  simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, Prod.fst_one, Prod.snd_one, Matrix.trace_one,
-    Fintype.card_fin]
+  simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, Prod.fst_one, Prod.snd_one, trace_eq_sum, ent_one, ↓reduceIte,
+    Fin.sum_univ_three, Fin.sum_univ_two]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2]
   have e := Ring.mul_inverse_cancel q hq
   have eR := Ring.mul_inverse_cancel _ hq1
@@ -378,10 +461,8 @@ theorem tau_one : tau q 1 = 1 := by
   linear_combination (-2*(ri (q + ri q))^4*(2*q^2 + 3*q*(ri q) + 2*(ri q)^2 + 3)) * e + (((ri (q + ri q))*q + (ri (q + ri q))*(ri q) + 1)*((ri (q + ri q))^2*q^2 + 2*(ri (q + ri q))^2*q*(ri q) + (ri (q + ri q))^2*(ri q)^2 + 1)) * eB
 
 theorem tau_S1 : tau q (S1 q) = markovZD q := by
-  simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, B1, C1, Matrix.trace_fin_three,
-    Matrix.trace_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
-    Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
+  simp [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, B1, C1, trace_eq_sum, ent_kop,
+    Fin.sum_univ_three, Fin.sum_univ_two]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have e := Ring.mul_inverse_cancel q hq
   have eR := Ring.mul_inverse_cancel _ hq1
@@ -395,17 +476,14 @@ theorem tau_S1 : tau q (S1 q) = markovZD q := by
 omit hq hq2 hq1 in
 theorem tau_cyc (x y : M R) : tau q (x * y) = tau q (y * x) := by
   simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, Prod.fst_mul, Prod.snd_mul,
-    Matrix.trace_mul_comm x.2.1, Matrix.trace_mul_comm x.2.2, mul_comm x.1]
+    LinearMap.trace_mul_comm R x.2.1, LinearMap.trace_mul_comm R x.2.2, mul_comm x.1]
 
 theorem tau_mark2 (c d : R) :
     tau q ((c • (1 : M R) + d • S1 q) * S2 q) = markovZD q * tau q (c • (1 : M R) + d • S1 q) := by
   simp only [add_mul, smul_mul_assoc, one_mul, map_add, map_smul, smul_eq_mul]
-  simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, S2, B1, B2, C1, C2,
-    Prod.mk_mul_mk, Prod.fst_one, Prod.snd_one, Matrix.one_fin_three, Matrix.one_fin_two,
-    Matrix.mul_fin_three, Matrix.mul_fin_two, Matrix.trace_fin_three, Matrix.trace_fin_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Matrix.head_fin_const]
+  simp [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, S2, B1, B2, C1, C2,
+    Prod.mk_mul_mk, Prod.fst_one, Prod.snd_one, trace_eq_sum, ent_mul, ent_one, ent_kop,
+    Fin.sum_univ_three, Fin.sum_univ_two]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have e := Ring.mul_inverse_cancel q hq
   have eR := Ring.mul_inverse_cancel _ hq1
@@ -416,15 +494,13 @@ theorem tau_mark2 (c d : R) :
   rw [← Ring.inverse_pow]
   linear_combination (-(ri (q + ri q))^4*(ri (q ^ 2 + 1))*(c*q^3 + c*q^2*(ri q) + c*q*(ri q)^2 + 4*c*q - c*(ri q)^3 - 2*c*(ri q) + d*q^4 + d*q^3*(ri q) + d*q^2*(ri q)^2 + 5*d*q^2 - d*q*(ri q)^3 - 2*d*q*(ri q) + d*(ri q)^2 + 2*d)) * e + (-(ri (q + ri q))^4*(c*q^5 + 3*c*q^3 - c*q^2*(ri q) + c*q*(ri q)^4 + 3*c*q*(ri q)^2 + 4*c*q - c*(ri q)^3 - 2*c*(ri q) + d*q^6 + 2*d*q^4 - 2*d*q^3*(ri q) + d*q^2*(ri q)^4 + 2*d*q^2*(ri q)^2 + 3*d*q^2 - 2*d*q*(ri q)^3 - 4*d*q*(ri q) + d*(ri q)^2 + 2*d)) * eR + (0) * eB
 
+set_option maxRecDepth 20000 in
 theorem tau_mark3 (v : H3 R) :
     tau q (H3.eval (S1 q) (S2 q) v * S3 q) = markovZD q * tau q (H3.eval (S1 q) (S2 q) v) := by
   simp only [H3.eval, add_mul, smul_mul_assoc, one_mul, map_add, map_smul, smul_eq_mul]
-  simp only [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, S2, S3, B1, B2, B3, C1, C2,
-    Prod.mk_mul_mk, Prod.fst_one, Prod.snd_one, Matrix.one_fin_three, Matrix.one_fin_two,
-    Matrix.mul_fin_three, Matrix.mul_fin_two, Matrix.trace_fin_three, Matrix.trace_fin_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Matrix.head_fin_const]
+  simp [tau, LinearMap.coe_mk, AddHom.coe_mk, S1, S2, S3, B1, B2, B3, C1, C2,
+    Prod.mk_mul_mk, Prod.fst_one, Prod.snd_one, trace_eq_sum, ent_mul, ent_one, ent_kop,
+    Fin.sum_univ_three, Fin.sum_univ_two]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have e := Ring.mul_inverse_cancel q hq
   have eR := Ring.mul_inverse_cancel _ hq1
@@ -444,62 +520,62 @@ theorem tau_mark3_adjoin (x : M R) (hx : x ∈ Algebra.adjoin R ({S1 q, S2 q} : 
 end TauMarkov
 
 /-- `γ = σ₁σ₂σ₃` on `W_{4,2}`. -/
-noncomputable def G (q : R) : Matrix (Fin 3) (Fin 3) R := !![0, 0, -ri q; -q ^ 2, 0, 1; 0, -q ^ 2, -q]
+noncomputable def G (q : R) : Module.End R (Fin 3 → R) := kop ![![0, 0, -ri q], ![-q ^ 2, 0, 1], ![0, -q ^ 2, -q]]
 /-- `γ = σ₁σ₂σ₃` on `W_{4,0}`: the swap of the two cup diagrams. -/
-def H (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, 0]
+def H (R : Type*) [CommRing R] : Module.End R (Fin 2 → R) := kop ![![0, 1], ![1, 0]]
 
 set_option maxHeartbeats 1000000 in
 theorem B123 (q : R) (hq : IsUnit q) : B1 q * B2 q * B3 q = G q := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [B1, B2, B3, G, Matrix.mul_apply, Fin.sum_univ_three] <;>
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [B1, B2, B3, G, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;>
     first | ring1 | linear_combination (1) * e | linear_combination (-(1)) * e | linear_combination (q) * e | linear_combination (-(q)) * e | linear_combination (q ^ 2) * e | linear_combination (-(q ^ 2)) * e | linear_combination (q ^ 3) * e | linear_combination (-(q ^ 3)) * e | linear_combination (q ^ 4) * e | linear_combination (-(q ^ 4)) * e | linear_combination (q ^ 5) * e | linear_combination (-(q ^ 5)) * e | linear_combination (ri q) * e | linear_combination (-(ri q)) * e | linear_combination (ri q ^ 2) * e | linear_combination (-(ri q ^ 2)) * e | linear_combination (q ^ 3 * ri q) * e | linear_combination (-(q ^ 3 * ri q)) * e | linear_combination (2) * e | linear_combination (-(2)) * e | linear_combination (2 * q ^ 4) * e | linear_combination (-(2 * q ^ 4)) * e | linear_combination ((q + ri q)) * e | linear_combination (-((q + ri q))) * e
 
 set_option maxHeartbeats 1000000 in
 theorem C121 (q : R) (hq : IsUnit q) : C1 q * C2 q * C1 q = H R := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [C1, C2, H, Matrix.mul_apply, Fin.sum_univ_two] <;>
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [C1, C2, H, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two] <;>
     first | ring1 | linear_combination (1) * e | linear_combination (-(1)) * e | linear_combination (q) * e | linear_combination (-(q)) * e | linear_combination (q ^ 2) * e | linear_combination (-(q ^ 2)) * e | linear_combination (q ^ 3) * e | linear_combination (-(q ^ 3)) * e | linear_combination (q ^ 4) * e | linear_combination (-(q ^ 4)) * e | linear_combination (q ^ 5) * e | linear_combination (-(q ^ 5)) * e | linear_combination (ri q) * e | linear_combination (-(ri q)) * e | linear_combination (ri q ^ 2) * e | linear_combination (-(ri q ^ 2)) * e | linear_combination (q ^ 3 * ri q) * e | linear_combination (-(q ^ 3 * ri q)) * e | linear_combination (2) * e | linear_combination (-(2)) * e | linear_combination (2 * q ^ 4) * e | linear_combination (-(2 * q ^ 4)) * e | linear_combination ((q + ri q)) * e | linear_combination (-((q + ri q))) * e
 
 set_option maxHeartbeats 1000000 in
 /-- The full twist `Δ² = γ⁴` acts on `W_{4,2}` by the scalar `q⁴`. -/
-theorem G_pow_four (q : R) (hq : IsUnit q) : G q ^ 4 = (q ^ 4) • (1 : Matrix (Fin 3) (Fin 3) R) := by
+theorem G_pow_four (q : R) (hq : IsUnit q) : G q ^ 4 = (q ^ 4) • (1 : Module.End R (Fin 3 → R)) := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [G, pow_succ, Matrix.mul_apply, Fin.sum_univ_three] <;>
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;>
+    simp [G, pow_succ, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;>
     first | ring1 | linear_combination (1) * e | linear_combination (-(1)) * e | linear_combination (q) * e | linear_combination (-(q)) * e | linear_combination (q ^ 2) * e | linear_combination (-(q ^ 2)) * e | linear_combination (q ^ 3) * e | linear_combination (-(q ^ 3)) * e | linear_combination (q ^ 4) * e | linear_combination (-(q ^ 4)) * e | linear_combination (q ^ 5) * e | linear_combination (-(q ^ 5)) * e | linear_combination (ri q) * e | linear_combination (-(ri q)) * e | linear_combination (ri q ^ 2) * e | linear_combination (-(ri q ^ 2)) * e | linear_combination (q ^ 3 * ri q) * e | linear_combination (-(q ^ 3 * ri q)) * e | linear_combination (2) * e | linear_combination (-(2)) * e | linear_combination (2 * q ^ 4) * e | linear_combination (-(2 * q ^ 4)) * e | linear_combination ((q + ri q)) * e | linear_combination (-((q + ri q))) * e
 
 /-- The full twist acts on `W_{4,0}` by `1`. -/
 theorem H_sq : H R ^ 2 = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [H, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+  refine ext_ent fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [H, pow_succ, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_two]
 
 theorem trace_G_pow (q : R) (hq : IsUnit q) (s : ℕ) :
-    (G q ^ s).trace = q ^ s * (if s % 4 = 0 then 3 else -1) := by
+    LinearMap.trace R _ (G q ^ s) = q ^ s * (if s % 4 = 0 then 3 else -1) := by
   have e := Ring.mul_inverse_cancel q hq
   induction s using Nat.strong_induction_on with
   | _ s ih =>
     match s, ih with
-    | 0, _ => simp
+    | 0, _ => rw [pow_zero, trace_eq_sum]; simp [ent_one, Fin.sum_univ_three]
     | 1, _ =>
-      simp [G, Matrix.trace_fin_three]
+      simp [G, trace_eq_sum, ent_kop, Fin.sum_univ_three]
     | 2, _ =>
-      simp [G, pow_succ, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three] <;>
+      simp [G, pow_succ, trace_eq_sum, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;>
         ring1
     | 3, _ =>
-      simp [G, pow_succ, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three] <;>
+      simp [G, pow_succ, trace_eq_sum, ent_mul, ent_kop, ent_smul, ent_add, ent_sub, ent_one, Fin.sum_univ_three] <;>
         linear_combination (-3*q^3) * e
     | n + 4, ih =>
-      rw [pow_add, G_pow_four q hq, Matrix.mul_smul, mul_one, Matrix.trace_smul, ih n (by omega),
+      rw [pow_add, G_pow_four q hq, mul_smul_comm, mul_one, LinearMap.map_smul, ih n (by omega),
         show (n + 4) % 4 = n % 4 by omega, smul_eq_mul, pow_add]
       ring
 
-theorem trace_H_pow (s : ℕ) : (H R ^ s).trace = if s % 2 = 0 then 2 else 0 := by
+theorem trace_H_pow (s : ℕ) : LinearMap.trace R _ (H R ^ s) = if s % 2 = 0 then 2 else 0 := by
   induction s using Nat.strong_induction_on with
   | _ s ih =>
     match s, ih with
-    | 0, _ => simp
-    | 1, _ => simp [H, Matrix.trace_fin_two]
+    | 0, _ => rw [pow_zero, trace_eq_sum]; simp [ent_one, Fin.sum_univ_two]
+    | 1, _ => simp [H, trace_eq_sum, ent_kop, Fin.sum_univ_two]
     | n + 2, ih =>
       rw [pow_add, H_sq, mul_one, ih n (by omega), show (n + 2) % 2 = n % 2 by omega]
 

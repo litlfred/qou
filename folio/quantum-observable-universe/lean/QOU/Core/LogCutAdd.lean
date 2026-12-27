@@ -90,14 +90,14 @@ theorem eps_small (U ε : ℚ) (hε : 0 < ε) : ∃ M, ∀ N, M ≤ N → eps U 
 
 theorem E_ge_one_add {d : ℚ} (hd : 0 ≤ d) {N : ℕ} (hN : 2 ≤ N) : 1 + d ≤ E N d := by
   rw [E, ← sum_range_add_sum_Ico _ hN]
-  have h0 : γ.dpow 0 d = 1 := γ.dpow_zero Submodule.mem_top
-  have h1 : γ.dpow 1 d = d := γ.dpow_one Submodule.mem_top
+  have h0 : γ.dpow 0 d = 1 := γ.dpow_zero trivial
+  have h1 : γ.dpow 1 d = d := γ.dpow_one trivial
   have ht : 0 ≤ ∑ k ∈ Ico 2 N, γ.dpow k d := sum_nonneg fun k _ => γ_nonneg k hd
   rw [sum_range_succ, sum_range_one, h0, h1]
   linarith
 
 theorem E_zero {N : ℕ} (hN : 1 ≤ N) : E N 0 = 1 := by
-  rw [E, ← sum_range_add_sum_Ico _ hN, sum_range_one, γ.dpow_zero Submodule.mem_top]
+  rw [E, ← sum_range_add_sum_Ico _ hN, sum_range_one, γ.dpow_zero trivial]
   rw [sum_eq_zero fun k hk => γ.dpow_eval_zero (by rw [mem_Ico] at hk; omega), add_zero]
 
 theorem one_le_B {U : ℚ} (hU : 0 ≤ U) : 1 ≤ expRate U 0 := by

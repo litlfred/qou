@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-neutrino-neutrality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:neutrino-neutrality",
+  "kind": "remark",
+  "title": "Why the neutrino is neutral",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-neutrino-knot",
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-neutrino-knot",
+  "text": "neutrino-neutrality.md",
+  "provenance": "authored"
+}

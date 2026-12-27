@@ -10,7 +10,7 @@ baryogenesis loop from Wave-11 (`#18992`) strictly atop QOU's own zero-fit elect
   - Custodial 1-loop Higgs mass:           m_H    = 125.1930 GeV (#18929)
   - Pure-QOU torus-link Plancherel W mass: M_W    = 80.35516 GeV (F22 drained)
   - 2-loop Pendleton-Ross top pole mass:   m_t    = 172.5135 GeV (#18944)
-  - Electroweak Z anchor:                  M_Z    = 91.1876 GeV
+  - Electroweak Z anchor:                  M_Z    = 91.0565 GeV (two-stage, owner tap 2026-12-26)
   - Custodial LR unification scale M_R:    log10(M_R/GeV) = 10.665453 (1110) (#18950, #18983, #18992)
   - Generation & Higgs doublet counts:     N_g = 3 (N5), N_H = 1 (retired F18), N_nu = 3
 
@@ -406,7 +406,7 @@ def main() -> None:
     wb.add_assertion(
         name="thermal_debye_cT_tree_value",
         computed=fmt_arb(c_T_tree, 25),
-        expected="0.39763",
+        expected="0.39738",
         tolerance="0.0001",
         source="Exact QOU tree-coupling thermal Debye coefficient c_T = 2 D_Quiros",
     )
@@ -460,21 +460,21 @@ def main() -> None:
         tolerance="0",
         source="Strict monotonicity 1.52 < B(0.1) < B(x_EW) < B(1.0) < B(10.0) < 2.72",
     )
-    # 13. Klinkhamer-Manton B(x_EW) exact value = 1.91634
+    # 13. Klinkhamer-Manton B(x_EW) exact value = 1.91668 (derived M_Z)
     wb.add_assertion(
         name="klinkhamer_manton_B_at_qou_xEW",
         computed=fmt_arb(B_xEW_N40, 25),
-        expected="1.9163406603",
+        expected="1.9166755115",
         tolerance="1e-8",
-        source="Exact 105-dps spectral BVP solution B(x_EW = 0.303419) at pure-QOU Plancherel M_W",
+        source="Exact 105-dps spectral BVP solution B(x_EW) at pure-QOU Plancherel M_W",
     )
-    # 14. Static sphaleron mass E_sph(0) = 9.0841 TeV (SU(2)) / 9.011 TeV (with U(1)_Y theta_W)
+    # 14. Static sphaleron mass E_sph(0) = 9.0988 TeV (SU(2), at the derived M_Z) / 9.011 TeV (with U(1)_Y theta_W)
     wb.add_assertion(
         name="klinkhamer_manton_static_sphaleron_energy_TeV",
         computed=fmt_arb(E_sph_SU2_TeV, 25),
-        expected="9.08414",
+        expected="9.09881",
         tolerance="0.001",
-        source="Zero-fit QOU SU(2)_L sphaleron energy E_sph(0) = (2 pi v^2 / M_W) B(x_EW) = 9.0841 TeV",
+        source="Zero-fit QOU SU(2)_L sphaleron energy E_sph(0) = (2 pi v^2 / M_W) B(x_EW) = 9.0988 TeV (derived M_Z, owner tap 2026-12-26)",
     )
     # 15. Harvey-Turner unique SM ratio c_sph(3,1) = 28/79 strictly inside (4/13, 4/11)
     wb.add_assertion(

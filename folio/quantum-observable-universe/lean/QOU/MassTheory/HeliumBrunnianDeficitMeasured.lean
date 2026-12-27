@@ -50,15 +50,6 @@ import Mathlib.Tactic
 
 namespace QOU.MassTheory.BrunnianDeficitMeasured
 
-/-! ### The derived A=4 residual `μ₄` is negative (mirror of #4376, forward AME−model) -/
-
-/-- The A=4 4-body simplex residual coefficient (mirror of
-`HeliumFourBodyCluster.mu4Residual`): derived, negative, the α-cluster saturation
-signature.  The sign — not the digits — is load-bearing. -/
-noncomputable def mu4Residual : ℝ := -4.591
-
-theorem mu4Residual_neg : mu4Residual < 0 := by unfold mu4Residual; norm_num
-
 /-! ### The Brunnian binding cluster, as a trace deficit against the unlink -/
 
 /-- The 4-body Brunnian cluster realized as an energy-scaled trace deficit against
@@ -105,17 +96,17 @@ theorem brunnian4Cluster_measured_neg {E0 : ℝ} (hE : 0 < E0) :
 /-! ### The sign OBSTRUCTION is removed: `μ₄` and the measured cluster share a sign -/
 
 /-- **(CAPSTONE, sign) The measured Brunnian cluster is sign-COMPATIBLE with `μ₄`.**
-Both `μ₄ = −4.591 < 0` and the measured `c₄ = E₀·(1 − τ_L₄) < 0` are negative, so the
+For a negative residual `μ₄` (the probe value is ≈ −4.591, prose), both `μ₄` and the computed `c₄ = E₀·(1 − τ_L₄) < 0` are negative, so the
 sign-exclusion the merged conditional wall asserts under `τ ≤ 1` does NOT arise at the
 substrate: on sign grounds the genuine 4-component Brunnian binding cluster *could*
 match `μ₄`.  The Route-3 sign wall does **not** close unconditionally — its antecedent
 is measured false — and the A=4 recipe reopens on sign.  (This is NOT a magnitude
 derivation of `μ₄`; the magnitude test is separate and unfitted.) -/
-theorem mu4_sign_compatible_measured_brunnian {E0 : ℝ} (hE : 0 < E0) :
-    mu4Residual < 0 ∧ brunnian4Cluster E0 tauL4Measured < 0 ∧
-      (0 < mu4Residual) = (0 < brunnian4Cluster E0 tauL4Measured) := by
-  refine ⟨mu4Residual_neg, brunnian4Cluster_measured_neg hE, ?_⟩
-  have h1 : ¬ (0 < mu4Residual) := not_lt.mpr (le_of_lt mu4Residual_neg)
+theorem mu4_sign_compatible_measured_brunnian {μ₄ E0 : ℝ} (hμ₄ : μ₄ < 0) (hE : 0 < E0) :
+    μ₄ < 0 ∧ brunnian4Cluster E0 tauL4Measured < 0 ∧
+      (0 < μ₄) = (0 < brunnian4Cluster E0 tauL4Measured) := by
+  refine ⟨hμ₄, brunnian4Cluster_measured_neg hE, ?_⟩
+  have h1 : ¬ (0 < μ₄) := not_lt.mpr (le_of_lt hμ₄)
   have h2 : ¬ (0 < brunnian4Cluster E0 tauL4Measured) :=
     not_lt.mpr (le_of_lt (brunnian4Cluster_measured_neg hE))
   simp [h1, h2]

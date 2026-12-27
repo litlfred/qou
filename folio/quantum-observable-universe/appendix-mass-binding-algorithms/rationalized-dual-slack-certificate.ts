@@ -18,7 +18,7 @@ export default algorithm({
     "dvorak-kolmogorov2024",
   ],
   lean: {
-    ref: "qou:ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack",
+    ref: "qou:QOU.MathlibInfra.unique_primal_of_strict_dual_slack",
     validation: "not_checked",
   },
   computation: {
@@ -39,6 +39,12 @@ export default algorithm({
     "formal-certificate",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "lean.ref relinked from ToricConicOpt.SymmetryReducedDualCertificate.unique_primal_of_strict_dual_slack, which named no declaration, to QOU.MathlibInfra.unique_primal_of_strict_dual_slack (the module lean/ToricConicOpt/SymmetryReducedDualCertificate.lean declares namespace QOU.MathlibInfra). Bean qou-tbue; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMJdGYtxpNy3MM987EgiRgFX.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

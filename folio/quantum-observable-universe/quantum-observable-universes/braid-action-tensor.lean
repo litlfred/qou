@@ -409,6 +409,30 @@ theorem braid_action_tensor_σ (V : C) (m : ℕ) (i : Fin m) :
     braid_action_tensor V m (σ i) = genAut V m i :=
   PresentedGroup.toGroup.of _
 
+open QOU.MathlibExt.Braid in
+/-- **Braid-group action on tensor powers, bundled** (`prop:braid-action-tensor`). For every object
+`V` of a braided monoidal category and every `m` (so `n = m + 1` strands):
+1. `ρ := braid_action_tensor V m` is a group homomorphism `B_{m+1} →* Aut (V^{⊗(m+1)})` sending each
+   Artin generator `σ_i` to the braiding on factors `i, i+1`, i.e. `(ρ σ_i).hom = sig V (m+1) i`;
+2. it is the only homomorphism with these generator values;
+3. the generator images satisfy the far-commutation and braid relations (the Artin relations);
+4. on `(V ⊗ V) ⊗ V` the braid relation is the Yang–Baxter equation for `c_{V,V}`, which holds. -/
+theorem braid_action_tensor_spec (V : C) (m : ℕ) :
+    (∀ i : Fin m, braid_action_tensor V m (σ i) = genAut V m i ∧
+        (braid_action_tensor V m (σ i)).hom = sig V (m + 1) i) ∧
+    (∀ ρ : BraidGroup m →* Aut (tensorPow V (m + 1)),
+        (∀ i : Fin m, ρ (σ i) = genAut V m i) → ρ = braid_action_tensor V m) ∧
+    (∀ i j : ℕ, i + 2 ≤ j →
+        sig V (m + 1) i ≫ sig V (m + 1) j = sig V (m + 1) j ≫ sig V (m + 1) i) ∧
+    (∀ i : ℕ, i + 3 ≤ m + 1 →
+        sig V (m + 1) i ≫ sig V (m + 1) (i + 1) ≫ sig V (m + 1) i =
+          sig V (m + 1) (i + 1) ≫ sig V (m + 1) i ≫ sig V (m + 1) (i + 1)) ∧
+    sigma1 V ≫ sigma2 V ≫ sigma1 V = sigma2 V ≫ sigma1 V ≫ sigma2 V :=
+  ⟨fun i => ⟨braid_action_tensor_σ V m i, by rw [braid_action_tensor_σ]; rfl⟩,
+    fun ρ h => PresentedGroup.ext fun i => by
+      exact (h i).trans (braid_action_tensor_σ V m i).symm,
+    far_comm V (m + 1), braid_rel V (m + 1), yang_baxter_braiding V⟩
+
 end General
 
 end QOU.Braiding

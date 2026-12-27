@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-spanning-tree-counts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-spanning-tree-counts",
+  "kind": "proof",
+  "title": "Proof of the spanning-tree counts of the Bring map and its dual",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-spanning-tree-counts"
+  ],
+  "text": "bring-spanning-tree-counts-proof.md",
+  "provenance": "authored"
+}

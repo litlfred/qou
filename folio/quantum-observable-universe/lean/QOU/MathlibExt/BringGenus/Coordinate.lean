@@ -149,8 +149,9 @@ theorem IsBring.scaled_root (h : IsBring k z) (i : Fin 5) :
   have h5 := h.e5_ne_zero
   have := h.eqs.root i
   unfold bringY
-  field_simp
-  linear_combination bringE4 z ^ 5 * this
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (bringE4 z ^ 5 * (bringE5 z)⁻¹ ^ 5) * this
+    + bringE4 z ^ 5 * (bringE5 z)⁻¹ ^ 4 * mul_inv_cancel₀ h5
 
 theorem IsBring.transcendental_y (h : IsBring k z) : Transcendental k (bringY z) := fun hy =>
   h.false_of_algebraic (div_ne_zero h.e5_ne_zero h.e4_ne_zero) fun i =>
@@ -245,9 +246,9 @@ theorem isBring_of_roots {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k 
   have hy0 : y ≠ 0 := (_root_.map_ne_zero _).2 RatFunc.X_ne_zero
   have hr0 : r 0 ≠ 0 := fun h0 => hy0 (by rw [← h5]; simp [bringE5, h0])
   have hE4 : bringE4 (fun i => r i / r 0) = y / r 0 ^ 4 := by
-    rw [← h4]; unfold bringE4; field_simp
+    rw [← h4]; unfold bringE4; simp only [div_eq_mul_inv]; ring
   have hE5 : bringE5 (fun i => r i / r 0) = y / r 0 ^ 5 := by
-    nth_rewrite 1 [← h5]; unfold bringE5; field_simp
+    nth_rewrite 1 [← h5]; unfold bringE5; simp only [div_eq_mul_inv]; ring
   have hgen' : IntermediateField.adjoin k (Set.range fun p : Fin 5 × Fin 5 => r p.1 / r p.2)
       = ⊤ := by
     set S := IntermediateField.adjoin k (Set.range fun p : Fin 5 × Fin 5 => r p.1 / r p.2)
@@ -265,12 +266,14 @@ theorem isBring_of_roots {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k 
       exact mul_mem (mul_mem (mul_mem (mul_mem (hρ _) (hρ _)) (hρ _)) (hρ _)) (hρ _)
     have m0 : r 0 ∈ S := by
       have : r 0 = bringE4 (fun i => r i / r 0) / bringE5 (fun i => r i / r 0) := by
-        rw [hE4, hE5]; field_simp
+        rw [hE4, hE5, div_div_div_cancel_left' _ _ hy0, pow_succ, mul_div_cancel_left₀ _
+          (pow_ne_zero 4 hr0)]
       rw [this]; exact div_mem m4 m5
     have mr : ∀ i, r i ∈ S := fun i => by
       rw [← div_mul_cancel₀ (r i) hr0]; exact mul_mem (hρ i) m0
     have my : y ∈ S := by
-      have : y = bringE4 (fun i => r i / r 0) * r 0 ^ 4 := by rw [hE4]; field_simp
+      have : y = bringE4 (fun i => r i / r 0) * r 0 ^ 4 := by
+        rw [hE4, div_mul_cancel₀ _ (pow_ne_zero 4 hr0)]
       rw [this]; exact mul_mem m4 (pow_mem m0 4)
     have mp : ∀ p : k[X], algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) p) ∈ S := fun p => by
       induction p using Polynomial.induction_on' with

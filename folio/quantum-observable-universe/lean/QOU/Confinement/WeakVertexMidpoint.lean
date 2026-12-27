@@ -37,12 +37,13 @@ variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
 /-- The symmetric crossing `½(s + s⁻¹)`, with `s⁻¹ = flip q s = s − h`. -/
-def symCrossing (q : K) (s : A) : A := (2 : K)⁻¹ • (s + Helicity.flip q s)
+noncomputable def symCrossing (q : K) (s : A) : A := (2 : K)⁻¹ • (s + Helicity.flip q s)
 
 /-- `½(s + s⁻¹) = s − h/2`. -/
 theorem symCrossing_eq (h2 : (2 : K) ≠ 0) (q : K) (s : A) :
     symCrossing q s = s - ((q - q⁻¹) / 2) • (1 : A) := by
   unfold symCrossing Helicity.flip
+  simp only [Ring.inverse_eq_inv']
   have : s + (s - (q - q⁻¹) • (1 : A)) = (2 : K) • s - (q - q⁻¹) • (1 : A) := by
     rw [two_smul]; abel
   rw [this, smul_sub, smul_smul, inv_mul_cancel₀ h2, one_smul, smul_smul, inv_mul_eq_div]
@@ -51,6 +52,7 @@ theorem symCrossing_eq (h2 : (2 : K) ≠ 0) (q : K) (s : A) :
 theorem grading_eq_midpoint (h2 : (2 : K) ≠ 0) (q : K) (s : A) :
     grading q s = (2 * (q + q⁻¹)⁻¹) • symCrossing q s := by
   unfold grading Pp Pm symCrossing Helicity.flip
+  simp only [Ring.inverse_eq_inv']
   rw [← smul_sub, smul_smul, mul_comm (2 : K), mul_assoc, mul_inv_cancel₀ h2, mul_one]
   congr 1
   rw [sub_smul]

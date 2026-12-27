@@ -64,6 +64,7 @@ export default chapter({
         "chen-signature-divided-powers-proof",
         "integral-shuffle-character-trivial",
         "integral-shuffle-character-trivial-proof",
+        "integral-shuffle-lie-denominators",
       ],
     }),
 

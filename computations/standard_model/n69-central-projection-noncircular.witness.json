@@ -1,0 +1,233 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T08:46:45.046314+00:00",
+  "commitSha": "f7645415ed9e51163a2c2193009c9bfc4c01ae6e",
+  "assertions": [
+    {
+      "name": "sympy_all_10_n69_algebraic_theorem_families_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification over Z[q, q^-1] of all 10 theorem families in QOU.StandardModel.N69CentralProjectionNonCircularBridge"
+    },
+    {
+      "name": "flint_105dps_rank2_radical_tau_z2_N_vanishes",
+      "computed": "4.13295003479e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 2 & 6: tau_{z_2}(N) = 0 identically on rank-2 Markov trace z_2 = q^2 / [2]_q"
+    },
+    {
+      "name": "flint_105dps_rank2_radical_tau_z2_Xtest_N_vanishes",
+      "computed": "1.65219145099e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 2 (Audit Defect #2 counterexample): tau_{z_2}(X_test * N) = 0"
+    },
+    {
+      "name": "flint_105dps_nontracial_zbimodule_defect_equals_tau2_M",
+      "computed": "2.71716616818e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 3: tau_{z_2}(E_1^{cl}(s)) - 2 [3]_q tau_{z_2}(s) = tau_{z_2}(M)"
+    },
+    {
+      "name": "flint_105dps_cleared_EZ_photon_vertex_identity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 1: h3ClearedEZ(V) = [3]_q * (V + V^-1) identically in H_3(R, q)"
+    },
+    {
+      "name": "flint_105dps_zero_second_form_factor_rank2_rank3_std",
+      "computed": "1.52336288989e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 1 & 4 & 5: tau(e * (V - E_Z^{can}(V))) = 0 on rank-2, rank-3, and standard Frobenius traces"
+    },
+    {
+      "name": "flint_105dps_frobenius_block_traces_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 6 & 7: tau_{z_2}(S,M) > 0 (fixing Route B with zero mod-N gap), tau_{z_3}(S,N,M) > 0, and Woronowicz SOS positivity > 0"
+    },
+    {
+      "name": "flint_105dps_woronowicz_star_and_4term_sos_identity",
+      "computed": "1.46836383101e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Theorem 7: h3ClearedEZ(X*) = (h3ClearedEZ(X))* and [2]_q^2 chi_{21}(X*X) = A11^2 + A22^2 + [3]_q (C12^2 + C21^2)"
+    },
+    {
+      "name": "flint_105dps_all_cleared_identities_max_residual",
+      "computed": "3.13656607745e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Aggregate max FLINT 105-dps ball upper bound across all 16 N69 algebraic identities"
+    },
+    {
+      "name": "flint_105dps_vs_mpmath_95dps_crosscheck",
+      "computed": "3.67972633e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "Dual FLINT (arb, 105 dps) vs mpmath (with mp.workdps(95)) agreement across 13 N69 quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 191,
+  "computation": "n69-central-projection-noncircular",
+  "scriptFile": "n69_central_projection_noncircular_probe.py",
+  "scriptHash": "90e9deb58975",
+  "scriptCommitSha": "f7645415ed9e51163a2c2193009c9bfc4c01ae6e",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n69_central_projection_noncircular_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n69_central_projection_noncircular_probe.py"
+  },
+  "parameters": {
+    "lean_module": "QOU.StandardModel.N69CentralProjectionNonCircularBridge",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "flint_dps": 105,
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none"
+  },
+  "data": {
+    "sympy_exact_checks": {
+      "h3_associativity_216_triples_exact": true,
+      "h3_1d_blocks_absorb_all_exact": true,
+      "theorem1_cleared_EZ_universal_properties_exact": true,
+      "theorem2_rank2_radical_counterexample_exact": true,
+      "theorem3_nontracial_zbimodule_counterexample_exact": true,
+      "theorem4_route_a_tracial_uniqueness_exact": true,
+      "theorem5_route_b_zbimodule_rank2_uniqueness_exact": true,
+      "theorem6_higher_rank_frobenius_identities_exact": true,
+      "theorem7_woronowicz_star_and_sos_positivity_exact": true,
+      "theorem8_h4_ambient_center_obstruction_exact": true
+    },
+    "substrate_at_q0": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qTwo_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qThree_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qFive_85dps": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+      "qFac3_85dps": "6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086"
+    },
+    "frobenius_traces_at_q0": {
+      "rank2_z2_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "rank2_tau_S_85dps": "4.230339225030225734862287052433092148231659049316166662251963566777678731516350315042",
+      "rank2_tau_N_exact_zero_upper": "4.13295003479e-105",
+      "rank2_tau_M_85dps": "3.027212642204413487513305492853986368082100036311237880830809741654028425882041413237",
+      "rank3_z3_85dps": "0.4493048090902078605551512016090076241425559445697097361933075398257417268385533498336",
+      "rank3_tau_S_85dps": "3.167041930494848527330413288249368815685061402329376606759293143201643795513242391885",
+      "rank3_tau_N_85dps": "0.1587232472176931129952002773761435598917283722287045422892170495769467228342278331236",
+      "rank3_tau_M_85dps": "3.587669196815354490004913220744539249519017674888245682520805363960991081434378161628",
+      "std_tau_S": "1",
+      "std_tau_N": "1",
+      "std_tau_M_85dps": "4.021793733414244599504983956183725631778481496968265833527864851809244056461432279815"
+    },
+    "photon_vertex_and_h4_obstruction": {
+      "alpha3_EZ_V": "1",
+      "alpha111_EZ_V": "1",
+      "alpha21_EZ_V_85dps": "-0.5218531042662609947010096678386941548841069803567530545179753984276451401844689511820",
+      "tree_level_F1": "1",
+      "tree_level_F2_rank2_upper": "1.52336288989e-105",
+      "tree_level_F2_rank3_upper": "1.03584890666e-105",
+      "tree_level_F2_std_upper": "1.57035329855e-106",
+      "tree_level_g0": "2",
+      "ambient_H4_obstruction_F2_exact": "-3/5",
+      "ambient_H4_obstruction_F2_85dps": "-0.6000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "woronowicz_sos_witness_Xtest": {
+      "X_test": [
+        3,
+        -2,
+        5,
+        -7,
+        11,
+        -13
+      ],
+      "chi3_XstarX_85dps": "42.51076923422815774411001388844104865434877544751540224051094981649602822918499664484",
+      "chi111_XstarX_85dps": "170.2998473039033576978127515035165356401538153103391930416691591543809488732944057647",
+      "chi21_XstarX_85dps": "1016.202891951039872373565085801620616794764992604076711454721127218197825461445130659",
+      "sos_4term_rhs_85dps": "4109.225943311123549630365887538340836516206298599252112826552921266357291799802653441",
+      "sos_21_residual_upper": "1.58636733205e-101",
+      "star_invariance_residual_upper": "1.46836383101e-104"
+    },
+    "honest_scope_boundary": {
+      "fake_retirements": 0,
+      "n69_status": "narrowed_noncircular_uniqueness_proved_with_honest_3b_cond_operational_premises",
+      "lean_premise_structure": "QOU.StandardModel.N69CentralProjectionNonCircularBridge.N69ElectronVertexReadoutPremise",
+      "audit_defects_resolved": [
+        "Defect #1 (circular restatement of N69's (3)/(1,1,1) trace hypotheses): resolved via Route A (tracial center-fixing projection forces 2[3]_q E = h3ClearedEZ with ZERO trace hypotheses) and Route B (Z(H_3)-bimodule projection unconditionally locks both 1D blocks alpha_3 = chi_{(3)}, alpha_{111} = chi_{(1,1,1)} without assuming either trace clause).",
+        "Defect #2 (rank-2 Markov trace tau_{z_2}(N) = 0 mod-N non-uniqueness): explicitly formalized as a counterexample for trace-only matching (Theorem 2), and completely eliminated by Route B (Theorem 5), whose uniqueness prefactor 2*tau(M)*[3]! contains NO tau(N) factor and is strictly positive on rank-2 tau_{z_2} ([2]_q tau_{z_2}(M) = 2 [3]_q > 0)."
+      ],
+      "stays_conditional_operational_premises": [
+        "Subsystem localization to H_3 subset H_n via Markov conditional expectation E_n : H_n -> H_3 (ambient Z(H_4) fails with exact F_2 = -3/5).",
+        "Operational readout axiom on H_3: the charge-part projection E : H_3 -> Z(H_3) is an R-linear Z(H_3)-bimodule conditional expectation preserving either braid conjugacy (Route A) or one trace with tau(M) regular (Route B, including rank-2 tau_{z_2}).",
+        "Tree-level scope: N69 certifies tree-level F_2 = 0 (g_0 = 2); loop-level QED anomalous magnetic moment a_e is outside N69."
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "scope_disclaimer": "N69 concerns the tree-level algebraic charge-part projection E_Z on H_3(R, q), which gives tree-level Dirac form factors F_1 = 1, F_2 = 0 (g_0 = 2). Loop-level QED radiative corrections (Schwinger a_e = alpha/(2*pi) + ...) are NOT derived by N69; CODATA 2022 values below are reference benchmarks only.",
+      "benchmarks": {
+        "electron_g_factor_magnitude": {
+          "value": "2.00231930436092",
+          "uncertainty": "0.00000000000030",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (NIST recommended values of fundamental physical constants, |g_e|)"
+        },
+        "electron_magnetic_moment_anomaly_ae": {
+          "value": "0.00115965218059",
+          "uncertainty": "0.00000000000013",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 (NIST recommended values, a_e = (|g_e| - 2)/2)"
+        }
+      }
+    },
+    "flint_vs_mpmath_crosscheck": {
+      "flint_dps": 105,
+      "mpmath_work_dps": 95,
+      "out_dps": 85,
+      "max_rel_diff": "3.67972632989e-95",
+      "max_arb_radius": "7.355936829e-103",
+      "max_identity_residual_upper": "3.13656607745e-104",
+      "elapsed_ms": 42630
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/fibre-functor-cube-no-singlet",
+    "path": "folio/quantum-observable-universe/eightfold-way/fibre-functor-cube-no-singlet"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7dd834d45194",
+          "ts": "431818c87ae7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:21:53.253749Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement = Lean QOU/EightfoldWay/FibreFunctorDimensionNotCategorical.lean no_one_dimensional_summand_of_cube (n>=2, every s in cgSpins 3 has dimSeq n s /= 1), with cgSpins_three={3,1,1}, cgSpins_parity, dimSeq_three=n^3-2n, cube_total, dims_cube_at_three={21,3,3}, dimSeq_ge, dimSeq_three_ne_ten/eight. The two non-formalised inputs (fusion rules at generic q0; fibre functor preserves the decomposition => dimension recursion) are stated in the .md as cited; Bichon 2003 cited for non-vacuity. Proof follows the Lean. lean exit 0, no sorry."
+      }
+    ]
+  }
+}

@@ -115,8 +115,9 @@ theorem R12_eq_trace_cubic_shift (q : R) :
 theorem R12_eq_cubic_trace {F : Type*} [Field F] (q : F) (hq : q ≠ 0) :
     R12 q = q ^ 6 * cubicC (q ^ 2 + q⁻¹ ^ 2) := by
   unfold R12 cubicC
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q*q⁻¹ + 1)*(3*q^8 + 3*q^6*q⁻¹^2 - 8*q^6 + q^4*q⁻¹^4 - 4*q^4*q⁻¹^2
+      + 6*q^4 + q^2*q⁻¹^2 - 4*q^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-! ## §4. `C(y)` is a degree-3 obstruction: no rational root, missed by every
        quadratic substrate anchor

@@ -1,0 +1,1 @@
+By rank and nullity $\dim\ker d_1 = \dim C^1 - \dim\operatorname{im}d_1 \ge \dim C^1 - \dim C^2$, and $\dim\operatorname{im}d_0 \le \dim C^0$. Subtract. In the second case the bound is $60r - 30r - 24r = 6r$. $\square$

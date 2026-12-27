@@ -373,45 +373,39 @@ theorem fpi_goldberger_treiman_ratio_scaling_law
 
 end Theorem7
 
-/-! ## Theorem 8: Proton-Patch `ℏ_q = 1 - q⁻¹` Bracket & Exact `N64` Lock `q ℏ_q² = |Q|` -/
+/-! ## Theorem 8: Bounds on `ℏ_q = 1 - q⁻¹` & Exact `N64` Lock `q ℏ_q² = |Q|` -/
 
 section Theorem8
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Theorem 8 (Proton-Patch `ℏ_q` Bracket & Exact `N64` Lock `q ℏ_q² = |Q|`).**
-On the tight proton patch `1109/1000 ≤ q ≤ 1110/1000` with `q * qi = 1`, `hbar_q = 1 - qi`,
+/-- **Theorem 8 (Bounds on `ℏ_q` & Exact `N64` Lock `q ℏ_q² = |Q|`).**
+For every `q > 1` with `q * qi = 1`, `hbar_q = 1 - qi`,
 and `Qabs = q + qi - 2`:
 1. Exact `N64` cross-row identity: `q * hbar_q² = Qabs` (`f_π / M_p = ℏ_q` is locked directly
    to `N64`'s bulk gap `|Q|`!).
-2. Tight division-free bracket: `98/1000 < hbar_q < 100/1000` (exact `0.099082` at `q_0`,
-   giving `f_π = ℏ_q M_p = 92.966 MeV`). -/
-theorem f20_proton_patch_hbar_q_bracket
-    (q qi : K) (hq : q * qi = 1)
-    (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1110) :
+2. Bounds: `0 < hbar_q < q - 1`, and `t < hbar_q` exactly when `t * q < q - 1`. -/
+theorem f20_hbar_q_bounds
+    (q qi : K) (hq : q * qi = 1) (hq1 : 1 < q) :
     let hbar_q := 1 - qi
     let Qabs := q + qi - 2
     q * hbar_q ^ 2 = Qabs ∧
-    98 < 1000 * hbar_q ∧
-    1000 * hbar_q < 100 := by
+    (0 < hbar_q ∧ hbar_q < q - 1) ∧
+    ∀ t : K, t < hbar_q ↔ t * q < q - 1 := by
   intro hbar_q Qabs
-  have hq_pos : 0 < q := by linarith only [hq_lo]
+  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hid : q * hbar_q ^ 2 = Qabs := by
     change q * (1 - qi) ^ 2 = q + qi - 2
     linear_combination (qi - 2) * hq
-  have hlo : 98 < 1000 * hbar_q := by
-    apply lt_of_mul_pos_sub hq_pos
-    have heq : q * (1000 * hbar_q - 98) = 902 * q - 1000 := by
-      change q * (1000 * (1 - qi) - 98) = _
-      linear_combination -1000 * hq
-    rw [heq]; linarith only [hq_lo]
-  have hhi : 1000 * hbar_q < 100 := by
-    apply lt_of_mul_pos_sub hq_pos
-    have heq : q * (100 - 1000 * hbar_q) = 1000 - 900 * q := by
-      change q * (100 - 1000 * (1 - qi)) = _
-      linear_combination 1000 * hq
-    rw [heq]; linarith only [hq_hi]
-  exact ⟨hid, hlo, hhi⟩
+  have hmul : hbar_q * q = q - 1 := by
+    change (1 - qi) * q = q - 1
+    linear_combination -hq
+  have hiff : ∀ t : K, t < hbar_q ↔ t * q < q - 1 := fun t => by
+    rw [← hmul]; exact (mul_lt_mul_iff_left₀ hq_pos).symm
+  have hpos : 0 < hbar_q := (hiff 0).2 (by linarith only [hq1])
+  refine ⟨hid, ⟨hpos, ?_⟩, hiff⟩
+  have h := mul_lt_mul_of_pos_left hq1 hpos
+  linarith only [h, hmul]
 
 end Theorem8
 
@@ -450,7 +444,8 @@ structure F20FiveChannelSU6HyperfinePackage (K : Type*) [CommRing K] [LinearOrde
   z2_contraction : probThreeCh75 KN KD K28 < probFiveCh75 KN KD K28 K48 K210 ∧ 0 < Z5 ∧ Z5 < Z3
   spin_orbit_lever_arm : om32 < omBar ∧ omBar < om12 ∧ 2 * (omBar - om32) = om12 - omBar
   fpi_z2_damping : 0 < dmu2 ∧ dmu2 < dmu1 ∧ f2 ^ 2 * (dmu1 - dmu2) < (f2 ^ 2 - f1 ^ 2) * dmu1
-  hbar_q_n64_lock : q * (1 - qi) ^ 2 = q + qi - 2 ∧ 98 < 1000 * (1 - qi) ∧ 1000 * (1 - qi) < 100
+  hbar_q_n64_lock : q * (1 - qi) ^ 2 = q + qi - 2 ∧ (0 < 1 - qi ∧ 1 - qi < q - 1) ∧
+    ∀ t : K, t < 1 - qi ↔ t * q < q - 1
 
 /-- **Theorem 10 (Unified `F20` 5-Channel `SU(6)` Hyperfine, Spin-Orbit & `f_π` Capstone).** -/
 theorem f20_five_channel_su6_hyperfine_capstone
@@ -470,7 +465,7 @@ theorem f20_five_channel_su6_hyperfine_capstone
     (h1s_32 : om1s < om32) (h32_12 : om32 < om12) (hbar : 3 * omBar = 2 * om32 + om12)
     (hN0 : 0 < N0) (hP0 : 0 < P0) (hf1 : 0 < f1) (hf12 : f1 < f2)
     (hdmu1 : (f1 ^ 2 + P0) * dmu1 = N0) (hdmu2 : (f2 ^ 2 + P0) * dmu2 = N0)
-    (hq : q * qi = 1) (hq_lo : 1109 ≤ 1000 * q) (hq_hi : 1000 * q ≤ 1110) :
+    (hq : q * qi = 1) (hq1 : 1 < q) :
     F20FiveChannelSU6HyperfinePackage K dMD r d28 d210 d48 JN JD J28 J48 J210
       KN KD K28 K48 K210 P5 P3 Z5 Z3 om1s om32 om12 omBar N0 P0 f1 f2 dmu1 dmu2 q qi := by
   have hT3 := su6_color_hyperfine_universal_ordering_and_impossibility
@@ -483,7 +478,7 @@ theorem f20_five_channel_su6_hyperfine_capstone
   have hT6 := dirac_1p_spin_orbit_average_and_ordering om1s om32 om12 omBar h1s_32 h32_12 hbar
   have hT7 := fpi_goldberger_treiman_ratio_scaling_law N0 P0 f1 f2 dmu1 dmu2
     hN0 hP0 hf1 hf12 hdmu1 hdmu2
-  have hT8 := f20_proton_patch_hbar_q_bracket q qi hq hq_lo hq_hi
+  have hT8 := f20_hbar_q_bounds q qi hq hq1
   exact {
     hyperfine_universal_ordering := ⟨hT3.1, hT3.2.1, hT3.2.2.1, hT3.2.2.2.1⟩
     hyperfine_third_ceiling := ⟨hT3.2.2.2.2.1, hT3.2.2.2.2.2.1⟩

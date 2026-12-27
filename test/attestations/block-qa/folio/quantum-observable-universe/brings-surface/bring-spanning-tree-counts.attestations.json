@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-spanning-tree-counts",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-spanning-tree-counts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dbed1d3e4e7a",
+          "ts": "93d10d5b8f49",
+          "lean": "6cd543b16df5",
+          "lean_statement": "3361c18d7c06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "Statement = bring_spanningTrees/bringDual_spanningTrees/spanningTrees_ratio (Nat.card of IsTree T ≤ G, i.e. spanning trees); Gamma* = bringDualGraph via lap2_eq; narrative follows det_redLap_graphNet + det_redLap_mul_prod (P upper-triangular, LP lower-triangular, cancel det P≠0). Context: tree-cotree linked to rem:bring-tree-cotree, matrix-tree cited biggs1993 Ch.6.",
+        "notes": "Minor: Lean theorems carry DecidablePred/Fintype instance arguments, harmless. Tree-cotree sentence would read more precisely as 'the duals of the edges outside a spanning tree of Γ contain a spanning tree of Γ*, and 2g edges remain' (60-29-23=8=2g)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "dbed1d3e4e7a",
+          "ts": "93d10d5b8f49",
+          "lean": "6cd543b16df5",
+          "lean_statement": "3361c18d7c06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "80e941a92ff82c650d7a0201082526ae3ef974f7",
+        "evidence": "Independent recomputation (sympy, from nbrT and faceNbr): det L0(Γ)=815712436224000=2^25 3^4 5^3 7^4; det L0(Γ*)=212336640000000=2^25 3^4 5^7; 5^4 τ(Γ)=7^4 τ(Γ*). prod(diagV)/prod(diag certV) and prod(diagF)/prod(diag certF) equal these exactly. Eigenvalue cross-check: 4^5 2^11 5^4 6^5 7^4/30 = τ(Γ). Both graphs simple and regular (4, 5)."
+      }
+    ]
+  }
+}

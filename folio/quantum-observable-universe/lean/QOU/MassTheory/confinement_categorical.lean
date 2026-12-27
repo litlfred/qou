@@ -39,7 +39,7 @@ open Matrix
 
 section Generic
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 
 theorem trace_unique {n : Type*} [Fintype n] [DecidableEq n]
@@ -90,9 +90,10 @@ section Blocks
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → Type*}
   [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)] [∀ i, Nonempty (d i)]
 
-/-- Projection onto the centre: block `i` goes to `(tr xᵢ / dᵢ) · 1`. -/
-def centreProj (x : ∀ i, Matrix (d i) (d i) K) : ∀ i, Matrix (d i) (d i) K :=
-  fun i => (trace (x i) / (Fintype.card (d i) : K)) • (1 : Matrix (d i) (d i) K)
+/-- Projection onto the centre: block `i` goes to `(tr xᵢ / dᵢ) · 1`, with `1 / dᵢ` read as
+`Ring.inverse dᵢ`. -/
+noncomputable def centreProj (x : ∀ i, Matrix (d i) (d i) K) : ∀ i, Matrix (d i) (d i) K :=
+  fun i => (trace (x i) * Ring.inverse (Fintype.card (d i) : K)) • (1 : Matrix (d i) (d i) K)
 
 omit [Fintype ι] [DecidableEq ι] [∀ i, Nonempty (d i)] in
 theorem centreProj_central (x y : ∀ i, Matrix (d i) (d i) K) :
@@ -100,7 +101,7 @@ theorem centreProj_central (x y : ∀ i, Matrix (d i) (d i) K) :
   funext i; simp [centreProj, Pi.mul_apply]
 
 omit [Fintype ι] in
-theorem centreProj_of_central (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
+theorem centreProj_of_central (hd : ∀ i, IsUnit (Fintype.card (d i) : K))
     (x : ∀ i, Matrix (d i) (d i) K) (hx : ∀ y, x * y = y * x) : centreProj x = x := by
   funext i
   have hxi : ∀ z : Matrix (d i) (d i) K, x i * z = z * x i := by
@@ -112,16 +113,16 @@ theorem centreProj_of_central (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
   have htr : trace (x i) = x i t t * (Fintype.card (d i) : K) := by
     conv_lhs => rw [hs]
     rw [trace_smul, trace_one, smul_eq_mul]
-  show (trace (x i) / (Fintype.card (d i) : K)) • (1 : Matrix (d i) (d i) K) = x i
-  rw [htr, mul_div_assoc, div_self (hd i), mul_one]
+  show (trace (x i) * Ring.inverse (Fintype.card (d i) : K)) • (1 : Matrix (d i) (d i) K) = x i
+  rw [htr, mul_assoc, Ring.mul_inverse_cancel _ (hd i), mul_one]
   exact hs.symm
 
-theorem trace_eq_residue_sum (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
+theorem trace_eq_residue_sum (hd : ∀ i, IsUnit (Fintype.card (d i) : K))
     (τ : (∀ i, Matrix (d i) (d i) K) →ₗ[K] K) (hτ : ∀ a b, τ (a * b) = τ (b * a))
     (x : ∀ i, Matrix (d i) (d i) K) :
-    τ x = ∑ i, τ (Pi.single i 1) * (trace (x i) / (Fintype.card (d i) : K)) := by
+    τ x = ∑ i, τ (Pi.single i 1) * (trace (x i) * Ring.inverse (Fintype.card (d i) : K)) := by
   have hblock : ∀ i (y : Matrix (d i) (d i) K),
-      τ (Pi.single i y) = τ (Pi.single i 1) * (trace y / (Fintype.card (d i) : K)) := by
+      τ (Pi.single i y) = τ (Pi.single i 1) * (trace y * Ring.inverse (Fintype.card (d i) : K)) := by
     intro i y
     let τi : Matrix (d i) (d i) K →ₗ[K] K := τ ∘ₗ LinearMap.single K (fun i => Matrix (d i) (d i) K) i
     have hτi : ∀ a b, τi (a * b) = τi (b * a) := by
@@ -132,20 +133,23 @@ theorem trace_eq_residue_sum (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
     have hy := trace_unique τi hτi t y
     have h1 := trace_unique τi hτi t 1
     simp only [τi, LinearMap.comp_apply, LinearMap.coe_single, trace_one] at hy h1
-    rw [hy, h1, mul_assoc, mul_div_assoc', mul_comm (Fintype.card (d i) : K) (trace y),
-      mul_div_assoc, div_self (hd i), mul_one]
+    rw [hy]
+    have e := Ring.mul_inverse_cancel _ (hd i)
+    linear_combination (-(τ (Pi.single i (single t t 1)) * trace y)) * e
+      + (-(trace y * Ring.inverse (Fintype.card (d i) : K))) * h1
   have hx : x = ∑ i, Pi.single i (x i) := (Finset.univ_sum_single x).symm
   conv_lhs => rw [hx]
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ => hblock i (x i)
 
-theorem trace_centreProj (hd : ∀ i, (Fintype.card (d i) : K) ≠ 0)
+theorem trace_centreProj (hd : ∀ i, IsUnit (Fintype.card (d i) : K))
     (τ : (∀ i, Matrix (d i) (d i) K) →ₗ[K] K) (hτ : ∀ a b, τ (a * b) = τ (b * a))
     (x : ∀ i, Matrix (d i) (d i) K) : τ (centreProj x) = τ x := by
   rw [trace_eq_residue_sum hd τ hτ (centreProj x), trace_eq_residue_sum hd τ hτ x]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [centreProj, trace_smul, trace_one, smul_eq_mul]
-  rw [div_mul_cancel₀ _ (hd i)]
+  have e := Ring.mul_inverse_cancel _ (hd i)
+  linear_combination (τ (Pi.single i 1) * ((x i).trace * Ring.inverse (Fintype.card (d i) : K))) * e
 end Blocks
 
 end Generic
@@ -203,14 +207,15 @@ theorem confinement_categorical
         StandardYoungTableau (QOU.Mathlib.partitionShape lam)) _ _
   · intro x
     rw [hτx, hτx x, heckeCentreProj, hΦ]
-    exact trace_centreProj hd τ' hτ' _
+    exact trace_centreProj (fun lam => (hd lam).isUnit) τ' hτ' _
   · intro x
-    rw [hτx, trace_eq_residue_sum hd τ' hτ' _]
+    rw [hτx, trace_eq_residue_sum (fun lam => (hd lam).isUnit) τ' hτ' _]
+    simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
     rfl
   · intro x hx
     apply (heckeWedderburnF q hq0 hq2 n).injective
     rw [heckeCentreProj, hΦ]
-    refine centreProj_of_central hd _ fun y => ?_
+    refine centreProj_of_central (fun lam => (hd lam).isUnit) _ fun y => ?_
     have := congrArg (heckeWedderburnF q hq0 hq2 n) (hx ((heckeWedderburnF q hq0 hq2 n).symm y))
     simpa only [map_mul, hΦ] using this
 
