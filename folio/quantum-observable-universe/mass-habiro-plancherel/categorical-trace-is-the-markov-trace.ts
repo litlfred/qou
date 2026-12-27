@@ -6,6 +6,7 @@ export default remark({
   interprets: "prop:markov-trace-frobenius-selection",
   lean: { ref: "qou:QOU.MassTheory.qtrace_rHecke_div", validation: "not_checked" },
   uses: [
+    "prop:quantum-schur-weyl-duality",
     "prop:markov-trace-frobenius-selection",
     "rem:trace-ledger",
     "def:chern-character",

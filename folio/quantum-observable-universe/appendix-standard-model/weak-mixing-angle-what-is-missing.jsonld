@@ -16,12 +16,18 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet",
     "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+    "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/quantum-observable-universe/blocks/prop-weak-charge-lengths",
+    "papers/quantum-observable-universe/blocks/prop-stokes-area-on-bring",
+    "papers/quantum-observable-universe/blocks/prop-weak-triplet-quadratic-extension",
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
     "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass",
     "papers/quantum-observable-universe/blocks/ident-two-stage-weinberg-chiral-threshold-rg"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet",
   "cites": [
-    "references/watts1997"
+    "references/watts1997",
+    "references/farkas-kra1992"
   ],
   "tags": [
     "electroweak",

@@ -3,15 +3,24 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:derived-atom",
   label: "rem:antiquark-channel-ledger",
-  title: "The antiquark ledger: why the meson channel is absent from step 2",
+  title: "The antiquark ledger: the meson channel that step 2 leaves out",
   tags: ["meson", "antiquark", "binding", "channel", "hyperbolic-volume", "confinement"],
   uses: [
     "def:derived-atom",
     "def:categorical-meson",
-    "conj:atom-word-mass-derivation",
+    "prop:vacuum-volume-scale-not-mass",
     "rem:pion-mass-hyperbolic-threshold",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "The selection of channel A rested on the binding formula of `conj:atom-word-mass-derivation`, which is " +
+        "retired: its multiplicity is undefined and its trace term multiplies over separate words " +
+        "(docs/audits/2026-12-27-atom-word-mass-derivation.md). The remark now says that the exclusion of the " +
+        "meson channel is an assumption of step 2, not a result.",
+    },
     {
       kind: "note",
       date: "2026-08-24",

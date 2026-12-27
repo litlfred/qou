@@ -17,8 +17,11 @@ $$
 4. *The condition on $q$ holds. Two pairs of flags have the same position exactly when an element of $\mathrm{Aut}(V)$ takes one pair to the other.*
 5. *(Iwahori) For $R \ne 0$, the Hecke algebra $H_{n+1}$ at the parameter $q$ is isomorphic, by $T_i \mapsto T_i$, to the algebra of the operators on the functions on the flags that commute with $\mathrm{Aut}(V)$. There are $\sum_w q^{\ell(w)}$ flags, and this number times the order of the stabiliser of a flag is the order of $\mathrm{Aut}(V)$.*
 
-For a finite field, statement 5 is Iwahori's theorem for the general linear group \cite{iwahori1964}. The group $\mathrm{GL}(V)$ acts transitively on the flags, with the upper triangular group $B$ as a stabiliser. So the operators in 5 correspond to the functions on $\mathrm{GL}(V)$ that are invariant under $B$ on both sides, with convolution over the cosets of $B$, which is the usual form of the theorem.
+*Fix a flag $c$ and let $B$ be its stabiliser in $G = \mathrm{Aut}(V)$. For functions $\varphi, \psi \colon G \to R$ that are invariant under $B$ on both sides, let $(\varphi * \psi)(g) = \sum_h \varphi(h)\, \psi(h^{-1}g)$, where $h$ runs over representatives of the cosets $hB$.*
+
+6. *(Double cosets) Two elements $g, g'$ of $G$ are in the same double coset of $B$ exactly when $gc$ and $g'c$ have the same position relative to $c$. So $G$ is the disjoint union of the double cosets $C_w = \{g : gc \text{ has position } w \text{ to } c\}$, one for each permutation $w$ of $\{1, \dots, n+1\}$.*
+7. *(Functions on the group) The convolution does not depend on the representatives. For $R \ne 0$, sending an operator $M$ to the function $g \mapsto$ (coefficient of $M$ at $(c, gc)$) gives an isomorphism of $R$-algebras from $H_{n+1}$ to the functions on $G$ that are invariant under $B$ on both sides, with the convolution. It takes the standard basis element of $w$ to the characteristic function of $C_w$.*
+
+For a finite field, statement 5 is Iwahori's theorem for the general linear group \cite{iwahori1964}. The stabiliser $B$ is then conjugate to the group of upper triangular matrices, and statement 7 is the usual form of the theorem. If $|B|$ is invertible in $R$, the convolution is also $|B|^{-1} \sum_{h \in G} \varphi(h)\, \psi(h^{-1}g)$. The sum over cosets needs no division, so it works over every commutative ring.
 
 Statements 1 to 3 need no module. For $n = 2$ they apply to every finite projective plane of order $q$, whether or not it comes from a field: the lattice consists of $0$, the points, the lines and $1$.
-
-> **Scope.** Lean proves statements 1 to 5. The translation into functions on $\mathrm{GL}(V)$ is not formalised.
