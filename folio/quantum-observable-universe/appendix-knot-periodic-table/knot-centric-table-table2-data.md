@@ -17,6 +17,6 @@ capacity that closes at the next magic number.
 | 7 | $2f_{7/2}$(8) $\mid$ $1h_{9/2}$(2) | 10 |
 
 Reading each row left to right recovers the column structure of the
-table: the far-left sub-shell is the magic-receptive entry — the first
-proton past the previous stability pair — and the far-right sub-shell
+table: the far-left sub-shell is the magic-receptive entry (the first
+proton past the previous stability pair), and the far-right sub-shell
 closes the row at its magic number.
