@@ -29,6 +29,7 @@ This is an inequality between two defined real numbers. For each knot, an explic
 triangulation in Riley's coordinates, with its face pairings, edge cycles and cusp condition, is
 proved for Riley's holonomy group $\Gamma$ \cite{riley1972}. Poincaré's polyhedron theorem
 \cite{ratcliffe}, which is proved here for ideal tetrahedra, then identifies each number with the volume
-of $\mathbb{H}^3/\Gamma$. So the inequality between these two volumes is proved. That they are
-the hyperbolic volumes of $S^3 \setminus 4_1$ and $S^3 \setminus 5_2$ is cited \cite{thurston1978}; with that identification the
+of $\mathbb{H}^3/\Gamma$. So the inequality between these two volumes is proved. The first is
+[the hyperbolic volume of $S^3 \setminus 4_1$](#thm:figure-eight-complement). That the second is the hyperbolic volume of $S^3 \setminus 5_2$ is
+cited \cite{thurston1978}; with that identification the
 proposition recovers the classical fact that the figure-eight complement has the smaller volume.

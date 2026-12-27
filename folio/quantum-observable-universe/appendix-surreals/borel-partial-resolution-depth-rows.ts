@@ -10,8 +10,9 @@ export default remark({
     "thm:borel-regulator-bloch-wigner",
     "thm:suslin-bloch-group",
     "def:weight-two-dilogarithm-model",
+    "thm:ideal-tetrahedron-volume",
+    "thm:figure-eight-complement",
   ],
-  cites: ["thurston1978", "milnor1982"],
   tags: [
     "borel-theorem",
     "k-theory",

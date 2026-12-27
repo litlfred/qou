@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.StandardModel.Particles.downQuark",
     validation: "not_checked",
   },
-  uses: ["def:up-quark", "def:coulomb-charge", "def:beta-decay-skein"],
+  uses: ["def:nuclear-isospin", "def:up-quark", "def:coulomb-charge", "def:beta-decay-skein"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.downQuark` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.DownQuark` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: (owner ruling 2026-12-05)" },

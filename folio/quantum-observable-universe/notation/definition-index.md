@@ -2,7 +2,7 @@
 
 **2397** indexed entries across 8 categories.
 
-## Definitions
+**Definitions**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -375,7 +375,7 @@
 | [def:z-boson](#def:z-boson) | Z boson | Ch 14 | [`QOU.StandardModel.Particles.zBosonWord`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.zBosonWord) |
 | [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Ch 11 | [`PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink) |
 
-## Theorems
+**Theorems**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -566,7 +566,7 @@
 | [thm:weight-decomposition-exists](#thm:weight-decomposition-exists) | Weight projectors are complementary idempotents | Ch 4 | [`QOU.WeightDecompositionExists.weight_decomposition_exists`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.WeightDecompositionExists/QOU.WeightDecompositionExists.weight_decomposition_exists) |
 | [thm:trace-energy-rule](#thm:trace-energy-rule) | Which functions of the mass can be an additive energy | Ch 11 | [`QOU.PreTranscription.TraceEnergyRule.trace_energy_rule`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T2TraceEnergyRule/QOU.PreTranscription.TraceEnergyRule.trace_energy_rule) |
 
-## Propositions
+**Propositions**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1166,6 +1166,7 @@
 | [prop:three-strand-prefixes-not-stable](#prop:three-strand-prefixes-not-stable) | On three strands covering by finite joins is not stable | Ch 2 | [`QOU.PreTranscription.TraceMonoid.three_strand_prefixes`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.TraceMonoid.PositiveBraids/QOU.PreTranscription.TraceMonoid.three_strand_prefixes) |
 | [prop:vertex-sum-is-weighted-character-sum](#prop:vertex-sum-is-weighted-character-sum) | On three strands the vertex-model sum, the weighted character sum and the Markov trace agree | Ch 7 | [`HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.ThreeStrandCharacters/HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters) |
 | [prop:dirac-square-spin-factor](#prop:dirac-square-spin-factor) | One Dirac square couples the field to spin with factor two and to orbital motion with factor one | Ch 33 | [`QOU.Observations.PauliSpinFactor.g_factor_statement`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.PauliSpinFactor/QOU.Observations.PauliSpinFactor.g_factor_statement) |
+| [prop:strand-order-coupling-ratio](#prop:strand-order-coupling-ratio) | One factor for swapping like strands fixes the ratio of the couplings | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.StrandOrderMixingAngle/QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio) |
 | [prop:parabolic-pair-family](#prop:parabolic-pair-family) | One family for the α_EM tree factor and the kaon-pion core: P_N = [N]_q[N+1]_q | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`QOU.EightfoldWay.ParabolicPairFamily.sum_qIntU_even_eq_pairProduct`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.ParabolicPairFamily/QOU.EightfoldWay.ParabolicPairFamily.sum_qIntU_even_eq_pairProduct) |
 | [prop:weyl-fermion-count-mod-sixteen](#prop:weyl-fermion-count-mod-sixteen) | One generation cancels the mod-16 anomaly only with the neutral singlet | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`QOU.StandardModel.HyperchargeZ16.nu_with_singlet`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.HyperchargeZ16Count/QOU.StandardModel.HyperchargeZ16.nu_with_singlet) |
 | [prop:even-strand-generation](#prop:even-strand-generation) | One generation is the even part of five odd strands | Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger | [`QOU.StandardModel.OddExterior.evenExterior_cubic`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.OddExteriorAnomalyFreedom/QOU.StandardModel.OddExterior.evenExterior_cubic) |
@@ -1731,6 +1732,7 @@
 | [prop:b1-figure-8-row-theorem](#prop:b1-figure-8-row-theorem) | The trace evaluation at the figure-8 row | Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations | [`QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.trace_evaluation`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.FigureEightTraceEvaluation/QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.trace_evaluation) |
 | [prop:bond-sum-trace-isospin](#prop:bond-sum-trace-isospin) | The trace of a sum of crossings over a set of bonds | Ch 25 | [`QOU.BraidKnot.FrobeniusCharacterRatio.trace_bond_sum`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.FrobeniusCharacterRatio/QOU.BraidKnot.FrobeniusCharacterRatio.trace_bond_sum) |
 | [prop:even-twist-action-convexity](#prop:even-twist-action-convexity) | The trace of an even twist is convex in the twist | Ch 20 | [`QOU.ParticleInteractions.EvenTwistActionConvexity.even_twist_triple_excess`](https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.EvenTwistActionConvexity/QOU.ParticleInteractions.EvenTwistActionConvexity.even_twist_triple_excess) |
+| [prop:log-mass-slope-not-volume](#prop:log-mass-slope-not-volume) | The slope of the log-mass of a braid class is not a volume over the squared Planck constant | Ch 11 | [`QOU.Torsion.MassLogSlope.volume_eq_zero`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.MassLogSlopeNotVolume/QOU.Torsion.MassLogSlope.volume_eq_zero) |
 | [prop:nucleon-word-sector-trace](#prop:nucleon-word-sector-trace) | The trace of the nucleon word on each nucleon sector is $3 - (q - q^{-1})^4\,[3]_q$ | Ch 25 | [`QOU.Nuclear.NucleonSectorCount.three_sub_trace`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.NucleonSectorCountRigidity/QOU.Nuclear.NucleonSectorCount.three_sub_trace) |
 | [prop:sym2-adjoint-traceless-spin-two](#prop:sym2-adjoint-traceless-spin-two) | The traceless part of $\mathrm{Sym}^2(V_1)$ is the spin-$2$ object $V_2$ | Ch 20 | [`SL2.unitary_sym2_adjoint`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.SL2ClebschGordan/SL2.unitary_sym2_adjoint) |
 | [prop:fundamental-object-simple-observable-quotient](#prop:fundamental-object-simple-observable-quotient) | The transcription of the endomorphisms of the fundamental object is a character, and simplicity is faithfulness | Ch 4 | [`QOU.StandardModel.n68_iff_transcription_faithful`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.N68ChiralityTranscribedSimplicity/QOU.StandardModel.n68_iff_transcription_faithful) |
@@ -1890,7 +1892,7 @@
 | [prop:torus-knot-delta-q-writhe](#prop:torus-knot-delta-q-writhe) | Writhe exponent of the torus-knot $\delta_q$ decoration: $\delta^{\mathrm{top}}_q(T_{m,p}) = h\,[(m-1)p]_q$ | Ch 23 | [`QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.TorusKnotDeltaQWrithe/QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket) |
 | [prop:r-matrix-braiding-structure](#prop:r-matrix-braiding-structure) | Yang--Baxter equation and braid operator from the $R$-matrix | Ch 4 | [`QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QuantumSl2FiniteDimBraiding/QOU.Mass.QuantumSl2.Alg.uq_rMatrix_braiding_structure) |
 
-## Lemmas
+**Lemmas**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -1973,7 +1975,7 @@
 | [lem:qou-exists-axiom-4](#lem:qou-exists-axiom-4) | Volume constraint (condition 5) via the determinant form | Ch 4 | [`QOU.QuantumObservableUniverse.exists_axiom_4_volume_statement`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QouExistsAxiom4/QOU.QuantumObservableUniverse.exists_axiom_4_volume_statement) |
 | [lem:su2-emergence-volume-determinant](#lem:su2-emergence-volume-determinant) | Volume constraint forces $\det(g_V) = 1$ | Ch 4 | [`QOU.StandardModel.su2_emergence_volume_determinant_of_preserves`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.su2_emergence_volume_determinant/QOU.StandardModel.su2_emergence_volume_determinant_of_preserves) |
 
-## Corollaries
+**Corollaries**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -2001,7 +2003,7 @@
 | [cor:gauge-coupling-uniqueness](#cor:gauge-coupling-uniqueness) | Uniqueness of the scalar gauge coupling on $A \otimes A$ | Ch 22 | [`QOU.Archimedean.gauge_coupling_uniqueness`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.GaugeCouplingUniqueness/QOU.Archimedean.gauge_coupling_uniqueness) |
 | [cor:hecke-length-limit-page-vanishing](#cor:hecke-length-limit-page-vanishing) | Vanishing above the diagonal of the length-filtered limit page, at every $n$ | Ch 11 | [`QOU.BraidKnot.hecke_length_limit_page_vanishing`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.GBSpectralSequenceSplit/QOU.BraidKnot.hecke_length_limit_page_vanishing) |
 
-## Conjectures
+**Conjectures**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -2297,7 +2299,7 @@
 | [conj:wigner-su4-from-spin-isospin](#conj:wigner-su4-from-spin-isospin) | Wigner $\mathrm{SU}(4) \supset \mathrm{SU}(2)_S \times \mathrm{SU}(2)_I / \pm 1$ and the magic $A\cdot 8G$ closure | Ch 25 | [`QOU.BraidsAndKnots.WignerSU4FromSpinIsospin`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.WignerSU4FromSpinIsospin) |
 | [conj:z-eq-n-rho-correction](#conj:z-eq-n-rho-correction) | Z=N aether-q correction to the Kashaev law | Ch 24 | [`QOU.BraidKnot.ZeqNRhoCorrection`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ZeqNRhoCorrection/QOU.BraidKnot.ZeqNRhoCorrection) |
 
-## Examples
+**Examples**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
@@ -2415,7 +2417,7 @@
 | [ex:electron-crystal-pressure](#ex:electron-crystal-pressure) | Задача: the quantum pressure of one electron on the three-site crystal | Ch 10 | [`QOU.FluidDynamics.ElectronPhotonCrystalPressure.electron_pressure`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.ElectronPhotonCrystalPressure/QOU.FluidDynamics.ElectronPhotonCrystalPressure.electron_pressure) |
 | [ex:two-photon-crystal-pressure](#ex:two-photon-crystal-pressure) | Задача: two photons at one point and their quantum pressure | Ch 10 | [`QOU.FluidDynamics.ElectronPhotonCrystalPressure.two_photon_pressure`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.ElectronPhotonCrystalPressure/QOU.FluidDynamics.ElectronPhotonCrystalPressure.two_photon_pressure) |
 
-## Identifications
+**Identifications**
 
 | Label | Title | Chapter | Lean |
 |-------|-------|---------|------|
