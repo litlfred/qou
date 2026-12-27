@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "reeb-clifford-weitzenbock",
+        "reeb-clifford-weitzenbock-proof",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
@@ -179,6 +181,8 @@ export default chapter({
         "gluing-equations-do-not-detect-hyperbolicity-proof",
         "gluing-certification-mechanical-reach",
         "gluing-certification-mechanical-reach-proof",
+        "shape-field-is-invariant-trace-field",
+        "shape-field-is-invariant-trace-field-proof",
         "hyperbolic-knot-shape-fields",
         "hyperbolic-knot-shape-fields-proof",
         "hyperbolic-knot-shape-field-degrees",

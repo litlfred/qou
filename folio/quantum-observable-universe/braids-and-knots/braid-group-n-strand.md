@@ -1,1 +1,1 @@
-To compute the $\mathrm{tr}_M(K_1 \sqcup K_2)$ inter-knot decoupling, the $B_3$ framework generalises to arbitrary $n$-strand braid groups and Hecke quotients. Results stated for general $n$ then specialise to each fixed $n$ as higher strand numbers are analysed.
+Computing the inter-knot decoupling $\mathrm{tr}_M(K_1 \sqcup K_2)$ needs the $n$-strand braid groups and their Hecke quotients, not only $B_3$. Results stated for general $n$ specialise to each fixed $n$.

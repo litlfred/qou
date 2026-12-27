@@ -6,7 +6,7 @@ export default remark({
   interprets: "conj:q-collatz",
   uses: [
     "conj:q-collatz",
-    "conj:collatz-contact-boundary",
+    "rem:collatz-contact-boundary",
     "quantum-observable-universe:def:two-q-adic-valuation",
     "quantum-observable-universe:prop:q-syracuse-lift",
   ],

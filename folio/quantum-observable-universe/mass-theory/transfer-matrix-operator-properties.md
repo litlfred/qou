@@ -52,7 +52,7 @@ $$
   T_{K_1, K_3}(q) \cdot T_{K_1, K_2}(q)
 $$
 
-(matrix multiplication).  This is **non-commutative** — the
+(matrix multiplication). This is **non-commutative**: the
 order of crossings matters.
 
 **The Gröbner--Shirshov ideal is the kernel:**
@@ -65,7 +65,7 @@ $$
 
 The ideal $I_i$ at generator $\sigma_i$ absorbs the terms
 eliminated by the Hecke relation ($T^2 = (q - q^{-1})T + 1$).
-The transfer matrix product $M_i(q)$ is the **quotient** — the
+The transfer matrix product $M_i(q)$ is the **quotient**, the
 element surviving after modding out $I_i$.
 
 **Interaction catalogue**
@@ -90,6 +90,7 @@ Each quark is an unknot strand of $\mathcal{B}_3$ ([up quark](#def:up-quark)); t
 |-------------|-------|-------|----------|
 | $e$-$\mathfrak{p}$ | $\sigma_0\sigma_1\sigma_0$ (Hopf closure) | $\mathcal{B}_3$ | Electron-nucleus Coulomb |
 | $e$-$e$ | $\sigma_0\sigma_1\sigma_0$ | $\sigma_0\sigma_1\sigma_0$ | Electron-electron repulsion |
+
 The photon is not a knot, so it has no row in this table: it is an element of $H_3(q)$, treated in the next subsection.
 
 **The photon acts by left multiplication on $H_3(q)$**
@@ -163,5 +164,5 @@ $$
   \prod_{i \in \mathrm{affected}} \frac{\hat{V}_i^{\mathrm{final}}}{\hat{V}_i^{\mathrm{initial}}}
 $$
 
-The generators factorize — each affected generator contributes
+The generators factorize: each affected generator contributes
 independently to the Skein polynomial ratio. In the compositional network calculus of Baez and Fong \cite{baez-fong2018}, open passive linear two-ports form a dagger compact category of cospans whose black-box functor lands in Lagrangian Dirichlet--Neumann relations over a field, composing sequential stages by relational Schur elimination of internal boundary variables; here each stage acts over $\mathbb{Z}[q, q^{-1}]$ on the two-dimensional Gröbner--Shirshov normal-form module without division, preserving the noncommutative Hecke generator order across sequential compositions.

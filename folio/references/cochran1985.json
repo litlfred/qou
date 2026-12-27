@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cochran1985",
+  "type": "article-journal",
+  "title": "Concordance invariance of coefficients of Conway's link polynomial",
+  "author": [
+    {
+      "family": "Cochran",
+      "given": "Tim D."
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "82",
+  "issue": "3",
+  "page": "527-541",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  }
+}

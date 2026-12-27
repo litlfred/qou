@@ -14,6 +14,7 @@ export default proposition({
     "prop:type-d-algebra-level-k",
     "prop:exceptional-algebras-level-k",
     "prop:exceptional-algebras-local-modules",
+    "prop:type-d-algebra-local-modules",
   ],
   cites: ["kirillov-ostrik2002", "mckay1980graphs", "klein1888"],
   tags: [

@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morishita2002",
+  "type": "article-journal",
+  "title": "On certain analogies between knots and primes",
+  "author": [
+    {
+      "family": "Morishita",
+      "given": "Masanori"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "550",
+  "page": "141-167",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  }
+}
