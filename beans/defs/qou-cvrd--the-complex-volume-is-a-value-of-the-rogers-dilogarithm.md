@@ -4,7 +4,7 @@ title: 'The complex volume of a hyperbolic 3-manifold is a value of the Rogers d
 status: in-progress
 type: task
 created_at: 2026-12-27T18:36:11Z
-updated_at: 2026-12-27T18:36:11Z
+updated_at: 2026-12-27T19:28:16Z
 parent: qou-rtxm
 ---
 
@@ -16,3 +16,5 @@ To do:
 3. A theorem with a written proof in the paper; links in place of the neumann2004 citations where the proved statement covers them.
 
 Claimed 2026-12-27 by "Clear stalled milestone items, part 1" (session_01Qmmkt7PMZNBmBucEeLrTrE).
+
+2026-12-27: proved in Lean with no hypothesis left. `complexVolume_eq_rogers` (QOU/Transcendental/HyperbolicVolume/Neumann/ComplexVolumeRogers.lean): exact value modulo pi^2 on the extended Bloch group for the complete manifold and for Dehn fillings, an integral solution of Neumann's equation, and one symbol for each tetrahedron modulo pi^2/6. New ring files: AngledGluingDual, AngledGluingAlternating, MathlibExt AlternatingQuad, AlternatingFiveTerm, TorsionFreeCoordinates. Branch claude/complex-volume-rogers-2026-12-27, issue #20972. Not covered: a manifold without a geometric ideal triangulation. The paper text waits for litlfred's card.
