@@ -2,7 +2,7 @@
 # qou-khmu
 $schema: bean/1.0.0
 title: 'GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - research
     - open-derivation
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-27T11:15:00Z
+updated_at: 2026-12-27T11:25:00Z
 parent: qou-6qbv
 ---
 Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.
@@ -59,3 +59,5 @@ S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signatur
 ## 2026-12-27 claimed (thread "Prove Radó triangulation in Lean", session_0151ZZJvwbNxnTbLyxe8vS9D)
 
 Claimed after the Radó work (qou-0nr6, PRs #19785, #20048, #20552) finished. Starting with the literature-first and corpus-grep pass; no lift will be chosen because it yields genus 4.
+
+2026-12-27 released (same thread). Corpus check: G2 is an owner-named choice (ruling 2026-12-03, owner-rulings.md row "G2: the base curve carries the full S5 symmetry, as a named choice"); the owner's follow-up question (do the degree-2 and degree-3 covers interact) is answered in docs/audits/2026-12-03-bring-gaps-status.md and BringResolventWeyl.lean. No derivation route for why the base carries S5 was found in the literature pass; the remaining analytic step is qou-gu23, which PR #20427 (conditional on BranchTriangulable) and PR #20552 (which proves that class's statement in tools/lean-rado) together cover modulo the v4.24/v4.32 toolchain gap. Nothing tractable to do here now; released to todo. Open; do not close.
