@@ -195,7 +195,7 @@ The owner, 12:34 UTC: *"all of these graphs need to lie on brings surface...."* 
 - At most 45 bonds for 10 nucleons (all pairs), 51 for 11, and close to 3 per nucleon for large A. The bound per nucleon is highest at A = 11 (4.64), then falls towards 3. **So with a fixed energy per bond the energy per nucleon is bounded, with no range put in.**
 - A large ball of the three-dimensional face-centred lattice does not fit with all its contacts. Adding sites outwards, the bound is first broken at 39 nucleons (136 bonds, 135 allowed). So this reading conflicts with N47 for larger nuclei.
 
-- The complete graph on A points can be drawn on genus 4 for A ≤ 10 (Ringel and Youngs: genus ⌈(A-3)(A-4)/12⌉). So if the pull only counts bonds, up to ten nucleons all touch each other, there is no shape to choose, and groups of four are not special. Shapes begin at A = 11.
+- The complete graph on A points can be drawn on genus 4 for A ≤ 10 (Ringel and Youngs: genus ⌈(A-3)(A-4)/12⌉). So if the pull only counts bonds, up to ten nucleons all touch each other, there is no shape to choose. Shapes begin at A = 11. Once motion is counted, groups of four can be special after all (§5.10).
 
 **Reading B: nucleons sit on the sites of a regular tiling of the surface.** Three graphs are natural. All three are vertex-transitive (computed from the symmetry group, `bring_graphs.py`; the first two spectra agree with the paper).
 
@@ -243,9 +243,53 @@ In both cases q takes every complex value on the surface; it is not confined to 
 
 *What the paper's q(p) does to the extension* (by hand). It is real and at least 1. So wherever q(p) > 1 the two roots are told apart by size, and q(p) itself is a global choice of root. **The extension then splits into two copies, even though q varies, and it gives no new sites.** The two copies meet only at points where q(p) = 1. The connected 60-site cover needs a complex-valued q for which some loop on the surface exchanges q and 1/q. So the obstacle to the growing covers is that q(p) ≥ 1, not that q varies.
 
-*Effect on §5.8.* The pressure there uses one shunt m² = δ - 2 for the whole surface. With a varying q the shunt is m²(p) = δ(p) - 2, larger where q(p) is larger. Those figures hold only where q is nearly constant.
+*Effect on §5.8.* The pressure there uses one shunt m² = δ - 2 for the whole surface. With a varying q the shunt is m²(p) = δ(p) - 2, larger where q(p) is larger. Those figures hold only where q is nearly constant. The owner's wording of 12:45 UTC is that a non-constant q inside a nucleus isn't directly observable. So q is taken constant across a nucleus below, as an approximation; indirect effects are not excluded.
 
 **Large nuclei.** One double cover only doubles the room: 60 sites, or 240 nucleons at four per site. A tower has no upper limit. Without branch points, the smallest step that keeps S₅ is made of four quadratic extensions together. It has 16 sheets, 480 sites and genus 49 (the first cohomology mod 2 is two copies of the irreducible four-dimensional module, `bring-h1-mod-two`). It can be repeated. Reading A needs none of this, because plain Bring already takes any number of nucleons.
+
+### 5.10 The two readings side by side
+
+The owner skipped the choice between the readings, so both are worked out. q is constant across the nucleus. K is the energy of a hop. No measured value was used. "Best found" means a random search, not a proof.
+
+**Motion under reading A.** Every corner holds one nucleon, so a nucleon can only trade places with a neighbour. By exclusion the cost is K Σ over bonds of (1 + P), where P swaps the spin-isospin labels of the two nucleons. It is between 0 and 2K per bond. It is 0 for a pair with antisymmetric labels, so a group of four different nucleons, all touching, costs nothing. (Waves with four nucleons per level, as in §5.7, do not fit here: they put several nucleons on one corner while counting its bonds once.) For a complete graph the cost is exactly K[A(A-1)/2 + sum of contents of the Young diagram], which the code reproduces.
+
+**A, bonds only, energy b per bond** (`swap_shapes.py`; exact energy for each graph, best graph found, A ≤ 10 and 12):
+
+| Pull per bond | Best arrangement for equal protons and neutrons | Neutrons alone |
+|---|---|---|
+| b = 0.5 K | separate groups of four | separate pairs |
+| b = K | 8 is still level with two separate groups of four | pairs; larger pieces only draw level |
+| b = 1.25 K and 1.5 K | one piece, not all pairs bonded | one piece from 3 on |
+| b ≥ 2 K | one piece with every bond allowed (54 found at A = 12) | one piece |
+
+- **Groups of four** are preferred when b is below a threshold between K and 1.25 K. The upper end is exact: eight nucleons all touching cost 20 K for 16 extra bonds.
+- **Special numbers.** Weak pull: multiples of 4. Strong pull: the bond count alone has its kink at 10 and 11, the largest number that can all touch and the next.
+- **Large A** (by hand). The energy per nucleon tends to a value between 3b - 1.875 K and 3b. The first comes from a trial arrangement of groups of four with every allowed bond between them. So it levels off. At b = 3K, twelve nucleons already have 10.1 K each, above the limit of at most 9 K, so there is a peak at some finite size.
+
+**A, pull through the graph** (Green function of the nucleons' own graph): at q = 1.1 the pull hardly notices how many bonds there are, so from b = K on the best graphs are trees, with A - 1 bonds, except at 2, 3 and 4. At q = 2.5 groups of four stay separate up to about twice K. Here b is the pull of a lone bonded pair.
+
+**B, 30 corners** (`site_shapes.py`, Hartree-Fock with pull -u G(x, y) between every pair, also on one site; `full_sites.py` for filled sites). r is the pull between neighbours over K.
+
+- **Four per site** follows from exclusion, if spin and the proton-neutron label are both counted.
+- **Weak pull** (r ≤ 0.3): nucleons spread over the whole surface. Special numbers 4, 48, 68, 84, 104, 120, from the level multiplicities. For neutrons alone 2, 24, 34, 42, 52, 60.
+- **Strong pull** at q = 2.5 (r ≥ 1): sites fill with four each and form a compact patch. Five sites make a pentagon. With filled sites only, the special numbers are 20, 32, 48, 72, 88 and 100. The full calculation there did not settle on stable special numbers.
+- **Per nucleon** the pull keeps growing with A. With filled sites it goes from 1.6 at A = 4 to 58.6 at A = 120 at q = 1.1, and from 5.6 to 29.9 at q = 2.5 (units of the neighbour pull). **It does not level off**, because the surface is smaller than the range of the pull.
+- **Neutrons alone.** At q = 1.1 and r = 0.1, forty nucleons have energy -0.12 K each with equal numbers and +0.93 K each as neutrons only. At r = 0.3 the neutrons are below zero too, from about 16 on. Two neutrons always gain, because on a finite surface they cannot get out of range.
+
+**Side by side.**
+
+| | A: bonds don't cross | B: corners, four per site |
+|---|---|---|
+| Shapes | separate groups of four, then one piece | spread out, then compact patches of full sites |
+| Special numbers | multiples of 4 (weak); 10 and 11 (strong) | 4, 48, 68, 84, 104, 120 (weak) |
+| Energy per nucleon | levels off | keeps growing |
+| Largest nucleus | none | 120 |
+| Two neutrons | bind at any pull | gain at any pull |
+| Free numbers | K and b/K | K, u/K, and q through the range |
+
+**Against measured values, for comparison only.** Nuclei with equal closed shells are 4, 16, 40, 56 and 100, and two neutrons do not bind. A gives 4 and 16 only as multiples of four. B gives only 4. Both bind two neutrons as well as a proton and a neutron, because the pull does not depend on the labels. Energy per nucleon levels off in nature, as in A and not in B.
+
+**So the first missing piece is the same in both readings: a pull that depends on isospin and spin.** Neither reading derives the ratio of pull to hop.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
