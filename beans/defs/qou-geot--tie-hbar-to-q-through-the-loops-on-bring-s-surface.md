@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:20:00Z
+updated_at: 2026-12-27T05:40:00Z
 parent: qou-geoc
 ---
 
@@ -36,3 +36,13 @@ Being worked by the thread of session cse_01Qmmkt7GZn56LgRXmDx59mY.
 **Open:** what selects s, and litlfred's choice about the premise.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/results.md`, with `LoopFibreTwist.lean` there, recorded at that thread's request.
+
+## The particle premise, 2026-12-27
+
+litlfred chose to **study** the premise that a particle is a marked point on Bring's surface with a form-valued wave function. It is not adopted.
+
+- It exists at every level k ≥ 2, with 1/ħ = n − 2/(k + 2) for the adjoint and n a free whole number (a published Chern class gives the same relation, arXiv:1311.3028).
+- A finite-rank internal space forces the twist to be a root of unity: θ^(6d) = 1, and θ^d = 1 with S₅ (Lean, `ParticleTwist.lean`). So real q ≠ 1 is excluded.
+- It differs from the premise that particles are sources of quantum pressure, which allows real q. litlfred has a card to choose between them.
+
+Source: `/mnt/project-files/hbar-q-loops-2026-12-27/particle-premise.md`.
