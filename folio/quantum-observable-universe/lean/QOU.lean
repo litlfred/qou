@@ -8098,12 +8098,14 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedTurnFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedUnitary
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.AxisValue
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.CurveFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Cutoff
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.DivInvariant
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.FluxInvariant
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.GaugeDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.GlobalTerm
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.InvTurn
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LiftMulRotation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LocalTube
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Patch
@@ -8114,6 +8116,9 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmoothTurn
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmulDet
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubePole
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeTorsion
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TurnLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.WedgeField
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolRegularIdealTet

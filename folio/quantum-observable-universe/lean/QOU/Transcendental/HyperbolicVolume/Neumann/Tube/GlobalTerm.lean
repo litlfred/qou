@@ -2,8 +2,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.FluxInvariant
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SheetOfLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LocalFlux
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Edge.TurnSmul
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MulRotation.MulRotationEntry
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MulRotation.RotationEntries
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.InvTurn
 
 /-!
 # The terms of the triangles for a frame with singular curves
@@ -130,16 +129,8 @@ theorem TurnSection.TubeFrame.Form.exists_term [Countable Γ] {D : Set (Fin 3 �
           (fun j r hr => ⟨hb.memN j r hr, by have := hi.memN j r hr; rwa [H.pos_eq] at this⟩)
           (fun p hp => by
             obtain ⟨ζ, hζ⟩ := F.turn p (hb.sub hp.1) (hi.sub hp.2).2
-            refine ⟨ζ⁻¹, Or.inl ?_⟩
-            have h1 : (ζ : ℂ) * star (ζ : ℂ) = 1 := by
-              rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, Circle.norm_coe]; norm_num
-            rw [hζ]
-            refine sl_ext fun i j => ?_
-            fin_cases j
-            · show S.s p i 0 = (S.s p * rotation ζ * rotation ζ⁻¹) i 0
-              rw [(mul_rotation_entry _ _ i).1, (mul_rotation_entry _ _ i).1, Circle.coe_inv_eq_conj, ← Complex.star_def, mul_assoc, h1, mul_one]
-            · show S.s p i 1 = (S.s p * rotation ζ * rotation ζ⁻¹) i 1
-              rw [(mul_rotation_entry _ _ i).2, (mul_rotation_entry _ _ i).2, Circle.coe_inv_eq_conj, ← Complex.star_def, star_star, mul_assoc, mul_comm (star _), h1, mul_one])
+            obtain ⟨ζ', h1⟩ := exists_inv_turn hζ
+            exact ⟨ζ', Or.inl h1⟩)
           (fun i' j' hij => (H.det _ _ fun e => hij.ne (Fin.succAbove_right_injective (hinj e))).2)
           (fun r hr => E.V_eq _ (hb.sub (hb.mem r hr)) (hZ i r hr) _ _ (hb.sheet.isLift (hb.mem r hr))
             (hi.sheet.isLift (by have := hi.mem r hr; rwa [H.pos_eq] at this)))
