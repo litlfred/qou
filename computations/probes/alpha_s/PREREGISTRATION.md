@@ -21,3 +21,20 @@ Prior knowledge: the committed witness already holds the same Λ^(3) run at PDG 
 - m̄_c and m̄_b are Selected rows, so this arm stays Selected. It does not become Derived.
 - 5-loop running is not implemented; the literature puts it at the 1e-4 level.
 - Nothing is wired. Any change to the scored arm goes to the owner on a card.
+
+## Result (run 2026-12-27, after commit 775fe848d8; predictions not edited)
+This was a throwaway call into the producer's `_evaluate_upward_flow_arms` at the producer's working dps, with Λ^(3) = 327.342 MeV, M_Z(q₀) = 91056.54 MeV and m_τ(q₀) = 1776.969 MeV. No file was written.
+
+| thresholds (m̄_c, m̄_b) | 4-loop | 2-loop | 2L/4L midpoint |
+|---|---|---|---|
+| pure q₀ (1777, 5409 MeV), the published arm | 0.116730 (−1.41σ) | 0.114996 | **0.115863 (−2.37σ)** = the scored value |
+| corpus (1275.7, 4175.79 MeV) | **0.118243 (+0.27σ)** | 0.117061 | 0.117652 (−0.39σ) |
+| PDG (1273, 4183 MeV) | 0.118246 (+0.27σ) | 0.117070 | 0.117658 (−0.38σ) |
+| corpus, m̄_c + 10 MeV | 0.118218 | — | — |
+| corpus, m̄_b + 10 MeV | 0.118238 | — | — |
+
+- **P1 held:** 0.118243, +0.27σ, inside 0.1179–0.1185.
+- **P2 held for the shares.** Averaging in the 2-loop value accounts for −0.00087 (−0.96σ): midpoint 0.115863 against 4-loop 0.116730 on the same thresholds. Placing the thresholds at m_τ and [3]m_τ accounts for −0.00151 (−1.68σ): 0.116730 against 0.118243 at 4 loops. The sum clause was mis-specified. The shares add to −0.00238, against a total gap of −0.00214. The difference, +0.00024, is the corrected endpoint sitting at +0.27σ rather than at 0. The clause should have been stated against the corrected endpoint, not against the measured value.
+- **P3 held:** a 10 MeV change moves α_s(M_Z) by −2.5e-5 for m̄_c and −5e-6 for m̄_b.
+
+**Reading.** The −2.37σ is not in the model's Λ^(3), which is −0.27σ against FLAG. It comes entirely from the published arm's two transport choices. Both run against standard QCD as the literature states it: the thresholds stand in for quark masses the corpus already gives differently, and a 2-loop value is averaged with a 4-loop one. With the corpus's own quark masses at the highest order implemented, the same Λ^(3) gives 0.11824, +0.27σ. The arm stays Selected, because both quark masses are Selected rows and the system is coupled (see the limits above). Nothing is wired. Changing which arm the table publishes is the owner's call.
