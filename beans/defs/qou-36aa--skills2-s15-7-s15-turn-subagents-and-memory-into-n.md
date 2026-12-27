@@ -39,3 +39,6 @@ Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a file mov
 
 ## 2026-12-27 claimed and re-measured (thread "Drain stability epic, third sibling")
 Main 29edf2a17e: 225 labelled entries (167 TRAP, 48 STABLE, 10 BASELINE); every MEMORY.md is now under 200 lines, so the budget part is met. Of the 10 BASELINE entries, 6 name a command and date in prose, 4 name no command, 1 also no date; six are multi-number "re-measure" sections. The measured{} field remains a judgement per entry, so it goes to the owner on a card. Notes: /mnt/project-files/docs-audits-split-2026-12-27/README.md.
+
+
+2026-12-27 (thread Drain stability epic, third sibling): owner card "Traps and stable facts only". qou PR #20950 adds memory/ with 215 folio-memory/v1 nodes (167 TRAP, 48 STABLE), each tagged to processes by agent lane; 0 untagged per readMemoryNodes. Owner card "New memory steward role" -> role memory-steward in litlfred/cat-harness#1536. Open: re-measure the 10 BASELINE entries (4 name no command); switch the hand-written MEMORY.md files to the generated region (owner approval).
