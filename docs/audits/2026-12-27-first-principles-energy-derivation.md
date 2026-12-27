@@ -826,6 +826,30 @@ The thread on joint alpha and beta decay worked out the second and third ideas o
 
 **What still does not follow:** the factor, that isospin enters through τᵃ, and what plays the field that carries the exchange.
 
+### 5.35 The strength of the spin-direction pull, from the Dirac operators in the paper
+
+*Question:* does a Dirac operator in the paper fix the strength of the vertex of §5.32?
+
+**1. The operator in the action has no such vertex.** `dirac-power-expansion-action-terms` says that 𝒟 = q⁻¹N + (1 - q⁻¹)P carries no Clifford action. So nothing in it multiplies a direction by a spin matrix. The frame-coaction candidate of §5.34 is therefore an addition to the action, not a part of it.
+
+**2. The spinor operator in the paper gives strength zero for a nucleon at rest (by hand).** `woronowicz-3d-kostant-quillen-bismut-spinor` has 𝔸 = q⁻¹D + ħ_q m Γ, with ħ_q = 1 - q⁻¹ and DΓ = -ΓD. *Reading chosen here:* D contains σ·p, and Γ is the mass term, so a nucleon at rest is an eigenstate of Γ. Let the mass term φ = ħ_q m vary in space. The square then gains the term q⁻¹[D, φ]Γ, which is of the form σ·∇φ. But this term anticommutes with Γ, so its mean value in any eigenstate of Γ is zero. **A varying q gives no pull that ties the spin of a resting nucleon to a direction.** The operator also contains no isospin.
+
+**3. What would give it: a mass term that can turn (trial, not in the paper).** Replace mΓ by m(Γ cos θ + Γ' sin θ τᵃnᵃ), with a second matrix Γ' that anticommutes with D and Γ. Rotating the angle away leaves
+
+> **(q⁻¹/2) σ·∇θᵃ τᵃ,**
+
+which does not vanish at rest (`turning_mass.py`). So the shape, the isospin and the strength of the vertex all follow from this one assumption. This is the standard pion of chiral models.
+
+**4. One number is still missing, and the paper has already shown that it is free.** The pull is the square of the vertex divided by the stiffness f² of the angle, the energy a slowly changing θ costs: ½ f² ∫ |∇θ|². With the thresholds of §5.32, and the hop K = 1/(4Mℓ²), the deuteron binds when
+
+> **f² ℓ/M is below √2 q⁻²/(8 λ_c), with λ_c the threshold in units of K:** 0.018 at q = 1.1 and 0.0095 at q = 1.5.
+
+`chiral-relations-leave-pion-decay-constant-free` proves that the leading chiral relations leave f free. It is the same kind of gap as the cost of a changing q (§5.27, §5.30): the vertex can be derived, the stiffness cannot.
+
+**The missing statement.** *What does it cost to change a field from one place to the next?* The changing q and the turning angle both wait for it. The action's tr(𝒟²) gives no positive answer for q (§5.30).
+
+**Lean.** The statement of §5.34 that braid words with vacuum pairs see no direction is checked in Lean (`BraidWordsNoDirection.lean`, in the project files and not in this pull request; no `sorry`, standard axioms). It has two parts. What a word leaves on the nucleons commutes with the symmetry. On a three-state block with raising and lowering steps, only multiples of the identity do that. That total spin 1 of the quantum group is such a block is standard and is not part of the file.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
