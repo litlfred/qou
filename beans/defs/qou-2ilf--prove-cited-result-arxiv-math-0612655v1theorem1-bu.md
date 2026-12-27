@@ -68,3 +68,9 @@ Plan for the two open cases (not proved yet):
 - h = u(1): g = h + [g, g] is proved. If [g, g] has dimension 6, then h meets it in 0, so [g, g] is a second complement and the case reduces to h = 0. Otherwise g is perfect of dimension 7, and no compact Lie algebra is.
 - h = 0: g is perfect of dimension 6 with an invariant inner product. Show g = so(3) + so(3), then use ThreeSymmetricLedgerObataUnique (nearlyKahler_unique).
 - So what is missing is the classification of perfect real Lie algebras with an invariant inner product in dimensions 6 and 7, and the existence of the invariant inner product (compactness, from the Einstein property).
+
+2026-12-27 (5): both open cases are settled on the level of Lie algebras in PR #20750 (after #20585 and #20693), given an invariant inner product on g:
+- h = 0: g = so(3) + so(3) (ThreeSymmetricCompactSix), and the structure is unique up to scale by the merged ThreeSymmetricSphereProduct (ThreeSymmetricLeftInvariant).
+- h = u(1): no compact Lie algebra with centre zero has dimension 7 (ThreeSymmetricCompactSeven), so [g, g] is a second complement and carries the standard structure (ThreeSymmetricCircle).
+- ThreeSymmetricAdapted: an adapted basis exists for every strict structure, so IsAdapted is no longer an assumption on the space.
+- Still missing: the invariant inner product itself (compactness, by Myers from the Einstein property) and the manifold part (isometry groups, coverings). Theorem 1 and Lemma 5.1 stay cited.
