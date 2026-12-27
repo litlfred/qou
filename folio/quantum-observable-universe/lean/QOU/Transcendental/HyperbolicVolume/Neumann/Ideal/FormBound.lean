@@ -60,7 +60,7 @@ theorem exists_form_bound {u : (Fin 3 → ℝ) → SL2C} {M M₁ A : Set (Fin 3 
   obtain ⟨γ, hγ, hγA⟩ := hcov p hp₁
   have hγM := hAM hγA
   have hev : ∀ᶠ q in 𝓝 p, q ∈ M := hβ.isOpen.mem_nhds hp
-  have hφ := (det_fderiv_smul γ (hMu hp))
+  have hφ := (jacobian_smul γ (hMu hp))
   refine ⟨fun j => ?_, fun j => ?_, ?_⟩
   · rw [diagForm_smul (hMu hp) (hβ.isLift hp) (hβ.isLift hγM) (hev.mono fun q hq => (hG γ hγ q hq).2) j]
     exact (hpull (hMu hp) k1 (fun i => b1 i _ hγA) j).trans (by simp only [K]; linarith)

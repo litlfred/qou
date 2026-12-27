@@ -32,7 +32,7 @@ theorem InvariantField.triFlux_smul {Γ : Subgroup SL2C} {T : Set (Fin 3 → ℝ
     obtain ⟨a, b, -⟩ := contDiffOn_straightPt v
     exact (b.contDiffAt (a.mem_nhds h1)).differentiableAt (by simp)
   refine triFlux_comp (φ := fun q => toSL2C g • q) hw (fun r hr1 => hd (hr r hr1)) (fun r hr1 => hd (hr' r hr1))
-    (fun r hr1 => (det_fderiv_smul _ (hTu (hm r hr1))).1.differentiableAt) (fun r hr1 => (det_fderiv_smul _ (hTu (hm r hr1))).2.2.ne') (fun r hr1 => ?_)
+    (fun r hr1 => (jacobian_smul _ (hTu (hm r hr1))).1.differentiableAt) (fun r hr1 => (jacobian_smul _ (hTu (hm r hr1))).2.2.ne') (fun r hr1 => ?_)
     fun r hr1 => ?_
   · have h1 : ∀ᶠ q in 𝓝 r, 0 < projDen w q :=
       (show Continuous (projDen w) by unfold projDen; fun_prop).continuousAt.eventually (lt_mem_nhds (hD r hr1))

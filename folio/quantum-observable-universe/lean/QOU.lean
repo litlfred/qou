@@ -7841,6 +7841,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
 import QOU.Core.GluingEdgePotential
+import QOU.Core.GluingFaceElements
 import QOU.Core.GluingFaceSum
 import QOU.Core.GluingFlags
 import QOU.Core.SlTwoColumnSymbol
@@ -8147,6 +8148,9 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.VolCoordPt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsIdealPoints
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv

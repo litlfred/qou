@@ -30,7 +30,7 @@ theorem div_of_invariant {W : (Fin 3 → ℝ) → Fin 3 → ℂ} (γ : SL2C) {p 
     filter_upwards [h, hopen.eventually_mem hp] with q hq hqu i
     have h2 : (q 2 : ℂ) ^ 3 ≠ 0 := pow_ne_zero 3 (Complex.ofReal_ne_zero.2 (ne_of_gt hqu))
     refine mul_left_cancel₀ h2 ((hq i).symm.trans ?_).symm
-    have h3 := (det_fderiv_smul γ hqu).2.1
+    have h3 := (jacobian_smul γ hqu).2.1
     rw [← Complex.ofReal_pow, ← h3]; push_cast; ring
   refine ⟨h1, ?_⟩
   have hφ : ContDiffAt ℝ 2 (fun q : Fin 3 → ℝ => γ • q) p := contDiffAt_smul (Γ := ⊤) ⟨γ, trivial⟩ hp
@@ -38,7 +38,7 @@ theorem div_of_invariant {W : (Fin 3 → ℝ) → Fin 3 → ℂ} (γ : SL2C) {p 
   have h5 : ∀ᶠ q in 𝓝 p, pullField W (fun q : Fin 3 → ℝ => γ • q) q = W q := by
     filter_upwards [h1, hopen.eventually_mem hp] with q hq hqu
     have h6 := triDet_map _ hq
-    have h7 : ((fderiv ℝ (fun q : Fin 3 → ℝ => γ • q) q).det : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (det_fderiv_smul γ hqu).2.2.ne'
+    have h7 : ((fderiv ℝ (fun q : Fin 3 → ℝ => γ • q) q).det : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (jacobian_smul γ hqu).2.2.ne'
     have h8 := fun a b => mul_left_cancel₀ h7 (h6 a b)
     funext i
     fin_cases i
@@ -50,7 +50,7 @@ theorem div_of_invariant {W : (Fin 3 → ℝ) → Fin 3 → ℂ} (γ : SL2C) {p 
   have h7 : triDet (fun i => (partialPt (fun q : Fin 3 → ℝ => γ • q) p 0 i : ℂ)) (partialPt (fun q : Fin 3 → ℝ => γ • q) p 1)
       (partialPt (fun q : Fin 3 → ℝ => γ • q) p 2) = ((fderiv ℝ (fun q : Fin 3 → ℝ => γ • q) p).det : ℂ) := triDet_partialPt_eq_det _
   rw [h6, h7] at h4
-  rw [h4, ← Complex.ofReal_pow ((γ • p) 2), ← (det_fderiv_smul γ hp).2.1]
+  rw [h4, ← Complex.ofReal_pow ((γ • p) 2), ← (jacobian_smul γ hp).2.1]
   push_cast; ring
 
 end QOU.HyperbolicVolume.Neumann

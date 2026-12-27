@@ -44,7 +44,7 @@ theorem abs_fderiv_smul_le (g : SL2C) {p : Fin 3 → ℝ} (hp : p ∈ upperHalfS
   let v : Fin 3 → ℝ := Pi.single j 1
   have hv : v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 = 1 := by fin_cases j <;> simp [v]
   set L := fderiv ℝ (fun q : Fin 3 → ℝ => g • q) p
-  have hL : HasFDerivAt (fun q : Fin 3 → ℝ => g • q) L p := (det_fderiv_smul g hp).1
+  have hL : HasFDerivAt (fun q : Fin 3 → ℝ => g • q) L p := (jacobian_smul g hp).1
   have hl : HasDerivAt (fun s : ℝ => p + s • v) v 0 := by simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p
   have hc : HasDerivAt (fun s : ℝ => (g • (p + s • v)) i) (L v i) 0 := by
     have h2 : HasFDerivAt (fun q : Fin 3 → ℝ => g • q) L (p + (0 : ℝ) • v) := by simpa using hL

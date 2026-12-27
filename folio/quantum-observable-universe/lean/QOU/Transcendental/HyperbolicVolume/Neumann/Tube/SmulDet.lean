@@ -4,7 +4,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnSection.TurnSectionC
 /-!
 # The Jacobian determinant of the action
 
-Archimedean step: T3 det_fderiv_smul
+Archimedean step: T3 jacobian_smul
 -/
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume Q
 attribute [local instance] mobiusAction
 
 /-- **The Jacobian determinant of the action** is the cube of the quotient of the heights. -/
-theorem det_fderiv_smul (g : SL2C) {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) :
+theorem jacobian_smul (g : SL2C) {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) :
     HasFDerivAt (fun q : Fin 3 → ℝ => g • q) (fderiv ℝ (fun q : Fin 3 → ℝ => g • q) p) p ∧
       (fderiv ℝ (fun q : Fin 3 → ℝ => g • q) p).det * p 2 ^ 3 = (g • p) 2 ^ 3 ∧ 0 < (fderiv ℝ (fun q : Fin 3 → ℝ => g • q) p).det := by
   obtain ⟨L, hL, hd⟩ := hasFDerivAt_poincareExt g p hp

@@ -53,7 +53,7 @@ theorem diagForm_smul {u : (Fin 3 → ℝ) → SL2C} {γ : SL2C} {p : Fin 3 → 
   have hd : ∀ {u β : (Fin 3 → ℝ) → SL2C} {p}, IsLift u p β → ∀ i j, DifferentiableAt ℝ (fun q => β q i j) p := fun h i j =>
     (h.contDiffAt i j).differentiableAt (by norm_num)
   have h1 := diagAt_congr (IsLift.smul hp (h.mul_left γ) h' hu) (Pi.single j 1)
-  rw [diagAt_mul_left γ (hd h), diagAt_comp (B := β') (φ := fun q => γ • q) (det_fderiv_smul γ hp).1 (hd h')] at h1
+  rw [diagAt_mul_left γ (hd h), diagAt_comp (B := β') (φ := fun q => γ • q) (jacobian_smul γ hp).1 (hd h')] at h1
   have h2 : ∀ w : Fin 3 → ℝ, diagAt β' (γ • p) w = ∑ i, diagForm β' (γ • p) i * (w i : ℂ) := fun w => by
     have h3 : w = ∑ i, w i • (Pi.single i (1 : ℝ) : Fin 3 → ℝ) := by
       funext k; simp [Finset.sum_apply, Pi.single_apply]
@@ -97,7 +97,7 @@ theorem exists_wedgeField {O : Set (Fin 3 → ℝ)} (hO : IsOpen O) (hOu : O ⊆
     obtain ⟨β', h'⟩ := hu' p hp
     obtain ⟨β₂, h₂⟩ := hu _ (hΓ γ p hp)
     obtain ⟨β₂', h₂'⟩ := hu' _ (hΓ γ p hp)
-    obtain ⟨-, hd, -⟩ := det_fderiv_smul (γ : SL2C) (hOu hp)
+    obtain ⟨-, hd, -⟩ := jacobian_smul (γ : SL2C) (hOu hp)
     have hd' : ((γ • p) 2 : ℂ) ^ 3 = (p 2 : ℂ) ^ 3 * ((fderiv ℝ (fun q : Fin 3 → ℝ => (γ : SL2C) • q) p).det : ℂ) := by
       have h3 : ((γ • p) 2) ^ 3 = (fderiv ℝ (fun q : Fin 3 → ℝ => (γ : SL2C) • q) p).det * p 2 ^ 3 := hd.symm
       rw [← Complex.ofReal_pow, h3]; push_cast; ring
