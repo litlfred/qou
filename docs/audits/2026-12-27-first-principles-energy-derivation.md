@@ -628,6 +628,12 @@ So if a quark strand loops the pair's strand both ways and the two amplitudes ad
 
 On the covering with the quadratic extension both directions occur, one on each sheet (§5.21). Whether they add there depends on how a strand passes between the sheets, which is not defined yet.
 
+**If only the totals of the two directions must agree, a little of the pull survives.** This is from the thread on alpha and beta decay (`joint-alpha-beta.md`, section 10). Give both directions equal weight and keep the histories with as many loops one way as the other. The long-time growth is then the least, over a tilt μ between the directions, of the largest growth factor. The least value is not at μ = 0, because a crossing has mean q³/[3], about 1/3, in a colourless pair. Near q = 1 it is at μ = -(2/3) log q, and the emission amplitude is multiplied by tanh|μ|.
+
+*Two nucleons (checked here by hand, to lowest order).* The loop step tilted by μ is proportional to 2cosh μ + 2h·sinh μ·σ + h²e^(-μ), so each emission carries the factor tanh μ. By symmetry both nucleons have the same μ, whether neutrality is asked of each or only of the pair. The two factors have the same sign, so the pull keeps its sign and is multiplied by tanh²μ.
+
+At q = 1.1 that factor is 0.004. Two nucleons on the face-centred lattice would then need M·l above about 170 instead of 11. **So with no preferred direction the pair pull is far too weak on short contacts.**
+
 **2. No statement in the paper fixes the length of a contact without a measured value.**
 
 - N47 sets it to 3/2 pion lengths. That is a choice, and the pion length is calibrated. It cannot be used in this derivation.
