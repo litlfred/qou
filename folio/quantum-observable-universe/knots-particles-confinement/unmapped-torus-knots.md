@@ -42,10 +42,10 @@ The Standard Model matter/force distinction aligns with winding numbers:
 A generator whose winding interpolates three matter copies binds rather than acts as a standalone particle. This yields the identification:
 
 $$
-  T_{2,9} \longleftrightarrow \text{strong force (gluonic binding)}.
+  T_{2,9} \longleftrightarrow \text{strong force (strong-binding knot)}.
 $$
 
-The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the :refterm[Borromean baryon]{#borromean-baryon}, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ supplies the topological rigidity that holds the configuration together. The zero hyperbolic volume of $T_{2,9}$ aligns with massless gluons.
+The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the :refterm[Borromean baryon]{#borromean-baryon}, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ supplies the topological rigidity that holds the configuration together. The zero hyperbolic volume of $T_{2,9}$ fits a massless carrier.
 
 **The structure of $T_{3,5}$.**
 
@@ -67,8 +67,8 @@ The pair-production mechanism sharpens the $T_{3,5}$ reading and disfavours the 
 
 | Generator | Structure | Candidate | Rationale |
 |-----------|-----------|-----------|-----------|
-| $T_{2,9}$ | Three-fold cover of $T_{2,3}$ | Strong force / gluonic binding | Interpolates 3 color copies of the trefoil; zero volume = massless |
+| $T_{2,9}$ | Three-fold cover of $T_{2,3}$ | Strong force / strong-binding knot | Interpolates 3 color copies of the trefoil; zero volume = massless |
 | $T_{3,5}$ | Cross-link of $m = 3$, $n = 5$ | $gg \to c\bar{c}$ vertex / second-generation quark channel | Colour-threaded $T_{2,5}$; weak-mediator reading disfavoured by $W = T_{2,4}$ |
 
 **Open problem.**
-Make the force interpretation precise. Identify $T_{2,9}$ and $T_{3,5}$ with specific gauge bosons (gluon, $W^{\pm}$, $Z^0$). Compute their Skein interaction terms with matter generators. Compare coupling constants derived from the mass functional with Standard Model values.
+Make the force interpretation precise. Identify $T_{2,9}$ and $T_{3,5}$ with specific gauge bosons. Compute their Skein interaction terms with matter generators. Compare coupling constants derived from the mass functional with Standard Model values.

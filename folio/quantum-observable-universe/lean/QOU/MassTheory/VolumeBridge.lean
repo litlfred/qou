@@ -18,8 +18,9 @@ Per [`mass-endomorphism-conjecture.md` §"Established results"]:
   (via the counit law for the Frobenius mass integrand `Ψ = id` when `∫_A = ε`,
   `QOU.Torsion.MassTraceIdentity.density_eq_unit_of_frobeniusForm_eq_counit`,
   restricted to the Cartan weight centralizer `[K^{⊗n}, ρ(β)] = 0`; not `S² = id`).
-- **Step 2 (proved, `conj:topological-mass-formula`).** The full brane tower
-  sums to `Vol(K_β)/ℏ_q²`.
+- **Step 2 (false as an identity in `q`, `prop:vacuum-volume-scale-not-mass`).** No braid-class mass
+  equals `Vol(K_β)/ℏ_q²`, the vacuum volume scale (`def:vacuum-volume-scale`). Here it is only an assumption
+  at a fixed parameter.
 - **Step 3 (OPEN — the Volume Conjecture).** The Jones–Markov trace
   `tr_M(ρ(β)) = J(K;q)` (a Laurent polynomial) and the hyperbolic volume
   `Vol(K)` (transcendental) are *different* knot invariants; the only known

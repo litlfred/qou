@@ -16,9 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
-  "cites": [
-    "references/schrijver1986theory"
-  ],
   "tags": [
     "lp-duality",
     "complementary-slackness",

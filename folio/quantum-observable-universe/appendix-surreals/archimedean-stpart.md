@@ -5,7 +5,7 @@ An [archimedean](#ex:c-quantum-universe) [quantum observable universe](#def:quan
 | :refterm[Frobenius pairing]{#frobenius-pairing} | $\int_A \circ \mu = \mathrm{id}$ | $= \mathrm{id} + O(\varepsilon)$ |
 | Observability | $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ | $\leq \varepsilon$ |
 | Volume | $g_{\mathbf{1}} = \mathrm{id}$ | $= (1 + \varepsilon) \mathrm{id}$ |
-| Vacuum | $\mathrm{Geom}(\bigcirc) = 0$ | $= \varepsilon$ |
+| Vacuum | $E(\bigcirc) = 0$ | $= \varepsilon$ |
 
 The :refterm[standard-part map]{#standard-part-functor} $\mathrm{St}$ sends every surreal QOU to an archimedean QOU.
 
