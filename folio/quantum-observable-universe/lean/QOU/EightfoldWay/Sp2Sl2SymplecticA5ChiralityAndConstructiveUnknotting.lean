@@ -80,7 +80,7 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
 -- Ref: [deligne-milne1982] P. Deligne & J. S. Milne, Tannakian Categories, LNM 900 (1982), 101–228
 -- Ref: [bourbaki-lie1975] N. Bourbaki, Lie Groups and Lie Algebras, Ch. VIII §13 (C₁ = A₁)
--- Ref: [klein1884] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (1884)
+-- Ref: [klein1884ikosaeder] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (1884)
 -- Ref: [kauffman1991] L. H. Kauffman, Knots and Physics, World Scientific (1991)
 -- Ref: [franks-williams1987] J. Franks & R. F. Williams, Trans. Amer. Math. Soc. 303 (1987), 97–108
 -- Ref: [morton1986] H. R. Morton, Math. Proc. Camb. Phil. Soc. 99 (1986), 107–109

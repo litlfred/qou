@@ -100,7 +100,7 @@ separating Open/Conditional N-Table rows **`N43`**, **`N44`**, and **`N47`** fro
 -- Ref: [mayer1949] M. Goeppert Mayer, Phys. Rev. 75 (1949) 1969–1970.
 -- Ref: [chodos1974] A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn, Phys. Rev. D 10 (1974) 2599.
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388.
--- Ref: [kazhdan-wenzl1993] D. Kazhdan and H. Wenzl, Adv. Sov. Math. 16 (1993) 111–136.
+-- Ref: [kazhdanwenzl1993] D. Kazhdan and H. Wenzl, Adv. Sov. Math. 16 (1993) 111–136.
 -/
 
 set_option autoImplicit false
