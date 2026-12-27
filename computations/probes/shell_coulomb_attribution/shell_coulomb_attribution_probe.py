@@ -35,12 +35,34 @@ M_NUCLEON_MEV = mp.mpf(M_P_MEV_STR)  # unit for hbar^2/m only (CODATA m_p)
 
 
 # ---------------------------------------------------------------- data
+INPUT_SHA = None  # commit whose inputs this run reads; None = the live tree
+
+
+def pin_inputs(sha):
+    """Read the mass table and coulomb_energy as at commit `sha` (owner ruling 2026-12-27:
+    a preregistered probe re-runs on the inputs of its registered run)."""
+    global INPUT_SHA, ce
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import pinned_inputs  # noqa: E402
+    INPUT_SHA = sha
+    ce = pinned_inputs.module_at(sha, "computations/coulomb_energy.py", "coulomb_energy_pinned")
+
+
 def load_rows():
     """Production B_pred_MeV from the mass table; AME2020 binding from data/ame2020.json
     (measured, not estimated). Same measured set as binding_error_anatomy."""
-    w = json.loads((COMP / "mass-table-comprehensive.witness.json").read_text())
+    if INPUT_SHA is None:
+        w = json.loads((COMP / "mass-table-comprehensive.witness.json").read_text())
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import pinned_inputs  # noqa: E402
+        w = json.loads(pinned_inputs.text_at(INPUT_SHA, "computations/mass-table-comprehensive.witness.json"))
     pred = {(r["Z"], r["N"]): r for r in w["data"]["rows"] if r.get("B_pred_MeV") is not None}
-    ame = json.loads((COMP / "data" / "ame2020.json").read_text(), parse_float=str)["entries"]
+    if INPUT_SHA is None:
+        ame_text = (COMP / "data" / "ame2020.json").read_text()
+    else:
+        ame_text = pinned_inputs.text_at(INPUT_SHA, "computations/data/ame2020.json")
+    ame = json.loads(ame_text, parse_float=str)["entries"]
     out = []
     for e in ame:
         Z, A = int(e["Z"]), int(e["A"])
@@ -195,7 +217,11 @@ def shell_dB(rows, lv, gamma, M=2):
 
 
 # ---------------------------------------------------------------- main
+REGISTERED_INPUTS = "98fa665d33b20aa27e843eb419a2c736be4793ba"  # commit of the registered run (owner ruling 2026-12-27)
+
+
 def main():
+    pin_inputs(REGISTERED_INPUTS)
     rows = load_rows()
     heavy = [r for r in rows if r["A"] >= 16]
     res = [r["Bp"] - r["Ba"] for r in heavy]
@@ -305,6 +331,7 @@ if __name__ == "__main__":
     w.add_parameter("q0", mp.nstr(Q0, 20))
     for k, v in o.items():
         w.add_data(k, v)
-    for k, v in o["predictions"].items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, o["predictions"], Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md")
     w.save()
