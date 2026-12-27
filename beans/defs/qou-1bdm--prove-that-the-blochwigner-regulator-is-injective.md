@@ -1,0 +1,14 @@
+---
+# qou-1bdm
+title: Prove that the Bloch–Wigner regulator is injective on K₃^ind(F)⊗ℝ, by comparison with Borel's regulator
+status: in-progress
+type: task
+created_at: 2026-12-27T16:27:04Z
+updated_at: 2026-12-27T16:27:04Z
+parent: qou-rtxm
+---
+
+The depth-2 text (qou-d61q, PR 20866) leaves out this comparison. The Borel regulator ⊗ℝ isomorphism is already on main (qou-c6tz, PR 20267), and Suslin's theorem is in qou-ksu3 (PR 20821). The remaining step is to identify the Bloch–Wigner values at the r₂ complex places with Borel's regulator, up to a nonzero constant, and derive injectivity from that.
+
+## 2026-12-27 16:28Z claimed
+Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).

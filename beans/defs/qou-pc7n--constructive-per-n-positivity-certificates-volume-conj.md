@@ -1,14 +1,14 @@
 ---
 # qou-pc7n
 title: 'Constructive: per-N positivity certificates for the volume conjecture in Q(zeta_N)+'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T16:26:28Z
+updated_at: 2026-12-27T16:28:54Z
 parent: qou-dk7p
 ---
 
