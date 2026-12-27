@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/Audit/OldVolumeCarriersRefuted.lean",
+  "verdicts": {
+    "vol_4_1_eq_rat": {
+      "hash": "c28989f42715",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "It says a decimal literal is rational. The literal is a real number by definition (QOU/MassTheory/MassDerivation.lean); a rational carrier would remove the statement, but that changes a definition."
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "one copy beside the literal, used by this file and by VolumeIndependenceAudit (vol_4_1_eq_ratCast)",
+        "evidence": "The two statements are equal up to unfolding order, and the docstring says the two files cannot import each other, so the shared copy has to sit below both. Not compiled.",
+        "checked": "read"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

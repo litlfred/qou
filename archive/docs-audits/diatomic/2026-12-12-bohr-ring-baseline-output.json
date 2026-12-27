@@ -1,0 +1,16 @@
+{
+ "rho_ring": "0.95325422",
+ "re_a0": "1.1007232",
+ "re_vs_obs_pct": "-21.44",
+ "De_Eh": "0.10048095",
+ "De_vs_obs_pct": "-42.42",
+ "k_Eh_a0sq": "0.87473319",
+ "k_vs_obs_pct": "136.9",
+ "omega_cm1": "6774.5856",
+ "omega_vs_obs_pct": "53.93",
+ "Be_cm1": "98.655052",
+ "Be_vs_obs_pct": "62.12",
+ "obs_rho": "1.40112",
+ "obs_kappa": "0.369194",
+ "note": "D_e(obs)=38297 cm^-1 recalled, NOT verified (not on supplied page)"
+}

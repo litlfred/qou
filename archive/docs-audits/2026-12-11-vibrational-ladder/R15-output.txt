@@ -1,0 +1,4 @@
+(i) omega_e x_e/B_e H2: pred 2.03700 obs 1.994 miss -2.1 % PASS
+(ii) x H2: pred 0.02895 obs 0.02757 miss -4.8 % PASS | depth n = 32.5
+(iii) x D2: pred 0.02048 obs 0.01984 miss -3.1 % PASS
+(iii) x HD: pred 0.02508 obs 0.02403524644978561 miss -4.2 % PASS

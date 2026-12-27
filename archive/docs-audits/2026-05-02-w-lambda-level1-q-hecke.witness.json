@@ -1,0 +1,132 @@
+{
+  "computation": "volume-shell-w-lambda-level1-q-hecke-probe",
+  "computedAt": "2026-12-16T00:09:21.031950+00:00",
+  "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "ansatz": "w_λ^(1) = (d_q(λ)² / [n]_q!) · δ(c(λ)=0); character = q-deformed Hecke chi^λ_q (vs q=1 MN)",
+  "atoms": [
+    {
+      "Z": 1,
+      "N": 1,
+      "A": 2,
+      "n_strands": 6,
+      "n_self_conj_partitions": 1,
+      "total_level1_q": "0",
+      "abs_level1_q": "0",
+      "top_contributions": [],
+      "atom": "D",
+      "binding_per_nucleon_AME": "1.1122831",
+      "time_s": "0.000799875"
+    },
+    {
+      "Z": 2,
+      "N": 1,
+      "A": 3,
+      "n_strands": 9,
+      "n_self_conj_partitions": 2,
+      "total_level1_q": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348",
+      "abs_level1_q": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348",
+      "top_contributions": [
+        {
+          "partition": [
+            3,
+            3,
+            3
+          ],
+          "weight": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+          "character_q": "1.684895596916220320078909319334536548761439043103402288316728685916253944461760550839",
+          "contribution": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348"
+        }
+      ],
+      "atom": "3He",
+      "binding_per_nucleon_AME": "2.57268044",
+      "time_s": "0.000489833"
+    },
+    {
+      "Z": 1,
+      "N": 2,
+      "A": 3,
+      "n_strands": 9,
+      "n_self_conj_partitions": 2,
+      "total_level1_q": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348",
+      "abs_level1_q": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348",
+      "top_contributions": [
+        {
+          "partition": [
+            3,
+            3,
+            3
+          ],
+          "weight": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+          "character_q": "1.684895596916220320078909319334536548761439043103402288316728685916253944461760550839",
+          "contribution": "0.009885738085589647285522610929614244394305055272826578294653409625169986940418549890348"
+        }
+      ],
+      "atom": "3H",
+      "binding_per_nucleon_AME": "2.8272654",
+      "time_s": "0.000456333"
+    },
+    {
+      "Z": 2,
+      "N": 2,
+      "A": 4,
+      "n_strands": 12,
+      "n_self_conj_partitions": 3,
+      "total_level1_q": "0",
+      "abs_level1_q": "0",
+      "top_contributions": [],
+      "atom": "4He",
+      "binding_per_nucleon_AME": "7.0739156",
+      "time_s": "0.00023975"
+    },
+    {
+      "Z": 3,
+      "N": 3,
+      "A": 6,
+      "n_strands": 18,
+      "n_self_conj_partitions": 5,
+      "total_level1_q": "0",
+      "abs_level1_q": "0",
+      "top_contributions": [],
+      "atom": "6Li",
+      "binding_per_nucleon_AME": "5.3323312",
+      "time_s": "0.00052375"
+    },
+    {
+      "Z": 4,
+      "N": 5,
+      "A": 9,
+      "n_strands": 27,
+      "n_self_conj_partitions": 14,
+      "total_level1_q": "10.49225423885018361373016320389116389344862331226468183664446858443965886171067304316",
+      "abs_level1_q": "10.49225423885018361373016320389116389344862331226468183664446858443965886171067304316",
+      "top_contributions": [
+        {
+          "partition": [
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "weight": "0.03709192593111640685073243643996925651965609933536826449165519921483511475717535905888",
+          "character_q": "282.8716486260486762307643772981568885922010815738540626048162905968416420590566930281",
+          "contribution": "10.49225423885018361373016320389116389344862331226468183664446858443965886171067304316"
+        }
+      ],
+      "atom": "9Be",
+      "binding_per_nucleon_AME": "6.4626693",
+      "time_s": "0.002701"
+    }
+  ],
+  "interpretation": "Path (a) corrective option evaluated in 85-dps mpmath: tests whether the q-Murnaghan-Nakayama ribbon-weight character breaks the self-conjugate character cancellations at magic shells (cancellations persist at D, 4He, 6Li).",
+  "scriptFile": "audit_2026_05_02_w_lambda_level1_q_hecke.py",
+  "durationMs": 0,
+  "scriptHash": "4d2759539f7d",
+  "scriptCommitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "commitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

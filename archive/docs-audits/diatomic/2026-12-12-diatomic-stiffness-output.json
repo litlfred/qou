@@ -1,0 +1,14 @@
+{
+ "E_h": {
+  "k_over_Eh_a0sq": "0.04354794367",
+  "omega_cm1": "1511.5717",
+  "ratio_to_measured": "0.343445"
+ },
+ "E_mol=E_h/[2]^2": {
+  "k_over_Eh_a0sq": "0.01076931444",
+  "omega_cm1": "751.69032",
+  "ratio_to_measured": "0.170792"
+ },
+ "k_measured_Eh_a0sq": "0.36919373",
+ "F2a_holds": true
+}

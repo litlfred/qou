@@ -1,0 +1,20 @@
+Frame A: De = 38427.86 cm^-1 = 4.76445 eV
+  H2: omega 4286.38, omega x 119.530, x 0.02789, depth n 33.86
+    (i) nu1: pred 4047.322 obs 4161.166 miss -2.74 % PASS
+    (iv) VQD delta(v) = +0.047 +0.079 +0.116 +0.162 +0.217 +0.287 +0.374 ; spread 0.3264 FAIL
+  D2: omega 3031.68, omega x 59.794, x 0.01972, depth n 48.70
+    (i) nu1: pred 2912.093 obs 2993.617 miss -2.72 % PASS
+    (iii) D0(D2): pred 36926.963 obs 36748.363 miss +0.49 % PASS
+    (iv) VQD delta(v) = +0.060 +0.091 +0.126 +0.164 +0.208 +0.259 +0.318 ; spread 0.2574 FAIL
+Frame B: De = 38388.68 cm^-1 = 4.75959 eV
+  H2: omega 4205.86, omega x 115.198, x 0.02739, depth n 34.51
+    (i) nu1: pred 3975.463 obs 4161.166 miss -4.46 % PASS
+    (ii) omega x: pred 115.198 obs 117.665 miss -2.10 % PASS
+    (iv) VQD delta(v) = +0.048 +0.099 +0.156 +0.220 +0.296 +0.385 +0.492 ; spread 0.4442 FAIL
+  D2: omega 2974.73, omega x 57.628, x 0.01937, depth n 49.62
+    (i) nu1: pred 2859.474 obs 2993.617 miss -4.48 % PASS
+    (ii) omega x: pred 57.628 obs 59.557 miss -3.24 % PASS
+    (iii) D0(D2): pred 36915.719 obs 36748.363 miss +0.46 % PASS
+    (iv) VQD delta(v) = +0.057 +0.108 +0.161 +0.219 +0.282 +0.353 +0.431 ; spread 0.3740 FAIL
+info: R15 Delta with frame-B De: 1.9269 vs 1.994 miss -3.36 %
+info: frame A De vs textbook De(H2) 4.7472 eV (not a preregistered test): +0.36 %

@@ -1,0 +1,19 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules/Prop13PartThree.lean",
+  "verdicts": {
+    "prop1_3_part3": {
+      "hash": "564fd742cdaa",
+      "pullback": {
+        "result": "no",
+        "evidence": "The classification is already algebraic (exists_iso, unique_of_iso); what is left is the choice of the integer k with |q| < |c^n| q^k <= 1, which needs the Archimedean property of the value group."
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "Existence uses exists_mem_Ioc_zpow and uniqueness compares two powers of |q|; each step is used once."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

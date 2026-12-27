@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerConnection/ThetaInv.lean",
+  "verdicts": {
+    "theta_inv": {
+      "hash": "8af32e1dc412",
+      "pullback": {
+        "result": "done",
+        "to": "T0",
+        "route": "jacobiThetaTermField_negSubOne in QOU/Core/QPochhammerThetaTerm.lean, for a unit t",
+        "evidence": "The reflection holds term by term under k -> -k-1, for every q; the old proof went through the triple product and needed |q| < 1.",
+        "checked": "lean"
+      },
+      "simpler": {
+        "result": "done",
+        "route": "MathlibExt.QPochhammerTheta.jacobiTheta_inv",
+        "evidence": "One line from the series identity; theta(1) = 0 is now its case t = 1.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

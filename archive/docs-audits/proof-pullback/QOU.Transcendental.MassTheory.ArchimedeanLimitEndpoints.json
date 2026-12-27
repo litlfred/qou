@@ -1,0 +1,22 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/ArchimedeanLimitEndpoints.lean",
+  "verdicts": {
+    "shiftedOneTerm_bounds": {
+      "hash": "1b100b7086f2",
+      "pullback": {
+        "result": "yes",
+        "route": "the same proof over any ordered field",
+        "evidence": "shiftedOneTerm_bounds in docs/audits/proof-pullback/2026-12-23-checks-2.lean is this proof and its definition with the field changed and nothing else.",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "Each step is a needed two-sided estimate (geometric sum, Bernoulli); no shorter route found after reading it."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

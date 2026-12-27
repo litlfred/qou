@@ -1,0 +1,21 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/QCalculus/GaroufalidisWheelerConnection/M21Shift.lean",
+  "verdicts": {
+    "M21_shift": {
+      "hash": "5089c7785ba8",
+      "pullback": {
+        "result": "no",
+        "evidence": "M21 is a quotient of theta series; the shift itself is the termwise shift jacobiThetaTermField_div_q, which is already algebraic."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "shift each of the eight theta factors that contain t",
+        "evidence": "The old proof cleared denominators through M21_mul and the elliptic factor and so needed four nonvanishing hypotheses. Both products of arguments are (t lambda)^4, so the factors cancel with none of them.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

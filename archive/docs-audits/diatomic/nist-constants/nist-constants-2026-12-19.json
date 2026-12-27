@@ -1,0 +1,83 @@
+{
+ "source": "NIST Chemistry WebBook, Constants of diatomic molecules (Huber & Herzberg), SI units, Mask=1000; fetched 2026-12-19",
+ "url_pattern": "https://webbook.nist.gov/cgi/cbook.cgi?ID=<id>&Units=SI&Mask=1000",
+ "no_constants_table": [
+  "IBr (C7789335); try isotopologue pages"
+ ],
+ "molecules": {
+  "K2": {
+   "nist_id": "C25681805",
+   "re_A": 3.9051,
+   "row": "X 1Σg+: ωe 92.021, Be 0.056743, re 3.9051",
+   "rho_a0": 7.3796,
+   "needed_pbar_minus_1": 6.84
+  },
+  "Rb2": {
+   "nist_id": "C25681816",
+   "re_A": null,
+   "row": "X 1Σg+: ωe 57.31, Be not tabulated, re not tabulated"
+  },
+  "Cs2": {
+   "nist_id": "C12184837",
+   "re_A": 4.47,
+   "row": "X 2Σg+ (sic, as printed): ωe 42.022, Be 0.0127, re 4.47 (footnoted)",
+   "rho_a0": 8.4471,
+   "needed_pbar_minus_1": 8.08
+  },
+  "P2": {
+   "nist_id": "C12185090",
+   "re_A": 1.8934,
+   "row": "re 1.8934",
+   "rho_a0": 3.578,
+   "needed_pbar_minus_1": 2.423
+  },
+  "BF": {
+   "nist_id": "C13768600",
+   "re_A": 1.2625,
+   "row": "re 1.2625",
+   "rho_a0": 2.3858,
+   "needed_pbar_minus_1": 1.037
+  },
+  "KBr": {
+   "nist_id": "C7758023",
+   "re_A": 2.82078,
+   "row": "re 2.82078",
+   "rho_a0": 5.3305,
+   "needed_pbar_minus_1": 4.459
+  },
+  "Se2": {
+   "nist_id": "C12185170",
+   "re_A": 2.166,
+   "row": "X 1 0g+ row: re 2.166 (ground state, Te 0)",
+   "rho_a0": 4.0931,
+   "needed_pbar_minus_1": 3.021
+  },
+  "Te2": {
+   "nist_id": "C10028167",
+   "re_A": 2.5574,
+   "row": "X 1 0g+ row: re 2.5574",
+   "rho_a0": 4.8328,
+   "needed_pbar_minus_1": 3.881
+  },
+  "B2": {
+   "nist_id": "C14452610",
+   "re_A": 1.59,
+   "row": "re 1.590",
+   "rho_a0": 3.0047,
+   "needed_pbar_minus_1": 1.756
+  },
+  "Si2": {
+   "nist_id": "C12597352",
+   "re_A": 2.246,
+   "row": "re 2.246",
+   "rho_a0": 4.2443,
+   "needed_pbar_minus_1": 3.197
+  },
+  "ClF": {
+   "nist_id": "C21377800",
+   "re_A": 1.628313,
+   "row": "isotopologue page '(35)Chlorine monofluoride'; the parent page C7790898 has no table"
+  }
+ },
+ "raw_pages": "raw/<formula>.html (unedited; ClFb.html is C21377800)"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/BraidKnotOctonion/PLSampleBuild.lean",
+  "verdicts": {
+    "exists_fill": {
+      "hash": "4937e7a561fd",
+      "pullback": {
+        "result": "yes",
+        "route": "the same proof over any ordered field",
+        "evidence": "exists_fill in docs/audits/proof-pullback/2026-12-23-checks-2.lean is this proof with the field changed; the floor is replaced by the least grid index (Nat.find below p), so no Archimedean axiom is needed.",
+        "checked": "lean",
+        "to": "T4"
+      },
+      "simpler": {
+        "result": "no",
+        "evidence": "The case split on grid points near the given times is the content; no shorter route found after reading it."
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

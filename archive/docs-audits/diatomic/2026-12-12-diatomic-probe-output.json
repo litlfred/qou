@@ -1,0 +1,64 @@
+{
+ "rotor_ratios_E_J_over_E_1": [
+  {
+   "J": 2,
+   "q_rotor": "3.04370620853",
+   "classical": "3.0",
+   "measured": "2.9906976",
+   "q_vs_meas_pct": "1.7724",
+   "classical_vs_meas_pct": "0.31104"
+  },
+  {
+   "J": 3,
+   "q_rotor": "6.22044127533",
+   "classical": "6.0",
+   "measured": "5.9534882",
+   "q_vs_meas_pct": "4.484",
+   "classical_vs_meas_pct": "0.78125"
+  },
+  {
+   "J": 4,
+   "q_rotor": "10.6690482457",
+   "classical": "10.0",
+   "measured": "9.8604647",
+   "q_vs_meas_pct": "8.2003",
+   "classical_vs_meas_pct": "1.4151"
+  },
+  {
+   "J": 5,
+   "q_rotor": "16.5839588635",
+   "classical": "15.0",
+   "measured": "14.674418",
+   "q_vs_meas_pct": "13.013",
+   "classical_vs_meas_pct": "2.2187"
+  }
+ ],
+ "q_ladder_spacings": [
+  "2.010896867",
+  "2.043706209",
+  "2.098785545",
+  "2.176735067",
+  "2.278404181",
+  "2.404900762"
+ ],
+ "q_ladder_spacing_increasing": true,
+ "measured_spacings_cm1": [
+  "4158.53",
+  "3915.85",
+  "3673.17",
+  "3430.49",
+  "3187.81",
+  "2945.13"
+ ],
+ "measured_spacing_decreasing": true,
+ "free_data_needed": [
+  "r_e (for B_e)",
+  "k (for omega_e)"
+ ],
+ "predictions": {
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ "q0": "1.10997858275138080759166909561"
+}

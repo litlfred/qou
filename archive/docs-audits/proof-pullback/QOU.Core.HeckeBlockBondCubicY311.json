@@ -1,0 +1,66 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Core/HeckeBlockBondCubicY311.lean",
+  "verdicts": {
+    "orth_intertwine_1": {
+      "hash": "caf773364e11",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The orthogonal form contains square roots, so it needs an ordered field with roots; whether the form with squares only is enough for the trace and cubic results was not checked."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "one linear_combination per nonzero entry; the generator writes it",
+        "evidence": "The case-by-case proofs are gone. One theorem for every shape over SeminormalData could still replace all eight files; it is not written.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    },
+    "orth_intertwine_2": {
+      "hash": "58fe4a931a6f",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The orthogonal form contains square roots, so it needs an ordered field with roots; whether the form with squares only is enough for the trace and cubic results was not checked."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "one linear_combination per nonzero entry; the generator writes it",
+        "evidence": "The case-by-case proofs are gone. One theorem for every shape over SeminormalData could still replace all eight files; it is not written.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    },
+    "orth_intertwine_3": {
+      "hash": "7de96b0907ac",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The orthogonal form contains square roots, so it needs an ordered field with roots; whether the form with squares only is enough for the trace and cubic results was not checked."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "one linear_combination per nonzero entry; the generator writes it",
+        "evidence": "The case-by-case proofs are gone. One theorem for every shape over SeminormalData could still replace all eight files; it is not written.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    },
+    "orth_intertwine_4": {
+      "hash": "08355680eed9",
+      "pullback": {
+        "result": "unsure",
+        "evidence": "The orthogonal form contains square roots, so it needs an ordered field with roots; whether the form with squares only is enough for the trace and cubic results was not checked."
+      },
+      "simpler": {
+        "result": "done",
+        "route": "one linear_combination per nonzero entry; the generator writes it",
+        "evidence": "The case-by-case proofs are gone. One theorem for every shape over SeminormalData could still replace all eight files; it is not written.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}

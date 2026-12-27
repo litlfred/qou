@@ -1,0 +1,24 @@
+{
+  "$schema": "proof-pullback-audit/v1",
+  "file": "QOU/Transcendental/MassTheory/KZHolonomy/ConfGeneric/ExistsAvoidSubmodules.lean",
+  "verdicts": {
+    "exists_avoid_submodules": {
+      "hash": "f49826839c54",
+      "pullback": {
+        "result": "yes",
+        "route": "exists_small_avoiding: on a line in a suitable direction, finitely many proper affine subspaces are met finitely often",
+        "evidence": "exists_small_avoiding in docs/audits/proof-pullback/2026-12-23-checks-2.lean proves it over any ordered field and any module, with no topology or measure; the present statement for open sets is its image (exists_avoid_of_isOpen, compiled).",
+        "checked": "lean",
+        "to": "T3"
+      },
+      "simpler": {
+        "result": "yes",
+        "route": "exists_small_avoiding, shared with GenPos.exists_step",
+        "evidence": "Two files use Lebesgue null sets for one linear fact. exists_avoid_of_isOpen in docs/audits/proof-pullback/2026-12-23-checks-2.lean proves this statement for every topological real vector space.",
+        "checked": "lean"
+      },
+      "reviewer": "agent:strangler-thread-2026-12-23",
+      "reviewed_at": "2026-12-23"
+    }
+  }
+}
