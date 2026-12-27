@@ -5,7 +5,7 @@
 *The $H$-$H$ interactions are:*
 - *$\mathfrak{p}_{H_i}\mathfrak{p}_{H_j}$: EM repulsion ($\sigma$)*
 - *$e_{H_i} e_{H_j}$: EM repulsion ($\sigma$)*
-- *$\mathfrak{p}_{H_i} e_{H_j}$: EM attraction ($\sigma^{-1}$) — a **non-bonding** attraction (no shared pair)*
+- *$\mathfrak{p}_{H_i} e_{H_j}$: EM attraction ($\sigma^{-1}$), a **non-bonding** attraction (no shared pair)*
 
 *Minimising $\Phi_1$ over strand orderings distributes the 4 H atoms to maximise separation of repulsive crossings, producing the $S_4$-symmetric (tetrahedral) arrangement.*
 
