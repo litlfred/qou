@@ -1137,9 +1137,12 @@ import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
 import MathlibExt.GroupHomologyCoefficients
+import MathlibExt.LevelBlockSum
 import MathlibExt.LineBaseChange
 import MathlibExt.LineDetection
 import MathlibExt.LineFaces
+import MathlibExt.LineGenerators
+import MathlibExt.LineInjectivity
 import MathlibExt.PlaneBloch
 import MathlibExt.PlaneBlochImage
 import MathlibExt.PlaneBlochMap
