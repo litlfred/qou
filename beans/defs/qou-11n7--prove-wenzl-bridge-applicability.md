@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-27T12:20:00Z
+updated_at: 2026-12-27T11:45:00Z
 targets:
     - 'conj:wenzl-bridge-applicability-qou'
     - 'cor:lr-tensor-character-bridge'
@@ -54,3 +54,7 @@ Audit `docs/audits/2026-12-27-wenzl-bridge-applicability-tl-fullness.md` (branch
 ## 2026-12-27 option A done (PR #20602)
 
 Owner card 11:02Z chose option A. PR https://github.com/litlfred/qou/pull/20602: Lean `QOU.BraidsAndKnots.KauffmanTLReduction` (braid_defect, quadratic, hecke_normalisation; sorry-free), `wenzl_bridge_ribbon_trace_scaled` (sorry-free), conj:wenzl-bridge-applicability-qou narrowed to Temperley–Lieb fullness. Bean stays open: fullness is unproved from the axioms. Next: option B (torus O(T) independence test against axioms 2, 3(a), 4) as a backup.
+
+## 2026-12-27 backup option B (torus test): not a model
+
+Torus O(T), V = L ⊕ L⁻¹, braiding q^{ab}·flip. End(V⊗V) has rank 6, so it is not TL-full. But it is not a model of the axioms: O(T) is commutative, so the adjoint coaction a ↦ a₂ ⊗ S(a₁)a₃ is trivial on group-likes, and ker ε is all invariant. Hom(1, Ad(A)) ≠ 0, so observability 3(a) fails. Scope (a): this candidate does not show independence. 3(a) excludes abelian Hopf objects, so a counterexample must be non-abelian, with a non-TL braiding on a rank-2 self-dual V. No such candidate is in hand. By hand, no Lean.
