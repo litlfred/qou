@@ -201,6 +201,8 @@ export default chapter({
         "hashimoto-trace-walk-count-proof",
         "ihara-newton-identities",
         "ihara-newton-identities-proof",
+        "ihara-euler-product",
+        "ihara-euler-product-proof",
         "bring-vertex-graph-ramanujan",
         "bring-vertex-graph-ramanujan-proof",
         "bring-h1-mod-two",
