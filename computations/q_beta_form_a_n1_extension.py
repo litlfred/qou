@@ -228,7 +228,7 @@ def main() -> int:
     delta_net_num = eval_at_q0(delta_net)
     E0_cal_num = q_codata / abs(delta_net_num)
     # Bounded symmetric q-dilogarithm closure candidate
-    # (conj:alpha-k-categorical-closure):
+    # (posited; not the sum in prop:markov-prefactor-resummation):
     #   E_0^{full,Li_2^q} = E_0^{(N=0)} · (1 + (-Li_2^q(-ℏ_q²)))
     # Centralized helper from derived_masses (avoids duplication).
     from derived_masses import li2q_symmetric  # noqa: E402
