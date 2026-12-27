@@ -16,6 +16,6 @@ $$
 2. *positive stabilisation: $\widehat{\mathrm{tr}}_{m+1,\,e+1}(X\sigma_m) = \widehat{\mathrm{tr}}_{m,e}(X)$ for $X \in H_m$;*
 3. *negative stabilisation: $\widehat{\mathrm{tr}}_{m+1,\,e-1}(X\sigma_m^{-1}) = \widehat{\mathrm{tr}}_{m,e}(X)$ for $X \in H_m$.*
 
-*Hence, by Markov's theorem \cite{markov1936, birman1974}, the value of $\widehat{\mathrm{tr}}$ on the image of a braid depends only on the isotopy class of its closure.*
+*Hence, by [Markov's theorem](#prop:markov-theorem), the value of $\widehat{\mathrm{tr}}$ on the image of a braid depends only on the isotopy class of its closure.*
 
 With $N = m + 1$ strands the factor is $(z\,z_-)^{-(N-1)/2}(z/z_-)^{-e/2}$, the writhe normalisation \cite{jones1987} of [transfer-matrix level independence](#conj:transfer-matrix-level-independence). The square roots are not taken: $a$ and $b$ are given with the two relations above, so the statement holds over any commutative ring in which such units exist.

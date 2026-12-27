@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
     "def:reeb-thermal-circle",
     "def:reeb-charge-circle",
     "rem:reeb-u1-five-roles",

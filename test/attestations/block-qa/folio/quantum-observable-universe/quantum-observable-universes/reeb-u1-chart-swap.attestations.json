@@ -107,6 +107,38 @@
         "severity": "major",
         "evidence": "reeb-u1-chart-swap.lean: structure fields 'chartSwap_eq_torus : chartSwap = torusT' and 'reebFlow_eq_torus : reebFlow = torusT'; theorem eqReeb ... := by rw [d.chartSwap_eq_torus, d.reebFlow_eq_torus].",
         "notes": "md asserts chart-swap subgroup = Reeb subgroup = image of T_q in Aut(P(V)). Lean QOU.ChartSwap.eqReeb is a rw through two structure fields chartSwap_eq_torus and reebFlow_eq_torus of ChartSwapReebData, i.e. Steps 2-3 (the whole content) are assumed; only Step 4 transitivity is checked, over an abstract group G with arbitrary subgroups (self-assuming hypothesis, Class A). The narrative proof states this honestly. Proposed fix: formalise at least the classical q=1 model (SU(2) left T-action on CP^1, Z ↦ e^{iΘ}Z and exp(tξ) both have image = T-image, Θ = -t) and repoint lean.ref, or downgrade the claim to conditional on the two identifications."
+      },
+      {
+        "field_hash": {
+          "md": "859ca5bc0233",
+          "ts": "e6e1454a2e3e",
+          "lean": "d589332c8a3e",
+          "lean_statement": "15ed7b3ef02a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "67a9e195255e97ddf898c84e2b3af0d2f500f0b5",
+        "notes": "Read statement, proof and Lean. reeb_circle_eq_chart_circle states, for every unit q of C: the rotation fixes bc and ad, multiplies cd by e^{i theta} and ab by e^{-i theta} and is the only algebra endomorphism with these values; the Reeb flow at t is the rotation at -t; (H1), (H2) and the equality of the two ranges. The Reeb flow is defined as left translation by diag(e^{it/2}, e^{-it/2}). Generation by ab, bc, cd is sphere_eq_adjoin; the scaling of Z where ad is invertible is chartRot_chart and chart_eq; the criterion on squares is map_chartRot_eq_map_leftTorus_iff and the integer counterexample is map_chartRot_ne_int. The paragraph on orientation uses QOU.Core.QuantumTorusWeights; its remark on real dilations is not formalised. Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "859ca5bc0233",
+          "ts": "d927e2d9b7ce",
+          "lean": "c5ba95dc7bf4",
+          "lean_statement": "e5ff524f0fe0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "94707652b5d5d91fb1bbf69bb9c307508d237557",
+        "notes": "Read statement, proof and Lean. reeb_circle_eq_chart_circle states, for every unit q of C: the phases are the complex numbers of absolute value 1; the rotation fixes bc and ad, multiplies cd by e^{i theta} and ab by e^{-i theta} and is the only algebra endomorphism with these values; the Reeb flow at t is the rotation at -t; (H1), (H2) and the equality of the two ranges. The Reeb flow is defined as left translation by diag(e^{it/2}, e^{-it/2}). Generation of the weight-zero part by ab, bc, cd is weightZero_eq_adjoin with mem_sphere_iff; the scaling of Z where ad is invertible is chartRot_chart and chart_eq; the criterion on squares is map_chartRot_eq_map_leftTorus_iff and the integer counterexample is map_chartRot_ne_int. The paragraph on orientation uses QOU.Core.QuantumTorusWeights; its remark on real dilations is not formalised. Written by the author of the proof, not an independent review."
       }
     ],
     "proof-statement-integrity": [
