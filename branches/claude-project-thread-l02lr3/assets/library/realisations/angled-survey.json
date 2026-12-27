@@ -34,6 +34,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -62,6 +70,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -90,6 +106,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -118,6 +142,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -146,6 +178,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -174,6 +214,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -202,6 +250,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     },
@@ -230,6 +286,14 @@
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#conj:shared-denominator-cusp-holonomy"
+      },
+      {
+       "label": "prop:gluing-criterion",
+       "title": "Shapes that solve the gluing equations give a hyperbolic structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/gluing-criterion.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:gluing-criterion"
       }
      ]
     }
@@ -671,52 +735,52 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 51,
+   "files": 55,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled",
-     "files": 22,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
+     "files": 23,
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
-     "files": 13,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Core"
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
-     "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+     "path": "folio/quantum-observable-universe/q-geometry",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
-    },
-    {
-     "path": "folio/quantum-observable-universe/q-geometry",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

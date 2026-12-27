@@ -40,6 +40,42 @@
    }
   },
   {
+   "claim": "arxiv-math-0611521v1#theorem:3.5",
+   "kind": "theorem",
+   "number": "3.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QAlien/RamisSauloyAlien.lean",
+      "line": 45
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.QAlien.RamisSauloyAlien",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.QAlien.RamisSauloyAlien/MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Ramis–Sauloy, Theorem 3.5.** Let `|q| > 1`, let `S A d` be the summation of `A` in each\nnonresonant direction `d`, let `a ∈ ℂˣ`, and let `c₀` be a generic direction with `a ∉ [-c₀; q]`.\nFor every module `A` the function `d ↦ LS_{d,a}(A) = log (S_{c₀}(a)⁻¹ S_d(a))` is meromorphic on\n`ℂˣ`. Its residues `Δ_c(A) = Res_{d = c} LS_{d,a}(A) dd / d`, the `q`-alien derivations, form an\nelement of the Stokes Lie algebra `𝔰𝔱`: they are functorial, satisfy the Leibniz rule for tensor\nproducts, and vanish on pure modules. Each `Δ_c(A)` is strictly triangular for the slopes, and it\nis `0` if `c` is not resonant for `A` and `a ∉ [-c; q]`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "The q-alien derivations lie in the Stokes Lie algebra",
+   "pages": "14-16",
+   "section": "Stokes operators are galois",
+   "sectionFile": "sections/sec-005-31-stokes-operators-are-galois.md",
+   "excerpt": {
+    "text": "Let |q| > 1, a in C*, and let A be a q-difference module with integral slopes. For a generic base direction c_0 put LS_{d,a}(A) = log(S_{c_0}F_A(a)^{-1} S_d F_A(a)), a meromorphic function of the direction d on the elliptic curve C*/q^Z. The residue of LS_{d,a}(A) at d = c, the q-alien derivation at c, lies in the Stokes Lie algebra st(A): it is functorial, satisfies the Leibniz rule for tensor pr",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-math-0611521v1#theorem:3.8",
    "kind": "theorem",
    "number": "3.8",
@@ -82,10 +118,24 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.QDiffSummation.RamisSauloySummation/MathlibExt.QDiffSummation.ramis_sauloy_proposition_2_5"
      }
     ]
+   },
+   {
+    "claim": "arxiv-math-0611521v1#theorem:3.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.5",
+    "pages": "14-16",
+    "lean": [
+     {
+      "name": "MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.QAlien.RamisSauloyAlien/MathlibExt.QAlien.QModule.ramis_sauloy_theorem_3_5"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 1
+   "proved": 2
   },
   "notListed": {},
   "citedBy": {
@@ -94,17 +144,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

@@ -224,22 +224,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d9e0249213135ce993485f7408fdc03d153ede0a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/9f0cb0d78963016e2ce35bb21208c027f3f16c93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
     }
    ]
   }

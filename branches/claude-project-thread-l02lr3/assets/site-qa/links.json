@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19297,
+ "pages": 19365,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -131,171 +131,219 @@
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-dmod/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-dmod/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-dmod/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-dmod/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-dmod/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-dmod/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-etrq/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-ffrm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-khsd/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-mr15/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-mr15/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-mr15/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mr15/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mr15/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mr15/index.html",
+   "page": "en/beans/qou-ct15/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
+   "page": "en/beans/qou-dbtw/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
+   "page": "en/beans/qou-dbtw/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-dbtw/index.html",
+   "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-dbtw/index.html",
+   "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-dbtw/index.html",
+   "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-s2gt/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-dbtw/index.html",
+   "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
    "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
    "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
    "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-sgcr/index.html",
+   "page": "en/beans/qou-etrq/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-flgf/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hbk3/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-mstw/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-sngl/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-stpe/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-swlk/index.html",
    "href": "../qou-5vkl/"
   },
   {
@@ -70555,6 +70603,18 @@
   {
    "page": "en/folio-assistant-core/bibliography/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-l02lr3/en/folio-assistant-core/bibliography/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/baader-blair-kjuchukova2021/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-l02lr3/en/folio-assistant-core/bibliography/references/baader-blair-kjuchukova2021/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/gross-nesme-vogts-werner2012/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-l02lr3/en/folio-assistant-core/bibliography/references/gross-nesme-vogts-werner2012/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/jones-lim2023/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-l02lr3/en/folio-assistant-core/bibliography/references/jones-lim2023/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/majid1998-braided-reconstruction/index.html",

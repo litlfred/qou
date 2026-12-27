@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two"
@@ -109,7 +110,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The second condition can be met. Let <code class="language-math math-inline">R</code> be a nonzero commutative Noetherian ring, <code class="language-math math-inline">M</code> a free <code class="language-math math-inline">R</code>-module of rank <code class="language-math math-inline">n</code>, and <code class="language-math math-inline">w = \sum_{i,j} E_{ij}\, x_i \otimes x_j \in M \otimes M</code> with <code class="language-math math-inline">E</code> invertible. Then <code class="language-math math-inline">R\langle x_1, \dots, x_n\rangle/(\sum_{i,j} E_{ij}\, x_i x_j)</code> is left and right Noetherian if and only if <code class="language-math math-inline">n \le 2</code>. Over a field this is a theorem of Zhang <span class="cite" data-keys="zhang1998">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zhang1998/">Zhang 1998</a>]</span>. No parameter <code class="language-math math-inline">q</code>, classical limit or inner product enters.</p>
 </li>
 </ol>
-<p><strong>Remark (not part of the proved statement).</strong> The base-change hypothesis of item 1 is not a consequence of the axioms: the Temperley--Lieb fibre functors of <span class="cite" data-keys="bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span> exist in every rank <code class="language-math math-inline">n \ge 2</code> and are not unitary for <code class="language-math math-inline">n \ge 3</code>. Where the hypothesis holds, item 1 excludes them by the size of the exterior square at <code class="language-math math-inline">q = 1</code> rather than by a positivity test. Once <code class="language-math math-inline">n = 2</code>, the ranks <code class="language-math math-inline">\operatorname{rank}\tau(W_k) = k + 1</code> of the simple objects follow from the Clebsch--Gordan recurrence, as in item 3.</p>
+<p><strong>Remark (not part of the proved statement).</strong> The base-change hypothesis of item 1 is not a consequence of the axioms: the Temperley--Lieb category has <a href="../../../../../en/quantum-observable-universe/#prop:fibre-functors-from-forms">fibre functors of every rank <code class="language-math math-inline">n \ge 3</code></a>, over every ring and for every loop value <code class="language-math math-inline">\delta</code>. A unitary one has <code class="language-math math-inline">n \le |\delta|</code>, so for <code class="language-math math-inline">|\delta| &#x3C; 3</code> none of rank <code class="language-math math-inline">n \ge 3</code> is unitary. Where the hypothesis holds, item 1 excludes them by the size of the exterior square at <code class="language-math math-inline">q = 1</code> rather than by a positivity test. Once <code class="language-math math-inline">n = 2</code>, the ranks <code class="language-math math-inline">\operatorname{rank}\tau(W_k) = k + 1</code> of the simple objects follow from the Clebsch--Gordan recurrence, as in item 3.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -120,7 +121,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>prop:transcription-fibre-rank-two</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Classical specialization forces fibre rank two and rational emergent unitarity</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity</li><li>papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth</li><li>papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two</dd>
 <dt>cites</dt><dd><ul><li>references/bichon2003</li><li>references/zhang1998</li></ul></dd>
 <dt>tags</dt><dd><ul><li>fibre-functor</li><li>unitarity</li><li>volume-constraint</li><li>key-result</li></ul></dd>
