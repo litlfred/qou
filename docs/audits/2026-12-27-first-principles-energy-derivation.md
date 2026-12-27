@@ -1239,11 +1239,24 @@ So the premise for 3/8 needs isospin to cross with colour **if both kinds of pai
 
 *Owner, 16:36 UTC: nuclear isospin and the weak isospin on the five strands "should be different in model".* This replaces the identification used in §5.47.
 
-**Drafted definition (not in the paper, waits for the owner).** F is a second copy of the two-state module, distinct from the weak doublet V. A quark strand carries colour and F. Up and down are the weights I₃ = ±1/2 of F for quarks of both handednesses, with charge Q = I₃ + B/2. On a left-handed quark a map from V to F keeps the weight; a right-handed quark has no weak isospin and keeps I₃. The map is not assumed to respect crossings.
+**Definition (approved on a card at 16:46 UTC, "Yes, open a draft PR"; named choice N71 in draft pull request #20898).** F is a second copy of the two-state module, distinct from the weak doublet V. A quark strand carries colour and F. Up and down are the weights I₃ = ±1/2 of F for quarks of both handednesses, with charge Q = I₃ + B/2. On a left-handed quark a map from V to F keeps the weight; a right-handed quark has no weak isospin and keeps I₃. The map is not assumed to respect crossings.
 
 - **The direction of F against colour is open again,** and sin²θ = 3/8 says nothing about it. The definition does not fix it: a right-handed quark puts no condition on it, and parity reverses colour and F together. By hand: the map from V to F respects the crossing exactly when both cross in the same direction, since the crossing and its inverse have different eigenvalues for q² ≠ 1.
 - **Both directions are carried.** The strand-order sum of §5.45 stays possible as a source of the pull if spin crosses with colour.
 - **One caution.** `labelled-mass-trace` reads the same braid word in colour and in the isospin label, in the same direction. Today's hadron masses therefore use "isospin with colour". The proton word is conjugate to its mirror image and does not notice. Other words may, and that has not been computed.
+
+### 5.49 A second pull on two neutrons has little room
+
+*Found by the thread that puts the lattice on Bring's surface; the bound was rechecked here by hand.* §5.40 asked for a pull that neutrons also feel, too weak to bind two of them. Let two neutrons with opposite spin be pulled with strength r·v, and the deuteron with v. Each nucleon keeps the hopping energy 12 K when its neighbours are occupied, as in all runs here.
+
+- **Upper bound.** Fill the lattice with neutrons, spins up and down in alternate layers. Each has 8 neighbours of opposite spin, so 4 such pairs per neutron, and each pair has spin 0 with weight 1/2. The energy per neutron is at most 12 K - 2 r v.
+- **So neutron matter binds once v/K > 6/r.** A deuteron needs v/K > 7.80. A bound deuteron with unbound neutron matter therefore needs r < 0.77.
+- **At r = 0.736** (the strength in today's code, not derived) the window is at most 7.80 < v/K < 8.15. Four nucleons are bound inside it in that thread's boxes: at v/K = 8, -3.55 K against -1.29 K for two pairs, on 216 sites, not extrapolated. A fifth nucleon shows no sign of binding at v/K = 9.
+- **For the ruled bond alone** (r = 0) neutrons never bind, and four nucleons bind from about 11 (§5.40).
+
+That neutron matter is unbound is a measured fact, used here as a comparison only. It does not choose r.
+
+**Triangles and tetrahedra beside the ruled bond.** With isospin alone, a symmetric triangle term unchanged by time reversal is the pair bond counted again. At the ratios in today's code such terms bind four nucleons about 45 times as strongly as a deuteron at v/K = 12, and bind a fifth. So those ratios do not work either.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
