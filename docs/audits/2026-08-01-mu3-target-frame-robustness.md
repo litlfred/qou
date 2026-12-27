@@ -60,6 +60,8 @@ by exactly `C_knot`:
 | **A** ÷ AME deuteron `c₃/B_AME` | 0.1335 | **3.53×** | undershoot |
 | **B** ÷ categorical deuteron `c₃/B_cat` (E₀/m_e cancels — scale-consistent) | 0.781 | **1.66×** | **overshoot** |
 
+> **2026-12-26:** at convention D (owner card 2026-12-19) c₃ = 0.1915 MeV, so normalisation A gives 0.0861 and a 5.47× undershoot, and normalisation B gives 0.504 and a 1.07× overshoot. The two still differ by exactly C_knot. The table above is the August record at convention C.
+
 The gap swings from a **1.66× overshoot to a 3.53× undershoot** across the whole `C_knot = 5.85`. **The
 "1.6× near-miss" is therefore not a robust proximity — it is an artifact of the unpinned scale.** The one
 unambiguous object is `C_knot` itself: the 5.85× deuteron deficit, explicitly fitted = the open Δ_λ gate.

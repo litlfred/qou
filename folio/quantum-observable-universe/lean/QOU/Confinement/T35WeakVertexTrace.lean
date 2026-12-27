@@ -19,21 +19,22 @@ import QOU.Confinement.IsospinRaisingRoundTrip
 
 namespace QOU.QuarkState.T35WeakVertexTrace
 
-open Matrix QOU.QuarkState.IsospinRaisingRoundTrip
+open QOU.QuarkState.IsospinRaisingRoundTrip
 
 variable {K : Type*} [CommRing K] {q : K}
 
 theorem sm12_eq (hq : IsUnit q) :
-    sm1 q * sm2 q = !![0, 0, 1; q, 0, q - Ring.inverse q; 0, q, q ^ 2 - 1] := by
+    sm1 q * sm2 q = kop ![![0, 0, 1], ![q, 0, q - Ring.inverse q], ![0, q, q ^ 2 - 1]] := by
   have e := Ring.mul_inverse_cancel q hq
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [sm1, sm2, Matrix.mul_apply, Fin.sum_univ_three]
+  refine ext_ent fun i j => ?_
+  fin_cases i <;> fin_cases j <;>
+    simp [sm1, sm2, ent_mul, ent_kop, Fin.sum_univ_three]
   · linear_combination (-1) * e
 
 theorem trace_T35_Wm (hq : IsUnit q) : trace ((sm1 q * sm2 q) ^ 5) = q ^ 10 - 1 := by
   have e := Ring.mul_inverse_cancel q hq
   rw [sm12_eq hq]
-  simp [pow_succ, Matrix.mul_fin_three, Matrix.trace_fin_three]
+  simp [pow_succ, trace_fin_three, ent_mul, ent_kop, Fin.sum_univ_three]
   · linear_combination (-5*q*(q^5 - q^3 - q^2*Ring.inverse q + q + Ring.inverse q)) * e
 
 /-- **Convention D on `(σ₁σ₂)⁵`.** `χ₍₂,₁₎ = tr_{W₋} − χ₍₃₎ = −1`. (No hypothesis on `q² + 1`
