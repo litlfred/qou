@@ -10,4 +10,5 @@ export default proof({
     "conj:q-integer-mass-formula",
   ],
   cites: ["bertsimas1997"],
+  citedSteps: [{ cite: "bertsimas1997" }],
 });
