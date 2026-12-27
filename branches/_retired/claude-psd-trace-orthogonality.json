@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-psd-trace-orthogonality",
+  "branch": "claude/psd-trace-orthogonality",
+  "pr": 20656,
+  "prClosedAt": "2026-12-27T14:04:05Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T13:01:12Z",
+    "commit": "0656c9f9e426baa081885d279a3809481ee1ffad",
+    "base": "f8751b943be788db05f5ae2ce4f955010edfb410",
+    "builder": "agent"
+  }
+}
