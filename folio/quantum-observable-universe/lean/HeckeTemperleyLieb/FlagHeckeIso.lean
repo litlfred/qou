@@ -213,4 +213,19 @@ theorem card_chain {q : ℕ} (hq : HasOrder Λ q) (c : Chain Λ (n + 1)) :
   rw [← Finset.card_univ, Finset.card_eq_sum_card_fiberwise (f := fun d => c.pos d) (t := Finset.univ) (by simp)]
   exact Finset.sum_congr rfl fun w _ => card_pos hq c w
 
+omit R [CommRing R] [Nontrivial R] in
+/-- Every permutation is the position of some chain relative to a given one, when `q > 0`. -/
+theorem exists_pos_eq {q : ℕ} (hq : HasOrder Λ q) (h0 : 0 < q) (c : Chain Λ (n + 1)) (w : Perm (Fin (n + 1))) :
+    ∃ d, c.pos d = w := by
+  have h : 0 < (Finset.univ.filter fun d => c.pos d = w).card := by
+    rw [card_pos hq]; exact Nat.pow_pos h0
+  obtain ⟨d, hd⟩ := Finset.card_pos.1 h
+  exact ⟨d, (Finset.mem_filter.1 hd).2⟩
+
+/-- **The Hecke algebra acts faithfully** on the maximal chains of every such lattice that has one, when
+`q > 0`. -/
+theorem heckeHom_injective_of_pos {q : ℕ} (hq : HasOrder Λ q) (h0 : 0 < q) (c : Chain Λ (n + 1)) :
+    Function.Injective (heckeHom (Λ := Λ) (n := n) R hq) :=
+  heckeHom_injective R hq fun w => ⟨c, exists_pos_eq hq h0 c w⟩
+
 end QOU.FlagHecke
