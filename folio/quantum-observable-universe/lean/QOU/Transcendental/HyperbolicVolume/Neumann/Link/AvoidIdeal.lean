@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidDirections
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.UnitaryPath
-import QOU.Transcendental.HyperbolicVolume.Neumann.Link.UnitaryOrigin
+import QOU.BraidsAndKnots.NeumannFrames.UnitaryOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.TurnRight
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MoveCurves.DisjointCurves
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Cutoff

@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.HoroTube
+import QOU.BraidsAndKnots.NeumannFrames.HoroTube
 import QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric.CoshDist
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.SimplexIntegral
 

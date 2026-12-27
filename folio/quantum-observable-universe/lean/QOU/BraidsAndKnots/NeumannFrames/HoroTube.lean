@@ -1,11 +1,10 @@
-import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealCone
+import QOU.BraidsAndKnots.NeumannFrames.HermVec
+import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
 
 /-!
 # Horoballs and tubes are cones
 
 The points `z + t j` with `κ |z|² + s < t²`. For `κ = 0` this is a horoball at `∞`, for `s = 0` a tube around the geodesic from `0` to `∞`.
-
-Archimedean step: T1 isIdealCone_horoTube
 -/
 
 set_option autoImplicit false
@@ -13,6 +12,12 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Archimedean.HyperbolicVolume
+
+/-- A convex cone of Hermitian matrices, stable under the addition of the null vector of `∞`. -/
+structure IsIdealCone (C : Set (ℝ × ℂ × ℝ)) : Prop where
+  smul : ∀ {r : ℝ} {X}, 0 < r → X ∈ C → r • X ∈ C
+  add : ∀ {X Y}, X ∈ C → Y ∈ C → X + Y ∈ C
+  top : ∀ {r : ℝ} {X}, 0 ≤ r → X ∈ C → r • (1, 0, 0) + X ∈ C
 
 /-- The cone of the points `z + t j` with `κ |z|² + s < t²`. -/
 def horoTube (κ s : ℝ) : Set (ℝ × ℂ × ℝ) :=

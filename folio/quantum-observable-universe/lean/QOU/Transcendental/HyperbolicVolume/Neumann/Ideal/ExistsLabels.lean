@@ -1,3 +1,4 @@
+import QOU.BraidsAndKnots.NeumannFrames.ExistsHomToSL2C
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.CountablePoints
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.PointLogSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.GlobalTerm
@@ -21,14 +22,6 @@ open QOU.FluidDynamics QOU.HyperbolicVolume Mat2 SLtwo
 attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C}
-
-/-- **The group in the other model** of `SL(2, ℂ)`. -/
-theorem exists_hom_toSL2C (Γ : Subgroup SL2C) : ∃ ψ : Γ →* SL2, ∀ γ, toSL2C (ψ γ) = γ := by
-  have hinj : Function.Injective toSL2C := fun g g' e => by
-    have e' := fun i j => congrFun (congrFun (congrArg Subtype.val e) i) j
-    exact Subtype.ext (Mat2.ext (e' 0 0) (e' 0 1) (e' 1 0) (e' 1 1))
-  choose r hr using exists_toSL2C
-  exact ⟨MonoidHom.mk' (fun γ => r γ) fun γ γ' => hinj (by rw [toSL2C_mul, hr, hr, hr]; rfl), fun γ => hr γ⟩
 
 /-- **The labels.** For a section and a frame near its singular curves there are countably many labelled points, in every open set infinitely many, with labels,
 logarithms and an action of the group that are compatible. The linear forms are also independent of countably many given ones. -/

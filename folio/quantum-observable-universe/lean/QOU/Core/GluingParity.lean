@@ -1,216 +1,286 @@
-import QOU.Core.GluingFaceSum
-import QOU.Core.GluingFlags
-import MathlibExt.PermFourWeight
+import Mathlib.Data.Sym.Sym2
+import MathlibExt.SignedMatching
+import QOU.Core.AngledGluingCorner
+import QOU.Core.GluingPieces
 
 /-!
-# The parity of the signs on a gluing
+# A parity on the closed normal surfaces of a gluing
 
-Two systems of signs on the edges of the tetrahedra of a gluing, that change by a cocycle across the faces, give the same total modulo two.
+Let `A` be a set of edges of a gluing that meets every face in none or two edges. It is the set of
+edges cut by a closed surface made of triangles and quadrilaterals, with at most one of them in each
+tetrahedron. The flags in `A` are the corners of this surface, with a direction. They have three
+perfect matchings: `flip` changes the direction, `across` goes through the face `(i, k)`, and
+`other` goes to the other corner in this face. The relative signs of the three matchings multiply to
+`1`. For the first two this is a product over the edges in `A`, and for the other pairs a product
+over the faces and over the tetrahedra, where every factor is `1`.
 
-The numbers are modulo two. `s i a b` belongs to the edge from `a` to `b` of the tetrahedron `i`, and changes by `1` if the direction changes. Across the
-face `k` it changes by `χ i k a + χ i k b`. The numbers `χ` add up to `0` around every edge, in the form `flat`.
+`prod_edges_eq_one` is the resulting relation between signs at the edges. For signs that come from
+a triangulated 3-manifold it is Wu's relation `χ(S) = w₁(S)²` for the surface.
 -/
 
 set_option autoImplicit false
 
-namespace QOU.Core.GluingParity
+namespace QOU.Core.AngledGluing
 
-open QOU.Core.IdealGluingCombinatorics QOU.Core.GluingFlags MathlibExt.PermFourWeight Equiv Finset
+open QOU.Core.IdealGluingCombinatorics MathlibExt.SignedMatching
 
 variable {n : ℕ} {G : Gluing n}
 
-/-- **A system of signs** on the edges and at the faces. -/
-structure Signs (h : G.WellFormed) where
-  s : Fin n → Fin 4 → Fin 4 → ZMod 2
-  χ : Fin n → Fin 4 → Fin 4 → ZMod 2
-  K : TetFlag n → ZMod 2
-  swap : ∀ i a b, a ≠ b → s i b a = s i a b + 1
-  cross : ∀ i k a b, a ≠ k → b ≠ k → a ≠ b → s (G.partner i k).1 (G.perm i k a) (G.perm i k b) = s i a b + χ i k a + χ i k b
-  K_two : ∀ x, K (step h 2 x) = K x
-  flat : ∀ x : TetFlag n, χ x.1 (x.2 3) (x.2 0) = K (step h 3 x) + K x
+/-- The same edge, in the other direction. -/
+def flip (φ : Flag n) : Flag n := (φ.1, φ.2.2, φ.2.1)
 
-/-- **A direction on every edge** of the glued space. -/
-structure Directions (h : G.WellFormed) where
-  u : Fin n → Fin 4 → Fin 4 → ZMod 2
-  swap : ∀ i a b, a ≠ b → u i b a = u i a b + 1
-  cross : ∀ i k a b, a ≠ k → b ≠ k → a ≠ b → u (G.partner i k).1 (G.perm i k a) (G.perm i k b) = u i a b
+/-- The same edge and face, seen from the other side of the face. -/
+def across (G : Gluing n) (φ : Flag n) : Flag n :=
+  ((G.partner φ.1 φ.2.1).1, G.perm φ.1 φ.2.1 φ.2.1, G.perm φ.1 φ.2.1 φ.2.2)
 
-/-- `1` for the even flags. -/
-def e (x : TetFlag n) : ZMod 2 := ev (sgn x)
+theorem flip_flip (φ : Flag n) : flip (flip φ) = φ := rfl
 
-theorem e_step (h : G.WellFormed) (j : Fin 4) (x : TetFlag n) : e (step h j x) = e x + 1 := by
-  unfold e
-  rw [sgn_step, ev_neg (sgn_eq x)]
+theorem flip_across (φ : Flag n) : flip (across G φ) = G.next φ := rfl
 
-theorem sum_step (h : G.WellFormed) (j : Fin 4) (F : TetFlag n → ZMod 2) : ∑ x, F (step h j x) = ∑ x, F x :=
-  Equiv.sum_comp (Function.Involutive.toPerm (step h j) (step_step h j)) F
+theorem flip_next (φ : Flag n) : flip (G.next φ) = across G φ := rfl
 
-theorem two_mul_zmod (a : ZMod 2) : a + a = 0 := CharTwo.add_self_eq_zero a
+theorem exitFace_across (h : G.WellFormed) (φ : Flag n) :
+    exitFace (across G φ) = G.partner φ.1 φ.2.1 := Prod.ext rfl (h.2.2.1 _ _)
 
-/-- **The sum over the flags.** -/
-theorem sum_flags (h : G.WellFormed) {d σ r μ₀ μ₁ K : TetFlag n → ZMod 2} (d0 : ∀ x, d (step h 0 x) = d x + 1) (d2 : ∀ x, d (step h 2 x) = d x)
-    (d3 : ∀ x, d (step h 3 x) = d x) (s3 : ∀ x, σ (step h 3 x) = σ x + μ₀ x + μ₁ x) (r0 : ∀ x, r (step h 0 x) = r x)
-    (r3 : ∀ x, r (step h 3 x) = r x + 1) (m0 : ∀ x, μ₀ (step h 0 x) = μ₁ x) (m3 : ∀ x, μ₁ (step h 3 x) = μ₁ x) (k2 : ∀ x, K (step h 2 x) = K x)
-    (k3 : ∀ x, μ₀ x = K (step h 3 x) + K x) : ∑ x, (e x * d x * σ x + d x * r x * σ x + e x * r x * μ₀ x) = 0 := by
-  have a1 : ∑ x, (e x + 1) * d x * r x * σ x = ∑ x, e x * d x * (r x + 1) * (σ x + μ₀ x + μ₁ x) := by
-    rw [← sum_step h 3]
-    refine sum_congr rfl fun x _ => ?_
-    rw [e_step, d3, r3, s3]
-    linear_combination d x * (r x + 1) * (σ x + μ₀ x + μ₁ x) * two_mul_zmod 1
-  have a2 : ∑ x, e x * (d x + 1) * r x * μ₀ x = ∑ x, (e x + 1) * d x * r x * μ₁ x := by
-    rw [← sum_step h 0]
-    refine sum_congr rfl fun x _ => ?_
-    rw [e_step, d0, r0, m0]
-    linear_combination (e x + 1) * r x * μ₁ x * two_mul_zmod 1
-  have a3 : ∑ x, (e x + 1) * d x * r x * μ₁ x = ∑ x, e x * d x * (r x + 1) * μ₁ x := by
-    rw [← sum_step h 3]
-    refine sum_congr rfl fun x _ => ?_
-    rw [e_step, d3, r3, m3]
-    linear_combination d x * (r x + 1) * μ₁ x * two_mul_zmod 1
-  have a4 : ∑ x, e x * d x * K (step h 3 x) = ∑ x, e x * d x * K x := by
-    rw [← sum_step h 3, ← sum_step h 2]
-    refine sum_congr rfl fun x _ => ?_
-    rw [step_step, e_step, e_step, d3, d2, k2]
-    linear_combination d x * K x * two_mul_zmod 1
-  have key : ∑ x, (e x * d x * σ x + d x * r x * σ x + e x * r x * μ₀ x) =
-      ∑ x, e x * d x * σ x + ∑ x, e x * d x * r x * σ x + ∑ x, (e x + 1) * d x * r x * σ x + ∑ x, e x * d x * r x * μ₀ x +
-        ∑ x, e x * (d x + 1) * r x * μ₀ x := by
-    simp only [← sum_add_distrib]
-    refine sum_congr rfl fun x _ => ?_
-    linear_combination (-(e x * d x * r x * σ x) - e x * d x * r x * μ₀ x) * two_mul_zmod 1
-  rw [key, a1, a2, a3]
-  have : ∑ x, e x * d x * μ₀ x = 0 := by
-    rw [sum_congr rfl fun x _ => by rw [k3, mul_add], sum_add_distrib, a4]
-    exact two_mul_zmod _
-  rw [← this]
-  simp only [← sum_add_distrib]
-  refine sum_congr rfl fun x _ => ?_
-  linear_combination (e x * d x * σ x + e x * d x * r x * σ x + e x * d x * r x * μ₀ x + e x * d x * (r x + 1) * μ₁ x) * two_mul_zmod 1
+theorem across_across (h : G.WellFormed) (φ : Flag n) : across G (across G φ) = φ := by
+  have o := h.2.2.1 φ.1 φ.2.1
+  have q := h.2.2.2.1 φ.1 φ.2.1
+  have r := h.2.1 φ.1 φ.2.1
+  rw [← o] at q r
+  simp only [across, q, r]
 
-theorem step_comm (h : G.WellFormed) (x : TetFlag n) : step h 0 (step h 3 x) = step h 3 (step h 0 x) := by
-  obtain ⟨i, σ⟩ := x
-  have e3 : (σ * Equiv.swap 0 1 : Perm (Fin 4)) 3 = σ 3 := congrArg σ (show Equiv.swap (0 : Fin 4) 1 3 = 3 by decide)
-  show ((G.partner i (σ 3)).1, permEquiv h i (σ 3) * σ * Equiv.swap 0 1) =
-    ((G.partner i ((σ * Equiv.swap 0 1 : Perm (Fin 4)) 3)).1, permEquiv h i ((σ * Equiv.swap 0 1 : Perm (Fin 4)) 3) * (σ * Equiv.swap 0 1))
-  rw [e3, mul_assoc]
+theorem next_flip_next (h : G.WellFormed) (φ : Flag n) : G.next (flip (G.next φ)) = flip φ := by
+  rw [flip_next, ← flip_across, across_across h]
 
-/-- **The parity of the signs.** Two systems of signs on a gluing have the same total, if the number for the pairs of edges is the area form of the
-numbers of the two systems. -/
-theorem total (h : G.WellFormed) (S T : Signs h) (U : Directions h) :
-    ∑ i, (numB (S.s i) * numA (T.s i) + numA (S.s i) * numB (T.s i) + (S.s i 1 2 + S.s i 0 3) + (T.s i 1 2 + T.s i 0 3)) +
-      ∑ p ∈ faceRep G, ∑ a ∈ univ.erase p.2, (S.χ p.1 p.2 a + T.χ p.1 p.2 a) = 0 := by
-  have ne : ∀ (x : TetFlag n) {a b : Fin 4}, a ≠ b → x.2 a ≠ x.2 b := fun x a b hab he => hab (x.2.injective he)
-  have h03 : ∀ x : TetFlag n, (step h 3 x).2 3 = (G.partner x.1 (x.2 3)).2 := fun x => h.2.2.1 x.1 (x.2 3)
-  let r : Fin n × Fin 4 → ZMod 2 := fun p => if p ∈ faceRep G then 1 else 0
-  have hr : ∀ p : Fin n × Fin 4, r (G.partner p.1 p.2) = r p + 1 := fun p => by
-    have h1 : toLex p ≠ toLex (G.partner p.1 p.2) := fun e => h.1 p.1 p.2 (toLex.injective e).symm
-    have h2 : p ∈ faceRep G ↔ toLex p < toLex (G.partner p.1 p.2) := by simp [faceRep]
-    have h3 : G.partner p.1 p.2 ∈ faceRep G ↔ toLex (G.partner p.1 p.2) < toLex p := by simp [faceRep, h.2.1 p.1 p.2]
-    simp only [r, h2, h3]
-    rcases lt_or_gt_of_ne h1 with h4 | h4
-    · rw [if_neg h4.asymm, if_pos h4]; rfl
-    · rw [if_pos h4, if_neg h4.asymm]; rfl
-  let σ : Fin n → Fin 4 → Fin 4 → ZMod 2 := fun i a b => S.s i a b + T.s i a b
-  let μ : Fin n → Fin 4 → Fin 4 → ZMod 2 := fun i k a => S.χ i k a + T.χ i k a
-  have hσ : ∀ i a b, a ≠ b → σ i b a = σ i a b := fun i a b hab => by
-    simp only [σ]; rw [S.swap i a b hab, T.swap i a b hab]; linear_combination two_mul_zmod 1
-  have hσ3 : ∀ i k a b, a ≠ k → b ≠ k → a ≠ b → σ (G.partner i k).1 (G.perm i k a) (G.perm i k b) = σ i a b + μ i k a + μ i k b :=
-    fun i k a b h1 h2 h3 => by simp only [σ, μ]; rw [S.cross i k a b h1 h2 h3, T.cross i k a b h1 h2 h3]; ring
-  have hK : ∀ x : TetFlag n, μ x.1 (x.2 3) (x.2 0) = (S.K (step h 3 x) + T.K (step h 3 x)) + (S.K x + T.K x) := fun x => by
-    simp only [μ]; rw [S.flat, T.flat]; ring
-  have s0 : ∀ (x : TetFlag n) , (step h 0 x).2 0 = x.2 1 ∧ (step h 0 x).2 1 = x.2 0 ∧ (step h 0 x).2 2 = x.2 2 ∧ (step h 0 x).2 3 = x.2 3 := fun x =>
-    ⟨congrArg x.2 (show Equiv.swap (0 : Fin 4) 1 0 = 1 by decide), congrArg x.2 (show Equiv.swap (0 : Fin 4) 1 1 = 0 by decide),
-      congrArg x.2 (show Equiv.swap (0 : Fin 4) 1 2 = 2 by decide), congrArg x.2 (show Equiv.swap (0 : Fin 4) 1 3 = 3 by decide)⟩
-  have s2 : ∀ (x : TetFlag n) , (step h 2 x).2 0 = x.2 0 ∧ (step h 2 x).2 1 = x.2 1 := fun x =>
-    ⟨congrArg x.2 (show Equiv.swap (2 : Fin 4) 3 0 = 0 by decide), congrArg x.2 (show Equiv.swap (2 : Fin 4) 3 1 = 1 by decide)⟩
-  have m0 : ∀ x : TetFlag n, μ (step h 0 x).1 ((step h 0 x).2 3) ((step h 0 x).2 0) = μ x.1 (x.2 3) (x.2 1) := fun x => by
-    rw [(s0 x).2.2.2, (s0 x).1]; rfl
-  have m1 : ∀ x : TetFlag n, μ (step h 0 x).1 ((step h 0 x).2 3) ((step h 0 x).2 1) = μ x.1 (x.2 3) (x.2 0) := fun x => by
-    rw [(s0 x).2.2.2, (s0 x).2.1]; rfl
-  have r0 : ∀ x : TetFlag n, r ((step h 0 x).1, (step h 0 x).2 3) = r (x.1, x.2 3) := fun x => by rw [(s0 x).2.2.2]; rfl
-  have r3 : ∀ x : TetFlag n, r ((step h 3 x).1, (step h 3 x).2 3) = r (x.1, x.2 3) + 1 := fun x => by
-    rw [h03]; exact hr (x.1, x.2 3)
-  have key := sum_flags h (d := fun x => U.u x.1 (x.2 0) (x.2 1)) (σ := fun x => σ x.1 (x.2 0) (x.2 1)) (r := fun x => r (x.1, x.2 3))
-    (μ₀ := fun x => μ x.1 (x.2 3) (x.2 0)) (μ₁ := fun x => μ x.1 (x.2 3) (x.2 1)) (K := fun x => S.K x + T.K x)
-    (fun x => by beta_reduce; rw [(s0 x).1, (s0 x).2.1]; exact U.swap _ _ _ (ne x (by decide)))
-    (fun x => by beta_reduce; rw [(s2 x).1, (s2 x).2]; rfl)
-    (fun x => U.cross _ _ _ _ (ne x (by decide)) (ne x (by decide)) (ne x (by decide)))
-    (fun x => hσ3 _ _ _ _ (ne x (by decide)) (ne x (by decide)) (ne x (by decide))) r0 r3 m0
-    (fun x => by
-      beta_reduce
-      rw [← m0, step_comm, hK, step_step, ← m0, hK]; ring)
-    (fun x => by beta_reduce; rw [S.K_two, T.K_two]) hK
-  -- the numbers of the faces
-  have p1 : ∑ x : TetFlag n, e x * ((orient (T.s x.1) (sgn x) (x.2 0) (x.2 1) (x.2 2) + r (x.1, x.2 3)) * cyc (σ x.1) (x.2 0) (x.2 1) (x.2 2)) = 0 := by
-    have hc : ∀ x : TetFlag n, cyc (σ (step h 3 x).1) ((step h 3 x).2 0) ((step h 3 x).2 1) ((step h 3 x).2 2) = cyc (σ x.1) (x.2 0) (x.2 1) (x.2 2) :=
-      fun x => by
-        have e1 := hσ3 x.1 (x.2 3) (x.2 0) (x.2 1) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-        have e2 := hσ3 x.1 (x.2 3) (x.2 1) (x.2 2) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-        have e3 := hσ3 x.1 (x.2 3) (x.2 2) (x.2 0) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-        show σ (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 0)) (G.perm x.1 (x.2 3) (x.2 1)) +
-          σ (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 1)) (G.perm x.1 (x.2 3) (x.2 2)) +
-          σ (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 2)) (G.perm x.1 (x.2 3) (x.2 0)) = _
-        rw [e1, e2, e3]
-        unfold cyc
-        linear_combination (μ x.1 (x.2 3) (x.2 0) + μ x.1 (x.2 3) (x.2 1) + μ x.1 (x.2 3) (x.2 2)) * two_mul_zmod 1
-    have hc0 : ∀ x : TetFlag n, cyc (σ (step h 0 x).1) ((step h 0 x).2 0) ((step h 0 x).2 1) ((step h 0 x).2 2) = cyc (σ x.1) (x.2 0) (x.2 1) (x.2 2) :=
-      fun x => by
-        rw [(s0 x).1, (s0 x).2.1, (s0 x).2.2.1]
-        show σ x.1 _ _ + σ x.1 _ _ + σ x.1 _ _ = σ x.1 _ _ + σ x.1 _ _ + σ x.1 _ _
-        rw [hσ x.1 (x.2 0) (x.2 1) (ne x (by decide)), hσ x.1 (x.2 2) (x.2 0) (ne x (by decide)), hσ x.1 (x.2 1) (x.2 2) (ne x (by decide))]
-        ring
-    have ho : ∀ x : TetFlag n, orient (T.s (step h 3 x).1) (sgn (step h 3 x)) ((step h 3 x).2 0) ((step h 3 x).2 1) ((step h 3 x).2 2) =
-        orient (T.s x.1) (sgn x) (x.2 0) (x.2 1) (x.2 2) + 1 := fun x => by
-      have e1 := T.cross x.1 (x.2 3) (x.2 0) (x.2 1) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-      have e2 := T.cross x.1 (x.2 3) (x.2 1) (x.2 2) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-      have e3 := T.cross x.1 (x.2 3) (x.2 2) (x.2 0) (ne x (by decide)) (ne x (by decide)) (ne x (by decide))
-      rw [sgn_step]
-      show T.s (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 0)) (G.perm x.1 (x.2 3) (x.2 1)) +
-          T.s (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 1)) (G.perm x.1 (x.2 3) (x.2 2)) +
-          T.s (G.partner x.1 (x.2 3)).1 (G.perm x.1 (x.2 3) (x.2 2)) (G.perm x.1 (x.2 3) (x.2 0)) + ev (-sgn x) + 1 = _
-      rw [e1, e2, e3, ev_neg (sgn_eq x)]
-      unfold orient cyc
-      linear_combination (T.χ x.1 (x.2 3) (x.2 0) + T.χ x.1 (x.2 3) (x.2 1) + T.χ x.1 (x.2 3) (x.2 2)) * two_mul_zmod 1
-    have ho0 : ∀ x : TetFlag n, orient (T.s (step h 0 x).1) (sgn (step h 0 x)) ((step h 0 x).2 0) ((step h 0 x).2 1) ((step h 0 x).2 2) =
-        orient (T.s x.1) (sgn x) (x.2 0) (x.2 1) (x.2 2) := fun x => by
-      rw [(s0 x).1, (s0 x).2.1, (s0 x).2.2.1, sgn_step]
-      show T.s x.1 _ _ + T.s x.1 _ _ + T.s x.1 _ _ + ev (-sgn x) + 1 = T.s x.1 _ _ + T.s x.1 _ _ + T.s x.1 _ _ + ev (sgn x) + 1
-      rw [ev_neg (sgn_eq x), T.swap x.1 (x.2 0) (x.2 1) (ne x (by decide)), T.swap x.1 (x.2 2) (x.2 0) (ne x (by decide)),
-        T.swap x.1 (x.2 1) (x.2 2) (ne x (by decide))]
-      linear_combination 2 * two_mul_zmod 1
-    refine Finset.sum_involution (fun x _ => step h 0 (step h 3 x)) (fun x _ => ?_) (fun x _ _ hx => ?_) (fun _ _ => mem_univ _) fun x _ => ?_
-    · beta_reduce
-      rw [e_step, e_step, ho0, ho, r0, r3, hc0, hc]
-      linear_combination (e x * (orient (T.s x.1) (sgn x) (x.2 0) (x.2 1) (x.2 2) + r (x.1, x.2 3)) * cyc (σ x.1) (x.2 0) (x.2 1) (x.2 2) +
-        (e x + 1 + (orient (T.s x.1) (sgn x) (x.2 0) (x.2 1) (x.2 2) + r (x.1, x.2 3)) + 1) * cyc (σ x.1) (x.2 0) (x.2 1) (x.2 2)) * two_mul_zmod 1
-    · replace hx : step h 0 (step h 3 x) = x := hx
-      refine h.1 x.1 (x.2 3) (Prod.ext (congrArg (fun y : TetFlag n => y.1) hx) ?_)
-      rw [← h03, ← (s0 _).2.2.2, hx]
-    · show step h 0 (step h 3 (step h 0 (step h 3 x))) = x
-      rw [step_comm, step_step, step_step]
-  have p2 : ∑ i, ∑ k, r (i, k) * ∑ a ∈ univ.erase k, μ i k a = ∑ p ∈ faceRep G, ∑ a ∈ univ.erase p.2, μ p.1 p.2 a := by
-    rw [← Fintype.sum_prod_type fun p : Fin n × Fin 4 => r p * ∑ a ∈ univ.erase p.2, μ p.1 p.2 a]
-    simp only [r, ite_mul, one_mul, zero_mul, sum_ite_mem, univ_inter]
-  have p3 : ∑ i, (∑ p : Perm (Fin 4), ev (Perm.sign p : ℤ) * (orient (T.s i) (Perm.sign p : ℤ) (p 0) (p 1) (p 2) * cyc (σ i) (p 0) (p 1) (p 2)) +
-      ∑ p : Perm (Fin 4), ev (Perm.sign p : ℤ) * (r (i, p 3) * cyc (σ i) (p 0) (p 1) (p 2))) = 0 := by
-    rw [← p1, Fintype.sum_prod_type]
-    refine sum_congr rfl fun i _ => ?_
-    rw [← sum_add_distrib]
-    refine sum_congr rfl fun p _ => ?_
-    show _ = ev (Perm.sign p : ℤ) * ((orient (T.s i) (Perm.sign p : ℤ) (p 0) (p 1) (p 2) + r (i, p 3)) * cyc (σ i) (p 0) (p 1) (p 2))
-    ring
-  rw [Fintype.sum_prod_type] at key
-  have q1 := fun i => sum_weights (σ i) (U.u i) (fun k => r (i, k)) (μ i) (hσ i) (U.swap i)
-  have q2 := fun i => sum_orient (S.s i) (T.s i) (S.swap i) (T.swap i)
-  replace key := (sum_congr rfl fun i _ => (q1 i).symm).trans key
-  rw [sum_congr rfl fun i _ => q2 i]
-  show ∑ i, (_ + (σ i 0 1 + σ i 0 2 + σ i 0 3 + σ i 1 2 + σ i 1 3 + σ i 2 3)) + ∑ p ∈ faceRep G, ∑ a ∈ univ.erase p.2, μ p.1 p.2 a = 0
-  rw [← p2, ← sum_add_distrib]
-  have p4 := congrArg₂ (· + ·) key p3
-  beta_reduce at p4
-  rw [← sum_add_distrib, add_zero] at p4
-  rw [← p4]
-  refine sum_congr rfl fun i _ => ?_
-  linear_combination -(∑ p : Perm (Fin 4), ev (Perm.sign p : ℤ) * (r (i, p 3) * cyc (σ i) (p 0) (p 1) (p 2))) * two_mul_zmod 1
+theorem units_neg_ne : ∀ u : ℤˣ, -u ≠ u := by decide
 
-end QOU.Core.GluingParity
+/-- **The parity on a closed normal surface.** -/
+theorem prod_edges_eq_one (h : G.WellFormed) {A : Flag n → Bool}
+    (hB : ∀ i, IsPiece fun k l => A (i, k, l)) (hN : ∀ φ, A φ = true → A (G.next φ) = true)
+    {t : Flag n → ℤˣ} (ht : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → t (flip φ) = -t φ)
+    (ht' : ∀ (i : Fin n) (k l : Fin 4), k ≠ l →
+      t (i, k, l) * t (i, l, rotFace k l) * t (i, rotFace k l, k) = 1)
+    {η : Fin n × Fin 4 → ℤˣ} (hη : ∀ i k, η (G.partner i k) = -η (i, k))
+    {H : Flag n → Prop} [DecidablePred H] (H1 : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → (H (flip φ) ↔ ¬H φ))
+    (H2 : ∀ φ, H (G.next φ) ↔ H φ) {Q : Type*} [DecidableEq Q] (q : Flag n → Q)
+    (hq : ∀ φ ψ, q φ = q ψ ↔ ∃ k : ℕ, G.next^[k] φ = ψ) :
+    ∏ c ∈ (Finset.univ.filter fun φ => A φ = true ∧ H φ).image q,
+      -∏ φ with (A φ = true ∧ H φ) ∧ q φ = c, -(η (exitFace φ) * t φ) = 1 := by
+  have hne : ∀ φ, A φ = true → φ.2.1 ≠ φ.2.2 := fun ⟨i, k, l⟩ hφ e => by
+    change k = l at e
+    subst e
+    exact absurd (hφ.symm.trans ((hB i).1 k)) (by decide)
+  have hflip : ∀ φ, A φ = true → A (flip φ) = true := fun ⟨i, k, l⟩ hφ =>
+    ((hB i).2.1 l k).trans hφ
+  have hacr : ∀ φ, A φ = true → A (across G φ) = true := fun φ hφ => hflip _ (hN φ hφ)
+  let oth : Flag n → Flag n := fun φ => (φ.1, φ.2.1, other (fun k l => A (φ.1, k, l)) φ.2.1 φ.2.2)
+  let d : Flag n → ℤˣ := fun φ => dirSign (fun k l => A (φ.1, k, l)) φ.2.1 φ.2.2
+  have hc : ∀ φ (hφ : A φ = true), _ := fun φ hφ => (hB φ.1).corner (k := φ.2.1) (l := φ.2.2) hφ
+  -- crossing a face reverses the direction of the side in it
+  have hrot : ∀ φ, A φ = true → (A (φ.1, φ.2.1, rotFace φ.2.1 φ.2.2) = true ↔
+      ¬A ((across G φ).1, (across G φ).2.1, rotFace (across G φ).2.1 (across G φ).2.2) = true) :=
+      fun φ hφ => by
+    have e : ((across G φ).1, (across G φ).2.1, rotFace (across G φ).2.1 (across G φ).2.2) =
+        across G (φ.1, φ.2.1, rotFace φ.2.1 (rotFace φ.2.1 φ.2.2)) := by
+      simp only [across]
+      rw [rotFace_perm h _ _ _ _ (hne φ hφ)]
+    have e' : A (across G (φ.1, φ.2.1, rotFace φ.2.1 (rotFace φ.2.1 φ.2.2))) =
+        A (φ.1, φ.2.1, rotFace φ.2.1 (rotFace φ.2.1 φ.2.2)) := by
+      rw [Bool.eq_iff_iff]
+      exact ⟨fun a => by have := hacr _ a; rwa [across_across h] at this, hacr _⟩
+    rw [e, e']
+    have := (hB φ.1).2.2 φ.2.1 φ.2.2 hφ
+    change A (φ.1, φ.2.1, _) = !A (φ.1, φ.2.1, _) at this
+    rw [this]
+    cases A (φ.1, φ.2.1, rotFace φ.2.1 φ.2.2) <;> simp
+  let S := {φ : Flag n // A φ = true}
+  let M₁ : S → S := fun x => ⟨across G x.1, hacr _ x.2⟩
+  let M₂ : S → S := fun x => ⟨flip x.1, hflip _ x.2⟩
+  let M₃ : S → S := fun x => ⟨oth x.1, (hc x.1 x.2).1⟩
+  have m1 : ∀ x, M₁ (M₁ x) = x := fun x => Subtype.ext (across_across h _)
+  have m2 : ∀ x, M₂ (M₂ x) = x := fun x => rfl
+  have m3 : ∀ x, M₃ (M₃ x) = x := fun x => Subtype.ext
+    (Prod.ext rfl (Prod.ext rfl (hc x.1 x.2).2.1))
+  let o₁ : S → ℤˣ := fun x => η (exitFace x.1)
+  let o₂ : S → ℤˣ := fun x => t x.1
+  let o₃ : S → ℤˣ := fun x => d x.1
+  have p1 : ∀ x, o₁ (M₁ x) = -o₁ x := fun x => by
+    change η (exitFace (across G x.1)) = _
+    rw [exitFace_across h, hη]
+    rfl
+  have p2 : ∀ x, o₂ (M₂ x) = -o₂ x := fun x => ht x.1 (hne _ x.2)
+  have p3 : ∀ x, o₃ (M₃ x) = -o₃ x := fun x => (hc x.1 x.2).2.2.1
+  have d1 : ∀ x : S, d x.1 = 1 ↔ A (x.1.1, x.1.2.1, rotFace x.1.2.1 x.1.2.2) = true := fun x => by
+    simp only [d, dirSign]
+    exact ite_eq_left_iff.trans ⟨fun e => by_contra fun a => absurd (e a) (by decide),
+      fun a b => absurd a b⟩
+  have d2 : ∀ x, d (M₁ x).1 = 1 ↔ ¬d x.1 = 1 := fun x => by
+    rw [d1, d1, hrot _ x.2, not_not]
+  have d3 : ∀ x, d (M₃ x).1 = 1 ↔ ¬d x.1 = 1 := fun x => by
+    have := p3 x
+    change d (M₃ x).1 = -d x.1 at this
+    rw [this]
+    rcases Int.units_eq_one_or (d x.1) with e | e <;> rw [e] <;> decide
+  have bnot : ∀ {a b : Bool}, a = !b → (a = true ↔ ¬b = true) := by decide
+  -- the edges
+  obtain ⟨a, a1, a2, a3⟩ := exists_intertwiner_fibers (M := M₁) (M' := M₂) m1 m2 p1 p2
+    (Z := fun x => H x.1) (fun x => by
+      change H (flip (G.next x.1)) ↔ _
+      rw [H1 _ (hne _ (hN _ x.2)), H2]) (fun x => H1 _ (hne _ x.2)) (fun x => q x.1)
+    fun x y _ _ => by
+      have it : ∀ k : ℕ, ((M₂ ∘ M₁)^[k] x).1 = G.next^[k] x.1 := fun k =>
+        (Function.Semiconj.iterate_right (f := Subtype.val) (ga := M₂ ∘ M₁) (gb := G.next)
+          (fun _ => rfl) k) x
+      rw [hq]
+      exact exists_congr fun k => by rw [← it, Subtype.ext_iff]
+  -- the tetrahedra
+  obtain ⟨b, b1, b2, b3⟩ := exists_intertwiner_fibers (M := M₂) (M' := M₃) m2 m3 p2 p3
+    (Z := fun x => half (fun k l => A (x.1.1, k, l)) x.1.2.1 x.1.2.2 = true)
+    (fun x => bnot (hc x.1 x.2).2.2.2.1) (fun x => bnot (hc x.1 x.2).2.2.2.2) (fun x => x.1.1)
+    fun x y hx hy => by
+      have it : ∀ k : ℕ, ((M₃ ∘ M₂)^[k] x).1 =
+          (x.1.1, (pieceStep fun k l => A (x.1.1, k, l))^[k] x.1.2) := fun k => by
+        induction k with
+        | zero => rfl
+        | succ k ih =>
+          rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+          change oth (flip _) = _
+          rw [ih]
+          rfl
+      constructor
+      · intro e
+        obtain ⟨⟨i, k, l⟩, hx'⟩ := x
+        obtain ⟨⟨j, k', l'⟩, hy'⟩ := y
+        change i = j at e
+        subst e
+        obtain ⟨m, hm⟩ := (hB i).connected hx' hy' hx hy
+        exact ⟨m, Subtype.ext ((it m).trans (by rw [hm]))⟩
+      · rintro ⟨k, rfl⟩
+        exact (congrArg Prod.fst (it k)).symm
+  have b4 : Equiv.Perm.sign b = 1 := by
+    rw [b3]
+    refine Finset.prod_eq_one fun i hi => ?_
+    obtain ⟨⟨⟨i', k, l⟩, hx⟩, -, e⟩ := Finset.mem_image.1 hi
+    change i' = i at e
+    subst e
+    rw [neg_eq_iff_eq_neg, ← (hB i').prod_half hx (τ := fun k l => t (i', k, l))
+      (fun k l hkl => ht (i', k, l) hkl) (ht' i'), ← Finset.prod_filter]
+    refine Finset.prod_bij' (fun x _ => x.1.2) (fun u hu => ⟨(i', u), (Finset.mem_filter.1 hu).2.1⟩)
+      (fun x hx => ?_) (fun u hu => ?_) (fun x hx => ?_) (fun _ _ => rfl) fun x hx => ?_
+    · obtain ⟨⟨j, u⟩, hu⟩ := x
+      obtain ⟨-, h1, h2⟩ := Finset.mem_filter.1 hx
+      change j = i' at h2
+      subst h2
+      exact Finset.mem_filter.2 ⟨Finset.mem_univ _, hu, h1⟩
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, (Finset.mem_filter.1 hu).2.2, rfl⟩
+    · exact Subtype.ext (Prod.ext (Finset.mem_filter.1 hx).2.2.symm rfl)
+    · obtain ⟨⟨j, u⟩, hu⟩ := x
+      obtain ⟨-, h1, h2⟩ := Finset.mem_filter.1 hx
+      change j = i' at h2
+      subst h2
+      rfl
+  -- the faces
+  have hcomm : ∀ x, (M₃ (M₁ (M₃ (M₁ x)))) = x := fun x => by
+    have e : M₁ (M₃ (M₁ x)) = M₃ x := by
+      refine Subtype.ext ?_
+      change across G (oth (across G x.1)) = oth x.1
+      have r := hrot x.1 x.2
+      have hv := hne _ x.2
+      have e1 : oth (across G x.1) = across G (oth x.1) := by
+        change ((across G x.1).1, (across G x.1).2.1, other _ (across G x.1).2.1
+          (across G x.1).2.2) = _
+        by_cases a : A (x.1.1, x.1.2.1, rotFace x.1.2.1 x.1.2.2) = true
+        · have a' := r.1 a
+          simp only [other, if_neg a', oth, if_pos a]
+          simp only [across]
+          rw [rotFace_perm h _ _ _ _ hv, rotFace_perm h _ _ _ _ (rotFace_ne _ _
+            (rotFace_ne _ _ hv).1).1, rotFace_rotFace_rotFace]
+        · have a' := not_not.1 (mt r.2 a)
+          simp only [other, if_pos a', oth, if_neg a]
+          simp only [across]
+          rw [rotFace_perm h _ _ _ _ hv]
+      rw [e1, across_across h]
+    rw [e, m3]
+  have hface : ∀ x : S, exitFace (M₃ (M₁ x)).1 = G.partner x.1.1 x.1.2.1 := fun x =>
+    exitFace_across h x.1
+  have huniq : ∀ x y : S, d x.1 = 1 → d y.1 = 1 → exitFace x.1 = exitFace y.1 → x = y := by
+    rintro ⟨⟨i, k, l⟩, hx⟩ ⟨⟨i', k', l'⟩, hy⟩ dx dy e
+    simp only [exitFace, Prod.mk.injEq] at e
+    obtain ⟨rfl, rfl⟩ := e
+    rw [d1] at dx dy
+    have u := (hB i).2.2 k l hx
+    have u' := (hB i).2.2 k l' hy
+    have three : ∀ k l l' : Fin 4, k ≠ l → k ≠ l' → l' = l ∨ l' = rotFace k l ∨
+        l' = rotFace k (rotFace k l) := by decide
+    rcases three k l l' (hne _ hx) (hne _ hy) with rfl | rfl | rfl
+    · rfl
+    · change A (i, k, _) = !A (i, k, _) at u
+      rw [dx, dy] at u
+      exact absurd u (by decide)
+    · change A (i, k, _) = !A (i, k, _) at u
+      rw [dx, hy] at u
+      exact absurd u (by decide)
+  let N : S → S := M₃ ∘ M₁
+  have hN2 : ∀ x, N (N x) = x := hcomm
+  have hZN : ∀ x, d (N x).1 = 1 ↔ d x.1 = 1 := fun x =>
+    (d3 _).trans ((not_congr (d2 _)).trans not_not)
+  let f : S → Sym2 (Fin n × Fin 4) := fun x => s(exitFace x.1, G.partner x.1.1 x.1.2.1)
+  have fN : ∀ x, f (N x) = f x := fun x => by
+    have e : f (N x) = s(exitFace (N x).1,
+      G.partner (exitFace (N x).1).1 (exitFace (N x).1).2) := rfl
+    rw [e, show exitFace (N x).1 = _ from hface x, h.2.1, Sym2.eq_swap]
+    rfl
+  have hf : ∀ x y, d x.1 = 1 → d y.1 = 1 → f x = f y → y = x ∨ y = N x := fun x y hx hy e => by
+    rcases Sym2.eq_iff.1 e with ⟨e, -⟩ | ⟨-, e⟩
+    · exact .inl (huniq _ _ hx hy e).symm
+    · exact .inr (huniq _ _ ((hZN x).2 hx) hy ((hface x).trans e)).symm
+  obtain ⟨c, c1, c2, c3⟩ := exists_intertwiner_fibers (M := M₁) (M' := M₃) m1 m3 p1 p3
+    (Z := fun x => d x.1 = 1) d2 d3 f fun x y hx hy => by
+      constructor
+      · intro e
+        rcases hf x y hx hy e with rfl | rfl
+        · exact ⟨0, rfl⟩
+        · exact ⟨1, rfl⟩
+      · rintro ⟨k, rfl⟩
+        clear hy
+        induction k with
+        | zero => rfl
+        | succ k ih =>
+          rw [Function.iterate_succ_apply', ih]
+          exact (fN _).symm
+  have c4 : Equiv.Perm.sign c = 1 := by
+    rw [c3]
+    refine Finset.prod_eq_one fun u hu => ?_
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hu
+    have hx := (Finset.mem_filter.1 hx).2
+    have e1 : o₁ (N x) = -o₁ x := by
+      change η (exitFace (M₃ (M₁ x)).1) = _
+      rw [hface, hη]
+      rfl
+    have hxN : x ≠ N x := fun e => by
+      rw [← e] at e1
+      exact absurd e1.symm (units_neg_ne _)
+    have e2 : (Finset.univ.filter fun y : S => d y.1 = 1 ∧ f y = f x) = {x, N x} := by
+      ext y
+      rw [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · exact fun hy => hf x y hx hy.2.1 hy.2.2.symm
+      · rintro (rfl | rfl)
+        · exact ⟨Finset.mem_univ _, hx, rfl⟩
+        · exact ⟨Finset.mem_univ _, (hZN x).2 hx, fN x⟩
+    rw [e2, Finset.prod_pair hxN, e1, show o₃ x = 1 from hx, show o₃ (N x) = 1 from (hZN x).2 hx,
+      mul_one, mul_one, neg_neg, neg_mul, neg_neg, Int.units_mul_self]
+  rw [← c4, ← sign_mul_sign_mul_sign m1 p1 a1 a2 b1 b2 c1 c2, b4, mul_one, a3]
+  refine Finset.prod_congr ?_ fun c _ => congrArg _ ?_
+  · ext c
+    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨fun ⟨φ, hφ, e⟩ => ⟨⟨φ, hφ.1⟩, hφ.2, e⟩, fun ⟨x, hx, e⟩ => ⟨x.1, ⟨x.2, hx⟩, e⟩⟩
+  · refine Finset.prod_bij' (fun φ hφ => (⟨φ, (Finset.mem_filter.1 hφ).2.1.1⟩ : S))
+      (fun x _ => x.1) (fun φ hφ => ?_) (fun x hx => ?_) (fun _ _ => rfl) (fun _ _ => rfl)
+      fun _ _ => rfl
+    · obtain ⟨-, ⟨-, h1⟩, h2⟩ := Finset.mem_filter.1 hφ
+      exact Finset.mem_filter.2 ⟨Finset.mem_univ _, h1, h2⟩
+    · obtain ⟨-, h1, h2⟩ := Finset.mem_filter.1 hx
+      exact Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨x.2, h1⟩, h2⟩
+
+end QOU.Core.AngledGluing

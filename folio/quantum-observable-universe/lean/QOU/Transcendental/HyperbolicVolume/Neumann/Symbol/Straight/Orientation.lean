@@ -1,3 +1,4 @@
+import QOU.BraidsAndKnots.NeumannFrames.HermVec
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Point
 import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinThreeApply
 import QOU.Core.HyperbolicVolume.Coordinates
@@ -15,9 +16,6 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.CornerSimplex QOU.Core.StraightPoint QOU.HyperbolicVolume
-
-/-- A point of the closed upper half space as a vector of the hyperboloid model. -/
-noncomputable def hermVec (p : Fin 3 → ℝ) : ℝ × ℂ × ℝ := (p 0 ^ 2 + p 1 ^ 2 + p 2 ^ 2, ⟨p 0, p 1⟩, 1)
 
 /-- **The Jacobian determinant of a straight simplex.** -/
 theorem det_straightPt {v : Fin 4 → Fin 3 → ℝ} {q : Fin 3 → ℝ} (hq : 0 < rad v q) :

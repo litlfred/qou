@@ -1,6 +1,7 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.TriDet
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Topology.Algebra.Module.Determinant
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.TriDetMap.TriDetMul
 
 /-!
 # The determinant under a linear map
@@ -11,20 +12,6 @@ Archimedean step: T3 triDet_map
 set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
-
-theorem triDet_partialPt_eq_det (L : (Fin 3 → ℝ) →L[ℝ] Fin 3 → ℝ) :
-    triDet (fun i => (L (Pi.single 0 1) i : ℂ)) (L (Pi.single 1 1)) (L (Pi.single 2 1)) = (L.det : ℂ) := by
-  rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', Matrix.det_fin_three]
-  simp only [LinearMap.toMatrix'_apply, triDet, ContinuousLinearMap.coe_coe, ← Pi.single_apply]
-  push_cast
-  ring
-
-theorem triDet_mul (M : Fin 3 → Fin 3 → ℝ) (w : Fin 3 → ℂ) (a b : Fin 3 → ℝ) :
-    triDet (fun i => M i 0 * w 0 + M i 1 * w 1 + M i 2 * w 2) (fun i => a 0 * M i 0 + a 1 * M i 1 + a 2 * M i 2)
-      (fun i => b 0 * M i 0 + b 1 * M i 1 + b 2 * M i 2) = triDet (fun i => (M i 0 : ℂ)) (fun i => M i 1) (fun i => M i 2) * triDet w a b := by
-  simp only [triDet]
-  push_cast
-  ring
 
 /-- **The determinant under a linear map** that takes the vector `w` to `det L · w'`. -/
 theorem triDet_map (L : (Fin 3 → ℝ) →L[ℝ] Fin 3 → ℝ) {w w' : Fin 3 → ℂ} (h : ∀ i, (L.det : ℂ) * w' i = ∑ j, (L (Pi.single j 1) i : ℂ) * w j)

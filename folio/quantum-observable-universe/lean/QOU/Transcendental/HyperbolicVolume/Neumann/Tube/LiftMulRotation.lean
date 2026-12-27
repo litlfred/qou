@@ -1,3 +1,4 @@
+import QOU.BraidsAndKnots.NeumannFrames.SameFrameMulRight
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftMul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.MulRotation.RotationEntries
 
@@ -14,9 +15,6 @@ namespace QOU.HyperbolicVolume.Neumann
 open Filter Topology
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
-
-theorem SameFrame.mul_right {g g' : SL2C} (h : SameFrame g g') (k : SL2C) : SameFrame (g * k) (g' * k) :=
-  h.imp (fun h => by rw [h]) fun h => by rw [h, neg_mul]
 
 /-- **A lift of a turned frame.** -/
 theorem IsLift.mul_rotation {s β : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h : IsLift s p β) {v : (Fin 3 → ℝ) → Circle}

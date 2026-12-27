@@ -1,5 +1,5 @@
 import QOU.Core.GluingEdgeFun
-import QOU.Core.GluingParity
+import QOU.Core.GluingSignParity
 import Mathlib.Order.WellFounded
 import Mathlib.SetTheory.Cardinal.Order
 
@@ -11,7 +11,7 @@ If the ends of every edge of a gluing can be told apart, then the edges can be d
 
 set_option autoImplicit false
 
-namespace QOU.Core.GluingParity
+namespace QOU.Core.GluingSignParity
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.GluingFlags Equiv
 
@@ -54,4 +54,4 @@ theorem exists_directions (h : G.WellFormed) {V : Type*} {a b : TetFlag n → V}
     rw [← hu i _ _ σ rfl rfl]
     exact (hu _ _ _ (step h 3 (i, σ)).2 rfl rfl).symm.trans (congrArg₂ c (h3 (i, σ)).1 (h3 (i, σ)).2)
 
-end QOU.Core.GluingParity
+end QOU.Core.GluingSignParity

@@ -5,6 +5,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftBasic
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftEventually
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftMul
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.WedgeField.DiagFormSmul
 
 /-!
 # The 2-form of two frames
@@ -17,52 +18,12 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open Filter Topology
+
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm
+
 open QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
 
 attribute [local instance] mobiusAction
-
-/-- The connection form does not depend on a constant left factor. -/
-theorem diagAt_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : SL2C) {B : E → SL2C} {r : E}
-    (hB : ∀ i j, DifferentiableAt ℝ (fun q => B q i j) r) (v : E) : diagAt (fun q => g * B q) r v = diagAt B r v := by
-  have h : ∀ i j, fderiv ℝ (fun q => (g * B q) i j) r v = g i 0 * fderiv ℝ (fun q => B q 0 j) r v + g i 1 * fderiv ℝ (fun q => B q 1 j) r v := fun i j => by
-    have e : (fun q => (g * B q) i j) = fun q => g i 0 * B q 0 j + g i 1 * B q 1 j := funext fun q => mul_entry _ _ _ _
-    rw [e, fderiv_fun_add ((hB 0 j).const_mul _) ((hB 1 j).const_mul _), fderiv_const_mul (hB 0 j), fderiv_const_mul (hB 1 j)]; rfl
-  have hd := sl_det g
-  simp only [diagAt, formH]
-  rw [h, h]
-  simp only [mul_entry]
-  linear_combination (B r 1 1 * fderiv ℝ (fun q => B q 0 0) r v - B r 0 1 * fderiv ℝ (fun q => B q 1 0) r v) * hd
-
-theorem diagAt_congr {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {B B' : E → SL2C} {r : E}
-    (h : (∀ᶠ q in 𝓝 r, B q = B' q) ∨ ∀ᶠ q in 𝓝 r, B q = -B' q) (v : E) : diagAt B r v = diagAt B' r v := by
-  rcases h with h | h
-  · have : ∀ i j, fderiv ℝ (fun q => B q i j) r = fderiv ℝ (fun q => B' q i j) r := fun i j =>
-      EventuallyEq.fderiv_eq (h.mono fun q hq => by show (B q) i j = _; rw [hq])
-    simp only [diagAt, this, formH, h.self_of_nhds]
-  · have : ∀ i j, fderiv ℝ (fun q => B q i j) r = -fderiv ℝ (fun q => B' q i j) r := fun i j => by
-      rw [← fderiv_fun_neg]
-      exact EventuallyEq.fderiv_eq (h.mono fun q hq => by show (B q) i j = _; rw [hq]; rfl)
-    simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]
-    ring
-
-/-- The connection form of an invariant frame is invariant. -/
-theorem diagForm_smul {u : (Fin 3 → ℝ) → SL2C} {γ : SL2C} {p : Fin 3 → ℝ} (hp : p ∈ upperHalfSpace) {β β' : (Fin 3 → ℝ) → SL2C}
-    (h : IsLift u p β) (h' : IsLift u (γ • p) β') (hu : ∀ᶠ q in 𝓝 p, SameFrame (u (γ • q)) (γ * u q)) (j : Fin 3) :
-    diagForm β p j = ∑ i, diagForm β' (γ • p) i * (fderiv ℝ (fun q : Fin 3 → ℝ => γ • q) p (Pi.single j 1) i : ℂ) := by
-  have hd : ∀ {u β : (Fin 3 → ℝ) → SL2C} {p}, IsLift u p β → ∀ i j, DifferentiableAt ℝ (fun q => β q i j) p := fun h i j =>
-    (h.contDiffAt i j).differentiableAt (by norm_num)
-  have h1 := diagAt_congr (IsLift.smul hp (h.mul_left γ) h' hu) (Pi.single j 1)
-  rw [diagAt_mul_left γ (hd h), diagAt_comp (B := β') (φ := fun q => γ • q) (jacobian_smul γ hp).1 (hd h')] at h1
-  have h2 : ∀ w : Fin 3 → ℝ, diagAt β' (γ • p) w = ∑ i, diagForm β' (γ • p) i * (w i : ℂ) := fun w => by
-    have h3 : w = ∑ i, w i • (Pi.single i (1 : ℝ) : Fin 3 → ℝ) := by
-      funext k; simp [Finset.sum_apply, Pi.single_apply]
-    have h4 : ∀ i, diagForm β' (γ • p) i = diagAt β' (γ • p) (Pi.single i 1) := fun _ => rfl
-    simp only [h4]
-    conv_lhs => rw [h3]
-    simp only [diagAt, formH, Fin.sum_univ_three, map_add, map_smul, Complex.real_smul]
-    ring
-  exact h1.symm.trans (h2 _)
 
 variable {Γ : Subgroup SL2C}
 

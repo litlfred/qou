@@ -2,8 +2,6 @@ import QOU.Core.SlTwoEntries
 
 /-!
 # Powers of diagonal matrices, and rows moved by triangular matrices
-
-Archimedean step: T1 diag_zpow_and_row
 -/
 
 set_option autoImplicit false

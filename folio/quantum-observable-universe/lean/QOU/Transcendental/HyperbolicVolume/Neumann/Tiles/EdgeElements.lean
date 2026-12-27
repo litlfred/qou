@@ -1,3 +1,5 @@
+import MathlibExt.EquivariantFreeMap
+import QOU.Core.GluingStepApply
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
 import QOU.Core.GluingEdgePotential
 
@@ -22,53 +24,6 @@ open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.GluingFlag
 attribute [local instance] mobiusAction
 
 variable {n : ℕ} {G : Gluing n}
-
-theorem step_zero_apply (h : G.WellFormed) (x : TetFlag n) : (step h 0 x).1 = x.1 ∧ (step h 0 x).2 0 = x.2 1 ∧ (step h 0 x).2 1 = x.2 0 ∧
-    (step h 0 x).2 2 = x.2 2 ∧ (step h 0 x).2 3 = x.2 3 := by
-  refine ⟨rfl, ?_⟩
-  show (x.2 * swap 0 1 : Perm (Fin 4)) 0 = _ ∧ (x.2 * swap 0 1 : Perm (Fin 4)) 1 = _ ∧ (x.2 * swap 0 1 : Perm (Fin 4)) 2 = _ ∧
-    (x.2 * swap 0 1 : Perm (Fin 4)) 3 = _
-  simp only [Perm.mul_apply, swap_apply_left, swap_apply_right, swap_apply_of_ne_of_ne (show (2 : Fin 4) ≠ 0 by decide) (show (2 : Fin 4) ≠ 1 by decide),
-    swap_apply_of_ne_of_ne (show (3 : Fin 4) ≠ 0 by decide) (show (3 : Fin 4) ≠ 1 by decide), and_self]
-
-theorem step_one_apply (h : G.WellFormed) (x : TetFlag n) : (step h 1 x).1 = x.1 ∧ (step h 1 x).2 0 = x.2 0 ∧ (step h 1 x).2 1 = x.2 2 ∧
-    (step h 1 x).2 2 = x.2 1 ∧ (step h 1 x).2 3 = x.2 3 := by
-  refine ⟨rfl, ?_⟩
-  show (x.2 * swap 1 2 : Perm (Fin 4)) 0 = _ ∧ (x.2 * swap 1 2 : Perm (Fin 4)) 1 = _ ∧ (x.2 * swap 1 2 : Perm (Fin 4)) 2 = _ ∧
-    (x.2 * swap 1 2 : Perm (Fin 4)) 3 = _
-  simp only [Perm.mul_apply, swap_apply_left, swap_apply_right, swap_apply_of_ne_of_ne (show (0 : Fin 4) ≠ 1 by decide) (show (0 : Fin 4) ≠ 2 by decide),
-    swap_apply_of_ne_of_ne (show (3 : Fin 4) ≠ 1 by decide) (show (3 : Fin 4) ≠ 2 by decide), and_self]
-
-theorem step_two_apply (h : G.WellFormed) (x : TetFlag n) : (step h 2 x).1 = x.1 ∧ (step h 2 x).2 0 = x.2 0 ∧ (step h 2 x).2 1 = x.2 1 ∧
-    (step h 2 x).2 2 = x.2 3 ∧ (step h 2 x).2 3 = x.2 2 := by
-  refine ⟨rfl, ?_⟩
-  show (x.2 * swap 2 3 : Perm (Fin 4)) 0 = _ ∧ (x.2 * swap 2 3 : Perm (Fin 4)) 1 = _ ∧ (x.2 * swap 2 3 : Perm (Fin 4)) 2 = _ ∧
-    (x.2 * swap 2 3 : Perm (Fin 4)) 3 = _
-  simp only [Perm.mul_apply, swap_apply_left, swap_apply_right, swap_apply_of_ne_of_ne (show (0 : Fin 4) ≠ 2 by decide) (show (0 : Fin 4) ≠ 3 by decide),
-    swap_apply_of_ne_of_ne (show (1 : Fin 4) ≠ 2 by decide) (show (1 : Fin 4) ≠ 3 by decide), and_self]
-
-theorem step_three_apply (h : G.WellFormed) (x : TetFlag n) : (step h 3 x).1 = (G.partner x.1 (x.2 3)).1 ∧ ∀ j, (step h 3 x).2 j = G.perm x.1 (x.2 3) (x.2 j) :=
-  ⟨rfl, fun _ => rfl⟩
-
-/-- **An equivariant map to a free action gives elements of the group.** -/
-theorem exists_elements_of_free {Γ Y F : Type*} [Group Γ] [MulAction Γ Y] (D : F → Y) (hfree : ∀ (γ : Γ) (x : F), γ • D x = D x → γ = 1) :
-    ∃ g : F → Γ, ∀ x y γ, D y = γ • D x → g y = γ * g x := by
-  choose r hr using fun q : MulAction.orbitRel.Quotient Γ Y => q.exists_rep
-  have h1 : ∀ x, ∃ g : Γ, D x = g • r (Quotient.mk _ (D x)) := fun x => by
-    have := Quotient.exact (hr (Quotient.mk _ (D x)))
-    obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.1 this
-    exact ⟨g⁻¹, by rw [← hg, inv_smul_smul]⟩
-  choose g hg using h1
-  refine ⟨g, fun x y γ e => ?_⟩
-  have h2 : (Quotient.mk _ (D y) : MulAction.orbitRel.Quotient Γ Y) = Quotient.mk _ (D x) := Quotient.sound (MulAction.orbitRel_apply.2 ⟨γ, e.symm⟩)
-  have h3 := hg y
-  rw [h2] at h3
-  have h4 : r (Quotient.mk _ (D x)) = (g x)⁻¹ • D x := by rw [eq_inv_smul_iff, ← hg]
-  have h5 : (γ⁻¹ * (g y * (g x)⁻¹)) • D x = D x := by
-    rw [mul_smul, mul_smul, ← h4, ← h3, e, inv_smul_smul]
-  have h6 := hfree _ x h5
-  rw [inv_mul_eq_one] at h6
-  rw [h6, inv_mul_cancel_right]
 
 /-- **The elements around the edges.** -/
 theorem exists_edge_elements (h : G.WellFormed) {Γ : Subgroup SL2C} (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1)
@@ -236,7 +191,7 @@ theorem exists_edge_elements (h : G.WellFormed) {Γ : Subgroup SL2C} (hfree : �
     · rw [norm_mul, norm_inv, norm_mul, hexp, hexp, hm]
       exact mul_inv_cancel₀ (mul_ne_zero (Real.exp_pos _).ne' (norm_ne_zero_iff.2 k0))
   have hD : ∀ x, D x ∈ upperHalfSpace := fun x => (mobiusSMul_mem_iff _ _).2 (show (0 : ℝ) < 1 from one_pos)
-  obtain ⟨g, hg⟩ := exists_elements_of_free (Γ := Γ) D fun γ x e => hfree γ _ (hD x) e
+  obtain ⟨g, hg⟩ := MathlibExt.EquivariantFreeMap.exists_elements_of_free (Γ := Γ) D fun γ x e => hfree γ _ (hD x) e
   exact ⟨g, fun x => by rw [hg x _ 1 (by rw [one_smul, D0]), one_mul], fun x => by rw [hg x _ 1 (by rw [one_smul, D2]), one_mul], fun x => hg x _ _ (D3 x)⟩
 
 end QOU.HyperbolicVolume.Neumann

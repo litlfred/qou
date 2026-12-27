@@ -1,3 +1,4 @@
+import MathlibExt.ComplexIm
 import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
 
@@ -18,17 +19,6 @@ open QOU.Core QOU.Core.VectorAction QOU.Core.MobiusDivisionRing Complex
 open QOU.Core.IdealGluingCombinatorics QOU.Core.GluingFlags Equiv
 
 variable {n : ℕ} {G : Gluing n}
-
-/-- Twice the signed area of a triangle is positive when the ratio of two sides is in the upper half plane. -/
-theorem area_pos {a b c Z : ℂ} (hZ : 0 < Z.im) (hab : b ≠ a) (h : c - a = Z * (b - a)) :
-    0 < (starRingEnd ℂ a * b).im + (starRingEnd ℂ b * c).im + (starRingEnd ℂ c * a).im := by
-  have hc : c = a + Z * (b - a) := by rw [← h]; ring
-  have : (starRingEnd ℂ a * b).im + (starRingEnd ℂ b * c).im + (starRingEnd ℂ c * a).im = normSq (b - a) * Z.im := by
-    rw [hc]
-    simp only [mul_im, conj_re, conj_im, add_re, add_im, sub_re, sub_im, mul_re, normSq_apply]
-    ring
-  rw [this]
-  exact mul_pos (normSq_pos.2 (sub_ne_zero.2 hab)) hZ
 
 /-- **The stabilizer of an ideal vertex is not trivial.** -/
 theorem exists_vertex_stabilizer (h : G.WellFormed) {Γ : Subgroup (SL2 ℂ)} {X : Fin n → Fin 4 → Fin 2 → ℂ}
@@ -172,7 +162,7 @@ theorem exists_vertex_stabilizer (h : G.WellFormed) {Γ : Subgroup (SL2 ℂ)} {X
       rw [this, br_smul_left]
       simp only [Y]
       rw [br_act]
-    refine area_pos hZ (fun e0 => ?_) ?_
+    refine MathlibExt.ComplexIm.area_pos hZ (fun e0 => ?_) ?_
     · change w i (σ 0) (σ 2) = w i (σ 0) (σ 1) at e0
       rw [e0, sub_self, zero_mul, br_swap] at w2
       exact b12 (by linear_combination w2)

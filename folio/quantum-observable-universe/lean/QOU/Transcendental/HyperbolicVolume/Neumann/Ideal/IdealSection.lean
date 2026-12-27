@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DeepHoroball
-import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DiagPow
+import QOU.BraidsAndKnots.NeumannFrames.DiagPow
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidIdeal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.FrameSection
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffSmul

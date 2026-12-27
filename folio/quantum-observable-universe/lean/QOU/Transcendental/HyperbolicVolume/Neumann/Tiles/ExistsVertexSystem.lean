@@ -1,3 +1,4 @@
+import QOU.Core.ScalarOfThree
 import QOU.Core.GluingFaceElements
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
@@ -67,7 +68,12 @@ theorem exists_vertexSystem (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 �
     obtain ⟨ca, hca⟩ := hk a ha
     obtain ⟨cb, hcb⟩ := hk b hb
     obtain ⟨cc, hcc⟩ := hk c hc
-    exact eq_one_of_three hfree _ (h0 i a b hab) (h0 i a c hac) (h0 i b c hbc) hca hcb hcc
+    have reg : ∀ {x : ℂ}, x ≠ 0 → IsLeftRegular x := fun hx => IsLeftCancelMulZero.mul_left_cancel_of_ne_zero hx
+    obtain ⟨m10, m01, m00⟩ := scalar_of_three _ (reg (h0 i a b hab)) (reg (h0 i a c hac)) (reg (h0 i b c hbc)) hca hcb hcc
+    refine eq_one_of_upper hfree _ m10 ?_ (z := 0) (by rw [m01]; ring)
+    have := congrArg Complex.normSq m00
+    rw [map_mul, map_one] at this
+    nlinarith [Complex.normSq_nonneg (((γ (G.partner i k).1 (G.partner i k).2 * γ i k : Γ) : SL2C) 0 0)]
   obtain ⟨g', g0', g1', g3'⟩ := exists_face_elements h hpair
   obtain ⟨g, g0, g2, g3⟩ := exists_edge_elements h hfree (X := U) h0 (γ := γ) (fun i k a ha => ⟨e i k a, fun j => congrFun (hγ i k a ha) j⟩) hs fun i σ hσ => by
     have ne : ∀ {a b : Fin 4}, a ≠ b → ‖br (U i (σ a)) (U i (σ b))‖ ≠ 0 := fun hab => norm_ne_zero_iff.2 (h0 i _ _ (σ.injective.ne hab))

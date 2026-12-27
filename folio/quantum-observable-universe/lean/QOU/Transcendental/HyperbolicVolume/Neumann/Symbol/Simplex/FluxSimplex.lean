@@ -1,3 +1,4 @@
+import QOU.Core.LabelBracket
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.EdgeTerm
 
@@ -23,9 +24,6 @@ variable {A : Type*}
 
 /-- The second column. -/
 def col (g : SL2C) : Fin 2 → ℂ := ![g 0 1, g 1 1]
-
-/-- The determinants of the labels. -/
-def labelP (x : A → Fin 2 → ℂ) (a b : A) : ℂ := x a 0 * x b 1 - x a 1 * x b 0
 
 /-- **The term of a face** with the labels `a, b, d`, modulo `π²`. -/
 noncomputable def faceTerm (x : A → Fin 2 → ℂ) (c : A → A → ℂ) (B : (Fin 2 → ℝ) → SL2C) (l : A → (Fin 2 → ℝ) → ℂ) (a b d : A) : CModPiSq :=

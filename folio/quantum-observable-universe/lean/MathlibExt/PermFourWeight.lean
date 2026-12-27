@@ -83,4 +83,10 @@ theorem sum_orient (s t : Fin 4 → Fin 4 → ZMod 2) (hs : ∀ a b, a ≠ b →
     show (25 : ZMod 2) = 1 from rfl, show (31 : ZMod 2) = 1 from rfl,
     show (49 : ZMod 2) = 1 from rfl, show (3 : ZMod 2) = 1 from rfl, show (132 : ZMod 2) = 0 from rfl, zero_add, mul_zero, mul_one, add_zero]
 
+/-- In characteristic `2` the signs of sums do not matter. -/
+theorem parity_aux {ι R : Type*} [Fintype ι] [CommRing R] [CharP R 2] (A B C D : ι → R) (x y : R) (h : ∀ i, D i = A i + B i + C i) :
+    ∑ i, A i - x - (∑ i, B i - y) - ∑ i, C i = ∑ i, D i + (x + y) := by
+  simp only [h, sum_add_distrib, CharTwo.sub_eq_add]
+  ring
+
 end MathlibExt.PermFourWeight

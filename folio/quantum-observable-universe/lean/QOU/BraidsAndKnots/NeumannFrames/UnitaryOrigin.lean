@@ -4,8 +4,6 @@ import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
 
 /-!
 # Unitary matrices fix the origin
-
-Archimedean step: T1 IsUnitary.smul_origin
 -/
 
 set_option autoImplicit false

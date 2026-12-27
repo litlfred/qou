@@ -1,3 +1,4 @@
+import QOU.BraidsAndKnots.NeumannFrames.HoroTube
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Cusp.CuspBounds
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Orientation
 import QOU.Transcendental.HyperbolicVolume.Neumann.SmulCoordPt
@@ -19,12 +20,6 @@ namespace QOU.HyperbolicVolume.Neumann
 open QOU.Core.CornerSimplex QOU.Core.StraightPoint
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.DevelopedTets
 open QOU.FluidDynamics QOU.HyperbolicVolume Mat2 SLtwo
-
-/-- A convex cone of Hermitian matrices, stable under the addition of the null vector of `∞`. -/
-structure IsIdealCone (C : Set (ℝ × ℂ × ℝ)) : Prop where
-  smul : ∀ {r : ℝ} {X}, 0 < r → X ∈ C → r • X ∈ C
-  add : ∀ {X Y}, X ∈ C → Y ∈ C → X + Y ∈ C
-  top : ∀ {r : ℝ} {X}, 0 ≤ r → X ∈ C → r • (1, 0, 0) + X ∈ C
 
 /-- The neighbourhood of the ideal point `h⁻¹ ∞` given by a cone. -/
 def idealNbhd (h : SL2) (C : Set (ℝ × ℂ × ℝ)) : Set (Fin 3 → ℝ) := {p | p ∈ upperHalfSpace ∧ hermAct (ent h) (hermVec p) ∈ C}

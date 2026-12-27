@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.NbhdSpace
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.AxisTube
-import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.DiagPow
+import QOU.BraidsAndKnots.NeumannFrames.DiagPow
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.FormBound
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.GlobalLog
 
