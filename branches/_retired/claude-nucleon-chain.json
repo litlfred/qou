@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-nucleon-chain",
+  "branch": "claude/nucleon-chain",
+  "pr": 20561,
+  "prClosedAt": "2026-12-27T11:39:28Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:20:00Z",
+    "commit": "afaa536eb54a3858d06934e2ed7ff5feb71618d6",
+    "base": "130cfc5564a509688a4fc19c1b6a19d6da3e51b0",
+    "builder": "agent"
+  }
+}
