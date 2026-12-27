@@ -591,6 +591,7 @@ This needs no light strand. What remains is one geometric number, the length l o
 
 **How far to trust it:**
 
+- **It needs one direction of the loop to win.** See §5.25: if loops of both directions add with equal weight, the emission is exactly zero.
 - g_p/D is 0.41, so second order is a rough guide. §5.24 solves the same model without this approximation.
 - If the loop took one tick instead of two, g_p would double, u would be M/6.7, and the threshold would be M·l = 5.5. The second-order formula is then not reliable (g_p/D = 0.82).
 - The formula uses the emission rule of §5.5, only the quark next to the pair's strand. If all quarks emit alike, the pull is exactly zero.
@@ -616,6 +617,23 @@ The emission model of §5.23 can be solved numerically to all orders. One emitti
 - Each nucleon also lowers its own energy by 0.40 ε through its own pairs. That would change M = 6ε by about 7 percent; it is not included.
 
 So how many pairs a corner may hold matters more than the higher orders. The q-ILP picks words with any number of crossings, so it sets no limit of one. That favours the first case but does not prove it. Treating several pairs as independent of each other is an assumption of the model.
+
+### 5.25 Two limits on the pair pull: the loop's direction, and the length of a contact
+
+**1. Loops of both directions cancel.** The thread on alpha and beta decay asked whether they do. They do, exactly:
+
+> **σ² + σ⁻² = 2 + h², a plain number.** (From σ² = 1 + hσ and σ⁻¹ = σ - h, for every q.)
+
+So if a quark strand loops the pair's strand both ways and the two amplitudes add with equal weight, the colourless pair stays colourless. No pair is activated, and the pull of §5.23 and §5.24 is zero. The pull needs a rule that makes one direction count more, or that keeps the two apart as different outcomes. The paper's quarks carry positive crossings, which would pick one direction, but the paper does not say this about a loop around a pair.
+
+On the covering with the quadratic extension both directions occur, one on each sheet (§5.21). Whether they add there depends on how a strand passes between the sheets, which is not defined yet.
+
+**2. No statement in the paper fixes the length of a contact without a measured value.**
+
+- N47 sets it to 3/2 pion lengths. That is a choice, and the pion length is calibrated. It cannot be used in this derivation.
+- N64 gives a lattice spacing, but the number of its steps in one contact is not derived (`2026-12-27-nucleon-motion-from-n64.md`, section 5).
+
+**So the pair pull is conditional on two open statements:** which loops count, and the length of a contact.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
