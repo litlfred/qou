@@ -252,7 +252,8 @@ theorem center_eq_zero_of_finrank_seven_real (h7 : finrank ℝ L = 7)
   simpa using this.symm
 
 /-- **A real Lie algebra of dimension 7 that is spanned by its brackets has a derivation of
-trace 4** that is zero at a given element `a` with `κ(a, a) ≠ 0`. It is the real part of the complex one. -/
+trace 4** that is zero at a given element `a` with `κ(a, a) ≠ 0`. It is the real part of the
+complex one. -/
 theorem exists_derivation_of_finrank_seven_real (h7 : finrank ℝ L = 7)
     (hL : Submodule.span ℝ {z : L | ∃ x y : L, ⁅x, y⁆ = z} = ⊤) {a : L}
     (ha : LinearMap.trace ℝ L (toEnd ℝ L L a ∘ₗ toEnd ℝ L L a) ≠ 0) :
