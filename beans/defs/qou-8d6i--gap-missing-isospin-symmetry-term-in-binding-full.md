@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-27T11:08:49Z
+updated_at: 2026-12-27T11:09:20Z
 parent: qou-2tzh
 ---
 
@@ -216,3 +216,6 @@ Not re-dispatched: G2 is done (§3l).
 
 ## 2026-12-27 — contact-counted Wigner term tested (PR https://github.com/litlfred/qou/pull/20541)
 The channel-split Wigner energy, contact-counted exactly, leaves only the odd-odd shape (D(λ) = 20) in the double difference: D_W = 6Aκ_W/(3A²+12A−20), with κ_W = (32/3)(b_pair − b_like) = 5.15 MeV. It has the right sign but is 13–18× below D_AME at all 13 nuclei (A = 10–58), and it falls too steeply (×4.64 against ×3.10). Scope (a). Not excluded: a larger pn/like gap, uneven contact counting. Lean QOU/Nuclear/WignerOddOddDoubleDifference.lean; audit docs/audits/2026-12-27-wigner-contact-count-oddodd.md. Stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
+
+## 2026-12-27 — backup: contacts on the odd pair (no new PR; algebra only)
+If the odd pn pair carries its own contacts instead of an even share of the nucleus's contacts, its isospin part is that pair's force alone. In the channel split, 4F = Σ(1 − st) + Δ(s − t). For S = 1, T = 0 (s = +1, t = −1) the Δ part is Δ/2 per contact, with Δ = (4/3)(b_pair − b_like) = 0.644 MeV. Over z = 12 contacts that is 3.86 MeV, and it does not depend on A. Any A-independent term has D(10)/D(58) = 1 against the measured 3.10; this is the same failure as the constant P0 of 2026-12-19. So uneven counting fixes the size at light A only by losing the fall with A. Scope (a). What remains open: a pair term whose count per nucleus falls with A, somewhere between the even-share dilution (too steep, too small) and one undiluted pair (flat).
