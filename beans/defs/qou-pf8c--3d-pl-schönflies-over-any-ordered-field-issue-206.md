@@ -1,11 +1,11 @@
 ---
 # qou-pf8c
 title: 3D PL Schönflies over any ordered field (issue 20666)
-status: in-progress
+status: todo
 type: task
-priority: low
+priority: deferred
 created_at: 2026-12-27T13:54:55Z
-updated_at: 2026-12-27T13:54:55Z
+updated_at: 2026-12-27T13:56:04Z
 parent: qou-5vkl
 ---
 
@@ -13,3 +13,8 @@ Split from qou-xwim (2026-12-27): the theorem is merged over ℝ (PR 20555). Iss
 
 ## 2026-12-27 13:55Z claimed
 Claimed by 'Build knot-theory Lean layer'.
+
+
+
+## 2026-12-27 13:56Z claim released, deferred
+The claim is released. The coordinator dropped this item earlier today: by the estimate on issue 20285 it is weeks of work (about 145 of 194 files), and nothing on main needs it.
