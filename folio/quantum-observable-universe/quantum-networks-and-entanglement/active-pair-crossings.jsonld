@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-active-pair-crossings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:active-pair-crossings",
+  "kind": "proposition",
+  "title": "Activating a pair needs at least eight crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp",
+    "papers/quantum-observable-universe/blocks/prop-pair-activation",
+    "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-active-pair-crossings"
+  ],
+  "tags": [
+    "inactive-pair",
+    "crossing-number",
+    "borromean",
+    "emission"
+  ],
+  "leanRef": "qou:QOU.ActivationCost.activation_cost",
+  "text": "active-pair-crossings.md",
+  "provenance": "authored"
+}

@@ -64,6 +64,22 @@ export default chapter({
       ],
     }),
     section({
+      title: "Active pairs and the order of the states",
+      label: "sec:active-pairs-order",
+      blocks: [
+        "active-pairs-intro",
+        "pair-activation",
+        "pair-activation-proof",
+        "active-pair-crossings",
+        "active-pair-crossings-proof",
+        "active-pair-emission-test",
+        "active-pair-emission-test-proof",
+        "active-pair-order",
+        "active-pair-order-proof",
+        "active-pair-order-remark",
+      ],
+    }),
+    section({
       title: "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
       label: "sec:suq2-circuits-groebner",
       blocks: [
