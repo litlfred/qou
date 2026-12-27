@@ -8,6 +8,7 @@ import BraidKnotOctonion.ArikiKoike.Characters
 import BraidKnotOctonion.ArikiKoike.SkewDeltaFormula
 import BraidKnotOctonion.BMWAlgebra
 import BraidKnotOctonion.BMWClassicalGenerators
+import BraidKnotOctonion.BarAntiInvolutionLaurent
 import BraidKnotOctonion.BarrettWestburyBorel
 import BraidKnotOctonion.BorromeanCableChebyshev
 import BraidKnotOctonion.BorromeanCanonicalTraceDerivation
@@ -740,6 +741,7 @@ import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AlternantWalk
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.BallotNumbers
+import HeckeTemperleyLieb.BarAntiInvolution
 import HeckeTemperleyLieb.BaxterisedChain
 import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
 import HeckeTemperleyLieb.BindingExtensivity
