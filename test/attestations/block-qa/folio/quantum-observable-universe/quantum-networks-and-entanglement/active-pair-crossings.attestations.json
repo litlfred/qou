@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/active-pair-crossings",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/active-pair-crossings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d24b10c4ebd5",
+          "ts": "2a7864a6ee10",
+          "lean": "6073d56a5a3c",
+          "lean_statement": "a574d01adb76"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "octet-gluon-thread-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "fa88bfb8717fd3dcc0f99391569d41f7be0fd180",
+        "evidence": "Read at b1d170e246. Items 1 and 2 are the conjuncts of activation_cost, with the hypotheses of the statement: E idempotent and commuting with the letters of sigma_0 and sigma_1, the letters invertible, and the relation for sigma_2 asked only in the last clause, for h in R. \"Returns the quark strands to the first three places\" is after quarks w = quarks, in any order; ZeroLinking fixes the order after deletion. A trivial braid is one that the braid moves take to the empty word, possibly with further strands; that this is the same in B_3 is the standard embedding, not proved here. Proof steps checked by hand. Compiled; axioms propext, Classical.choice, Quot.sound. The reviewer suggested the form of activation_cost in which the relation is asked only in the last clause; the rest was read independently.",
+        "notes": "Hashes: md d24b10c4ebd5, proof md d2989e77787a, ts 2a7864a6ee10, ActivationCost.lean 6073d56a5a3c, StrandDeletion.lean c0205a009adf."
+      }
+    ]
+  }
+}
