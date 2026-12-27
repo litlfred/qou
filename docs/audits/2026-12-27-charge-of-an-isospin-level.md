@@ -85,3 +85,5 @@ No averaging and no choice of state is used, and the result is the same number a
 ## Literature
 
 The multiplet structure of an energy that depends only on isospin and permutation symmetry goes back to Wigner (Phys. Rev. 51 (1937) 106), cited from memory. That the Coulomb force polarises the protons outward and mixes isospin is standard; see the review [arXiv:2405.04946](https://arxiv.org/abs/2405.04946), of which I read only the search entry. A web search on 27 December found no source for the statement on filled sites. It is elementary and no novelty is claimed.
+
+For the forced pair charge: that local densities of a quantum-group symmetry are not strictly local and braid with one another is known (Bernard and LeClair, [hep-th/9109020](https://arxiv.org/abs/hep-th/9109020); recently [arXiv:2410.24142](https://arxiv.org/abs/2410.24142)). I know these from memory and from search entries of 27 December, and did not read them for this note. I found no source for `energy_forced` itself.
