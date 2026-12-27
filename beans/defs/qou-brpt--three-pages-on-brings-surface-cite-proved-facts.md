@@ -1,7 +1,7 @@
 ---
 # qou-brpt
 title: 'Paper: three pages on Bring''s surface cite facts that Lean now proves'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -19,9 +19,9 @@ The Lean is on main (litlfred/qou#20292 and litlfred/qou#20344). The text is old
 - `prop:bring-weierstrass-point-orbits`: the sixty points are the Weierstrass points. Proved: `bring_weierstrass`.
 
 ## Done when
-- [ ] The three texts say what is proved, and cite only what is not.
-- [ ] An agent other than the author has read the texts against the Lean and signed here.
-- [ ] litlfred has said yes on a card, and the pull request is merged.
+- [x] The three texts say what is proved, and cite only what is not.
+- [x] An agent other than the author has read the texts against the Lean and signed here.
+- [x] litlfred has said yes on a card, and the pull request is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27 (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
 
@@ -37,3 +37,5 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 **`bring-weierstrass-point-orbits`: agrees with `bring_weierstrass`, but the Scope says less than is proved.** The total weight is on main for every genus: `RiemannRoch.exists_weierstrass_finset` (the weights add up to g³ - g) and `simple_iff_ncard` (all weights are 1 exactly when there are g³ - g Weierstrass points), in QOU/MathlibExt/RiemannHurwitz/SimpleWeights.lean; `CompactSurface.weight_eq` carries weights to the surface. With 60 = 4³ - 4 points every weight is 1, without the action on differentials. Only that action is quoted. Say so, and correct the author note. Better: state "every Weierstrass point of Bring's curve has weight 1" as a short Lean corollary and name it.
 
 2026-12-27: approved by litlfred on a card (04:02 UTC). Draft PR #20420; preflight running.
+
+2026-12-27: merged with PR #20420 (9bf0dcd634 2026-12-27T05:25:31Z).
