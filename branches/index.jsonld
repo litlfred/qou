@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-azywh2/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-azywh2/_build-record.json"
+      },
+      "slug": "claude-project-thread-azywh2",
+      "branch": "claude/project-thread-azywh2",
+      "commit": "c459bca116b9a06f36024ed2a81c02517a98a4ef",
+      "builtAt": "2026-12-27T03:43:10Z",
+      "pr": 20357,
+      "title": "Thermal and charge circles use two gradings, with the Lean proofs on the second index"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
@@ -16,8 +32,8 @@
       },
       "slug": "claude-project-thread-l02lr3",
       "branch": "claude/project-thread-l02lr3",
-      "commit": "b4df12c207cce3ad041cdd6723d2368414bc2832",
-      "builtAt": "2026-12-27T02:05:14Z",
+      "commit": "169d7e426b4783f66285519584a837f9d1c442db",
+      "builtAt": "2026-12-27T03:14:00Z",
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
@@ -32,8 +48,8 @@
       },
       "slug": "claude-slim-preview-test-uipv",
       "branch": "",
-      "commit": "",
-      "builtAt": ""
+      "commit": "cc3978c936655738a414347311d27ead89f59cdd",
+      "builtAt": "2026-12-22T11:13:20Z"
     }
   ]
 }

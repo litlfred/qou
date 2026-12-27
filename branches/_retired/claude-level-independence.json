@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-level-independence",
+  "branch": "claude/level-independence",
+  "pr": 20365,
+  "prClosedAt": "2026-12-27T03:12:51Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T03:37:43Z",
+    "commit": "6809d198e6063b603641da6ceaa8cfb353280537",
+    "base": "f3e3eb75fd1a7ff79b456006e53521ae0e8ad78f",
+    "builder": "agent"
+  }
+}

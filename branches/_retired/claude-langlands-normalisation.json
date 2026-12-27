@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-langlands-normalisation",
+  "branch": "claude/langlands-normalisation",
+  "pr": 20367,
+  "prClosedAt": "2026-12-27T03:12:54Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T03:38:23Z",
+    "commit": "384228d13ed8a4fd6014b42a152d3ba22ead9d99",
+    "base": "f3e3eb75fd1a7ff79b456006e53521ae0e8ad78f",
+    "builder": "agent"
+  }
+}
