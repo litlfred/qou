@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-27T02:10:54Z
+updated_at: 2026-12-27T03:21:29Z
 parent: qou-5vkl
 ---
 
@@ -69,3 +69,5 @@ Claimed by thread "Clear stalled milestone items, part 1": `ChernSimonsPart`, re
 2026-12-26: branch claude/chern-simons-part-2026-12-26. IsChernSimons.exists_sub_eq proved: the Chern-Simons invariant is defined modulo pi^2 for special singular frame fields with arbitrary links (divergence theorem with poles, residues, general position of the curves, charts from FrameField.singular). Still open in ChernSimonsPart: existence of values along the deformation with analytic dependence (Yoshida) and rationality (Dupont).
 
 2026-12-27: well-definedness of CS mod pi^2 done on branch claude/chern-simons-part-2026-12-26 (d188ab6a87, all checks pass, card open). Route for the rest: on each ideal tetrahedron compare the frame field with the linear frame at an ideal vertex (density 0); Stokes moves the integral to faces, where the 2-form between linear frames at two ideal points is mixedField_turnFrame with primitive curl_turnPotential (branch claude/chern-simons-tiling-2026-12-27); then edges give dilogarithms. Open: the sum over faces, edges, cusps and added geodesics; the comparison with Neumann's simplicialSum; rationality.
+
+2026-12-27: #20358 merged (CS well defined mod pi^2). Branch claude/chern-simons-tiling-2026-12-27, no PR yet, all in Neumann/Tiling: mixedField_turnFrame, curl_turnPotential, potential_arc, mixedField_three, frameAt_mul, mixedField_unitary. Next: (1) descent for an IdealTiling: on each tetrahedron compare s with frameAt of an ideal vertex, use mixedField_three on the faces; (2) integrality of the real face terms; (3) edge sums, cusps, added geodesics; (4) comparison with simplicialSum; (5) rationality.
