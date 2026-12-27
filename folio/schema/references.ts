@@ -4750,6 +4750,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mingo-sniady-speicher2007" },
   { id: "deloera-etal2006" },
   { id: "fulman2005-inductive" },
+
+  { id: "shao-su2006" },
   { id: "granger-schulze2006" },
   { id: "deloera-etal2008" },
   { id: "borcea-branden2009" },

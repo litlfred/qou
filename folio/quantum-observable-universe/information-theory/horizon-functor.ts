@@ -8,7 +8,7 @@ export default definition({
     "horizon-functor", "aeon", "jet-horizon",
     "boundary", "connected-components",
   ],
-  lean: { ref: "qou:QOU.InformationTheory.HorizonFunctor",
+  lean: { ref: "qou:QOU.HorizonFunctor",
     validation: "leanok",
   },
   uses: [
