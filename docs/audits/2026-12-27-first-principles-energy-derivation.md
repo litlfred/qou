@@ -1052,6 +1052,23 @@ With the third version the count ties at 12 and the action decides. The joined w
 
 **One quark of each nucleon.** The alpha and beta thread derived what e gives when it acts on one quark of each nucleon: the isospin 1 pull is r = (3D - 1)/(D(D + 1)) of the isospin 0 pull, with D = q² + 1 + q⁻². Checked here separately by projecting the six strands (`tangent_photon.py`): 0.6667, 0.6653, 0.6616 and 0.6484 at q = 1, 1.05, 1.1 and 1.2, as the formula says. This is the kind of weaker pull that §5.40 lacks. Which of the two readings of the bond holds, whole nucleon or one quark, is not derived.
 
+### 5.42 Does the ruled bond follow from photon words?
+
+*Question left by §5.41.* Take a word between two nucleons and average it over the inner states of both, each with isospin 1/2, for total isospin T. By Schur's lemma the result is one number for each T, so it has the form a + b·e with e = q - σ the ruled bond on whole nucleons. The ruled bond alone means that T = 1 gets exactly nothing. Computed at q = 1 to 1.3 (`photon_channels.py`), no inner word:
+
+| Word at the contact | T = 0 | T = 1 | T = 1 over T = 0 |
+|---|---|---|---|
+| One photon letter, σσ'⁻¹ (mean of the four letters), q = 1 | -1/6 | +1/18 | -1/3 |
+| The same at q = 1.1 | -0.180 | +0.047 | -0.26 |
+| Smallest neutral word, (σσ'⁻¹)³, averaged with its inverse, less 1, q = 1.05 | -1.06·10⁻⁴ | -0.86·10⁻⁴ | 0.809 |
+| The same at q = 1.1 | -1.57·10⁻³ | -1.27·10⁻³ | 0.808 |
+| The same at q = 1.2 | -0.0220 | -0.0176 | 0.803 |
+
+- **One photon letter** acts at q = 1 as (1/9)·(τ_A·τ_B)/2, the pure product of the two isospins with no constant part. If it lowers the energy of a deuteron, it raises that of two neutrons by a third as much. It is one factor of a word and not a closed neutral word, so using it means using a first-order amplitude and not the q-ILP cost.
+- **Neutral photon words** lower the trace in both channels, more for T = 0. The shift falls like (q - 1/q)⁴ as q goes to 1 (from the values at 1.05 and 1.1). The commutators of §5.41 give the same numbers to all digits printed.
+- **So the ruled bond does not follow from either.** Its shape needs a crossing of whole nucleons. One photon letter overshoots, because it pushes two neutrons apart. Neutral words undershoot, because they pull two neutrons 0.81 times as strongly.
+- **What does follow, given free crossings between nucleons and the action read separately for each isospin:** the pull is attractive in both channels and larger for the deuteron. That supplies the missing sign and the preference for T = 0. Reading the action for each isospin is a further choice, because the q-ILP uses the full trace. A deuteron would then bind and two neutrons not for 7.80 < v/K < 9.6, if spin plays no part. The number of photons is still not limited, and the size is still κ times a small number with κ unfixed.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
