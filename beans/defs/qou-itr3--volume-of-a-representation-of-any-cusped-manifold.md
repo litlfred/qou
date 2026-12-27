@@ -41,3 +41,5 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 - The cusps: S is now pinned to the components of `ends`, and each cusp `c i v` is the one component that contains the end, which is not empty. The one-cusp witness no longer fits.
 - The value 1/2: two coordinates cannot both exceed 1/2, so the part of `ends` in a tetrahedron is four disjoint corners. Around one ideal vertex they form link × (1/2, 1), which is connected, so the components upstairs are the ends of the cover. Every value in [1/2, 1) gives the same set S.
 - Text: "with the same orientation" is now what Lean proves, and the integral is only named with its source.
+
+2026-12-27: approved by litlfred on a card (04:02 UTC). PR #20419, head 8098f504ae, handed to the merge manager; merge after #20400 and #20402.
