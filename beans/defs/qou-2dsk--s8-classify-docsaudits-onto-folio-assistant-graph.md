@@ -2,12 +2,12 @@
 # qou-2dsk
 $schema: bean/1.0.0
 title: S8 Classify docs/audits onto folio-assistant graph kinds
-status: todo
+status: in-progress
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-27T17:42:33Z
 parent: qou-n4r9
 ---
 
@@ -32,3 +32,6 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 ## Round-3 note 2026-12-15
 
 Platform work (folio-assistant graph kinds), not qou content. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-27 claimed and re-measured (thread "Drain stability epic, third sibling")
+docs/audits holds 5,375 files on main 29edf2a17e (3,884 on 2026-12-07); the 12-07 table and script are no longer in /mnt/project-files. A rough re-run (rules by name, then first heading; untagged .md defaults to content) gives content 4,097, qa-reports 469, beans-surveys 316, beans-notes 267, attestations 221, unclear 5. Table and script: /mnt/project-files/docs-audits-split-2026-12-27/. Nothing moved; the move is an owner card, posted after the co63 card is answered.

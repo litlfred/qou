@@ -2,14 +2,14 @@
 # qou-36aa
 $schema: bean/1.0.0
 title: '[SKILLS2 S15] Turn subagents and memory into nodes'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - skills2
 created_at: 2026-10-04T16:35:53Z
-updated_at: 2026-12-15T02:45:00Z
+updated_at: 2026-12-27T17:42:33Z
 parent: qou-7vh1
 ---
 
@@ -36,3 +36,6 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 — owner card M re-check (batch D)
 
 Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a file move: converting the 7 BASELINE entries to measured{command,date,result} fields and choosing split points for the 200-line budget is per-entry judgement (see 2026-10-04 blockers). Needs the owner's OK.
+
+## 2026-12-27 claimed and re-measured (thread "Drain stability epic, third sibling")
+Main 29edf2a17e: 225 labelled entries (167 TRAP, 48 STABLE, 10 BASELINE); every MEMORY.md is now under 200 lines, so the budget part is met. Of the 10 BASELINE entries, 6 name a command and date in prose, 4 name no command, 1 also no date; six are multi-number "re-measure" sections. The measured{} field remains a judgement per entry, so it goes to the owner on a card. Notes: /mnt/project-files/docs-audits-split-2026-12-27/README.md.
