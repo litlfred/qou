@@ -19,3 +19,5 @@ Claim modularqholonomicmodules#proposition:3.1 (also Beukers-Jouhet, Thm 1.3). O
 
 - A Lean theorem gives Q in GL_r over the rational functions with equation (118), over a commutative ring where the parameters allow it, and equation (119) for the solution matrices.
 - The cited-result audit lists the claim as proved.
+
+2026-12-27 03:05Z: over a commutative ring, the parameter shifts are proved in Lean as isomorphisms of companion modules (cyclic solutions). Next: the pairing matrix P of (120), then (118), then (119).
