@@ -12,7 +12,7 @@ For the magic numbers `A` the block is rarely there at all: `3A` is the size of 
 only for `A = 2` (`k = 3`) and `A = 126` (`k = 27`).
 -/
 
-namespace QOU.MassTheory.StaircaseShellWeight
+namespace QOU.Transcendental.MassTheory.StaircaseShellWeight
 
 open QOU.BraidKnot.HookSum QOU.SchurWeyl
 
@@ -47,4 +47,4 @@ theorem shell_expression_eq_zero {F : Type*} [Field F] {q : F} (hq : q ^ 2 + 1 â
     omega
   rw [staircase_weight_eq_zero hq h3]; simp
 
-end QOU.MassTheory.StaircaseShellWeight
+end QOU.Transcendental.MassTheory.StaircaseShellWeight
