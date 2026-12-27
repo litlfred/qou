@@ -2717,7 +2717,7 @@ def diagVf (t : R) : objVf (R := R) u ⟶ objVf u :=
     fin_cases i <;> fin_cases k <;> simp [wtV, eb, diagL])
 
 theorem diagVf_comp {s t : R} (h : s * t = 1) : diagVf u s ≫ diagVf u t = 𝟙 (objVf u) := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro x
   change diagL t (diagL s x) = x
   funext k
   fin_cases k
