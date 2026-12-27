@@ -185,6 +185,8 @@ Assumed for motion: the hop is the network's own (one unit per edge, as in the o
 
 ### 5.8 Nucleon graphs on Bring's surface
 
+> **Read with §5.19.** The owner, 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it"*. Sections 5.8 to 5.15 look at graphs on the surface alone. They are results about that case and not the settled model.
+
 The owner, 12:34 UTC: *"all of these graphs need to lie on brings surface...."* The paper does not name a nucleon graph there. Its nucleon lattice is face-centred in three dimensions (N47, a choice). The words fit two readings.
 
 **Reading A: the graph is drawn on the surface without crossing bonds.** Any number of nucleons is allowed. Bring's surface has Euler number -6, and each region has at least three sides, so for A ≥ 3 nucleons (standard, by hand)
@@ -473,6 +475,27 @@ So the sign asks for spin and isospin to be braided **differently**. The frame c
 **What opposite directions mean.** For the two-state crossing, reversing it is the same as reading it at 1/q instead of q, with the two strands exchanged. The two values are the two roots of x² - δx + 1 = 0. So the Fermi rule asks one of spin and isospin to be read at the root q and the other at the root 1/q. The register of named choices (N32) allows one choice of root for everything, so this would be a second choice, whichever of the two is reversed.
 
 **So this is a new statement to be chosen, or to be derived from something outside the axioms.** Which nucleon pair is bound must not be the reason for the choice.
+
+### 5.19 Keeping the face-centred lattice
+
+The owner, 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it"*. How the two combine is being worked out separately. So the results are sorted here by what they need, and the binding thresholds are given for both.
+
+**These do not depend on the graph:** the hop 6t³/D_c² and the neighbour energies (§5.15, items 1 and 2), the ratio pull/K = D_c/(27t), the Fermi rule for spin and isospin (§5.17) and the statement about the axioms (§5.18).
+
+**These use a surface graph:** the bond counts and shapes (§5.8 to §5.10), the endless {5,4} tiling (§5.14), and the threshold 2.7 K of §5.15, item 3.
+
+**Thresholds for a pair to bind, in units of the hop K:**
+
+| Pull | Endless {5,4} tiling | Face-centred lattice |
+|---|---|---|
+| On the same corner only | about 3.7 | 17.85 |
+| Between neighbours only | below 2.7 | 5.80 |
+| Between neighbours, never two on one corner | not computed | 7.80 |
+
+The face-centred column is for an endless lattice with the pair at rest. With w = 1.34466 (Watson's integral for that lattice) the entries are 24/w, 2/(w - 1) and 2w/(w - 1). They are derived by hand and checked on periodic boxes (`fcc_threshold.py`).
+
+- **On the face-centred lattice a pair needs about twice the neighbour pull, or more,** because each nucleon has twelve places to go and gains more by moving freely. In terms of the strand step, t/D_c must be below about 1/157 (1/211 if two nucleons never share a corner), against about 1/73 on the tiling.
+- The estimate in §5.14 for the helium-4 to deuteron ratio has not been redone on the face-centred lattice.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
