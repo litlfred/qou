@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-27T10:14:08Z
+updated_at: 2026-12-27T10:22:46Z
 parent: b9cj
 ---
 
@@ -34,3 +34,13 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-27 10:15Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27: classical topological side found; conjecture not falsifiable as stated; waits for an owner card
+
+- Topological side is classical: for algebraically split 3-component L, V_L(i) = 2(−1)^{μ̄(123)} (Cochran 1985: z⁴ coefficient of Conway = μ̄²; Hoste 1984: Arf = that coefficient mod 2; Murakami 1986: V(i) = (−√2)^{c−1}(−1)^{Arf}). Unlink 2, Borromean −2. With Morishita's dictionary the "q-Rédei symbol" is SU(2) level 2 (Jones at t = i); risk (1) of this bean is confirmed.
+- The conjecture as written allows any computable rule, so it is trivially true by encoding; a testable version must fix a diagram with three rational-tangle slots.
+- Rational tangles of odd/odd fractions have single-crossing connectivity, so Montesinos / tangle-sum closures of the three CF tangles are knots, not 3-component links.
+- Exact Rédei calculator, symmetric on all 802 admissible triples < 400 (Rédei reciprocity): /mnt/project-files/q-redei/redei_symbol_check.py.
+- Draft restatement and options: /mnt/project-files/q-redei/draft.md. Two-prime Lean not started (reciprocity from the plumbing needs Gauss-sum reciprocity; Mathlib already has QR).
