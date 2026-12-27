@@ -170,6 +170,23 @@ theorem trace_bond_sum {ι : Type*} (E : Finset ι) (g : ι → (Hecke K q qi (m
   rw [h1]
   linear_combination (#E : K) * (m + 2) * (m + 1) * (q - qi) * h2 + (#E : K) * (q + qi) * h3
 
+/-- **The mean of a bond sum** over the block `μ`: if `2`, `n(n − 1)` and `f` are units of `K`, with
+inverses `t`, `v` and `w`, then
+
+`tr(Σ_E g_e σ₁ g_e⁻¹) / f = |E| ((q − q⁻¹)/2 + (q + q⁻¹) c(μ) / (n(n − 1)))`. -/
+theorem mean_bond_sum {ι : Type*} (E : Finset ι) (g : ι → (Hecke K q qi (m + 1))ˣ) {t v w : K}
+    (ht : 2 * t = 1) (hv : ((m : K) + 2) * (m + 1) * v = 1) (hw : (Fintype.card (SYT μ) : K) * w = 1) :
+    w * LinearMap.trace K _ (seminormalRepEndOf q qi hqi hq2 (m + 1) hN
+        (∑ e ∈ E, g e * Hecke.σ K q qi (m + 1) 0 * ↑(g e)⁻¹)) =
+      #E * (t * (q - qi) + v * (q + qi) * ((∑ x ∈ μ.cells, cellContent x : ℤ) : K)) := by
+  have h := trace_bond_sum q qi hqi hq2 m hN E g
+  generalize LinearMap.trace K _ (seminormalRepEndOf q qi hqi hq2 (m + 1) hN
+    (∑ e ∈ E, g e * Hecke.σ K q qi (m + 1) 0 * ↑(g e)⁻¹)) = z at h ⊢
+  generalize ((∑ x ∈ μ.cells, cellContent x : ℤ) : K) = c at h ⊢
+  linear_combination w * t * v * h - w * z * (2 * t * hv + ht) +
+    (#E : K) * t * (q - qi) * (Fintype.card (SYT μ) * w * hv + hw) +
+    (#E : K) * v * (q + qi) * c * (Fintype.card (SYT μ) * w * ht + hw)
+
 end Hecke
 
 end QOU.BraidKnot.FrobeniusCharacterRatio

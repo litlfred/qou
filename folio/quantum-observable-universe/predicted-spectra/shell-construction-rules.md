@@ -12,7 +12,7 @@ The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1
 
 **(P4)** Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of $S_{n_s}$.
 
-**(P5)** The finiteness bound $[n_s - 1]_q! > [2]_q^{n_s - 1}$ crosses at $n_s = 5$.
+**(P5)** The [$q$-factorial inequality](#prop:skein-finiteness-bound) $[n_s - 1]_q! > [2]_q^{n_s - 1}$ first holds at $n_s = 5$.
 
 **(P6)** $T_{2,9} \cdot T_{2,9}^{-1} = \mathbf{1}$ (verified). Conjugation by $T_{2,9}$ preserves chirality. All same-sign crossings commute with the crossing reversal involution.
 

@@ -305,7 +305,6 @@ export default chapter({
         "half-life-shell-worked",
         "half-life-shell-worked-table-data",
         "half-life-as-q-probe",
-        "finiteness-bound-interpretation",
         "tritium-decay-knot-equation",
       ],
     }),

@@ -70,17 +70,6 @@ modelling reading nor an `O(\lambda^2)` continuum approximation, but an **exact 
 
 namespace QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 
-/-- Constructive ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## §1. Exact Lattice Helmholtz Characteristic Factorization -/
 
 section CharacteristicFactorization
@@ -323,10 +312,10 @@ theorem decaying_greens_mode_step_ratio_and_uniqueness
           A = 0 ∧ B = G0) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     have hs : q * (1 - qi) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   refine ⟨⟨hqi_pos, hqi_lt1⟩, ?_, ?_, ?_⟩
   · intro n
     have h_abs_n : ((n : Nat) : Int).natAbs = n := rfl
