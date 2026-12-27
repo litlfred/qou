@@ -95,7 +95,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <em>Let <code class="language-math math-inline">K</code> be an atom-word. Then:</em></p>
 <pre><code class="language-math math-display">  \boxed{\; \text{NF-depth}(K, q) = \text{coarsest level } \ell \text{ with } N_\ell(K, q) = 1 \;}</code></pre>
 <p><em>Computing the normal form at exactly this depth fully specifies the atom's categorical structure. Deeper computation is redundant; shallower computation leaves ambiguity.</em></p>
-<p><strong>Example (proton gluon derivation).</strong>
+<p><strong>Example (proton stabiliser word).</strong>
 <em>The proton's 9-crossing element <code class="language-math math-inline">\mathcal{B}_3 \times \Delta_3(\mathfrak{u}\mathfrak{u}\mathfrak{d})</code> admits <code class="language-math math-inline">N_\ell = 84</code> feasible ILP solutions at the baryon level. Minimizing <code class="language-math math-inline">|\mathrm{tr}_M|</code> selects the unique <code class="language-math math-inline">\sigma_0 \to \sigma_0</code> solution. If a tie occurs, the framework demands unwrapping to the quark level, where the ILP separates them.</em></p>
 <p><strong>Computational shortcut.</strong>
 <em>Adaptive unwrap reduces cost: storage and Gröbner reduction scale with <code class="language-math math-inline">n_{\text{strands}}^{\text{used}}</code> rather than uniformly with <code class="language-math math-inline">3A</code>.</em></p>
