@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T22:35:16Z
+updated_at: 2026-12-27T22:43:20Z
 parent: qou-1qhv
 ---
 
@@ -113,3 +113,6 @@ PR #21032 now adds 78 keys. This batch: 27 keys, 22 from Crossref and 5 arXiv. D
 
 ## 2026-12-27 23:05Z result: leftover backlog (slice 3 thread)
 PR #21032 now adds 199 keys in total (49 first, then 150). The last batch has 121 keys: 116 checked against Crossref by DOI and 5 against the arXiv API. Dangling Lean refs at main plus #21032: 258. About 212 of those are added by #20804, and the other 46 are listed in the #21032 body. Bad Lean citations are left for the author, Lean unchanged: cirigliano-et-al2023, bradendisneyhogg2024, grimus-luhn2008, habeggermasbaum2000 (pages), villars1947, plus the non-keys conj:pentagon-uv-commutation and `fothleitner2003,`. Next: a draft PR with citation-comment fixes for author review (coordinator ask 22:34Z).
+
+## 2026-12-27 23:32Z (slice 3 thread)
+#21032 now adds 214 keys; the latest 15 are books and older papers, checked against zbMATH, Numdam and Crossref. Draft #21044 (issue #21043) is comment-only and for author review: it points 5 Lean keys at existing entries (conj:→prop:pentagon-uv-commutation, habegger-masbaum2000 with Crossref pages, geckpfeiffer2000, reyescarocca2022), and the checker now reads [key, locator]. Dangling at main+#21032: 243, of which about 212 come in with #20804. The remaining ~26 are listed in the #21032 body: no record found, web resources, too little text to identify, or the wrong paper (left for the author). villars1947 is not shown to be wrong (Helv. Phys. Acta is not in Crossref).
