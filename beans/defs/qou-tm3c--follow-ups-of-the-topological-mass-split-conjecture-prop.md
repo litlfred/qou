@@ -128,3 +128,6 @@ Claim to prove or refute: m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i). The mass is additive
 
 ## 2026-12-27 14:36Z
 Owner tapped "Replace it, merge when checks pass" 13:53Z for the mass splitting. PR litlfred/qou#20782, handed to the merge manager. The first part is then settled; the other parts stay free.
+
+## 2026-12-27 15:18Z
+#20782 merged. First part settled. "Drain the exposition backlog lane" holds no other part.
