@@ -101,6 +101,9 @@ import time
 from collections import Counter
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # module-scope compute precision (never-raises-dps gate)
 
 
 def crossing_counts(Z, N):

@@ -15,6 +15,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(60)
 sys.path.insert(0, "tools/qou-substrate/python")
 import qou_substrate.constants as C  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 Q0 = mp.mpf(C.q_at())
 
@@ -128,5 +129,5 @@ out["V2"] = cnt
 a, b, c3 = sp.symbols("a b c")
 out["V3_symmetric"] = all(sp.simplify(a*b*c3 - sp.Mul(*p)) == 0 for p in itertools.permutations((a, b, c3)))
 
-json.dump(out, open("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", "w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

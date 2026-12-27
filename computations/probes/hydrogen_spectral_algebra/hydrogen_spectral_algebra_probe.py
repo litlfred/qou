@@ -6,6 +6,7 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 S = lambda x: mp.nstr(x, 12)
 out = {}
@@ -41,5 +42,5 @@ out["B"] = {k: {"r": mp.nstr(r(f), 5), "tol": tol[k], "held": bool(abs(r(f)) <= 
 wrong = {"omega_e (charge mu^-1/2)": lambda c: c["omega_e"], "1/B_e (charge mu)": lambda c: 1 / c["B_e"]}
 out["B2"] = {k: {"r": mp.nstr(r(f), 5), "held": bool(abs(r(f)) > mp.mpf("0.02"))} for k, f in wrong.items()}
 out["B3_held"] = bool(abs(r(charges["B_e"])) > mp.mpf("1e-6"))
-print(json.dumps({k: v for k, v in out.items() if k != "A"} | {"A": {k: v for k, v in out["A"].items() if k != "levels"}}, indent=1))
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen_spectral_algebra_probe.out.json"), "w"), indent=1)
+print(json.dumps({k: v for k, v in out.items() if k != "A"} | {"A": {k: v for k, v in out["A"].items() if k != "levels"}}, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen_spectral_algebra_probe.out.json"), "w"), indent=1, default=_mpf_strict_json_default)
