@@ -1936,6 +1936,7 @@ import QCalculus.HabiroTrefoil
 import QCalculus.HabiroTrefoilUniversal
 import QCalculus.MasbaumHabiroFormula
 import QCalculus.MasbaumTwistCoefficient
+import QCalculus.MasbaumTwistPowers
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
 import QCalculus.QDifferenceConfluentObstruction
