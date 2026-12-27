@@ -8,7 +8,7 @@ tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-27T12:26:06Z
+updated_at: 2026-12-27T17:14:03Z
 parent: qou-u3jb
 ---
 
@@ -49,3 +49,8 @@ The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp
 
 ## 2026-12-27 12:26Z
 litlfred/qou#20612 is merged (the restated Lichnerowicz conjecture for the corrected Dirac operator). This bean stays open for the noncommuting case, O_q(SU(2)).
+
+
+
+## 2026-12-27 17:14Z claimed: the O_q(SU(2)) case
+Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).

@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-15T11:50:00Z
-updated_at: 2026-12-27T12:26:46Z
+updated_at: 2026-12-27T17:14:03Z
 parent: qou-v2om
 ---
 
@@ -18,3 +18,20 @@ That thread is deriving a_surf under the owner tap "Derive the bulk coefficients
 
 ## 2026-12-27 12:27Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+# qou-sfbd: note for 2026-12-27
+
+Status: in progress. A card is posted asking to add the result to the paper.
+
+Result (Lean `AtomWordAdditiveReadout.lean`, draft in /mnt/project-files/surface-coulomb-shell/):
+- An additive readout of the atom trace is a bond-letter sum plus a part linear in Z and N.
+- With symmetric bond data (all pairs of a kind or none, qou-v0yw), the readout is an integer quadratic in (Z, N).
+- No surface term A^{2/3}, no Coulomb term Z(Z-1)/A^{1/3}, and no shell closure in such a readout (`no_surface`, `no_coulomb`, `no_shell`).
+- The surface term lives in the bonds of a neighbour graph (`cube_bonds`: 3A - 3A^{2/3}), which needs positions.
+- The Coulomb term needs a length, and the shell term needs the level scale omega.
+- The work stopped at the motion boundary. Keep the bean open, blocked on that boundary.
+
+## 2026-12-27 17:14Z
+litlfred/qou#20863 merged. The bean stays open, blocked on the motion boundary.
