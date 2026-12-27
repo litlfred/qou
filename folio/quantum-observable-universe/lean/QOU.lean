@@ -3944,6 +3944,7 @@ import QOU.MassTheory.ShellLadderPremises
 import QOU.MassTheory.SigmaJGeometricCarrier
 import QOU.MassTheory.SkeinMassLinkingCommRing
 import QOU.MassTheory.SkeinPndQuartic
+import QOU.MassTheory.SkeinSign
 import QOU.MassTheory.SpinOrbitSplitWithReebSource
 import QOU.MassTheory.StrandEndMergeCeiling
 import QOU.MassTheory.StrandLayoutForcesChain
