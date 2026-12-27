@@ -2,7 +2,7 @@
 # qou-tpc0
 $schema: bean/1.0.0
 title: "Bring's curve has no tritangent planes besides the 120 known ones"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -53,3 +53,7 @@ Corrections, no further reading needed:
 - `knownPlanes_map` and `mem_knownPlanes_of_closed`: the plane of a form over A is the restriction of its plane over the larger field. Right.
 - `tritangents_eq`: the points of contact are cleared of denominators, the form stays the one over A, and restriction to A is injective on the list. So 120 is the number over A. The hypotheses u + v = 1 and uv = 4 say that u, v are the two roots.
 - Optional: the page states the four orbits and their sizes only for a field. By the same injection they hold over A.
+
+## Merged
+
+PR #20468, merge commit 90b8028fc3, 2026-12-27.

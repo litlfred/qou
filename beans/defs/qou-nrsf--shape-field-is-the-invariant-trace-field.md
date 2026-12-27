@@ -2,7 +2,7 @@
 # qou-nrsf
 $schema: bean/1.0.0
 title: "Neumann-Reid: the shapes of an ideal triangulation generate the invariant trace field"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -54,3 +54,7 @@ Correction: "the other vertices are its images under the face pairings and their
 
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20515 opened.
+
+## Merged
+
+PR #20515, merge commit 806406a497, 2026-12-27.
