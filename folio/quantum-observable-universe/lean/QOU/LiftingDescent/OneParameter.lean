@@ -90,7 +90,7 @@ noncomputable def SheafDeformation.series [IsNoetherianRing k]
   π T := Series.eval k (𝒪.obj T)
   π_map _ x := Series.eval_map k _ _ x
   gluing := series_hasGluing h
-  locally_formal := ⟨PUnit, fun _ => ⊤, iSup_const, fun _ T _ =>
+  locally_formal := ⟨PUnit, fun _ => ⊤, iSup_const, fun _ T _ _ =>
     h𝒪.isAdicDeformation_series (op T)⟩
 
 end QOU.LiftingDescent
