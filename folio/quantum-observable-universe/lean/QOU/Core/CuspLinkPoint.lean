@@ -36,6 +36,17 @@ structure IsWeight (m : Fin 4) (x : Fin 4 → ℝ) : Prop where
 /-- The point of the tile `j` with the weights `x`. -/
 noncomputable def linkPoint (j : LinkIdx G pair c₀) (x : Fin 4 → ℝ) : ℂ := ∑ k, (x k : ℂ) * linkVertex W g₀ j k
 
+/-- **A point of the plane from its heights over the sides of a triangle.** -/
+theorem eq_add_heights {p q r y : ℂ} {D : ℝ} (hD : cross (q - p) (r - p) = D) (h0 : D ≠ 0) :
+    p + ((cross (p - r) (y - r) / D : ℝ) : ℂ) * (q - p) + ((cross (q - p) (y - p) / D : ℝ) : ℂ) * (r - p) = y := by
+  have h1 : (D : ℂ) ≠ 0 := by exact_mod_cast h0
+  have e : ∀ a : ℝ, (D : ℂ) * ((a / D : ℝ) : ℂ) = a := fun a => by exact_mod_cast mul_div_cancel₀ a h0
+  have key : (D : ℂ) * p + cross (p - r) (y - r) * (q - p) + cross (q - p) (y - p) * (r - p) = D * y := by
+    rw [← hD]
+    apply Complex.ext <;> simp [cross] <;> ring
+  refine mul_left_cancel₀ h1 ?_
+  linear_combination key + (q - p) * e (cross (p - r) (y - r)) + (r - p) * e (cross (q - p) (y - p))
+
 /-- A sum over the four vertices, seen from a side of the link of `m`. -/
 theorem sum_link : ∀ {R : Type*} [AddCommMonoid R] (f : Fin 4 → R) (m k : Fin 4), k ≠ m →
     ∑ a, f a = f m + (f (linkEdge m k).1 + f (linkEdge m k).2 + f k) := by

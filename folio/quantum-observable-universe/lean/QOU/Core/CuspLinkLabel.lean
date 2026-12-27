@@ -181,10 +181,6 @@ theorem exists_weight {j : LinkIdx G pair c₀} (ho : LinkOriented W g₀ j) {y 
       · rw [xv]; positivity
       · rw [xw]; positivity
   · rw [hpt x xm x1, xv, xw]
-    have hD0 : (D : ℂ) ≠ 0 := by exact_mod_cast ho.ne'
-    push_cast
-    field_simp
-    rw [← hD]
-    apply Complex.ext <;> simp [PlaneTriangle.cross] <;> ring
+    exact eq_add_heights hD ho.ne'
 
 end QOU.Core.CuspLinkLabel

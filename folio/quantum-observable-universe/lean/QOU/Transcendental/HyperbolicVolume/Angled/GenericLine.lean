@@ -1,4 +1,4 @@
-import QOU.Core.CuspLinkPrimitive
+import QOU.Core.CuspLinkShift
 import Mathlib.Analysis.Real.Cardinality
 
 /-!

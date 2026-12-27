@@ -23,7 +23,7 @@ Together they give Theorem 1.2 of the source.
 * The source asks `H(σ) = 0` for simple closed curves `σ` that span the homology of each cusp
   torus. Here `exp H(σ) = 1` for every closed normal curve. Given the edge equations, the two are
   equivalent: `completenessEquations_iff_exists_spans` for closed normal curves, and
-  `futer_gueritaud_proposition_2_5` for simple ones.
+  `futer_gueritaud_proposition_2_5` for simple ones, two for each torus.
 
 These are statements, not proofs. The two results with the hyperbolic structure itself in place of the
 placement are `isCritical_iff_exists_cover` and `futer_gueritaud_proposition_2_5`, in `Angled/Metric`.

@@ -2442,9 +2442,11 @@ import QOU.Core.CuspHolonomy
 import QOU.Core.CuspLinkAction
 import QOU.Core.CuspLinkAround
 import QOU.Core.CuspLinkClass
+import QOU.Core.CuspLinkClosedClass
 import QOU.Core.CuspLinkClosedLine
 import QOU.Core.CuspLinkCoord
 import QOU.Core.CuspLinkCurve
+import QOU.Core.CuspLinkCusp
 import QOU.Core.CuspLinkCuspGroup
 import QOU.Core.CuspLinkCycle
 import QOU.Core.CuspLinkLabel
@@ -2453,9 +2455,9 @@ import QOU.Core.CuspLinkLine
 import QOU.Core.CuspLinkOrient
 import QOU.Core.CuspLinkPoint
 import QOU.Core.CuspLinkPolygon
-import QOU.Core.CuspLinkPrimitive
 import QOU.Core.CuspLinkRing
 import QOU.Core.CuspLinkShadow
+import QOU.Core.CuspLinkShift
 import QOU.Core.CuspLinkTiles
 import QOU.Core.CuspLinkTriangle
 import QOU.Core.CuspLinkTurn
@@ -7163,9 +7165,12 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeOfArg
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeTriangle
+import QOU.Transcendental.HyperbolicVolume.Angled.ShiftBasis
 import QOU.Transcendental.HyperbolicVolume.Angled.SideRatio
 import QOU.Transcendental.HyperbolicVolume.Angled.SimpleHolonomy
-import QOU.Transcendental.HyperbolicVolume.Angled.SimpleSpan
+import QOU.Transcendental.HyperbolicVolume.Angled.SimpleLift
+import QOU.Transcendental.HyperbolicVolume.Angled.SimplePair
+import QOU.Transcendental.HyperbolicVolume.Angled.SimplePairAt
 import QOU.Transcendental.HyperbolicVolume.Angled.SimpleTurning
 import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle
 import QOU.Transcendental.HyperbolicVolume.Angled.SpanEquations

@@ -49,6 +49,27 @@ theorem exists_tiles {s : ℕ → Seg n} (hs : ∀ i, (s i).Follows G (s (i + 1)
         rw [j.2, (hs i).1, (hs i).2.2]⟩) i
   exact ⟨fun i => (J i).1, rfl, fun i => (J i).2, fun i => rfl⟩
 
+/-- **The holonomy of the first segments of a curve** in `SL₂ ℂ`: the product of the face pairings that it crosses. -/
+def segHol (pair : Fin n → Fin 4 → SL2C) (s : ℕ → Seg n) : ℕ → SL2C
+  | 0 => 1
+  | i + 1 => segHol pair s i * (pair (s i).tet (s i).exit)⁻¹
+
+theorem segHol_congr {s s' : ℕ → Seg n} {N : ℕ} (h : ∀ i < N, s i = s' i) : segHol pair s N = segHol pair s' N := by
+  induction N with
+  | zero => rfl
+  | succ N ih => rw [segHol, segHol, ih fun i hi => h i (Nat.lt_succ_of_lt hi), h N (Nat.lt_succ_self N)]
+
+/-- The tiles of a lift, from its holonomy. -/
+theorem tiles_segHol {c₀ : Fin n × Fin 4} {s : ℕ → Seg n} {J : ℕ → LinkIdx G pair c₀} (hc : ∀ i, (J i).1.1 = ((s i).tet, (s i).v))
+    (hJ : ∀ i, J (i + 1) = linkCross (J i) (s i).exit (by rw [hc]; exact (s i).exit_ne)) (i : ℕ) :
+    (J i).1.2 = (J 0).1.2 * segHol pair s i := by
+  induction i with
+  | zero => rw [segHol, mul_one]
+  | succ i ih =>
+    rw [hJ, segHol, ← mul_assoc, ← ih]
+    change (J i).1.2 * (pair (J i).1.1.1 (s i).exit)⁻¹ = _
+    rw [hc]
+
 /-- **After a period the lift is moved by an element of the cusp group.** -/
 theorem tiles_add_period {s : ℕ → Seg n} {N : ℕ} (hN : ∀ i, s (i + N) = s i)
     {J : ℕ → LinkIdx G pair ((s 0).tet, (s 0).v)} (h0 : (J 0).1.2 = 1) (hc : ∀ i, (J i).1.1 = ((s i).tet, (s i).v))

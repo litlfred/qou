@@ -98,11 +98,7 @@ theorem linkPoint_coord {j : LinkIdx G pair c₀} (ho : LinkOriented W g₀ j) (
   have e2 : cross (p - r) (q - r) = cross (q - p) (r - p) := by simp only [cross, Complex.sub_re, Complex.sub_im]; ring
   rw [e2]
   generalize hD : cross (q - p) (r - p) = D at *
-  have hD0 : (D : ℂ) ≠ 0 := by exact_mod_cast p3.ne'
-  push_cast
-  field_simp
-  rw [← hD]
-  apply Complex.ext <;> simp [cross] <;> ring
+  exact eq_add_heights hD p3.ne'
 
 /-- The weights are affine functions of the point. -/
 theorem coord_line {j : LinkIdx G pair c₀} (z u : ℂ) (s : ℝ) (k : Fin 4) :

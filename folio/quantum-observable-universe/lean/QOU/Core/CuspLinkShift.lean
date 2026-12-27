@@ -1,4 +1,3 @@
-import Mathlib.GroupTheory.Archimedean
 import Mathlib.Data.Set.Countable
 import QOU.Core.CuspLinkLabelAction
 import QOU.Core.CuspLinkLine
@@ -6,8 +5,8 @@ import QOU.Core.CuspLinkLine
 /-!
 # The shifts of the closed walks around a cusp
 
-The shift of a closed walk is additive (`IsTiledLink.shift_mul`). A shift that is not zero is an integer multiple of a
-primitive one, because small shifts are zero (`IsTiledLink.exists_primitive`). There are only countably many tiles
+The shift of a closed walk is additive (`IsTiledLink.shift_mul`), so the shifts are a group (`IsTiledLink.shiftLattice`), and
+closed walks with the same shift have the same holonomy (`IsTiledLink.eq_of_shift`). There are only countably many tiles
 (`countable_linkIdx`), and each walk has a label (`exists_labelReach`).
 
 -- Ref: [thurston1978] Ch. 4 (the cusp group acts on the link plane by translations)
@@ -81,53 +80,28 @@ theorem eq_of_shift {s t : SL2C} (hs : CuspReach G pair c₀ c₀ s) (ht : CuspR
   have h1 := congrArg (fun j : LinkIdx G pair c₀ => j.1.2) (T.smul_congr hs ht h ⟨(c₀, 1), .base⟩)
   simpa [linkIdxSMul] using h1
 
-/-- **A shift that is not zero is an integer multiple of a primitive shift.** -/
-theorem exists_primitive {t₀ : SL2C} (ht₀ : CuspReach G pair c₀ c₀ t₀) (h0 : cuspShift g₀ t₀ ≠ 0) :
-    ∃ t, ∃ _ : CuspReach G pair c₀ c₀ t, ∃ m : ℤ, cuspShift g₀ t ≠ 0 ∧ cuspShift g₀ t₀ = m * cuspShift g₀ t ∧
-      ∀ (t' : SL2C) (_ : CuspReach G pair c₀ c₀ t') (r : ℝ), cuspShift g₀ t' = r * cuspShift g₀ t → ∃ m : ℤ, r = m := by
-  set σ := cuspShift g₀ t₀ with hσ
-  let H : AddSubgroup ℝ :=
-    { carrier := {r | ∃ t, CuspReach G pair c₀ c₀ t ∧ cuspShift g₀ t = r * σ}
-      zero_mem' := ⟨1, .base, by rw [T.shift_one]; simp⟩
-      add_mem' := by
-        rintro a b ⟨s, hs, h1⟩ ⟨t, ht, h2⟩
-        exact ⟨s * t, hs.trans ht, by rw [T.shift_mul hs ht, h1, h2]; push_cast; ring⟩
-      neg_mem' := by
-        rintro a ⟨s, hs, h1⟩
-        refine ⟨s ^ (-1 : ℤ), by rw [zpow_neg_one]; exact hs.symm T.wf T.pair_partner, ?_⟩
-        rw [T.shift_zpow hs, h1]; push_cast; ring }
-  -- small shifts are zero
-  let j : LinkIdx G pair c₀ := ⟨(c₀, 1), .base⟩
-  obtain ⟨w, hw, hwp⟩ := exists_weight_pos j.1.1.2
-  set z := linkPoint W g₀ j w with hz
-  have hc : coord W g₀ j z = w := coord_linkPoint (T.oriented j) hw.apex hw.sum
-  obtain ⟨δ, hδ, h1⟩ := exists_pos_of_affine (P := fun k => k ≠ j.1.1.2) (A := coord W g₀ j z)
-    (fun k hk => by rw [hc]; exact hwp k hk) (fun k => coord W g₀ j (z + σ) k - coord W g₀ j z k)
-  have hd : Disjoint (H : Set ℝ) (Set.Ioo 0 δ) := by
-    refine Set.disjoint_left.2 fun r hr hr' => ?_
-    obtain ⟨t, ht, h2⟩ := hr
-    have h3 : ∀ k, k ≠ j.1.1.2 → 0 < coord W g₀ j (z + r * σ) k := fun k hk => by
-      rw [coord_line]
-      exact h1 r (by rw [abs_of_pos hr'.1]; exact hr'.2.le) k hk
-    have h4 : z + r * σ ∈ linkTile W g₀ (linkIdxSMul ht j) := by
-      rw [mem_linkTile_iff (T.oriented _), ← h2, T.coord_smul ht, hc]
-      exact hw.nonneg
-    have h5 := congrArg (fun j : LinkIdx G pair c₀ => j.1.2) (T.eq_of_pos h3 h4)
-    have h6 : t = 1 := by simpa [linkIdxSMul, j] using h5
-    rw [h6, T.shift_one] at h2
-    exact (mul_ne_zero (by exact_mod_cast hr'.1.ne') h0) h2.symm
-  obtain ⟨b, hb⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hd
-  have hmem : ∀ r, r ∈ H ↔ ∃ m : ℤ, m • b = r := fun r => by rw [hb, AddSubgroup.mem_closure_singleton]
-  obtain ⟨m, hm⟩ := (hmem 1).1 ⟨t₀, ht₀, by simp [hσ]⟩
-  obtain ⟨t, ht, h2⟩ := (hmem b).2 ⟨1, one_zsmul b⟩
-  have hb0 : b ≠ 0 := fun e => by rw [e, smul_zero] at hm; exact zero_ne_one hm
-  refine ⟨t, ht, m, ?_, ?_, fun t' ht' r hr => ?_⟩
-  · rw [h2]; exact mul_ne_zero (by exact_mod_cast hb0) h0
-  · rw [zsmul_eq_mul] at hm
-    rw [h2, ← mul_assoc, ← Complex.ofReal_intCast, ← Complex.ofReal_mul, hm, Complex.ofReal_one, one_mul]
-  · obtain ⟨m', hm'⟩ := (hmem (r * b)).1 ⟨t', ht', by rw [hr, h2]; push_cast; ring⟩
-    rw [zsmul_eq_mul] at hm'
-    exact ⟨m', (mul_right_cancel₀ hb0 hm').symm⟩
+/-- **The lattice of the shifts of the closed walks.** -/
+def shiftLattice : AddSubgroup ℂ where
+  carrier := {σ | ∃ t, CuspReach G pair c₀ c₀ t ∧ cuspShift g₀ t = σ}
+  zero_mem' := ⟨1, .base, T.shift_one⟩
+  add_mem' := by
+    rintro _ _ ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩
+    exact ⟨s * t, hs.trans ht, T.shift_mul hs ht⟩
+  neg_mem' := by
+    rintro _ ⟨s, hs, rfl⟩
+    refine ⟨s ^ (-1 : ℤ), by rw [zpow_neg_one]; exact hs.symm T.wf T.pair_partner, ?_⟩
+    rw [T.shift_zpow hs]; push_cast; ring
+
+/-- A shift that keeps a point strictly inside a tile there is zero. -/
+theorem shift_eq_zero {t : SL2C} (ht : CuspReach G pair c₀ c₀ t) {j : LinkIdx G pair c₀} {z : ℂ}
+    (h0 : ∀ k, 0 ≤ coord W g₀ j z k) (h : ∀ k, k ≠ j.1.1.2 → 0 < coord W g₀ j (z + cuspShift g₀ t) k) :
+    cuspShift g₀ t = 0 := by
+  have h4 : z + cuspShift g₀ t ∈ linkTile W g₀ (linkIdxSMul ht j) := by
+    rw [mem_linkTile_iff (T.oriented _), T.coord_smul ht]
+    exact h0
+  have h5 := congrArg (fun j : LinkIdx G pair c₀ => j.1.2) (T.eq_of_pos h h4)
+  have h6 : t = 1 := by simpa [linkIdxSMul] using h5
+  rw [h6, T.shift_one]
 
 end IsTiledLink
 

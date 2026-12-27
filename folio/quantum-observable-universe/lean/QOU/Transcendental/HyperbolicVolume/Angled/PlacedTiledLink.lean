@@ -6,7 +6,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTiling
 # The developed cusp link of placed tetrahedra is a tiling
 
 Let ideal tetrahedra be placed as in Poincaré's theorem. The developed link of a cusp has the properties of `IsTiledLink`, and
-each point of the plane has a neighbourhood that meets only finitely many tiles.
+each point of the plane is in a tile and has a neighbourhood that meets only finitely many tiles.
 
 Archimedean step: T3 placed_isTiledLink
 
@@ -25,7 +25,8 @@ open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGlui
 theorem placed_isTiledLink {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : D.Conditions) {c₀ : Fin n × Fin 4} {g₀ : SL2C}
     {μ₀ : ℂ} (hμ₀ : μ₀ ≠ 0) (hg₀ : linSL g₀ (D.vtx c₀) = (μ₀, 0)) :
     IsTiledLink D.toGluing D.pair c₀ D.vtx g₀ ∧ ∀ z : ℂ, ∃ U : Set ℂ, IsOpen U ∧ z ∈ U ∧
-      ∃ St : Finset (LinkIdx D.toGluing D.pair c₀), ∀ y ∈ U, ∀ j, y ∈ linkTile D.vtx g₀ j → j ∈ St := by
+      ∃ St : Finset (LinkIdx D.toGluing D.pair c₀), (∀ y ∈ U, ∀ j, y ∈ linkTile D.vtx g₀ j → j ∈ St) ∧
+        ∃ j ∈ St, z ∈ linkTile D.vtx g₀ j := by
   obtain ⟨⟨ψ, hψ0, hpvψ⟩, hform, hdet⟩ := D.placed_link_data hC
   have hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (D.pair i k) (D.vtx (i, x)) =
       d • D.vtx ((D.partner i k).1, D.perm i k x) := fun i k x hx => by
@@ -53,8 +54,9 @@ theorem placed_isTiledLink {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
       change y = z at hq
       subst hq
       obtain ⟨St, U, hU, hyU, -, h2, -, h4, -⟩ := placed_link_star D hC.toEdgeConditions g₀ hμ₀ hg₀ j y hy
-      refine ⟨U, hU, hyU, St, fun x hx j' hj' => ?_⟩
-      obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 (h2 hx)
-      exact h4 k hk x hx hxk j' (hinj x k j' hxk hj')
+      have h5 : ∀ x ∈ U, ∀ j', x ∈ linkTile D.vtx g₀ j' → j' ∈ St := fun x hx j' hj' => by
+        obtain ⟨k, hk, hxk⟩ := Set.mem_iUnion₂.1 (h2 hx)
+        exact h4 k hk x hx hxk j' (hinj x k j' hxk hj')
+      exact ⟨U, hU, hyU, St, h5, j, h5 y hyU j hy, hy⟩
 
 end QOU.HyperbolicVolume.Angled
