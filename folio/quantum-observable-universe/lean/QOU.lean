@@ -2365,6 +2365,7 @@ import QOU.BringsSurface.BringSystoleTorusSkein
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
 import QOU.BringsSurface.BringUTContactResidue
 import QOU.BringsSurface.BringCoverSide
+import QOU.BringsSurface.DirectionSphere
 import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.ChartAlgebraCommRing
