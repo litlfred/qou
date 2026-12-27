@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-hodge-star-square",
+  "branch": "claude/hodge-star-square",
+  "pr": 20993,
+  "prClosedAt": "2026-12-27T21:27:06Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T21:20:23Z",
+    "commit": "cfcd73ae963d1934d91d58744a68597723d29d66",
+    "base": "17203ce5a393d28c0c158f2429afe67072ef15a8",
+    "builder": "agent"
+  }
+}

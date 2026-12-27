@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-crossing-graded-mass-refuted",
+  "branch": "claude/crossing-graded-mass-refuted",
+  "pr": 20988,
+  "prClosedAt": "2026-12-27T20:44:04Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T21:16:21Z",
+    "commit": "c2637bd11e3165e82368eb2bfc133cead2b6b7c0",
+    "base": "17203ce5a393d28c0c158f2429afe67072ef15a8",
+    "builder": "agent"
+  }
+}

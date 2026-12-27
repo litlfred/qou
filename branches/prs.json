@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:17:49Z",
- "generatedBy": "preview-index.yml run 52172757788",
+ "generatedAt": "2026-12-27T21:28:14Z",
+ "generatedBy": "preview-index.yml run 52174019759",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,83 @@
   }
  },
  "prs": [
+  {
+   "number": 21021,
+   "title": "Repair a broken import and the Serre-fibration file it needs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6a4b4ea56aa74d642db8875ad52d9e13454e7e05",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-27T21:27:14Z",
+   "createdAt": "2026-12-27T21:27:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20955,
+   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
+   "stage": "ready",
+   "labels": [],
+   "head": "7d198546bedb0c461d541f8a849efa51b497bf6e",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-27T21:27:12Z",
+   "createdAt": "2026-12-27T18:52:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 20855,
+   "title": "Masbaum's twist theorem: the value at the nodes is proved",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bdff296e6552e6badb73c7444b43ab5d0104e5a6",
+   "branch": "claude/masbaum-twist-g0novz",
+   "updatedAt": "2026-12-27T21:26:28Z",
+   "createdAt": "2026-12-27T16:10:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21020,
+   "title": "Atomic braid mass: fix the section bridge left by the crossing-expansion retirement",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "290342c71304599c7ef705d3d7973a30c6798fd7",
+   "branch": "claude/defsync-crossing-expansion-2026-12-27",
+   "updatedAt": "2026-12-27T21:21:51Z",
+   "createdAt": "2026-12-27T21:20:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21004,
+   "title": "Prove that CS(4\u2081) = 0 and that the Chern-Simons invariant changes sign with the orientation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3f943b09006b7914483589d68192f41971337f8a",
+   "branch": "claude/chern-simons-orientation-2026-12-27",
+   "updatedAt": "2026-12-27T21:20:58Z",
+   "createdAt": "2026-12-27T21:03:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
   {
    "number": 21018,
    "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
@@ -74,21 +151,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 20955,
-   "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
-   "stage": "draft",
-   "labels": [],
-   "head": "7d198546bedb0c461d541f8a849efa51b497bf6e",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T21:07:17Z",
-   "createdAt": "2026-12-27T18:52:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -184,20 +246,6 @@
    }
   },
   {
-   "number": 21009,
-   "title": "Prove in Lean that the volume of the figure-eight knot is a period of its A-polynomial",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "81f57d91a66e28e4d873e73877ba44a2f7e09d05",
-   "branch": "claude/figure-eight-period",
-   "updatedAt": "2026-12-27T21:04:08Z",
-   "createdAt": "2026-12-27T21:04:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21005,
    "title": "Prove that traceless transients vanish at every jet level",
    "stage": "draft",
@@ -208,23 +256,6 @@
    "createdAt": "2026-12-27T21:03:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21004,
-   "title": "Prove that CS(4\u2081) = 0 and that the Chern-Simons invariant changes sign with the orientation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "625c15ce548b1882e349dd8132897cdb9b3c76cb",
-   "branch": "claude/chern-simons-orientation-2026-12-27",
-   "updatedAt": "2026-12-27T21:03:17Z",
-   "createdAt": "2026-12-27T21:03:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 20981,
@@ -278,21 +309,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 20993,
-   "title": "The categorical Hodge star does not square to the identity",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "a4d784b8b280343118016d4aae3ded45ee4bb53a",
-   "branch": "claude/hodge-star-square",
-   "updatedAt": "2026-12-27T20:58:54Z",
-   "createdAt": "2026-12-27T20:09:51Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20543,
@@ -803,21 +819,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20855,
-   "title": "Masbaum's twist theorem: the value at the nodes is proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "bdff296e6552e6badb73c7444b43ab5d0104e5a6",
-   "branch": "claude/masbaum-twist-g0novz",
-   "updatedAt": "2026-12-27T18:49:33Z",
-   "createdAt": "2026-12-27T16:10:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
