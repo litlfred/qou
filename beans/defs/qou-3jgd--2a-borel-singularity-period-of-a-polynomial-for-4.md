@@ -1,6 +1,5 @@
 ---
 # qou-3jgd
-$schema: bean/1.0.0
 title: '2A: Borel singularity = period of A-polynomial for 4_1'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-11-29T10:25:40Z
+updated_at: 2026-12-27T21:47:34Z
 parent: c7vs
 ---
 
@@ -30,3 +29,17 @@ No change; open. The latest note above points at batch PR #8252, which is still 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-27 21:48Z partly proved (litlfred/qou#21009 merged)
+Proved in Lean:
+- Vol(4₁) is the integral of log|L| along a path on the A-polynomial curve.
+- The gap between the two critical values of the potential is 2i times that integral.
+
+Still open, kept on this bean:
+- the Borel transform continues holomorphically up to that gap;
+- it is singular there;
+- the Stokes constant 3.
+
+Details are in §4 and §5 of docs/audits/2026-12-07-41-borel-singularity-derivation.md. Claim released.
