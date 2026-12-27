@@ -1,0 +1,25 @@
+---
+# qou-rs35
+$schema: bean/1.0.0
+title: 'Ramis-Sauloy, Theorem 3.5: the q-alien derivations lie in the Stokes Lie algebra'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-27T05:45:00Z
+updated_at: 2026-12-27T05:45:00Z
+parent: qou-sfms
+---
+
+Claim `arxiv-math-0611521v1#theorem:3.5`, cited in `MathlibExt/QAlienBridgeEquation.lean`. Proposition 2.5 of the same paper, the unique summation in the direction c, is on main (`QDiffSummation`, bean qou-rs25). Missing: the summation for a tensor product and its functoriality (Lemma 3.1), the dependence on c (meromorphic, with poles on the singular directions), and the residue of the logarithm of the Stokes operator.
+
+Plan: the family of residues, over all objects with integral slopes, commutes with all morphisms, satisfies the Leibniz rule for tensor products, and is strictly triangular for the slope filtration.
+
+Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ.
+
+## Done when
+
+- [ ] A Lean theorem states the result with no `sorry` and no new axioms.
+- [ ] The cited-result audit lists the claim as proved.
