@@ -113,6 +113,14 @@ and `IsMedianSum`, defined in
 `HalfIntegralCuspForm` asks for it at `i∞` only (no constant term). The proof of (a) uses the
 condition at the other cusps, as the hypothesis `HalfIntegralCuspForm.VanishesAtCusps`.
 
+(h) *Thm 1.5, Type 6, the singular part and the constant term.* Printed: the obstruction of the
+Type-6 function is the Borel–Laplace sum of its asymptotic series, and `2 g|γ` is the discontinuity
+(§3.3). The asymptotic series has the singular part of erratum (d), at `-d/c` with `w = z + d/c`
+`-4 (log(-2πi c² w) - γ)/(2πi |c| w)`. The discontinuity contains the terms `d(n) qⁿ` only, so it is
+`2 (g - 1)|γ`: the constant term `1` of `g` gives the obstruction a further `-1/(cz + d)`. Used: the
+Borel–Laplace sum is the obstruction with both terms split off. Used in
+`McSpiritRolenModularResurgence/Theorem15.lean`, where Theorem 1.5 is proved.
+
 ## Provenance
 
 Source: McSpirit–Rolen, arXiv:2505.00799v2, from the TeX source held at
