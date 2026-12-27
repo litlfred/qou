@@ -1,0 +1,11 @@
+The bar involution reverses $t = q - 1$ to first order: it sends $t$ to $q^{-1} - 1 = -t + O(t^2)$. A function that it fixes should therefore be a series in some fixed variable with a double zero at $q = 1$. The variable $u$ has the double zero, but it is not fixed. Since $b$ is bar-even and $\hbar_q$ goes to $-q\,\hbar_q$, the involution sends $u$ to $q^2 u$. The product $q\,u$ is fixed, because $q^{-1}\cdot q^2 u = q\,u$. That difference is the whole content of the proposition.
+
+*A clean ladder is a clean series.* Multiplying out $\prod_{k\ge1}(1 + c_k v^k)$ gives a power series in $v$ with constant term $1$ and coefficients independent of $q$. Conversely, given such a series, choose $c_1, c_2, \ldots$ in turn: once $c_1, \ldots, c_{k-1}$ are fixed, the coefficient of $v^k$ in the product is $c_k$ plus a known quantity, so $c_k$ is determined. It is enough to treat series.
+
+*Item 1.* Let $R = f_0 + f_k u^k + \cdots$ be a clean series in $u$ that is not constant, with $f_k \ne 0$ its first coefficient after $f_0$. Apply the involution. The coefficients do not change, and $u^k$ becomes $q^{2k}u^k$, so if $R$ is fixed then
+$$
+  0 = f_k\,(q^{2k} - 1)\,u^k + O(t^{2k+2}).
+$$
+Here $u^k$ begins with $b(1)^k t^{2k}$ and $q^{2k} - 1$ begins with $2k\,t$, so the coefficient of $t^{2k+1}$ is $2k\,b(1)^k f_k$. It is not zero, a contradiction. For evenness in $t$ the argument is the same. Because $b$ is bar-even, it has no term linear in $t$, so $u = b(1)\,(t^2 - 2t^3) + O(t^4)$. Replacing $t$ by $-t$ changes $u^k$ by $4k\,b(1)^k t^{2k+1} + O(t^{2k+2})$, and again $f_k = 0$.
+
+*Item 2.* Write $v = q\,u$. If $R$ is a series in $v$ with constant coefficients, it is bar-even because $v$ is. For the converse, let $R$ be bar-even. Subtract its value at $q = 1$. The difference is bar-even and vanishes at $t = 0$. Its coefficient of $t$ changes sign under the involution, so that coefficient is zero as well, and the difference is divisible by $t^2$. Since $v$ is $t^2$ times a series whose constant term $b(1)$ is not zero, the difference equals $v\,R_1$ for some series $R_1$, and $R_1$ is again bar-even because $v$ is. Repeat with $R_1$. After $n$ steps, $R$ is a polynomial in $v$ with constant coefficients, up to a multiple of $v^n$. As $n$ grows this gives the series, and when $R(1) = 1$ the first paragraph turns it into a ladder. $\blacksquare$

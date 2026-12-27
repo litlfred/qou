@@ -50,15 +50,6 @@
         "tbl:b1-hyperbolic-rows-theorem-table2-data"
       ]
     },
-    "conj:bond-order-eq-jet-degree": {
-      "derived": [
-        "rem:bond-order-eq-jet-degree-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:bond-order-eq-jet-degree-context"
-      ]
-    },
     "conj:braid-boost-inertial-equivalence": {
       "derived": [
         "prop:mass-energy"
@@ -1220,33 +1211,6 @@
         "conj:archimedean-realisation-volume-compatibility"
       ]
     },
-    "prop:q-beta-c-k-leading-bias-correction-identity": {
-      "derived": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ]
-    },
-    "prop:q-beta-c3-hopf-three-fold-markov": {
-      "derived": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ]
-    },
-    "prop:q-beta-categorical-precision-ladder": {
-      "derived": [
-        "rem:q-beta-categorical-precision-ladder-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-categorical-precision-ladder-context"
-      ]
-    },
     "prop:q-beta-over-e0-classical-vanishing": {
       "derived": [
         "rem:q-beta-over-e0-classical-vanishing-ladder-reading"
@@ -1881,17 +1845,6 @@
       "effective": [
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data"
-      ]
-    },
-    "rem:ck-extraction-from-algebraic-rules": {
-      "derived": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
       ]
     },
     "rem:classical-shadow-of-the-aether": {
