@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],

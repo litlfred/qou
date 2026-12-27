@@ -111,6 +111,8 @@ export default chapter({
         "categorical-mass-foundations-intro",
         "topological-mass-cat-descended",
         "topological-mass-cat-descended-proof",
+        "descended-integrand-density",
+        "descended-integrand-density-proof",
         "topological-mass-cat-descended-mass-reading",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",

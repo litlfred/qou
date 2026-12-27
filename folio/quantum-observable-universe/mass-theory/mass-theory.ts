@@ -299,7 +299,6 @@ export default chapter({
         "joint-galois-braid-action-significance",
         "archimedean-realization-functor",
         "quantum-dilogarithm-volume",
-        "quantum-dilogarithm-volume-derivation",
         "archimedean-functor-uniqueness",
         "two-filtration-bridge-general-table-data",
       ],

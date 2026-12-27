@@ -14,6 +14,7 @@
   "kind": "proof",
   "title": "Hecke mass trace conjecture",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/conj-hecke-mass-trace"
   ],
   "proofSketch": true,

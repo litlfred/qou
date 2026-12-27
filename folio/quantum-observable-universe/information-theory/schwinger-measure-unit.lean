@@ -16,12 +16,9 @@ its shape rigidity live on the `ℝ`-side of the wall in
 `one_nat_per_efold`); this file carries the fibre-level algebraic object
 that downstream consumers reference.
 
-The CANONICITY of `ς = 1` is conjectural, not proved: it is conditionally
-forced by `conj:schwinger-measure-computational-time`
-(`SchwingerMeasureComputationalTime.unit_eq_one_of_keystone_normalizer`)
-or by owner premises P1/P2; unconditionally it is a unit convention per
-the 2026-07-19 owner ruling (R2 is not derived-proved). Defining the
-object does not assert the conjecture.
+The choice `ς = 1` is a unit convention (owner ruling 2026-07-19). The
+moments of the loop do not force it: see
+`QOU.MassTheory.BorelVariableLoopModes.single_scale`.
 
 Base ring (§7c): generic `{R : Type*} [CommRing R]` — no field, no
 division, no `Real.*`, no ordering. Nothing here needs an inverse of an
