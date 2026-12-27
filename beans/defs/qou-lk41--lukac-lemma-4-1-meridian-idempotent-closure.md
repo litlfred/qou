@@ -1,0 +1,19 @@
+---
+title: 'Lukac (math/0110119) Lemma 4.1: the closure of a Hecke idempotent is an eigenvector of the meridian map'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - cited-result
+    - stabilization
+created_at: 2026-12-27T23:20:00Z
+updated_at: 2026-12-27T23:20:00Z
+---
+
+Lane R5-N1 (stabilization milestone), thread "Prove cited quantum-group results in Lean". Issue #17388.
+
+Lemma 4.1: Gamma(Q_lambda) = c_lambda Q_lambda, where Q_lambda is the closure in the annulus of the Hecke idempotent of lambda. Theorem 7.2 (the determinant S_lambda) is a separate result and is proved in the batch with DR-3407.
+
+## Done when
+- [ ] Lemma 4.1 in Lean for every Young diagram, over a commutative ring, without sorry
+- [ ] claim record and tag; the audit shows the claim as proved
