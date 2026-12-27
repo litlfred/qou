@@ -67,3 +67,6 @@ Any chain of moves in either direction keeps the 1-loop invariant (`CuspedSoluti
 In a chain the curves at the two ends of each move are part of the hypothesis. Example: figure-eight knot, two to four
 tetrahedra. Still cited for Theorem 1.1: the moves connect all essential triangulations (Kalelkar–Schleimer–Segerman,
 arXiv 2405.03539), and that an essential triangulation exists. The owner card to open the pull request is open.
+
+2026-12-27: PR #20194 merged (8eb4d0c4d6): the 2–3 and 0–2 moves for ideal triangulations are on main. Left for Theorem 1.1 of
+Garoufalidis–Yoon: the theorem of Kalelkar–Schleimer–Segerman and the existence of an essential triangulation.
