@@ -1,5 +1,5 @@
 At the symmetric point the two Hecke channels $\sigma$ and
-$\sigma^{-1}$ become indistinguishable — their eigenvalues merge — so
+$\sigma^{-1}$ become indistinguishable, because their eigenvalues merge, so
 their symmetric average carries no more information than a single
 generator.
 
