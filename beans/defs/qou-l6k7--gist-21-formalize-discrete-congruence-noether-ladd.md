@@ -2,7 +2,7 @@
 # qou-l6k7
 $schema: bean/1.0.0
 title: 'Gist §2.1: Formalize discrete congruence Noether ladder via two-sided Groebner idealizers over [CommRing R]'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - groebner
     - lean
 created_at: 2026-12-08T14:04:39Z
-updated_at: 2026-12-15T04:50:00Z
+updated_at: 2026-12-27T10:55:00Z
 parent: qou-o9iw
 ---
 
@@ -30,3 +30,6 @@ lean-direct exit 0; axioms ⊆ {propext, Quot.sound}. Not done: the dual-number 
 
 ## 2026-12-26 — PR #19589 opened (issue #19588)
 Idealizer ladder rebased onto main caaea93255 as 3ca38ededa; strangler, nonexact-compute and KG checks clean; handed to the merge steward. The DualNumber link stays open.
+
+## 2026-12-27 — completed (thread "Close Lean backing gaps and formalise gists")
+PR #20040 merged 2026-12-26: `dualNumber_mul_eq` and `dualNumber_commute_iff` identify the first-order pairs with Mathlib's `DualNumber A`, closing the open DualNumber item. With #19589 (idealizer ladder) merged, every item in this bean is on main. No conjecture involved.

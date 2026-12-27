@@ -2,7 +2,7 @@
 # qou-ng5f
 $schema: bean/1.0.0
 title: 'Gist §1.1: Formalize GNVW / Jones–Lim QCA chiral momentum index dichotomy on Hecke/TL fusion chains'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - subfactors
     - lean
 created_at: 2026-12-08T14:04:36Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T10:55:00Z
 parent: qou-o9iw
 ---
 
@@ -19,3 +19,6 @@ From Gist `35e9fe5c41880fc549b66e553a6bc00b` §1.1. Formalize the Gross–Nesme�
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-27 claimed (thread "Close Lean backing gaps and formalise gists")
+References half done: `gross-nesme-vogts-werner2012` and `jones-lim2023` added, each checked against its arXiv record (0910.3675; 2309.10961, which has no journal reference, so the key is 2023, not 2024). The Lean formalisation of the index dichotomy and the readings (chiral flux, pressure, `[M:N] = [2]_{q_0}^2` before `tau`) are content changes and wait on an owner card.
