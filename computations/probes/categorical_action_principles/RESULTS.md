@@ -5,7 +5,7 @@ Preregistration: [PREREGISTRATION.md](PREREGISTRATION.md), committed alone first
 ## B1. One face-weight change does not carry the T10 gaps (scope a)
 
 Script [b1_face_line.py](b1_face_line.py), output [b1-face-line.json](b1-face-line.json). It reads the
-committed T10 witness only, in mpmath.
+committed T10 witness only, in exact arithmetic (rationals and the algebraic `A^(−1/3)`; decimals only at display).
 
 The gap needs a surface-to-volume ratio `R_obs = g_s/g_v = −2.497 ± 0.066`. Scaling class `k` gives
 `R_k = s_k/v_k`:
