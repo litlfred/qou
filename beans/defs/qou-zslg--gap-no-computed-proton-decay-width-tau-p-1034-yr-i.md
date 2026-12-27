@@ -35,3 +35,5 @@ Not started.
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+2026-12-27: `conj:complex-mass-constituent-functional` is retired (its hypotheses hold for any up mass; `docs/audits/2026-12-27-quark-mass-functional-undetermined.md`, owner card "Retire it, merge when checks pass"). The CANDIDATE reading of the width as Im Vol_C no longer has a block behind it; the gap itself stays open.
