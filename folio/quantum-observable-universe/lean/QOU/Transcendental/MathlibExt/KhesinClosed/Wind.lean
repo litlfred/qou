@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
+import QOU.Transcendental.MathlibExt.KhesinClosed.Wind.IsWindBdry
 
 /-!
 # The linking number with a loop, as an additive function of curves
@@ -8,11 +8,10 @@ Let `a` be a loop and let finitely many curves be given that do not meet `a`. Th
 its sign when a curve is reversed, and takes the value `Lk(a, b)` at every loop `b` in `S`
 (`exists_wind`). It is a sum of winding numbers of the cells of a filling of `a`.
 
-Archimedean step: T1 the angle along a curve
+Archimedean step: T1 exists_wind angle along a curve
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking
@@ -21,58 +20,6 @@ namespace MathlibExt.KhesinClosed
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
-
-/-- `e` is a continuous curve in `S`. -/
-def InS (S : Set M) (e : ℝ → M) : Prop := ContinuousOn e (Icc 0 1) ∧ ∀ t ∈ Icc (0 : ℝ) 1, e t ∈ S
-
-omit [ChartedSpace H M] in
-lemma InS.rev {S : Set M} {e : ℝ → M} (h : InS S e) : InS S (rev 1 e) :=
-  ⟨h.1.comp (by fun_prop) fun t ht => ⟨by linarith [ht.2], by linarith [ht.1]⟩, rev_mem h.2⟩
-
-omit [ChartedSpace H M] in
-lemma InS.jn {S : Set M} {e e' : ℝ → M} (h : InS S e) (h' : InS S e') (he : e 1 = e' 0) :
-    InS S (jn e e') := by
-  refine ⟨?_, jn_mem h.2 h'.2⟩
-  have h1 : ContinuousOn (KhesinClosed.jn e e') (Icc 0 (1 / 2)) :=
-    (h.1.comp (f := fun s : ℝ => 2 * s) (by fun_prop) fun s hs =>
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩).congr fun s hs => jn_left _ _ hs.2
-  have h2 : ContinuousOn (KhesinClosed.jn e e') (Icc (1 / 2) 1) :=
-    (h'.1.comp (f := fun s : ℝ => 2 * s - 1) (by fun_prop) fun s hs =>
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩).congr fun s hs => jn_right he hs.1
-  rw [← Icc_union_Icc_eq_Icc (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num)]
-  exact h1.union_of_isClosed h2 isClosed_Icc isClosed_Icc
-
-omit [ChartedSpace H M] in
-lemma InS.piece {S : Set M} {e : ℝ → M} (h : InS S e) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
-    (hv : v ≤ 1) : InS S (piece e u v) := by
-  have h1 : ∀ s ∈ Icc (0 : ℝ) 1, u + s * (v - u) ∈ Icc (0 : ℝ) 1 := fun s hs => by
-    have := piece_mem huv hs
-    exact ⟨hu.trans this.1, this.2.trans hv⟩
-  exact ⟨h.1.comp (by fun_prop) h1, fun s hs => h.2 _ (h1 s hs)⟩
-
-omit [ChartedSpace H M] in
-lemma InS.mono {S T : Set M} {e : ℝ → M} (h : InS S e) (hST : S ⊆ T) : InS T e :=
-  ⟨h.1, fun t ht => hST (h.2 t ht)⟩
-
-/-- `N` is the linking number with `a`, as an additive function of the curves in `S`. -/
-structure IsWind (μ : ThreeForm I M) (a : ℝ → M) (S : Set M) (N : (ℝ → M) → ℝ) : Prop where
-  const : ∀ P, N (fun _ => P) = 0
-  jn : ∀ e e', InS S e → InS S e' → e 1 = e' 0 → N (jn e e') = N e + N e'
-  rev : ∀ e, InS S e → N (rev 1 e) = -N e
-  congr : ∀ e e', InS S e → (∀ t ∈ Icc (0 : ℝ) 1, e' t = e t) → N e' = N e
-  pieces : ∀ e, InS S e → ∀ (K : ℕ) (t : ℕ → ℝ), t 0 = 0 → t K = 1 → (∀ j, t j ∈ Icc (0 : ℝ) 1) →
-    (∀ j < K, t j < t (j + 1)) → N e = ∑ j ∈ Finset.range K, N (piece e (t j) (t (j + 1)))
-  link : ∀ b, IsLoop I b → InS S b → ∀ n, Link μ a b n → N b = n
-
-lemma IsWind.bdry {μ : ThreeForm I M} {a : ℝ → M} {S : Set M} {N : (ℝ → M) → ℝ}
-    (h : IsWind μ a S N) {e₁ e₂ e₃ e₄ : ℝ → M} (hc : CellEnds e₁ e₂ e₃ e₄) (h₁ : InS S e₁)
-    (h₂ : InS S e₂) (h₃ : InS S e₃) (h₄ : InS S e₄) :
-    N (bdry e₁ e₂ e₃ e₄) = N e₁ + N e₂ - N e₃ - N e₄ := by
-  obtain ⟨j1, j2⟩ := bdry_joints hc
-  rw [KhesinClosed.bdry, h.jn _ _ (h₁.jn h₂ hc.h₁) (h₃.rev.jn h₄.rev j1) j2, h.jn _ _ h₁ h₂ hc.h₁,
-    h.jn _ _ h₃.rev h₄.rev j1, h.rev _ h₃, h.rev _ h₄]
-  ring
-
 variable [CompactSpace M] [IsManifold I ∞ M] [SimplyConnectedSpace M]
 
 /-- **The linking number as an additive function of curves.** -/

@@ -1,8 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.FlatOrbit
-import QOU.Transcendental.MathlibExt.KhesinClosed.FlatFlux
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChartMeasure
-import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral.DerivChart
 
 /-!
 # The flux of the field through a small loop
@@ -11,11 +7,10 @@ Let `b` be a small loop in a chart, and `α` a potential of the field `ξ`. The 
 density `fluxDens` over the manifold is, up to the sign of the chart, the integral of `α` along `b`
 (`integral_fluxDens`).
 
-Archimedean step: T2 the change of variables formula
+Archimedean step: T2 integral_fluxDens change of variables formula
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal Matrix
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
@@ -25,44 +20,8 @@ namespace MathlibExt.KhesinClosed
 
 noncomputable section
 
-lemma cdens_eq_zero {z : Circle} (h : 0 < (z : ℂ).re) : cdens z = 0 := by
-  rw [cdens, max_eq_left (by linarith)]; ring
-
-/-- A closed curve has bounded coordinates and speed. -/
-lemma exists_bounds {η : ℝ → R3} (hη : ClosedCurve 1 η) : ∃ ρ B : ℝ, 0 ≤ B ∧
-    (∀ t ∈ Icc (0 : ℝ) 1, nrm (η t) ≤ ρ) ∧
-      ∀ᵐ t ∂volume.restrict (Ioc 0 1), nrm (deriv η t) ≤ B := by
-  obtain ⟨ρ, hρ⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    (continuous_nrm.comp_continuousOn hη.cont)
-  obtain ⟨B, hB0, hB⟩ := hη.ae_deriv
-  refine ⟨ρ, 3 * B, by positivity, fun t ht => (le_abs_self _).trans (hρ t ht), ?_⟩
-  filter_upwards [hB] with t ht
-  exact (nrm_le _).trans (mul_le_mul_of_nonneg_left ht (by norm_num))
-
-/-- The curl of a field times a function. -/
-lemma curl_smul {χ : R3 → ℝ} {a : R3 → R3} {y : R3} (hχ : DifferentiableAt ℝ χ y)
-    (ha : DifferentiableAt ℝ a y) : curl (fun z => χ z • a z) y = χ y • curl a y +
-      ![fderiv ℝ χ y (e 1) * a y 2 - fderiv ℝ χ y (e 2) * a y 1,
-        fderiv ℝ χ y (e 2) * a y 0 - fderiv ℝ χ y (e 0) * a y 2,
-        fderiv ℝ χ y (e 0) * a y 1 - fderiv ℝ χ y (e 1) * a y 0] := by
-  have h1 : ∀ v, fderiv ℝ (fun z => χ z • a z) y v = χ y • fderiv ℝ a y v + fderiv ℝ χ y v • a y :=
-    fun v => by
-      rw [show fderiv ℝ (fun z => χ z • a z) y = _ from fderiv_smul hχ ha]; rfl
-  have h2 : DifferentiableAt ℝ (fun z => χ z • a z) y := hχ.smul ha
-  rw [curl_eq_classical h2, curl_eq_classical ha]
-  ext i
-  fin_cases i <;> simp [h1] <;> ring
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [T2Space M] [IsManifold I ∞ M] in
-/-- The velocity of a curve in the chart. -/
-lemma deriv_chart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {b : ℝ → M} {t : ℝ}
-    (hb : MDifferentiableAt 𝓘(ℝ, ℝ) I b t) (hbk : b t ∈ k.source) :
-    deriv (fun t => k (b t)) t = mfderiv I 𝓘(ℝ, R3) k (b t) (vel b t) :=
-  ((hk.mdiff hbk).hasMFDerivAt.comp t hb.hasMFDerivAt).hasFDerivAt.hasDerivAt.deriv
-
 variable [MeasurableSpace M] [BorelSpace M]
 
 omit [T2Space M] in

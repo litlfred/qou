@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry.LinkSmallSymm
 
 /-!
 # The linking number is symmetric
@@ -7,113 +7,21 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSums
 linking number of two small loops is symmetric: near loops lie in one chart, where it is Gauss's
 integral, and distant loops have the linking number `0` (`link_small_symm`).
 
-Archimedean step: T2 linking number as an intersection number and as Gauss's integral
+Archimedean step: T2 Link.symm number as an intersection number and as Gauss's integral
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
 
 namespace MathlibExt.KhesinClosed
 
-/-- Gauss's integral is symmetric. -/
-lemma gaussInt_symm (a b : ℝ) (γ η : ℝ → R3) : gaussInt a b γ η = gaussInt b a η γ := by
-  rw [gaussInt, gaussInt]
-  have h1 : MeasurePreserving (Prod.swap : ℝ × ℝ → ℝ × ℝ) := Measure.measurePreserving_swap
-  have h2 := h1.setIntegral_preimage_emb (MeasurableEquiv.prodComm.measurableEmbedding)
-    (fun p => gauss (γ p.1) (η p.2) (deriv γ p.1) (deriv η p.2)) (Ioc 0 a ×ˢ Ioc 0 b)
-  rw [← h2, preimage_swap_prod]
-  refine setIntegral_congr_fun (measurableSet_Ioc.prod measurableSet_Ioc) fun p _ => ?_
-  exact gauss_symm _ _ _ _
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
-
-/-- Loops in one chart. -/
-lemma Link.symm_chart {μ : ThreeForm I M} {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
-    {σ : SignType} (hσ0 : σ ≠ 0) (hσ : ∀ z, SignType.sign (chartDensity μ k z) = σ)
-    {a b : ℝ → M} (ha : IsLoop I a) (hb : IsLoop I b) (hak : ∀ t ∈ Icc (0 : ℝ) 1, a t ∈ k.source)
-    (hbk : ∀ t ∈ Icc (0 : ℝ) 1, b t ∈ k.source) {n n' : ℤ} (hn : Link μ a b n)
-    (hn' : Link μ b a n') : n = n' := by
-  obtain ⟨cb, h1⟩ := hn.eq_windingNo hk hσ0 hσ hb hbk
-  obtain ⟨ca, h2⟩ := hn'.eq_windingNo hk hσ0 hσ ha hak
-  have hd : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, k (a s) ≠ k (b t) := fun s hs t ht h =>
-    hn.1 s hs t ht (k.injOn (hak s hs) (hbk t ht) h)
-  rw [windingNo_eq_gaussInt ca cb hd hk.target fun s hs => (k.left_inv (hak s hs)).symm] at h1
-  rw [windingNo_eq_gaussInt cb ca (fun s hs t ht => (hd t ht s hs).symm) hk.target
-    fun s hs => (k.left_inv (hbk s hs)).symm, gaussInt_symm, ← h1] at h2
-  exact_mod_cast h2.symm
-
-/-- A loop in a chart whose domain does not meet the other loop. -/
-lemma Link.eq_zero_of_far {μ : ThreeForm I M} {k k' : OpenPartialHomeomorph M R3}
-    (hk : SmoothChart I k) (hk' : SmoothChart I k')
-    {σ : SignType} (hσ0 : σ ≠ 0) (hσ : ∀ z, SignType.sign (chartDensity μ k z) = σ)
-    {a b : ℝ → M} (ha : IsLoop I a) (hb : IsLoop I b) (hbk : ∀ t ∈ Icc (0 : ℝ) 1, b t ∈ k.source)
-    (hak : ∀ t ∈ Icc (0 : ℝ) 1, a t ∈ k'.source) (hbk' : ∀ t ∈ Icc (0 : ℝ) 1, b t ∉ k'.source)
-    {n : ℤ} (hn : Link μ a b n) : n = 0 := by
-  obtain ⟨cb, h1⟩ := hn.eq_windingNo hk hσ0 hσ hb hbk
-  have hac := continuousOn_of_piecewise ha.piecewise
-  let F : ℝ → ℝ → M := fun τ s => k'.symm ((1 - τ) • k' (a s))
-  have h2 : windingNo k 1 (fun t => k (b t)) (F 0) 1 = windingNo k 1 (fun t => k (b t)) (F 1)
-      1 := by
-    refine windingNo_deform hk.target cb zero_le_one ?_ (fun τ _ => ?_) fun τ _ s _ t ht => ?_
-    · refine hk'.smooth_symm.continuous.comp_continuousOn ?_
-      exact ((continuous_const.sub continuous_fst).continuousOn).smul
-        ((k'.continuousOn.comp hac hak).comp continuousOn_snd fun p hp => hp.2)
-    · simp only [F, ha.closed]
-    · rw [k.left_inv (hbk t ht)]
-      exact fun h => hbk' t ht (h ▸ hk'.symm_mem _)
-  have h3 : F 1 = fun _ => k'.symm 0 := funext fun s => by simp only [F, sub_self, zero_smul]
-  rw [h3, windingNo_const_curve] at h2
-  have h4 : windingNo k 1 (fun t => k (b t)) (F 0) 1 = windingNo k 1 (fun t => k (b t)) a 1 :=
-    windingNo_congr hk.target cb hac (fun s hs t ht => by
-      rw [k.left_inv (hbk t ht)]; exact hn.1 s hs t ht) fun s hs => by
-        simp only [F, sub_zero, one_smul, k'.left_inv (hak s hs)]
-  rw [← h4, h2, mul_zero] at h1
-  exact_mod_cast h1
-
 variable [CompactSpace M] [IsManifold I ∞ M] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
   {μ : ThreeForm I M} (hμ : IsVolumeForm μ)
-
 include hI hμ
-
-/-- **Small loops**: the linking number is symmetric. -/
-theorem link_small_symm : ∃ ε : ℝ, 0 < ε ∧ (∀ x : M, ∃ k : OpenPartialHomeomorph M R3,
-    SmoothChart I k ∧ Metric.ball x ε ⊆ k.source) ∧ ∀ a b : ℝ → M, IsLoop I a → IsLoop I b →
-      (∃ x, ∀ t ∈ Icc (0 : ℝ) 1, dist (a t) x < ε) → (∃ x, ∀ t ∈ Icc (0 : ℝ) 1, dist (b t) x < ε) →
-        ∀ n n', Link μ a b n → Link μ b a n' → n = n' := by
-  obtain ⟨δ, hδ, hch⟩ := exists_chart_radius (I := I) (M := M) hI one_pos
-  obtain ⟨δ', hδ', hch'⟩ := exists_chart_radius (I := I) (M := M) hI (show 0 < δ / 4 by linarith)
-  let ε := min δ' (δ / 4)
-  have h0 : 0 < ε := lt_min hδ' (by linarith)
-  have e1 : ε ≤ δ' := min_le_left _ _
-  have e2 : ε ≤ δ / 4 := min_le_right _ _
-  refine ⟨ε, h0, fun x => ?_, ?_⟩
-  · obtain ⟨k, hk, h1, -⟩ := hch' x
-    exact ⟨k, hk, (Metric.ball_subset_ball e1).trans h1⟩
-  rintro a b ha hb ⟨x, hx⟩ ⟨y, hy⟩ n n' hn hn'
-  rcases lt_or_ge (dist y x) (δ / 2) with h1 | h1
-  · obtain ⟨k, hk, h2, -⟩ := hch x
-    obtain ⟨σ, hσ0, hσ⟩ := exists_chart_sign hk hμ
-    refine hn.symm_chart hk hσ0 hσ ha hb (fun t ht => h2 ?_) (fun t ht => h2 ?_) hn'
-    · rw [Metric.mem_ball]; linarith [hx t ht]
-    · rw [Metric.mem_ball]; linarith [hy t ht, dist_triangle (b t) y x]
-  · have key : ∀ (a b : ℝ → M) (x y : M), IsLoop I a → IsLoop I b →
-        (∀ t ∈ Icc (0 : ℝ) 1, dist (a t) x < ε) → (∀ t ∈ Icc (0 : ℝ) 1, dist (b t) y < ε) →
-          δ / 2 ≤ dist y x → ∀ n, Link μ a b n → n = 0 := fun a b x y ha hb hx hy h1 n hn => by
-      obtain ⟨k, hk, h2, -⟩ := hch' y
-      obtain ⟨k', hk', h3, h4⟩ := hch' x
-      obtain ⟨σ, hσ0, hσ⟩ := exists_chart_sign hk hμ
-      refine hn.eq_zero_of_far hk hk' hσ0 hσ ha hb (fun t ht => h2 ((hy t ht).trans_le e1))
-        (fun t ht => h3 ((hx t ht).trans_le e1)) fun t ht h => ?_
-      have h5 := h4 h
-      rw [Metric.mem_ball] at h5
-      have h6 := hy t ht
-      rw [dist_comm] at h6
-      linarith [dist_triangle y (b t) x]
-    rw [key a b x y ha hb hx hy h1 n hn, key b a y x hb ha hy hx (by rwa [dist_comm]) n' hn']
 
 /-- **The linking number is symmetric.** -/
 theorem Link.symm [SimplyConnectedSpace M] {a b : ℝ → M} (ha : IsLoop I a) (hb : IsLoop I b) {n : ℤ}

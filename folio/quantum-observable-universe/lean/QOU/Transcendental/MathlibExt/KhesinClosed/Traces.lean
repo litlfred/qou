@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
+import QOU.Transcendental.MathlibExt.KhesinClosed.Traces.MeasCrv
 
 /-!
 # Almost all pairs of closed orbits do not meet
@@ -7,11 +7,10 @@ The orbit of `x`, the paths to a point of the chart, and the path through a midd
 finitely many curves (`crv`). For almost all pairs `(x, y)` the curves of `x` and of `y` do not meet
 (`ae_apart_crv`).
 
-Archimedean step: T2 a curve meets the orbits of a null set of points
+Archimedean step: T2 ae_apart_crv curve meets the orbits of a null set of points
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal NNReal
 open MathlibExt.ArnoldSphere MathlibExt.KhesinCorrected MathlibExt.AsymptoticLinking
@@ -24,84 +23,11 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M]
   {ν : Measure M} {k : OpenPartialHomeomorph M R3} {ρ : M → ℝ → M} {μ : ThreeForm I M}
-
-/-- A curve off `m` meets almost none of the curves `c x`. -/
-def Misses (I : ModelWithCorners ℝ KhesinCorrected.E3 H) {M : Type*} [MetricSpace M]
-    [ChartedSpace H M] [MeasurableSpace M] (ν : Measure M) (m : M) (c : M → ℝ → M) : Prop :=
-  ∀ e : ℝ → M, PiecewiseC1 I e 1 → (∀ t ∈ Icc (0 : ℝ) 1, e t ≠ m) → ∀ᵐ x ∂ν, Apart (c x) e
-
-lemma Misses.comp {m : M} {c : M → ℝ → M} (h : Misses I ν m c) {φ : M → M}
-    (hφ : MeasurePreserving φ ν ν) : Misses I ν m fun x => c (φ x) := fun e he hm =>
-  hφ.quasiMeasurePreserving.ae (h e he hm)
-
-/-- Almost no curve of the family meets another point. -/
-lemma Misses.avoid {m m' : M} {c : M → ℝ → M} (h : Misses I ν m c) (hm : m' ≠ m) :
-    ∀ᵐ x ∂ν, ∀ t ∈ Icc (0 : ℝ) 1, c x t ≠ m' := by
-  filter_upwards [h (fun _ => m') (piecewiseC1_const m') fun _ _ => hm] with x hx t ht
-  exact hx t ht 0 ⟨le_rfl, zero_le_one⟩
-
-/-- The curves of the closed orbit of `x`. -/
-def crv (g : ℝ → M → M) (k : OpenPartialHomeomorph M R3) (ρ : M → ℝ → M) (A B z : R3) (T : ℝ)
-    (N : ℕ) : Fin (N + 1) ⊕ Fin 3 → M → ℝ → M :=
-  Sum.elim (fun j x => cone k ρ z (g (j : ℕ) x))
-    ![fun x => orb g T x, fun x => cone k ρ z (g T x), fun x => midPath k ρ A B (g T x) x]
-
-omit [ChartedSpace H M] [MeasurableSpace M] [TopologicalSpace H] in
-lemma apart_midPath {A B : R3} {x' x : M} {e : ℝ → M} (h1 : Apart (ρ x') e)
-    (h2 : Apart (brk k ρ A B x' x) e) (h3 : Apart (ρ x) e) : Apart (midPath k ρ A B x' x) e :=
-  jn_apart h1 (jn_apart h2 fun s hs t ht => h3 _ ⟨by linarith [hs.2], by linarith [hs.1]⟩ t ht)
-
 variable [BorelSpace M] [CompactSpace M] [IsFiniteMeasure ν]
-
-omit [ChartedSpace H M] [TopologicalSpace H] in
-lemma ae_apart_prod {X Y : M → ℝ → M} (hX : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun x => X x t)
-    (hY : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun x => Y x t)
-    (cX : ∀ x, ContinuousOn (X x) (Icc 0 1)) (cY : ∀ x, ContinuousOn (Y x) (Icc 0 1)) :
-    ((∀ᵐ x ∂ν, ∀ᵐ y ∂ν, Apart (X x) (Y y)) → ∀ᵐ p ∂(ν.prod ν), Apart (X p.1) (Y p.2)) ∧
-      ((∀ᵐ y ∂ν, ∀ᵐ x ∂ν, Apart (X x) (Y y)) → ∀ᵐ p ∂(ν.prod ν), Apart (X p.1) (Y p.2)) := by
-  have hm : MeasurableSet {p : M × M | Apart (X p.1) (Y p.2)} :=
-    measurableSet_apart (fun t ht => (hX t ht).comp measurable_fst)
-      (fun t ht => (hY t ht).comp measurable_snd) (fun _ => cX _) fun _ => cY _
-  have h1 := (Measure.ae_prod_mem_iff_ae_ae_mem hm (μ := ν) (ν := ν)).2
-  exact ⟨h1, fun h => h1 ((Measure.ae_ae_comm (p := fun x y => (x, y) ∈
-    {p : M × M | Apart (X p.1) (Y p.2)}) hm).2 h)⟩
-
 variable [IsManifold I ∞ M] (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
   (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
   {ξ : Field I M} (h : IsFieldOn I μ ξ) {g : ℝ → M → M} (hg : IsFlow ξ g)
-
-omit [IsFiniteMeasure ν] in
-include hν h hg in
-lemma misses_orb (m : M) (T : ℝ) : Misses I ν m (orb g T) := fun e he _ => by
-  filter_upwards [measure_eq_zero_iff_ae_notMem.1 (orbit_meets_null h hν hg he)] with x hx s _ t ht
-    h2 using hx ⟨_, t, ht, h2⟩
-
 include hI hμ hν hk hρ h hg
-
-omit [IsFiniteMeasure ν] [BorelSpace M] [CompactSpace M] hI hμ hν in
-lemma smooth_crv (A B z : R3) (T : ℝ) (N : ℕ) (i : Fin (N + 1) ⊕ Fin 3) (x : M) :
-    PiecewiseC1 I (crv g k ρ A B z T N i x) 1 := by
-  rcases i with j | i
-  · exact (isPath_cone hk hρ z _).2.2
-  · fin_cases i
-    · have h1 : ContDiff ℝ 1 fun t : ℝ => T * t := by fun_prop
-      exact ⟨∅, fun s t _ _ _ _ => (((isCurve_flow hg x).contMDiff h.smooth h.interior).comp
-        h1.contMDiff).contMDiffOn⟩
-    · exact (isPath_cone hk hρ z _).2.2
-    · exact (isPath_midPath hk hρ A B _ _).2.2
-
-omit [IsFiniteMeasure ν] in
-lemma meas_crv (A B z : R3) (T : ℝ) (N : ℕ) (i : Fin (N + 1) ⊕ Fin 3) (t : ℝ)
-    (ht : t ∈ Icc (0 : ℝ) 1) : Measurable fun x => crv g k ρ A B z T N i x t := by
-  have hgm : ∀ t, Measurable (g t) := fun t => (flow_pres h hν hg t).measurable
-  have h1 := (fam_cone_leg hI hμ hν hk hρ z).meas () t ht
-  rcases i with j | i
-  · exact h1.comp (hgm _)
-  · fin_cases i
-    · exact hgm _
-    · exact h1.comp (hgm _)
-    · exact (isPathSystem_midPath hI hk hρ A B).measurable.comp
-        (((hgm T).prodMk measurable_id).prodMk measurable_const)
 
 /-- **The curves of almost all pairs of points do not meet.** -/
 theorem ae_apart_crv {A B z₁ z₂ : R3} (hz : z₁ ≠ z₂) {T₁ T₂ : ℝ}

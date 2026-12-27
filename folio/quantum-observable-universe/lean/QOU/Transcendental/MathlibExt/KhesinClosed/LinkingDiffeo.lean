@@ -1,8 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingLinear
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.GaussIntSubConst
 
 /-!
 # Gauss's linking integral under a diffeomorphism
@@ -12,117 +8,14 @@ point `p`. Then `φ` multiplies Gauss's linking integral of two disjoint closed 
 the sign of the determinant of that derivative (`gaussInt_diffeo`): `φ` is deformed to its
 derivative through `x ↦ (φ (p + τ(x - p)) - φ p) / τ`, and the derivative is a linear map.
 
-Archimedean step: T2 Gauss's linking integral under a change of coordinates
+Archimedean step: T2 gaussInt_diffeo linking integral under a change of coordinates
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set Real
 open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed
-
-/-- The mean derivative `∫₀¹ φ'(p + uτ(x - p))(x - p) du`. -/
-noncomputable def zoom (φ : E3 → E3) (p : E3) (τ : ℝ) (x : E3) : E3 :=
-  ∫ u in (0 : ℝ)..1, fderiv ℝ φ (p + (u * τ) • (x - p)) (x - p)
-
-section
-
-variable {φ : E3 → E3} {W : Set E3} {p : E3}
-
-lemma ray_mem (hW : Convex ℝ W) (hp : p ∈ W) {x : E3} (hx : x ∈ W) {σ : ℝ}
-    (hσ : σ ∈ Icc (0 : ℝ) 1) : p + σ • (x - p) ∈ W := by
-  have := hW hp hx (sub_nonneg.2 hσ.2) hσ.1 (sub_add_cancel 1 σ)
-  convert this using 1
-  module
-
-lemma mul_mem_unit {u τ : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hτ : τ ∈ Icc (0 : ℝ) 1) :
-    u * τ ∈ Icc (0 : ℝ) 1 :=
-  ⟨mul_nonneg hu.1 hτ.1, mul_le_one₀ hu.2 hτ.1 hτ.2⟩
-
-variable (hW : Convex ℝ W) (hWo : IsOpen W) (hφ : ContDiffOn ℝ 1 φ W) (hp : p ∈ W)
-
-include hWo hφ in
-lemma continuousOn_fderiv' : ContinuousOn (fderiv ℝ φ) W :=
-  hφ.continuousOn_fderiv_of_isOpen hWo le_rfl
-
-include hW hWo hφ hp
-
-lemma zoom_integrand : ContinuousOn
-    (fun q : (ℝ × E3) × ℝ => fderiv ℝ φ (p + (q.2 * q.1.1) • (q.1.2 - p)) (q.1.2 - p))
-    ((Icc 0 1 ×ˢ W) ×ˢ Icc 0 1) := by
-  refine ContinuousOn.clm_apply ((continuousOn_fderiv' hWo hφ).comp (by fun_prop) ?_)
-    (by fun_prop)
-  exact fun q hq => ray_mem hW hp hq.1.2 (mul_mem_unit hq.2 hq.1.1)
-
-lemma zoom_mul {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) {x : E3} (hx : x ∈ W) :
-    τ • zoom φ p τ x = φ (p + τ • (x - p)) - φ p := by
-  have h1 : ∀ u ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun u : ℝ => φ (p + (u * τ) • (x - p)))
-      (τ • fderiv ℝ φ (p + (u * τ) • (x - p)) (x - p)) u := fun u hu => by
-    rw [uIcc_of_le zero_le_one] at hu
-    have h2 : HasDerivAt (fun u : ℝ => p + (u * τ) • (x - p)) (τ • (x - p)) u := by
-      simpa using (((hasDerivAt_id u).mul_const τ).smul_const (x - p)).const_add p
-    have h3 := ((hφ.contDiffAt (hWo.mem_nhds (ray_mem hW hp hx (mul_mem_unit hu hτ)))
-      ).differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt u h2
-    simpa using h3
-  have h4 : ContinuousOn (fun u : ℝ => τ • fderiv ℝ φ (p + (u * τ) • (x - p)) (x - p))
-      (uIcc 0 1) := by
-    rw [uIcc_of_le zero_le_one]
-    exact continuousOn_const.smul ((zoom_integrand hW hWo hφ hp).comp
-      (f := fun u : ℝ => ((τ, x), u)) (by fun_prop) fun u hu => ⟨⟨hτ, hx⟩, hu⟩)
-  have h5 := intervalIntegral.integral_eq_sub_of_hasDerivAt h1 h4.intervalIntegrable
-  rw [intervalIntegral.integral_smul] at h5
-  simpa [zoom] using h5
-
-omit hW hWo hφ hp in
-lemma zoom_zero (x : E3) : zoom φ p 0 x = fderiv ℝ φ p (x - p) := by
-  simp [zoom]
-
-lemma continuousOn_zoom {K : Set E3} (hK : IsCompact K) (hKW : K ⊆ W) :
-    ContinuousOn (fun q : ℝ × E3 => zoom φ p q.1 q.2) (Icc 0 1 ×ˢ K) := by
-  have hc := (zoom_integrand hW hWo hφ hp).mono
-    (prod_mono (prod_mono (le_refl (Icc (0 : ℝ) 1)) hKW) (le_refl (Icc (0 : ℝ) 1)))
-  obtain ⟨B, hB⟩ := ((isCompact_Icc.prod hK).prod isCompact_Icc).exists_bound_of_continuousOn hc
-  intro q hq
-  refine intervalIntegral.continuousWithinAt_of_dominated_interval (bound := fun _ => B) ?_ ?_
-    intervalIntegrable_const ?_
-  · filter_upwards [self_mem_nhdsWithin] with r hr
-    rw [uIoc_of_le zero_le_one]
-    exact ((hc.comp (f := fun u : ℝ => (r, u)) (by fun_prop) fun u hu => ⟨hr, hu⟩).mono
-      Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc
-  · filter_upwards [self_mem_nhdsWithin] with r hr
-    refine Eventually.of_forall fun u hu => ?_
-    rw [uIoc_of_le zero_le_one] at hu
-    exact hB (r, u) ⟨hr, Ioc_subset_Icc_self hu⟩
-  · refine Eventually.of_forall fun u hu => ?_
-    rw [uIoc_of_le zero_le_one] at hu
-    exact (hc.comp (f := fun r : ℝ × E3 => (r, u)) (by fun_prop)
-      fun r hr => ⟨hr, Ioc_subset_Icc_self hu⟩) q hq
-
-end
-
-/-- A `C¹` map of an open set takes closed curves to closed curves. -/
-lemma ClosedCurve.map {φ : E3 → E3} {W : Set E3} (hWo : IsOpen W) (hφ : ContDiffOn ℝ 1 φ W)
-    {a : ℝ} {γ : ℝ → E3} (h : ClosedCurve a γ) (hγ : ∀ s ∈ Icc 0 a, γ s ∈ W) :
-    ClosedCurve a (fun s => φ (γ s)) := by
-  obtain ⟨C, hC, B, hB⟩ := h.ex
-  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    ((continuousOn_fderiv' hWo hφ).comp h.cont hγ)
-  refine ⟨h.nonneg, hφ.continuousOn.comp h.cont hγ, congrArg φ h.closed, C, hC, K * B,
-    fun t ht => ?_⟩
-  obtain ⟨h1, h2⟩ := hB t ht
-  have ht' := Ioo_subset_Icc_self ht.1
-  have h3 := ((hφ.contDiffAt (hWo.mem_nhds (hγ t ht'))).differentiableAt
-    le_rfl).hasFDerivAt.comp_hasDerivAt t h1.hasDerivAt
-  exact ⟨h3.differentiableAt, by
-    have h4 : deriv (fun s => φ (γ s)) t = fderiv ℝ φ (γ t) (deriv γ t) := h3.deriv
-    rw [h4]
-    exact ContinuousLinearMap.le_of_opNorm_le_of_le _ (hK t ht') h2⟩
-
-/-- Gauss's linking integral does not change under a translation. -/
-lemma gaussInt_sub_const (a b : ℝ) (γ η : ℝ → E3) (c : E3) :
-    gaussInt a b (fun s => γ s - c) (fun s => η s - c) = gaussInt a b γ η := by
-  simp only [gaussInt, deriv_sub_const, gauss, sub_sub_sub_cancel_right]
 
 /-- **A diffeomorphism multiplies Gauss's linking integral by the sign of its Jacobian
 determinant.** -/

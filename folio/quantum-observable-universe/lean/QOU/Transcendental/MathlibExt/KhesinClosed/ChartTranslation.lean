@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge
-import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation.ExistsComparable
 
 /-!
 # Moving a small set by a translation in a chart
@@ -9,11 +8,10 @@ in `W`, and are spread out: for each `s` the image of `ν` on `V` under `ρ_s` i
 times `ν`, and the paths of almost all `x` miss a given curve. Translations in a chart are an
 example (`exists_translation`).
 
-Archimedean step: T2 a translation preserves Lebesgue measure
+Archimedean step: T2 exists_translation translation preserves Lebesgue measure
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff NNReal ENNReal
 open MathlibExt.ArnoldSphere MathlibExt.KhesinCorrected MathlibExt.AsymptoticLinking
@@ -24,111 +22,8 @@ noncomputable section
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-/-- Paths from the points of `V` into `W`, spread out over `M`. -/
-structure Moves (I : ModelWithCorners ℝ E3 H) {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [MeasurableSpace M] (ν : Measure M) (V W : Set M) (ρ : ℝ → M → M) : Prop where
-  zero : ∀ x ∈ V, ρ 0 x = x
-  mem : ∀ x ∈ V, ρ 1 x ∈ W
-  path : ∀ x ∈ V, PiecewiseC1 I (fun s => ρ s x) 1
-  cont : ContinuousOn (fun p : ℝ × M => ρ p.1 p.2) (Icc 0 1 ×ˢ V)
-  spread : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ s ∈ Icc (0 : ℝ) 1, ∀ A : Set M, MeasurableSet A →
-    ν (V ∩ ρ s ⁻¹' A) ≤ C * ν A
-  misses : ∀ (b : ℝ → M) (L : ℝ), PiecewiseC1 I b L →
-    ν {x ∈ V | ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc 0 L, ρ s x = b t} = 0
-  speed : ∀ ℓ : Gauge I M, IsGauge ℓ → ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ V, ∀ᵐ s : ℝ,
-    s ∈ Icc (0 : ℝ) 1 → ℓ (ρ s x) (vel (fun s => ρ s x) s) ≤ C
-
-lemma Moves.mono [MeasurableSpace M] {ν : Measure M} {V V' W : Set M} {ρ : ℝ → M → M}
-    (h : Moves I ν V W ρ) (hV : V' ⊆ V) : Moves I ν V' W ρ where
-  zero := fun x hx => h.zero x (hV hx)
-  mem := fun x hx => h.mem x (hV hx)
-  path := fun x hx => h.path x (hV hx)
-  cont := h.cont.mono (prod_mono_right hV)
-  spread := by
-    obtain ⟨C, hC, h1⟩ := h.spread
-    exact ⟨C, hC, fun s hs A hA => (measure_mono (t := V ∩ ρ s ⁻¹' A)
-      (inter_subset_inter_left _ hV)).trans (h1 s hs A hA)⟩
-  misses := fun b L hb => measure_mono_null (t := {x ∈ V | ∃ s ∈ Icc (0 : ℝ) 1,
-    ∃ t ∈ Icc 0 L, ρ s x = b t}) (fun x hx => ⟨hV hx.1, hx.2⟩) (h.misses b L hb)
-  speed := fun G hG => by
-    obtain ⟨C, hC, h1⟩ := h.speed G hG
-    exact ⟨C, hC, fun x hx => h1 x (hV hx)⟩
-
 variable [IsManifold I ∞ M]
-
-/-- The path of `y` under the translation by `s v` in the chart at `x₀`. -/
-def shift (I : ModelWithCorners ℝ E3 H) (x₀ : M) (v : E3) (s : ℝ) (y : M) : M :=
-  (extChartAt I x₀).symm (extChartAt I x₀ y + s • v)
-
-/-- The velocity of a path that is a line in the chart. -/
-lemma hasMFDerivAt_line {x₀ : M} {u v : E3} {s : ℝ}
-    (h : (extChartAt I x₀).target ∈ 𝓝 (u + s • v)) :
-    HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => (extChartAt I x₀).symm (u + s • v)) s
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (chartVec x₀ (u + s • v) v)) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (one_le_two.trans two_le_infty)
-  have h1 : MDifferentiableWithinAt 𝓘(ℝ, E3) I (extChartAt I x₀).symm (range I) (u + s • v) :=
-    mdifferentiableWithinAt_extChartAt_symm (mem_of_mem_nhds h)
-  have hr : range I ∈ 𝓝 (u + s • v) := mem_of_superset h (extChartAt_target_subset_range x₀)
-  have h2 := h1.hasMFDerivWithinAt.hasMFDerivAt hr
-  have h3 : HasFDerivAt (fun s : ℝ => u + s • v) ((1 : ℝ →L[ℝ] ℝ).smulRight v) s := by
-    have := ((hasDerivAt_id s).smul_const v).const_add u
-    simpa using this.hasFDerivAt
-  have h4 := h2.comp s h3.hasMFDerivAt
-  convert h4 using 1
-  ext
-  change (1 : ℝ) • chartVec x₀ (u + s • v) v = mfderivWithin 𝓘(ℝ, E3) I
-    (extChartAt I x₀).symm (range I) (u + s • v) ((1 : ℝ) • v)
-  rw [one_smul, one_smul]
-  rfl
-
-/-- A line in the chart is a `C¹` path. -/
-lemma contMDiffOn_line {x₀ : M} {u v : E3} {J : Set ℝ}
-    (h : ∀ s ∈ J, u + s • v ∈ (extChartAt I x₀).target) :
-    ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun s => (extChartAt I x₀).symm (u + s • v)) J := by
-  have h1 : ContMDiffOn 𝓘(ℝ, E3) I 1 (extChartAt I x₀).symm (extChartAt I x₀).target :=
-    (contMDiffOn_extChartAt_symm (n := ∞) x₀).of_le (one_le_two.trans two_le_infty)
-  have h2 : ContDiff ℝ 1 fun s : ℝ => u + s • v := by fun_prop
-  exact h1.comp h2.contMDiff.contMDiffOn h
-
 variable [MeasurableSpace M] [BorelSpace M] {μ : ThreeForm I M} {ν : Measure M}
-
-/-- On a compact set of a chart, `ν` and Lebesgue measure are comparable. -/
-lemma exists_comparable (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) {x₀ : M} {K : Set E3}
-    (hK : IsCompact K) (hKt : K ⊆ (extChartAt I x₀).target) :
-    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ A ⊆ K, MeasurableSet A →
-      ν ((extChartAt I x₀).source ∩ extChartAt I x₀ ⁻¹' A) ≤ C * volume A ∧
-      volume A ≤ C * ν ((extChartAt I x₀).source ∩ extChartAt I x₀ ⁻¹' A) := by
-  have hes : IsOpen (extChartAt I x₀).source := isOpen_extChartAt_source x₀
-  have hm : ∀ A ⊆ K, MeasurableSet A → ν ((extChartAt I x₀).source ∩ extChartAt I x₀ ⁻¹' A) =
-      ∫⁻ u in A, ENNReal.ofReal |density μ x₀ u| := by
-    intro A hAK hA
-    have h1 : ν ((extChartAt I x₀).source ∩ extChartAt I x₀ ⁻¹' A) =
-        (ν.restrict (extChartAt I x₀).source).map (extChartAt I x₀) A := by
-      rw [Measure.map_apply_of_aemeasurable ((continuousOn_extChartAt x₀).aemeasurable
-        hes.measurableSet) hA, Measure.restrict_apply' hes.measurableSet, inter_comm]
-    rw [h1, hν x₀, withDensity_apply _ hA, Measure.restrict_restrict hA,
-      inter_eq_left.2 (hAK.trans hKt)]
-    rfl
-  have hc : ContinuousOn (fun u => |density μ x₀ u|) K :=
-    ((hμ.smooth x₀ _ _ _).continuousOn.mono hKt).abs
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hc
-  have hc' : ContinuousOn (fun u => |density μ x₀ u|⁻¹) K :=
-    hc.inv₀ fun u hu => abs_ne_zero.2 (density_ne_zero hμ (hKt hu))
-  obtain ⟨D, hD⟩ := hK.exists_bound_of_continuousOn hc'
-  refine ⟨ENNReal.ofReal (max C D), ENNReal.ofReal_ne_top, fun A hAK hA => ⟨?_, ?_⟩⟩
-  · rw [hm A hAK hA, ← setLIntegral_const]
-    refine setLIntegral_mono' hA fun u hu => ENNReal.ofReal_le_ofReal ?_
-    exact (le_abs_self _).trans ((hC u (hAK hu)).trans (le_max_left _ _))
-  · rw [hm A hAK hA, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ← setLIntegral_one]
-    refine setLIntegral_mono' hA fun u hu => ?_
-    have h1 : 0 < |density μ x₀ u| := abs_pos.2 (density_ne_zero hμ (hKt (hAK hu)))
-    have h2 : |density μ x₀ u|⁻¹ ≤ max C D :=
-      (le_abs_self _).trans ((hD u (hAK hu)).trans (le_max_right _ _))
-    rw [← ENNReal.ofReal_mul ((inv_pos.2 h1).le.trans h2), ← ENNReal.ofReal_one]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rwa [inv_le_iff_one_le_mul₀ h1] at h2
-
 variable [T2Space M]
 
 /-- **Translations.** Let `u` and `u + v` be two points of a ball in the target of the chart at

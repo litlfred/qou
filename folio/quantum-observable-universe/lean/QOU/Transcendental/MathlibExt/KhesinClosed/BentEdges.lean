@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
+import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges.MregConst
 
 /-!
 # Edges in general position
@@ -11,106 +10,18 @@ segment from `m` to `k Q` (`bent`). For almost every `m` it crosses a given disc
 `MReg I a e`: in every chart onto `ℝ³` that contains the curve `e`, it is continuous, and
 differentiable off a countable set with bounded derivative.
 
-Archimedean step: T2 critical values of a map of `ℝ³` form a null set
+Archimedean step: T2 ae_mcross_bent values of a map of `ℝ³` form a null set
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed
 
-/-- The segment from `p` to `m`, then the segment from `m` to `q`. -/
-noncomputable def bent (p m q : R3) (t : ℝ) : R3 :=
-  if t ≤ 1 / 2 then p + (2 * t) • (m - p) else q + (2 - 2 * t) • (m - q)
-
-lemma bent_of_le {p m q : R3} {t : ℝ} (h : t ≤ 1 / 2) : bent p m q t = p + (2 * t) • (m - p) :=
-  if_pos h
-
-lemma bent_of_ge {p m q : R3} {t : ℝ} (h : 1 / 2 ≤ t) :
-    bent p m q t = q + (2 - 2 * t) • (m - q) := by
-  rcases h.lt_or_eq with h | rfl
-  · exact if_neg (not_le.2 h)
-  · rw [bent_of_le le_rfl]; norm_num
-
-lemma bent_zero (p m q : R3) : bent p m q 0 = p := by
-  rw [bent_of_le (by norm_num)]; simp
-
-lemma bent_one (p m q : R3) : bent p m q 1 = q := by
-  rw [bent_of_ge (by norm_num)]; norm_num
-
-lemma bent_half (p m q : R3) : bent p m q (1 / 2) = m := by
-  rw [bent_of_le le_rfl]; norm_num
-
-lemma continuous_bent (p m q : R3) : Continuous (bent p m q) :=
-  Continuous.if_le (by fun_prop) (by fun_prop) continuous_id continuous_const fun t ht => by
-    rw [ht]; norm_num
-
-lemma hasDerivAt_bent_left (p m q : R3) {t : ℝ} (h : t < 1 / 2) :
-    HasDerivAt (bent p m q) ((2 : ℝ) • (m - p)) t := by
-  have h1 : HasDerivAt (fun t : ℝ => p + (2 * t) • (m - p)) ((2 : ℝ) • (m - p)) t := by
-    have h2 : HasDerivAt (fun t : ℝ => 2 * t) 2 t := by simpa using (hasDerivAt_id t).const_mul 2
-    exact (h2.smul_const (m - p)).const_add p
-  refine h1.congr_of_eventuallyEq ?_
-  filter_upwards [gt_mem_nhds h] with s hs using bent_of_le hs.le
-
-lemma hasDerivAt_bent_right (p m q : R3) {t : ℝ} (h : 1 / 2 < t) :
-    HasDerivAt (bent p m q) ((-2 : ℝ) • (m - q)) t := by
-  have h1 : HasDerivAt (fun t : ℝ => q + (2 - 2 * t) • (m - q)) ((-2 : ℝ) • (m - q)) t := by
-    have h2 : HasDerivAt (fun t : ℝ => 2 - 2 * t) (-2) t := by
-      simpa using ((hasDerivAt_id t).const_mul 2).const_sub 2
-    exact (h2.smul_const (m - q)).const_add q
-  refine h1.congr_of_eventuallyEq ?_
-  filter_upwards [lt_mem_nhds h] with s hs using bent_of_ge hs.le
-
-lemma reg_bent (p m q : R3) (a : ℝ) : Reg a (bent p m q) := by
-  refine ⟨(continuous_bent p m q).continuousOn, {1 / 2}, countable_singleton _,
-    max ‖(2 : ℝ) • (m - p)‖ ‖(-2 : ℝ) • (m - q)‖, fun t ht => ?_⟩
-  rcases lt_or_gt_of_ne ht.2 with h | h
-  · have h1 := hasDerivAt_bent_left p m q h
-    exact ⟨h1.differentiableAt, by rw [h1.deriv]; exact le_max_left _ _⟩
-  · have h1 := hasDerivAt_bent_right p m q h
-    exact ⟨h1.differentiableAt, by rw [h1.deriv]; exact le_max_right _ _⟩
-
-/-- A `C¹` map of an open set preserves the regularity. -/
-lemma Reg.map {φ : R3 → R3} {W : Set R3} (hWo : IsOpen W) (hφ : ContDiffOn ℝ 1 φ W) {a : ℝ}
-    {γ : ℝ → R3} (h : Reg a γ) (hγ : ∀ s ∈ Icc 0 a, γ s ∈ W) : Reg a fun s => φ (γ s) := by
-  obtain ⟨hc, C, hC, B, hB⟩ := h
-  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    ((continuousOn_fderiv' hWo hφ).comp hc hγ)
-  refine ⟨hφ.continuousOn.comp hc hγ, C, hC, K * B, fun t ht => ?_⟩
-  obtain ⟨h1, h2⟩ := hB t ht
-  have ht' := Ioo_subset_Icc_self ht.1
-  have h3 := ((hφ.contDiffAt (hWo.mem_nhds (hγ t ht'))).differentiableAt
-    le_rfl).hasFDerivAt.comp_hasDerivAt t h1.hasDerivAt
-  exact ⟨h3.differentiableAt, by
-    have h4 : deriv (fun s => φ (γ s)) t = fderiv ℝ φ (γ t) (deriv γ t) := h3.deriv
-    rw [h4]
-    exact ContinuousLinearMap.le_of_opNorm_le_of_le _ (hK t ht') h2⟩
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-variable (I) in
-/-- The curve is regular in every chart that contains it. -/
-def MReg (a : ℝ) (e : ℝ → M) : Prop :=
-  ∀ k : OpenPartialHomeomorph M R3, SmoothChart I k → (∀ t ∈ Icc 0 a, e t ∈ k.source) →
-    Reg a fun t => k (e t)
-
-/-- Regularity in one chart is enough. -/
-lemma mreg_of_chart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {a : ℝ} {γ : ℝ → R3}
-    (h : Reg a γ) : MReg I a fun t => k.symm (γ t) := by
-  intro k' hk' hs
-  have hWo : IsOpen (k.symm ⁻¹' k'.source) := k'.open_source.preimage hk.smooth_symm.continuous
-  refine Reg.map (φ := fun z => k' (k.symm z)) hWo ?_ h hs
-  exact contMDiffOn_iff_contDiffOn.1
-    (hk'.smooth.comp hk.smooth_symm.contMDiffOn fun z hz => hz)
-
-lemma mreg_const (a : ℝ) (P : M) : MReg I a fun _ : ℝ => P :=
-  fun _ _ _ => Reg.of_contDiff a contDiff_const
-
 variable [IsManifold I ∞ M] [T2Space M]
 
 /-- **Almost every edge from `P` to `Q` crosses a disc transversally.** -/

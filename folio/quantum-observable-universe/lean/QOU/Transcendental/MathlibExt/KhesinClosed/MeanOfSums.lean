@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums.OrbitSumEq
 
 /-!
 # A quantity that is almost a double sum over two orbits has a mean limit
@@ -11,31 +11,17 @@ depends only on `Λ`, and has the integral of `Λ` (`exists_mean_limit`).
 For the linking number of two closed orbits, `Λ (x, y)` is the linking number of the loops of unit
 time at `x` and at `y`, and the difference comes from the paths that close the orbits.
 
-Archimedean step: T2 passage to the limit in `L¹`
+Archimedean step: T2 exists_mean_limit to the limit in `L¹`
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
 
 namespace MathlibExt.KhesinClosed
 
 open AsymptoticLinking
-
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
-
-/-- The sum of `Λ (ψʲ φⁱ x)` over `i < ⌊S⌋` and `j < ⌊T⌋`. -/
-noncomputable def orbitSum (φ ψ : Ω → Ω) (Λ : Ω → ℝ) (T : ℝ × ℝ) (x : Ω) : ℝ :=
-  ∑ i ∈ Finset.range ⌊T.1⌋₊, ∑ j ∈ Finset.range ⌊T.2⌋₊, Λ (ψ^[j] (φ^[i] x))
-
-omit [MeasurableSpace Ω] in
-lemma orbitSum_eq (φ ψ : Ω → Ω) (Λ : Ω → ℝ) {T : ℝ × ℝ} (h1 : 1 ≤ T.1) (h2 : 1 ≤ T.2) (x : Ω) :
-    orbitSum φ ψ Λ T x = ⌊T.1⌋₊ * ⌊T.2⌋₊ * bav φ ⌊T.1⌋₊ (bav ψ ⌊T.2⌋₊ Λ) x := by
-  have a1 : (⌊T.1⌋₊ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.floor_pos.2 h1).ne'
-  have a2 : (⌊T.2⌋₊ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.floor_pos.2 h2).ne'
-  simp only [orbitSum, bav, ← Finset.mul_sum]
-  field_simp
 
 /-- **The mean limit.** -/
 theorem exists_mean_limit {φ ψ : Ω → Ω} {Λ : Ω → ℝ} (hφ : MeasurePreserving φ μ μ)

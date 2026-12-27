@@ -1,6 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable
-import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
+import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint.AeChordNe
 
 /-!
 # The choice of the middle points
@@ -9,53 +7,15 @@ The chord from `v(g_T x)` to `v(x)` in `ℝ³` is broken at `A + v₀(x) B`, whe
 coordinate. For almost all `(A, B)`, for almost all times, almost all of these chords miss two given
 points, and the chords of almost all pairs do not meet (`exists_middle`).
 
-Archimedean step: T2 a proper affine subspace of `ℝ³` is a null set
+Archimedean step: T2 exists_middle proper affine subspace of `ℝ³` is a null set
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 
 namespace MathlibExt.KhesinClosed
 
 noncomputable section
-
-/-- The middle point. -/
-def mid (A B w : R3) : R3 := A + w 0 • B
-
-/-- The segment from `p` to `q`. -/
-def sg (p q : R3) (t : ℝ) : R3 := p + t • (q - p)
-
-lemma sg_mem (p q : R3) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : sg p q t ∈ segment ℝ p q := by
-  rw [segment_eq_image']; exact ⟨t, ht, rfl⟩
-
-/-- The broken chord as a curve. -/
-def chord (u m v : R3) : ℝ → R3 := jn (sg u m) (sg m v)
-
-lemma chord_mem (u m v : R3) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : chord u m v t ∈ brokenChord u m v :=
-  jn_mem (A := brokenChord u m v) (fun _ hs => Or.inl (sg_mem _ _ hs))
-    (fun _ hs => Or.inr (segment_symm ℝ m v ▸ sg_mem _ _ hs)) t ht
-
-lemma continuous_chord (u m v : R3) : Continuous (chord u m v) := by
-  unfold chord jn sg
-  refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_id continuous_const fun t ht => ?_
-  rw [ht]; norm_num
-
-lemma measurable_chord {Z : Type*} [MeasurableSpace Z] {u m v : Z → R3} (hu : Measurable u)
-    (hm : Measurable m) (hv : Measurable v) (t : ℝ) :
-    Measurable fun z => chord (u z) (m z) (v z) t := by
-  unfold chord jn sg
-  split_ifs
-  · exact hu.add (measurable_const.smul (hm.sub hu))
-  · exact hm.add (measurable_const.smul (hv.sub hm))
-
-/-- Almost no broken chord meets a point that is not an end. -/
-lemma ae_chord_ne {u v z : R3} (hu : u ≠ z) (hv : v ≠ z) (s : ℝ) :
-    ∀ᵐ p : R3 × R3, ∀ t ∈ Icc (0 : ℝ) 1, chord u (p.1 + s • p.2) v t ≠ z := by
-  have h1 : ∀ s' : ℝ, brokenChord z z z = {z} := fun _ => by simp [brokenChord]
-  have h2 := ae_disjoint_brokenChord (s := s) (s' := s + 1) (h1 := hu) hu hv hv (by simp)
-  filter_upwards [h2] with p hp t ht h
-  exact disjoint_left.1 hp (h ▸ chord_mem _ _ _ ht) (Or.inl (left_mem_segment ℝ _ _))
 
 variable {M : Type*} [MeasurableSpace M] {ν : Measure M} [IsFiniteMeasure ν]
 

@@ -1,7 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.RingCrossing
-import QOU.Transcendental.MathlibExt.KhesinClosed.CurveRegularity
-import QOU.Transcendental.MathlibExt.KhesinClosed.Punctures
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+import QOU.Transcendental.MathlibExt.KhesinClosed.RingDegree.ClosedCurveCompRing
 
 /-!
 # The linking integral of a small ring on a surface around a point of a curve
@@ -11,94 +8,14 @@ through `x` at the times `T`, transversally to `F`. Then the image under `F` of 
 around `z₀` has with `η` the linking integral `∑ sign det (∂₁F, ∂₂F, η' t)` (`gaussInt_ring`): the
 two curves are deformed to an ellipse and to a curve that is straight near the times `T`.
 
-Archimedean step: T2 deformation of Gauss's linking integral to the linear case
+Archimedean step: T2 gaussInt_ring of Gauss's linking integral to the linear case
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set Real
 open QOU.FluidDynamics.KhesinHelicityR3 MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
 
 namespace MathlibExt.KhesinClosed
-
-/-- The distance of a point of a plane to a line that crosses it. -/
-lemma exists_transversal_bound {p q v : E3} (h : det3 p q v ≠ 0) :
-    ∃ c > 0, ∀ x y τ : ℝ, c * (‖(⟨x, y⟩ : ℂ)‖ + |τ|) ≤ ‖x • p + y • q - τ • v‖ := by
-  let l : ℂ × ℝ →ₗ[ℝ] E3 :=
-    { toFun := fun w => w.1.re • p + w.1.im • q - w.2 • v
-      map_add' := fun a b => by
-        simp only [Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]; module
-      map_smul' := fun a b => by
-        simp only [Prod.smul_fst, Prod.smul_snd, Complex.real_smul, Complex.mul_re,
-          Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero,
-          smul_eq_mul, RingHom.id_apply]
-        module }
-  have hl : LinearMap.ker l = ⊥ := by
-    refine LinearMap.ker_eq_bot'.2 fun w hw => ?_
-    have h1 : ∀ i, w.1.re * p i + w.1.im * q i - w.2 * v i = 0 := fun i => by
-      simpa using congrFun (show w.1.re • p + w.1.im • q - w.2 • v = 0 from hw) i
-    rw [det3_expand] at h
-    have e1 : w.1.re = 0 := by
-      refine (mul_eq_zero.1 ?_).resolve_right h
-      linear_combination (q 1 * v 2 - q 2 * v 1) * h1 0 + (q 2 * v 0 - q 0 * v 2) * h1 1 +
-        (q 0 * v 1 - q 1 * v 0) * h1 2
-    have e2 : w.1.im = 0 := by
-      refine (mul_eq_zero.1 ?_).resolve_right h
-      linear_combination (v 1 * p 2 - v 2 * p 1) * h1 0 + (v 2 * p 0 - v 0 * p 2) * h1 1 +
-        (v 0 * p 1 - v 1 * p 0) * h1 2
-    have e3 : w.2 = 0 := by
-      refine (mul_eq_zero.1 ?_).resolve_right h
-      linear_combination -(p 1 * q 2 - p 2 * q 1) * h1 0 - (p 2 * q 0 - p 0 * q 2) * h1 1 -
-        (p 0 * q 1 - p 1 * q 0) * h1 2
-    exact Prod.ext (Complex.ext e1 e2) e3
-  obtain ⟨K, hK, hlK⟩ := l.exists_antilipschitzWith hl
-  have hK' : (0 : ℝ) < K := hK
-  refine ⟨(2 * K)⁻¹, by positivity, fun x y τ => ?_⟩
-  have h1 := hlK.le_mul_dist (⟨x, y⟩, τ) 0
-  rw [dist_zero_right, map_zero, dist_zero_right, Prod.norm_def] at h1
-  have h2 := (le_max_left _ _).trans h1
-  have h3 := (le_max_right _ _).trans h1
-  rw [Real.norm_eq_abs] at h3
-  rw [inv_mul_le_iff₀ (by positivity)]
-  change ‖(⟨x, y⟩ : ℂ)‖ + |τ| ≤ 2 * K * ‖l (⟨x, y⟩, τ)‖
-  linarith
-
-lemma ring_eq (z : ℂ) (r s : ℝ) :
-    ring z r s = z + ⟨r * cos (2 * π * s), r * sin (2 * π * s)⟩ := by
-  rw [ring, Circle.coe_exp]
-  refine congrArg _ (Complex.ext ?_ ?_)
-  · rw [Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
-  · rw [Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-
-lemma ellipse_eq (L : ℂ →L[ℝ] E3) (x : E3) (z : ℂ) (r s : ℝ) :
-    ellipse x (L 1) (L Complex.I) r s = x + L (ring z r s - z) := by
-  have h1 : ring z r s - z = (r * cos (2 * π * s) : ℝ) • (1 : ℂ) +
-      (r * sin (2 * π * s) : ℝ) • Complex.I := by
-    rw [ring_eq, add_sub_cancel_left]
-    refine Complex.ext ?_ ?_
-    · rw [Complex.add_re, Complex.smul_re, Complex.smul_re, Complex.one_re, Complex.I_re]; simp
-    · rw [Complex.add_im, Complex.smul_im, Complex.smul_im, Complex.one_im, Complex.I_im]; simp
-  rw [h1, map_add, map_smul, map_smul, ellipse]
-  module
-
-/-- The image of a small circle is a closed curve. -/
-lemma closedCurve_comp_ring {F : ℂ → E3} {z : ℂ} {O : Set ℂ} (hO : IsOpen O)
-    (hF : ContDiffOn ℝ 1 F O) {r : ℝ} (hr : 0 ≤ r) (hz : Metric.closedBall z r ⊆ O) :
-    ClosedCurve 1 fun s => F (ring z r s) := by
-  have h1 : ContDiff ℝ 1 fun s => ring z r s := by
-    have : (fun s => ring z r s) = fun s =>
-        z + (r : ℂ) * Complex.exp ((2 * π * s : ℝ) * Complex.I) :=
-      funext fun s => by rw [ring, Circle.coe_exp]
-    rw [this]
-    have h0 : ContDiff ℝ 1 fun s : ℝ => ((2 * π * s : ℝ) : ℂ) :=
-      Complex.ofRealCLM.contDiff.comp (contDiff_const.mul contDiff_id)
-    exact contDiff_const.add (contDiff_const.mul (h0.mul contDiff_const).cexp)
-  have h2 : ContDiff ℝ 1 fun s => F (ring z r s) := by
-    refine contDiff_iff_contDiffAt.2 fun s => ?_
-    have h3 : ring z r s ∈ O := hz (by
-      rw [Metric.mem_closedBall, dist_eq_norm, norm_ring_sub hr])
-    exact (hF.contDiffAt (hO.mem_nhds h3)).comp s h1.contDiffAt
-  exact (Reg.of_contDiff 1 h2).closedCurve zero_le_one (by rw [ring_one])
 
 /-- **The linking integral of a small ring on a surface around a point of a transversal curve.** -/
 theorem gaussInt_ring {a : ℝ} {η : ℝ → E3} (hη : ClosedCurve a η) {F : ℂ → E3} {z : ℂ} {O : Set ℂ}

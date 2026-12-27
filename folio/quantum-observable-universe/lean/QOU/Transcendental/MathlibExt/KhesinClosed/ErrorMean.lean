@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.SplitTwo
-import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
+import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean.LintegralOrbitPair
 
 /-!
 # The mean of the error
@@ -8,11 +7,10 @@ For the paths through a middle point, the linking number of the closed orbits of
 differs in the mean from the double sum of the linking numbers of their unit loops by at most `C (1
 + S + T)` (`error_mean`).
 
-Archimedean step: T2 the kernel `1/r²` is integrable
+Archimedean step: T2 error_mean kernel `1/r²` is integrable
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal NNReal
 open MathlibExt.ArnoldSphere MathlibExt.KhesinCorrected MathlibExt.AsymptoticLinking
@@ -26,77 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [MeasurableSpace M] [BorelSpace M]
   {ν : Measure M} {k : OpenPartialHomeomorph M R3} {ρ : M → ℝ → M} {μ : ThreeForm I M}
   [CompactSpace M] [IsManifold I ∞ M] [SimplyConnectedSpace M]
-
-/-- **The linking number as a measurable function**, zero for loops that meet. -/
-theorem exists_linkFun (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
-    (hμ : IsVolumeForm μ) {Z : Type*} [MeasurableSpace Z] {X Y : Z → ℝ → M}
-    (hX : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => X z t)
-    (hY : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => Y z t)
-    (lX : ∀ z, IsLoop I (X z)) (lY : ∀ z, IsLoop I (Y z)) :
-    ∃ L : Z → ℝ, Measurable L ∧ (∀ z, ∀ n : ℤ, Link μ (X z) (Y z) n → L z = n) ∧
-      ∀ z, (∀ n : ℤ, ¬ Link μ (X z) (Y z) n) → L z = 0 := by
-  have h1 : ∀ z, ∃ v : ℝ, (∀ n : ℤ, Link μ (X z) (Y z) n → v = n) ∧
-      ((∀ n : ℤ, ¬ Link μ (X z) (Y z) n) → v = 0) := fun z => by
-    by_cases h : ∃ n : ℤ, Link μ (X z) (Y z) n
-    · obtain ⟨n, hn⟩ := h
-      exact ⟨n, fun m hm => congrArg _ (Link.unique hI hμ (lY z) hn hm),
-        fun h => absurd hn (h n)⟩
-    · exact ⟨0, fun n hn => absurd ⟨n, hn⟩ h, fun _ => rfl⟩
-  choose L hL hL0 using h1
-  refine ⟨L, fun S _ => ?_, hL, hL0⟩
-  have hm := measurableSet_link hI hμ hX hY lX lY
-  have h2 : L ⁻¹' S = (⋃ n ∈ {n : ℤ | (n : ℝ) ∈ S}, {z | Link μ (X z) (Y z) n}) ∪
-      ((⋃ n : ℤ, {z | Link μ (X z) (Y z) n})ᶜ ∩ {_z | (0 : ℝ) ∈ S}) := by
-    ext z
-    simp only [mem_preimage, mem_union, mem_iUnion, mem_setOf_eq, exists_prop, mem_inter_iff,
-      mem_compl_iff, not_exists]
-    constructor
-    · intro h
-      by_cases h3 : ∃ n : ℤ, Link μ (X z) (Y z) n
-      · obtain ⟨n, hn⟩ := h3
-        exact Or.inl ⟨n, hL z n hn ▸ h, hn⟩
-      · have h4 : ∀ n : ℤ, ¬ Link μ (X z) (Y z) n := fun n hn => h3 ⟨n, hn⟩
-        exact Or.inr ⟨h4, hL0 z h4 ▸ h⟩
-    · rintro (⟨n, h3, h4⟩ | ⟨h3, h4⟩)
-      · rw [hL z n h4]; exact h3
-      · rw [hL0 z h3]; exact h4
-  rw [h2]
-  exact (MeasurableSet.biUnion (to_countable _) fun n _ => hm n).union
-    ((MeasurableSet.iUnion hm).compl.inter (MeasurableSet.const _))
-
 variable [IsFiniteMeasure ν]
-
-/-- A bound for two families, for almost all pairs. -/
-lemma ae_prod_bound (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
-    (hμ : IsVolumeForm μ) {X Y : M → ℝ → M}
-    (hX : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => X z t)
-    (hY : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => Y z t)
-    (lX : ∀ z, IsLoop I (X z)) (lY : ∀ z, IsLoop I (Y z)) {F : M × M → ℝ≥0∞} (hF : Measurable F)
-    (h : ∀ᵐ y ∂ν, ∀ᵐ x ∂ν, ∀ n : ℤ, Link μ (X x) (Y y) n → ENNReal.ofReal |(n : ℝ)| ≤ F (x, y)) :
-    ∀ᵐ p ∂(ν.prod ν), ∀ n : ℤ, Link μ (X p.1) (Y p.2) n → ENNReal.ofReal |(n : ℝ)| ≤ F p := by
-  let S : Set (M × M) := {p | ∀ n : ℤ, Link μ (X p.1) (Y p.2) n → ENNReal.ofReal |(n : ℝ)| ≤ F p}
-  have hS : MeasurableSet S := by
-    have h1 : S = ⋂ n : ℤ, {p : M × M | Link μ (X p.1) (Y p.2) n}ᶜ ∪
-        {p | ENNReal.ofReal |(n : ℝ)| ≤ F p} := by
-      ext p
-      simp only [S, mem_setOf_eq, mem_iInter, mem_union, mem_compl_iff]
-      exact forall_congr' fun n => imp_iff_not_or
-    rw [h1]
-    refine MeasurableSet.iInter fun n => (measurableSet_link hI hμ (X := fun p : M × M => X p.1)
-      (Y := fun p : M × M => Y p.2) (fun t ht => (hX t ht).comp measurable_fst)
-        (fun t ht => (hY t ht).comp measurable_snd) (fun _ => lX _) (fun _ => lY _) n).compl.union
-          (measurableSet_le measurable_const hF)
-  exact (Measure.ae_prod_mem_iff_ae_ae_mem hS).2
-    ((Measure.ae_ae_comm (p := fun x y => (x, y) ∈ S) hS).2 h)
-
-omit [BorelSpace M] [SimplyConnectedSpace M] in
-/-- The mean of a function of two points of two orbits. -/
-lemma lintegral_orbit_pair {φ ψ : M → M} (hφ : MeasurePreserving φ ν ν)
-    (hψ : MeasurePreserving ψ ν ν) {F : M × M → ℝ≥0∞} (hF : Measurable F) :
-    ∫⁻ p, F (φ p.1, ψ p.2) ∂(ν.prod ν) = ∫⁻ p, F p ∂(ν.prod ν) ∧
-      ∫⁻ p, F (φ p.2, ψ p.1) ∂(ν.prod ν) = ∫⁻ p, F p ∂(ν.prod ν) :=
-  ⟨(hφ.prod hψ).lintegral_comp hF,
-    ((hφ.prod hψ).comp Measure.measurePreserving_swap).lintegral_comp hF⟩
 
 /-- **The error is at most `C (1 + S + T)` in the mean.** -/
 theorem error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)

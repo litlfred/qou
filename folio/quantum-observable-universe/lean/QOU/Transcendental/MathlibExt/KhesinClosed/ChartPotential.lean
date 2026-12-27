@@ -1,7 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign
-import QOU.Transcendental.MathlibExt.KhesinClosed.ChartField
-import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.CurlPullCov
-import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.PullCovDot
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.CoeffInChart
 
 /-!
 # A potential of the field in a small chart
@@ -11,11 +8,10 @@ has coefficients `a` of class `C¹`, and `curl a = q X`, where `q` is the densit
 and `X` the field in the coordinates of `k`; and `curl a` is of class `C¹`
 (`exists_chart_potential`).
 
-Archimedean step: T1 the exterior derivative under a change of coordinates
+Archimedean step: T1 exists_chart_potential exterior derivative under a change of coordinates
 -/
 
 set_option autoImplicit false
-
 open Filter Topology Set
 open scoped Manifold ContDiff Matrix
 open MathlibExt.KhesinCorrected MathlibExt.ArnoldSphere QOU.FluidDynamics.KhesinHelicityR3
@@ -26,93 +22,6 @@ noncomputable section
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-/-- The curl in the two ways to write a vector. -/
-lemma curl_toR3 {a : KhesinCorrected.E3 → KhesinCorrected.E3} {x : R3}
-    (ha : DifferentiableAt ℝ a (toR3.symm x)) :
-    curl (fun x => toR3 (a (toR3.symm x))) x = toR3 (curlE a (toR3.symm x)) := by
-  have h : ∀ v, fderiv ℝ (fun x => toR3 (a (toR3.symm x))) x v =
-      toR3 (fderiv ℝ a (toR3.symm x) (toR3.symm v)) := fun v => by
-    have h := (toR3.toContinuousLinearMap.hasFDerivAt (x := a (toR3.symm x))).comp x
-      (ha.hasFDerivAt.comp x toR3.symm.toContinuousLinearMap.hasFDerivAt)
-    exact congrArg (fun T => T v) h.fderiv
-  have hd : DifferentiableAt ℝ (fun x => toR3 (a (toR3.symm x))) x :=
-    (toR3.differentiableAt).comp x (ha.comp x toR3.symm.differentiableAt)
-  rw [curl_eq_classical hd]
-  ext i
-  fin_cases i <;> · simp only [curlE, pd, h]; rfl
-
-lemma det3_mulVec (J : Matrix (Fin 3) (Fin 3) ℝ) : det3 (J *ᵥ Pi.single 0 1) (J *ᵥ Pi.single 1 1)
-    (J *ᵥ Pi.single 2 1) = J.det := by
-  rw [det3_expand, Matrix.det_fin_three]
-  simp [Matrix.mulVec, dotProduct, Pi.single_apply]
-  ring
-
-lemma contDiff_adjugate {J : R3 → Matrix (Fin 3) (Fin 3) ℝ}
-    (hJ : ∀ i j, ContDiff ℝ 1 fun z => J z i j) (i j : Fin 3) :
-    ContDiff ℝ 1 fun z => (J z).adjugate i j := by
-  have h : ∀ a b c d a' b' c' d', ContDiff ℝ 1 fun z =>
-      J z a b * J z c d - J z a' b' * J z c' d' := fun a b c d a' b' c' d' =>
-    ((hJ a b).mul (hJ c d)).sub ((hJ a' b').mul (hJ c' d'))
-  have h' : ∀ a b c d a' b' c' d', ContDiff ℝ 1 fun z =>
-      -(J z a b * J z c d) + J z a' b' * J z c' d' := fun a b c d a' b' c' d' =>
-    ((hJ a b).mul (hJ c d)).neg.add ((hJ a' b').mul (hJ c' d'))
-  simp only [Matrix.adjugate_fin_three]
-  fin_cases i <;> fin_cases j <;> first | exact h _ _ _ _ _ _ _ _ | exact h' _ _ _ _ _ _ _ _
-
-/-- The derivative of the change of coordinates. -/
-lemma fderiv_inChart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {x₀ : M}
-    (hx : InChart I k x₀) (z v : R3) : fderiv ℝ (fun z => extChartAt I x₀ (k.symm z)) z v =
-      mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z)
-        (mfderiv 𝓘(ℝ, R3) I k.symm z v) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (one_le_two.trans two_le_infty)
-  have h1 : MDifferentiableAt I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z) :=
-    mdifferentiableAt_extChartAt (by simpa [extChartAt_source] using hx.mem z)
-  rw [← mfderiv_eq_fderiv]
-  exact congrArg (fun T => T v) (mfderiv_comp z h1 (hk.mdiff_symm z))
-
-/-- The coordinates of the field in the two charts. -/
-lemma coord_inChart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {x₀ : M}
-    (hx : InChart I k x₀) (ξ : Field I M) (z : R3) :
-    coord ξ x₀ (extChartAt I x₀ (k.symm z)) = fderiv ℝ (fun z => extChartAt I x₀ (k.symm z)) z
-      (mfderiv I 𝓘(ℝ, R3) k (k.symm z) (ξ (k.symm z))) := by
-  have k1 : ∀ y (_ : y = k.symm z), (mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) y (ξ y) :
-      KhesinCorrected.E3) = mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z)
-        (ξ (k.symm z)) := by
-    rintro y rfl; rfl
-  have k2 : ∀ w (_ : w = z) (v : R3), (mfderiv 𝓘(ℝ, R3) I k.symm w v : KhesinCorrected.E3) =
-      mfderiv 𝓘(ℝ, R3) I k.symm z v := by
-    rintro w rfl v; rfl
-  rw [fderiv_inChart hk hx]
-  refine (k1 _ ((extChartAt I x₀).left_inv (hx.mem z))).trans ?_
-  have h1 := hk.symm_comp (hk.symm_mem z) (ξ (k.symm z))
-  exact (congrArg (fun v => (mfderiv I 𝓘(ℝ, KhesinCorrected.E3) (extChartAt I x₀) (k.symm z) v :
-    KhesinCorrected.E3)) ((k2 _ (hk.right_inv z) _).symm.trans h1)).symm
-
-/-- The coefficients of a form in the two charts. -/
-lemma coeff_inChart {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k) {x₀ : M}
-    (hx : InChart I k x₀) (α : OneForm I M) (z v : R3) :
-    toR3 (coeffVec α x₀ (extChartAt I x₀ (k.symm z))) ⬝ᵥ
-      toR3 (fderiv ℝ (fun z => extChartAt I x₀ (k.symm z)) z v) =
-        α (k.symm z) (mfderiv 𝓘(ℝ, R3) I k.symm z v) := by
-  set u := extChartAt I x₀ (k.symm z)
-  set w := fderiv ℝ (fun z => extChartAt I x₀ (k.symm z)) z v with hw
-  have h1 : α ((extChartAt I x₀).symm u) (chartVec x₀ u w) =
-      toR3 (coeffVec α x₀ u) ⬝ᵥ toR3 w := by
-    have h2 := eq_sum_ee w
-    rw [Fin.sum_univ_three] at h2
-    conv_lhs => rw [h2, chartVec_add, chartVec_add, chartVec_smul, chartVec_smul, chartVec_smul]
-    simp only [map_add, map_smul, smul_eq_mul, dotProduct, Fin.sum_univ_three]
-    change w 0 * coeffVec α x₀ u 0 + w 1 * coeffVec α x₀ u 1 + w 2 * coeffVec α x₀ u 2 =
-      coeffVec α x₀ u 0 * w 0 + coeffVec α x₀ u 1 * w 1 + coeffVec α x₀ u 2 * w 2
-    ring
-  have k1 : ∀ y (_ : y = k.symm z) (v : KhesinCorrected.E3),
-      (α y : KhesinCorrected.E3 →L[ℝ] ℝ) v = (α (k.symm z) : KhesinCorrected.E3 →L[ℝ] ℝ) v := by
-    rintro y rfl v; rfl
-  rw [← h1]
-  refine (k1 _ ((extChartAt I x₀).left_inv (hx.mem z)) _).trans ?_
-  exact congrArg (fun v => (α (k.symm z) : KhesinCorrected.E3 →L[ℝ] ℝ) v)
-    (mfderiv_symm_eq hk x₀ (hx.mem z) v).symm
 
 /-- **The potential of the field in a small chart.** -/
 theorem exists_chart_potential {μ : ThreeForm I M} {ξ : Field I M} {α : OneForm I M}

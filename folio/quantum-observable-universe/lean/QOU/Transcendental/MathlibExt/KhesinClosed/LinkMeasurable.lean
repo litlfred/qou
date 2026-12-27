@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkStable
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable.ExistsCountableNear
 
 /-!
 # The linking number is a measurable function of the loops
@@ -8,11 +7,10 @@ Let `X(x)` and `Y(y)` be loops that depend measurably on `x` and `y` at each tim
 `(x, y)` for which the loops do not meet form a measurable set (`measurableSet_apart`), and so do
 the pairs for which the loops have the linking number `n` (`measurableSet_link`).
 
-Archimedean step: T1 the space of loops is separable
+Archimedean step: T1 measurableSet_link space of loops is separable
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal NNReal
 open MathlibExt.ArnoldSphere MathlibExt.KhesinCorrected MathlibExt.AsymptoticLinking
@@ -21,106 +19,7 @@ open MathlibExt.ArnoldSphere MathlibExt.KhesinCorrected MathlibExt.AsymptoticLin
 namespace MathlibExt.KhesinClosed
 
 variable {M : Type*} [MetricSpace M] {Z : Type*} [MeasurableSpace Z]
-
-/-- The rational times in the unit interval. -/
-def ratTimes : Set ℝ := Icc 0 1 ∩ range ((↑) : ℚ → ℝ)
-
-lemma countable_ratTimes : ratTimes.Countable := (countable_range _).mono inter_subset_right
-
-lemma icc_subset_closure_ratTimes : Icc (0 : ℝ) 1 ⊆ closure ratTimes := by
-  have h1 : Icc (0 : ℝ) 1 ⊆ closure (Ioo 0 1) := by rw [closure_Ioo zero_ne_one]
-  refine h1.trans (closure_minimal ?_ isClosed_closure)
-  exact (Rat.isDenseEmbedding_coe_real.dense.open_subset_closure_inter isOpen_Ioo).trans
-    (closure_mono (inter_subset_inter_left _ Ioo_subset_Icc_self))
-
-/-- A closed condition on a time holds on the interval if it holds at rational times. -/
-lemma forall_icc_of_rat {f g : ℝ → ℝ} (hf : ContinuousOn f (Icc 0 1))
-    (hg : ContinuousOn g (Icc 0 1))
-    (h : ∀ s ∈ ratTimes, f s ≤ g s) : ∀ s ∈ Icc (0 : ℝ) 1, f s ≤ g s := fun s hs => by
-  have h1 : s ∈ closure ratTimes := icc_subset_closure_ratTimes hs
-  have h2 : (𝓝[ratTimes] s).NeBot := mem_closure_iff_nhdsWithin_neBot.1 h1
-  haveI : (𝓝[Icc 0 1 ∩ range ((↑) : ℚ → ℝ)] s).NeBot := h2
-  exact le_of_tendsto_of_tendsto ((hf s hs).mono_left (nhdsWithin_mono _ inter_subset_left))
-    ((hg s hs).mono_left (nhdsWithin_mono _ inter_subset_left))
-      (eventually_mem_nhdsWithin.mono h)
-
-lemma contOn_dist {S : Type*} [TopologicalSpace S] {A : Set S} {f g : S → M} (hf : ContinuousOn f A)
-    (hg : ContinuousOn g A) : ContinuousOn (fun s => dist (f s) (g s)) A :=
-  continuous_dist.comp_continuousOn (hf.prodMk hg)
-
-lemma exists_dist_le {a b : ℝ → M} (ha : ContinuousOn a (Icc 0 1)) (hb : ContinuousOn b (Icc 0 1))
-    (h : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, a s ≠ b t) :
-    ∃ n : ℕ, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, 1 / ((n : ℝ) + 1) ≤ dist (a s) (b t) := by
-  have hc : ContinuousOn (fun p : ℝ × ℝ => dist (a p.1) (b p.2)) (Icc 0 1 ×ˢ Icc 0 1) :=
-    contOn_dist (ha.comp (f := Prod.fst) continuousOn_fst fun p hp => hp.1)
-      (hb.comp (f := Prod.snd) continuousOn_snd fun p hp => hp.2)
-  obtain ⟨p, hp, h1⟩ := (isCompact_Icc.prod isCompact_Icc).exists_isMinOn
-    ⟨(0, 0), ⟨le_rfl, zero_le_one⟩, ⟨le_rfl, zero_le_one⟩⟩ hc
-  obtain ⟨n, hn⟩ := exists_nat_one_div_lt (dist_pos.2 (h _ hp.1 _ hp.2))
-  exact ⟨n, fun s hs t ht => hn.le.trans (h1 (show (s, t) ∈ _ from ⟨hs, ht⟩))⟩
-
 variable [MeasurableSpace M] [BorelSpace M] [SecondCountableTopology M]
-
-/-- The pairs of curves that do not meet form a measurable set. -/
-lemma measurableSet_apart {X Y : Z → ℝ → M} (hX : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => X z t)
-    (hY : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => Y z t)
-    (cX : ∀ z, ContinuousOn (X z) (Icc 0 1)) (cY : ∀ z, ContinuousOn (Y z) (Icc 0 1)) :
-    MeasurableSet {z | ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, X z s ≠ Y z t} := by
-  have h1 : {z | ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, X z s ≠ Y z t} =
-      ⋃ n : ℕ, ⋂ s ∈ ratTimes, ⋂ t ∈ ratTimes, {z | 1 / ((n : ℝ) + 1) ≤ dist (X z s) (Y z t)} := by
-    ext z
-    simp only [mem_setOf_eq, mem_iUnion, mem_iInter]
-    refine ⟨fun h => ?_, fun ⟨n, h⟩ s hs t ht e => ?_⟩
-    · obtain ⟨n, hn⟩ := exists_dist_le (cX z) (cY z) h
-      exact ⟨n, fun s hs t ht => hn s hs.1 t ht.1⟩
-    · have h2 : ∀ s ∈ ratTimes, ∀ t ∈ Icc (0 : ℝ) 1, 1 / ((n : ℝ) + 1) ≤ dist (X z s) (Y z t) :=
-        fun s hs => forall_icc_of_rat continuousOn_const (contOn_dist continuousOn_const (cY z))
-            (h s hs)
-      have h3 := forall_icc_of_rat (f := fun _ => 1 / ((n : ℝ) + 1)) (g := fun s =>
-        dist (X z s) (Y z t)) continuousOn_const (contOn_dist (cX z) continuousOn_const)
-          (fun s hs => h2 s hs t ht) s hs
-      beta_reduce at h3
-      rw [e, dist_self] at h3
-      exact absurd h3 (not_le.2 (by positivity))
-  rw [h1]
-  exact MeasurableSet.iUnion fun n => MeasurableSet.biInter countable_ratTimes fun s hs =>
-    MeasurableSet.biInter countable_ratTimes fun t ht =>
-      measurableSet_le measurable_const ((hX s hs.1).dist (hY t ht.1))
-
-/-- The curves that are uniformly near a given curve. -/
-lemma measurableSet_near {X : Z → ℝ → M} (hX : ∀ t ∈ Icc (0 : ℝ) 1, Measurable fun z => X z t)
-    (cX : ∀ z, ContinuousOn (X z) (Icc 0 1)) {a : ℝ → M} (ha : ContinuousOn a (Icc 0 1)) (δ : ℝ) :
-    MeasurableSet {z | ∀ s ∈ Icc (0 : ℝ) 1, dist (X z s) (a s) ≤ δ} := by
-  have h1 : {z | ∀ s ∈ Icc (0 : ℝ) 1, dist (X z s) (a s) ≤ δ} =
-      ⋂ s ∈ ratTimes, {z | dist (X z s) (a s) ≤ δ} := by
-    ext z
-    simp only [mem_setOf_eq, mem_iInter]
-    exact ⟨fun h s hs => h s hs.1, forall_icc_of_rat (contOn_dist (cX z) ha) continuousOn_const⟩
-  rw [h1]
-  exact MeasurableSet.biInter countable_ratTimes fun s hs =>
-    measurableSet_le ((hX s hs.1).dist measurable_const) measurable_const
-
-omit [MeasurableSpace M] [BorelSpace M] in
-/-- A set of continuous curves has a countable dense subset. -/
-lemma exists_countable_near (S : Set (ℝ → M)) (hS : ∀ a ∈ S, ContinuousOn a (Icc 0 1)) :
-    ∃ D ⊆ S, D.Countable ∧ ∀ a ∈ S, ∀ δ > 0, ∃ a' ∈ D, ∀ s ∈ Icc (0 : ℝ) 1,
-      dist (a s) (a' s) < δ := by
-  let φ : S → C(Icc (0 : ℝ) 1, M) := fun a =>
-    ⟨(Icc (0 : ℝ) 1).restrict a.1, (hS a.1 a.2).restrict⟩
-  obtain ⟨T, hT, hTc, hTd⟩ := TopologicalSpace.IsSeparable.exists_countable_dense_subset
-    (s := range φ) (TopologicalSpace.IsSeparable.of_separableSpace _)
-  choose ψ hψ using fun f : T => hT f.2
-  refine ⟨range fun f => (ψ f : ℝ → M), ?_, haveI := hTc.to_subtype; countable_range _, fun a ha δ
-      hδ => ?_⟩
-  · rintro _ ⟨f, rfl⟩; exact (ψ f).2
-  · obtain ⟨f, hf, h1⟩ := Metric.mem_closure_iff.1 (hTd ⟨⟨a, ha⟩, rfl⟩) δ hδ
-    refine ⟨_, ⟨⟨f, hf⟩, rfl⟩, fun s hs => ?_⟩
-    have h2 := (ContinuousMap.dist_apply_le_dist (⟨s, hs⟩ : Icc (0 : ℝ) 1)).trans_lt h1
-    have h3 := hψ ⟨f, hf⟩
-    simp only at h3
-    rw [← h3] at h2
-    exact h2
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [SimplyConnectedSpace M]
   {μ : ThreeForm I M}

@@ -1,6 +1,4 @@
-import QOU.Transcendental.MathlibExt.ArnoldSphere.WeightedLiouville
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import QOU.Transcendental.MathlibExt.KhesinClosed.DivCurl.FderivSwap
 
 /-!
 # The curl of a `C¹` field has no divergence
@@ -9,11 +7,10 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 (`divE_curlE`). The second derivatives of `a` need not exist, so the proof tests the divergence
 against smooth functions and integrates by parts twice.
 
-Archimedean step: T2 integration by parts against test functions
+Archimedean step: T2 divE_curlE by parts against test functions
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped ContDiff NNReal
 open MathlibExt.ArnoldSphere
@@ -21,54 +18,6 @@ open MathlibExt.ArnoldSphere
 namespace MathlibExt.KhesinClosed
 
 local notation "V3" => EuclideanSpace ℝ (Fin 3)
-
-lemma two_le_infty : (2 : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)
-
-/-- The partial derivative `∂ⱼ aₖ`. -/
-noncomputable def pd (a : V3 → V3) (j k : Fin 3) (x : V3) : ℝ := fderiv ℝ a x (ee j) k
-
-/-- The curl on Euclidean `ℝ³`. -/
-noncomputable def curlE (a : V3 → V3) (x : V3) : V3 :=
-  !₂[pd a 1 2 x - pd a 2 1 x, pd a 2 0 x - pd a 0 2 x, pd a 0 1 x - pd a 1 0 x]
-
-lemma fderiv_coord {a : V3 → V3} {x : V3} (ha : DifferentiableAt ℝ a x) (k : Fin 3) (v : V3) :
-    fderiv ℝ (fun y => a y k) x v = fderiv ℝ a x v k := by
-  have h := ((EuclideanSpace.proj k : V3 →L[ℝ] ℝ).hasFDerivAt.comp x ha.hasFDerivAt).fderiv
-  exact congrArg (fun T => T v) h
-
-/-- `∫ ∂ᵢφ ∂ⱼaₖ = - ∫ ∂ⱼ∂ᵢφ aₖ`. -/
-lemma integral_mul_pd {a : V3 → V3} (ha : ContDiff ℝ 1 a) {φ : V3 → ℝ} (hφ : ContDiff ℝ ∞ φ)
-    (hs : HasCompactSupport φ) (i j k : Fin 3) :
-    ∫ x, fderiv ℝ φ x (ee i) * pd a j k x =
-      - ∫ x, fderiv ℝ (fun y => fderiv ℝ φ y (ee i)) x (ee j) * a x k := by
-  have hak : ContDiff ℝ 1 fun x => a x k := (contDiff_piLp 2).1 ha k
-  have hd : ContDiff ℝ 1 fun x => fderiv ℝ φ x (ee i) :=
-    (hφ.fderiv_right (m := 1) (one_add_one_eq_two.trans_le two_le_infty)).clm_apply contDiff_const
-  have hds : HasCompactSupport fun x => fderiv ℝ φ x (ee i) := hs.fderiv_apply (𝕜 := ℝ) (ee i)
-  have hc : Continuous fun x => pd a j k x := by
-    have := (hak.continuous_fderiv le_rfl).clm_apply (continuous_const (y := ee j))
-    refine this.congr fun x => fderiv_coord (ha.differentiable le_rfl x) k _
-  have e : (fun x => fderiv ℝ φ x (ee i) * pd a j k x) = fun x =>
-      fderiv ℝ φ x (ee i) * fderiv ℝ (fun y => a y k) x (ee j) := funext fun x => by
-    rw [fderiv_coord (ha.differentiable le_rfl x) k]; rfl
-  rw [e]
-  refine integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable ?_ ?_ ?_
-    (hd.differentiable le_rfl) (hak.differentiable le_rfl)
-  · exact (((hd.continuous_fderiv le_rfl).clm_apply continuous_const).mul
-      hak.continuous).integrable_of_hasCompactSupport (hds.fderiv_apply (𝕜 := ℝ) (ee j)).mul_right
-  · rw [← e]
-    exact (hd.continuous.mul hc).integrable_of_hasCompactSupport hds.mul_right
-  · exact (hd.continuous.mul hak.continuous).integrable_of_hasCompactSupport hds.mul_right
-
-lemma fderiv_swap {φ : V3 → ℝ} (hφ : ContDiff ℝ ∞ φ) (x u v : V3) :
-    fderiv ℝ (fun y => fderiv ℝ φ y u) x v = fderiv ℝ (fun y => fderiv ℝ φ y v) x u := by
-  have hd : DifferentiableAt ℝ (fderiv ℝ φ) x :=
-    (hφ.fderiv_right (m := 1) (one_add_one_eq_two.trans_le two_le_infty)).differentiable le_rfl x
-  rw [fderiv_clm_apply hd (differentiableAt_const _), fderiv_clm_apply hd
-      (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
-    ContinuousLinearMap.flip_apply]
-  exact (hφ.contDiffAt.isSymmSndFDerivAt (by simpa using two_le_infty)) v u
 
 /-- **The curl of a `C¹` field has no divergence**, if it is of class `C¹`. -/
 theorem divE_curlE {a : V3 → V3} (ha : ContDiff ℝ 1 a) (hc : ContDiff ℝ 1 (curlE a)) (x : V3) :

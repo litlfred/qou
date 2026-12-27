@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.MeanHelicity
+import QOU.Transcendental.MathlibExt.KhesinClosed.UnitLimit.AeFloor
 
 /-!
 # The mean linking number of long orbits
@@ -8,11 +8,10 @@ almost all large times almost all pairs of orbits, closed through the middle poi
 number, and these numbers, divided by the product of the times, converge to `Q` in `L¹`
 (`exists_unit_limit`).
 
-Archimedean step: T3 the mean ergodic theorem
+Archimedean step: T3 exists_unit_limit mean ergodic theorem
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking MathlibExt.AsymptoticLinking
@@ -24,72 +23,6 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
   [MeasurableSpace M] [BorelSpace M] {μ : ThreeForm I M} {ν : Measure M}
-
-omit [CompactSpace M] in
-/-- A null set of a small chart is a null set of the manifold. -/
-lemma smallChart_null (hν : IsVolumeMeasure μ ν) {k : OpenPartialHomeomorph M R3}
-    (hk : SmoothChart I k) {x₀ : M} (hx : InChart I k x₀) {N : Set R3} (hN : volume N = 0) :
-    ν (k.source ∩ k ⁻¹' N) = 0 := by
-  have h1 : volume (toMeasurable volume N) = 0 := by rw [measure_toMeasurable, hN]
-  have hkm : AEMeasurable k (ν.restrict k.source) :=
-    k.continuousOn.aemeasurable k.open_source.measurableSet
-  have h2 : ((ν.restrict k.source).map k) (toMeasurable volume N) = 0 := by
-    rw [map_chart_eq hν hk hx]
-    exact withDensity_absolutelyContinuous _ _ h1
-  rw [Measure.map_apply_of_aemeasurable hkm (measurableSet_toMeasurable _ _)] at h2
-  have h3 : ν.restrict k.source (k ⁻¹' N) = 0 :=
-    measure_mono_null (preimage_mono (subset_toMeasurable _ _)) h2
-  rwa [Measure.restrict_apply' k.open_source.measurableSet, inter_comm] at h3
-
-/-- The volume of a compact manifold is finite. -/
-theorem isFiniteMeasure_volume (hI : ∀ x : M, extChartAt I x x ∈ interior (range I))
-    (hμ : IsVolumeForm μ) (hν : IsVolumeMeasure μ ν) : IsFiniteMeasure ν := by
-  haveI : IsLocallyFiniteMeasure ν := ⟨fun x => by
-    obtain ⟨k, hk, hm, -, hx⟩ := exists_inChart (hI x) (univ_mem (α := M))
-    let U : Set R3 := Metric.ball (k x) 1
-    refine ⟨k.source ∩ k ⁻¹' U, (k.isOpen_inter_preimage Metric.isOpen_ball).mem_nhds
-      ⟨hm, Metric.mem_ball_self one_pos⟩, ?_⟩
-    have hkm : AEMeasurable k (ν.restrict k.source) :=
-      k.continuousOn.aemeasurable k.open_source.measurableSet
-    have h1 : ν (k.source ∩ k ⁻¹' U) = ((ν.restrict k.source).map k) U := by
-      rw [Measure.map_apply_of_aemeasurable hkm Metric.isOpen_ball.measurableSet,
-        Measure.restrict_apply' k.open_source.measurableSet, inter_comm]
-    obtain ⟨D, hD⟩ := (isCompact_closedBall (k x) 1).exists_bound_of_continuousOn
-      (continuous_chartDensity hk hμ).continuousOn
-    rw [h1, map_chart_eq hν hk hx, withDensity_apply _ Metric.isOpen_ball.measurableSet]
-    refine (setLIntegral_mono measurable_const fun z hz => ENNReal.ofReal_le_ofReal
-      (hD z (Metric.ball_subset_closedBall hz))).trans_lt ?_
-    rw [setLIntegral_const]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top Metric.isBounded_ball.measure_lt_top⟩
-  infer_instance
-
-/-- **Legs into a small chart.** The end of the leg of a random point has a density. -/
-theorem exists_good_legs [SimplyConnectedSpace M] [IsFiniteMeasure ν]
-    (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : IsVolumeForm μ)
-    (hν : IsVolumeMeasure μ ν) : ∃ (k : OpenPartialHomeomorph M R3) (ρ : M → ℝ → M),
-      SmoothChart I k ∧ Legs I ν k ρ ∧
-        ∀ N : Set R3, volume N = 0 → ν {x | tip k ρ x ∈ N} = 0 := by
-  obtain ⟨m⟩ : Nonempty M := inferInstance
-  obtain ⟨k, hk, hm, -, hx⟩ := exists_inChart (hI m) (univ_mem (α := M))
-  let W : Set M := k.source ∩ k ⁻¹' {z | nrm z < 1}
-  have hW : IsOpen W := k.isOpen_inter_preimage (isOpen_lt continuous_nrm continuous_const)
-  have hne : W.Nonempty := ⟨k.symm 0, hk.symm_mem 0, by
-    change nrm (k (k.symm 0)) < 1
-    rw [hk.right_inv]
-    exact lt_of_pow_lt_pow_left₀ 2 zero_le_one (by rw [nrm_sq]; simp)⟩
-  obtain ⟨ρ, h0, h1, hcut, ⟨C, hC, hsp⟩, hf⟩ := exists_legs (P := Unit) hI hμ hν hW hne
-  refine ⟨k, ρ, hk, ⟨h0, fun x => ⟨(h1 x).1, le_of_lt (h1 x).2⟩, hcut, ⟨C, hC, hsp⟩, hf⟩,
-    fun N hN => ?_⟩
-  have h2 := smallChart_null hν hk hx hN
-  have h3 := hsp 1 ⟨zero_le_one, le_rfl⟩ _ (measurableSet_toMeasurable ν (k.source ∩ k ⁻¹' N))
-  rw [measure_toMeasurable, h2, mul_zero] at h3
-  refine measure_mono_null (fun x hx => ?_) (le_antisymm h3 bot_le)
-  exact subset_toMeasurable _ _ ⟨(h1 x).1, hx⟩
-
-lemma ae_floor : ∀ᵐ t : ℝ, (⌊t⌋₊ : ℝ) ≠ t := by
-  have h1 : (range (Nat.cast : ℕ → ℝ)).Countable := countable_range _
-  filter_upwards [measure_eq_zero_iff_ae_notMem.1 (h1.measure_zero volume)] with t ht h
-  exact ht ⟨_, h⟩
 
 /-- **The mean linking number of long orbits.** -/
 theorem exists_unit_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}

@@ -1,6 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces
-import QOU.Transcendental.MathlibExt.KhesinClosed.GridFilling
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import QOU.Transcendental.MathlibExt.KhesinClosed.DiscIndependence.ExistsContraction
 
 /-!
 # The number of crossings does not depend on the disc
@@ -10,11 +8,10 @@ curve that crosses both transversally crosses them equally often, with signs (`m
 is filled by small cells. The boundary of a small cell crosses both discs equally often, because
 both numbers are the winding number along the common boundary curve (`cell_eq`).
 
-Archimedean step: T2 linking number as an intersection number
+Archimedean step: T2 mSum_eq number as an intersection number
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff
 open MathlibExt.KhesinCorrected MathlibExt.GaussLinking
@@ -22,67 +19,6 @@ open MathlibExt.KhesinCorrected MathlibExt.GaussLinking
 namespace MathlibExt.KhesinClosed
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
-
-section cell
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
-
-/-- The boundary of a small cell crosses two discs with the same boundary equally often. -/
-theorem cell_eq {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
-    {μ : ThreeForm I M} (hμ : IsVolumeForm μ) {G G' : ℂ → M} (hG : IsDisc I G)
-    (hG' : IsDisc I G') (hGG : ∀ s, G (ring 0 1 s) = G' (ring 0 1 s)) {e₁ e₂ e₃ e₄ : ℝ → M}
-    (hc : CellEnds e₁ e₂ e₃ e₄)
-    (hr : ∀ e ∈ ({e₁, e₂, e₃, e₄} : Set (ℝ → M)), MReg I 1 e ∧
-      ∀ t ∈ Icc (0 : ℝ) 1, e t ∈ k.source) {X₁ X₂ X₃ X₄ X₁' X₂' X₃' X₄' : Finset (ℂ × ℝ)}
-    (h₁ : MCross μ G e₁ 1 X₁) (h₂ : MCross μ G e₂ 1 X₂) (h₃ : MCross μ G e₃ 1 X₃)
-    (h₄ : MCross μ G e₄ 1 X₄) (h₁' : MCross μ G' e₁ 1 X₁') (h₂' : MCross μ G' e₂ 1 X₂')
-    (h₃' : MCross μ G' e₃ 1 X₃') (h₄' : MCross μ G' e₄ 1 X₄') :
-    (mSum μ G e₁ X₁ - mSum μ G' e₁ X₁') + (mSum μ G e₂ X₂ - mSum μ G' e₂ X₂') =
-      (mSum μ G e₃ X₃ - mSum μ G' e₃ X₃') + (mSum μ G e₄ X₄ - mSum μ G' e₄ X₄') := by
-  obtain ⟨σ, hσ0, hσ⟩ := exists_chart_sign hk hμ
-  have hr' : ∀ e ∈ ({e₁, e₂, e₃, e₄} : Set (ℝ → M)), Reg 1 (fun t => k (e t)) ∧
-      ∀ t ∈ Icc (0 : ℝ) 1, e t ∈ k.source := fun e he =>
-    ⟨(hr e he).1 k hk (hr e he).2, (hr e he).2⟩
-  have a1 := windingNo_cell hk hσ0 hσ hG.cont hG.smooth hc hr' h₁ h₂ h₃ h₄
-  have a2 := windingNo_cell hk hσ0 hσ hG'.cont hG'.smooth hc hr' h₁' h₂' h₃' h₄'
-  have a3 : (fun s => G (ring 0 1 s)) = fun s => G' (ring 0 1 s) := funext hGG
-  rw [a3, a2] at a1
-  have a4 := Int.cast_injective (α := ℝ) a1
-  have a5 : (σ : ℤ) ≠ 0 := by revert hσ0; cases σ <;> decide
-  have a6 := mul_left_cancel₀ a5 a4
-  linarith
-
-end cell
-
-/-- Every piece of the curve is regular in every chart that contains it. -/
-def PReg {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners ℝ
-    KhesinCorrected.E3 H) (b : ℝ → M) : Prop :=
-  ∀ u v : ℝ, 0 ≤ u → u < v → v ≤ 1 → MReg I 1 (piece b u v)
-
-/-- A closed curve in a simply connected space contracts. -/
-lemma exists_contraction {M : Type*} [TopologicalSpace M] [SimplyConnectedSpace M] {b : ℝ → M}
-    (hb : ContinuousOn b (Icc 0 1)) (hbc : b 1 = b 0) :
-    ∃ Φ : ℝ × ℝ → M, Continuous Φ ∧ (∀ t ∈ Icc (0 : ℝ) 1, Φ (0, t) = b t) ∧
-      (∀ τ, Φ (τ, 1) = Φ (τ, 0)) ∧ ∀ t, Φ (1, t) = b 0 := by
-  let p : Path (b 0) (b 0) :=
-    { toFun := fun t => b t
-      continuous_toFun := hb.restrict
-      source' := by simp
-      target' := by simp [hbc] }
-  obtain ⟨F⟩ := SimplyConnectedSpace.paths_homotopic p (Path.refl (b 0))
-  let π : ℝ → unitInterval := projIcc 0 1 zero_le_one
-  have hπ : Continuous π := continuous_projIcc
-  have h0 : π 0 = 0 := projIcc_left _
-  have h1 : π 1 = 1 := projIcc_right _
-  refine ⟨fun q => F (π q.1, π q.2), by fun_prop, fun t ht => ?_, fun τ => ?_, fun t => ?_⟩
-  · change F (π 0, π t) = b t
-    rw [h0, F.apply_zero]
-    have : π t = ⟨t, ht⟩ := projIcc_of_mem _ ht
-    rw [this]; rfl
-  · change F (π τ, π 1) = F (π τ, π 0)
-    rw [h0, h1, F.target, F.source]
-  · change F (π 1, π t) = b 0
-    rw [h1, F.apply_one]; rfl
 
 section main
 

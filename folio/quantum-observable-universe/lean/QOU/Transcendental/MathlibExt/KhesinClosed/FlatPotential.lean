@@ -1,6 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound
-import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import QOU.Transcendental.MathlibExt.KhesinClosed.FlatPotential.CylinderNull
 
 /-!
 # The flat angle has the weak derivative of a potential
@@ -10,11 +8,10 @@ function `defect η`. Off `η` its derivative is a multiple of Gauss's field `gf
 (`hasFDerivAt_defect`). Almost every line parallel to an axis misses `η`, so partial integration
 against a function of class `C¹` with compact support holds (`integral_defect_parts`).
 
-Archimedean step: T2 Fubini's theorem and partial integration on lines
+Archimedean step: T2 integral_line_parts theorem and partial integration on lines
 -/
 
 set_option autoImplicit false
-
 open MeasureTheory Filter Topology Set
 open scoped Matrix
 open MathlibExt.AsymptoticLinking MathlibExt.GaussLinking
@@ -23,99 +20,7 @@ namespace MathlibExt.KhesinClosed
 
 noncomputable section
 
-/-- Gauss's field of the curve `η`, at `x`, in the direction `v`. -/
-def gfield (η : ℝ → R3) (x v : R3) : ℝ := ∫ t in Ioc (0 : ℝ) 1, gauss x (η t) v (deriv η t)
-
-/-- `flatDens` on the circle. -/
-def cdens (z : Circle) : ℝ := 4 * max 0 (-(z : ℂ).re) ^ 2
-
-lemma cdens_exp (θ : ℝ) : cdens (Circle.exp θ) = flatDens θ := by
-  rw [cdens, flatDens, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
-
-lemma continuous_cdens : Continuous cdens := by unfold cdens; fun_prop
-
-lemma cdens_mem (z : Circle) : 0 ≤ cdens z ∧ cdens z ≤ 4 := by
-  obtain ⟨θ, rfl⟩ := exp_surj z
-  rw [cdens_exp]; exact flatDens_mem θ
-
-/-- The flat angle minus the angle, as a function on the circle. -/
-def cper (z : Circle) : ℝ := (flat (Complex.arg z) - Complex.arg z) / (2 * Real.pi)
-
-lemma cper_exp (θ : ℝ) : cper (Circle.exp θ) = (flat θ - θ) / (2 * Real.pi) := by
-  have h1 : Circle.exp (Complex.arg (Circle.exp θ)) = Circle.exp θ := Circle.exp_arg _
-  obtain ⟨n, hn⟩ := Circle.exp_eq_exp.1 h1
-  have h2 := flat_period θ n
-  rw [cper, hn]
-  congr 1; linarith
-
-lemma abs_cper_le (z : Circle) : |cper z| ≤ 5 := by
-  have hp := Real.pi_pos
-  have h1 := Complex.abs_arg_le_pi z
-  have h2 := abs_flat_sub_le 0 (Complex.arg z)
-  have h3 : flat 0 = 0 := intervalIntegral.integral_same
-  rw [h3, sub_zero, sub_zero] at h2
-  rw [cper, abs_div, abs_of_pos (by positivity : 0 < 2 * Real.pi), div_le_iff₀ (by positivity)]
-  have h4 := abs_sub (flat (Complex.arg z)) (Complex.arg z)
-  linarith
-
-/-- The defect of the curve `η`. -/
-def defect (η : ℝ → R3) (x : R3) : ℝ := cper (phase 1 η x)
-
 variable {η : ℝ → R3}
-
-/-- **The angle near a point off the curve**, and its derivative. -/
-lemma exists_local_angle (hη : ClosedCurve 1 η) {x : R3} (hx : ∀ t ∈ Icc (0 : ℝ) 1, x ≠ η t) :
-    ∃ (θ : R3 → ℝ) (L : R3 →L[ℝ] ℝ), (∀ᶠ y in 𝓝 x, phase 1 η y = Circle.exp (θ y)) ∧
-      HasFDerivAt θ L x ∧ ∀ v, L v = 2 * Real.pi * gfield η x v := by
-  obtain ⟨N, hN, hV⟩ := hη.exists_dir' hx
-  have h1 := (hη.hasFDerivAt_cpot hV).2.differentiableAt.hasFDerivAt
-  refine ⟨fun y => cpot N 1 η y * 2⁻¹, (2⁻¹ : ℝ) • fderiv ℝ (cpot N 1 η) x, ?_,
-    h1.mul_const _, fun v => ?_⟩
-  · filter_upwards [(hη.isOpen_V N).mem_nhds hV] with y hy
-    rw [phase_eq hη hN hy, div_eq_mul_inv]
-  · rw [ContinuousLinearMap.smul_apply, hη.cpot_fderiv_apply hN hV, gfield, smul_eq_mul]
-    ring
-
-/-- **The derivative of the defect.** -/
-lemma hasFDerivAt_defect (hη : ClosedCurve 1 η) {x : R3} (hx : ∀ t ∈ Icc (0 : ℝ) 1, x ≠ η t) :
-    ∃ L : R3 →L[ℝ] ℝ, HasFDerivAt (defect η) L x ∧
-      ∀ v, L v = (cdens (phase 1 η x) - 1) * gfield η x v := by
-  obtain ⟨θ, L, h1, h2, h3⟩ := exists_local_angle hη hx
-  have h4 : HasFDerivAt (fun y => (flat (θ y) - θ y) * (2 * Real.pi)⁻¹)
-      ((2 * Real.pi)⁻¹ • (flatDens (θ x) • L - L)) x :=
-    (((hasDerivAt_flat (θ x)).comp_hasFDerivAt x h2).sub h2).mul_const _
-  refine ⟨_, h4.congr_of_eventuallyEq ?_, fun v => ?_⟩
-  · filter_upwards [h1] with y hy
-    rw [defect, hy, cper_exp, div_eq_mul_inv]
-  · have hp := Real.pi_pos.ne'
-    rw [h1.self_of_nhds, cdens_exp]
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, h3, smul_eq_mul]
-    field_simp
-
-/-! ### Lines -/
-
-/-- The direction of the `i`-th axis. -/
-def ax (i : Fin 3) : R3 := Pi.single i 1
-
-/-- The union of the lines with a given direction through a curve is a null set. -/
-lemma cylinder_null {γ : ℝ → R3} {S C : Set ℝ} (hC : C.Countable)
-    (hd : ∀ s ∈ S \ C, DifferentiableAt ℝ γ s) (v : R3) :
-    volume {m | ∃ s ∈ S, ∃ l : ℝ, m = γ s + l • v} = 0 := by
-  have h1 : volume ((fun z : ℂ => γ z.re + z.im • v) '' {z | z.re ∈ S \ C}) = 0 := by
-    refine volume_plane fun z hz => DifferentiableAt.differentiableWithinAt ?_
-    have h2 : DifferentiableAt ℝ (fun z : ℂ => γ z.re) z :=
-      (hd _ hz).comp z Complex.reCLM.differentiableAt
-    exact h2.add (Complex.imCLM.differentiableAt.smul (differentiableAt_const v))
-  have h3 : ∀ s, volume ((fun z : ℂ => γ s + z.im • v) '' univ) = 0 := fun s => by
-    refine volume_plane fun z _ => DifferentiableAt.differentiableWithinAt ?_
-    exact (differentiableAt_const _).add
-      (Complex.imCLM.differentiableAt.smul (differentiableAt_const v))
-  have h4 := (measure_biUnion_null_iff hC).2 fun s _ => h3 s
-  refine measure_mono_null ?_ (measure_union_null h1 h4)
-  rintro m ⟨s, hs, l, rfl⟩
-  by_cases hsC : s ∈ C
-  · exact Or.inr (mem_iUnion₂.2 ⟨s, hsC, ⟨⟨0, l⟩, mem_univ _, rfl⟩⟩)
-  · exact Or.inl ⟨⟨s, l⟩, ⟨hs, hsC⟩, rfl⟩
 
 /-- **Partial integration on lines.** -/
 lemma integral_line_parts {F G g : R3 → ℝ} {N : Set R3} (i : Fin 3)
