@@ -1811,10 +1811,12 @@ import MathlibExt.ThreeSymmetricSphere
 import MathlibExt.ThreeSymmetricSphereUnique
 import MathlibExt.ThreeSymmetricEinstein
 import MathlibExt.ThreeSymmetricG2
+import MathlibExt.ThreeSymmetricRankTwo
 import MathlibExt.ThreeSymmetricReductive
 import MathlibExt.ThreeSymmetricRicci
 import MathlibExt.ThreeSymmetricOctonion
 import MathlibExt.ThreeSymmetricTorsion
+import MathlibExt.ThreeSymmetricTorusCurvature
 import MathlibExt.ThreeSymmetricTwistorUnique
 import MathlibExt.ThreeSymmetricLedgerObataUnique
 import MathlibExt.ThreeSymmetricSphereProduct
