@@ -40,8 +40,11 @@ is not negative. On this region of the plane
 $$
 (D^2P)^2\, |L-1|^7\, |L-2|^3\, |L-3|\, |L^2-3L+1|^3\, |L^3-5L^2+6L-1| < 1 .
 $$
-This is an inequality in one variable once $D$ and $P$ are replaced by their largest values for given
-$L$, and it is checked on $1024$ intervals. So the product, without the absolute values, is an algebraic
+To see this, put $r = \sqrt{L}$, let $g = 2(2-r)^2(1+r)$ be the largest value of $D$ for given $L$, and
+let $w = 2r^3 - T \ge 0$. Then $D = g - w$ and $P = w\,(4r^3 - w)$. So $D^2P \le 4g^2r^6$, since $D \le g$ and
+$P \le 4r^6$, and also $D^2P \le 4r^3\,D^2w \le \tfrac{16}{27}\,g^3r^3$, since $D^2w$ with $D + w = g$ is
+largest for $D = 2w$. Neither bound is enough alone, but the smaller of the two leaves an inequality in the
+one variable $r$, which is checked on $1024$ intervals. So the product, without the absolute values, is an algebraic
 integer with all conjugates smaller than one. The product of the conjugates of an algebraic integer
 is an integer, so such a number is zero, and one of the factors vanishes. The same argument with a
 smaller number treats each value of $L$ apart from $1$.
@@ -49,10 +52,10 @@ smaller number treats each value of $L$ apart from $1$.
 - $D$ does not vanish. If $P = 0$, then $s^3 = u^3$.
 - If $L = 2$, then $4 < T < 5.7$, so $T - 5$ is smaller than one at every place, and $T = 5$.
 - If $L = 3$, then $10 < T < 10.4$, so $T = 10$ and $D = 0$, which is impossible.
-- If $L^2 - 3L + 1 = 0$, then $4L - 2 - T$ is smaller than one at both places, so $T = 4L - 2$. Then
+- If $L^2 - 3L + 1 = 0$, then $4L - 2 - T$ is smaller than one at every place, so $T = 4L - 2$. Then
   $P = 4(L-1)(L^2-3L+1) = 0$, and $s^3 = u^3$.
-- If $L^3 - 5L^2 + 6L - 1 = 0$, then $(T - 4L^2 + 10L - 2)(L-1)^3(L-2)(L-3)$ is smaller than one at the
-  three places, so $T = 4L^2 - 10L + 2$. The cubic gives $T^2 = 4L^3$, so again $P = 0$ and $s^3 = u^3$.
+- If $L^3 - 5L^2 + 6L - 1 = 0$, then $(T - 4L^2 + 10L - 2)(L-1)^3(L-2)(L-3)$ is smaller than one at
+  every place, so $T = 4L^2 - 10L + 2$. The cubic gives $T^2 = 4L^3$, so again $P = 0$ and $s^3 = u^3$.
 
 So $su = 1$, or $s^3 = u^3$, or $su = 2$ and $s^3 + u^3 = -5$.
 
@@ -86,5 +89,11 @@ and in the second case the plane equation and its two cyclic translates have a n
 zero. If three lines were permuted, then the seventh power of the permutation would be trivial, because the seventh power of
 $\rho(\sigma_1)$ is a scalar. A permutation of three objects with this property is trivial, so each line would be
 invariant, against irreducibility. A form multiplied by a character, with $\langle e, e\rangle \ne 0$,
-would give $s^3 = u^3$ as above, while $(s^3 - u^3)^2 = -7$. With $\langle e, e \rangle = 0$ it would be
-skew-symmetric, and a skew-symmetric form in three variables is degenerate.
+would give $s^3 = u^3$ as above, while $(s^3 - u^3)^2 = -7$. Let $\langle e, e \rangle = 0$.
+The multiplier of $R$ is $1$ or $-1$. If it is $1$, then $e$ is orthogonal to every vector fixed by $R$, so to every
+vector, and the form is degenerate. If it is $-1$, the form vanishes on the plane fixed by $R$, which contains
+$Ye + \tfrac{s}{2}\,e$. As $\langle Ye, Ye\rangle$ is a multiple of $\langle e, e\rangle$, it is zero, and what is left of
+$\langle Ye + \tfrac{s}{2}e,\, Ye + \tfrac{s}{2}e\rangle = 0$ is
+$\tfrac{s}{2}\,(\langle e, Ye\rangle + \langle Ye, e\rangle) = 0$. So $\langle e, Ye\rangle = -\langle Ye, e\rangle$, and the
+same holds for the other pairs by the action of $Y$. The form is skew-symmetric, and a skew-symmetric form in
+three variables is degenerate.
