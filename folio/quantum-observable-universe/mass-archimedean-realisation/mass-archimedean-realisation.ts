@@ -423,6 +423,8 @@ export default chapter({
         "torus-knot-seifert-alexander",
         "torus-knot-seifert-alexander-proof",
         "torus-chain-pages-on-bring",
+        "torus-knot-inflections",
+        "torus-knot-inflections-proof",
         "frenet-framing-is-not-an-invariant",
       ],
     }),
