@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prf-bring-weierstrass-point-orbits"
   ],
   "cites": [
-    "references/edge1978"
+    "references/edge1978",
+    "references/reyescarocca2022"
   ],
   "tags": [
     "brings-surface",
