@@ -541,3 +541,6 @@ PR litlfred/qou#18821 merged 2026-12-24 15:08Z (owner card DR-2573: source list 
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 16:05Z (thread "Drain stability beans, slice 1 of 5")
+Found before migrating: the q_0 source row and its design note call the PROTON pin 1.10997858275138 (compute default, rulings 2026-08-07 / R2) "the frozen pin the owner ruling retired". Corrected the notes on PR https://github.com/litlfred/qou/pull/20783 (4adb7e1a54). The 137-block migration waits on the owner choice of which pin a bare q_0 quote references (card in the thread). No defining witness for the proton pin exists yet.
