@@ -335,7 +335,7 @@ theorem exists_unit (S : Sep q u (n + 1)) (s : Shp ι n) (M L : Tab s.1 n) :
           refine Finsupp.lhom_ext' fun K => LinearMap.ext_ring ?_
           have hLL : L ≠ L' := fun e => hne (L.std.inj (by
             have := congrArg (fun T => Tab.wd T i.castSucc) e
-            dsimp only at this
+            try dsimp only at this
             rwa [w1, swp_left] at this))
           by_cases hK : K = L
           · subst hK

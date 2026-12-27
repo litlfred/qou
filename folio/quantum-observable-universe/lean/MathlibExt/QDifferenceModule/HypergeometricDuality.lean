@@ -110,7 +110,7 @@ theorem exists_remainder {ι : Type*} (s : Finset ι) (β : ι → R) (x : R) (�
   obtain ⟨g, hg⟩ := dvd_prod_sub s β x
   refine ⟨g, ?_⟩
   have h2 := congrArg (fun P => aeval Φ P v) hg
-  simp only at h2
+  try simp only at h2
   rw [mul_comm (1 - C x * X), map_mul, map_sub, map_mul, LinearMap.sub_apply, Module.End.mul_apply,
     Module.End.mul_apply, aeval_C, aeval_C, Module.algebraMap_end_apply,
     Module.algebraMap_end_apply] at h2
