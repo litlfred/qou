@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.ApartIff
+import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.CrossSignEq
+import MathlibExt.CurvePieces.Joined
+import MathlibExt.CurvePieces.Times
 
 /-!
 # The two ways to write the linking number: `mdiff_pl`

@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.MulMemUnit
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo.RayMem
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Gauss's linking integral under a diffeomorphism: `continuousOn_fderiv'`

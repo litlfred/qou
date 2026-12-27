@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LadderSum.LadderEnds
+import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Two loops joined by a ladder

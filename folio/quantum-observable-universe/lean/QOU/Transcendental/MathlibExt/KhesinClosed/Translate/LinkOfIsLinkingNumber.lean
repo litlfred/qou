@@ -20,6 +20,10 @@ noncomputable section
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] {μ : ThreeForm I M}
 
+/-- The points and times in the two ways. -/
+def plt {L : ℝ} (hL : 0 < L) : ℂ × ℝ ≃ KhesinCorrected.E2 × ℝ :=
+  pl.toEquiv.prodCongr (Equiv.mulLeft₀ L hL.ne')
+
 /-- From discs of the plane to discs of `ℂ`. -/
 theorem link_of_isLinkingNumber [IsManifold I ∞ M] {a b : ℝ → M} {L L' : ℝ} (hL : 0 < L)
     (hL' : 0 < L')

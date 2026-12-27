@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.ExistsMinPos
+import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.MeasurableGlue
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Paths from all points into an open set: `PiecewiseC1_congr`

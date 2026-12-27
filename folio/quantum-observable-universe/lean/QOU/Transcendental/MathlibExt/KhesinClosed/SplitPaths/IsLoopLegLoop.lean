@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.SplitPaths.ErrLoopMemP
+import QOU.Transcendental.MathlibExt.KhesinClosed.SplitTwo
 
 /-!
 # Closed orbits for a general system of paths: `isLoop_legLoop`

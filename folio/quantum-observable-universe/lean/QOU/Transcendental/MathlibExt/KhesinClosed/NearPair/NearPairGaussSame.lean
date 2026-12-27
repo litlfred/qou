@@ -1,7 +1,8 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.NearPair.NumSame
+import QOU.Transcendental.MathlibExt.KhesinClosed.NearPair.NearPairLowSame
+import MathlibExt.CurvePieces.Times
 
 /-!
-# Gauss's density for two almost straight curves near a closest pair of points: `NearPair.gauss_same`
+# Gauss's density for two almost straight curves near a closest pair of points: `gauss_same`
 
 One step towards `NearPair.gauss_other`; see `NearPair.lean`.
 

@@ -75,7 +75,8 @@ theorem Net.mean_dbl_edge {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k
         (coo (l j) (ρ j) v.2) (cut s)) (e (cut t)) :=
       (measurable_kap k R).comp (((measurable_edge (N.hl j) (ρ j)).comp
         (measurable_id.prodMk measurable_const)).prodMk measurable_const)
-    exact ((map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).lintegral_comp hk2).trans_le
+    exact ((map_pair (m := fun j => ν[|Metric.ball (x j) δ])
+      (wrap_ne hK N.two j)).lintegral_comp hk2).trans_le
         ((h j _ _ inferInstance inferInstance
       (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j)) _ _ (cut_mem s)).trans
         (Finset.single_le_sum (f := D) (fun _ _ => zero_le _) (Finset.mem_univ j)))

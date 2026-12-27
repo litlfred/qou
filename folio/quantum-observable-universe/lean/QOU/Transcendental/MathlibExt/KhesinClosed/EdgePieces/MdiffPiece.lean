@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces.PieceMem
+import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces.DenseOffDiscs
+import MathlibExt.CurvePieces.Joined
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Pieces of a curve and their crossings: `mdiff_piece`

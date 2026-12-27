@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.CutEq
+import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.SpeedCongr
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Paths from all points into an open set

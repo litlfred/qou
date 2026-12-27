@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss.InBallEq
+import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss.AbsGaussRevLeft
 
 /-!
 # The absolute Gauss integral of two curves in a ball of a chart: `absGauss_eq`

@@ -1,3 +1,4 @@
+import MathlibExt.CurvePieces.Joined
 import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves
 
 /-!
@@ -26,9 +27,6 @@ variable (I) in
 structure IsLoop (a : ℝ → M) : Prop where
   piecewise : PiecewiseC1 I a 1
   closed : a 1 = a 0
-
-/-- The curves do not meet. -/
-def Apart (a b : ℝ → M) : Prop := ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, a s ≠ b t
 
 omit [TopologicalSpace M] in
 lemma Apart.symm {a b : ℝ → M} (h : Apart a b) : Apart b a := fun s hs t ht e => h t ht s hs e.symm

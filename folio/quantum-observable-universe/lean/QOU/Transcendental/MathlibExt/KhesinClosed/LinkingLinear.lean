@@ -39,8 +39,8 @@ theorem gaussInt_linear (f : E3 →ₗ[ℝ] E3) (hf : LinearMap.det f ≠ 0) {a 
     funext i; fin_cases i <;> simp [Function.update]
   have hD := right_ne_zero_of_mul p2.ne'
   have hS : 0 < LinearMap.det (colMap c) * LinearMap.det (colMap (Function.update
-      (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3))) 1 (s₁ • (Pi.single j₁ 1 : E3))) 2
-        (s₂ • (Pi.single j₂ 1 : E3)))) := by
+      (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3)))
+        1 (s₁ • (Pi.single j₁ 1 : E3))) 2 (s₂ • (Pi.single j₂ 1 : E3)))) := by
     have h3 := mul_pos (mul_pos p0 p1) p2
     have h4 : 0 < (LinearMap.det (colMap (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3)))) *
       LinearMap.det (colMap (Function.update (Function.update c 0 (s₀ • (Pi.single j₀ 1 : E3))) 1

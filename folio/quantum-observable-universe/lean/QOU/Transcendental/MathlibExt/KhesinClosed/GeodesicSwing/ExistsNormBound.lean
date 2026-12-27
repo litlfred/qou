@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicSwing.PieceBounds
+import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicSwing.LintegralPiecesLe
+import MathlibExt.CurvePieces.Times
 
 /-!
 # A shortest geodesic turns around a point by a bounded angle: `exists_norm_bound`

@@ -35,7 +35,8 @@ theorem Net.ae_edges_miss {e : ℝ → M} (he : PiecewiseC1 I e 1) :
     ∀ᵐ v ∂(ranV ν x δ), ∀ j, Apart e (edgeP hK l ρ v j) := by
   haveI := N.prob hI hμ hν
   refine ae_all_iff.2 fun j => ?_
-  exact (map_pair (m := fun j => ν[|Metric.ball (x j) δ]) (N.ne j)).quasiMeasurePreserving.ae
+  exact (map_pair (m := fun j => ν[|Metric.ball (x j) δ])
+    (wrap_ne hK N.two j)).quasiMeasurePreserving.ae
       (ae_edge_miss hI hμ hν (N.hl j)
     (N.const_ne_top hI hμ hν) (rand_ball x δ j _ _ (N.ball_l j)) (rand_ball x δ _ _ _ (N.ball_l' j))
         he)

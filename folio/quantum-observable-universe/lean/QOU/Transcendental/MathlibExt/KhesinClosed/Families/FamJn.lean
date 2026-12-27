@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Families.JnApart
+import QOU.Transcendental.MathlibExt.KhesinClosed.Families.SpeedJn
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Families of curves that start at the points of the manifold: `Fam.jn`

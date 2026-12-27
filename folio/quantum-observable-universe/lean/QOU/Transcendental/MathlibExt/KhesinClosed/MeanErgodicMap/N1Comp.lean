@@ -1,3 +1,4 @@
+import MathlibExt.CurvePieces.OrbitSum
 import QOU.Transcendental.MathlibExt.AsymptoticLinking.MeanErgodicFlow
 
 /-!
@@ -16,10 +17,6 @@ namespace MathlibExt.KhesinClosed
 
 open AsymptoticLinking
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {φ : Ω → Ω} {f h : Ω → ℝ}
-
-/-- The average `n⁻¹ ∑_{k<n} f (φᵏ x)`. -/
-noncomputable def bav (φ : Ω → Ω) (n : ℕ) (f : Ω → ℝ) (x : Ω) : ℝ :=
-  (n : ℝ)⁻¹ * ∑ k ∈ Finset.range n, f (φ^[k] x)
 
 lemma n1_comp (hφ : MeasurePreserving φ μ μ) (hf : AEStronglyMeasurable f μ) :
     n1 μ (fun x => f (φ x)) = n1 μ f := by

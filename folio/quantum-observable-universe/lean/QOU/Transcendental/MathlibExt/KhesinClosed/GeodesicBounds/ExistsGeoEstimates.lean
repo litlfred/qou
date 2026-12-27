@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicBounds.LeOfSqLeMul
+import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicBounds.GeoENeg
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Uniform bounds for the solutions of the geodesic equation: `exists_geo_estimates`

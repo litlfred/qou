@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Polygon.PolyPiece
+import QOU.Transcendental.MathlibExt.KhesinClosed.Polygon.PiecewiseC1OfPieces
+import MathlibExt.CurvePieces.Grid
 
 /-!
 # Closed polygons and ladders with equal steps: `piecewiseC1_congr`

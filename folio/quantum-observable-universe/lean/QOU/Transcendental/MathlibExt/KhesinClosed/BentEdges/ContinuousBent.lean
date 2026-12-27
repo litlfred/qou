@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges.BentHalf
+import QOU.Transcendental.MathlibExt.KhesinClosed.GeneralChords
+import QOU.Transcendental.MathlibExt.KhesinClosed.LinkingDiffeo
+import MathlibExt.CurvePieces.Bent
 
 /-!
 # Edges in general position: `continuous_bent`

@@ -1,3 +1,4 @@
+import MathlibExt.CurvePieces.Joined
 import QOU.Transcendental.MathlibExt.KhesinClosed.CellCrossings.MCrossChart
 
 /-!
@@ -21,13 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
 /-- The boundary of a cell: `e₁`, `e₂`, then `e₃` and `e₄` backwards. -/
 noncomputable def cellLoop {Y : Type*} (e₁ e₂ e₃ e₄ : ℝ → Y) : ℝ → Y :=
   cat 1 e₁ (cat 1 e₂ (cat 1 (rev 1 e₃) (rev 1 e₄)))
-
-/-- The end points of the edges of a cell. -/
-structure CellEnds {Y : Type*} (e₁ e₂ e₃ e₄ : ℝ → Y) : Prop where
-  h₁ : e₁ 1 = e₂ 0
-  h₂ : e₂ 1 = e₃ 1
-  h₃ : e₃ 0 = e₄ 1
-  h₄ : e₄ 0 = e₁ 0
 
 lemma closedCurve_cell {e₁ e₂ e₃ e₄ : ℝ → R3} (h₁ : Reg 1 e₁) (h₂ : Reg 1 e₂) (h₃ : Reg 1 e₃)
     (h₄ : Reg 1 e₄) (hc : CellEnds e₁ e₂ e₃ e₄) : ClosedCurve 4 (cellLoop e₁ e₂ e₃ e₄) := by

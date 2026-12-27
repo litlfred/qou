@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Polygon.ForallOfPieces
+import QOU.Transcendental.MathlibExt.KhesinClosed.Polygon.IsLoopPoly
+import MathlibExt.CurvePieces.Grid
 
 /-!
 # Closed polygons and ladders with equal steps

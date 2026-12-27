@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings.CatOfLe
+import QOU.Transcendental.MathlibExt.KhesinClosed.JoinCrossings.DifferentiableAtShift
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Crossings of a disc with joined and reversed curves: `cat_eventuallyEq_left`

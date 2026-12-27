@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit.ErrLoopClosed
+import MathlibExt.CurvePieces.OrbitLoops
+import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
+import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 
 /-!
 # A closed orbit as a sum of loops
@@ -22,6 +24,10 @@ noncomputable section
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrected.E3 H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
+
+/-- The closed orbit in unit time. -/
+def unitOrbit {M : Type*} (g : ℝ → M → M) (c : M → M → ℝ → M) (T : ℝ) (x : M) (s : ℝ) : M :=
+  closedOrbit g c T x ((T + 1) * s)
 
 /-- **A closed orbit as a sum of loops through a point.** -/
 theorem split_link [CompactSpace M] [IsManifold I ∞ M] [SimplyConnectedSpace M]

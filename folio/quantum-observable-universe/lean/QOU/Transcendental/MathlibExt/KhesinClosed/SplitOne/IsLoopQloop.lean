@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.SplitOne.TmMem
+import QOU.Transcendental.MathlibExt.KhesinClosed.SplitOne.MemTrc
+import MathlibExt.CurvePieces.Times
 
 /-!
 # The linking number of a loop with a closed orbit: `isLoop_qloop`

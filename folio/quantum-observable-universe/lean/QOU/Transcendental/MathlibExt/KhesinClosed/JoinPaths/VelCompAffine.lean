@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths.JoinPathRight
+import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Paths that move every small set into one place: `vel_comp_affine`

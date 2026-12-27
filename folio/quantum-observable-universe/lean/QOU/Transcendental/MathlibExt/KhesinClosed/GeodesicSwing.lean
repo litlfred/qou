@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicSwing.ExistsNumber
+import QOU.Transcendental.MathlibExt.KhesinClosed.GeodesicSwing.ShortestDerivZero
+import MathlibExt.CurvePieces.Times
 
 /-!
 # A shortest geodesic turns around a point by a bounded angle

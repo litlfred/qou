@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums.OrbitSumEq
+import QOU.Transcendental.MathlibExt.KhesinClosed.MeanErgodicMap
 
 /-!
 # A quantity that is almost a double sum over two orbits has a mean limit

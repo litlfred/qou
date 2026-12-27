@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ClosestLower.SqBound
+import QOU.Transcendental.MathlibExt.KhesinClosed.ClosestLower.StraightSwap
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Two almost straight curves near a closest pair of points: `same_side`

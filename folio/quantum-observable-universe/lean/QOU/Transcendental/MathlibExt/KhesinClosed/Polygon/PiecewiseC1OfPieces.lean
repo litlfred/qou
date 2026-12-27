@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.Polygon.ExistsStep
+import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies
+import MathlibExt.CurvePieces.Grid
 
 /-!
 # Closed polygons and ladders with equal steps: `piecewiseC1_of_pieces`

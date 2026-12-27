@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.LineAngle.AngleUpper
+import QOU.Transcendental.MathlibExt.KhesinClosed.LineAngle.CrossUpper
+import MathlibExt.CurvePieces.Times
 
 /-!
 # A curve turns around a point by a bounded angle: `lintegral_sqrt_ne_top`

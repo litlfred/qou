@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.NearPair.MemUIccOfSq
+import QOU.Transcendental.MathlibExt.KhesinClosed.NearPair.TaylorLe
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Gauss's density for two almost straight curves near a closest pair of points: `abs_gauss_le_det`

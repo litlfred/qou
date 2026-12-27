@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.RevMem
+import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths
+import QOU.Transcendental.MathlibExt.KhesinClosed.Link
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Crossing numbers and winding numbers add up over edges: `piecewiseC1_affine`

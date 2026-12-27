@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords.BreakPointsInjective
+import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords.AeDisjointBrokenChordProd
+import MathlibExt.CurvePieces.Bent
 
 /-!
 # Broken chords with independent break points are disjoint

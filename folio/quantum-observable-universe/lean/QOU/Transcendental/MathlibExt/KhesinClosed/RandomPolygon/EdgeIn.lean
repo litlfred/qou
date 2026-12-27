@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.Ne
+import QOU.Transcendental.MathlibExt.KhesinClosed.RandomPolygon.RhoZero
 
 /-!
 # Random polygons: `edge_in`

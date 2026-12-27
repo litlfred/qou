@@ -1,4 +1,6 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.PiecewiseCurves.ExistsGap
+import QOU.Transcendental.MathlibExt.KhesinClosed.DiscExists
+import QOU.Transcendental.MathlibExt.KhesinClosed.PerturbDisc
+import MathlibExt.CurvePieces.Times
 
 /-!
 # Piecewise `C¹` curves as finitely many edges: `exists_interval_cover`

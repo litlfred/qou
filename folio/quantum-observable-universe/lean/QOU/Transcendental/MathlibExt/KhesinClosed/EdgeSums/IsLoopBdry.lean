@@ -1,4 +1,5 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.BdryJoints
+import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums.WindingNoPieces
+import MathlibExt.CurvePieces.Joined
 
 /-!
 # Crossing numbers and winding numbers add up over edges: `isLoop_bdry`
