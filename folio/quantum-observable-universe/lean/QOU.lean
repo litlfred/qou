@@ -8079,6 +8079,9 @@ import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.Core.VectorAction
 import QOU.Core.HeckeTowerRates
+import QOU.Core.QuantumPlaneYangMills
+import QOU.Core.TwistedYangMills
+import QOU.Gravity.FrobeniusFormVariation
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqNonneg
