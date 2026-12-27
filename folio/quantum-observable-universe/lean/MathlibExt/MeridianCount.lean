@@ -383,7 +383,6 @@ theorem HasReflections.join [Nontrivial R] {h : R} (hh : 2 * h = 1) {N d : ℕ} 
 theorem HasReflections.le_card [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid N w)
     (H : HasReflections R N w d) (S : Finset (LinkGroup N w)) (hS : ↑S ⊆ (mer N w).carrier)
     (hg : Subgroup.closure (S : Set (LinkGroup N w)) = ⊤) : d ≤ S.card := by
-  classical
   obtain ⟨V, _, _, _, _, c, v, f, hd, hr, hc, hs⟩ := H
   obtain ⟨φ, hφ⟩ := exists_hom hw hc
   -- each meridian moves vectors along one line
@@ -400,7 +399,7 @@ theorem HasReflections.le_card [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid
     rw [h1, (hr _ (min_le_right _ _)).apply, map_add, h2, add_sub_cancel_left, map_smul]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   choose! u hu using line
-  let W := Submodule.span R (S.image u : Set V)
+  let W := Submodule.span R (Set.range fun y : S => u y)
   have hW : ∀ g x, φ g x - x ∈ W := by
     intro g
     have : g ∈ Subgroup.closure (S : Set (LinkGroup N w)) := hg ▸ Subgroup.mem_top g
@@ -409,7 +408,7 @@ theorem HasReflections.le_card [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid
       intro x
       refine Submodule.span_mono ?_ (hu y (hS hy) x)
       rintro _ rfl
-      exact Finset.mem_coe.2 (Finset.mem_image_of_mem u hy)
+      exact ⟨⟨y, hy⟩, rfl⟩
     | one => intro x; simp
     | mul a b _ _ ha hb =>
       intro x
@@ -428,8 +427,8 @@ theorem HasReflections.le_card [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid
     exact h1
   calc d = Module.finrank R V := hd.symm
     _ = Module.finrank R W := by rw [top, finrank_top]
-    _ ≤ (S.image u).card := finrank_span_finset_le_card _
-    _ ≤ S.card := Finset.card_image_le
+    _ ≤ Fintype.card S := finrank_range_le_card _
+    _ = S.card := Fintype.card_coe S
 
 /-- In every closed colouring the colours of `d` strands are all the colours. -/
 def FewColours (N : ℕ) (w : Word) (d : ℕ) : Prop :=
@@ -443,7 +442,6 @@ theorem fewColours_self (N : ℕ) (w : Word) : FewColours N w (N + 1) :=
 /-- The two strands at a joining crossing have the same colour. -/
 theorem FewColours.join {N d : ℕ} {w : Word} (hw : Valid N w) (H : FewColours N w d) (ε : Bool)
     (u : List (Bool × Bool)) : FewColours (N + 1 + 2) (join N ε w (toWord u)) (d + 2) := by
-  classical
   obtain ⟨S, h1, h2, h3⟩ := H
   refine ⟨S ∪ {N + 2, N + 3}, ?_, ?_, ?_⟩
   · exact (Finset.card_union_le _ _).trans (Nat.add_le_add h1 Finset.card_le_two)
@@ -469,12 +467,16 @@ theorem exists_card_eq [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid N w)
     (H : HasReflections R N w d) (K : FewColours N w d) :
     ∃ S : Finset (LinkGroup N w), ↑S ⊆ (mer N w).carrier ∧
       Subgroup.closure (S : Set (LinkGroup N w)) = ⊤ ∧ S.card = d := by
-  classical
   obtain ⟨S, h1, h2, h3⟩ := K
-  let T := S.image (MathlibExt.LinkVolumeClass.x N w)
+  let X := MathlibExt.LinkVolumeClass.x N w
+  have fin : (X '' (S : Set ℕ)).Finite := S.finite_toSet.image X
+  let T := fin.toFinset
+  have hTS : T.card ≤ S.card := by
+    rw [← Set.ncard_eq_toFinset_card _ fin, ← Set.ncard_coe_finset S]
+    exact Set.ncard_image_le S.finite_toSet
   have hT : ↑T ⊆ (mer N w).carrier := by
     intro y hy
-    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)
+    obtain ⟨k, -, rfl⟩ := fin.mem_toFinset.1 (Finset.mem_coe.1 hy)
     exact (col N w k).2
   have hg : Subgroup.closure (T : Set (LinkGroup N w)) = ⊤ := by
     rw [eq_top_iff, ← PresentedGroup.closure_range_of (rels N w), Subgroup.closure_le]
@@ -485,8 +487,8 @@ theorem exists_card_eq [Nontrivial R] {N d : ℕ} {w : Word} (hw : Valid N w)
       simp only [MathlibExt.LinkVolumeClass.x, fcol, min_eq_left hk]; rfl
     rw [h4, show MathlibExt.LinkVolumeClass.x N w k = MathlibExt.LinkVolumeClass.x N w s from
       congrArg Subtype.val e]
-    exact Subgroup.subset_closure (Finset.mem_coe.2 (Finset.mem_image_of_mem _ hs))
-  exact ⟨T, hT, hg, le_antisymm (Finset.card_image_le.trans h1) (H.le_card hw T hT hg)⟩
+    exact Subgroup.subset_closure (Finset.mem_coe.2 (fin.mem_toFinset.2 ⟨s, hs, rfl⟩))
+  exact ⟨T, hT, hg, le_antisymm (hTS.trans h1) (H.le_card hw T hT hg)⟩
 
 /-! ### Chains -/
 
